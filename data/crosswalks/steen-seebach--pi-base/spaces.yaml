@@ -1,14 +1,13 @@
 # Crosswalk: Steen & Seebach's numbered examples -> pi-Base spaces.
 #
 # OUR OWN WORK (not a source layer): which pi-Base space(s) each example of
-# Counterexamples in Topology corresponds to. Example numbers are the same in
-# both editions (data/sources/steen-seebach*/spaces.yaml); `name` is the
-# second edition's. pi-Base ids refer to the pinned snapshot in
-# data/sources/pi-base/.
+# Counterexamples in Topology (second edition) corresponds to. Example numbers
+# and names are those of data/sources/steen-seebach-2e/spaces.yaml. pi-Base ids
+# refer to the pinned snapshot in data/sources/pi-base/.
 #
 # One mapping per example number 1-143, in order:
 #   number:          the book's example number
-#   name:            the book's name for it (as in steen-seebach-2e/spaces.yaml)
+#   name:            the book's name for it
 #   correspondence:  how the example corresponds to pi-Base:
 #     counterexamples-id  pi-Base records this example number (counterexamples_id)
 #                         on the listed space, and we agree it is the same space

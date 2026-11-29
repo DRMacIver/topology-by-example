@@ -16,12 +16,6 @@
 # the notes say so. Superscripts are written with ^ (e.g. Z^Z); Z⁺ is the
 # positive integers. Notes also flag parametrised families, generic
 # constructions and collections that are not a single space.
-#
-# Relation to the first edition (data/sources/steen-seebach/spaces.yaml):
-# the numbering, the start page of every example and the shared heading
-# blocks are the same in both editions. An example keeps its first-edition
-# id when it has the same name; the only renamed example is 109 (see its
-# notes), which therefore has its own id.
 
 - number: 1
   id: finite-discrete-topology
@@ -435,7 +429,7 @@
   id: dieudonne-plank
   name: "Dieudonné Plank"
   page: 108
-  notes: "The table of contents prints the name without the accent (\"Dieudonne Plank\"); the heading has \"Dieudonné\". The first edition has the same discrepancy."
+  notes: "The table of contents prints the name without the accent (\"Dieudonne Plank\"); the heading has \"Dieudonné\"."
 - number: 90
   id: tychonoff-corkscrew
   name: "Tychonoff Corkscrew"
@@ -503,7 +497,7 @@
   id: baire-metric-on-r-omega
   name: "Baire Metric on R^ω"
   page: 124
-  notes: "The table of contents calls this \"Baire Product Metric on R^ω\"; the heading in Part II reads \"Baire Metric on R^ω\". The first edition has the same discrepancy."
+  notes: "The table of contents calls this \"Baire Product Metric on R^ω\"; the heading in Part II reads \"Baire Metric on R^ω\"."
 - number: 105
   id: i-to-the-i
   name: "I^I"
@@ -524,7 +518,7 @@
   id: box-product-topology-on-r-omega
   name: "Box Product Topology on R^ω"
   page: 128
-  notes: "Renamed in this edition: the first edition calls it \"Boolean Product Topology on R^ω\" (id boolean-product-topology-on-r-omega there) in both its contents and its heading, and calls the topology \"Boolean\" in the text; the second edition says \"box\" in the contents, the heading and the text. Same example, same number and page (128)."
+  notes: "The book says \"box\" in the contents, the heading and the text."
 - number: 110
   id: stone-cech-compactification
   name: "Stone-Čech Compactification"

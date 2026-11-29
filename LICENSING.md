@@ -10,7 +10,7 @@ under different licences. The full texts are in [`LICENSES/`](LICENSES/)
 | Prose: documentation, property definitions and summaries, notes, future space studies (written in our own words) | `README.md`, `CLAUDE.md`, `lean/README.md`, prose fields in `data/` | CC BY 4.0 |
 | Canonical layer, prose: the Markdown bodies (definitions, proofs, descriptions) | `content/` | CC BY 4.0 |
 | Canonical layer, structured data: the YAML front matter (values, statuses, ids, cross-ids) | `content/` | Apache-2.0 or CC BY 4.0, at your option |
-| Our own data: indexes, chart transcriptions, adjudications, crosswalks | `data/sources/steen-seebach*`, `data/crosswalks/` | Apache-2.0 or CC BY 4.0, at your option |
+| Our own data: indexes, chart transcriptions, adjudications, crosswalks | `data/sources/steen-seebach-2e/`, `data/crosswalks/` | Apache-2.0 or CC BY 4.0, at your option |
 | Imported pi-Base snapshot, and anything derived from pi-Base content (pi-Base values, names and proof references quoted in the crosswalk) | `data/sources/pi-base/`, `data/crosswalks/steen-seebach--pi-base/`, `data/crosswalks/content--sources/`, pi-Base ids cited in `content/` | CC BY 4.0, attributed to pi-Base |
 
 Where a file in `data/crosswalks/steen-seebach--pi-base/` quotes pi-Base

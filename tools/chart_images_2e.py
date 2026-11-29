@@ -2,13 +2,12 @@
 # requires-python = ">=3.11"
 # dependencies = ["pillow>=10.1", "numpy>=1.26", "scipy>=1.11"]
 # ///
-"""Image preparation for the reference charts of the *second* edition of Steen &
+"""Image preparation for the reference charts of the second edition of Steen &
 Seebach, *Counterexamples in Topology* (Springer 1978, Dover reprint 1995), as
 scanned in ``references/counterexamples-in-topology-2.pdf`` (single pages,
 printed page = PDF page - 15; charts on PDF pages 202-218).
 
-Counterpart of ``tools/chart_images.py`` (first edition) with the same interface
-and output layout. Produces, under ``work/steen-seebach-2e/charts/``:
+Produces, under ``work/steen-seebach-2e/charts/``:
 
 * ``source/pdf-NNN.png``     lossless 1-bit page image (the scan's 600 ppi JBIG2
                              text mask, via ``pdfimages``; ink black)
@@ -36,8 +35,8 @@ charts and the left (even) pages of the General Reference Chart print the exampl
 numbers at the left; the right (odd) pages of the general chart have no row
 labels and carry the same examples as the facing left page.
 
-The ``half`` field kept in the grid/strip JSON for compatibility with the first
-edition's schema is "L" for an even (left-hand) printed page, "R" for odd.
+The ``half`` field in the grid/strip JSON is "L" for an even (left-hand) printed
+page, "R" for odd (the side of the spread).
 """
 
 from __future__ import annotations

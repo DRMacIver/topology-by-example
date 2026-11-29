@@ -3,7 +3,7 @@
 # OUR OWN WORK. Only examples that Mathlib (or its Counterexamples/ library)
 # realises are listed; every other example number has no Mathlib construction.
 #
-#   number:       the book's example number (both editions)
+#   number:       the book's example number
 #   name:         the book's name for it (as in steen-seebach-2e/spaces.yaml)
 #   realisations: one or more Mathlib constructions, each
 #     lean:       a Lean term for the space, of type `Type _` (it may mention

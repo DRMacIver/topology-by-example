@@ -1,7 +1,7 @@
 # Crosswalk: the book's properties -> Mathlib, by CONCEPT.
 #
-# OUR OWN WORK (not a source layer). One mapping per property id in either
-# edition's properties.yaml, in second-edition order. Mathlib refers to the
+# OUR OWN WORK (not a source layer). One mapping per property id in the second
+# edition's properties.yaml (data/sources/steen-seebach-2e/), in its order. Mathlib refers to the
 # commit pinned in snapshot.yaml (the same one lean/lakefile.toml pins).
 #
 # THIS FILE IS THE SOURCE OF TRUTH; `lake build` (from lean/) is its check:
@@ -9,7 +9,7 @@
 # lean/TopologyByExample/Crosswalk/MathlibCheck.lean, which asserts the kind and
 # module of every declaration named here and elaborates every expression.
 #
-#   book:        the book's property id (data/sources/steen-seebach*/properties.yaml)
+#   book:        the book's property id (data/sources/steen-seebach-2e/properties.yaml)
 #   relation:    how the book's concept (as our properties.yaml reads it) relates
 #                to Mathlib:
 #     same                 Mathlib has a declaration whose meaning is exactly the

@@ -4,7 +4,7 @@ The crosswalk is our own work, kept apart from the faithful source layers:
 
 * ``spaces.yaml``: for each of the book's example numbers, the pi-Base
   space(s) it corresponds to and how;
-* ``properties.yaml``: for each of the book's property ids (both editions), the
+* ``properties.yaml``: for each of the book's property ids (second edition), the
   pi-Base formula (a conjunction of literals) equivalent *by concept*.
 
 See the header comments of those files for the schema. The pinned list of
@@ -235,7 +235,7 @@ def validate_crosswalk(cw: Crosswalk, books: Iterable[Source], pb: PiBase) -> li
     """Check that the crosswalk is complete and that every id resolves on both sides.
 
     ``books`` are the chart layers whose examples and properties must all be
-    covered (both editions of the book).
+    covered (the second edition of the book).
     """
     books = list(books)
     problems = list(cw.problems)

@@ -27,8 +27,8 @@ data/
   sources/                 source layers: extractions from published books, pi-Base snapshot
     index.yaml             bibliography; each entry has a kind (charts / pi-base / reference)
     pi-base/               pinned snapshot of the pi-Base database (CC BY 4.0; see its NOTICE.md)
-    steen-seebach/         Counterexamples in Topology, 1st ed. (1970)
-    steen-seebach-2e/      Counterexamples in Topology, 2nd ed. (1978)
+    steen-seebach-2e/      Counterexamples in Topology, 2nd ed. (1978; Dover reprint), the only
+                           edition used
       properties.yaml, spaces.yaml, charts.yaml
       charts/              chart CSVs, generated from transcription/
       transcription/       two independent readings of each chart page + adjudications
@@ -47,8 +47,8 @@ src/topology_by_example/   Python tooling (load, validate, export, compare; pi-B
                            content/slices: the canonical layer; enumerate: SAT projection
                            of pi-Base's theory, exploratory; site: the static site generator)
 tools/                     standalone scripts (PEP 723; `uv run tools/<script>.py`):
-                           chart_images.py / chart_images_2e.py (page images, cell
-                           crops, template reading), assemble_charts.py (builds
+                           chart_images_2e.py (page images, cell crops,
+                           template reading), assemble_charts.py (builds
                            charts/ from transcription/), import_pibase.py (imports
                            a pi-Base snapshot from a local clone)
 tests/                     pytest suite (synthetic fixtures + data-integrity checks)
@@ -58,9 +58,8 @@ _site/                     the generated static site (gitignored; built by topol
 The source layers are evidence. They record bare facts from the books (names,
 numbering, which space the charts say has which property), faithful to the
 print including its dashes, blanks and inconsistencies, so that our own
-canonical layer can cite them. All prose is our own. The two
-editions share a schema and ids. Neither is ever patched from the other;
-`compare` reports the differences.
+canonical layer can cite them. All prose is our own. A layer is never
+patched from another source.
 
 The `pi-base` layer is a pinned snapshot of <https://github.com/pi-base/data>,
 converted by `tools/import_pibase.py`. pi-Base's data is licensed under CC BY
@@ -88,7 +87,7 @@ verification status: `claimed` (from sources), `proved` (a full prose proof) or 
 stored; the tools derive them, with derivations. The space × property grid must be complete:
 adding a space means settling it on every property, and adding a property means settling it on
 every space (an unsettled cell is an explicit, documented open question). For each cell the tools
-show what π-Base and both book editions say, and every disagreement is pinned with a note.
+show what π-Base and the book say, and every disagreement is pinned with a note.
 
 The first slice, S1 (first countable, second countable, separable, Lindelöf, metrizable,
 Hausdorff), is complete: an algorithm answers each of the 64 rows with either the smallest
@@ -114,14 +113,14 @@ Requires [uv](https://docs.astral.sh/uv/).
 ```sh
 uv sync
 uv run pytest
-uv run python -m topology_by_example.check [--source steen-seebach-2e]   # validate a source
+uv run python -m topology_by_example.check [--source steen-seebach-2e]   # validate a source (default: the book)
 uv run python -m topology_by_example.check --strict   # also fail on unlisted cross-chart disagreements
 uv run python -m topology_by_example.check --fill-in  # list cells one chart gives and another leaves blank
 uv run python -m topology_by_example.export --format csv -o merged.csv   # merged claim per (space, property)
-uv run python -m topology_by_example.compare steen-seebach steen-seebach-2e   # edition differences
+uv run python -m topology_by_example.compare A B   # cell-by-cell differences between two chart layers
 uv run tools/assemble_charts.py --source steen-seebach-2e --check   # charts/ up to date with transcription/
 uv run python -m topology_by_example.check --source pi-base          # validate the pi-Base snapshot
-uv run python -m topology_by_example.compare_pibase [--book steen-seebach]   # book vs pi-Base
+uv run python -m topology_by_example.compare_pibase   # book vs pi-Base
 uv run tools/import_pibase.py        # refresh pi-Base from work/pi-base/data (see data/sources/pi-base/README.md)
 uv run tools/gen_mathlib_crosswalk_check.py   # regenerate the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.content check   # validate content/, the grid and the slices

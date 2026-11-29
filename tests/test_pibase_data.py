@@ -103,5 +103,5 @@ def test_pinned_disagreements_match():
 
 
 def test_compare_cli_runs(capsys):
-    assert main(["--book", "steen-seebach"]) == 0
-    assert "steen-seebach vs pi-Base" in capsys.readouterr().out
+    assert main(["--book", "steen-seebach-2e"]) == 0
+    assert "steen-seebach-2e vs pi-Base" in capsys.readouterr().out

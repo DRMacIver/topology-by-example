@@ -1,6 +1,6 @@
 """Export the merged (all-charts) view of a source layer in long form.
 
-Usage: ``uv run python -m topology_by_example.export [--source steen-seebach] [--format csv|json] [-o FILE]``
+Usage: ``uv run python -m topology_by_example.export [--source steen-seebach-2e] [--format csv|json] [-o FILE]``
 
 One record per (space, property) pair appearing in at least one chart, with
 the merged status and each chart's raw mark. Output goes to stdout, or to
@@ -58,7 +58,7 @@ def to_json(claims) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m topology_by_example.export", description=__doc__.splitlines()[0])
-    parser.add_argument("--source", default="steen-seebach", help="source id (directory under data/sources)")
+    parser.add_argument("--source", default="steen-seebach-2e", help="source id (directory under data/sources)")
     parser.add_argument("--sources-dir", type=Path, default=SOURCES_DIR, help=argparse.SUPPRESS)
     parser.add_argument("--format", choices=["csv", "json"], default="csv")
     parser.add_argument("-o", "--output", type=Path, help="write to FILE instead of stdout")

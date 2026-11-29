@@ -50,7 +50,9 @@ RULES = ("iff-all", "all-implies")
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
 #: and in the facts of spaces.
 ROLES = ("main", "secondary")
-BOOKS = ("steen-seebach", "steen-seebach-2e")
+#: The book layers the ``steen-seebach`` cross-ids resolve against (the cross-id key names the book;
+#: its ids are those of the second edition, the only edition used).
+BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
@@ -67,9 +69,6 @@ VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sourc
 CASE_KEYS = frozenset({"axioms", "value"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
-#: Sources that content may not cite (in ``references`` or ``sources``): only the second edition of
-#: *Counterexamples in Topology* is cited, never the first.
-UNCITABLE_SOURCES = {"steen-seebach": "cite the second edition, steen-seebach-2e, instead of the first"}
 OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub", "references"})
 AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
@@ -1074,8 +1073,8 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
 class References:
     """The source layers and crosswalks that cross-ids are checked against (each optional)."""
 
-    book_properties: dict[str, set[str]] | None = None  # edition -> property ids
-    book_spaces: dict[str, set[int]] | None = None  # edition -> example numbers
+    book_properties: dict[str, set[str]] | None = None  # book layer -> property ids
+    book_spaces: dict[str, set[int]] | None = None  # book layer -> example numbers
     bibliography: set[str] | None = None
     bibliography_kinds: dict[str, str] | None = None  # id -> kind (charts, pi-base, reference)
     pibase: Any = None  # PiBase
@@ -1158,7 +1157,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         book = x.get("steen-seebach")
         if book is not None and refs.book_properties is not None:
             if not any(book in ids for ids in refs.book_properties.values()):
-                problems.append(f"{where}: steen-seebach property {book!r} is in neither edition")
+                problems.append(f"{where}: steen-seebach property {book!r} is not in the book's properties.yaml")
         pb = x.get("pi-base")
         if pb is not None:
             if not isinstance(pb, str) or not PIBASE_P_RE.match(pb):
@@ -1503,9 +1502,7 @@ def iter_records(c: Content) -> Iterable[Any]:
 
 
 def _reference_problems(r: Reference, where: str, refs: References, problems: list[str]) -> None:
-    if r.source in UNCITABLE_SOURCES:
-        problems.append(f"{where}: reference to {r.source!r}: {UNCITABLE_SOURCES[r.source]}")
-    elif refs.bibliography is not None and r.source not in refs.bibliography:
+    if refs.bibliography is not None and r.source not in refs.bibliography:
         problems.append(f"{where}: reference source {r.source!r} is not in data/sources/index.yaml")
     if not isinstance(r.locator, str) or not r.locator.strip():
         problems.append(f"{where}: reference to {r.source!r} needs a non-empty locator (e.g. 'Example 48', 'p. 22')")
@@ -1515,9 +1512,7 @@ def _reference_problems(r: Reference, where: str, refs: References, problems: li
 
 def _source_refs(sources: Iterable[dict], where: str, refs: References, problems: list[str]) -> None:
     for s in sources:
-        if s["source"] in UNCITABLE_SOURCES:
-            problems.append(f"{where}: source {s['source']!r}: {UNCITABLE_SOURCES[s['source']]}")
-        elif refs.bibliography is not None and s["source"] not in refs.bibliography:
+        if refs.bibliography is not None and s["source"] not in refs.bibliography:
             problems.append(f"{where}: source {s['source']!r} is not in data/sources/index.yaml")
 
 
@@ -1552,7 +1547,7 @@ def _pibase_value(refs: References, sp: Space, p: Property, deductions: dict) ->
 
 
 def book_claims() -> dict[str, dict[tuple[int, str], Any]]:
-    """Edition -> (example number, property id) -> merged claim."""
+    """Book layer -> (example number, property id) -> merged claim."""
     from .merged import merged_view
     from .sources import load_source
 

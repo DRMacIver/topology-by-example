@@ -1,6 +1,6 @@
 """Command-line check of a source layer.
 
-Usage: ``uv run python -m topology_by_example.check [--source steen-seebach] [--strict] [--fill-in]``
+Usage: ``uv run python -m topology_by_example.check [--source steen-seebach-2e] [--strict] [--fill-in]``
 
 The check depends on the layer's ``kind`` in ``data/sources/index.yaml``: a
 ``charts`` layer is validated and its charts cross-checked (below); a
@@ -35,7 +35,7 @@ from .validate import (
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m topology_by_example.check", description=__doc__.splitlines()[0])
-    parser.add_argument("--source", default="steen-seebach", help="source id (directory under data/sources)")
+    parser.add_argument("--source", default="steen-seebach-2e", help="source id (directory under data/sources)")
     parser.add_argument("--sources-dir", type=Path, default=SOURCES_DIR, help=argparse.SUPPRESS)
     parser.add_argument(
         "--strict",

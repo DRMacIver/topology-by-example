@@ -184,7 +184,6 @@ def test_references_render(content):
     rendered = dict((r.path, refs) for r, refs in all_record_references(content, ctx))
     for refs in rendered.values():
         for r in refs:
-            assert r.source != "steen-seebach", "only the second edition is cited"
             assert r.title, f"{r.source} has no bibliography entry"
     sq = [(r.source, r.locator) for r in rendered[content.spaces["lexicographic-square"].path]]
     assert sq == [("steen-seebach-2e", "Example 48"), ("pi-base", "S000041")]

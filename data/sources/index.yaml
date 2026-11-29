@@ -23,27 +23,6 @@
 # Null fields are to be filled in from the title pages of the copies in
 # references/; do not guess them.
 
-- id: steen-seebach
-  kind: charts
-  authors:
-    - Lynn A. Steen
-    - J. Arthur Seebach, Jr.
-  title: Counterexamples in Topology
-  edition: null
-  year: 1970
-  publisher: Holt, Rinehart and Winston, Inc.
-  isbn: 03-079485-4
-  notes: >-
-    Our copy is the 1970 first edition (Holt, Rinehart and Winston, New York;
-    authors' affiliation printed as Saint Olaf College), not the 1978
-    Springer-Verlag second edition or the later Dover reprints; page numbers
-    and example numbering in data/sources/steen-seebach/ refer to this
-    edition. No edition statement is printed on the title page (hence
-    edition: null). The identifier in the isbn field is printed as an SBN
-    (pre-ISBN Standard Book Number), "SBN: 03-079485-4". Library of Congress
-    Catalog Card Number 77-121844. Copyright 1970 by Holt, Rinehart and
-    Winston, Inc.
-
 - id: steen-seebach-2e
   kind: charts
   authors:
@@ -63,20 +42,17 @@
     match the Springer printing. The isbn field holds the Dover paperback
     ISBN, the only ISBN printed in our copy; the Springer ISBN is not printed
     there. Library of Congress CIP number 95-12763. Copyright 1970, 1978 by
-    Springer-Verlag New York Inc. The title page (PDF page 4) carries no
-    edition statement and names only Dover; "Second Edition" is from the
-    bibliographical note on the copyright page and the preface. The authors'
-    names are as on the title page (the first edition prints the first
-    author as "Lynn A. Steen"). According to the preface to the second
-    edition (dated April 1978, PDF page 9), this edition corrects errors of
-    the first edition, revises the reference charts by filling in gaps that
-    readers reported, updates some examples with recent results and
-    references, and adds a new Part III on metrization theory, a revised
-    version of Steen's 1972 American Mathematical Monthly article on
-    conjectures and counterexamples in metrization theory. Example numbering
-    and names are as in the first edition except example 109 (see
-    steen-seebach-2e/spaces.yaml). In our PDF, printed page = PDF page - 15
-    for the main matter; roman pages iii-xi are PDF pages 6-14.
+    Springer-Verlag New York Inc. The title page (PDF page 4) carries no edition statement and names only Dover; "Second Edition" is
+    from the bibliographical note on the copyright page and the preface. The
+    authors' names are as on the title page. According to the preface to the
+    second edition (dated April 1978, PDF page 9), this edition corrects
+    errors, revises the reference charts by filling in gaps that readers
+    reported, updates some examples with recent results and references, and
+    adds a new Part III on metrization theory, a revised version of Steen's
+    1972 American Mathematical Monthly article on conjectures and
+    counterexamples in metrization theory. This is the only edition the
+    project uses. In our PDF, printed page = PDF page - 15 for the main
+    matter; roman pages iii-xi are PDF pages 6-14.
 
 - id: engelking
   kind: reference

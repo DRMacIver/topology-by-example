@@ -411,7 +411,7 @@ TOY_BIB = {
 }
 
 
-def _refs(bib=("toy", "pi-base", "steen-seebach-2e", "steen-seebach")):
+def _refs(bib=("toy", "pi-base", "steen-seebach-2e")):
     from topology_by_example.content import References
 
     return References(bibliography=set(bib))
@@ -438,21 +438,19 @@ def test_references_parsed_on_every_kind(copy):
 def test_reference_validation(copy):
     write(copy / "spaces" / "top" / "index.md",
           "---\nname: top\nconstruction: base\nlean: null\nreferences:\n"
-          "  - {source: steen-seebach, locator: Example 3}\n"
           "  - {source: nowhere, locator: p. 1}\n"
           "  - {source: toy, locator: \"\"}\n"
           "  - {source: toy, locator: p. 2, note: \"\"}\n"
           "---\nx\n")
     probs = "\n".join(validate_content(load_content(copy), _refs()))
-    assert "'steen-seebach': cite the second edition" in probs
     assert "'nowhere' is not in data/sources/index.yaml" in probs
     assert "needs a non-empty locator" in probs
     assert "note must be a non-empty string" in probs
-    # the first edition is refused even without a bibliography to check against, in sources too
+    # an unknown source in a value's sources is an error too
     write(copy / "spaces" / "top" / "alpha.md",
-          "---\nvalue: true\nstatus: claimed\nsources: [{source: steen-seebach, locator: p. 1}]\n---\nx\n")
-    assert any("'steen-seebach': cite the second edition" in p and "alpha.md" in p
-               for p in validate_content(load_content(copy)))
+          "---\nvalue: true\nstatus: claimed\nsources: [{source: nowhere, locator: p. 1}]\n---\nx\n")
+    assert any("source 'nowhere' is not in data/sources/index.yaml" in p and "alpha.md" in p
+               for p in validate_content(load_content(copy), _refs()))
 
 
 def test_reference_shape_errors(copy):

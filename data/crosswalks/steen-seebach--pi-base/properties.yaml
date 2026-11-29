@@ -1,10 +1,10 @@
 # Crosswalk: the book's properties -> pi-Base, by CONCEPT.
 #
-# OUR OWN WORK (not a source layer). One mapping per property id in either
-# edition's properties.yaml (second-edition order, then any first-edition-only
-# ids). pi-Base ids refer to the pinned snapshot in data/sources/pi-base/.
+# OUR OWN WORK (not a source layer). One mapping per property id in the second
+# edition's properties.yaml (data/sources/steen-seebach-2e/), in its order.
+# pi-Base ids refer to the pinned snapshot in data/sources/pi-base/.
 #
-#   book:      the book's property id (data/sources/steen-seebach*/properties.yaml)
+#   book:      the book's property id (data/sources/steen-seebach-2e/properties.yaml)
 #   relation:  how the book's concept (as our properties.yaml reads it) relates
 #              to pi-Base:
 #     same                       same concept; pi-Base's name (or notation) matches

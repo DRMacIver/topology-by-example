@@ -1,14 +1,14 @@
 # Crosswalk: Steen & Seebach ↔ Mathlib
 
 This is our own work, kept separate from the faithful source layers. It connects
-the book layers (`data/sources/steen-seebach`, `data/sources/steen-seebach-2e`)
+the book layer (`data/sources/steen-seebach-2e`, the second edition)
 with Mathlib at the commit in `snapshot.yaml`, which is the commit
 `lean/lakefile.toml` pins.
 
 | File | Contents |
 | --- | --- |
 | `snapshot.yaml` | Mathlib repository, commit, commit date and Lean toolchain |
-| `properties.yaml` | For every book property id (both editions): the `relation` to Mathlib (`same`, `different-concept`, `absent-expressible`, `absent-needs-theory`), the Mathlib `declarations` (or `building_blocks`), a Lean `expression` for the property, `equivalent_forms` Mathlib proves, `variants` with how each differs, `warnings` (name inversions, empty space, universes, the order on topologies), the `reading` of ambiguous book definitions, and `pibase_lean` pointers |
+| `properties.yaml` | For every book property id: the `relation` to Mathlib (`same`, `different-concept`, `absent-expressible`, `absent-needs-theory`), the Mathlib `declarations` (or `building_blocks`), a Lean `expression` for the property, `equivalent_forms` Mathlib proves, `variants` with how each differs, `warnings` (name inversions, empty space, universes, the order on topologies), the `reading` of ambiguous book definitions, and `pibase_lean` pointers |
 | `implications.yaml` | `proved`: implications among book properties that Mathlib proves, with the declaration, side conditions (such as R₁) and how it is checked; `missing`: standard implications we looked for and did not find |
 | `spaces.yaml` | The book's examples that Mathlib or its `Counterexamples/` library constructs, the Lean term for each, and the facts Mathlib proves about it |
 

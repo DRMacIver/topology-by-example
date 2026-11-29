@@ -1,4 +1,4 @@
-"""Loading a source layer (e.g. ``data/sources/steen-seebach``) into typed structures.
+"""Loading a source layer (e.g. ``data/sources/steen-seebach-2e``) into typed structures.
 
 The loader is deliberately tolerant: structurally malformed entries are skipped
 and recorded in :attr:`Source.problems` rather than raising, so that the

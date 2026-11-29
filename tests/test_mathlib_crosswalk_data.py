@@ -20,7 +20,7 @@ from topology_by_example.mathlib_crosswalk import (
 )
 from topology_by_example.sources import load_source
 
-BOOKS = ("steen-seebach", "steen-seebach-2e")
+BOOKS = ("steen-seebach-2e",)
 
 
 def test_mathlib_crosswalk_valid():

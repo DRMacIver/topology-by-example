@@ -3,7 +3,7 @@
 # OUR OWN WORK. Two top-level keys:
 #
 # proved: implications Mathlib already has, each
-#   hypotheses:      book property ids (data/sources/steen-seebach*/properties.yaml)
+#   hypotheses:      book property ids (data/sources/steen-seebach-2e/properties.yaml)
 #   side_conditions: optional Lean binders for hypotheses that are not book
 #                    properties, e.g. "[R1Space X]"
 #   conclusion:      a book property id

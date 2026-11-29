@@ -146,7 +146,7 @@ class Sources:
 
     refs: Any = None  # content.References
     books: dict | None = None  # content.book_claims()
-    book_sources: dict = field(default_factory=dict)  # edition -> sources.Source
+    book_sources: dict = field(default_factory=dict)  # book layer id -> sources.Source
     bibliography: list[dict] = field(default_factory=list)
     pinned_notes: dict[str, str] = field(default_factory=dict)  # "space/property" -> note
     pinned_differences: list[dict] = field(default_factory=list)  # content--sources/differences.yaml
@@ -971,10 +971,6 @@ class Site:
             out += Markup(". ISBN {}").format(e["isbn"])
         return out + Markup(".")
 
-    def bib_short(self, sid: str) -> str:
-        e = self.bib_entry(sid)
-        return f"{e['year']} ed." if e and e.get("year") else sid
-
     def pibase_url(self, kind: str, uid: str, prop: str | None = None) -> str:
         base = self.src.pibase_snapshot.get("live_site", PIBASE_SITE).rstrip("/")
         path = {"P": "properties", "S": "spaces", "T": "theorems"}[kind]
@@ -1077,7 +1073,7 @@ class Site:
         return [d for d in self.src.pinned_differences if d.get("source") != "grid"]
 
     def errata_inconsistencies(self) -> list[dict]:
-        """Cross-chart contradictions inside each book edition, with whether our grid settles them."""
+        """Cross-chart contradictions inside the book layer, with whether our grid settles them."""
         out = []
         for edition, src in self.src.book_sources.items():
             for k in src.known_inconsistencies:

@@ -1,4 +1,4 @@
-"""Compare two source layers (e.g. two editions) chart cell by chart cell.
+"""Compare two chart source layers (e.g. two editions of a book) chart cell by chart cell.
 
 Usage: ``uv run python -m topology_by_example.compare <source-a> <source-b> [--format text|csv|json] [-o FILE]``
 
@@ -211,8 +211,8 @@ def to_json(cmp: Comparison) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m topology_by_example.compare", description=__doc__.splitlines()[0])
-    parser.add_argument("a", help="first source id (e.g. steen-seebach)")
-    parser.add_argument("b", help="second source id (e.g. steen-seebach-2e)")
+    parser.add_argument("a", help="first source id")
+    parser.add_argument("b", help="second source id")
     parser.add_argument("--sources-dir", type=Path, default=SOURCES_DIR, help=argparse.SUPPRESS)
     parser.add_argument("--format", choices=["text", "csv", "json"], default="text")
     parser.add_argument("-o", "--output", type=Path, help="write to FILE instead of stdout")

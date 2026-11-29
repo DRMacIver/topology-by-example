@@ -6,17 +6,14 @@
 adjudications.
 
 Inputs (under ``data/sources/<source>/transcription/``, default source
-``steen-seebach``):
+``steen-seebach-2e``):
 
-* ``vision/<key>.csv``   reading A (vision transcription), one wide CSV per page (half)
+* ``vision/<key>.csv``   reading A (vision transcription), one wide CSV per page
 * ``cv/<key>.csv``       reading B (template matching), same shape
-* ``adjudications.csv``  ``chart,pdf_page[,half],space,property,vision,cv,final,note``
+* ``adjudications.csv``  ``chart,pdf_page,space,property,vision,cv,final,note``
 
-where ``<key>`` is ``<chart>-pNNN`` or ``<chart>-pNNN-<L|R>`` (NNN = PDF page; the
-L/R half is used when a PDF page holds two printed pages, as in the first edition's
-scan). The page keys are taken from the files present. ``adjudications.csv`` has a
-``half`` column exactly when the source's keys carry a half. For every cell the final
-value is the adjudicated value if there is an adjudication, otherwise the value both
+where ``<key>`` is ``<chart>-pNNN`` (NNN = PDF page). The page keys are taken from the
+files present. For every cell the final value is the adjudicated value if there is an adjudication, otherwise the value both
 readings agree on. The script fails loudly if
 
 * the two readings of a page differ in shape (rows / columns),
@@ -25,9 +22,9 @@ readings agree on. The script fails loudly if
   ``vision``/``cv`` values that no longer match the raw readings,
 * any value is outside the cell alphabet ``1 0 - (empty) ?``.
 
-Output: ``charts/<chart>.csv`` for every chart. Pages are taken in order (PDF page,
-then L before R). Consecutive pages of a chart that have the same rows and disjoint
-columns (the General Reference Chart, split by columns across a spread) are joined
+Output: ``charts/<chart>.csv`` for every chart. Pages are taken in PDF page order.
+Consecutive pages of a chart that have the same rows and disjoint
+columns (the General Reference Chart, split by columns across pages) are joined
 column-wise; otherwise pages are stacked row-wise and must have identical columns.
 
 Usage::
@@ -46,16 +43,16 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "data" / "sources"
-DEFAULT_SOURCE = "steen-seebach"
+DEFAULT_SOURCE = "steen-seebach-2e"
 ALPHABET = {"1", "0", "-", "", "?"}
-KEY_RE = re.compile(r"^(?P<chart>[a-z0-9-]+?)-p(?P<page>\d{3})(?:-(?P<half>[LR]))?$")
+KEY_RE = re.compile(r"^(?P<chart>[a-z0-9-]+?)-p(?P<page>\d{3})$")
 
 
 class AssemblyError(Exception):
     pass
 
 
-def read_half(path: Path) -> tuple[list[int], list[str], dict[tuple[int, str], str]]:
+def read_page(path: Path) -> tuple[list[int], list[str], dict[tuple[int, str], str]]:
     with path.open(newline="") as f:
         rows = list(csv.reader(f))
     if not rows or rows[0][0] != "space":
@@ -74,16 +71,15 @@ def read_half(path: Path) -> tuple[list[int], list[str], dict[tuple[int, str], s
     return spaces, props, cells
 
 
-def read_adjudications(path: Path, halves: bool) -> dict[tuple[str, int, str], dict]:
+def read_adjudications(path: Path) -> dict[tuple[str, int, str], dict]:
     adj = {}
     with path.open(newline="") as f:
         reader = csv.DictReader(f)
-        expected = ["chart", "pdf_page"] + (["half"] if halves else []) + [
-            "space", "property", "vision", "cv", "final", "note"]
+        expected = ["chart", "pdf_page", "space", "property", "vision", "cv", "final", "note"]
         if reader.fieldnames != expected:
             raise AssemblyError(f"{path}: header {reader.fieldnames} != {expected}")
         for i, r in enumerate(reader, start=2):
-            key = f"{r['chart']}-p{int(r['pdf_page']):03d}" + (f"-{r['half']}" if halves else "")
+            key = f"{r['chart']}-p{int(r['pdf_page']):03d}"
             k = (key, int(r["space"]), r["property"])
             if k in adj:
                 raise AssemblyError(f"{path}:{i}: duplicate adjudication for {k}")
@@ -109,18 +105,14 @@ def assemble(tr: Path) -> dict[str, tuple[list[str], list[list[str]]]]:
         if not m:
             raise AssemblyError(f"bad page key {key!r}")
         matches[key] = m
-    has_half = {m["half"] is not None for m in matches.values()}
-    if len(has_half) != 1:
-        raise AssemblyError("page keys mix <chart>-pNNN and <chart>-pNNN-<L|R> forms")
-    with_halves = has_half.pop()
-    adj = read_adjudications(tr / "adjudications.csv", with_halves)
+    adj = read_adjudications(tr / "adjudications.csv")
     used = set()
     missing = []
-    halves: dict[str, list[tuple[int, str, list[int], list[str], dict]]] = defaultdict(list)
+    pages: dict[str, list[tuple[int, list[int], list[str], dict]]] = defaultdict(list)
     for key in keys:
         m = matches[key]
-        sa, pa, a = read_half(tr / "vision" / f"{key}.csv")
-        sb, pb, b = read_half(tr / "cv" / f"{key}.csv")
+        sa, pa, a = read_page(tr / "vision" / f"{key}.csv")
+        sb, pb, b = read_page(tr / "cv" / f"{key}.csv")
         if sa != sb or pa != pb:
             raise AssemblyError(f"{key}: vision and cv readings differ in rows or columns")
         final = {}
@@ -139,7 +131,7 @@ def assemble(tr: Path) -> dict[str, tuple[list[str], list[list[str]]]]:
                 final[cell] = va
             else:
                 missing.append(f"{key} space {cell[0]} {cell[1]}: vision={va!r} cv={vb!r}")
-        halves[m["chart"]].append((int(m["page"]), m["half"] or "", sa, pa, final))
+        pages[m["chart"]].append((int(m["page"]), sa, pa, final))
     if missing:
         raise AssemblyError(f"{len(missing)} differing cell(s) without an adjudication:\n  "
                             + "\n  ".join(missing))
@@ -148,12 +140,12 @@ def assemble(tr: Path) -> dict[str, tuple[list[str], list[list[str]]]]:
         raise AssemblyError(f"adjudications for cells not in any page: {sorted(unknown)}")
 
     charts = {}
-    for chart, hs in halves.items():
-        hs.sort(key=lambda h: (h[0], h[1]))
+    for chart, ps in pages.items():
+        ps.sort(key=lambda h: h[0])
         # join consecutive pages with identical rows and disjoint columns
-        # (a block of the chart split by columns across a page or spread)
+        # (a block of the chart split by columns across pages)
         blocks: list[tuple[list[int], list[str], dict, int]] = []
-        for page, half, spaces, props, cells in hs:
+        for page, spaces, props, cells in ps:
             if blocks and blocks[-1][0] == spaces and not set(blocks[-1][1]) & set(props):
                 bs, bp, bc, _ = blocks[-1]
                 blocks[-1] = (bs, bp + props, {**bc, **cells}, page)

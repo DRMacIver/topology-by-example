@@ -17,9 +17,7 @@
 - space: 35
   property: second-countable
   marks: {general: "0", metrizability: "1"}
-  note: >-
-    General Reference Chart and Metrizability chart disagree as printed (as
-    in the first edition).
+  note: General Reference Chart and Metrizability chart disagree as printed.
 
 - space: 101
   property: t5
@@ -41,6 +39,4 @@
 - space: 141
   property: paracompact
   marks: {general: "1", metrizability: "0"}
-  note: >-
-    General Reference Chart and Metrizability chart disagree as printed (as
-    in the first edition).
+  note: General Reference Chart and Metrizability chart disagree as printed.

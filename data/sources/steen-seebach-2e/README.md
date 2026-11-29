@@ -2,9 +2,8 @@
 
 This directory is a **source-faithful extraction** from the second edition of
 *Counterexamples in Topology* (bibliographic details in
-[`../index.yaml`](../index.yaml), id `steen-seebach-2e`). Like the
-first-edition layer (`../steen-seebach/`), it records what the book says,
-including its mistakes, so that our own canonical database can cite it. It is
+[`../index.yaml`](../index.yaml), id `steen-seebach-2e`). It records what the
+book says, including its mistakes, so that our own canonical database can cite it. It is
 not where our own definitions, proofs or corrections go.
 
 What is recorded here is bare fact: names, numbering, page references, and
@@ -12,10 +11,7 @@ which space the charts say has which property. Property `summary` fields are
 one-sentence definitions written in our own words. Nothing in this directory
 should be copied verbatim from the book.
 
-The two editions are kept as separate layers because the second edition's
-charts differ from the first edition's in a few hundred cells (mostly gaps
-filled in, plus some corrections). No second-edition cell was decided with
-reference to the first edition.
+This is the only edition of the book the project uses.
 
 ## Files
 
@@ -55,8 +51,8 @@ the six special charts (Tables I-VI, pp. 187-193; Table II runs over
 pp. 188-189) and the General Reference Chart (pp. 194-203, five two-page
 spreads; on each spread both pages carry the same block of examples, the left
 page the example numbers and the first 30 columns, the right page the other
-31 columns and no example numbers). Unlike the first-edition scan, nothing is
-lost in a binding gutter. The method follows the first-edition layer:
+31 columns and no example numbers). Nothing is lost in a binding gutter. The
+method:
 
 * **Page preparation** (`tools/chart_images_2e.py prepare`): each page is
   deskewed and a cell grid is fitted (row and column lattices from the glyph
@@ -110,7 +106,7 @@ or from distinctive partial-blank rows on p. 199 (65, 77, 85, 88, 91, 92). For
 image matched the assembled chart row exactly.
 
 No cell was decided from topology, implications between properties, the
-other charts, or the first edition.
+other charts, or any other source.
 
 Final values are produced by `tools/assemble_charts.py --source
 steen-seebach-2e` (stdlib only): the agreed value of both readings, or the
@@ -136,9 +132,7 @@ uv run tools/assemble_charts.py --source steen-seebach-2e --check  # verify char
 | `audit.csv`             | `chart,pdf_page,space,property,agreed,blind_reread`: the 234 agreed cells re-read blind |
 
 `<key>` is `<chart>-pNNN` with NNN the **PDF** page (printed page = NNN − 15).
-There is no page-half component (the first-edition scan has two printed pages
-per PDF page; this one does not), so `adjudications.csv` has no `half`
-column. The page CSVs have the same cell alphabet as the charts.
+The page CSVs have the same cell alphabet as the charts.
 
 ### Remaining `?` cells
 

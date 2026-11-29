@@ -264,7 +264,7 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
 
 def test_no_source_ids_outside_references(built):
     """Book example numbers, page numbers and π-Base ids appear only in References sections (and
-    on the About and Errata pages); no content page cites the first edition."""
+    on the About and Errata pages)."""
     rules = [r for r in RULES if r.id in ("source-example", "source-page", "source-pibase")]
     for p in built.out.rglob("*.html"):
         rel = p.relative_to(built.out)
@@ -277,7 +277,6 @@ def test_no_source_ids_outside_references(built):
             if m and m.group(0).startswith("π-Base") and "about.html#pi-base" in html:
                 m = re.search(r"\b[PST][0-9]{6}\b", text)
             assert m is None, (p.name, r.id, m and m.group(0))
-        assert "1970" not in html.split('<main id="main">', 1)[1] and "1st ed." not in html, p.name
 
 
 def test_slice_name_has_no_id(built, content):
@@ -298,7 +297,9 @@ def test_errata_page(built):
         map(re.escape, built.site.c.properties)), html))
     flagged = {(x.space, x.property) for x in built.site.cells if x.flags}
     assert entries == flagged
-    assert flagged  # currently the 1970 edition's two K-topology cells
+    # Only the second edition of the book is a source: nothing on the page refers to the first.
+    for s in ("first edition", "First edition", "1970", "1st ed.", "both editions"):
+        assert s not in html, s
     assert 'href="errata.html"' in (built.out / "index.html").read_text(encoding="utf-8")
 
 

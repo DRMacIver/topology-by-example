@@ -3,7 +3,7 @@
 Our own work, kept apart from the source layers:
 
 * ``snapshot.yaml``: the Mathlib commit and toolchain the crosswalk describes;
-* ``properties.yaml``: for each book property id (both editions), the Mathlib
+* ``properties.yaml``: for each book property id (second edition), the Mathlib
   declarations, a Lean expression for the property, variants and warnings;
 * ``implications.yaml``: implications among book properties that Mathlib proves,
   with the proving declaration, and notable missing ones;
@@ -502,7 +502,7 @@ def validate_mathlib_crosswalk(
 ) -> list[str]:
     """Check the crosswalk: completeness, vocabulary, ids resolving on the book side.
 
-    ``books`` are the book layers (both editions) whose property ids must all be
+    ``books`` are the book layers (the second edition) whose property ids must all be
     covered. If ``pibase_crosswalk`` (a :class:`topology_by_example.crosswalk.Crosswalk`)
     is given, every ``pibase_lean`` pointer must name a pi-Base property of the
     pi-Base crosswalk's formula for the same book property. If ``lean_dir`` is
@@ -851,7 +851,7 @@ def main(argv: list[str] | None = None) -> int:
     args = ap.parse_args(argv)
 
     cw = load_mathlib_crosswalk(args.crosswalk)
-    books = [load_source(SOURCES_DIR / s) for s in ("steen-seebach", "steen-seebach-2e")]
+    books = [load_source(SOURCES_DIR / s) for s in ("steen-seebach-2e",)]
     problems = validate_mathlib_crosswalk(cw, books, pibase_crosswalk=load_crosswalk(), lean_dir=LEAN_DIR)
     if problems:
         for p in problems:

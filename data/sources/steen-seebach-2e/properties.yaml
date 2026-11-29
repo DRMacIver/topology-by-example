@@ -13,22 +13,14 @@
 #   summary:  one or two sentences giving a precise definition IN OUR OWN
 #             WORDS, following the book's own convention (which is what the
 #             chart entries mean); never copied from the book
-#   notes:    optional free text (convention differences, ambiguities,
-#             differences from the first edition, ...)
+#   notes:    optional free text (convention differences, ambiguities, ...)
 #
 # The first 61 entries are the columns of the General Reference Chart
-# (pp. 195-203), in chart order; ids and order are the same as in the
-# first-edition layer (data/sources/steen-seebach/properties.yaml). Per-chart
-# column labels live in charts.yaml.
+# (pp. 195-203), in chart order. Per-chart column labels live in charts.yaml.
 # Later entries are properties of spaces defined in the book that are not
-# columns of any reference chart: first those already indexed for the first
-# edition (same ids), then properties new in this edition (almost all from
-# Part III, "Metrization Theory", pp. 159-182).
-#
-# Part I (pp. 1-38) is, apart from a few small corrections noted below,
-# textually identical to the first edition with the same page breaks, so
-# Part I page numbers agree with the first-edition layer. The Notes moved
-# (first edition pp. 189-201, here pp. 213-227).
+# columns of any reference chart: first those defined in Part I, then one
+# defined only in Part II, then those of Part III, "Metrization Theory"
+# (pp. 159-182). The Notes are on pp. 213-227.
 
 # --- General Reference Chart columns ---------------------------------------
 
@@ -41,7 +33,6 @@
   summary: >-
     For any two distinct points there is an open set containing one of them
     but not the other.
-  notes: Unchanged from the first edition.
 
 - id: t1
   name: T₁
@@ -53,7 +44,7 @@
     For any two distinct points a and b there is an open set containing a but
     not b and an open set containing b but not a.
   notes: >-
-    Unchanged from the first edition. The index also lists "Fréchet space" at
+    The index also lists "Fréchet space" at
     p.64 (an example); the name is attached to T₁ on p.11.
 
 - id: t2
@@ -65,7 +56,7 @@
   summary: >-
     Any two distinct points lie in disjoint open sets.
   notes: >-
-    Unchanged from the first edition. Part III (p.162) assumes throughout
+    Part III (p.162) assumes throughout
     that all spaces are Hausdorff.
 
 - id: t2-half
@@ -78,7 +69,7 @@
     Any two distinct points have open neighbourhoods whose closures are
     disjoint.
   notes: >-
-    Unchanged from the first edition. The book calls a T₂½ space "completely
+    The book calls a T₂½ space "completely
     Hausdorff". Modern usage is split and often reversed: many current
     authors call this property "Urysohn" and reserve "completely Hausdorff"
     for separation of points by a continuous real function, which is what
@@ -96,7 +87,7 @@
     Whenever A is closed and b is a point not in A, there are disjoint open
     sets containing A and b respectively. No T₀ or T₁ condition is included.
   notes: >-
-    Unchanged from the first edition. The book deliberately keeps Tᵢ as the
+    The book deliberately keeps Tᵢ as the
     bare axiom and uses "regular" for T₃ plus T₀ (p.12-13). Many modern
     authors instead let T₃ include T₁ (or swap the meanings of "T₃" and
     "regular"). A T₃ space need not be T₀ (e.g. an indiscrete space is T₃).
@@ -112,7 +103,7 @@
     function from the space to [0,1] that is 0 on A and 1 at b. No T₀ or T₁
     condition is included.
   notes: >-
-    Unchanged from the first edition. Bare axiom; "completely regular" is T₃½
+    Bare axiom; "completely regular" is T₃½
     plus T₀. Modern usage often makes "Tychonoff"/"T₃½" include T₁.
 
 - id: t4
@@ -125,10 +116,9 @@
     Any two disjoint closed sets are contained in disjoint open sets. No T₁
     condition is included.
   notes: >-
-    Unchanged from the first edition. Bare axiom; "normal" is T₄ plus T₁
+    Bare axiom; "normal" is T₄ plus T₁
     (p.12). Often satisfied vacuously by spaces with no two disjoint
-    nonempty closed sets (Notes, Section 2, item 2, p.215; p.191 in the
-    first edition). Many modern authors let "T₄" include T₁.
+    nonempty closed sets (Notes, Section 2, item 2, p.215). Many modern authors let "T₄" include T₁.
 
 - id: t5
   name: T₅
@@ -140,7 +130,7 @@
     Any two separated sets A and B (each disjoint from the closure of the
     other) are contained in disjoint open sets. No T₁ condition is included.
   notes: >-
-    Unchanged from the first edition. Bare axiom; "completely normal" is T₅
+    Bare axiom; "completely normal" is T₅
     plus T₁ (p.12). The book notes that a space is T₅ iff every subspace is
     T₄ (p.15). Modern "T₅" often includes T₁.
 
@@ -154,7 +144,7 @@
     For any two distinct points there is a continuous function to [0,1]
     taking the value 0 at one and 1 at the other.
   notes: >-
-    Unchanged from the first edition. This is what many modern authors call
+    This is what many modern authors call
     "completely Hausdorff" or "functionally Hausdorff"; modern "Urysohn
     space" frequently means the book's T₂½ instead. The book states its
     Urysohn property is stronger than completely Hausdorff (Example 80). The
@@ -170,7 +160,7 @@
     The space is T₂ and its regular open sets (open sets equal to the
     interior of their closure) form a base for the topology.
   notes: >-
-    Unchanged from the first edition. The index still gives p.17, but the
+    The index still gives p.17, but the
     definition is on p.16. The book's definition includes the Hausdorff
     condition; many modern authors define semiregular without any
     separation axiom. A new note to Example 80 (p.221) adds that the Arens
@@ -185,7 +175,7 @@
   summary: >-
     The space is both T₀ and T₃.
   notes: >-
-    Unchanged from the first edition. T₀ together with T₃ already implies T₂
+    T₀ together with T₃ already implies T₂
     (p.12). The book remarks that the use of "regular" and "T₃" in the
     literature is not uniform; here regular is the stronger notion. Part III
     (p.162) restates regular as separation of points from closed sets under
@@ -200,7 +190,7 @@
   summary: >-
     The space is both T₀ and T₃½.
   notes: >-
-    Unchanged from the first edition. Same convention as regular: the
+    Same convention as regular: the
     separation axiom T₃½ is the bare function-separation condition, and
     "completely regular" (= Tychonoff) adds T₀. Many modern authors use
     "completely regular" for the bare condition and "Tychonoff" for the
@@ -215,7 +205,7 @@
   summary: >-
     The space is both T₁ and T₄.
   notes: >-
-    Unchanged from the first edition. T₄ alone does not imply T₃ (Example
+    T₄ alone does not imply T₃ (Example
     55); with T₁ it does. Modern usage varies over whether "normal" includes
     T₁. Part III (p.162) restates normal as T₄ under its blanket Hausdorff
     assumption, which is equivalent.
@@ -229,7 +219,7 @@
   summary: >-
     The space is both T₁ and T₅.
   notes: >-
-    Unchanged from the first edition. New in this edition: Part III (p.162)
+    New in this edition: Part III (p.162)
     restates it for Hausdorff spaces, introduces the name "hereditarily
     normal" (every subspace normal), cites the equivalence of the two, and
     afterwards uses them interchangeably (p.168); compare the T₅ criterion on
@@ -245,7 +235,7 @@
     The space is T₁ and T₄, and every closed set is a countable intersection
     of open sets (a G_δ set).
   notes: >-
-    Unchanged from the first edition. Defined as "perfectly T₄" plus T₁; see
+    Defined as "perfectly T₄" plus T₁; see
     perfectly-t4 (not a chart column). Part III (p.162) restates it as a
     normal G_δ-space (see g-delta-space), which is equivalent.
 
@@ -259,7 +249,7 @@
     Every open cover of the space has a finite subcover. No separation axiom
     is included.
   notes: >-
-    Unchanged from the first edition. First introduced informally in Section
+    First introduced informally in Section
     1 (p.4) and formally in Section 3 (p.18), with the equivalent closed-set
     form (the "finite intersection axiom"). Some authors (e.g. Bourbaki's
     "compact") require Hausdorff; the book does not.
@@ -272,7 +262,6 @@
     page: 19
   summary: >-
     The space is the union of countably many compact subsets.
-  notes: Unchanged from the first edition.
 
 - id: lindelof
   name: Lindelöf
@@ -283,7 +272,7 @@
   summary: >-
     Every open cover of the space has a countable subcover.
   notes: >-
-    Unchanged from the first edition. No separation axiom is included (some
+    No separation axiom is included (some
     authors require regularity). New in this edition: Part III (p.162)
     restates the definition and records the Russian name "finally compact".
 
@@ -298,11 +287,11 @@
     infinite subset has an ω-accumulation point (a point every neighbourhood
     of which contains infinitely many points of the subset).
   notes: >-
-    Unchanged from the first edition. The book lists four equivalent forms
+    The book lists four equivalent forms
     CC1-CC4 (countable open covers, ω-accumulation points of infinite sets,
     accumulation points of sequences, countable closed families with the
-    finite intersection property). The Notes (Section 3, item 2, p.215;
-    p.191 in the first edition) point out that many authors use "countably
+    finite intersection property). The Notes (Section 3, item 2, p.215)
+    point out that many authors use "countably
     compact" for what the book calls weakly countably compact; the two agree
     in T₁ spaces. The book's version is the one now standard (countable open
     covers have finite subcovers).
@@ -315,7 +304,6 @@
     page: 19
   summary: >-
     Every sequence in the space has a convergent subsequence.
-  notes: Unchanged from the first edition.
 
 - id: weakly-countably-compact
   name: weakly countably compact
@@ -327,9 +315,8 @@
     Every infinite subset of the space has a limit point (a point every
     neighbourhood of which meets the subset in a point other than itself).
   notes: >-
-    Definition unchanged, but this edition adds the alternative name "limit
-    point compact" in parentheses on p.19 (absent from the first edition)
-    and indexes it. Sometimes also called "Fréchet compact". Per the Notes
+    The book gives the alternative name "limit point compact" in parentheses
+    on p.19 and indexes it. Sometimes also called "Fréchet compact". Per the Notes
     (p.215), older authors often called this "countably compact". Equivalent
     to countably compact in T₁ spaces (p.19-20).
 
@@ -342,7 +329,7 @@
   summary: >-
     Every continuous real-valued function on the space is bounded.
   notes: >-
-    Unchanged from the first edition. No separation axiom is included (some
+    No separation axiom is included (some
     modern authors restrict pseudocompactness to Tychonoff spaces).
 
 - id: locally-compact
@@ -355,7 +342,7 @@
     Every point has a compact neighbourhood, i.e. a compact set containing an
     open set that contains the point.
   notes: >-
-    Unchanged from the first edition. "Neighbourhood" in the book (p.4)
+    "Neighbourhood" in the book (p.4)
     means any set containing an open set around the point, not necessarily
     open. This is the weakest common definition; for Hausdorff spaces it
     agrees with strongly locally compact (p.20). Many modern texts use the
@@ -370,7 +357,7 @@
   summary: >-
     Every point lies in an open set whose closure is compact.
   notes: >-
-    Unchanged from the first edition. The book's name for the "relatively
+    The book's name for the "relatively
     compact open neighbourhood" version of local compactness, which is the
     definition of "locally compact" in many modern texts. Strictly stronger
     than locally-compact in general (Example 52), equivalent in Hausdorff
@@ -386,7 +373,7 @@
     The space is both σ-compact and locally compact (equivalently, locally
     compact and Lindelöf).
   notes: >-
-    Unchanged from the first edition. Not "a countable union of locally
+    Not "a countable union of locally
     compact subspaces", and not the "σ-locally finite"-style meaning; it is
     simply the conjunction above. The chart header reads "σ-Locally
     Compact".
@@ -400,7 +387,7 @@
   summary: >-
     The space has a countable dense subset.
   notes: >-
-    Unchanged from the first edition. Restated in Section 3, Countability
+    Restated in Section 3, Countability
     Axioms and Separability (p.21) and in Part III (p.162). "Countable" here
     includes finite.
 
@@ -413,7 +400,7 @@
   summary: >-
     The topology has a countable base.
   notes: >-
-    Unchanged from the first edition. Restated in Section 3, Countability
+    Restated in Section 3, Countability
     Axioms and Separability (p.22), and in Part III (p.162), which prefers
     the name "perfectly separable".
 
@@ -428,7 +415,7 @@
     sets containing the point such that every open set containing the point
     includes one of them.
   notes: >-
-    Unchanged from the first edition. Restated in Section 3, Countability
+    Restated in Section 3, Countability
     Axioms and Separability (p.22), and in Part III (p.162).
 
 - id: countable-chain-condition
@@ -440,7 +427,7 @@
   summary: >-
     Every family of pairwise disjoint open sets is countable.
   notes: >-
-    Unchanged from the first edition. Modern abbreviation "ccc". The chart
+    Modern abbreviation "ccc". The chart
     header reads "Count. Chain Cond.". Restated in Part III (p.173) in
     connection with Souslin's problem (see souslin-space).
 
@@ -455,7 +442,7 @@
     finite (each point has a neighbourhood meeting only finitely many of its
     members).
   notes: >-
-    Unchanged from the first edition. No Hausdorff (or other separation)
+    No Hausdorff (or other separation)
     condition is included in Part I, which is what the charts use; many
     modern texts define paracompact spaces as Hausdorff. "Refinement" (p.22)
     means a cover each member of which lies in some member of the original
@@ -473,7 +460,7 @@
     Every open cover has an open refinement that is point finite (each point
     lies in only finitely many of its members).
   notes: >-
-    Unchanged from the first edition. The book gives "pointwise paracompact"
+    The book gives "pointwise paracompact"
     as an alternative name. No separation axiom is included in Part I. New
     in this edition: Part III (p.165) restates the definition for Hausdorff
     spaces and adds the name "weakly paracompact".
@@ -487,7 +474,7 @@
   summary: >-
     Every countable open cover has a locally finite open refinement.
   notes: >-
-    Unchanged from the first edition. No separation axiom is included in
+    No separation axiom is included in
     Part I (some authors require normality or Hausdorff). Restated in Part
     III (p.166) under its blanket Hausdorff assumption; see also binormal.
 
@@ -499,7 +486,6 @@
     page: 23
   summary: >-
     Every countable open cover has a point-finite open refinement.
-  notes: Unchanged from the first edition.
 
 - id: fully-normal
   name: fully normal
@@ -511,9 +497,9 @@
     The space is fully T₄ (every open cover has an open star refinement) and
     T₁.
   notes: >-
-    Part I definition unchanged from the first edition: same pattern as
+    Part I definition: same pattern as
     normal = T₄ + T₁, and the book asserts fully normal implies both normal
-    and paracompact (p.23-24). New in this edition: Part III (p.165) gives a
+    and paracompact (p.23-24). Part III (p.165) gives a
     second, independent definition — a Hausdorff space in which every open
     cover has an open star refinement — which states explicitly that the
     star refinement is open, confirming the reading adopted for fully-t4.
@@ -531,8 +517,7 @@
     for each point x, the union of the members of V containing x lies inside
     some member of U.
   notes: >-
-    Part I wording unchanged from the first edition, including the ambiguity:
-    the sentence on p.23 does not say the star refinement must be open. Read
+    The Part I wording is ambiguous: the sentence on p.23 does not say the star refinement must be open. Read
     literally (any cover allowed) every space would qualify, since the cover
     by singletons is a star refinement of every cover. The intended meaning,
     used for the chart and matching the standard notion, requires an open
@@ -553,7 +538,7 @@
     sets; equivalently its only clopen subsets are the empty set and the
     whole space.
   notes: >-
-    Unchanged from the first edition. "Connected set" is defined first on p.7
+    "Connected set" is defined first on p.7
     and again on p.28. The book discusses quasicomponents but explicitly
     declines to name a separate "quasiconnected" property, since a space
     with one quasicomponent is already connected (p.29). Whether the empty
@@ -568,7 +553,6 @@
   summary: >-
     For any two points a and b there is a continuous map f from [0,1] into
     the space with f(0) = a and f(1) = b.
-  notes: Unchanged from the first edition.
 
 - id: arc-connected
   name: arc connected
@@ -581,7 +565,7 @@
     continuous map from [0,1] into the space taking 0 and 1 to the two
     points.
   notes: >-
-    Unchanged from the first edition. The book defines arcs as injective
+    The book defines arcs as injective
     paths, not as embeddings of [0,1] (the two agree for Hausdorff targets
     but not in general). Defined "by analogy" with path connectedness, with
     every point declared arc connected to itself. The book remarks that
@@ -597,7 +581,7 @@
     No two nonempty open sets are disjoint; equivalently, every nonempty open
     set is dense.
   notes: >-
-    Unchanged from the first edition. The book's wording is "no disjoint
+    The book's wording is "no disjoint
     open sets", with nonempty clearly intended. Modern synonym: irreducible
     space. Implies connected, locally connected and pseudocompact
     (p.29-30).
@@ -612,7 +596,7 @@
     No two nonempty closed sets are disjoint; equivalently, the closures of
     any two points meet.
   notes: >-
-    Unchanged from the first edition. Nonempty is clearly intended. Implies
+    Nonempty is clearly intended. Implies
     path connected and (vacuously) T₄; a nondegenerate ultraconnected space
     is never T₁ (p.29-30).
 
@@ -625,7 +609,6 @@
   summary: >-
     The space has a base consisting of connected sets; equivalently,
     components of open subspaces are open.
-  notes: Unchanged from the first edition.
 
 - id: locally-path-connected
   name: locally path connected
@@ -637,7 +620,7 @@
     The space has a base consisting of path connected sets; equivalently,
     path components of open subspaces are open.
   notes: >-
-    Unchanged from the first edition. The chart header reads "Local Path
+    The chart header reads "Local Path
     Connected".
 
 - id: locally-arc-connected
@@ -649,7 +632,7 @@
   summary: >-
     The space has a base consisting of arc connected sets.
   notes: >-
-    Unchanged from the first edition. The chart header reads "Local Arc
+    The chart header reads "Local Arc
     Connected". Uses the book's notion of arc (injective path).
 
 - id: biconnected
@@ -662,7 +645,7 @@
     The space is connected and is not the union of two disjoint connected
     subsets each having more than one point.
   notes: >-
-    Unchanged from the first edition. Defined for connected sets; the
+    Defined for connected sets; the
     definition presupposes connectedness, so a disconnected space is not
     biconnected (how the charts treat disconnected spaces, 0 or "-", should
     be checked against charts.yaml). The Notes (Section 4, item 3, p.217)
@@ -680,7 +663,7 @@
     The space is connected and has a point p such that removing p leaves a
     totally disconnected subspace.
   notes: >-
-    Unchanged from the first edition. The book defines "dispersion point" (a
+    The book defines "dispersion point" (a
     property of a point of a connected set); the chart column "Has
     Dispersion Point" is the derived space property. Any connected set with
     a dispersion point is biconnected (p.33).
@@ -695,7 +678,7 @@
     Every continuous map from [0,1] into the space is constant; equivalently,
     every path component is a single point.
   notes: >-
-    Unchanged from the first edition. The chart header abbreviates this as
+    The chart header abbreviates this as
     "Totally Path Disc.".
 
 - id: totally-disconnected
@@ -708,11 +691,9 @@
     Every component (maximal connected subset) of the space is a single
     point.
   notes: >-
-    Definition unchanged, but the page differs: the defining sentence starts
-    at the foot of p.31 and the term itself (in bold) is now on p.32 (on p.31
-    in the first edition), because this edition corrects the following
-    remark from "no connected set can be totally disconnected" to "no
-    connected set with more than one point". The book observes this property
+    The defining sentence starts at the foot of p.31 and the term itself (in
+    bold) is on p.32; the following remark says "no connected set with more
+    than one point" can be totally disconnected. The book observes this property
     forces T₁ (p.32). The index entry "Disconnected, totally, 22" is a
     misprint for 32. Some older or other authors use "totally disconnected"
     for what is here totally-separated, or for zero-dimensional; the book's
@@ -729,7 +710,7 @@
     disjoint open sets with one point in each; equivalently, every
     quasicomponent is a single point.
   notes: >-
-    Unchanged from the first edition. The book states totally separated
+    The book states totally separated
     implies both completely Hausdorff (T₂½) and Urysohn (p.32).
 
 - id: extremally-disconnected
@@ -741,7 +722,7 @@
   summary: >-
     The space is Hausdorff and the closure of every open set is open.
   notes: >-
-    Unchanged from the first edition. The book's definition includes the
+    The book's definition includes the
     Hausdorff condition; many modern authors define extremal
     disconnectedness without any separation axiom. The book notes
     extremally disconnected implies totally separated (p.33) and that an
@@ -756,7 +737,7 @@
   summary: >-
     The space has a base consisting of sets that are both open and closed.
   notes: >-
-    Unchanged from the first edition. No T₀ condition is included, so zero
+    No T₀ condition is included, so zero
     dimensional spaces need not be T₀ (Example 5), though they are T₃; zero
     dimensional plus T₀ implies totally separated (p.33). This is the "small
     inductive dimension 0" sense without the usual T₁/Hausdorff convention,
@@ -773,7 +754,7 @@
     No nonempty subset of the space is dense-in-itself; equivalently, every
     nonempty subset has a point that is isolated in that subset.
   notes: >-
-    Unchanged from the first edition. No T₁ condition: a scattered non-T₁
+    No T₁ condition: a scattered non-T₁
     space can be connected (Example 57), whereas scattered T₁ spaces are
     totally disconnected (p.33).
 
@@ -786,8 +767,7 @@
   summary: >-
     Every subset of the space is open.
   notes: >-
-    Unchanged from the first edition: still not given a separate definition
-    in Part I (Figure 9 on p.32 refers to the "discrete topology"); defined
+    Not given a separate definition in Part I (Figure 9 on p.32 refers to the "discrete topology"); defined
     at the start of Part II in the entries for Examples 1-3. Part III (p.166)
     uses "discrete" for a different notion, a discrete collection of sets,
     which is not this property.
@@ -802,7 +782,7 @@
     There is a metric on the underlying set whose open balls generate the
     given topology.
   notes: >-
-    Unchanged from the first edition. The book also uses "metrizable" for
+    The book also uses "metrizable" for
     uniformities (p.38); this chart column is the topological notion. Part
     III (pp.159-182) is a survey of metrization theorems.
 
@@ -816,7 +796,7 @@
     The space has a base that can be written as a countable union of locally
     finite families of sets.
   notes: >-
-    Unchanged from the first edition. The book quotes the Nagata-Smirnov
+    The book quotes the Nagata-Smirnov
     theorem: a space is metrizable iff it is regular and has a σ-locally
     finite base (p.37; also Notes, Section 5, item 4, p.218). Restated in
     Part III (p.167) as formally weaker than a σ-discrete base (see
@@ -832,7 +812,7 @@
     The topology is generated by some metric under which the space is a
     complete metric space (every Cauchy sequence converges).
   notes: >-
-    Unchanged from the first edition. Modern name: completely metrizable. In
+    Modern name: completely metrizable. In
     particular the book's notion implies metrizability; other authors use
     "topologically complete" for Čech-complete spaces or for Dieudonné
     (uniform) completeness, which are different properties.
@@ -847,7 +827,7 @@
     The space, regarded as a subset of itself, is not a countable union of
     nowhere dense subsets.
   notes: >-
-    Unchanged from the first edition. The book defines first and second
+    The book defines first and second
     category for subsets of a space; the chart column is the space property
     "of the second category in itself" (wording used on p.25 and in the note
     to Example 18, p.219; p.37 says "second category"). This is weaker than
@@ -861,7 +841,7 @@
   summary: >-
     The underlying set is countable, i.e. finite or countably infinite.
   notes: >-
-    Still not defined anywhere in this edition (the chart legend on p.185
+    Not defined anywhere in the book (the chart legend on p.185
     only explains the entries 1, 0, - and blank); it is ordinary
     set-theoretic cardinality. The reading that finite sets count as
     countable is taken from the General Reference Chart (the finite discrete
@@ -877,7 +857,7 @@
     The underlying set has cardinality strictly less than c, the cardinality
     of the real line.
   notes: >-
-    Still not defined in this edition; column header "Card Less Than c". The
+    Not defined in the book; column header "Card Less Than c". The
     chart legend (p.185) says nothing about cardinality columns. Without the
     continuum hypothesis this is not the same as countable; the book assumes
     CH in places (Notes to Example 92, p.223, where Figure 31 uses
@@ -894,7 +874,7 @@
   summary: >-
     The underlying set has exactly the cardinality c of the real line.
   notes: >-
-    Still not defined in this edition; column header "Card = c". The Notes
+    Not defined in the book; column header "Card = c". The Notes
     use c for the cardinality 2^ℵ₀ of the continuum (e.g. p.222, p.225).
 
 - id: cardinality-at-most-2-to-c
@@ -904,7 +884,7 @@
   summary: >-
     The underlying set has cardinality at most 2^c.
   notes: >-
-    Still not defined in this edition; column header "Card Not Exc. 2^c".
+    Not defined in the book; column header "Card Not Exc. 2^c".
     Motivated by the remark on p.26 that a separable Hausdorff space has
     cardinality at most 2^(2^ℵ₀) = 2^c, repeated in the Notes (Section 3,
     item 5, p.216). A new note (Section 3, item 6, p.216) remarks that many
@@ -920,17 +900,15 @@
   summary: >-
     Every continuous real-valued function on the space is constant.
   notes: >-
-    Definition unchanged, but the page differs: still defined only in the
-    Notes (note to Example 92), now p.223 (p.198 in the first edition); not
-    in Part I. Unrelated to the graph-theoretic notion. Read literally a
+    Defined only in the Notes (note to Example 92, p.223), not in Part I. Unrelated to the graph-theoretic notion. Read literally a
     one-point space (and the empty space) qualifies; the book shows no
     Urysohn space with more than one point is strongly connected, and that
-    strongly connected implies connected (Figure 31, p.223; Figure 13, p.199
-    in the first edition). A new paragraph (p.224) cites van Douwen's
+    strongly connected implies connected (Figure 31, p.223). A paragraph
+    (p.224) cites van Douwen's
     regular strongly connected space.
 
 # --- Properties defined in the book that are not chart columns -------------
-# (a) those already indexed for the first edition
+# (a) those defined in Part I
 
 - id: perfectly-t4
   name: perfectly T₄
@@ -942,7 +920,7 @@
     The space is T₄ and every closed set is a countable intersection of open
     sets.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Perfectly normal is perfectly T₄ plus T₁. Equivalently, T₄ plus
     g-delta-space (Part III).
 
@@ -956,7 +934,7 @@
     The space, regarded as a subset of itself, is a countable union of
     nowhere dense subsets.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     The book defines first category for subsets of a space; as a space
     property it is the negation of second-category.
 
@@ -969,7 +947,7 @@
   summary: >-
     The space has no isolated points (no singleton is open).
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Defined in the book for subsets (a set with no isolated points); applied
     to the whole space it is the property above, and for the whole space it
     coincides with the book's "perfect" (closed and dense-in-itself). Used
@@ -984,7 +962,7 @@
   summary: >-
     The space consists of exactly one point.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     The book introduces it for connected spaces; "nondegenerate" is used
     throughout (biconnected, continua, punctiform).
 
@@ -997,7 +975,7 @@
   summary: >-
     The space is both compact and connected.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Defined for sets; no Hausdorff or metrizability condition is included,
     unlike most modern continuum theory, which takes continua to be compact
     connected Hausdorff (often metric) spaces.
@@ -1012,7 +990,7 @@
     The space is a continuum that is not the union of two different proper
     subcontinua each with more than one point.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     The index also points to the note to Example 130 (p.226).
 
 - id: punctiform
@@ -1025,7 +1003,7 @@
     The space contains no continuum (compact connected subset) with more
     than one point.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Defined for sets. Every totally disconnected space is punctiform, but
     some connected spaces are too (Example 128).
 
@@ -1039,7 +1017,7 @@
     The topology is Hausdorff and no strictly coarser topology on the same
     set is Hausdorff.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Not set in bold; it appears in the discussion that compact Hausdorff
     topologies are minimal Hausdorff (p.25-26, converse fails: Examples
     99-100). The index entry "Minimal Hausdorff topology, 119" points to the
@@ -1056,7 +1034,7 @@
     The topology is compact and no strictly finer topology on the same set is
     compact.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Not set in bold; see minimal-hausdorff. The index entry "Maximal compact
     topology, 118" points to the title of Example 99. Compact Hausdorff
     topologies are maximal compact, but not conversely (p.26, Examples
@@ -1071,7 +1049,7 @@
   summary: >-
     Some quasiuniformity on the underlying set generates the given topology.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     The book shows every topological space is quasiuniformizable (p.38), so
     the property is always true.
 
@@ -1084,13 +1062,12 @@
   summary: >-
     Some uniformity on the underlying set generates the given topology.
   notes: >-
-    Not a column of any reference chart. Unchanged from the first edition.
+    Not a column of any reference chart.
     Only implicitly defined (by analogy with quasiuniformizable, not in bold
     and not indexed); the book states a space is uniformizable iff it is T₃½
     (with no T₀ requirement).
 
-# (b) defined in Part II in both editions but not indexed in the
-#     first-edition layer
+# (b) defined only in Part II
 
 - id: almost-compact
   name: almost compact
@@ -1104,8 +1081,7 @@
   notes: >-
     Not a column of any reference chart. Defined in passing in item 4 of
     Example 100 (the sentence runs onto p.120), not in Part I, not in bold
-    and not indexed; p.120 also applies it to subsets. The same text is in
-    the first edition (p.119) but that layer does not index it. No
+    and not indexed; p.120 also applies it to subsets. No
     separation axiom is included; for Hausdorff spaces this is what is now
     usually called H-closed.
 

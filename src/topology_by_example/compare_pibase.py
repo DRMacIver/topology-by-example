@@ -2,7 +2,7 @@
 
 Usage::
 
-    uv run python -m topology_by_example.compare_pibase [--book steen-seebach-2e|steen-seebach]
+    uv run python -m topology_by_example.compare_pibase
         [--format text|csv|json] [-o FILE] [--include-uncertain] [--write-disagreements]
 
 For every (example, property) claim of the book (its merged view over all
@@ -27,7 +27,7 @@ Claims that cannot be compared are counted by reason (example unmapped or
 uncertain, property absent from pi-Base, ...). Family rows whose instances get
 different pi-Base values are listed.
 
-``disagree`` and ``book-conflict`` entries for both editions are pinned in
+``disagree`` and ``book-conflict`` entries are pinned in
 ``disagreements.yaml``; the data-integrity tests fail if the computed set
 differs. ``--write-disagreements`` rewrites that file, keeping the ``status``
 and ``note`` we have recorded for entries that persist.
@@ -52,7 +52,8 @@ from .merged import MergedStatus, UnknownReason, merged_view
 from .pibase import PiBase, load_pibase
 from .sources import Source, load_source
 
-BOOKS = ("steen-seebach-2e", "steen-seebach")
+#: The book layers compared (the second edition is the only edition used).
+BOOKS = ("steen-seebach-2e",)
 PIBASE_ID = "pi-base"
 DISAGREEMENTS_FILE = "disagreements.yaml"
 
@@ -295,7 +296,7 @@ DISAGREEMENTS_HEADER = """\
 # this file (so a pi-Base refresh or a crosswalk change shows up as a diff).
 # Only `status` and `note` are ours: they are kept when the file is rewritten.
 #
-#   edition:          book layer (steen-seebach-2e or steen-seebach)
+#   edition:          book layer (steen-seebach-2e)
 #   example, property: the book's example number and property id
 #   kind:             disagree (the book's definite 1/0 differs from pi-Base) or
 #                     book-conflict (the book's charts disagree among themselves)
@@ -433,14 +434,14 @@ def build_reports(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m topology_by_example.compare_pibase", description=__doc__.splitlines()[0])
-    parser.add_argument("--book", choices=BOOKS, default=None, help="book edition (default: steen-seebach-2e)")
+    parser.add_argument("--book", choices=BOOKS, default=None, help=f"book layer (default: {BOOKS[0]})")
     parser.add_argument("--format", choices=["text", "csv", "json"], default="text")
     parser.add_argument("-o", "--output", type=Path, help="write to FILE instead of stdout")
     parser.add_argument("--include-uncertain", action="store_true", help="also compare examples mapped as uncertain")
     parser.add_argument(
         "--write-disagreements",
         action="store_true",
-        help=f"rewrite the crosswalk's {DISAGREEMENTS_FILE} (both editions), keeping status/note",
+        help=f"rewrite the crosswalk's {DISAGREEMENTS_FILE}, keeping status/note",
     )
     parser.add_argument("--sources-dir", type=Path, default=SOURCES_DIR, help=argparse.SUPPRESS)
     parser.add_argument("--crosswalk-dir", type=Path, default=STEEN_SEEBACH_PIBASE, help=argparse.SUPPRESS)

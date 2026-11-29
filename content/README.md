@@ -3,7 +3,7 @@
 `content/` is our own body of knowledge: properties, spaces, operators on spaces, theorems,
 axioms beyond ZFC, slices (studies) and open problems. Each item is a Markdown file with YAML front matter (structured
 fields) and a Markdown + LaTeX body (prose, in our own words). The sources under
-`data/sources/` (the two editions of *Counterexamples in Topology*, the π-Base snapshot) are
+`data/sources/` (the second edition of *Counterexamples in Topology*, the π-Base snapshot) are
 evidence cited by this layer, never truth: every value and theorem carries a **verification
 status**, recorded separately from who else claims it, and Lean (against Mathlib) is the arbiter.
 
@@ -69,10 +69,9 @@ references:
 
 `source` is an id in `data/sources/index.yaml`; `locator` (required, non-empty) says where in it
 ("Example 48", "p. 22", "Theorem 4.1.16", a π-Base id); `note` (optional) says what the
-reference is for ("definition", "source of this proof"). **Only the second edition of
-*Counterexamples in Topology* (`steen-seebach-2e`) is cited**: `steen-seebach` (the first edition)
-is an error here and in `sources`. Example numbers are the same in both editions; definition
-pages too, except two recorded in `data/sources/steen-seebach-2e/properties.yaml`.
+reference is for ("definition", "source of this proof"). *Counterexamples in Topology* is cited
+as its second edition, `steen-seebach-2e`, the only edition the project uses; a source id that is
+not in the bibliography is an error here and in `sources`.
 
 Do not repeat what the cross-ids already say: the page also lists the references they imply
 (a property's book id: the page of its definition in the second edition; a space's book
@@ -88,7 +87,7 @@ are not references.
 | `name` | display name |
 | `aliases` | list of other names |
 | `role` | `main` (the default) or `secondary`; see below |
-| `cross_ids` | `steen-seebach`: book property id (either edition); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
+| `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
 
 Body: the definition (with standard equivalent formulations), then, if needed, a
@@ -139,7 +138,7 @@ constraint, the theorems that give it and the affected rows.
 | field | |
 |---|---|
 | `name`, `aliases` | |
-| `cross_ids` | `steen-seebach`: list of book example numbers; `pi-base`: `S000000` (checked against the book--π-Base crosswalk) |
+| `cross_ids` | `steen-seebach`: list of book example numbers (second edition); `pi-base`: `S000000` (checked against the book--π-Base crosswalk) |
 | `construction` | `base`, or `{operator: <operator id>, args: [<space id>, ...]}` |
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
 | `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
@@ -188,8 +187,8 @@ must be determined (asserted or derived) or recorded as an explicit `unknown`. E
 is only a claim, so this applies to every cell, not just those the sources leave open.
 
 `content grid` shows every cell: value, derivation, status, and what the sources say (π-Base's
-asserted or deduced value through the cross-ids; each edition's merged chart value through the
-book example numbers and property id). Those source values are derived from `data/` at check
+asserted or deduced value through the cross-ids; the book's merged chart value through the
+example numbers and property id). Those source values are derived from `data/` at check
 time, never copied here. A cell where a source disagrees with us, or has a value where we have
 `unknown`, is flagged; flagged cells, and the slice differences from π-Base, must equal the
 pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a note).

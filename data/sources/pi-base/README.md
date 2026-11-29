@@ -9,8 +9,8 @@ counts are in [`snapshot.yaml`](snapshot.yaml).
 
 ## How it differs from the book layers
 
-- **Kind.** The book layers (`steen-seebach`, `steen-seebach-2e`, kind `charts`)
-  are transcriptions of printed charts. This layer is a database of spaces,
+- **Kind.** The book layer (`steen-seebach-2e`, kind `charts`) is a
+  transcription of printed charts. This layer is a database of spaces,
   properties, theorems and asserted traits, each with its proof text. It is
   loaded by `topology_by_example.pibase`, not by the chart loader.
 - **Text.** The books are copyrighted and never copied verbatim. pi-Base is

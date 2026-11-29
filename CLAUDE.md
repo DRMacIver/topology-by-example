@@ -47,7 +47,11 @@ working under the direction of David R. MacIver, who reviews it and is responsib
 ## References policy
 
 - `references/` holds copies of *Counterexamples in Topology* (Steen &
-  Seebach) and *General Topology* (Engelking). Consult them as much as needed
+  Seebach) and *General Topology* (Engelking).
+- **Only the second edition of *Counterexamples in Topology* is used**: the Dover
+  reprint of the 1978 Springer edition
+  (source id `steen-seebach-2e`). An earlier extraction of the 1970 first edition, from a much
+  poorer scan, was deliberately removed as superseded; do not recreate it. Consult them as much as needed
   and cite them where appropriate (bibliography: `data/sources/index.yaml`).
 - **Never copy them verbatim into our output.** Definitions, descriptions and
   proofs are written in our own words. Bare facts (names, numbering, page
@@ -63,7 +67,6 @@ differently, per book/article/chapter** (summaries below and in the READMEs).
 
 | id | what | copy | text layer | page offset (printed = PDF + k) | cache / contents map |
 |---|---|---|---|---|---|
-| `steen-seebach` | *Counterexamples in Topology*, 1970 1st ed. (Holt, Rinehart and Winston) | PDF scan | no (read page images) | PDF page n holds printed pages 2n-14 (left), 2n-13 (right) | `work/steen-seebach/` |
 | `steen-seebach-2e` | *Counterexamples in Topology*, 2nd ed. (Dover 1995 reprint of Springer 1978) | PDF scan, 600 ppi | yes, OCR (spot-checked at PDF 40; not otherwise evaluated) | k = -15 (main matter) | `work/steen-seebach-2e/` |
 | `engelking` | Engelking, *General Topology*, rev. ed. 1989 (Heldermann) | PDF scan | no (no text at PDF 50) | k = -6 | - |
 | `encyclopedia-general-topology` | *Encyclopedia of General Topology*, eds. Hart, Nagata, Vaughan (articles a-1..k-11, 2 columns); copy lacks title/copyright/contents pages | PDF, 506 pp. | yes (prose good, math partial, ligature "fi" = "Ý"); use `pages-raw/` to read | **varies by section**: PDF 5-29: -2; 30-78: +1; 79-147: +4; 148-225: +7; 226-287: +9; 288-331: +11; 332-343: +13; 344-399: +15; 400-428: +17; 429-506: +20 (index = printed 503-526) | `work/refs/encyclopedia-general-topology/` (`pages/`, `pages-raw/`, `README.md` = article table with codes/authors/pages) |
@@ -85,13 +88,12 @@ Bundling of separation axioms (short; details in the READMEs):
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
-- `chart_images.py` (first edition) and `chart_images_2e.py` (second
-  edition), same subcommands. `prepare` extracts and deskews the chart pages,
+- `chart_images_2e.py`: `prepare` extracts and deskews the chart pages,
   fits cell grids and cuts strips into `work/<source>/charts/` (needs
   poppler's `pdfimages`). `crop <chart> <space> <property>` crops one cell
   with context for re-examination. `classify` produces the template-matching
   reading.
-- `assemble_charts.py [--source ID] [--check]` (default `steen-seebach`):
+- `assemble_charts.py [--source ID] [--check]` (default `steen-seebach-2e`):
   deterministically rebuilds `data/sources/<ID>/charts/*.csv` from
   `transcription/`. `--check` only verifies that they are up to date (the
   test suite runs it for every source with `transcription/`).
@@ -109,8 +111,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 data/sources/
   index.yaml                 bibliography: id, kind, authors, title, edition, year, publisher, isbn, notes
   pi-base/                   pinned snapshot of pi-Base (kind pi-base; see below)
-  steen-seebach/             Counterexamples in Topology, 1st ed. (1970)
-  steen-seebach-2e/          Counterexamples in Topology, 2nd ed. (1978), same layout:
+  steen-seebach-2e/          Counterexamples in Topology, 2nd ed. (1978):
     README.md                provenance/method and errata
     properties.yaml          properties the book studies
     spaces.yaml              the book's numbered example spaces
@@ -118,21 +119,19 @@ data/sources/
     charts/<chart-id>.csv    one wide CSV per chart (GENERATED; see below)
     known_inconsistencies.yaml   optional: cross-chart disagreements in the print
     transcription/
-      vision/<key>.csv       reading A (vision transcription), one per page (half)
+      vision/<key>.csv       reading A (vision transcription), one per page
       cv/<key>.csv           reading B (template matching), same shape
-      adjudications.csv      chart,pdf_page,[half,]space,property,vision,cv,final,note
+      adjudications.csv      chart,pdf_page,space,property,vision,cv,final,note
       audit.csv              blind re-reads of sampled agreed cells
       vision-uncertain.txt   the vision readers' judgement-call notes
 ```
 
-`<key>` is `<chart>-pNNN-<L|R>` for the first edition's two-page spreads (NNN =
-PDF page, L/R = page half; adjudications have a `half` column), and
-`<chart>-pNNN` for the second edition's single pages (no `half` column).
+`<key>` is `<chart>-pNNN` (NNN = PDF page).
 
 ### Source kinds
 
-Every `index.yaml` entry has a `kind`. `charts` layers are the two book layers
-(the chart loader, validator, check/export/compare CLIs and chart tests only
+Every `index.yaml` entry has a `kind`. `charts` layers are book chart layers
+(currently only `steen-seebach-2e`; the chart loader, validator, check/export/compare CLIs and chart tests only
 accept these). `pi-base` is the pi-Base snapshot. `reference` entries are
 catalogued books with no layer directory. `sources.validate_index` (run by the
 tests) checks that every directory under `data/sources/` has an entry of a layer
@@ -161,11 +160,13 @@ output.
 - `spaces.yaml` maps each book example to pi-Base spaces. Families list every
   instance; `uncertain` rows are never compared by default; upstream errors we
   rely on correcting are recorded as `upstream_corrections`.
-- `properties.yaml` maps each book property id (both editions) **by concept** to
+- `properties.yaml` maps each book property id **by concept** to
   a conjunction of pi-Base literals, with name-trap warnings.
 - `disagreements.yaml` is pinned, generated output.
 
 `topology_by_example.crosswalk` validates the crosswalk.
+
+The crosswalk directory names name the book; both crosswalks are of the second edition.
 
 `data/crosswalks/steen-seebach--mathlib/` maps the book to Mathlib at the pinned commit
 (`snapshot.yaml`). For each book property id it records the relation, the declarations, a
@@ -187,13 +188,10 @@ instances that differ. `--write-disagreements` re-pins the disagreements,
 keeping our `status`/`note`. The data-integrity tests fail when the computed
 set differs from the pinned one.
 
-### The two book layers
+### The book layer
 
-Both editions use the same schema. The 61 General Reference Chart columns have
-the same property ids in both, and spaces have the same ids except where an
-edition renames an example (e.g. 109). A layer records only its own print. It is
-**never patched from another edition or source**. Differences are reported by
-the compare CLI.
+A chart layer records only its own print. It is **never patched from another
+source**.
 
 ### Chart transcription rule
 
@@ -291,7 +289,8 @@ data: never write it into `data/`.
 
 ### Compare
 
-`compare <a> <b>` compares chart cells where chart id, space number and
+`compare <a> <b>` (a generic tool for any two chart layers, e.g. a future layer of another
+book; tested on synthetic fixtures) compares chart cells where chart id, space number and
 property id coincide. It counts each kind per chart (same, blank→mark,
 mark→blank, 1↔0 flip, changes involving `-`, and `?` on either side, also
 counted per side), and lists every changed cell. It also reports spaces-index
@@ -318,8 +317,9 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   and no talk of Lean or Mathlib; the prose lint (`content_lint.py`, run by `content check` and the
   data tests) enforces it, with rare exemptions in `content/lint-exemptions.yaml`. Citations go in
   each record's `references` (`{source, locator, note?}`, shown at the bottom of the page together
-  with those implied by its cross-ids; `content_references.record_references`). **Only the second
-  edition of *Counterexamples in Topology* (`steen-seebach-2e`) is cited**, never the first.
+  with those implied by its cross-ids; `content_references.record_references`). *Counterexamples
+  in Topology* is cited as `steen-seebach-2e`; the `steen-seebach` cross-id key names the book and
+  holds second-edition ids.
 - Every theorem and asserted value has `status` `claimed` (from sources, cited), `proved` (full
   prose proof in the body) or `lean` (Lean-verified; `lean` names the declaration or `instance`).
   Be honest: never mark `proved` without a complete proof.
@@ -338,7 +338,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   main property means settling it on every space. A cell that cannot be settled yet is an explicit
   `value: unknown` file saying what is known and what would settle it. `content check` (and the
   data-integrity tests) enforce it.
-- Source values (pi-Base via cross-ids, both book editions via the crosswalk) are shown per cell
+- Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
   by `content grid`, derived from `data/` at check time and never copied into `content/`. Every
   cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
   pinned with a note in `data/crosswalks/content--sources/differences.yaml`; the check fails on
@@ -445,7 +445,7 @@ cross-checks against the projection).
   exists; new definitions should be in Mathlib's spirit. Our Lean code aims at
   Mathlib-inclusion standard.
 - **Reader-facing prose:** mathematical exposition only (`content/STYLE.md`); references at the
-  bottom of every page, second edition of the book only; Lean is presented by the site (a "see it
+  bottom of every page; Lean is presented by the site (a "see it
   in Lean" link on each space, theorem and proof), never described in the prose. The prose is
   written by a Sonnet pass and checked for mathematical content by Opus; a prose rewrite never
   touches front matter.
@@ -498,14 +498,14 @@ cross-checks against the projection).
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests
-uv run python -m topology_by_example.check             # validate steen-seebach
+uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
 uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
-uv run python -m topology_by_example.compare_pibase [--book steen-seebach-2e|steen-seebach] [--format text|csv|json] [-o FILE]
+uv run python -m topology_by_example.compare_pibase [--format text|csv|json] [-o FILE]
 uv run python -m topology_by_example.compare_pibase --write-disagreements   # re-pin after reviewing changes
 uv run tools/import_pibase.py [--check --import-date D]   # (re)import pi-Base from work/pi-base/data
 uv run python -m topology_by_example.check --source steen-seebach-2e --strict --fill-in
 uv run python -m topology_by_example.export [--source ID] [--format csv|json] [-o FILE]
-uv run python -m topology_by_example.compare steen-seebach steen-seebach-2e [--format text|csv|json] [-o FILE]
+uv run python -m topology_by_example.compare A B [--format text|csv|json] [-o FILE]   # any two chart layers
 uv run tools/assemble_charts.py --source ID [--check]  # rebuild (or verify) charts/*.csv
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
 uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or --row first-countable,~second-countable,...
