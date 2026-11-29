@@ -25,3 +25,6 @@ lean/.lake/
 # OS / editor
 .DS_Store
 _site/
+
+# Agent worktrees
+.claude/worktrees/
