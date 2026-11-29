@@ -1,0 +1,20 @@
+row (T0 T1 T2 T2½ reg CR nor CN PN),base,values,pi-base witness
+111111111,yes,T0 T1 T2 T2½ reg CR nor CN PN,S000162
+111111110,yes,T0 T1 T2 T2½ reg CR nor CN ¬PN,S000035
+111111100,yes,T0 T1 T2 T2½ reg CR nor ¬CN ¬PN,S000108
+111111000,yes,T0 T1 T2 T2½ reg CR ¬nor ¬CN ¬PN,S000076
+111110000,yes,T0 T1 T2 T2½ reg ¬CR ¬nor ¬CN ¬PN,S000092
+111100000,yes,T0 T1 T2 T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,S000123
+111000000,yes,T0 T1 T2 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,S000072
+110000000,yes,T0 T1 ¬T2 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,S000015
+100000110,yes,T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR nor CN ¬PN,S000010
+100000100,,T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR nor ¬CN ¬PN,S000049
+100000000,,T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,S000007
+000011111,yes,¬T0 ¬T1 ¬T2 ¬T2½ reg CR nor CN PN,S000004
+000011110,,¬T0 ¬T1 ¬T2 ¬T2½ reg CR nor CN ¬PN,
+000011100,,¬T0 ¬T1 ¬T2 ¬T2½ reg CR nor ¬CN ¬PN,
+000011000,,¬T0 ¬T1 ¬T2 ¬T2½ reg CR ¬nor ¬CN ¬PN,
+000010000,,¬T0 ¬T1 ¬T2 ¬T2½ reg ¬CR ¬nor ¬CN ¬PN,
+000000110,,¬T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR nor CN ¬PN,S000044
+000000100,,¬T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR nor ¬CN ¬PN,
+000000000,,¬T0 ¬T1 ¬T2 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,S000046

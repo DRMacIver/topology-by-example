@@ -1,0 +1,24 @@
+space,T0,T1,T2½,regular,completely regular,normal,completely normal,perfectly normal,notes
+one-point-space,1 d,1 d,1 d,1 d,1 d,1 d,1 d,1 d,all from metrizable (Mathlib instance metrizable => T6)
+sierpinski-space,1 A trivial,0 A trivial,0 d,0 d (T0 & reg => T2½),0 d,1 d,1 A instance (CompletelyNormalSpace Prop),0 d (T0 & PN => T1 via R0),book #11 and pi-Base agree
+discrete-reals,1 d,1 d,1 d,1 d,1 d,1 d,1 d,1 d,metrizable
+k-topology,1 d,1 d,1 A easy (finer than the Euclidean topology),0 existing (KTopology.not_regularSpace),0 d,0 existing / d (T1 & normal => regular),0 d,0 d,
+sorgenfrey-line,1 d,1 d,1 d,1 d,1 d,1 d,1 existing (instCompletelyNormalSpace),1 A medium (open sets are F_sigma; reuse countable-cover-by-half-open-intervals),
+sorgenfrey-plane,1 d,1 d,1 d,1 d,1 A easy (product of completely regular; Mathlib instance),0 existing (not_normalSpace_prod),0 d,0 d,
+lexicographic-square,1 d,1 d,1 d,1 d,1 d,1 d,1 A easy (OrderTopology.completelyNormalSpace),0 A easy (new theorem Lindelöf & PN => ccc; existing not ccc),
+arens-fort-space,1 d,1 d,1 d,1 existing (instRegularSpace),1 d,1 existing,1 d,1 A easy (countable T1 => closed sets G_delta; normal),
+discrete-naturals,1 d,1 d,1 d,1 d,1 d,1 d,1 d,1 d,metrizable
+rationals,1 d,1 d,1 d,1 d,1 d,1 d,1 d,1 d,metrizable
+stone-cech-naturals,1 d,1 d,1 d,1 d,1 d,1 d (compact T2),0 A medium (Jones-type theorem for hereditarily normal separable spaces + a discrete subset of size continuum in the remainder),0 d (compact & not FC & PN&cc=>FC),
+omega-one,1 d,1 d,1 d,1 d,1 d,1 d,1 A easy (OmegaOne has OrderTopology),0 A easy-medium (limit ordinals: closed; an open set containing them contains a tail),
+omega-one-power,1 d,1 d,1 d,1 T product transfer (Mathlib),1 T product transfer (Mathlib),1 HARD (literature: finite products of ordinals normal + Zenor-Nagami; Lean hard),0 A medium (omega1 x (omega+1) has a non-normal subspace),0 d (from not CN) or T (closed copy of omega1),
+baire-space,1 d,1 d,1 d,1 d,1 d,1 d,1 d,1 d,metrizable
+double-arrow,1 d,1 d,1 d,1 d,1 d,1 d,1 A easy (order topology),1 A medium (open sets are F_sigma: projection argument),pi-Base S000093 agrees (its space minus the endpoints)
+rational-sequence-topology,1 d,1 d,1 d,1 d,1 d (T2 & WLC => CR),0 existing (not_normalSpace via Mathlib's Jones lemma),0 d,0 d,
+rational-sequence-compactification,1 d,1 d,1 d,1 d,1 d,1 d (compact T2; also Mathlib OnePoint instance),0 A easy (CN hereditary; contains the rational sequence topology),0 d,
+omega-one-open-extension,1 T easy (open extension of T0),0 existing (not_t1Space),0 d,0 d,0 d,0 T easy (open extension of a space with two disjoint nonempty closed sets is not normal),0 d,0 d,
+omega-one-power-open-extension,1 T,0 existing,0 d,0 d,0 d,0 T,0 d,0 d,
+franklin-rajagopalan-space,1 d,1 d,1 d,1 d,1 d (T2 & WLC),1 A medium [own argument],UNKNOWN (false when 2^t > c by Jones; ZFC value not found),0 A medium (closed copy of the ordinal t),first countable is independent (t = aleph1)
+franklin-rajagopalan-power,1 d,1 d,1 d,1 T,1 T,UNKNOWN (equivalent to normality of all finite powers by Zenor-Nagami; not found),0 A medium (contains t x (omega+1)),0 d,
+franklin-rajagopalan-plus-compactification,1 d,1 d,1 d,1 d,1 d,1 T sum (FR normal),0 T sum (compactification not CN),0 d,
+franklin-rajagopalan-power-plus-compactification,1 d,1 d,1 d,1 d,1 d,UNKNOWN (= normality of FR^N),0 T sum,0 d,

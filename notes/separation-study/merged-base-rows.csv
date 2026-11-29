@@ -1,0 +1,25 @@
+row,values,ZFC-covered by the library
+0010010011011000000,¬FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc ¬WLC T0 T1 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,yes
+0010010011011100000,¬FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc ¬WLC T0 T1 T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,yes
+0011010100011111111,¬FC ¬SC sep Lin ¬met T2 ¬cpt σc ¬cc ¬sc ¬WLC T0 T1 T2½ reg CR nor CN PN,yes
+0011011110111111110,¬FC ¬SC sep Lin ¬met T2 cpt σc cc ¬sc WLC T0 T1 T2½ reg CR nor CN ¬PN,no
+0011011111111111110,¬FC ¬SC sep Lin ¬met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN ¬PN,no
+1000110000111111111,FC ¬SC ¬sep ¬Lin met T2 ¬cpt ¬σc ¬cc ¬sc WLC T0 T1 T2½ reg CR nor CN PN,yes
+1001011111111111111,FC ¬SC ¬sep Lin ¬met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN PN,no
+1010010011011110000,FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc ¬WLC T0 T1 T2½ reg ¬CR ¬nor ¬CN ¬PN,no
+1010010011011111111,FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc ¬WLC T0 T1 T2½ reg CR nor CN PN,no
+1010010011111111000,FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc WLC T0 T1 T2½ reg CR ¬nor ¬CN ¬PN,no
+1010010011111111111,FC ¬SC sep ¬Lin ¬met T2 ¬cpt ¬σc cc sc WLC T0 T1 T2½ reg CR nor CN PN,no
+1011011111111111100,FC ¬SC sep Lin ¬met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor ¬CN ¬PN,yes
+1011011111111111110,FC ¬SC sep Lin ¬met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN ¬PN,no
+1011011111111111111,FC ¬SC sep Lin ¬met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN PN,yes
+1111001111100011111,FC SC sep Lin ¬met ¬T2 cpt σc cc sc WLC ¬T0 ¬T1 ¬T2½ reg CR nor CN PN,yes
+1111001111110000100,FC SC sep Lin ¬met ¬T2 cpt σc cc sc WLC T0 ¬T1 ¬T2½ ¬reg ¬CR nor ¬CN ¬PN,yes
+1111001111110000110,FC SC sep Lin ¬met ¬T2 cpt σc cc sc WLC T0 ¬T1 ¬T2½ ¬reg ¬CR nor CN ¬PN,yes
+1111001111111000000,FC SC sep Lin ¬met ¬T2 cpt σc cc sc WLC T0 T1 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,yes
+1111010100011000000,FC SC sep Lin ¬met T2 ¬cpt σc ¬cc ¬sc ¬WLC T0 T1 ¬T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,yes
+1111010100011100000,FC SC sep Lin ¬met T2 ¬cpt σc ¬cc ¬sc ¬WLC T0 T1 T2½ ¬reg ¬CR ¬nor ¬CN ¬PN,yes
+1111110000011111111,FC SC sep Lin met T2 ¬cpt ¬σc ¬cc ¬sc ¬WLC T0 T1 T2½ reg CR nor CN PN,yes
+1111110100011111111,FC SC sep Lin met T2 ¬cpt σc ¬cc ¬sc ¬WLC T0 T1 T2½ reg CR nor CN PN,yes
+1111110100111111111,FC SC sep Lin met T2 ¬cpt σc ¬cc ¬sc WLC T0 T1 T2½ reg CR nor CN PN,yes
+1111111111111111111,FC SC sep Lin met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN PN,yes
