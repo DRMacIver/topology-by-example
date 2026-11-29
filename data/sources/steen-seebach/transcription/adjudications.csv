@@ -1,0 +1,299 @@
+chart,pdf_page,half,space,property,vision,cv,final,note
+general,92,L,3,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,92,L,15,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,92,L,3,paracompact,?,1,1,"narrow pinched glyph, same width and shape as the 1s in rows 1 and 8 of this column: 1"
+general,92,L,9,paracompact,0,?,0,"heavy oval with a visible counter, width of a 0: 0"
+general,92,L,10,paracompact,0,?,?,solid filled blob (no counter); not identifiable
+general,92,L,18,paracompact,1,,1,grid box drifts left of the printed column in lower rows (page curvature); glyph lies right of the box: clear 1
+general,92,L,19,paracompact,1,,1,grid box drifts left of the printed column in lower rows (page curvature); glyph lies right of the box: clear 1
+general,92,L,20,paracompact,0,,0,grid box drifts left of the printed column in lower rows (page curvature); glyph lies right of the box: clear 0
+general,92,L,21,paracompact,0,,0,grid box drifts left of the printed column in lower rows (page curvature); glyph lies right of the box: clear 0
+general,92,L,22,paracompact,1,,1,grid box drifts left of the printed column in lower rows (page curvature); glyph lies right of the box: clear 1
+general,92,R,4,arc-connected,?,,?,"only a single small dot of ink in the cell (not a full dash, 1 or 0); ink present but not identifiable"
+general,92,R,4,has-dispersion-point,-,-,-,flagged low-confidence; clear printed dash
+general,92,R,4,locally-arc-connected,-,,-,printed dash preceded by a small speck
+general,92,R,9,metacompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,92,R,10,metacompact,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,92,R,20,metacompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,92,R,21,metacompact,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,93,L,25,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,93,L,27,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,93,L,23,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,24,paracompact,1,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,25,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,26,paracompact,1,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,27,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,28,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,29,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,31,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,32,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,33,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,34,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,35,paracompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,L,36,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,37,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,38,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,39,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,42,paracompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,44,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,45,paracompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,L,46,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,47,paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,93,L,49,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,L,50,paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,93,L,51,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,52,paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,93,L,53,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,54,paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,93,L,55,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,56,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,L,57,paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,93,L,58,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,93,R,54,locally-path-connected,,,,flagged by reader A; cell genuinely blank within an inked row
+general,93,R,23,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,24,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,25,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,26,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,27,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,28,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,29,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,30,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,31,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,32,metacompact,?,?,,readers agreed on '?' but corrected: wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,33,metacompact,?,?,,readers agreed on '?' but corrected: wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,34,metacompact,?,?,,readers agreed on '?' but corrected: wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,35,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,36,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,37,metacompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,38,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,39,metacompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,40,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,41,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,42,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,43,metacompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,44,metacompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,45,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,46,metacompact,?,?,1,"readers agreed on '?' but corrected: narrow bar separated from the shadow by a white gap, width of a 1 (inked): 1"
+general,93,R,47,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,48,metacompact,1,?,1,"narrow bar separated from the shadow by a white gap, width of a 1 (inked): 1"
+general,93,R,49,metacompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,93,R,50,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,51,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,R,52,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,53,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,R,54,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,R,55,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,R,56,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,93,R,57,metacompact,0,?,?,gutter: filled blob or glyph fused with the shadow; not identifiable
+general,93,R,58,metacompact,1,1,1,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 1"
+general,94,L,71,countable-chain-condition,0,1,0,"gutter column, glyph identifiable: 0"
+general,94,L,75,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,76,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,77,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,78,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,79,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,80,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,81,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,82,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,83,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,84,countable-chain-condition,1,,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,87,countable-chain-condition,0,,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,89,countable-chain-condition,0,,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,91,countable-chain-condition,0,,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,59,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,60,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,61,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,62,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,63,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,64,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,65,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,66,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,67,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,68,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,69,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,70,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,94,L,71,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,94,L,72,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,73,paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,94,L,74,paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,L,75,paracompact,?,1,?,"filled blob in the gutter column, not identifiable (grid drift: CV read the Count. Chain Cond. glyph here)"
+general,94,L,76,paracompact,?,1,?,"filled blob in the gutter column, not identifiable (grid drift: CV read the Count. Chain Cond. glyph here)"
+general,94,L,77,paracompact,?,1,?,"filled blob in the gutter column, not identifiable (grid drift: CV read the Count. Chain Cond. glyph here)"
+general,94,L,78,paracompact,?,1,?,"filled blob in the gutter column, not identifiable (grid drift: CV read the Count. Chain Cond. glyph here)"
+general,94,L,79,paracompact,?,1,?,"filled blob in the gutter column, not identifiable (grid drift: CV read the Count. Chain Cond. glyph here)"
+general,94,L,80,paracompact,0,1,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,81,paracompact,0,1,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,82,paracompact,0,1,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,83,paracompact,1,?,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,84,paracompact,0,1,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,85,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,86,paracompact,1,?,1,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 1
+general,94,L,87,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,88,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,89,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,90,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,91,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,92,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,93,paracompact,0,?,0,grid boxes drift about half a column left in lower rows; the printed column read by glyph order: clear 0
+general,94,L,94,paracompact,?,?,0,readers agreed on '?' but corrected: fully visible (an unclipped 0) in the deskewed half and a widened deskew: 0
+general,94,L,77,strongly-locally-compact,0,?,0,clear 0 with a speck beside it
+general,94,R,59,countably-paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,R,60,countably-paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,R,61,countably-paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,R,62,countably-paracompact,1,?,1,"gutter column, glyph identifiable: 1"
+general,94,R,63,countably-paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,R,64,countably-paracompact,?,?,?,re-examined (flagged): confirmed; gutter: filled blob or glyph fused with the shadow; not identifiable
+general,94,R,65,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,66,countably-paracompact,0,?,0,"round heavy glyph with a pinhole counter, width of a 0: 0"
+general,94,R,67,countably-paracompact,0,?,0,"round heavy glyph with a pinhole counter, width of a 0: 0"
+general,94,R,68,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,69,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,72,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,74,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,75,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,76,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,77,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,78,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,79,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,80,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,81,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,82,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,84,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,85,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,87,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,88,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,89,countably-paracompact,0,?,0,"gutter column, glyph identifiable: 0"
+general,94,R,91,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,92,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,93,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,94,countably-paracompact,,?,,no ink in the (visible) cell
+general,94,R,59,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,60,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,61,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,62,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,63,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,64,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,65,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,66,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,67,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,68,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,69,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,70,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,71,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,72,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,73,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,74,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,75,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,76,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,77,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R: rows 59-77 lie in the binding fold (no header, no data visible, cannot tell blank from hidden)"
+general,94,R,78,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); filled blob, not identifiable"
+general,94,R,79,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,80,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,81,metacompact,?,?,1,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); clear 1"
+general,94,R,82,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); filled blob, not identifiable"
+general,94,R,83,metacompact,?,?,1,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); clear 1"
+general,94,R,84,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); filled blob, not identifiable"
+general,94,R,85,metacompact,?,?,1,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); clear 1"
+general,94,R,86,metacompact,?,?,1,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); clear 1"
+general,94,R,87,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,88,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); filled blob, not identifiable"
+general,94,R,89,metacompact,?,?,1,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); clear 1"
+general,94,R,90,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); filled blob, not identifiable"
+general,94,R,91,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,92,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,93,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,94,R,94,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact on PDF 94 R is partly visible for rows 78-94, one column left of the tool's first column (deskewed x~27; the grid marks the column absent); paper visible, no glyph"
+general,95,L,97,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,95,L,101,countable-chain-condition,0,?,0,"gutter column, glyph identifiable: 0"
+general,95,L,103,countable-chain-condition,,,,re-examined (flagged): confirmed; no ink in the (visible) cell
+general,95,L,104,countable-chain-condition,,,,re-examined (flagged): confirmed; no ink in the (visible) cell
+general,95,L,106,countable-chain-condition,0,0,0,"re-examined (flagged): confirmed; gutter column, glyph identifiable: 0"
+general,95,L,102,normal,1,?,1,clear 1; smudge below the glyph
+general,95,L,95,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,96,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,97,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,98,paracompact,1,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,99,paracompact,1,?,1,"left half visible: straight stem with left base serif, read 1"
+general,95,L,100,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,101,paracompact,1,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,102,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,103,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,104,paracompact,1,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,105,paracompact,1,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,106,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,107,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,108,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,109,paracompact,,?,,visible left part of the cell is empty while glyphs in neighbouring rows protrude past the same shadow edge: blank
+general,95,L,110,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,95,L,111,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,112,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,113,paracompact,0,?,?,glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,114,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,115,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,116,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,117,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,118,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,119,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,120,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,121,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,122,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,123,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,124,paracompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,95,L,125,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,126,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,127,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,128,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,129,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,130,paracompact,?,?,?,re-examined (flagged): confirmed; glyph half hidden by the gutter shadow (only its left part or a protrusion visible); not identifiable
+general,95,L,96,pseudocompact,,,,flagged by reader A; cell genuinely blank
+general,95,R,95,metacompact,?,1,1,"left part of glyph in the gutter shadow; visible right part not identifiable. Changed to 1 at verification: the glyph is clear of the shadow and has the width of the 1s in rows 96-102, which sit at the same x; the 0s of rows 106, 112 and 113 at that x are fully visible and wider, so this is not the right half of a 0"
+general,95,R,96,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,97,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,98,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,99,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,100,metacompact,,?,,shadow edge; visible part of the cell empty while glyphs in neighbouring rows show: blank
+general,95,R,101,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,102,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,103,metacompact,,?,,shadow edge; visible part of the cell empty while glyphs in neighbouring rows show: blank
+general,95,R,104,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,105,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,106,metacompact,0,?,0,right part of glyph visible past the shadow edge: 0
+general,95,R,107,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,108,metacompact,1,1,1,re-examined (flagged): confirmed; right part of glyph visible past the shadow edge: 1
+general,95,R,109,metacompact,,?,,shadow edge; visible part of the cell empty while glyphs in neighbouring rows show: blank
+general,95,R,110,metacompact,,?,,wholly blank row (both halves of the spread); cell in/at the gutter shadow recorded blank since the row has no data
+general,95,R,112,metacompact,0,?,0,right part of glyph visible past the shadow edge: 0
+general,95,R,113,metacompact,0,?,0,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 0
+general,95,R,119,metacompact,1,1,1,re-examined (flagged): confirmed; glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,120,metacompact,1,1,1,re-examined (flagged): confirmed; glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,121,metacompact,1,?,1,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,122,metacompact,?,?,1,readers agreed on '?' but corrected: glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,123,metacompact,,?,1,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,124,metacompact,,?,,"glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: paper visible, no glyph"
+general,95,R,125,metacompact,,?,,"glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: paper visible, no glyph"
+general,95,R,126,metacompact,,?,,"glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: paper visible, no glyph"
+general,95,R,127,metacompact,,?,,"glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: paper visible, no glyph"
+general,95,R,128,metacompact,,?,1,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,129,metacompact,,?,1,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,130,metacompact,,?,1,glyph lies left of the tool's L/R split (x=1118 in the source) so the strips cut it; read from a widened deskew of the source: clear 1
+general,95,R,109,second-category,,,,"flagged by reader A; only a tiny speck, not a glyph: blank"
+general,95,R,102,totally-disconnected,1,?,1,clear 1; smudge below the glyph
+general,96,L,142,compact,0,0,0,flagged by reader A; clear 0 (stray dot lies outside the glyph)
+general,96,L,137,completely-regular,,,,flagged by reader A; stray dot in a wholly blank row: blank
+general,96,L,142,t3-half,1,?,1,clear 1 with a speck at its top
+general,96,R,134,cardinality-at-most-2-to-c,,,,flagged by reader A; stray dot in a wholly blank row: blank
+general,96,R,131,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,132,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,133,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,134,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,135,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,136,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,137,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,138,metacompact,?,?,,"readers agreed on '?' but corrected: Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,139,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,140,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,141,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,142,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,143,metacompact,?,?,?,"re-examined (flagged): confirmed; Metacompact absent from the scan on PDF 96 R (lost in the binding); wholly blank row, recorded blank"
+general,96,R,139,strongly-connected,0,0,0,flagged by reader A; 0 with ink blotted across its counter
+separation,88,R,81,t4,0,?,0,clear 0 with a speck at its upper right

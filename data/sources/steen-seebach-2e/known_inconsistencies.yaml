@@ -1,0 +1,46 @@
+# Genuine cross-chart disagreements in the print of this edition.
+#
+# Each entry records a (space, property) pair to which two or more reference
+# charts give different definite marks, exactly as printed (confirmed against
+# the page images during transcription). The check CLI reports these as
+# "known (as printed)"; `--strict` and the data-integrity tests fail on any
+# disagreement not listed here, and on any entry here that no longer occurs
+# exactly as listed.
+#
+# A list of mappings:
+#   space:    example number (int)
+#   property: property id
+#   marks:    {<chart id>: <mark as printed: 1, 0 or ->, ...} for every chart
+#             giving a definite mark
+#   note:     short note, in our own words
+
+- space: 35
+  property: second-countable
+  marks: {general: "0", metrizability: "1"}
+  note: >-
+    General Reference Chart and Metrizability chart disagree as printed (as
+    in the first edition).
+
+- space: 101
+  property: t5
+  marks: {general: "0", separation: "1"}
+  note: General Reference Chart and Separation Axiom chart disagree as printed.
+
+- space: 101
+  property: completely-normal
+  marks: {general: "0", separation: "1"}
+  note: General Reference Chart and Separation Axiom chart disagree as printed.
+
+- space: 103
+  property: countable-chain-condition
+  marks: {general: "1", compactness: "-"}
+  note: >-
+    The General Reference Chart gives a value where the Compactness chart
+    prints a dash.
+
+- space: 141
+  property: paracompact
+  marks: {general: "1", metrizability: "0"}
+  note: >-
+    General Reference Chart and Metrizability chart disagree as printed (as
+    in the first edition).

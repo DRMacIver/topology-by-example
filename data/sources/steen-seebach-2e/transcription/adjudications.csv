@@ -1,0 +1,10 @@
+chart,pdf_page,space,property,vision,cv,final,note
+general,209,10,t2,0,0,0,"re-examined (vision note: broken zero): round glyph of a 0's width and height with the left side of the bowl broken away (reversed-C shape); no other glyph in the chart has a curved bowl: 0"
+general,211,54,weakly-countably-compact,1,1,1,"re-examined (classifier confidence 0.6): bold, clean 1 with flag and base serif: 1"
+general,213,61,separable,1,1,1,"re-examined (classifier low confidence 0.3): slightly narrow but complete 1, stem, flag and base serif all visible: 1"
+general,213,81,sigma-locally-compact,?,?,?,"damaged glyph (flagged): a vertical stroke, a diagonal stroke and loose fragments, matching neither a 0, a 1 nor a dash: unidentifiable, ?"
+general,213,82,sigma-locally-compact,0,?,0,"damaged glyph (flagged): only the left side of the bowl survives, a curved arc at the x-position and full height of the left stroke of the 0s directly below in the same column, plus a speck where the right stroke would be; a curved stroke occurs only in a 0 (a 1 is a straight stem with serifs, a dash is horizontal): 0 (borderline; see README)"
+general,213,86,countably-compact,1,1,1,"re-examined (vision note: odd foot): a 1 with a small ink tick on the right of the stem; stem, flag and base serif clear: 1"
+general,216,115,arc-connected,0,0,0,"re-examined (vision note: broken zero): 0 with a notch at the top of the bowl (U-like); width and height of a 0: 0"
+general,216,121,topologically-complete,-,-,-,"re-examined (vision note; classifier runner-up 0): short horizontal bar at mid-height, slightly heavier at the right end, no vertical strokes: -"
+general,217,141,t4,1,1,1,"re-examined (vision note: thin glyph): thin but complete 1 (stem, flag, base serif), narrower than its neighbours: 1"

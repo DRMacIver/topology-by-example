@@ -1,0 +1,21 @@
+# Judgement-call notes written by the vision readers (reading A), one file per strip,
+# collected verbatim. Format: <space> <property>: <note>. Strips without notes are omitted.
+
+## general-p209-s01-a
+10 t2: broken zero (reversed-C shape), read as 0
+
+## general-p213-s02-b
+81 sigma-locally-compact: damaged glyph, unidentifiable broken shape -> ?
+82 sigma-locally-compact: only left arc of a round glyph plus a speck; read as broken 0
+
+## general-p213-s03-b
+86 countably-compact: 1 with damaged/odd foot; read as 1
+
+## general-p216-s02-a
+115 arc-connected: broken zero (open/notched glyph, looks like a U-ish 0); read as 0
+
+## general-p216-s03-b
+121 topologically-complete: dash with a slightly heavier/irregular right end; read as -
+
+## general-p217-s02-a
+141 t4: small/thin glyph, read as 1 (normal 1 shape, just smaller than neighbours)

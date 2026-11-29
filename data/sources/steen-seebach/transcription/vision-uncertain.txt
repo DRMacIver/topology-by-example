@@ -1,0 +1,207 @@
+# Judgement-call notes written by the vision readers (reading A), one file per strip,
+# collected verbatim. Format: <space> <property>: <note>.
+
+## general-p092-L-s01-b
+3 paracompact: gutter column; narrow pinched glyph, could be compressed 0 or 1 -> ?
+9 paracompact: gutter blob with small interior hole, width of a 0 -> read 0
+10 paracompact: gutter solid filled blob, width of a 0 -> read 0
+
+## general-p092-R-s01-a
+4 arc-connected: only a single small dot of ink in the cell (possibly a faded dash, possibly a speck) -> ?
+4 locally-arc-connected: dash preceded by a small dot -> read -
+
+## general-p093-L-s01-b
+23 paracompact: glyph fused with gutter shadow, unreadable
+24 paracompact: narrow bar shape at shadow edge, read as 1 but partly fused with shadow
+25 paracompact: glyph fused with gutter shadow, unreadable
+26 paracompact: narrow bar shape at shadow edge, read as 1 but partly fused with shadow
+27 paracompact: bar just left of shadow, read as 1
+28 paracompact: bar just left of shadow, read as 1
+32 paracompact: shadow edge passes just right of the cell; no glyph seen, recorded blank
+33 paracompact: shadow edge passes just right of the cell; no glyph seen, recorded blank
+34 paracompact: shadow edge passes just right of the cell; no glyph seen, recorded blank
+
+## general-p093-L-s02-b
+35 paracompact: narrow bar touching shadow speckle, read as 1
+38 paracompact: narrow bar touching shadow speckle, read as 1
+42 paracompact: solid filled oval blob (no counter visible); width like a 0, read as 0
+45 paracompact: solid filled oval blob (no counter visible); width like a 0, read as 0
+
+## general-p093-L-s03-b
+47 paracompact: heavy, nearly filled 0 near gutter; read as 0
+50 paracompact: heavy, nearly filled 0 near gutter; read as 0
+52 paracompact: heavy, nearly filled 0 near gutter; read as 0
+54 paracompact: heavy, nearly filled 0 near gutter; read as 0
+57 paracompact: heavy, nearly filled 0 near gutter; read as 0
+
+## general-p093-R-s01-a
+23 metacompact: column entirely inside gutter shadow (all rows 23-34 recorded ?)
+32 metacompact: blank row elsewhere, but the cell itself is hidden in shadow
+33 metacompact: blank row elsewhere, but the cell itself is hidden in shadow
+34 metacompact: blank row elsewhere, but the cell itself is hidden in shadow
+
+## general-p093-R-s02-a
+35 metacompact: glyph protrudes from shadow edge but fused, unreadable
+36 metacompact: glyph protrudes from shadow edge but fused, unreadable
+38 metacompact: glyph protrudes from shadow edge but fused, unreadable
+40 metacompact: narrow ragged glyph fused with shadow, possibly 1
+41 metacompact: ragged glyph fused with shadow, possibly 1
+42 metacompact: round solid blob protruding from shadow, read as 0
+43 metacompact: ragged glyph fused with shadow, possibly 1
+45 metacompact: round solid blob protruding from shadow, read as 0
+46 metacompact: glyph with 1-like serif fused with shadow, possibly 1
+37 metacompact: shadow edge, no protruding glyph (inked rows all show one); recorded blank
+39 metacompact: shadow edge, no protruding glyph (inked rows all show one); recorded blank
+44 metacompact: shadow edge, no protruding glyph (inked rows all show one); recorded blank
+
+## general-p093-R-s03-a
+47 metacompact: partly emerged from shadow; solid round blob read as 0
+48 metacompact: partly emerged from shadow; narrow bar read as 1
+50 metacompact: partly emerged from shadow; solid round blob read as 0
+51 metacompact: partly emerged from shadow; narrow bar read as 1
+52 metacompact: partly emerged from shadow; solid round blob read as 0
+53 metacompact: partly emerged from shadow; narrow bar read as 1
+54 metacompact: partly emerged from shadow; narrow bar read as 1
+55 metacompact: partly emerged from shadow; narrow bar read as 1
+56 metacompact: partly emerged from shadow; narrow bar read as 1
+57 metacompact: partly emerged from shadow; solid round blob read as 0
+58 metacompact: partly emerged from shadow; narrow bar read as 1
+49 metacompact: shadow edge, no glyph; recorded blank
+54 locally-path-connected: cell printed blank (also path-connected, arc-connected, local-arc-connected) - genuinely blank within an inked row
+
+## general-p094-L-s01-b
+59 paracompact: gutter smear, solid vertical blob running through rows 59-63; unreadable
+60 paracompact: solid blob (gutter smear); unreadable
+61 paracompact: solid blob (gutter smear); unreadable
+62 paracompact: solid blob (gutter smear); unreadable
+63 paracompact: solid blob (gutter smear); unreadable
+64 paracompact: filled blob, wider than a 1; unreadable
+65 paracompact: filled blob, wider than a 1; unreadable
+66 paracompact: filled blob with speckle; unreadable
+67 paracompact: filled blob; unreadable
+68 paracompact: filled blob; unreadable
+69 paracompact: filled blob; unreadable
+70 paracompact: narrow upright stroke, read as 1 (shape matches neighbouring 1s)
+
+## general-p094-L-s02-b
+71 paracompact: narrow stroke, read as 1
+72 paracompact: filled oval blob (width of a 0, no counter visible); unreadable
+73 paracompact: narrow stroke, read as 1
+74 paracompact: filled oval blob; unreadable
+75 paracompact: filled oval blob; unreadable
+76 paracompact: filled oval blob; unreadable
+77 paracompact: filled oval blob; unreadable
+78 paracompact: filled oval blob; unreadable
+79 paracompact: filled oval blob; unreadable
+80 paracompact: heavy but counter visible, read as 0
+81 paracompact: heavy but counter visible, read as 0
+82 paracompact: heavy but counter visible, read as 0
+
+## general-p094-L-s03-b
+83 paracompact: right edge of glyph clipped by scan edge; narrow stroke, read as 1
+84 paracompact: blotted glyph, read as 0
+86 paracompact: clipped at scan edge; narrow stroke, read as 1
+90 paracompact: right half clipped by scan edge; left bowl of 0 visible, read as 0
+91 paracompact: right half clipped by scan edge; read as 0
+92 paracompact: partly clipped; read as 0
+94 paracompact: only a left arc '(' visible, rest cut off at scan edge; unreadable
+
+## general-p094-R-s01-a
+59 countably-paracompact: tall filled blob; unreadable
+60 countably-paracompact: filled blob; unreadable
+61 countably-paracompact: filled blob; unreadable
+62 countably-paracompact: heavy narrow stroke, read as 1
+63 countably-paracompact: round filled blob; unreadable
+64 countably-paracompact: round filled blob; unreadable
+66 countably-paracompact: filled blob with a small pinhole counter, read as 0
+67 countably-paracompact: filled blob with a small pinhole counter, read as 0
+69 countably-paracompact: heavy 0 with counter visible, read as 0
+
+## general-p095-L-s01-b
+95 paracompact: glyph half-cut by gutter shadow; shape ambiguous
+96 paracompact: half-cut; rounded left edge read as 0
+97 paracompact: half-cut; ambiguous (possible 1 flag)
+98 paracompact: half-cut; stem with base serif read as 1
+99 paracompact: half-cut; stem with serifs read as 1
+100 paracompact: half-cut; rounded left edge read as 0
+102 paracompact: half-cut; ambiguous shape
+103 paracompact: half-cut; rounded left edge read as 0
+104 paracompact: half-cut; stem read as 1
+105 paracompact: half-cut; stem read as 1
+106 paracompact: half-cut and merged into shadow; rounded blob read as 0
+96 pseudocompact: cell appears blank (no ink visible)
+103 countable-chain-condition: blank
+104 countable-chain-condition: blank
+
+## general-p095-L-s02-b
+107 paracompact: half-cut by gutter shadow; ink present, unreadable
+108 paracompact: half-cut; ink with base serif (possibly 1), unreadable
+109 paracompact: only a tiny fleck at shadow edge; read as blank
+111 paracompact: only small specks visible at shadow edge; unreadable
+112 paracompact: rounded protrusion from shadow read as 0 (judgement)
+113 paracompact: rounded protrusion from shadow read as 0 (judgement)
+114 paracompact: half-cut; unreadable
+115 paracompact: half-cut; unreadable
+116 paracompact: half-cut; unreadable
+117 paracompact: half-cut; unreadable
+118 paracompact: half-cut; unreadable
+
+## general-p095-L-s03-b
+119 paracompact: column almost entirely inside gutter shadow; only shapeless protrusions; cannot tell 1/0 or even blank
+120 paracompact: hidden by shadow
+121 paracompact: hidden by shadow
+122 paracompact: hidden by shadow
+123 paracompact: hidden by shadow
+124 paracompact: hidden by shadow but no protrusion and rest of row blank; recorded blank
+125 paracompact: hidden by shadow
+126 paracompact: hidden by shadow
+127 paracompact: hidden by shadow
+128 paracompact: hidden by shadow
+129 paracompact: hidden by shadow (barely any protrusion; could be blank)
+130 paracompact: hidden by shadow
+
+## general-p095-R-s01-a
+95 metacompact: right half only visible past gutter shadow; somewhat rounded, could be 0 or 1
+96 metacompact: half-cut; stem with right serif read as 1
+97 metacompact: half-cut, broken stem; read as 1
+98 metacompact: half-cut, broken stem; read as 1
+99 metacompact: half-cut, broken stem; read as 1
+101 metacompact: half-cut; read as 1
+102 metacompact: half-cut; read as 1
+104 metacompact: half-cut, broken stem; read as 1
+105 metacompact: half-cut; read as 1
+106 metacompact: half-cut; rounded right edge read as 0
+
+## general-p095-R-s02-a
+107 metacompact: left edge touches gutter shadow; right half reads as 1
+108 metacompact: left edge touches gutter shadow; right half reads as 1
+109 metacompact: shadow edge flecks only; read as blank
+110 metacompact: shadow edge flecks only; read as blank
+
+## general-p095-R-s02-b
+109 second-category: only a tiny round dot (speck) in the cell, too small to be a digit or dash; recorded blank
+
+## general-p095-R-s03-a
+119 metacompact: only a straight right-edge sliver visible (glyph cut at gutter); straight edge suggests 1
+120 metacompact: thin straight sliver only; read as 1
+121 metacompact: very thin straight sliver only; read as 1, weak
+122 metacompact: only a tiny dot visible at the cut edge; ink present, unreadable
+123 metacompact: no ink visible in visible part of cell; recorded blank, but glyphs here are cut away so a printed mark could be lost
+125 metacompact: no ink visible; recorded blank (same caveat)
+126 metacompact: no ink visible; recorded blank (same caveat)
+127 metacompact: no ink visible; recorded blank (same caveat)
+128 metacompact: no ink visible; recorded blank (same caveat)
+129 metacompact: no ink visible; recorded blank (same caveat)
+130 metacompact: no ink visible; recorded blank (same caveat)
+
+## general-p096-L-s01-a
+137 completely-regular: tiny stray dot between Regular and Completely Regular columns, not a glyph -> blank
+
+## general-p096-L-s02-b
+142 compact: tiny stray dot low between Compact and sigma-Compact columns, not a glyph -> blank
+
+## general-p096-R-s01-b
+134 cardinality-at-most-2-to-c: tiny stray dot in an otherwise blank row -> blank
+
+## general-p096-R-s02-b
+139 strongly-connected: 0 with ink blotted across its interior (theta-like) -> read 0
