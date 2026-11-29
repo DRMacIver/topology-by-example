@@ -22,13 +22,8 @@ half-open squares $[a, b) \times [c, d)$.
 The standard example showing that a product of two Lindelöf spaces need not be
 Lindelöf (and that a product of two normal spaces need not be normal). First
 countability, separability and the Hausdorff property come from the line by
-the product theorems; the only value asserted here is that the plane is not
-Lindelöf, from which "not second countable" and "not metrizable" are derived.
-The book's Example 84 is this space.
+the product theorems. The plane is not Lindelöf, and so neither second
+countable nor metrizable.
 
-In Lean the plane is the product type
-`TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine`, with no
-new type of its own. `TopologyByExample.Spaces.SorgenfreyPlane`, adapted from
-Mathlib's `Counterexamples/SorgenfreyLine.lean`, proves that each antidiagonal
-is closed and discrete of cardinality $\mathfrak{c}$, and hence that the plane
-is neither Lindelöf nor normal.
+Each antidiagonal is closed and discrete of cardinality $\mathfrak{c}$; hence
+the plane is neither Lindelöf nor normal.

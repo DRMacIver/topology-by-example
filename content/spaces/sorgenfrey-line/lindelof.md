@@ -24,7 +24,3 @@ rational, so there are countably many, and $R$ is countable.
 The countable family $\{U_{x_k}\} \cup \{U_x : x \in R\}$ covers $\mathbb{R}$:
 points of $W$ lie in some $(x_k, b_{x_k}) \subseteq U_{x_k}$, and each $x \in R$
 lies in $U_x$. $\blacksquare$
-
-(Mathlib's `Counterexamples.SorgenfreyLine` does not state this. The Lean
-proof follows the argument above, through
-`TopologyByExample.exists_countable_forall_mem_Ico`.)

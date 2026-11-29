@@ -22,6 +22,6 @@ of the plane. The point $(x, -x)$ lies in $Q_x$ and in no other member, so
 every subcover contains all the $Q_x$, uncountably many. Hence the plane is not
 Lindelöf. $\blacksquare$
 
-The Lean proof uses the antidiagonals $\{(x, y) : x + y = c\}$ in the same
-way, phrased as a general fact: a Lindelöf space has no uncountable closed
+The same argument applies to every antidiagonal $\{(x, y) : x + y = c\}$, and
+can be phrased as a general fact: a Lindelöf space has no uncountable closed
 discrete subset, and each antidiagonal is one.

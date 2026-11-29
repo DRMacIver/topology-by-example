@@ -11,6 +11,15 @@ Tooling: `topology_by_example.content` (loader, validator, derivation, grid) and
 `topology_by_example.slices` (the slice algorithm, its check, the status roll-up, the CLI:
 `uv run python -m topology_by_example.content check|decide|table|status|grid|space`).
 
+**Prose:** the bodies are mathematical exposition for a reader, written to
+[`STYLE.md`](STYLE.md) (audience, page structure, links, typesetting). They never contain
+project-internal framing (slices, base spaces, rows, "asserted"/"derived"), inline citations
+(those go in `references`, shown at the bottom of every page) or talk about Lean or Mathlib (the
+site links each page to its Lean proof). Reader-facing prose is written by a Sonnet pass and
+checked for mathematical content by Opus; a prose rewrite never touches the front matter. The
+prose lint (`topology_by_example.content_lint`, run by `content check` and the data tests)
+enforces the forbidden categories; rare exemptions go in `lint-exemptions.yaml` with a reason.
+
 Licence: the prose bodies are CC BY 4.0; the structured front matter is Apache-2.0 or CC BY 4.0
 at your option (see `../LICENSING.md`).
 
@@ -44,6 +53,31 @@ slices/<id>.md
 `sources` (optional except for `claimed`) is a list of `{source: <id in
 data/sources/index.yaml>, locator: <free text>}`.
 
+## References
+
+Every record (property, space, value file, theorem, operator, axiom, slice) may have
+`references`, the bibliography shown at the bottom of its page:
+
+```yaml
+references:
+  - {source: steen-seebach-2e, locator: "Example 51", note: "as the right half-open interval topology"}
+  - {source: engelking, locator: "Section 3.8, p. 192", note: "defines Lindelöf spaces to be regular"}
+```
+
+`source` is an id in `data/sources/index.yaml`; `locator` (required, non-empty) says where in it
+("Example 48", "p. 22", "Theorem 4.1.16", a π-Base id); `note` (optional) says what the
+reference is for ("definition", "source of this proof"). **Only the second edition of
+*Counterexamples in Topology* (`steen-seebach-2e`) is cited**: `steen-seebach` (the first edition)
+is an error here and in `sources`. Example numbers are the same in both editions; definition
+pages too, except two recorded in `data/sources/steen-seebach-2e/properties.yaml`.
+
+Do not repeat what the cross-ids already say: the page also lists the references they imply
+(a property's book id: the page of its definition in the second edition; a space's book
+example numbers: "Example N"; π-Base ids, with links), then the `sources`, merged with the
+explicit ones by (source, locator). `topology_by_example.content_references.record_references`
+returns that list for the site (bibliographic fields, locator, note, link). Mathlib cross-ids
+are not references.
+
 ## Properties: `properties/<id>.md`
 
 | field | |
@@ -53,8 +87,9 @@ data/sources/index.yaml>, locator: <free text>}`.
 | `cross_ids` | `steen-seebach`: book property id (either edition); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
 
-Body: the definition, then a **Conventions** section recording every place where the book's,
-π-Base's or Mathlib's definition or name differs from ours.
+Body: the definition (with standard equivalent formulations), then, if needed, a
+**Conventions** section on other names and other authors' variants of the definition, stated
+as terminology, with the citations in `references`.
 
 ## Spaces: `spaces/<id>/index.md`
 
@@ -78,7 +113,8 @@ One file per value we **assert directly**:
 | `cases` | for `independent` only: at least two `{axioms: [<axiom literal>, ...], value: true/false}`, with both values; consistency of the extensions is cited in `axioms/`, not formalised |
 | `status`, `lean`, `lean_proof`, `sources` | as above (none of them for `unknown`) |
 
-Body: the proof (complete when `proved`), or a sketch and where the claim comes from.
+Body: the proof (complete when `proved`), or a sketch (where the claim comes from goes in
+`sources` and `references`, not the prose).
 
 **Derived values are never stored.** A space's full row is derived from its asserted values,
 its construction (the operator's transfer theorems applied to its arguments' rows) and the

@@ -6,6 +6,9 @@ cross_ids:
   pi-base: P000027
   mathlib: SecondCountableTopology
 lean: SecondCountableTopology X
+references:
+  - {source: steen-seebach-2e, locator: "p. 7", note: "definition, and the names \"completely separable\" and \"perfectly separable\""}
+  - {source: steen-seebach-2e, locator: "p. 162", note: "prefers the name \"perfectly separable\""}
 ---
 ## Definition
 
@@ -13,12 +16,11 @@ A space $X$ is **second countable** if its topology has a countable base: a
 countable family $\mathcal{B}$ of open sets such that every open set is a union
 of members of $\mathcal{B}$.
 
+Equivalently, the topology is *generated* by a countable family of sets: the
+finite intersections of a countable generating family form a countable base.
+
 ## Conventions
 
-- Mathlib's `SecondCountableTopology` asks instead that the topology be
-  *generated* by a countable family of sets. This is equivalent: the finite
-  intersections of a countable generating family form a countable base.
-- *Counterexamples in Topology* and π-Base use the same definition. The book
-  lists the older names "completely separable" and (in Part III of the second
-  edition) "perfectly separable"; neither has anything to do with
-  [separable](separable.md) beyond being implied by it in metrizable spaces.
+- Older names are "completely separable" and "perfectly separable"; neither
+  has anything to do with [separable](separable.md) beyond being implied by it
+  in metrizable spaces.

@@ -6,6 +6,9 @@ cross_ids:
   pi-base: P000053
   mathlib: TopologicalSpace.MetrizableSpace
 lean: TopologicalSpace.MetrizableSpace X
+references:
+  - {source: steen-seebach-2e, locator: "p. 37", note: "definition"}
+  - {source: steen-seebach-2e, locator: "p. 38", note: "metrizable uniformities"}
 ---
 ## Definition
 
@@ -14,10 +17,6 @@ open balls $B(x, r) = \{y : d(x, y) < r\}$ form a base for $\tau$.
 
 ## Conventions
 
-- Mathlib's `TopologicalSpace.MetrizableSpace` asks for a metric space
-  structure inducing the topology (via a countably generated uniformity plus
-  T₀ in its implementation); this is the same notion. The weaker
-  `PseudoMetrizableSpace` drops the requirement that distinct points have
-  positive distance.
-- *Counterexamples in Topology* and π-Base use the same definition. The book
-  also speaks of metrizable *uniformities*; that is not this property.
+- The weaker notion of a *pseudometrizable* space drops the requirement that
+  distinct points have positive distance.
+- A metrizable *uniformity* is a different notion, not this property.

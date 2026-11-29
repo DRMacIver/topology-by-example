@@ -6,6 +6,8 @@ cross_ids:
   pi-base: P000028
   mathlib: FirstCountableTopology
 lean: FirstCountableTopology X
+references:
+  - {source: steen-seebach-2e, locator: "p. 7", note: "definition, with a local base of open sets"}
 ---
 ## Definition
 
@@ -17,10 +19,9 @@ Taking interiors, the members of $\mathcal{B}_x$ may be assumed open; taking
 finite intersections of an enumeration $B_1, B_2, \dots$, they may be assumed
 decreasing, $B_1 \supseteq B_2 \supseteq \cdots$.
 
+Equivalently, the neighbourhood filter of every point is countably generated.
+
 ## Conventions
 
-- Mathlib states it as: the neighbourhood filter of every point is countably
-  generated (`FirstCountableTopology`). This is the same notion.
-- *Counterexamples in Topology* (both editions) and π-Base use the same
-  definition; the book phrases the local base with open sets, which is
-  equivalent.
+- Some authors phrase the definition with a countable local base of open sets,
+  which is equivalent.

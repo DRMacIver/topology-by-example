@@ -135,3 +135,27 @@ def test_s1_is_formalised(content):
     text = render_slices(content)
     assert "example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide" in text
     assert text.count("-- 0") >= 1 and text.count(": refuted by ") == 44 and text.count(": witness") == 20
+
+
+def test_prose_lint_clean(content):
+    from topology_by_example.content_lint import lint_content
+
+    problems = lint_content(content)
+    assert problems == [], "\n".join(problems)
+
+
+def test_references_render(content):
+    from topology_by_example.content_references import all_record_references, load_reference_context
+
+    ctx = load_reference_context()
+    rendered = dict((r.path, refs) for r, refs in all_record_references(content, ctx))
+    for refs in rendered.values():
+        for r in refs:
+            assert r.source != "steen-seebach", "only the second edition is cited"
+            assert r.title, f"{r.source} has no bibliography entry"
+    sq = [(r.source, r.locator) for r in rendered[content.spaces["lexicographic-square"].path]]
+    assert sq == [("steen-seebach-2e", "Example 48"), ("pi-base", "S000041")]
+    lind = rendered[content.properties["lindelof"].path]
+    assert ("engelking", "Section 3.8, p. 192") in [(r.source, r.locator) for r in lind]
+    assert lind[0].citation() == "Steen and Seebach, *Counterexamples in Topology*, 2nd ed. (1978), p. 19"
+    assert any(r.url == "https://topology.pi-base.org/properties/P000018" for r in lind)

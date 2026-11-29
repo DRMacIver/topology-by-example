@@ -8,4 +8,4 @@ covered only by its own singleton, so every subcover is the whole cover, which
 is uncountable. Hence the space is not Lindelöf.
 
 Being metrizable and not Lindelöf, it is neither second countable nor
-separable (both derived).
+separable.

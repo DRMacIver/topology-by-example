@@ -15,8 +15,8 @@ point of $V$, as the $m_k$ are distinct; so $V$ is open. But
 $x_k \in U_k \setminus V$, so no $U_k$ is contained in $V$. Hence
 $\{U_k\}$ is not a neighbourhood base at $p$. $\blacksquare$
 
-It follows that $X$ is not second countable and not metrizable (derived).
+It follows that $X$ is not second countable and not metrizable.
 
-The Lean proof takes another route: no sequence of points other than $p$
+Alternatively: no sequence of points other than $p$
 converges to $p$, although $p$ lies in the closure of $X \setminus \{p\}$; so
 $X$ is not sequential, while every first countable space is.

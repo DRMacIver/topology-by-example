@@ -25,16 +25,3 @@ $p \in B(x, 1/n) \subseteq U$. $\blacksquare$
 
 With [separable-metrizable-implies-second-countable](separable-metrizable-implies-second-countable.md)
 it follows that a Lindelöf metrizable space is second countable.
-
-## Lean
-
-Mathlib has no separate declaration for this statement. Its instance
-`TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace`
-(Lindelöf pseudometrizable spaces are second countable) proves separability by
-the argument above and then applies the separable case; instance search finds
-`SeparableSpace X` from it, since second countable spaces are separable.
-
-π-Base has no single theorem for it either. The cited chain goes through second
-countability: T000264, T000712 and T000714 give "Lindelöf and metrizable ⇒
-second countable" through two intermediate properties, and T000271, T000011,
-T000093 and T000440 give "second countable ⇒ separable" through three.

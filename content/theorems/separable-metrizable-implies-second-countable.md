@@ -25,10 +25,4 @@ $p \in D \cap B(x, 1/n)$. Then $x \in B(p, 1/n)$, and for
 $y \in B(p, 1/n)$ we have $d(x, y) \le d(x, p) + d(p, y) < 2/n$, so
 $B(p, 1/n) \subseteq B(x, 2/n) \subseteq U$. $\blacksquare$
 
-## Lean
-
-Mathlib proves this for uniform spaces with a countably generated uniformity
-(`UniformSpace.secondCountable_of_separable`). Instance search does not find
-it from the `Prop`-valued classes `MetrizableSpace` and `SeparableSpace`: the
-uniformity has to be installed by hand, as `lean_proof` does (this is recorded
-in the Mathlib crosswalk's `implications.yaml`).
+The same holds for uniform spaces with a countably generated uniformity.

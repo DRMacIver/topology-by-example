@@ -9,6 +9,8 @@ lean: instance
 cross_ids:
   pi-base: [T000011, T000093, T000271, T000440]
   mathlib: TopologicalSpace.SecondCountableTopology.to_separableSpace
+references:
+  - {source: pi-base, locator: T000271, note: "start of the route through networks"}
 ---
 ## Statement
 
@@ -22,5 +24,5 @@ is countable. A nonempty open set $U$ is a union of members of $\mathcal{B}$,
 at least one of them nonempty, say $B$; then $x_B \in B \subseteq U$. So $D$
 meets every nonempty open set and is dense. $\blacksquare$
 
-(π-Base reaches this through networks: a base is a $k$-network, hence a
-network, and a space with a countable network is separable.)
+(Alternatively, through networks: a base is a $k$-network, hence a network,
+and a space with a countable network is separable.)

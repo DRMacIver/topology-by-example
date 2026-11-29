@@ -8,6 +8,8 @@ construction: base
 lean:
   type: TopologyByExample.SorgenfreyLine
   module: TopologyByExample.Spaces.SorgenfreyLine
+references:
+  - {source: steen-seebach-2e, locator: "Example 51", note: "as the right half-open interval topology"}
 ---
 ## Definition
 
@@ -19,11 +21,5 @@ an interval.)
 ## Description
 
 The standard example of a first countable, separable, Lindelöf Hausdorff space
-that is not second countable, hence not metrizable. The book calls it the right
-half-open interval topology (Example 51). Its square is the
+that is not second countable, hence not metrizable. Its square is the
 [Sorgenfrey plane](../sorgenfrey-plane/index.md).
-
-In Lean it is `TopologyByExample.SorgenfreyLine` (notation ℝₗ), adapted from
-Mathlib's `Counterexamples/SorgenfreyLine.lean`; every value asserted here is
-verified there. We add the Lindelöf property and direct proofs that the line is
-not second countable and not metrizable.

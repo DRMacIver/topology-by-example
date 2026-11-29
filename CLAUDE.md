@@ -307,6 +307,13 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   directly), `operators/`, `theorems/` (`implication` or `transfer`), `axioms/` (beyond ZFC),
   `slices/`. Markdown with YAML front matter; prose in our own words, never copied from the books
   (pi-Base text only with attribution; prefer writing fresh).
+- **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
+  project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
+  and no talk of Lean or Mathlib; the prose lint (`content_lint.py`, run by `content check` and the
+  data tests) enforces it, with rare exemptions in `content/lint-exemptions.yaml`. Citations go in
+  each record's `references` (`{source, locator, note?}`, shown at the bottom of the page together
+  with those implied by its cross-ids; `content_references.record_references`). **Only the second
+  edition of *Counterexamples in Topology* (`steen-seebach-2e`) is cited**, never the first.
 - Every theorem and asserted value has `status` `claimed` (from sources, cited), `proved` (full
   prose proof in the body) or `lean` (Lean-verified; `lean` names the declaration or `instance`).
   Be honest: never mark `proved` without a complete proof.
@@ -407,6 +414,11 @@ cross-checks against the projection).
 - **Formalisation target: Lean.** Mathlib's definition is canonical wherever one
   exists; new definitions should be in Mathlib's spirit. Our Lean code aims at
   Mathlib-inclusion standard.
+- **Reader-facing prose:** mathematical exposition only (`content/STYLE.md`); references at the
+  bottom of every page, second edition of the book only; Lean is presented by the site (a "see it
+  in Lean" link on each space, theorem and proof), never described in the prose. The prose is
+  written by a Sonnet pass and checked for mathematical content by Opus; a prose rewrite never
+  touches front matter.
 - **Results are proved in Lean before they are listed:** the published site shows only Lean-verified
   results; anything not yet formalised is left out (or, for a slice row, marked expected/open).
 - **Goal for a slice:** an *algorithm* that takes a row (a true/false assignment to the slice's

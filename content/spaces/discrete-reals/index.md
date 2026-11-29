@@ -8,6 +8,8 @@ construction: base
 lean:
   type: WithDiscreteTopology ℝ
   module: Mathlib.Topology.Order
+references:
+  - {source: steen-seebach-2e, locator: "Example 3", note: "the discrete topology on an arbitrary uncountable set"}
 ---
 ## Definition
 
@@ -17,6 +19,4 @@ is open.
 ## Description
 
 The simplest metrizable space that is not second countable. Only the
-cardinality of $\mathbb{R}$ matters (any uncountable set would do; the book's
-Example 3 allows any uncountable set, π-Base fixes $\mathbb{R}$). In Lean it is
-`WithDiscreteTopology ℝ`, a copy of `ℝ` carrying the discrete topology.
+cardinality of $\mathbb{R}$ matters (any uncountable set would do).

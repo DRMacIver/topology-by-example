@@ -27,10 +27,3 @@ most $1$ of the two summands form a base for the sum topology; these are the
 same family, so $d$ induces the sum topology. Conversely, the restriction of a
 metric inducing the topology of $X \sqcup Y$ to $X$ induces the subspace
 topology, which is that of $X$; likewise for $Y$. $\blacksquare$
-
-## Lean
-
-Mathlib has no `MetrizableSpace (X ⊕ Y)` instance at our pin. Our file
-`lean/TopologyByExample/Operators/Sum.lean` adds it, from Mathlib's
-`Metric.metricSpaceSum` (whose distance between the summands is larger than
-the one above but does the same job), and proves the equivalence.

@@ -20,10 +20,4 @@ $(p, q) = \{r : p < r < q\}$ and its open rays form a base.
 ## Description
 
 A compact, first countable Hausdorff space that is not separable: each vertical
-segment $\{x\} \times (0, 1)$ is open. It is the S1 base space for the row
-"first countable, Lindelöf, Hausdorff, but not separable". The book's
-Example 48 is this space.
-
-In Lean it is `TopologyByExample.LexicographicSquare`, Mathlib's lexicographic
-product `unitInterval ×ₗ unitInterval` with the order topology
-(`Preorder.topology`); Mathlib does not construct this example itself.
+segment $\{x\} \times (0, 1)$ is open.

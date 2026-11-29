@@ -8,6 +8,8 @@ construction: base
 lean:
   type: TopologyByExample.ArensFort
   module: TopologyByExample.Spaces.ArensFort
+references:
+  - {source: steen-seebach-2e, locator: "Example 26", note: "the same space, with the same special point"}
 ---
 ## Definition
 
@@ -23,14 +25,8 @@ $C_m \setminus (U \cap V) = (C_m \setminus U) \cup (C_m \setminus V)$.
 ## Description
 
 A countable Hausdorff space that is not first countable: every point other
-than $p$ is isolated, and $p$ has no countable neighbourhood base. It is the S1
-base space for the row "separable, Lindelöf, Hausdorff, not first countable".
-The book's Example 26 is this space (the book describes it with the same
-special point and "all but finitely many points of all but finitely many
-columns").
+than $p$ is isolated, and $p$ has no countable neighbourhood base.
 
-In Lean it is `TopologyByExample.ArensFort`, a type synonym for
-$\mathbb{N} \times \mathbb{N}$. Its topology is given by Mathlib's
-`nhdsAdjoint`: the finest topology in which every set containing all but
-finitely many points of all but finitely many columns is a neighbourhood of
-$p$, which is the topology defined above.
+Equivalently, the topology is the finest topology in which every set containing
+all but finitely many points of all but finitely many columns is a
+neighbourhood of $p$.

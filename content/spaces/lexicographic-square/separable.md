@@ -12,4 +12,4 @@ and there are uncountably many. A countable set meets only countably many of
 them, so it is not dense. $\blacksquare$
 
 Being not separable, the square is not second countable; being Lindelöf and
-not separable, it is not metrizable (both derived).
+not separable, it is not metrizable.

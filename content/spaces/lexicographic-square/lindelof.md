@@ -37,6 +37,6 @@ Then $m \in S$; let $s = \sup S$ and choose $U \in \mathcal{U}$ containing $s$.
 So $[m, M] = I^2$ is covered by finitely many members of $\mathcal{U}$.
 $\blacksquare$
 
-The Lean proof shows the first step in general (a lexicographic product of
-complete linear orders is a complete linear order) and takes the second from
-Mathlib (a complete linear order is compact in its order topology).
+Both steps are instances of general facts: a lexicographic product of
+complete linear orders is a complete linear order, and a complete linear order
+is compact in its order topology.

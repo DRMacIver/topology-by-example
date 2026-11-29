@@ -509,7 +509,9 @@ def _grid_text(cells: Sequence) -> str:
 
 def run_check(c: Content, refs: References | None, with_sources: bool = True) -> tuple[list[str], list[str]]:
     """(problems, info lines) of the full check."""
-    problems = validate_content(c, refs)
+    from .content_lint import lint_content
+
+    problems = validate_content(c, refs) + lint_content(c)
     info = [f"content: {len(c.properties)} properties, {len(c.spaces)} spaces, {len(c.operators)} operators, "
             f"{len(c.theorems)} theorems, {len(c.axioms)} axioms, {len(c.slices)} slices"]
     if problems:

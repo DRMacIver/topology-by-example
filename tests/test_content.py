@@ -276,3 +276,170 @@ def test_clause_sets_compared_by_logical_equivalence():
     c = [frozenset({(0, True), (1, False)})]
     not_ours, not_theirs = unentailed_clauses(a, models(a), c, models(c))
     assert not_ours == [frozenset({(1, True), (2, False)})] and not_theirs == []
+
+
+# ----- references
+
+
+TOY_BIB = {
+    "toy": {"id": "toy", "authors": ["A. Nonymous", "B. Second, Jr."], "title": "A Toy Book",
+            "edition": "Second edition", "year": 1999},
+    "pi-base": {"id": "pi-base", "authors": ["The pi-Base Community"], "title": "pi-Base",
+                "live_site": "https://topology.pi-base.org"},
+}
+
+
+def _refs(bib=("toy", "pi-base", "steen-seebach-2e", "steen-seebach")):
+    from topology_by_example.content import References
+
+    return References(bibliography=set(bib))
+
+
+def test_references_parsed_on_every_kind(copy):
+    ref = "references:\n  - {source: toy, locator: \"p. 3\", note: definition}\n"
+    write(copy / "properties" / "alpha.md", f"---\nname: Alpha\nlean: ToyAlpha X\n{ref}---\nx\n")
+    write(copy / "spaces" / "top" / "index.md", f"---\nname: top\nconstruction: base\nlean: null\n{ref}---\nx\n")
+    write(copy / "spaces" / "top" / "alpha.md",
+          f"---\nvalue: true\nstatus: proved\nsources: [{{source: toy, locator: here}}]\n{ref}---\nx\n")
+    write(copy / "operators" / "sum.md", f"---\nname: Sum\narity: 2\nlean: null\n{ref}---\nx\n")
+    write(copy / "slices" / "toy.md",
+          "---\nname: Toy\nproperties: [alpha, beta, gamma]\nbase_spaces: [top, s011, s110, s001]\n"
+          f"top_space: top\n{ref}---\nx\n")
+    c = load_content(copy)
+    assert c.problems == []
+    for record in (c.properties["alpha"], c.spaces["top"], c.spaces["top"].values["alpha"], c.operators["sum"],
+                   c.slices["toy"]):
+        assert [(r.source, r.locator, r.note) for r in record.references] == [("toy", "p. 3", "definition")]
+    assert validate_content(c, _refs()) == []
+
+
+def test_reference_validation(copy):
+    write(copy / "spaces" / "top" / "index.md",
+          "---\nname: top\nconstruction: base\nlean: null\nreferences:\n"
+          "  - {source: steen-seebach, locator: Example 3}\n"
+          "  - {source: nowhere, locator: p. 1}\n"
+          "  - {source: toy, locator: \"\"}\n"
+          "  - {source: toy, locator: p. 2, note: \"\"}\n"
+          "---\nx\n")
+    probs = "\n".join(validate_content(load_content(copy), _refs()))
+    assert "'steen-seebach': cite the second edition" in probs
+    assert "'nowhere' is not in data/sources/index.yaml" in probs
+    assert "needs a non-empty locator" in probs
+    assert "note must be a non-empty string" in probs
+    # the first edition is refused even without a bibliography to check against, in sources too
+    write(copy / "spaces" / "top" / "alpha.md",
+          "---\nvalue: true\nstatus: claimed\nsources: [{source: steen-seebach, locator: p. 1}]\n---\nx\n")
+    assert any("'steen-seebach': cite the second edition" in p and "alpha.md" in p
+               for p in validate_content(load_content(copy)))
+
+
+def test_reference_shape_errors(copy):
+    write(copy / "properties" / "alpha.md", "---\nname: Alpha\nreferences: [{source: toy, page: 3}]\n---\nx\n")
+    write(copy / "properties" / "beta.md", "---\nname: Beta\nreferences: {source: toy}\n---\nx\n")
+    c = load_content(copy)
+    assert any("alpha.md" in p and "must be {source" in p for p in c.problems)
+    assert any("beta.md" in p and "'references' must be a list" in p for p in c.problems)
+
+
+def test_record_references_explicit_implied_and_deduplicated(copy):
+    from topology_by_example.content_references import ReferenceContext, record_references
+
+    write(copy / "spaces" / "top" / "index.md",
+          "---\nname: top\nconstruction: base\nlean: null\n"
+          "cross_ids: {steen-seebach: [7], pi-base: S000001}\n"
+          "references:\n  - {source: steen-seebach-2e, locator: Example 7, note: the same space}\n"
+          "  - {source: toy, locator: p. 3}\n---\nx\n")
+    write(copy / "properties" / "alpha.md",
+          "---\nname: Alpha\ncross_ids: {steen-seebach: alpha-book, pi-base: P000002}\n---\nx\n")
+    write(copy / "spaces" / "top" / "alpha.md",
+          "---\nvalue: true\nstatus: proved\nsources: [{source: toy, locator: P. 3.}]\n"
+          "references: [{source: toy, locator: p. 3}]\n---\nx\n")
+    c = load_content(copy)
+    bib = dict(TOY_BIB, **{"steen-seebach-2e": {"id": "steen-seebach-2e", "authors": ["Lynn Arthur Steen",
+                                                 "J. Arthur Seebach, Jr."], "title": "Counterexamples in Topology",
+                                                 "edition": "Second edition", "year": 1978}})
+    ctx = ReferenceContext(bib, {"alpha-book": 12})
+
+    sp = record_references(c.spaces["top"], ctx)
+    assert [(r.source, r.locator, r.note, r.origin) for r in sp] == [
+        ("steen-seebach-2e", "Example 7", "the same space", "references"),
+        ("toy", "p. 3", None, "references"),
+        ("pi-base", "S000001", None, "cross-id"),
+    ]
+    assert sp[0].citation() == "Steen and Seebach, *Counterexamples in Topology*, 2nd ed. (1978), Example 7"
+    assert sp[1].short_authors == "Nonymous and Second"
+    assert sp[2].url == "https://topology.pi-base.org/spaces/S000001"
+    assert sp[2].citation() == "π-Base, S000001"
+    assert sp[2].to_json()["url"] == sp[2].url
+
+    prop = record_references(c.properties["alpha"], ctx)
+    assert [(r.source, r.locator, r.note) for r in prop] == [
+        ("steen-seebach-2e", "p. 12", "definition"), ("pi-base", "P000002", None)]
+    assert prop[1].url.endswith("/properties/P000002")
+
+    # an explicit reference and a source with the same locator (up to case and a full stop) merge
+    val = record_references(c.spaces["top"].values["alpha"], ctx)
+    assert [(r.source, r.locator, r.origin) for r in val] == [("toy", "p. 3", "references")]
+
+    thm = c.theorems["alpha-implies-beta"]
+    thm.cross_ids = {"pi-base": ["T000003"]}
+    assert [r.url for r in record_references(thm, ctx)] == ["https://topology.pi-base.org/theorems/T000003"]
+
+
+# ----- prose lint
+
+
+def test_lint_flags_each_category():
+    from topology_by_example.content_lint import lint_body
+
+    body = (
+        "In Lean it is `Foo.bar`, and Mathlib has TopologyByExample.Baz; instance search finds it.\n"
+        "It is the S1 base space for the row 101101; the algorithm uses asserted values (both derived).\n"
+        "The book's Example 48 is this space (Steen and Seebach, p. 73); see π-Base S000041.\n"
+    )
+    rules = {(f.line, f.rule) for f in lint_body(body, "x.md")}
+    assert {(1, "lean-code"), (1, "lean-word"), (1, "lean-name"), (1, "lean-instance")} <= rules
+    assert {(2, "internal-slice-id"), (2, "internal-base"), (2, "internal-row"), (2, "internal-algorithm"),
+            (2, "internal-asserted"), (2, "internal-derived")} <= rules
+    assert {(3, "source-book"), (3, "source-example"), (3, "source-author"), (3, "source-page"),
+            (3, "source-pibase")} <= rules
+
+
+def test_lint_is_quiet_on_ordinary_mathematics():
+    from topology_by_example.content_lint import lint_body
+
+    body = (
+        "A space with a countable base; for instance, the real line. Each row of the matrix\n"
+        "is an instance of the lemma. The derived set $S1$ of $A$ is closed, and $$p. 3 + 1010$$.\n"
+        "See [the theorem](../theorems/slices-1.md). For example, 3 points suffice; 1/2 and 0.1.\n"
+    )
+    assert lint_body(body, "x.md") == []
+
+
+def test_lint_exemptions(copy):
+    from topology_by_example.content_lint import lint_content
+
+    toy = copy / "slices" / "toy.md"
+    toy.write_text(toy.read_text(encoding="utf-8").replace("Toy slice.", "Toy."), encoding="utf-8")
+    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n---\nSome authors (Engelking) differ.\n")
+    c = load_content(copy)
+    assert any("[source-author] 'Engelking'" in p for p in lint_content(c))
+    ok = [{"file": "properties/alpha.md", "rule": "source-author", "match": "Engelking", "reason": "a test"}]
+    assert lint_content(c, ok) == []
+    stale = ok + [{"file": "properties/beta.md", "rule": "lean-word", "reason": "nothing to silence"}]
+    assert any("silences nothing" in p for p in lint_content(c, stale))
+    write(copy / "lint-exemptions.yaml",
+          "- {file: properties/alpha.md, rule: source-author, match: Engelking}\n"
+          "- {file: properties/alpha.md, rule: no-such-rule, reason: x}\n")
+    probs = lint_content(load_content(copy))
+    assert any("needs a reason" in p for p in probs)
+    assert any("known rule" in p for p in probs)
+    write(copy / "lint-exemptions.yaml",
+          "- {file: properties/alpha.md, rule: source-author, match: Engelking, reason: a test}\n")
+    assert lint_content(load_content(copy)) == []
+
+
+def test_fixture_lint_only_flags_the_slice_word(toy):
+    from topology_by_example.content_lint import lint_content
+
+    assert [p for p in lint_content(toy) if "internal-slice]" not in p] == []

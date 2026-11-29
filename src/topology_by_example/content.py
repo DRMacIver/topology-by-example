@@ -42,23 +42,27 @@ THEOREM_KINDS = ("implication", "transfer")
 RULES = ("iff-all", "all-implies")
 BOOKS = ("steen-seebach", "steen-seebach-2e")
 
-PROPERTY_KEYS = frozenset({"name", "aliases", "cross_ids", "lean"})
+PROPERTY_KEYS = frozenset({"name", "aliases", "cross_ids", "lean", "references"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
-SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean"})
+SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "references"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
-VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources"})
+VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources", "references"})
 CASE_KEYS = frozenset({"axioms", "value"})
 SOURCE_KEYS = frozenset({"source", "locator"})
-OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub"})
-AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency"})
+REFERENCE_KEYS = frozenset({"source", "locator", "note"})
+#: Sources that content may not cite (in ``references`` or ``sources``): only the second edition of
+#: *Counterexamples in Topology* is cited, never the first.
+UNCITABLE_SOURCES = {"steen-seebach": "cite the second edition, steen-seebach-2e, instead of the first"}
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub", "references"})
+AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "references"})
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "axioms", "status", "lean", "lean_proof", "cross_ids", "sources"}
+     "axioms", "status", "lean", "lean_proof", "cross_ids", "sources", "references"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
-SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean"})
+SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "references"})
 #: The Lean theorems about a slice's algorithm: the module that states them, the correctness
 #: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
 SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
@@ -73,6 +77,17 @@ RoleLiteral = tuple[str, str, bool]
 # Model
 
 
+@dataclass(frozen=True)
+class Reference:
+    """A bibliographic reference of a record (its ``references`` list): a source in
+    ``data/sources/index.yaml``, a human-readable locator in it ("Example 48", "p. 22",
+    "Section 3.8, p. 192", a π-Base id) and an optional note saying what it is for."""
+
+    source: str
+    locator: Any  # a non-empty string when valid (checked by validate_content)
+    note: Any = None  # None or a non-empty string when valid
+
+
 @dataclass
 class Property:
     id: str
@@ -82,6 +97,7 @@ class Property:
     lean: str | None
     body: str
     path: Path
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass
@@ -93,6 +109,7 @@ class Operator:
     stub: bool
     body: str
     path: Path
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass
@@ -103,6 +120,7 @@ class Axiom:
     consistency: str
     body: str
     path: Path
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -125,6 +143,7 @@ class Value:
     sources: tuple[dict, ...]
     body: str
     path: Path
+    references: tuple[Reference, ...] = ()
 
     @property
     def bool_value(self) -> bool | None:
@@ -144,6 +163,7 @@ class Space:
     body: str
     path: Path
     values: dict[str, Value] = field(default_factory=dict)
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass
@@ -167,6 +187,7 @@ class Theorem:
     rule_property: str | None = None  # set for the rule shorthands
     rule: str | None = None
     clauses: tuple[tuple[RoleLiteral, ...], ...] = ()
+    references: tuple[Reference, ...] = ()
 
     @property
     def zfc(self) -> bool:
@@ -204,6 +225,7 @@ class Slice:
     #: ``{module, correctness, completeness}``: the Lean declarations proving the slice's
     #: algorithm correct and complete, or None if not formalised.
     lean: dict[str, str] | None = None
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass
@@ -328,6 +350,20 @@ def _sources(meta: dict) -> tuple[dict, ...]:
     return tuple(out)
 
 
+def _references(meta: dict) -> tuple[Reference, ...]:
+    """The ``references`` list: its shape here; locators, notes and source ids in
+    :func:`validate_content`."""
+    raw = meta.get("references") or []
+    if not isinstance(raw, list):
+        raise _Bad("'references' must be a list")
+    out = []
+    for r in raw:
+        if not isinstance(r, dict) or set(r) - REFERENCE_KEYS or not isinstance(r.get("source"), str):
+            raise _Bad(f"reference {r!r} must be {{source: <bibliography id>, locator: <text>, note?: <text>}}")
+        out.append(Reference(r["source"], r.get("locator"), r.get("note")))
+    return tuple(out)
+
+
 def _status_fields(meta: dict) -> tuple[str | None, str | None, str | None]:
     status = meta.get("status")
     lean = meta.get("lean")
@@ -372,7 +408,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         _check_keys(meta, PROPERTY_KEYS)
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
-            _str(meta, "lean", required=False), body, path,
+            _str(meta, "lean", required=False), body, path, _references(meta),
         )
 
     def op(oid, meta, body, path):
@@ -383,12 +419,13 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         stub = meta.get("stub", False)
         if not isinstance(stub, bool):
             raise _Bad("'stub' must be true or false")
-        c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path)
+        c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path,
+                                    _references(meta))
 
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
         c.axioms[aid] = Axiom(aid, _str(meta, "name"), _str(meta, "abbreviation", required=False),
-                              _str(meta, "consistency"), body, path)
+                              _str(meta, "consistency"), body, path, _references(meta))
 
     def thm(tid, meta, body, path):
         _check_keys(meta, THEOREM_KEYS)
@@ -399,6 +436,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         t = Theorem(
             tid, _str(meta, "name"), kind, _str_list(meta, "axioms"), status, lean, proof,
             _mapping(meta, "cross_ids", THEOREM_XIDS), _sources(meta), body, path,
+            references=_references(meta),
         )
         if kind == "implication":
             for k in ("operator", "property", "rule", "clauses"):
@@ -445,7 +483,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                 raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>}, each a Lean name")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
-                              _str(meta, "top_space"), body, path, lean)
+                              _str(meta, "top_space"), body, path, lean, _references(meta))
 
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
@@ -492,7 +530,8 @@ def _load_space(c: Content, d: Path) -> None:
             if not isinstance(lean, dict) or set(lean) - SPACE_LEAN_KEYS or not isinstance(lean.get("type"), str):
                 raise _Bad("'lean' must be null or {type: <Lean type>, module: <module>}")
         sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
-                   operator, args, _str_list(meta, "requires"), lean, body, index)
+                   operator, args, _str_list(meta, "requires"), lean, body, index,
+                   references=_references(meta))
     except _Bad as exc:
         c.problems.append(f"{index.relative_to(root)}: {exc}")
         return
@@ -522,7 +561,7 @@ def _load_space(c: Content, d: Path) -> None:
                 raise _Bad("'cases' only goes with value: independent")
             status, lean, proof = _status_fields(meta)
             sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
-                                         vbody, path)
+                                         vbody, path, _references(meta))
         except _Bad as exc:
             c.problems.append(f"{rel}: {exc}")
 
@@ -989,14 +1028,41 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             mod = LEAN_DIR.joinpath(*s.lean["module"].split(".")).with_suffix(".lean")
             if not mod.is_file():
                 problems.append(f"{where}: Lean module {s.lean['module']} not found ({mod.relative_to(REPO_ROOT)})")
+
+    # references
+    for record in iter_records(c):
+        where = rel(record.path)
+        for r in record.references:
+            _reference_problems(r, where, refs, problems)
     return problems
 
 
+def iter_records(c: Content) -> Iterable[Any]:
+    """Every record of the content: properties, operators, axioms, theorems, slices, spaces and
+    their value files (each has ``body``, ``path`` and ``references``)."""
+    for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices):
+        yield from table.values()
+    for sp in c.spaces.values():
+        yield sp
+        yield from sp.values.values()
+
+
+def _reference_problems(r: Reference, where: str, refs: References, problems: list[str]) -> None:
+    if r.source in UNCITABLE_SOURCES:
+        problems.append(f"{where}: reference to {r.source!r}: {UNCITABLE_SOURCES[r.source]}")
+    elif refs.bibliography is not None and r.source not in refs.bibliography:
+        problems.append(f"{where}: reference source {r.source!r} is not in data/sources/index.yaml")
+    if not isinstance(r.locator, str) or not r.locator.strip():
+        problems.append(f"{where}: reference to {r.source!r} needs a non-empty locator (e.g. 'Example 48', 'p. 22')")
+    if r.note is not None and (not isinstance(r.note, str) or not r.note.strip()):
+        problems.append(f"{where}: a reference's note must be a non-empty string when given")
+
+
 def _source_refs(sources: Iterable[dict], where: str, refs: References, problems: list[str]) -> None:
-    if refs.bibliography is None:
-        return
     for s in sources:
-        if s["source"] not in refs.bibliography:
+        if s["source"] in UNCITABLE_SOURCES:
+            problems.append(f"{where}: source {s['source']!r}: {UNCITABLE_SOURCES[s['source']]}")
+        elif refs.bibliography is not None and s["source"] not in refs.bibliography:
             problems.append(f"{where}: source {s['source']!r} is not in data/sources/index.yaml")
 
 

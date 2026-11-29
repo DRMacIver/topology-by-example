@@ -24,4 +24,5 @@ given $x \in X$, pick $U \in \mathcal{U}$ containing $x$; as $U$ is a union of
 members of $\mathcal{B}$, some $B \in \mathcal{B}$ has $x \in B \subseteq U$, so
 $B \in \mathcal{B}'$ and $x \in B \subseteq U_B$. $\blacksquare$
 
-In Mathlib the instance passes through `HereditarilyLindelofSpace`.
+In fact every second countable space is hereditarily Lindelöf, since its
+subspaces are second countable too.

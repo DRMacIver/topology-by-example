@@ -1,0 +1,8 @@
+# Exemptions from the prose lint (topology_by_example.content_lint; rules in content/STYLE.md).
+#
+# A list of {file: <path relative to content/>, rule: <rule id>, match: <the flagged text>,
+# reason: <why this file must say it>}. An entry silences that rule's findings in that file
+# whose matched text equals `match` (all of them if `match` is omitted). Every entry needs a
+# reason, and an entry that silences nothing is an error. Exemptions are rare and approved by
+# the project owner: a citation normally goes in the record's `references`, not in the prose.
+[]

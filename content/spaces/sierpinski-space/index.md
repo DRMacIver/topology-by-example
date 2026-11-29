@@ -16,9 +16,5 @@ $\{0, 1\}$.
 
 ## Description
 
-The smallest space that is T₀ but not T₁. In Lean it is `Prop` with Mathlib's
-`sierpinskiSpace`, whose open sets are $\emptyset$, $\{\mathrm{True}\}$ and
-everything (so `True` plays the role of $1$). It is the S1 base space for the
-row with every countability property but not Hausdorff (hence not
-metrizable). The two-point indiscrete space has the same S1 row; we prefer the
-Sierpiński space because it is T₀ and is in Mathlib under its own name.
+The smallest space that is T₀ but not T₁. It has every countability property
+but is not Hausdorff (hence not metrizable).
