@@ -34,6 +34,8 @@ def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
             text = text.replace("lean: null", "lean: {type: Toy, module: Toy}")
         elif rel not in keep:
             text = re.sub(r"^status: (proved|claimed)$", "status: lean\nlean: Toy.decl", text, flags=re.M)
+            # the cases of an independent value
+            text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
         f.write_text(text)
     return root
 
@@ -893,3 +895,32 @@ def test_conditional_spaces_in_a_study(tmp_path):
     assert check_site(res.out) == []
     if node() is not None:
         _assert_decide_parity(res.site)
+
+
+def test_independent_value_on_the_space_page(tmp_path):
+    """An independent value is shown as independent with its cases (each assuming its axioms); it
+    is verified exactly when every case is Lean-verified."""
+    content = leanify(sf.independent_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    html = (res.out / "spaces" / "s001.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>', html, re.S).group(0)
+    assert "independent of ZFC" in sec
+    cases = re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1)
+    items = re.findall(r"<li>(.*?)</li>", cases, re.S)
+    assert len(items) == 2
+    assert "false" in items[0] and 'href="../axioms/toy-axiom.html"' in items[0] and "¬" not in items[0]
+    assert "true" in items[1] and "¬" in items[1]
+    m = _model((res.out / "index.html").read_text(encoding="utf-8"))
+    assert m["conditionalWitnesses"]["001"] == {"bases": [1, 3], "axioms": ["toy-axiom"]}
+    assert check_site(res.out) == []
+    # one case not in Lean: the value (and so the space) is not verified
+    p = content / "spaces" / "s001" / "beta.md"
+    p.write_text(p.read_text().replace("value: true, status: lean, lean: Toy.decl", "value: true, status: proved"))
+    res = build_site(tmp_path / "site2", content, SiteConfig(), with_sources=False)
+    assert ("s001/beta", "status proved") in res.exclusions.values
+    assert any(s == "s001" for s, _ in res.exclusions.spaces)
+    drafts = build_site(tmp_path / "site3", content, SiteConfig(drafts=True), with_sources=False)
+    sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>',
+                    (drafts.out / "spaces" / "s001.html").read_text(encoding="utf-8"), re.S).group(0)
+    items = re.findall(r"<li>(.*?)</li>", re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1), re.S)
+    assert "not yet formalised" not in items[0] and "not yet formalised" in items[1]

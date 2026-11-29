@@ -76,7 +76,10 @@ VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sourc
 RESULT_KEYS = frozenset({"name", "status", "lean", "axioms", "order", "sources", "references"})
 #: The directory of a space's results, inside the space's directory.
 RESULTS_DIR = "results"
-CASE_KEYS = frozenset({"axioms", "value"})
+#: A case of an independent value: the axiom literals it assumes, the value under them, and its
+#: own verification (``lean`` names a declaration of the form *axioms → property* or *axioms →
+#: not property*).
+CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
 OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub", "references"})
@@ -193,8 +196,16 @@ class ConsistencyRecord:
 
 @dataclass(frozen=True)
 class Case:
+    """One case of an independent value: under ``axioms`` (axiom literals) the property has
+    ``value``. Each case has its own verification: ``status``, and with status ``lean`` the
+    declaration ``lean`` (of the form *axioms → property* or *axioms → not property*, the axiom
+    statements as hypotheses in order) or a term ``lean_proof``."""
+
     axioms: tuple[str, ...]
     value: bool
+    status: str | None = None
+    lean: str | None = None
+    lean_proof: str | None = None
 
 
 @dataclass
@@ -901,11 +912,21 @@ def _load_space(c: Content, d: Path) -> None:
                     raise _Bad("an independent value lists at least two 'cases'")
                 for cs in raw_cases:
                     if not isinstance(cs, dict) or set(cs) - CASE_KEYS or not isinstance(cs.get("value"), bool):
-                        raise _Bad("each case is {axioms: [<axiom literal>, ...], value: true|false}")
-                    cases.append(Case(_str_list(cs, "axioms"), cs["value"]))
+                        raise _Bad("each case is {axioms: [<axiom literal>, ...], value: true|false, status, "
+                                   "lean?, lean_proof?}")
+                    cst, clean, cproof = _status_fields(cs)
+                    cases.append(Case(_str_list(cs, "axioms"), cs["value"], cst, clean, cproof))
+                for k in ("status", "lean", "lean_proof"):
+                    if k in meta:
+                        raise _Bad(f"an independent value has no {k!r} of its own: each case carries its "
+                                   "status (and lean)")
             elif raw_cases is not None:
                 raise _Bad("'cases' only goes with value: independent")
             status, lean, proof = _status_fields(meta)
+            if value == "independent":
+                # The value is as verified as its weakest case (None if some case has a bad status).
+                sts = [cs.status for cs in cases]
+                status = weakest(sts) if all(x in STATUS_RANK for x in sts) else None
             sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
                                          vbody, path, _references(meta))
         except _Bad as exc:
@@ -956,6 +977,8 @@ class Derivation:
     theorem: str | None = None
     premises: tuple[tuple[str, str, bool], ...] = ()  # (subject, property, value)
     recorded: bool = False  # asserted in a value file of the subject
+    #: for a case of an independent value that applies under the given axioms: the case's axioms
+    case: tuple[str, ...] | None = None
 
     @property
     def asserted(self) -> bool:
@@ -1106,18 +1129,27 @@ def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[st
     return out
 
 
-def _asserted_facts(sp: Space) -> dict[tuple[str, str], Derivation]:
+def _asserted_facts(sp: Space, axioms: Iterable[str] = ()) -> dict[tuple[str, str], Derivation]:
+    """The space's asserted values; an independent value counts under ``axioms`` (a set of axiom
+    literals closed under the axiom implications) when one of its cases assumes only literals among
+    them, with that case's value and status."""
+    allowed = set(axioms)
     out = {}
     for p, v in sp.values.items():
         b = v.bool_value
         if b is not None and v.status in STATUS_RANK:
             out[(sp.id, p)] = Derivation(b, v.status, recorded=True)
+        elif v.value == "independent":
+            cs = next((cs for cs in v.cases if cs.axioms and set(cs.axioms) <= allowed and cs.status in STATUS_RANK),
+                      None)
+            if cs is not None:
+                out[(sp.id, p)] = Derivation(cs.value, cs.status, recorded=True, case=cs.axioms)
     return out
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
              axioms: Iterable[str]) -> Row:
-    axioms = tuple(axioms)
+    axioms = tuple(sorted(axiom_closure(c, axioms)))
     facts: dict[tuple[str, str], Derivation] = dict(own)
     for a in args:
         for p, d in a.derivations.items():
@@ -1135,8 +1167,11 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
 
 
 def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = ()) -> Row:
-    """The full derived row of a space (theorems whose axioms are among ``axioms``)."""
-    axioms = tuple(sorted(axioms))
+    """The full derived row of a space under the axiom literals ``axioms`` (and what Lean-verified
+    axiom implications derive from them): theorems whose axioms are among them apply, and an
+    independent value takes the value of a case whose axioms are among them. In ZFC (no axioms)
+    an independent value contributes nothing."""
+    axioms = tuple(sorted(axiom_closure(c, axioms)))
     cache = c._rows
     key = (sid, axioms)
     if key in cache:
@@ -1145,7 +1180,7 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
     sp = c.spaces[sid]
     args = [space_row(c, a, axioms, _stack + (sid,)) for a in sp.args if a in c.spaces]
-    row = _combine(sid, _asserted_facts(sp), args, sp.operator, c, axioms)
+    row = _combine(sid, _asserted_facts(sp, axioms), args, sp.operator, c, axioms)
     cache[key] = row
     return row
 
@@ -1445,15 +1480,38 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 if len(v.body.strip()) < 20:
                     problems.append(f"{vw}: an unknown value needs a note saying what is known and what would settle it")
                 continue
-            _status_problems(vw, v.status, v.lean, v.lean_proof, problems)
-            if v.status == "lean" and sp.lean is None:
-                problems.append(f"{vw}: status lean, but the space has no lean type")
+            if v.value == "independent":
+                for k, cs in enumerate(v.cases, start=1):
+                    cw = f"{vw}: case {k}"
+                    _status_problems(cw, cs.status, cs.lean, cs.lean_proof, problems)
+                    if cs.status == "lean" and sp.lean is None:
+                        problems.append(f"{cw}: status lean, but the space has no lean type")
+                    if not cs.axioms:
+                        problems.append(f"{cw}: a case assumes at least one axiom literal (a value in ZFC "
+                                        "is not independent)")
+                    _axiom_refs(c, cs.axioms, cw, problems)
+                    if cs.lean is not None and (cs.lean == "instance" or not re.fullmatch(r"[\w.'₀-₉]+", cs.lean)):
+                        problems.append(f"{cw}: a case's lean names the declaration that proves it (no 'instance')")
+                    if cs.status == "lean":
+                        for a in cs.axioms:
+                            ax = c.axioms.get(a.lstrip("~"))
+                            if ax is not None and ax.lean is None:
+                                problems.append(f"{cw}: status lean, but the axiom {a.lstrip('~')!r} has no Lean "
+                                                "statement")
+                if len({cs.value for cs in v.cases}) < 2:
+                    problems.append(f"{vw}: an independent value needs cases with both values")
+                for i, a in enumerate(v.cases):
+                    for b in v.cases[i + 1:]:
+                        if a.value != b.value and not _contradictory(c, a.axioms + b.axioms):
+                            problems.append(f"{vw}: the cases {', '.join(a.axioms)} and {', '.join(b.axioms)} give "
+                                            "different values but their axioms are not contradictory (through "
+                                            "Lean-verified axiom implications)")
+            else:
+                _status_problems(vw, v.status, v.lean, v.lean_proof, problems)
+                if v.status == "lean" and sp.lean is None:
+                    problems.append(f"{vw}: status lean, but the space has no lean type")
             if v.status == "claimed" and not v.sources:
                 problems.append(f"{vw}: a claimed value must cite its sources")
-            for cs in v.cases:
-                _axiom_refs(c, cs.axioms, vw, problems)
-            if v.value == "independent" and len({cs.value for cs in v.cases}) < 2:
-                problems.append(f"{vw}: an independent value needs cases with both values")
             _source_refs(v.sources, vw, refs, problems)
         for r in sp.results.values():
             rw = rel(r.path)
@@ -1489,6 +1547,17 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
             if v.value == "independent" and d is not None:
                 problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
+            if v.value == "independent":
+                for k, cs in enumerate(v.cases, start=1):
+                    if not cs.axioms or _contradictory(c, cs.axioms):
+                        continue
+                    try:
+                        crow = space_row(c, sid, cs.axioms)
+                    except ValueError:
+                        continue
+                    for msg in crow.contradictions:
+                        problems.append(f"spaces/{sid}/{pid}.md: case {k} ({', '.join(cs.axioms)}) contradicts the "
+                                        f"theorems: {msg}")
 
     # slices
     for slid, s in c.slices.items():
@@ -1614,6 +1683,18 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
 
 def _negate(lit: str) -> str:
     return lit[1:] if lit.startswith("~") else "~" + lit
+
+
+def axiom_closure(c: Content, literals: Iterable[str]) -> set[str]:
+    """The literals and everything Lean-verified axiom implications derive from each of them."""
+    return set().union(set(), *(axiom_consequences(c, x) for x in literals))
+
+
+def _contradictory(c: Content, literals: Iterable[str]) -> bool:
+    """Do the literals, closed under Lean-verified axiom implications, contain a literal and its
+    negation?"""
+    reach = axiom_closure(c, literals)
+    return any(_negate(x) in reach for x in reach)
 
 
 def literal_consistency_cited(c: Content, lit: str) -> bool:

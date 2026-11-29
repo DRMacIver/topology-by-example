@@ -932,3 +932,125 @@ def test_chain_pibase_crosscheck(copy):
     p.write_text(p.read_text().replace("status: proved\n", "status: proved\ncross_ids: {pi-base: [T000001]}\n"))
     c = load_content(copy)
     assert pibase_crosscheck(c, c.slices["toy"], refs) == []
+
+
+def test_independent_value_resolves_under_its_case_axioms(copy):
+    """An independent value takes the value of the case whose axioms are among the given ones (and
+    what Lean-verified axiom implications derive from them); in ZFC it contributes nothing."""
+    c = load_content(sf.independent_study(copy))
+    assert validate_content(c) == []
+    v = c.spaces["s001"].values["beta"]
+    assert v.status == "proved" and [cs.status for cs in v.cases] == ["proved", "proved"]
+    assert space_row(c, "s001").get("beta") is None
+    d = space_row(c, "s001", ["toy-axiom"]).derivations["beta"]
+    assert d.value is False and d.asserted and d.case == ("toy-axiom",) and d.status == "proved"
+    assert space_row(c, "s001", ["~toy-axiom"]).get("beta") is True
+    assert evaluate(c, ("sum", ("s011", "s001")), ["toy-axiom"]).get("beta") is False
+    s = c.slices["toy"]
+    assert check_slice(c, s).problems == []
+    w, _ = conditional_results(c, s, parse_row(s, "001"))
+    assert w == Witness(("sum", ("s011", "s001")), ("toy-axiom",))
+    # through a Lean-verified axiom implication: a stronger axiom gives the toy axiom's case
+    sf.write(copy / "axioms" / "strong-axiom.md", sf.TOY_AXIOM.replace("Toy axiom", "Strong axiom"))
+    sf.write(copy / "theorems" / "strong-implies-toy.md",
+             "---\nname: Strong implies toy\nkind: general\naxiom_implication: {hypothesis: strong-axiom, "
+             "conclusion: toy-axiom}\nstatus: lean\nlean: Toy.strong\n---\n## Statement\n\nIt does.\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert space_row(c, "s001", ["strong-axiom"]).get("beta") is False
+    # the value's status is the weakest of its cases'
+    p = copy / "spaces" / "s001" / "beta.md"
+    p.write_text(p.read_text().replace("value: false, status: proved", "value: false, status: lean, lean: Toy.c1"))
+    c = load_content(copy)
+    assert c.spaces["s001"].values["beta"].status == "proved"
+
+
+def test_independent_value_schema(copy):
+    sf.independent_study(copy)
+    p = copy / "spaces" / "s001" / "beta.md"
+    good = p.read_text()
+
+    def probs(text: str) -> str:
+        p.write_text(text)
+        return "\n".join(validate_content(load_content(copy)))
+
+    assert "no 'status' of its own" in probs(good.replace("---\nToy", "status: proved\n---\nToy"))
+    assert "case 1: status None" in probs(good.replace("value: false, status: proved", "value: false"))
+    assert "case 1: 'lean' must be given exactly when status is lean" in probs(
+        good.replace("value: false, status: proved", "value: false, status: lean"))
+    assert "case 1: a case assumes at least one axiom literal" in probs(good.replace("[toy-axiom]", "[]"))
+    assert "not contradictory" in probs(good.replace("[~toy-axiom]", "[toy-axiom]"))
+    assert "needs cases with both values" in probs(good.replace("value: true", "value: false"))
+    assert "axiom 'nope' is not in content/axioms/" in probs(good.replace("[~toy-axiom]", "[nope]"))
+    assert "no 'instance'" in probs(good.replace("value: false, status: proved",
+                                                 "value: false, status: lean, lean: instance"))
+    # a case that contradicts the theorems under its axioms
+    p.write_text(good)
+    sf.implication(copy, "gamma-implies-beta", "gamma", "beta", "axioms: [toy-axiom]\n")
+    assert "case 1 (toy-axiom) contradicts the theorems" in probs(good)
+
+
+def test_render_lean_independent_cases(copy):
+    sf.independent_study(copy)
+    p = copy / "spaces" / "s001" / "index.md"
+    p.write_text(p.read_text().replace("lean: null", "lean: {type: Toy001, module: Toy}"))
+    p = copy / "spaces" / "s001" / "beta.md"
+    p.write_text(p.read_text().replace("value: false, status: proved", "value: false, status: lean, lean: Toy.c1")
+                 .replace("value: true, status: proved", "value: true, status: lean, lean: Toy.c2, lean_proof: \"fun h ↦ Toy.c2 h\""))
+    c = load_content(copy)
+    assert validate_content(c) == []
+    text = render(c, lean_dir=FIXTURE)
+    assert ("-- Case 1 of s001/beta: toy-axiom → beta = false\n"
+            "example : (True) → (¬(ToyBeta Toy001)) :=\n    Toy.c1") in text
+    assert ("-- Case 2 of s001/beta: ~toy-axiom → beta = true\n"
+            "example : (¬(True)) → (ToyBeta Toy001) :=\n    fun h ↦ Toy.c2 h") in text
+    assert "-- s001: beta = independent" not in text
+
+
+def test_render_slice_with_a_chain(copy):
+    """A chain is a clause of the Lean data like any other, keyed by its theorem ids; its
+    hypotheses are listed in order of first appearance along the chain."""
+    from topology_by_example.content_lean import slice_clauses
+
+    sf.chain_study(copy)
+    c = load_content(copy)
+    text = "\n".join(_render_slice(c, c.slices["toy"]))
+    assert f"    ⟨[0], some 1⟩ -- 0: {sf.CHAIN_KEY}" in text
+    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text  # no open rows: the full table
+    assert f"refuted by {sf.CHAIN_KEY}" in text
+    # first appearance along the chain, not slice order: gamma, then alpha
+    (copy / "theorems" / "alpha-implies-delta.md").unlink()
+    sf.implication(copy, "gamma-alpha-implies-delta", "gamma, alpha", "delta")
+    sf.set_slice(copy, "[alpha-implies-delta, delta-implies-beta]", "[gamma-alpha-implies-delta, delta-implies-beta]")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    (x, hyps, concl), = [e for e in slice_clauses(c, c.slices["toy"]) if e[0].chain]
+    assert x.order == ("gamma", "alpha", "beta") and (hyps, concl) == ([2, 0], 1)
+
+
+def test_render_slice_with_open_rows(copy):
+    """A study with open rows: the module's open rows are checked against the content's, the
+    Python result on every row is a compact table compared with `solveExcept` by kernel
+    evaluation, and the `lean` field's theorems have the shapes with the open rows set aside."""
+    sf.open_study(copy)
+    sf.set_slice(copy, "top_space: top\n", "top_space: top\nlean:\n  module: TopologyByExample.Slices.Toy.Complete\n"
+                 "  correctness: Toy.correct\n  completeness: Toy.complete\n")
+    c = load_content(copy)
+    s = c.slices["toy"]
+    text = "\n".join(_render_slice(c, s))
+    ns = "TopologyByExample.Slices.Toy"
+    assert (f"example : {ns}.openRows.map Row.toList = [\n    [false, false, false],\n    [false, false, true]\n"
+            "    ] := by decide") in text
+    assert "def toyTable : List OutcomeCode := [" in text
+    assert "    .open, -- 000: open (toy-problem)" in text
+    assert "    .refuted 0, -- 100: refuted by alpha-implies-beta" in text
+    assert "    .witness [0] -- 111: witness" in text
+    assert "    .witness [1, 2], -- 010: witness" in text
+    assert (f"example : (Row.all 3).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =\n"
+            "    toyTable := by\n  decide +kernel") in text
+    assert f"({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=" in text
+    assert "  ⟨_, fun r ↦ Toy.correct (r := r)⟩" in text
+    assert f"example : ∀ r : Row 3, r ∉ {ns}.openRows →" in text
+    assert "  fun r hr ↦ Toy.complete (r := r) hr" in text
+    assert "#print axioms Toy.complete" in text
+    assert "Outcome 3" not in text

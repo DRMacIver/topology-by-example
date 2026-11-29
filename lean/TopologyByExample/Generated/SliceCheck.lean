@@ -19,15 +19,19 @@ is out of date.
 
 For every slice of `content/slices/` with a hand-written module `TopologyByExample.Slices.<Id>`,
 this file checks that the module's data agrees with the content: the properties, in slice order,
-with the content's Lean expressions; the Horn clauses, in the priority order of the content's
-algorithm (fewest literals, then theorem id); the base rows, in the order of `base_spaces`, as
-derived by the content tooling; and the top space. It then checks, by kernel evaluation, that
-the Lean algorithm `SliceData.solve` returns exactly the result of the Python implementation
-(`topology_by_example.slices.decide`) on every row. If the slice's `lean` field names theorems
-for the algorithm, it checks that the correctness theorem has the statement of correctness on
-every row (for some base library in `Type`), that the completeness theorem states, in every
-universe, that a row is realised iff it is consistent, and that both use only the standard
-axioms. If the content, the Python and the Lean drift apart, `lake build` fails.
+with the content's Lean expressions; the Horn clauses (single implications and chains of
+implications), in the priority order of the content's algorithm (fewest literals, then key); the
+base rows, in the order of `base_spaces`, as derived by the content tooling; and the top space. It
+then checks, by kernel evaluation, that the Lean algorithm `SliceData.solve` returns exactly the
+result of the Python implementation (`topology_by_example.slices.decide`) on every row. For a
+study with open rows (rows an open problem asks about, which the algorithm sets aside), it checks
+the module's `openRows` against the content's and compares `SliceData.solveExcept` with the
+Python result through a compact table of outcome codes. If the slice's `lean` field names
+theorems for the algorithm, it checks that the correctness theorem has the statement of
+correctness on every row (for some base library in `Type`), that the completeness theorem states,
+in every universe, that a row (other than an open one) is realised iff it is consistent, and that
+both use only the standard axioms. If the content, the Python and the Lean drift apart,
+`lake build` fails.
 
 The generator was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

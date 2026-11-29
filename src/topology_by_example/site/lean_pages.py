@@ -58,6 +58,7 @@ _SCOPED_ATTR = re.compile(r"(?:scoped|local)\[[^\]]*\]\s*")
 _IDENT_START = re.compile(r"[^\s:({\[⦃]")
 _LABEL = re.compile(r"^-- ([a-z0-9]+(?:-[a-z0-9]+)*)(?:: (.*))?$")
 _VALUE_LABEL = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*) = ")
+_CASE_LABEL = re.compile(r"^-- Case ([0-9]+) of ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 _RESULT_LABEL = re.compile(r"^-- Result ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 
 
@@ -370,7 +371,7 @@ def parse_module(text: str, name: str, path: str) -> Module:
             if full:
                 anchor = anchor_for(full, line)
             elif subject:
-                prefix = "check-result-" if subject[0] == "result" else "check-"
+                prefix = {"result": "check-result-", "case": "check-case-"}.get(subject[0], "check-")
                 anchor = anchor_for(prefix + subject[1].replace("/", "--"), line)
             else:
                 anchor = anchor_for(f"l{line}", line)
@@ -399,7 +400,11 @@ def parse_module(text: str, name: str, path: str) -> Module:
 def _subject(label: str) -> tuple[str, str] | None:
     """The content item a generated check's comment names: "id" or "id: …" (a theorem, property,
     space or operator; ids are unique across kinds), "space: property = value", or "Result
-    space/result: …" (a result about a space)."""
+    space/result: …" (a result about a space), or "Case k of space/property: …" (a case of an
+    independent value, subject ``("case", "space/property/k")``)."""
+    k = _CASE_LABEL.match(label)
+    if k:
+        return ("case", f"{k.group(2)}/{k.group(1)}")
     r = _RESULT_LABEL.match(label)
     if r:
         return ("result", r.group(1))

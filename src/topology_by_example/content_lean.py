@@ -15,6 +15,9 @@ generated file
   definition equivalent to the formal one exist;
 * for every asserted value with status ``lean`` (of a main or a secondary property), states the
   property (or its negation) at the space's Lean type and proves it the same way;
+* for every case of an independent value with status ``lean``, states that the case's axiom
+  statements (hypotheses, in order; ``~a`` is the negation of ``a``) imply the property (or its
+  negation) at the space's Lean type, and proves it by the named declaration or ``lean_proof``;
 * for every result about a space (``spaces/<id>/results/``) with status ``lean``, as for a general
   theorem, confirms that the declaration exists and depends only on the standard axioms (its
   statement is prose: that the page says what the declaration says is the content checker's job).
@@ -27,11 +30,15 @@ the Mathlib crosswalk's expressions are elaborated, so property expressions may 
 It also generates ``lean/TopologyByExample/Generated/SliceCheck.lean`` (:func:`render_slices`):
 for every slice with a hand-written Lean module ``TopologyByExample.Slices.<Id>`` (``s1`` ->
 ``S1``), it checks that module's data against the content (property order and expressions, the
-Horn clauses in the algorithm's priority order, the base rows and the top space) and that the
-Lean algorithm ``SliceData.solve`` gives exactly the Python :func:`~.slices.decide` result on
-every row (the Python table is emitted as data and compared by ``decide``). If the slice's ``lean``
-field names its correctness and completeness theorems, it checks that they exist, have the
-expected statements and use only Lean's standard axioms.
+Horn clauses, single implications and chains, in the algorithm's priority order, the base rows and
+the top space) and that the Lean algorithm ``SliceData.solve`` gives exactly the Python
+:func:`~.slices.decide` result on every row (the Python table is emitted as data and compared by
+``decide``). For a study with open rows it checks the module's ``openRows`` against the content's
+open rows and compares ``SliceData.solveExcept`` with Python on every row through a compact
+``List OutcomeCode`` (by ``decide +kernel``). If the slice's ``lean`` field names its correctness
+and completeness theorems, it checks that they exist, have the expected statements (for a study
+with open rows, those of ``solveExcept`` and of completeness outside the open rows) and use only
+Lean's standard axioms.
 
 So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.py [--check]``.
 """
@@ -40,6 +47,7 @@ from __future__ import annotations
 
 import sys
 from pathlib import Path
+from typing import Any
 
 from . import REPO_ROOT
 from .content import CONTENT_DIR, Content, Theorem, load_content, mathlib_declarations, validate_content
@@ -51,7 +59,7 @@ GENERATOR = "tools/gen_content_check.py"
 SLICE_GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "SliceCheck.lean"
 SLICE_GENERATED_MODULE = "TopologyByExample.Generated.SliceCheck"
 #: Hand-written Lean the content may name: every module under these directories is imported.
-HAND_WRITTEN_DIRS = ("Operators", "Spaces", "Theorems")
+HAND_WRITTEN_DIRS = ("Axioms", "Operators", "Spaces", "Theorems")
 
 _HEADER = """\
 /-
@@ -186,6 +194,20 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
     return [f"example {' '.join(binders)} :", f"    {' ∧ '.join(parts)} :=", f"    {proof}"]
 
 
+def axiom_statement(c: Content, lit: str) -> str:
+    """The Lean statement of an axiom literal (``~a``: the negation of ``a``'s statement)."""
+    a = c.axioms[lit.lstrip("~")]
+    assert a.lean is not None
+    return f"¬({a.lean})" if lit.startswith("~") else a.lean
+
+
+def _case(c: Content, cs, prop: str, ty: str) -> list[str]:
+    """A case of an independent value: the case's axiom statements, as hypotheses in order, imply
+    the property (or its negation) at the space's type."""
+    hyps = " → ".join(f"({axiom_statement(c, a)})" for a in cs.axioms)
+    return [f"example : {hyps} → ({_lit(c, prop, cs.value, ty)}) :=", f"    {_proof(cs.lean, cs.lean_proof)}"]
+
+
 def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check file for (valid) content. Deterministic."""
     imports = ["public import Mathlib"]
@@ -261,12 +283,26 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
     lines += ["", "/-! ## Asserted values with status `lean` -/", ""]
     for sid, sp in c.spaces.items():
         for pid, v in sp.values.items():
+            if v.value == "independent":
+                continue
             if v.status != "lean":
                 continue
             ty = sp.lean["type"]
             lines.append(f"-- {sid}: {pid} = {v.value}")
             lines.append(f"example : {_lit(c, pid, v.value == 'true', ty)} :=")
             lines.append(f"    {_proof(v.lean, v.lean_proof)}")
+
+    lines += ["", "/-! ## Cases of independent values with status `lean`: each axiom statement implies the "
+              "value -/", ""]
+    for sid, sp in c.spaces.items():
+        for pid, v in sp.values.items():
+            if v.value != "independent":
+                continue
+            for k, cs in enumerate(v.cases, start=1):
+                if cs.status != "lean":
+                    continue
+                lines.append(f"-- Case {k} of {sid}/{pid}: {', '.join(cs.axioms)} → {pid} = {str(cs.value).lower()}")
+                lines += _case(c, cs, pid, sp.lean["type"])
 
     lines += ["", "/-! ## Results about spaces with status `lean`: each declaration exists and uses only the "
               "standard axioms -/", ""]
@@ -310,15 +346,19 @@ is out of date.
 
 For every slice of `content/slices/` with a hand-written module `TopologyByExample.Slices.<Id>`,
 this file checks that the module's data agrees with the content: the properties, in slice order,
-with the content's Lean expressions; the Horn clauses, in the priority order of the content's
-algorithm (fewest literals, then theorem id); the base rows, in the order of `base_spaces`, as
-derived by the content tooling; and the top space. It then checks, by kernel evaluation, that
-the Lean algorithm `SliceData.solve` returns exactly the result of the Python implementation
-(`topology_by_example.slices.decide`) on every row. If the slice's `lean` field names theorems
-for the algorithm, it checks that the correctness theorem has the statement of correctness on
-every row (for some base library in `Type`), that the completeness theorem states, in every
-universe, that a row is realised iff it is consistent, and that both use only the standard
-axioms. If the content, the Python and the Lean drift apart, `lake build` fails.
+with the content's Lean expressions; the Horn clauses (single implications and chains of
+implications), in the priority order of the content's algorithm (fewest literals, then key); the
+base rows, in the order of `base_spaces`, as derived by the content tooling; and the top space. It
+then checks, by kernel evaluation, that the Lean algorithm `SliceData.solve` returns exactly the
+result of the Python implementation (`topology_by_example.slices.decide`) on every row. For a
+study with open rows (rows an open problem asks about, which the algorithm sets aside), it checks
+the module's `openRows` against the content's and compares `SliceData.solveExcept` with the
+Python result through a compact table of outcome codes. If the slice's `lean` field names
+theorems for the algorithm, it checks that the correctness theorem has the statement of
+correctness on every row (for some base library in `Type`), that the completeness theorem states,
+in every universe, that a row (other than an open one) is realised iff it is consistent, and that
+both use only the standard axioms. If the content, the Python and the Lean drift apart,
+`lake build` fails.
 
 The generator was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -359,21 +399,25 @@ def _lean_row(values) -> str:
     return "![" + ", ".join("true" if v else "false" for v in values) + "]"
 
 
-def slice_clauses(c: Content, s) -> list[tuple[Theorem, list[int], int | None]]:
-    """The slice's ZFC implications in the Python algorithm's priority order, as Horn clauses
-    (hypothesis indices in content order, conclusion index or None for `false`)."""
-    from .slices import slice_theorems
+def slice_clauses(c: Content, s) -> list[tuple[Any, list[int], int | None]]:
+    """The slice's ZFC basis in the Python algorithm's priority order (:func:`~.slices.study_clauses`:
+    single implications and chains), as Horn clauses: (the clause, hypothesis indices in the
+    clause's reading order :attr:`~.slices.StudyClause.order`, conclusion index or None for
+    `false`). For one implication the hypotheses are in content order; for a chain, in order of
+    first appearance along the chain."""
+    from .slices import study_clauses
 
     idx = {p: i for i, p in enumerate(s.properties)}
-    if slice_theorems(c, s, zfc=False):
+    if study_clauses(c, s, zfc=False):
         raise ValueError(f"slice {s.id}: implications needing axioms are not supported in Lean yet")
-    if s.chains:
-        raise ValueError(f"slice {s.id}: chains of implications are not supported in Lean yet")
     out = []
-    for t in sorted(slice_theorems(c, s), key=lambda t: (len(t.forbidden()), t.id)):
-        if any(not v for _, v in t.hypotheses) or (t.conclusion is not None and not t.conclusion[1]):
-            raise ValueError(f"slice {s.id}: {t.id} is not a Horn clause with positive literals")
-        out.append((t, [idx[p] for p, _ in t.hypotheses], None if t.conclusion is None else idx[t.conclusion[0]]))
+    for x in study_clauses(c, s):
+        lits = dict(x.literals)
+        concl = [p for p, v in lits.items() if not v]
+        if len(concl) > 1:
+            raise ValueError(f"slice {s.id}: {x.id} is not a Horn clause with positive literals")
+        hyps = [idx[p] for p in x.order if lits[p]]
+        out.append((x, hyps, idx[concl[0]] if concl else None))
     return out
 
 
@@ -390,8 +434,17 @@ def _lean_expr(e, index: dict[str, int]) -> str:
     return f".sum ({_lean_expr(args[0], index)}) ({_lean_expr(args[1], index)})"
 
 
+def _expr_leaves(e, index: dict[str, int]) -> list[int]:
+    if isinstance(e, str):
+        return [index[e]]
+    op, args = e
+    if op != "sum" or len(args) != 2:
+        raise ValueError(f"operator {op!r} is not supported in Lean witness expressions yet")
+    return [k for a in args for k in _expr_leaves(a, index)]
+
+
 def _render_slice(c: Content, s) -> list[str]:
-    from .slices import Refuted, Witness, base_rows, decide, row_str
+    from .slices import Open, Refuted, Witness, base_rows, decide, row_str
 
     ns = f"TopologyByExample.Slices.{slice_lean_name(s)}"
     n, m = len(s.properties), len(s.base_spaces)
@@ -405,9 +458,9 @@ def _render_slice(c: Content, s) -> list[str]:
     lines += ["", "/-! ### Clauses, in priority order -/", ""]
     lines.append(f"example : {ns}.data.clauses = [")
     cls = slice_clauses(c, s)
-    for k, (t, hyps, concl) in enumerate(cls):
+    for k, (x, hyps, concl) in enumerate(cls):
         sep = "," if k < len(cls) - 1 else ""
-        lines.append(f"    {_lean_clause(hyps, concl)}{sep} -- {k}: {t.id}")
+        lines.append(f"    {_lean_clause(hyps, concl)}{sep} -- {k}: {x.id}")
     lines.append("    ] := by decide")
     lines += ["", "/-! ### Base rows, in the order of `base_spaces` -/", ""]
     rows = base_rows(c, s)
@@ -422,21 +475,38 @@ def _render_slice(c: Content, s) -> list[str]:
         lines.append(f"example : ({ns}.data.baseRow {k}).toList = {_lean_bools(r >> i & 1 for i in range(n))} := by decide")
     lines.append(f"-- top space: {s.top_space}")
     lines.append(f"example : {ns}.data.top = {index[s.top_space]} := rfl")
-    lines += ["", "/-! ### The Python algorithm's result on every row -/", ""]
+    results = [decide(c, s, r) for r in range(1 << n)]
+    for r, res in enumerate(results):
+        if not isinstance(res, (Refuted, Witness, Open)):
+            raise ValueError(f"slice {s.id}: row {row_str(r, n)} is {res.kind}; not supported in Lean")
+    clause_index = {x.id: (k, hyps, concl) for k, (x, hyps, concl) in enumerate(cls)}
+    opened = [r for r, res in enumerate(results) if isinstance(res, Open)]
+    if opened:
+        lines += _render_open_table(s, ns, n, results, opened, clause_index, index)
+    else:
+        lines += _render_full_table(s, ns, n, m, results, clause_index, index)
+    if s.lean is not None:
+        lines += _render_slice_theorems(s, ns, n, m, open_rows=bool(opened))
+    lines += ["", f"end {slice_lean_name(s)}", ""]
+    return lines
+
+
+def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index) -> list[str]:
+    """The Python result on every row as full outcomes, compared with `SliceData.solve` (a study
+    with no open rows)."""
+    from .slices import Refuted, row_str
+
     table = f"{slice_lean_name(s).lower()}Table"
+    lines = ["", "/-! ### The Python algorithm's result on every row -/", ""]
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in Python's row order. -/")
     lines.append(f"def {table} : List (Row {n} × Outcome {n} {m}) := [")
-    clause_index = {t.id: (hyps, concl) for t, hyps, concl in cls}
-    for r in range(1 << n):
-        res = decide(c, s, r)
+    for r, res in enumerate(results):
         if isinstance(res, Refuted):
-            out = f".refuted {_lean_clause(*clause_index[res.theorem])}"
+            out = f".refuted {_lean_clause(*clause_index[res.theorem][1:])}"
             note = f"refuted by {res.theorem}"
-        elif isinstance(res, Witness):
+        else:
             out = f".witness ({_lean_expr(res.expression, index)})"
             note = "witness"
-        else:
-            raise ValueError(f"slice {s.id}: row {row_str(r, n)} is {res.kind}; not supported in Lean")
         sep = "," if r < (1 << n) - 1 else ""
         lines.append(f"    ({_lean_row(r >> i & 1 for i in range(n))}, {out}){sep} -- {row_str(r, n)}: {note}")
     lines.append("    ]")
@@ -445,9 +515,46 @@ def _render_slice(c: Content, s) -> list[str]:
     lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by decide")
     lines.append("-- The Lean algorithm agrees with the Python one on every row.")
     lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by decide")
-    if s.lean is not None:
-        lines += _render_slice_theorems(s, ns, n, m)
-    lines += ["", f"end {slice_lean_name(s)}", ""]
+    return lines
+
+
+def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index) -> list[str]:
+    """For a study with open rows: the module's `openRows` against the content's open rows, and
+    the Python result on every row as a compact `OutcomeCode` (refuting clause index, witness
+    base indices from left to right, or `open`) in the order of `Row.all`, compared with
+    `SliceData.solveExcept` by kernel evaluation."""
+    from .slices import Open, Refuted, row_str
+
+    table = f"{slice_lean_name(s)[:1].lower()}{slice_lean_name(s)[1:]}Table"
+    lines = ["", "/-! ### The open rows: those an open problem asks about, set aside -/", ""]
+    lines.append("-- The module's open rows are the content's, in the order of `Row.all`:")
+    for r in opened:
+        lines.append(f"-- {row_str(r, n)} (problem {results[r].problem})")
+    lines.append(f"example : {ns}.openRows.map Row.toList = [")
+    for k, r in enumerate(opened):
+        sep = "," if k < len(opened) - 1 else ""
+        lines.append(f"    {_lean_bools(r >> i & 1 for i in range(n))}{sep}")
+    lines.append("    ] := by decide")
+    lines += ["", "/-! ### The Python algorithm's result on every row -/", ""]
+    lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in the order of `Row.all`: the")
+    lines.append("index of the refuting clause, the base spaces of the witness from left to right, or `open`. -/")
+    lines.append(f"def {table} : List OutcomeCode := [")
+    for r, res in enumerate(results):
+        if isinstance(res, Refuted):
+            out, note = f".refuted {clause_index[res.theorem][0]}", f"refuted by {res.theorem}"
+        elif isinstance(res, Open):
+            out, note = ".open", f"open ({res.problem})"
+        else:
+            out, note = f".witness [{', '.join(map(str, _expr_leaves(res.expression, index)))}]", "witness"
+        sep = "," if r < (1 << n) - 1 else ""
+        lines.append(f"    {out}{sep} -- {row_str(r, n)}: {note}")
+    lines.append("    ]")
+    lines.append("")
+    lines.append("-- The Lean algorithm, with the open rows set aside, agrees with the Python one on every row")
+    lines.append("-- (`Row.all` lists the rows in Python's order, as the table of a study without open rows checks).")
+    lines.append(f"example : (Row.all {n}).map (fun r ↦ ({ns}.data.solveExcept {ns}.openRows r).code {ns}.data) =")
+    lines.append(f"    {table} := by")
+    lines.append("  decide +kernel")
     return lines
 
 
@@ -455,19 +562,30 @@ def _render_slice(c: Content, s) -> list[str]:
 STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
 
-def _render_slice_theorems(s, ns: str, n: int, m: int) -> list[str]:
+def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False) -> list[str]:
     """Checks of the slice's ``lean`` field: the named theorems exist, have the statement shape of
     correctness (for some base library in `Type`) and of universe-polymorphic completeness, and
-    use only the standard axioms."""
+    use only the standard axioms. For a study with open rows, the shapes are those of the
+    algorithm with the open rows set aside: correctness of `solveExcept` (which answers `open`
+    exactly on the open rows), and completeness on every row that is not open."""
     corr, comp = s.lean["correctness"], s.lean["completeness"]
     lines = ["", "/-! ### The algorithm's correctness and completeness theorems -/", ""]
     lines.append(f"-- correctness: {corr}")
-    lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
-    lines.append(f"    ({ns}.data.solve r).Correct {ns}.data {ns}.prop B r :=")
-    lines.append(f"  ⟨_, fun r ↦ {corr} r⟩")
-    lines.append(f"-- completeness, in every universe: {comp}")
-    lines.append(f"example : ∀ r : Row {n}, (∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r :=")
-    lines.append(f"  fun r ↦ {comp} r")
+    if open_rows:
+        lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
+        lines.append(f"    ({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=")
+        lines.append(f"  ⟨_, fun r ↦ {corr} (r := r)⟩")
+        lines.append(f"-- completeness outside the open rows, in every universe: {comp}")
+        lines.append(f"example : ∀ r : Row {n}, r ∉ {ns}.openRows →")
+        lines.append(f"    ((∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r) :=")
+        lines.append(f"  fun r hr ↦ {comp} (r := r) hr")
+    else:
+        lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
+        lines.append(f"    ({ns}.data.solve r).Correct {ns}.data {ns}.prop B r :=")
+        lines.append(f"  ⟨_, fun r ↦ {corr} r⟩")
+        lines.append(f"-- completeness, in every universe: {comp}")
+        lines.append(f"example : ∀ r : Row {n}, (∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r :=")
+        lines.append(f"  fun r ↦ {comp} r")
     for d in (corr, comp):
         lines.append(f"/-- info: '{d}' depends on axioms: [{', '.join(STANDARD_AXIOMS)}] -/")
         lines.append("#guard_msgs (whitespace := lax) in")

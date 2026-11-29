@@ -90,8 +90,17 @@ def conditional_study(root: Path) -> Path:
     write(d / "index.md", "---\nname: s001\nconstruction: base\nlean: null\n---\nToy space s001.\n")
     for pid, value in (("alpha", "false"), ("gamma", "true"), ("delta", "true")):
         write(d / f"{pid}.md", f"---\nvalue: {value}\nstatus: proved\n---\nToy value.\n")
-    write(d / "beta.md", "---\nvalue: independent\ncases:\n  - {axioms: [toy-axiom], value: false}\n"
-          "  - {axioms: [~toy-axiom], value: true}\nstatus: proved\n---\nToy independent value.\n")
+    write(d / "beta.md", "---\nvalue: independent\ncases:\n  - {axioms: [toy-axiom], value: false, status: proved}\n"
+          "  - {axioms: [~toy-axiom], value: true, status: proved}\n---\nToy independent value.\n")
     set_slice(root, "top_space: top\n", "top_space: top\nconditional_spaces: [s001]\n")
     problem(root, "[[~alpha, ~beta]]", axioms="axioms: [toy-axiom]\n")
+    return root
+
+
+def independent_study(root: Path) -> Path:
+    """The conditional study without the theorem "delta => not beta" (under the toy axiom): the
+    conditional space s001 gets its row under the toy axiom from its independent value alone (the
+    case for the axiom), so the conditional witnesses are the same."""
+    conditional_study(root)
+    (root / "theorems" / "delta-implies-not-beta.md").unlink()
     return root

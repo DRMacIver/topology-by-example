@@ -157,8 +157,8 @@ One file per value we **assert directly**, of a main property or (a fact) of a s
 | field | |
 |---|---|
 | `value` | `true`, `false`, `independent` or `unknown` |
-| `cases` | for `independent` only: at least two `{axioms: [<axiom literal>, ...], value: true/false}`, with both values; consistency of the extensions is cited in `axioms/`, not formalised |
-| `status`, `lean`, `lean_proof`, `sources` | as above (none of them for `unknown`) |
+| `cases` | for `independent` only: at least two `{axioms: [<axiom literal>, ...], value: true/false, status, lean?, lean_proof?}`, with both values (see "Independent values") |
+| `status`, `lean`, `lean_proof`, `sources` | as above (none of them for `unknown`; for `independent`, `status`, `lean` and `lean_proof` belong to the cases) |
 
 Body: the proof (complete when `proved`), or a sketch (where the claim comes from goes in
 `sources` and `references`, not the prose).
@@ -180,6 +180,46 @@ a value proof. A value whose proof is genuinely about the particular space stays
 
 `value: unknown` records an **open question** deliberately: the body must say what is known and
 what would settle it. It is an error if the theorems already derive the value.
+
+### Independent values
+
+A value that is **independent of ZFC** records, for each extension of ZFC it knows about, the value
+there, as `cases`. Each case carries its own verification, like any other value: `status`, and
+with status `lean` the declaration `lean` that proves it, of the form *axiom statement → property*
+or *axiom statement → not property* (the statements of the case's axioms as hypotheses, in order;
+for `~<id>` the negation of the axiom's `lean` statement), or a term `lean_proof`. For example:
+
+```yaml
+value: independent
+cases:
+  - axioms: [tower-number-aleph-one]
+    value: true
+    status: lean
+    lean: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
+  - axioms: [~tower-number-aleph-one]
+    value: false
+    status: lean
+    lean: TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+```
+
+The value's own status is the **weakest** of its cases' (so it is `lean`, and listed by a
+publishing build, exactly when every case is). The validator requires every case to assume at
+least one literal, each a recorded axiom (whose record cites the consistency of the literal used:
+"consistency", or "consistency of the negation" for `~<id>`), jointly consistent (see "Joint
+consistency"); cases with both values; any two cases with different values to have contradictory
+axioms (a literal and its negation, through Lean-verified axiom implications); a Lean statement
+for every axiom of a `lean` case; and no case to contradict the theorems under its axioms. An
+independent value is an error if the theorems derive the property in ZFC.
+
+In ZFC an independent value contributes nothing to the derivation. Under axiom literals,
+`space_row(content, space, axioms)` (and `evaluate`) close the literals under the Lean-verified
+axiom implications, apply the theorems whose axioms are among them, and give an independent value
+the value of a case whose axioms are among them (the derivation records the case's axioms as
+`Derivation.case`). So a space with an independent value can be a conditional example (a slice's
+`conditional_spaces`) with no further record. The generated Lean check states and proves each
+`lean` case. The site shows the cell as independent of ZFC, and the space's page lists the cases,
+each with the axioms it assumes, its own "See it in Lean" link, and (in a drafts build) a label on
+the cases not yet formalised.
 
 ### Results: `spaces/<id>/results/<id>.md`
 
@@ -379,8 +419,13 @@ some base library in `Type`), and `completeness` that, in every universe, a row 
 space iff it satisfies the slice's clauses. Setting it needs the hand-written slice module
 `lean/TopologyByExample/Slices/<LeanName>.lean`, which the generated `SliceCheck.lean`
 checks against the content; that file imports `module` and checks both statements and that they
-use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). (The generator
-does not yet handle chains or open rows.) The status roll-up reports it under `algorithm`. Body:
+use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). For a slice with
+open rows, the module must also define `openRows : List (Row n)` (the content's open rows, in
+row order), and the statements are those of the algorithm with the open rows set aside
+(`SliceData.solveExcept`): `correctness` that `(data.solveExcept openRows r).Correct data openRows
+prop B r` for every row, and `completeness` that every row `r ∉ openRows` is realised iff it is
+consistent (both checked with `r` passed by name, so it may be explicit or implicit). The status
+roll-up reports it under `algorithm`. Body:
 what the slice shows. Tables are derived, not stored.
 
 ### The basis: implications and chains
@@ -462,7 +507,9 @@ them.
 `uv run tools/gen_content_check.py` writes `lean/TopologyByExample/Generated/ContentCheck.lean`,
 which states every `lean`-status theorem and value from the content (property expressions
 instantiated at the space's Lean type or the operator's construction) and proves it by the named
-declaration or instance search; `lake build` checks it. Facts are checked like any other value.
+declaration or instance search; `lake build` checks it. Facts are checked like any other value;
+each `lean` case of an independent value is stated as "the case's axiom statements imply the
+value" (see "Independent values").
 A theorem's named declaration takes the hypotheses that are type classes by instance search and
 the others (e.g. a secondary property stated as a formula), in order, as explicit arguments,
 followed by its side conditions (classes by instance search, others explicit). General theorems
@@ -470,7 +517,13 @@ and results about spaces are checked for existence and standard axioms only; axi
 are elaborated; space conditions with status `lean` are proved at the space's type.
 Property expressions are elaborated with `open Set Filter Topology Cardinal`, as in the Mathlib
 crosswalk. Hand-written Lean that the content names
-lives under `lean/TopologyByExample/{Operators,Spaces,Theorems}/` and is imported by the
+lives under `lean/TopologyByExample/{Axioms,Operators,Spaces,Theorems}/` and is imported by the
 generated file. The same command writes `lean/TopologyByExample/Generated/SliceCheck.lean`, which
 checks each formalised slice's Lean data and algorithm against the content and the theorems its
-`lean` field names (see "Slices").
+`lean` field names (see "Slices"): the properties, the clauses (a chain's hypotheses in order of
+first appearance along the chain, each theorem's hypotheses in content order, then its
+conclusion; `StudyClause.order`), the base rows and the top space, and the Lean algorithm against
+Python's `decide` on every row. For a slice with open rows it also checks the module's `openRows`
+against the content's open rows, and compares the algorithm with Python through a compact table
+(`List OutcomeCode`: the refuting clause's index, the witness's base spaces from left to right,
+or `open`) by `decide +kernel`.

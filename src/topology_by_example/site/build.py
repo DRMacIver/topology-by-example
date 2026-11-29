@@ -971,7 +971,16 @@ class Site:
                     target = self._lean_target(None, ("item", sid), f"space {sid}")
                 add(("space", sid), target, Markup("Space: {}").format(self.name("space", sid)), self.href("space", sid))
             for pid, v in sp.values.items():
-                if v.status == "lean":
+                if v.value == "independent":
+                    for k, cs in enumerate(v.cases, start=1):
+                        if cs.status == "lean":
+                            key = f"{sid}/{pid}/{k}"
+                            add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
+                                Markup("{} (assuming {})").format(
+                                    self.predicate(pid, cs.value, subject=self.name("space", sid)),
+                                    ", ".join(self.axiom_literal_text(a) for a in cs.axioms)),
+                                self.href("space", sid, f"p-{pid}"))
+                elif v.status == "lean":
                     add(("value", f"{sid}/{pid}"),
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         self.predicate(pid, v.bool_value is not False, subject=self.name("space", sid)),
@@ -1008,7 +1017,8 @@ class Site:
 
     def lean_href(self, kind: str, rid: str, root: str) -> str | None:
         """Where "See it in Lean" goes for a content item (``kind`` theorem, space, value
-        (``rid`` "space/property"), result (``rid`` "space/result"), property, operator,
+        (``rid`` "space/property"), case (of an independent value, ``rid`` "space/property/k",
+        counting from 1), result (``rid`` "space/result"), property, operator,
         slice-correctness, slice-completeness)."""
         t = self.lean_links.get((kind, rid))
         if t is None:
@@ -1718,6 +1728,11 @@ class Site:
 
     def statement_text(self, t: Theorem) -> str:
         return re.sub(r"<[^>]+>", "", str(self.statement_html(t, ""))).replace("&#39;", "'")
+
+    def axiom_literal_text(self, lit: str) -> str:
+        """An axiom literal in plain text: its abbreviation (or name), negated with ¬."""
+        a = self.record("axiom", lit.lstrip("~"))
+        return ("¬" if lit.startswith("~") else "") + (a.abbreviation or a.name)
 
     def axiom_literal_html(self, lit: str, root: str) -> Markup:
         neg = lit.startswith("~")

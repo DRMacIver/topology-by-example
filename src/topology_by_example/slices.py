@@ -134,13 +134,18 @@ class StudyClause:
     """A clause of a slice's basis: a single implication among the slice's properties, or a chain
     of implications (the slice's ``chains``) whose resolvent is over the slice's properties.
     ``literals`` is the assignment it rules out; ``status`` the weakest status of its theorems;
-    ``axioms`` and ``pibase`` (π-Base citations) the unions over its theorems."""
+    ``axioms`` and ``pibase`` (π-Base citations) the unions over its theorems. ``order`` lists the
+    clause's properties in reading order: for one implication, its hypotheses in content order and
+    then its conclusion; for a chain, the order of first appearance along the chain (each theorem's
+    hypotheses in content order, then its conclusion), keeping only the resolvent's properties.
+    The Lean slice data lists a clause's hypotheses in this order."""
 
     theorems: tuple[str, ...]
     literals: frozenset[tuple[str, bool]]
     axioms: tuple[str, ...] = ()
     status: str = "lean"
     pibase: tuple[str, ...] = ()
+    order: tuple[str, ...] = ()
 
     @property
     def id(self) -> str:
@@ -167,9 +172,13 @@ class StudyClause:
 def _clause_of(c: Content, ids: Sequence[str], literals: frozenset) -> StudyClause:
     ts = [c.theorems[i] for i in ids]
     axioms = tuple(ts[0].axioms) if len(ts) == 1 else tuple(sorted({a for t in ts for a in t.axioms}))
+    props = {p for p, _ in literals}
+    seen = [p for t in ts for p in [q for q, _ in t.hypotheses] + ([t.conclusion[0]] if t.conclusion else [])]
+    order = tuple(dict.fromkeys(p for p in seen if p in props))
     return StudyClause(tuple(ids), literals, axioms,
                        weakest(t.status for t in ts),
-                       tuple(dict.fromkeys(x for t in ts for x in (t.cross_ids.get("pi-base") or []))))
+                       tuple(dict.fromkeys(x for t in ts for x in (t.cross_ids.get("pi-base") or []))),
+                       order)
 
 
 def slice_chains(c: Content, s: Slice) -> list[StudyClause]:
