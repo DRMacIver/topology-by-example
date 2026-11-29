@@ -12,8 +12,11 @@ public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.OmegaOne

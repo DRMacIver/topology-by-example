@@ -12,6 +12,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Separation.NotNormal
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableExtent
 
 /-!
@@ -60,6 +61,7 @@ compactification of the space.
 * `TopologyByExample.RationalSequence.not_countableExtent`,
   `TopologyByExample.RationalSequence.not_lindelofSpace`,
   `TopologyByExample.RationalSequence.not_compactSpace`,
+  `TopologyByExample.RationalSequence.not_countablyCompactSpace`,
   `TopologyByExample.RationalSequence.not_normalSpace`.
 * `TopologyByExample.RationalSequence.finite_inter_irrationals_of_isCompact`,
   `TopologyByExample.RationalSequence.exists_finite_subset_biUnion_basicNhd_of_isCompact`,
@@ -375,6 +377,12 @@ theorem not_lindelofSpace : ¬LindelofSpace RationalSequence := fun _ ↦
 /-- The rational sequence topology is not compact. -/
 theorem not_compactSpace : ¬CompactSpace RationalSequence := fun _ ↦
   not_lindelofSpace inferInstance
+
+/-- The rational sequence topology is not countably compact: a countably compact space has
+countable extent. -/
+theorem not_countablyCompactSpace : ¬CountablyCompactSpace RationalSequence := fun _ ↦
+  not_countableExtent <|
+    countableExtent_of_limitPointCompact limitPointCompact_of_countablyCompactSpace
 
 /-- The rational sequence topology is not normal: it is separable and has a closed discrete
 subset of size continuum. -/

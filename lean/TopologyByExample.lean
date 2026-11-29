@@ -18,9 +18,14 @@ public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S2
 public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Slices.S3
+public import TopologyByExample.Slices.S3.Complete
+public import TopologyByExample.Slices.S3.Conditional
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.OmegaOne

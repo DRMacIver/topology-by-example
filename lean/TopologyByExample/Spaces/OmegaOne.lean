@@ -8,6 +8,7 @@ module
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Order.Compact
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
 
@@ -63,7 +64,8 @@ The values of the content's page `omega-one`:
 
 Consequences, by the general theorems (the content derives these): `T2Space` and
 `LocallyCompactSpace` by instance search, `TopologyByExample.OmegaOne.instCountablyCompactSpace`,
-then `SeqCompactSpace` by instance search, and `TopologyByExample.OmegaOne.not_lindelofSpace`.
+then `SeqCompactSpace` by instance search, `TopologyByExample.OmegaOne.not_lindelofSpace` and
+`TopologyByExample.OmegaOne.not_separableSpace`.
 Also `TopologyByExample.OmegaOne.isCompact_Iic` and `isOpen_Iic`: each `[0, a]` is compact and
 open.
 
@@ -245,6 +247,10 @@ example : T2Space OmegaOne := inferInstance
 /-- `OmegaOne` is not Lindelöf: a countably compact Lindelöf space is compact. -/
 theorem not_lindelofSpace : ¬LindelofSpace OmegaOne := fun _ ↦
   not_compactSpace LindelofSpace.compactSpace
+
+/-- `OmegaOne` is not separable: a separable ω-bounded space is compact. -/
+theorem not_separableSpace : ¬SeparableSpace OmegaOne := fun _ ↦
+  not_compactSpace (compactSpace_of_separableSpace_of_omegaBounded omegaBounded)
 
 end OmegaOne
 

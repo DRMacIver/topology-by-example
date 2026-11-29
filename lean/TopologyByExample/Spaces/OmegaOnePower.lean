@@ -27,6 +27,7 @@ compact, but neither compact nor weakly locally compact, and so not Lindelöf. I
 * `TopologyByExample.OmegaOnePower.not_compactSpace`
 * `TopologyByExample.OmegaOnePower.not_weaklyLocallyCompactSpace`
 * `TopologyByExample.OmegaOnePower.not_lindelofSpace`
+* `TopologyByExample.OmegaOnePower.not_separableSpace`
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -61,5 +62,9 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace (ℕ → Ome
 /-- `ω₁^ℕ` is not Lindelöf: a countably compact Lindelöf space is compact. -/
 theorem not_lindelofSpace : ¬LindelofSpace (ℕ → OmegaOne) := fun _ ↦
   not_compactSpace LindelofSpace.compactSpace
+
+/-- `ω₁^ℕ` is not separable: a separable ω-bounded space is compact. -/
+theorem not_separableSpace : ¬TopologicalSpace.SeparableSpace (ℕ → OmegaOne) := fun _ ↦
+  not_compactSpace (compactSpace_of_separableSpace_of_omegaBounded omegaBounded)
 
 end TopologyByExample.OmegaOnePower

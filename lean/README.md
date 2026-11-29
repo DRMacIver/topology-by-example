@@ -96,6 +96,32 @@ theorem TopologyByExample.Slices.S2.ncard_setOf_realisable :
 
 Again all three depend only on `propext`, `Classical.choice` and `Quot.sound`.
 
+The merged study of all eleven properties (`content/slices/countability-and-compactness.md`, Lean
+name `S3`) has two *open* rows, Nyikos's question (a first countable, separable, countably compact
+Hausdorff space that is not compact). It is settled outside them in ZFC, and on every row under
+`𝔱 = ℵ₁`, in `TopologyByExample/Slices/S3/Complete.lean` and `Slices/S3/Conditional.lean`:
+
+```lean
+-- correctness on every row: a violated clause, a realising sum of base spaces, or `open`
+theorem TopologyByExample.Slices.S3.solve_correct_library (r : Row 11) :
+    (data.solveExcept openRows r).Correct data openRows prop library.space r
+-- completeness outside the two open rows, in every universe
+theorem TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent {r : Row 11}
+    (hr : r ∉ openRows) : (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- between 86 and 88 of the 2048 rows are realised
+theorem TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library :
+    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 86 88
+-- under 𝔱 = ℵ₁ (and so under CH, `..._of_ch`), complete on every row, and exactly 88
+theorem TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber
+    (h : 𝔱 = Cardinal.aleph 1) (r : Row 11) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+theorem TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
+    (h : 𝔱 = Cardinal.aleph 1) : {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard = 88
+```
+
+All of them depend only on `propext`, `Classical.choice` and `Quot.sound`; the set-theoretic
+hypotheses are explicit arguments.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -160,8 +186,22 @@ Again all three depend only on `propext`, `Classical.choice` and `Quot.sound`.
   through secondary properties), `S3.valid`, `S3.sumConjunctive`, the two open rows `S3.openRows`
   (Nyikos's question, `S3.mem_openRows_iff`, `S3.exists_realises_open_iff_nyikos`),
   `S3.coversExcept`, `S3.solve_correct`, `S3.exists_realises_iff_consistent` (outside the open
-  rows) and `S3.ncard_setOf_realisable_mem` (between 86 and 88 rows). The library itself, and the
-  unconditional results, are still to come (`Slices/S3/Complete.lean`).
+  rows) and `S3.ncard_setOf_realisable_mem` (between 86 and 88 rows).
+- `TopologyByExample/Slices/S3/Complete.lean`: the base library `S3.baseSpaces` (18 spaces from
+  the space and operator files; the row lemmas `S3.realises_*` say which few values of each
+  determine its row) and the unconditional results: `S3.solve_correct_library`,
+  `S3.exists_topCat_realises_iff_consistent` (every row outside the two open ones, every
+  universe), `S3.ncard_setOf_realisable_mem_library` (between 86 and 88 rows), and
+  `S3.realises_pi_nat_rowA` / `S3.exists_realises_rowA_of_rowB` (the countable power of a space
+  with the open row `rowB` has the open row `rowA`), with a worked refuted row and witnessed row.
+  `content/slices/countability-and-compactness.md` names the first two in its `lean` field.
+- `TopologyByExample/Slices/S3/Conditional.lean`: the merged study under `𝔱 = ℵ₁`
+  (`towerNumber = Cardinal.aleph 1`) and under the continuum hypothesis
+  (`Cardinal.continuum.{0} = Cardinal.aleph 1`), each an explicit hypothesis: the
+  Franklin–Rajagopalan space and its countable power realise the two open rows
+  (`S3.exists_realises_open_of_towerNumber`, `S3.exists_realises_open_of_ch`), the study is
+  complete on every row (`S3.exists_topCat_realises_iff_consistent_of_towerNumber`, `..._of_ch`)
+  and exactly 88 rows are realised (`S3.ncard_setOf_realisable_of_towerNumber`, `..._of_ch`).
 - `TopologyByExample/Operators/CountablePower.lean`: countable powers `ℕ → X`: a weakly locally
   compact (or σ-compact) product of nonempty spaces has only finitely many non-compact factors,
   so `ℕ → X` is weakly locally compact (or σ-compact) iff `X` is compact; `ℕ → X` is first
@@ -203,20 +243,30 @@ Again all three depend only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/OmegaOne.lean`: the first uncountable ordinal
   `TopologyByExample.OmegaOne`, the type `(ω₁ : Ordinal.{0}).ToType` with its order topology:
   linearly orderable, first countable, ω-bounded (so countably and sequentially compact), weakly
-  locally compact, Hausdorff, not compact, not Lindelöf.
+  locally compact, Hausdorff, not compact, not Lindelöf, not separable.
 - `TopologyByExample/Spaces/DoubleArrow.lean`: Alexandroff's double arrow space
   `TopologyByExample.DoubleArrow` (a closed interval of `unitInterval ×ₗ Bool` with the order
   topology): a complete linear order, so compact and Hausdorff; first countable, separable,
   hereditarily Lindelöf and totally separated; not second countable, not metrizable.
 - `TopologyByExample/Spaces/RationalSequence.lean`: the rational sequence topology
   `TopologyByExample.RationalSequence` on `ℝ`: Hausdorff, first countable, separable, locally
-  compact, with an uncountable closed discrete set of irrationals (so neither Lindelöf nor
-  compact, nor normal); compact subsets lie in finitely many basic neighbourhoods.
+  compact, with an uncountable closed discrete set of irrationals (so neither Lindelöf, compact,
+  countably compact nor normal); compact subsets lie in finitely many basic neighbourhoods.
 - `TopologyByExample/Spaces/RationalSequenceCompactification.lean`: its one-point
   compactification `OnePoint RationalSequence`: sequentially compact, not first countable.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
-  locally compact, not Lindelöf.
+  locally compact, not Lindelöf, not separable.
+- `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
+  metrizable (instances), not σ-compact, not weakly locally compact.
+- `TopologyByExample/Spaces/FranklinRajagopalan.lean`: the Franklin–Rajagopalan space
+  `TopologyByExample.FranklinRajagopalan` (`ℕ ⊕ towerLength.ToType`, from a tower of length 𝔱):
+  Hausdorff, separable, locally compact, totally separated, sequentially (so countably) compact,
+  not compact; first countable if `𝔱 = ℵ₁` and not first countable otherwise
+  (`firstCountableTopology_of_towerNumber_eq`, `not_firstCountableTopology_of_towerNumber_ne`).
+- `TopologyByExample/Spaces/FranklinRajagopalanPower.lean`: its countable power
+  `ℕ → FranklinRajagopalan`: Hausdorff, separable, sequentially compact (instances), not compact,
+  not weakly locally compact; first countable exactly when `𝔱 = ℵ₁` (both directions).
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
