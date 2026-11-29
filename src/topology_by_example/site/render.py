@@ -236,6 +236,13 @@ class Renderer:
         html = md.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
+    def markdown(self, text: str, where: str) -> Markup:
+        """Render Markdown that is not a content body (a Lean docstring): mathematics typeset,
+        links left as written."""
+        stripped, spans = extract_math(text, where)
+        html = markdown.markdown(stripped, extensions=["tables", "fenced_code", "sane_lists"])
+        return Markup(restore_math(html, spans, where))
+
     def inline(self, text: str, where: str) -> Markup:
         """Render a one-line string (a name) with math; no block elements, no links."""
         stripped, spans = extract_math(text, where)

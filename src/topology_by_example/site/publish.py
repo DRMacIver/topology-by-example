@@ -74,8 +74,9 @@ class Exclusions:
 
 
 def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple[str, str]]]:
-    """Spaces whose whole row is determined by Lean-verified material (and whose arguments are
-    listed), in ``order``; and (id, reason) for the others."""
+    """Spaces whose whole row over the main properties is determined by Lean-verified material
+    (and whose arguments are listed), in ``order``; and (id, reason) for the others. Facts
+    (secondary properties) are not required: a page shows those that are Lean-verified."""
     listed: list[str] = []
     excluded: list[tuple[str, str]] = []
     for sid in order:
@@ -85,7 +86,7 @@ def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple
             excluded.append((sid, "built from unlisted space(s) " + ", ".join(missing_args)))
             continue
         row = space_row(pub, sid)
-        missing = [p for p in pub.properties
+        missing = [p for p in pub.main_properties
                    if p not in row.derivations
                    and not (p in sp.values and sp.values[p].value == "independent")]
         if missing:

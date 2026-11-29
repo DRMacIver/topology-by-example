@@ -5,12 +5,11 @@
 <div class="table-scroll" role="region" aria-labelledby="cap" tabindex="0">
 <table class="detail">
   <caption id="cap">Every space, with its construction</caption>
-  <thead><tr><th scope="col">Space</th><th scope="col">Construction</th><th scope="col">Book</th></tr></thead>
+  <thead><tr><th scope="col">Space</th><th scope="col">Construction</th></tr></thead>
   <tbody>
   {% for sid in site.space_order %}{% set sp = site.c.spaces[sid] %}
     <tr><th scope="row">{{ site.link("space", sid, root) }}</th>
-    <td>{% if sp.operator %}{{ site.expr_html((sp.operator, sp.args), root) }}{% else %}base{% endif %}</td>
-    <td>{% for n in sp.cross_ids.get("steen-seebach") or [] %}Ex. {{ n }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
+    <td>{% if sp.operator %}{{ site.expr_html((sp.operator, sp.args), root) }}{% else %}defined directly{% endif %}</td>
     </tr>
   {% endfor %}
   </tbody>

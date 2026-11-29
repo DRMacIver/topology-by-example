@@ -264,6 +264,50 @@ table.rows tr.k-expected td.answer, table.rows tr.k-open td.answer { color: var(
 details.open-ex { margin: 0.3rem 0; font-family: var(--sans); font-size: 0.92rem; }
 details.open-ex summary { cursor: pointer; padding: 0.2rem 0; }
 
+/* ----- "See it in Lean", facts and references */
+
+.see-lean { font-family: var(--sans); font-size: 0.85rem; white-space: nowrap; }
+.see-lean::after { content: " →"; }
+.see-lean-group { font-family: var(--sans); font-size: 0.85rem; }
+.see-lean-group .see-lean::after { content: ""; }
+.see-lean-line { margin: 0.2rem 0 1rem; }
+ul.facts-list { font-family: var(--sans); font-size: 0.95rem; }
+.references { margin-top: 2.5rem; }
+ul.refs { font-size: 0.95rem; padding-left: 1.2rem; }
+.ref-note { color: var(--muted); }
+.proof-refs { font-size: 0.9rem; color: var(--muted); }
+.proof-refs .refs-label { margin: 0.6rem 0 0; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.proof-refs ul.refs { margin-top: 0.2rem; }
+table.rows-mini { width: auto; }
+
+/* ----- the Lean library pages */
+
+pre.lean { font-family: var(--mono); font-size: 0.84rem; line-height: 1.45; background: var(--surface);
+  border: 1px solid var(--rule); border-radius: 4px; padding: 0.6rem 0.8rem; margin: 0.5rem 0;
+  white-space: pre-wrap; overflow-wrap: anywhere; max-width: var(--wide); }
+pre.lean code { font-size: 1em; }
+pre.lean a { text-decoration: none; }
+pre.lean a:hover { text-decoration: underline; }
+pre.lean-statement { font-size: 0.9rem; border-left: 3px solid var(--accent); }
+pre.lean-context { color: var(--muted); background: transparent; font-size: 0.8rem; }
+.lk { font-weight: 600; }
+.lc { color: var(--muted); font-style: italic; }
+.ls { color: var(--accent-visited); }
+.ln, .lo { color: var(--muted); }
+.lean-decl { border-top: 1px solid var(--rule); margin-top: 1.4rem; padding-top: 0.2rem; scroll-margin-top: 1rem; }
+.lean-decl:target { background: linear-gradient(to right, var(--target), transparent 60%); }
+.decl-head { font-size: 1.05rem; margin: 0.8rem 0 0.2rem; }
+.decl-head code { font-size: 0.92em; overflow-wrap: anywhere; }
+.decl-kind { font-family: var(--sans); font-size: 0.8rem; font-weight: 500; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.decl-fullname { font-family: var(--mono); font-size: 0.78rem; color: var(--muted); margin: 0; overflow-wrap: anywhere; }
+.decl-doc p { margin: 0.4rem 0; }
+.decl-uses { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+details.lean-proof summary, details.lean-imports summary { cursor: pointer; font-family: var(--sans); font-size: 0.85rem; color: var(--accent); }
+.lean-modname { font-family: var(--mono); font-size: 0.8rem; overflow-wrap: anywhere; }
+.kind .lean-modname { text-transform: none; letter-spacing: 0; }
+ul.lean-modules li { margin: 0.5rem 0; }
+.lean-summary { font-size: 0.95rem; }
+
 /* ----- small screens */
 
 @media (max-width: 40rem) {

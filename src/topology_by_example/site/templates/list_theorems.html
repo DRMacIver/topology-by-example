@@ -9,7 +9,7 @@
 {% for oid in site.c.operators|sort %}
 {% set ots = ts|selectattr("operator", "equalto", oid)|list %}
 {% if ots %}
-<h2>Transfer theorems: {{ site.link("operator", oid, root) }}</h2>
+<h2>Constructions: {{ site.link("operator", oid, root) }}</h2>
 <ul class="theorems">{% for t in ots %}{{ m.theorem_item(t) }}{% endfor %}</ul>
 {% endif %}
 {% endfor %}

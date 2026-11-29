@@ -1,6 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Operators{% endblock %}
+{% block title %}Constructions{% endblock %}
 {% block main %}
-<h1>Operators</h1>
-<ul>{% for oid in site.c.operators|sort %}{% set o = site.c.operators[oid] %}<li>{{ site.link("operator", oid, root) }} — arity {{ o.arity }}{% if o.lean %}, Lean <code>{{ o.lean }}</code>{% endif %}</li>{% endfor %}</ul>
+<h1>Constructions</h1>
+<p>Ways of building new spaces from old ones.</p>
+<ul>{% for oid in site.c.operators|sort %}{% set o = site.c.operators[oid] %}<li>{{ site.link("operator", oid, root) }}: {{ site.operator_formula(oid, ["X", "Y", "Z", "W"][:o.arity] if o.arity <= 4 else []) }}</li>{% endfor %}</ul>
 {% endblock %}

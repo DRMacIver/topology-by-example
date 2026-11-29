@@ -3,21 +3,17 @@
 {% set t = rec %}
 {% block title %}{{ site.plain("theorem", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">{{ "Implication" if t.kind == "implication" else "Transfer theorem" }} <code>{{ rid }}</code></p>
+<p class="kind">Theorem</p>
 <h1>{{ site.name("theorem", rid) }}</h1>
 
 <p class="statement">{{ site.statement_html(t, root) }}</p>
+{% if site.lean_href("theorem", rid, root) %}<p class="see-lean-line">{{ site.see_lean("theorem", rid, root) }}</p>{% endif %}
 
 <dl class="facts">
-  <div><dt>Verified</dt><dd>{% if t.status == "lean" %}{{ site.lean_proof_html(t.lean, root, rid ~ ":") }}{% else %}{{ site.draft_html(t.status) }}{% endif %}</dd></div>
+  {% if t.status != "lean" %}<div><dt>Status</dt><dd>{{ site.draft_html(t.status) }}</dd></div>{% endif %}
   <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
-  {% if t.kind == "transfer" %}<div><dt>Operator</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
-  {% set ml = t.cross_ids.get("mathlib") %}
-  {% if ml %}<div><dt>Mathlib</dt><dd>{{ site.lean_decl_html(ml, root) }}</dd></div>{% endif %}
-  {% set pbs = t.cross_ids.get("pi-base") or [] %}
-  {% if pbs %}<div><dt>π-Base</dt><dd>{% for i in pbs %}<a href="{{ site.pibase_url('T', i) }}">{{ i }}</a>{% if not loop.last %}, {% endif %}{% endfor %} <span class="muted">(a chain of π-Base theorems giving this one)</span></dd></div>{% endif %}
+  {% if t.kind == "transfer" %}<div><dt>Construction</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
 </dl>
-{{ m.citations(t.sources) }}
 
 <div class="prose">
 {{ site.body(t.body, t.path, root) }}
@@ -26,24 +22,25 @@
 {% set uses = site.theorem_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used by any row or derived value yet.</p>{% endif %}
-  {% if uses.refuted %}
-  <h3>Rows it rules out</h3>
-  <p>The slice algorithm cites this theorem (the smallest one violated) for {{ uses.refuted|length }} row{{ "s" if uses.refuted|length != 1 }}:</p>
-  <p class="codes">{% for sid, rv in uses.refuted %}<a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}"><code>{{ rv.row }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
-  {% endif %}
-  {% if uses.witnessed %}
-  <h3>Witnesses it evaluates</h3>
-  <p>Used to compute the row of the example for {{ uses.witnessed|length }} row{{ "s" if uses.witnessed|length != 1 }}:</p>
-  <p class="codes">{% for sid, rv in uses.witnessed %}<a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}"><code>{{ rv.row }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
-  {% endif %}
+  {% if not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used yet.</p>{% endif %}
+  {% for sid, rvs in uses.refuted_by_slice %}
+  <h3>Combinations it rules out</h3>
+  <p>In the table of {{ site.link("slice", sid, root) }}, this is the theorem cited for {{ rvs|length }} impossible combination{{ "s" if rvs|length != 1 }} of the properties:</p>
+  {{ m.row_list(sid, rvs, "Combinations ruled out by this theorem", "ref-" ~ sid) }}
+  {% endfor %}
+  {% for sid, rvs in uses.witnessed_by_slice %}
+  <h3>Examples it describes</h3>
+  <p>Used to work out the properties of the example for {{ rvs|length }} combination{{ "s" if rvs|length != 1 }} in the table of {{ site.link("slice", sid, root) }}:</p>
+  {{ m.row_list(sid, rvs, "Combinations whose example this theorem describes", "wit-" ~ sid) }}
+  {% endfor %}
   {% if uses.derived %}
-  <h3>Values it derives</h3>
+  <h3>Properties of spaces it gives</h3>
   <ul>
   {% for cell in uses.derived %}
-    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.name('property', cell.property) }}</a> {{ site.value_html(cell.value) }} {{ site.draft_html(cell.status) }}</li>
+    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.predicate(cell.property, cell.value == "true", subject="it") }}</a> {{ site.draft_html(cell.status) }}</li>
   {% endfor %}
   </ul>
   {% endif %}
 </section>
+{{ m.references(t) }}
 {% endblock %}

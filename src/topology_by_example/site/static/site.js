@@ -63,9 +63,9 @@
         if (st) st.textContent = b.checked ? "true" : "false";
       });
       var r = data.rows[code];
-      if (!r) { out.textContent = "No answer for row " + code + "."; return; }
+      if (!r) { out.textContent = "No answer for this combination."; return; }
       if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([out]);
-      out.innerHTML = '<p><code>' + code + '</code> ' + r.html +
+      out.innerHTML = '<p>' + r.html +
         ' · <a class="show-row" href="#row-' + code + '">show in the table</a></p>';
       typeset(out);
     }

@@ -15,7 +15,7 @@ from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.build import MARKER, MATHJAX_CDN, MATHJAX_CDN_INTEGRITY
 from topology_by_example.site.check import check_site, external_resources, internal_links, parse_page
-from topology_by_example.site.lean_index import scan_lean
+from topology_by_example.site.lean_pages import parse_module
 from topology_by_example.site.render import extract_math, lint_tex, math_html
 from topology_by_example.slices import decide, parse_row, result_json, row_str
 
@@ -289,7 +289,7 @@ def test_markdown_does_not_mangle_tex(tmp_path):
     assert "fontPath: '[mathjax]/../mathjax-newcm-font'" in html
     assert "<noscript>" in html and 'class="tex-ignore"' in html
     about = (res.out / "about.html").read_text(encoding="utf-8")
-    assert src not in about and "<noscript>" not in about and "MathJax" not in about
+    assert src not in about and "<noscript>" not in about and "window.MathJax" not in about
 
 
 def test_mathjax_cdn_option(tmp_path):
@@ -368,14 +368,222 @@ def test_check_site_reports_problems(tmp_path):
     assert parse_page(tmp_path / "b.html").ids == {"y"}
 
 
-def test_scan_lean(tmp_path):
-    d = tmp_path / "lean" / "Pkg"
-    d.mkdir(parents=True)
-    (d / "A.lean").write_text(
-        "namespace Foo.Bar\n\n@[simp] theorem baz : True := trivial\n\nsection\nlemma qux : True := trivial\nend\n"
-        "end Foo.Bar\n\ntheorem top : True := trivial\n"
-    )
-    found = scan_lean(tmp_path)
-    assert found["Foo.Bar.baz"].line == 3
-    assert found["Foo.Bar.qux"].path == "lean/Pkg/A.lean"
-    assert "top" in found
+LEAN_SAMPLE = """/-
+Copyright (c) 2026 Someone. All rights reserved.
+-/
+module
+
+public import Mathlib.Topology.Basic
+
+/-!
+# A sample module
+
+Prose with `Foo.Bar.baz` in code.
+-/
+
+@[expose] public noncomputable section
+
+open Set Filter
+
+namespace Foo.Bar
+
+/-- A docstring. -/
+@[simp] theorem baz : True := trivial
+
+section Inner
+
+variable {X : Type*}
+
+/-- A lemma with a `let` in its statement. -/
+private lemma qux : ∃ o : Nat, letI := o; o = o := by
+  exact ⟨0, rfl⟩
+
+end Inner
+
+/-- A short definition. -/
+noncomputable def f : Nat → Nat
+  | 0 => 1
+  | n + 1 => f n
+
+/-- A structure. -/
+structure S : Type where
+  /-- A field. -/
+  x : Nat
+  deriving Repr
+
+inductive T where
+  | a
+  | b
+
+instance instFoo : Inhabited S where
+  default := ⟨0⟩
+
+instance [Inhabited Nat] : Inhabited T := ⟨T.a⟩
+
+abbrev G : Type := Nat
+
+/-! ### Later section -/
+
+-- a label
+example : True := baz
+
+end Foo.Bar
+
+theorem _root_.top : True := trivial
+"""
+
+
+def test_lean_parser():
+    m = parse_module(LEAN_SAMPLE, "TopologyByExample.Sample", "lean/TopologyByExample/Sample.lean")
+    assert m.title == "A sample module"
+    assert m.imports == ["Mathlib.Topology.Basic"]
+    decls = {d.name or d.anchor: d for d in m.decls}
+    assert set(decls) >= {"Foo.Bar.baz", "Foo.Bar.qux", "Foo.Bar.f", "Foo.Bar.S", "Foo.Bar.T", "Foo.Bar.instFoo",
+                          "Foo.Bar.G", "top"}
+    baz = decls["Foo.Bar.baz"]
+    assert baz.kind == "theorem" and baz.doc == "A docstring." and baz.statement.startswith("@[simp] theorem baz")
+    assert baz.proof.strip() == ":= trivial" and baz.opens == ("Set", "Filter")
+    qux = decls["Foo.Bar.qux"]
+    assert qux.kind == "lemma" and "letI := o; o = o" in qux.statement and qux.proof.startswith(":= by")
+    assert decls["Foo.Bar.f"].proof.lstrip().startswith("| 0 => 1")
+    assert decls["Foo.Bar.S"].proof is None and "deriving Repr" in decls["Foo.Bar.S"].statement
+    assert decls["Foo.Bar.instFoo"].proof.startswith("where")
+    anon = [d for d in m.decls if d.kind == "instance" and d.name is None]
+    assert len(anon) == 1 and anon[0].anchor.startswith("l")
+    ex = [d for d in m.decls if d.kind == "example"][0]
+    assert ex.label == "-- a label" and ex.namespace == "Foo.Bar"
+    assert [i.text for i in m.items if i.kind == "doc"][1] == "### Later section"
+    assert any(i.kind == "context" and "variable" in i.text for i in m.items)
+
+
+def _toy_lean(root: Path, content: Path, drop: str | None = None) -> Path:
+    """A Lean library for the fixture: one hand-written module with the declaration that proves
+    alpha-implies-beta, and a generated content check stating every other lean-status item."""
+    from topology_by_example.content import load_content
+
+    c = load_content(content)
+    lib = root / "lean" / "TopologyByExample"
+    (lib / "Spaces").mkdir(parents=True)
+    (lib / "Generated").mkdir(parents=True)
+    (lib / "Spaces" / "Toy.lean").write_text(
+        "/-!\n# Toy spaces\n\nThe toy library; see `TopologyByExample.Toy.alpha_beta`.\n-/\n\n"
+        "namespace TopologyByExample.Toy\n\n/-- Alpha implies beta. -/\ntheorem alpha_beta : True := by\n  trivial\n\n"
+        "end TopologyByExample.Toy\n")
+    lines = ["/-!\n# Check\n-/\n", "namespace TopologyByExample.Generated.ContentCheck\n"]
+    for pid in c.properties:
+        lines.append(f"-- {pid}\nexample : Prop := True\n")
+    for oid in c.operators:
+        lines.append(f"-- {oid}\nexample : Prop := True\n")
+    for sid, sp in c.spaces.items():
+        lines.append(f"-- {sid}\nexample : Prop := True\n")
+        for pid, v in sp.values.items():
+            if v.status == "lean" and f"{sid}/{pid}" != drop:
+                lines.append(f"-- {sid}: {pid} = {v.value}\nexample : True := TopologyByExample.Toy.alpha_beta\n")
+    for tid, t in c.theorems.items():
+        if t.status == "lean" and tid != drop:
+            lines.append(f"-- {tid}: {t.name}\nexample : True := trivial\n")
+    lines.append("end TopologyByExample.Generated.ContentCheck\n")
+    (lib / "Generated" / "ContentCheck.lean").write_text("\n".join(lines))
+    return root / "lean"
+
+
+def test_lean_pages_and_see_it_in_lean(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    thm = content / "theorems" / "alpha-implies-beta.md"
+    thm.write_text(thm.read_text().replace("lean: instance", "lean: TopologyByExample.Toy.alpha_beta"))
+    lean = _toy_lean(tmp_path, content)
+    res = build_site(tmp_path / "site", content, SiteConfig(lean_dir=lean), with_sources=False)
+    out = res.out
+    assert check_site(out) == []
+    assert (out / "lean" / "index.html").is_file()
+    toy = (out / "lean" / "Spaces" / "Toy.html").read_text(encoding="utf-8")
+    assert 'id="TopologyByExample.Toy.alpha_beta"' in toy
+    assert '<details class="lean-proof"><summary>Proof</summary>' in toy
+    assert "<h1>Toy spaces</h1>" in toy and 'href="../../lean/Spaces/Toy.html#TopologyByExample.Toy.alpha_beta"><code>' in toy
+    assert 'On this site: <a href="../../theorems/alpha-implies-beta.html">' in toy
+    page = (out / "theorems" / "alpha-implies-beta.html").read_text(encoding="utf-8")
+    assert '<a class="see-lean" href="../lean/Spaces/Toy.html#TopologyByExample.Toy.alpha_beta">See it in Lean</a>' in page
+    s110 = (out / "spaces" / "s110.html").read_text(encoding="utf-8")
+    assert 'href="../lean/Generated/ContentCheck.html#check-s110--alpha"' in s110
+    check = (out / "lean" / "Generated" / "ContentCheck.html").read_text(encoding="utf-8")
+    assert 'id="check-s110--alpha"' in check and 'id="check-sum-alpha"' in check
+    # every "See it in Lean" link lands on a declaration block (or a module page)
+    for p in out.rglob("*.html"):
+        for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
+            path, _, frag = href.partition("#")
+            target = (p.parent / path).resolve()
+            assert target.is_file(), (p, href)
+            if frag:
+                assert f'<section class="lean-decl" id="{frag}"' in target.read_text(encoding="utf-8"), (p, href)
+    # without a library (the default for a fixture) there are no Lean pages and no links
+    plain = build_site(tmp_path / "plain", content, with_sources=False)
+    assert not (plain.out / "lean").exists()
+    assert "see-lean" not in (plain.out / "theorems" / "alpha-implies-beta.html").read_text(encoding="utf-8")
+
+
+def test_missing_lean_declaration_fails_the_build(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    thm = content / "theorems" / "alpha-implies-beta.md"
+    thm.write_text(thm.read_text().replace("lean: instance", "lean: TopologyByExample.Toy.no_such_theorem"))
+    lean = _toy_lean(tmp_path, content)
+    with pytest.raises(SiteError, match="no_such_theorem"):
+        build_site(tmp_path / "site", content, SiteConfig(lean_dir=lean), with_sources=False)
+    content2 = leanify(_copy_fixture(tmp_path, "content2"))
+    lean2 = _toy_lean(tmp_path / "b", content2, drop="sum-alpha")
+    with pytest.raises(SiteError, match="sum-alpha"):
+        build_site(tmp_path / "site2", content2, SiteConfig(lean_dir=lean2), with_sources=False)
+
+
+def test_prose_lint_runs_in_the_build(tmp_path):
+    """The real content's build lints the prose; the fixture (which talks of slices) opts in here."""
+    with pytest.raises(SiteError, match="prose lint"):
+        build_site(tmp_path / "site", FIXTURE, SiteConfig(lint=True), with_sources=False)
+
+
+def test_facts(tmp_path):
+    """A secondary property is not a column; a space page lists its positive facts and the
+    directly proved negative ones, not the negative ones that merely follow from theorems."""
+    content = leanify(_copy_fixture(tmp_path))
+    (content / "properties" / "delta.md").write_text("---\nname: Delta\nrole: secondary\nlean: ToyDelta X\n---\nToy delta.\n")
+    (content / "properties" / "epsilon.md").write_text("---\nname: Epsilon\nrole: secondary\nlean: ToyEps X\n---\nToy epsilon.\n")
+    (content / "theorems" / "delta-implies-alpha.md").write_text(
+        "---\nname: Delta implies alpha\nkind: implication\nhypotheses: [delta]\nconclusion: alpha\nstatus: lean\n"
+        "lean: instance\n---\nToy.\n")
+    (content / "spaces" / "s110" / "delta.md").write_text("---\nvalue: true\nstatus: lean\nlean: Toy.d\n---\nToy fact.\n")
+    (content / "spaces" / "s110" / "epsilon.md").write_text("---\nvalue: false\nstatus: lean\nlean: Toy.e\n---\nToy fact.\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    assert check_site(res.out) == []
+
+    def listed(sid):
+        html = (res.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        block = re.search(r'<ul class="facts-list">(.*?)</ul>', html, re.S)
+        return re.findall(r'href="#p-([a-z0-9-]+)"', block.group(1)) if block else []
+
+    assert listed("s110") == ["delta", "epsilon"]  # positive first, then the directly proved negative
+    assert listed("s011") == []  # "not delta" follows from theorems: not listed
+    assert "delta" not in res.site.property_order
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    assert "properties/delta.html" not in grid_html
+    prop = (res.out / "properties" / "delta.html").read_text(encoding="utf-8")
+    assert 'href="../spaces/s110.html#p-delta"' in prop and "Every space" not in prop
+    plist = (res.out / "properties" / "index.html").read_text(encoding="utf-8")
+    assert plist.index("properties/alpha.html") < plist.index('id="secondary"') < plist.index("properties/delta.html")
+
+
+def test_references_section(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    p = content / "properties" / "alpha.md"
+    p.write_text(p.read_text().replace("lean: ToyAlpha X\n", "lean: ToyAlpha X\nreferences:\n"
+                                       "  - {source: pi-base, locator: P000001}\n  - {source: toy, locator: \"p. 3\", note: definition}\n"))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "properties" / "alpha.html").read_text(encoding="utf-8")
+    refs = re.search(r'<section class="references".*?</section>', html, re.S).group(0)
+    assert 'π-Base, <a href="https://topology.pi-base.org/properties/P000001">P000001</a>' in refs
+    assert "toy, p. 3" in refs and "(definition)" in refs
+    assert "references" not in (res.out / "properties" / "beta.html").read_text(encoding="utf-8").split("<main", 1)[1]
+
+
+def test_no_internal_ids_in_fixture_pages(built):
+    for p in built.out.rglob("*.html"):
+        html = p.read_text(encoding="utf-8")
+        assert "<code>" not in html.split("<main", 1)[1], p

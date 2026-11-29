@@ -42,7 +42,7 @@ open TopologyByExample.Slices
 
 namespace TopologyByExample.Generated.SliceCheck
 
-/-! ## Slice `s1`: S1: countability, metrizability and the Hausdorff property -/
+/-! ## Slice `s1`: Countability, metrizability and the Hausdorff property -/
 
 section S1
 

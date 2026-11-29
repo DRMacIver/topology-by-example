@@ -2,18 +2,24 @@
 {% block title %}Properties{% endblock %}
 {% block main %}
 <h1>Properties</h1>
+<p>The properties every space here is settled on: each space page gives each one’s value, with its proof.</p>
 <div class="table-scroll" role="region" aria-labelledby="cap" tabindex="0">
 <table class="detail">
-  <caption id="cap">Every property, with its Lean expression and cross-references</caption>
-  <thead><tr><th scope="col">Property</th><th scope="col">Lean</th><th scope="col">π-Base</th><th scope="col">Theorems</th></tr></thead>
+  <caption id="cap">The properties of the systematic tables</caption>
+  <thead><tr><th scope="col">Property</th><th scope="col">Theorems</th></tr></thead>
   <tbody>
-  {% for p in site.property_order %}{% set rec = site.c.properties[p] %}
+  {% for p in site.property_order %}
     <tr><th scope="row">{{ site.link("property", p, root) }}</th>
-    <td>{% if rec.lean %}<code>{{ rec.lean }}</code>{% else %}—{% endif %}</td>
-    <td>{% set pb = rec.cross_ids.get("pi-base") %}{% if pb %}<a href="{{ site.pibase_url('P', pb) }}">{{ pb }}</a>{% else %}—{% endif %}</td>
     <td>{{ site.theorems_for_property(p)|length }}</td></tr>
   {% endfor %}
   </tbody>
 </table>
 </div>
+{% set sec = site.c.secondary_properties|sort %}
+{% if sec %}
+<h2 id="secondary">Properties used in proofs</h2>
+<p>Properties used along the way in proofs (for example, compactness of a space on the way to its Lindelöf
+property); they are not part of the systematic tables. A space page lists those it has under Facts.</p>
+<ul>{% for p in sec %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul>
+{% endif %}
 {% endblock %}

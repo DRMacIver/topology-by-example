@@ -33,6 +33,7 @@ from ..content import (
     Content,
     Expr,
     Theorem,
+    all_facts,
     evaluate,
     grid,
     grid_totals,
@@ -41,13 +42,13 @@ from ..content import (
     validate_content,
 )
 from ..slices import Refuted, check_slice, row_str, slice_theorems
+from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
-from .lean_index import find_comment_line, scan_lean
+from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
 from .publish import Exclusions, classify_row, expr_leaves, lean_only, listed_spaces
-from .render import EXCLUDED, Renderer, SiteError
+from .render import EXCLUDED, Renderer, SiteError, math_html
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
-GENERATED_CHECK = "lean/TopologyByExample/Generated/ContentCheck.lean"
 PIBASE_SITE = "https://topology.pi-base.org"
 MATHLIB_REPO = "https://github.com/leanprover-community/mathlib4"
 
@@ -91,9 +92,11 @@ def _is_url(src: str) -> bool:
 
 _HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
 
-#: Display notation for operators in witness expressions: an infix symbol by operator id. An
-#: operator without one is written as ``Name(arg, ...)``.
-INFIX = {"sum": "+", "product": "×"}
+#: Display notation for operators in witness expressions: an infix symbol by operator id (as the
+#: prose writes them: $X \sqcup Y$, $X \times Y$). An operator without one is written as
+#: ``Name(arg, ...)``.
+INFIX = {"sum": "⊔", "product": "×"}
+TEX_INFIX = {"sum": r"\sqcup", "product": r"\times"}
 
 #: The two non-verified states a reader can meet (rare; work in progress only).
 OPEN_MARK, EXPECTED_MARK = "?", "◌"
@@ -118,6 +121,13 @@ class SiteConfig:
     every page (local review only; never for publishing). The default publishing build lists only
     Lean-verified results (see :mod:`.publish`).
     ``strict``: fail if any row or grid cell is not verified (expected or open).
+    ``lean_dir``: the Lean project whose library ``TopologyByExample`` is presented as reading
+    pages, linked from every result by "See it in Lean"; ``"auto"`` (the default) means the
+    repository's ``lean/`` when building the repository's own ``content/``, and none otherwise
+    (e.g. for a synthetic fixture). With a library, every Lean declaration the content names must
+    be found in it (or, for Mathlib's, be stated in the generated content check).
+    ``lint``: run the prose lint (``content_lint``) and fail on any finding; ``None`` (the
+    default) means: when building the repository's own ``content/``.
     """
 
     source_base_url: str | None = None
@@ -126,6 +136,8 @@ class SiteConfig:
     mathjax: tuple[str, str | None] = (MATHJAX_VENDORED, None)
     drafts: bool = False
     strict: bool = False
+    lean_dir: Path | str | None = "auto"
+    lint: bool | None = None
 
 
 @dataclass
@@ -141,10 +153,12 @@ class Sources:
     pibase_disagreements: list[dict] = field(default_factory=list)  # steen-seebach--pi-base/disagreements.yaml
     pibase_snapshot: dict = field(default_factory=dict)
     mathlib_snapshot: dict = field(default_factory=dict)
+    ref_ctx: ReferenceContext = field(default_factory=ReferenceContext)
 
 
 def load_sources() -> Sources:
     from ..content import book_claims, load_references
+    from ..content_references import load_reference_context
     from ..slices import load_pinned
     from ..sources import load_source
 
@@ -168,6 +182,7 @@ def load_sources() -> Sources:
         pibase_disagreements=load_pibase_disagreements(STEEN_SEEBACH_PIBASE / DISAGREEMENTS_FILE),
         pibase_snapshot=yaml.safe_load(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
         mathlib_snapshot=yaml.safe_load(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
+        ref_ctx=load_reference_context(),
     )
 
 
@@ -207,7 +222,10 @@ class Site:
         self.config = config
         self.src = sources
         self.repo_root = repo_root.resolve()
-        self.lean_decls = scan_lean(self.repo_root)
+        lean_dir = config.lean_dir
+        if lean_dir == "auto":
+            lean_dir = self.repo_root / "lean" if c.root.resolve() == CONTENT_DIR.resolve() else None
+        self.lean_dir = Path(lean_dir).resolve() if lean_dir is not None else None
         self.mathlib_decls = {}
         if sources.refs is not None and sources.refs.mathlib_crosswalk is not None:
             from ..content import mathlib_declarations
@@ -225,7 +243,9 @@ class Site:
         self.env.filters["json_script"] = json_script
         self.pages: dict[str, str] = {}
         self.exclusions = Exclusions()
+        self._load_lean()
         self._compute()
+        self._resolve_lean_links()
 
     # ----- computed views
 
@@ -250,6 +270,10 @@ class Site:
         c = self.c
         self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
         self.cell = {(x.space, x.property): x for x in self.cells}
+        # facts (values of secondary properties): all of them can be premises of a derivation
+        self.fact_cells = all_facts(c)
+        self.cell.update({(x.space, x.property): x for x in self.fact_cells})
+        self._compute_facts()
         for x in grid(full):
             if x.status != "lean":
                 state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
@@ -273,11 +297,54 @@ class Site:
         self.featured = featured
 
     def _property_order(self) -> list[str]:
+        """The main properties: the slices' in slice order, then the rest by id."""
+        main = self.c.main_properties
         out: list[str] = []
         for s in sorted(self.c.slices.values(), key=lambda s: s.id):
-            out += [p for p in s.properties if p not in out and p in self.c.properties]
-        out += sorted(p for p in self.c.properties if p not in out)
+            out += [p for p in s.properties if p not in out and p in main]
+        out += sorted(p for p in main if p not in out)
         return out
+
+    @staticmethod
+    def fact_listed(cell: Cell) -> bool:
+        """Which facts a space page lists in its Facts section: every positive one (proved directly
+        or following from theorems), and the negative or independent ones proved directly (a
+        negative fact that merely follows from theorems, such as "not finite", is not listed)."""
+        if cell.value == "true":
+            return True
+        d = cell.derivation
+        return cell.value in ("false", "independent") and (cell.value == "independent" or (d is not None and d.asserted))
+
+    def _compute_facts(self) -> None:
+        """The facts each space page lists, and the facts it shows a section for: the listed ones
+        plus every fact a shown derivation uses as a premise (so that every premise link resolves)."""
+        self.listed_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
+        for x in self.fact_cells:
+            if x.value != "unknown" and self.fact_listed(x):
+                self.listed_facts[x.space].append(x)
+        shown = {(x.space, x.property) for xs in self.listed_facts.values() for x in xs}
+        todo = [x for x in self.cells] + [x for xs in self.listed_facts.values() for x in xs]
+        while todo:
+            x = todo.pop()
+            d = x.derivation
+            if d is None or d.asserted:
+                continue
+            for subj, q, _ in d.premises:
+                key = (subj, q)
+                if key not in shown and key in self.cell and not self.c.properties[q].main:
+                    shown.add(key)
+                    todo.append(self.cell[key])
+        self.shown_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
+        for sid in self.c.spaces:
+            listed = self.listed_facts[sid]
+            rest = [x for x in self.fact_cells if x.space == sid and (sid, x.property) in shown and x not in listed]
+            self.shown_facts[sid] = listed + rest
+
+    def spaces_with_fact(self, pid: str, value: bool) -> list[Cell]:
+        """The listed spaces whose Facts section lists the secondary property ``pid`` with ``value``."""
+        want = "true" if value else "false"
+        return [x for sid in self.space_order for x in self.listed_facts.get(sid, [])
+                if x.property == pid and x.value == want]
 
     @staticmethod
     def _space_order(c: Content) -> list[str]:
@@ -445,7 +512,7 @@ class Site:
         result = self.operator_formula(op.id, vars_)
         if t.rule is not None:
             p = self.literal_html(t.rule_property, True, root)
-            args = _and_list([Markup(f"<var>{v}</var>") for v in vars_])
+            args = _and_list([_var(v) for v in vars_])
             both = "both " if op.arity == 2 else ("all " if op.arity > 2 else "")
             if t.rule == "iff-all":
                 return Markup("{} is {} if and only if {} are {}{}.").format(result, p, args, both, p) if op.arity > 1 \
@@ -458,7 +525,7 @@ class Site:
             pos = [(r, p) for r, p, v in cl if v]
 
             def subj(role: str) -> Markup:
-                return result if role == "result" else Markup(f"<var>{vars_[int(role[3:]) - 1]}</var>")
+                return result if role == "result" else _var(vars_[int(role[3:]) - 1])
 
             hyp = _and_list([Markup("{} is {}").format(subj(r), self.literal_html(p, True, root)) for r, p in neg])
             con = Markup(" or ").join(Markup("{} is {}").format(subj(r), self.literal_html(p, True, root)) for r, p in pos)
@@ -471,11 +538,11 @@ class Site:
         return Markup(" ").join(parts)
 
     def operator_formula(self, oid: str, vars_: list[str]) -> Markup:
+        """The construction applied to variables, as mathematics: $X \\sqcup Y$, $X \\times Y$."""
         op = self.c.operators[oid]
-        v = [Markup(f"<var>{x}</var>") for x in vars_]
-        if oid in INFIX:
-            return Markup(f" {INFIX[oid]} ").join(v)
-        return Markup("{}({})").format(op.name, Markup(", ").join(v))
+        if oid in TEX_INFIX:
+            return Markup(math_html(f" {TEX_INFIX[oid]} ".join(vars_), False, f"operator {oid}"))
+        return Markup("{}({})").format(op.name, Markup(", ").join(_var(x) for x in vars_))
 
     def expr_html(self, e: Expr, root: str, top: bool = True) -> Markup:
         if isinstance(e, str):
@@ -531,36 +598,269 @@ class Site:
     def bool_html(self, b: bool) -> Markup:
         return self.value_html("true" if b else "false", compact=True)
 
-    # ----- Lean references
+    # ----- Lean: the library's reading pages, and "See it in Lean" links
 
-    def lean_decl_html(self, name: str, root: str) -> Markup:
-        loc = self.lean_decls.get(name)
-        if loc is not None:
-            url = self.source_url(loc.path, root, loc.line)
-            return Markup('<a class="lean" href="{}"><code>{}</code></a> <span class="where">({}, line {})</span>').format(
-                url, name, loc.path, loc.line)
-        d = self.mathlib_decls.get(name)
-        if d is not None:
-            url = self.mathlib_module_url(d.module)
-            if url:
-                return Markup('<a class="lean" href="{}"><code>{}</code></a> <span class="where">(Mathlib, <code>{}</code>)</span>'
-                              ).format(url, name, d.module)
-            return Markup("<code>{}</code> <span class=\"where\">(Mathlib, <code>{}</code>)</span>").format(name, d.module)
-        return Markup("<code>{}</code>").format(name)
+    def _load_lean(self) -> None:
+        """Parse the Lean library (if this build presents one) and index its declarations."""
+        self.lean_modules: list[Module] = []
+        self.lean_decl: dict[str, tuple[Module, Decl]] = {}  # full name -> (module, declaration)
+        self.lean_module: dict[str, Module] = {}
+        self.check_anchor: dict[tuple[str, str], str] = {}  # content subject -> anchor in the check
+        self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
+        if self.lean_dir is None:
+            return
+        self.lean_modules = load_library(self.lean_dir, self.repo_root)
+        for m in self.lean_modules:
+            self.lean_module[m.name] = m
+            for d in m.decls:
+                if d.name:
+                    self.lean_decl.setdefault(d.name, (m, d))
+                if m.name == CONTENT_CHECK and d.subject is not None:
+                    self.check_anchor[d.subject] = d.anchor
 
-    def lean_proof_html(self, lean: str | None, root: str, needle: str) -> Markup:
-        """How a ``lean``-status item is proved, and where the generated check states it."""
-        if lean is None:
+    def _lean_target(self, name: str | None, subject: tuple[str, str] | None, where: str) -> tuple[str, str] | None:
+        """(module page, anchor) for a content item proved by ``name`` (a declaration, or
+        ``instance``): our declaration if it is one, else the item's statement in the generated
+        content check. A build with a Lean library fails if neither exists."""
+        if self.lean_dir is None:
+            return None
+        if name and name != "instance" and name in self.lean_decl:
+            m, d = self.lean_decl[name]
+            return m.page, d.anchor
+        if name and name.startswith(LIBRARY + ".") and name not in self.lean_decl and name not in self.lean_module:
+            raise SiteError(f"{where}: Lean declaration {name!r} is not in the Lean library under {self.lean_dir}")
+        if subject is not None and subject in self.check_anchor and CONTENT_CHECK in self.lean_module:
+            return self.lean_module[CONTENT_CHECK].page, self.check_anchor[subject]
+        raise SiteError(f"{where}: no Lean declaration {name!r} and no statement of it in {CONTENT_CHECK} "
+                        "(regenerate it with tools/gen_content_check.py)")
+
+    def _resolve_lean_links(self) -> None:
+        """Every "See it in Lean" target of the listed content, computed once (so that a missing
+        declaration fails the build before any page is written), with the uses of each declaration."""
+        self.lean_links: dict[tuple[str, str], tuple[str, str]] = {}
+        if self.lean_dir is None:
+            return
+        c = self.c
+
+        def add(key, target, label: Markup, href: str) -> None:
+            if target is None:
+                return
+            self.lean_links[key] = target
+            self.decl_uses.setdefault(target, []).append((label, href))
+
+        for tid, t in c.theorems.items():
+            if t.status == "lean":
+                add(("theorem", tid), self._lean_target(t.lean, ("item", tid), f"theorem {tid}"),
+                    Markup("Theorem: {}").format(self.name("theorem", tid)), self.href("theorem", tid))
+        for sid, sp in c.spaces.items():
+            if sp.lean:
+                typ, mod = sp.lean.get("type"), sp.lean.get("module")
+                if typ in self.lean_decl:
+                    target = (self.lean_decl[typ][0].page, self.lean_decl[typ][1].anchor)
+                elif mod in self.lean_module:
+                    target = (self.lean_module[mod].page, "")
+                else:
+                    target = self._lean_target(None, ("item", sid), f"space {sid}")
+                add(("space", sid), target, Markup("Space: {}").format(self.name("space", sid)), self.href("space", sid))
+            for pid, v in sp.values.items():
+                if v.status == "lean":
+                    add(("value", f"{sid}/{pid}"),
+                        self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
+                        self.predicate(pid, v.bool_value is not False, subject=self.name("space", sid)),
+                        self.href("space", sid, f"p-{pid}"))
+        for pid, p in c.properties.items():
+            if p.lean and ("item", pid) in self.check_anchor:
+                add(("property", pid), self._lean_target(None, ("item", pid), f"property {pid}"),
+                    Markup("Property: {}").format(self.name("property", pid)), self.href("property", pid))
+        for oid, o in c.operators.items():
+            if o.lean and ("item", oid) in self.check_anchor:
+                add(("operator", oid), self._lean_target(None, ("item", oid), f"operator {oid}"),
+                    Markup("Operator: {}").format(self.name("operator", oid)), self.href("operator", oid))
+        for sid, s in c.slices.items():
+            lean = s.lean if isinstance(s.lean, dict) else None
+            if not lean:
+                continue
+            for role in ("correctness", "completeness"):
+                name = lean.get(role)
+                if name not in self.lean_decl:
+                    raise SiteError(f"slice {sid}: Lean declaration {name!r} ({role}) is not in the Lean library")
+                m, d = self.lean_decl[name]
+                add(("slice-" + role, sid), (m.page, d.anchor),
+                    Markup("The {} of the decision procedure for {}").format(role, self.name("slice", sid)),
+                    self.href("slice", sid))
+
+    def lean_href(self, kind: str, rid: str, root: str) -> str | None:
+        """Where "See it in Lean" goes for a content item (``kind`` theorem, space, value
+        (``rid`` "space/property"), property, operator, slice-correctness, slice-completeness)."""
+        t = self.lean_links.get((kind, rid))
+        if t is None:
+            return None
+        page, anchor = t
+        return root + page + (f"#{fragment(anchor)}" if anchor else "")
+
+    def see_lean(self, kind: str, rid: str, root: str, text: str = "See it in Lean") -> Markup:
+        href = self.lean_href(kind, rid, root)
+        if href is None:
             return Markup("")
-        what = (Markup("Lean’s instance search") if lean == "instance"
-                else self.lean_decl_html(lean, root))
-        line = find_comment_line(self.repo_root, GENERATED_CHECK, needle)
-        if (self.repo_root / GENERATED_CHECK).is_file():
-            url = self.source_url(GENERATED_CHECK, root, line)
-            check = Markup('; stated and checked in <a href="{}"><code>{}</code></a>').format(url, GENERATED_CHECK.rsplit("/", 1)[1])
+        return Markup('<a class="see-lean" href="{}">{}</a>').format(href, text)
+
+    def literal_text(self, pid: str, value: bool | None) -> Markup:
+        return self.predicate(pid, value is not False)
+
+    def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
+                  initial: bool = False, form: str = "singular") -> Markup:
+        """A property as a predicate of a space, in a sentence: "is (not) compact"; for a
+        property named by a noun phrase, "satisfies (does not satisfy) the countable chain
+        condition", "has (does not have) countable extent". With ``subject``, the clause starts with
+        it; without one, the predicate stands alone ("Compact", "Not regular", "Has countable
+        extent"). With ``root``, the property's name links to its page. ``form`` "plural" ("are
+        compact", "have countable extent") or "infinitive" ("be compact") gives the verb for a
+        plural subject or after "to"."""
+        name = self.c.properties[pid].name.lower()
+        kind = "condition" if name.endswith(" condition") else ("noun" if name.endswith(" extent") else "adj")
+        phrase = self.renderer.inline(self.prop_phrase(pid) if kind == "adj" else name, f"property {pid}")
+        if root is not None:
+            phrase = Markup('<a href="{}">{}</a>').format(root + self.href("property", pid), phrase)
+        if form != "singular":
+            subject = "" if subject is None else subject
+            pos = {"condition": ("satisfy the", "satisfy the"), "noun": ("have", "have"),
+                   "adj": ("are", "be")}[kind][form == "infinitive"]
+            neg = {"condition": "do not satisfy the", "noun": "do not have", "adj": "are not"}[kind]
+            verb = pos if value or form == "infinitive" else neg
+        elif kind == "condition":
+            verb = "satisfies the" if value else "does not satisfy the"
+        elif kind == "noun":
+            verb = "has" if value else "does not have"
         else:
-            check = Markup("")
-        return Markup("Lean proof: {}{}.").format(what, check)
+            verb = ("is" if value else "is not") if subject is not None else ("" if value else "not")
+        text = Markup("{} {}").format(verb, phrase) if verb else phrase
+        if subject is not None:
+            return Markup("{} {}").format(subject, text) if subject != "" else text
+        if initial:
+            s = str(text)
+            if s.startswith("<a "):
+                s = re.sub(r"^(<a [^>]*>)(.)", lambda m: m.group(1) + m.group(2).upper(), s)
+            else:
+                s = s[:1].upper() + s[1:]
+            return Markup(s)
+        return text
+
+    # Lean pages
+
+    def lean_resolver(self, root: str):
+        """Identifier -> URL, for highlighting code on a page at depth ``root``."""
+        decls, mathlib = self.lean_decl, self.mathlib_decls
+
+        def resolve(ident: str, namespace: str, opens: tuple[str, ...]) -> str | None:
+            if ident.startswith("_root_."):
+                cands = [ident[len("_root_."):]]
+            else:
+                ns = namespace.split(".") if namespace else []
+                cands = [".".join(ns[:k] + [ident]) for k in range(len(ns), 0, -1)]
+                cands += [f"{o}.{ident}" for o in reversed(opens)] + [ident]
+            for x in cands:
+                if x in decls:
+                    m, d = decls[x]
+                    return root + m.page + "#" + fragment(d.anchor)
+            for x in cands:
+                if x in mathlib:
+                    url = self.mathlib_module_url(mathlib[x].module)
+                    if url:
+                        return url
+            return None
+
+        return resolve
+
+    def lean_code(self, code: str, root: str, namespace: str, opens: tuple[str, ...], self_href: str | None = None) -> Markup:
+        return highlight(code, self.lean_resolver(root), namespace, opens, self_href)
+
+    def lean_doc(self, text: str, root: str, namespace: str = "", opens: tuple[str, ...] = (), top: bool = False) -> Markup:
+        """A Lean docstring as prose: Markdown, mathematics typeset, identifiers in code linked.
+        For a module's first docstring (``top``), its title heading is dropped (it is the page's
+        title); in later module docstrings, headings become section headings."""
+        text = re.sub(r"\[([^\]\[]+)\]\[[\w-]+\]", r"\1", text)  # [text][bibkey]: no bibliography here
+        if top:
+            text = re.sub(r"^\s*#\s+.+\n?", "", text, count=1)
+        html = str(self.renderer.markdown(text, f"Lean docstring ({namespace or 'root'})"))
+        if top:
+            html = re.sub(r"<(/?)h1>", r"<\1h2>", html)
+        else:
+            html = re.sub(r"<(/?)h[12]>", r"<\1h2>", html)
+            html = re.sub(r"<(/?)h[3-6]>", r"<\1h3>", html)
+        resolve = self.lean_resolver(root)
+
+        def link(m: re.Match) -> str:
+            inner = m.group(1)
+            ident = html_unescape(inner)
+            if re.fullmatch(r"[^\s()\[\]{}:,]+", ident):
+                href = resolve(ident, namespace, opens)
+                if href:
+                    return f'<a href="{escape(href)}"><code>{inner}</code></a>'
+            return m.group(0)
+
+        return Markup(re.sub(r"<code>([^<]*)</code>", link, html))
+
+    def lean_doc_inline(self, text: str, root: str) -> Markup:
+        """A one-line Lean docstring fragment (a module title or summary) as inline prose."""
+        html = str(self.lean_doc(text, root))
+        return Markup(re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S))
+
+    @staticmethod
+    def fragment(anchor: str) -> str:
+        return fragment(anchor)
+
+    @staticmethod
+    def show_body_inline(d: Decl) -> bool:
+        """A short definition is shown whole; proofs (and long definitions) are collapsed."""
+        return d.kind in ("def", "abbrev", "opaque") and (d.proof or "").count("\n") <= 3
+
+    def module_import(self, name: str, root: str) -> Markup:
+        if name in self.lean_module:
+            return Markup('<a href="{}">{}</a>').format(root + self.lean_module[name].page, name)
+        url = self.mathlib_module_url(name)
+        if url:
+            return Markup('<a href="{}">{}</a>').format(url, name)
+        return Markup("{}").format(name)
+
+    def modules_by_role(self) -> list[tuple[str, list[Module]]]:
+        return [(label, [m for m in self.lean_modules if m.role == role]) for role, label in ROLES
+                if any(m.role == role for m in self.lean_modules)]
+
+    def decl_heading(self, m: Module, d: Decl, root: str) -> Markup:
+        """A declaration's heading on its module page."""
+        if d.subject is not None:
+            kind, rid = d.subject
+            return Markup("Checked: {}").format(self.subject_html(kind, rid, root))
+        if d.name:
+            return Markup('<span class="decl-kind">{}</span> <code>{}</code>').format(
+                _KIND_WORD.get(d.kind, d.kind), d.name.rsplit(".", 1)[-1] if d.namespace else d.name)
+        word = _KIND_WORD.get(d.kind, d.kind)
+        return Markup('<span class="decl-kind">{}</span>{}').format(
+            word, Markup(" <span class=\"muted\">{}</span>").format(d.label[3:]) if d.label else "")
+
+    def subject_html(self, kind: str, rid: str, root: str) -> Markup:
+        """The content item a generated check states, named and linked if this build lists it."""
+        if kind == "value":
+            sid, pid = rid.split("/")
+            v = self.full.spaces[sid].values.get(pid) if sid in self.full.spaces else None
+            if v is None:
+                return Markup("{}").format(rid)
+            value = v.bool_value is not False
+            if sid in self.c.spaces and pid in self.c.spaces[sid].values:
+                subject = Markup('<a href="{}">{}</a>').format(root + self.href("space", sid, f"p-{pid}"),
+                                                               self.name("space", sid))
+            else:
+                subject = self.renderer.inline(self.full.spaces[sid].name, sid)
+            return self.predicate(pid, value, subject=subject)
+        for k in ("theorem", "property", "space", "operator"):
+            table = {"theorem": self.full.theorems, "property": self.full.properties, "space": self.full.spaces,
+                     "operator": self.full.operators}[k]
+            if rid in table:
+                word = {"theorem": "theorem", "property": "property", "space": "space", "operator": "operator"}[k]
+                if self.listed(k, rid):
+                    return Markup("{} {}").format(word, self.link(k, rid, root))
+                return Markup("{} {}").format(word, self.renderer.inline(table[rid].name, rid))
+        return Markup("{}").format(rid)
 
     def mathlib_module_url(self, module: str) -> str | None:
         commit = self.src.mathlib_snapshot.get("commit")
@@ -569,15 +869,30 @@ class Site:
         repo = self.src.mathlib_snapshot.get("repository", MATHLIB_REPO)
         return f"{repo}/blob/{commit}/{module.replace('.', '/')}.lean"
 
-    def lean_module_html(self, module: str, root: str) -> Markup:
-        if module.startswith("TopologyByExample"):
-            rel = "lean/" + module.replace(".", "/") + ".lean"
-            if (self.repo_root / rel).is_file():
-                return Markup('<a href="{}"><code>{}</code></a>').format(self.source_url(rel, root), module)
-        url = self.mathlib_module_url(module)
-        if url:
-            return Markup('<a href="{}"><code>{}</code></a>').format(url, module)
-        return Markup("<code>{}</code>").format(module)
+    # ----- references (the bottom of every page)
+
+    def references(self, rec) -> list[RenderedReference]:
+        return record_references(rec, self.src.ref_ctx)
+
+    def reference_html(self, r: RenderedReference) -> Markup:
+        """A conventional citation: "Steen and Seebach, <cite>Counterexamples in Topology</cite>,
+        2nd ed. (1978), Example 48"; a π-Base entry as a link, with its name."""
+        note = Markup("")
+        if r.note:
+            note = Markup(' <span class="ref-note">({})</span>').format(self.renderer.inline(r.note, "reference note"))
+        if r.source == "pi-base":
+            loc = Markup('<a href="{}">{}</a>').format(r.url, r.locator) if r.url else Markup("{}").format(r.locator)
+            name = self.pibase_name(r.locator[:1], r.locator) if r.locator[:1] in ("P", "S") else None
+            named = Markup(": {}").format(self.renderer.inline(name, f"π-Base {r.locator}")) if name else Markup("")
+            return Markup("π-Base, {}{}{}").format(loc, named, note)
+        head = Markup("{}").format(r.short_authors)
+        if r.title:
+            head += Markup(", <cite>{}</cite>").format(r.title)
+        if r.short_edition:
+            head += Markup(", {}").format(r.short_edition)
+        if r.year:
+            head += Markup(" ({})").format(r.year)
+        return Markup("{}, {}{}").format(head, r.locator, note)
 
     # ----- sources
 
@@ -751,9 +1066,22 @@ class Site:
                     refuted.append((sid, rv))
                 if tid in rv.used_theorems:
                     witnessed.append((sid, rv))
-        derived = [x for x in self.cells if x.derivation is not None and x.derivation.theorem == tid]
-        derived.sort(key=lambda x: (self.space_order.index(x.space), self.property_order.index(x.property)))
-        return {"refuted": refuted, "witnessed": witnessed, "derived": derived}
+        cells = self.cells + [x for xs in self.shown_facts.values() for x in xs]
+        derived = [x for x in cells if x.derivation is not None and x.derivation.theorem == tid]
+        order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+        derived.sort(key=lambda x: (self.space_order.index(x.space), order[x.property]))
+        def by_slice(pairs):
+            out: dict[str, list[RowView]] = {}
+            for sid, rv in pairs:
+                out.setdefault(sid, []).append(rv)
+            return list(out.items())
+
+        return {"refuted": refuted, "witnessed": witnessed, "derived": derived,
+                "refuted_by_slice": by_slice(refuted), "witnessed_by_slice": by_slice(witnessed)}
+
+    def row_number(self, sid: str, rv: RowView) -> int:
+        """A row's position in its slice's table (1-based), as the table numbers it."""
+        return self.rows[sid].index(rv) + 1
 
     @property
     def grid_totals(self) -> dict:
@@ -940,6 +1268,10 @@ class Site:
             self.render(self.page_path(kind), f"list_{KIND_DIRS[kind]}.html")
             for rid in table:
                 self.render(self.page_path(kind, rid), tmpl, rid=rid, rec=table[rid])
+        if self.lean_modules:
+            self.render("lean/index.html", "lean_index.html")
+            for mod in self.lean_modules:
+                self.render(mod.page, "lean_module.html", module=mod)
 
     def write(self) -> list[Path]:
         out = self.out
@@ -962,6 +1294,17 @@ class Site:
         return written
 
 
+_KIND_WORD = {"theorem": "theorem", "lemma": "lemma", "def": "definition", "abbrev": "definition",
+              "instance": "instance", "structure": "structure", "class": "class", "inductive": "inductive type",
+              "opaque": "definition", "axiom": "axiom", "example": "check"}
+
+
+def html_unescape(s: str) -> str:
+    import html as _html
+
+    return _html.unescape(s)
+
+
 def json_script(data: Any) -> Markup:
     """JSON safe to embed in a ``<script type="application/json">`` element."""
     text = json.dumps(data, ensure_ascii=False, sort_keys=True)
@@ -974,6 +1317,10 @@ def _and_list(items: list[Markup]) -> Markup:
     if len(items) == 2:
         return Markup("{} and {}").format(*items)
     return Markup(", ").join(items[:-1]) + Markup(" and {}").format(items[-1])
+
+
+def _var(v: str) -> Markup:
+    return Markup(math_html(v, False, "variable"))
 
 
 def _variables(n: int) -> list[str]:
@@ -1010,6 +1357,11 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
     if sources is None:
         sources = load_sources() if with_sources else Sources()
     problems = validate_content(c, sources.refs)
+    lint = config.lint if config.lint is not None else c.root.resolve() == CONTENT_DIR.resolve()
+    if lint:
+        from ..content_lint import lint_content
+
+        problems += lint_content(c)
     if problems:
         raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                         + "\n  ".join(problems))

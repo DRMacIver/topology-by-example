@@ -343,6 +343,7 @@ dependencies = [
     { name = "jinja2" },
     { name = "latex2mathml" },
     { name = "markdown" },
+    { name = "pygments" },
     { name = "python-sat" },
     { name = "pyyaml" },
 ]
@@ -357,6 +358,7 @@ requires-dist = [
     { name = "jinja2", specifier = ">=3.1.6" },
     { name = "latex2mathml", specifier = ">=3.81.1" },
     { name = "markdown", specifier = ">=3.11.4" },
+    { name = "pygments", specifier = ">=2.21.0" },
     { name = "python-sat", specifier = ">=1.9.dev25" },
     { name = "pyyaml", specifier = ">=6.0" },
 ]

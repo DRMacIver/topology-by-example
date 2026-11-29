@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}The Lean library{% endblock %}
+{% block main %}
+<p class="kind">Lean</p>
+<h1>The Lean library</h1>
+<div class="prose">
+<p>The formal counterpart of this site: definitions of the spaces, proofs of their properties and of the theorems, and
+the decision procedure with its proofs of correctness and completeness, in the Lean proof assistant, building on
+Mathlib. Each module is shown with its documentation, then each declaration: what it states, with its proof one click
+away. Every “See it in Lean” link on the site leads to one of these declarations.</p>
+</div>
+{% for label, mods in site.modules_by_role() %}
+<section aria-labelledby="role-{{ loop.index }}">
+  <h2 id="role-{{ loop.index }}">{{ label }}</h2>
+  <ul class="lean-modules">
+  {% for mod in mods %}
+    <li><a href="{{ root }}{{ mod.page }}">{{ site.lean_doc_inline(mod.title, root) }}</a> <span class="muted lean-modname">{{ mod.name }}</span>{% if mod.summary %}<br><span class="lean-summary">{{ site.lean_doc_inline(mod.summary, root) }}</span>{% endif %}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endfor %}
+{% endblock %}

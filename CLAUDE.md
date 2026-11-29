@@ -360,11 +360,20 @@ Lean-verified; otherwise it is *expected* (the content records an answer not yet
 unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
 or cell is expected or open. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
-127.0.0.1 (serving the checkout, so relative links to Lean sources work).
+127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts
+and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
+cites them); a **References** section at the bottom of each page is exactly `record_references` (a value's own
+references sit with its proof). The Lean library `lean/TopologyByExample/**` is presented as reading pages under
+`lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
+with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it
+in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
+`Generated/ContentCheck.lean`. The build fails if a declaration the content names is missing. Reader-facing pages
+other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
+the real-content build runs the prose lint (`SiteConfig.lint`).
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
-time, `lean_index.py` declaration locations, `check.py` HTML/link/anchor checker); Jinja2 templates in
+time, `lean_pages.py` the textual Lean parser and highlighter, `check.py` HTML/link/anchor checker); Jinja2 templates in
 `site/templates/`, hand-written CSS/JS in `site/static/`. MathJax 4.1.3 and its font are vendored in
 `site/static/vendor/` (see LICENSING.md; never edit them) and loaded, on pages with mathematics, from the
 site itself: **a page loads nothing from another host** (`check.external_resources`, tested) and works

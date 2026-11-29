@@ -1,8 +1,9 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m with context %}
 {% set a = rec %}
 {% block title %}{{ site.plain("axiom", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Axiom beyond ZFC <code>{{ rid }}</code></p>
+<p class="kind">Axiom beyond ZFC</p>
 <h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ a.abbreviation }}){% endif %}</h1>
 <dl class="facts">
   <div><dt>Consistency</dt><dd>{{ a.consistency }}</dd></div>
@@ -21,4 +22,5 @@
   </ul>
   {% else %}<p>Nothing uses it yet.</p>{% endif %}
 </section>
+{{ m.references(a) }}
 {% endblock %}

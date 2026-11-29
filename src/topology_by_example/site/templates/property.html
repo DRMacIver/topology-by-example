@@ -3,21 +3,10 @@
 {% set p = rec %}
 {% block title %}{{ site.plain("property", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Property <code>{{ rid }}</code></p>
+<p class="kind">Property</p>
 <h1>{{ site.name("property", rid) }}</h1>
 {% if p.aliases %}<p class="aliases">Also: {% for a in p.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
-
-<dl class="facts">
-  {% if p.lean %}<div><dt>Lean</dt><dd><code>{{ p.lean }}</code>{% if p.cross_ids.get("mathlib") %} — {{ site.lean_decl_html(p.cross_ids["mathlib"], root) }}{% endif %}</dd></div>{% endif %}
-  {% set book = p.cross_ids.get("steen-seebach") %}
-  {% if book %}
-  {% for ed in ["steen-seebach", "steen-seebach-2e"] %}{% set bp = site.book_property(ed, book) %}
-  <div><dt>{{ site.bib_label(ed) }}</dt><dd>{% if bp %}“{{ bp.name }}”{% if bp.aliases %} (also {{ bp.aliases|join(", ") }}){% endif %}{% if bp.defined %}, defined in {{ bp.defined.section }}, p. {{ bp.defined.page }}{% endif %}{% else %}property id <code>{{ book }}</code>{% endif %}</dd></div>
-  {% endfor %}
-  {% endif %}
-  {% set pb = p.cross_ids.get("pi-base") %}
-  {% if pb %}<div><dt>π-Base</dt><dd><a href="{{ site.pibase_url('P', pb) }}">{{ pb }}</a>{% set n = site.pibase_name("P", pb) %}{% if n %} “{{ n }}”{% endif %}</dd></div>{% endif %}
-</dl>
+{% if site.lean_href("property", rid, root) %}<p class="see-lean-line">{{ site.see_lean("property", rid, root) }}</p>{% endif %}
 
 <div class="prose">
 {{ site.body(p.body, p.path, root) }}
@@ -29,6 +18,7 @@
   {% if ts %}<ul class="theorems">{% for t in ts %}{{ m.theorem_item(t) }}{% endfor %}</ul>{% else %}<p>None yet.</p>{% endif %}
 </section>
 
+{% if p.main %}
 <section aria-labelledby="col-h">
   <h2 id="col-h">Every space</h2>
   <div class="table-scroll" role="region" aria-labelledby="col-cap" tabindex="0">
@@ -49,7 +39,26 @@
 
 {% set sls = site.slices_with_property(rid) %}
 {% if sls %}
-<section aria-labelledby="sl-h"><h2 id="sl-h">Slices</h2>
+<section aria-labelledby="sl-h"><h2 id="sl-h">Studied with</h2>
 <ul>{% for s in sls %}<li>{{ site.link("slice", s.id, root) }}</li>{% endfor %}</ul></section>
 {% endif %}
+{% else %}
+{% set has = site.spaces_with_fact(rid, true) %}
+{% set lacks = site.spaces_with_fact(rid, false) %}
+<section aria-labelledby="spaces-h">
+  <h2 id="spaces-h">Spaces</h2>
+  <p>This property is used in proofs along the way; it is not one of the properties of the systematic tables, so
+  only the spaces for which a proof needs it are listed.</p>
+  {% if has %}
+  <h3>Spaces that {{ site.predicate(rid, true, form="plural") }}</h3>
+  <ul>{% for cell in has %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a> <span class="muted">({{ site.how_word(cell)|lower }})</span>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if lacks %}
+  <h3>Spaces proved not to {{ site.predicate(rid, true, form="infinitive") }}</h3>
+  <ul>{% for cell in lacks %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if not has and not lacks %}<p>None yet.</p>{% endif %}
+</section>
+{% endif %}
+{{ m.references(p) }}
 {% endblock %}

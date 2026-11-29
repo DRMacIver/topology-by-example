@@ -16,28 +16,29 @@ treated as a claim with provenance. Where the sources disagree with what is esta
 the <a href="{{ root }}errata.html">errata page</a> records it.</p>
 <p><strong>Results are proved in Lean before they are listed.</strong> Our own definitions, space studies and theorems
 are written in our own words, and every result on this site has been proved in Lean. Each space page proves a few facts
-about the space directly; the rest of its row follows from those by the general theorems (implications, and transfer
-theorems for constructions such as sums and products), and the page shows how.</p>
-<p><strong>Slices.</strong> Properties are studied in slices. For a slice, an <em>algorithm</em> takes any row (a
-true/false assignment to the slice’s properties) and returns either the smallest theorem that rules it out or an
-example built from a small library of base spaces with operators such as the disjoint sum. A check run on every build
-verifies each answer: every refutation really violates its theorem, and every example really has exactly the row,
-computed through the transfer theorems. The goal is a Lean proof that the algorithm is correct for every row.</p>
+about the space directly; its other properties follow from those by general theorems (implications between properties,
+and theorems about constructions such as disjoint sums and products), and the page shows how.</p>
+<p><strong>Collections of properties.</strong> Properties are studied a few at a time. For each collection, a decision
+procedure takes any combination of their values and returns either the smallest theorem that rules it out or an
+example built as a disjoint sum of a few basic examples. A check run on every build verifies each answer: every
+refutation really violates its theorem, and every example really has exactly the given combination of values. The
+procedure itself is proved correct and complete in Lean.</p>
 
 <h2 id="lean">What “proved in Lean” means here</h2>
-<p>Every theorem, every property value of a space and every answer in a slice’s table is a statement checked by the
-Lean proof assistant against <a href="#mathlib">Mathlib</a>. The statements are not written by hand: a Lean file is
-generated from the same content as these pages, stating each theorem and each directly proved value (with the property
-definitions instantiated at the space’s Lean type), and the Lean build proves every statement in it. A value that
-follows from theorems is then a consequence of Lean-verified facts by Lean-verified theorems; an example space’s row is
-computed from its base spaces through Lean-verified transfer theorems.</p>
-<p>Each result links to its Lean declaration, which is the evidence. The prose proofs on these pages are exposition
-written for people: the Lean proof may take a different route.</p>
-<p>Material not yet proved in Lean is not listed. In a slice’s table a row may, rarely and only while a slice is
-being worked on, be marked {{ site.mark_html("open") }} (no example or refutation is known yet) or
+<p>Every theorem, every property value of a space and every answer in a table is a statement checked by the
+<a href="https://lean-lang.org">Lean</a> proof assistant, building on <a href="#mathlib">Mathlib</a>, its library of
+formalised mathematics. The statements are not written by hand: a Lean file is generated from the same content as these
+pages, stating each theorem and each directly proved value (with the definitions of the properties applied to the
+space’s formal counterpart), and the Lean build proves every statement in it. A value that follows from theorems is then
+a consequence of verified facts by verified theorems.</p>
+<p>Every space, theorem and proof has a “See it in Lean” link to the formal statement and its proof, presented on this
+site{% if site.lean_modules %} (<a href="{{ root }}lean/index.html">the whole library</a>){% endif %}. The prose proofs are
+exposition written for people; the formal proof may take a different route.</p>
+<p>Material not yet proved in Lean is not listed. In a table a row may, rarely and only while a collection of properties
+is being worked on, be marked {{ site.mark_html("open") }} (no example or refutation is known yet) or
 {{ site.mark_html("expected") }} (the answer is believed known but is not yet proved in Lean).</p>
 {% for sid in site.c.slices|sort %}
-<p>Slice {{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems; its algorithm is {{ m.algorithm(sid) }}.</p>
+<p>{{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems. {{ m.algorithm(sid) }}</p>
 {% endfor %}
 
 <h2 id="authorship">Authorship</h2>
@@ -59,7 +60,7 @@ The π-Base values, names and theorem identifiers shown on this site come from i
 The material is provided as-is, without warranties. π-Base does not endorse this project.</p>
 
 <h3 id="mathlib">Mathlib</h3>
-<p>Lean verification is against <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
+<p>Lean verification builds on <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
 Mathlib’s definitions are canonical wherever one exists.</p>
 
 <h3 id="books">Books</h3>
@@ -77,6 +78,8 @@ which space the charts say has which property) are recorded and cited.</p>
   <li>Code (the Lean library, the Python tooling, this site’s generator, templates, style sheet and script): <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</li>
   <li>π-Base material, and anything derived from it: CC BY 4.0, attributed to π-Base as above.</li>
 </ul>
-<p>Mathematics is rendered to MathML when the site is built; no third-party code, fonts or styles are included in or loaded by these pages.</p>
+<p>Mathematics is typeset in the browser by <a href="https://www.mathjax.org">MathJax</a> (Apache-2.0), whose script and
+font are included with the site: these pages load nothing from other sites. Lean code is highlighted when the site is
+built, with <a href="https://pygments.org">Pygments</a> (BSD-2-Clause), which is not included in the pages.</p>
 </div>
 {% endblock %}

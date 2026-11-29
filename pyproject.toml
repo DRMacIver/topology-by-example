@@ -11,6 +11,7 @@ dependencies = [
     "jinja2>=3.1.6",
     "latex2mathml>=3.81.1",
     "markdown>=3.11.4",
+    "pygments>=2.21.0",
     "python-sat>=1.9.dev25",
     "pyyaml>=6.0",
 ]

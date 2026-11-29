@@ -4,7 +4,8 @@
   roll-up) and renders the pages with the Jinja2 templates in ``templates/``;
 * :mod:`.render` turns content bodies (Markdown + LaTeX) into HTML with MathML, rewriting links
   between content files into links between pages;
-* :mod:`.lean_index` locates the Lean declarations the content names;
+* :mod:`.lean_pages` parses the Lean library into declarations and highlights them, for its
+  reading pages (the targets of every "See it in Lean" link);
 * :mod:`.check` checks a built site (well-formed HTML, every internal link and anchor resolves).
 
 Static assets (``static/style.css``, ``static/site.js``) are copied into the output. CLI::

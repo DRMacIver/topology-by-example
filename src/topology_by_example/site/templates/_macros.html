@@ -27,7 +27,7 @@
 <div class="rowtable" data-slice="{{ sid }}">
   <section class="decide" hidden aria-labelledby="decide-{{ sid }}">
     <h3 id="decide-{{ sid }}">Decide a row</h3>
-    <p>Set each property; the answer is the slice algorithm’s, computed when this site was built.</p>
+    <p>Set each property to see whether some space has exactly these properties (the answers were computed when this site was built).</p>
     <div class="toggles">
     {% for p in s.properties %}
       <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">true</span></label>
@@ -59,14 +59,14 @@
   <table class="rows">
     <caption id="rows-cap-{{ sid }}">All {{ rs.total }} rows of {{ site.name("slice", sid) }}: each true/false assignment of the {{ s.properties|length }} properties, with an example space or the theorem that rules it out</caption>
     <thead><tr>
-      <th scope="col" class="code-col">Row</th>
+      <th scope="col" class="code-col">No.</th>
       {% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}
       <th scope="col">Answer</th>
     </tr></thead>
     <tbody>
     {% for rv in site.rows[sid] %}
       <tr id="row-{{ rv.row }}" data-row="{{ rv.row }}" data-kind="{{ rv.kind }}" class="k-{{ rv.kind }}">
-        <th scope="row" class="code-col"><a href="#row-{{ rv.row }}"><code>{{ rv.row }}</code></a></th>
+        <th scope="row" class="code-col"><a href="#row-{{ rv.row }}" aria-label="Row {{ loop.index }}">{{ loop.index }}</a></th>
         {% for b in rv.values %}<td class="b{% if rv.kind == 'refuted' and loop.index0 in rv.forbidden %} hit{% endif %}">{{ site.bool_html(b) }}</td>{% endfor %}
         <td class="answer">{{ site.row_result_html(sid, rv, root) }}</td>
       </tr>
@@ -99,10 +99,41 @@
 </div>
 {% endmacro %}
 
-{% macro citations(sources) %}
-{% if sources %}
-<p class="cites">Sources: {% for s in sources %}{{ site.bib_label(s.source) }}{% if s.locator %}, {{ s.locator }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+{# The References section at the bottom of a page: exactly content_references.record_references. #}
+{% macro references(rec) %}
+{% set refs = site.references(rec) %}
+{% if refs %}
+<section class="references" aria-labelledby="refs-h">
+  <h2 id="refs-h">References</h2>
+  <ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r) }}</li>{% endfor %}</ul>
+</section>
 {% endif %}
+{% endmacro %}
+
+{# A proof's own references, shown with the proof. #}
+{% macro proof_references(rec) %}
+{% set refs = site.references(rec) %}
+{% if refs %}
+<div class="proof-refs"><p class="refs-label">References</p>
+<ul class="refs">{% for r in refs %}<li>{{ site.reference_html(r) }}</li>{% endfor %}</ul></div>
+{% endif %}
+{% endmacro %}
+
+{# Some rows of a slice's table, as a compact table of values, each linked to its place in the full table. #}
+{% macro row_list(sid, rvs, caption, cap_id) %}
+{% set s = site.c.slices[sid] %}
+<div class="table-scroll" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
+<table class="rows rows-mini">
+  <caption id="{{ cap_id }}">{{ caption }}</caption>
+  <thead><tr><th scope="col" class="code-col">No.</th>{% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
+  <tbody>
+  {% for rv in rvs %}{% set n = site.row_number(sid, rv) %}
+    <tr><th scope="row" class="code-col"><a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}" aria-label="Row {{ n }} of the table">{{ n }}</a></th>
+    {% for b in rv.values %}<td class="b">{{ site.bool_html(b) }}</td>{% endfor %}</tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
 {% endmacro %}
 
 {% macro theorem_item(t) %}
@@ -118,12 +149,13 @@
 {% endif %}
 {% endmacro %}
 
-{# The Lean theorems about a slice's algorithm, when the slice record names them. #}
+{# The decision procedure behind a slice's table: what is proved about it, with its Lean theorems. #}
 {% macro algorithm(sid) %}
-{% set alg = site.slice_algorithm(sid) %}
-{% if alg %}
-correct ({{ site.lean_decl_html(alg.correctness, root) }}){% if alg.get("completeness") %} and complete ({{ site.lean_decl_html(alg.completeness, root) }}){% endif %}
+{% if site.slice_algorithm(sid) %}
+The procedure that produces this table is proved correct (each answer it gives is right) and complete (a
+combination of the properties is realised by some space exactly when it satisfies the implications).
+{% if site.lean_href("slice-correctness", sid, root) %}<span class="see-lean-group">See it in Lean: {{ site.see_lean("slice-correctness", sid, root, "correctness") }} · {{ site.see_lean("slice-completeness", sid, root, "completeness") }}</span>{% endif %}
 {% else %}
-not yet proved correct in Lean (every answer listed here is checked individually)
+Each answer in this table is checked individually; the procedure as a whole is not yet proved correct.
 {% endif %}
 {% endmacro %}
