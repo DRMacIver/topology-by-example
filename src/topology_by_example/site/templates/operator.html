@@ -24,5 +24,12 @@
   <ul>{% for b in built %}<li>{{ site.link("space", b, root) }}: {{ site.expr_html((rid, site.c.spaces[b].args), root) }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
+{% set cited = site.citations("operator", rid) %}
+{% if cited %}
+<section aria-labelledby="cited-h">
+  <h2 id="cited-h">Where it is used</h2>
+  {{ m.citations(cited) }}
+</section>
+{% endif %}
 {{ m.references(o) }}
 {% endblock %}

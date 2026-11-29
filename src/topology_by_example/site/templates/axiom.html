@@ -23,7 +23,8 @@
   {% for s, p in uses["values"] %}<li>{{ site.link("space", s, root, fragment="p-" ~ p, text=site.name("space", s) ~ Markup(": ") ~ site.name("property", p)) }}</li>{% endfor %}
   {% for r in uses.results %}<li>{{ site.link("space", r.space, root, fragment=site.result_anchor(r.id), text=site.name("space", r.space) ~ Markup(": ") ~ site.result_name(r)) }}</li>{% endfor %}
   </ul>
-  {% else %}<p>Nothing uses it yet.</p>{% endif %}
+  {% elif not uses.cited %}<p>Nothing uses it yet.</p>{% endif %}
+  {{ m.citations(uses.cited) }}
 </section>
 {% if uses.relations or uses.consistency %}
 <section aria-labelledby="rel-h">

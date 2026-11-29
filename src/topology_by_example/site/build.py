@@ -205,6 +205,24 @@ def load_sources() -> Sources:
 # The site model
 
 
+#: The groups of a "where it is cited" list, in page order: proofs and results on space pages,
+#: proofs of theorems, then any other page (studies, problems, constructions, axioms, properties).
+CITATION_GROUPS = ("space", "theorem", "other")
+
+
+@dataclass(frozen=True)
+class Citation:
+    """A place on the site whose prose links to a record: ``href`` (from the site root, with the
+    anchor of the proof or result where there is one) and the reader-facing ``label``."""
+
+    group: str  # one of CITATION_GROUPS
+    href: str
+    label: Markup
+    #: for a place on a space's page: the space, and the label used on that same page
+    space: str | None = None
+    local: Markup | None = None
+
+
 @dataclass
 class RowView:
     row: str
@@ -360,6 +378,7 @@ class Site:
         self.exclusions = Exclusions()
         self._load_lean()
         self._compute()
+        self._compute_citations()
         self._resolve_lean_links()
 
     # ----- computed views
@@ -503,6 +522,80 @@ class Site:
             listed = self.listed_facts[sid]
             rest = [x for x in self.fact_cells if x.space == sid and (sid, x.property) in shown and x not in listed]
             self.shown_facts[sid] = listed + rest
+
+    # ----- citations: which shown prose links to which record
+
+    def _citing_places(self) -> Iterable[tuple[Citation, str, Path, tuple[str, str] | None]]:
+        """Every body this build shows, as (the place, its text, its file, the record it belongs to
+        when that record can be cited): space pages (the description, each result, each proof shown),
+        theorem pages, then the other pages; each group in the order the site lists it."""
+        c = self.c
+        for sid in self.space_order:
+            sp = c.spaces[sid]
+            sname = self.name("space", sid)
+            yield (Citation("space", self.href("space", sid), sname, sid, Markup("the description of the space")),
+                   sp.body, sp.path, None)
+            for r in sp.results.values():
+                rname = self.result_name(r)
+                yield (Citation("space", self.href("space", sid, self.result_anchor(r.id)),
+                                Markup("{} — {}").format(sname, rname), sid, Markup("“{}”").format(rname)),
+                       r.body, r.path, ("result", r.key))
+            for cell in self.cells_for_space(sid) + self.shown_facts[sid]:
+                v = sp.values.get(cell.property)
+                if v is None:
+                    continue
+                p = cell.property
+                if cell.value in ("true", "false"):
+                    what = self.predicate(p, cell.value == "true")
+                    local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
+                elif cell.value == "independent":
+                    what = Markup("{}: independent of ZFC").format(self.name("property", p))
+                    local = Markup("the proofs about {} (independent of ZFC)").format(self.name("property", p))
+                else:
+                    what = Markup("{}: an open question").format(self.name("property", p))
+                    local = Markup("the discussion of {}").format(self.name("property", p))
+                yield (Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
+                                sid, local),
+                       v.body, v.path, None)
+        for t in self.sorted_theorems():
+            yield Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id)), t.body, t.path, ("theorem", t.id)
+        others = ([("slice", "Study", s, c.slices[s]) for s in self.study_order(c.slices)]
+                  + [("problem", "Open problem", p.id, p) for p in self.problems_sorted()]
+                  + [("operator", "Construction", o, c.operators[o]) for o in sorted(c.operators)]
+                  + [("axiom", "Axiom", a, c.axioms[a]) for a in sorted(c.axioms)]
+                  + [("property", "Property", p, c.properties[p]) for p in sorted(c.properties)])
+        for kind, word, rid, rec in others:
+            yield (Citation("other", self.href(kind, rid), Markup("{}: {}").format(word, self.name(kind, rid))),
+                   rec.body, rec.path, (kind, rid))
+
+    def _compute_citations(self) -> None:
+        """For each record a body links to (``(kind, id)``; a result about a space is ``("result",
+        "<space>/<id>")``), the places this build shows whose prose links to it, in page order. Only
+        shown prose counts, so in a publishing build a link from excluded material is not listed."""
+        dirs = {v: k for k, v in KIND_DIRS.items()}
+        self._citations: dict[tuple[str, str], list[Citation]] = {}
+        for place, text, path, own in self._citing_places():
+            for rel in self.renderer.content_links(text, path):
+                parts = rel.removesuffix(".md").split("/")
+                if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
+                    key = (dirs[parts[0]], parts[1])
+                elif len(parts) == 4 and parts[0] == "spaces" and parts[2] == RESULTS_DIR:
+                    key = ("result", f"{parts[1]}/{parts[3]}")
+                else:
+                    continue
+                if key == own:
+                    continue
+                xs = self._citations.setdefault(key, [])
+                if place not in xs:
+                    xs.append(place)
+
+    def citations(self, kind: str, rid: str, skip: Iterable[str] = ()) -> list[tuple[str, list[Citation]]]:
+        """Where the prose of the shown pages cites a record, as (group, places) for each non-empty
+        group of ``CITATION_GROUPS`` in order; ``skip`` leaves out places (hrefs) a page already
+        lists for another reason."""
+        skip = set(skip)
+        xs = [x for x in self._citations.get((kind, rid), []) if x.href not in skip]
+        return [(g, [x for x in xs if x.group == g]) for g in CITATION_GROUPS if any(x.group == g for x in xs)]
 
     def spaces_with_fact(self, pid: str, value: bool) -> list[Cell]:
         """The listed spaces whose Facts section lists the secondary property ``pid`` with ``value``."""
@@ -1548,7 +1641,8 @@ class Site:
         derived = [x for x in cells if x.derivation is not None and x.derivation.theorem == tid]
         order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
         derived.sort(key=lambda x: (self.space_order.index(x.space), order[x.property]))
-        return {"impossible": impossible, "witnessed": witnessed, "derived": derived}
+        derived_hrefs = [self.href("space", x.space, f"p-{x.property}") for x in derived]
+        return {"impossible": impossible, "witnessed": witnessed, "derived": derived, "derived_hrefs": derived_hrefs}
 
     @property
     def grid_totals(self) -> dict:
@@ -1575,7 +1669,7 @@ class Site:
         def mentions(lits) -> bool:
             return any(a.lstrip("~") == aid for a in lits)
 
-        return {
+        out = {
             "theorems": sorted(t.id for t in self.c.theorems.values() if mentions(t.axioms)),
             "spaces": [s for s in self.space_order if mentions(self.c.spaces[s].requires)],
             "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
@@ -1587,6 +1681,14 @@ class Site:
                                 if t.axiom_implication and mentions(t.axiom_implication)),
             "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
         }
+        # the places listed above, so that the prose citations of the axiom do not repeat them
+        listed = ([self.href("problem", p) for p in out["problems"]] + [self.href("theorem", t) for t in out["theorems"]]
+                  + [self.href("theorem", t) for t in out["relations"]]
+                  + [self.href("space", s) for s in out["spaces"]]
+                  + [self.href("space", s, f"p-{p}") for s, p in out["values"]]
+                  + [self.href("space", r.space, self.result_anchor(r.id)) for r in out["results"]])
+        out["cited"] = self.citations("axiom", aid, skip=listed)
+        return out
 
     def problems_sorted(self) -> list:
         order = {"open": 0, "solved-here": 1, "solved-elsewhere": 2}
