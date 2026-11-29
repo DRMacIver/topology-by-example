@@ -6,6 +6,13 @@ cross_ids:
   pi-base: P000016
   mathlib: CompactSpace
 lean: CompactSpace X
+definition_note:
+  note: >-
+    The prose defines compactness by open covers; the formal definition says that every proper
+    filter has a cluster point. They agree: isCompact_univ_iff identifies CompactSpace X with
+    IsCompact univ, and isCompact_iff_finite_subcover shows that this is the finite subcover
+    property.
+  lean: [isCompact_univ_iff, isCompact_iff_finite_subcover]
 references:
   - {source: engelking, locator: "Section 3.1", note: "includes the Hausdorff property in the definition of a compact space"}
 ---

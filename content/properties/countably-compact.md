@@ -6,6 +6,14 @@ cross_ids:
   pi-base: P000019
   mathlib: CountablyCompactSpace
 lean: CountablyCompactSpace X
+definition_note:
+  note: >-
+    The prose defines countable compactness by countable open covers; the formal definition says
+    that every countably generated proper filter has a cluster point. They agree: for the whole
+    space, isCountablyCompact_univ_iff identifies CountablyCompactSpace X with IsCountablyCompact
+    univ, and isCountablyCompact_iff_countable_open_cover shows that this is the finite subcover
+    property for countable open covers. The page's sequence form is isCountablyCompact_iff_seq_clusterPt.
+  lean: [isCountablyCompact_univ_iff, isCountablyCompact_iff_countable_open_cover, isCountablyCompact_iff_seq_clusterPt]
 references:
   - {source: engelking, locator: "Section 3.10", note: "includes the Hausdorff property in the definition of a countably compact space"}
 ---

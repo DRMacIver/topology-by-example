@@ -11,6 +11,8 @@ generated file
 * for every theorem with status ``lean``, states it from the content (implications over an
   arbitrary space; transfer theorems over arbitrary argument spaces) and proves it by the named
   declaration, by ``lean_proof``, or by instance search (``lean: instance``);
+* for every property with a ``definition_note``, confirms that the declarations proving its prose
+  definition equivalent to the formal one exist;
 * for every asserted value with status ``lean`` (of a main or a secondary property), states the
   property (or its negation) at the space's Lean type and proves it the same way.
 
@@ -207,6 +209,13 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
         lines.append(f"-- {pid}")
         lines.append(f"example {' '.join(_space_binders(['X']))} : Prop :=")
         lines.append(f"    {p.lean}")
+
+    lines += ["", "/-! ## Properties defined in prose by an equivalent form: the equivalence lemmas exist -/", ""]
+    for pid, p in c.properties.items():
+        if p.definition_note is None:
+            continue
+        lines.append(f"-- {pid}")
+        lines += [f"example := @{d}" for d in p.definition_note.lean]
 
     lines += ["", "/-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/", ""]
     for aid, a in c.axioms.items():

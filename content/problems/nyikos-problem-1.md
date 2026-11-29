@@ -4,7 +4,7 @@ origin: literature
 status: open
 axioms: [ch]
 studies: [s1, compactness]
-properties: [first-countable, separable, countably-compact, compact, t2]
+properties: [first-countable, separable, countably-compact, compact, weakly-locally-compact, t2]
 combinations:
   - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
   - [first-countable, separable, countably-compact, t2, ~compact, ~weakly-locally-compact]

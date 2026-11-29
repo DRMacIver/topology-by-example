@@ -4,7 +4,6 @@ properties: [compact, sigma-compact, lindelof, countably-compact, sequentially-c
 base_spaces: [one-point-space, sierpinski-space, sorgenfrey-line, rationals, omega-one-power, discrete-naturals, stone-cech-naturals, omega-one]
 top_space: one-point-space
 lean_name: S2
-in_progress: true
 lean:
   module: TopologyByExample.Slices.S2.Complete
   correctness: TopologyByExample.Slices.S2.solve_correct_library
@@ -20,7 +19,8 @@ combinations of these properties occur in a topological space.
 
 ## The implications
 
-Seven implications hold among the seven properties. A compact space is
+The following seven implications hold among the seven properties, and every
+other implication among them follows from these. A compact space is
 [σ-compact](../theorems/compact-implies-sigma-compact.md),
 [countably compact](../theorems/compact-implies-countably-compact.md) and
 [weakly locally compact](../theorems/compact-implies-weakly-locally-compact.md).

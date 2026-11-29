@@ -18,6 +18,10 @@ disagree with the front matter, leave both alone and report it.
 - The reader is a graduate student or working mathematician who knows general topology at the
   level of a first course (open sets, bases, subspaces, products, compactness, metric spaces).
   Do not explain those; define anything beyond them, or link to the page that does.
+- A notion defined in passing is introduced in a sentence of its own, the term in italics, at
+  its first use: "A set $A \subseteq X$ is *sequentially closed* if …". In a statement, a short
+  apposition after a linked property is fine. A notion defined in passing may be an equivalent
+  characterisation of the usual one only if the equivalence is standard or proved on the site.
 - British spelling (neighbourhood, realise; metrizable is the standard exception).
 - Plain declarative sentences. One idea per sentence. No rhetorical questions, no
   exclamations, no "Note that", "Clearly", "It is easy to see", "Recall that".
@@ -32,18 +36,21 @@ Never write these; the lint (`uv run python -m topology_by_example.content check
 of them, and the disclaimers described under "Property" below:
 
 1. **Project-internal framing.** Slice ids (`S1`) and the words "slice", "base space", "top
-   space", "row" (say "combination of properties"); bit-strings (`101101`); "the algorithm"; "asserted" and "derived" in the
-   pipeline sense ("(both derived)"); transfer theorems, crosswalks, the tools. *Reason:* the
+   space", "row" (say "combination of properties"); bit-strings (`101101`); "the algorithm";
+   "asserted" and "derived" in the pipeline sense ("(both derived)"); transfer theorems,
+   crosswalks, the tools. *Reason:* the
    reader is reading about mathematics, not about how this project stores and checks it; the
    site shows which theorem gives each value from the data.
 2. **Inline citation.** "The book", "Steen and Seebach", "Engelking's *General Topology*",
    "π-Base", π-Base ids, "Example N", page numbers. *Reason:* every page has a References
    section generated from the record's `references` and cross-ids. Names of spaces and theorems
    that are people's names (Sorgenfrey line, Arens–Fort space, Lindelöf) are not citations.
-3. **Lean and Mathlib.** The words Lean and Mathlib, declaration names, code spans of any kind,
-   how Mathlib represents something, "the Lean proof takes a different route". *Reason:* the
-   site links each page to its Lean proof. If a Lean proof uses a different mathematical idea
-   worth knowing, state the idea as mathematics in an aside (see "Asides and remarks").
+3. **Lean, Mathlib and verification status.** The words Lean and Mathlib, declaration names,
+   code spans of any kind, how Mathlib represents something, "the Lean proof takes a different
+   route", and whether a result is verified, formalised or only claimed. *Reason:* the site
+   links each page to its Lean proof and shows the status from the front matter. If a Lean
+   proof uses a different mathematical idea worth knowing, state the idea as mathematics in an
+   aside (see "Asides and remarks").
 
 A terminology note may say that other authors use a word differently: say so as terminology
 ("Some authors include regularity in the definition"), with the citation in `references` (ask for
@@ -54,7 +61,8 @@ approve, never for a rewrite to add.
 ## Proofs
 
 Every proof is complete and checkable, uses the notation fixed on the page it belongs to, and
-ends with $\blacksquare$. A proof of one line needs no `## Proof` heading.
+ends with $\blacksquare$. A proof of one line needs neither a `## Proof` heading nor a "We show
+that …" lead-in.
 
 - **Structure.** A long proof states at the start what will be shown ("We show that $s \in S$
   and that $s = M$"), gives each part an italic lead-in naming what that part proves
@@ -71,6 +79,14 @@ ends with $\blacksquare$. A proof of one line needs no `## Proof` heading.
   topology", "give $W$ the subspace topology of the Euclidean line").
 - **Metrics.** A proof that defines a metric checks the metric axioms, the triangle inequality
   included, before using it.
+- **The empty case.** Check every proof against the empty space, above all one that uses the
+  finite intersection property, a cover or "choose a point". A proof that splits on emptiness
+  opens with "If $X$ is empty, …; otherwise …". Enumerating a countable family as
+  $x_0, x_1, \dots$ must cover the finite and empty cases: deal with the empty family first and
+  then list with repetitions (a surjection from $\mathbb{N}$), or split the cases.
+- **Side conditions.** When a side condition such as nonemptiness is part of the theorem, the
+  proof names the step that uses it, and a remark after $\blacksquare$ may show with a one-line
+  counterexample that it is needed.
 - **Citations.** Cite other results on the site by link with their name or statement ("by the
   theorem that [separable metrizable spaces are second countable](…)"), never by id. Link a
   property page at the point where a proof uses that property's equivalent form.
@@ -117,7 +133,8 @@ by link. Keep a direct proof only when the argument is genuinely about this spac
 1. `## Definition`: a self-contained definition: the underlying set, then the topology, by a
    base, neighbourhoods, an order or a construction, whichever is natural. Fix notation here
    ($I = [0, 1]$, $p = (0, 0)$, $C_m$ for the $m$-th column, …) and reuse it on the value
-   pages. If the definition is not obviously a topology, prove it in a sentence or two. When
+   pages. Define here any notion beyond a first course that the definition needs (ultrafilters,
+   ordinals). If the definition is not obviously a topology, prove it in a sentence or two. When
    the definition differs from a better-known characterisation, give that as an
    "Equivalently, …" paragraph with a proof.
 2. `## Description`: a short paragraph saying what the space is like and what it shows
@@ -125,7 +142,8 @@ by link. Keep a direct proof only when the argument is genuinely about this spac
    countability and compactness together do not give separability"). Name specific
    properties, each linked to the page that proves it (the space's value or fact page, or the
    theorem that gives it): never a vague paraphrase such as "has every countability property",
-   and never a property that has no page on the site. It makes no claim not proved on the site.
+   and a property with no page of its own only through the page that establishes it (see
+   "Links"). It makes no claim not proved on the site.
 
 **Value (`spaces/<id>/<property>.md`).** The proof (see "Proofs"), stating first what is to be
 shown if the page title does not make it obvious.
@@ -141,12 +159,12 @@ in it that is not first-course material. State every side condition the front ma
 remarks".
 
 **General theorem (`kind: general`).** The `## Statement` is the only statement the page has, so
-it must say exactly what the Lean declaration named in the front matter proves: the same
-hypotheses (including nonemptiness, countability of an index set, a topology being the order
-topology), the same conclusion, and only the direction proved (if Lean proves "if", do not write
-"if and only if"). Fix the notation there. If you are unsure what the declaration says, leave the
-statement alone and report it. Cite a general theorem from other pages by link with its name or
-statement, like any other theorem.
+it must say exactly what the formally verified declaration named in the front matter says (the
+content checker compares them): the same hypotheses (including nonemptiness, countability of an
+index set, a topology being the order topology), the same conclusion, and only the direction
+proved (if the declaration proves "if", do not write "if and only if"). Fix the notation there.
+If you are unsure what the declaration says, leave the statement alone and report it. Cite a
+general theorem from other pages by link with its name or statement, like any other theorem.
 
 **Property (`properties/<id>.md`).** `## Definition`: the definition, then standard equivalent
 formulations, each introduced by "Equivalently, …" with its reason in a line or two (or a link
@@ -154,7 +172,8 @@ to the theorem page that proves it). Never state an equivalent formulation as pa
 definition or without a reason; drop one that merely restates the definition. An auxiliary
 notion the definition needs (a complete linear order, the finite intersection property) is
 defined in the Definition section before its first use. `## Conventions` (only if needed):
-other names and other authors' variants, stated as terminology.
+other names and other authors' variants, stated as terminology; a mathematical claim there needs
+a proof or a link, like an "Equivalently".
 
 A definition states what the property *is*, and stops. No disclaimers about what is not assumed,
 required or included ("No separation axiom is included", "$X$ need not be T₁", "unlike some
@@ -176,13 +195,17 @@ theorem page that proves it.
 
 **Axiom (`axioms/<id>.md`).** `## Statement`: the axiom, named in bold in the sentence that
 states it ("The **continuum hypothesis** states that …"), then equivalent forms, each with a
-reason, as for a property. Consistency results are cited in `references`, never argued.
+reason, as for a property. Consistency results are cited in `references`, never argued. ZFC,
+with choice, is the background throughout and need not be mentioned.
 
 **Problem (`problems/<id>.md`).** `## Statement`: the question in one sentence, every term defined
-or linked. `## What is known`: partial and conditional results, each with the axioms it assumes
-(linked to their pages when the site has them, otherwise defined in a sentence), with no proofs
-of results that are only cited. A section saying in reader terms which combinations of
-properties the problem decides. No inline citations: the literature is in `references`.
+or linked. `## What is known`: partial and conditional results, each with the axioms it assumes;
+every hypothesis named there (an axiom, a cardinal such as $\mathfrak{b}$) is linked to its page
+or defined in a sentence. No proofs of results that are only cited, but an implication between
+known results carries its one-line reason. Name examples ("the Franklin–Rajagopalan space"),
+never "the example above". A section saying in reader terms which combinations of properties
+the problem decides, one for one with the combinations in the front matter. No inline
+citations: the literature is in `references`.
 
 **Collection of properties (`slices/<id>.md`).** An introduction naming the properties, each
 linked to its property page, and saying what is determined: which combinations of them occur.
@@ -196,7 +219,9 @@ combine (for instance by disjoint sums, linking the operator or the theorems). E
 ## Links
 
 Relative Markdown links to the content file. The link text is the thing's name or statement,
-never its id; put a negation inside the link text ("[not Lindelöf](…)").
+never its id; put a negation inside the link text ("[not Lindelöf](…)"). The target must prove
+or define what the link text says: never link a property name to an unrelated page. A property
+that has no page of its own is cited through the theorem or fact page that establishes it.
 
 | from | to | link |
 |---|---|---|

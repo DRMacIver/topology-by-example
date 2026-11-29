@@ -154,6 +154,19 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 example (X : Type u) [TopologicalSpace X] : Prop :=
     WeaklyLocallyCompactSpace X
 
+/-! ## Properties defined in prose by an equivalent form: the equivalence lemmas exist -/
+
+-- compact
+example := @isCompact_univ_iff
+example := @isCompact_iff_finite_subcover
+-- countably-compact
+example := @isCountablyCompact_univ_iff
+example := @isCountablyCompact_iff_countable_open_cover
+example := @isCountablyCompact_iff_seq_clusterPt
+-- lindelof
+example := @isLindelof_univ_iff
+example := @isLindelof_iff_countable_subcover
+
 /-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/
 
 -- ch
@@ -284,8 +297,8 @@ example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (WeaklyLocallyCompactSpace (ℕ → X))) :=
     ⟨TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.1, TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.2⟩
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
-noncomputable example := @TopologyByExample.seqCompactSpace_pi_nat
-assert_standard_axioms TopologyByExample.seqCompactSpace_pi_nat
+noncomputable example := @TopologyByExample.seqCompactSpace_pi
+assert_standard_axioms TopologyByExample.seqCompactSpace_pi
 -- countably-compact-implies-limit-point-compact: Countably compact spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
@@ -330,8 +343,8 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
 -- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
-noncomputable example := @TopologyByExample.ProdLex.instCompleteLinearOrder
-assert_standard_axioms TopologyByExample.ProdLex.instCompleteLinearOrder
+noncomputable example := @TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
+assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 -- limit-point-compact-implies-countable-extent: Limit point compact spaces have countable extent
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=

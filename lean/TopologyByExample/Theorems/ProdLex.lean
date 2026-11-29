@@ -19,8 +19,11 @@ topology.
 
 ## Main statements
 
+* `TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB`: in the lexicographic product of two
+  complete linear orders, every set has a least upper bound and a greatest lower bound.
 * `TopologyByExample.ProdLex.instCompleteLinearOrder`: the lexicographic product of two complete
-  linear orders is a complete linear order. Hence, with the order topology, it is compact.
+  linear orders is a complete linear order, with these bounds as suprema and infima. Hence, with
+  the order topology, it is compact.
 * `TopologyByExample.ProdLex.firstCountableTopology`: the lexicographic product of two densely
   ordered first-countable linear orders, the second bounded, is first countable in its order
   topology.
@@ -120,6 +123,12 @@ private theorem isGLB_sInf' (s : Set (α ×ₗ β)) : IsGLB s (sInf s) := by
       rcases toLex_le_toLex.1 (hu hb) with h | ⟨-, h⟩
       · exact absurd h (lt_irrefl _)
       · exact h
+
+/-- In the lexicographic product of two complete linear orders, every set has a least upper
+bound and a greatest lower bound for the lexicographic order. -/
+theorem exists_isLUB_and_exists_isGLB (s : Set (α ×ₗ β)) :
+    (∃ x, IsLUB s x) ∧ ∃ x, IsGLB s x :=
+  ⟨⟨_, isLUB_sSup' s⟩, ⟨_, isGLB_sInf' s⟩⟩
 
 /-- The lexicographic product of two complete linear orders is a complete lattice. -/
 noncomputable instance instCompleteLattice : CompleteLattice (α ×ₗ β) where

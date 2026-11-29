@@ -2,19 +2,20 @@
 name: A lexicographic product of two complete linear orders is complete
 kind: general
 status: lean
-lean: TopologyByExample.ProdLex.instCompleteLinearOrder
+lean: TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 concerns:
   properties: [complete-linearly-orderable]
 ---
 ## Statement
 
-If $A$ and $B$ are complete linear orders, then $A \times B$ with the
-lexicographic order, defined by $(a, b) < (c, d)$ if $a < c$, or $a = c$ and
-$b < d$, is a complete linear order.
+Let $A$ and $B$ be complete linear orders, and order $A \times B$
+lexicographically: $(a, b) < (c, d)$ if $a < c$, or $a = c$ and $b < d$. Then
+every subset of $A \times B$ has a least upper bound and a greatest lower bound
+in this order.
 
 ## Proof
 
-The lexicographic order is a linear order. We show that every subset
+We show that every subset
 $S \subseteq A \times B$ has a least upper bound. Greatest lower bounds then
 follow by applying this to the reversed orders of $A$ and $B$. These are complete
 linear orders, since reversing an order exchanges least upper bounds and greatest

@@ -6,6 +6,14 @@ cross_ids:
   pi-base: P000018
   mathlib: LindelofSpace
 lean: LindelofSpace X
+definition_note:
+  note: >-
+    The prose defines the Lindelöf property by open covers; the formal definition says that every
+    proper filter closed under countable intersections has a cluster point (the page's
+    "Equivalently" form). They agree: isLindelof_univ_iff identifies LindelofSpace X with
+    IsLindelof univ, and isLindelof_iff_countable_subcover shows that this is the countable
+    subcover property.
+  lean: [isLindelof_univ_iff, isLindelof_iff_countable_subcover]
 references:
   - {source: steen-seebach-2e, locator: "p. 19", note: "definition"}
   - {source: engelking, locator: "Section 3.8, p. 192", note: "defines Lindelöf spaces to be regular"}

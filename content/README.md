@@ -89,6 +89,7 @@ are not references.
 | `role` | `main` (the default) or `secondary`; see below |
 | `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
+| `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the generated check confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
 
 Body: the definition (with standard equivalent formulations), then, if needed, a
 **Conventions** section on other names and other authors' variants of the definition, stated

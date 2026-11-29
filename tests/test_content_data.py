@@ -139,12 +139,12 @@ def test_s1_is_formalised(content):
 
 
 def test_second_study(content):
-    """The compactness study: in progress, with its Lean module S2 checked against the content on
+    """The compactness study: published, with its Lean module S2 checked against the content on
     all 128 rows (22 realised, 106 refuted by its seven implications), and eight examples."""
     from topology_by_example.slices import check_slice, slice_theorems
 
     s = content.slices["compactness"]
-    assert s.in_progress and s.lean_name == "S2" and slice_module_path(s).is_file()
+    assert not s.in_progress and s.lean_name == "S2" and slice_module_path(s).is_file()
     rep = check_slice(content, s)
     assert rep.ok, rep.problems
     kinds = [r.kind for r in rep.results.values()]

@@ -54,7 +54,12 @@ ROLES = ("main", "secondary")
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
 
-PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references"})
+PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note"})
+#: A property's ``definition_note``, for the content checker and never shown to readers: when the
+#: prose definition is an equivalent form of the formal one (``lean``), what the difference is
+#: (``note``) and the Lean declarations that prove the equivalence (``lean``, a non-empty list;
+#: the generated check confirms that they exist).
+DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
@@ -115,6 +120,16 @@ class Reference:
     note: Any = None  # None or a non-empty string when valid
 
 
+@dataclass(frozen=True)
+class DefinitionNote:
+    """A property's ``definition_note``: the prose defines the property by an equivalent form of its
+    formal (Lean) definition. ``note`` says how they differ; ``lean`` names the declarations that
+    prove them equivalent. For the content checker; never shown to readers."""
+
+    note: str
+    lean: tuple[str, ...]
+
+
 @dataclass
 class Property:
     id: str
@@ -127,6 +142,9 @@ class Property:
     references: tuple[Reference, ...] = ()
     #: ``main`` (a column of the grid and of slices) or ``secondary`` (facts only); see ROLES.
     role: str = "main"
+    #: When the prose definition is an equivalent form of the formal one: the explanation and the
+    #: Lean declarations giving the equivalence (DEFINITION_NOTE_KEYS); not reader-facing.
+    definition_note: DefinitionNote | None = None
 
     @property
     def main(self) -> bool:
@@ -437,6 +455,23 @@ def _mapping(meta: dict, key: str, allowed: frozenset[str]) -> dict:
     return v
 
 
+def _definition_note(meta: dict) -> DefinitionNote | None:
+    v = meta.get("definition_note")
+    if v is None:
+        return None
+    if not isinstance(v, dict):
+        raise _Bad("'definition_note' must be a mapping")
+    _check_keys(v, DEFINITION_NOTE_KEYS)
+    note = _str(v, "note")
+    decls = _str_list(v, "lean")
+    if not decls:
+        raise _Bad("'definition_note' needs 'lean': the declarations proving the equivalence")
+    bad = [d for d in decls if not LEAN_NAME_RE.match(d)]
+    if bad:
+        raise _Bad(f"'definition_note' lean: not a Lean name: {', '.join(bad)}")
+    return DefinitionNote(note, decls)
+
+
 def _check_keys(meta: dict, allowed: frozenset[str]) -> None:
     extra = set(meta) - allowed
     if extra:
@@ -542,6 +577,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
+            _definition_note(meta),
         )
 
     def op(oid, meta, body, path):

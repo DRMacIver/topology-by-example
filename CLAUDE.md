@@ -478,7 +478,7 @@ cross-checks against the projection).
   ZFC with a witness constructed under it, and an extension under which non-existence is a
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
-- **Second study (compactness, in progress):** compact, σ-compact, Lindelöf, countably compact,
+- **Second study (compactness, published):** compact, σ-compact, Lindelöf, countably compact,
   sequentially compact, weakly locally compact, Hausdorff (Mathlib: `CompactSpace`, `SigmaCompactSpace`,
   `LindelofSpace`, `CountablyCompactSpace`, `SeqCompactSpace`, `WeaklyLocallyCompactSpace`, `T2Space`).
   Seven implications, 22 of 128 combinations, eight examples (`content/slices/compactness.md`; research in
