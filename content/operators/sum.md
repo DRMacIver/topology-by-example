@@ -2,6 +2,7 @@
 name: Disjoint sum
 arity: 2
 lean: "{arg1} ⊕ {arg2}"
+notation: '{arg1} \sqcup {arg2}'
 ---
 ## Definition
 

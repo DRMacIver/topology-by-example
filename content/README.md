@@ -141,8 +141,12 @@ negative halves are judged separately. A space records its name as the subject o
 **Reasons.** On the site, a derived value is explained by the premises of the last step of its
 derivation, linked to the derivation: "because it is separable" (an implication), "because it is
 separable but not second countable" (an implication used by contraposition: the hypotheses that
-hold, then the conclusion that fails), "because the Sorgenfrey line is nonempty but not compact" (a
-transfer theorem: the argument spaces, with the side conditions the step uses). Subjects with the
+hold, then the conclusion that fails), "because the Sorgenfrey line is not compact" (a transfer
+theorem: the argument spaces, with the side conditions the step uses). A side condition that another
+premise about the same space implies (its `implied_by`, see "Side conditions") is left out of this short
+reason, though the full derivation still lists it; one that is not implied joins with "and" ("is
+nonempty and separable"), "but" being kept for the contrast between properties that hold and
+properties that fail. Subjects with the
 same premises share a plural clause ("$X$ and $Y$ are compact"). Values proved directly or
 independent of ZFC read "proved directly".
 
@@ -361,9 +365,14 @@ countable").
 ### Side conditions
 
 A theorem may carry hypotheses that are not properties, such as "$X$ is nonempty". They are
-registered in `conditions.yaml` as `{id, forms, lean}`: `forms` is the reader-facing wording, with
-the keys of a property's (see "Grammatical forms"; `predicate: is nonempty`), `lean` a Lean
-proposition in the space variable `X` (e.g. `Nonempty X`). A
+registered in `conditions.yaml` as `{id, forms, lean, implied_by?, implied_by_proof?}`: `forms` is the
+reader-facing wording, with the keys of a property's (see "Grammatical forms"; `predicate: is
+nonempty`), `lean` a Lean proposition in the space variable `X` (e.g. `Nonempty X`). `implied_by`
+lists property literals each of which implies the condition for every space (for `nonempty`, the
+negation of each property the empty space has: a space that is not compact is nonempty), and
+`implied_by_proof` (required exactly when `implied_by` is non-empty) is a Lean term that the generated
+check uses to prove `<literal> → <condition>` for an arbitrary space, once per literal, so the list
+cannot be wrong. It is used only to word reasons (see "Reasons"), never by the derivation. A
 theorem lists them in `conditions`: condition ids for an implication, `argN.<id>` or
 `result.<id>` for a transfer theorem. The generated check adds each as a hypothesis of the
 theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).

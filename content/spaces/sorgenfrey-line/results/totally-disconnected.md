@@ -14,7 +14,8 @@ counts as connected.)
 ## Proof
 
 Let $C \subseteq \mathbb{S}$ contain two points $x < y$. The interval $[x, y)$ is
-[open and closed in $\mathbb{S}$](half-open-intervals-clopen.md). So
-$C \cap [x, y)$ and $C \setminus [x, y)$ are disjoint sets, both open in $C$,
-whose union is $C$. The first contains $x$ and the second contains $y$, so both
-are nonempty, and $C$ is not connected. $\blacksquare$
+[open and closed in $\mathbb{S}$](half-open-intervals-clopen.md), and it contains
+$x$ but not $y$. If $C$ were connected, then, since it meets $[x, y)$, it would lie
+in $[x, y)$, by the theorem that
+[a preconnected set meeting a clopen set lies in it](../../../theorems/preconnected-subset-clopen.md);
+but $y \in C$. So $C$ is not connected. $\blacksquare$

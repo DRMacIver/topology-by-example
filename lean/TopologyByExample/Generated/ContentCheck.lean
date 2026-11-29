@@ -40,6 +40,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.WellOrder
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -185,12 +186,70 @@ example := @isLindelof_iff_countable_subcover
 -- ch
 example : Prop :=
     Cardinal.continuum.{0} = Cardinal.aleph 1
+-- tower-number-aleph-one
+example : Prop :=
+    TopologyByExample.towerNumber = Cardinal.aleph 1
+
+/-! ## Side conditions: each property literal recorded as implying a condition implies it -/
+
+-- nonempty is implied by ~first-countable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(FirstCountableTopology X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~second-countable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SecondCountableTopology X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~separable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(TopologicalSpace.SeparableSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~lindelof
+example (X : Type u) [TopologicalSpace X] :
+    (¬(LindelofSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~metrizable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(TopologicalSpace.MetrizableSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~t2
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T2Space X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompactSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~sigma-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SigmaCompactSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~countably-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CountablyCompactSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~sequentially-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SeqCompactSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
 
 /-! ## Operators: each construction is a topological space -/
 
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (ℕ → X) :=
+    inferInstance
+-- one-point-compactification
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (OnePoint X) :=
+    inferInstance
+-- open-extension
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
@@ -235,6 +294,9 @@ noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
+-- ch-implies-tower-number-aleph-one: The continuum hypothesis implies 𝔱 = ℵ₁
+noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
+assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -268,6 +330,9 @@ assert_standard_axioms Function.Surjective.compactSpace
 -- continuous-image-countably-compact: Continuous images of countably compact sets are countably compact
 noncomputable example := @IsCountablyCompact.image
 assert_standard_axioms IsCountablyCompact.image
+-- continuous-image-lindelof: Continuous images of Lindelöf spaces are Lindelöf
+noncomputable example := @LindelofSpace.of_continuous_surjective
+assert_standard_axioms LindelofSpace.of_continuous_surjective
 -- continuous-image-separable: Continuous images of separable spaces are separable
 noncomputable example := @DenseRange.separableSpace
 assert_standard_axioms DenseRange.separableSpace
@@ -293,18 +358,49 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
 example (X : Type u) [TopologicalSpace X] :
     CompactSpace (ℕ → X) ↔ CompactSpace X :=
     TopologyByExample.compactSpace_pi_nat_iff
--- countable-power-first-countable: A countable power of a first countable space is first countable
-example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
-    FirstCountableTopology (ℕ → X) :=
-    inferInstance
+-- countable-power-countably-compact: If a countable power is countably compact, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((CountablyCompactSpace (ℕ → X)) → (CountablyCompactSpace X)) :=
+    fun _ ↦ TopologyByExample.countablyCompactSpace_of_countablyCompactSpace_pi_nat
+-- countable-power-diagonal-embedding: A space embeds in its countable power as the constant sequences
+noncomputable example := @TopologyByExample.isEmbedding_const_pi_nat
+assert_standard_axioms TopologyByExample.isEmbedding_const_pi_nat
+-- countable-power-first-countable: A countable power is first countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    FirstCountableTopology (ℕ → X) ↔ FirstCountableTopology X :=
+    TopologyByExample.firstCountableTopology_pi_nat_iff
+-- countable-power-lindelof: If a countable power is Lindelöf, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((LindelofSpace (ℕ → X)) → (LindelofSpace X)) :=
+    fun _ ↦ TopologyByExample.lindelofSpace_of_lindelofSpace_pi_nat
+-- countable-power-metrizable: A countable power is metrizable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace.MetrizableSpace (ℕ → X) ↔ TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.metrizableSpace_pi_nat_iff
 -- countable-power-omega-bounded: A countable power of an ω-bounded space is ω-bounded
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     ∀ s : Set (ℕ → X), s.Countable → IsCompact (closure s) :=
     TopologyByExample.omegaBounded_pi_nat h1
--- countable-power-t2: A countable power of a Hausdorff space is Hausdorff
-example (X : Type u) [TopologicalSpace X] [T2Space X] :
-    T2Space (ℕ → X) :=
-    inferInstance
+-- countable-power-second-countable: A countable power is second countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    SecondCountableTopology (ℕ → X) ↔ SecondCountableTopology X :=
+    TopologyByExample.secondCountableTopology_pi_nat_iff
+-- countable-power-separable: A countable power is separable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace.SeparableSpace (ℕ → X) ↔ TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separableSpace_pi_nat_iff
+-- countable-power-sequentially-compact: A countable power is sequentially compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    SeqCompactSpace (ℕ → X) ↔ SeqCompactSpace X :=
+    TopologyByExample.seqCompactSpace_pi_nat_iff
+-- countable-power-sigma-compact: A countable power is σ-compact iff the space is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((SigmaCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (SigmaCompactSpace (ℕ → X))) :=
+    ⟨TopologyByExample.sigmaCompactSpace_pi_nat_iff.1, TopologyByExample.sigmaCompactSpace_pi_nat_iff.2⟩
+-- countable-power-t2: A countable power is Hausdorff iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T2Space (ℕ → X) ↔ T2Space X :=
+    TopologyByExample.t2Space_pi_nat_iff
 -- countable-power-weakly-locally-compact: A countable power is weakly locally compact iff the space is compact
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (WeaklyLocallyCompactSpace (ℕ → X))) :=
@@ -319,6 +415,9 @@ example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
 -- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
 noncomputable example := @ordered_connected_space
 assert_standard_axioms ordered_connected_space
+-- diagonal-pseudo-intersection: A countable directed almost decreasing family of infinite subsets of ℕ has an infinite pseudo-intersection
+noncomputable example := @TopologyByExample.exists_infinite_forall_almostSubset
+assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
 -- discrete-compact-implies-finite: Compact discrete spaces are finite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
@@ -354,10 +453,22 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
 -- first-countable-linear-order-criterion: A criterion for first countability of linearly ordered spaces
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_cofinal
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cofinal
+-- first-countable-order-connected-subset: Order-connected subsets inherit the criterion for first countability
+noncomputable example := @TopologyByExample.OrdConnected.firstCountableTopology
+assert_standard_axioms TopologyByExample.OrdConnected.firstCountableTopology
 -- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
+-- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
+noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
+assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
+-- jump-gives-clopen-sets: A jump in a linear order gives a clopen set
+noncomputable example := @TopologyByExample.isClopen_Iic_of_covBy
+assert_standard_axioms TopologyByExample.isClopen_Iic_of_covBy
+-- jumps-totally-separated: A linear order with a jump between any two points is totally separated
+noncomputable example := @TopologyByExample.totallySeparatedSpace_of_exists_covBy
+assert_standard_axioms TopologyByExample.totallySeparatedSpace_of_exists_covBy
 -- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
 noncomputable example := @TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
@@ -408,9 +519,78 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_omegaBounded h1
+-- one-point-compactification-compact: A one-point compactification is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace (OnePoint X))) :=
+    inferInstance
+-- one-point-compactification-first-countable: If a one-point compactification is first countable, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (OnePoint X)) → (FirstCountableTopology X)) :=
+    fun _ ↦ TopologyByExample.firstCountableTopology_of_onePoint
+-- one-point-compactification-second-countable: If a one-point compactification is second countable, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((SecondCountableTopology (OnePoint X)) → (SecondCountableTopology X)) :=
+    fun _ ↦ TopologyByExample.secondCountableTopology_of_onePoint
+-- one-point-compactification-separable: A one-point compactification is separable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace.SeparableSpace (OnePoint X) ↔ TopologicalSpace.SeparableSpace X :=
+    TopologyByExample.separableSpace_onePoint_iff
+-- one-point-compactification-t2: A one-point compactification is Hausdorff iff the space is Hausdorff and weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space (OnePoint X)) → (T2Space X)) ∧ ((T2Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T2Space (OnePoint X))) :=
+    ⟨fun h ↦ (TopologyByExample.t2Space_onePoint_iff.1 h).1, fun h ↦ (TopologyByExample.t2Space_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.t2Space_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- open-extension-closed-subspace: A space is a closed subspace of its open extension
+noncomputable example := @TopologyByExample.OpenExtension.isClosedEmbedding_some
+assert_standard_axioms TopologyByExample.OpenExtension.isClosedEmbedding_some
+-- open-extension-compact: An open extension is compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    CompactSpace (TopologyByExample.OpenExtension X) ↔ CompactSpace X :=
+    TopologyByExample.OpenExtension.compactSpace_iff
+-- open-extension-countably-compact: An open extension is countably compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    CountablyCompactSpace (TopologyByExample.OpenExtension X) ↔ CountablyCompactSpace X :=
+    TopologyByExample.OpenExtension.countablyCompactSpace_iff
+-- open-extension-first-countable: An open extension is first countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    FirstCountableTopology (TopologyByExample.OpenExtension X) ↔ FirstCountableTopology X :=
+    TopologyByExample.OpenExtension.firstCountableTopology_iff
+-- open-extension-lindelof: An open extension is Lindelöf iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    LindelofSpace (TopologyByExample.OpenExtension X) ↔ LindelofSpace X :=
+    TopologyByExample.OpenExtension.lindelofSpace_iff
+-- open-extension-not-t2: The open extension of a nonempty space is not Hausdorff
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_t2Space
+-- open-extension-point-dense: The new point of an open extension is dense
+noncomputable example := @TopologyByExample.OpenExtension.dense_singleton_point
+assert_standard_axioms TopologyByExample.OpenExtension.dense_singleton_point
+-- open-extension-second-countable: An open extension is second countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    SecondCountableTopology (TopologyByExample.OpenExtension X) ↔ SecondCountableTopology X :=
+    TopologyByExample.OpenExtension.secondCountableTopology_iff
+-- open-extension-separable: An open extension is separable
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.SeparableSpace (TopologyByExample.OpenExtension X))) :=
+    inferInstance
+-- open-extension-sequentially-compact: An open extension is sequentially compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    SeqCompactSpace (TopologyByExample.OpenExtension X) ↔ SeqCompactSpace X :=
+    TopologyByExample.OpenExtension.seqCompactSpace_iff
+-- open-extension-sigma-compact: An open extension is σ-compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    SigmaCompactSpace (TopologyByExample.OpenExtension X) ↔ SigmaCompactSpace X :=
+    TopologyByExample.OpenExtension.sigmaCompactSpace_iff
+-- open-extension-weakly-locally-compact: An open extension is weakly locally compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X) ↔ WeaklyLocallyCompactSpace X :=
+    TopologyByExample.OpenExtension.weaklyLocallyCompactSpace_iff
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
+noncomputable example := @IsPreconnected.subset_isClopen
+assert_standard_axioms IsPreconnected.subset_isClopen
 -- product-compact: A product of two nonempty spaces is compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     CompactSpace (X × Y) ↔ CompactSpace X ∧ CompactSpace Y :=
@@ -489,6 +669,9 @@ example (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
     inferInstance
+-- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
+noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 -- subspace-second-countable: Subspaces of second countable spaces are second countable
 noncomputable example := @TopologicalSpace.Subtype.secondCountableTopology
 assert_standard_axioms TopologicalSpace.Subtype.secondCountableTopology
@@ -540,12 +723,33 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
     RegularSpace X :=
     inferInstance
+-- tower-countable-sets-bounded: Every countable set of indices of a tower is bounded
+noncomputable example := @TopologyByExample.IsTower.exists_forall_lt_of_countable
+assert_standard_axioms TopologyByExample.IsTower.exists_forall_lt_of_countable
+-- tower-number-at-most-continuum: The tower number is at most the continuum
+noncomputable example := @TopologyByExample.towerNumber_le_continuum
+assert_standard_axioms TopologyByExample.towerNumber_le_continuum
+-- tower-number-regular: The tower number is a regular cardinal
+noncomputable example := @TopologyByExample.isRegular_towerNumber
+assert_standard_axioms TopologyByExample.isRegular_towerNumber
+-- tower-number-uncountable: The tower number is uncountable
+noncomputable example := @TopologyByExample.aleph_one_le_towerNumber
+assert_standard_axioms TopologyByExample.aleph_one_le_towerNumber
+-- towers-exist: Towers exist
+noncomputable example := @TopologyByExample.exists_isTower_toType
+assert_standard_axioms TopologyByExample.exists_isTower_toType
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
+noncomputable example := @IsSeqCompact.union
+assert_standard_axioms IsSeqCompact.union
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
+-- well-order-conditionally-complete: Every bounded subset of a well-ordered set has a least upper bound
+noncomputable example := @TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
+assert_standard_axioms TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
 
 /-! ## Asserted values with status `lean` -/
 

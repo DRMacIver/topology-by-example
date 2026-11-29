@@ -242,6 +242,29 @@ def test_reasons_name_parts_and_side_conditions(tmp_path):
     assert re.search(r"If .*X.* is nonempty and <a [^>]*>alpha</a>, then it is <a [^>]*>gamma</a>\.", thm)
 
 
+def test_reasons_leave_out_implied_side_conditions(tmp_path):
+    """A side condition implied by another premise about the same space (``implied_by``) is left out of
+    the short reason, and still listed in the full derivation."""
+    content = leanify(_copy_fixture(tmp_path))
+    s001 = content / "spaces" / "s001" / "index.md"
+    s001.write_text(s001.read_text().replace("construction: base\n", "construction: base\n"
+                                             "conditions:\n  - {condition: nonempty, status: lean, lean: instance}\n"))
+    (content / "conditions.yaml").write_text(
+        "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, negation: is empty, "
+        "plural: are nonempty, plural_negation: are empty}, implied_by: [~beta], implied_by_proof: x}\n")
+    gamma = (content / "properties" / "gamma.md").read_text()
+    (content / "properties" / "delta.md").write_text(
+        gamma.replace("gamma", "delta").replace("---\n", "---\nrole: secondary\n", 1))
+    (content / "theorems" / "not-beta-implies-delta.md").write_text(
+        "---\nname: Not beta implies delta\nkind: implication\nhypotheses: [~beta]\nconclusion: delta\n"
+        "conditions: [nonempty]\nstatus: lean\nlean: Toy.nbd\n---\nToy.\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "spaces" / "s001.html").read_text(encoding="utf-8")
+    assert "Because it is not beta</a>" in html or "because it is not beta</a>" in html
+    assert "nonempty and not beta" not in html
+    assert "this space is nonempty" in html  # still a premise of the full derivation
+
+
 def test_no_verification_status_apparatus(built):
     for p in built.out.rglob("*.html"):
         html = p.read_text(encoding="utf-8")

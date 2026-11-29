@@ -251,6 +251,15 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
         lines.append("example : Prop :=")
         lines.append(f"    {a.lean}")
 
+    lines += ["", "/-! ## Side conditions: each property literal recorded as implying a condition implies it -/",
+              ""]
+    for cid, cond in c.conditions.items():
+        for pid, value in cond.implied_by:
+            lines.append(f"-- {cid} is implied by {'' if value else '~'}{pid}")
+            lines.append(f"example {' '.join(_space_binders(['X']))} :")
+            lines.append(f"    ({_lit(c, pid, value, 'X')}) → ({cond.lean}) :=")
+            lines.append(f"    {cond.implied_by_proof}")
+
     lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
     for oid, o in c.operators.items():
         if o.lean is None:

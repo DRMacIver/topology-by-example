@@ -90,6 +90,15 @@ that …" lead-in.
 - **Citations.** Cite other results on the site by link with their name or statement ("by the
   theorem that [separable metrizable spaces are second countable](…)"), never by id. Link a
   property page at the point where a proof uses that property's equivalent form.
+- **Look before writing a general step.** Before writing a general step inline, in a proof or in
+  a remark ("a closed subset of a compact set is compact" is first-course material; "a
+  preconnected set meeting a clopen set lies in it" is not), check whether a theorem page already
+  covers it (`content/theorems/`), and if one does, cite it by link instead.
+- **Connectedness.** State a preconnected conclusion or hypothesis as "$C$ is not the union of two
+  disjoint nonempty sets open in $C$", and state nonemptiness separately where it is meant (the
+  empty set counts as connected, so "connected" alone never implies "nonempty"). State total
+  disconnectedness as "every connected subset has at most one point", adding "(the empty set
+  counts as connected)" where it matters.
 
 ## Asides and remarks
 

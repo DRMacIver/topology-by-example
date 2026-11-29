@@ -49,3 +49,4 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.WellOrder

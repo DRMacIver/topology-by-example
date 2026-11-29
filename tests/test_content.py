@@ -229,6 +229,30 @@ def test_side_conditions(copy):
     assert "[Nonempty X] :" in render(c)  # the condition is a hypothesis of the theorem's statement
 
 
+def test_side_condition_implied_by(copy):
+    """A side condition may list the property literals that imply it; each is checked in Lean."""
+    forms = ("forms: {adjective: nonempty, predicate: is nonempty, negation: is empty, plural: are nonempty, "
+             "plural_negation: are empty}")
+    write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [~alpha]\n"
+                                    "  implied_by_proof: \"fun h ↦ Foo.proof h\"\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert c.conditions["nonempty"].implied_by == (("alpha", False),)
+    out = render(c)
+    assert "-- nonempty is implied by ~alpha" in out
+    assert f"    (¬({c.properties['alpha'].lean})) → (Nonempty X) :=\n    fun h ↦ Foo.proof h" in out.replace(
+        "(X : Type u) [TopologicalSpace X] :\n", "")
+    # a proof is required, unknown properties and malformed literals are refused
+    write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [~alpha]\n")
+    assert any("implied_by_proof" in x for x in load_content(copy).problems)
+    write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [~nope]\n"
+                                    "  implied_by_proof: x\n")
+    assert any("unknown property 'nope'" in x for x in validate_content(load_content(copy)))
+    write(copy / "conditions.yaml", f"- id: nonempty\n  lean: Nonempty X\n  {forms}\n  implied_by: [Not Alpha]\n"
+                                    "  implied_by_proof: x\n")
+    assert any("distinct property literals" in x for x in load_content(copy).problems)
+
+
 def test_general_theorem(copy):
     write(copy / "theorems" / "big-theorem.md",
           "---\nname: A general fact\nkind: general\nstatus: lean\nlean: Foo.bar\nconcerns: {properties: [alpha]}\n"

@@ -1,7 +1,10 @@
 # Side conditions that theorems may carry beyond their property literals (content/README.md,
 # "Side conditions"). Each entry: {id, forms, lean}. `forms` is the reader-facing wording, with the
 # same keys as a property's (predicate, negation, plural, plural_negation, and adjective or noun);
-# `lean` is a Lean proposition in the space variable X. A theorem with a condition
+# `lean` is a Lean proposition in the space variable X; `implied_by` (optional) lists the property
+# literals each of which implies the condition for every space (the generated Lean check proves each
+# implication, by the term `implied_by_proof`), so that a generated reason can leave out a condition already implied by another of
+# its premises ("is not compact" rather than "is nonempty and not compact"). A theorem with a condition
 # is applied to a space only where the space records the condition as established (its
 # `conditions` field, with a status and a Lean proof), and is never part of a study's basis.
 - id: nonempty
@@ -12,3 +15,7 @@
     plural: are nonempty
     plural_negation: are empty
   lean: Nonempty X
+  # the empty space has every one of these properties, so a space without one is nonempty
+  implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
+               ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact]
+  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)"

@@ -2,6 +2,7 @@
 name: Countable power
 arity: 1
 lean: "ℕ → {arg1}"
+notation: '{arg1}^{\mathbb{N}}'
 ---
 ## Definition
 
@@ -14,10 +15,20 @@ many $n$.
 
 ## Notes
 
-If $X$ is [first countable](../theorems/countable-power-first-countable.md) or
-[Hausdorff](../theorems/countable-power-t2.md), so is $X^{\mathbb{N}}$.
-The space $X^{\mathbb{N}}$ is
-[compact exactly when $X$ is](../theorems/countable-power-compact.md) and
-[weakly locally compact exactly when $X$ is compact](../theorems/countable-power-weakly-locally-compact.md).
+The map $x \mapsto (x, x, \dots)$ sending a point to the constant sequence is
+[an embedding of $X$ in $X^{\mathbb{N}}$](../theorems/countable-power-diagonal-embedding.md).
+
+The space $X^{\mathbb{N}}$ has each of the following properties exactly when $X$
+has it: [first countable](../theorems/countable-power-first-countable.md),
+[second countable](../theorems/countable-power-second-countable.md),
+[separable](../theorems/countable-power-separable.md),
+[metrizable](../theorems/countable-power-metrizable.md),
+[Hausdorff](../theorems/countable-power-t2.md),
+[compact](../theorems/countable-power-compact.md) and
+[sequentially compact](../theorems/countable-power-sequentially-compact.md).
+It is [σ-compact exactly when $X$ is compact](../theorems/countable-power-sigma-compact.md),
+and [weakly locally compact exactly when $X$ is compact](../theorems/countable-power-weakly-locally-compact.md).
+If $X^{\mathbb{N}}$ is [Lindelöf](../theorems/countable-power-lindelof.md) or
+[countably compact](../theorems/countable-power-countably-compact.md), so is $X$.
 If $X$ is [ω-bounded](../theorems/countable-power-omega-bounded.md), so is
 $X^{\mathbb{N}}$.

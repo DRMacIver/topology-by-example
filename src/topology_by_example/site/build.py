@@ -809,8 +809,8 @@ class Site:
     def predicates(self, items, plural: bool = False, root: str | None = None) -> Markup:
         """Several literals of one subject as one predicate, from their recorded forms: "is
         separable", "is Lindelöf and metrizable", "is separable but not second countable", "is
-        separable but does not have countable extent". Copular forms ("is <adjective>") share the
-        verb; the others are given in full. ``items`` are (forms, value, kind, id) (:meth:`_item`);
+        separable but does not have countable extent", "is nonempty and not compact" (a side condition
+        joins with "and"). Copular forms ("is <adjective>") share the verb; the others are given in full. ``items`` are (forms, value, kind, id) (:meth:`_item`);
         with ``root``, each property links to its page."""
         cop = "are" if plural else "is"
         pos = [x for x in items if x[1]]
@@ -833,7 +833,10 @@ class Site:
             neg_parts.append(_not_list(adjs(cn)) if shared else Markup("{} {}").format(cop, _not_list(adjs(cn))))
         neg_parts += full([x for x in neg if not x[0].copular_for(False)], False)
         if pos_parts and neg_parts:
-            return Markup("{} but {}").format(_and_list(pos_parts), _and_list(neg_parts))
+            # "but" contrasts properties that hold with properties that fail; side conditions join
+            # with "and" ("is nonempty and not compact")
+            joiner = "but" if any(x[2] != "condition" for x in pos) else "and"
+            return Markup("{} {} {}").format(_and_list(pos_parts), joiner, _and_list(neg_parts))
         return _and_list(pos_parts or neg_parts)
 
     def clauses_html(self, groups, root: str | None = None, subject_html=None) -> Markup:
@@ -866,17 +869,24 @@ class Site:
     # ----- reasons: why a derived value holds, from the last step of its derivation
 
     def _step_groups(self, cell: Cell) -> list[tuple[str, list]]:
-        """The premises of the last step of a derived value, by subject (a space id): the
-        theorem's side conditions (as established for their spaces) first, then its premises."""
+        """The premises of the last step of a derived value, by subject (a space id), for the short
+        reason: the theorem's side conditions (as established for their spaces) first, then its
+        premises. A side condition is left out where a premise about the same space implies it
+        (``implied_by`` in ``conditions.yaml``: "is not compact" says that the space is nonempty);
+        the full derivation (:meth:`step_conditions`) still lists it."""
         d = cell.derivation
         t = self.full.theorems[d.theorem]
         sp = self.full.spaces[cell.space]
         prem: dict[str, list] = {}
+        lits: dict[str, set] = {}
         for subj, q, val in dict.fromkeys(d.premises):
             prem.setdefault(subj, []).append(self._item("property", q, val))
+            lits.setdefault(subj, set()).add((q, val))
         conds: dict[str, list] = {}
         for role, cid in t.conditions:
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
+            if lits.get(subj, set()) & set(self.full.conditions[cid].implied_by):
+                continue
             item = self._item("condition", cid, True)
             if item not in conds.setdefault(subj, []):
                 conds[subj].append(item)
@@ -886,8 +896,9 @@ class Site:
     def reason(self, cell: Cell) -> Markup | None:
         """Why a derived value holds, in words, from exactly the premises of the last step of its
         derivation: "because it is separable", "because it is separable but not second countable",
-        "because the Sorgenfrey line is nonempty but not compact". None for a value that is not
-        derived (proved directly, independent, open)."""
+        "because the Sorgenfrey line is not compact" (a side condition implied by another premise is
+        left out; one that is not joins with "and": "is nonempty and separable"). None for a value
+        that is not derived (proved directly, independent, open)."""
         d = cell.derivation
         if d is None or d.asserted or cell.value == "independent":
             return None
@@ -977,20 +988,31 @@ class Site:
         for cl in t.clauses:
             neg = [(r, p) for r, p, v in cl if not v]
             pos = [(r, p) for r, p, v in cl if v]
-            hyp = self.clauses_html([(r, [self._item("property", p, True)]) for r, p in neg], root, subj)
+            by_subject: dict[str, list] = {}  # "If $X$ is Hausdorff and weakly locally compact"
+            for r, p in neg:
+                by_subject.setdefault(r, []).append(self._item("property", p, True))
+            hyp = self.clauses_html(list(by_subject.items()), root, subj)
             con = Markup(" or ").join(Markup("{} {}").format(subj(r), self.predicates([self._item("property", p, True)],
                                                                                     root=root)) for r, p in pos)
             if neg and pos:
                 parts.append(Markup("If {}, then {}.").format(hyp, con))
             elif pos:
                 parts.append(Markup("{}.").format(_cap_html(con)))
+            elif len(neg) == 1:
+                r, p = neg[0]
+                parts.append(Markup("{} {}.").format(subj(r), self.predicates([self._item("property", p, False)],
+                                                                             root=root)))
             else:
                 parts.append(Markup("It is never the case that {}.").format(hyp))
         return Markup(" ").join(parts)
 
     def operator_formula(self, oid: str, vars_: list[str]) -> Markup:
-        """The construction applied to variables, as mathematics: $X \\sqcup Y$, $X \\times Y$."""
+        """The construction applied to variables, as mathematics, from the operator's ``notation``:
+        $X \\sqcup Y$, $X \\times Y$, $X^{\\mathbb{N}}$."""
         op = self.c.operators[oid]
+        if op.notation is not None:
+            tex = re.sub(r"\{arg(\d+)\}", lambda m: vars_[int(m.group(1)) - 1], op.notation)
+            return Markup(math_html(tex, False, f"operator {oid}"))
         if oid in TEX_INFIX:
             return Markup(math_html(f" {TEX_INFIX[oid]} ".join(vars_), False, f"operator {oid}"))
         return Markup("{}({})").format(op.name, Markup(", ").join(_var(x) for x in vars_))

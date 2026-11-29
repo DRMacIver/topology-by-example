@@ -297,6 +297,8 @@ hypotheses are explicit arguments.
   the order topology, so a linear order with jumps between any two points is totally separated.
 - `TopologyByExample/Theorems/OrderEndpoints.lean`: in a separable densely ordered space only
   countably many points outside a set are one-sided endpoints of intervals inside it.
+- `TopologyByExample/Theorems/WellOrder.lean`: in a well order every nonempty bounded-above set
+  has a least upper bound and every nonempty set a greatest lower bound.
 - `TopologyByExample/Theorems/Towers.lean`: almost inclusion `s ⊆* t` and towers on `ℕ`
   (`IsTower`): the diagonal lemma (countable directed almost decreasing families have infinite
   pseudo-intersections), countable sets of indices of a tower are bounded, restriction along

@@ -34,6 +34,8 @@ from . import REPO_ROOT, SOURCES_DIR
 
 CONTENT_DIR = REPO_ROOT / "content"
 ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+#: a property literal: ``<property id>`` or ``~<property id>``
+LITERAL_RE = re.compile(r"^~?[a-z0-9]+(-[a-z0-9]+)*$")
 PIBASE_P_RE = re.compile(r"^P[0-9]{6}$")
 PIBASE_S_RE = re.compile(r"^S[0-9]{6}$")
 PIBASE_T_RE = re.compile(r"^T[0-9]{6}$")
@@ -76,9 +78,10 @@ SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "require
                         "forms"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
-#: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), and a
-#: Lean proposition in the space variable ``X``.
+#: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), a
+#: Lean proposition in the space variable ``X``, and optionally the property literals that imply it.
 CONDITION_KEYS = frozenset({"id", "forms", "lean"})
+CONDITION_OPTIONAL_KEYS = frozenset({"implied_by", "implied_by_proof"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
@@ -94,7 +97,7 @@ RESULTS_DIR = "results"
 CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
-OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub", "references"})
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "stub", "references"})
 AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
 #: and of its negation: a note starting with these words (case-insensitive).
@@ -222,6 +225,8 @@ class Operator:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
+    #: the construction as TeX, a template in {arg1}, {arg2}, ... (e.g. ``{arg1}^{\mathbb{N}}``)
+    notation: str | None = None
 
 
 @dataclass
@@ -315,6 +320,12 @@ class Condition:
     id: str
     forms: Forms  # reader-facing wording ("is nonempty")
     lean: str  # a Lean proposition in the space variable X
+    #: property literals ``(property id, value)`` each of which implies the condition for every
+    #: space (``not compact`` implies ``nonempty``); the generated Lean check proves each
+    implied_by: tuple[tuple[str, bool], ...] = ()
+    #: a Lean term proving ``<literal> → <condition>`` for each literal of ``implied_by`` (the same
+    #: term for all of them, elaborated at each)
+    implied_by_proof: str | None = None
 
     def wording(self, var: str = "X") -> str:
         return f"${var}$ {self.forms.predicate}"
@@ -735,7 +746,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         if not isinstance(stub, bool):
             raise _Bad("'stub' must be true or false")
         c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path,
-                                    _references(meta))
+                                    _references(meta), _str(meta, "notation", required=False))
 
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
@@ -909,10 +920,22 @@ def _load_conditions(c: Content) -> None:
         c.problems.append(f"{CONDITIONS_FILE}: must be a list of {{id, forms, lean}}")
         return
     for e in raw:
-        if (not isinstance(e, dict) or set(e) != CONDITION_KEYS
+        if (not isinstance(e, dict) or not CONDITION_KEYS <= set(e) <= CONDITION_KEYS | CONDITION_OPTIONAL_KEYS
                 or not all(isinstance(e[k], str) and e[k].strip() for k in ("id", "lean"))):
-            c.problems.append(f"{CONDITIONS_FILE}: entry {e!r} must be {{id, forms, lean}}, with id and lean "
-                              "non-empty strings")
+            c.problems.append(f"{CONDITIONS_FILE}: entry {e!r} must be {{id, forms, lean, implied_by?}}, with id "
+                              "and lean non-empty strings")
+            continue
+        raw_imp = e.get("implied_by", [])
+        if not isinstance(raw_imp, list) or not all(isinstance(x, str) and LITERAL_RE.match(x) for x in raw_imp) \
+                or len(set(raw_imp)) != len(raw_imp):
+            c.problems.append(f"{CONDITIONS_FILE}: {e.get('id')}: 'implied_by' must be a list of distinct property "
+                              "literals (<property id> or ~<property id>)")
+            continue
+        implied_by = tuple((x.lstrip("~"), not x.startswith("~")) for x in raw_imp)
+        proof = e.get("implied_by_proof")
+        if (proof is None) != (not implied_by) or (proof is not None and not (isinstance(proof, str) and proof.strip())):
+            c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: 'implied_by_proof' (a non-empty Lean term) is required "
+                              "exactly when 'implied_by' is non-empty")
             continue
         if not ID_RE.match(e["id"]) or e["id"] in c.conditions:
             c.problems.append(f"{CONDITIONS_FILE}: id {e['id']!r} is not a fresh kebab-case id")
@@ -922,7 +945,7 @@ def _load_conditions(c: Content) -> None:
         except _Bad as exc:
             c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: {exc}")
             continue
-        c.conditions[e["id"]] = Condition(e["id"], forms, e["lean"])
+        c.conditions[e["id"]] = Condition(e["id"], forms, e["lean"], implied_by, proof)
 
 
 CONSISTENCY_FILE = "consistency.yaml"
@@ -1474,6 +1497,18 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             for i in range(1, o.arity + 1):
                 if f"{{arg{i}}}" not in o.lean:
                     problems.append(f"{rel(o.path)}: lean template {o.lean!r} does not use {{arg{i}}}")
+        if o.notation is not None:
+            for i in range(1, o.arity + 1):
+                if f"{{arg{i}}}" not in o.notation:
+                    problems.append(f"{rel(o.path)}: notation {o.notation!r} does not use {{arg{i}}}")
+
+    # side conditions: the literals that imply them must be properties with a Lean expression
+    for cid, cond in c.conditions.items():
+        for pid, _ in cond.implied_by:
+            if pid not in c.properties:
+                problems.append(f"{CONDITIONS_FILE}: {cid}: implied_by names unknown property {pid!r}")
+            elif c.properties[pid].lean is None:
+                problems.append(f"{CONDITIONS_FILE}: {cid}: implied_by names {pid!r}, which has no Lean expression")
 
     # theorems
     for tid, t in c.theorems.items():

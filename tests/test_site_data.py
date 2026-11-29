@@ -365,9 +365,9 @@ def test_general_theorems_and_conditions_on_pages(built):
     assert "is nonempty, " in page.read_text(encoding="utf-8")  # the side condition joins the hypotheses
     product = (built.out / "theorems" / "product-compact.html").read_text(encoding="utf-8")
     assert "Assume that" in product and "are nonempty" in product
-    # a derived value gives its reason, with the side condition its step uses
+    # a derived value gives its reason; the side condition its step uses is implied by "not compact"
     plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
-    assert '<a href="#p-compact">Because the Sorgenfrey line is nonempty but not compact</a>' in plane
+    assert '<a href="#p-compact">Because the Sorgenfrey line is not compact</a>' in plane
     line = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
     assert '<a href="#p-countable-chain-condition">because it is separable</a>' in line
     for p in [*built.out.glob("spaces/*.html"), *built.out.glob("properties/*.html"), built.out / "errata.html"]:

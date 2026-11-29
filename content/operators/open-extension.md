@@ -1,0 +1,35 @@
+---
+name: Open extension
+arity: 1
+lean: "TopologyByExample.OpenExtension {arg1}"
+notation: '{arg1}^{+}'
+references:
+  - {source: steen-seebach-2e, locator: "Example 16", note: "the open extension topology"}
+---
+## Definition
+
+The **open extension** $X^+$ of a space $X$ is the set $X \cup \{p\}$, for a new
+point $p \notin X$, in which a set is open if it is empty or of the form
+$U \cup \{p\}$ with $U$ open in $X$. These sets form a topology: the empty set
+and $X \cup \{p\}$ are among them, a union of such sets is empty or contains $p$
+and has open trace on $X$, and so does a finite intersection. Equivalently, a set
+$W \subseteq X^+$ is open exactly when $W \cap X$ is open in $X$ and $p \in W$
+whenever $W$ is nonempty. In particular $\{p\} = \emptyset \cup \{p\}$ is open,
+and every open neighbourhood of a point $x \in X$ contains $p$.
+
+## Notes
+
+The space $X$ is [a closed subspace of $X^+$](../theorems/open-extension-closed-subspace.md),
+and the new point is [dense](../theorems/open-extension-point-dense.md).
+
+The space $X^+$ has each of the following properties exactly when $X$ has it:
+[first countable](../theorems/open-extension-first-countable.md),
+[second countable](../theorems/open-extension-second-countable.md),
+[Lindelöf](../theorems/open-extension-lindelof.md),
+[compact](../theorems/open-extension-compact.md),
+[σ-compact](../theorems/open-extension-sigma-compact.md),
+[countably compact](../theorems/open-extension-countably-compact.md),
+[sequentially compact](../theorems/open-extension-sequentially-compact.md) and
+[weakly locally compact](../theorems/open-extension-weakly-locally-compact.md).
+It is always [separable](../theorems/open-extension-separable.md), and it is
+[not Hausdorff](../theorems/open-extension-not-t2.md) when $X$ is nonempty.
