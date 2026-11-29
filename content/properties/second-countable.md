@@ -16,8 +16,9 @@ A space $X$ is **second countable** if its topology has a countable base: a
 countable family $\mathcal{B}$ of open sets such that every open set is a union
 of members of $\mathcal{B}$.
 
-Equivalently, the topology is *generated* by a countable family of sets: the
-finite intersections of a countable generating family form a countable base.
+Equivalently, the topology is *generated* by a countable family of sets, since
+the finite intersections of a countable generating family form a countable
+base.
 
 ## Conventions
 

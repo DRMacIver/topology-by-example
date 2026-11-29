@@ -12,12 +12,16 @@ references:
 ---
 ## Definition
 
-A space $X$ is **regular** if every point $x$ and every closed set $F$ with
-$x \notin F$ have disjoint open neighbourhoods: open $U \ni x$ and
-$V \supseteq F$ with $U \cap V = \emptyset$.
+A space $X$ is **regular** if for every point $x$ and every closed set $F$ with
+$x \notin F$ there are open sets $U \ni x$ and $V \supseteq F$ with
+$U \cap V = \emptyset$.
 
-Equivalently, every neighbourhood of a point contains a closed neighbourhood of
-that point.
+Equivalently, every neighbourhood $W$ of a point $x$ contains a closed
+neighbourhood of $x$. Given $W$, take disjoint open sets $U \ni x$ and
+$V \supseteq X \setminus \operatorname{int} W$; then $\overline{U}$ is a closed
+neighbourhood of $x$ and $\overline{U} \subseteq X \setminus V \subseteq W$. Conversely, given $x \notin F$
+with $F$ closed, take a closed neighbourhood $C \subseteq X \setminus F$ of $x$;
+then $U = \operatorname{int} C$ and $V = X \setminus C$ will do.
 
 ## Conventions
 

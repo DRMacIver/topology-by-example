@@ -123,7 +123,10 @@ argument), each a sentence or two.
 formulations if any. Introduce each as an equivalent formulation ("Equivalently, …") and give
 its reason in a line or two; where a theorem page proves the equivalence, link it instead. Do
 not state an equivalent formulation as part of the definition, and do not state one with
-neither a reason nor a link. `## Conventions` (only if needed): other
+neither a reason nor a link. Drop a formulation that merely restates the definition in other
+words; a property page need not list every equivalent form. An auxiliary notion that the
+definition needs (a complete linear order, the finite intersection property) is defined inside
+the Definition section, before the sentence that uses it. `## Conventions` (only if needed): other
 names for the property and other authors' variants of the definition, stated as terminology.
 
 A definition states what the property *is*, and stops. Do not attach disclaimers about what is
@@ -133,8 +136,11 @@ an extra assumption into the same word, say so in a short terminology note under
 `## Conventions`, as a positive statement about their usage, with the citation in `references`.
 The lint (`style-disclaimer`) flags the common forms in a property's definition section.
 Conditions that are part of the definition are not disclaimers: "if … then …" clauses, cases
-and remarks such as "in particular a nonempty complete linear order has a least element" are
-fine. The ban is only on statements about what the definition does *not* assume.
+and remarks such as "in particular a complete linear order has a least element" are
+fine. The ban is only on statements about what the definition does *not* assume. An "in
+particular" remark about a degenerate case (the empty space, a one-point space) is allowed only
+when it is a true consequence worth stating ("in particular the empty space is separable"),
+never as a disclaimer; check every definition and equivalent formulation against these cases.
 
 > *Before:* "A space $X$ is **Lindelöf** if every open cover of $X$ has a countable subcover. No
 > separation axiom is included."
@@ -143,7 +149,12 @@ fine. The ban is only on statements about what the definition does *not* assume.
 > under Conventions, "Some authors additionally require a Lindelöf space to be regular."
 
 **Operator (`operators/<id>.md`).** `## Definition`: the construction and its topology.
-`## Notes`: basic facts a reader needs (e.g. which properties it preserves).
+`## Notes`: basic facts a reader needs (e.g. which properties it preserves), each linking the
+theorem page that proves it where there is one.
+
+**Axiom (`axioms/<id>.md`).** `## Statement`: the axiom, named in bold in the sentence that
+states it ("The **continuum hypothesis** states that …"), then equivalent forms, each with a
+reason, as for a property.
 
 **Collection of properties (`slices/<id>.md`).** The properties, the implications between them
 (in words), and the examples that separate them, each with a link and the properties it has

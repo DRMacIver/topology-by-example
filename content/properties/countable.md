@@ -10,6 +10,6 @@ lean: Countable X
 ---
 ## Definition
 
-A space $X$ is **countable** if its underlying set is countable: there is an
-injection $X \to \mathbb{N}$. Finite sets, including the empty set, are
-countable.
+A space $X$ is **countable** if its underlying set is countable, that is, if
+there is an injection $X \to \mathbb{N}$. In particular every finite space,
+including the empty space, is countable.

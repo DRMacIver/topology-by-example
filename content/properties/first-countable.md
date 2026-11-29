@@ -15,13 +15,20 @@ A space $X$ is **first countable** if every point $x \in X$ has a countable
 neighbourhood base: a countable family $\mathcal{B}_x$ of neighbourhoods of $x$
 such that every neighbourhood of $x$ contains some member of $\mathcal{B}_x$.
 
-Taking interiors, the members of $\mathcal{B}_x$ may be assumed open; taking
-finite intersections of an enumeration $B_1, B_2, \dots$, they may be assumed
-decreasing, $B_1 \supseteq B_2 \supseteq \cdots$.
+The members of $\mathcal{B}_x$ may be assumed open: the interior of a
+neighbourhood of $x$ is an open neighbourhood of $x$ contained in it, so
+replacing each member by its interior gives a countable neighbourhood base of
+open sets. They may also be assumed decreasing,
+$B_1 \supseteq B_2 \supseteq \cdots$: replacing the $n$-th member $B_n$ of an
+enumeration by $B_1 \cap \dots \cap B_n$, again an (open) neighbourhood of $x$
+contained in $B_n$, gives such a base.
 
-Equivalently, the neighbourhood filter of every point is countably generated.
+Equivalently, the neighbourhood filter of every point is countably generated. A
+countable neighbourhood base generates it, and conversely the finite
+intersections of a countable generating family form a countable neighbourhood
+base.
 
 ## Conventions
 
-- Some authors phrase the definition with a countable local base of open sets,
-  which is equivalent.
+- Some authors define first countability with a countable local base of open
+  sets. This is equivalent, by the first remark above.

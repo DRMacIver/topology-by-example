@@ -10,5 +10,6 @@ lean: "∃ o : LinearOrder X, letI := o; OrderTopology X"
 
 A space $X$ is **linearly orderable** if there is a linear order $<$ on $X$
 whose order topology is the topology of $X$. The order topology is the topology
-with subbase the open rays $\{x : x < a\}$ and $\{x : x > a\}$, $a \in X$; the
-open rays and the open intervals $(a, b) = \{x : a < x < b\}$ form a base.
+with subbase the open rays $\{x : x < a\}$ and $\{x : x > a\}$, $a \in X$. The
+finite intersections of open rays, namely $X$ itself (the empty intersection),
+the open rays and the open intervals $(a, b) = \{x : a < x < b\}$, form a base.

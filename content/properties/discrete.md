@@ -10,5 +10,7 @@ lean: DiscreteTopology X
 ---
 ## Definition
 
-A space $X$ is **discrete** if every subset of $X$ is open. Equivalently, every
-singleton $\{x\}$ is open, since every set is the union of its singletons.
+A space $X$ is **discrete** if every subset of $X$ is open.
+
+Equivalently, every singleton $\{x\}$ is open, since every set is the union of
+its singletons.

@@ -12,6 +12,7 @@ references:
 ## Definition
 
 A space $X$ is **separable** if it has a countable dense subset: a countable
-$D \subseteq X$ whose closure is $X$, equivalently one that meets every nonempty
-open set. "Countable" includes finite, so in particular the empty space is
-separable.
+$D \subseteq X$ whose closure is $X$. Equivalently, $X$ has a countable subset
+meeting every nonempty open set, since a point lies in $\overline{D}$ exactly
+when each of its open neighbourhoods meets $D$. Countable sets include finite ones, so in particular the empty space
+is separable.

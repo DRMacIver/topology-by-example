@@ -6,14 +6,22 @@ lean: "{arg1} × {arg2}"
 ## Definition
 
 The **product** $X \times Y$ of spaces $X$ and $Y$ is the Cartesian product with
-the product topology: the coarsest topology making both projections continuous,
-whose base is the family of *open boxes* $U \times V$ with $U$ open in $X$ and
+the product topology: the coarsest topology making both projections continuous.
+Its base is the family of *open boxes* $U \times V$ with $U$ open in $X$ and
 $V$ open in $Y$.
 
 ## Notes
 
-If one factor is empty, so is the product. The theorems about products are
-therefore stated in one direction: if both factors have a property, so does
-the product.
-The Lindelöf property is not preserved: the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md)
-is the square of a Lindelöf space and is not Lindelöf.
+The product of two spaces has each of the following properties if both factors
+do: [first countable](../theorems/product-first-countable.md),
+[second countable](../theorems/product-second-countable.md),
+[separable](../theorems/product-separable.md),
+[metrizable](../theorems/product-metrizable.md) and
+[Hausdorff](../theorems/product-t2.md).
+The converse fails when one factor is empty: then the product is empty, and the
+empty space has all five properties whatever the other factor is.
+
+The [Lindelöf](../properties/lindelof.md) property is not preserved: the
+[Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is the square of the
+Lindelöf [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and is not
+Lindelöf.
