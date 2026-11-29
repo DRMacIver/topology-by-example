@@ -6,11 +6,14 @@ Authors: David R. MacIver
 module
 
 public import Mathlib
+public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
@@ -19,9 +22,11 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SeqCompactProduct
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -182,8 +187,10 @@ noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInst
 noncomputable example : TopologicalSpace TopologyByExample.KTopology := inferInstance
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
--- omega-one: not formalised
--- omega-one-power: not formalised
+-- omega-one
+noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInstance
+-- omega-one-power
+noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OmegaOne) := inferInstance
 -- one-point-space
 noncomputable example : TopologicalSpace Unit := inferInstance
 -- rationals
@@ -199,6 +206,9 @@ noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 
 /-! ## Theorems with status `lean` -/
 
+-- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
+noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
+assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -223,6 +233,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, l
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     ∃ o : LinearOrder X, letI := o; OrderTopology X :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+-- conditionally-complete-order-compact-intervals: Closed intervals of a conditionally complete linear order are compact
+noncomputable example := @ConditionallyCompleteLinearOrder.toCompactIccSpace
+assert_standard_axioms ConditionallyCompleteLinearOrder.toCompactIccSpace
 -- continuous-image-compact: Continuous images of compact spaces are compact
 noncomputable example := @Function.Surjective.compactSpace
 assert_standard_axioms Function.Surjective.compactSpace
@@ -247,6 +260,9 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     SigmaCompactSpace X :=
     TopologyByExample.sigmaCompactSpace_of_countable
+-- countable-initial-segments-first-countable: Linear orders with successors and countable initial segments are first countable
+noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_Iio
+assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
 -- countable-power-compact: A countable power is compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     CompactSpace (ℕ → X) ↔ CompactSpace X :=
@@ -255,13 +271,21 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FirstCountableTopology (ℕ → X) :=
     inferInstance
--- countable-power-omega-bounded: status proved
+-- countable-power-omega-bounded: A countable power of an ω-bounded space is ω-bounded
+example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    ∀ s : Set (ℕ → X), s.Countable → IsCompact (closure s) :=
+    TopologyByExample.omegaBounded_pi_nat h1
 -- countable-power-t2: A countable power of a Hausdorff space is Hausdorff
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     T2Space (ℕ → X) :=
     inferInstance
--- countable-power-weakly-locally-compact: status proved
--- countable-product-sequentially-compact: status proved
+-- countable-power-weakly-locally-compact: A countable power is weakly locally compact iff the space is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((WeaklyLocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (WeaklyLocallyCompactSpace (ℕ → X))) :=
+    ⟨TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.1, TopologyByExample.weaklyLocallyCompactSpace_pi_nat_iff.2⟩
+-- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
+noncomputable example := @TopologyByExample.seqCompactSpace_pi_nat
+assert_standard_axioms TopologyByExample.seqCompactSpace_pi_nat
 -- countably-compact-implies-limit-point-compact: Countably compact spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
@@ -348,7 +372,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [SeqCompactSpace X] :
     CompactSpace X :=
     letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; compactSpace_iff_seqCompactSpace.mpr inferInstance
--- omega-bounded-implies-countably-compact: status proved
+-- omega-bounded-implies-countably-compact: ω-bounded spaces are countably compact
+example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    CountablyCompactSpace X :=
+    TopologyByExample.countablyCompactSpace_of_omegaBounded h1
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
@@ -364,6 +391,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.MetrizableSpace Y] :
     TopologicalSpace.MetrizableSpace (X × Y) :=
     inferInstance
+-- product-omega-bounded: Products of ω-bounded spaces are ω-bounded
+noncomputable example := @TopologyByExample.omegaBounded_pi
+assert_standard_axioms TopologyByExample.omegaBounded_pi
 -- product-second-countable: A product of two second countable spaces is second countable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [SecondCountableTopology X] [SecondCountableTopology Y] :
     SecondCountableTopology (X × Y) :=
@@ -481,6 +511,9 @@ example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
+noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
+assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 
 /-! ## Asserted values with status `lean` -/
 
@@ -493,6 +526,9 @@ example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
 -- arens-fort-space: t2 = true
 example : T2Space TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instT2Space
+-- arens-fort-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.ArensFort) :=
+    TopologyByExample.ArensFort.not_weaklyLocallyCompactSpace
 -- discrete-naturals: countable = true
 example : Countable ℕ :=
     inferInstance
@@ -514,6 +550,9 @@ example : ¬(RegularSpace TopologyByExample.KTopology) :=
 -- k-topology: second-countable = true
 example : SecondCountableTopology TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instSecondCountableTopology
+-- k-topology: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.KTopology :=
+    TopologyByExample.KTopology.instSigmaCompactSpace
 -- k-topology: t2 = true
 example : T2Space TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instT2Space
@@ -526,6 +565,21 @@ example : ¬(∀ S : Set (Set TopologyByExample.LexicographicSquare), (∀ s ∈
 -- lexicographic-square: first-countable = true
 example : FirstCountableTopology TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.instFirstCountableTopology
+-- omega-one: compact = false
+example : ¬(CompactSpace TopologyByExample.OmegaOne) :=
+    TopologyByExample.OmegaOne.not_compactSpace
+-- omega-one: first-countable = true
+example : FirstCountableTopology TopologyByExample.OmegaOne :=
+    TopologyByExample.OmegaOne.instFirstCountableTopology
+-- omega-one: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.OmegaOne, letI := o; OrderTopology TopologyByExample.OmegaOne :=
+    TopologyByExample.OmegaOne.exists_linearOrder_orderTopology
+-- omega-one: omega-bounded = true
+example : ∀ s : Set TopologyByExample.OmegaOne, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.OmegaOne.omegaBounded
+-- omega-one: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.OmegaOne :=
+    TopologyByExample.OmegaOne.instWeaklyLocallyCompactSpace
 -- one-point-space: discrete = true
 example : DiscreteTopology Unit :=
     inferInstance
@@ -559,6 +613,9 @@ example : ¬(SecondCountableTopology TopologyByExample.SorgenfreyLine) :=
 -- sorgenfrey-line: separable = true
 example : TopologicalSpace.SeparableSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instSeparableSpace
+-- sorgenfrey-line: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SorgenfreyLine.not_sigmaCompactSpace
 -- sorgenfrey-line: t2 = true
 example : T2Space TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instT2Space

@@ -561,8 +561,9 @@ files and states the unconditional results, `S1.solve_correct_library` and
 `S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
 slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_name` (the compactness study is
 `Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
-study; its `BaseSpaces` leaves the Sorgenfrey line, ω₁ and ω₁^ℕ as fields until their values are formalised
-(`notes/slice-2/lean-worklist.md`).
+study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library and states the unconditional
+results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
+`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22).
 
 ## Git
 

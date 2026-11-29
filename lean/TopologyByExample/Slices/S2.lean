@@ -57,9 +57,9 @@ the Python implementation of the algorithm on all 128 rows.
 * `S2.not_realises_of_solve_eq_refuted`: no space, in any universe, realises a refuted row.
 * `S2.solve_correct` and `S2.exists_realises_iff_consistent`: correctness and completeness of
   the algorithm for any base library `S2.BaseSpaces`. Five of its eight spaces are filled in here;
-  the Sorgenfrey line, `ω₁` and `ω₁^ℕ` are fields, to be supplied once their values are
-  formalised (see `notes/slice-2/lean-worklist.md`), most easily through
-  `realises_sorgenfreyLine`, `realises_omegaOnePower` and `realises_omegaOne`.
+  the Sorgenfrey line, `ω₁` and `ω₁^ℕ` are fields, supplied (through `realises_sorgenfreyLine`,
+  `realises_omegaOnePower` and `realises_omegaOne`) in `TopologyByExample.Slices.S2.Complete`,
+  which states both results unconditionally.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -301,7 +301,8 @@ theorem realises_ultrafilter_nat : Realises (TopCat.of (Ultrafilter ℕ)) (data.
 /-! ### The base library and the main theorems -/
 
 /-- The base library of S2: a space in `Type` realising each base row. Five spaces are filled in
-by default; the Sorgenfrey line, `ω₁` and `ω₁^ℕ` await the formalisation of their values. -/
+by default; the Sorgenfrey line, `ω₁` and `ω₁^ℕ` are supplied by `S2.baseSpaces` in
+`TopologyByExample.Slices.S2.Complete`. -/
 structure BaseSpaces : Type 1 where
   /-- The one-point space (row `1111111`). -/
   onePointSpace : TopCat.{0} := TopCat.of Unit

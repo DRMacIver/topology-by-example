@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Slices.S2
 public import TopologyByExample.Slices.S1
+public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Slices.S1.Complete
 
 /-!
@@ -235,6 +236,22 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
 example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList := by decide
 -- The Lean algorithm agrees with the Python one on every row.
 example : s2Table.all (fun e ↦ TopologyByExample.Slices.S2.data.solve e.1 == e.2) = true := by decide
+
+/-! ### The algorithm's correctness and completeness theorems -/
+
+-- correctness: TopologyByExample.Slices.S2.solve_correct_library
+example : ∃ B : Fin 8 → TopCat.{0}, ∀ r : Row 7,
+    (TopologyByExample.Slices.S2.data.solve r).Correct TopologyByExample.Slices.S2.data TopologyByExample.Slices.S2.prop B r :=
+  ⟨_, fun r ↦ TopologyByExample.Slices.S2.solve_correct_library r⟩
+-- completeness, in every universe: TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent
+example : ∀ r : Row 7, (∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S2.prop X r) ↔ TopologyByExample.Slices.S2.data.Consistent r :=
+  fun r ↦ TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent r
+/-- info: 'TopologyByExample.Slices.S2.solve_correct_library' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S2.solve_correct_library
+/-- info: 'TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent
 
 end S2
 

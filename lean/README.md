@@ -78,6 +78,24 @@ theorem TopologyByExample.Slices.S1.ncard_setOf_realisable :
 All three depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`
 (`#print axioms`; the generated `SliceCheck.lean` checks this for the first two).
 
+The second study (compact, σ-compact, Lindelöf, countably compact, sequentially compact, weakly
+locally compact, Hausdorff; `content/slices/compactness.md`, Lean name `S2`) is settled in the
+same way in `TopologyByExample/Slices/S2/Complete.lean`:
+
+```lean
+-- correctness of the decision algorithm on every row
+theorem TopologyByExample.Slices.S2.solve_correct_library (r : Row 7) :
+    (data.solve r).Correct data prop library.space r
+-- completeness, in every universe
+theorem TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent (r : Row 7) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- exactly 22 of the 128 rows are realised by a space
+theorem TopologyByExample.Slices.S2.ncard_setOf_realisable :
+    {r : Row 7 | ∃ X : TopCat.{u}, Realises X r}.ncard = 22
+```
+
+Again all three depend only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -118,15 +136,28 @@ All three depend only on the axioms `propext`, `Classical.choice` and `Quot.soun
   built from the space files, and the unconditional results above: `S1.solve_correct_library`,
   `S1.exists_topCat_realises_iff_consistent`, `S1.ncard_setOf_realisable`, and a worked refuted
   row and witnessed row. `content/slices/s1.md` names the first two in its `lean` field.
+- `TopologyByExample/Slices/S2.lean`: the second study (compactness). `S2.valid`,
+  `S2.sumConjunctive`, `S2.covers`; `S2.solve_correct` and `S2.exists_realises_iff_consistent`
+  for any `S2.BaseSpaces`, whose one-point, Sierpiński, rationals, discrete-ℕ and Stone–Čech
+  fields are filled in, and whose Sorgenfrey line, `ω₁` and `ω₁^ℕ` fields come from the space
+  files (via `S2.realises_sorgenfreyLine`, `S2.realises_omegaOne`, `S2.realises_omegaOnePower`).
+- `TopologyByExample/Slices/S2/Complete.lean`: the base library `S2.baseSpaces` and the
+  unconditional results above: `S2.solve_correct_library`,
+  `S2.exists_topCat_realises_iff_consistent`, `S2.ncard_setOf_realisable`, and a worked refuted
+  row and witnessed row. `content/slices/compactness.md` names the first two in its `lean` field.
+- `TopologyByExample/Operators/CountablePower.lean`: weak local compactness of products: a
+  weakly locally compact product of nonempty spaces has only finitely many non-compact factors,
+  so `ℕ → X` is weakly locally compact iff `X` is compact.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is not Hausdorff.
 - `TopologyByExample/Spaces/DiscreteReals.lean`: `WithDiscreteTopology ℝ` is not Lindelöf.
 - `TopologyByExample/Spaces/KTopology.lean`: the K-topology `TopologyByExample.KTopology` (ℝₖ):
-  second countable, Hausdorff, not regular, not metrizable, not normal.
+  second countable, σ-compact, Hausdorff, not regular, not metrizable, not normal.
 - `TopologyByExample/Spaces/SorgenfreyLine.lean`: the Sorgenfrey line
   `TopologyByExample.SorgenfreyLine` (ℝₗ): first countable, separable, Lindelöf, completely
-  normal, Hausdorff, not second countable, not metrizable. Adapted from Mathlib's
+  normal, Hausdorff, not second countable, not metrizable, not σ-compact (its compact subsets are
+  countable, `SorgenfreyLine.countable_of_isCompact`). Adapted from Mathlib's
   `Counterexamples/SorgenfreyLine.lean` (see `../LICENSING.md`).
 - `TopologyByExample/Spaces/SorgenfreyPlane.lean`: the Sorgenfrey plane, the product type
   `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
@@ -137,8 +168,25 @@ All three depend only on the axioms `propext`, `Classical.choice` and `Quot.soun
   topology): first countable, compact (so Lindelöf), connected, Hausdorff, not separable; with
   general lemmas on lexicographic products of linear orders.
 - `TopologyByExample/Spaces/ArensFort.lean`: the Arens–Fort space `TopologyByExample.ArensFort`:
-  countable (so separable and Lindelöf), Hausdorff, regular, normal, not compact, not
-  sequential, not first countable.
+  countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
+  (so not compact), not sequential, not first countable.
+- `TopologyByExample/Spaces/OmegaOne.lean`: the first uncountable ordinal
+  `TopologyByExample.OmegaOne`, the type `(ω₁ : Ordinal.{0}).ToType` with its order topology:
+  linearly orderable, first countable, ω-bounded (so countably and sequentially compact), weakly
+  locally compact, Hausdorff, not compact, not Lindelöf.
+- `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
+  countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
+  locally compact, not Lindelöf.
+- `TopologyByExample/Theorems/OmegaBounded.lean`: ω-bounded spaces (stated as
+  `∀ s : Set X, s.Countable → IsCompact (closure s)`) are countably compact; products of
+  ω-bounded spaces are ω-bounded; a linear order with a least element, closed rays and compact
+  closed intervals whose countable sets are bounded above is ω-bounded.
+- `TopologyByExample/Theorems/SeqCompactProduct.lean`: countable products of sequentially
+  compact spaces are sequentially compact (the diagonal argument).
+- `TopologyByExample/Theorems/OrderTopology.lean`: linearly orderable and completely linearly
+  orderable spaces; first countability criteria for order topologies (including
+  `firstCountableTopology_of_countable_Iio`, for orders with successors and countable initial
+  segments, such as `ω₁`); countable covers by half-open intervals.
 
 ## Licence
 

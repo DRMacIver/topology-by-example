@@ -4,6 +4,7 @@ public import TopologyByExample.Crosswalk.AssertDecl
 public import TopologyByExample.Crosswalk.MathlibCheck
 public import TopologyByExample.Generated.ContentCheck
 public import TopologyByExample.Generated.SliceCheck
+public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Sanity
 public import TopologyByExample.Slices.Basic
@@ -11,10 +12,13 @@ public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S2
+public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
@@ -23,6 +27,8 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SeqCompactProduct

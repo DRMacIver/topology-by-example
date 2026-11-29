@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Order.Filter.CountablyGenerated
+public import Mathlib.Order.SuccPred.Basic
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IsLUB
@@ -36,6 +37,8 @@ greatest element). We state these as `∃ o : LinearOrder X, letI := o; OrderTop
   `Set.Ioi a` has a countable coinitial subset; `TopologyByExample.exists_countable_cofinal_Iio`
   and `TopologyByExample.exists_countable_coinitial_Ioi` give such subsets in a densely ordered
   first-countable linear order.
+* `TopologyByExample.firstCountableTopology_of_countable_Iio`: the special case of a linear
+  order with a successor function in which every `Set.Iio a` is countable (such as `ω₁`).
 * `TopologyByExample.exists_countable_forall_mem_Ico`: in a second countable linear order with
   the order topology, any family of nonempty intervals `[x, b x)` has a countable subfamily
   covering the whole space.
@@ -160,6 +163,19 @@ theorem firstCountableTopology_of_countable_cofinal
     have := isCountablyGenerated_biInf_principal (htc.image Iio)
     rw [nhds_eq_order, h₁, h₂]
     infer_instance
+
+/-- A linear order with the order topology, in which every element that is not maximal has a
+successor (a `SuccOrder`, as in any well order), is first countable as soon as every initial
+segment `Set.Iio a` is countable: `Set.Iio a` is a countable cofinal subset of itself, and
+`{Order.succ a}` is a coinitial subset of `Set.Ioi a`. -/
+theorem firstCountableTopology_of_countable_Iio [SuccOrder α] (h : ∀ a : α, (Iio a).Countable) :
+    FirstCountableTopology α :=
+  firstCountableTopology_of_countable_cofinal
+    (fun a ↦ ⟨Iio a, subset_rfl, h a, fun b hb ↦ ⟨b, hb, le_rfl⟩⟩)
+    fun a ↦ ⟨{Order.succ a} ∩ Ioi a, inter_subset_right,
+      (countable_singleton _).mono inter_subset_left, fun _ hb ↦
+        ⟨Order.succ a, ⟨rfl, Order.lt_succ_of_not_isMax (not_isMax_of_lt hb)⟩,
+          Order.succ_le_of_lt hb⟩⟩
 
 /-- In a second countable linear order with the order topology, if `x < b x` for every `x`, then
 countably many of the intervals `[x, b x)` cover the space.

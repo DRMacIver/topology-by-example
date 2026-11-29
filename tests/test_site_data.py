@@ -45,7 +45,8 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    assert not (built.out / "spaces" / "omega-one.html").exists()  # not yet Lean-verified
+    # Lean-verified, so published even though its study is in progress
+    assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
 

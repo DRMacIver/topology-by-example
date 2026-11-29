@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.ArensFort.not_weaklyLocallyCompactSpace
 ---
 ## Proof
 

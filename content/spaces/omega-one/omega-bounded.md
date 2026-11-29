@@ -1,27 +1,24 @@
 ---
 value: true
-status: proved
+status: lean
+lean: TopologyByExample.OmegaOne.omegaBounded
 ---
 ## Proof
 
-*Each $[0, \beta]$ is compact.* Let $\mathcal{U}$ be an open cover of
-$[0, \beta]$ and suppose that no finite subfamily covers it. Let $\gamma$ be the
-least $\gamma \le \beta$ such that $[0, \gamma]$ is not covered by finitely
-many members of $\mathcal{U}$. Then $\gamma > 0$, since $\{0\}$ is covered by a
-single member. Choose $U \in \mathcal{U}$ with $\gamma \in U$. The set $U$
-contains a basic open set around $\gamma$, which contains an interval
-$(\delta, \gamma] = \{s : \delta < s \le \gamma\}$ with $\delta < \gamma$: a ray
-$\{s : s < b\}$ with $b > \gamma$ contains $(0, \gamma]$ (take $\delta = 0$ if
-$\gamma > 0$), and a ray $\{s : s > a\}$ or an interval $(a, b)$ with
-$a < \gamma$ contains $(a, \gamma]$. By the choice of $\gamma$, the set
-$[0, \delta]$ is covered by finitely many members of $\mathcal{U}$, and adding
-$U$ covers $[0, \gamma] = [0, \delta] \cup (\delta, \gamma]$, a contradiction.
+We apply the theorem that
+[a linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact](../../theorems/bounded-countable-sets-omega-bounded.md).
+The order of $\omega_1$ has the least element $0$, and every countable subset of
+$\omega_1$ is bounded above. Each ray $\{s : s \le \beta\}$ is closed, its
+complement being the open ray $\{s : s > \beta\}$. It remains to show that each
+closed interval $[\alpha, \beta]$ is compact.
 
-*Countable sets have compact closure.* Let $A \subseteq \omega_1$ be countable
-and $\beta = \sup A < \omega_1$. The set $[0, \beta]$ contains $A$ and is
-closed, its complement being the ray $\{s : s > \beta\}$, so
-$\overline{A} \subseteq [0, \beta]$ is a closed subset of a compact set, and
-hence compact. $\blacksquare$
+The order of $\omega_1$ is a well order, so every nonempty subset $A$ has a
+least element, which is its greatest lower bound; and if $A$ has an upper
+bound, the set of its upper bounds is nonempty and its least element is the
+least upper bound of $A$. So every closed interval $[\alpha, \beta]$ is compact,
+by the theorem that
+[closed intervals of a conditionally complete linear order are compact](../../theorems/conditionally-complete-order-compact-intervals.md).
+$\blacksquare$
 
 Consequently the space is countably compact, since
 [ω-bounded spaces are countably compact](../../theorems/omega-bounded-implies-countably-compact.md).

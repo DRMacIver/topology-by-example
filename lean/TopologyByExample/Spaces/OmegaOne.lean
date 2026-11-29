@@ -67,10 +67,10 @@ then `SeqCompactSpace` by instance search, and `TopologyByExample.OmegaOne.not_l
 Also `TopologyByExample.OmegaOne.isCompact_Iic` and `isOpen_Iic`: each `[0, a]` is compact and
 open.
 
-General lemmas:
-
-* `TopologyByExample.firstCountableTopology_of_countable_Iio`: a linear order with the order
-  topology and a successor function is first countable if every `Set.Iio a` is countable.
+The general lemmas used are `TopologyByExample.firstCountableTopology_of_countable_Iio` (in
+`TopologyByExample.Theorems.OrderTopology`) and
+`TopologyByExample.omegaBounded_of_countable_bddAbove` (in
+`TopologyByExample.Theorems.OmegaBounded`).
 
 ## References
 
@@ -90,20 +90,6 @@ open Filter Set Topology TopologicalSpace Order
 open scoped Ordinal
 
 namespace TopologyByExample
-
-/-! ### A first countability criterion for order topologies -/
-
-/-- A linear order with the order topology, in which every element that is not maximal has a
-successor (a `SuccOrder`, as in any well order), is first countable as soon as every initial
-segment `Set.Iio a` is countable: the sets `Set.Ioc b a` for `b < a`, together with `Set.Iio`
-of the successor of `a`, form a neighbourhood basis. -/
-theorem firstCountableTopology_of_countable_Iio {α : Type*} [LinearOrder α] [TopologicalSpace α]
-    [OrderTopology α] [SuccOrder α] (h : ∀ a : α, (Iio a).Countable) :
-    FirstCountableTopology α :=
-  firstCountableTopology_of_countable_cofinal
-    (fun a ↦ ⟨Iio a, subset_rfl, h a, fun b hb ↦ ⟨b, hb, le_rfl⟩⟩)
-    fun a ↦ ⟨{succ a} ∩ Ioi a, inter_subset_right, (countable_singleton _).mono inter_subset_left,
-      fun _ hb ↦ ⟨succ a, ⟨rfl, lt_succ_of_not_isMax (not_isMax_of_lt hb)⟩, succ_le_of_lt hb⟩⟩
 
 /-! ### The type -/
 

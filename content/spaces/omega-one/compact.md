@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.OmegaOne.not_compactSpace
 ---
 ## Proof
 

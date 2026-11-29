@@ -1,7 +1,8 @@
 ---
 name: Countable products of sequentially compact spaces are sequentially compact
 kind: general
-status: proved
+status: lean
+lean: TopologyByExample.seqCompactSpace_pi_nat
 concerns:
   properties: [sequentially-compact]
   operators: [countable-power]

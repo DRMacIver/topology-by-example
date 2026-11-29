@@ -5,6 +5,10 @@ base_spaces: [one-point-space, sierpinski-space, sorgenfrey-line, rationals, ome
 top_space: one-point-space
 lean_name: S2
 in_progress: true
+lean:
+  module: TopologyByExample.Slices.S2.Complete
+  correctness: TopologyByExample.Slices.S2.solve_correct_library
+  completeness: TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent
 ---
 This study considers seven properties together: [compact](../properties/compact.md),
 [σ-compact](../properties/sigma-compact.md), [Lindelöf](../properties/lindelof.md),

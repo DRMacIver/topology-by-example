@@ -5,7 +5,9 @@ cross_ids:
   steen-seebach: [42]
   pi-base: S000035
 construction: base
-lean: null
+lean:
+  type: TopologyByExample.OmegaOne
+  module: TopologyByExample.Spaces.OmegaOne
 references:
   - {source: steen-seebach-2e, locator: "Example 42", note: "as the open ordinal space [0, Ω)"}
 ---

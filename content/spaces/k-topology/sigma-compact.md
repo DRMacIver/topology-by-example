@@ -1,24 +1,44 @@
 ---
 value: true
-status: proved
+status: lean
+lean: TopologyByExample.KTopology.instSigmaCompactSpace
 ---
 ## Proof
 
-We show that the K-topology and the Euclidean topology induce the same
-subspace topology on $Y = \mathbb{R} \setminus \{0\}$. The K-topology is finer,
-so it suffices to show that every set $(U \setminus B) \cap Y$, with $U$
-Euclidean open and $B \subseteq K$, is Euclidean open. Let
-$y \in (U \setminus B) \cap Y$. The set $K$ has no accumulation point other
-than $0$ in the Euclidean topology, so some Euclidean open interval $J \ni y$
-with $J \subseteq U \cap Y$ meets $K$ at most in $y$. Since $y \notin B$, we have
-$J \subseteq (U \setminus B) \cap Y$.
+Write $\mathbb{R}_K$ for the real line with the K-topology, and let
+$\iota : \mathbb{R} \to \mathbb{R}_K$ be the identity map from the Euclidean
+line. We show first that $\iota$ is continuous at every $x \ne 0$, then that the
+sets
+$$C_{m,n} = \{x : 1/(m + 1) \le |x| \le n\}, \qquad m, n \in \mathbb{N},$$
+are compact in $\mathbb{R}_K$. Since every $x \ne 0$ satisfies
+$1/(m + 1) \le |x| \le n$ for some $m$ and $n$, the countably many compact sets
+$\{0\}$ and $C_{m,n}$ then cover $\mathbb{R}_K$.
 
-For $n \ge 1$ the sets $C_n = [-n, -1/n] \cup [1/n, n]$ are compact in the
-Euclidean topology, hence compact in $Y$ with the common subspace topology, and
-hence compact in the K-topology, since compactness of a subset depends only on
-its subspace topology. So
-$$\mathbb{R} = \{0\} \cup \bigcup_{n \ge 1} C_n$$
-is a countable union of compact sets. $\blacksquare$
+*$\iota$ is continuous at every $x \ne 0$.* Let $V$ be a neighbourhood of $x$
+in $\mathbb{R}_K$; it contains a set $U \setminus B$ containing $x$, with $U$
+Euclidean open and $B \subseteq K$. We find a Euclidean open set $J$ with
+$x \in J \subseteq U \setminus B$. The set $K \cup \{0\}$ is closed in the
+Euclidean topology, since it consists of the terms of the sequence $1/n$ and its
+limit $0$.
+
+- If $x \in K$, then $x$ has a Euclidean open interval $J \subseteq U$ around
+  it that meets $K$ only in $x$, since the other points of $K$ lie at distance
+  at least some $\varepsilon > 0$ from $x$. As $x \notin B$, the interval $J$
+  misses $B$, so $J \subseteq U \setminus B \subseteq V$.
+- If $x \notin K$, then $x \notin K \cup \{0\}$, so
+  $J = U \setminus (K \cup \{0\})$ is a Euclidean open set containing $x$, and
+  $J \subseteq U \setminus B \subseteq V$.
+
+In both cases $V$ contains the Euclidean neighbourhood $J$ of $x$, so $\iota$
+is continuous at $x$.
+
+*Each $C_{m,n}$ is compact in $\mathbb{R}_K$.* The set $C_{m,n}$ is closed and
+bounded, so compact in the Euclidean topology, and it does not contain $0$. The
+map $\iota$ is continuous at every point of $C_{m,n}$, so its restriction to
+$C_{m,n}$ is a continuous surjection from $C_{m,n}$ with the Euclidean subspace
+topology onto $C_{m,n}$ with the subspace topology of $\mathbb{R}_K$. Since
+[continuous images of compact spaces are compact](../../theorems/continuous-image-compact.md),
+$C_{m,n}$ is compact in $\mathbb{R}_K$. $\blacksquare$
 
 The K-topology is Hausdorff and second countable but not regular, so it is not
 weakly locally compact, since
