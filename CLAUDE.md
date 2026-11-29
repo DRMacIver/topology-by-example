@@ -346,9 +346,16 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
   pinned with a note in `data/crosswalks/content--sources/differences.yaml`; the check fails on
   any unpinned or stale entry.
-- Slices: `decide` returns the smallest violated implication or a sum of base spaces (or the
-  independence pair); the slice check verifies all 2^n rows, the evaluation of every witness and
-  that the base rows are exactly the meet-irreducibles. A slice's optional `lean` field names the
+- Slices: a slice's basis is its *clauses* (`slices.study_clauses`): the implications over its
+  properties plus the **chains** its record lists (`chains:`, theorem ids in reading order, e.g.
+  first countable ⇒ Fréchet–Urysohn ⇒ sequential, then sequential ∧ countably compact ⇒ sequentially
+  compact; the resolvent is computed and validated by `content.chain_resolvent`; key = ids joined by
+  `--`). `decide` returns the smallest violated clause or a sum of base spaces (or the independence
+  pair), or `open` when an open problem listing the slice in `studies` asks about a combination the
+  row contains; the slice check verifies all 2^n rows, the evaluation of every witness, that the
+  rows other than the open ones are AND-closed with base rows exactly their meet-irreducibles, and
+  that no open problem is in fact settled. Optional `conditional_spaces` are searched for examples
+  of open rows under the problem's `axioms` (`slices.conditional_results`). A slice's optional `lean` field names the
   Lean module and its correctness and completeness theorems (shape and axioms checked by the
   generated `SliceCheck.lean`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
@@ -372,9 +379,9 @@ pages (statement, "See it in Lean", consistency references, what uses them). `uv
 what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
 whole row is not determined by Lean-verified material (left out entirely); body links to excluded items
 (shown as plain text). A study is never shown as a table of all 2^n rows: the front page (every published study,
-in `Site.study_order`) and each study page list its **minimal impossible combinations** (one per basis implication,
-as the partial combination it forbids, with its theorem; the data shape, `slices.ImpossibleCombination`, also allows a
-chain of theorems, supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
+in `Site.study_order`) and each study page list its **minimal impossible combinations** (one per basis clause, as
+the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
+supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
 first, then disjoint sums of them; filterable), and, in sections of their own, combinations that are *open* (linked to an
 open problem whose `combinations` contain them, with what is known under extra axioms) or independent. The "decide a
 combination" control embeds the package's answer for every combination up to `DECIDE_LOOKUP_MAX` (8) properties and
@@ -382,7 +389,7 @@ otherwise computes it in the browser (`site.js` `decideCombination`, tested with
 combination of every real study; `build --decide-lookup-max -1` forces that mode). A combination counts as occurring or
 impossible only if its example/theorems are Lean-verified; otherwise it is *expected* (the content records an answer
 not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
-or cell is expected or open. `--drafts` (local review only, never published) includes unformalised material,
+or cell is expected or open, except a row that is open because a recorded open problem asks about it. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation

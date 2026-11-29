@@ -95,7 +95,7 @@
     <ul class="occ-list">
     {% for rv in st.independent %}
       <li id="i-{{ sid }}-{{ rv.row }}"><p class="combo-values">{{ site.values_html(sid, rv.values) }}</p>
-      <p class="example">{% if rv.kind == "independent" or site.drafts %}Occurs assuming {% for a in rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, for example {{ site.expr_html(rv.expression, root) }}; impossible assuming {% for a in rv.refutation_axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, ruled out by {{ site.theorem_ref(rv.theorem, root) }}.{% endif %}{% if rv.kind != "independent" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(rv.awaiting) }}{% endif %}</p></li>
+      <p class="example">{% if rv.kind == "independent" or site.drafts %}Occurs assuming {% for a in rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, for example {{ site.expr_html(rv.expression, root) }}; impossible assuming {% for a in rv.refutation_axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, ruled out by {{ site.clause_ref(rv.theorem, root) }}.{% endif %}{% if rv.kind != "independent" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(rv.awaiting) }}{% endif %}</p></li>
     {% endfor %}
     </ul>
   </section>

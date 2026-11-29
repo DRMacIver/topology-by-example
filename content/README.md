@@ -344,6 +344,18 @@ they are tackled where encountered, but solving them is not the aim.
 Body: `## Statement` (required), then what is known (conditional results, with the axioms they
 use) and why it matters here, in reader terms.
 
+**Open combinations of a study.** An open problem with status `open` sets combinations aside in
+every slice that its `studies` lists: each of its `combinations` whose properties are all the
+slice's (a partial combination covers every row containing it) makes the rows that contain it
+and that the slice's clauses and basic examples leave undecided `open` rather than
+`unresolved` (see "Slices"). A combination not over a slice's properties has no effect there (it
+may concern only the combination of several studies). The slice check fails if the problem is in
+fact settled for the slice: a row with the combination is realised (by a sum of base spaces, by
+one of the conditional spaces, or by any space of the content in ZFC) or independent, or the
+slice's clauses rule the combination out; then the record must be updated (status, `settled_by`).
+The problem's `axioms` are where examples of its combinations are sought under extra axioms
+(the slice's `conditional_spaces`). A solved problem sets nothing aside.
+
 ## Slices: `slices/<id>.md`
 
 `name`; `properties` (ordered: a *row* is a string with one `1`/`0` per property in this order);
@@ -356,7 +368,10 @@ are then not columns of the published grid; its Lean-verified spaces and theorem
 appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
 *published* slice is fully verified"); `lean_name` (optional): the Lean name of the slice's
 hand-written module and namespace under `TopologyByExample.Slices` (default from the id, `s1` →
-`S1`; the compactness study uses `S2`); `lean`
+`S1`; the compactness study uses `S2`); `chains` (optional): chains of implications in the
+slice's basis (below); `conditional_spaces` (optional): spaces that are not base spaces, searched
+for examples of the slice's open combinations under the axioms of the problem that asks about
+them (below); `lean`
 (optional, absent or null until formalised): the Lean proof of the slice's algorithm, as
 `{module: <Lean module>, correctness: <declaration>, completeness: <declaration>}`, all three
 required. `correctness` must state that the Lean algorithm's outcome on every row is correct (for
@@ -364,29 +379,83 @@ some base library in `Type`), and `completeness` that, in every universe, a row 
 space iff it satisfies the slice's clauses. Setting it needs the hand-written slice module
 `lean/TopologyByExample/Slices/<LeanName>.lean`, which the generated `SliceCheck.lean`
 checks against the content; that file imports `module` and checks both statements and that they
-use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The status
-roll-up reports it under `algorithm`. Body: what the slice shows. Tables are derived, not stored.
+use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). (The generator
+does not yet handle chains or open rows.) The status roll-up reports it under `algorithm`. Body:
+what the slice shows. Tables are derived, not stored.
+
+### The basis: implications and chains
+
+A slice's **clauses** (`slices.study_clauses`) are its single implications (every unconditional
+implication all of whose properties are the slice's) and its **chains**. Some basic facts about
+the slice's properties go through a property outside it: "first countable, countably compact and
+not sequentially compact" is ruled out by first countable ⇒ Fréchet–Urysohn ⇒ sequential, then
+sequential and countably compact ⇒ sequentially compact. The slice record lists such a chain
+explicitly, as its theorem ids in the order a reader follows them:
+
+```yaml
+chains:
+  - [first-countable-implies-frechet-urysohn, frechet-urysohn-implies-sequential,
+     sequential-countably-compact-implies-sequentially-compact]
+  - [t2-weakly-locally-compact-implies-regular, regular-t2-second-countable-implies-metrizable]
+```
+
+The tooling computes the chain's **resolvent** (`content.chain_resolvent`) by linear resolution:
+each theorem after the first must clash with what the chain has ruled out so far on exactly one
+property (the pivot), which is dropped. The validator fails on a chain of fewer than two
+theorems, a repeated or unknown theorem, a theorem that is not an unconditional implication, a
+step with no pivot or several, a resolvent mentioning a property outside the slice, and a chain
+listed twice. A chain is a clause like any other: its key is its theorem ids joined by `--`, its
+status the weakest of its theorems', its axioms the union of theirs (jointly consistent), and its
+π-Base citations the union of theirs. Clauses are used wherever a slice's implications are: by
+`decide` (a refutation names the clause's key; `Refuted.theorems` lists its theorems), by the
+consistent rows, by the minimal impossible combinations the site shows (a chain's entry lists its
+theorems in order), by the π-Base cross-check, by the redundancy note and by the theory guard
+(which therefore accepts a slice whose chains supply the constraints through secondary
+properties). Which chains to list is the author's choice: the natural argument, not whatever the
+projection happens to give.
+
+### The algorithm and its check
 
 The slice algorithm `decide(slice, row)` returns one of:
 
-- `refuted`: the smallest ZFC implication over the slice's properties that the row violates:
-  the one with the fewest literals (its hypotheses, plus its conclusion unless that is `false`),
-  ties broken by the alphabetically first theorem id;
+- `refuted`: the smallest ZFC clause of the slice that the row violates: the one with the fewest
+  literals (its hypotheses, plus its conclusion unless that is `false`; for a chain, those of its
+  resolvent), ties broken by the alphabetically first key;
 - `witness`: an expression; canonically the disjoint `sum` of the base spaces (other than the top
   space) whose rows lie above the row, or the top space for the all-true row;
 - `independent`: a pair, a witness under one extension of ZFC (spaces with `requires`) and a
-  refutation under another (implications with `axioms`);
-- `unresolved`: neither (the slice check fails).
+  refutation under another (clauses with `axioms`);
+- `open`: none of these, and an open problem asks about a combination that the row contains (see
+  "Open problems"); the result names the problem. The row is set aside: no claim either way;
+- `unresolved`: none of these (the slice check fails).
 
 The slice check mirrors the eventual Lean correctness theorem: every one of the 2^n rows gets a
-result; a refutation really violates its theorem; a witness evaluates, through the transfer
-theorems and the base rows, to exactly the row; the base rows are exactly the meet-irreducible
-consistent rows plus the top row (redundant or missing base spaces are reported). It also
-cross-checks against π-Base: the slice's implications must be logically equivalent to π-Base's
-theory projected onto the slice (`topology_by_example.enumerate`): the same consistent rows, and
-each of our implications entailed by the projection and each clause of the projection entailed by
-our implications. The clause sets need not be syntactically equal. Each implication's π-Base
-citations must refute what it forbids.
+result other than `unresolved`; a refutation really violates its clause; a witness evaluates,
+through the transfer theorems and the base rows, to exactly the row; the consistent rows other
+than the open ones are closed under AND, and the base rows are exactly their meet-irreducibles
+plus the top row (redundant or missing base spaces are reported). For an open row it checks that
+the problem is still open for the slice (see "Open problems"). It also cross-checks against
+π-Base: the slice's clauses must be logically equivalent to π-Base's theory projected onto the
+slice (`topology_by_example.enumerate`): the same consistent rows, and each of our clauses
+entailed by the projection and each clause of the projection entailed by ours. The clause sets
+need not be syntactically equal. Each clause's π-Base citations must refute what it forbids.
+
+**What is known about an open row beyond ZFC** (`slices.conditional_results`): first, a sum of
+base spaces that needs axioms (spaces with `requires`); failing that, for each axiom literal in
+the `axioms` of the problem that asks about the row, a sum of base and conditional spaces whose
+rows are derived under that literal and everything Lean-verified axiom implications derive from
+it (so a witness under 𝔱 = ℵ₁ is also found from CH ⇒ 𝔱 = ℵ₁); the weakest such literal is
+reported. For example:
+
+```yaml
+conditional_spaces: [franklin-rajagopalan-space, franklin-rajagopalan-power]
+```
+
+The status roll-up counts `open` rows and lists the problems that explain them
+(`open_problems`). On the site, open rows are listed under their problem with what is known
+beyond ZFC; `site build --strict` accepts a row that is open because a recorded open problem asks
+about it, and fails only on rows not yet formalised (expected) or open with no problem to explain
+them.
 
 ## Lean
 

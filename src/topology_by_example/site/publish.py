@@ -13,7 +13,8 @@ full content:
 * ``witness`` / ``refuted`` / ``independent``: verified, using Lean-verified material only;
 * ``expected``: the content records an answer (a witness or a refuting theorem) but some of it is
   not yet formalised;
-* ``open``: the algorithm has no answer at all.
+* ``open``: the algorithm has no answer at all: either a recorded open problem asks about the
+  row (the algorithm's ``open`` result, which ``--strict`` accepts) or nothing explains it.
 """
 
 from __future__ import annotations
@@ -22,7 +23,7 @@ import dataclasses
 from dataclasses import dataclass, field
 
 from ..content import Content, Expr, evaluate, space_row
-from ..slices import Independent, Refuted, Unresolved, Witness
+from ..slices import Independent, Open, Refuted, Unresolved, Witness
 
 
 def publishable(c: Content) -> Content:
@@ -68,21 +69,35 @@ class Exclusions:
     spaces: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
     rows_expected: list[tuple[str, str, str, str]] = field(default_factory=list)  # (slice, row, direction, awaiting)
     rows_open: list[tuple[str, str]] = field(default_factory=list)  # (slice, row)
+    #: the open rows that a recorded open problem asks about: (slice, row, problem)
+    rows_explained: list[tuple[str, str, str]] = field(default_factory=list)
     unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
     links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
     in_progress: list[str] = field(default_factory=list)  # slices in progress, left out of the build
 
     @property
+    def rows_unexplained(self) -> list[tuple[str, str]]:
+        """The open rows that no recorded open problem explains."""
+        explained = {(s, r) for s, r, _ in self.rows_explained}
+        return [x for x in self.rows_open if x not in explained]
+
+    @property
     def unverified(self) -> bool:
-        """Is any row or cell in a non-verified state (what ``--strict`` refuses)?"""
-        return bool(self.rows_expected or self.rows_open or self.unverified_cells)
+        """Is any row or cell in a non-verified state (what ``--strict`` refuses)? A row that is
+        open because a recorded open problem asks about it is not: that is a known state of
+        knowledge, not missing formalisation."""
+        return bool(self.rows_expected or self.rows_unexplained or self.unverified_cells)
 
     def lines(self) -> list[str]:
         out = []
-        if self.rows_expected or self.rows_open:
-            out.append(f"NOT VERIFIED: {len(self.rows_expected)} expected row(s), {len(self.rows_open)} open row(s)")
+        unexplained = self.rows_unexplained
+        if self.rows_expected or unexplained:
+            out.append(f"NOT VERIFIED: {len(self.rows_expected)} expected row(s), {len(unexplained)} open row(s)")
             out += [f"  expected {d}: slice {s} row {r} (awaiting {a})" for s, r, d, a in self.rows_expected]
-            out += [f"  open: slice {s} row {r}" for s, r in self.rows_open]
+            out += [f"  open: slice {s} row {r}" for s, r in unexplained]
+        if self.rows_explained:
+            out.append(f"{len(self.rows_explained)} row(s) open because an open problem asks about them:")
+            out += [f"  open: slice {s} row {r} (problem {pid})" for s, r, pid in self.rows_explained]
         if self.unverified_cells:
             out.append(f"NOT VERIFIED: {len(self.unverified_cells)} grid cell(s)")
             out += [f"  {s}/{p}: {st}" for s, p, st in self.unverified_cells]
@@ -135,22 +150,24 @@ class RowClass:
     awaiting: list[tuple[str, str]] = field(default_factory=list)  # (kind, id) not yet formalised
 
 
-def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr) -> bool:
+def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, axioms=()) -> bool:
+    """Do the Lean-verified material and listed spaces give ``e`` exactly ``row``, under the
+    axioms its spaces require (and ``axioms``, those of a conditional witness)?"""
     if not all(x in listed for x in expr_leaves(e)):
         return False
-    axioms = sorted({a for x in expr_leaves(e) for a in pub.spaces[x].requires})
+    axioms = sorted({a for x in expr_leaves(e) for a in pub.spaces[x].requires} | set(axioms))
     ev = evaluate(pub, e, axioms)
     return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
 
 
-def witness_awaiting(full: Content, listed: set[str], e: Expr) -> list[tuple[str, str]]:
+def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> list[tuple[str, str]]:
     """What a witness waits on: its unlisted spaces, and unformalised transfer theorems it uses."""
     out: list[tuple[str, str]] = [("space", x) for x in dict.fromkeys(expr_leaves(e)) if x not in listed]
 
     def walk(node: Expr) -> None:
         if isinstance(node, str):
             return
-        for d in evaluate(full, node).derivations.values():
+        for d in evaluate(full, node, sorted(axioms)).derivations.values():
             if d.theorem and full.theorems[d.theorem].status != "lean" and ("theorem", d.theorem) not in out:
                 out.append(("theorem", d.theorem))
         for a in node[1]:
@@ -160,23 +177,29 @@ def witness_awaiting(full: Content, listed: set[str], e: Expr) -> list[tuple[str
     return out
 
 
+def _unformalised(full: Content, ref: Refuted) -> list[tuple[str, str]]:
+    """The theorems of a refutation (one, or the steps of a chain) not yet in Lean."""
+    return [("theorem", t) for t in ref.theorems if full.theorems[t].status != "lean"]
+
+
 def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res) -> RowClass:
     if isinstance(res, Refuted):
-        if full.theorems[res.theorem].status == "lean":
+        missing = _unformalised(full, res)
+        if not missing:
             return RowClass("refuted")
-        return RowClass("expected", "refuted", [("theorem", res.theorem)])
+        return RowClass("expected", "refuted", missing)
     if isinstance(res, Witness):
-        if witness_verified(pub, listed, props, row, res.expression):
+        # a witness's own axioms matter only for a conditional witness (from conditional spaces)
+        if witness_verified(pub, listed, props, row, res.expression, res.requires):
             return RowClass("witness")
-        return RowClass("expected", "witness", witness_awaiting(full, listed, res.expression))
+        return RowClass("expected", "witness", witness_awaiting(full, listed, res.expression, res.requires))
     if isinstance(res, Independent):
         ok_w = witness_verified(pub, listed, props, row, res.witness.expression)
-        ok_t = full.theorems[res.refutation.theorem].status == "lean"
-        if ok_w and ok_t:
+        missing = _unformalised(full, res.refutation)
+        if ok_w and not missing:
             return RowClass("independent")
         aw = [] if ok_w else witness_awaiting(full, listed, res.witness.expression)
-        if not ok_t:
-            aw.append(("theorem", res.refutation.theorem))
+        aw += missing
         return RowClass("expected", "independent", aw)
-    assert isinstance(res, Unresolved)
+    assert isinstance(res, (Open, Unresolved))
     return RowClass("open")

@@ -6,19 +6,25 @@ one character per property in slice order (``1`` true, ``0`` false), e.g. ``1011
 
 :func:`decide` is the algorithm whose correctness is eventually to be proved in Lean:
 
-1. if the row violates a ZFC implication among the slice's properties, return ``refuted`` with
-   the smallest such implication (fewest literals, then id);
+1. if the row violates a ZFC clause of the slice (:func:`study_clauses`: an implication among the
+   slice's properties, or a chain of implications through other properties listed in the
+   slice's ``chains``), return ``refuted`` with the smallest such clause (fewest literals, then
+   key: the theorem id, or the chain's ids joined by ``--``);
 2. otherwise, if the row is all true, return the designated top space;
 3. otherwise return the disjoint ``sum`` of the (ZFC) base spaces, other than the top space,
    whose rows lie above the given row, when their AND is exactly the row (the canonical form);
-4. otherwise, if an implication needing extra axioms refutes the row and base spaces needing
+4. otherwise, if a clause needing extra axioms refutes the row and base spaces needing
    axioms witness it, return the ``independent`` pair (schema only: no S1 row needs it);
-5. otherwise the row is ``unresolved`` (the slice check fails).
+5. otherwise, if an open problem (``content/problems/``, status ``open``) that lists the slice
+   among its ``studies`` asks about a combination over the slice's properties that the row
+   contains, the row is ``open`` (set aside: neither claimed nor refuted);
+6. otherwise the row is ``unresolved`` (the slice check fails).
 
 :func:`check_slice` mirrors the eventual correctness theorem: every row gets a result; a
-refutation really violates the cited theorem; a witness expression evaluates, through the
-recorded transfer theorems and base rows, to exactly the row; and the base rows are exactly the
-meet-irreducible consistent rows plus the top row. It also guards the slice's theory
+refutation really violates the cited clause; a witness expression evaluates, through the
+recorded transfer theorems and base rows, to exactly the row; the consistent rows other than the
+open ones are closed under AND, and the base rows are exactly their meet-irreducibles plus the
+top row; and no space of the content realises an open row in ZFC. It also guards the slice's theory
 (:func:`theory_projection_problems`): all the content's implications, including those through
 secondary properties, projected onto the slice's properties, must entail nothing that the
 slice's own implications do not. :func:`pibase_crosscheck` compares the slice
@@ -54,8 +60,10 @@ from .content import (
     References,
     Slice,
     Theorem,
+    axiom_consequences,
     book_claims,
     cell_json,
+    chain_resolvent,
     consistency_covered,
     evaluate,
     expr_json,
@@ -70,6 +78,7 @@ from .content import (
     load_references,
     space_row,
     validate_content,
+    weakest,
 )
 
 DIFFERENCES_FILE = REPO_ROOT / "data" / "crosswalks" / "content--sources" / "differences.yaml"
@@ -115,9 +124,87 @@ def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
             if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
 
 
-def violates(t: Theorem, s: Slice, row: int) -> bool:
+def violates(t: Theorem | StudyClause, s: Slice, row: int) -> bool:
     idx = {p: i for i, p in enumerate(s.properties)}
     return all(bool(row >> idx[p] & 1) == v for p, v in t.forbidden())
+
+
+@dataclass(frozen=True)
+class StudyClause:
+    """A clause of a slice's basis: a single implication among the slice's properties, or a chain
+    of implications (the slice's ``chains``) whose resolvent is over the slice's properties.
+    ``literals`` is the assignment it rules out; ``status`` the weakest status of its theorems;
+    ``axioms`` and ``pibase`` (π-Base citations) the unions over its theorems."""
+
+    theorems: tuple[str, ...]
+    literals: frozenset[tuple[str, bool]]
+    axioms: tuple[str, ...] = ()
+    status: str = "lean"
+    pibase: tuple[str, ...] = ()
+
+    @property
+    def id(self) -> str:
+        """The key: the theorem id, or the chain's theorem ids joined by ``--``."""
+        return "--".join(self.theorems)
+
+    key = id
+
+    @property
+    def chain(self) -> bool:
+        return len(self.theorems) > 1
+
+    @property
+    def zfc(self) -> bool:
+        return not self.axioms
+
+    def forbidden(self) -> frozenset[tuple[str, bool]]:
+        return self.literals
+
+    def properties(self) -> set[str]:
+        return {p for p, _ in self.literals}
+
+
+def _clause_of(c: Content, ids: Sequence[str], literals: frozenset) -> StudyClause:
+    ts = [c.theorems[i] for i in ids]
+    axioms = tuple(ts[0].axioms) if len(ts) == 1 else tuple(sorted({a for t in ts for a in t.axioms}))
+    return StudyClause(tuple(ids), literals, axioms,
+                       weakest(t.status for t in ts),
+                       tuple(dict.fromkeys(x for t in ts for x in (t.cross_ids.get("pi-base") or []))))
+
+
+def slice_chains(c: Content, s: Slice) -> list[StudyClause]:
+    """The slice's valid chains as clauses (an invalid chain is reported by the validator and left
+    out here)."""
+    props = set(s.properties)
+    out = []
+    for ch in s.chains:
+        try:
+            lits = chain_resolvent(c, ch)
+        except ValueError:
+            continue
+        if {p for p, _ in lits} <= props:
+            out.append(_clause_of(c, ch, lits))
+    return out
+
+
+def study_clauses(c: Content, s: Slice, zfc: bool = True) -> list[StudyClause]:
+    """The slice's basis, in :func:`decide`'s priority order (fewest literals, then key): its
+    single implications (:func:`slice_theorems`) and its chains, ZFC ones or (``zfc=False``) those
+    needing axioms. For a slice without chains these are exactly its implications."""
+    out = [_clause_of(c, (t.id,), t.forbidden()) for t in slice_theorems(c, s, zfc)]
+    out += [x for x in slice_chains(c, s) if x.zfc == zfc]
+    return sorted(out, key=lambda x: (len(x.literals), x.id))
+
+
+def study_clause(c: Content, s: Slice, key: str) -> StudyClause | None:
+    """The clause of the slice's basis (ZFC or not) with this key."""
+    return next((x for zfc in (True, False) for x in study_clauses(c, s, zfc) if x.id == key), None)
+
+
+def clause_theorems(c: Content, s: Slice) -> list[Theorem]:
+    """Every theorem of the slice's basis: its implications and the steps of its chains."""
+    ids = dict.fromkeys(t for zfc in (True, False) for x in study_clauses(c, s, zfc) for t in x.theorems)
+    return [c.theorems[t] for t in ids]
 
 
 def base_rows(c: Content, s: Slice) -> dict[str, int | None]:
@@ -136,9 +223,16 @@ def base_rows(c: Content, s: Slice) -> dict[str, int | None]:
 
 @dataclass(frozen=True)
 class Refuted:
+    """``theorem`` is the key of the clause: a theorem id, or a chain's ids joined by ``--``."""
+
     theorem: str
     axioms: tuple[str, ...] = ()
     kind: str = "refuted"
+
+    @property
+    def theorems(self) -> tuple[str, ...]:
+        """The theorems of the clause, in order (one, or the steps of a chain)."""
+        return tuple(self.theorem.split("--"))
 
 
 @dataclass(frozen=True)
@@ -158,12 +252,21 @@ class Independent:
 
 
 @dataclass(frozen=True)
+class Open:
+    """Set aside: no clause refutes the row and no sum of base spaces realises it, and a recorded
+    open problem (``problem``) asks about a combination the row contains. No claim either way."""
+
+    problem: str
+    kind: str = "open"
+
+
+@dataclass(frozen=True)
 class Unresolved:
     reason: str
     kind: str = "unresolved"
 
 
-Result = Refuted | Witness | Independent | Unresolved
+Result = Refuted | Witness | Independent | Open | Unresolved
 
 
 def _minimal(ts: Iterable[Theorem]) -> Theorem | None:
@@ -180,7 +283,7 @@ def sum_of(spaces: Sequence[str]) -> Expr:
 def decide(c: Content, s: Slice, row: int) -> Result:
     n = len(s.properties)
     top = (1 << n) - 1
-    t = _minimal(x for x in slice_theorems(c, s) if violates(x, s, row))
+    t = _minimal(x for x in study_clauses(c, s) if violates(x, s, row))
     if t is not None:
         return Refuted(t.id)
     if row == top:
@@ -200,11 +303,36 @@ def decide(c: Content, s: Slice, row: int) -> Result:
     w = witness(b for b in s.base_spaces if not c.spaces[b].requires)
     if w is not None:
         return w
-    cond_t = _minimal(x for x in slice_theorems(c, s, zfc=False) if violates(x, s, row))
+    cond_t = _minimal(x for x in study_clauses(c, s, zfc=False) if violates(x, s, row))
     cond_w = witness(s.base_spaces)
     if cond_t is not None and cond_w is not None:
         return Independent(cond_w, Refuted(cond_t.id, cond_t.axioms))
+    probs = row_problems(c, s, row)
+    if probs:
+        return Open(probs[0][0])
     return Unresolved("no implication refutes the row and no sum of base spaces realises it")
+
+
+def slice_problems(c: Content, s: Slice) -> list[tuple[str, tuple[tuple[str, bool], ...]]]:
+    """The combinations that open problems ask about for this slice, as (problem id, literals in
+    slice order): every combination over the slice's properties of each problem with status
+    ``open`` that lists the slice among its ``studies``, by problem id."""
+    idx = {p: i for i, p in enumerate(s.properties)}
+    out = []
+    for pid in sorted(c.open_problems):
+        pr = c.open_problems[pid]
+        if pr.status != "open" or s.id not in pr.studies:
+            continue
+        for cl in pr.combinations:
+            if all(p in idx for p, _ in cl):
+                out.append((pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
+    return out
+
+
+def row_problems(c: Content, s: Slice, row: int) -> list[tuple[str, tuple[tuple[str, bool], ...]]]:
+    """The entries of :func:`slice_problems` whose combination the row contains."""
+    idx = {p: i for i, p in enumerate(s.properties)}
+    return [(pid, cl) for pid, cl in slice_problems(c, s) if all(bool(row >> idx[p] & 1) == v for p, v in cl)]
 
 
 # ---------------------------------------------------------------------------
@@ -215,10 +343,10 @@ def decide(c: Content, s: Slice, row: int) -> Result:
 class ImpossibleCombination:
     """A minimal impossible combination: a partial assignment ``literals`` ((property, value) in
     slice order) that no space has, with the theorems that rule it out, in the order a reader
-    follows them. Today each is one implication of the slice's basis (``theorems`` of length one);
-    a combination may later be justified by a short chain of theorems through properties outside
-    the slice (e.g. first countable => Fréchet-Urysohn => sequential, then sequential and
-    countably compact => sequentially compact). ``axioms``: beyond ZFC (empty for the basis)."""
+    follows them: one implication of the slice's basis, or a chain of theorems through properties
+    outside the slice (e.g. first countable => Fréchet-Urysohn => sequential, then sequential and
+    countably compact => sequentially compact; the slice's ``chains``). ``axioms``: beyond ZFC
+    (empty for the ZFC basis)."""
 
     literals: tuple[tuple[str, bool], ...]
     theorems: tuple[str, ...]
@@ -236,39 +364,87 @@ class ImpossibleCombination:
 
 def impossible_combinations(c: Content, s: Slice, zfc: bool = True) -> list[ImpossibleCombination]:
     """The minimal impossible combinations that together rule out every impossible row: one per
-    implication of the slice's basis (ZFC ones, or with ``zfc=False`` those needing axioms), as the
-    partial assignment it forbids, in :func:`decide`'s priority order (fewest literals, then theorem
-    id), so that the first one a row violates is the theorem :func:`decide` cites."""
+    clause of the slice's basis (:func:`study_clauses`: single implications, and chains with their
+    theorems in order; ZFC ones, or with ``zfc=False`` those needing axioms), as the partial
+    assignment it forbids, in :func:`decide`'s priority order (fewest literals, then key), so that
+    the first one a row violates is the clause :func:`decide` cites."""
     idx = {p: i for i, p in enumerate(s.properties)}
-    ts = sorted(slice_theorems(c, s, zfc), key=lambda t: (len(t.forbidden()), t.id))
-    return [ImpossibleCombination(tuple(sorted(t.forbidden(), key=lambda lit: idx[lit[0]])), (t.id,), tuple(t.axioms))
-            for t in ts]
+    return [ImpossibleCombination(tuple(sorted(x.literals, key=lambda lit: idx[lit[0]])), x.theorems, x.axioms)
+            for x in study_clauses(c, s, zfc)]
 
 
-def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str]) -> Witness | None:
-    """:func:`decide`'s step 3 over the given base spaces: the sum of those (other than the top
-    space) whose rows lie above ``row``, when their AND is exactly ``row``; else None."""
+def _rows_over(c: Content, s: Slice, spaces: Iterable[str], axioms: Iterable[str] = ()) -> dict[str, int | None]:
+    """Each space's row over the slice under the given axiom literals (None if not determined)."""
+    out = {}
+    for b in spaces:
+        r = space_row(c, b, axioms)
+        vals = [r.get(p) for p in s.properties]
+        out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
+    return out
+
+
+def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str], axioms: Iterable[str] | None = None) -> Witness | None:
+    """:func:`decide`'s step 3 over the given spaces: the sum of those (other than the top space)
+    whose rows lie above ``row``, when their AND is exactly ``row``; else None. With ``axioms``
+    (axiom literals), the rows are derived under them and only spaces whose ``requires`` they
+    include are used; the witness then requires ``axioms`` (else: the base rows in ZFC, and the
+    union of the spaces' ``requires``)."""
     n = len(s.properties)
     top = (1 << n) - 1
-    rows = base_rows(c, s)
+    spaces = list(spaces)
+    if axioms is None:
+        rows = base_rows(c, s)
+        rows.update(_rows_over(c, s, [b for b in spaces if b not in rows]))
+    else:
+        allowed = set(axioms)
+        spaces = [b for b in spaces if set(c.spaces[b].requires) <= allowed]
+        rows = _rows_over(c, s, spaces, sorted(allowed))
     above = [b for b in spaces if b != s.top_space and rows[b] is not None and rows[b] & row == row]
     meet = top
     for b in above:
         meet &= rows[b]
     if not above or meet != row:
         return None
-    return Witness(sum_of(above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
+    if axioms is None:
+        return Witness(sum_of(above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
+    return Witness(sum_of(above), tuple(axioms))
 
 
 def conditional_results(c: Content, s: Slice, row: int) -> tuple[Witness | None, Refuted | None]:
-    """What is known about a row beyond ZFC: a witness from all base spaces, including those
-    needing axioms (only if it needs some), and the first implication needing axioms that the row
-    violates. For an unresolved row at most one of them exists (both would make it independent)."""
+    """What is known about a row beyond ZFC: a witness needing axioms, and the first clause needing
+    axioms that the row violates. For an unresolved or open row at most one of them exists (both
+    would make it independent).
+
+    The witness is, first, a sum of base spaces including those needing axioms (only if it needs
+    some). Failing that, for a row an open problem asks about (:func:`row_problems`): a sum of base
+    and ``conditional_spaces`` whose rows are derived under one axiom literal of the problem's
+    ``axioms`` together with what Lean-verified axiom implications derive from it
+    (:func:`~topology_by_example.content.axiom_consequences`). Its ``requires`` is that literal.
+    Of several such literals the weakest is preferred (one that no other found literal implies),
+    then the problem's order."""
     w = sum_witness(c, s, row, s.base_spaces)
     if w is not None and not w.requires:
         w = None
-    t = _minimal(x for x in slice_theorems(c, s, zfc=False) if violates(x, s, row))
+    if w is None:
+        w = _problem_witness(c, s, row)
+    t = _minimal(x for x in study_clauses(c, s, zfc=False) if violates(x, s, row))
     return w, (None if t is None else Refuted(t.id, t.axioms))
+
+
+def _problem_witness(c: Content, s: Slice, row: int) -> Witness | None:
+    found: dict[str, tuple[Witness, set[str]]] = {}
+    for pid, _ in row_problems(c, s, row):
+        for lit in c.open_problems[pid].axioms:
+            if lit in found:
+                continue
+            ctx = axiom_consequences(c, lit)
+            w = sum_witness(c, s, row, list(s.base_spaces) + list(s.conditional_spaces), sorted(ctx))
+            if w is not None:
+                found[lit] = (Witness(w.expression, (lit,)), ctx)
+    for lit, (w, ctx) in found.items():
+        if not any(other != lit and other in ctx for other in found):
+            return w
+    return next((w for w, _ in found.values()), None)
 
 
 def pretty(e: Expr) -> str:
@@ -280,23 +456,32 @@ def pretty(e: Expr) -> str:
 
 def result_json(r: Result) -> dict:
     if isinstance(r, Refuted):
-        return {"kind": r.kind, "theorem": r.theorem, "axioms": list(r.axioms)}
+        out = {"kind": r.kind, "theorem": r.theorem, "axioms": list(r.axioms)}
+        if len(r.theorems) > 1:
+            out["theorems"] = list(r.theorems)
+        return out
     if isinstance(r, Witness):
         return {"kind": r.kind, "expression": expr_json(r.expression), "text": pretty(r.expression),
                 "requires": list(r.requires)}
     if isinstance(r, Independent):
         return {"kind": r.kind, "witness": result_json(r.witness), "refutation": result_json(r.refutation)}
+    if isinstance(r, Open):
+        return {"kind": r.kind, "problem": r.problem}
     return {"kind": r.kind, "reason": r.reason}
 
 
 def result_text(c: Content, r: Result) -> str:
     if isinstance(r, Refuted):
+        if len(r.theorems) > 1:
+            return "refuted by the chain " + " -> ".join(f"{t} ({c.theorems[t].name})" for t in r.theorems)
         t = c.theorems[r.theorem]
         return f"refuted by {t.id} ({t.name})"
     if isinstance(r, Witness):
         return "witness " + pretty(r.expression) + (f" [requires {', '.join(r.requires)}]" if r.requires else "")
     if isinstance(r, Independent):
         return f"independent: {result_text(c, r.witness)}; {result_text(c, r.refutation)} under {', '.join(r.refutation.axioms)}"
+    if isinstance(r, Open):
+        return f"open: asked by the problem {r.problem}"
     return f"UNRESOLVED: {r.reason}"
 
 
@@ -305,8 +490,14 @@ def result_text(c: Content, r: Result) -> str:
 
 
 def consistent_rows(c: Content, s: Slice) -> list[int]:
-    ts = slice_theorems(c, s)
+    """The rows that no ZFC clause of the slice (implication or chain) rules out."""
+    ts = study_clauses(c, s)
     return [r for r in range(1 << len(s.properties)) if not any(violates(t, s, r) for t in ts)]
+
+
+def open_rows(report: SliceReport) -> list[int]:
+    """The rows a slice check found open (set aside because of a recorded open problem)."""
+    return [r for r, x in report.results.items() if isinstance(x, Open)]
 
 
 def meet_irreducibles(rows: Sequence[int], n: int) -> list[int]:
@@ -348,14 +539,17 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
             rep.problems.append(f"base space {b}: undetermined on {', '.join(missing)}")
     if rows.get(s.top_space) != top:
         rep.problems.append(f"top space {s.top_space} does not have the all-true row")
+    clauses = {x.id: x for zfc in (True, False) for x in study_clauses(c, s, zfc)}
     for r in range(1 << n):
         res = decide(c, s, r)
         rep.results[r] = res
         rs = row_str(r, n)
         if isinstance(res, Unresolved):
             rep.problems.append(f"{rs}: {res.reason}")
+        elif isinstance(res, Open):
+            pass  # set aside; see the checks on open rows below
         elif isinstance(res, Refuted):
-            if not violates(c.theorems[res.theorem], s, r):
+            if not violates(clauses[res.theorem], s, r):
                 rep.problems.append(f"{rs}: {res.theorem} does not refute it")
         elif isinstance(res, Witness):
             _check_witness(c, s, r, res, rep)
@@ -368,10 +562,18 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
                 if not consistency_covered(c, lits):
                     rep.problems.append(f"{rs}: the axioms of the {side}, {', '.join(lits)}, are not known to be "
                                         "jointly consistent")
-            if not violates(c.theorems[res.refutation.theorem], s, r):
+            if not violates(clauses[res.refutation.theorem], s, r):
                 rep.problems.append(f"{rs}: {res.refutation.theorem} does not refute it")
     cons = consistent_rows(c, s)
-    expected = set(meet_irreducibles(cons, n)) | {top}
+    opened = set(open_rows(rep))
+    rest = [r for r in cons if r not in opened]
+    rep.problems += _open_problems(c, s, rep, opened)
+    pair = _and_failure(rest)
+    if pair is not None:
+        a, b = pair
+        rep.problems.append(f"the consistent rows other than the open ones are not closed under AND: "
+                            f"{row_str(a, n)} and {row_str(b, n)} meet in {row_str(a & b, n)}")
+    expected = set(meet_irreducibles(rest, n)) | {top}
     have: dict[int, list[str]] = {}
     for b, r in rows.items():
         if r is not None and not c.spaces[b].requires:
@@ -384,13 +586,57 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
             rep.problems.append(f"redundant base space(s) {', '.join(bs)}: row {row_str(r, n)} is not meet-irreducible")
     for r in sorted(expected - set(have)):
         rep.problems.append(f"no base space for the meet-irreducible row {row_str(r, n)}")
-    # redundant implications (implied by the others over the slice)
-    ts = slice_theorems(c, s)
+    # redundant clauses (implied by the others over the slice)
+    ts = study_clauses(c, s)
     for t in ts:
         others = [u for u in ts if u is not t]
         if all(any(violates(u, s, r) for u in others) for r in range(1 << n) if violates(t, s, r)):
-            rep.notes.append(f"implication {t.id} is implied by the others over the slice")
+            what = "chain" if t.chain else "implication"
+            rep.notes.append(f"{what} {t.id} is implied by the others over the slice")
     return rep
+
+
+def _and_failure(rows: Sequence[int]) -> tuple[int, int] | None:
+    """Two of the rows whose AND is not among them, or None if the rows are closed under AND."""
+    present = set(rows)
+    for a in rows:
+        for b in rows:
+            if a < b and a & b not in present:
+                return a, b
+    return None
+
+
+def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> list[str]:
+    """Checks on the combinations open problems ask about for the slice: each must still be open
+    here (some row containing it is open, and none is realised or independent: otherwise the
+    problem is settled and its record must be updated), and no space of the content, nor a sum of
+    the base and conditional spaces, realises an open row in ZFC."""
+    n = len(s.properties)
+    idx = {p: i for i, p in enumerate(s.properties)}
+    out = []
+    for pid, cl in slice_problems(c, s):
+        lits = ", ".join(literal_str(x) for x in cl)
+        rows = [r for r in range(1 << n) if all(bool(r >> idx[p] & 1) == v for p, v in cl)]
+        settled = [r for r in rows if isinstance(rep.results[r], (Witness, Independent))]
+        for r in settled:
+            out.append(f"{row_str(r, n)}: {rep.results[r].kind}, but it has the combination {lits} that the open "
+                       f"problem {pid} asks about: the problem is settled for this slice; update its record")
+        if not settled and not any(r in opened for r in rows):
+            out.append(f"the open problem {pid} asks about {lits}, which the slice's clauses rule out: the problem "
+                       "is settled for this slice; update its record")
+    if not opened:
+        return out
+    zfc_rows = _rows_over(c, s, [x for x in c.spaces if not c.spaces[x].requires])
+    for x, r in zfc_rows.items():
+        if r in opened:
+            out.append(f"{row_str(r, n)}: open, but the space {x} has it: the problem is settled; update its record")
+    spaces = [b for b in list(s.base_spaces) + list(s.conditional_spaces) if not c.spaces[b].requires]
+    for r in sorted(opened):
+        w = sum_witness(c, s, r, spaces)
+        if w is not None and expr_str(w.expression) not in zfc_rows:
+            out.append(f"{row_str(r, n)}: open, but {pretty(w.expression)} has it: the problem is settled; update "
+                       "its record")
+    return out
 
 
 def theory_projection_problems(c: Content, s: Slice) -> list[str]:
@@ -478,7 +724,9 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
     """Differences between the slice and pi-Base's theory projected onto the slice's properties
     (consistent rows; clauses of either side not entailed by the other's theory, which compares
     the two clause sets by logical equivalence, not syntax) and the implications' pi-Base
-    citations (which must refute the assignment the implication forbids). Each a dict {slice, source, kind, subject, ours, theirs}.
+    citations (which must refute the assignment the implication forbids; for a chain, the union of
+    its theorems' citations must refute the assignment the chain forbids). Each a dict {slice,
+    source, kind, subject, ours, theirs}.
     Space rows are compared cell by cell in the grid (:func:`source_differences`)."""
     from .enumerate import project
     from .pibase import Atom, refute
@@ -501,7 +749,7 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
         only_theirs = sorted(set(proj.consistent) - set(ours))
         diff("consistent-rows", s.id, [row_str(r, n) for r in only_ours], [row_str(r, n) for r in only_theirs])
     idx = {p: i for i, p in enumerate(s.properties)}
-    our_clauses = {frozenset((idx[p], v) for p, v in t.forbidden()): t.id for t in slice_theorems(c, s)}
+    our_clauses = {frozenset((idx[p], v) for p, v in t.forbidden()): t.id for t in study_clauses(c, s)}
     their_clauses = {frozenset(cl.literals): cl.theorems for cl in proj.clauses}
     fmt = lambda k: ", ".join(literal_str((s.properties[i], v)) for i, v in sorted(k))  # noqa: E731
     not_ours, not_theirs = unentailed_clauses(list(our_clauses), ours, list(their_clauses), proj.consistent)
@@ -509,8 +757,8 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
         diff("clause", our_clauses[k], f"forbids {fmt(k)}", None)
     for k in not_theirs:
         diff("clause", fmt(k), None, f"forbids {fmt(k)} by {', '.join(their_clauses[k])}")
-    for t in slice_theorems(c, s):
-        cites = t.cross_ids.get("pi-base") or []
+    for t in study_clauses(c, s):
+        cites = list(t.pibase)
         lits = {c.properties[p].cross_ids["pi-base"]: v for p, v in t.forbidden()}
         if not cites or refute([pb.theorems[i] for i in cites if i in pb.theorems], lits) is None:
             diff("citation", t.id, cites, "the cited theorems do not refute the forbidden assignment")
@@ -555,7 +803,7 @@ def _slice_spaces(c: Content, s: Slice) -> list[str]:
             add(a)
         out.append(sid)
 
-    for b in s.base_spaces:
+    for b in list(s.base_spaces) + list(s.conditional_spaces):
         add(b)
     return out
 
@@ -565,6 +813,7 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
     props = set(s.properties)
     ops = {c.spaces[x].operator for x in _slice_spaces(c, s) if c.spaces[x].operator} | {"sum"}
     theorems = [t for t in slice_theorems(c, s)] + [
+        t for t in clause_theorems(c, s) if t.zfc and not t.properties() <= props] + [
         t for t in c.theorems.values() if t.kind == "transfer" and t.operator in ops and t.properties() <= props
     ]
     values = [v for x in _slice_spaces(c, s) for p, v in c.spaces[x].values.items() if p in props]
@@ -577,7 +826,7 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         return {st: sum(1 for i in items if i.status == st) for st in STATUSES}
 
     kinds = {}
-    for k in ("refuted", "witness", "independent", "unresolved"):
+    for k in ("refuted", "witness", "independent", "open", "unresolved"):
         kinds[k] = sum(1 for r in report.results.values() if r.kind == k)
     out = {
         "slice": s.id,
@@ -588,6 +837,7 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         "spaces": _slice_spaces(c, s),
         "rows": {"total": len(report.results), **kinds},
         "check": {"ok": report.ok, "problems": report.problems, "notes": report.notes},
+        "open_problems": sorted({r.problem for r in report.results.values() if isinstance(r, Open)}),
         "theorems": {
             "total": len(theorems),
             "implication": by_status([t for t in theorems if t.kind == "implication"]),
@@ -621,7 +871,7 @@ def _supporting(c: Content, s: Slice) -> dict[str, set]:
     theorems about other properties) and the directly proved facts (values of properties outside
     the slice) that the slice's spaces' rows over the slice's properties depend on."""
     props = set(s.properties)
-    own = {t.id for t in slice_theorems(c, s)} | {
+    own = {t.id for t in slice_theorems(c, s)} | {t.id for t in clause_theorems(c, s) if t.zfc} | {
         t.id for t in c.theorems.values() if t.kind == "transfer" and t.properties() <= props}
     theorems: set[str] = set()
     fact_ids: set[tuple[str, str]] = set()
@@ -686,6 +936,8 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
     for s in c.slices.values():
         rep = check_slice(c, s)
         kinds = {k: sum(1 for r in rep.results.values() if r.kind == k) for k in ("refuted", "witness", "independent")}
+        if any(r.kind == "open" for r in rep.results.values()):
+            kinds["open"] = sum(1 for r in rep.results.values() if r.kind == "open")
         info.append(f"slice {s.id}: {len(rep.results)} rows, {kinds}; check {'passed' if rep.ok else 'FAILED'}")
         info += [f"  note: {x}" for x in rep.notes]
         problems += [f"slice {s.id}: {x}" for x in rep.problems]

@@ -367,6 +367,8 @@ def slice_clauses(c: Content, s) -> list[tuple[Theorem, list[int], int | None]]:
     idx = {p: i for i, p in enumerate(s.properties)}
     if slice_theorems(c, s, zfc=False):
         raise ValueError(f"slice {s.id}: implications needing axioms are not supported in Lean yet")
+    if s.chains:
+        raise ValueError(f"slice {s.id}: chains of implications are not supported in Lean yet")
     out = []
     for t in sorted(slice_theorems(c, s), key=lambda t: (len(t.forbidden()), t.id)):
         if any(not v for _, v in t.hypotheses) or (t.conclusion is not None and not t.conclusion[1]):

@@ -4,6 +4,7 @@ The fixture has properties alpha, beta, gamma; one implication alpha => beta; su
 theorems (iff-all) for all three; base spaces top (111), s011, s110, s001; and pair = s110 + s001.
 """
 
+import re
 import shutil
 from pathlib import Path
 
@@ -329,7 +330,7 @@ def test_unknown_record_must_be_open(copy):
 
 def test_status_rollup(toy):
     r = status_rollup(toy, toy.slices["toy"])
-    assert r["rows"] == {"total": 8, "refuted": 2, "witness": 6, "independent": 0, "unresolved": 0}
+    assert r["rows"] == {"total": 8, "refuted": 2, "witness": 6, "independent": 0, "open": 0, "unresolved": 0}
     assert r["theorems"]["by_status"] == {"claimed": 0, "proved": 3, "lean": 1}
     assert r["asserted_values"]["by_status"]["claimed"] == 1
     assert "top/gamma" in r["remaining_for_lean"]["values"]
@@ -748,3 +749,186 @@ def test_slice_order_field(copy):
     assert load_content(copy).slices["toy"].order == 3
     p.write_text(p.read_text().replace("order: 3\n", "order: early\n"))
     assert any("'order' must be an integer" in x for x in load_content(copy).problems)
+
+
+# ---------------------------------------------------------------------------
+# Chains of implications, open combinations and conditional spaces in a study
+
+import study_fixtures as sf  # noqa: E402
+
+from topology_by_example.content import chain_resolvent  # noqa: E402
+from topology_by_example.slices import (  # noqa: E402
+    Open,
+    Unresolved,
+    conditional_results,
+    impossible_combinations,
+    result_json,
+    study_clauses,
+)
+
+
+def test_chain_in_the_basis(copy):
+    c = load_content(sf.chain_study(copy))
+    assert validate_content(c) == []
+    s = c.slices["toy"]
+    assert slice_theorems(c, s) == []  # neither step is over the study's properties alone
+    (cl,) = study_clauses(c, s)
+    assert cl.id == sf.CHAIN_KEY and cl.chain and cl.theorems == ("alpha-implies-delta", "delta-implies-beta")
+    assert cl.literals == {("alpha", True), ("beta", False)} and cl.status == "proved"
+    res = decide(c, s, parse_row(s, "100"))
+    assert res == Refuted(sf.CHAIN_KEY) and res.theorems == cl.theorems
+    assert result_json(res)["theorems"] == list(cl.theorems)
+    assert "theorems" not in result_json(Refuted("alpha-implies-beta"))  # single theorems: as before
+    (e,) = impossible_combinations(c, s)
+    assert e.key == sf.CHAIN_KEY and e.literals == (("alpha", True), ("beta", False))
+    rep = check_slice(c, s)
+    assert rep.problems == [] and sum(1 for r in rep.results.values() if r.kind == "refuted") == 2
+    r = status_rollup(c, s)
+    assert r["theorems"]["implication"]["proved"] == 2 and r["supporting_theorems"]["total"] == 0
+    # without the chain the guard finds the missing constraint, and 100 has no answer
+    sf.set_slice(copy, "chains:\n  - [alpha-implies-delta, delta-implies-beta]\n", "")
+    c = load_content(copy)
+    s = c.slices["toy"]
+    assert isinstance(decide(c, s, parse_row(s, "100")), Unresolved)
+    assert any("forbid alpha, ~beta" in p for p in check_slice(c, s).problems)
+
+
+def test_chain_resolvent_and_validation(copy):
+    c = load_content(sf.chain_study(copy))
+    assert chain_resolvent(c, ["alpha-implies-delta", "delta-implies-beta"]) == {("alpha", True), ("beta", False)}
+    sf.secondary(copy, "epsilon", "ToyEpsilon X")
+    sf.implication(copy, "delta-implies-epsilon", "delta", "epsilon")
+    sf.implication(copy, "not-alpha-implies-not-delta", "~alpha", "~delta")
+    c = load_content(copy)
+    cases = {
+        ("alpha-implies-delta",): "at least two theorems",
+        ("alpha-implies-delta", "alpha-implies-delta"): "occurs twice",
+        ("alpha-implies-delta", "nope"): "unknown theorem 'nope'",
+        ("alpha-implies-delta", "sum-alpha"): "sum-alpha is not an implication",
+        ("delta-implies-beta", "delta-implies-epsilon"): "exactly one property (found none)",
+        ("alpha-implies-delta", "not-alpha-implies-not-delta"): "exactly one property (found ",  # two pivots
+    }
+    for ids, msg in cases.items():
+        with pytest.raises(ValueError, match=re.escape(msg)):
+            chain_resolvent(c, ids)
+    sf.set_slice(copy, "  - [alpha-implies-delta, delta-implies-beta]\n",
+                 "  - [alpha-implies-delta, delta-implies-beta]\n  - [alpha-implies-delta, delta-implies-epsilon]\n"
+                 "  - [delta-implies-beta, delta-implies-epsilon]\n  - [alpha-implies-delta, delta-implies-beta]\n")
+    probs = validate_content(load_content(copy))
+    assert any("chain alpha-implies-delta--delta-implies-epsilon: its resolvent mentions epsilon" in p for p in probs)
+    assert any("chain delta-implies-beta--delta-implies-epsilon: delta-implies-epsilon must clash" in p for p in probs)
+    assert any(f"chain {sf.CHAIN_KEY} is listed twice" in p for p in probs)
+    sf.write(copy / "slices" / "toy.md", "---\nname: t\nproperties: [alpha]\nbase_spaces: [top]\ntop_space: top\n"
+             "chains: [alpha-implies-delta]\n---\nt\n")
+    assert any("'chains' must be a list of chains" in p for p in load_content(copy).problems)
+
+
+def test_open_combinations(copy):
+    c = load_content(sf.open_study(copy))
+    assert validate_content(c) == []
+    s = c.slices["toy"]
+    assert decide(c, s, parse_row(s, "001")) == Open("toy-problem")
+    assert decide(c, s, parse_row(s, "000")) == Open("toy-problem")
+    rep = check_slice(c, s)
+    # the base rows are the meet-irreducibles of the combinations other than the open ones
+    assert rep.problems == []
+    r = status_rollup(c, s)
+    assert r["rows"]["open"] == 2 and r["rows"]["unresolved"] == 0 and r["open_problems"] == ["toy-problem"]
+    # a problem that does not list the study, or is solved, explains nothing
+    for studies in ("[]", "[toy]"):
+        sf.problem(copy, "[[~alpha, ~beta]]", studies=studies)
+        if studies == "[toy]":
+            p = copy / "problems" / "toy-problem.md"
+            p.write_text(p.read_text().replace("status: open\n", "status: solved-here\nsettled_by: Toy.\n"))
+        c = load_content(copy)
+        assert validate_content(c) == []
+        assert isinstance(decide(c, c.slices["toy"], 0), Unresolved)
+        assert any("000: no implication refutes" in p for p in check_slice(c, c.slices["toy"]).problems)
+
+
+def test_open_combination_that_is_settled(copy):
+    sf.open_study(copy)
+    # a problem only about 001 leaves 000 unexplained
+    sf.problem(copy, "[[~alpha, ~beta, gamma]]")
+    c = load_content(copy)
+    probs = check_slice(c, c.slices["toy"]).problems
+    assert probs == ["000: no implication refutes the row and no sum of base spaces realises it",
+                     "no base space for the meet-irreducible row 000"]
+    # a combination the basis rules out, or one a sum of basic examples realises, is settled
+    sf.problem(copy, "[[~alpha, ~beta], [alpha, ~beta], [~alpha, beta, gamma]]")
+    probs = check_slice(load_content(copy), load_content(copy).slices["toy"]).problems
+    assert any("asks about alpha, ~beta, which the slice's clauses rule out" in p for p in probs)
+    assert any(p.startswith("011: witness, but it has the combination ~alpha, beta, gamma") for p in probs)
+    # a space of the content with an open combination settles the problem
+    sf.problem(copy, "[[~alpha, ~beta]]")
+    sf.write(copy / "spaces" / "s001x" / "index.md", "---\nname: s001x\nconstruction: base\nlean: null\n---\nx\n")
+    for pid, v in (("beta", "false"), ("gamma", "true")):
+        sf.write(copy / "spaces" / "s001x" / f"{pid}.md", f"---\nvalue: {v}\nstatus: proved\n---\nx\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert check_slice(c, c.slices["toy"]).problems == [
+        "001: open, but the space s001x has it: the problem is settled; update its record"]
+
+
+def test_and_closure_helper():
+    from topology_by_example.slices import _and_failure
+
+    assert _and_failure([0b011, 0b110, 0b010, 0b111]) is None
+    assert _and_failure([0b011, 0b110, 0b111]) == (0b011, 0b110)
+
+
+def test_conditional_spaces(copy):
+    c = load_content(sf.conditional_study(copy))
+    assert validate_content(c) == []
+    s = c.slices["toy"]
+    assert s.conditional_spaces == ("s001",)
+    assert space_row(c, "s001").get("beta") is None and space_row(c, "s001", ["toy-axiom"]).get("beta") is False
+    assert check_slice(c, s).problems == []
+    w, t = conditional_results(c, s, parse_row(s, "001"))
+    assert w == Witness(("sum", ("s011", "s001")), ("toy-axiom",)) and t is None
+    w, _ = conditional_results(c, s, parse_row(s, "000"))
+    assert w == Witness(("sum", (("sum", ("s011", "s110")), "s001")), ("toy-axiom",))
+    assert conditional_results(c, s, parse_row(s, "011")) == (None, None)  # no problem asks about it
+    r = status_rollup(c, s)
+    assert "s001" in r["spaces"]
+    # of several axioms of the problem, the weakest that gives a witness is reported
+    sf.write(copy / "axioms" / "strong-axiom.md", sf.TOY_AXIOM.replace("Toy axiom", "Strong axiom"))
+    sf.write(copy / "theorems" / "strong-implies-toy.md",
+             "---\nname: Strong implies toy\nkind: general\naxiom_implication: {hypothesis: strong-axiom, "
+             "conclusion: toy-axiom}\nstatus: lean\nlean: Toy.strong\n---\n## Statement\n\nIt does.\n")
+    sf.problem(copy, "[[~alpha, ~beta]]", axioms="axioms: [strong-axiom, toy-axiom]\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    w, _ = conditional_results(c, s := c.slices["toy"], parse_row(s, "001"))
+    assert w.requires == ("toy-axiom",)
+    sf.problem(copy, "[[~alpha, ~beta]]", axioms="axioms: [strong-axiom]\n")
+    c = load_content(copy)
+    w, _ = conditional_results(c, s := c.slices["toy"], parse_row(s, "001"))
+    assert w.requires == ("strong-axiom",)
+    # the field is validated
+    sf.set_slice(copy, "conditional_spaces: [s001]", "conditional_spaces: [s001, s011, nope]")
+    probs = validate_content(load_content(copy))
+    assert any("unknown conditional space 'nope'" in p for p in probs)
+    assert any("conditional space 's011' is also a base space" in p for p in probs)
+
+
+def test_chain_pibase_crosscheck(copy):
+    """A chain is compared with π-Base like an implication: by logical equivalence of the clause
+    sets, and the union of its theorems' citations must refute what it forbids."""
+    from topology_by_example.content import References
+    from topology_by_example.pibase import load_pibase
+    from topology_by_example.slices import pibase_crosscheck
+
+    sf.chain_study(copy)
+    for pid, pb in (("alpha", "P000003"), ("beta", "P000002"), ("gamma", "P000001")):
+        p = copy / "properties" / f"{pid}.md"
+        p.write_text(p.read_text().replace("---\nname:", f"---\ncross_ids: {{pi-base: {pb}}}\nname:", 1))
+    refs = References(pibase=load_pibase(FIXTURE.parent / "pibase"))
+    c = load_content(copy)
+    assert pibase_crosscheck(c, c.slices["toy"], refs) == [
+        {"slice": "toy", "source": "pi-base", "kind": "citation", "subject": sf.CHAIN_KEY, "ours": [],
+         "theirs": "the cited theorems do not refute the forbidden assignment"}]
+    p = copy / "theorems" / "delta-implies-beta.md"
+    p.write_text(p.read_text().replace("status: proved\n", "status: proved\ncross_ids: {pi-base: [T000001]}\n"))
+    c = load_content(copy)
+    assert pibase_crosscheck(c, c.slices["toy"], refs) == []

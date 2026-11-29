@@ -92,7 +92,7 @@ THEOREM_KEYS = frozenset(
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
-                        "order", "references"})
+                        "order", "references", "chains", "conditional_spaces"})
 #: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
 CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
 PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
@@ -370,6 +370,12 @@ class Slice:
     in_progress: bool = False
     #: position among the studies on the site's front page (None: after those with one)
     order: int | None = None
+    #: chains of implications (theorem ids, in the order a reader follows them) whose resolvent is
+    #: a clause over the slice's properties; part of the slice's basis with its single implications
+    chains: tuple[tuple[str, ...], ...] = ()
+    #: spaces outside the base library searched for examples of open combinations under the
+    #: axioms of the open problem that asks about them (``slices.conditional_results``)
+    conditional_spaces: tuple[str, ...] = ()
 
 
 @dataclass
@@ -732,9 +738,13 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         order = meta.get("order")
         if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
             raise _Bad("'order' must be an integer")
+        raw_chains = meta.get("chains") or []
+        if not isinstance(raw_chains, list) or not all(
+                isinstance(ch, list) and ch and all(isinstance(x, str) and x for x in ch) for ch in raw_chains):
+            raise _Bad("'chains' must be a list of chains, each a non-empty list of theorem ids")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
                               _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress,
-                              order)
+                              order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"))
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -974,6 +984,45 @@ def weakest(statuses: Iterable[str]) -> str:
 
 
 GroundClause = tuple[str, str, tuple[tuple[str, str, bool], ...]]  # (theorem id, status, literals)
+
+
+def chain_resolvent(c: Content, theorem_ids: Sequence[str]) -> frozenset[Literal]:
+    """The assignment a chain of implications rules out, by linear resolution in the given order.
+
+    Each implication rules out an assignment (:meth:`Theorem.forbidden`). Starting from the
+    first, each next implication must clash with what has been obtained so far on exactly one
+    property (the *pivot*: one side requires it, the other forbids it); the pivot is dropped and
+    the rest is merged. So "first countable => Fréchet-Urysohn", "Fréchet-Urysohn => sequential",
+    "sequential and countably compact => sequentially compact" rule out together "first
+    countable, countably compact, not sequentially compact". Raises ValueError if the ids do not
+    form such a chain: fewer than two, repeated, not unconditional implications, a step with no
+    pivot or several, or a result requiring and forbidding the same property."""
+    ids = list(theorem_ids)
+    if len(ids) < 2:
+        raise ValueError("a chain has at least two theorems")
+    if len(set(ids)) != len(ids):
+        raise ValueError("a theorem occurs twice")
+    for tid in ids:
+        t = c.theorems.get(tid)
+        if t is None:
+            raise ValueError(f"unknown theorem {tid!r}")
+        if t.kind != "implication":
+            raise ValueError(f"{tid} is not an implication")
+        if not t.unconditional:
+            raise ValueError(f"{tid} has side conditions, so it is not a clause about every space")
+    acc = dict(c.theorems[ids[0]].forbidden())
+    for tid in ids[1:]:
+        step = dict(c.theorems[tid].forbidden())
+        pivots = [p for p, v in step.items() if p in acc and acc[p] != v]
+        if len(pivots) != 1:
+            raise ValueError(f"{tid} must clash with the chain so far on exactly one property "
+                             f"(found {', '.join(pivots) or 'none'})")
+        (pivot,) = pivots
+        del acc[pivot]
+        for p, v in step.items():
+            if p != pivot:
+                acc[p] = v
+    return frozenset(acc.items())
 
 
 def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause]) -> tuple[dict, list[str]]:
@@ -1456,6 +1505,32 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: unknown space {b!r}")
         if s.top_space not in s.base_spaces:
             problems.append(f"{where}: top_space must be one of base_spaces")
+        for b in s.conditional_spaces:
+            if b not in c.spaces:
+                problems.append(f"{where}: unknown conditional space {b!r}")
+            elif b in s.base_spaces:
+                problems.append(f"{where}: conditional space {b!r} is also a base space")
+        if len(set(s.conditional_spaces)) != len(s.conditional_spaces):
+            problems.append(f"{where}: repeated conditional space")
+        seen_chains: set[tuple[str, ...]] = set()
+        for ch in s.chains:
+            label = "--".join(ch)
+            if ch in seen_chains:
+                problems.append(f"{where}: chain {label} is listed twice")
+            seen_chains.add(ch)
+            try:
+                lits = chain_resolvent(c, ch)
+            except ValueError as exc:
+                problems.append(f"{where}: chain {label}: {exc}")
+                continue
+            outside = sorted({p for p, _ in lits} - set(s.properties))
+            if outside:
+                problems.append(f"{where}: chain {label}: its resolvent mentions {', '.join(outside)}, which are not "
+                                "properties of the slice")
+            axioms = sorted({a for tid in ch for a in c.theorems[tid].axioms})
+            if axioms and not consistency_covered(c, axioms):
+                problems.append(f"{where}: chain {label}: the axioms {', '.join(axioms)} are not known to be jointly "
+                                f"consistent (record it in content/{CONSISTENCY_FILE})")
         if "sum" not in c.operators:
             problems.append(f"{where}: the slice algorithm needs the operator 'sum'")
         if s.lean is not None:

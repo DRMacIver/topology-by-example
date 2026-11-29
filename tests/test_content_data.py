@@ -85,7 +85,7 @@ def test_differences_pinned(content, refs, cells):
 def test_s1_shape(content):
     s = content.slices["s1"]
     r = status_rollup(content, s)
-    assert r["rows"] == {"total": 64, "refuted": 44, "witness": 20, "independent": 0, "unresolved": 0}
+    assert r["rows"] == {"total": 64, "refuted": 44, "witness": 20, "independent": 0, "open": 0, "unresolved": 0}
     assert decide(content, s, parse_row(s, "101101")).expression == ("sum", ("k-topology", "sorgenfrey-line"))
 
 

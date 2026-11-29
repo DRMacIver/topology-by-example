@@ -11,7 +11,8 @@
      example with every property; else the disjoint sum of the basic examples (without extra axioms)
      above it, if their common properties are exactly the given ones; else, if an implication
      needing extra axioms rules it out and basic examples (with axioms) realise it, independent of
-     ZFC; else open. decideCombination is a pure function of (model, code); the test suite runs it
+     ZFC; else open (with, if the page embeds one, a witness from the study's conditional spaces
+     under an open problem's axiom). decideCombination is a pure function of (model, code); the test suite runs it
      with Node against the package on every combination of every real study (tests/test_site*.py).
    Licence: Apache-2.0. */
 (function () {
@@ -37,7 +38,7 @@
     var above = [];
     var meet = bits.map(function () { return true; });
     m.bases.forEach(function (b, i) {
-      if (b.top || b.row === null || (zfcOnly && b.requires.length)) return;
+      if (b.top || b.conditional || b.row === null || (zfcOnly && b.requires.length)) return;
       for (var k = 0; k < bits.length; k++) if (bits[k] && b.row.charAt(k) !== "1") return;
       above.push(i);
       for (var j = 0; j < bits.length; j++) meet[j] = meet[j] && b.row.charAt(j) === "1";
@@ -110,6 +111,9 @@
     }
     d.kind = "open";
     d.cbases = cw;
+    /* a witness from the study's conditional spaces under an open problem's axiom (embedded) */
+    var cwe = m.conditionalWitnesses && m.conditionalWitnesses[code];
+    if (cw === null && cwe) { d.cbases = cwe.bases; d.caxioms = cwe.axioms; }
     m.problems.forEach(function (p, i) { if (contains(bits, p.lits)) d.problems.push(i); });
     return d;
   }
@@ -175,8 +179,9 @@
     });
     if (d.cbases) {
       var ok = !witnessAwaiting(m, d.cbases).length;
-      if (ok || m.drafts) out += " It occurs assuming " + axiomsHtml(m, d.cbases) + ", for example " + sumHtml(m, d.cbases) + ".";
-      else out += " It is expected to occur assuming " + axiomsHtml(m, d.cbases) + ".";
+      var ax = d.caxioms ? d.caxioms.map(function (a) { return m.axioms[a]; }).join(" and ") : axiomsHtml(m, d.cbases);
+      if (ok || m.drafts) out += " It occurs assuming " + ax + ", for example " + sumHtml(m, d.cbases) + ".";
+      else out += " It is expected to occur assuming " + ax + ".";
     }
     if (d.cimp !== null) {
       var ce = m.conditional[d.cimp];

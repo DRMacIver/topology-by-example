@@ -823,3 +823,73 @@ def test_study_order_field():
     fake = SimpleNamespace(all=SimpleNamespace(slices={
         "s1": sl(), "s2": sl(), "later": sl(order=2), "first": sl(order=1, lean_name="S9")}))
     assert Site.study_order(fake, ["s2", "s1", "later", "first"]) == ["first", "later", "s1", "s2"]
+
+
+# ----- studies with chains, open combinations and conditional spaces (tests/study_fixtures.py)
+
+import study_fixtures as sf  # noqa: E402
+
+
+def test_real_chain_in_a_study(tmp_path):
+    """A chain listed by the study record: its impossible combination, the theorem pages, and the
+    decide control (both modes)."""
+    content = leanify(sf.chain_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "index.html").read_text(encoding="utf-8")
+    assert _impossible(html) == [sf.CHAIN_KEY]
+    item = re.search(rf'<li id="x-toy-{sf.CHAIN_KEY}">.*?</li>\s*</ul>', _section(html, "impossible"), re.S).group(0)
+    assert '<ol class="chain">' in item and "two theorems" in item
+    assert item.index("theorems/alpha-implies-delta.html") < item.index("theorems/delta-implies-beta.html")
+    m = _model(html)
+    assert m["answers"]["100"]["kind"] == "refuted" and m["impossible"][m["answers"]["100"]["imp"]]["key"] == sf.CHAIN_KEY
+    page = (res.out / "theorems" / "delta-implies-beta.html").read_text(encoding="utf-8")
+    assert f"slices/toy.html#x-toy-{sf.CHAIN_KEY}" in page
+    assert not res.exclusions.unverified
+    ref = str(res.site.clause_ref(sf.CHAIN_KEY, ""))
+    assert ref.index("theorems/alpha-implies-delta.html") < ref.index("theorems/delta-implies-beta.html")
+    if node() is not None:
+        _assert_decide_parity(res.site)
+    # with a step of the chain unformalised, what it rules out is expected, awaiting that step
+    content = leanify(sf.chain_study(_copy_fixture(tmp_path, "c2")), keep=("theorems/delta-implies-beta.md",))
+    res = build_site(tmp_path / "site2", content, with_sources=False)
+    assert sorted((r, d, a) for _, r, d, a in res.exclusions.rows_expected if d == "refuted") == [
+        ("100", "refuted", "theorem delta-implies-beta"), ("101", "refuted", "theorem delta-implies-beta")]
+
+
+def test_open_combinations_explained_by_a_problem(tmp_path):
+    """Combinations set aside because an open problem asks about them: listed as open under the
+    problem, and accepted by --strict (unlike an open combination that nothing explains)."""
+    content = leanify(sf.open_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    ex = res.exclusions
+    assert sorted(r for _, r in ex.rows_open) == ["000", "001"]
+    assert sorted(ex.rows_explained) == [("toy", "000", "toy-problem"), ("toy", "001", "toy-problem")]
+    assert ex.rows_unexplained == [] and not ex.unverified
+    assert any("open because an open problem asks about them" in line for line in ex.lines())
+    sec = _section((res.out / "index.html").read_text(encoding="utf-8"), "open-combos")
+    assert re.search(r'<li id="o-toy-toy-problem">', sec) and 'href="problems/toy-problem.html"' in sec
+    assert check_site(res.out) == []
+    # the fixture whose open combination 000 no problem asks about still fails --strict
+    with pytest.raises(SiteError, match="strict"):
+        build_site(tmp_path / "b", _with_open_problem(tmp_path), SiteConfig(strict=True), with_sources=False)
+
+
+def test_conditional_spaces_in_a_study(tmp_path):
+    """A conditional space gives the open combinations an example under the problem's axiom."""
+    content = leanify(sf.conditional_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    html = (res.out / "index.html").read_text(encoding="utf-8")
+    sec = _section(html, "open-combos")
+    row = re.search(r'<li class="open-row" data-combo="001">.*?</li>', sec, re.S).group(0)
+    assert "It occurs assuming" in row and 'href="axioms/toy-axiom.html"' in row
+    assert 'href="spaces/s011.html"' in row and 'href="spaces/s001.html"' in row
+    m = _model(html)
+    ids = [b["id"] for b in m["bases"]]
+    assert ids == ["top", "s011", "s110", "s001"] and m["bases"][3]["conditional"] is True
+    d = m["answers"]["001"]
+    assert d["kind"] == "open" and [ids[i] for i in d["cbases"]] == ["s011", "s001"] and d["caxioms"] == ["toy-axiom"]
+    assert m["conditionalWitnesses"]["001"] == {"bases": [1, 3], "axioms": ["toy-axiom"]}
+    assert "toy-axiom" in m["axioms"]
+    assert check_site(res.out) == []
+    if node() is not None:
+        _assert_decide_parity(res.site)

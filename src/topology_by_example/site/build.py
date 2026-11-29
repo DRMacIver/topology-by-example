@@ -42,8 +42,8 @@ from ..content import (
     space_row,
     validate_content,
 )
-from ..slices import (ImpossibleCombination, Independent, Refuted, Unresolved, Witness, check_slice,
-                      conditional_results, impossible_combinations, row_str, slice_theorems)
+from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresolved, Witness, check_slice,
+                      clause_theorems, conditional_results, impossible_combinations, row_str, study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
@@ -282,9 +282,12 @@ class Conditional:
     witness: Expr | None = None
     witness_requires: tuple[str, ...] = ()
     witness_kind: str | None = None  # witness / expected
-    refutation: str | None = None  # theorem id
+    refutation: str | None = None  # clause key: a theorem id, or a chain's ids joined by "--"
     refutation_axioms: tuple[str, ...] = ()
     refutation_kind: str | None = None  # refuted / expected
+    #: the witness comes from the study's conditional spaces under an axiom of an open problem
+    #: (not from the basic examples' own requirements), so its axioms are ``witness_requires``
+    extended: bool = False
 
     def __bool__(self) -> bool:
         return self.witness is not None or self.refutation is not None
@@ -415,6 +418,9 @@ class Site:
                     ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
                 elif v.kind == "open":
                     ex.rows_open.append((sid, v.row))
+                    res = report.results[int(v.row[::-1], 2)]
+                    if isinstance(res, Open):
+                        ex.rows_explained.append((sid, v.row, res.problem))
         published = [x for x in c.slices if not c.slices[x].in_progress]
         #: the studies the front page presents, in order (``study_order``); ``featured_slice`` limits it to one
         self.front_studies = self.study_order(published or list(c.slices))
@@ -449,7 +455,7 @@ class Site:
                 for a in c.spaces[x].args:
                     add(a)
 
-        for b in sl.base_spaces:
+        for b in list(sl.base_spaces) + list(sl.conditional_spaces):
             add(b)
         return out
 
@@ -557,7 +563,7 @@ class Site:
         refuted = res if isinstance(res, Refuted) else getattr(res, "refutation", None)
         witness = getattr(res, "witness", res if hasattr(res, "expression") else None)
         if refuted is not None:
-            t = self.full.theorems[refuted.theorem]
+            t = study_clause(self.full, s, refuted.theorem)
             rv.theorem, rv.refutation_axioms = refuted.theorem, refuted.axioms
             rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
         if witness is not None:
@@ -610,9 +616,13 @@ class Site:
             if w is not None:
                 cls = classify_row(full, self.pub, self.lean_listed, s.properties, v.row, w)
                 cd.witness, cd.witness_requires, cd.witness_kind = w.expression, w.requires, cls.kind
+                leaves = _expr_leaves_list(w.expression)
+                cd.extended = (any(x in s.conditional_spaces for x in leaves)
+                               or set(w.requires) != {a for x in leaves for a in full.spaces[x].requires})
             if t is not None:
                 cd.refutation, cd.refutation_axioms = t.theorem, t.axioms
-                cd.refutation_kind = "refuted" if full.theorems[t.theorem].status == "lean" else "expected"
+                cd.refutation_kind = ("refuted" if all(full.theorems[x].status == "lean" for x in t.theorems)
+                                      else "expected")
             conditionals[v.row] = cd
         return StudyView(s.id, n, 2 ** n, imp, cond, basic, sums, independent, list(groups.values()), conditionals)
 
@@ -1466,8 +1476,9 @@ class Site:
         return lean if isinstance(lean, dict) and lean.get("correctness") else None
 
     def slice_implications(self, sid: str) -> list[Theorem]:
+        """The theorems of the study's basis: its implications and the steps of its chains."""
         s = self.c.slices[sid]
-        return sorted(slice_theorems(self.c, s) + slice_theorems(self.c, s, zfc=False), key=lambda t: t.id)
+        return sorted(clause_theorems(self.c, s), key=lambda t: t.id)
 
     def study_summary(self, sid: str) -> dict:
         """The numbers a page shows about a study: how many combinations occur out of 2^n, how many
@@ -1537,6 +1548,14 @@ class Site:
             out += Markup(" ") + self.see_lean("theorem", tid, root)
         return out
 
+    def clause_ref(self, key: str, root: str) -> Markup:
+        """A clause of a study's basis by its key: the theorem (as :meth:`theorem_ref`), or the
+        theorems of a chain, in order."""
+        steps = key.split("--")
+        if len(steps) == 1:
+            return self.theorem_ref(key, root)
+        return Markup("{} together").format(_and_list([self.theorem_ref(t, root) for t in steps]))
+
     def justification_html(self, x: ImpossibleView, root: str) -> Markup:
         """Why an impossible combination does not occur: its theorem, or the chain of theorems
         that rules it out, each linked."""
@@ -1581,7 +1600,7 @@ class Site:
         if cd.refutation is not None:
             axioms = Markup(" and ").join(self.axiom_literal_html(a, root) for a in cd.refutation_axioms)
             out.append(Markup("It is impossible assuming {}, by {}.{}").format(
-                axioms, self.theorem_ref(cd.refutation, root),
+                axioms, self.clause_ref(cd.refutation, root),
                 Markup(" ") + self.mark_html("expected") if cd.refutation_kind != "refuted" else Markup("")))
         return Markup(" ").join(out)
 
@@ -1617,16 +1636,20 @@ class Site:
                     "axioms": [str(self.axiom_literal_html(a, root)) for a in x.entry.axioms],
                     "awaiting": [name_key(k, i) for k, i in _normal_awaiting(x.awaiting)]}
 
-        rows = {b: space_row(self.full, b) for b in s.base_spaces}
+        rows = {b: space_row(self.full, b) for b in list(s.base_spaces) + list(s.conditional_spaces)}
         bases = []
-        for b in s.base_spaces:
+        for b in list(s.base_spaces) + list(s.conditional_spaces):
             vals = [rows[b].get(p) for p in s.properties]
             name_key("space", b)
-            bases.append({"id": b, "top": b == s.top_space,
-                          "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
-                          "requires": list(self.full.spaces[b].requires),
-                          "verified": b in self.lean_listed,
-                          "html": str(self.expr_html(b, root))})
+            entry_b = {"id": b, "top": b == s.top_space,
+                       "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
+                       "requires": list(self.full.spaces[b].requires),
+                       "verified": b in self.lean_listed,
+                       "html": str(self.expr_html(b, root))}
+            if b in s.conditional_spaces:
+                entry_b["conditional"] = True  # used only by conditional witnesses (never in a ZFC sum)
+            bases.append(entry_b)
+        base_index = {b["id"]: i for i, b in enumerate(bases)}
         # the theorems about sums not yet formalised that a sum of basic examples waits on (the
         # same for every sum; the browser adds them to any sum it computes)
         sum_unverified = sorted({i for v in self.rows[sid] if v.direction == "witness" and not isinstance(v.expression, str)
@@ -1637,6 +1660,14 @@ class Site:
                 problems.append({"key": g.key, "lits": [[idx[p], 1 if v else 0] for p, v in g.literals],
                                  "html": str(self.link("problem", g.problem, root))})
         axioms = {a: str(self.axiom_literal_html(a, root)) for b in s.base_spaces for a in self.full.spaces[b].requires}
+        # conditional witnesses from the conditional spaces under an open problem's axioms: the
+        # browser cannot derive their rows, so they are embedded for the open combinations
+        cond_witnesses = {}
+        for code, cd in st.conditionals.items():
+            if cd.witness is not None and cd.extended:
+                cond_witnesses[code] = {"bases": [base_index[x] for x in _expr_leaves_list(cd.witness)],
+                                        "axioms": list(cd.witness_requires)}
+                axioms.update({a: str(self.axiom_literal_html(a, root)) for a in cd.witness_requires})
         model = {
             "mode": mode, "study": sid, "n": st.n, "drafts": self.drafts,
             "marks": {"open": OPEN_MARK, "expected": EXPECTED_MARK},
@@ -1648,6 +1679,8 @@ class Site:
             "axioms": axioms,
             "names": names,
         }
+        if cond_witnesses:
+            model["conditionalWitnesses"] = cond_witnesses
         if mode == "lookup":
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
@@ -1658,7 +1691,7 @@ class Site:
         s = self.full.slices[sid]
         r = sum(1 << i for i, b in enumerate(rv.values) if b)
         res = self._results[sid][r]
-        base_index = {b: i for i, b in enumerate(s.base_spaces)}
+        base_index = {b["id"]: i for i, b in enumerate(model["bases"])}
         d: dict[str, Any] = {"kind": rv.kind, "direction": rv.direction, "imp": rv.entry, "cimp": None,
                              "bases": None, "cbases": None, "problems": [],
                              "awaiting": [f"{k}:{i}" for k, i in _normal_awaiting(rv.awaiting)]}
@@ -1672,10 +1705,12 @@ class Site:
         elif isinstance(res, Independent):
             d["bases"] = [base_index[x] for x in _expr_leaves_list(res.witness.expression)]
             d["cimp"] = first_cond()
-        elif isinstance(res, Unresolved):
+        elif isinstance(res, (Open, Unresolved)):
             cd = st.conditionals.get(rv.row)
             if cd is not None and cd.witness is not None:
                 d["cbases"] = [base_index[x] for x in _expr_leaves_list(cd.witness)]
+                if cd.extended:
+                    d["caxioms"] = list(cd.witness_requires)
             d["cimp"] = first_cond()
             keys = [k for k, _, _ in self.problem_combinations(s, rv.row)]
             d["problems"] = [i for i, p in enumerate(model["problems"]) if p["key"] in keys]
