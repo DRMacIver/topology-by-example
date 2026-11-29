@@ -1,0 +1,19 @@
+row,witness,status
+11111111111,one-point space,existing S1 space
+11110011111,Sierpinski space,existing S1 space
+10001100001,discrete R,existing S1 space
+11110101000,K-topology on R,existing S1 space
+10010111111,lexicographic square,existing S1 space
+11111100000,Baire space N^N,new
+11111101000,rationals Q,new
+11111101001,discrete N,new
+00110111101,beta N (Ultrafilter N / StoneCech N),new
+10110111111,double arrow (unitInterval x_lex Bool),new
+00110111111,one-point compactification of the Cantor tree,new
+10000100111,omega_1,new (base only without rows A/B)
+10000100110,omega_1^N,new (base only without rows A/B)
+10100100001,Cantor tree space,new (base only without rows A/B)
+10100000111,omega_1 plus a dense open point,new (base only without rows A/B)
+10100000110,omega_1^N plus a dense open point,new (base only without rows A/B)
+00100100111,FR x C (ZFC Franklin-Rajagopalan space times Cantor-tree compactification),new (base only without rows A/B)
+00100100110,FR^N x C,new (base only without rows A/B)
