@@ -13,10 +13,13 @@ references:
 ---
 ## Definition
 
-The set $\mathbb{R}$ of real numbers with the discrete topology: every subset
-is open.
+The space is the set $\mathbb{R}$ of real numbers with the discrete topology:
+every subset is open.
 
 ## Description
 
-The simplest metrizable space that is not second countable. Only the
-cardinality of $\mathbb{R}$ matters (any uncountable set would do).
+Being discrete, it is metrizable, since
+[discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).
+Being uncountable, it is [not Lindelöf](countable.md), and therefore, since
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md),
+not second countable. So a metrizable space need not be second countable.

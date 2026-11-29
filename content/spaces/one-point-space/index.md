@@ -12,8 +12,9 @@ references:
 ---
 ## Definition
 
-The set $\{\ast\}$ with its only topology, $\{\emptyset, \{\ast\}\}$.
+The one-point space is the set $\{\ast\}$ with its only topology,
+$\{\emptyset, \{\ast\}\}$.
 
 ## Description
 
-The one-point space is the discrete, and the indiscrete, space on one point.
+The topology is both discrete and indiscrete.
