@@ -1,0 +1,723 @@
+# Crosswalk: the book's properties -> pi-Base, by CONCEPT.
+#
+# OUR OWN WORK (not a source layer). One mapping per property id in either
+# edition's properties.yaml (second-edition order, then any first-edition-only
+# ids). pi-Base ids refer to the pinned snapshot in data/sources/pi-base/.
+#
+#   book:      the book's property id (data/sources/steen-seebach*/properties.yaml)
+#   relation:  how the book's concept (as our properties.yaml reads it) relates
+#              to pi-Base:
+#     same                       same concept; pi-Base's name (or notation) matches
+#     same-under-different-name  same concept; pi-Base calls it something else
+#     conjunction                equivalent to a conjunction of pi-Base literals
+#     negation                   equivalent to the negation of a pi-Base property
+#     different-concept          only a different concept exists in pi-Base
+#     absent                     nothing equivalent in pi-Base
+#   pibase:    the equivalent pi-Base formula as a conjunction of literals
+#              ("P000016", or "~P000056" for a negation); empty when absent or
+#              different-concept
+#   pibase_names: the pi-Base names of those literals (readability aid; checked
+#              against the snapshot)
+#   warning:   optional name trap: a pi-Base property whose name suggests the
+#              book's concept but is a different one
+#   reading:   optional: which reading of an ambiguous book definition the
+#              mapping uses
+#   note:      short justification, in our own words
+#
+# Only relations same, same-under-different-name, conjunction and negation are
+# used to compare values.
+- book: t0
+  relation: same
+  pibase:
+  - P000001
+  pibase_names:
+  - $T_0$
+  note: Same definition.
+- book: t1
+  relation: same
+  pibase:
+  - P000002
+  pibase_names:
+  - $T_1$
+  note: Same definition.
+- book: t2
+  relation: same
+  pibase:
+  - P000003
+  pibase_names:
+  - $T_2$
+  note: Same definition.
+- book: t2-half
+  relation: same
+  pibase:
+  - P000004
+  pibase_names:
+  - $T_{2 \frac{1}{2}}$
+  warning: 'Name trap: pi-Base lists both "Urysohn" and "Completely Hausdorff" as aliases of P4 and of
+    P9 (Functionally Hausdorff); the book''s "completely Hausdorff" is P4 and its "Urysohn" is P9.'
+  note: Closed neighbourhoods separate distinct points.
+- book: t3
+  relation: same-under-different-name
+  pibase:
+  - P000011
+  pibase_names:
+  - Regular
+  warning: 'Name trap: pi-Base''s "T3" (P5) is regular + T0, i.e. the book''s "regular"; the book''s "T3"
+    is pi-Base''s "Regular" (P11).'
+  note: The book's T3 is the bare axiom (points and closed sets separated), which pi-Base calls "Regular".
+- book: t3-half
+  relation: same-under-different-name
+  pibase:
+  - P000012
+  pibase_names:
+  - Completely regular
+  warning: 'Name trap: pi-Base''s "T3½" (P6) is the book''s "completely regular".'
+  note: The book's T3½ is the bare function-separation axiom, which pi-Base calls "Completely regular".
+- book: t4
+  relation: same-under-different-name
+  pibase:
+  - P000013
+  pibase_names:
+  - Normal
+  warning: 'Name trap: pi-Base''s "T4" (P7) is the book''s "normal" (T4 + T1).'
+  note: The book's T4 is the bare axiom, which pi-Base calls "Normal".
+- book: t5
+  relation: same-under-different-name
+  pibase:
+  - P000014
+  pibase_names:
+  - Completely normal
+  warning: 'Name trap: pi-Base''s "T5" (P8) is the book''s "completely normal".'
+  note: The book's T5 is the bare axiom (separated sets have disjoint neighbourhoods), which pi-Base calls
+    "Completely normal".
+- book: urysohn
+  relation: same-under-different-name
+  pibase:
+  - P000009
+  pibase_names:
+  - Functionally Hausdorff
+  warning: 'Name trap: pi-Base lists "Urysohn" and "Completely Hausdorff" as aliases of both P4 (T2½)
+    and P9; the book''s "Urysohn" is P9 only.'
+  note: 'Points separated by a continuous real function: pi-Base''s "Functionally Hausdorff".'
+- book: semiregular
+  relation: conjunction
+  pibase:
+  - P000010
+  - P000003
+  pibase_names:
+  - Semiregular
+  - $T_2$
+  warning: pi-Base's "Semiregular" alone is weaker than the book's.
+  note: The book's semiregular includes T2; pi-Base's Semiregular (P10) is bare.
+- book: regular
+  relation: same-under-different-name
+  pibase:
+  - P000005
+  pibase_names:
+  - $T_3$
+  warning: 'Name trap: pi-Base''s "Regular" (P11) is the book''s T3.'
+  note: The book's regular = T0 + T3 (bare); pi-Base's P5 "T3" = Regular + T0 (equivalently + T2).
+- book: completely-regular
+  relation: same-under-different-name
+  pibase:
+  - P000006
+  pibase_names:
+  - $T_{3 \frac{1}{2}}$
+  warning: 'Name trap: pi-Base''s "Completely regular" (P12) is the book''s T3½.'
+  note: The book's completely regular = T0 + T3½; pi-Base's P6 "T3½" = Completely regular + T0.
+- book: normal
+  relation: same-under-different-name
+  pibase:
+  - P000007
+  pibase_names:
+  - $T_4$
+  warning: 'Name trap: pi-Base''s "Normal" (P13) is the book''s T4.'
+  note: The book's normal = T1 + T4; pi-Base's P7 "T4" = Normal + T2, equivalently Normal + T1.
+- book: completely-normal
+  relation: same-under-different-name
+  pibase:
+  - P000008
+  pibase_names:
+  - $T_5$
+  warning: 'Name trap: pi-Base''s "Completely normal" (P14) is the book''s T5.'
+  note: The book's completely normal = T1 + T5; pi-Base's P8 "T5" = Completely normal + T1.
+- book: perfectly-normal
+  relation: same-under-different-name
+  pibase:
+  - P000067
+  pibase_names:
+  - $T_6$
+  warning: 'Name trap: pi-Base''s "Perfectly normal" (P15) is the book''s perfectly T4 (no T1).'
+  note: The book's perfectly normal = T1 + perfectly T4; pi-Base's P67 "T6" = Perfectly normal + T1.
+- book: compact
+  relation: same
+  pibase:
+  - P000016
+  pibase_names:
+  - Compact
+  note: Same definition (no separation axiom).
+- book: sigma-compact
+  relation: same
+  pibase:
+  - P000017
+  pibase_names:
+  - $\sigma$-compact
+  note: Same definition.
+- book: lindelof
+  relation: same
+  pibase:
+  - P000018
+  pibase_names:
+  - Lindelöf
+  note: Same definition (no separation axiom).
+- book: countably-compact
+  relation: same
+  pibase:
+  - P000019
+  pibase_names:
+  - Countably compact
+  note: Same definition (countable open covers / omega-accumulation points).
+- book: sequentially-compact
+  relation: same
+  pibase:
+  - P000020
+  pibase_names:
+  - Sequentially compact
+  note: Same definition.
+- book: weakly-countably-compact
+  relation: same
+  pibase:
+  - P000021
+  pibase_names:
+  - Weakly countably compact
+  note: Every infinite set has a limit point (modern "limit point compact").
+- book: pseudocompact
+  relation: same
+  pibase:
+  - P000022
+  pibase_names:
+  - Pseudocompact
+  note: Same definition (no separation axiom).
+- book: locally-compact
+  relation: same-under-different-name
+  pibase:
+  - P000023
+  pibase_names:
+  - Weakly locally compact
+  warning: 'Name trap: pi-Base''s "Locally compact" (P130, a local base of compact neighbourhoods) is
+    stronger than the book''s.'
+  note: 'Every point has a compact neighbourhood: pi-Base''s "Weakly locally compact".'
+- book: strongly-locally-compact
+  relation: same-under-different-name
+  pibase:
+  - P000024
+  pibase_names:
+  - Locally relatively compact
+  note: Every point has an open neighbourhood with compact closure; pi-Base's "Locally relatively compact"
+    (a local base of neighbourhoods with compact closure, equivalently a closed compact neighbourhood)
+    is equivalent, since a closed subset of a compact closure is compact.
+- book: sigma-locally-compact
+  relation: same-under-different-name
+  pibase:
+  - P000025
+  pibase_names:
+  - Exhaustible by compacts
+  note: 'sigma-compact and locally compact (in the book''s weak sense): pi-Base''s "Exhaustible by compacts"
+    is defined as sigma-compact and weakly locally compact.'
+- book: separable
+  relation: same
+  pibase:
+  - P000026
+  pibase_names:
+  - Separable
+  note: Same definition.
+- book: second-countable
+  relation: same
+  pibase:
+  - P000027
+  pibase_names:
+  - Second countable
+  note: Same definition.
+- book: first-countable
+  relation: same
+  pibase:
+  - P000028
+  pibase_names:
+  - First countable
+  note: Same definition.
+- book: countable-chain-condition
+  relation: same
+  pibase:
+  - P000029
+  pibase_names:
+  - Countable chain condition
+  note: Every family of pairwise disjoint (nonempty) open sets is countable.
+- book: paracompact
+  relation: same
+  pibase:
+  - P000030
+  pibase_names:
+  - Paracompact
+  note: Same definition (no separation axiom).
+- book: metacompact
+  relation: same
+  pibase:
+  - P000031
+  pibase_names:
+  - Metacompact
+  note: Same definition.
+- book: countably-paracompact
+  relation: same
+  pibase:
+  - P000032
+  pibase_names:
+  - Countably paracompact
+  note: Same definition.
+- book: countably-metacompact
+  relation: same
+  pibase:
+  - P000033
+  pibase_names:
+  - Countably metacompact
+  note: Same definition.
+- book: fully-normal
+  relation: same-under-different-name
+  pibase:
+  - P000035
+  pibase_names:
+  - Fully $T_4$
+  warning: 'Name trap: the names are swapped: pi-Base''s "Fully normal" (P34) is the book''s fully T4.'
+  reading: Uses the open-star-refinement reading of fully T4 (see fully-t4).
+  note: The book's fully normal = fully T4 + T1; pi-Base's P35 "Fully T4" = Fully normal + T1.
+- book: fully-t4
+  relation: same-under-different-name
+  pibase:
+  - P000034
+  pibase_names:
+  - Fully normal
+  warning: 'Name trap: pi-Base''s "Fully T4" (P35) is the book''s fully normal.'
+  reading: The book does not say the star refinement must be open (read literally every space qualifies);
+    we use the intended reading with an open star refinement, as our properties.yaml does and as the second
+    edition's Part III states.
+  note: 'Every open cover has an open star refinement: pi-Base''s "Fully normal" (no T1).'
+- book: connected
+  relation: same
+  pibase:
+  - P000036
+  pibase_names:
+  - Connected
+  note: Same definition.
+- book: path-connected
+  relation: same
+  pibase:
+  - P000037
+  pibase_names:
+  - Path connected
+  note: Same definition.
+- book: arc-connected
+  relation: same-under-different-name
+  pibase:
+  - P000038
+  pibase_names:
+  - Injectively path connected
+  warning: 'Name trap: pi-Base''s "Arc connected" (P95) requires an embedding of [0,1], a different (stronger)
+    concept.'
+  note: 'The book''s arcs are injective paths: pi-Base''s "Injectively path connected".'
+- book: hyperconnected
+  relation: same
+  pibase:
+  - P000039
+  pibase_names:
+  - Hyperconnected
+  reading: The book says "no disjoint open sets"; nonempty is intended.
+  note: No two nonempty open sets are disjoint.
+- book: ultraconnected
+  relation: same
+  pibase:
+  - P000040
+  pibase_names:
+  - Ultraconnected
+  reading: Nonempty is intended, as in our properties.yaml.
+  note: No two nonempty closed sets are disjoint.
+- book: locally-connected
+  relation: same
+  pibase:
+  - P000041
+  pibase_names:
+  - Locally connected
+  note: A base of connected (open) sets.
+- book: locally-path-connected
+  relation: same
+  pibase:
+  - P000042
+  pibase_names:
+  - Locally path connected
+  note: A base of path connected (open) sets.
+- book: locally-arc-connected
+  relation: same-under-different-name
+  pibase:
+  - P000043
+  pibase_names:
+  - Locally injectively path connected
+  warning: 'Name trap: pi-Base''s "Locally arc connected" (P96) uses embedded arcs.'
+  note: 'A base of arc connected sets in the book''s (injective-path) sense: pi-Base''s "Locally injectively
+    path connected".'
+- book: biconnected
+  relation: same
+  pibase:
+  - P000044
+  pibase_names:
+  - Biconnected
+  reading: The book defines biconnectedness for connected sets; a disconnected space is read as not biconnected,
+    as in pi-Base.
+  note: Connected, and not a union of two disjoint connected sets each with more than one point (pi-Base
+    also requires connectedness).
+- book: has-dispersion-point
+  relation: same
+  pibase:
+  - P000045
+  pibase_names:
+  - Has a dispersion point
+  note: A connected space with a point whose removal leaves a totally disconnected space.
+- book: totally-path-disconnected
+  relation: same
+  pibase:
+  - P000046
+  pibase_names:
+  - Totally path disconnected
+  note: Every path is constant.
+- book: totally-disconnected
+  relation: same
+  pibase:
+  - P000047
+  pibase_names:
+  - Totally disconnected
+  warning: pi-Base lists "Totally disconnected" as an alias of Totally separated (P48) too (Engelking's
+    usage).
+  note: Components are singletons.
+- book: totally-separated
+  relation: same
+  pibase:
+  - P000048
+  pibase_names:
+  - Totally separated
+  note: Distinct points are separated by a clopen partition.
+- book: extremally-disconnected
+  relation: conjunction
+  pibase:
+  - P000049
+  - P000003
+  pibase_names:
+  - Extremally disconnected
+  - $T_2$
+  warning: pi-Base's "Extremally disconnected" alone is weaker than the book's.
+  note: The book's definition includes T2; pi-Base's Extremally disconnected (P49) is bare.
+- book: zero-dimensional
+  relation: same
+  pibase:
+  - P000050
+  pibase_names:
+  - Zero dimensional
+  note: A base of clopen sets (no T0/T1 condition in either).
+- book: scattered
+  relation: same
+  pibase:
+  - P000051
+  pibase_names:
+  - Scattered
+  note: Every nonempty subset has an isolated point.
+- book: discrete
+  relation: same
+  pibase:
+  - P000052
+  pibase_names:
+  - Discrete
+  note: Every subset is open.
+- book: metrizable
+  relation: same
+  pibase:
+  - P000053
+  pibase_names:
+  - Metrizable
+  note: Same definition.
+- book: sigma-locally-finite-base
+  relation: same
+  pibase:
+  - P000054
+  pibase_names:
+  - Has a $\sigma$-locally finite base
+  note: Has a base that is a countable union of locally finite families ("Has a sigma-locally finite base").
+- book: topologically-complete
+  relation: same-under-different-name
+  pibase:
+  - P000055
+  pibase_names:
+  - Completely metrizable
+  warning: pi-Base also lists "Topologically complete" as an alias of Čech complete (P63) and Dieudonné
+    complete (P221), which are different concepts.
+  note: 'Metrizable by a complete metric: pi-Base''s "Completely metrizable".'
+- book: second-category
+  relation: negation
+  pibase:
+  - ~P000056
+  pibase_names:
+  - not Meager
+  warning: Not pi-Base's "Baire" (P64), which is stronger.
+  note: Second category in itself = not meagre (first category) in itself.
+- book: countable
+  relation: same
+  pibase:
+  - P000057
+  pibase_names:
+  - Countable
+  reading: Finite sets count as countable, as the book's chart shows (example 1).
+  note: Cardinality at most aleph_0 (finite included).
+- book: cardinality-less-than-c
+  relation: same
+  pibase:
+  - P000058
+  pibase_names:
+  - Cardinality $\lt\mathfrak c$
+  note: Cardinality < c.
+- book: cardinality-c
+  relation: same
+  pibase:
+  - P000065
+  pibase_names:
+  - Cardinality $=\mathfrak c$
+  note: Cardinality = c.
+- book: cardinality-at-most-2-to-c
+  relation: same
+  pibase:
+  - P000059
+  pibase_names:
+  - Cardinality $\leq 2^{\mathfrak c}$
+  note: Cardinality <= 2^c.
+- book: strongly-connected
+  relation: same
+  pibase:
+  - P000060
+  pibase_names:
+  - Strongly connected
+  note: Every continuous real-valued function is constant.
+- book: perfectly-t4
+  relation: same-under-different-name
+  pibase:
+  - P000015
+  pibase_names:
+  - Perfectly normal
+  warning: 'Name trap: the book''s "perfectly normal" is pi-Base''s T6 (P67).'
+  note: 'T4 (bare) with every closed set G_delta: pi-Base''s "Perfectly normal" (normal + G_delta space,
+    no T1).'
+- book: first-category
+  relation: same-under-different-name
+  pibase:
+  - P000056
+  pibase_names:
+  - Meager
+  note: 'Meagre in itself: pi-Base''s "Meager".'
+- book: dense-in-itself
+  relation: negation
+  pibase:
+  - ~P000139
+  pibase_names:
+  - not Has an isolated point
+  note: No isolated points = not "Has an isolated point".
+- book: degenerate
+  relation: conjunction
+  pibase:
+  - ~P000125
+  - ~P000137
+  pibase_names:
+  - not Has multiple points
+  - not Empty
+  note: Exactly one point = not "Has multiple points" and not "Empty" (pi-Base's singleton space is S162).
+- book: continuum
+  relation: conjunction
+  pibase:
+  - P000016
+  - P000036
+  pibase_names:
+  - Compact
+  - Connected
+  warning: 'Name trap: pi-Base''s "Continuum" (P188) also requires T2.'
+  note: Compact and connected, with no separation axiom.
+- book: indecomposable-continuum
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property for indecomposability.
+- book: punctiform
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property for punctiform spaces.
+- book: minimal-hausdorff
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property (pi-Base has the book's minimal Hausdorff example as space S98).
+- book: maximal-compact
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property.
+- book: quasiuniformizable
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property; the book shows every space has it.
+- book: uniformizable
+  relation: same-under-different-name
+  pibase:
+  - P000012
+  pibase_names:
+  - Completely regular
+  note: A uniformity induces the topology iff the space is completely regular (bare T3½); pi-Base lists
+    "Uniformizable" as an alias of P12.
+- book: almost-compact
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property for almost compactness (every open cover has a finite subfamily with dense
+    union/closures covering).
+- book: g-delta-space
+  relation: same
+  pibase:
+  - P000132
+  pibase_names:
+  - $G_\delta$ space
+  reading: Part III assumes all spaces Hausdorff, but the definition itself has no separation axiom; mapped
+    without T2.
+  note: Every closed set is a G_delta.
+- book: hereditarily-separable
+  relation: same
+  pibase:
+  - P000180
+  pibase_names:
+  - Hereditarily separable
+  reading: 'As for g-delta-space: Part III''s blanket Hausdorff assumption is not built into the mapping.'
+  note: Every subspace is separable.
+- book: developable
+  relation: same
+  pibase:
+  - P000110
+  pibase_names:
+  - Developable
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping.
+  note: Has a development (the book's closed-set formulation is equivalent to stars forming local bases).
+- book: moore-space
+  relation: same
+  pibase:
+  - P000113
+  pibase_names:
+  - Moore space
+  note: Regular Hausdorff and developable; pi-Base's Moore space = T3 + developable.
+- book: semimetrizable
+  relation: conjunction
+  pibase:
+  - P000102
+  - P000003
+  pibase_names:
+  - Semimetrizable
+  - $T_2$
+  warning: 'Name trap: pi-Base''s "Symmetrizable" (P104), which the book lists as a synonym, is a different
+    (weaker) concept; the book''s notion is P102.'
+  note: The book's semimetric space is Hausdorff with a semimetric characterising closure, i.e. pi-Base's
+    Semimetrizable plus T2.
+- book: aleph-1-compact
+  relation: same-under-different-name
+  pibase:
+  - P000198
+  pibase_names:
+  - Has countable extent
+  note: 'Every uncountable subset has a limit point = every closed discrete subset is countable: pi-Base''s
+    "Has countable extent".'
+- book: strongly-paracompact
+  relation: conjunction
+  pibase:
+  - P000145
+  - P000003
+  pibase_names:
+  - Strongly paracompact
+  - $T_2$
+  note: The book includes T2; pi-Base's Strongly paracompact (star-finite open refinements) is bare.
+- book: binormal
+  relation: conjunction
+  pibase:
+  - P000007
+  - P000032
+  pibase_names:
+  - $T_4$
+  - Countably paracompact
+  note: Normal (T4 + T1) and countably paracompact. pi-Base has no single property; its Dowker (P127)
+    is T4 and not countably paracompact.
+- book: screenable
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property (sigma-disjoint open refinements).
+- book: strongly-screenable
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property (sigma-discrete open refinements).
+- book: perfectly-screenable
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property for a sigma-discrete base.
+- book: collectionwise-normal
+  relation: conjunction
+  pibase:
+  - P000088
+  - P000003
+  pibase_names:
+  - Collectionwise normal
+  - $T_2$
+  note: The book includes T2; pi-Base's Collectionwise normal (P88) is bare.
+- book: countably-collectionwise-normal
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property.
+- book: completely-collectionwise-normal
+  relation: conjunction
+  pibase:
+  - P000108
+  - P000003
+  pibase_names:
+  - Hereditarily collectionwise normal
+  - $T_2$
+  note: The book includes T2; pi-Base's "Hereditarily collectionwise normal" (P108) is bare and characterised
+    by separated families.
+- book: uniform-base
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property (for T2 spaces equivalent to metacompact developable by Alexandroff's theorem,
+    but that is a theorem, not the definition).
+- book: strongly-uniform-base
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property (equivalent to metrizability for T2 spaces by a theorem the book cites).
+- book: point-countable-base
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: No pi-Base property.
+- book: collectionwise-hausdorff
+  relation: same
+  pibase:
+  - P000246
+  pibase_names:
+  - Collectionwise Hausdorff
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping.
+  note: Closed discrete sets can be separated pointwise by disjoint open sets.
+- book: souslin-space
+  relation: absent
+  pibase: []
+  pibase_names: []
+  note: 'No pi-Base property or space: a Souslin line cannot be shown to exist in ZFC, and pi-Base admits
+    only ZFC theorems.'

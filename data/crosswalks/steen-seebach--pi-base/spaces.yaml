@@ -1,0 +1,980 @@
+# Crosswalk: Steen & Seebach's numbered examples -> pi-Base spaces.
+#
+# OUR OWN WORK (not a source layer): which pi-Base space(s) each example of
+# Counterexamples in Topology corresponds to. Example numbers are the same in
+# both editions (data/sources/steen-seebach*/spaces.yaml); `name` is the
+# second edition's. pi-Base ids refer to the pinned snapshot in
+# data/sources/pi-base/.
+#
+# One mapping per example number 1-143, in order:
+#   number:          the book's example number
+#   name:            the book's name for it (as in steen-seebach-2e/spaces.yaml)
+#   correspondence:  how the example corresponds to pi-Base:
+#     counterexamples-id  pi-Base records this example number (counterexamples_id)
+#                         on the listed space, and we agree it is the same space
+#     alias-or-text       identified by a pi-Base alias or description as the same
+#                         space or a homeomorphic one (no counterexamples_id)
+#     family              the book's example is a parametrised family; `pibase`
+#                         lists every pi-Base instance (each is compared)
+#     uncertain           a possible match we could not confirm (never compared
+#                         by default)
+#     none                no corresponding pi-Base space
+#   pibase:          list of pi-Base space uids (empty for none)
+#   not_compared:    optional list of {space, reason}: pi-Base spaces that are
+#                    formally instances of the family but that the book's own
+#                    charts or text exclude (degenerate parameter values)
+#   upstream_corrections: optional list of {space, field, upstream, corrected,
+#                    reason}: errors in the pi-Base data this mapping relies on
+#                    correcting (candidates for an upstream report)
+#   note:            short justification, in our own words
+- number: 1
+  name: Finite Discrete Topology
+  correspondence: family
+  pibase:
+  - S000001
+  - S000189
+  not_compared:
+  - space: S000162
+    reason: 'The one-point instance: the book''s chart marks #1 not connected, so the intended sets have
+      at least two points.'
+  - space: S000163
+    reason: 'The empty instance: excluded for the same reason as the singleton.'
+  note: The book allows any finite set. pi-Base has the 2- and 3-point instances; S1 carries counterexamples_id
+    1.
+- number: 2
+  name: Countable Discrete Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000002
+  note: pi-Base records counterexamples_id 2 on S000002.
+- number: 3
+  name: Uncountable Discrete Topology
+  correspondence: family
+  pibase:
+  - S000003
+  - S000219
+  note: The book allows any uncountable set. pi-Base has instances of size continuum (S3, counterexamples_id
+    3) and 2^continuum (S219); none of size aleph_1.
+- number: 4
+  name: Indiscrete Topology
+  correspondence: family
+  pibase:
+  - S000004
+  - S000190
+  - S000193
+  - S000194
+  note: The book allows any set of at least two points (cardinality columns are dashes). pi-Base has instances
+    on 2 points (S4, counterexamples_id 4), 3 points, omega and the reals.
+- number: 5
+  name: Partition Topology
+  correspondence: none
+  pibase: []
+  note: 'The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space. pi-Base records "is a partition topology" as property P185; examples #6 and
+    #7 are instances.'
+- number: 6
+  name: Odd-Even Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000005
+  note: pi-Base records counterexamples_id 6 on S000005.
+- number: 7
+  name: Deleted Integer Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000006
+  note: pi-Base records counterexamples_id 7 on S000006.
+- number: 8
+  name: Finite Particular Point Topology
+  correspondence: family
+  pibase:
+  - S000007
+  not_compared:
+  - space: S000010
+    reason: 'The 2-point particular point topology is Sierpinski space (#11); the book''s chart marks
+      #8 not ultraconnected, which only holds with at least three points.'
+  note: The book allows a finite set of any size; pi-Base has the 3-point instance (S7, counterexamples_id
+    8).
+- number: 9
+  name: Countable Particular Point Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000008
+  note: pi-Base records counterexamples_id 9 on S000008.
+- number: 10
+  name: Uncountable Particular Point Topology
+  correspondence: family
+  pibase:
+  - S000009
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S9 carries counterexamples_id 10.
+- number: 11
+  name: Sierpinski Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000010
+  note: pi-Base records counterexamples_id 11 on S000010.
+- number: 12
+  name: Closed Extension Topology
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 13
+  name: Finite Excluded Point Topology
+  correspondence: family
+  pibase:
+  - S000011
+  not_compared:
+  - space: S000010
+    reason: The 2-point excluded point topology is Sierpinski space, which the book explicitly sets aside
+      (p.47).
+  note: The book allows a finite set of any size but assumes at least three points (p.47); pi-Base has
+    the 3-point instance (S11, counterexamples_id 13).
+- number: 14
+  name: Countable Excluded Point Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000012
+  note: pi-Base records counterexamples_id 14 on S000012.
+- number: 15
+  name: Uncountable Excluded Point Topology
+  correspondence: family
+  pibase:
+  - S000013
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S000013 carries counterexamples_id 15.
+- number: 16
+  name: Open Extension Topology
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 17
+  name: Either-Or Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000014
+  note: pi-Base records counterexamples_id 17 on S000014.
+- number: 18
+  name: Finite Complement Topology on a Countable Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000015
+  note: pi-Base records counterexamples_id 18 on S000015.
+- number: 19
+  name: Finite Complement Topology on an Uncountable Space
+  correspondence: family
+  pibase:
+  - S000016
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S000016 carries counterexamples_id 19.
+- number: 20
+  name: Countable Complement Topology
+  correspondence: family
+  pibase:
+  - S000017
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S000017 carries counterexamples_id 20.
+- number: 21
+  name: Double Pointed Countable Complement Topology
+  correspondence: family
+  pibase:
+  - S000018
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S000018 carries counterexamples_id 21.
+- number: 22
+  name: Compact Complement Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000019
+  note: pi-Base records counterexamples_id 22 on S000019.
+- number: 23
+  name: Countable Fort Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000020
+  note: pi-Base records counterexamples_id 23 on S000020.
+- number: 24
+  name: Uncountable Fort Space
+  correspondence: family
+  pibase:
+  - S000154
+  note: The book allows any uncountable underlying set; pi-Base instantiates it on a set of size continuum
+    (the reals) only. S000154 carries counterexamples_id 24.
+- number: 25
+  name: Fortissimo Space
+  correspondence: family
+  pibase:
+  - S000022
+  - S000155
+  - S000157
+  note: The book allows any uncountable set. pi-Base has instances of size continuum (S22, counterexamples_id
+    25), aleph_1 (S155) and aleph_2 (S157); some traits of S22 depend on the value of the continuum.
+- number: 26
+  name: Arens-Fort Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000023
+  note: pi-Base records counterexamples_id 26 on S000023.
+- number: 27
+  name: Modified Fort Space
+  correspondence: family
+  pibase:
+  - S000024
+  note: The book takes N to be any infinite set; pi-Base instantiates it on the reals (S24, counterexamples_id
+    27).
+- number: 28
+  name: Euclidean Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000025
+  note: pi-Base records counterexamples_id 28 on S000025.
+- number: 29
+  name: The Cantor Set
+  correspondence: counterexamples-id
+  pibase:
+  - S000026
+  note: pi-Base records counterexamples_id 29 on S000026.
+- number: 30
+  name: The Rational Numbers
+  correspondence: counterexamples-id
+  pibase:
+  - S000027
+  note: pi-Base records counterexamples_id 30 on S000027.
+- number: 31
+  name: The Irrational Numbers
+  correspondence: counterexamples-id
+  pibase:
+  - S000028
+  note: pi-Base records counterexamples_id 31 on S000028.
+- number: 32
+  name: Special Subsets of the Real Line
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 33
+  name: Special Subsets of the Plane
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 34
+  name: One Point Compactification Topology
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 35
+  name: One Point Compactification of the Rationals
+  correspondence: counterexamples-id
+  pibase:
+  - S000029
+  note: pi-Base records counterexamples_id 35 on S000029.
+- number: 36
+  name: Hilbert Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000030
+  note: pi-Base's S30 is R^omega, homeomorphic to Hilbert space l^2 (Anderson); it carries counterexamples_id
+    36.
+- number: 37
+  name: Fréchet Space
+  correspondence: alias-or-text
+  pibase:
+  - S000030
+  note: 'pi-Base lists "Fréchet space" as an alias of S30 (R^omega): every infinite-dimensional separable
+    Fréchet space is homeomorphic to R^omega (Anderson-Kadec).'
+- number: 38
+  name: Hilbert Cube
+  correspondence: counterexamples-id
+  pibase:
+  - S000032
+  note: pi-Base records counterexamples_id 38 on S000032.
+- number: 39
+  name: Order Topology
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 40
+  name: Open Ordinal Space [0, Γ) (Γ < Ω)
+  correspondence: family
+  pibase:
+  - S000033
+  not_compared:
+  - space: S000002
+    reason: 'Gamma = omega gives the countable discrete space; the book''s chart marks #40 not discrete,
+      so Gamma > omega is intended.'
+  note: The book allows any countable limit ordinal Gamma; pi-Base has Gamma = omega+omega (S33, counterexamples_id
+    40).
+- number: 41
+  name: Closed Ordinal Space [0, Γ] (Γ < Ω)
+  correspondence: family
+  pibase:
+  - S000034
+  - S000020
+  note: 'The book allows any countable limit ordinal Gamma; pi-Base has Gamma = omega+omega, i.e. omega+omega+1
+    (S34, counterexamples_id 41), and Gamma = omega, i.e. omega+1, which is homeomorphic to the countable
+    Fort space S20 (#23). Unlike #40, no chart value of #41 rules out Gamma = omega, so both are compared.'
+- number: 42
+  name: Open Ordinal Space [0, Ω)
+  correspondence: counterexamples-id
+  pibase:
+  - S000035
+  note: pi-Base records counterexamples_id 42 on S000035.
+- number: 43
+  name: Closed Ordinal Space [0, Ω]
+  correspondence: counterexamples-id
+  pibase:
+  - S000036
+  note: pi-Base records counterexamples_id 43 on S000036.
+- number: 44
+  name: Uncountable Discrete Ordinal Space
+  correspondence: none
+  pibase: []
+  note: 'The successor-of-limit ordinals below omega_1 with the subspace topology: a discrete space of
+    cardinality aleph_1. pi-Base has no discrete space of size aleph_1 (its uncountable discrete spaces
+    have size continuum and 2^continuum).'
+- number: 45
+  name: The Long Line
+  correspondence: counterexamples-id
+  pibase:
+  - S000038
+  note: The book builds L from [0,Omega) by inserting copies of (0,1); this is omega_1 x [0,1) in the
+    lexicographic order, pi-Base's long ray S38. (pi-Base's "long line" is the long ray; its two-sided
+    long line is S149.)
+- number: 46
+  name: The Extended Long Line
+  correspondence: counterexamples-id
+  pibase:
+  - S000039
+  note: 'The book builds L* from [0,Omega] in the same way: the long ray plus one endpoint, pi-Base''s
+    S39 (alias "Extended long line").'
+- number: 47
+  name: An Altered Long Line
+  correspondence: counterexamples-id
+  pibase:
+  - S000040
+  note: pi-Base records counterexamples_id 47 on S000040.
+- number: 48
+  name: Lexicographic Ordering on the Unit Square
+  correspondence: counterexamples-id
+  pibase:
+  - S000041
+  note: 'S41 carries counterexamples_id 48. S42 also carries 48 upstream, wrongly (see #50).'
+- number: 49
+  name: Right Order Topology
+  correspondence: family
+  pibase:
+  - S000010
+  - S000187
+  - S000200
+  - S000199
+  - S000160
+  - S000166
+  - S000167
+  - S000159
+  - S000151
+  - S000042
+  - S000221
+  - S000217
+  note: 'The right order topology on an arbitrary linearly ordered set (basis: the rays {x > a}). Instances
+    in pi-Base: right "open-ray"/right ray topologies on 2 points (Sierpinski space S10), 3 points, omega,
+    omega+1, omega+1+omega*, [0,1], [0,1]∩Q, the reals (S42, #50) and omega_1; and left ray topologies
+    on omega, omega+1 and omega_1, which are right order topologies for the reversed order. The "closed-ray"
+    spaces (S150, S220) are not instances (their basis is {x >= a}). The book''s chart rows for #49 are
+    blank.'
+- number: 50
+  name: Right Order Topology on R
+  correspondence: alias-or-text
+  pibase:
+  - S000042
+  upstream_corrections:
+  - space: S000042
+    field: counterexamples_id
+    upstream: 48
+    corrected: 50
+    reason: 'S42''s own description says it is counterexample #50; #48 is the lexicographic unit square
+      (S41).'
+  note: 'S42 says it is counterexample #50 ("Right Order Topology on R").'
+- number: 51
+  name: Right Half-Open Interval Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000043
+  note: pi-Base records counterexamples_id 51 on S000043.
+- number: 52
+  name: Nested Interval Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000044
+  note: pi-Base records counterexamples_id 52 on S000044.
+- number: 53
+  name: Overlapping Interval Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000045
+  note: pi-Base records counterexamples_id 53 on S000045.
+- number: 54
+  name: Interlocking Interval Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000046
+  note: pi-Base records counterexamples_id 54 on S000046.
+- number: 55
+  name: Hjalmar Ekdal Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000047
+  note: 'Same definition: positive integers, a set is open iff it contains the successor of each odd integer
+    it contains; pi-Base''s S47 notes it is a sum of countably many Sierpinski spaces.'
+- number: 56
+  name: Prime Ideal Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000048
+  note: 'Same space: the prime ideals of Z with the basis V_x; pi-Base''s S48 describes it as the cofinite
+    topology on omega plus a generic point (Spec Z).'
+- number: 57
+  name: Divisor Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000049
+  note: pi-Base records counterexamples_id 57 on S000049.
+- number: 58
+  name: Evenly Spaced Integer Topology
+  correspondence: alias-or-text
+  pibase:
+  - S000027
+  note: 'pi-Base lists "Evenly spaced integer topology" as an alias of S27 (Q): countable, metrizable,
+    without isolated points, hence homeomorphic to Q (Sierpinski).'
+- number: 59
+  name: The p-adic Topology on Z
+  correspondence: alias-or-text
+  pibase:
+  - S000027
+  note: pi-Base lists "The p-adic topology on Z" as an alias of S27 (Q). The book's family over the prime
+    p has all members homeomorphic to Q.
+- number: 60
+  name: Relatively Prime Integer Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000052
+  note: pi-Base records counterexamples_id 60 on S000052.
+- number: 61
+  name: Prime Integer Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000053
+  note: pi-Base records counterexamples_id 61 on S000053.
+- number: 62
+  name: Double Pointed Reals
+  correspondence: counterexamples-id
+  pibase:
+  - S000054
+  note: pi-Base records counterexamples_id 62 on S000054.
+- number: 63
+  name: Countable Complement Extension Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000055
+  note: pi-Base records counterexamples_id 63 on S000055.
+- number: 64
+  name: Smirnov's Deleted Sequence Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000056
+  note: pi-Base records counterexamples_id 64 on S000056.
+- number: 65
+  name: Rational Sequence Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000057
+  note: pi-Base records counterexamples_id 65 on S000057.
+- number: 66
+  name: Indiscrete Rational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000058
+  note: pi-Base records counterexamples_id 66 on S000058.
+- number: 67
+  name: Indiscrete Irrational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000059
+  note: pi-Base records counterexamples_id 67 on S000059.
+- number: 68
+  name: Pointed Rational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000060
+  note: pi-Base records counterexamples_id 68 on S000060.
+- number: 69
+  name: Pointed Irrational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000061
+  note: pi-Base records counterexamples_id 69 on S000061.
+- number: 70
+  name: Discrete Rational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000062
+  note: pi-Base records counterexamples_id 70 on S000062.
+- number: 71
+  name: Discrete Irrational Extension of R
+  correspondence: counterexamples-id
+  pibase:
+  - S000063
+  note: pi-Base records counterexamples_id 71 on S000063.
+- number: 72
+  name: Rational Extension in the Plane
+  correspondence: counterexamples-id
+  pibase:
+  - S000064
+  note: pi-Base records counterexamples_id 72 on S000064.
+- number: 73
+  name: Telophase Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000065
+  note: pi-Base records counterexamples_id 73 on S000065.
+- number: 74
+  name: Double Origin Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000066
+  note: pi-Base records counterexamples_id 74 on S000066.
+- number: 75
+  name: Irrational Slope Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000067
+  note: The book fixes an irrational theta; so does pi-Base's S67 (one record for the construction).
+- number: 76
+  name: Deleted Diameter Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000068
+  note: pi-Base records counterexamples_id 76 on S000068.
+- number: 77
+  name: Deleted Radius Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000069
+  note: pi-Base records counterexamples_id 77 on S000069.
+- number: 78
+  name: Half-Disc Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000070
+  note: pi-Base records counterexamples_id 78 on S000070.
+- number: 79
+  name: Irregular Lattice Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000071
+  note: pi-Base records counterexamples_id 79 on S000071.
+- number: 80
+  name: Arens Square
+  correspondence: counterexamples-id
+  pibase:
+  - S000072
+  note: pi-Base disputes the book's claim that this space is T2.5 and adds S80 (B. Scott's modification)
+    realising what the book intended.
+- number: 81
+  name: Simplified Arens Square
+  correspondence: counterexamples-id
+  pibase:
+  - S000073
+  note: pi-Base records counterexamples_id 81 on S000073.
+- number: 82
+  name: Niemytzki's Tangent Disc Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000074
+  note: pi-Base records counterexamples_id 82 on S000074.
+- number: 83
+  name: Metrizable Tangent Disc Topology
+  correspondence: family
+  pibase:
+  - S000075
+  note: The book allows any countable subset S of the x-axis; pi-Base takes S to be the rationals (S75,
+    counterexamples_id 83). (S empty would give the open half-plane, homeomorphic to the plane S176; the
+    chart's "not locally compact" shows S is meant to be nonempty, so S176 is not listed.)
+- number: 84
+  name: Sorgenfrey's Half-Open Square Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000076
+  note: pi-Base records counterexamples_id 84 on S000076.
+- number: 85
+  name: Michael's Product Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000077
+  note: pi-Base records counterexamples_id 85 on S000077.
+- number: 86
+  name: Tychonoff Plank
+  correspondence: counterexamples-id
+  pibase:
+  - S000078
+  note: pi-Base records counterexamples_id 86 on S000078.
+- number: 87
+  name: Deleted Tychonoff Plank
+  correspondence: counterexamples-id
+  pibase:
+  - S000079
+  note: pi-Base records counterexamples_id 87 on S000079.
+- number: 88
+  name: Alexandroff Plank
+  correspondence: counterexamples-id
+  pibase:
+  - S000081
+  note: pi-Base records counterexamples_id 88 on S000081.
+- number: 89
+  name: Dieudonné Plank
+  correspondence: counterexamples-id
+  pibase:
+  - S000087
+  note: 'Same space: the book''s Dieudonné plank is the deleted plank [0,Omega] x [0,omega] minus the
+    corner with the Dieudonné topology; pi-Base names it "Deleted Dieudonné plank" (S87) and has the undeleted
+    plank as S191. The cocountable neighbourhoods of omega_1 in pi-Base''s factor contain the book''s
+    tails and vice versa.'
+- number: 90
+  name: Tychonoff Corkscrew
+  correspondence: counterexamples-id
+  pibase:
+  - S000088
+  note: pi-Base records counterexamples_id 90 on S000088.
+- number: 91
+  name: Deleted Tychonoff Corkscrew
+  correspondence: counterexamples-id
+  pibase:
+  - S000089
+  note: pi-Base records counterexamples_id 91 on S000089.
+- number: 92
+  name: Hewitt's Condensed Corkscrew
+  correspondence: counterexamples-id
+  pibase:
+  - S000090
+  note: pi-Base records counterexamples_id 92 on S000090.
+- number: 93
+  name: Thomas' Plank
+  correspondence: counterexamples-id
+  pibase:
+  - S000091
+  note: pi-Base records counterexamples_id 93 on S000091.
+- number: 94
+  name: Thomas' Corkscrew
+  correspondence: counterexamples-id
+  pibase:
+  - S000092
+  note: pi-Base records counterexamples_id 94 on S000092.
+- number: 95
+  name: Weak Parallel Line Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000093
+  note: 'Same space: the book takes A = {(x,0): 0 < x <= 1} and B = {(x,1): 0 <= x < 1} (read on the page
+    image, p.114) with the lexicographic order topology, which is pi-Base''s double arrow space S93 ([0,1]
+    x {0,1} minus <0,0> and <1,1>).'
+- number: 96
+  name: Strong Parallel Line Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000094
+  note: pi-Base records counterexamples_id 96 on S000094.
+- number: 97
+  name: Concentric Circles
+  correspondence: counterexamples-id
+  pibase:
+  - S000095
+  note: pi-Base records counterexamples_id 97 on S000095.
+- number: 98
+  name: Appert Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000096
+  note: pi-Base records counterexamples_id 98 on S000096.
+- number: 99
+  name: Maximal Compact Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000097
+  note: 'pi-Base''s S97: the book''s neighbourhoods of x are written "X - A" (which would contain y and
+    contradict the book''s own claim that the space is T1); the obviously intended reading, {x} together
+    with the lattice points not in A, is exactly pi-Base''s definition (all but finitely many points of
+    each row), and similarly for y.'
+- number: 100
+  name: Minimal Hausdorff Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000098
+  note: pi-Base records counterexamples_id 100 on S000098.
+- number: 101
+  name: Alexandroff Square
+  correspondence: counterexamples-id
+  pibase:
+  - S000099
+  note: pi-Base records counterexamples_id 101 on S000099.
+- number: 102
+  name: Z^Z
+  correspondence: alias-or-text
+  pibase:
+  - S000028
+  note: 'S28 (irrationals) says it is also counterexample #102: Z^Z is homeomorphic to the irrationals
+    (Baire space).'
+- number: 103
+  name: Uncountable Products of Z⁺
+  correspondence: family
+  pibase:
+  - S000101
+  - S000222
+  note: The book allows any uncountable index set; pi-Base has omega^continuum (S101, counterexamples_id
+    103) and omega^(2^continuum) (S222).
+- number: 104
+  name: Baire Metric on R^ω
+  correspondence: counterexamples-id
+  pibase:
+  - S000102
+  note: pi-Base records counterexamples_id 104 on S000102.
+- number: 105
+  name: I^I
+  correspondence: counterexamples-id
+  pibase:
+  - S000103
+  note: pi-Base records counterexamples_id 105 on S000103.
+- number: 106
+  name: '[0, Ω) × I^I'
+  correspondence: counterexamples-id
+  pibase:
+  - S000104
+  note: pi-Base records counterexamples_id 106 on S000104.
+- number: 107
+  name: Helly Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000105
+  note: pi-Base records counterexamples_id 107 on S000105.
+- number: 108
+  name: C[0, 1]
+  correspondence: alias-or-text
+  pibase:
+  - S000030
+  note: 'pi-Base lists "C([0,1])" as an alias of S30 (R^omega): homeomorphic by the Anderson-Kadec theorem.'
+- number: 109
+  name: Box Product Topology on R^ω
+  correspondence: counterexamples-id
+  pibase:
+  - S000107
+  note: pi-Base records counterexamples_id 109 on S000107.
+- number: 110
+  name: Stone-Čech Compactification
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 111
+  name: Stone-Čech Compactification of the Integers
+  correspondence: counterexamples-id
+  pibase:
+  - S000108
+  note: pi-Base records counterexamples_id 111 on S000108.
+- number: 112
+  name: Novak Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000109
+  note: pi-Base notes that the book's construction of Novak space assumes 2^continuum is regular, which
+    is not provable in ZFC; pi-Base's S109 follows a corrected construction.
+- number: 113
+  name: Strong Ultrafilter Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000110
+  note: pi-Base records counterexamples_id 113 on S000110.
+- number: 114
+  name: Single Ultrafilter Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000111
+  note: The book uses an arbitrary nonprincipal ultrafilter; so does pi-Base's S111.
+- number: 115
+  name: Nested Rectangles
+  correspondence: counterexamples-id
+  pibase:
+  - S000112
+  note: pi-Base records counterexamples_id 115 on S000112.
+- number: 116
+  name: Topologist's Sine Curve
+  correspondence: counterexamples-id
+  pibase:
+  - S000113
+  note: pi-Base records counterexamples_id 116 on S000113.
+- number: 117
+  name: Closed Topologist's Sine Curve
+  correspondence: counterexamples-id
+  pibase:
+  - S000114
+  note: pi-Base records counterexamples_id 117 on S000114.
+- number: 118
+  name: Extended Topologist's Sine Curve
+  correspondence: counterexamples-id
+  pibase:
+  - S000115
+  note: pi-Base records counterexamples_id 118 on S000115.
+- number: 119
+  name: The Infinite Broom
+  correspondence: counterexamples-id
+  pibase:
+  - S000116
+  note: pi-Base records counterexamples_id 119 on S000116.
+- number: 120
+  name: The Closed Infinite Broom
+  correspondence: counterexamples-id
+  pibase:
+  - S000117
+  note: pi-Base records counterexamples_id 120 on S000117.
+- number: 121
+  name: The Integer Broom
+  correspondence: counterexamples-id
+  pibase:
+  - S000118
+  note: pi-Base records counterexamples_id 121 on S000118.
+- number: 122
+  name: Nested Angles
+  correspondence: counterexamples-id
+  pibase:
+  - S000119
+  note: pi-Base records counterexamples_id 122 on S000119.
+- number: 123
+  name: The Infinite Cage
+  correspondence: counterexamples-id
+  pibase:
+  - S000120
+  note: pi-Base records counterexamples_id 123 on S000120.
+- number: 124
+  name: Bernstein's Connected Sets
+  correspondence: counterexamples-id
+  pibase:
+  - S000121
+  note: The book describes a pair of disjoint connected subsets of the plane; pi-Base's S121 is one Bernstein
+    connected set. The chart row is blank.
+- number: 125
+  name: Gustin's Sequence Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000122
+  note: pi-Base records counterexamples_id 125 on S000122.
+- number: 126
+  name: Roy's Lattice Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000123
+  note: pi-Base records counterexamples_id 126 on S000123.
+- number: 127
+  name: Roy's Lattice Subspace
+  correspondence: counterexamples-id
+  pibase:
+  - S000124
+  note: pi-Base records counterexamples_id 127 on S000124.
+- number: 128
+  name: Cantor's Leaky Tent
+  correspondence: counterexamples-id
+  pibase:
+  - S000125
+  note: 'pi-Base''s name: Knaster-Kuratowski fan.'
+- number: 129
+  name: Cantor's Teepee
+  correspondence: counterexamples-id
+  pibase:
+  - S000126
+  note: 'pi-Base''s name: punctured Knaster-Kuratowski fan.'
+- number: 130
+  name: A Pseudo-Arc
+  correspondence: counterexamples-id
+  pibase:
+  - S000127
+  note: pi-Base records counterexamples_id 130 on S000127.
+- number: 131
+  name: Miller's Biconnected Set
+  correspondence: counterexamples-id
+  pibase:
+  - S000128
+  note: pi-Base marks S128 ambiguous_construction (it depends on choices).
+- number: 132
+  name: Wheel without Its Hub
+  correspondence: counterexamples-id
+  pibase:
+  - S000129
+  note: pi-Base records counterexamples_id 132 on S000129.
+- number: 133
+  name: Tangora's Connected Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000130
+  note: pi-Base records counterexamples_id 133 on S000130.
+- number: 134
+  name: Bounded Metrics
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 135
+  name: Sierpinski's Metric Space
+  correspondence: alias-or-text
+  pibase:
+  - S000002
+  note: 'pi-Base lists "Sierpinski''s metric space" as an alias of S2: the metric induces the discrete
+    topology on a countable set.'
+- number: 136
+  name: Duncan's Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000132
+  note: pi-Base records counterexamples_id 136 on S000132.
+- number: 137
+  name: Cauchy Completion
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 138
+  name: Hausdorff's Metric Topology
+  correspondence: none
+  pibase: []
+  note: The book gives a generic construction (or a collection of examples), not one space; pi-Base has
+    no corresponding space.
+- number: 139
+  name: The Post Office Metric
+  correspondence: counterexamples-id
+  pibase:
+  - S000133
+  note: pi-Base records counterexamples_id 139 on S000133.
+- number: 140
+  name: The Radial Metric
+  correspondence: counterexamples-id
+  pibase:
+  - S000134
+  note: pi-Base records counterexamples_id 140 on S000134.
+- number: 141
+  name: Radial Interval Topology
+  correspondence: counterexamples-id
+  pibase:
+  - S000135
+  note: pi-Base records counterexamples_id 141 on S000135.
+- number: 142
+  name: Bing's Discrete Extension Space
+  correspondence: counterexamples-id
+  pibase:
+  - S000136
+  note: 'pi-Base''s name: Bing''s Example G.'
+- number: 143
+  name: Michael's Closed Subspace
+  correspondence: counterexamples-id
+  pibase:
+  - S000137
+  note: pi-Base records counterexamples_id 143 on S000137.

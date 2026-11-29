@@ -1,0 +1,588 @@
+# Crosswalk: the book's numbered examples -> constructions in Mathlib.
+#
+# OUR OWN WORK. Only examples that Mathlib (or its Counterexamples/ library)
+# realises are listed; every other example number has no Mathlib construction.
+#
+#   number:       the book's example number (both editions)
+#   name:         the book's name for it (as in steen-seebach-2e/spaces.yaml)
+#   realisations: one or more Mathlib constructions, each
+#     lean:       a Lean term for the space, of type `Type _` (it may mention
+#                 the ambient `(X : Type u) [t : TopologicalSpace X]`); when
+#                 `topology` is given, `lean` is the carrier and `topology` a term
+#                 of type `TopologicalSpace lean`
+#     topology:   optional, see `lean`
+#     library:    Mathlib (checked by `lake build`) or Counterexamples (Mathlib's
+#                 Counterexamples/ library, which has no prebuilt cache: its
+#                 declarations are checked only textually, by the Python tests,
+#                 against the Mathlib checkout in lean/.lake when present)
+#     module:     the module that defines the construction or its topology
+#     declarations: the Mathlib declarations defining it: {name, kind, module}
+#     facts:      properties Mathlib proves about it:
+#       property:     book property id
+#       holds:        true / false
+#       declarations: the declarations that prove it ({name, kind, module});
+#                     for Counterexamples, {name, module} (the last component of
+#                     name must be declared in the module's source) or, for
+#                     anonymous instances, {source, module} (a snippet that
+#                     must occur in the module's source)
+#       proof:        optional Lean term; default `inferInstance`. The checked
+#                     statement is the property's expression (properties.yaml)
+#                     with X replaced by the realisation (negated if holds is
+#                     false); with `topology`, under `letI := topology`
+#       hypotheses:   optional Lean binders the fact needs (for generic
+#                     constructions such as `OnePoint X`)
+#     note:       optional
+#   note:         optional
+- number: 1
+  name: Finite Discrete Topology
+  realisations:
+  - lean: Fin 2
+    library: Mathlib
+    module: Mathlib.Topology.Instances.Discrete
+    facts:
+    - property: discrete
+      holds: true
+      declarations:
+      - {name: instDiscreteTopologyFin, kind: instance, module: Mathlib.Topology.Order}
+    - property: compact
+      holds: true
+      declarations:
+      - {name: Finite.compactSpace, kind: instance, module: Mathlib.Topology.Compactness.Compact}
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.DiscreteTopology.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+    note: Any finite type with ⊥ realises the book's example; `Fin 2` is one instance.
+- number: 2
+  name: Countable Discrete Topology
+  realisations:
+  - lean: ℕ
+    library: Mathlib
+    module: Mathlib.Topology.Instances.Nat
+    facts:
+    - property: discrete
+      holds: true
+      declarations:
+      - {name: instDiscreteTopologyNat, kind: instance, module: Mathlib.Topology.Order}
+    - property: countable
+      holds: true
+      declarations:
+      - {name: instCountableNat, kind: instance, module: Mathlib.Basic.Countable.Defs}
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.DiscreteTopology.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+- number: 3
+  name: Uncountable Discrete Topology
+  realisations:
+  - lean: X
+    topology: ⊥
+    library: Mathlib
+    module: Mathlib.Topology.Order
+    facts:
+    - property: discrete
+      holds: true
+      declarations:
+      - {name: discreteTopology_bot, kind: theorem, module: Mathlib.Topology.Order}
+      proof: discreteTopology_bot X
+    note: The discrete topology ⊥ on an arbitrary type; the book's example needs an uncountable one.
+- number: 4
+  name: Indiscrete Topology
+  realisations:
+  - lean: X
+    topology: ⊤
+    library: Mathlib
+    module: Mathlib.Topology.Order
+    declarations:
+    - {name: IndiscreteTopology, kind: class, module: Mathlib.Topology.Order}
+    - {name: instIndiscreteTopology, kind: instance, module: Mathlib.Topology.Order}
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: instCompactSpace, kind: instance, module: Mathlib.Topology.Compactness.Compact}
+    - property: hyperconnected
+      holds: true
+      declarations:
+      - {name: instPreirreducibleSpaceOfIndiscreteTopology, kind: instance, module: Mathlib.Topology.Irreducible}
+    - property: zero-dimensional
+      holds: true
+      declarations:
+      - {name: instZeroDimensionalSpaceOfIndiscreteTopology, kind: instance, module: Mathlib.Topology.InductiveDimension.Classes}
+    note: The indiscrete topology is ⊤ in Mathlib's order (reverse inclusion).
+- number: 11
+  name: Sierpinski Space
+  realisations:
+  - lean: Prop
+    library: Mathlib
+    module: Mathlib.Topology.Order
+    declarations:
+    - {name: sierpinskiSpace, kind: instance, module: Mathlib.Topology.Order}
+    facts:
+    - property: t0
+      holds: true
+      declarations:
+      - {name: Topology.IsScott.instT0Space, kind: instance, module: Mathlib.Topology.Order.ScottTopology}
+    - property: compact
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.NoetherianSpace.compactSpace, kind: instance, module: Mathlib.Topology.NoetherianSpace}
+    note: The topology on `Prop` whose open sets are ∅, {True} and everything.
+- number: 18
+  name: Finite Complement Topology on a Countable Space
+  realisations:
+  - lean: CofiniteTopology ℕ
+    library: Mathlib
+    module: Mathlib.Topology.Constructions
+    declarations:
+    - {name: CofiniteTopology, kind: abbrev, module: Mathlib.Topology.Constructions}
+    facts:
+    - property: t1
+      holds: true
+      declarations:
+      - {name: instT1SpaceCofiniteTopology, kind: instance, module: Mathlib.Topology.Separation.Basic}
+    - property: compact
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.instNoetherianSpaceCofiniteTopology, kind: instance, module: Mathlib.Topology.NoetherianSpace}
+    - property: hyperconnected
+      holds: true
+      declarations:
+      - {name: instIrreducibleSpaceCofiniteTopologyOfInfinite, kind: instance, module: Mathlib.Topology.Irreducible}
+- number: 19
+  name: Finite Complement Topology on an Uncountable Space
+  realisations:
+  - lean: CofiniteTopology ℝ
+    library: Mathlib
+    module: Mathlib.Topology.Constructions
+    declarations:
+    - {name: CofiniteTopology, kind: abbrev, module: Mathlib.Topology.Constructions}
+    facts:
+    - property: t1
+      holds: true
+      declarations:
+      - {name: instT1SpaceCofiniteTopology, kind: instance, module: Mathlib.Topology.Separation.Basic}
+    - property: compact
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.instNoetherianSpaceCofiniteTopology, kind: instance, module: Mathlib.Topology.NoetherianSpace}
+    - property: hyperconnected
+      holds: true
+      declarations:
+      - {name: instIrreducibleSpaceCofiniteTopologyOfInfinite, kind: instance, module: Mathlib.Topology.Irreducible}
+    note: '`CofiniteTopology α` for any uncountable α; ℝ is one instance.'
+- number: 28
+  name: Euclidean Topology
+  realisations:
+  - lean: ℝ
+    library: Mathlib
+    module: Mathlib.Topology.Instances.Real.Lemmas
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: EMetricSpace.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Uniformity}
+    - property: second-countable
+      holds: true
+      declarations:
+      - {name: instSecondCountableTopologyReal, kind: instance, module: Mathlib.Topology.MetricSpace.ProperSpace}
+    - property: locally-compact
+      holds: true
+      declarations:
+      - {name: locallyCompact_of_proper, kind: instance, module: Mathlib.Topology.MetricSpace.ProperSpace}
+    - property: sigma-compact
+      holds: true
+      declarations:
+      - {name: SeparableWeaklyLocallyCompactAddGroup.sigmaCompactSpace, kind: instance, module: Mathlib.Topology.Algebra.Group.Basic}
+    - property: connected
+      holds: true
+      declarations:
+      - {name: Real.instPathConnectedSpace, kind: instance, module: Mathlib.Topology.Connected.PathConnected}
+    - property: path-connected
+      holds: true
+      declarations:
+      - {name: Real.instPathConnectedSpace, kind: instance, module: Mathlib.Topology.Connected.PathConnected}
+      proof: Or.inr inferInstance
+    - property: locally-path-connected
+      holds: true
+      declarations:
+      - {name: LocallyConvexSpace.toLocallyPathConnectedSpace, kind: instance, module: Mathlib.Topology.Algebra.Module.LocallyConvex}
+    - property: topologically-complete
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.IsCompletelyMetrizableSpace.of_completeSpace_metrizable, kind: instance, module: Mathlib.Topology.Metrizable.CompletelyMetrizable}
+- number: 29
+  name: The Cantor Set
+  realisations:
+  - lean: '↥cantorSet'
+    library: Mathlib
+    module: Mathlib.Topology.Instances.CantorSet
+    declarations:
+    - {name: cantorSet, kind: def, module: Mathlib.Topology.Instances.CantorSet}
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: isCompact_cantorSet, kind: theorem, module: Mathlib.Topology.Instances.CantorSet}
+      proof: isCompact_iff_compactSpace.mp isCompact_cantorSet
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.MetrizableSpace.subtype, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+    note: The ternary Cantor set as a subspace of ℝ.
+  - lean: ℕ → Bool
+    library: Mathlib
+    module: Mathlib.Topology.Constructions
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: Function.compactSpace, kind: instance, module: Mathlib.Topology.Compactness.Compact}
+    - property: totally-disconnected
+      holds: true
+      declarations:
+      - {name: Pi.totallyDisconnectedSpace, kind: instance, module: Mathlib.Topology.Connected.TotallyDisconnected}
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.PseudoMetrizableSpace.toMetrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+    note: Cantor space, the countable power of the two-point discrete space (homeomorphic to the Cantor set).
+- number: 30
+  name: The Rational Numbers
+  realisations:
+  - lean: ℚ
+    library: Mathlib
+    module: Mathlib.Topology.Instances.Rat
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: EMetricSpace.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Uniformity}
+    - property: totally-disconnected
+      holds: true
+      declarations:
+      - {name: Rat.instTotallyDisconnectedSpace, kind: instance, module: Mathlib.Topology.Instances.RatLemmas}
+    - property: second-countable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace, kind: instance,
+        module: Mathlib.Topology.Metrizable.Basic}
+- number: 31
+  name: The Irrational Numbers
+  realisations:
+  - lean: '{x : ℝ // Irrational x}'
+    library: Mathlib
+    module: Mathlib.Topology.Instances.Irrational
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: EMetricSpace.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Uniformity}
+    note: Mathlib also gives it an OrderTopology instance (the subspace and order topologies agree).
+- number: 34
+  name: One Point Compactification Topology
+  realisations:
+  - lean: OnePoint X
+    library: Mathlib
+    module: Mathlib.Topology.Compactification.OnePoint.Basic
+    declarations:
+    - {name: OnePoint, kind: def, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: OnePoint.instCompactSpace, kind: instance, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+    - property: t1
+      holds: true
+      hypotheses: ['[T1Space X]']
+      declarations:
+      - {name: OnePoint.instT1Space, kind: instance, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+    - property: t4
+      holds: true
+      hypotheses: ['[WeaklyLocallyCompactSpace X]', '[R1Space X]']
+      declarations:
+      - {name: OnePoint.instNormalSpaceOfWeaklyLocallyCompactSpaceOfR1Space, kind: instance, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+- number: 35
+  name: One Point Compactification of the Rationals
+  realisations:
+  - lean: OnePoint ℚ
+    library: Mathlib
+    module: Mathlib.Topology.Instances.RatLemmas
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: OnePoint.instCompactSpace, kind: instance, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+    - property: t1
+      holds: true
+      declarations:
+      - {name: OnePoint.instT1Space, kind: instance, module: Mathlib.Topology.Compactification.OnePoint.Basic}
+    - property: first-countable
+      holds: false
+      declarations:
+      - {name: Rat.not_firstCountableTopology_opc, kind: theorem, module: Mathlib.Topology.Instances.RatLemmas}
+      proof: Rat.not_firstCountableTopology_opc
+    - property: second-countable
+      holds: false
+      declarations:
+      - {name: Rat.not_secondCountableTopology_opc, kind: theorem, module: Mathlib.Topology.Instances.RatLemmas}
+      proof: Rat.not_secondCountableTopology_opc
+- number: 36
+  name: Hilbert Space
+  realisations:
+  - lean: 'lp (fun _ : ℕ => ℝ) 2'
+    library: Mathlib
+    module: Mathlib.Analysis.Normed.Lp.lpSpace
+    declarations:
+    - {name: lp, kind: def, module: Mathlib.Analysis.Normed.Lp.lpSpace}
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: EMetricSpace.metrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Uniformity}
+    - property: topologically-complete
+      holds: true
+      declarations:
+      - {name: lp.completeSpace, kind: instance, module: Mathlib.Analysis.Normed.Lp.lpSpace}
+    note: ℓ² of real sequences.
+- number: 37
+  name: Fréchet Space
+  realisations:
+  - lean: ℕ → ℝ
+    library: Mathlib
+    module: Mathlib.Topology.Constructions
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.PseudoMetrizableSpace.toMetrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+    - property: topologically-complete
+      holds: true
+      declarations:
+      - {name: PolishSpace.toIsCompletelyMetrizableSpace, kind: instance, module: Mathlib.Topology.MetricSpace.Polish}
+    - property: second-countable
+      holds: true
+      declarations:
+      - {name: PolishSpace.toSecondCountableTopology, kind: instance, module: Mathlib.Topology.MetricSpace.Polish}
+    note: The countable product of real lines.
+- number: 38
+  name: Hilbert Cube
+  realisations:
+  - lean: ℕ → unitInterval
+    library: Mathlib
+    module: Mathlib.Topology.UnitInterval
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: Function.compactSpace, kind: instance, module: Mathlib.Topology.Compactness.Compact}
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: TopologicalSpace.PseudoMetrizableSpace.toMetrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.Basic}
+    note: As the product of countably many unit intervals (the book uses the l² model; they are homeomorphic).
+- number: 39
+  name: Order Topology
+  realisations:
+  - lean: X
+    library: Mathlib
+    module: Mathlib.Topology.Order.Basic
+    declarations:
+    - {name: OrderTopology, kind: class, module: Mathlib.Topology.Order.Basic}
+    facts:
+    - property: t5
+      holds: true
+      hypotheses: ['[LinearOrder X]', '[OrderTopology X]']
+      declarations:
+      - {name: OrderTopology.completelyNormalSpace, kind: instance, module: Mathlib.Topology.Order.T5}
+    note: The class OrderTopology asserts that the given topology is the order topology of the given order.
+- number: 42
+  name: Open Ordinal Space [0, Ω)
+  realisations:
+  - lean: '↥(Set.Iio (Ordinal.omega.{0} 1))'
+    library: Mathlib
+    module: Mathlib.SetTheory.Ordinal.Topology
+    declarations:
+    - {name: Ordinal.instTopologicalSpace, kind: instance, module: Mathlib.SetTheory.Ordinal.Topology}
+    facts:
+    - property: t2
+      holds: true
+      declarations:
+      - {name: instT2SpaceSubtype, kind: instance, module: Mathlib.Topology.Separation.Hausdorff}
+    note: 'Universe: ω₁ = Ordinal.omega 1 is an element of `Ordinal.{0} : Type 1`, so this space lives in Type
+      1. The subspace topology from `Ordinal` agrees with the order topology on this initial segment. Mathlib''s
+      Counterexamples/Omega1Space.lean uses `Shrink` to move it to other universes.'
+  - lean: '↥(Set.Iio (Ordinal.omega.{0} 1))'
+    library: Counterexamples
+    module: Counterexamples.Omega1Space
+    facts:
+    - property: t4
+      holds: true
+      declarations:
+      - {name: Counterexample.Omega1Space.not_normalSpace_Iio_prod_Iic_omega_one, module: Counterexamples.Omega1Space}
+    note: The file proves [0, Ω) × [0, Ω] is not normal (hence a regular, non-normal space and a non-normal product
+      of normal spaces). The fact recorded is the one the product theorem relies on.
+- number: 43
+  name: Closed Ordinal Space [0, Ω]
+  realisations:
+  - lean: '↥(Set.Iic (Ordinal.omega.{0} 1))'
+    library: Counterexamples
+    module: Counterexamples.Omega1Space
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {source: 'instance : CompactSpace (Iic ω₁)', module: Counterexamples.Omega1Space}
+    note: Same universe remark as example 42.
+- number: 50
+  name: Right Order Topology on R
+  realisations:
+  - lean: Topology.WithUpper ℝ
+    library: Mathlib
+    module: Mathlib.Topology.Order.LowerUpperTopology
+    declarations:
+    - {name: Topology.WithUpper, kind: def, module: Mathlib.Topology.Order.LowerUpperTopology}
+    note: Mathlib's upper topology is generated by the sets (Iic a)ᶜ = Ioi a, which is the book's right order
+      topology. No facts recorded.
+- number: 51
+  name: Right Half-Open Interval Topology
+  realisations:
+  - lean: Counterexample.SorgenfreyLine
+    library: Counterexamples
+    module: Counterexamples.SorgenfreyLine
+    facts:
+    - property: first-countable
+      holds: true
+      declarations:
+      - {source: 'instance : FirstCountableTopology ℝₗ', module: Counterexamples.SorgenfreyLine}
+    - property: separable
+      holds: true
+      declarations:
+      - {source: 'instance : SeparableSpace ℝₗ', module: Counterexamples.SorgenfreyLine}
+    - property: totally-disconnected
+      holds: true
+      declarations:
+      - {source: 'instance : TotallyDisconnectedSpace ℝₗ', module: Counterexamples.SorgenfreyLine}
+    - property: t5
+      holds: true
+      declarations:
+      - {source: 'instance : CompletelyNormalSpace ℝₗ', module: Counterexamples.SorgenfreyLine}
+    - property: metrizable
+      holds: false
+      declarations:
+      - {name: Counterexample.SorgenfreyLine.not_metrizableSpace, module: Counterexamples.SorgenfreyLine}
+    - property: second-countable
+      holds: false
+      declarations:
+      - {name: Counterexample.SorgenfreyLine.not_secondCountableTopology, module: Counterexamples.SorgenfreyLine}
+    note: The Sorgenfrey line ℝₗ (half-open intervals [a, b)). The book's example uses [a, b) too.
+- number: 56
+  name: Prime Ideal Topology
+  realisations:
+  - lean: PrimeSpectrum ℤ
+    library: Mathlib
+    module: Mathlib.RingTheory.Spectrum.Prime.Topology
+    declarations:
+    - {name: PrimeSpectrum.zariskiTopology, kind: instance, module: Mathlib.RingTheory.Spectrum.Prime.Topology}
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: PrimeSpectrum.compactSpace, kind: instance, module: Mathlib.RingTheory.Spectrum.Prime.Topology}
+    - property: t0
+      holds: true
+      declarations:
+      - {name: PrimeSpectrum.instT0Space, kind: instance, module: Mathlib.RingTheory.Spectrum.Prime.Topology}
+    note: The Zariski topology on Spec ℤ.
+- number: 84
+  name: Sorgenfrey's Half-Open Square Topology
+  realisations:
+  - lean: Counterexample.SorgenfreyLine × Counterexample.SorgenfreyLine
+    library: Counterexamples
+    module: Counterexamples.SorgenfreyLine
+    facts:
+    - property: t4
+      holds: false
+      declarations:
+      - {name: Counterexample.SorgenfreyLine.not_normalSpace_prod, module: Counterexamples.SorgenfreyLine}
+- number: 105
+  name: I^I
+  realisations:
+  - lean: unitInterval → unitInterval
+    library: Mathlib
+    module: Mathlib.Topology.UnitInterval
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: Function.compactSpace, kind: instance, module: Mathlib.Topology.Compactness.Compact}
+    - property: t2
+      holds: true
+      declarations:
+      - {name: Pi.t2Space, kind: instance, module: Mathlib.Topology.Separation.Hausdorff}
+- number: 108
+  name: C[0, 1]
+  realisations:
+  - lean: C(unitInterval, ℝ)
+    library: Mathlib
+    module: Mathlib.Topology.ContinuousMap.Compact
+    facts:
+    - property: metrizable
+      holds: true
+      declarations:
+      - {name: ContinuousMap.instMetrizableSpace, kind: instance, module: Mathlib.Topology.Metrizable.ContinuousMap}
+    note: With the compact-open topology, which for a compact domain is the sup-norm topology.
+- number: 110
+  name: Stone-Čech Compactification
+  realisations:
+  - lean: StoneCech X
+    library: Mathlib
+    module: Mathlib.Topology.Compactification.StoneCech
+    declarations:
+    - {name: StoneCech, kind: def, module: Mathlib.Topology.Compactification.StoneCech}
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: instCompactSpaceStoneCech, kind: instance, module: Mathlib.Topology.Compactification.StoneCech}
+    - property: t2
+      holds: true
+      declarations:
+      - {name: instT2SpaceStoneCech, kind: instance, module: Mathlib.Topology.Compactification.StoneCech}
+    note: Defined for every topological space (as a quotient of ultrafilters); the book takes X completely regular.
+- number: 111
+  name: Stone-Čech Compactification of the Integers
+  realisations:
+  - lean: Ultrafilter ℕ
+    library: Mathlib
+    module: Mathlib.Topology.Compactification.StoneCech
+    facts:
+    - property: compact
+      holds: true
+      declarations:
+      - {name: ultrafilter_compact, kind: instance, module: Mathlib.Topology.Compactification.StoneCech}
+    - property: t2
+      holds: true
+      declarations:
+      - {name: Ultrafilter.t2Space, kind: instance, module: Mathlib.Topology.Compactification.StoneCech}
+    - property: totally-disconnected
+      holds: true
+      declarations:
+      - {name: instTotallyDisconnectedSpaceUltrafilter, kind: instance, module: Mathlib.Topology.Compactification.StoneCech}
+    note: βℕ as the space of ultrafilters on ℕ (StoneCech ℕ is the same space up to homeomorphism).
+- number: 117
+  name: Closed Topologist's Sine Curve
+  realisations:
+  - lean: '↥TopologistsSineCurve.T'
+    library: Counterexamples
+    module: Counterexamples.TopologistsSineCurve
+    facts:
+    - property: connected
+      holds: true
+      declarations:
+      - {name: TopologistsSineCurve.isConnected_T, module: Counterexamples.TopologistsSineCurve}
+    - property: path-connected
+      holds: false
+      declarations:
+      - {name: TopologistsSineCurve.not_isPathConnected_T, module: Counterexamples.TopologistsSineCurve}
+    note: The closure in ℝ² of the graph of sin(1/x), x > 0 (the graph plus the segment {0} × [-1, 1]).

@@ -1,0 +1,916 @@
+# Crosswalk: the book's properties -> Mathlib, by CONCEPT.
+#
+# OUR OWN WORK (not a source layer). One mapping per property id in either
+# edition's properties.yaml, in second-edition order. Mathlib refers to the
+# commit pinned in snapshot.yaml (the same one lean/lakefile.toml pins).
+#
+# THIS FILE IS THE SOURCE OF TRUTH; `lake build` (from lean/) is its check:
+# tools/gen_mathlib_crosswalk_check.py turns it into
+# lean/TopologyByExample/Crosswalk/MathlibCheck.lean, which asserts the kind and
+# module of every declaration named here and elaborates every expression.
+#
+#   book:        the book's property id (data/sources/steen-seebach*/properties.yaml)
+#   relation:    how the book's concept (as our properties.yaml reads it) relates
+#                to Mathlib:
+#     same                 Mathlib has a declaration whose meaning is exactly the
+#                          book's (applied to X, to `Set.univ`, or negated; or with
+#                          an `IsEmpty X ∨` disjunct where Mathlib bundles
+#                          nonemptiness)
+#     different-concept    Mathlib's nearest declaration means something else;
+#                          `expression` gives the book's concept in Mathlib terms
+#     absent-expressible   no declaration, but `expression` states it with
+#                          existing Mathlib vocabulary
+#     absent-needs-theory  stating it needs a notion Mathlib does not have
+#   declarations: the Mathlib declarations that define it (same /
+#                different-concept rows): {name, kind, module}. `name` is fully
+#                qualified; `kind` is class | structure | abbrev | def | theorem |
+#                instance (checked by assert_decl); set-level predicates used at
+#                `Set.univ` are kind def with `at_univ: true`
+#   building_blocks: the Mathlib declarations `expression` is built from
+#                (absent-expressible rows), same shape
+#   expression:  the book's property as a Lean `Prop` about a space
+#                `(X : Type u) [t : TopologicalSpace X]`, elaborated in a context
+#                with `open Set Filter Topology Cardinal` (null for
+#                absent-needs-theory). Covers are families `Set (Set X)` rather
+#                than indexed families, which avoids universe parameters
+#   variants:    other Mathlib declarations near the book's concept but not it:
+#                {name, kind, module, difference}
+#   warnings:    traps: name inversions, empty-space behaviour, universe issues,
+#                the reversed order on topologies
+#   reading:     which reading of an ambiguous book definition the mapping uses
+#                (consistent with the pi-Base crosswalk's `reading`)
+#   equivalent_forms: optional other statements of the property that Mathlib
+#                proves equivalent to `expression`: {expression, declaration
+#                ({name, kind, module}), proof} (checked: `expression ↔ form`)
+#   pibase_lean: pointers into github.com/felixpernegger/pibase-lean (master,
+#                read 2026-11-29): {pibase, path, defines, name}. `defines` is
+#                `mathlib` (their file only #checks a Mathlib declaration), `own`
+#                (they define their own declaration `name`) or `not-inspected`
+#                (we did not open the file). UNVERIFIED AT OUR PIN: that project
+#                pins an older Mathlib (toolchain v4.33.0-rc2) and nothing of it
+#                is compiled here
+#   note:        short justification, in our own words
+#
+# --- General Reference Chart columns ---------------------------------------
+- book: t0
+  relation: same
+  declarations:
+  - {name: T0Space, kind: class, module: Mathlib.Topology.Separation.Basic}
+  expression: T0Space X
+  pibase_lean:
+  - {pibase: P000001, path: PiBaseLean/Properties/P1/Defs.lean, defines: mathlib, name: T0Space}
+  note: Mathlib states T₀ as "inseparable points are equal", which is equivalent.
+- book: t1
+  relation: same
+  declarations:
+  - {name: T1Space, kind: class, module: Mathlib.Topology.Separation.Basic}
+  expression: T1Space X
+  variants:
+  - {name: R0Space, kind: class, module: Mathlib.Topology.Separation.Basic, difference: 'R₀ (symmetric): specialization
+      is symmetric. T₁ is T₀ + R₀ (t1Space_iff_t0Space_and_r0Space).'}
+  pibase_lean:
+  - {pibase: P000002, path: PiBaseLean/Properties/P2/Defs.lean, defines: mathlib, name: T1Space}
+  note: Mathlib's definition is "singletons are closed"; `t1Space_iff_exists_open` gives the book's form.
+- book: t2
+  relation: same
+  declarations:
+  - {name: T2Space, kind: class, module: Mathlib.Topology.Separation.Hausdorff}
+  expression: T2Space X
+  variants:
+  - {name: R1Space, kind: class, module: Mathlib.Topology.Separation.Basic, difference: 'R₁ (preregular): distinguishable
+      points have disjoint neighbourhoods. T₂ is T₀ + R₁; many Mathlib theorems assume only R₁ where the book
+      assumes T₂.'}
+  pibase_lean:
+  - {pibase: P000003, path: PiBaseLean/Properties/P3/Defs.lean, defines: mathlib, name: T2Space}
+  note: Same definition.
+- book: t2-half
+  relation: same
+  declarations:
+  - {name: T25Space, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: T25Space X
+  warnings:
+  - 'Name trap: Mathlib''s docstring calls T25Space "Urysohn"; the book''s "Urysohn" is a different, stronger
+    property (see urysohn), and the book calls T₂½ "completely Hausdorff".'
+  pibase_lean:
+  - {pibase: P000004, path: PiBaseLean/Properties/P4/Defs.lean, defines: mathlib, name: T25Space}
+  note: Distinct points have disjoint closed neighbourhoods (Mathlib states it with the filters of closed
+    neighbourhoods).
+- book: t3
+  relation: same
+  declarations:
+  - {name: RegularSpace, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: RegularSpace X
+  variants:
+  - {name: T3Space, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'Adds T₀: this
+      is the book''s "regular", not its T₃.'}
+  warnings:
+  - 'Name inversion: Mathlib''s T3Space is the book''s "regular"; the book''s T₃ is Mathlib''s RegularSpace.'
+  pibase_lean:
+  - {pibase: P000011, path: PiBaseLean/Properties/P11/Defs.lean, defines: mathlib, name: RegularSpace}
+  note: The bare axiom, no T₀.
+- book: t3-half
+  relation: same
+  declarations:
+  - {name: CompletelyRegularSpace, kind: class, module: Mathlib.Topology.Separation.CompletelyRegular}
+  expression: CompletelyRegularSpace X
+  variants:
+  - {name: T35Space, kind: class, module: Mathlib.Topology.Separation.CompletelyRegular, difference: 'Adds
+      T₀: the book''s "completely regular".'}
+  warnings:
+  - 'Name inversion: Mathlib''s CompletelyRegularSpace is the book''s T₃½; the book''s "completely regular"
+    is Mathlib''s T35Space.'
+  pibase_lean:
+  - {pibase: P000012, path: PiBaseLean/Properties/P12/Defs.lean, defines: mathlib, name: CompletelyRegularSpace}
+  note: The bare function-separation axiom (maps into the unit interval).
+- book: t4
+  relation: same
+  declarations:
+  - {name: NormalSpace, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: NormalSpace X
+  variants:
+  - {name: T4Space, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'Adds T₁: the
+      book''s "normal".'}
+  warnings:
+  - 'Name inversion: Mathlib''s NormalSpace is the book''s T₄; the book''s "normal" is Mathlib''s T4Space.'
+  pibase_lean:
+  - {pibase: P000013, path: PiBaseLean/Properties/P13/Defs.lean, defines: mathlib, name: NormalSpace}
+  note: The bare axiom, no T₁.
+- book: t5
+  relation: same
+  declarations:
+  - {name: CompletelyNormalSpace, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: CompletelyNormalSpace X
+  variants:
+  - {name: T5Space, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'Adds T₁: the
+      book''s "completely normal".'}
+  warnings:
+  - 'Name inversion: Mathlib''s CompletelyNormalSpace is the book''s T₅; the book''s "completely normal" is
+    Mathlib''s T5Space.'
+  pibase_lean:
+  - {pibase: P000014, path: PiBaseLean/Properties/P14/Defs.lean, defines: mathlib, name: CompletelyNormalSpace}
+  note: Separated sets have disjoint neighbourhoods (stated with `𝓝ˢ`).
+- book: urysohn
+  relation: absent-expressible
+  building_blocks:
+  - {name: ContinuousMap, kind: structure, module: Mathlib.Topology.ContinuousMap.Defs}
+  - {name: unitInterval, kind: abbrev, module: Mathlib.Topology.UnitInterval}
+  expression: '∀ x y : X, x ≠ y → ∃ f : C(X, unitInterval), f x = 0 ∧ f y = 1'
+  variants:
+  - {name: T25Space, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'Mathlib calls it
+      "Urysohn", but it is the book''s T₂½ (weaker).'}
+  warnings:
+  - 'Name trap: Mathlib has no completely (functionally) Hausdorff class; its "Urysohn" (T25Space) is the book''s
+    T₂½.'
+  pibase_lean:
+  - {pibase: P000009, path: PiBaseLean/Properties/P9/Defs.lean, defines: own, name: PiBase.FunctionallyT2Space}
+  note: Distinct points are separated by a continuous map into [0,1].
+- book: semiregular
+  relation: absent-expressible
+  building_blocks:
+  - {name: TopologicalSpace.IsTopologicalBasis, kind: structure, module: Mathlib.Topology.Bases}
+  expression: 'T2Space X ∧ TopologicalSpace.IsTopologicalBasis {s : Set X | interior (closure s) = s}'
+  warnings:
+  - The book's semiregular includes T₂; Mathlib has no regular-open predicate in its topology library.
+  pibase_lean:
+  - {pibase: P000010, path: PiBaseLean/Properties/P10/Defs.lean, defines: not-inspected}
+  note: T₂, and the regular open sets (equal to the interior of their closure) form a base.
+- book: regular
+  relation: same
+  declarations:
+  - {name: T3Space, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: T3Space X
+  variants:
+  - {name: RegularSpace, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'No T₀: the
+      book''s T₃.'}
+  warnings:
+  - 'Name inversion: the book''s "regular" is Mathlib''s T3Space (T₀ + RegularSpace).'
+  pibase_lean:
+  - {pibase: P000005, path: PiBaseLean/Properties/P5/Defs.lean, defines: mathlib, name: T3Space}
+  note: T₀ + T₃.
+- book: completely-regular
+  relation: same
+  declarations:
+  - {name: T35Space, kind: class, module: Mathlib.Topology.Separation.CompletelyRegular}
+  expression: T35Space X
+  variants:
+  - {name: CompletelyRegularSpace, kind: class, module: Mathlib.Topology.Separation.CompletelyRegular, difference: 'No
+      T₀: the book''s T₃½.'}
+  warnings:
+  - 'Name inversion: the book''s "completely regular" is Mathlib''s T35Space.'
+  pibase_lean:
+  - {pibase: P000006, path: PiBaseLean/Properties/P6/Defs.lean, defines: mathlib, name: T35Space}
+  note: T₀ + T₃½ (Tychonoff).
+- book: normal
+  relation: same
+  declarations:
+  - {name: T4Space, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: T4Space X
+  variants:
+  - {name: NormalSpace, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'No T₁: the book''s
+      T₄.'}
+  warnings:
+  - 'Name inversion: the book''s "normal" is Mathlib''s T4Space; Mathlib''s NormalSpace is the book''s T₄.'
+  pibase_lean:
+  - {pibase: P000007, path: PiBaseLean/Properties/P7/Defs.lean, defines: mathlib, name: T4Space}
+  note: T₁ + T₄.
+- book: completely-normal
+  relation: same
+  declarations:
+  - {name: T5Space, kind: class, module: Mathlib.Topology.Separation.Regular}
+  expression: T5Space X
+  variants:
+  - {name: CompletelyNormalSpace, kind: class, module: Mathlib.Topology.Separation.Regular, difference: 'No
+      T₁: the book''s T₅.'}
+  warnings:
+  - 'Name inversion: the book''s "completely normal" is Mathlib''s T5Space.'
+  pibase_lean:
+  - {pibase: P000008, path: PiBaseLean/Properties/P8/Defs.lean, defines: mathlib, name: T5Space}
+  note: T₁ + T₅.
+- book: perfectly-normal
+  relation: same
+  declarations:
+  - {name: T6Space, kind: class, module: Mathlib.Topology.Separation.GDelta}
+  expression: T6Space X
+  variants:
+  - {name: PerfectlyNormalSpace, kind: class, module: Mathlib.Topology.Separation.GDelta, difference: 'No T₁:
+      the book''s perfectly T₄ (see perfectly-t4).'}
+  warnings:
+  - Mathlib's T6Space adds only T₀, not T₁; this is equivalent because PerfectlyNormalSpace implies R₀.
+  pibase_lean:
+  - {pibase: P000067, path: PiBaseLean/Properties/P67/Defs.lean, defines: mathlib, name: T6Space}
+  note: T₁ + T₄ with every closed set a G_δ; Mathlib's T6Space is T₀ + PerfectlyNormalSpace, the same class
+    of spaces.
+- book: compact
+  relation: same
+  declarations:
+  - {name: CompactSpace, kind: class, module: Mathlib.Topology.Defs.Filter}
+  expression: CompactSpace X
+  pibase_lean:
+  - {pibase: P000016, path: PiBaseLean/Properties/P16/Defs.lean, defines: mathlib, name: CompactSpace}
+  note: No separation axiom (Mathlib's docstring says so explicitly). Defined by filters; `isCompact_iff_finite_subcover`
+    gives covers.
+- book: sigma-compact
+  relation: same
+  declarations:
+  - {name: SigmaCompactSpace, kind: class, module: Mathlib.Topology.Compactness.SigmaCompact}
+  expression: SigmaCompactSpace X
+  pibase_lean:
+  - {pibase: P000017, path: PiBaseLean/Properties/P17/Defs.lean, defines: mathlib, name: SigmaCompactSpace}
+  note: '`IsSigmaCompact univ`: a countable union of compact sets.'
+- book: lindelof
+  relation: same
+  declarations:
+  - {name: LindelofSpace, kind: class, module: Mathlib.Topology.Compactness.Lindelof}
+  expression: LindelofSpace X
+  variants:
+  - {name: HereditarilyLindelofSpace, kind: class, module: Mathlib.Topology.Compactness.Lindelof, difference: Every
+      subset is Lindelöf (stronger).}
+  pibase_lean:
+  - {pibase: P000018, path: PiBaseLean/Properties/P18/Defs.lean, defines: mathlib, name: LindelofSpace}
+  note: Every open cover has a countable subcover; no separation axiom.
+- book: countably-compact
+  relation: same
+  declarations:
+  - {name: CountablyCompactSpace, kind: class, module: Mathlib.Topology.Compactness.CountablyCompact}
+  expression: CountablyCompactSpace X
+  pibase_lean:
+  - {pibase: P000019, path: PiBaseLean/Properties/P19/Defs.lean, defines: mathlib, name: CountablyCompactSpace}
+  note: Defined by countably generated filters; `isCountablyCompact_iff_countable_open_cover` gives the book's
+    form.
+- book: sequentially-compact
+  relation: same
+  declarations:
+  - {name: SeqCompactSpace, kind: class, module: Mathlib.Topology.Defs.Sequences}
+  expression: SeqCompactSpace X
+  pibase_lean:
+  - {pibase: P000020, path: PiBaseLean/Properties/P20/Defs.lean, defines: not-inspected}
+  note: Same definition.
+- book: weakly-countably-compact
+  relation: absent-expressible
+  building_blocks:
+  - {name: AccPt, kind: def, module: Mathlib.Topology.Defs.Filter}
+  expression: '∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)'
+  pibase_lean:
+  - {pibase: P000021, path: PiBaseLean/Properties/P21/Defs.lean, defines: own, name: PiBase.WeaklyCountablyCompact}
+  note: Every infinite set has a limit point ("limit point compact"). `AccPt x (𝓟 s)` is "x is a limit point
+    of s".
+- book: pseudocompact
+  relation: absent-expressible
+  building_blocks:
+  - {name: ContinuousMap, kind: structure, module: Mathlib.Topology.ContinuousMap.Defs}
+  expression: '∀ f : C(X, ℝ), BddAbove (Set.range f) ∧ BddBelow (Set.range f)'
+  pibase_lean:
+  - {pibase: P000022, path: PiBaseLean/Properties/P22/Defs.lean, defines: own, name: PiBase.PseudocompactSpace}
+  note: Every continuous real function is bounded; no separation axiom.
+- book: locally-compact
+  relation: same
+  declarations:
+  - {name: WeaklyLocallyCompactSpace, kind: class, module: Mathlib.Topology.Defs.Filter}
+  expression: WeaklyLocallyCompactSpace X
+  variants:
+  - {name: LocallyCompactSpace, kind: class, module: Mathlib.Topology.Defs.Filter, difference: Every point
+      has a neighbourhood BASE of compact sets (stronger; equivalent under R₁).}
+  warnings:
+  - 'Name trap: Mathlib''s LocallyCompactSpace is not the book''s locally compact; the book''s is WeaklyLocallyCompactSpace.'
+  pibase_lean:
+  - {pibase: P000023, path: PiBaseLean/Properties/P23/Defs.lean, defines: mathlib, name: WeaklyLocallyCompactSpace}
+  note: Every point has a compact neighbourhood (a compact set containing an open set around the point).
+- book: strongly-locally-compact
+  relation: absent-expressible
+  expression: '∀ x : X, ∃ U : Set X, IsOpen U ∧ x ∈ U ∧ IsCompact (closure U)'
+  variants:
+  - {name: LocallyCompactSpace, kind: class, module: Mathlib.Topology.Defs.Filter, difference: A base of compact
+      neighbourhoods; neither implies the other in general.}
+  pibase_lean:
+  - {pibase: P000024, path: PiBaseLean/Properties/P24/Defs.lean, defines: not-inspected}
+  note: Every point lies in an open set with compact closure.
+- book: sigma-locally-compact
+  relation: absent-expressible
+  building_blocks:
+  - {name: SigmaCompactSpace, kind: class, module: Mathlib.Topology.Compactness.SigmaCompact}
+  - {name: WeaklyLocallyCompactSpace, kind: class, module: Mathlib.Topology.Defs.Filter}
+  expression: SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X
+  pibase_lean:
+  - {pibase: P000025, path: PiBaseLean/Properties/P25/Defs.lean, defines: not-inspected}
+  note: σ-compact and locally compact in the book's (weak) sense.
+- book: separable
+  relation: same
+  declarations:
+  - {name: TopologicalSpace.SeparableSpace, kind: class, module: Mathlib.Topology.Bases}
+  expression: TopologicalSpace.SeparableSpace X
+  warnings:
+  - Do not confuse with the set predicate TopologicalSpace.IsSeparable, whose countable set need not lie inside
+    the set.
+  pibase_lean:
+  - {pibase: P000026, path: PiBaseLean/Properties/P26/Defs.lean, defines: mathlib, name: TopologicalSpace.SeparableSpace}
+  note: A countable dense set.
+- book: second-countable
+  relation: same
+  declarations:
+  - {name: SecondCountableTopology, kind: class, module: Mathlib.Topology.Bases}
+  expression: SecondCountableTopology X
+  pibase_lean:
+  - {pibase: P000027, path: PiBaseLean/Properties/P27/Defs.lean, defines: mathlib, name: SecondCountableTopology}
+  note: The topology is generated by a countable family (equivalent to a countable base).
+- book: first-countable
+  relation: same
+  declarations:
+  - {name: FirstCountableTopology, kind: class, module: Mathlib.Topology.Bases}
+  expression: FirstCountableTopology X
+  pibase_lean:
+  - {pibase: P000028, path: PiBaseLean/Properties/P28/Defs.lean, defines: mathlib, name: FirstCountableTopology}
+  note: Every neighbourhood filter is countably generated.
+- book: countable-chain-condition
+  relation: absent-expressible
+  expression: '∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable'
+  pibase_lean:
+  - {pibase: P000029, path: PiBaseLean/Properties/P29/Defs.lean, defines: own, name: PiBase.CountableChainCondition}
+  note: Every family of pairwise disjoint nonempty open sets is countable.
+- book: paracompact
+  relation: same
+  declarations:
+  - {name: ParacompactSpace, kind: class, module: Mathlib.Topology.Compactness.Paracompact}
+  expression: ParacompactSpace X
+  warnings:
+  - 'Universe: ParacompactSpace quantifies over covers indexed by types in X''s own universe (equivalent, by
+    `precise_refinement`, to the set-family form).'
+  pibase_lean:
+  - {pibase: P000030, path: PiBaseLean/Properties/P30/Defs.lean, defines: mathlib, name: ParacompactSpace}
+  note: Every open cover has a locally finite open refinement; no separation axiom.
+- book: metacompact
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X), (∀ v ∈ V, IsOpen
+    v) ∧ ⋃₀ V = Set.univ ∧ (∀ x : X, {v | v ∈ V ∧ x ∈ v}.Finite) ∧ ∀ v ∈ V, ∃ u ∈ U, v ⊆ u'
+  pibase_lean:
+  - {pibase: P000031, path: PiBaseLean/Properties/P31/Defs.lean, defines: own, name: PiBase.MetacompactSpace}
+  note: Every open cover has a point-finite open refinement.
+- book: countably-paracompact
+  relation: absent-expressible
+  building_blocks:
+  - {name: LocallyFinite, kind: def, module: Mathlib.Topology.LocallyFinite}
+  expression: '∀ U : Set (Set X), U.Countable → (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X),
+    (∀ v ∈ V, IsOpen v) ∧ ⋃₀ V = Set.univ ∧ LocallyFinite (fun v : V => (v : Set X)) ∧ ∀ v ∈ V, ∃ u ∈ U,
+    v ⊆ u'
+  pibase_lean:
+  - {pibase: P000032, path: PiBaseLean/Properties/P32/Defs.lean, defines: not-inspected}
+  note: Every countable open cover has a locally finite open refinement.
+- book: countably-metacompact
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), U.Countable → (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X),
+    (∀ v ∈ V, IsOpen v) ∧ ⋃₀ V = Set.univ ∧ (∀ x : X, {v | v ∈ V ∧ x ∈ v}.Finite) ∧ ∀ v ∈ V, ∃ u ∈ U, v ⊆
+    u'
+  pibase_lean:
+  - {pibase: P000033, path: PiBaseLean/Properties/P33/Defs.lean, defines: not-inspected}
+  note: Every countable open cover has a point-finite open refinement.
+- book: fully-normal
+  relation: absent-expressible
+  expression: 'T1Space X ∧ ∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X), (∀
+    v ∈ V, IsOpen v) ∧ ⋃₀ V = Set.univ ∧ ∀ x : X, ∃ u ∈ U, ⋃₀ {v | v ∈ V ∧ x ∈ v} ⊆ u'
+  reading: Uses the open-star-refinement reading of fully T₄ (see fully-t4).
+  pibase_lean:
+  - {pibase: P000035, path: PiBaseLean/Properties/P35/Defs.lean, defines: not-inspected}
+  note: T₁ + fully T₄. Mathlib has no star refinements.
+- book: fully-t4
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X), (∀ v ∈ V, IsOpen
+    v) ∧ ⋃₀ V = Set.univ ∧ ∀ x : X, ∃ u ∈ U, ⋃₀ {v | v ∈ V ∧ x ∈ v} ⊆ u'
+  reading: The book does not say the star refinement must be open (read literally every space qualifies);
+    the intended reading with an open star refinement is used, as in our properties.yaml and the pi-Base crosswalk.
+  pibase_lean:
+  - {pibase: P000034, path: PiBaseLean/Properties/P34/Defs.lean, defines: not-inspected}
+  note: Every open cover has an open (point-)star refinement.
+- book: connected
+  relation: same
+  declarations:
+  - {name: PreconnectedSpace, kind: class, module: Mathlib.Topology.Connected.Basic}
+  expression: PreconnectedSpace X
+  variants:
+  - {name: ConnectedSpace, kind: class, module: Mathlib.Topology.Connected.Basic, difference: Adds Nonempty
+      X; the empty space is not ConnectedSpace.}
+  warnings:
+  - 'Empty space: Mathlib''s ConnectedSpace excludes it; PreconnectedSpace (used here) admits it.'
+  reading: The book does not discuss the empty space; read literally (no partition into two disjoint nonempty
+    open sets) it is connected, as in pi-Base.
+  pibase_lean:
+  - {pibase: P000036, path: PiBaseLean/Properties/P36/Defs.lean, defines: mathlib, name: PreconnectedSpace}
+  note: Not a union of two disjoint nonempty open sets.
+- book: path-connected
+  relation: same
+  declarations:
+  - {name: PathConnectedSpace, kind: class, module: Mathlib.Topology.Connected.PathConnected}
+  expression: IsEmpty X ∨ PathConnectedSpace X
+  variants:
+  - {name: Joined, kind: def, module: Mathlib.Topology.Connected.PathConnected, difference: '`∀ x y : X, Joined
+      x y` is the same concept without the Nonempty field.'}
+  warnings:
+  - 'Empty space: PathConnectedSpace includes Nonempty X, so the disjunct IsEmpty X restores the book''s literal
+    reading.'
+  reading: As for connected, the empty space counts.
+  pibase_lean:
+  - {pibase: P000037, path: PiBaseLean/Properties/P37/Defs.lean, defines: not-inspected}
+  note: Any two points are joined by a path.
+- book: arc-connected
+  relation: absent-expressible
+  building_blocks:
+  - {name: Path, kind: structure, module: Mathlib.Topology.Path}
+  expression: '∀ x y : X, x ≠ y → ∃ γ : Path x y, Function.Injective γ'
+  pibase_lean:
+  - {pibase: P000038, path: PiBaseLean/Properties/P38/Defs.lean, defines: own, name: PiBase.InjPathConnectedSpace}
+  note: Distinct points are joined by an injective path (the book's arcs are injective paths, not embeddings).
+- book: hyperconnected
+  relation: same
+  declarations:
+  - {name: PreirreducibleSpace, kind: class, module: Mathlib.Topology.Irreducible}
+  expression: PreirreducibleSpace X
+  variants:
+  - {name: IrreducibleSpace, kind: class, module: Mathlib.Topology.Irreducible, difference: Adds Nonempty X.}
+  warnings:
+  - Mathlib's name is "(pre)irreducible", not hyperconnected.
+  reading: The book says "no disjoint open sets"; nonempty open sets are intended. The empty space then qualifies.
+  pibase_lean:
+  - {pibase: P000039, path: PiBaseLean/Properties/P39/Defs.lean, defines: mathlib, name: PreirreducibleSpace}
+  note: No two nonempty open sets are disjoint.
+- book: ultraconnected
+  relation: absent-expressible
+  expression: '∀ x y : X, (closure ({x} : Set X) ∩ closure {y}).Nonempty'
+  reading: Nonempty closed sets are intended, as in our properties.yaml.
+  pibase_lean:
+  - {pibase: P000040, path: PiBaseLean/Properties/P40/Defs.lean, defines: own, name: PiBase.UltraconnectedSpace}
+  note: No two nonempty closed sets are disjoint; equivalently the closures of any two points meet.
+- book: locally-connected
+  relation: same
+  declarations:
+  - {name: LocallyConnectedSpace, kind: class, module: Mathlib.Topology.Connected.LocallyConnected}
+  expression: LocallyConnectedSpace X
+  pibase_lean:
+  - {pibase: P000041, path: PiBaseLean/Properties/P41/Defs.lean, defines: mathlib, name: LocallyConnectedSpace}
+  note: Neighbourhood bases of open connected sets.
+- book: locally-path-connected
+  relation: same
+  declarations:
+  - {name: LocallyPathConnectedSpace, kind: class, module: Mathlib.Topology.Connected.LocallyPathConnected}
+  expression: LocallyPathConnectedSpace X
+  warnings:
+  - Renamed from LocPathConnectedSpace on 2026-06-21 (deprecated alias).
+  pibase_lean:
+  - {pibase: P000042, path: PiBaseLean/Properties/P42/Defs.lean, defines: mathlib, name: LocPathConnectedSpace}
+  note: Neighbourhood bases of path connected sets.
+- book: locally-arc-connected
+  relation: absent-expressible
+  building_blocks:
+  - {name: Path, kind: structure, module: Mathlib.Topology.Path}
+  expression: '∀ x : X, (𝓝 x).HasBasis (fun s : Set X => IsOpen s ∧ x ∈ s ∧ ∀ y ∈ s, ∀ z ∈ s, y ≠ z → ∃ γ
+    : Path y z, Function.Injective γ ∧ ∀ r, γ r ∈ s) id'
+  pibase_lean:
+  - {pibase: P000043, path: PiBaseLean/Properties/P43/Defs.lean, defines: not-inspected}
+  note: A base of open sets that are arc connected (in the injective-path sense).
+- book: biconnected
+  relation: absent-expressible
+  building_blocks:
+  - {name: IsPreconnected, kind: def, module: Mathlib.Topology.Connected.Basic}
+  expression: 'PreconnectedSpace X ∧ ¬ ∃ A B : Set X, Disjoint A B ∧ A ∪ B = Set.univ ∧ IsPreconnected A ∧
+    IsPreconnected B ∧ A.Nontrivial ∧ B.Nontrivial'
+  reading: A disconnected space is read as not biconnected, as in the pi-Base crosswalk.
+  pibase_lean:
+  - {pibase: P000044, path: PiBaseLean/Properties/P44/Defs.lean, defines: not-inspected}
+  note: Connected, and not a disjoint union of two connected sets with more than one point each.
+- book: has-dispersion-point
+  relation: absent-expressible
+  building_blocks:
+  - {name: IsTotallyDisconnected, kind: def, module: Mathlib.Topology.Connected.TotallyDisconnected}
+  expression: 'PreconnectedSpace X ∧ ∃ p : X, IsTotallyDisconnected ({p}ᶜ : Set X)'
+  pibase_lean:
+  - {pibase: P000045, path: PiBaseLean/Properties/P45/Defs.lean, defines: not-inspected}
+  note: Connected, with a point whose removal leaves a totally disconnected set.
+- book: totally-path-disconnected
+  relation: absent-expressible
+  building_blocks:
+  - {name: Joined, kind: def, module: Mathlib.Topology.Connected.PathConnected}
+  expression: '∀ x y : X, Joined x y → x = y'
+  pibase_lean:
+  - {pibase: P000046, path: PiBaseLean/Properties/P46/Defs.lean, defines: not-inspected}
+  note: Path components are points (every path is constant).
+- book: totally-disconnected
+  relation: same
+  declarations:
+  - {name: TotallyDisconnectedSpace, kind: class, module: Mathlib.Topology.Connected.TotallyDisconnected}
+  expression: TotallyDisconnectedSpace X
+  pibase_lean:
+  - {pibase: P000047, path: PiBaseLean/Properties/P47/Defs.lean, defines: mathlib, name: TotallyDisconnectedSpace}
+  note: Preconnected sets are subsingletons, i.e. components are points.
+- book: totally-separated
+  relation: same
+  declarations:
+  - {name: TotallySeparatedSpace, kind: class, module: Mathlib.Topology.Connected.TotallyDisconnected}
+  expression: TotallySeparatedSpace X
+  pibase_lean:
+  - {pibase: P000048, path: PiBaseLean/Properties/P48/Defs.lean, defines: mathlib, name: TotallySeparatedSpace}
+  note: Distinct points are separated by a partition into two open sets.
+- book: extremally-disconnected
+  relation: different-concept
+  declarations:
+  - {name: ExtremallyDisconnected, kind: class, module: Mathlib.Topology.ExtremallyDisconnected}
+  expression: ExtremallyDisconnected X ∧ T2Space X
+  warnings:
+  - Mathlib's ExtremallyDisconnected has no T₂ (every preirreducible space is one); the book's includes Hausdorff.
+  pibase_lean:
+  - {pibase: P000049, path: PiBaseLean/Properties/P49/Defs.lean, defines: mathlib, name: ExtremallyDisconnected}
+  note: The closure of every open set is open, plus Hausdorff.
+- book: zero-dimensional
+  relation: same
+  declarations:
+  - {name: ZeroDimensionalSpace, kind: abbrev, module: Mathlib.Topology.InductiveDimension.Classes}
+  expression: ZeroDimensionalSpace X
+  equivalent_forms:
+  - expression: 'TopologicalSpace.IsTopologicalBasis {s : Set X | IsClopen s}'
+    declaration: {name: zeroDimensionalSpace_iff_isTopologicalBasis_isClopen, kind: theorem, module: Mathlib.Topology.InductiveDimension.Classes}
+    proof: zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
+  warnings:
+  - An abbrev for HasSmallInductiveDimensionLT X 1 (refactored 2026); equivalent to a clopen base by zeroDimensionalSpace_iff_isTopologicalBasis_isClopen.
+    The empty space counts.
+  pibase_lean:
+  - {pibase: P000050, path: PiBaseLean/Properties/P50/Defs.lean, defines: not-inspected}
+  note: A base of clopen sets, no T₀.
+- book: scattered
+  relation: absent-expressible
+  building_blocks:
+  - {name: Preperfect, kind: def, module: Mathlib.Topology.Perfect}
+  expression: '∀ s : Set X, Preperfect s → s = ∅'
+  variants:
+  - {name: CantorBendixson.perfectKernel, kind: def, module: Mathlib.Topology.CantorBendixson, difference: 'Scattered
+      iff the perfect kernel of univ is empty (a theorem, not stated in Mathlib).'}
+  pibase_lean:
+  - {pibase: P000051, path: PiBaseLean/Properties/P51/Defs.lean, defines: own, name: PiBase.ScatteredSpace}
+  note: No nonempty dense-in-itself subset, i.e. every nonempty subset has a point isolated in it.
+- book: discrete
+  relation: same
+  declarations:
+  - {name: DiscreteTopology, kind: class, module: Mathlib.Topology.Order}
+  expression: DiscreteTopology X
+  warnings:
+  - 'Lattice order: Mathlib orders topologies by reverse inclusion, so the discrete topology is ⊥ (and the indiscrete
+    one ⊤).'
+  pibase_lean:
+  - {pibase: P000052, path: PiBaseLean/Properties/P52/Defs.lean, defines: mathlib, name: DiscreteTopology}
+  note: The topology is ⊥.
+- book: metrizable
+  relation: same
+  declarations:
+  - {name: TopologicalSpace.MetrizableSpace, kind: class, module: Mathlib.Topology.Metrizable.Basic}
+  expression: TopologicalSpace.MetrizableSpace X
+  variants:
+  - {name: TopologicalSpace.PseudoMetrizableSpace, kind: class, module: Mathlib.Topology.Metrizable.Basic, difference: Pseudometrizable
+      (no T₀).}
+  pibase_lean:
+  - {pibase: P000053, path: PiBaseLean/Properties/P53/Defs.lean, defines: mathlib, name: MetrizableSpace}
+  note: Defined via a countably generated uniformity plus T₀, equivalent to a compatible metric.
+- book: sigma-locally-finite-base
+  relation: absent-expressible
+  building_blocks:
+  - {name: LocallyFinite, kind: def, module: Mathlib.Topology.LocallyFinite}
+  - {name: TopologicalSpace.IsTopologicalBasis, kind: structure, module: Mathlib.Topology.Bases}
+  expression: '∃ B : ℕ → Set (Set X), TopologicalSpace.IsTopologicalBasis (⋃ n, B n) ∧ ∀ n, LocallyFinite (fun
+    s : B n => (s : Set X))'
+  pibase_lean:
+  - {pibase: P000054, path: PiBaseLean/Properties/P54/Defs.lean, defines: not-inspected}
+  note: A base that is a countable union of locally finite families.
+- book: topologically-complete
+  relation: same
+  declarations:
+  - {name: TopologicalSpace.IsCompletelyMetrizableSpace, kind: class, module: Mathlib.Topology.Metrizable.CompletelyMetrizable}
+  expression: TopologicalSpace.IsCompletelyMetrizableSpace X
+  variants:
+  - {name: TopologicalSpace.IsCompletelyPseudoMetrizableSpace, kind: class, module: Mathlib.Topology.Metrizable.CompletelyMetrizable,
+    difference: Pseudometric version (no T₀).}
+  - {name: PolishSpace, kind: class, module: Mathlib.Topology.MetricSpace.Polish, difference: Adds second countability.}
+  pibase_lean:
+  - {pibase: P000055, path: PiBaseLean/Properties/P55/Defs.lean, defines: mathlib, name: IsCompletelyMetrizableSpace}
+  note: Some complete metric induces the topology (modern "completely metrizable").
+- book: second-category
+  relation: same
+  declarations:
+  - {name: IsMeagre, kind: def, module: Mathlib.Topology.GDelta.Basic, at_univ: true}
+  expression: '¬ IsMeagre (Set.univ : Set X)'
+  variants:
+  - {name: BaireSpace, kind: class, module: Mathlib.Topology.Defs.Basic, difference: 'Stronger: every nonempty
+      open set is nonmeagre (countable intersections of dense opens are dense). Baire and nonempty implies second
+      category, not conversely.'}
+  warnings:
+  - 'Name trap: BaireSpace is not the book''s second category.'
+  pibase_lean:
+  - {pibase: P000056, path: PiBaseLean/Properties/P56/Defs.lean, defines: own, name: PiBase.MeagreSpace}
+  note: The space is not meagre in itself (pi-Base maps it as not P56).
+- book: countable
+  relation: same
+  declarations:
+  - {name: Countable, kind: class, module: Mathlib.Basic.Countable.Defs}
+  expression: Countable X
+  reading: Finite sets count as countable, as the book's chart shows (example 1).
+  pibase_lean:
+  - {pibase: P000057, path: PiBaseLean/Properties/P57/Defs.lean, defines: not-inspected}
+  note: Injects into ℕ.
+- book: cardinality-less-than-c
+  relation: absent-expressible
+  building_blocks:
+  - {name: Cardinal.mk, kind: def, module: Mathlib.SetTheory.Cardinal.Defs}
+  - {name: Cardinal.continuum, kind: def, module: Mathlib.SetTheory.Cardinal.Continuum}
+  expression: Cardinal.mk X < Cardinal.continuum
+  warnings:
+  - 'Universe: Cardinal.mk X lives in Cardinal.{u}; compare with 𝔠 in the same universe (or use Cardinal.lift
+    across universes).'
+  pibase_lean:
+  - {pibase: P000058, path: PiBaseLean/Properties/P58/Defs.lean, defines: not-inspected}
+  note: Cardinality below the continuum.
+- book: cardinality-c
+  relation: absent-expressible
+  building_blocks:
+  - {name: Cardinal.mk, kind: def, module: Mathlib.SetTheory.Cardinal.Defs}
+  - {name: Cardinal.continuum, kind: def, module: Mathlib.SetTheory.Cardinal.Continuum}
+  expression: Cardinal.mk X = Cardinal.continuum
+  pibase_lean:
+  - {pibase: P000065, path: PiBaseLean/Properties/P65/Defs.lean, defines: not-inspected}
+  note: Cardinality exactly the continuum.
+- book: cardinality-at-most-2-to-c
+  relation: absent-expressible
+  building_blocks:
+  - {name: Cardinal.mk, kind: def, module: Mathlib.SetTheory.Cardinal.Defs}
+  - {name: Cardinal.continuum, kind: def, module: Mathlib.SetTheory.Cardinal.Continuum}
+  expression: Cardinal.mk X ≤ 2 ^ Cardinal.continuum
+  pibase_lean:
+  - {pibase: P000059, path: PiBaseLean/Properties/P59/Defs.lean, defines: not-inspected}
+  note: Cardinality at most 2^c.
+- book: strongly-connected
+  relation: absent-expressible
+  building_blocks:
+  - {name: ContinuousMap, kind: structure, module: Mathlib.Topology.ContinuousMap.Defs}
+  expression: '∀ f : C(X, ℝ), ∀ x y : X, f x = f y'
+  pibase_lean:
+  - {pibase: P000060, path: PiBaseLean/Properties/P60/Defs.lean, defines: not-inspected}
+  note: Every continuous real function is constant.
+# --- Properties defined in the book that are not chart columns -------------
+- book: perfectly-t4
+  relation: same
+  declarations:
+  - {name: PerfectlyNormalSpace, kind: class, module: Mathlib.Topology.Separation.GDelta}
+  expression: PerfectlyNormalSpace X
+  warnings:
+  - 'Name inversion: Mathlib''s PerfectlyNormalSpace is the book''s perfectly T₄ (no T₁); the book''s "perfectly
+    normal" is T6Space.'
+  pibase_lean:
+  - {pibase: P000015, path: PiBaseLean/Properties/P15/Defs.lean, defines: mathlib, name: PerfectlyNormalSpace}
+  note: Normal (bare) with every closed set a G_δ.
+- book: first-category
+  relation: same
+  declarations:
+  - {name: IsMeagre, kind: def, module: Mathlib.Topology.GDelta.Basic, at_univ: true}
+  expression: 'IsMeagre (Set.univ : Set X)'
+  pibase_lean:
+  - {pibase: P000056, path: PiBaseLean/Properties/P56/Defs.lean, defines: own, name: PiBase.MeagreSpace}
+  note: The space is meagre in itself.
+- book: dense-in-itself
+  relation: same
+  declarations:
+  - {name: PerfectSpace, kind: class, module: Mathlib.Topology.Perfect}
+  expression: PerfectSpace X
+  warnings:
+  - Mathlib's PerfectSpace means no isolated points (Preperfect univ); "perfect" for sets also requires closed.
+  pibase_lean:
+  - {pibase: P000139, path: PiBaseLean/Properties/P139/Defs.lean, defines: not-inspected}
+  note: No isolated points.
+- book: degenerate
+  relation: absent-expressible
+  expression: Nonempty X ∧ Subsingleton X
+  variants:
+  - {name: Unique, kind: class, module: Mathlib.Basic.Unique, difference: 'A Type-valued class: carries data (the point), so it
+      is a Type, not a Prop.'}
+  pibase_lean:
+  - {pibase: P000125, path: PiBaseLean/Properties/P125/Defs.lean, defines: not-inspected}
+  - {pibase: P000137, path: PiBaseLean/Properties/P137/Defs.lean, defines: not-inspected}
+  note: Exactly one point.
+- book: continuum
+  relation: absent-expressible
+  expression: CompactSpace X ∧ PreconnectedSpace X
+  reading: No separation axiom, and connected in the empty-space-allowing sense used for connected.
+  note: Compact and connected.
+- book: indecomposable-continuum
+  relation: absent-expressible
+  expression: 'CompactSpace X ∧ PreconnectedSpace X ∧ ¬ ∃ A B : Set X, A ≠ Set.univ ∧ B ≠ Set.univ ∧ A ∪ B
+    = Set.univ ∧ IsCompact A ∧ IsPreconnected A ∧ IsCompact B ∧ IsPreconnected B ∧ A.Nontrivial ∧ B.Nontrivial'
+  note: A continuum that is not the union of two proper subcontinua with more than one point each.
+- book: punctiform
+  relation: absent-expressible
+  expression: '∀ K : Set X, IsCompact K → IsPreconnected K → K.Subsingleton'
+  note: No compact connected subset with more than one point.
+- book: minimal-hausdorff
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∀ t'' : TopologicalSpace X, t ≤ t'' → t'' ≠ t → ¬ @T2Space X t'''
+  warnings:
+  - 'Lattice order: in Mathlib `t ≤ t''` means t is FINER than t''; "strictly coarser than t" is `t ≤ t'' ∧ t''
+    ≠ t`.'
+  note: Hausdorff, and no strictly coarser topology is Hausdorff.
+- book: maximal-compact
+  relation: absent-expressible
+  expression: 'CompactSpace X ∧ ∀ t'' : TopologicalSpace X, t'' ≤ t → t'' ≠ t → ¬ @CompactSpace X t'''
+  warnings:
+  - 'Lattice order: "strictly finer than t" is `t'' ≤ t ∧ t'' ≠ t` in Mathlib.'
+  note: Compact, and no strictly finer topology is compact.
+- book: quasiuniformizable
+  relation: absent-needs-theory
+  expression: null
+  note: Mathlib has no quasi-uniformities.
+- book: uniformizable
+  relation: same
+  declarations:
+  - {name: CompletelyRegularSpace, kind: class, module: Mathlib.Topology.Separation.CompletelyRegular}
+  expression: CompletelyRegularSpace X
+  equivalent_forms:
+  - expression: '∃ u : UniformSpace X, u.toTopologicalSpace = t'
+    declaration: {name: completelyRegularSpace_iff_exists_uniformSpace, kind: theorem, module: Mathlib.Topology.UniformSpace.Uniformizable}
+    proof: completelyRegularSpace_iff_exists_uniformSpace
+  variants:
+  - {name: UniformSpace, kind: class, module: Mathlib.Topology.UniformSpace.Defs, difference: 'The literal
+      definition is `∃ u : UniformSpace X, u.toTopologicalSpace = t`; Mathlib proves it equivalent to CompletelyRegularSpace.'}
+  note: Mathlib's completelyRegularSpace_iff_exists_uniformSpace identifies the book's concept with the bare
+    T₃½ axiom.
+- book: almost-compact
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ F ⊆ U, F.Finite ∧ ⋃₀ (closure ''''
+    F) = Set.univ'
+  note: Every open cover has a finite subfamily whose closures cover (H-closed, for Hausdorff spaces).
+- book: g-delta-space
+  relation: absent-expressible
+  building_blocks:
+  - {name: IsGδ, kind: def, module: Mathlib.Topology.GDelta.Basic}
+  expression: '∀ s : Set X, IsClosed s → IsGδ s'
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping (as in the pi-Base crosswalk).
+  pibase_lean:
+  - {pibase: P000132, path: PiBaseLean/Properties/P132/Defs.lean, defines: not-inspected}
+  note: Every closed set is a G_δ (occurs in Mathlib only inside PerfectlyNormalSpace).
+- book: hereditarily-separable
+  relation: absent-expressible
+  building_blocks:
+  - {name: TopologicalSpace.SeparableSpace, kind: class, module: Mathlib.Topology.Bases}
+  expression: '∀ s : Set X, TopologicalSpace.SeparableSpace s'
+  warnings:
+  - TopologicalSpace.IsSeparable s is NOT "s is separable as a subspace" (its countable set may lie outside
+    s).
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping.
+  pibase_lean:
+  - {pibase: P000180, path: PiBaseLean/Properties/P180/Defs.lean, defines: not-inspected}
+  note: Every subspace is separable.
+- book: developable
+  relation: absent-expressible
+  expression: '∃ G : ℕ → Set (Set X), (∀ n, ∀ g ∈ G n, IsOpen g) ∧ (∀ n, ⋃₀ G n = Set.univ) ∧ ∀ x : X, (𝓝
+    x).HasBasis (fun _ : ℕ => True) (fun n => ⋃₀ {g | g ∈ G n ∧ x ∈ g})'
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping. The book's closed-set formulation
+    is equivalent to the stars of each point forming a neighbourhood base.
+  pibase_lean:
+  - {pibase: P000110, path: PiBaseLean/Properties/P110/Defs.lean, defines: own, name: PiBase.DevelopableSpace}
+  note: A sequence of open covers whose stars at each point form a neighbourhood base.
+- book: moore-space
+  relation: absent-expressible
+  expression: 'T3Space X ∧ ∃ G : ℕ → Set (Set X), (∀ n, ∀ g ∈ G n, IsOpen g) ∧ (∀ n, ⋃₀ G n = Set.univ) ∧ ∀
+    x : X, (𝓝 x).HasBasis (fun _ : ℕ => True) (fun n => ⋃₀ {g | g ∈ G n ∧ x ∈ g})'
+  pibase_lean:
+  - {pibase: P000113, path: PiBaseLean/Properties/P113/Defs.lean, defines: not-inspected}
+  note: Regular (T₃ + T₀, hence Hausdorff) and developable.
+- book: semimetrizable
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∃ d : X → X → ℝ, (∀ x y, 0 ≤ d x y) ∧ (∀ x y, d x y = d y x) ∧ (∀ x y, d x y = 0
+    ↔ x = y) ∧ ∀ (x : X) (E : Set X), x ∈ closure E ↔ ∀ ε > 0, ∃ y ∈ E, d x y < ε'
+  note: Hausdorff, with a semimetric characterising closure. "inf over E of d(x, y) is 0" is written without
+    an infimum, because `sInf ∅ = 0` in ℝ would make it wrong for empty E.
+- book: aleph-1-compact
+  relation: absent-expressible
+  building_blocks:
+  - {name: AccPt, kind: def, module: Mathlib.Topology.Defs.Filter}
+  expression: '∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)'
+  pibase_lean:
+  - {pibase: P000198, path: PiBaseLean/Properties/P198/Defs.lean, defines: not-inspected}
+  note: Every uncountable set has a limit point.
+- book: strongly-paracompact
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set (Set X), (∀
+    v ∈ V, IsOpen v) ∧ ⋃₀ V = Set.univ ∧ (∀ v ∈ V, {w | w ∈ V ∧ (v ∩ w).Nonempty}.Finite) ∧ ∀ v ∈ V, ∃ u ∈
+    U, v ⊆ u'
+  pibase_lean:
+  - {pibase: P000145, path: PiBaseLean/Properties/P145/Defs.lean, defines: not-inspected}
+  note: Hausdorff, and every open cover has a star-finite open refinement.
+- book: binormal
+  relation: absent-expressible
+  building_blocks:
+  - {name: T4Space, kind: class, module: Mathlib.Topology.Separation.Regular}
+  - {name: LocallyFinite, kind: def, module: Mathlib.Topology.LocallyFinite}
+  expression: 'T4Space X ∧ ∀ U : Set (Set X), U.Countable → (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : Set
+    (Set X), (∀ v ∈ V, IsOpen v) ∧ ⋃₀ V = Set.univ ∧ LocallyFinite (fun v : V => (v : Set X)) ∧ ∀ v ∈ V, ∃
+    u ∈ U, v ⊆ u'
+  note: Normal (T₁ + T₄) and countably paracompact.
+- book: screenable
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : ℕ → Set (Set X), (∀ n, ∀ v
+    ∈ V n, IsOpen v) ∧ (∀ n, (V n).PairwiseDisjoint id) ∧ ⋃₀ (⋃ n, V n) = Set.univ ∧ ∀ n, ∀ v ∈ V n, ∃ u ∈
+    U, v ⊆ u'
+  note: Every open cover has a σ-disjoint open refinement.
+- book: strongly-screenable
+  relation: absent-expressible
+  expression: '∀ U : Set (Set X), (∀ u ∈ U, IsOpen u) → ⋃₀ U = Set.univ → ∃ V : ℕ → Set (Set X), (∀ n, ∀ v
+    ∈ V n, IsOpen v) ∧ (∀ n, ∀ x : X, ∃ N ∈ 𝓝 x, {v | v ∈ V n ∧ (N ∩ v).Nonempty}.Subsingleton) ∧ ⋃₀ (⋃ n,
+    V n) = Set.univ ∧ ∀ n, ∀ v ∈ V n, ∃ u ∈ U, v ⊆ u'
+  note: Every open cover has a σ-discrete open refinement.
+- book: perfectly-screenable
+  relation: absent-expressible
+  building_blocks:
+  - {name: TopologicalSpace.IsTopologicalBasis, kind: structure, module: Mathlib.Topology.Bases}
+  expression: '∃ B : ℕ → Set (Set X), TopologicalSpace.IsTopologicalBasis (⋃ n, B n) ∧ ∀ n, ∀ x : X, ∃ N ∈
+    𝓝 x, {b | b ∈ B n ∧ (N ∩ b).Nonempty}.Subsingleton'
+  note: A σ-discrete base.
+- book: collectionwise-normal
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∀ F : Set (Set X), (∀ x : X, ∃ N ∈ 𝓝 x, {f | f ∈ F ∧ (N ∩ f).Nonempty}.Subsingleton)
+    → ∃ U : Set X → Set X, (∀ f ∈ F, IsOpen (U f) ∧ f ⊆ U f) ∧ F.PairwiseDisjoint U'
+  pibase_lean:
+  - {pibase: P000088, path: PiBaseLean/Properties/P88/Defs.lean, defines: own, name: PiBase.CollectionwiseNormalSpace}
+  note: Hausdorff, and every discrete family of sets is separated by pairwise disjoint open sets.
+- book: countably-collectionwise-normal
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∀ F : Set (Set X), F.Countable → (∀ x : X, ∃ N ∈ 𝓝 x, {f | f ∈ F ∧ (N ∩ f).Nonempty}.Subsingleton)
+    → ∃ U : Set X → Set X, (∀ f ∈ F, IsOpen (U f) ∧ f ⊆ U f) ∧ F.PairwiseDisjoint U'
+  note: As collectionwise normal, for countable discrete families.
+- book: completely-collectionwise-normal
+  relation: absent-expressible
+  expression: 'T2Space X ∧ ∀ F : Set (Set X), (∀ x ∈ ⋃₀ F, ∃ N ∈ 𝓝 x, {f | f ∈ F ∧ (N ∩ f).Nonempty}.Subsingleton)
+    → ∃ U : Set X → Set X, (∀ f ∈ F, IsOpen (U f) ∧ f ⊆ U f) ∧ F.PairwiseDisjoint U'
+  pibase_lean:
+  - {pibase: P000108, path: PiBaseLean/Properties/P108/Defs.lean, defines: not-inspected}
+  note: As collectionwise normal, for families discrete relative to their union.
+- book: uniform-base
+  relation: absent-expressible
+  expression: '∃ B : Set (Set X), TopologicalSpace.IsTopologicalBasis B ∧ ∀ x : X, ∀ U ∈ 𝓝 x, {b | b ∈ B ∧ x
+    ∈ b ∧ ¬ b ⊆ U}.Finite'
+  note: A base in which, for each point and neighbourhood, only finitely many members contain the point and
+    leave the neighbourhood.
+- book: strongly-uniform-base
+  relation: absent-expressible
+  expression: '∃ B : Set (Set X), TopologicalSpace.IsTopologicalBasis B ∧ ∀ K : Set X, IsCompact K → ∀ U ∈ 𝓝ˢ
+    K, {b | b ∈ B ∧ (b ∩ K).Nonempty ∧ ¬ b ⊆ U}.Finite'
+  note: As uniform base, with compact sets in place of points.
+- book: point-countable-base
+  relation: absent-expressible
+  expression: '∃ B : Set (Set X), TopologicalSpace.IsTopologicalBasis B ∧ ∀ x : X, {b | b ∈ B ∧ x ∈ b}.Countable'
+  note: A base in which each point lies in countably many members.
+- book: collectionwise-hausdorff
+  relation: absent-expressible
+  expression: '∀ D : Set X, IsClosed D → DiscreteTopology D → ∃ U : X → Set X, (∀ d ∈ D, IsOpen (U d) ∧ d ∈
+    U d) ∧ D.PairwiseDisjoint U'
+  reading: Part III's blanket Hausdorff assumption is not built into the mapping.
+  pibase_lean:
+  - {pibase: P000246, path: PiBaseLean/Properties/P246/Defs.lean, defines: not-inspected}
+  note: Closed discrete sets are separated pointwise by pairwise disjoint open sets.
+- book: souslin-space
+  relation: absent-expressible
+  building_blocks:
+  - {name: OrderTopology, kind: class, module: Mathlib.Topology.Order.Basic}
+  expression: '∃ o : LinearOrder X, (letI := o; OrderTopology X) ∧ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧
+    s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ ¬ TopologicalSpace.SeparableSpace X'
+  note: The order topology of some linear order, ccc but not separable. Whether one exists is independent of
+    ZFC (Souslin's hypothesis); Mathlib's "Souslin" mentions concern Suslin (analytic) sets, unrelated.

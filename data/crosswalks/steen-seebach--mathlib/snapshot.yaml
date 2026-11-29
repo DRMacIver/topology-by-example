@@ -1,0 +1,6 @@
+# The Mathlib revision this crosswalk describes. Must match lean/lakefile.toml
+# (rev) and lean/lean-toolchain; the Python tests check both.
+repository: https://github.com/leanprover-community/mathlib4
+commit: d747d5237e0ed5c590edf2e8a9bf17702373c0a4
+date: '2026-11-29T14:59:01Z'
+toolchain: leanprover/lean4:v4.37.0-rc1

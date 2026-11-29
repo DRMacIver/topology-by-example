@@ -1,0 +1,244 @@
+# Crosswalk: implications among the book's properties that Mathlib proves.
+#
+# OUR OWN WORK. Two top-level keys:
+#
+# proved: implications Mathlib already has, each
+#   hypotheses:      book property ids (data/sources/steen-seebach*/properties.yaml)
+#   side_conditions: optional Lean binders for hypotheses that are not book
+#                    properties, e.g. "[R1Space X]"
+#   conclusion:      a book property id
+#   declaration:     the Mathlib declaration that proves it (fully qualified)
+#   kind:            instance | theorem (checked by assert_decl)
+#   module:          the Mathlib module that defines it
+#   proof:           optional Lean term proving the statement; default: the
+#                    declaration's name. Hypotheses are in scope as instances
+#                    (class expressions) or as h1, h2, ... (other expressions),
+#                    numbered in `hypotheses` order
+#   conclusion_negated: optional, true when the declaration proves the NEGATION
+#                    of the conclusion (e.g. Jones's lemma: not normal)
+#   instance_search: optional, instances only: false when instance search from
+#                    the hypotheses does NOT find the conclusion (the declaration
+#                    needs a structure installed by hand); default true
+#   checked:         full (the generated file proves the stated implication with
+#                    `proof`, and for instances also by `inferInstance`) or
+#                    name-only (only the declaration's existence is checked)
+#   note:            optional
+#
+# The statement checked is: for every `(X : Type u) [t : TopologicalSpace X]`,
+# the book expressions of the hypotheses (properties.yaml) and the side
+# conditions imply the book expression of the conclusion.
+#
+# missing: standard implications we looked for and did not find, each
+#   {hypotheses, side_conditions (optional), conclusion, note}. Unchecked.
+proved:
+# --- separation: the book's named classes (Mathlib's T-classes) -------------
+- {hypotheses: [perfectly-normal], conclusion: completely-normal, declaration: T6Space.toT5Space, kind: instance,
+  module: Mathlib.Topology.Separation.GDelta, checked: full}
+- {hypotheses: [completely-normal], conclusion: normal, declaration: T5Space.toT4Space, kind: instance, module: Mathlib.Topology.Separation.Regular,
+  checked: full}
+- {hypotheses: [normal], conclusion: completely-regular, declaration: T4Space.instT35Space, kind: instance,
+  module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+- {hypotheses: [completely-regular], conclusion: regular, declaration: T35Space.instT3space, kind: instance,
+  module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+- {hypotheses: [regular], conclusion: t2-half, declaration: T3Space.t25Space, kind: instance, module: Mathlib.Topology.Separation.Regular,
+  checked: full}
+- {hypotheses: [t2-half], conclusion: t2, declaration: T25Space.t2Space, kind: instance, module: Mathlib.Topology.Separation.Regular,
+  checked: full}
+- {hypotheses: [t2], conclusion: t1, declaration: T2Space.t1Space, kind: instance, module: Mathlib.Topology.Separation.Hausdorff,
+  checked: full}
+- {hypotheses: [t1], conclusion: t0, declaration: T1Space.t0Space, kind: instance, module: Mathlib.Topology.Separation.Basic,
+  checked: full}
+# --- separation: the bare axioms -------------------------------------------
+- {hypotheses: [perfectly-t4], conclusion: t5, declaration: PerfectlyNormalSpace.toCompletelyNormalSpace, kind: instance,
+  module: Mathlib.Topology.Separation.GDelta, checked: full}
+- {hypotheses: [t5], conclusion: t4, declaration: CompletelyNormalSpace.toNormalSpace, kind: instance, module: Mathlib.Topology.Separation.Regular,
+  checked: full}
+- {hypotheses: [t4], side_conditions: ['[R0Space X]'], conclusion: t3-half, declaration: NormalSpace.instCompletelyRegularSpace,
+  kind: instance, module: Mathlib.Topology.Separation.CompletelyRegular, checked: full, note: The book's T₄
+    + T₁ ⇒ T₃½ needs only R₀ in Mathlib.}
+- {hypotheses: [t3-half], conclusion: t3, declaration: CompletelyRegularSpace.instRegularSpace, kind: instance,
+  module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+# --- separation: assembling the named classes ------------------------------
+- {hypotheses: [t1, t4], conclusion: normal, declaration: instT4SpaceOfT1SpaceOfNormalSpace, kind: instance,
+  module: Mathlib.Topology.Separation.Regular, checked: full}
+- {hypotheses: [t0, t3], conclusion: regular, declaration: instT3Space, kind: instance, module: Mathlib.Topology.Separation.Regular,
+  checked: full}
+# --- compactness -------------------------------------------------------------
+- {hypotheses: [compact], conclusion: lindelof, declaration: instLindelofSpaceOfCompactSpace, kind: instance,
+  module: Mathlib.Topology.Compactness.Lindelof, checked: full}
+- {hypotheses: [sigma-compact], conclusion: lindelof, declaration: instLindelofSpaceOfSigmaCompactSpace, kind: instance,
+  module: Mathlib.Topology.Compactness.Lindelof, checked: full}
+- {hypotheses: [compact], conclusion: sigma-compact, declaration: CompactSpace.sigmaCompact, kind: instance,
+  module: Mathlib.Topology.Compactness.SigmaCompact, checked: full}
+- {hypotheses: [compact], conclusion: countably-compact, declaration: instCompactSpaceCountablyCompactSpace,
+  kind: instance, module: Mathlib.Topology.Compactness.CountablyCompact, checked: full}
+- {hypotheses: [sequentially-compact], conclusion: countably-compact, declaration: instSeqCompactSpaceCountablyCompactSpace,
+  kind: instance, module: Mathlib.Topology.Compactness.CountablyCompact, checked: full}
+- {hypotheses: [countably-compact, first-countable], conclusion: sequentially-compact, declaration: instCountablyCompactSpaceSeqCompactSpace,
+  kind: instance, module: Mathlib.Topology.Compactness.CountablyCompact, checked: full}
+- {hypotheses: [countably-compact, lindelof], conclusion: compact, declaration: LindelofSpace.compactSpace,
+  kind: theorem, module: Mathlib.Topology.Compactness.CountablyCompact, checked: full}
+- {hypotheses: [compact], conclusion: paracompact, declaration: paracompact_of_compact, kind: instance, module: Mathlib.Topology.Compactness.Paracompact,
+  checked: full}
+- {hypotheses: [compact], conclusion: locally-compact, declaration: instWeaklyLocallyCompactSpaceOfCompactSpace,
+  kind: instance, module: Mathlib.Topology.Compactness.LocallyCompact, checked: full}
+- {hypotheses: [locally-compact, sigma-compact, t2], conclusion: paracompact, declaration: paracompact_of_locallyCompact_sigmaCompact,
+  kind: instance, module: Mathlib.Topology.Compactness.Paracompact, checked: full}
+- {hypotheses: [second-countable], side_conditions: ['[LocallyCompactSpace X]'], conclusion: sigma-compact,
+  declaration: sigmaCompactSpace_of_locallyCompact_secondCountable, kind: instance, module: Mathlib.Topology.Compactness.SigmaCompact,
+  checked: full, note: 'Stated for the strong LocallyCompactSpace, not the book''s (weak) locally compact.'}
+- {hypotheses: [metrizable, sequentially-compact], conclusion: compact, declaration: compactSpace_iff_seqCompactSpace,
+  kind: theorem, module: Mathlib.Topology.Sequences, proof: compactSpace_iff_seqCompactSpace.2 inferInstance,
+  checked: full}
+- {hypotheses: [metrizable, compact], conclusion: sequentially-compact, declaration: compactSpace_iff_seqCompactSpace,
+  kind: theorem, module: Mathlib.Topology.Sequences, proof: compactSpace_iff_seqCompactSpace.1 inferInstance,
+  checked: full}
+# --- separation from compactness ---------------------------------------------
+- {hypotheses: [compact], side_conditions: ['[R1Space X]'], conclusion: t4, declaration: NormalSpace.of_compactSpace_r1Space,
+  kind: instance, module: Mathlib.Topology.Separation.Regular, checked: full, note: The book's compact Hausdorff
+    ⇒ normal; T₂ gives R₁ by instance.}
+- {hypotheses: [paracompact], side_conditions: ['[R1Space X]'], conclusion: t4, declaration: NormalSpace.of_paracompactSpace_r1Space,
+  kind: instance, module: Mathlib.Topology.Compactness.Paracompact, checked: full, note: Dieudonné's theorem.}
+- {hypotheses: [t3, lindelof], conclusion: t4, declaration: NormalSpace.of_regularSpace_lindelofSpace, kind: instance,
+  module: Mathlib.Topology.Separation.Regular, checked: full}
+- {hypotheses: [t3, second-countable], conclusion: t4, declaration: NormalSpace.of_regularSpace_secondCountableTopology,
+  kind: instance, module: Mathlib.Topology.Separation.Regular, checked: full}
+- {hypotheses: [t3, second-countable], conclusion: t5, declaration: CompletelyNormalSpace.of_regularSpace_secondCountableTopology,
+  kind: instance, module: Mathlib.Topology.Separation.Regular, checked: full}
+- {hypotheses: [locally-compact], side_conditions: ['[R1Space X]'], conclusion: t3, declaration: instRegularSpaceOfWeaklyLocallyCompactSpaceOfR1Space,
+  kind: instance, module: Mathlib.Topology.Separation.Regular, checked: full}
+# --- countability --------------------------------------------------------------
+- {hypotheses: [second-countable], conclusion: first-countable, declaration: TopologicalSpace.SecondCountableTopology.to_firstCountableTopology,
+  kind: instance, module: Mathlib.Topology.Bases, proof: TopologicalSpace.SecondCountableTopology.to_firstCountableTopology
+    X, checked: full}
+- {hypotheses: [second-countable], conclusion: separable, declaration: TopologicalSpace.SecondCountableTopology.to_separableSpace,
+  kind: instance, module: Mathlib.Topology.Bases, checked: full}
+- {hypotheses: [second-countable], conclusion: hereditarily-separable, declaration: TopologicalSpace.Subtype.secondCountableTopology,
+  kind: instance, module: Mathlib.Topology.Bases, proof: 'fun _ => inferInstance', checked: full}
+- {hypotheses: [second-countable], conclusion: lindelof, declaration: SecondCountableTopology.toHereditarilyLindelof,
+  kind: instance, module: Mathlib.Topology.Compactness.Lindelof, proof: inferInstance, checked: full, note: Through
+    HereditarilyLindelofSpace.}
+- {hypotheses: [countable], conclusion: separable, declaration: TopologicalSpace.Countable.to_separableSpace,
+  kind: instance, module: Mathlib.Topology.Bases, checked: full}
+- {hypotheses: [countable], conclusion: lindelof, declaration: Countable.LindelofSpace, kind: instance, module: Mathlib.Topology.Compactness.Lindelof,
+  checked: full}
+- {hypotheses: [countable, first-countable], conclusion: second-countable, declaration: TopologicalSpace.instSecondCountableTopologyOfCountableOfFirstCountableTopology,
+  kind: instance, module: Mathlib.Topology.Bases, proof: TopologicalSpace.instSecondCountableTopologyOfCountableOfFirstCountableTopology
+    X, checked: full}
+- {hypotheses: [countable], conclusion: cardinality-less-than-c, declaration: Cardinal.aleph0_lt_continuum, kind: theorem,
+  module: Mathlib.SetTheory.Cardinal.Continuum, proof: Cardinal.mk_le_aleph0.trans_lt Cardinal.aleph0_lt_continuum,
+  checked: full}
+- {hypotheses: [lindelof, discrete], conclusion: countable, declaration: countable_of_Lindelof_of_discrete,
+  kind: theorem, module: Mathlib.Topology.Compactness.Lindelof, checked: full}
+# --- metrizability -------------------------------------------------------------
+- {hypotheses: [regular, second-countable], conclusion: metrizable, declaration: TopologicalSpace.metrizableSpace_of_t3_secondCountable,
+  kind: instance, module: Mathlib.Topology.Metrizable.Urysohn, proof: TopologicalSpace.metrizableSpace_of_t3_secondCountable
+    X, checked: full, note: Urysohn's metrization theorem.}
+- {hypotheses: [lindelof, metrizable], conclusion: second-countable, declaration: TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace,
+  kind: instance, module: Mathlib.Topology.Metrizable.Basic, proof: TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace
+    X, checked: full}
+- {hypotheses: [metrizable, separable], conclusion: second-countable, declaration: UniformSpace.secondCountable_of_separable,
+  kind: instance, module: Mathlib.Topology.UniformSpace.Cauchy, instance_search: false, proof: 'letI := TopologicalSpace.pseudoMetrizableSpaceUniformity
+    X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable
+    X', checked: full, note: Not found by instance search from the Prop classes; needs the uniformity installed
+    by hand.}
+- {hypotheses: [metrizable], conclusion: first-countable, declaration: TopologicalSpace.PseudoMetrizableSpace.firstCountableTopology,
+  kind: instance, module: Mathlib.Topology.Metrizable.Basic, checked: full}
+- {hypotheses: [metrizable], conclusion: perfectly-normal, declaration: instT6SpaceOfMetrizableSpace, kind: instance,
+  module: Mathlib.Topology.GDelta.MetrizableSpace, checked: full}
+- {hypotheses: [metrizable], conclusion: normal, declaration: instT4SpaceOfMetrizableSpace, kind: instance,
+  module: Mathlib.Topology.GDelta.MetrizableSpace, checked: full}
+- {hypotheses: [metrizable], conclusion: t2, declaration: TopologicalSpace.t2Space_of_metrizableSpace, kind: instance,
+  module: Mathlib.Topology.Metrizable.Basic, checked: full}
+- {hypotheses: [metrizable], conclusion: paracompact, declaration: Metric.instParacompactSpace, kind: instance,
+  module: Mathlib.Topology.EMetricSpace.Paracompact, instance_search: false, proof: 'letI := TopologicalSpace.metrizableSpaceMetric
+    X; inferInstance', checked: full, note: 'Stone''s theorem, stated for (pseudo)emetric STRUCTURES: instance
+    search does not find it from MetrizableSpace; the metric must be installed by hand.'}
+- {hypotheses: [topologically-complete], conclusion: metrizable, declaration: TopologicalSpace.IsCompletelyMetrizableSpace.instMetrizableSpace,
+  kind: instance, module: Mathlib.Topology.Metrizable.CompletelyMetrizable, checked: full}
+- {hypotheses: [topologically-complete], side_conditions: ['[Nonempty X]'], conclusion: second-category, declaration: BaireSpace.of_completelyPseudoMetrizable,
+  kind: instance, module: Mathlib.Topology.Baire.CompleteMetrizable, proof: 'haveI := BaireSpace.of_completelyPseudoMetrizable
+    (X := X); not_isMeagre_of_isOpen isOpen_univ Set.univ_nonempty', checked: full, note: 'Baire category theorem: the declaration gives BaireSpace; `not_isMeagre_of_isOpen`
+    turns it into second category.'}
+- {hypotheses: [locally-compact, t2], side_conditions: ['[Nonempty X]'], conclusion: second-category, declaration: BaireSpace.of_t2Space_locallyCompactSpace,
+  kind: instance, module: Mathlib.Topology.Baire.LocallyCompactRegular, proof: 'haveI := BaireSpace.of_t2Space_locallyCompactSpace
+    (X := X); not_isMeagre_of_isOpen isOpen_univ Set.univ_nonempty', checked: full, note: 'Mathlib''s version needs only R₁ and the strong LocallyCompactSpace;
+    the book''s weak local compactness upgrades under T₂ (WeaklyLocallyCompactSpace.locallyCompactSpace).'}
+# --- connectedness and disconnectedness -----------------------------------------
+- {hypotheses: [path-connected], conclusion: connected, declaration: PathConnectedSpace.connectedSpace, kind: instance,
+  module: Mathlib.Topology.Connected.PathConnected, proof: 'by rcases h1 with h | h; exacts [inferInstance, PathConnectedSpace.connectedSpace.toPreconnectedSpace]', checked: full}
+- {hypotheses: [connected, locally-path-connected], conclusion: path-connected, declaration: PathConnectedSpace.of_locallyPathConnectedSpace,
+  kind: theorem, module: Mathlib.Topology.Connected.LocallyPathConnected, proof: 'by rcases isEmpty_or_nonempty
+    X with h | h; exacts [Or.inl h, Or.inr (haveI : ConnectedSpace X := { toNonempty := h }; PathConnectedSpace.of_locallyPathConnectedSpace)]',
+  checked: full}
+- {hypotheses: [locally-path-connected], conclusion: locally-connected, declaration: instLocallyConnectedSpace,
+  kind: instance, module: Mathlib.Topology.Connected.LocallyPathConnected, checked: full}
+- {hypotheses: [hyperconnected], conclusion: connected, declaration: PreirreducibleSpace.preconnectedSpace, kind: instance,
+  module: Mathlib.Topology.Connected.Basic, proof: PreirreducibleSpace.preconnectedSpace X, checked: full}
+- {hypotheses: [totally-separated], conclusion: totally-disconnected, declaration: TotallySeparatedSpace.totallyDisconnectedSpace,
+  kind: instance, module: Mathlib.Topology.Connected.TotallyDisconnected, proof: TotallySeparatedSpace.totallyDisconnectedSpace
+    X, checked: full}
+- {hypotheses: [totally-separated], conclusion: t2, declaration: TotallySeparatedSpace.t2Space, kind: instance,
+  module: Mathlib.Topology.Connected.Separation, checked: full}
+- {hypotheses: [extremally-disconnected], conclusion: totally-separated, declaration: instTotallySeparatedSpaceOfExtremallyDisconnectedOfT2Space,
+  kind: instance, module: Mathlib.Topology.ExtremallyDisconnected, proof: 'by obtain ⟨_, _⟩ := h1; infer_instance',
+  checked: full}
+- {hypotheses: [zero-dimensional, t0], conclusion: totally-separated, declaration: instTotallySeparatedSpaceOfT0SpaceOfZeroDimensionalSpace,
+  kind: instance, module: Mathlib.Topology.Connected.TotallyDisconnected, checked: full}
+- {hypotheses: [zero-dimensional], conclusion: t3-half, declaration: instCompletelyRegularSpaceOfZeroDimensionalSpace,
+  kind: instance, module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+- {hypotheses: [zero-dimensional, t0], conclusion: completely-regular, declaration: instT35SpaceOfT0SpaceOfZeroDimensionalSpace,
+  kind: instance, module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+- {hypotheses: [t2, totally-disconnected, locally-compact], conclusion: zero-dimensional, declaration: instZeroDimensionalSpaceOfT2SpaceOfTotallyDisconnectedSpaceOfWeaklyLocallyCompactSpace,
+  kind: instance, module: Mathlib.Topology.Separation.Regular, checked: full}
+- {hypotheses: [t3-half, countable], conclusion: zero-dimensional, declaration: instZeroDimensionalSpaceOfCompletelyRegularSpaceOfCountable,
+  kind: instance, module: Mathlib.Topology.Separation.CompletelyRegular, checked: full}
+- {hypotheses: [t3-half, cardinality-less-than-c], conclusion: zero-dimensional, declaration: CompletelyRegularSpace.zeroDimensionalSpace_of_cardinalMk_lt_continuum,
+  kind: theorem, module: Mathlib.Topology.Separation.CompletelyRegular, proof: CompletelyRegularSpace.zeroDimensionalSpace_of_cardinalMk_lt_continuum
+    h2, checked: full}
+- {hypotheses: [t1], side_conditions: ['[ConnectedSpace X]', '[Nontrivial X]'], conclusion: dense-in-itself,
+  declaration: instPerfectSpaceOfT1SpaceOfConnectedSpaceOfNontrivial, kind: instance, module: Mathlib.Topology.Perfect,
+  checked: full}
+# --- discrete spaces -------------------------------------------------------------
+- {hypotheses: [discrete], conclusion: metrizable, declaration: TopologicalSpace.DiscreteTopology.metrizableSpace,
+  kind: instance, module: Mathlib.Topology.Metrizable.Basic, checked: full}
+- {hypotheses: [discrete], conclusion: zero-dimensional, declaration: instZeroDimensionalSpaceOfDiscreteTopology,
+  kind: instance, module: Mathlib.Topology.InductiveDimension.Classes, checked: full}
+- {hypotheses: [discrete], conclusion: totally-separated, declaration: TotallySeparatedSpace.of_discrete, kind: instance,
+  module: Mathlib.Topology.Connected.TotallyDisconnected, proof: TotallySeparatedSpace.of_discrete X, checked: full}
+- {hypotheses: [discrete], conclusion: locally-connected, declaration: DiscreteTopology.toLocallyConnectedSpace,
+  kind: instance, module: Mathlib.Topology.Connected.LocallyConnected, proof: DiscreteTopology.toLocallyConnectedSpace
+    X, checked: full}
+- {hypotheses: [discrete], conclusion: t2, declaration: DiscreteTopology.toT2Space, kind: instance, module: Mathlib.Topology.Separation.Hausdorff,
+  checked: full}
+- {hypotheses: [t1, countable], side_conditions: ['[Finite X]'], conclusion: discrete, declaration: Finite.instDiscreteTopology,
+  kind: instance, module: Mathlib.Topology.Separation.Basic, checked: full, note: Finite T₁ spaces are discrete
+    (countable is redundant given Finite; listed to keep a book property on each side).}
+- {hypotheses: [separable], side_conditions: ['{s : Set X}', '(hs : IsClosed s)', '[DiscreteTopology s]', '(hmk
+      : 𝔠 ≤ #s)'], conclusion: t4, conclusion_negated: true, declaration: IsClosed.not_normal_of_continuum_le_mk,
+  kind: theorem, module: Mathlib.Topology.Separation.NotNormal, proof: hs.not_normal_of_continuum_le_mk hmk,
+  checked: full, note: 'Jones''s lemma: a separable space with a closed discrete subset of size 𝔠 is not T₄.'}
+missing:
+- {hypotheses: [t4, pseudocompact], conclusion: countably-compact, note: Pseudocompactness is absent.}
+- {hypotheses: [countably-compact], conclusion: pseudocompact, note: Pseudocompactness is absent.}
+- {hypotheses: [regular, lindelof], conclusion: paracompact, note: Morita's theorem.}
+- {hypotheses: [paracompact, countably-compact], conclusion: compact}
+- {hypotheses: [paracompact], conclusion: metacompact, note: Metacompactness is absent.}
+- {hypotheses: [paracompact], conclusion: countably-paracompact, note: Countable paracompactness is absent.}
+- {hypotheses: [perfectly-normal], conclusion: countably-paracompact}
+- {hypotheses: [metrizable], conclusion: sigma-locally-finite-base, note: Stone / Nagata–Smirnov direction.}
+- {hypotheses: [regular, sigma-locally-finite-base], conclusion: metrizable, note: Nagata–Smirnov metrization.}
+- {hypotheses: [moore-space, collectionwise-normal], conclusion: metrizable, note: Bing's metrization theorem.}
+- {hypotheses: [metrizable], conclusion: moore-space}
+- {hypotheses: [separable], conclusion: countable-chain-condition, note: The ccc is absent.}
+- {hypotheses: [t2, path-connected], conclusion: arc-connected, note: Arc-connectedness is absent.}
+- {hypotheses: [arc-connected], conclusion: path-connected, note: 'Trivial, but arc-connectedness is absent.'}
+- {hypotheses: [ultraconnected], conclusion: path-connected, note: Ultraconnectedness is absent.}
+- {hypotheses: [hyperconnected], conclusion: pseudocompact}
+- {hypotheses: [locally-compact, t2], conclusion: completely-regular, note: 'Not found by instance search; derivable
+    through OnePoint (proved normal), but not stated.'}
+- {hypotheses: [locally-compact, second-countable], conclusion: sigma-compact, note: 'Mathlib states it only for
+    the strong LocallyCompactSpace; the book''s weak version is true too.'}
+- {hypotheses: [metrizable], side_conditions: ['[ExtremallyDisconnected X]'], conclusion: discrete}
+- {hypotheses: [compact], conclusion: almost-compact}
+- {hypotheses: [scattered, t1], conclusion: totally-disconnected, note: Scatteredness is absent.}
