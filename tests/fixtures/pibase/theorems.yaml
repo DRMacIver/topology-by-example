@@ -1,0 +1,23 @@
+- uid: T000001
+  if:
+    P000003: true
+  then:
+    P000002: true
+  proof: Very sticky things stick.
+- uid: T000002
+  if:
+    and:
+    - P000001: true
+    - P000002: true
+  then:
+    P000004: true
+  refs:
+  - doi: 10.0000/toy
+    name: Toy paper
+  proof: Wobbly and sticky gives smooth.
+- uid: T000003
+  if:
+    P000004: true
+  then:
+    P000001: true
+  proof: Smooth things wobble.

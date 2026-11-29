@@ -1,0 +1,36 @@
+- number: 1
+  name: The point
+  realisations:
+  - lean: Unit
+    library: Mathlib
+    module: Mathlib.Toy.Point
+    facts:
+    - property: wobbly
+      holds: true
+      declarations:
+      - {name: instWobblyUnit, kind: instance, module: Mathlib.Toy.Point}
+- number: 2
+  name: The pair
+  realisations:
+  - lean: X
+    topology: ⊥
+    library: Mathlib
+    module: Mathlib.Toy.Pair
+    facts:
+    - property: sticky
+      holds: false
+      declarations:
+      - {name: not_sticky_bot, kind: theorem, module: Mathlib.Toy.Pair}
+      proof: not_sticky_bot X
+- number: 3
+  name: The triple
+  realisations:
+  - lean: Toy.Triple
+    library: Counterexamples
+    module: Counterexamples.Toy
+    facts:
+    - property: wobbly
+      holds: true
+      declarations:
+      - {name: Toy.Triple.wobbly, module: Counterexamples.Toy}
+      - {source: 'instance : WobblySpace Triple', module: Counterexamples.Toy}

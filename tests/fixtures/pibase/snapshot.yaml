@@ -1,0 +1,14 @@
+# Synthetic pi-Base layer for tests (not pi-Base data).
+repository: https://example.invalid/toy-pibase
+live_site: https://example.invalid
+commit: 0123456789abcdef0123456789abcdef01234567
+commit_date: '2020-01-01T00:00:00+00:00'
+import_date: '2020-01-02'
+importer: tools/import_pibase.py
+licence: CC-BY-4.0
+counts:
+  properties: 4
+  spaces: 5
+  theorems: 3
+  traits: 6
+import_notes: []

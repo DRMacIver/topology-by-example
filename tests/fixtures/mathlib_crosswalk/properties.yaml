@@ -1,0 +1,30 @@
+# Synthetic toy crosswalk (not book data).
+- book: wobbly
+  relation: same
+  declarations:
+  - {name: WobblySpace, kind: class, module: Mathlib.Toy.Wobbly}
+  expression: WobblySpace X
+  variants:
+  - {name: WeaklyWobblySpace, kind: class, module: Mathlib.Toy.Wobbly, difference: Weaker.}
+  warnings: [Name trap.]
+  note: Toy.
+- book: sticky
+  relation: different-concept
+  declarations:
+  - {name: StickySpace, kind: class, module: Mathlib.Toy.Sticky}
+  expression: StickySpace X ∧ WobblySpace X
+  note: Toy.
+- book: very-sticky
+  relation: absent-expressible
+  building_blocks:
+  - {name: IsSticky, kind: def, module: Mathlib.Toy.Sticky}
+  expression: '∀ s : Set X, IsSticky s'
+  equivalent_forms:
+  - expression: 'True'
+    declaration: {name: verySticky_iff_true, kind: theorem, module: Mathlib.Toy.Sticky}
+    proof: verySticky_iff_true
+  note: Toy.
+- book: fuzzy
+  relation: absent-needs-theory
+  expression: null
+  note: Toy.

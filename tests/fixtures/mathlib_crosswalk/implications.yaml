@@ -1,0 +1,9 @@
+proved:
+- {hypotheses: [wobbly], conclusion: very-sticky, declaration: WobblySpace.sticky, kind: theorem, module: Mathlib.Toy.Sticky,
+  proof: WobblySpace.sticky X, checked: full}
+- {hypotheses: [wobbly], side_conditions: ['[Nonempty X]'], conclusion: wobbly, declaration: instWobbly, kind: instance,
+  module: Mathlib.Toy.Wobbly, checked: full}
+- {hypotheses: [sticky], conclusion: wobbly, declaration: StickySpace.wobbly, kind: instance, module: Mathlib.Toy.Sticky,
+  instance_search: false, checked: name-only}
+missing:
+- {hypotheses: [very-sticky], conclusion: sticky, note: Toy.}

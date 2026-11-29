@@ -1,0 +1,23 @@
+# Synthetic crosswalk between the toy book and the toy pi-Base layer.
+- number: 1
+  name: The point
+  correspondence: counterexamples-id
+  pibase: [S000001]
+  note: Recorded upstream.
+- number: 2
+  name: The pair
+  correspondence: alias-or-text
+  pibase: [S000002]
+  note: By alias.
+- number: 3
+  name: The triple
+  correspondence: family
+  pibase: [S000003, S000005]
+  not_compared:
+  - {space: S000004, reason: Degenerate.}
+  note: Two instances.
+- number: 4
+  name: The quad
+  correspondence: none
+  pibase: []
+  note: Nothing.

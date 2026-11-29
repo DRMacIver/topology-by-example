@@ -1,0 +1,1123 @@
+"""The canonical layer: our own properties, spaces, operators, theorems, axioms and slices.
+
+``content/`` (schema: ``content/README.md``) holds Markdown files with YAML front matter. This
+module loads and validates them and evaluates what they imply:
+
+* :func:`load_content` reads the tree; :func:`validate_content` checks ids, references, the
+  status vocabulary, cross-ids (against the source layers and crosswalks, when given) and that
+  asserted values do not contradict the theorems;
+* :func:`space_row` derives a space's full row from its asserted values, its construction (via
+  the transfer theorems of its operator) and the implications, with a derivation and a
+  verification status for every value;
+* :func:`evaluate` does the same for an expression over spaces and operators;
+* :func:`grid` is the space x property grid: every cell's value, derivation, status, and what the
+  sources say.
+
+The slice algorithm (``decide``), the slice check, the status roll-up and the CLI are in
+:mod:`topology_by_example.slices` (run ``python -m topology_by_example.content``).
+"""
+
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from functools import cached_property
+from pathlib import Path
+from typing import Any, Iterable, Mapping, Sequence
+
+import yaml
+
+from . import REPO_ROOT, SOURCES_DIR
+
+CONTENT_DIR = REPO_ROOT / "content"
+ID_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+PIBASE_P_RE = re.compile(r"^P[0-9]{6}$")
+PIBASE_S_RE = re.compile(r"^S[0-9]{6}$")
+PIBASE_T_RE = re.compile(r"^T[0-9]{6}$")
+
+STATUSES = ("claimed", "proved", "lean")
+STATUS_RANK = {s: i for i, s in enumerate(STATUSES)}
+VALUES = ("true", "false", "independent", "unknown")
+THEOREM_KINDS = ("implication", "transfer")
+RULES = ("iff-all", "all-implies")
+BOOKS = ("steen-seebach", "steen-seebach-2e")
+
+PROPERTY_KEYS = frozenset({"name", "aliases", "cross_ids", "lean"})
+PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
+SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean"})
+SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
+SPACE_LEAN_KEYS = frozenset({"type", "module"})
+CONSTRUCTION_KEYS = frozenset({"operator", "args"})
+VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources"})
+CASE_KEYS = frozenset({"axioms", "value"})
+SOURCE_KEYS = frozenset({"source", "locator"})
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub"})
+AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency"})
+THEOREM_KEYS = frozenset(
+    {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
+     "axioms", "status", "lean", "lean_proof", "cross_ids", "sources"}
+)
+THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
+SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space"})
+
+Literal = tuple[str, bool]  # (property id, value)
+#: A literal of a transfer clause: (role, property id, value); role is "result" or "argN".
+RoleLiteral = tuple[str, str, bool]
+
+
+# ---------------------------------------------------------------------------
+# Model
+
+
+@dataclass
+class Property:
+    id: str
+    name: str
+    aliases: tuple[str, ...]
+    cross_ids: dict[str, Any]
+    lean: str | None
+    body: str
+    path: Path
+
+
+@dataclass
+class Operator:
+    id: str
+    name: str
+    arity: int
+    lean: str | None  # template with {arg1}, {arg2}, ...
+    stub: bool
+    body: str
+    path: Path
+
+
+@dataclass
+class Axiom:
+    id: str
+    name: str
+    abbreviation: str | None
+    consistency: str
+    body: str
+    path: Path
+
+
+@dataclass(frozen=True)
+class Case:
+    axioms: tuple[str, ...]
+    value: bool
+
+
+@dataclass
+class Value:
+    """A directly asserted (or explicitly open) property value of a space."""
+
+    space: str
+    property: str
+    value: str  # one of VALUES
+    cases: tuple[Case, ...]
+    status: str | None  # None only for value "unknown"
+    lean: str | None
+    lean_proof: str | None
+    sources: tuple[dict, ...]
+    body: str
+    path: Path
+
+    @property
+    def bool_value(self) -> bool | None:
+        return {"true": True, "false": False}.get(self.value)
+
+
+@dataclass
+class Space:
+    id: str
+    name: str
+    aliases: tuple[str, ...]
+    cross_ids: dict[str, Any]
+    operator: str | None  # None: a base construction
+    args: tuple[str, ...]
+    requires: tuple[str, ...]
+    lean: dict[str, str] | None
+    body: str
+    path: Path
+    values: dict[str, Value] = field(default_factory=dict)
+
+
+@dataclass
+class Theorem:
+    id: str
+    name: str
+    kind: str
+    axioms: tuple[str, ...]
+    status: str
+    lean: str | None
+    lean_proof: str | None
+    cross_ids: dict[str, Any]
+    sources: tuple[dict, ...]
+    body: str
+    path: Path
+    # implication
+    hypotheses: tuple[Literal, ...] = ()
+    conclusion: Literal | None = None  # None: the conclusion is `false`
+    # transfer
+    operator: str | None = None
+    rule_property: str | None = None  # set for the rule shorthands
+    rule: str | None = None
+    clauses: tuple[tuple[RoleLiteral, ...], ...] = ()
+
+    @property
+    def zfc(self) -> bool:
+        return not self.axioms
+
+    def implication_clause(self) -> tuple[Literal, ...]:
+        """The implication as a disjunction of literals."""
+        out = [(p, not v) for p, v in self.hypotheses]
+        if self.conclusion is not None:
+            out.append(self.conclusion)
+        return tuple(out)
+
+    def forbidden(self) -> frozenset[Literal]:
+        """The assignment the implication rules out."""
+        out = set(self.hypotheses)
+        if self.conclusion is not None:
+            out.add((self.conclusion[0], not self.conclusion[1]))
+        return frozenset(out)
+
+    def properties(self) -> set[str]:
+        if self.kind == "implication":
+            return {p for p, _ in self.forbidden()}
+        return {p for c in self.clauses for _, p, _ in c}
+
+
+@dataclass
+class Slice:
+    id: str
+    name: str
+    properties: tuple[str, ...]
+    base_spaces: tuple[str, ...]
+    top_space: str
+    body: str
+    path: Path
+
+
+@dataclass
+class Content:
+    root: Path
+    properties: dict[str, Property] = field(default_factory=dict)
+    operators: dict[str, Operator] = field(default_factory=dict)
+    axioms: dict[str, Axiom] = field(default_factory=dict)
+    spaces: dict[str, Space] = field(default_factory=dict)
+    theorems: dict[str, Theorem] = field(default_factory=dict)
+    slices: dict[str, Slice] = field(default_factory=dict)
+    problems: list[str] = field(default_factory=list)
+
+    def implications(self, axioms: Iterable[str] = ()) -> list[Theorem]:
+        allowed = set(axioms)
+        return [t for t in self.theorems.values() if t.kind == "implication" and set(t.axioms) <= allowed]
+
+    def transfers(self, operator: str, axioms: Iterable[str] = ()) -> list[Theorem]:
+        allowed = set(axioms)
+        return [
+            t for t in self.theorems.values()
+            if t.kind == "transfer" and t.operator == operator and set(t.axioms) <= allowed
+        ]
+
+    @cached_property
+    def _rows(self) -> dict:
+        return {}
+
+
+# ---------------------------------------------------------------------------
+# Loading
+
+
+class _Bad(Exception):
+    pass
+
+
+def split_front_matter(text: str) -> tuple[dict, str]:
+    """(front matter mapping, body) of a Markdown file starting with a ``---`` YAML block."""
+    if not text.startswith("---\n"):
+        raise _Bad("does not start with a '---' front-matter line")
+    end = text.find("\n---\n", 3)
+    if end < 0:
+        raise _Bad("front matter is not closed by a '---' line")
+    try:
+        meta = yaml.safe_load(text[4:end]) or {}
+    except yaml.YAMLError as exc:
+        raise _Bad(f"front matter is not valid YAML: {exc}") from None
+    if not isinstance(meta, dict):
+        raise _Bad("front matter is not a mapping")
+    return meta, text[end + 5 :].strip() + "\n"
+
+
+def _str(meta: dict, key: str, required: bool = True) -> str | None:
+    v = meta.get(key)
+    if v is None:
+        if required:
+            raise _Bad(f"missing {key!r}")
+        return None
+    if not isinstance(v, str) or not v.strip():
+        raise _Bad(f"{key!r} must be a non-empty string")
+    return v
+
+
+def _str_list(meta: dict, key: str) -> tuple[str, ...]:
+    v = meta.get(key) or []
+    if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
+        raise _Bad(f"{key!r} must be a list of strings")
+    return tuple(v)
+
+
+def _mapping(meta: dict, key: str, allowed: frozenset[str]) -> dict:
+    v = meta.get(key) or {}
+    if not isinstance(v, dict):
+        raise _Bad(f"{key!r} must be a mapping")
+    extra = set(v) - allowed
+    if extra:
+        raise _Bad(f"unknown {key} key(s): {', '.join(sorted(extra))}")
+    return v
+
+
+def _check_keys(meta: dict, allowed: frozenset[str]) -> None:
+    extra = set(meta) - allowed
+    if extra:
+        raise _Bad(f"unknown field(s): {', '.join(sorted(extra))}")
+
+
+def parse_literal(text: Any) -> Literal:
+    if not isinstance(text, str):
+        raise _Bad(f"literal {text!r} is not a string")
+    neg = text.startswith("~")
+    pid = text[1:] if neg else text
+    if not ID_RE.match(pid):
+        raise _Bad(f"literal {text!r}: {pid!r} is not a kebab-case id")
+    return pid, not neg
+
+
+def parse_role_literal(text: Any) -> RoleLiteral:
+    if not isinstance(text, str):
+        raise _Bad(f"clause literal {text!r} is not a string")
+    neg = text.startswith("~")
+    body = text[1:] if neg else text
+    role, dot, pid = body.partition(".")
+    if not dot or not (role == "result" or re.fullmatch(r"arg[1-9][0-9]*", role)) or not ID_RE.match(pid):
+        raise _Bad(f"clause literal {text!r} is not of the form [~]result.<id> or [~]argN.<id>")
+    return role, pid, not neg
+
+
+def literal_str(lit: Literal) -> str:
+    return lit[0] if lit[1] else "~" + lit[0]
+
+
+def _sources(meta: dict) -> tuple[dict, ...]:
+    raw = meta.get("sources") or []
+    if not isinstance(raw, list):
+        raise _Bad("'sources' must be a list")
+    out = []
+    for s in raw:
+        if not isinstance(s, dict) or set(s) - SOURCE_KEYS or not isinstance(s.get("source"), str):
+            raise _Bad(f"source entry {s!r} must be {{source: <bibliography id>, locator: <text>}}")
+        out.append(dict(s))
+    return tuple(out)
+
+
+def _status_fields(meta: dict) -> tuple[str | None, str | None, str | None]:
+    status = meta.get("status")
+    lean = meta.get("lean")
+    proof = meta.get("lean_proof")
+    for k, v in (("lean", lean), ("lean_proof", proof)):
+        if v is not None and (not isinstance(v, str) or not v.strip()):
+            raise _Bad(f"{k!r} must be a non-empty string")
+    return status, lean, proof
+
+
+def expand_rule(rule: str, prop: str, arity: int) -> tuple[tuple[RoleLiteral, ...], ...]:
+    """Clauses of a rule shorthand: ``all-implies`` (every argument has P => the result has P),
+    ``iff-all`` (that, plus: the result has P => each argument has P)."""
+    args = [f"arg{i}" for i in range(1, arity + 1)]
+    out = [tuple((a, prop, False) for a in args) + (("result", prop, True),)]
+    if rule == "iff-all":
+        out += [(("result", prop, False), (a, prop, True)) for a in args]
+    return tuple(out)
+
+
+def _load_dir(root: Path, sub: str, content: Content, parse) -> None:
+    d = root / sub
+    if not d.is_dir():
+        return
+    for path in sorted(d.glob("*.md")):
+        if path.name == "README.md":
+            continue
+        rel = path.relative_to(root)
+        try:
+            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+            parse(path.stem, meta, body, path)
+        except _Bad as exc:
+            content.problems.append(f"{rel}: {exc}")
+
+
+def load_content(root: Path | str = CONTENT_DIR) -> Content:
+    """Load ``content/``. Malformed files are reported in ``Content.problems`` and skipped."""
+    root = Path(root)
+    c = Content(root)
+
+    def prop(pid, meta, body, path):
+        _check_keys(meta, PROPERTY_KEYS)
+        c.properties[pid] = Property(
+            pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
+            _str(meta, "lean", required=False), body, path,
+        )
+
+    def op(oid, meta, body, path):
+        _check_keys(meta, OPERATOR_KEYS)
+        arity = meta.get("arity")
+        if not isinstance(arity, int) or isinstance(arity, bool) or arity < 1:
+            raise _Bad("'arity' must be a positive integer")
+        stub = meta.get("stub", False)
+        if not isinstance(stub, bool):
+            raise _Bad("'stub' must be true or false")
+        c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path)
+
+    def ax(aid, meta, body, path):
+        _check_keys(meta, AXIOM_KEYS)
+        c.axioms[aid] = Axiom(aid, _str(meta, "name"), _str(meta, "abbreviation", required=False),
+                              _str(meta, "consistency"), body, path)
+
+    def thm(tid, meta, body, path):
+        _check_keys(meta, THEOREM_KEYS)
+        kind = meta.get("kind")
+        if kind not in THEOREM_KINDS:
+            raise _Bad(f"'kind' must be one of {', '.join(THEOREM_KINDS)}")
+        status, lean, proof = _status_fields(meta)
+        t = Theorem(
+            tid, _str(meta, "name"), kind, _str_list(meta, "axioms"), status, lean, proof,
+            _mapping(meta, "cross_ids", THEOREM_XIDS), _sources(meta), body, path,
+        )
+        if kind == "implication":
+            for k in ("operator", "property", "rule", "clauses"):
+                if k in meta:
+                    raise _Bad(f"{k!r} is a transfer field")
+            hyps = meta.get("hypotheses")
+            if not isinstance(hyps, list) or not hyps:
+                raise _Bad("'hypotheses' must be a non-empty list of literals")
+            t.hypotheses = tuple(parse_literal(h) for h in hyps)
+            concl = meta.get("conclusion")
+            if concl is False:
+                t.conclusion = None
+            else:
+                t.conclusion = parse_literal(concl)
+        else:
+            for k in ("hypotheses", "conclusion"):
+                if k in meta:
+                    raise _Bad(f"{k!r} is an implication field")
+            t.operator = _str(meta, "operator")
+            if ("rule" in meta) == ("clauses" in meta):
+                raise _Bad("a transfer theorem gives exactly one of 'rule' (with 'property') or 'clauses'")
+            if "rule" in meta:
+                if meta["rule"] not in RULES:
+                    raise _Bad(f"'rule' must be one of {', '.join(RULES)}")
+                t.rule = meta["rule"]
+                t.rule_property = _str(meta, "property")
+                if not ID_RE.match(t.rule_property):
+                    raise _Bad("'property' must be a kebab-case id")
+            else:
+                if "property" in meta:
+                    raise _Bad("'property' goes with 'rule'")
+                raw = meta["clauses"]
+                if not isinstance(raw, list) or not raw or not all(isinstance(x, list) and x for x in raw):
+                    raise _Bad("'clauses' must be a non-empty list of non-empty lists of literals")
+                t.clauses = tuple(tuple(parse_role_literal(lit) for lit in cl) for cl in raw)
+        c.theorems[tid] = t
+
+    def sl(sid, meta, body, path):
+        _check_keys(meta, SLICE_KEYS)
+        c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
+                              _str(meta, "top_space"), body, path)
+
+    _load_dir(root, "properties", c, prop)
+    _load_dir(root, "operators", c, op)
+    _load_dir(root, "axioms", c, ax)
+    _load_dir(root, "theorems", c, thm)
+    _load_dir(root, "slices", c, sl)
+
+    # expand rule shorthands once operators are known
+    for t in c.theorems.values():
+        if t.kind == "transfer" and t.rule is not None:
+            arity = c.operators[t.operator].arity if t.operator in c.operators else 2
+            t.clauses = expand_rule(t.rule, t.rule_property, arity)
+
+    sdir = root / "spaces"
+    if sdir.is_dir():
+        for d in sorted(p for p in sdir.iterdir() if p.is_dir()):
+            _load_space(c, d)
+        for p in sorted(sdir.glob("*.md")):
+            if p.name != "README.md":
+                c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
+    return c
+
+
+def _load_space(c: Content, d: Path) -> None:
+    root = c.root
+    index = d / "index.md"
+    sid = d.name
+    if not index.is_file():
+        c.problems.append(f"{d.relative_to(root)}: no index.md")
+        return
+    try:
+        meta, body = split_front_matter(index.read_text(encoding="utf-8"))
+        _check_keys(meta, SPACE_KEYS)
+        cons = meta.get("construction")
+        if cons == "base":
+            operator, args = None, ()
+        elif isinstance(cons, dict) and not set(cons) - CONSTRUCTION_KEYS:
+            operator = _str(cons, "operator")
+            args = _str_list(cons, "args")
+        else:
+            raise _Bad("'construction' must be 'base' or {operator: <id>, args: [<space id>, ...]}")
+        lean = meta.get("lean")
+        if lean is not None:
+            if not isinstance(lean, dict) or set(lean) - SPACE_LEAN_KEYS or not isinstance(lean.get("type"), str):
+                raise _Bad("'lean' must be null or {type: <Lean type>, module: <module>}")
+        sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
+                   operator, args, _str_list(meta, "requires"), lean, body, index)
+    except _Bad as exc:
+        c.problems.append(f"{index.relative_to(root)}: {exc}")
+        return
+    c.spaces[sid] = sp
+    for path in sorted(d.glob("*.md")):
+        if path.name == "index.md":
+            continue
+        rel = path.relative_to(root)
+        try:
+            meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
+            _check_keys(meta, VALUE_KEYS)
+            value = meta.get("value")
+            if isinstance(value, bool):
+                value = "true" if value else "false"
+            if value not in VALUES:
+                raise _Bad(f"'value' must be one of {', '.join(VALUES)}")
+            cases = []
+            raw_cases = meta.get("cases")
+            if value == "independent":
+                if not isinstance(raw_cases, list) or len(raw_cases) < 2:
+                    raise _Bad("an independent value lists at least two 'cases'")
+                for cs in raw_cases:
+                    if not isinstance(cs, dict) or set(cs) - CASE_KEYS or not isinstance(cs.get("value"), bool):
+                        raise _Bad("each case is {axioms: [<axiom literal>, ...], value: true|false}")
+                    cases.append(Case(_str_list(cs, "axioms"), cs["value"]))
+            elif raw_cases is not None:
+                raise _Bad("'cases' only goes with value: independent")
+            status, lean, proof = _status_fields(meta)
+            sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
+                                         vbody, path)
+        except _Bad as exc:
+            c.problems.append(f"{rel}: {exc}")
+
+
+# ---------------------------------------------------------------------------
+# Unit propagation with derivations
+
+
+@dataclass(frozen=True)
+class Derivation:
+    """How a value was obtained: asserted (``theorem`` None) or by a theorem from premises."""
+
+    value: bool
+    status: str
+    theorem: str | None = None
+    premises: tuple[tuple[str, str, bool], ...] = ()  # (subject, property, value)
+    recorded: bool = False  # asserted in a value file of the subject
+
+    @property
+    def asserted(self) -> bool:
+        return self.theorem is None
+
+
+@dataclass
+class Row:
+    """Derived values of one subject (a space id or an expression), with derivations."""
+
+    subject: str
+    derivations: dict[str, Derivation] = field(default_factory=dict)
+    contradictions: list[str] = field(default_factory=list)
+
+    @property
+    def values(self) -> dict[str, bool]:
+        return {p: d.value for p, d in self.derivations.items()}
+
+    def get(self, prop: str) -> bool | None:
+        d = self.derivations.get(prop)
+        return None if d is None else d.value
+
+
+def weakest(statuses: Iterable[str]) -> str:
+    return min(statuses, key=lambda s: STATUS_RANK[s], default="lean")
+
+
+GroundClause = tuple[str, str, tuple[tuple[str, str, bool], ...]]  # (theorem id, status, literals)
+
+
+def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause]) -> tuple[dict, list[str]]:
+    """Unit propagation over ground clauses (disjunctions of (subject, property, value))."""
+    known: dict[tuple[str, str], Derivation] = dict(facts)
+    problems: list[str] = []
+    changed = True
+    while changed:
+        changed = False
+        for tid, status, lits in clauses:
+            open_lits = []
+            satisfied = False
+            for s, p, v in lits:
+                d = known.get((s, p))
+                if d is None:
+                    open_lits.append((s, p, v))
+                elif d.value == v:
+                    satisfied = True
+                    break
+            if satisfied:
+                continue
+            premises = tuple((s, p, not v) for s, p, v in lits if (s, p, v) not in open_lits)
+            if not open_lits:
+                msg = f"{tid} is violated by " + ", ".join(f"{s}:{literal_str((p, v))}" for s, p, v in premises)
+                if msg not in problems:
+                    problems.append(msg)
+                continue
+            if len(open_lits) == 1:
+                s, p, v = open_lits[0]
+                st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
+                known[(s, p)] = Derivation(v, st, tid, premises)
+                changed = True
+    return known, problems
+
+
+def _implication_ground(theorems: Iterable[Theorem], subject: str) -> list[GroundClause]:
+    return [(t.id, t.status, tuple((subject, p, v) for p, v in t.implication_clause())) for t in theorems]
+
+
+def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[str]) -> list[GroundClause]:
+    out = []
+    for t in theorems:
+        for cl in t.clauses:
+            lits = []
+            for role, p, v in cl:
+                if role == "result":
+                    lits.append((result, p, v))
+                else:
+                    k = int(role[3:]) - 1
+                    if k >= len(args):
+                        break
+                    lits.append((args[k], p, v))
+            else:
+                out.append((t.id, t.status, tuple(lits)))
+    return out
+
+
+def _asserted_facts(sp: Space) -> dict[tuple[str, str], Derivation]:
+    out = {}
+    for p, v in sp.values.items():
+        b = v.bool_value
+        if b is not None and v.status in STATUS_RANK:
+            out[(sp.id, p)] = Derivation(b, v.status, recorded=True)
+    return out
+
+
+def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
+             axioms: Iterable[str]) -> Row:
+    axioms = tuple(axioms)
+    facts: dict[tuple[str, str], Derivation] = dict(own)
+    for a in args:
+        for p, d in a.derivations.items():
+            facts.setdefault((a.subject, p), d)
+    clauses = _implication_ground(c.implications(axioms), subject)
+    if operator is not None:
+        clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args])
+    known, problems = propagate(facts, clauses)
+    row = Row(subject)
+    for (s, p), d in known.items():
+        if s == subject:
+            row.derivations[p] = d
+    row.contradictions = problems
+    return row
+
+
+def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = ()) -> Row:
+    """The full derived row of a space (theorems whose axioms are among ``axioms``)."""
+    axioms = tuple(sorted(axioms))
+    cache = c._rows
+    key = (sid, axioms)
+    if key in cache:
+        return cache[key]
+    if sid in _stack:
+        raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
+    sp = c.spaces[sid]
+    args = [space_row(c, a, axioms, _stack + (sid,)) for a in sp.args if a in c.spaces]
+    row = _combine(sid, _asserted_facts(sp), args, sp.operator, c, axioms)
+    cache[key] = row
+    return row
+
+
+# ---------------------------------------------------------------------------
+# Expressions
+
+Expr = Any  # a space id (str) or (operator id, (Expr, ...))
+
+
+def expr_str(e: Expr) -> str:
+    if isinstance(e, str):
+        return e
+    op, args = e
+    return f"{op}(" + ", ".join(expr_str(a) for a in args) + ")"
+
+
+def expr_json(e: Expr) -> Any:
+    if isinstance(e, str):
+        return e
+    return {"operator": e[0], "args": [expr_json(a) for a in e[1]]}
+
+
+def expr_spaces(e: Expr) -> list[str]:
+    if isinstance(e, str):
+        return [e]
+    return [s for a in e[1] for s in expr_spaces(a)]
+
+
+def parse_expr(text: str) -> Expr:
+    """Parse ``op(a, op(b, c))`` style expressions."""
+    tokens = re.findall(r"[a-z0-9-]+|[(),]", text)
+    pos = 0
+
+    def parse() -> Expr:
+        nonlocal pos
+        if pos >= len(tokens):
+            raise ValueError(f"unexpected end of expression {text!r}")
+        name = tokens[pos]
+        pos += 1
+        if pos < len(tokens) and tokens[pos] == "(":
+            pos += 1
+            args = [parse()]
+            while tokens[pos] == ",":
+                pos += 1
+                args.append(parse())
+            if tokens[pos] != ")":
+                raise ValueError(f"expected ')' in {text!r}")
+            pos += 1
+            return (name, tuple(args))
+        return name
+
+    e = parse()
+    if pos != len(tokens):
+        raise ValueError(f"trailing input in expression {text!r}")
+    return e
+
+
+def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
+    """The row of an expression: leaves are space rows; operator nodes use the operator's transfer
+    theorems and the implications. Properties the rules do not determine are absent (unknown)."""
+    if isinstance(e, str):
+        return space_row(c, e, axioms)
+    op, args = e
+    rows = [evaluate(c, a, axioms) for a in args]
+    # Give each argument occurrence its own subject, so that sum(x, x) has two arguments.
+    renamed = []
+    for i, r in enumerate(rows, start=1):
+        rr = Row(f"{r.subject}#{i}" if any(r.subject == o.subject for o in rows[: i - 1]) else r.subject)
+        rr.derivations = dict(r.derivations)
+        renamed.append(rr)
+    return _combine(expr_str(e), {}, renamed, op, c, axioms)
+
+
+# ---------------------------------------------------------------------------
+# Validation
+
+
+@dataclass
+class References:
+    """The source layers and crosswalks that cross-ids are checked against (each optional)."""
+
+    book_properties: dict[str, set[str]] | None = None  # edition -> property ids
+    book_spaces: dict[str, set[int]] | None = None  # edition -> example numbers
+    bibliography: set[str] | None = None
+    pibase: Any = None  # PiBase
+    pibase_crosswalk: Any = None  # crosswalk.Crosswalk
+    mathlib_crosswalk: Any = None  # mathlib_crosswalk.MathlibCrosswalk
+
+
+def load_references() -> References:
+    """The real source layers and crosswalks."""
+    from .crosswalk import load_crosswalk
+    from .mathlib_crosswalk import load_mathlib_crosswalk
+    from .pibase import load_pibase
+    from .sources import load_source
+
+    books = {b: load_source(SOURCES_DIR / b) for b in BOOKS}
+    index = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
+    return References(
+        book_properties={b: {p.id for p in s.properties} for b, s in books.items()},
+        book_spaces={b: {sp.number for sp in s.spaces} for b, s in books.items()},
+        bibliography={e["id"] for e in index},
+        pibase=load_pibase(SOURCES_DIR / "pi-base"),
+        pibase_crosswalk=load_crosswalk(),
+        mathlib_crosswalk=load_mathlib_crosswalk(),
+    )
+
+
+def mathlib_declarations(mcw: Any) -> dict:
+    """Declaration name -> Decl (kind, module) for every declaration the Mathlib crosswalk records."""
+    from .mathlib_crosswalk import _all_decls
+
+    return _all_decls(mcw)
+
+
+def _axiom_refs(c: Content, refs: Iterable[str], where: str, problems: list[str]) -> None:
+    for a in refs:
+        aid = a[1:] if a.startswith("~") else a
+        if aid not in c.axioms:
+            problems.append(f"{where}: axiom {a!r} is not in content/axioms/")
+
+
+def _status_problems(where: str, status: str | None, lean: str | None, proof: str | None, problems: list[str]) -> None:
+    if status not in STATUSES:
+        problems.append(f"{where}: status {status!r} is not one of {', '.join(STATUSES)}")
+        return
+    if (status == "lean") != (lean is not None):
+        problems.append(f"{where}: 'lean' must be given exactly when status is lean")
+    if proof is not None and status != "lean":
+        problems.append(f"{where}: 'lean_proof' only goes with status lean")
+
+
+def validate_content(c: Content, refs: References | None = None) -> list[str]:
+    """Every problem with the content (empty when valid). Cross-ids are checked against ``refs``
+    where given."""
+    refs = refs or References()
+    problems = list(c.problems)
+    rel = lambda p: str(p.relative_to(c.root))  # noqa: E731
+
+    for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
+                        ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices)):
+        for i in table:
+            if not ID_RE.match(i):
+                problems.append(f"{kind} id {i!r} is not a kebab-case slug")
+    all_ids: dict[str, str] = {}
+    for kind, table in (("property", c.properties), ("space", c.spaces), ("theorem", c.theorems),
+                        ("operator", c.operators), ("axiom", c.axioms), ("slice", c.slices)):
+        for i in table:
+            if i in all_ids:
+                problems.append(f"id {i!r} is used by both a {all_ids[i]} and a {kind}")
+            all_ids.setdefault(i, kind)
+
+    mdecls = mathlib_declarations(refs.mathlib_crosswalk) if refs.mathlib_crosswalk is not None else None
+
+    # properties
+    for pid, p in c.properties.items():
+        where = rel(p.path)
+        x = p.cross_ids
+        book = x.get("steen-seebach")
+        if book is not None and refs.book_properties is not None:
+            if not any(book in ids for ids in refs.book_properties.values()):
+                problems.append(f"{where}: steen-seebach property {book!r} is in neither edition")
+        pb = x.get("pi-base")
+        if pb is not None:
+            if not isinstance(pb, str) or not PIBASE_P_RE.match(pb):
+                problems.append(f"{where}: pi-base id {pb!r} is not of the form P000000")
+            elif refs.pibase is not None and pb not in refs.pibase.properties:
+                problems.append(f"{where}: pi-base property {pb} is not in the snapshot")
+            if book is not None and refs.pibase_crosswalk is not None:
+                m = refs.pibase_crosswalk.properties.get(book)
+                if m is None or [q for q, _ in m.pibase] != [pb] or not all(v for _, v in m.pibase):
+                    problems.append(f"{where}: the book--pi-Base crosswalk does not map {book!r} to exactly {pb}")
+        ml = x.get("mathlib")
+        if ml is not None and mdecls is not None:
+            if ml not in mdecls:
+                problems.append(f"{where}: Mathlib declaration {ml!r} is not recorded in the Mathlib crosswalk")
+            if book is not None:
+                m = refs.mathlib_crosswalk.properties.get(book)
+                if m is None or m.expression != p.lean:
+                    problems.append(f"{where}: lean {p.lean!r} differs from the Mathlib crosswalk's expression "
+                                    f"for {book!r} ({None if m is None else m.expression!r})")
+        if p.lean is not None and not re.search(r"(?<![\w.'])X(?![\w'])", p.lean):
+            problems.append(f"{where}: lean expression {p.lean!r} does not mention the space variable X")
+
+    # operators
+    for oid, o in c.operators.items():
+        if o.lean is not None:
+            for i in range(1, o.arity + 1):
+                if f"{{arg{i}}}" not in o.lean:
+                    problems.append(f"{rel(o.path)}: lean template {o.lean!r} does not use {{arg{i}}}")
+
+    # theorems
+    for tid, t in c.theorems.items():
+        where = rel(t.path)
+        _status_problems(where, t.status, t.lean, t.lean_proof, problems)
+        _axiom_refs(c, t.axioms, where, problems)
+        if t.lean is not None and t.lean != "instance" and t.lean_proof is None and not re.fullmatch(r"[\w.'₀-₉]+", t.lean):
+            problems.append(f"{where}: lean {t.lean!r} is neither 'instance' nor a declaration name")
+        for pid in sorted(t.properties()):
+            if pid not in c.properties:
+                problems.append(f"{where}: unknown property {pid!r}")
+        if t.kind == "implication":
+            props = [p for p, _ in t.hypotheses]
+            if len(set(props)) != len(props) or (t.conclusion is not None and t.conclusion[0] in props):
+                problems.append(f"{where}: a property occurs twice")
+        else:
+            op = c.operators.get(t.operator)
+            if op is None:
+                problems.append(f"{where}: unknown operator {t.operator!r}")
+            else:
+                for cl in t.clauses:
+                    for role, _, _ in cl:
+                        if role != "result" and int(role[3:]) > op.arity:
+                            problems.append(f"{where}: {role} exceeds the arity {op.arity} of {op.id}")
+        x = t.cross_ids
+        pbs = x.get("pi-base") or []
+        if not isinstance(pbs, list) or not all(isinstance(i, str) and PIBASE_T_RE.match(i) for i in pbs):
+            problems.append(f"{where}: cross_ids.pi-base must be a list of T000000 ids")
+        elif refs.pibase is not None:
+            for i in pbs:
+                if i not in refs.pibase.theorems:
+                    problems.append(f"{where}: pi-base theorem {i} is not in the snapshot")
+        ml = x.get("mathlib")
+        if ml is not None and mdecls is not None and ml not in mdecls:
+            problems.append(f"{where}: Mathlib declaration {ml!r} is not recorded in the Mathlib crosswalk")
+        _source_refs(t.sources, where, refs, problems)
+
+    # spaces
+    for sid, sp in c.spaces.items():
+        where = rel(sp.path)
+        _axiom_refs(c, sp.requires, where, problems)
+        if sp.operator is not None:
+            op = c.operators.get(sp.operator)
+            if op is None:
+                problems.append(f"{where}: unknown operator {sp.operator!r}")
+            elif len(sp.args) != op.arity:
+                problems.append(f"{where}: {op.id} takes {op.arity} argument(s), got {len(sp.args)}")
+            for a in sp.args:
+                if a not in c.spaces:
+                    problems.append(f"{where}: unknown argument space {a!r}")
+        x = sp.cross_ids
+        nums = x.get("steen-seebach")
+        if nums is not None:
+            if not isinstance(nums, list) or not all(isinstance(n, int) and not isinstance(n, bool) for n in nums):
+                problems.append(f"{where}: cross_ids.steen-seebach must be a list of example numbers")
+                nums = []
+            elif refs.book_spaces is not None:
+                for n in nums:
+                    if not any(n in s for s in refs.book_spaces.values()):
+                        problems.append(f"{where}: no book example #{n}")
+        pb = x.get("pi-base")
+        if pb is not None:
+            if not isinstance(pb, str) or not PIBASE_S_RE.match(pb):
+                problems.append(f"{where}: pi-base id {pb!r} is not of the form S000000")
+            elif refs.pibase is not None and pb not in refs.pibase.spaces:
+                problems.append(f"{where}: pi-base space {pb} is not in the snapshot")
+            if refs.pibase_crosswalk is not None:
+                for n in nums or []:
+                    m = refs.pibase_crosswalk.spaces.get(n)
+                    if m is not None and m.pibase and pb not in m.pibase:
+                        problems.append(f"{where}: the book--pi-Base crosswalk maps #{n} to {', '.join(m.pibase)}, not {pb}")
+        for pid, v in sp.values.items():
+            vw = rel(v.path)
+            if pid not in c.properties:
+                problems.append(f"{vw}: unknown property {pid!r}")
+            if v.value == "unknown":
+                if v.status is not None or v.lean is not None:
+                    problems.append(f"{vw}: an unknown (open) value has no status or lean")
+                if len(v.body.strip()) < 20:
+                    problems.append(f"{vw}: an unknown value needs a note saying what is known and what would settle it")
+                continue
+            _status_problems(vw, v.status, v.lean, v.lean_proof, problems)
+            if v.status == "lean" and sp.lean is None:
+                problems.append(f"{vw}: status lean, but the space has no lean type")
+            if v.status == "claimed" and not v.sources:
+                problems.append(f"{vw}: a claimed value must cite its sources")
+            for cs in v.cases:
+                _axiom_refs(c, cs.axioms, vw, problems)
+            if v.value == "independent" and len({cs.value for cs in v.cases}) < 2:
+                problems.append(f"{vw}: an independent value needs cases with both values")
+            _source_refs(v.sources, vw, refs, problems)
+
+    # derivations: no contradictions, no cycles; redundant assertions
+    for sid in c.spaces:
+        try:
+            row = space_row(c, sid)
+        except ValueError as exc:
+            problems.append(f"spaces/{sid}: {exc}")
+            continue
+        for msg in row.contradictions:
+            problems.append(f"spaces/{sid}: asserted values contradict the theorems: {msg}")
+        for pid, v in c.spaces[sid].values.items():
+            d = row.derivations.get(pid)
+            if v.value == "unknown" and d is not None:
+                problems.append(f"spaces/{sid}/{pid}.md: recorded as unknown, but {d.theorem} derives it")
+            if v.value == "independent" and d is not None:
+                problems.append(f"spaces/{sid}/{pid}.md: independent, but {d.theorem} derives it in ZFC")
+
+    # slices
+    for slid, s in c.slices.items():
+        where = rel(s.path)
+        for pid in s.properties:
+            if pid not in c.properties:
+                problems.append(f"{where}: unknown property {pid!r}")
+        if len(set(s.properties)) != len(s.properties):
+            problems.append(f"{where}: repeated property")
+        for b in s.base_spaces + (s.top_space,):
+            if b not in c.spaces:
+                problems.append(f"{where}: unknown space {b!r}")
+        if s.top_space not in s.base_spaces:
+            problems.append(f"{where}: top_space must be one of base_spaces")
+        if "sum" not in c.operators:
+            problems.append(f"{where}: the slice algorithm needs the operator 'sum'")
+    return problems
+
+
+def _source_refs(sources: Iterable[dict], where: str, refs: References, problems: list[str]) -> None:
+    if refs.bibliography is None:
+        return
+    for s in sources:
+        if s["source"] not in refs.bibliography:
+            problems.append(f"{where}: source {s['source']!r} is not in data/sources/index.yaml")
+
+
+# ---------------------------------------------------------------------------
+# The grid: every space x every property
+
+
+@dataclass
+class Cell:
+    space: str
+    property: str
+    value: str  # true / false / independent / unknown
+    status: str | None  # for a known value: the weakest status it depends on
+    derivation: Derivation | None
+    recorded_unknown: bool  # an explicit value: unknown file
+    sources: dict[str, Any]  # source id -> what it says (None: no comparable record)
+    flags: list[str]
+
+
+def _pibase_value(refs: References, sp: Space, p: Property, deductions: dict) -> Any:
+    pb = refs.pibase
+    s, q = sp.cross_ids.get("pi-base"), p.cross_ids.get("pi-base")
+    if pb is None or s is None or q is None or s not in pb.spaces:
+        return None
+    if s not in deductions:
+        deductions[s] = pb.deduce(s)
+    d = deductions[s]
+    v = d.values.get(q)
+    if v is None:
+        return {"value": "unknown"}
+    return {"value": "true" if v else "false", "asserted": q in pb.asserted(s)}
+
+
+def book_claims() -> dict[str, dict[tuple[int, str], Any]]:
+    """Edition -> (example number, property id) -> merged claim."""
+    from .merged import merged_view
+    from .sources import load_source
+
+    out = {}
+    for b in BOOKS:
+        out[b] = {(m.space, m.property): m for m in merged_view(load_source(SOURCES_DIR / b))}
+    return out
+
+
+_BOOK_VALUE = {"has": "true", "lacks": "false"}
+
+
+def grid(c: Content, refs: References | None = None, books: Mapping | None = None) -> list[Cell]:
+    """Every (space, property) cell, in content order, with what the sources say and flags."""
+    refs = refs or References()
+    deductions: dict = {}
+    cells = []
+    for sid, sp in c.spaces.items():
+        row = space_row(c, sid)
+        for pid, p in c.properties.items():
+            v = sp.values.get(pid)
+            d = row.derivations.get(pid)
+            recorded_unknown = v is not None and v.value == "unknown"
+            if v is not None and v.value == "independent":
+                value, status = "independent", v.status
+            elif d is not None:
+                value, status = ("true" if d.value else "false"), d.status
+            else:
+                value, status = "unknown", None
+            sources: dict[str, Any] = {}
+            flags: list[str] = []
+            if refs.pibase is not None:
+                pv = _pibase_value(refs, sp, p, deductions)
+                if pv is not None:
+                    sources["pi-base"] = pv
+                    _flag("pi-base", pv["value"], value, flags)
+            book_pid = p.cross_ids.get("steen-seebach")
+            if books is not None and book_pid is not None:
+                for edition in BOOKS:
+                    for n in sp.cross_ids.get("steen-seebach") or []:
+                        m = books[edition].get((n, book_pid))
+                        if m is None:
+                            continue
+                        bv = _BOOK_VALUE.get(str(m.status), str(m.status))
+                        sources[f"{edition}#{n}"] = {"value": bv, "marks": dict(m.marks)}
+                        _flag(f"{edition}#{n}", bv, value, flags)
+            if value == "unknown" and not recorded_unknown:
+                flags.append("unrecorded unknown")
+            cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags))
+    return cells
+
+
+def _flag(source: str, theirs: str, ours: str, flags: list[str]) -> None:
+    if theirs == "unknown":
+        return
+    if ours == "unknown":
+        flags.append(f"{source} says {theirs}, we have unknown")
+    elif theirs in ("true", "false") and ours in ("true", "false"):
+        if theirs != ours:
+            flags.append(f"{source} says {theirs}, we say {ours}")
+    elif theirs != ours:
+        flags.append(f"{source} says {theirs}, we say {ours}")
+
+
+def cell_json(cell: Cell) -> dict:
+    d = cell.derivation
+    out: dict[str, Any] = {"space": cell.space, "property": cell.property, "value": cell.value, "status": cell.status}
+    if d is not None:
+        out["derivation"] = (
+            {"asserted": True}
+            if d.asserted
+            else {"theorem": d.theorem, "premises": [f"{s}:{literal_str((p, v))}" for s, p, v in d.premises]}
+        )
+    if cell.recorded_unknown:
+        out["recorded_unknown"] = True
+    out["sources"] = cell.sources
+    out["flags"] = cell.flags
+    return out
+
+
+def grid_totals(cells: Iterable[Cell]) -> dict:
+    from collections import Counter
+
+    cells = list(cells)
+    by_value = Counter(c.value for c in cells)
+    by_status = Counter(c.status for c in cells if c.status is not None)
+    return {
+        "cells": len(cells),
+        "by_value": {v: by_value.get(v, 0) for v in VALUES},
+        "by_status": {s: by_status.get(s, 0) for s in STATUSES},
+        "asserted": sum(1 for c in cells if c.derivation is not None and c.derivation.asserted),
+        "derived": sum(1 for c in cells if c.derivation is not None and not c.derivation.asserted),
+        "flagged": sum(1 for c in cells if c.flags),
+    }
+
+
+def grid_problems(cells: Iterable[Cell]) -> list[str]:
+    """Completeness: an unknown cell must be recorded explicitly."""
+    return [f"spaces/{c.space}: {c.property} is unknown and not recorded as an open question"
+            for c in cells if c.value == "unknown" and not c.recorded_unknown]
+
+
+def main(argv: list[str] | None = None) -> int:
+    from .slices import main as slices_main
+
+    return slices_main(argv)
+
+
+if __name__ == "__main__":
+    import sys
+
+    sys.exit(main())

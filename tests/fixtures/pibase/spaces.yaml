@@ -1,0 +1,21 @@
+- uid: S000001
+  name: The point
+  counterexamples_id: 1
+  description: One point.
+- uid: S000002
+  name: The pair
+  aliases:
+  - Two points
+  description: Two points.
+- uid: S000003
+  name: Small triple
+  description: Three points.
+- uid: S000004
+  name: Lonely space
+  description: Nothing known.
+- uid: S000005
+  name: Large triple
+  ambiguous_construction: true
+  front_matter_comments:
+  - '# additional_axioms: CH'
+  description: Three large points.

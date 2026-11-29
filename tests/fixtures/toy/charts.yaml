@@ -1,0 +1,20 @@
+- id: main
+  title: Main chart
+  pages: [30, 31]
+  file: charts/main.csv
+  complete: true
+  columns:
+    - {property: wobbly, label: W}
+    - {property: sticky, label: S}
+    - {property: very-sticky, label: S+}
+  page_layout:
+    - {page: 30, rows: [1, 2], columns: [wobbly, very-sticky]}
+    - {page: 31, rows: [3, 4], columns: [wobbly, very-sticky]}
+- id: small
+  title: Small chart
+  pages: [32]
+  file: charts/small.csv
+  columns:
+    - {property: sticky, label: Sticky}
+    - {property: wobbly, label: Wobbly}
+    - {property: very-sticky, label: Very Sticky}

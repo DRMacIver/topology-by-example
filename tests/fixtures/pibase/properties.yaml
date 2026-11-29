@@ -1,0 +1,19 @@
+- uid: P000001
+  name: Wobbly
+  aliases:
+  - W
+  refs:
+  - zb: '0000.00001'
+    name: A Toy Reference
+  description: Every point wobbles.
+- uid: P000002
+  name: Sticky
+  description: Open sets adhere.
+- uid: P000003
+  name: Very sticky
+  description: Open sets adhere strongly.
+- uid: P000004
+  name: Smooth
+  extra:
+    slug: smooth
+  description: Nothing wobbles and everything sticks.

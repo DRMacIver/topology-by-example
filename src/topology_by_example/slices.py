@@ -1,0 +1,603 @@
+"""Slices of the canonical layer: the decision algorithm, its check, and the status roll-up.
+
+A slice (``content/slices/<id>.md``) is an ordered list of properties plus a library of base
+spaces. A *row* is a true/false assignment to the slice's properties, written as a string with
+one character per property in slice order (``1`` true, ``0`` false), e.g. ``101101``.
+
+:func:`decide` is the algorithm whose correctness is eventually to be proved in Lean:
+
+1. if the row violates a ZFC implication among the slice's properties, return ``refuted`` with
+   the smallest such implication (fewest literals, then id);
+2. otherwise, if the row is all true, return the designated top space;
+3. otherwise return the disjoint ``sum`` of the (ZFC) base spaces, other than the top space,
+   whose rows lie above the given row, when their AND is exactly the row (the canonical form);
+4. otherwise, if an implication needing extra axioms refutes the row and base spaces needing
+   axioms witness it, return the ``independent`` pair (schema only: no S1 row needs it);
+5. otherwise the row is ``unresolved`` (the slice check fails).
+
+:func:`check_slice` mirrors the eventual correctness theorem: every row gets a result; a
+refutation really violates the cited theorem; a witness expression evaluates, through the
+recorded transfer theorems and base rows, to exactly the row; and the base rows are exactly the
+meet-irreducible consistent rows plus the top row. :func:`pibase_crosscheck` compares the slice
+with pi-Base (the theory projected by :mod:`topology_by_example.enumerate`, and the spaces' rows).
+
+CLI (``python -m topology_by_example.content``)::
+
+    check [--no-sources]                     validate content/, check every slice, cross-check
+    decide --slice ID --row 101101           (or --row first-countable,~second-countable,...)
+    table --slice ID [--format text|json]    every row with its result
+    status --slice ID                        the status roll-up (JSON)
+    grid [--format text|json]                every space x property cell with sources and flags
+    space ID                                 a space's derived row with derivations
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any, Iterable, Sequence
+
+import yaml
+
+from . import REPO_ROOT
+from .content import (
+    CONTENT_DIR,
+    STATUSES,
+    Content,
+    Expr,
+    References,
+    Slice,
+    Theorem,
+    book_claims,
+    cell_json,
+    evaluate,
+    expr_json,
+    expr_spaces,
+    expr_str,
+    grid,
+    grid_problems,
+    grid_totals,
+    literal_str,
+    load_content,
+    load_references,
+    space_row,
+    validate_content,
+)
+
+DIFFERENCES_FILE = REPO_ROOT / "data" / "crosswalks" / "content--sources" / "differences.yaml"
+
+
+# ---------------------------------------------------------------------------
+# Rows
+
+
+def row_str(row: int, n: int) -> str:
+    return "".join("1" if row >> i & 1 else "0" for i in range(n))
+
+
+def parse_row(s: Slice, text: str) -> int:
+    """``101101`` or a comma-separated list of literals covering every slice property once."""
+    n = len(s.properties)
+    text = text.strip()
+    if text and set(text) <= {"0", "1"}:
+        if len(text) != n:
+            raise ValueError(f"row {text!r} has {len(text)} digits; slice {s.id} has {n} properties")
+        return sum(1 << i for i, ch in enumerate(text) if ch == "1")
+    seen: dict[str, bool] = {}
+    for tok in (t.strip() for t in text.split(",") if t.strip()):
+        neg = tok.startswith("~")
+        pid = tok[1:] if neg else tok
+        if pid not in s.properties:
+            raise ValueError(f"{pid!r} is not a property of slice {s.id}")
+        if pid in seen:
+            raise ValueError(f"{pid!r} given twice")
+        seen[pid] = not neg
+    missing = [p for p in s.properties if p not in seen]
+    if missing:
+        raise ValueError("missing literals for: " + ", ".join(missing))
+    return sum(1 << i for i, p in enumerate(s.properties) if seen[p])
+
+
+def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
+    """Implications all of whose properties are in the slice (ZFC ones, or the others)."""
+    props = set(s.properties)
+    return [t for t in c.theorems.values()
+            if t.kind == "implication" and t.properties() <= props and t.zfc == zfc]
+
+
+def violates(t: Theorem, s: Slice, row: int) -> bool:
+    idx = {p: i for i, p in enumerate(s.properties)}
+    return all(bool(row >> idx[p] & 1) == v for p, v in t.forbidden())
+
+
+def base_rows(c: Content, s: Slice) -> dict[str, int | None]:
+    """Each base space's row over the slice (None if some value is not determined)."""
+    out = {}
+    for b in s.base_spaces:
+        r = space_row(c, b)
+        vals = [r.get(p) for p in s.properties]
+        out[b] = None if any(v is None for v in vals) else sum(1 << i for i, v in enumerate(vals) if v)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# The algorithm
+
+
+@dataclass(frozen=True)
+class Refuted:
+    theorem: str
+    axioms: tuple[str, ...] = ()
+    kind: str = "refuted"
+
+
+@dataclass(frozen=True)
+class Witness:
+    expression: Expr
+    requires: tuple[str, ...] = ()
+    kind: str = "witness"
+
+
+@dataclass(frozen=True)
+class Independent:
+    """Realisable under one extension of ZFC, refutable under another (consistency is cited)."""
+
+    witness: Witness
+    refutation: Refuted
+    kind: str = "independent"
+
+
+@dataclass(frozen=True)
+class Unresolved:
+    reason: str
+    kind: str = "unresolved"
+
+
+Result = Refuted | Witness | Independent | Unresolved
+
+
+def _minimal(ts: Iterable[Theorem]) -> Theorem | None:
+    return min(ts, key=lambda t: (len(t.forbidden()), t.id), default=None)
+
+
+def sum_of(spaces: Sequence[str]) -> Expr:
+    e: Expr = spaces[0]
+    for b in spaces[1:]:
+        e = ("sum", (e, b))
+    return e
+
+
+def decide(c: Content, s: Slice, row: int) -> Result:
+    n = len(s.properties)
+    top = (1 << n) - 1
+    t = _minimal(x for x in slice_theorems(c, s) if violates(x, s, row))
+    if t is not None:
+        return Refuted(t.id)
+    if row == top:
+        return Witness(s.top_space, tuple(c.spaces[s.top_space].requires))
+    rows = base_rows(c, s)
+
+    def witness(spaces: Iterable[str]) -> Witness | None:
+        above = [b for b in spaces if b != s.top_space and rows[b] is not None and rows[b] & row == row]
+        meet = top
+        for b in above:
+            meet &= rows[b]
+        if not above or meet != row:
+            return None
+        req = tuple(sorted({a for b in above for a in c.spaces[b].requires}))
+        return Witness(sum_of(above), req)
+
+    w = witness(b for b in s.base_spaces if not c.spaces[b].requires)
+    if w is not None:
+        return w
+    cond_t = _minimal(x for x in slice_theorems(c, s, zfc=False) if violates(x, s, row))
+    cond_w = witness(s.base_spaces)
+    if cond_t is not None and cond_w is not None:
+        return Independent(cond_w, Refuted(cond_t.id, cond_t.axioms))
+    return Unresolved("no implication refutes the row and no sum of base spaces realises it")
+
+
+def pretty(e: Expr) -> str:
+    """A sum of spaces as ``a + b + c``; anything else as :func:`expr_str`."""
+    if isinstance(e, tuple) and e[0] == "sum" and all(isinstance(a, str) or a[0] == "sum" for a in e[1]):
+        return " + ".join(pretty(a) for a in e[1])
+    return expr_str(e)
+
+
+def result_json(r: Result) -> dict:
+    if isinstance(r, Refuted):
+        return {"kind": r.kind, "theorem": r.theorem, "axioms": list(r.axioms)}
+    if isinstance(r, Witness):
+        return {"kind": r.kind, "expression": expr_json(r.expression), "text": pretty(r.expression),
+                "requires": list(r.requires)}
+    if isinstance(r, Independent):
+        return {"kind": r.kind, "witness": result_json(r.witness), "refutation": result_json(r.refutation)}
+    return {"kind": r.kind, "reason": r.reason}
+
+
+def result_text(c: Content, r: Result) -> str:
+    if isinstance(r, Refuted):
+        t = c.theorems[r.theorem]
+        return f"refuted by {t.id} ({t.name})"
+    if isinstance(r, Witness):
+        return "witness " + pretty(r.expression) + (f" [requires {', '.join(r.requires)}]" if r.requires else "")
+    if isinstance(r, Independent):
+        return f"independent: {result_text(c, r.witness)}; {result_text(c, r.refutation)} under {', '.join(r.refutation.axioms)}"
+    return f"UNRESOLVED: {r.reason}"
+
+
+# ---------------------------------------------------------------------------
+# The slice check
+
+
+def consistent_rows(c: Content, s: Slice) -> list[int]:
+    ts = slice_theorems(c, s)
+    return [r for r in range(1 << len(s.properties)) if not any(violates(t, s, r) for t in ts)]
+
+
+def meet_irreducibles(rows: Sequence[int], n: int) -> list[int]:
+    top = (1 << n) - 1
+    present = set(rows)
+    out = []
+    for r in rows:
+        if r == top:
+            continue
+        meet = top
+        for q in present:
+            if q != r and q & r == r:
+                meet &= q
+        if meet != r:
+            out.append(r)
+    return out
+
+
+@dataclass
+class SliceReport:
+    slice: str
+    results: dict[int, Result]
+    problems: list[str] = field(default_factory=list)
+    notes: list[str] = field(default_factory=list)
+
+    @property
+    def ok(self) -> bool:
+        return not self.problems
+
+
+def check_slice(c: Content, s: Slice) -> SliceReport:
+    n = len(s.properties)
+    top = (1 << n) - 1
+    rep = SliceReport(s.id, {})
+    rows = base_rows(c, s)
+    for b, r in rows.items():
+        if r is None:
+            missing = [p for p in s.properties if space_row(c, b).get(p) is None]
+            rep.problems.append(f"base space {b}: undetermined on {', '.join(missing)}")
+    if rows.get(s.top_space) != top:
+        rep.problems.append(f"top space {s.top_space} does not have the all-true row")
+    for r in range(1 << n):
+        res = decide(c, s, r)
+        rep.results[r] = res
+        rs = row_str(r, n)
+        if isinstance(res, Unresolved):
+            rep.problems.append(f"{rs}: {res.reason}")
+        elif isinstance(res, Refuted):
+            if not violates(c.theorems[res.theorem], s, r):
+                rep.problems.append(f"{rs}: {res.theorem} does not refute it")
+        elif isinstance(res, Witness):
+            _check_witness(c, s, r, res, rep)
+        else:
+            _check_witness(c, s, r, res.witness, rep)
+            if not violates(c.theorems[res.refutation.theorem], s, r):
+                rep.problems.append(f"{rs}: {res.refutation.theorem} does not refute it")
+    cons = consistent_rows(c, s)
+    expected = set(meet_irreducibles(cons, n)) | {top}
+    have: dict[int, list[str]] = {}
+    for b, r in rows.items():
+        if r is not None and not c.spaces[b].requires:
+            have.setdefault(r, []).append(b)
+    for r, bs in sorted(have.items()):
+        if len(bs) > 1:
+            rep.problems.append(f"redundant base spaces with the same row {row_str(r, n)}: {', '.join(bs)}")
+        if r not in expected:
+            rep.problems.append(f"redundant base space(s) {', '.join(bs)}: row {row_str(r, n)} is not meet-irreducible")
+    for r in sorted(expected - set(have)):
+        rep.problems.append(f"no base space for the meet-irreducible row {row_str(r, n)}")
+    # redundant implications (implied by the others over the slice)
+    ts = slice_theorems(c, s)
+    for t in ts:
+        others = [u for u in ts if u is not t]
+        if all(any(violates(u, s, r) for u in others) for r in range(1 << n) if violates(t, s, r)):
+            rep.notes.append(f"implication {t.id} is implied by the others over the slice")
+    return rep
+
+
+def _check_witness(c: Content, s: Slice, r: int, w: Witness, rep: SliceReport) -> None:
+    n = len(s.properties)
+    rs = row_str(r, n)
+    for b in expr_spaces(w.expression):
+        if b not in s.base_spaces:
+            rep.problems.append(f"{rs}: witness uses {b}, not a base space")
+    ev = evaluate(c, w.expression)
+    for msg in ev.contradictions:
+        rep.problems.append(f"{rs}: evaluating {expr_str(w.expression)}: {msg}")
+    for i, p in enumerate(s.properties):
+        v = ev.get(p)
+        want = bool(r >> i & 1)
+        if v is None:
+            rep.problems.append(f"{rs}: {expr_str(w.expression)} leaves {p} undetermined")
+        elif v != want:
+            rep.problems.append(f"{rs}: {expr_str(w.expression)} has {literal_str((p, v))}")
+
+
+# ---------------------------------------------------------------------------
+# Cross-check against pi-Base and the books
+
+
+def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
+    """Differences between the slice and pi-Base's theory projected onto the slice's properties
+    (consistent rows, clause set) and the implications' pi-Base citations (which must refute the
+    assignment the implication forbids). Each a dict {slice, source, kind, subject, ours, theirs}.
+    Space rows are compared cell by cell in the grid (:func:`source_differences`)."""
+    from .enumerate import project
+    from .pibase import Atom, refute
+
+    pb = refs.pibase
+    n = len(s.properties)
+    out: list[dict] = []
+
+    def diff(kind: str, subject: str, ours: Any, theirs: Any) -> None:
+        out.append({"slice": s.id, "source": "pi-base", "kind": kind, "subject": subject, "ours": ours, "theirs": theirs})
+
+    pids = [c.properties[p].cross_ids.get("pi-base") for p in s.properties]
+    if any(q is None for q in pids):
+        diff("columns", s.id, "all properties", "some property has no pi-base cross-id")
+        return out
+    proj = project(pb.theorem_list(), [Atom(q, True) for q in pids])
+    ours = consistent_rows(c, s)
+    if sorted(proj.consistent) != ours:
+        only_ours = sorted(set(ours) - set(proj.consistent))
+        only_theirs = sorted(set(proj.consistent) - set(ours))
+        diff("consistent-rows", s.id, [row_str(r, n) for r in only_ours], [row_str(r, n) for r in only_theirs])
+    idx = {p: i for i, p in enumerate(s.properties)}
+    our_clauses = {frozenset((idx[p], v) for p, v in t.forbidden()): t.id for t in slice_theorems(c, s)}
+    their_clauses = {frozenset(cl.literals): cl.theorems for cl in proj.clauses}
+    fmt = lambda k: ", ".join(literal_str((s.properties[i], v)) for i, v in sorted(k))  # noqa: E731
+    for k in sorted(set(our_clauses) - set(their_clauses), key=sorted):
+        diff("clause", our_clauses[k], f"forbids {fmt(k)}", None)
+    for k in sorted(set(their_clauses) - set(our_clauses), key=sorted):
+        diff("clause", fmt(k), None, f"forbids {fmt(k)} by {', '.join(their_clauses[k])}")
+    for t in slice_theorems(c, s):
+        cites = t.cross_ids.get("pi-base") or []
+        lits = {c.properties[p].cross_ids["pi-base"]: v for p, v in t.forbidden()}
+        if not cites or refute([pb.theorems[i] for i in cites if i in pb.theorems], lits) is None:
+            diff("citation", t.id, cites, "the cited theorems do not refute the forbidden assignment")
+    return out
+
+
+def source_differences(c: Content, cells: Iterable) -> list[dict]:
+    """One entry per flagged grid cell."""
+    return [{"slice": None, "source": "grid", "kind": "cell", "subject": f"{cell.space}/{cell.property}",
+             "ours": cell.value, "theirs": "; ".join(cell.flags)} for cell in cells if cell.flags]
+
+
+def load_pinned(path: Path = DIFFERENCES_FILE) -> list[dict]:
+    if not path.is_file():
+        return []
+    return yaml.safe_load(path.read_text(encoding="utf-8")) or []
+
+
+def _key(d: dict) -> tuple:
+    return (d.get("slice"), d.get("source"), d["kind"], d["subject"], json.dumps(d.get("ours")),
+            json.dumps(d.get("theirs")))
+
+
+def compare_pinned(computed: list[dict], pinned: list[dict]) -> list[str]:
+    a, b = {_key(d) for d in computed}, {_key(d) for d in pinned}
+    out = [f"unpinned difference: {k}" for k in sorted(a - b, key=str)]
+    out += [f"pinned difference no longer occurs: {k}" for k in sorted(b - a, key=str)]
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Status roll-up
+
+
+def _slice_spaces(c: Content, s: Slice) -> list[str]:
+    out: list[str] = []
+
+    def add(sid: str) -> None:
+        if sid in out or sid not in c.spaces:
+            return
+        for a in c.spaces[sid].args:
+            add(a)
+        out.append(sid)
+
+    for b in s.base_spaces:
+        add(b)
+    return out
+
+
+def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells: Sequence | None = None) -> dict:
+    report = report or check_slice(c, s)
+    props = set(s.properties)
+    ops = {c.spaces[x].operator for x in _slice_spaces(c, s) if c.spaces[x].operator} | {"sum"}
+    theorems = [t for t in slice_theorems(c, s)] + [
+        t for t in c.theorems.values() if t.kind == "transfer" and t.operator in ops and t.properties() <= props
+    ]
+    values = [v for x in _slice_spaces(c, s) for p, v in c.spaces[x].values.items() if p in props]
+
+    def by_status(items) -> dict:
+        return {st: sum(1 for i in items if i.status == st) for st in STATUSES}
+
+    kinds = {}
+    for k in ("refuted", "witness", "independent", "unresolved"):
+        kinds[k] = sum(1 for r in report.results.values() if r.kind == k)
+    out = {
+        "slice": s.id,
+        "name": s.name,
+        "properties": list(s.properties),
+        "base_spaces": list(s.base_spaces),
+        "spaces": _slice_spaces(c, s),
+        "rows": {"total": len(report.results), **kinds},
+        "check": {"ok": report.ok, "problems": report.problems, "notes": report.notes},
+        "theorems": {
+            "total": len(theorems),
+            "implication": by_status([t for t in theorems if t.kind == "implication"]),
+            "transfer": by_status([t for t in theorems if t.kind == "transfer"]),
+            "by_status": by_status(theorems),
+        },
+        "asserted_values": {"total": len(values), "by_status": by_status(values)},
+        "remaining_for_lean": {
+            "theorems": sorted(t.id for t in theorems if t.status != "lean"),
+            "values": sorted(f"{v.space}/{v.property}" for v in values if v.status != "lean"),
+            "algorithm_correctness": "not formalised",
+        },
+    }
+    if cells is not None:
+        sl_cells = [x for x in cells if x.property in props and x.space in set(out["spaces"])]
+        out["grid"] = grid_totals(sl_cells)
+        out["grid_all"] = grid_totals(cells)
+    return out
+
+
+# ---------------------------------------------------------------------------
+# CLI
+
+
+def _grid_text(cells: Sequence) -> str:
+    lines = []
+    for cell in cells:
+        d = cell.derivation
+        how = "" if d is None else (" asserted" if d.asserted else f" by {d.theorem}")
+        src = "; ".join(f"{k}={v['value']}" for k, v in cell.sources.items())
+        flag = f"  !! {'; '.join(cell.flags)}" if cell.flags else ""
+        lines.append(f"{cell.space:22} {cell.property:18} {cell.value:11} {cell.status or '-':8}{how}"
+                     + (f"  [{src}]" if src else "") + flag)
+    return "\n".join(lines) + "\n"
+
+
+def run_check(c: Content, refs: References | None, with_sources: bool = True) -> tuple[list[str], list[str]]:
+    """(problems, info lines) of the full check."""
+    problems = validate_content(c, refs)
+    info = [f"content: {len(c.properties)} properties, {len(c.spaces)} spaces, {len(c.operators)} operators, "
+            f"{len(c.theorems)} theorems, {len(c.axioms)} axioms, {len(c.slices)} slices"]
+    if problems:
+        return problems, info
+    books = book_claims() if with_sources else None
+    cells = grid(c, refs if with_sources else None, books)
+    problems += grid_problems(cells)
+    totals = grid_totals(cells)
+    info.append(f"grid: {totals['cells']} cells; values {totals['by_value']}; statuses {totals['by_status']}; "
+                f"{totals['flagged']} flagged")
+    computed = []
+    for s in c.slices.values():
+        rep = check_slice(c, s)
+        kinds = {k: sum(1 for r in rep.results.values() if r.kind == k) for k in ("refuted", "witness", "independent")}
+        info.append(f"slice {s.id}: {len(rep.results)} rows, {kinds}; check {'passed' if rep.ok else 'FAILED'}")
+        info += [f"  note: {x}" for x in rep.notes]
+        problems += [f"slice {s.id}: {x}" for x in rep.problems]
+        if with_sources and refs is not None and refs.pibase is not None:
+            computed += pibase_crosscheck(c, s, refs)
+    if with_sources:
+        computed += source_differences(c, cells)
+        diffs = compare_pinned(computed, load_pinned())
+        problems += diffs
+        info.append(f"source differences: {len(computed)} (pinned in {DIFFERENCES_FILE.relative_to(REPO_ROOT)})")
+    return problems, info
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(prog="python -m topology_by_example.content", description=__doc__.splitlines()[0])
+    ap.add_argument("--content", type=Path, default=CONTENT_DIR)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    p = sub.add_parser("check", help="validate content/, check every slice, cross-check with the sources")
+    p.add_argument("--no-sources", action="store_true", help="skip the source layers and crosswalks")
+    p = sub.add_parser("decide", help="run the algorithm on one row")
+    p.add_argument("--slice", required=True)
+    p.add_argument("--row", required=True, help="e.g. 101101, or first-countable,~second-countable,...")
+    p.add_argument("--format", choices=["text", "json"], default="text")
+    p = sub.add_parser("table", help="every row of a slice with its result")
+    p.add_argument("--slice", required=True)
+    p.add_argument("--format", choices=["text", "json"], default="text")
+    p = sub.add_parser("status", help="status roll-up of a slice (JSON)")
+    p.add_argument("--slice", required=True)
+    p = sub.add_parser("grid", help="every space x property cell")
+    p.add_argument("--format", choices=["text", "json"], default="text")
+    p = sub.add_parser("space", help="a space's derived row with derivations")
+    p.add_argument("id")
+    args = ap.parse_args(argv)
+
+    c = load_content(args.content)
+    if args.cmd == "check":
+        refs = None if args.no_sources else load_references()
+        problems, info = run_check(c, refs, not args.no_sources)
+        print("\n".join(info))
+        for x in problems:
+            print("PROBLEM:", x)
+        print(f"{len(problems)} problem(s)" if problems else "content check passed")
+        return 1 if problems else 0
+    problems = validate_content(c)
+    if problems:
+        print("\n".join(problems))
+        print(f"{len(problems)} problem(s); run `check`")
+        return 1
+    if args.cmd == "grid":
+        cells = grid(c, load_references(), book_claims())
+        if args.format == "json":
+            sys.stdout.write(json.dumps({"totals": grid_totals(cells), "cells": [cell_json(x) for x in cells]},
+                                        indent=2, ensure_ascii=False) + "\n")
+        else:
+            sys.stdout.write(_grid_text(cells))
+            print(json.dumps(grid_totals(cells)))
+        return 0
+    if args.cmd == "space":
+        if args.id not in c.spaces:
+            ap.error(f"unknown space {args.id!r}")
+        row = space_row(c, args.id)
+        for pid in c.properties:
+            d = row.derivations.get(pid)
+            if d is None:
+                print(f"{pid:20} unknown")
+            elif d.asserted:
+                print(f"{pid:20} {str(d.value).lower():6} {d.status:8} asserted")
+            else:
+                prem = ", ".join(f"{s}:{literal_str((q, v))}" for s, q, v in d.premises)
+                print(f"{pid:20} {str(d.value).lower():6} {d.status:8} by {d.theorem} from {prem}")
+        return 0
+    if args.slice not in c.slices:
+        ap.error(f"unknown slice {args.slice!r}; known: {', '.join(c.slices)}")
+    s = c.slices[args.slice]
+    n = len(s.properties)
+    if args.cmd == "decide":
+        try:
+            row = parse_row(s, args.row)
+        except ValueError as exc:
+            ap.error(str(exc))
+        res = decide(c, s, row)
+        if args.format == "json":
+            print(json.dumps({"row": row_str(row, n), **result_json(res)}, ensure_ascii=False))
+        else:
+            print(f"{row_str(row, n)}: {result_text(c, res)}")
+        return 0
+    if args.cmd == "table":
+        rep = check_slice(c, s)
+        if args.format == "json":
+            print(json.dumps({"slice": s.id, "properties": list(s.properties),
+                              "rows": [{"row": row_str(r, n), **result_json(x)} for r, x in rep.results.items()]},
+                             indent=2, ensure_ascii=False))
+        else:
+            print("  ".join(f"{chr(97 + i)}={p}" for i, p in enumerate(s.properties)))
+            for r, x in rep.results.items():
+                print(f"{row_str(r, n)}  {result_text(c, x)}")
+            print(f"slice check: {'passed' if rep.ok else 'FAILED'}")
+            for x in rep.problems:
+                print("PROBLEM:", x)
+        return 0 if rep.ok else 1
+    if args.cmd == "status":
+        cells = grid(c, load_references(), book_claims())
+        print(json.dumps(status_rollup(c, s, cells=cells), indent=2, ensure_ascii=False))
+        return 0
+    return 2

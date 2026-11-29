@@ -1,0 +1,22 @@
+# Synthetic toy data for tests (not from any book).
+- id: wobbly
+  name: Wobbly
+  aliases: [W]
+  defined: {section: "1", page: 3}
+  summary: Every point wobbles.
+- id: sticky
+  name: Sticky
+  aliases: []
+  defined: {section: "1", page: 4}
+  summary: Open sets adhere.
+- id: very-sticky
+  name: Very sticky
+  aliases: [S+]
+  defined: {section: "2", page: 7}
+  summary: Open sets adhere strongly.
+  notes: Implies sticky.
+- id: fuzzy
+  name: Fuzzy
+  aliases: []
+  defined: null
+  summary: Not charted.

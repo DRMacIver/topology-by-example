@@ -1,0 +1,20 @@
+- book: wobbly
+  relation: same
+  pibase: [P000001]
+  pibase_names: [Wobbly]
+  note: Same.
+- book: sticky
+  relation: same
+  pibase: [P000002]
+  pibase_names: [Sticky]
+  note: Same.
+- book: very-sticky
+  relation: conjunction
+  pibase: [P000003, ~P000004]
+  pibase_names: [Very sticky, not Smooth]
+  warning: A trap.
+  note: Very sticky and not smooth.
+- book: fuzzy
+  relation: absent
+  pibase: []
+  note: Absent.

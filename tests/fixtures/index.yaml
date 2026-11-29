@@ -1,0 +1,11 @@
+# Synthetic bibliography for tests. Extra fields (series, lccn) are tolerated.
+- id: toy
+  kind: charts
+  authors: [A. Nonymous]
+  title: A Toy Book
+  edition: null
+  year: null
+  publisher: null
+  isbn: null
+  series: Toy Series
+  lccn: null

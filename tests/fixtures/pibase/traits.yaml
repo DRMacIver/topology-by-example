@@ -1,0 +1,24 @@
+- space: S000001
+  property: P000001
+  value: true
+  proof: It wobbles.
+- space: S000001
+  property: P000003
+  value: true
+  proof: Very sticky.
+- space: S000002
+  property: P000001
+  value: false
+  proof: Does not wobble.
+- space: S000002
+  property: P000002
+  value: true
+  proof: Sticks.
+- space: S000003
+  property: P000002
+  value: false
+  proof: Does not stick.
+- space: S000005
+  property: P000002
+  value: true
+  proof: Sticks.
