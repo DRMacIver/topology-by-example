@@ -1,0 +1,239 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Order.Filter.Curry
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.DiscreteSubset
+public import Mathlib.Topology.Separation.Regular
+public import Mathlib.Topology.Sequences
+
+/-!
+# The Arens–Fort space
+
+In this file we define `TopologyByExample.ArensFort`, the Arens–Fort space. Its underlying set is
+`ℕ × ℕ`. Write `p = (0, 0)` (`ArensFort.basePoint`) and call `{m} × ℕ` the `m`-th column. A set
+`s` is open if `p ∉ s`, or if `p ∈ s` and, for all but finitely many `m`, all but finitely many
+points of the `m`-th column lie in `s`.
+
+The topology is `nhdsAdjoint p F`, where `F` (`ArensFort.columnFilter`) is the image of the curried
+filter `cofinite.curry cofinite` on `ℕ × ℕ`: every point other than `p` is isolated, and the
+neighbourhood filter of `p` is `pure p ⊔ F`.
+
+It is a countable Hausdorff space (so separable and Lindelöf), and it is regular and normal, but
+it is not compact and not first countable. In fact it is not even a sequential space: no sequence
+of points other than `p` converges to `p`, so `{p}ᶜ` is sequentially closed, but it is not closed.
+
+## Main definitions
+
+* `TopologyByExample.ArensFort`: the Arens–Fort space, a type synonym for `ℕ × ℕ`.
+* `TopologyByExample.ArensFort.equivProd`: the identity equivalence with `ℕ × ℕ`.
+* `TopologyByExample.ArensFort.basePoint`: the special point `(0, 0)`.
+* `TopologyByExample.ArensFort.columnFilter`: the filter of sets containing all but finitely many
+  points of all but finitely many columns.
+
+## Main results
+
+* `TopologyByExample.ArensFort.isOpen_iff`, `TopologyByExample.ArensFort.isOpen_iff_finite`:
+  characterisations of the open sets.
+* `TopologyByExample.ArensFort.nhds_basePoint`, `TopologyByExample.ArensFort.nhds_of_ne`: the
+  neighbourhood filters.
+* Instances: `Countable`, `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `T2Space`,
+  `RegularSpace`, `NormalSpace`.
+* `TopologyByExample.ArensFort.not_compactSpace`.
+* `TopologyByExample.ArensFort.not_tendsto_basePoint`: no sequence avoiding `p` converges to `p`.
+* `TopologyByExample.ArensFort.basePoint_mem_closure_compl`: `p` lies in the closure of `{p}ᶜ`.
+* `TopologyByExample.ArensFort.not_sequentialSpace`,
+  `TopologyByExample.ArensFort.not_frechetUrysohnSpace`,
+  `TopologyByExample.ArensFort.not_firstCountableTopology`.
+
+## References
+
+* [L. A. Steen and J. A. Seebach, *Counterexamples in Topology*][steen-seebach], Example 26.
+
+## Tags
+
+Arens–Fort space, counterexample, first countable, sequential space
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+open Set Filter Topology
+
+namespace TopologyByExample
+
+/-- The Arens–Fort space: `ℕ × ℕ`, in which a set is open if it does not contain `(0, 0)`, or if
+it contains `(0, 0)` and all but finitely many points of all but finitely many columns
+`{m} × ℕ`. -/
+def ArensFort : Type := ℕ × ℕ
+
+namespace ArensFort
+
+/-- The identity equivalence between the Arens–Fort space and `ℕ × ℕ`. -/
+def equivProd : ArensFort ≃ ℕ × ℕ := Equiv.refl _
+
+instance : Countable ArensFort := inferInstanceAs (Countable (ℕ × ℕ))
+
+instance : DecidableEq ArensFort := inferInstanceAs (DecidableEq (ℕ × ℕ))
+
+/-- The special point `(0, 0)` of the Arens–Fort space, the only point that is not isolated. -/
+def basePoint : ArensFort := equivProd.symm (0, 0)
+
+/-- The filter on the Arens–Fort space of sets containing all but finitely many points of all
+but finitely many columns. -/
+def columnFilter : Filter ArensFort := map equivProd.symm (cofinite.curry cofinite)
+
+theorem mem_columnFilter {s : Set ArensFort} :
+    s ∈ columnFilter ↔ ∀ᶠ m in cofinite, ∀ᶠ n in cofinite, equivProd.symm (m, n) ∈ s :=
+  mem_map.trans mem_curry_iff
+
+instance : TopologicalSpace ArensFort := nhdsAdjoint basePoint columnFilter
+
+theorem nhds_basePoint : 𝓝 basePoint = pure basePoint ⊔ columnFilter :=
+  nhds_nhdsAdjoint_same _ _
+
+theorem nhds_of_ne {x : ArensFort} (hx : x ≠ basePoint) : 𝓝 x = pure x :=
+  nhds_nhdsAdjoint_of_ne _ hx
+
+theorem isOpen_singleton_of_ne {x : ArensFort} (hx : x ≠ basePoint) : IsOpen {x} :=
+  isOpen_singleton_nhdsAdjoint _ hx
+
+theorem columnFilter_le_nhds : columnFilter ≤ 𝓝 basePoint :=
+  nhds_basePoint ▸ le_sup_right
+
+/-- A set is open in the Arens–Fort space if and only if, when it contains the base point, it
+contains all but finitely many points of all but finitely many columns. -/
+theorem isOpen_iff {s : Set ArensFort} :
+    IsOpen s ↔ (basePoint ∈ s → ∀ᶠ m in cofinite, ∀ᶠ n in cofinite, equivProd.symm (m, n) ∈ s) :=
+  imp_congr_right fun _ ↦ mem_columnFilter
+
+/-- A set is open in the Arens–Fort space if and only if, when it contains the base point, only
+finitely many columns `{m} × ℕ` have infinitely many points outside it. -/
+theorem isOpen_iff_finite {s : Set ArensFort} :
+    IsOpen s ↔
+      (basePoint ∈ s → {m | {n | equivProd.symm (m, n) ∉ s}.Infinite}.Finite) := by
+  rw [isOpen_iff, eventually_cofinite]
+  simp_rw [eventually_cofinite]
+  rfl
+
+/-- Every set containing the base point is closed. -/
+theorem isClosed_of_basePoint_mem {s : Set ArensFort} (hs : basePoint ∈ s) : IsClosed s :=
+  ⟨fun h ↦ absurd hs h⟩
+
+/-- The complement of a point lies in the column filter. -/
+theorem compl_singleton_mem_columnFilter (x : ArensFort) : {x}ᶜ ∈ columnFilter :=
+  mem_columnFilter.2 <| .of_forall fun _ ↦
+    (finite_singleton (equivProd x).2).eventually_cofinite_notMem.mono fun _ hn h ↦
+      hn (congrArg Prod.snd (congrArg equivProd h))
+
+instance : T2Space ArensFort := by
+  refine t2Space_iff_disjoint_nhds.2 fun x y hxy ↦ ?_
+  wlog hy : y ≠ basePoint generalizing x y
+  · exact (this y x hxy.symm fun h ↦ hxy (h.trans (not_not.1 hy).symm)).symm
+  rw [nhds_of_ne hy, ← principal_singleton, disjoint_principal_right]
+  rcases eq_or_ne x basePoint with rfl | hx
+  · rw [nhds_basePoint]
+    exact ⟨hxy, compl_singleton_mem_columnFilter y⟩
+  · rw [nhds_of_ne hx]
+    exact hxy
+
+instance : RegularSpace ArensFort := by
+  refine .of_exists_mem_nhds_isClosed_subset fun x s hs ↦ ?_
+  by_cases hp : basePoint ∈ s
+  · exact ⟨s, hs, isClosed_of_basePoint_mem hp, subset_rfl⟩
+  · have hx : x ≠ basePoint := fun h ↦ hp (h ▸ mem_of_mem_nhds hs)
+    exact ⟨{x}, (isOpen_singleton_of_ne hx).mem_nhds rfl, isClosed_singleton,
+      singleton_subset_iff.2 (mem_of_mem_nhds hs)⟩
+
+/-- The set of points other than the base point is discrete. -/
+theorem isDiscrete_compl_basePoint : IsDiscrete ({basePoint}ᶜ : Set ArensFort) :=
+  isDiscrete_iff_forall_mem_exists_isOpen.2 fun y hy ↦
+    ⟨{y}, isOpen_singleton_of_ne hy, inter_eq_left.2 (singleton_subset_iff.2 hy)⟩
+
+/-- The points `(m + 1, 0)` form an infinite closed discrete set, so the Arens–Fort space is not
+compact. -/
+theorem not_compactSpace : ¬CompactSpace ArensFort := by
+  intro _
+  set S := range fun m : ℕ ↦ equivProd.symm (m + 1, 0)
+  have hS : IsClosed S := by
+    refine isOpen_compl_iff.1 (isOpen_iff.2 fun _ ↦ .of_forall fun m ↦ ?_)
+    refine (finite_singleton 0).eventually_cofinite_notMem.mono fun n hn ⟨k, hk⟩ ↦ hn ?_
+    exact (congrArg Prod.snd (equivProd.symm.injective hk)).symm
+  have hSp : S ⊆ {basePoint}ᶜ := by
+    rintro _ ⟨k, rfl⟩ h
+    exact k.succ_ne_zero (congrArg Prod.fst (equivProd.symm.injective h))
+  refine infinite_range_of_injective (fun a b h ↦ ?_) (hS.isCompact.finite
+    (isDiscrete_compl_basePoint.mono hSp))
+  exact Nat.succ_injective (congrArg Prod.fst (equivProd.symm.injective h))
+
+/-- The Arens–Fort space is separable, since it is countable. -/
+instance : TopologicalSpace.SeparableSpace ArensFort := inferInstance
+
+/-- The Arens–Fort space is Lindelöf, since it is countable. -/
+instance : LindelofSpace ArensFort := inferInstance
+
+/-- The Arens–Fort space is normal, being regular and Lindelöf. -/
+instance : NormalSpace ArensFort := inferInstance
+
+/-- No sequence of points other than the base point converges to the base point. -/
+theorem not_tendsto_basePoint {x : ℕ → ArensFort} (hx : ∀ k, x k ≠ basePoint) :
+    ¬Tendsto x atTop (𝓝 basePoint) := by
+  intro h
+  -- Each column is visited only finitely often, since its complement together with the base point
+  -- is a neighbourhood of the base point.
+  have hcol (m : ℕ) : {k | (equivProd (x k)).1 = m}.Finite := by
+    have hU : {y | y = basePoint ∨ (equivProd y).1 ≠ m} ∈ 𝓝 basePoint := by
+      rw [nhds_basePoint]
+      refine ⟨Or.inl rfl, mem_columnFilter.2 ?_⟩
+      exact (finite_singleton m).eventually_cofinite_notMem.mono fun _ hm' ↦ .of_forall
+        fun _ ↦ Or.inr hm'
+    have := (h.eventually hU).mono fun k hk ↦ hk.resolve_left (hx k)
+    rw [← Nat.cofinite_eq_atTop, eventually_cofinite] at this
+    simpa using this
+  -- Hence the complement of the range of `x` is a neighbourhood of the base point.
+  have hV : (range x)ᶜ ∈ 𝓝 basePoint := by
+    rw [nhds_basePoint]
+    refine ⟨fun ⟨k, hk⟩ ↦ hx k hk, mem_columnFilter.2 (.of_forall fun m ↦ ?_)⟩
+    refine ((hcol m).image fun k ↦ (equivProd (x k)).2).eventually_cofinite_notMem.mono ?_
+    rintro n hn ⟨k, hk⟩
+    exact hn ⟨k, by simp only [mem_ofPred_eq, hk, Equiv.apply_symm_apply],
+      by simp only [hk, Equiv.apply_symm_apply]⟩
+  obtain ⟨k, hk⟩ := (h.eventually hV).exists
+  exact hk ⟨k, rfl⟩
+
+/-- The base point lies in the closure of the set of all other points. -/
+theorem basePoint_mem_closure_compl : basePoint ∈ closure {basePoint}ᶜ := by
+  have : columnFilter.NeBot := by
+    rw [columnFilter, map_neBot_iff, ← forall_mem_nonempty_iff_neBot]
+    intro s hs
+    obtain ⟨m, hm⟩ := (mem_curry_iff.1 hs).exists
+    obtain ⟨n, hn⟩ := hm.exists
+    exact ⟨_, hn⟩
+  exact mem_closure_of_tendsto (tendsto_id'.2 columnFilter_le_nhds)
+    (compl_singleton_mem_columnFilter basePoint)
+
+/-- The set of points other than the base point is sequentially closed. -/
+theorem isSeqClosed_compl_basePoint : IsSeqClosed ({basePoint}ᶜ : Set ArensFort) :=
+  fun _ _ hx h hp ↦ not_tendsto_basePoint hx (hp ▸ h)
+
+/-- The Arens–Fort space is not a sequential space. -/
+theorem not_sequentialSpace : ¬SequentialSpace ArensFort := fun _ ↦
+  (isSeqClosed_compl_basePoint.isClosed.closure_eq ▸ basePoint_mem_closure_compl) rfl
+
+/-- The Arens–Fort space is not a Fréchet–Urysohn space. -/
+theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace ArensFort := fun _ ↦
+  not_sequentialSpace inferInstance
+
+/-- The Arens–Fort space is not first countable. -/
+theorem not_firstCountableTopology : ¬FirstCountableTopology ArensFort := fun _ ↦
+  not_frechetUrysohnSpace inferInstance
+
+end ArensFort
+
+end TopologyByExample
