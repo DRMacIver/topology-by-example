@@ -9,6 +9,12 @@ cross_ids:
 lean: RegularSpace X
 references:
   - {source: willard, locator: "14.1", note: "regular unbundled, T₃ adds T₁"}
+forms:
+  adjective: regular
+  predicate: is regular
+  negation: is not regular
+  plural: are regular
+  plural_negation: are not regular
 ---
 ## Definition
 

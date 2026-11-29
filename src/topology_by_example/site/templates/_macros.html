@@ -181,8 +181,8 @@
 {% macro how(cell, here) %}
 {% set d = cell.derivation %}
 {% set target = ("#p-" ~ cell.property) if here else (root ~ site.href('space', cell.space, 'p-' ~ cell.property)) %}
-{% if d is none and cell.value != "independent" %}{{ site.how_word(cell) }}
-{% else %}<a href="{{ target }}">{{ site.how_word(cell) }}</a>{{ site.draft_html(cell.status) }}
+{% if d is none and cell.value != "independent" %}{{ site.how_text(cell, true) }}
+{% else %}<a href="{{ target }}">{{ site.how_text(cell, true) }}</a>{{ site.draft_html(cell.status) }}
 {% endif %}
 {% endmacro %}
 

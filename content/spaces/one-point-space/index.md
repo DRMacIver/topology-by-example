@@ -9,6 +9,8 @@ lean:
   module: Mathlib.Topology.Order
 references:
   - {source: steen-seebach-2e, locator: "Example 1", note: "the finite discrete topology, a family that includes this space"}
+forms:
+  subject: the one-point space
 ---
 ## Definition
 

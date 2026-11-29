@@ -8,6 +8,8 @@ construction: base
 lean:
   type: Prop
   module: Mathlib.Topology.Order
+forms:
+  subject: the Sierpiński space
 ---
 ## Definition
 

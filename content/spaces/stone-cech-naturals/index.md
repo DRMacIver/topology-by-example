@@ -10,6 +10,8 @@ lean:
   module: Mathlib.Topology.Compactification.StoneCech
 references:
   - {source: steen-seebach-2e, locator: "Example 111", note: "as the Stone–Čech compactification of the positive integers"}
+forms:
+  subject: the Stone–Čech compactification of the natural numbers
 ---
 ## Definition
 

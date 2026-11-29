@@ -9,6 +9,12 @@ lean: SecondCountableTopology X
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition, and the names \"completely separable\" and \"perfectly separable\""}
   - {source: steen-seebach-2e, locator: "p. 162", note: "prefers the name \"perfectly separable\""}
+forms:
+  adjective: second countable
+  predicate: is second countable
+  negation: is not second countable
+  plural: are second countable
+  plural_negation: are not second countable
 ---
 ## Definition
 

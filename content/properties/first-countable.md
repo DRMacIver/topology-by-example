@@ -8,6 +8,12 @@ cross_ids:
 lean: FirstCountableTopology X
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition, with a local base of open sets"}
+forms:
+  adjective: first countable
+  predicate: is first countable
+  negation: is not first countable
+  plural: are first countable
+  plural_negation: are not first countable
 ---
 ## Definition
 

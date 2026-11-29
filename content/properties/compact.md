@@ -15,6 +15,12 @@ definition_note:
   lean: [isCompact_univ_iff, isCompact_iff_finite_subcover]
 references:
   - {source: engelking, locator: "Section 3.1", note: "includes the Hausdorff property in the definition of a compact space"}
+forms:
+  adjective: compact
+  predicate: is compact
+  negation: is not compact
+  plural: are compact
+  plural_negation: are not compact
 ---
 ## Definition
 

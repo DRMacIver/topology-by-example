@@ -10,6 +10,8 @@ lean:
   module: TopologyByExample.Spaces.ArensFort
 references:
   - {source: steen-seebach-2e, locator: "Example 26", note: "the same space, with the same special point"}
+forms:
+  subject: the Arens–Fort space
 ---
 ## Definition
 

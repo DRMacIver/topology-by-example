@@ -92,7 +92,59 @@ are not references.
 | `role` | `main` (the default) or `secondary`; see below |
 | `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
+| `forms` | required: the property's grammatical forms, which the site's generated sentences use (see "Grammatical forms") |
 | `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the generated check confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
+
+### Grammatical forms
+
+The site writes sentences about properties ("because it is separable but not second countable",
+"Spaces that satisfy the countable chain condition", "Lindelöf and metrizable but not separable")
+from forms recorded on each property, never from its name. `forms` is a mapping:
+
+| key | | example |
+|---|---|---|
+| `predicate` | required: said of one space | `is separable`; `satisfies the countable chain condition` |
+| `negation` | required: its negation | `is not separable`; `does not satisfy the countable chain condition` |
+| `plural` | required: said of several spaces | `are separable`; `satisfy the countable chain condition` |
+| `plural_negation` | required: its negation | `are not separable`; `do not satisfy the countable chain condition` |
+| `adjective` | the property as an adjective, for lists and combinations | `separable`, `first countable`, `Lindelöf` |
+| `noun` | instead of `adjective`, where none reads naturally | `countable chain condition`, `countable extent` |
+
+Exactly one of `adjective` and `noun` is given; unknown keys are errors. For example:
+
+```yaml
+forms:
+  adjective: separable
+  predicate: is separable
+  negation: is not separable
+  plural: are separable
+  plural_negation: are not separable
+```
+
+```yaml
+forms:
+  noun: countable chain condition
+  predicate: satisfies the countable chain condition
+  negation: does not satisfy the countable chain condition
+  plural: satisfy the countable chain condition
+  plural_negation: do not satisfy the countable chain condition
+```
+
+Where the predicates are exactly "is/are (not) <adjective>", several properties share the verb ("is
+Lindelöf and metrizable but not separable"); otherwise each is written in full ("is separable but
+does not have countable extent"), so an adjective need not match the predicate (completely linearly
+orderable: `is the order topology of a complete linear order`). Side conditions
+(`conditions.yaml`) carry the same `forms` (`is nonempty`, `is empty`), and the positive and
+negative halves are judged separately. A space records its name as the subject of a sentence in
+`forms: {subject: "the Sorgenfrey line"}` (see "Spaces").
+
+**Reasons.** On the site, a derived value is explained by the premises of the last step of its
+derivation, linked to the derivation: "because it is separable" (an implication), "because it is
+separable but not second countable" (an implication used by contraposition: the hypotheses that
+hold, then the conclusion that fails), "because the Sorgenfrey line is nonempty but not compact" (a
+transfer theorem: the argument spaces, with the side conditions the step uses). Subjects with the
+same premises share a plural clause ("$X$ and $Y$ are compact"). Values proved directly or
+independent of ZFC read "proved directly".
 
 Body: the definition (with standard equivalent formulations), then, if needed, a
 **Conventions** section on other names and other authors' variants of the definition, stated
@@ -147,6 +199,7 @@ constraint, the theorems that give it and the affected rows.
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
 | `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
 | `lean` | `null` until formalised, else `{type: <Lean type with its topology instance>, module: <module>}` |
+| `forms` | `{subject: <the name as the subject of a sentence>}` ("the Sorgenfrey line", "the first uncountable ordinal"); required for a space that is an argument of another space's construction, since the site names it in reasons ("because the Sorgenfrey line is separable") |
 
 Body: a self-contained definition and a short description.
 
@@ -308,8 +361,9 @@ countable").
 ### Side conditions
 
 A theorem may carry hypotheses that are not properties, such as "$X$ is nonempty". They are
-registered in `conditions.yaml` as `{id, text, lean}`: `text` is the reader-facing wording with
-`{X}` for the space, `lean` a Lean proposition in the space variable `X` (e.g. `Nonempty X`). A
+registered in `conditions.yaml` as `{id, forms, lean}`: `forms` is the reader-facing wording, with
+the keys of a property's (see "Grammatical forms"; `predicate: is nonempty`), `lean` a Lean
+proposition in the space variable `X` (e.g. `Nonempty X`). A
 theorem lists them in `conditions`: condition ids for an implication, `argN.<id>` or
 `result.<id>` for a transfer theorem. The generated check adds each as a hypothesis of the
 theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).

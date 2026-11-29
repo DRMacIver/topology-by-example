@@ -51,10 +51,10 @@
   only the spaces for which a proof needs it are listed.</p>
   {% if has %}
   <h3>Spaces that {{ site.predicate(rid, true, form="plural") }}</h3>
-  <ul>{% for cell in has %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a> <span class="muted">({{ site.how_word(cell)|lower }})</span>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
+  <ul>{% for cell in has %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a> <span class="muted">({{ site.how_text(cell) }})</span>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
   {% endif %}
   {% if lacks %}
-  <h3>Spaces proved not to {{ site.predicate(rid, true, form="infinitive") }}</h3>
+  <h3>Spaces that {{ site.predicate(rid, false, form="plural") }}</h3>
   <ul>{% for cell in lacks %}<li><a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ rid) }}">{{ site.name("space", cell.space) }}</a>{{ site.draft_html(cell.status) }}</li>{% endfor %}</ul>
   {% endif %}
   {% if not has and not lacks %}<p>None yet.</p>{% endif %}

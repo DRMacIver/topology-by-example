@@ -8,6 +8,8 @@ construction: base
 lean:
   type: TopologyByExample.LexicographicSquare
   module: TopologyByExample.Spaces.LexicographicSquare
+forms:
+  subject: the lexicographically ordered unit square
 ---
 ## Definition
 

@@ -3,6 +3,12 @@ name: Completely linearly orderable
 aliases: [order topology of a complete linear order]
 role: secondary
 lean: "∃ o : CompleteLinearOrder X, letI := o; OrderTopology X"
+forms:
+  adjective: completely linearly orderable
+  predicate: is the order topology of a complete linear order
+  negation: is not the order topology of any complete linear order
+  plural: are order topologies of complete linear orders
+  plural_negation: are not order topologies of complete linear orders
 ---
 ## Definition
 

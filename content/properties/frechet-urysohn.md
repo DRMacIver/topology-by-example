@@ -5,6 +5,12 @@ role: secondary
 cross_ids:
   pi-base: P000080
 lean: FrechetUrysohnSpace X
+forms:
+  adjective: Fréchet–Urysohn
+  predicate: is Fréchet–Urysohn
+  negation: is not Fréchet–Urysohn
+  plural: are Fréchet–Urysohn
+  plural_negation: are not Fréchet–Urysohn
 ---
 ## Definition
 

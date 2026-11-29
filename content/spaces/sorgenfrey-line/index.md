@@ -12,6 +12,8 @@ lean:
   module: TopologyByExample.Spaces.SorgenfreyLine
 references:
   - {source: steen-seebach-2e, locator: "Example 51", note: "as the right half-open interval topology"}
+forms:
+  subject: the Sorgenfrey line
 ---
 ## Definition
 

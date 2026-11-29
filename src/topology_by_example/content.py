@@ -54,19 +54,31 @@ ROLES = ("main", "secondary")
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
 
-PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note"})
+PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms"})
+#: The grammatical forms of a property (or a side condition) for the site's generated sentences:
+#: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
+#: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
+#: required; and exactly one of ``adjective`` ("separable", for lists and combinations: "Lindelöf
+#: and metrizable but not separable") and ``noun`` ("countable extent", where no adjective reads
+#: naturally).
+FORM_KEYS = frozenset({"adjective", "noun", "predicate", "negation", "plural", "plural_negation"})
+FORM_PREDICATES = ("predicate", "negation", "plural", "plural_negation")
+#: The grammatical forms of a space: ``subject``, its name as the subject of a sentence ("the
+#: Sorgenfrey line"), required for a space that is an argument of a construction.
+SPACE_FORM_KEYS = frozenset({"subject"})
 #: A property's ``definition_note``, for the content checker and never shown to readers: when the
 #: prose definition is an equivalent form of the formal one (``lean``), what the difference is
 #: (``note``) and the Lean declarations that prove the equivalence (``lean``, a non-empty list;
 #: the generated check confirms that they exist).
 DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
-SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references"})
+SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references",
+                        "forms"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
-#: A side condition (``content/conditions.yaml`` entry): reader-facing wording with ``{X}`` for the
-#: space, and a Lean proposition in the space variable ``X``.
-CONDITION_KEYS = frozenset({"id", "text", "lean"})
+#: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), and a
+#: Lean proposition in the space variable ``X``.
+CONDITION_KEYS = frozenset({"id", "forms", "lean"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
@@ -138,6 +150,45 @@ class DefinitionNote:
     lean: tuple[str, ...]
 
 
+@dataclass(frozen=True)
+class Forms:
+    """The grammatical forms of a property or side condition (FORM_KEYS)."""
+
+    predicate: str  # "is separable", "satisfies the countable chain condition"
+    negation: str  # "is not separable"
+    plural: str  # "are separable"
+    plural_negation: str  # "are not separable"
+    adjective: str | None = None  # "separable"
+    noun: str | None = None  # "countable extent" (when there is no adjective)
+
+    @property
+    def mention(self) -> str:
+        """The property named inside a sentence or list: its adjective, else its noun."""
+        return self.adjective or self.noun or ""
+
+    @property
+    def copular(self) -> bool:
+        """Whether the predicates are exactly "is/are (not) <adjective>", so that several such
+        properties can share the verb ("is Lindelöf and metrizable but not separable")."""
+        return self.copular_for(True) and self.copular_for(False)
+
+    def copular_for(self, value: bool) -> bool:
+        """Whether the predicates for a subject that has (``value``) or lacks the property are
+        "is/are <adjective>" or "is/are not <adjective>" ("is nonempty", but "is empty")."""
+        a = self.adjective
+        if a is None:
+            return False
+        if value:
+            return (self.predicate, self.plural) == (f"is {a}", f"are {a}")
+        return (self.negation, self.plural_negation) == (f"is not {a}", f"are not {a}")
+
+    def verb(self, value: bool, plural: bool = False) -> str:
+        """The predicate for a subject that has (``value``) or lacks the property."""
+        if plural:
+            return self.plural if value else self.plural_negation
+        return self.predicate if value else self.negation
+
+
 @dataclass
 class Property:
     id: str
@@ -153,6 +204,8 @@ class Property:
     #: When the prose definition is an equivalent form of the formal one: the explanation and the
     #: Lean declarations giving the equivalence (DEFINITION_NOTE_KEYS); not reader-facing.
     definition_note: DefinitionNote | None = None
+    #: the grammatical forms the site's generated sentences use (FORM_KEYS); required
+    forms: Forms | None = None
 
     @property
     def main(self) -> bool:
@@ -260,11 +313,11 @@ class Condition:
     """A side condition a theorem may carry beyond its property literals ("$X$ is nonempty")."""
 
     id: str
-    text: str  # reader-facing, with {X} for the space
+    forms: Forms  # reader-facing wording ("is nonempty")
     lean: str  # a Lean proposition in the space variable X
 
     def wording(self, var: str = "X") -> str:
-        return self.text.replace("{X}", f"${var}$")
+        return f"${var}$ {self.forms.predicate}"
 
 
 @dataclass(frozen=True)
@@ -295,6 +348,8 @@ class Space:
     conditions: dict[str, SpaceCondition] = field(default_factory=dict)
     #: results about the space (``results/<id>.md``), in page order (``order``, then id)
     results: dict[str, SpaceResult] = field(default_factory=dict)
+    #: its name as the subject of a sentence ("the Sorgenfrey line"); see SPACE_FORM_KEYS
+    subject: str | None = None
 
 
 @dataclass
@@ -524,6 +579,45 @@ def _definition_note(meta: dict) -> DefinitionNote | None:
     return DefinitionNote(note, decls)
 
 
+def _forms(raw: Any, required: bool = True) -> Forms | None:
+    """A ``forms`` mapping (FORM_KEYS)."""
+    if raw is None:
+        if required:
+            raise _Bad("missing 'forms' (predicate, negation, plural, plural_negation, and adjective or noun)")
+        return None
+    if not isinstance(raw, dict):
+        raise _Bad("'forms' must be a mapping")
+    extra = set(raw) - FORM_KEYS
+    if extra:
+        raise _Bad(f"unknown form(s): {', '.join(sorted(extra))}")
+    vals = {}
+    for k in FORM_KEYS:
+        v = raw.get(k)
+        if v is None:
+            continue
+        if not isinstance(v, str) or not v.strip() or v != v.strip():
+            raise _Bad(f"form {k!r} must be a non-empty string without surrounding spaces")
+        vals[k] = v
+    missing = [k for k in FORM_PREDICATES if k not in vals]
+    if missing:
+        raise _Bad(f"missing form(s): {', '.join(missing)}")
+    if ("adjective" in vals) == ("noun" in vals):
+        raise _Bad("'forms' must give exactly one of 'adjective' and 'noun'")
+    return Forms(**vals)
+
+
+def _space_subject(meta: dict) -> str | None:
+    raw = meta.get("forms")
+    if raw is None:
+        return None
+    if not isinstance(raw, dict) or set(raw) - SPACE_FORM_KEYS:
+        raise _Bad("'forms' must be {subject: <the name as the subject of a sentence>}")
+    v = raw.get("subject")
+    if not isinstance(v, str) or not v.strip():
+        raise _Bad("forms.subject must be a non-empty string")
+    return v
+
+
 def _check_keys(meta: dict, allowed: frozenset[str]) -> None:
     extra = set(meta) - allowed
     if extra:
@@ -629,7 +723,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
-            _definition_note(meta),
+            _definition_note(meta), _forms(meta.get("forms")),
         )
 
     def op(oid, meta, body, path):
@@ -812,19 +906,23 @@ def _load_conditions(c: Content) -> None:
         c.problems.append(f"{CONDITIONS_FILE}: not valid YAML: {exc}")
         return
     if not isinstance(raw, list):
-        c.problems.append(f"{CONDITIONS_FILE}: must be a list of {{id, text, lean}}")
+        c.problems.append(f"{CONDITIONS_FILE}: must be a list of {{id, forms, lean}}")
         return
     for e in raw:
         if (not isinstance(e, dict) or set(e) != CONDITION_KEYS
-                or not all(isinstance(e[k], str) and e[k].strip() for k in CONDITION_KEYS)):
-            c.problems.append(f"{CONDITIONS_FILE}: entry {e!r} must be {{id, text, lean}}, all non-empty strings")
+                or not all(isinstance(e[k], str) and e[k].strip() for k in ("id", "lean"))):
+            c.problems.append(f"{CONDITIONS_FILE}: entry {e!r} must be {{id, forms, lean}}, with id and lean "
+                              "non-empty strings")
             continue
         if not ID_RE.match(e["id"]) or e["id"] in c.conditions:
             c.problems.append(f"{CONDITIONS_FILE}: id {e['id']!r} is not a fresh kebab-case id")
             continue
-        if "{X}" not in e["text"]:
-            c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: text must mention the space as {{X}}")
-        c.conditions[e["id"]] = Condition(e["id"], e["text"], e["lean"])
+        try:
+            forms = _forms(e["forms"])
+        except _Bad as exc:
+            c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: {exc}")
+            continue
+        c.conditions[e["id"]] = Condition(e["id"], forms, e["lean"])
 
 
 CONSISTENCY_FILE = "consistency.yaml"
@@ -888,7 +986,7 @@ def _load_space(c: Content, d: Path) -> None:
             conds[e["condition"]] = SpaceCondition(e["condition"], st, ln, pf)
         sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
                    operator, args, _str_list(meta, "requires"), lean, body, index,
-                   references=_references(meta), conditions=conds)
+                   references=_references(meta), conditions=conds, subject=_space_subject(meta))
     except _Bad as exc:
         c.problems.append(f"{index.relative_to(root)}: {exc}")
         return
@@ -1449,6 +1547,9 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             for a in sp.args:
                 if a not in c.spaces:
                     problems.append(f"{where}: unknown argument space {a!r}")
+                elif c.spaces[a].subject is None:
+                    problems.append(f"{where}: argument space {a!r} needs forms.subject (its name as the subject "
+                                    "of a sentence, e.g. \"the Sorgenfrey line\")")
         x = sp.cross_ids
         nums = x.get("steen-seebach")
         if nums is not None:

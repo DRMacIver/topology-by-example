@@ -7,6 +7,12 @@ cross_ids:
   pi-base: P000052
   mathlib: DiscreteTopology
 lean: DiscreteTopology X
+forms:
+  adjective: discrete
+  predicate: is discrete
+  negation: is not discrete
+  plural: are discrete
+  plural_negation: are not discrete
 ---
 ## Definition
 

@@ -5,6 +5,12 @@ role: secondary
 cross_ids:
   pi-base: P000133
 lean: "∃ o : LinearOrder X, letI := o; OrderTopology X"
+forms:
+  adjective: linearly orderable
+  predicate: is linearly orderable
+  negation: is not linearly orderable
+  plural: are linearly orderable
+  plural_negation: are not linearly orderable
 ---
 ## Definition
 

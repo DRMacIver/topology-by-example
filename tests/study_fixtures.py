@@ -29,9 +29,16 @@ def write(path: Path, text: str) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def forms(adjective: str) -> str:
+    """A property's ``forms`` front-matter line, for a toy property named by an adjective."""
+    a = adjective
+    return (f"forms: {{adjective: {a}, predicate: is {a}, negation: is not {a}, plural: are {a}, "
+            f"plural_negation: are not {a}}}\n")
+
+
 def secondary(root: Path, pid: str = "delta", lean: str = "ToyDelta X") -> None:
     write(root / "properties" / f"{pid}.md",
-          f"---\nname: {pid.title()}\nrole: secondary\nlean: \"{lean}\"\n---\nA secondary property.\n")
+          f"---\nname: {pid.title()}\n{forms(pid)}role: secondary\nlean: \"{lean}\"\n---\nA secondary property.\n")
 
 
 def implication(root: Path, tid: str, hyps: str, concl: str, extra: str = "") -> None:

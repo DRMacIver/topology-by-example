@@ -8,6 +8,12 @@ cross_ids:
 lean: TopologicalSpace.SeparableSpace X
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition; \"countable\" includes finite"}
+forms:
+  adjective: separable
+  predicate: is separable
+  negation: is not separable
+  plural: are separable
+  plural_negation: are not separable
 ---
 ## Definition
 

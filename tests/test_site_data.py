@@ -362,7 +362,16 @@ def test_general_theorems_and_conditions_on_pages(built):
     index = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
     assert ">General results</h2>" in index and "theorems/tychonoff.html" in index.replace("../", "")
     page = (built.out / "theorems" / "compact-linearly-orderable-implies-complete-linearly-orderable.html")
-    assert "Assume that" in page.read_text(encoding="utf-8")
+    assert "is nonempty, " in page.read_text(encoding="utf-8")  # the side condition joins the hypotheses
+    product = (built.out / "theorems" / "product-compact.html").read_text(encoding="utf-8")
+    assert "Assume that" in product and "are nonempty" in product
+    # a derived value gives its reason, with the side condition its step uses
+    plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
+    assert '<a href="#p-compact">Because the Sorgenfrey line is nonempty but not compact</a>' in plane
+    line = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
+    assert '<a href="#p-countable-chain-condition">because it is separable</a>' in line
+    for p in [*built.out.glob("spaces/*.html"), *built.out.glob("properties/*.html"), built.out / "errata.html"]:
+        assert "ollows from theorems" not in p.read_text(encoding="utf-8"), p.name
     nyikos = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
     assert "Open" in nyikos and 'href="../axioms/ch.html"' in nyikos
 

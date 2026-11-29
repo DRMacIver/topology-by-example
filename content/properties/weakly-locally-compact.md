@@ -8,6 +8,12 @@ cross_ids:
 lean: WeaklyLocallyCompactSpace X
 references:
   - {source: steen-seebach-2e, locator: "p. 20", note: "calls this property \"locally compact\""}
+forms:
+  adjective: weakly locally compact
+  predicate: is weakly locally compact
+  negation: is not weakly locally compact
+  plural: are weakly locally compact
+  plural_negation: are not weakly locally compact
 ---
 ## Definition
 

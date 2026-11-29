@@ -9,6 +9,7 @@ import shutil
 from pathlib import Path
 
 import pytest
+from study_fixtures import forms
 
 from topology_by_example.content import (
     all_facts,
@@ -209,7 +210,8 @@ def test_joint_consistency(copy):
 
 
 def test_side_conditions(copy):
-    write(copy / "conditions.yaml", "- {id: nonempty, text: '{X} is nonempty', lean: Nonempty X}\n")
+    write(copy / "conditions.yaml", "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, "
+                                    "negation: is empty, plural: are nonempty, plural_negation: are empty}}\n")
     write(copy / "theorems" / "gamma-implies-beta.md",
           "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\nconditions: [nonempty]\n"
           "status: lean\nlean: Foo.thm\n---\nx\n")
@@ -266,7 +268,8 @@ def test_in_progress_slice_field(copy):
 def test_independent_pair(copy):
     write(copy / "axioms" / "toy-axiom.md", TOY_AXIOM)
     write(copy / "spaces" / "s001" / "index.md",
-          "---\nname: s001\nconstruction: base\nrequires: [toy-axiom]\nlean: null\n---\nNeeds the axiom.\n")
+          "---\nname: s001\nconstruction: base\nrequires: [toy-axiom]\nlean: null\nforms: {subject: s001}\n---\n"
+          "Needs the axiom.\n")
     write(copy / "theorems" / "gamma-implies-beta.md",
           "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\naxioms: [~toy-axiom]\nstatus: proved\n---\nx\n")
     c = load_content(copy)
@@ -290,7 +293,7 @@ def test_reference_and_schema_errors(copy):
     write(copy / "spaces" / "top" / "beta.md", "---\nvalue: true\nstatus: proved\nlean: foo\n---\nx\n")
     write(copy / "spaces" / "s011" / "index.md",
           "---\nname: s\nconstruction: base\nrequires: [missing-axiom]\nlean: null\n---\nx\n")
-    write(copy / "properties" / "Bad_Id.md", "---\nname: b\n---\nx\n")
+    write(copy / "properties" / "Bad_Id.md", "---\nname: b\n" + forms("b") + "---\nx\n")
     probs = validate_content(load_content(copy))
     text = "\n".join(probs)
     assert "unknown property 'nope'" in text
@@ -309,7 +312,7 @@ def test_grid_completeness(copy):
     cells = grid(c)
     assert grid_problems(cells) == []
     assert grid_totals(cells)["by_value"]["unknown"] == 0
-    write(copy / "properties" / "delta.md", "---\nname: Delta\n---\nA new property.\n")
+    write(copy / "properties" / "delta.md", "---\nname: Delta\n" + forms("delta") + "---\nA new property.\n")
     c = load_content(copy)
     probs = grid_problems(grid(c))
     assert len(probs) == 5 and all("delta" in p for p in probs)
@@ -421,7 +424,7 @@ def _refs(bib=("toy", "pi-base", "steen-seebach-2e")):
 
 def test_references_parsed_on_every_kind(copy):
     ref = "references:\n  - {source: toy, locator: \"p. 3\", note: definition}\n"
-    write(copy / "properties" / "alpha.md", f"---\nname: Alpha\nlean: ToyAlpha X\n{ref}---\nx\n")
+    write(copy / "properties" / "alpha.md", f"---\nname: Alpha\n{forms('alpha')}lean: ToyAlpha X\n{ref}---\nx\n")
     write(copy / "spaces" / "top" / "index.md", f"---\nname: top\nconstruction: base\nlean: null\n{ref}---\nx\n")
     write(copy / "spaces" / "top" / "alpha.md",
           f"---\nvalue: true\nstatus: proved\nsources: [{{source: toy, locator: here}}]\n{ref}---\nx\n")
@@ -456,8 +459,8 @@ def test_reference_validation(copy):
 
 
 def test_reference_shape_errors(copy):
-    write(copy / "properties" / "alpha.md", "---\nname: Alpha\nreferences: [{source: toy, page: 3}]\n---\nx\n")
-    write(copy / "properties" / "beta.md", "---\nname: Beta\nreferences: {source: toy}\n---\nx\n")
+    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n" + forms("alpha") + "references: [{source: toy, page: 3}]\n---\nx\n")
+    write(copy / "properties" / "beta.md", "---\nname: Beta\n" + forms("beta") + "references: {source: toy}\n---\nx\n")
     c = load_content(copy)
     assert any("alpha.md" in p and "must be {source" in p for p in c.problems)
     assert any("beta.md" in p and "'references' must be a list" in p for p in c.problems)
@@ -472,7 +475,7 @@ def test_record_references_explicit_implied_and_deduplicated(copy):
           "references:\n  - {source: steen-seebach-2e, locator: Example 7, note: the same space}\n"
           "  - {source: toy, locator: p. 3}\n---\nx\n")
     write(copy / "properties" / "alpha.md",
-          "---\nname: Alpha\ncross_ids: {steen-seebach: alpha-book, pi-base: P000002}\n---\nx\n")
+          "---\nname: Alpha\n" + forms("alpha") + "cross_ids: {steen-seebach: alpha-book, pi-base: P000002}\n---\nx\n")
     write(copy / "spaces" / "top" / "alpha.md",
           "---\nvalue: true\nstatus: proved\nsources: [{source: toy, locator: P. 3.}]\n"
           "references: [{source: toy, locator: p. 3}]\n---\nx\n")
@@ -543,7 +546,7 @@ def test_lint_exemptions(copy):
 
     toy = copy / "slices" / "toy.md"
     toy.write_text(toy.read_text(encoding="utf-8").replace("Toy slice.", "Toy."), encoding="utf-8")
-    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n---\nSome authors (Engelking) differ.\n")
+    write(copy / "properties" / "alpha.md", "---\nname: Alpha\n" + forms("alpha") + "---\nSome authors (Engelking) differ.\n")
     c = load_content(copy)
     assert any("[source-author] 'Engelking'" in p for p in lint_content(c))
     ok = [{"file": "properties/alpha.md", "rule": "source-author", "match": "Engelking", "reason": "a test"}]
@@ -572,7 +575,7 @@ def test_fixture_lint_only_flags_the_slice_word(toy):
 
 
 def _secondary(copy: Path, pid: str = "delta", lean: str = "ToyDelta X") -> None:
-    write(copy / "properties" / f"{pid}.md", f"---\nname: {pid.title()}\nrole: secondary\nlean: \"{lean}\"\n---\nA secondary property.\n")
+    write(copy / "properties" / f"{pid}.md", f"---\nname: {pid.title()}\n{forms(pid)}role: secondary\nlean: \"{lean}\"\n---\nA secondary property.\n")
 
 
 def _implication(copy: Path, tid: str, hyps: str, concl: str, status: str = "proved", lean: str = "") -> None:
@@ -581,7 +584,7 @@ def _implication(copy: Path, tid: str, hyps: str, concl: str, status: str = "pro
 
 
 def test_secondary_property_schema(copy):
-    write(copy / "properties" / "delta.md", "---\nname: Delta\nrole: tertiary\n---\nx\n")
+    write(copy / "properties" / "delta.md", "---\nname: Delta\n" + forms("delta") + "role: tertiary\n---\nx\n")
     assert any("'role' must be one of main, secondary" in p for p in validate_content(load_content(copy)))
     _secondary(copy)
     c = load_content(copy)

@@ -9,6 +9,7 @@ from pathlib import Path
 from urllib.parse import urlsplit
 
 import pytest
+from study_fixtures import forms
 
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
@@ -203,10 +204,42 @@ def test_space_page_shows_derivations(built):
     html = (built.out / "spaces" / "pair.html").read_text(encoding="utf-8")
     # pair = s110 + s001 is a sum: every value is derived through the sum transfer theorems
     assert 'id="p-alpha"' in html and "Follows from the theorem" in html
-    assert '<a href="#p-alpha">Follows from theorems</a>' in html
+    # the reason of a derived value: the premises of its last step, linked to the derivation
+    assert '<a href="#p-alpha">Because the toy space s001 is not alpha</a>' in html
+    assert '<a href="#p-gamma">Because the toy space s110 is not gamma</a>' in html
     assert "../theorems/sum-alpha.html" in html
+    assert "ollows from theorems" not in html
     direct = (built.out / "spaces" / "s001.html").read_text(encoding="utf-8")
     assert '<a href="#p-beta">Proved directly</a>' in direct
+    # on the property page, each space with its reason (here "it" is the space listed)
+    prop = (built.out / "properties" / "beta.html").read_text(encoding="utf-8")
+    assert "Because it is alpha" in prop or "because it is alpha" in prop
+
+
+def test_reasons_name_parts_and_side_conditions(tmp_path):
+    """Summands with the same premises share a plural clause; a step's side conditions are named."""
+    content = leanify(_copy_fixture(tmp_path))
+    (content / "spaces" / "both").mkdir()
+    (content / "spaces" / "both" / "index.md").write_text(
+        "---\nname: both\nconstruction:\n  operator: sum\n  args: [s110, top]\nlean: null\n---\nToy sum.\n")
+    top = content / "spaces" / "top" / "index.md"
+    top.write_text(top.read_text().replace("construction: base\n", "construction: base\nforms: {subject: top}\n"
+                                           "conditions:\n  - {condition: nonempty, status: lean, lean: instance}\n"))
+    (content / "conditions.yaml").write_text(
+        "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, negation: is empty, "
+        "plural: are nonempty, plural_negation: are empty}}\n")
+    (content / "spaces" / "top" / "gamma.md").unlink()
+    (content / "theorems" / "alpha-implies-gamma.md").write_text(
+        "---\nname: Alpha implies gamma\nkind: implication\nhypotheses: [alpha]\nconclusion: gamma\n"
+        "conditions: [nonempty]\nstatus: lean\nlean: Toy.ag\n---\nToy.\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "spaces" / "both.html").read_text(encoding="utf-8")
+    assert '<a href="#p-alpha">Because the toy space s110 and top are alpha</a>' in html
+    top_html = (res.out / "spaces" / "top.html").read_text(encoding="utf-8")
+    assert '<a href="#p-gamma">Because it is nonempty and alpha</a>' in top_html
+    assert "this space is nonempty" in top_html  # the condition is shown among the premises
+    thm = (res.out / "theorems" / "alpha-implies-gamma.html").read_text(encoding="utf-8")
+    assert re.search(r"If .*X.* is nonempty and <a [^>]*>alpha</a>, then it is <a [^>]*>gamma</a>\.", thm)
 
 
 def test_no_verification_status_apparatus(built):
@@ -686,8 +719,8 @@ def test_facts(tmp_path):
     """A secondary property is not a column; a space page lists its positive facts and the
     directly proved negative ones, not the negative ones that merely follow from theorems."""
     content = leanify(_copy_fixture(tmp_path))
-    (content / "properties" / "delta.md").write_text("---\nname: Delta\nrole: secondary\nlean: ToyDelta X\n---\nToy delta.\n")
-    (content / "properties" / "epsilon.md").write_text("---\nname: Epsilon\nrole: secondary\nlean: ToyEps X\n---\nToy epsilon.\n")
+    (content / "properties" / "delta.md").write_text("---\nname: Delta\n" + forms("delta") + "role: secondary\nlean: ToyDelta X\n---\nToy delta.\n")
+    (content / "properties" / "epsilon.md").write_text("---\nname: Epsilon\n" + forms("epsilon") + "role: secondary\nlean: ToyEps X\n---\nToy epsilon.\n")
     (content / "theorems" / "delta-implies-alpha.md").write_text(
         "---\nname: Delta implies alpha\nkind: implication\nhypotheses: [delta]\nconclusion: alpha\nstatus: lean\n"
         "lean: instance\n---\nToy.\n")
@@ -735,7 +768,7 @@ def _with_study_in_progress(tmp_path) -> Path:
     """The Lean-verified fixture plus a study in progress, over a main property (delta) that only
     it lists and that nothing settles yet."""
     content = leanify(_copy_fixture(tmp_path))
-    (content / "properties" / "delta.md").write_text("---\nname: Delta\n---\n## Definition\n\nDelta.\n")
+    (content / "properties" / "delta.md").write_text("---\nname: Delta\n" + forms("delta") + "---\n## Definition\n\nDelta.\n")
     (content / "slices" / "later.md").write_text(
         "---\nname: Later study\nproperties: [alpha, delta]\nbase_spaces: [top, s011]\ntop_space: top\n"
         "in_progress: true\n---\nA study in progress.\n")

@@ -10,6 +10,8 @@ lean:
   module: TopologyByExample.Spaces.KTopology
 references:
   - {source: steen-seebach-2e, locator: "Example 64", note: "as Smirnov's deleted sequence topology"}
+forms:
+  subject: the K-topology on the real line
 ---
 ## Definition
 

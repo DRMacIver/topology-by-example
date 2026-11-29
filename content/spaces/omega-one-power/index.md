@@ -7,6 +7,8 @@ construction:
 lean:
   type: "ℕ → TopologyByExample.OmegaOne"
   module: TopologyByExample.Spaces.OmegaOnePower
+forms:
+  subject: the countable power of the first uncountable ordinal
 ---
 ## Definition
 

@@ -16,6 +16,12 @@ definition_note:
   lean: [isCountablyCompact_univ_iff, isCountablyCompact_iff_countable_open_cover, isCountablyCompact_iff_seq_clusterPt]
 references:
   - {source: engelking, locator: "Section 3.10", note: "includes the Hausdorff property in the definition of a countably compact space"}
+forms:
+  adjective: countably compact
+  predicate: is countably compact
+  negation: is not countably compact
+  plural: are countably compact
+  plural_negation: are not countably compact
 ---
 ## Definition
 

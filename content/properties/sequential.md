@@ -5,6 +5,12 @@ role: secondary
 cross_ids:
   pi-base: P000079
 lean: SequentialSpace X
+forms:
+  adjective: sequential
+  predicate: is sequential
+  negation: is not sequential
+  plural: are sequential
+  plural_negation: are not sequential
 ---
 ## Definition
 

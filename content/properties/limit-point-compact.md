@@ -8,6 +8,12 @@ cross_ids:
 lean: "∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)"
 references:
   - {source: steen-seebach-2e, locator: "p. 19", note: "calls this property \"weakly countably compact\""}
+forms:
+  adjective: limit point compact
+  predicate: is limit point compact
+  negation: is not limit point compact
+  plural: are limit point compact
+  plural_negation: are not limit point compact
 ---
 ## Definition
 

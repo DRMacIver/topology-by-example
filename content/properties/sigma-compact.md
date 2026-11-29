@@ -6,6 +6,12 @@ cross_ids:
   pi-base: P000017
   mathlib: SigmaCompactSpace
 lean: SigmaCompactSpace X
+forms:
+  adjective: σ-compact
+  predicate: is σ-compact
+  negation: is not σ-compact
+  plural: are σ-compact
+  plural_negation: are not σ-compact
 ---
 ## Definition
 

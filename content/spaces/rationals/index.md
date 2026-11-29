@@ -10,6 +10,8 @@ lean:
   module: Mathlib.Topology.Instances.Rat
 references:
   - {source: steen-seebach-2e, locator: "Example 30"}
+forms:
+  subject: the rational numbers
 ---
 ## Definition
 

@@ -10,6 +10,8 @@ lean:
   module: Mathlib.Topology.Instances.Nat
 references:
   - {source: steen-seebach-2e, locator: "Example 2", note: "the discrete topology on a countably infinite set"}
+forms:
+  subject: the countably infinite discrete space
 ---
 ## Definition
 

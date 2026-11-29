@@ -18,6 +18,12 @@ references:
   - {source: steen-seebach-2e, locator: "p. 19", note: "definition"}
   - {source: engelking, locator: "Section 3.8, p. 192", note: "defines Lindelöf spaces to be regular"}
   - {source: steen-seebach-2e, locator: "p. 162", note: "the name \"finally compact\""}
+forms:
+  adjective: Lindelöf
+  predicate: is Lindelöf
+  negation: is not Lindelöf
+  plural: are Lindelöf
+  plural_negation: are not Lindelöf
 ---
 ## Definition
 

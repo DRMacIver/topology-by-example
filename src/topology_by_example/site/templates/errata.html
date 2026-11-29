@@ -23,7 +23,7 @@ disagreements.</p>
     <h3 id="e-{{ cell.space }}-{{ cell.property }}-h">{{ site.link("space", cell.space, root) }}: {{ site.link("property", cell.property, root) }}</h3>
     <dl class="facts">
       <div><dt>Established here</dt><dd>{{ site.value_html(cell.value) }} —
-        <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.how_word(cell)|lower }}</a>{{ site.draft_html(cell.status) }}</dd></div>
+        <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.how_text(cell) }}</a>{{ site.draft_html(cell.status) }}</dd></div>
       {% for c in e.claims %}
       <div><dt>{{ c.source }}</dt><dd>{% if c.url %}<a href="{{ c.url }}">{{ c.where }}</a>{% else %}{{ c.where }}{% endif %}: {{ site.value_html(c.value) if c.value in ("true", "false", "independent", "unknown") else c.value }}{% if c.detail %} <span class="muted">({{ c.detail }})</span>{% endif %}</dd></div>
       {% endfor %}

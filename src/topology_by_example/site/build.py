@@ -32,6 +32,7 @@ from ..content import (
     Cell,
     Content,
     Expr,
+    Forms,
     RESULTS_DIR,
     Theorem,
     all_facts,
@@ -769,14 +770,90 @@ class Site:
         label = self.name(kind, rid) if text is None else text
         return Markup('<a href="{}">{}</a>').format(root + self.href(kind, rid, fragment), label)
 
+    # ----- grammatical forms (recorded on each property and side condition: Forms)
+
+    def forms(self, pid: str) -> Forms:
+        p = self.c.properties.get(pid) or self.full.properties[pid]
+        return p.forms
+
     def prop_phrase(self, pid: str, initial: bool = False) -> str:
-        """A property's name as it reads inside a sentence: lower-cased when the definition
-        itself writes it in lower case (so "first countable", but "Lindelöf", "Hausdorff")."""
-        name = self.c.properties[pid].name
-        if initial:
-            return name[:1].upper() + name[1:]
-        low = name[:1].lower() + name[1:]
-        return low if low != name and low in self.c.properties[pid].body else name
+        """A property named inside a sentence or a list: its recorded adjective ("first
+        countable", "Lindelöf"), or its noun ("countable extent")."""
+        text = self.forms(pid).mention
+        return _cap(text) if initial else text
+
+    def space_subject(self, sid: str, initial: bool = False) -> Markup:
+        """A space as the subject of a sentence ("the Sorgenfrey line"): its recorded
+        ``forms.subject``, else its name."""
+        sp = self.full.spaces[sid]
+        text = sp.subject or sp.name
+        return self.renderer.inline(_cap(text) if initial else text, f"space {sid}")
+
+    def space_subject_link(self, sid: str, root: str) -> Markup:
+        if sid in self.c.spaces:
+            return self.link("space", sid, root, text=self.space_subject(sid))
+        return self.space_subject(sid)
+
+    def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
+        """A literal for :meth:`predicates`: a property or side condition, with its value."""
+        forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
+        return forms, value, kind, rid
+
+    def _form_html(self, item, text: str, root: str | None) -> Markup:
+        _, _, kind, rid = item
+        out = self.renderer.inline(text, f"{kind} {rid}")
+        if root is not None and kind == "property":
+            out = Markup('<a href="{}">{}</a>').format(root + self.href("property", rid), out)
+        return out
+
+    def predicates(self, items, plural: bool = False, root: str | None = None) -> Markup:
+        """Several literals of one subject as one predicate, from their recorded forms: "is
+        separable", "is Lindelöf and metrizable", "is separable but not second countable", "is
+        separable but does not have countable extent". Copular forms ("is <adjective>") share the
+        verb; the others are given in full. ``items`` are (forms, value, kind, id) (:meth:`_item`);
+        with ``root``, each property links to its page."""
+        cop = "are" if plural else "is"
+        pos = [x for x in items if x[1]]
+        neg = [x for x in items if not x[1]]
+
+        def adjs(xs):
+            return [self._form_html(x, x[0].adjective, root) for x in xs]
+
+        def full(xs, value):
+            return [self._form_html(x, x[0].verb(value, plural), root) for x in xs]
+
+        pos_parts, neg_parts = [], []
+        cp = [x for x in pos if x[0].copular_for(True)]
+        if cp:
+            pos_parts.append(Markup("{} {}").format(cop, _and_list(adjs(cp))))
+        pos_parts += full([x for x in pos if not x[0].copular_for(True)], True)
+        cn = [x for x in neg if x[0].copular_for(False)]
+        if cn:
+            shared = bool(cp) and len(cp) == len(pos)  # "is A but not B": the positives share the verb
+            neg_parts.append(_not_list(adjs(cn)) if shared else Markup("{} {}").format(cop, _not_list(adjs(cn))))
+        neg_parts += full([x for x in neg if not x[0].copular_for(False)], False)
+        if pos_parts and neg_parts:
+            return Markup("{} but {}").format(_and_list(pos_parts), _and_list(neg_parts))
+        return _and_list(pos_parts or neg_parts)
+
+    def clauses_html(self, groups, root: str | None = None, subject_html=None) -> Markup:
+        """Literals about several subjects, as clauses joined by "and": ``groups`` is a list of
+        (subject, items). Subjects with the same literals share a plural clause ("$X$ and $Y$ are
+        nonempty")."""
+        merged: list[tuple[list, list]] = []
+        for subj, items in groups:
+            key = [(x[2], x[3], x[1]) for x in items]
+            for m in merged:
+                if [(x[2], x[3], x[1]) for x in m[1]] == key:
+                    m[0].append(subj)
+                    break
+            else:
+                merged.append(([subj], list(items)))
+        out = []
+        for subjects, items in merged:
+            words = [subject_html(s) if subject_html else s for s in subjects]
+            out.append(Markup("{} {}").format(_and_list(words), self.predicates(items, len(subjects) > 1, root)))
+        return _and_list(out)
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
         phrase = self.prop_phrase(pid, initial and value)
@@ -786,60 +863,127 @@ class Site:
             return link
         return Markup("{} {}").format("Not" if initial else "not", link)
 
+    # ----- reasons: why a derived value holds, from the last step of its derivation
+
+    def _step_groups(self, cell: Cell) -> list[tuple[str, list]]:
+        """The premises of the last step of a derived value, by subject (a space id): the
+        theorem's side conditions (as established for their spaces) first, then its premises."""
+        d = cell.derivation
+        t = self.full.theorems[d.theorem]
+        sp = self.full.spaces[cell.space]
+        prem: dict[str, list] = {}
+        for subj, q, val in dict.fromkeys(d.premises):
+            prem.setdefault(subj, []).append(self._item("property", q, val))
+        conds: dict[str, list] = {}
+        for role, cid in t.conditions:
+            subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
+            item = self._item("condition", cid, True)
+            if item not in conds.setdefault(subj, []):
+                conds[subj].append(item)
+        order = list(prem) + [s for s in conds if s not in prem]
+        return [(s, conds.get(s, []) + prem.get(s, [])) for s in order]
+
+    def reason(self, cell: Cell) -> Markup | None:
+        """Why a derived value holds, in words, from exactly the premises of the last step of its
+        derivation: "because it is separable", "because it is separable but not second countable",
+        "because the Sorgenfrey line is nonempty but not compact". None for a value that is not
+        derived (proved directly, independent, open)."""
+        d = cell.derivation
+        if d is None or d.asserted or cell.value == "independent":
+            return None
+        groups = self._step_groups(cell)
+        if not groups:
+            return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
+        subject = lambda s: Markup("it") if s == cell.space else self.space_subject(s)  # noqa: E731
+        return Markup("because {}").format(self.clauses_html(groups, subject_html=subject))
+
+    def how_text(self, cell: Cell, initial: bool = False) -> Markup:
+        """How a value is known, for a reader: the reason of a derived value, else "proved
+        directly" (or "open question", "not determined")."""
+        r = self.reason(cell)
+        text = r if r is not None else Markup(self.how_word(cell)[:1].lower() + self.how_word(cell)[1:])
+        return _cap_html(text) if initial else text
+
+    def step_conditions(self, cell: Cell) -> list[tuple[str, str]]:
+        """The side conditions the last step of a derived value uses, as (space id, condition id)."""
+        d = cell.derivation
+        if d is None or d.asserted:
+            return []
+        t = self.full.theorems[d.theorem]
+        sp = self.full.spaces[cell.space]
+        out = []
+        for role, cid in t.conditions:
+            subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
+            if (subj, cid) not in out:
+                out.append((subj, cid))
+        return out
+
+    def condition_html(self, sid: str, cid: str, subject: Any) -> Markup:
+        return Markup("{} {}").format(subject, self.renderer.inline(self.full.conditions[cid].forms.predicate,
+                                                                   f"condition {cid}"))
+
+    def condition_status(self, sid: str, cid: str) -> str | None:
+        sc = self.full.spaces[sid].conditions.get(cid)
+        return sc.status if sc is not None else None
+
+    # ----- theorem statements
+
     def statement_html(self, t: Theorem, root: str) -> Markup:
-        """The theorem's statement generated from its structured fields (a general theorem states
-        itself in its body: here, its name), preceded by its side conditions, if any."""
+        """The theorem's statement generated from its structured fields and the recorded forms (a
+        general theorem states itself in its body: here, its name). An implication's side
+        conditions join its hypotheses; a transfer theorem's are stated first."""
         if t.kind == "general":
             return self.name("theorem", t.id)
-        body = self._statement_html(t, root)
+        if t.kind == "implication":
+            hyps = [self._item("condition", cid, True) for _, cid in t.conditions]
+            hyps += [self._item("property", p, v) for p, v in t.hypotheses]
+            x = _var("X")
+            if t.conclusion is None:
+                return Markup("No space {}.").format(self.predicates(hyps, root=root))
+            return Markup("If {} {}, then it {}.").format(
+                x, self.predicates(hyps, root=root), self.predicates([self._item("property", *t.conclusion)], root=root))
+        body = self._transfer_html(t, root)
         if not t.conditions:
             return body
-        vars_ = ["X"] if t.kind == "implication" else _variables(self.c.operators[t.operator].arity)
+        vars_ = _variables(self.c.operators[t.operator].arity)
+        result = self.operator_formula(t.operator, vars_)
+        by_role: dict[str, list] = {}
+        for role, cid in t.conditions:
+            by_role.setdefault(role, []).append(self._item("condition", cid, True))
+        subj = lambda role: result if role == "result" else _var(vars_[int(role[3:]) - 1])  # noqa: E731
+        conds = self.clauses_html(list(by_role.items()), subject_html=subj)
+        return Markup("Assume that {}. {}").format(conds, body)
 
-        def var(role):
-            if role is None or t.kind == "implication":
-                return "X"
-            return "the result" if role == "result" else vars_[int(role[3:]) - 1]
-
-        conds = [Markup(self.renderer.inline(self.c.conditions[cid].wording(var(role)), f"condition {cid}"))
-                 for role, cid in t.conditions]
-        return Markup("Assume that {}. {}").format(_and_list(conds), body)
-
-    def _statement_html(self, t: Theorem, root: str) -> Markup:
-        if t.kind == "implication":
-            hyps = [self.literal_html(p, v, root, initial=(i == 0)) for i, (p, v) in enumerate(t.hypotheses)]
-            joined = _and_list(hyps)
-            if t.conclusion is None:
-                return Markup("No space is {}.").format(_and_list(
-                    [self.literal_html(p, v, root) for p, v in t.hypotheses]))
-            verb = "implies" if len(hyps) == 1 else "imply"
-            return Markup("{} {} {}.").format(joined, verb, self.literal_html(*t.conclusion, root))
+    def _transfer_html(self, t: Theorem, root: str) -> Markup:
         op = self.c.operators[t.operator]
         vars_ = _variables(op.arity)
         result = self.operator_formula(op.id, vars_)
         if t.rule is not None:
-            p = self.literal_html(t.rule_property, True, root)
+            item = [self._item("property", t.rule_property, True)]
+            one = self.predicates(item, root=root)
+            many = self.predicates(item, plural=True, root=root)
             args = _and_list([_var(v) for v in vars_])
-            both = "both " if op.arity == 2 else ("all " if op.arity > 2 else "")
+            both = "both " if op.arity == 2 else ("all of " if op.arity > 2 else "")
             if t.rule == "iff-all":
-                return Markup("{} is {} if and only if {} are {}{}.").format(result, p, args, both, p) if op.arity > 1 \
-                    else Markup("{} is {} if and only if {} is.").format(result, p, args)
-            return Markup("If {} are {}{}, then so is {}.").format(args, both, p, result) if op.arity > 1 \
-                else Markup("If {} is {}, then so is {}.").format(args, p, result)
+                return Markup("{} {} if and only if {}{} {}.").format(result, one, both, args, many) if op.arity > 1 \
+                    else Markup("{} {} if and only if {} {}.").format(result, one, args, one)
+            return Markup("If {}{} {}, then {} {}.").format(both, args, many, result, one) if op.arity > 1 \
+                else Markup("If {} {}, then {} {}.").format(args, one, result, one)
         parts = []
+
+        def subj(role: str) -> Markup:
+            return result if role == "result" else _var(vars_[int(role[3:]) - 1])
+
         for cl in t.clauses:
             neg = [(r, p) for r, p, v in cl if not v]
             pos = [(r, p) for r, p, v in cl if v]
-
-            def subj(role: str) -> Markup:
-                return result if role == "result" else _var(vars_[int(role[3:]) - 1])
-
-            hyp = _and_list([Markup("{} is {}").format(subj(r), self.literal_html(p, True, root)) for r, p in neg])
-            con = Markup(" or ").join(Markup("{} is {}").format(subj(r), self.literal_html(p, True, root)) for r, p in pos)
+            hyp = self.clauses_html([(r, [self._item("property", p, True)]) for r, p in neg], root, subj)
+            con = Markup(" or ").join(Markup("{} {}").format(subj(r), self.predicates([self._item("property", p, True)],
+                                                                                    root=root)) for r, p in pos)
             if neg and pos:
                 parts.append(Markup("If {}, then {}.").format(hyp, con))
             elif pos:
-                parts.append(Markup("{}.").format(con))
+                parts.append(Markup("{}.").format(_cap_html(con)))
             else:
                 parts.append(Markup("It is never the case that {}.").format(hyp))
         return Markup(" ").join(parts)
@@ -977,13 +1121,13 @@ class Site:
                             key = f"{sid}/{pid}/{k}"
                             add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
                                 Markup("{} (assuming {})").format(
-                                    self.predicate(pid, cs.value, subject=self.name("space", sid)),
+                                    self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True)),
                                     ", ".join(self.axiom_literal_text(a) for a in cs.axioms)),
                                 self.href("space", sid, f"p-{pid}"))
                 elif v.status == "lean":
                     add(("value", f"{sid}/{pid}"),
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
-                        self.predicate(pid, v.bool_value is not False, subject=self.name("space", sid)),
+                        self.predicate(pid, v.bool_value is not False, subject=self.space_subject(sid, initial=True)),
                         self.href("space", sid, f"p-{pid}"))
             for r in sp.results.values():
                 if r.status == "lean":
@@ -1037,41 +1181,25 @@ class Site:
 
     def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
                   initial: bool = False, form: str = "singular") -> Markup:
-        """A property as a predicate of a space, in a sentence: "is (not) compact"; for a
-        property named by a noun phrase, "satisfies (does not satisfy) the countable chain
-        condition", "has (does not have) countable extent". With ``subject``, the clause starts with
-        it; without one, the predicate stands alone ("Compact", "Not regular", "Has countable
-        extent"). With ``root``, the property's name links to its page. ``form`` "plural" ("are
-        compact", "have countable extent") or "infinitive" ("be compact") gives the verb for a
-        plural subject or after "to"."""
-        name = self.c.properties[pid].name.lower()
-        kind = "condition" if name.endswith(" condition") else ("noun" if name.endswith(" extent") else "adj")
-        phrase = self.renderer.inline(self.prop_phrase(pid) if kind == "adj" else name, f"property {pid}")
+        """A property as a predicate of a space, from its recorded forms: "is (not) compact",
+        "satisfies (does not satisfy) the countable chain condition". With ``subject``, the clause
+        starts with it; without one, the predicate stands alone, as the adjective where there is
+        one ("Compact", "Not regular") and else in full ("Has countable extent"). With ``root``, the
+        phrase links to the property's page. ``form`` "plural" gives the predicate for a plural
+        subject ("are compact", "have countable extent")."""
+        if form not in ("singular", "plural"):
+            raise ValueError(f"unknown form {form!r}")
+        f = self.forms(pid)
+        if subject is None and form == "singular" and f.adjective:
+            text = f.adjective if value else f"not {f.adjective}"
+        else:
+            text = f.verb(value, plural=form == "plural")
+        phrase = self.renderer.inline(text, f"property {pid}")
         if root is not None:
             phrase = Markup('<a href="{}">{}</a>').format(root + self.href("property", pid), phrase)
-        if form != "singular":
-            subject = "" if subject is None else subject
-            pos = {"condition": ("satisfy the", "satisfy the"), "noun": ("have", "have"),
-                   "adj": ("are", "be")}[kind][form == "infinitive"]
-            neg = {"condition": "do not satisfy the", "noun": "do not have", "adj": "are not"}[kind]
-            verb = pos if value or form == "infinitive" else neg
-        elif kind == "condition":
-            verb = "satisfies the" if value else "does not satisfy the"
-        elif kind == "noun":
-            verb = "has" if value else "does not have"
-        else:
-            verb = ("is" if value else "is not") if subject is not None else ("" if value else "not")
-        text = Markup("{} {}").format(verb, phrase) if verb else phrase
-        if subject is not None:
-            return Markup("{} {}").format(subject, text) if subject != "" else text
-        if initial:
-            s = str(text)
-            if s.startswith("<a "):
-                s = re.sub(r"^(<a [^>]*>)(.)", lambda m: m.group(1) + m.group(2).upper(), s)
-            else:
-                s = s[:1].upper() + s[1:]
-            return Markup(s)
-        return text
+        if subject is not None and subject != "":
+            return Markup("{} {}").format(subject, phrase)
+        return _cap_html(phrase) if initial else phrase
 
     # Lean pages
 
@@ -1176,9 +1304,9 @@ class Site:
             value = v.bool_value is not False
             if sid in self.c.spaces and pid in self.c.spaces[sid].values:
                 subject = Markup('<a href="{}">{}</a>').format(root + self.href("space", sid, f"p-{pid}"),
-                                                               self.name("space", sid))
+                                                               self.space_subject(sid, initial=True))
             else:
-                subject = self.renderer.inline(self.full.spaces[sid].name, sid)
+                subject = self.space_subject(sid, initial=True)
             return self.predicate(pid, value, subject=subject)
         for k in ("theorem", "property", "space", "operator"):
             table = {"theorem": self.full.theorems, "property": self.full.properties, "space": self.full.spaces,
@@ -1518,9 +1646,14 @@ class Site:
     # ----- combinations, as the pages write them
 
     def combination_phrase(self, literals, initial: bool = True) -> Markup:
-        """A (partial) combination in words: "Lindelöf and metrizable but not separable",
-        "Compact but neither σ-compact nor Lindelöf", "Not Hausdorff"."""
-        names = lambda lits: [self.renderer.inline(self.prop_phrase(p), f"property {p}") for p, _ in lits]  # noqa: E731
+        """A (partial) combination in words, from the recorded adjectives: "Lindelöf and
+        metrizable but not separable", "Compact but neither σ-compact nor Lindelöf", "Not
+        Hausdorff". A property without a copular adjective makes it a predicate in full ("Is
+        separable but does not have countable extent")."""
+        if literals and not all(self.forms(p).copular for p, _ in literals):
+            out = self.predicates([self._item("property", p, v) for p, v in literals])
+            return _cap_html(out) if initial else out
+        names = lambda lits: [self.renderer.inline(self.forms(p).adjective, f"property {p}") for p, _ in lits]  # noqa: E731
         pos = names([x for x in literals if x[1]])
         neg = names([x for x in literals if not x[1]])
         if not neg:
@@ -1539,13 +1672,7 @@ class Site:
             out = neg_text
         else:
             out = Markup("any space")
-        if initial:
-            text = str(out)
-            m = re.match(r"^((?:<[^>]+>)*)([a-z])", text)  # Latin only: "σ-compact" keeps its σ
-            if m:
-                text = m.group(1) + m.group(2).upper() + text[m.end():]
-            out = Markup(text)
-        return out
+        return _cap_html(out) if initial else out
 
     def theorem_ref(self, tid: str, root: str, lean: bool = True) -> Markup:
         """A theorem by its name: linked if this build lists it, else as plain text; with its
@@ -1843,6 +1970,27 @@ def _and_list(items: list[Markup]) -> Markup:
     if len(items) == 2:
         return Markup("{} and {}").format(*items)
     return Markup(", ").join(items[:-1]) + Markup(" and {}").format(items[-1])
+
+
+def _not_list(items: list[Markup]) -> Markup:
+    """Adjectives a subject lacks: "not A", "neither A nor B", "not A, B or C"."""
+    if len(items) == 1:
+        return Markup("not {}").format(items[0])
+    if len(items) == 2:
+        return Markup("neither {} nor {}").format(*items)
+    return Markup("not {} or {}").format(Markup(", ").join(items[:-1]), items[-1])
+
+
+def _cap(text: str) -> str:
+    """Capitalise a leading Latin letter (so "σ-compact" keeps its σ)."""
+    return re.sub(r"^([a-z])", lambda m: m.group(1).upper(), text)
+
+
+def _cap_html(text: Markup) -> Markup:
+    """Capitalise the first Latin letter of HTML text, after any leading tags."""
+    s = str(text)
+    m = re.match(r"^((?:<[^>]+>)*)([a-z])", s)
+    return Markup(s[:m.start(2)] + m.group(2).upper() + s[m.end(2):]) if m else Markup(s)
 
 
 def _var(v: str) -> Markup:

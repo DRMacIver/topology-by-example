@@ -6,6 +6,12 @@ cross_ids:
   pi-base: P000020
   mathlib: SeqCompactSpace
 lean: SeqCompactSpace X
+forms:
+  adjective: sequentially compact
+  predicate: is sequentially compact
+  negation: is not sequentially compact
+  plural: are sequentially compact
+  plural_negation: are not sequentially compact
 ---
 ## Definition
 

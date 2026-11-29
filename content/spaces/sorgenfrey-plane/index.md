@@ -10,6 +10,8 @@ construction:
 lean:
   type: TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine
   module: TopologyByExample.Spaces.SorgenfreyPlane
+forms:
+  subject: the Sorgenfrey plane
 ---
 ## Definition
 

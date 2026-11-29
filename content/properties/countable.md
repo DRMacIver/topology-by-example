@@ -7,6 +7,12 @@ cross_ids:
   pi-base: P000057
   mathlib: Countable
 lean: Countable X
+forms:
+  adjective: countable
+  predicate: is countable
+  negation: is not countable
+  plural: are countable
+  plural_negation: are not countable
 ---
 ## Definition
 

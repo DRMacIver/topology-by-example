@@ -1,8 +1,14 @@
 # Side conditions that theorems may carry beyond their property literals (content/README.md,
-# "Side conditions"). Each entry: {id, text, lean}. `text` is the reader-facing wording, with {X}
-# for the space; `lean` is a Lean proposition in the space variable X. A theorem with a condition
+# "Side conditions"). Each entry: {id, forms, lean}. `forms` is the reader-facing wording, with the
+# same keys as a property's (predicate, negation, plural, plural_negation, and adjective or noun);
+# `lean` is a Lean proposition in the space variable X. A theorem with a condition
 # is applied to a space only where the space records the condition as established (its
 # `conditions` field, with a status and a Lean proof), and is never part of a study's basis.
 - id: nonempty
-  text: "{X} is nonempty"
+  forms:
+    adjective: nonempty
+    predicate: is nonempty
+    negation: is empty
+    plural: are nonempty
+    plural_negation: are empty
   lean: Nonempty X

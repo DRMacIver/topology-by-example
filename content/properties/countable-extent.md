@@ -6,6 +6,12 @@ cross_ids:
   steen-seebach: aleph-1-compact
   pi-base: P000198
 lean: "∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)"
+forms:
+  noun: countable extent
+  predicate: has countable extent
+  negation: does not have countable extent
+  plural: have countable extent
+  plural_negation: do not have countable extent
 ---
 ## Definition
 

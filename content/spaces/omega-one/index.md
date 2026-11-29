@@ -10,6 +10,8 @@ lean:
   module: TopologyByExample.Spaces.OmegaOne
 references:
   - {source: steen-seebach-2e, locator: "Example 42", note: "as the open ordinal space [0, Ω)"}
+forms:
+  subject: the first uncountable ordinal
 ---
 ## Definition
 

@@ -8,6 +8,12 @@ cross_ids:
 lean: TopologicalSpace.MetrizableSpace X
 references:
   - {source: steen-seebach-2e, locator: "p. 37", note: "definition"}
+forms:
+  adjective: metrizable
+  predicate: is metrizable
+  negation: is not metrizable
+  plural: are metrizable
+  plural_negation: are not metrizable
 ---
 ## Definition
 

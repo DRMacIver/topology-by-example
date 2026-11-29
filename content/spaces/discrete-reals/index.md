@@ -10,6 +10,8 @@ lean:
   module: Mathlib.Topology.Order
 references:
   - {source: steen-seebach-2e, locator: "Example 3", note: "the discrete topology on an arbitrary uncountable set"}
+forms:
+  subject: the uncountable discrete space
 ---
 ## Definition
 
