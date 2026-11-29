@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% set t = rec %}
-{% block title %}{{ t.name }}{% endblock %}
+{% block title %}{{ site.plain("theorem", rid) }}{% endblock %}
 {% block main %}
 <p class="kind">{{ "Implication" if t.kind == "implication" else "Transfer theorem" }} <code>{{ rid }}</code></p>
 <h1>{{ site.name("theorem", rid) }}</h1>
@@ -9,7 +9,7 @@
 <p class="statement">{{ site.statement_html(t, root) }}</p>
 
 <dl class="facts">
-  <div><dt>Status</dt><dd>{{ site.status_html(t.status) }}{% if t.status == "lean" %} — {{ site.lean_proof_html(t.lean, root, rid ~ ":") }}{% endif %}</dd></div>
+  <div><dt>Verified</dt><dd>{% if t.status == "lean" %}{{ site.lean_proof_html(t.lean, root, rid ~ ":") }}{% else %}{{ site.draft_html(t.status) }}{% endif %}</dd></div>
   <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
   {% if t.kind == "transfer" %}<div><dt>Operator</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
   {% set ml = t.cross_ids.get("mathlib") %}
@@ -41,7 +41,7 @@
   <h3>Values it derives</h3>
   <ul>
   {% for cell in uses.derived %}
-    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.c.properties[cell.property].name }}</a> {{ site.value_html(cell.value) }} {{ site.status_html(cell.status) }}</li>
+    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.name('property', cell.property) }}</a> {{ site.value_html(cell.value) }} {{ site.draft_html(cell.status) }}</li>
   {% endfor %}
   </ul>
   {% endif %}

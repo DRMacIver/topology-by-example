@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% set p = rec %}
-{% block title %}{{ p.name }}{% endblock %}
+{% block title %}{{ site.plain("property", rid) }}{% endblock %}
 {% block main %}
 <p class="kind">Property <code>{{ rid }}</code></p>
 <h1>{{ site.name("property", rid) }}</h1>
@@ -33,15 +33,13 @@
   <h2 id="col-h">Every space</h2>
   <div class="table-scroll" role="region" aria-labelledby="col-cap" tabindex="0">
   <table class="detail">
-    <caption id="col-cap">{{ p.name }}: its value on every space, with status and how it is known</caption>
-    <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">Sources</th></tr></thead>
+    <caption id="col-cap">{{ site.name("property", rid) }}: its value on every space, and how it is known</caption>
+    <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
     <tbody>
     {% for sid in site.space_order %}{% set cell = site.cell[(sid, rid)] %}
       <tr><th scope="row"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ rid) }}">{{ site.name("space", sid) }}</a></th>
       <td>{{ site.value_html(cell.value) }}</td>
-      <td>{{ site.status_html(cell.status) }}</td>
       <td>{{ m.how(cell, false) }}</td>
-      <td class="srcs">{{ m.srcs(cell) }}</td>
       </tr>
     {% endfor %}
     </tbody>

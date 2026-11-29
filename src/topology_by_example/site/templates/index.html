@@ -6,8 +6,10 @@
   <h1>{{ site.config.title }}</h1>
   <p class="lede">A formalised, modernised successor to Steen and Seebach’s <cite>Counterexamples in Topology</cite>.
   For every combination of the properties in a <em>slice</em> it gives either an example space or a theorem
-  showing that no space exists, and it records how far each claim is verified: cited from the sources,
-  proved in prose here, or checked in Lean against Mathlib.</p>
+  showing that no space exists.</p>
+  <p><strong>Every result listed on this site is proved in Lean</strong>: each theorem, each property value of a
+  space and each answer in the table below is checked by the Lean build against Mathlib
+  (<a href="{{ root }}about.html#lean">what that means</a>).</p>
   <p>The space × property table is an index to two bodies of knowledge:
   <a href="{{ root }}spaces/index.html">studies of individual spaces</a> and
   <a href="{{ root }}theorems/index.html">theorems relating properties</a>.
@@ -16,8 +18,8 @@
 
 {% if slice_id %}
 {% set s = site.c.slices[slice_id] %}
-{% set roll = site.rollups[slice_id] %}
 {% set rs = site.row_summary(slice_id) %}
+{% set bases = site.slice_spaces(slice_id)|select("in", s.base_spaces)|list %}
 <section aria-labelledby="slice-h">
   <h2 id="slice-h">Current slice: {{ site.link("slice", slice_id, root) }}</h2>
   <p>Properties, in row order:
@@ -25,15 +27,10 @@
   A row such as <code>{{ site.rows[slice_id][0].row }}</code> lists their values in this order (1 true, 0 false).</p>
 
   <dl class="summary">
-    <div><dt>Rows</dt><dd><strong>{{ rs.by_kind.witness }}</strong> realisable · <strong>{{ rs.by_kind.refuted }}</strong> impossible{% if rs.by_kind.independent %} · <strong>{{ rs.by_kind.independent }}</strong> independent{% endif %}{% if rs.by_kind.unresolved %} · <strong>{{ rs.by_kind.unresolved }}</strong> unresolved{% endif %} <span class="of">of {{ rs.total }}</span></dd></div>
-    <div><dt>Theorems</dt><dd><strong>{{ roll.theorems.total }}</strong> ({{ roll.theorems.implication.values()|sum }} implications, {{ roll.theorems.transfer.values()|sum }} transfer)</dd></div>
-    <div><dt>Base spaces</dt><dd><strong>{{ s.base_spaces|length }}</strong>{% if roll.spaces|length > s.base_spaces|length %} (and {{ roll.spaces|length - s.base_spaces|length }} more they are built from){% endif %}</dd></div>
-    <div><dt>Lean-verified</dt><dd>
-      {{ roll.theorems.by_status.lean }}/{{ roll.theorems.total }} theorems ·
-      {{ roll.asserted_values.by_status.lean }}/{{ roll.asserted_values.total }} asserted values ·
-      {{ rs.by_status.lean }}/{{ rs.total }} rows</dd></div>
-    <div><dt>Rows by status</dt><dd>{% for st in STATUSES|reverse %}{{ site.status_html(st) }} {{ rs.by_status[st] }}{% if not loop.last %} · {% endif %}{% endfor %}</dd></div>
-    <div><dt>Algorithm</dt><dd>correctness checked by the slice check {{ "(passing)" if roll.check.ok else "(FAILING)" }}; its Lean proof: {{ roll.remaining_for_lean.algorithm_correctness }}</dd></div>
+    <div><dt>Rows</dt><dd><strong>{{ rs.by_kind.witness }}</strong> realisable · <strong>{{ rs.by_kind.refuted }}</strong> impossible{% if rs.by_kind.independent %} · <strong>{{ rs.by_kind.independent }}</strong> independent{% endif %}{% if rs.by_kind.expected %} · {{ rs.by_kind.expected }} expected{% endif %}{% if rs.by_kind.open %} · {{ rs.by_kind.open }} open{% endif %} <span class="of">of {{ rs.total }}</span></dd></div>
+    <div><dt>Theorems</dt><dd><strong>{{ site.slice_theorem_count(slice_id) }}</strong> ({{ site.slice_implications(slice_id)|length }} implications, {{ site.slice_transfers(slice_id)|length }} transfer)</dd></div>
+    <div><dt>Base spaces</dt><dd><strong>{{ bases|length }}</strong></dd></div>
+    <div><dt>Algorithm</dt><dd>{{ m.algorithm(slice_id) }}</dd></div>
   </dl>
 
   {{ m.legend(rows=true) }}

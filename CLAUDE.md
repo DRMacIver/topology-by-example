@@ -335,18 +335,29 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 
 ## The published site (`topology_by_example.site`)
 
-`uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]`
-generates a static site (default `_site/`, gitignored) from `content/`; `... serve [--build] [--port N]`
-previews it on 127.0.0.1 (serving the checkout, so relative links to Lean sources work). The generator
-is `src/topology_by_example/site/` (`build.py` views and pages, `render.py` Markdown + LaTeX → MathML
-via `latex2mathml` at build time, `lean_index.py` declaration locations, `check.py` HTML and link
-checker); Jinja2 templates in `site/templates/`, hand-written CSS/JS in `site/static/`. **Pages are
-generated only from `content/` and the package's computed views** (rows and derivations, `grid`,
-`decide`/`check_slice`, `status_rollup`, source values and pinned difference notes): never write a fact
-about a space, property or theorem into a template. The build fails on invalid content, a body link
-that does not resolve, unrenderable math, an undefined template variable, malformed HTML or a broken
-internal link/anchor. `--source-base-url` (default: relative links into the checkout) sets where Lean
-source links point. Tests: `tests/test_site.py` (fixture), `tests/test_site_data.py` (real site).
+**The site lists only what has been proved in Lean; unformalised content never appears in a publishing
+build.** `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
+[--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
+what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
+whole row is not determined by Lean-verified material (left out entirely); body links to excluded items
+(shown as plain text). A slice row is shown as realisable/impossible only if its witness/refutation is
+Lean-verified; otherwise it is *expected* (the content records an answer not yet in Lean; nothing
+unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
+or cell is expected or open. `--drafts` (local review only, never published) includes unformalised material,
+labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
+127.0.0.1 (serving the checkout, so relative links to Lean sources work).
+
+Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
+`render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
+time, `lean_index.py` declaration locations, `check.py` HTML/link/anchor checker); Jinja2 templates in
+`site/templates/`, hand-written CSS/JS in `site/static/`. MathJax is loaded from a pinned jsDelivr URL with
+SRI (`MATHJAX_SRC`/`MATHJAX_INTEGRITY` in `build.py`, overridable as `SiteConfig.mathjax`) on pages with
+mathematics. **Pages are generated only from `content/` and the package's computed views** (rows and
+derivations, `grid`, `decide`/`check_slice`, source comparisons and pinned notes, which appear only on the
+errata page): never write a fact about a space, property or theorem into a template. The build fails on
+invalid content, a body link that does not resolve, broken math, an undefined template variable, malformed
+HTML or a broken internal link/anchor. Tests: `tests/test_site.py` (fixture), `tests/test_site_data.py`
+(real site).
 
 ## Enumeration tooling (exploratory)
 
@@ -396,6 +407,8 @@ cross-checks against the projection).
 - **Formalisation target: Lean.** Mathlib's definition is canonical wherever one
   exists; new definitions should be in Mathlib's spirit. Our Lean code aims at
   Mathlib-inclusion standard.
+- **Results are proved in Lean before they are listed:** the published site shows only Lean-verified
+  results; anything not yet formalised is left out (or, for a slice row, marked expected/open).
 - **Goal for a slice:** an *algorithm* that takes a row (a true/false assignment to the slice's
   properties) and returns either a minimal theorem refuting it or an example built from a base
   library of spaces and operators, and ultimately a Lean proof that the algorithm is correct.
@@ -438,7 +451,7 @@ uv run python -m topology_by_example.content grid [--format json]             # 
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean check of content/
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
-uv run python -m topology_by_example.site build [--out DIR]   # the static site (default _site/)
+uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
 uv run python -m topology_by_example.site serve [--build]     # preview at http://127.0.0.1:8000/_site/index.html
 ```
 

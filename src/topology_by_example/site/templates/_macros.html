@@ -2,20 +2,28 @@
 
 {% macro legend(rows=false) %}
 <div class="legend" role="note" aria-label="Legend">
-  <p><strong>Status:</strong>
-  {% for st in STATUSES|reverse %}{{ site.status_html(st) }} <span class="legend-desc">{{ STATUS_INFO[st][2] }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
-  </p>
-  <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }} · {{ site.value_html("unknown") }} (an open question)
-  · <span class="flag" aria-hidden="true">≠</span> a source disagrees.{% if rows %} In an impossible row, the values the cited theorem forbids are <strong><u>underlined</u></strong>.{% endif %}
-  A derived value has the weakest status of everything it depends on.
-  <a href="{{ root }}about.html#statuses">More on statuses</a>.</p>
+  <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }}.
+  Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.
+  {% if rows %}In an impossible row, the values the cited theorem forbids are <strong><u>underlined</u></strong>.{% endif %}
+  {% if site.drafts %}Items labelled “not yet formalised” are not verified in Lean.{% else %}Everything listed is checked in Lean (<a href="{{ root }}about.html#lean">what that means</a>).{% endif %}</p>
 </div>
+{% endmacro %}
+
+{# Legend for the two non-verified states, shown only where one occurs. #}
+{% macro nv_legend(has_open, has_expected) %}
+{% if has_open or has_expected %}
+<p class="legend nv-legend" role="note">
+{% if has_open %}{{ site.mark_html("open") }}: neither an example nor a refutation is known yet.{% endif %}
+{% if has_expected %}{{ site.mark_html("expected") }}: the answer is believed known but is not yet proved in Lean, so it is not listed as a result.{% endif %}
+</p>
+{% endif %}
 {% endmacro %}
 
 {% macro vhead(kind, rid) %}<th scope="col" class="vh"><span><a href="{{ root }}{{ site.href(kind, rid) }}">{{ site.name(kind, rid) }}</a></span></th>{% endmacro %}
 
 {% macro row_table(sid) %}
 {% set s = site.c.slices[sid] %}
+{% set rs = site.row_summary(sid) %}
 <div class="rowtable" data-slice="{{ sid }}">
   <section class="decide" hidden aria-labelledby="decide-{{ sid }}">
     <h3 id="decide-{{ sid }}">Decide a row</h3>
@@ -34,6 +42,8 @@
       <label><input type="radio" name="kind-{{ sid }}" value="" checked> all rows</label>
       <label><input type="radio" name="kind-{{ sid }}" value="witness"> realisable</label>
       <label><input type="radio" name="kind-{{ sid }}" value="refuted"> impossible</label>
+      {% if rs.by_kind.expected %}<label><input type="radio" name="kind-{{ sid }}" value="expected"> expected</label>{% endif %}
+      {% if rs.by_kind.open %}<label><input type="radio" name="kind-{{ sid }}" value="open"> open</label>{% endif %}
     </fieldset>
     <fieldset class="f-props"><legend>Fix properties</legend>
     {% for p in s.properties %}
@@ -41,28 +51,24 @@
         <select data-index="{{ loop.index0 }}"><option value="">any</option><option value="1">true</option><option value="0">false</option></select></label>
     {% endfor %}
     </fieldset>
-    <fieldset class="f-status"><legend>Status</legend>
-      <label><span class="sr-only">Status</span><select class="status-filter"><option value="">any</option>{% for st in STATUSES|reverse %}<option value="{{ st }}">{{ STATUS_INFO[st][1] }}</option>{% endfor %}</select></label>
-    </fieldset>
     <p class="count" aria-live="polite"></p>
   </form>
 
+  {{ nv_legend(rs.by_kind.open, rs.by_kind.expected) }}
   <div class="table-scroll" role="region" aria-labelledby="rows-cap-{{ sid }}" tabindex="0">
   <table class="rows">
-    <caption id="rows-cap-{{ sid }}">All {{ site.rows[sid]|length }} rows of {{ site.name("slice", sid) }}: each true/false assignment of the {{ s.properties|length }} properties, with an example space or the theorem that rules it out</caption>
+    <caption id="rows-cap-{{ sid }}">All {{ rs.total }} rows of {{ site.name("slice", sid) }}: each true/false assignment of the {{ s.properties|length }} properties, with an example space or the theorem that rules it out</caption>
     <thead><tr>
       <th scope="col" class="code-col">Row</th>
       {% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}
       <th scope="col">Answer</th>
-      <th scope="col">Status</th>
     </tr></thead>
     <tbody>
     {% for rv in site.rows[sid] %}
-      <tr id="row-{{ rv.row }}" data-row="{{ rv.row }}" data-kind="{{ rv.kind }}" data-status="{{ rv.status or '' }}" class="k-{{ rv.kind }}">
+      <tr id="row-{{ rv.row }}" data-row="{{ rv.row }}" data-kind="{{ rv.kind }}" class="k-{{ rv.kind }}">
         <th scope="row" class="code-col"><a href="#row-{{ rv.row }}"><code>{{ rv.row }}</code></a></th>
-        {% for b in rv.values %}<td class="b{% if loop.index0 in rv.forbidden %} hit{% endif %}">{{ site.bool_html(b) }}</td>{% endfor %}
-        <td class="answer">{{ site.row_result_html(sid, rv, root) }}<span class="st-inline"> {{ site.status_html(rv.status) }}</span></td>
-        <td class="st">{{ site.status_html(rv.status) }}</td>
+        {% for b in rv.values %}<td class="b{% if rv.kind == 'refuted' and loop.index0 in rv.forbidden %} hit{% endif %}">{{ site.bool_html(b) }}</td>{% endfor %}
+        <td class="answer">{{ site.row_result_html(sid, rv, root) }}</td>
       </tr>
     {% endfor %}
     </tbody>
@@ -72,6 +78,9 @@
 {% endmacro %}
 
 {% macro matrix(spaces, props, caption, cap_id) %}
+{% set ns = namespace(open=false, expected=false) %}
+{% for sid in spaces %}{% for p in props %}{% set cell = site.cell[(sid, p)] %}{% if cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
+{{ nv_legend(ns.open, ns.expected) }}
 <div class="table-scroll" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
 <table class="matrix">
   <caption id="{{ cap_id }}">{{ caption }}</caption>
@@ -81,7 +90,7 @@
     <tr>
       <th scope="row">{{ site.link("space", sid, root) }}</th>
       {% for p in props %}{% set cell = site.cell[(sid, p)] %}
-      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.c.spaces[sid].name }} — {{ site.c.properties[p].name }}: {{ cell.value }}{% if cell.status %} ({{ STATUS_INFO[cell.status][1] }}){% endif %}{% if cell.flags %}; {{ cell.flags|join('; ') }}{% endif %}">{{ site.value_html(cell.value, compact=True) }}{{ site.status_html(cell.status, compact=True) }}{% if cell.flags %}<span class="flag" aria-hidden="true">≠</span><span class="sr-only">; a source disagrees</span>{% endif %}</a></td>
+      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ cell.value }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
       {% endfor %}
     </tr>
   {% endfor %}
@@ -97,16 +106,24 @@
 {% endmacro %}
 
 {% macro theorem_item(t) %}
-<li>{{ site.link("theorem", t.id, root) }} {{ site.status_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
+<li>{{ site.link("theorem", t.id, root) }} {{ site.draft_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
 {% endmacro %}
 
+{# How a cell is known, linked to its proof or derivation (section id p-<property> on the space page). #}
 {% macro how(cell, here) %}
 {% set d = cell.derivation %}
-{% if cell.value == "independent" %}asserted: independent of ZFC
-{% elif d is none %}{% if cell.recorded_unknown %}open question{% else %}not determined{% endif %}
-{% elif d.asserted %}asserted
-{% else %}by {{ site.link("theorem", d.theorem, root) }}
+{% set target = ("#p-" ~ cell.property) if here else (root ~ site.href('space', cell.space, 'p-' ~ cell.property)) %}
+{% if d is none and cell.value != "independent" %}{{ site.how_word(cell) }}
+{% else %}<a href="{{ target }}">{{ site.how_word(cell) }}</a>{{ site.draft_html(cell.status) }}
 {% endif %}
 {% endmacro %}
 
-{% macro srcs(cell) %}{% for s in site.cell_sources(cell) %}<span class="src{% if s.flagged %} disagree{% endif %}" title="{{ s.label }}: {{ s.value }} ({{ s.detail }})">{{ s.short }}&nbsp;{{ site.src_value_html(s.value) }}{% if s.flagged %}<span class="flag" aria-hidden="true">≠</span><span class="sr-only"> (disagrees with our value)</span>{% endif %}</span>{% if not loop.last %} {% endif %}{% else %}—{% endfor %}{% endmacro %}
+{# The Lean theorems about a slice's algorithm, when the slice record names them. #}
+{% macro algorithm(sid) %}
+{% set alg = site.slice_algorithm(sid) %}
+{% if alg %}
+correct ({{ site.lean_decl_html(alg.correctness, root) }}){% if alg.get("completeness") %} and complete ({{ site.lean_decl_html(alg.completeness, root) }}){% endif %}
+{% else %}
+not yet proved correct in Lean (every answer listed here is checked individually)
+{% endif %}
+{% endmacro %}

@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}Errata{% endblock %}
+{% block main %}
+<h1>Errata</h1>
+<div class="prose">
+<p>A record of where the sources this project draws on — both editions of <cite>Counterexamples in Topology</cite>
+and the <a href="{{ root }}about.html#pi-base">π-Base</a> database — disagree with what is established here, or with
+each other. The sources are evidence, not authorities: each of their values is a claim, and where a claim differs from
+a value proved here, the proof decides. Corrections confirmed here may be reported upstream by the project owner.</p>
+<p>Everything on this page is generated from the data: the comparison of our grid with the sources, the pinned
+differences and their notes, the inconsistencies recorded in each book layer, and the pinned book–π-Base
+disagreements.</p>
+</div>
+
+{% set est = site.errata_established() %}
+<section aria-labelledby="est-h">
+  <h2 id="est-h">Errata established here</h2>
+  <p>Cells of our <a href="{{ root }}grid.html">grid</a> where a source’s claim differs from our value
+  ({{ est|length }} cell{{ "s" if est|length != 1 }}). Each of our values here is proved in Lean; the link goes to its proof.</p>
+  {% for e in est %}{% set cell = e.cell %}
+  <section class="erratum" id="e-{{ cell.space }}-{{ cell.property }}" aria-labelledby="e-{{ cell.space }}-{{ cell.property }}-h">
+    <h3 id="e-{{ cell.space }}-{{ cell.property }}-h">{{ site.link("space", cell.space, root) }}: {{ site.link("property", cell.property, root) }}</h3>
+    <dl class="facts">
+      <div><dt>Established here</dt><dd>{{ site.value_html(cell.value) }} —
+        <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.how_word(cell)|lower }}</a>{{ site.draft_html(cell.status) }}</dd></div>
+      {% for c in e.claims %}
+      <div><dt>{{ c.source }}</dt><dd>{% if c.url %}<a href="{{ c.url }}">{{ c.where }}</a>{% else %}{{ c.where }}{% endif %}: {{ site.value_html(c.value) if c.value in ("true", "false", "independent", "unknown") else c.value }}{% if c.detail %} <span class="muted">({{ c.detail }})</span>{% endif %}</dd></div>
+      {% endfor %}
+    </dl>
+    {% if e.note %}<p>{{ e.note }}</p>{% endif %}
+  </section>
+  {% else %}
+  <p>None.</p>
+  {% endfor %}
+  {% set other = site.other_differences() %}
+  {% if other %}
+  <h3>Differences in the theory of a slice</h3>
+  <ul>{% for d in other %}<li>{{ d.slice }} — {{ d.source }}, {{ d.kind }} {{ d.subject }}: ours {{ d.ours }}; theirs {{ d.theirs }}{% if d.note %}. {{ d.note }}{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+</section>
+
+{% set inc = site.errata_inconsistencies() %}
+<section aria-labelledby="inc-h">
+  <h2 id="inc-h">Inconsistencies within a source</h2>
+  <p>Places where one edition of the book gives different values for the same example and property in different
+  charts, as printed ({{ inc|length }}).</p>
+  {% if inc %}
+  <div class="table-scroll" role="region" aria-labelledby="inc-cap" tabindex="0">
+  <table class="detail">
+    <caption id="inc-cap">Cross-chart contradictions in each edition</caption>
+    <thead><tr><th scope="col">Edition</th><th scope="col">Example</th><th scope="col">Property</th><th scope="col">As printed</th><th scope="col">Here</th></tr></thead>
+    <tbody>
+    {% for i in inc %}
+      <tr><td>{{ site.bib_short(i.edition) }}</td>
+      <th scope="row">{{ i.entry.space }}{% if i.space_name %} <span class="muted">{{ i.space_name }}</span>{% endif %}</th>
+      <td>{{ i.property_name }}</td>
+      <td>{% for c, mk in i.marks %}{{ c }}: <code>{{ mk }}</code>{% if not loop.last %}; {% endif %}{% endfor %}</td>
+      <td>{% if i.cell %}resolved here: <a href="{{ root }}{{ site.href('space', i.cell.space, 'p-' ~ i.cell.property) }}">{{ site.value_html(i.cell.value) }}</a>{% else %}not yet examined here{% endif %}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% endif %}
+</section>
+
+{% set open = site.errata_open() %}
+{% set counts = site.errata_open_counts() %}
+<section aria-labelledby="open-h">
+  <h2 id="open-h">Disagreements between sources not yet examined here</h2>
+  <p>Where the book and π-Base give different values for an example and property outside our grid:
+  {{ counts.total }} disagreement{{ "s" if counts.total != 1 }} over {{ counts.examples }} example{{ "s" if counts.examples != 1 }}
+  ({% for st, n in counts.by_status.items() %}{{ n }} {{ st }}{% if not loop.last %}, {% endif %}{% endfor %}).
+  These are open questions: this project has not yet taken a position on them.</p>
+  {% for num, entries in open %}
+  <details class="open-ex">
+    <summary>Example {{ num }}{% set nm = site.book_space_name("steen-seebach-2e", num) or site.book_space_name("steen-seebach", num) %}{% if nm %}: {{ nm }}{% endif %} <span class="muted">({{ entries|length }})</span></summary>
+    <div class="table-scroll" role="region" aria-label="Disagreements for example {{ num }}" tabindex="0">
+    <table class="detail">
+      <thead><tr><th scope="col">Edition</th><th scope="col">Property</th><th scope="col">Book</th><th scope="col">π-Base</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+      {% for e in entries %}
+        <tr><td>{{ site.bib_short(e.edition) }}</td>
+        <th scope="row">{{ site.book_property_name(e.edition, e.property) }}</th>
+        <td>{% for c, mk in e.book|dictsort %}{{ site.chart_label(e.edition, c, e.example, e.property) }}: <code>{{ mk if mk else "blank" }}</code>{% if not loop.last %}; {% endif %}{% endfor %}{% if e.kind == "book-conflict" %} <span class="muted">(charts differ)</span>{% endif %}</td>
+        <td><a href="{{ site.pibase_url('S', e.pibase_space) }}">{{ e.pibase_space }}</a>: <code>{{ e.pibase_formula }}</code>{% set pn = site.pibase_name("P", e.pibase_formula) if e.pibase_formula is string else none %}{% if pn %} ({{ pn }}){% endif %} = {{ "unknown" if e.pibase_value is none else ("true" if e.pibase_value else "false") }}{% if e.pibase_basis %} <span class="muted">({{ e.pibase_basis }}{% if e.pibase_reference %}; {{ e.pibase_reference }}{% endif %})</span>{% endif %}</td>
+        <td>{{ e.get("status", "unadjudicated") }}{% if e.get("note") %} <span class="muted">— {{ e.note }}</span>{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    </div>
+  </details>
+  {% endfor %}
+</section>
+{% endblock %}

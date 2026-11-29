@@ -10,6 +10,7 @@ template variable, and (after writing) any internal link or anchor that does not
 
 from __future__ import annotations
 
+import dataclasses
 import json
 import os
 import posixpath
@@ -27,7 +28,6 @@ from .. import REPO_ROOT, SOURCES_DIR
 from ..content import (
     BOOKS,
     CONTENT_DIR,
-    STATUSES,
     Cell,
     Content,
     Expr,
@@ -38,36 +38,38 @@ from ..content import (
     load_content,
     space_row,
     validate_content,
-    weakest,
 )
-from ..slices import (
-    Independent,
-    Refuted,
-    Unresolved,
-    Witness,
-    check_slice,
-    row_str,
-    slice_theorems,
-    status_rollup,
-)
+from ..slices import Refuted, check_slice, row_str, slice_theorems
 from .check import check_site
 from .lean_index import find_comment_line, scan_lean
-from .render import Renderer, SiteError
+from .publish import Exclusions, classify_row, expr_leaves, lean_only, listed_spaces
+from .render import EXCLUDED, Renderer, SiteError
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 GENERATED_CHECK = "lean/TopologyByExample/Generated/ContentCheck.lean"
 PIBASE_SITE = "https://topology.pi-base.org"
 MATHLIB_REPO = "https://github.com/leanprover-community/mathlib4"
 
+#: MathJax, pinned to an exact version on jsDelivr, with its Subresource Integrity hash (sha256 of
+#: the file as published on npm). Change both together (or point at a vendored copy).
+MATHJAX_SRC = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"
+MATHJAX_INTEGRITY = "sha256-bs0Ulwpz/Ki7EV+NaWeu+BgTXe4AkTOQYcQa2iMAcrY="
+
+#: MathJax configuration: only elements of class "math" are typeset (the body carries the
+#: ignore class), with \(...\) and \[...\] as the only delimiters.
+MATHJAX_CONFIG = (
+    "window.MathJax = {tex: {inlineMath: [['\\\\(', '\\\\)']], displayMath: [['\\\\[', '\\\\]']], "
+    "processEscapes: false, processEnvironments: false}, "
+    "options: {ignoreHtmlClass: 'tex-ignore', processHtmlClass: 'math'}};"
+)
+_HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
+
 #: Display notation for operators in witness expressions: an infix symbol by operator id. An
 #: operator without one is written as ``Name(arg, ...)``.
 INFIX = {"sum": "+", "product": "×"}
 
-STATUS_INFO = {
-    "claimed": ("○", "claimed", "Taken from the sources, which are cited; no proof of our own yet."),
-    "proved": ("◐", "proved", "A complete prose proof is given here."),
-    "lean": ("●", "Lean", "Verified in Lean against Mathlib."),
-}
+#: The two non-verified states a reader can meet (rare; work in progress only).
+OPEN_MARK, EXPECTED_MARK = "?", "◌"
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices"}
@@ -82,11 +84,20 @@ class SiteConfig:
     otherwise a URL prefix such as ``https://github.com/<owner>/<repo>/blob/<rev>``, to which
     the repository-relative path is appended (and ``#L<line>`` for a declaration).
     ``featured_slice``: the slice shown on the front page (default: the first, by id).
+    ``mathjax``: the MathJax script as ``(src, integrity)``; integrity may be None (e.g. for a
+    vendored copy served with the site). Pages with mathematics load it; others do not.
+    ``drafts``: include material not yet verified in Lean, labelled as such, with a banner on
+    every page (local review only; never for publishing). The default publishing build lists only
+    Lean-verified results (see :mod:`.publish`).
+    ``strict``: fail if any row or grid cell is not verified (expected or open).
     """
 
     source_base_url: str | None = None
     featured_slice: str | None = None
     title: str = "Topology by Example"
+    mathjax: tuple[str, str | None] = (MATHJAX_SRC, MATHJAX_INTEGRITY)
+    drafts: bool = False
+    strict: bool = False
 
 
 @dataclass
@@ -98,6 +109,8 @@ class Sources:
     book_sources: dict = field(default_factory=dict)  # edition -> sources.Source
     bibliography: list[dict] = field(default_factory=list)
     pinned_notes: dict[str, str] = field(default_factory=dict)  # "space/property" -> note
+    pinned_differences: list[dict] = field(default_factory=list)  # content--sources/differences.yaml
+    pibase_disagreements: list[dict] = field(default_factory=list)  # steen-seebach--pi-base/disagreements.yaml
     pibase_snapshot: dict = field(default_factory=dict)
     mathlib_snapshot: dict = field(default_factory=dict)
 
@@ -107,8 +120,13 @@ def load_sources() -> Sources:
     from ..slices import load_pinned
     from ..sources import load_source
 
+    from ..compare_pibase import DISAGREEMENTS_FILE
+    from ..compare_pibase import load_pinned as load_pibase_disagreements
+    from ..crosswalk import STEEN_SEEBACH_PIBASE
+
     refs = load_references()
-    notes = {d["subject"]: d.get("note", "") for d in load_pinned() if d.get("source") == "grid"}
+    pinned = load_pinned()
+    notes = {d["subject"]: d.get("note", "") for d in pinned if d.get("source") == "grid"}
     bib = yaml.safe_load((SOURCES_DIR / "index.yaml").read_text(encoding="utf-8")) or []
     pbs = SOURCES_DIR / "pi-base" / "snapshot.yaml"
     mls = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--mathlib" / "snapshot.yaml"
@@ -118,6 +136,8 @@ def load_sources() -> Sources:
         book_sources={b: load_source(SOURCES_DIR / b) for b in BOOKS},
         bibliography=bib,
         pinned_notes=notes,
+        pinned_differences=pinned,
+        pibase_disagreements=load_pibase_disagreements(STEEN_SEEBACH_PIBASE / DISAGREEMENTS_FILE),
         pibase_snapshot=yaml.safe_load(pbs.read_text(encoding="utf-8")) if pbs.is_file() else {},
         mathlib_snapshot=yaml.safe_load(mls.read_text(encoding="utf-8")) if mls.is_file() else {},
     )
@@ -131,20 +151,30 @@ def load_sources() -> Sources:
 class RowView:
     row: str
     values: list[bool]
-    kind: str  # witness / refuted / independent / unresolved
-    status: str | None
+    kind: str  # witness / refuted / independent / expected / open
+    direction: str | None = None  # for expected: witness / refuted / independent
     theorem: str | None = None
     expression: Expr | None = None
     requires: tuple[str, ...] = ()
     refutation_axioms: tuple[str, ...] = ()
     used_theorems: set[str] = field(default_factory=set)
     forbidden: frozenset[int] = frozenset()  # for a refuted row: the columns the theorem forbids
+    awaiting: list[tuple[str, str]] = field(default_factory=list)  # expected: (kind, id) not yet in Lean
+
+    @property
+    def verified(self) -> bool:
+        return self.kind in ("witness", "refuted", "independent")
 
 
 class Site:
+    """The site model. ``full`` is the whole content; ``c`` is what the site lists: in a
+    publishing build, the Lean-verified part (:func:`.publish.lean_only`, restricted to listed
+    spaces); with ``drafts``, everything."""
+
     def __init__(self, c: Content, out_dir: Path, config: SiteConfig, sources: Sources,
                  repo_root: Path = REPO_ROOT):
-        self.c = c
+        self.full = c
+        self.drafts = config.drafts
         self.out = out_dir.resolve()
         self.config = config
         self.src = sources
@@ -163,29 +193,52 @@ class Site:
             trim_blocks=True,
             lstrip_blocks=True,
         )
-        self.env.globals.update(site=self, STATUSES=STATUSES, STATUS_INFO=STATUS_INFO)
+        self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK)
         self.env.filters["json_script"] = json_script
         self.pages: dict[str, str] = {}
+        self.exclusions = Exclusions()
         self._compute()
 
     # ----- computed views
 
     def _compute(self) -> None:
+        full = self.full
+        ex = self.exclusions
+        order = self._space_order(full)
+        # the Lean-verified part, and the spaces whose whole row it determines
+        pub = lean_only(full)
+        listed, excluded = listed_spaces(pub, order)
+        self.lean_listed = set(listed)
+        self.pub = pub
+        ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
+        ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
+                     for sp in full.spaces.values() for v in sp.values.values() if v.status != "lean"]
+        ex.spaces = excluded
+        if self.drafts:
+            self.c = full
+        else:
+            self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed})
+            self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
-        refs = self.src.refs
-        self.cells: list[Cell] = grid(c, refs, self.src.books)
+        self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
         self.cell = {(x.space, x.property): x for x in self.cells}
+        for x in grid(full):
+            if x.status != "lean":
+                state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
+                ex.unverified_cells.append((x.space, x.property, state))
         self.property_order = self._property_order()
-        self.space_order = self._space_order()
-        self.reports = {sid: check_slice(c, s) for sid, s in sorted(c.slices.items())}
+        self.space_order = [s for s in order if s in c.spaces]
         self.rows: dict[str, list[RowView]] = {}
-        for sid, s in sorted(c.slices.items()):
-            views = []
-            for r, res in self.reports[sid].results.items():
-                views.append(self._row_view(s, r, res))
+        for sid, s in sorted(full.slices.items()):
+            report = check_slice(full, s)
+            views = [self._row_view(s, r, res) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
-        self.rollups = {sid: status_rollup(c, s, self.reports[sid], self.cells) for sid, s in sorted(c.slices.items())}
+            for v in views:
+                if v.kind == "expected":
+                    ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
+                elif v.kind == "open":
+                    ex.rows_open.append((sid, v.row))
         featured = self.config.featured_slice or (min(c.slices) if c.slices else None)
         if featured is not None and featured not in c.slices:
             raise SiteError(f"featured slice {featured!r} is not in content/slices/")
@@ -198,20 +251,21 @@ class Site:
         out += sorted(p for p in self.c.properties if p not in out)
         return out
 
-    def _space_order(self) -> list[str]:
+    @staticmethod
+    def _space_order(c: Content) -> list[str]:
         out: list[str] = []
 
         def add(sid: str) -> None:
-            if sid in out or sid not in self.c.spaces:
+            if sid in out or sid not in c.spaces:
                 return
-            for a in self.c.spaces[sid].args:
+            for a in c.spaces[sid].args:
                 add(a)
             out.append(sid)
 
-        for s in sorted(self.c.slices.values(), key=lambda s: s.id):
+        for s in sorted(c.slices.values(), key=lambda s: s.id):
             for b in s.base_spaces:
                 add(b)
-        for sid in sorted(self.c.spaces):
+        for sid in sorted(c.spaces):
             add(sid)
         return out
 
@@ -219,44 +273,47 @@ class Site:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
-        if isinstance(res, Refuted):
-            t = self.c.theorems[res.theorem]
-            forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
-            return RowView(rs, values, "refuted", t.status, theorem=res.theorem,
-                           refutation_axioms=res.axioms, forbidden=forbidden)
-        if isinstance(res, Witness):
-            st, used = self._witness_status(s, res.expression)
-            return RowView(rs, values, "witness", st, expression=res.expression, requires=res.requires,
-                           used_theorems=used)
-        if isinstance(res, Independent):
-            st, used = self._witness_status(s, res.witness.expression)
-            st = weakest([x for x in (st, self.c.theorems[res.refutation.theorem].status) if x])
-            return RowView(rs, values, "independent", st, theorem=res.refutation.theorem,
-                           expression=res.witness.expression, requires=res.witness.requires,
-                           refutation_axioms=res.refutation.axioms, used_theorems=used)
-        assert isinstance(res, Unresolved)
-        return RowView(rs, values, "unresolved", None)
+        cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
+        kind = cls.kind
+        if self.drafts and kind == "expected":
+            pass  # drafts show the expected answer with its unformalised material, still marked
+        rv = RowView(rs, values, kind, direction=cls.direction, awaiting=cls.awaiting)
+        refuted = res if isinstance(res, Refuted) else getattr(res, "refutation", None)
+        witness = getattr(res, "witness", res if hasattr(res, "expression") else None)
+        if refuted is not None:
+            t = self.full.theorems[refuted.theorem]
+            rv.theorem, rv.refutation_axioms = refuted.theorem, refuted.axioms
+            rv.forbidden = frozenset(s.properties.index(p) for p, _ in t.forbidden())
+        if witness is not None:
+            rv.expression, rv.requires = witness.expression, witness.requires
+            if rv.verified or self.drafts:
+                rv.used_theorems = self._used_theorems(witness.expression)
+        return rv
 
-    def _witness_status(self, s, e: Expr) -> tuple[str | None, set[str]]:
-        """The weakest status of the witness's evaluated values over the slice, and the theorems
-        used at its operator nodes."""
-        axioms = sorted({a for x in _expr_leaves(e) for a in self.c.spaces[x].requires})
-        ev = evaluate(self.c, e, axioms)
-        sts = [ev.derivations[p].status for p in s.properties if p in ev.derivations]
+    def _used_theorems(self, e: Expr) -> set[str]:
+        """The theorems used at a witness's operator nodes."""
+        c = self.c
+        axioms = sorted({a for x in expr_leaves(e) for a in self.full.spaces[x].requires})
         used: set[str] = set()
 
         def walk(node: Expr) -> None:
             if isinstance(node, str):
                 return
-            row = evaluate(self.c, node, axioms)
-            for d in row.derivations.values():
+            for d in evaluate(c, node, axioms).derivations.values():
                 if d.theorem:
                     used.add(d.theorem)
             for a in node[1]:
                 walk(a)
 
         walk(e)
-        return (weakest(sts) if sts else None), used
+        return used
+
+    def listed(self, kind: str, rid: str) -> bool:
+        try:
+            self.record(kind, rid)
+            return True
+        except SiteError:
+            return False
 
     # ----- addressing
 
@@ -283,19 +340,30 @@ class Site:
             rid = parts[1][:-3]
             if kind is None or kind == "space":
                 return None
-            try:
+            if self.listed(kind, rid):
                 return self.href(kind, rid)
-            except SiteError:
-                return None
+            return self._excluded_link(rel, kind, rid)
         if len(parts) == 3 and parts[0] == "spaces" and parts[2].endswith(".md"):
             sid, stem = parts[1], parts[2][:-3]
             if sid not in self.c.spaces:
-                return None
+                return self._excluded_link(rel, "space", sid) if sid in self.full.spaces else None
             if stem == "index":
                 return self.href("space", sid)
             if stem in self.c.spaces[sid].values:
                 return self.href("space", sid, f"p-{stem}")
         return None
+
+    def _excluded_link(self, rel: str, kind: str, rid: str):
+        """A body link to an item the full content has but this build does not list."""
+        table = {"property": self.full.properties, "space": self.full.spaces, "theorem": self.full.theorems,
+                 "operator": self.full.operators, "axiom": self.full.axioms, "slice": self.full.slices}[kind]
+        if rid not in table:
+            return None
+        if (self._current_body, rel) not in self.exclusions.links:
+            self.exclusions.links.append((self._current_body, rel))
+        return EXCLUDED
+
+    _current_body = ""
 
     def source_url(self, repo_rel: str, root: str, line: int | None = None) -> str:
         if self.config.source_base_url:
@@ -308,6 +376,10 @@ class Site:
     def name(self, kind: str, rid: str) -> Markup:
         rec = self.record(kind, rid)
         return self.renderer.inline(rec.name, f"{kind} {rid}")
+
+    def plain(self, kind: str, rid: str) -> str:
+        """A name as plain text (for titles and attributes): TeX kept, its delimiters dropped."""
+        return re.sub(r"\$+([^$]*)\$+", r"\1", self.record(kind, rid).name)
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
         label = self.name(kind, rid) if text is None else text
@@ -324,7 +396,8 @@ class Site:
 
     def literal_html(self, pid: str, value: bool, root: str, initial: bool = False) -> Markup:
         phrase = self.prop_phrase(pid, initial and value)
-        link = Markup('<a href="{}">{}</a>').format(root + self.href("property", pid), phrase)
+        link = Markup('<a href="{}">{}</a>').format(root + self.href("property", pid),
+                                                    self.renderer.inline(phrase, f"property {pid}"))
         if value:
             return link
         return Markup("{} {}").format("Not" if initial else "not", link)
@@ -397,14 +470,17 @@ class Site:
 
     # ----- status and values
 
-    def status_html(self, status: str | None, compact: bool = False) -> Markup:
-        if status is None:
-            return Markup('<span class="status st-none"><span class="st-mark" aria-hidden="true">–</span>'
-                          '<span class="st-label{}">no status</span></span>').format(" sr-only" if compact else "")
-        mark, label, desc = STATUS_INFO[status]
-        cls = " sr-only" if compact else ""
-        return Markup('<span class="status st-{0}" title="{1}: {2}"><span class="st-mark" aria-hidden="true">{3}</span>'
-                      '<span class="st-label{4}">{1}</span></span>').format(status, label, desc, mark, cls)
+    def draft_html(self, status: str | None) -> Markup:
+        """Nothing for Lean-verified material; in a drafts build, a plain label on the rest."""
+        if status == "lean" or not self.drafts:
+            return Markup("")
+        return Markup('<span class="draft-label">not yet formalised</span>')
+
+    def mark_html(self, state: str, text: str | None = None) -> Markup:
+        """The mark of a non-verified state: ``open`` or ``expected``."""
+        mark, label = (OPEN_MARK, "open") if state == "open" else (EXPECTED_MARK, "expected, not yet formalised")
+        return Markup('<span class="nv nv-{}"><span class="nv-mark" aria-hidden="true">{}</span> {}</span>').format(
+            state, mark, text or label)
 
     def value_html(self, value: str, compact: bool = False) -> Markup:
         glyph = {"true": "✓", "false": "✗", "independent": "⊥", "unknown": "?"}[value]
@@ -414,10 +490,15 @@ class Site:
                           ).format(value, glyph, word)
         return Markup('<span class="val val-{}"><span aria-hidden="true">{}</span> {}</span>').format(value, glyph, word)
 
-    def src_value_html(self, value: str) -> Markup:
-        if value in ("true", "false", "independent", "unknown"):
-            return self.value_html(value, compact=True)
-        return Markup('<span class="val val-other">{}</span>').format(value)
+    @staticmethod
+    def how_word(cell: Cell) -> str:
+        """Reader-facing wording for how a cell is known (the data model's asserted/derived)."""
+        d = cell.derivation
+        if cell.value == "independent" or (d is not None and d.asserted):
+            return "Proved directly"
+        if d is None:
+            return "Open question" if cell.recorded_unknown else "Not determined"
+        return "Follows from theorems"
 
     def bool_html(self, b: bool) -> Markup:
         return self.value_html("true" if b else "false", compact=True)
@@ -443,15 +524,15 @@ class Site:
         """How a ``lean``-status item is proved, and where the generated check states it."""
         if lean is None:
             return Markup("")
-        what = (Markup("by Lean’s instance search") if lean == "instance"
-                else Markup("by {}").format(self.lean_decl_html(lean, root)))
+        what = (Markup("Lean’s instance search") if lean == "instance"
+                else self.lean_decl_html(lean, root))
         line = find_comment_line(self.repo_root, GENERATED_CHECK, needle)
         if (self.repo_root / GENERATED_CHECK).is_file():
             url = self.source_url(GENERATED_CHECK, root, line)
             check = Markup('; stated and checked in <a href="{}"><code>{}</code></a>').format(url, GENERATED_CHECK.rsplit("/", 1)[1])
         else:
             check = Markup("")
-        return Markup("Proved {}{}.").format(what, check)
+        return Markup("Lean proof: {}{}.").format(what, check)
 
     def mathlib_module_url(self, module: str) -> str | None:
         commit = self.src.mathlib_snapshot.get("commit")
@@ -522,28 +603,114 @@ class Site:
         s = self.src.book_sources.get(edition)
         return None if s is None else next((x for x in s.spaces if x.number == number), None)
 
-    def cell_sources(self, cell: Cell) -> list[dict]:
-        """What each source says about a cell, with disagreement flags."""
+    # ----- errata: where the sources disagree with us or with each other
+
+    def chart_label(self, edition: str, chart_id: str, example: int | None = None, prop: str | None = None) -> str:
+        """A chart's title with the printed page: the page holding the cell when the chart's
+        page layout locates it, else the chart's page range."""
+        s = self.src.book_sources.get(edition)
+        ch = None if s is None else next((x for x in s.charts if x.id == chart_id), None)
+        if ch is None:
+            return chart_id
+        pages = list(ch.pages)
+        if example is not None and ch.page_layout:
+            cols = [c.property for c in ch.columns]
+            hits = []
+            for pl in ch.page_layout:
+                if not pl.rows[0] <= example <= pl.rows[1]:
+                    continue
+                if prop is not None and prop in cols and pl.columns[0] in cols and pl.columns[1] in cols:
+                    if not cols.index(pl.columns[0]) <= cols.index(prop) <= cols.index(pl.columns[1]):
+                        continue
+                hits.append(pl.page)
+            if len(hits) == 1:
+                pages = hits
+        if not pages:
+            return ch.title
+        if len(pages) == 1:
+            return f"{ch.title}, p. {pages[0]}"
+        if pages == list(range(pages[0], pages[-1] + 1)):
+            return f"{ch.title}, pp. {pages[0]}–{pages[-1]}"
+        return f"{ch.title}, pp. {', '.join(map(str, pages))}"
+
+    def book_property_name(self, edition: str, pid: str) -> str:
+        bp = self.book_property(edition, pid)
+        return bp.name if bp is not None else pid
+
+    def book_space_name(self, edition: str, number: int) -> str | None:
+        bs = self.book_space(edition, number)
+        return bs.name if bs is not None else None
+
+    def grid_cell_for_book(self, number: int, book_pid: str) -> Cell | None:
+        """Our grid cell for a book example number and book property id, if both are in content."""
+        sid = next((s for s in self.space_order if number in (self.c.spaces[s].cross_ids.get("steen-seebach") or [])), None)
+        pid = next((p for p in self.property_order if self.c.properties[p].cross_ids.get("steen-seebach") == book_pid), None)
+        return None if sid is None or pid is None else self.cell[(sid, pid)]
+
+    def errata_established(self) -> list[dict]:
+        """Every grid cell where a source's claim differs from our value (the grid's flags)."""
         out = []
-        sp = self.c.spaces[cell.space]
-        p = self.c.properties[cell.property]
-        for key, v in cell.sources.items():
-            flagged = [f for f in cell.flags if f.startswith(key + " ")]
-            if key == "pi-base":
-                s_uid, p_uid = sp.cross_ids.get("pi-base"), p.cross_ids.get("pi-base")
-                how = "asserted" if v.get("asserted") else ("deduced" if v["value"] != "unknown" else "no value")
-                out.append({"label": "π-Base", "short": "π-Base", "value": v["value"], "detail": how, "flagged": bool(flagged),
-                            "url": self.pibase_url("S", s_uid, p_uid), "flags": flagged})
-            else:
-                edition, _, num = key.partition("#")
-                marks = v.get("marks") or {}
-                detail = "Example {}".format(num)
-                if marks:
-                    detail += "; chart marks " + ", ".join(f"{k}: {m or 'blank'}" for k, m in sorted(marks.items()))
-                out.append({"label": self.bib_label(edition), "short": self.bib_short(edition), "value": v["value"],
-                            "detail": detail,
-                            "flagged": bool(flagged), "url": None, "flags": flagged})
+        for cell in self.cells:
+            if not cell.flags:
+                continue
+            sp = self.c.spaces[cell.space]
+            p = self.c.properties[cell.property]
+            claims = []
+            for key, v in cell.sources.items():
+                if not any(f.startswith(key + " ") for f in cell.flags):
+                    continue
+                if key == "pi-base":
+                    s_uid, p_uid = sp.cross_ids.get("pi-base"), p.cross_ids.get("pi-base")
+                    claims.append({"source": "π-Base", "where": f"space {s_uid}, property {p_uid}",
+                                   "url": self.pibase_url("S", s_uid, p_uid), "value": v["value"],
+                                   "detail": "asserted there" if v.get("asserted") else "deduced there"})
+                else:
+                    edition, _, num = key.partition("#")
+                    marks = v.get("marks") or {}
+                    where = f"Example {num}"
+                    name = self.book_space_name(edition, int(num))
+                    if name:
+                        where += f" ({name})"
+                    claims.append({"source": self.bib_label(edition), "where": where, "url": None,
+                                   "value": v["value"],
+                                   "detail": "; ".join(f"{self.chart_label(edition, k, int(num), p.cross_ids.get('steen-seebach'))}: {m or 'blank'}"
+                                                       for k, m in sorted(marks.items()))})
+            out.append({"cell": cell, "claims": claims,
+                        "note": self.src.pinned_notes.get(f"{cell.space}/{cell.property}")})
         return out
+
+    def other_differences(self) -> list[dict]:
+        """Pinned differences that are not grid cells (e.g. a slice's theory against π-Base)."""
+        return [d for d in self.src.pinned_differences if d.get("source") != "grid"]
+
+    def errata_inconsistencies(self) -> list[dict]:
+        """Cross-chart contradictions inside each book edition, with whether our grid settles them."""
+        out = []
+        for edition, src in self.src.book_sources.items():
+            for k in src.known_inconsistencies:
+                cell = self.grid_cell_for_book(k.space, k.property)
+                out.append({"edition": edition, "entry": k,
+                            "space_name": self.book_space_name(edition, k.space),
+                            "property_name": self.book_property_name(edition, k.property),
+                            "marks": [(self.chart_label(edition, c, k.space, k.property), m) for c, m in sorted(k.marks.items())],
+                            "cell": cell if cell is not None and cell.value in ("true", "false") else None})
+        return out
+
+    def errata_open(self) -> list[tuple[int, list[dict]]]:
+        """Pinned book--π-Base disagreements outside our grid, grouped by example number."""
+        groups: dict[int, list[dict]] = {}
+        for e in self.src.pibase_disagreements:
+            if self.grid_cell_for_book(e["example"], e["property"]) is not None:
+                continue  # inside our grid: section 1 covers it
+            groups.setdefault(e["example"], []).append(e)
+        return sorted(groups.items())
+
+    def errata_open_counts(self) -> dict:
+        from collections import Counter
+
+        entries = [e for _, es in self.errata_open() for e in es]
+        return {"total": len(entries), "examples": len(self.errata_open()),
+                "by_status": dict(sorted(Counter(e.get("status", "unadjudicated") for e in entries).items()))}
 
     # ----- uses
 
@@ -552,7 +719,7 @@ class Site:
         witnessed = []
         for sid, rows in self.rows.items():
             for rv in rows:
-                if rv.theorem == tid:
+                if rv.theorem == tid and (rv.verified or self.drafts):
                     refuted.append((sid, rv))
                 if tid in rv.used_theorems:
                     witnessed.append((sid, rv))
@@ -603,9 +770,32 @@ class Site:
     def slice_transfers(self, sid: str) -> list[Theorem]:
         s = self.c.slices[sid]
         props = set(s.properties)
-        ops = {self.c.spaces[x].operator for x in self.rollups[sid]["spaces"] if self.c.spaces[x].operator} | {"sum"}
+        ops = {self.c.spaces[x].operator for x in self.slice_spaces(sid) if self.c.spaces[x].operator} | {"sum"}
         return [t for t in self.sorted_theorems()
                 if t.kind == "transfer" and t.operator in ops and t.properties() <= props]
+
+    def slice_spaces(self, sid: str) -> list[str]:
+        """The listed base spaces of a slice and the spaces they are built from, in order."""
+        s = self.c.slices[sid]
+        need: set[str] = set()
+
+        def add(x: str) -> None:
+            if x in self.c.spaces and x not in need:
+                need.add(x)
+                for a in self.c.spaces[x].args:
+                    add(a)
+
+        for b in s.base_spaces:
+            add(b)
+        return [x for x in self.space_order if x in need]
+
+    def slice_theorem_count(self, sid: str) -> int:
+        return len(self.slice_implications(sid)) + len(self.slice_transfers(sid))
+
+    def slice_algorithm(self, sid: str) -> dict | None:
+        """The Lean theorems about the slice's algorithm, when the slice record names them."""
+        lean = getattr(self.c.slices[sid], "lean", None)
+        return lean if isinstance(lean, dict) and lean.get("correctness") else None
 
     def slice_implications(self, sid: str) -> list[Theorem]:
         s = self.c.slices[sid]
@@ -617,28 +807,42 @@ class Site:
 
     def row_summary(self, sid: str) -> dict:
         rows = self.rows[sid]
-        by_kind = {k: sum(1 for r in rows if r.kind == k) for k in ("witness", "refuted", "independent", "unresolved")}
-        by_status = {st: sum(1 for r in rows if r.status == st) for st in STATUSES}
-        return {"total": len(rows), "by_kind": by_kind, "by_status": by_status}
+        by_kind = {k: sum(1 for r in rows if r.kind == k) for k in ("witness", "refuted", "independent", "expected", "open")}
+        return {"total": len(rows), "by_kind": by_kind}
+
+    def full_name(self, kind: str, rid: str) -> Markup:
+        """The name of any item of the full content, as text (for items this build may not list)."""
+        table = {"space": self.full.spaces, "theorem": self.full.theorems}[kind]
+        return self.renderer.inline(table[rid].name, f"{kind} {rid}")
 
     def row_result_html(self, sid: str, rv: RowView, root: str) -> Markup:
-        if rv.kind == "refuted":
-            t = self.c.theorems[rv.theorem]
-            return Markup('<span class="res res-refuted">Impossible:</span> {}').format(self.link("theorem", t.id, root))
-        if rv.kind == "witness":
+        if rv.kind == "refuted" or (self.drafts and rv.direction == "refuted"):
+            out = Markup('<span class="res res-refuted">Impossible:</span> {}').format(self.link("theorem", rv.theorem, root))
+        elif rv.kind == "witness" or (self.drafts and rv.direction == "witness"):
             req = ""
             if rv.requires:
                 req = Markup(" <span class=\"req\">(assuming {})</span>").format(
                     Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.requires))
-            return Markup('<span class="res res-witness">Example:</span> {}{}').format(self.expr_html(rv.expression, root), req)
-        if rv.kind == "independent":
-            return Markup('<span class="res res-independent">Independent of ZFC:</span> example {} under {}; '
-                          'refuted by {} under {}').format(
+            out = Markup('<span class="res res-witness">Example:</span> {}{}').format(self.expr_html(rv.expression, root), req)
+        elif rv.kind == "independent" or (self.drafts and rv.direction == "independent"):
+            out = Markup('<span class="res res-independent">Independent of ZFC:</span> example {} under {}; '
+                         'refuted by {} under {}').format(
                 self.expr_html(rv.expression, root),
                 Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.requires),
                 self.link("theorem", rv.theorem, root),
                 Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.refutation_axioms))
-        return Markup('<span class="res res-unresolved">Unresolved</span>')
+        elif rv.kind == "open":
+            return self.mark_html("open", "Open: no example or refutation yet")
+        else:
+            out = Markup("")
+        if rv.kind != "expected":
+            return out
+        word = {"witness": "realisable", "refuted": "impossible", "independent": "independent of ZFC"}[rv.direction]
+        waiting = Markup(", ").join(
+            Markup("{} “{}”").format(k, self.full_name(k, i)) for k, i in rv.awaiting)
+        label = self.mark_html("expected", f"Expected {word}, not yet formalised")
+        tail = Markup(' <span class="awaiting">(awaiting {})</span>').format(waiting) if rv.awaiting else Markup("")
+        return label + tail + (Markup("<br>") + out if out else Markup(""))
 
     def statement_text(self, t: Theorem) -> str:
         return re.sub(r"<[^>]+>", "", str(self.statement_html(t, ""))).replace("&#39;", "'")
@@ -653,16 +857,15 @@ class Site:
     def decide_data(self, sid: str, root: str) -> dict:
         s = self.c.slices[sid]
         return {
-            "properties": [{"id": p, "name": self.c.properties[p].name} for p in s.properties],
-            "rows": {rv.row: {"kind": rv.kind, "status": rv.status,
-                              "html": str(self.row_result_html(sid, rv, root)),
-                              "status_html": str(self.status_html(rv.status))}
+            "properties": list(s.properties),
+            "rows": {rv.row: {"kind": rv.kind, "html": str(self.row_result_html(sid, rv, root))}
                      for rv in self.rows[sid]},
         }
 
     # ----- rendering
 
     def body(self, text: str, path: Path, root: str, shift: int = 0) -> Markup:
+        self._current_body = str(path.relative_to(self.full.root)) if path.is_relative_to(self.full.root) else str(path)
         return self.renderer.body(text, path, root, shift)
 
     def render(self, path: str, template: str, **ctx: Any) -> None:
@@ -670,15 +873,34 @@ class Site:
             raise SiteError(f"two pages at {path}")
         root = "../" * path.count("/")
         try:
-            self.pages[path] = self.env.get_template(template).render(root=root, page_path=path, **ctx)
+            html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
+        self.pages[path] = self._mathjax(html)
+
+    def _mathjax(self, html: str) -> str:
+        """Load MathJax on a page that has mathematics (including in data a script inserts)."""
+        has = bool(_HAS_MATH.search(html))
+        head, note = "", ""
+        if has:
+            src, integrity = self.config.mathjax
+            sri = f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""
+            head = (f"<script>{MATHJAX_CONFIG}</script>\n"
+                    f'<script defer src="{escape(src)}"{sri}></script>')
+            note = ('<noscript><p class="noscript-note">The mathematics on this page is shown as TeX source; '
+                    "it is typeset by MathJax, which needs JavaScript.</p></noscript>")
+        for marker, text in (("<!--MATHJAX-->", head), ("<!--MATHJAX-NOSCRIPT-->", note)):
+            if html.count(marker) != 1:
+                raise SiteError(f"template marker {marker} must occur exactly once")
+            html = html.replace(marker, text)
+        return html
 
     def build_pages(self) -> None:
         c = self.c
         self.render("index.html", "index.html", slice_id=self.featured)
         self.render("about.html", "about.html")
         self.render("grid.html", "grid.html")
+        self.render("errata.html", "errata.html")
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html")):
@@ -740,11 +962,16 @@ class BuildResult:
     pages: list[Path]
     site: Site
 
+    @property
+    def exclusions(self) -> Exclusions:
+        return self.site.exclusions
+
 
 def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, config: SiteConfig | None = None,
                sources: Sources | None = None, with_sources: bool = True) -> BuildResult:
     """Build the site into ``out_dir``. ``sources`` defaults to the real source layers (or none,
-    with ``with_sources=False``, e.g. for a synthetic fixture)."""
+    with ``with_sources=False``, e.g. for a synthetic fixture). The result's ``exclusions`` says
+    what was left out as not yet verified in Lean."""
     config = config or SiteConfig()
     c = load_content(content_dir)
     if sources is None:
@@ -754,6 +981,9 @@ def build_site(out_dir: Path | str, content_dir: Path | str = CONTENT_DIR, confi
         raise SiteError("content is invalid; run `python -m topology_by_example.content check`:\n  "
                         + "\n  ".join(problems))
     site = Site(c, Path(out_dir), config, sources)
+    if config.strict and site.exclusions.unverified:
+        raise SiteError("--strict: rows or cells are not verified in Lean:\n  "
+                        + "\n  ".join(site.exclusions.lines()))
     site.build_pages()
     pages = site.write()
     problems = check_site(site.out)

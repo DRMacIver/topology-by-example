@@ -6,6 +6,17 @@
 (function () {
   "use strict";
 
+  /* Typeset mathematics inserted after load. MathJax loads asynchronously; until its startup
+     has finished, its initial pass will pick up whatever is in the page, so chain on that. */
+  function typeset(node) {
+    var mj = window.MathJax;
+    if (!mj || !node.querySelector(".math")) return;
+    var ready = mj.startup && mj.startup.promise ? mj.startup.promise : Promise.resolve();
+    ready.then(function () {
+      if (mj.typesetPromise) return mj.typesetPromise([node]);
+    }).catch(function (err) { if (window.console) console.error("MathJax:", err); });
+  }
+
   function initRowTable(block) {
     var table = block.querySelector("table.rows");
     if (!table || !table.tBodies.length) return;
@@ -15,17 +26,14 @@
 
     if (form) {
       var selects = Array.prototype.slice.call(form.querySelectorAll(".f-props select"));
-      var statusSel = form.querySelector(".status-filter");
       var count = form.querySelector(".count");
       apply = function () {
         var checked = form.querySelector('input[type="radio"]:checked');
         var kind = checked ? checked.value : "";
-        var status = statusSel ? statusSel.value : "";
         var shown = 0;
         rows.forEach(function (tr) {
           var code = tr.getAttribute("data-row");
-          var ok = (!kind || tr.getAttribute("data-kind") === kind) &&
-                   (!status || tr.getAttribute("data-status") === status);
+          var ok = !kind || tr.getAttribute("data-kind") === kind;
           for (var i = 0; ok && i < selects.length; i++) {
             var want = selects[i].value;
             if (want && code.charAt(+selects[i].getAttribute("data-index")) !== want) ok = false;
@@ -56,8 +64,10 @@
       });
       var r = data.rows[code];
       if (!r) { out.textContent = "No answer for row " + code + "."; return; }
-      out.innerHTML = '<p><code>' + code + '</code> ' + r.html + ' ' + r.status_html +
+      if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([out]);
+      out.innerHTML = '<p><code>' + code + '</code> ' + r.html +
         ' · <a class="show-row" href="#row-' + code + '">show in the table</a></p>';
+      typeset(out);
     }
 
     out.addEventListener("click", function (e) {

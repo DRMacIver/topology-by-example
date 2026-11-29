@@ -7,21 +7,26 @@
 <title>{% block title %}{% endblock %} · {{ site.config.title }}</title>
 <link rel="stylesheet" href="{{ root }}static/style.css">
 <script src="{{ root }}static/site.js" defer></script>
+<!--MATHJAX-->
 </head>
-<body>
+<body class="tex-ignore">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav aria-label="Site">
     <a class="brand" href="{{ root }}index.html">{{ site.config.title }}</a>
     <ul>
     {% set section = page_path.split('/')[0] %}
-    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Operators", "operators"), ("slices/index.html", "Slices", "slices"), ("about.html", "About", "about.html")] %}
+    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Operators", "operators"), ("slices/index.html", "Slices", "slices"), ("errata.html", "Errata", "errata.html"), ("about.html", "About", "about.html")] %}
       <li><a href="{{ root }}{{ path }}"{% if section == key %} aria-current="{{ 'page' if page_path == path else 'true' }}"{% endif %}>{{ label }}</a></li>
     {% endfor %}
     </ul>
   </nav>
 </header>
+{% if site.drafts %}
+<div class="drafts-banner" role="alert"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>
+{% endif %}
 <main id="main">
+<!--MATHJAX-NOSCRIPT-->
 {% block main %}{% endblock %}
 </main>
 <footer class="site-footer">

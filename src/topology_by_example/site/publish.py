@@ -1,0 +1,155 @@
+"""What the published site lists: only results proved in Lean.
+
+The owner's rule: results are proved in Lean before they are listed. :func:`lean_only` restricts
+the content to Lean-verified material (theorems and directly proved values with status ``lean``);
+rows are then re-derived from that material alone, so a derived value is listed only if
+everything it depends on is Lean-verified. A space is listed only if its whole row over the
+properties is determined that way (and the spaces it is built from are listed); otherwise it is
+left out entirely rather than shown with gaps.
+
+A row of a slice is classified by :func:`classify_row` from the slice algorithm's answer on the
+full content:
+
+* ``witness`` / ``refuted`` / ``independent``: verified, using Lean-verified material only;
+* ``expected``: the content records an answer (a witness or a refuting theorem) but some of it is
+  not yet formalised;
+* ``open``: the algorithm has no answer at all.
+"""
+
+from __future__ import annotations
+
+import dataclasses
+from dataclasses import dataclass, field
+
+from ..content import Content, Expr, evaluate, space_row
+from ..slices import Independent, Refuted, Unresolved, Witness
+
+
+def lean_only(c: Content) -> Content:
+    """A copy of ``c`` with only Lean-verified theorems and directly proved values."""
+    spaces = {
+        sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items() if v.status == "lean"})
+        for sid, sp in c.spaces.items()
+    }
+    theorems = {tid: t for tid, t in c.theorems.items() if t.status == "lean"}
+    return Content(c.root, dict(c.properties), dict(c.operators), dict(c.axioms), spaces, theorems,
+                   dict(c.slices), list(c.problems))
+
+
+@dataclass
+class Exclusions:
+    """What a publishing build leaves out, and why (items awaiting formalisation)."""
+
+    theorems: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
+    values: list[tuple[str, str]] = field(default_factory=list)  # ("space/property", reason)
+    spaces: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
+    rows_expected: list[tuple[str, str, str, str]] = field(default_factory=list)  # (slice, row, direction, awaiting)
+    rows_open: list[tuple[str, str]] = field(default_factory=list)  # (slice, row)
+    unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
+    links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
+
+    @property
+    def unverified(self) -> bool:
+        """Is any row or cell in a non-verified state (what ``--strict`` refuses)?"""
+        return bool(self.rows_expected or self.rows_open or self.unverified_cells)
+
+    def lines(self) -> list[str]:
+        out = []
+        if self.rows_expected or self.rows_open:
+            out.append(f"NOT VERIFIED: {len(self.rows_expected)} expected row(s), {len(self.rows_open)} open row(s)")
+            out += [f"  expected {d}: slice {s} row {r} (awaiting {a})" for s, r, d, a in self.rows_expected]
+            out += [f"  open: slice {s} row {r}" for s, r in self.rows_open]
+        if self.unverified_cells:
+            out.append(f"NOT VERIFIED: {len(self.unverified_cells)} grid cell(s)")
+            out += [f"  {s}/{p}: {st}" for s, p, st in self.unverified_cells]
+        for label, items in (("theorem(s)", self.theorems), ("directly proved value(s)", self.values),
+                             ("space(s)", self.spaces)):
+            if items:
+                out.append(f"excluded {len(items)} {label}:")
+                out += [f"  {i}: {why}" for i, why in items]
+        if self.links:
+            out.append(f"{len(self.links)} body link(s) to excluded items shown as plain text:")
+            out += [f"  {w} -> {t}" for w, t in self.links]
+        return out or ["nothing excluded: every result is Lean-verified"]
+
+
+def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple[str, str]]]:
+    """Spaces whose whole row is determined by Lean-verified material (and whose arguments are
+    listed), in ``order``; and (id, reason) for the others."""
+    listed: list[str] = []
+    excluded: list[tuple[str, str]] = []
+    for sid in order:
+        sp = pub.spaces[sid]
+        missing_args = [a for a in sp.args if a not in listed]
+        if missing_args:
+            excluded.append((sid, "built from unlisted space(s) " + ", ".join(missing_args)))
+            continue
+        row = space_row(pub, sid)
+        missing = [p for p in pub.properties
+                   if p not in row.derivations
+                   and not (p in sp.values and sp.values[p].value == "independent")]
+        if missing:
+            excluded.append((sid, "not Lean-verified on " + ", ".join(missing)))
+            continue
+        listed.append(sid)
+    return listed, excluded
+
+
+def expr_leaves(e: Expr) -> list[str]:
+    if isinstance(e, str):
+        return [e]
+    return [x for a in e[1] for x in expr_leaves(a)]
+
+
+@dataclass
+class RowClass:
+    kind: str  # witness / refuted / independent / expected / open
+    direction: str | None = None  # for expected: witness / refuted / independent
+    awaiting: list[tuple[str, str]] = field(default_factory=list)  # (kind, id) not yet formalised
+
+
+def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr) -> bool:
+    if not all(x in listed for x in expr_leaves(e)):
+        return False
+    axioms = sorted({a for x in expr_leaves(e) for a in pub.spaces[x].requires})
+    ev = evaluate(pub, e, axioms)
+    return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
+
+
+def witness_awaiting(full: Content, listed: set[str], e: Expr) -> list[tuple[str, str]]:
+    """What a witness waits on: its unlisted spaces, and unformalised transfer theorems it uses."""
+    out: list[tuple[str, str]] = [("space", x) for x in dict.fromkeys(expr_leaves(e)) if x not in listed]
+
+    def walk(node: Expr) -> None:
+        if isinstance(node, str):
+            return
+        for d in evaluate(full, node).derivations.values():
+            if d.theorem and full.theorems[d.theorem].status != "lean" and ("theorem", d.theorem) not in out:
+                out.append(("theorem", d.theorem))
+        for a in node[1]:
+            walk(a)
+
+    walk(e)
+    return out
+
+
+def classify_row(full: Content, pub: Content, listed: set[str], props, row: str, res) -> RowClass:
+    if isinstance(res, Refuted):
+        if full.theorems[res.theorem].status == "lean":
+            return RowClass("refuted")
+        return RowClass("expected", "refuted", [("theorem", res.theorem)])
+    if isinstance(res, Witness):
+        if witness_verified(pub, listed, props, row, res.expression):
+            return RowClass("witness")
+        return RowClass("expected", "witness", witness_awaiting(full, listed, res.expression))
+    if isinstance(res, Independent):
+        ok_w = witness_verified(pub, listed, props, row, res.witness.expression)
+        ok_t = full.theorems[res.refutation.theorem].status == "lean"
+        if ok_w and ok_t:
+            return RowClass("independent")
+        aw = [] if ok_w else witness_awaiting(full, listed, res.witness.expression)
+        if not ok_t:
+            aw.append(("theorem", res.refutation.theorem))
+        return RowClass("expected", "independent", aw)
+    assert isinstance(res, Unresolved)
+    return RowClass("open")

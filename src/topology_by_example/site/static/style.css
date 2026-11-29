@@ -13,17 +13,11 @@
   --accent: #1c4c87;
   --accent-visited: #4d3a86;
   --focus: #c2410c;
-  --lean: #17663a;
-  --proved: #1f4f99;
-  --claimed: #8a4b00;
-  --none: #6b675f;
   --false: #6b675f;
-  --flag: #a3271d;
   --target: #fff1c2;
   --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, "Times New Roman", serif;
   --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
-  --math: "STIX Two Math", "Cambria Math", "Latin Modern Math", math;
   --wide: 72rem;
   --measure: 42rem;
 }
@@ -40,12 +34,7 @@
     --accent: #8fbcf2;
     --accent-visited: #b9a6ef;
     --focus: #fb923c;
-    --lean: #6fd394;
-    --proved: #8fb5f5;
-    --claimed: #f0b25a;
-    --none: #9d988e;
     --false: #a19c92;
-    --flag: #ff8a80;
     --target: #3b3520;
   }
 }
@@ -130,17 +119,17 @@ code { font-family: var(--mono); font-size: 0.86em; }
 .lede { font-size: 1.15rem; }
 .intro h1 { font-size: 2.3rem; }
 .statement { font-size: 1.15rem; border-left: 3px solid var(--rule-strong); padding: 0.2rem 0 0.2rem 1rem; }
-.note { background: var(--surface); border-left: 3px solid var(--flag); padding: 0.5rem 0.8rem; }
 .cites { font-size: 0.95rem; color: var(--muted); }
 .codes { line-height: 2; }
 .codes a { margin-right: 0.3em; }
 var { font-style: italic; font-family: var(--serif); }
 cite { font-style: italic; }
 
-/* ----- mathematics (MathML, rendered at build time) */
+/* ----- mathematics (TeX typeset by MathJax in the browser) */
 
-math { font-family: var(--math); font-size: 1.07em; }
-math[display="block"] { display: block math; margin: 0.9rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.1rem 0; }
+.math-display { display: block; margin: 0.9rem 0; overflow-x: auto; overflow-y: hidden; padding: 0.1rem 0; }
+mjx-container { max-width: 100%; }
+.noscript-note { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
 
 /* ----- fact lists */
 
@@ -161,32 +150,19 @@ dl.summary strong { font-size: 1.2rem; }
 .of { color: var(--muted); }
 .pnum { font-family: var(--sans); font-size: 0.75em; color: var(--muted); vertical-align: 0.1em; }
 
-dl.statuses > div { margin: 0.6rem 0; }
-dl.statuses dt { font-size: 1.05rem; }
-dl.statuses dd { margin: 0.1rem 0 0 1.5rem; }
 
-/* ----- status marks and values: text label + shape, colour only reinforces */
+/* ----- values */
 
-.status { font-family: var(--sans); font-size: 0.85em; white-space: nowrap; }
-.st-mark { display: inline-block; min-width: 1.05em; text-align: center; font-size: 1.05em; }
-.st-label { margin-left: 0.15em; }
-.st-lean { color: var(--lean); }
-.st-proved { color: var(--proved); }
-.st-claimed { color: var(--claimed); }
-.st-none { color: var(--none); }
 
 .val { font-family: var(--sans); white-space: nowrap; }
 .val-true { color: var(--fg); }
 .val-false { color: var(--false); }
 .val-unknown, .val-independent { font-weight: 600; }
-.flag { color: var(--flag); font-weight: 700; margin-left: 0.15em; font-family: var(--sans); }
-.flag-text { color: var(--flag); font-family: var(--sans); font-size: 0.9em; }
-.disagree { color: var(--flag); }
 
 .legend { font-family: var(--sans); font-size: 0.85rem; color: var(--muted); border: 1px solid var(--rule);
   border-radius: 4px; padding: 0.4rem 0.8rem; margin: 1rem 0; max-width: var(--wide); }
 .legend p { margin: 0.25rem 0; max-width: none; }
-.legend .status, .legend .val { font-size: 1em; }
+.legend .val { font-size: 1em; }
 .legend-desc { color: var(--muted); }
 
 /* ----- tables */
@@ -213,12 +189,10 @@ table.rows td.b, table.rows td.b + td.b { text-align: center; padding: 0.35rem 0
 table.rows .code-col { white-space: nowrap; }
 table.rows .code-col a { text-decoration: none; }
 table.rows td.answer { min-width: 14rem; }
-table.rows td.st { white-space: nowrap; }
 table.rows tr.k-refuted td.answer { color: var(--muted); }
 table.rows tr.k-refuted .val-true, table.rows tr.k-refuted .val-false { opacity: 0.8; }
 table.rows td.hit { background: var(--surface-2); font-weight: 700; }
 table.rows td.hit .val { text-decoration: underline; text-underline-offset: 0.2em; }
-.st-inline { display: none; }
 table.rows tr:target > *, table.rows tr.flash > * { background: var(--target); }
 .res { font-weight: 600; color: var(--fg); }
 .res-refuted { color: var(--muted); }
@@ -231,11 +205,8 @@ table.matrix thead th.corner { position: sticky; left: 0; z-index: 2; text-align
 table.matrix td.cell { text-align: center; padding: 0; white-space: nowrap; border-left: 1px solid var(--rule); }
 table.matrix td.cell a { display: block; padding: 0.35rem 0.45rem; text-decoration: none; color: var(--fg); }
 table.matrix td.cell a:hover { background: var(--surface-2); }
-table.matrix td.cell .status { margin-left: 0.15em; }
 table.matrix td.v-false a { color: var(--false); }
 
-td.srcs { white-space: normal; }
-.src { white-space: nowrap; margin-right: 0.5em; font-size: 0.92em; }
 ul.sources { font-family: var(--sans); font-size: 0.92rem; }
 ul.premises { font-family: var(--sans); font-size: 0.95rem; }
 ul.theorems li { margin: 0.3rem 0; }
@@ -244,7 +215,7 @@ ul.theorems li { margin: 0.3rem 0; }
 
 .cell-detail { border-top: 1px solid var(--rule); margin-top: 1.2rem; padding-top: 0.2rem; scroll-margin-top: 1rem; }
 .cell-detail:target { background: linear-gradient(to right, var(--target), transparent 60%); }
-.cell-detail h3 .status, .cell-detail h3 .val { font-size: 0.8em; font-weight: 500; margin-left: 0.3em; }
+.cell-detail h3 .val { font-size: 0.8em; font-weight: 500; margin-left: 0.3em; }
 .how { font-family: var(--sans); font-size: 0.95rem; }
 
 /* ----- filters and the decide control (shown by site.js) */
@@ -274,6 +245,25 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .decide-out { font-size: 1.02rem; min-height: 1.6em; }
 .decide-out code { font-size: 0.95em; margin-right: 0.4em; }
 
+/* ----- non-verified states and drafts */
+
+.nv { font-family: var(--sans); color: var(--muted); font-style: italic; }
+.nv-mark { font-style: normal; display: inline-block; min-width: 1em; text-align: center; color: var(--muted); }
+.awaiting { color: var(--muted); font-size: 0.9em; }
+table.rows tr.k-expected td.answer, table.rows tr.k-open td.answer { color: var(--muted); }
+.nv-legend { font-size: 0.85rem; }
+.draft-label { font-family: var(--sans); font-size: 0.78em; border: 1px dashed var(--rule-strong); border-radius: 3px;
+  padding: 0 0.3em; margin-left: 0.4em; color: var(--muted); white-space: nowrap; }
+.drafts-banner { background: var(--target); border-bottom: 2px dashed var(--rule-strong); padding: 0.6rem 1.25rem;
+  font-family: var(--sans); text-align: center; }
+.excluded-ref { color: var(--muted); }
+
+/* ----- errata */
+
+.erratum { border-top: 1px solid var(--rule); margin-top: 1rem; }
+details.open-ex { margin: 0.3rem 0; font-family: var(--sans); font-size: 0.92rem; }
+details.open-ex summary { cursor: pointer; padding: 0.2rem 0; }
+
 /* ----- small screens */
 
 @media (max-width: 40rem) {
@@ -286,8 +276,6 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd { margin-bottom: 0.5rem; }
   table.rows td.answer { min-width: 7.5rem; }
-  .rowtable table.rows td.st, .rowtable table.rows thead th:last-child { display: none; }
-  .st-inline { display: inline; }
   table.rows td.b, table.rows td.b + td.b { min-width: 1.4rem; padding: 0.3rem 0.1rem; }
   th, td { padding: 0.3rem 0.4rem; }
   .filters fieldset { width: 100%; }

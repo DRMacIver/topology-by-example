@@ -35,6 +35,11 @@ def main(argv: list[str] | None = None) -> int:
                    help="URL prefix for links to repository files, e.g. https://github.com/OWNER/REPO/blob/main "
                         "(default: relative links into this checkout)")
     b.add_argument("--slice", default=None, help="slice featured on the front page (default: the first by id)")
+    b.add_argument("--drafts", action="store_true",
+                   help="also include material not yet verified in Lean, labelled, with a banner on every page "
+                        "(local review only; never for publishing)")
+    b.add_argument("--strict", action="store_true",
+                   help="fail if any slice row or grid cell is not verified in Lean (expected or open)")
     s = sub.add_parser("serve", help="serve a built site locally (standard library http.server)")
     s.add_argument("--out", type=Path, default=DEFAULT_OUT)
     s.add_argument("--port", type=int, default=8000)
@@ -43,13 +48,16 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.cmd == "build" or getattr(args, "build", False):
         config = SiteConfig(source_base_url=getattr(args, "source_base_url", None),
-                            featured_slice=getattr(args, "slice", None))
+                            featured_slice=getattr(args, "slice", None),
+                            drafts=getattr(args, "drafts", False), strict=getattr(args, "strict", False))
         try:
             res = build_site(args.out, getattr(args, "content", CONTENT_DIR), config)
         except SiteError as exc:
             print(f"site build failed: {exc}", file=sys.stderr)
             return 1
-        print(f"built {len(res.pages)} pages in {res.out}")
+        print(f"built {len(res.pages)} pages in {res.out}" + (" (DRAFTS: includes unformalised material)"
+                                                                 if config.drafts else ""))
+        print("\n".join(res.exclusions.lines()))
         if args.cmd == "build":
             return 0
     out = args.out.resolve()

@@ -1,14 +1,21 @@
-"""Rendering of content bodies: Markdown with LaTeX mathematics and links between content files.
+r"""Rendering of content bodies: Markdown with LaTeX mathematics and links between content files.
 
-Mathematics (``$...$`` inline, ``$$...$$`` display) is converted at build time to MathML with
-``latex2mathml``, so pages need no JavaScript, fonts or CDN to show it. Math spans are cut out
-before Markdown runs (so ``_`` and ``*`` inside them are not read as emphasis) and put back
-afterwards. Code spans and fenced code blocks are left alone.
+Mathematics in the content is TeX in ``$...$`` (inline) and ``$$...$$`` (display). Math spans
+are cut out before Markdown runs (so ``_``, ``*`` and backslashes inside them are untouched) and
+put back afterwards as ``<span class="math">\(...\)</span>`` and
+``<span class="math math-display">\[...\]</span>`` (a span, so it may sit in a paragraph), HTML-escaped, for MathJax to typeset in the
+browser. MathJax is configured to look only inside elements of class ``math``, so dollar signs or
+TeX-like text anywhere else (prose, code) are never typeset. Code spans and fenced code blocks
+are left alone.
+
+Every formula is linted at build time: balanced braces, matching ``\left``/``\right`` and
+``\begin``/``\end``, and it must convert without error with ``latex2mathml`` (used only as a
+parser here; its output is discarded).
 
 Links in a body are written between content files (``../sorgenfrey-plane/index.md``); they are
 resolved relative to the file they occur in and rewritten to the page that shows the target. A
 link to a content file that has no page, or to a file that does not exist, is an error, as is an
-unterminated math span or a formula ``latex2mathml`` cannot convert.
+unterminated math span or a formula that fails the lint.
 """
 
 from __future__ import annotations
@@ -22,6 +29,10 @@ from xml.etree import ElementTree as ET
 import markdown
 from latex2mathml.converter import convert as latex_to_mathml
 from markupsafe import Markup
+
+
+#: Returned by a link resolver for a target this build does not list: the link becomes plain text.
+EXCLUDED = object()
 
 
 class SiteError(Exception):
@@ -89,18 +100,44 @@ def extract_math(text: str, where: str) -> tuple[str, list[tuple[str, bool]]]:
     return "".join(out), spans
 
 
-def math_html(latex: str, display: bool, where: str) -> str:
+def lint_tex(latex: str, where: str) -> None:
+    """Fail on obviously broken TeX: unbalanced braces or environments, or anything
+    ``latex2mathml`` cannot parse."""
+    depth = 0
+    i = 0
+    while i < len(latex):
+        ch = latex[i]
+        if ch == "\\":
+            i += 2  # skip the escaped character (\{, \}, \\, ...)
+            continue
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+            if depth < 0:
+                raise SiteError(f"{where}: unbalanced '}}' in math {latex!r}")
+        i += 1
+    if depth:
+        raise SiteError(f"{where}: unbalanced '{{' in math {latex!r}")
+    if len(re.findall(r"\\left(?![a-zA-Z])", latex)) != len(re.findall(r"\\right(?![a-zA-Z])", latex)):
+        raise SiteError(f"{where}: unmatched \\left/\\right in math {latex!r}")
+    if re.findall(r"\\begin\{([^}]*)\}", latex) != re.findall(r"\\end\{([^}]*)\}", latex)[::-1]:
+        raise SiteError(f"{where}: unmatched \\begin/\\end in math {latex!r}")
     try:
-        ml = latex_to_mathml(latex, display="block" if display else "inline")
+        ml = latex_to_mathml(latex)
     except Exception as exc:  # latex2mathml raises a variety of exception types
-        raise SiteError(f"{where}: cannot render math {latex!r}: {exc}") from None
+        raise SiteError(f"{where}: cannot parse math {latex!r}: {exc}") from None
     if "<merror" in ml:
-        raise SiteError(f"{where}: math {latex!r} renders with an error")
-    # latex2mathml reads ":" as an identifier; as a relation it gets the right spacing
-    ml = ml.replace("<mi>:</mi>", '<mo>:</mo>')
-    # the alttext gives screen readers and copy-paste the source
-    alt = latex.replace("&", "&amp;").replace('"', "&quot;").replace("<", "&lt;")
-    return ml.replace("<math ", f'<math alttext="{alt}" ', 1)
+        raise SiteError(f"{where}: math {latex!r} does not parse")
+
+
+def math_html(latex: str, display: bool, where: str) -> str:
+    """The HTML for one formula: TeX between MathJax's delimiters, inside a ``math`` element."""
+    lint_tex(latex, where)
+    tex = latex.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    if display:
+        return f'<span class="math math-display">\\[{tex}\\]</span>'
+    return f'<span class="math">\\({tex}\\)</span>'
 
 
 def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
@@ -108,10 +145,9 @@ def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
         latex, display = spans[int(m.group(1))]
         return math_html(latex, display, where)
 
-    out = _TOKEN_RE.sub(sub, html)
     # a display formula alone in a paragraph: drop the paragraph so the block is not inside <p>
-    out = re.sub(r"<p>\s*(<math [^>]*display=\"block\".*?</math>)\s*</p>", r"\1", out, flags=re.S)
-    return out
+    html = re.sub(r"<p>\s*(@@TBXMATH\d+@@)\s*</p>", r"\1", html)
+    return _TOKEN_RE.sub(sub, html)
 
 
 class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
@@ -123,7 +159,13 @@ class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
     def run(self, root: ET.Element) -> None:
         for el in root.iter():
             if el.tag == "a" and "href" in el.attrib:
-                el.set("href", self.resolve(el.get("href")))
+                target = self.resolve(el.get("href"))
+                if target is EXCLUDED:
+                    el.tag = "span"
+                    del el.attrib["href"]
+                    el.set("class", "excluded-ref")
+                else:
+                    el.set("href", target)
             if self.shift and re.fullmatch(r"h[1-6]", el.tag):
                 el.tag = f"h{min(6, int(el.tag[1]) + self.shift)}"
 
@@ -168,6 +210,8 @@ class Renderer:
                 rel = None
             if rel is not None:
                 page = self.content_url(rel)
+                if page is EXCLUDED:
+                    return EXCLUDED
                 if page is None:
                     raise SiteError(f"{where}: link {href!r} points to {rel}, which has no page")
                 if frag:

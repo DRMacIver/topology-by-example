@@ -1,4 +1,5 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m with context %}
 {% block title %}About{% endblock %}
 {% block main %}
 <h1>About this project</h1>
@@ -11,36 +12,32 @@ proof that none exists.</p>
 <h2 id="method">Method</h2>
 <p><strong>Sources are evidence, not truth.</strong> Both editions of <cite>Counterexamples in Topology</cite> and the
 <a href="#pi-base">π-Base</a> database are transcribed faithfully, mistakes included, and every value they give is
-treated as a claim with provenance. Where they disagree with each other or with us, the page for the space says so
-and the disagreement is recorded with a note.</p>
-<p><strong>Values are claims until proved.</strong> Our own definitions, space studies and theorems are written in
-our own words. Each theorem and each value we assert directly carries a verification status, recorded separately
-from who else claims it. Most values in the grid are not asserted at all but <em>derived</em> from a few asserted
-ones by the theorems (implications, and transfer theorems for constructions such as sums and products); every derived
-value shows its derivation.</p>
+treated as a claim with provenance. Where the sources disagree with what is established here, or with each other,
+the <a href="{{ root }}errata.html">errata page</a> records it.</p>
+<p><strong>Results are proved in Lean before they are listed.</strong> Our own definitions, space studies and theorems
+are written in our own words, and every result on this site has been proved in Lean. Each space page proves a few facts
+about the space directly; the rest of its row follows from those by the general theorems (implications, and transfer
+theorems for constructions such as sums and products), and the page shows how.</p>
 <p><strong>Slices.</strong> Properties are studied in slices. For a slice, an <em>algorithm</em> takes any row (a
 true/false assignment to the slice’s properties) and returns either the smallest theorem that rules it out or an
 example built from a small library of base spaces with operators such as the disjoint sum. A check run on every build
 verifies each answer: every refutation really violates its theorem, and every example really has exactly the row,
-computed through the transfer theorems. The goal is a Lean-verified algorithm: a machine-checked proof that it is
-correct for every row.</p>
+computed through the transfer theorems. The goal is a Lean proof that the algorithm is correct for every row.</p>
 
-<h2 id="statuses">Verification statuses</h2>
-<dl class="statuses">
-{% for st in STATUSES|reverse %}
-  <div><dt>{{ site.status_html(st) }}</dt><dd>{{ STATUS_INFO[st][2] }}
-  {% if st == "lean" %}The content names the Lean declaration (or Lean’s instance search proves it); a generated Lean file states every such theorem and value from the content and proves it, and the Lean build checks it.{% elif st == "proved" %}The proof is meant to be checkable by a competent topologist; nothing is marked proved without a complete proof.{% else %}We rely on the cited sources.{% endif %}</dd></div>
-{% endfor %}
-</dl>
-<p>A derived value has the <em>weakest</em> status of everything it depends on: a value derived through a proved theorem
-from Lean-verified facts is only “proved”. Statuses are shown with a text label and a mark of a different shape
-(○ claimed, ◐ proved, ● Lean), never by colour alone.</p>
-
-{% for sid, roll in site.rollups.items() %}
-<p>Currently, slice {{ site.link("slice", sid, root) }} has {{ roll.theorems.total }} theorems ({{ roll.theorems.by_status.lean }} Lean-verified)
-and {{ roll.asserted_values.total }} asserted values ({{ roll.asserted_values.by_status.lean }} Lean-verified,
-{{ roll.asserted_values.by_status.proved }} proved, {{ roll.asserted_values.by_status.claimed }} claimed).
-The correctness of its algorithm is {{ roll.remaining_for_lean.algorithm_correctness }} in Lean.</p>
+<h2 id="lean">What “proved in Lean” means here</h2>
+<p>Every theorem, every property value of a space and every answer in a slice’s table is a statement checked by the
+Lean proof assistant against <a href="#mathlib">Mathlib</a>. The statements are not written by hand: a Lean file is
+generated from the same content as these pages, stating each theorem and each directly proved value (with the property
+definitions instantiated at the space’s Lean type), and the Lean build proves every statement in it. A value that
+follows from theorems is then a consequence of Lean-verified facts by Lean-verified theorems; an example space’s row is
+computed from its base spaces through Lean-verified transfer theorems.</p>
+<p>Each result links to its Lean declaration, which is the evidence. The prose proofs on these pages are exposition
+written for people: the Lean proof may take a different route.</p>
+<p>Material not yet proved in Lean is not listed. In a slice’s table a row may, rarely and only while a slice is
+being worked on, be marked {{ site.mark_html("open") }} (no example or refutation is known yet) or
+{{ site.mark_html("expected") }} (the answer is believed known but is not yet proved in Lean).</p>
+{% for sid in site.c.slices|sort %}
+<p>Slice {{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems; its algorithm is {{ m.algorithm(sid) }}.</p>
 {% endfor %}
 
 <h2 id="authorship">Authorship</h2>
@@ -49,6 +46,7 @@ the direction of David R. MacIver, who reviews it and is responsible for it. Thi
 descriptions on this site, the Lean code and the tooling that generates the site.</p>
 
 <h2 id="sources">Sources and attribution</h2>
+<p>Where these sources disagree with what is established here, or with each other, is tracked on the <a href="{{ root }}errata.html">errata page</a>.</p>
 <h3 id="pi-base">π-Base</h3>
 <p>This site includes material from the <strong>π-Base</strong> data repository,
 <cite>pi-Base/data: a community database of topological counterexamples</cite>, by the pi-Base Community, Steven
@@ -75,7 +73,7 @@ which space the charts say has which property) are recorded and cited.</p>
 <h2 id="licences">Licences</h2>
 <ul>
   <li>Prose (definitions, proofs, descriptions): <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
-  <li>Our structured data (values, statuses, identifiers, cross-references, transcriptions, crosswalks): Apache-2.0 or CC BY 4.0, at your option.</li>
+  <li>Our structured data (values, identifiers, cross-references, transcriptions, crosswalks): Apache-2.0 or CC BY 4.0, at your option.</li>
   <li>Code (the Lean library, the Python tooling, this site’s generator, templates, style sheet and script): <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</li>
   <li>π-Base material, and anything derived from it: CC BY 4.0, attributed to π-Base as above.</li>
 </ul>

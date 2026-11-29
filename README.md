@@ -101,8 +101,10 @@ file that `lake build` checks.
 The published site is generated from `content/` by `topology_by_example.site` (templates and
 static assets in `src/topology_by_example/site/`): a front page with the current slice's row table
 and a "decide a row" control, a page for every property, space, theorem, operator, axiom and slice,
-the full grid, and an About page. Every page is computed from the content; mathematics is rendered
-to MathML at build time, so pages need no JavaScript or external resources to read.
+the full grid, an errata page tracking where the sources disagree with us or with each other, and an
+About page. Every page is computed from the content. **The site lists only what has been proved in
+Lean; unformalised content never appears in a publishing build** (the build prints what it left out;
+`--drafts` shows it, labelled, for local review only). Mathematics is typeset by MathJax.
 
 ## Development
 

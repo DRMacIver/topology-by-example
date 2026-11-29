@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% set o = rec %}
-{% block title %}{{ o.name }}{% endblock %}
+{% block title %}{{ site.plain("operator", rid) }}{% endblock %}
 {% block main %}
 <p class="kind">Operator <code>{{ rid }}</code></p>
 <h1>{{ site.name("operator", rid) }}</h1>

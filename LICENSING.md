@@ -37,6 +37,9 @@ recorded and cited; their text is not reproduced.
 
 - **pi-Base** data: CC BY 4.0, vendored in `data/sources/pi-base/` (see above).
 - **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
+- **MathJax** (<https://www.mathjax.org>, Apache-2.0): version 4.1.3, loaded by the generated site's
+  pages from jsDelivr (pinned URL with a Subresource Integrity hash, set in
+  `src/topology_by_example/site/build.py`) to typeset mathematics; not vendored.
 - **pibase-lean** (<https://github.com/felixpernegger/pibase-lean>, Apache-2.0): referenced by
   file path in `data/crosswalks/steen-seebach--mathlib/properties.yaml`; no code copied.
 - **Mathlib's `Counterexamples/SorgenfreyLine.lean`** (Copyright (c) 2022 Yury Kudryashov,

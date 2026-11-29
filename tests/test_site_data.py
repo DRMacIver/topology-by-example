@@ -36,7 +36,7 @@ def test_every_record_has_a_page(built, content):
 def test_front_page_row_table(built, content):
     s = content.slices[built.site.featured]
     html = (built.out / "index.html").read_text(encoding="utf-8")
-    rows = re.findall(r'<tr id="row-([01]+)" data-row="\1" data-kind="(\w+)" data-status="(\w*)"', html)
+    rows = re.findall(r'<tr id="row-([01]+)" data-row="\1" data-kind="(\w+)"()', html)
     assert len(rows) == 2 ** len(s.properties)
     report = check_slice(content, s)
     witnesses = {code for code, kind, _ in rows if kind == "witness"}
@@ -66,3 +66,28 @@ def test_attribution_and_authorship(built):
     assert "primarily AI-authored" in about
     assert "CC BY 4.0" in about and "π-Base" in about
     assert "does not endorse" in about
+
+
+def test_errata_page(built):
+    html = (built.out / "errata.html").read_text(encoding="utf-8")
+    entries = set(re.findall(r'<section class="erratum" id="e-([a-z0-9-]+?)-(%s)"' % "|".join(
+        map(re.escape, built.site.c.properties)), html))
+    flagged = {(x.space, x.property) for x in built.site.cells if x.flags}
+    assert entries == flagged
+    assert flagged  # currently the 1970 edition's two K-topology cells
+    assert 'href="errata.html"' in (built.out / "index.html").read_text(encoding="utf-8")
+
+
+def test_no_source_comparison_outside_errata(built):
+    pages = [built.out / "index.html", built.out / "grid.html"]
+    pages += sorted((built.out / "spaces").glob("*.html")) + sorted((built.out / "properties").glob("*.html"))
+    for p in pages:
+        html = p.read_text(encoding="utf-8")
+        for marker in ("What the sources say", "Chart", "disagree", "≠", "deduced", "π-Base:"):
+            assert marker not in html, (p.name, marker)
+
+
+def test_real_site_is_fully_verified(built):
+    """S1 is fully formalised: no row or cell is expected or open, nothing is excluded."""
+    ex = built.exclusions
+    assert not ex.unverified, "\n".join(ex.lines())
