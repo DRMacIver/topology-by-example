@@ -1047,6 +1047,9 @@ assert_standard_axioms TopologyByExample.OmegaOne.isOpen_Iic
 -- Result rational-sequence-topology/finer-than-euclidean: Finer than the Euclidean topology
 noncomputable example := @TopologyByExample.RationalSequence.continuous_toReal
 assert_standard_axioms TopologyByExample.RationalSequence.continuous_toReal
+-- Result rational-sequence-topology/basic-neighbourhoods-compact: Basic neighbourhoods are compact
+noncomputable example := @TopologyByExample.RationalSequence.isCompact_basicNhd
+assert_standard_axioms TopologyByExample.RationalSequence.isCompact_basicNhd
 -- Result rational-sequence-topology/locally-compact: Locally compact
 noncomputable example := @TopologyByExample.RationalSequence.instLocallyCompactSpace
 assert_standard_axioms TopologyByExample.RationalSequence.instLocallyCompactSpace

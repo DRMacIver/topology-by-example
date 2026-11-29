@@ -15,7 +15,7 @@ irrationals is [uncountable](../rational-sequence-topology/results/irrationals-c
 so there is an irrational $y$ in no $K_i$.
 
 The set $B(y, 0)$ is compact, since the
-[basic neighbourhoods are compact](../rational-sequence-topology/results/locally-compact.md),
+[basic neighbourhoods are compact](../rational-sequence-topology/results/basic-neighbourhoods-compact.md),
 and [closed](../rational-sequence-topology/results/basic-neighbourhoods-clopen.md).
 So $W = \{\infty\} \cup (X \setminus B(y, 0))$ is a neighbourhood of $\infty$,
 and some $N_i$ lies in $W$. But $y \notin K_i$, so

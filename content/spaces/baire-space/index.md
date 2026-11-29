@@ -47,9 +47,10 @@ The discrete space $\mathbb{N}$ is not compact, since it is
 so $\mathbb{N}^{\mathbb{N}}$ is not σ-compact and not weakly locally compact, since
 a countable power is [σ-compact](../../theorems/countable-power-sigma-compact.md)
 and [weakly locally compact](../../theorems/countable-power-weakly-locally-compact.md)
-only when the space is compact. It is therefore not compact, not countably
-compact and not sequentially compact, since a countable power is
-[compact](../../theorems/countable-power-compact.md),
-[countably compact](../../theorems/countable-power-countably-compact.md) or
-[sequentially compact](../../theorems/countable-power-sequentially-compact.md)
-only when the space is. So a separable metrizable space need not be σ-compact.
+only when the space is compact. It is not compact either, since
+[a countable power is compact exactly when the space is](../../theorems/countable-power-compact.md).
+Being Lindelöf and not compact, it is not countably compact, since
+[countably compact Lindelöf spaces are compact](../../theorems/lindelof-countably-compact-implies-compact.md),
+and hence not sequentially compact, since
+[sequentially compact spaces are countably compact](../../theorems/sequentially-compact-implies-countably-compact.md).
+So a separable metrizable space need not be σ-compact.

@@ -19,7 +19,8 @@ and fix a tower $(T_\alpha)_{\alpha < \tau}$. Thus each $T_\alpha$ is an infinit
 subset of $\mathbb{N}$; for $\alpha < \beta < \tau$ we have
 $T_\beta \subseteq^* T_\alpha$ and $T_\alpha \setminus T_\beta$ is infinite; and no
 infinite subset of $\mathbb{N}$ is a pseudo-intersection of the family. Since
-[the least ordinal that indexes a tower is the initial ordinal of the tower number](../../theorems/tower-length-initial-ordinal.md),
+[the least ordinal that indexes a tower is the initial ordinal of the tower number](../../theorems/tower-length-initial-ordinal.md)
+and [the tower number is uncountable](../../theorems/tower-number-uncountable.md),
 $\tau = \omega_1$ if $\mathfrak{t} = \aleph_1$, and $\tau > \omega_1$ otherwise.
 
 The ordinal $\tau$ has no greatest element: if $\mu$ were the greatest, $T_\mu$

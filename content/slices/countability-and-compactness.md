@@ -67,17 +67,17 @@ the [continuum hypothesis](../axioms/ch.md), since the
 the combination with weak local compactness and its
 [countable power](../spaces/franklin-rajagopalan-power/index.md) the one
 without. A combination that occurs in some model of set theory is not ruled out
-by any implication that holds in ZFC, so these seventeen implications are the only
-ones that hold in ZFC among the eleven properties.
+by any implication that holds in ZFC, so every implication among the eleven
+properties that holds in ZFC follows from these seventeen.
 
 ## The examples
 
 Each of the eleven properties holds of a disjoint sum exactly when it holds of
 both summands (see the [sum](../operators/sum.md) construction). Hence if two
 combinations occur, so does the combination in which a property holds exactly
-when it holds in both, and every combination that occurs in ZFC, apart from the
-two of the open problem, is obtained in this way from the combinations of the
-following eighteen spaces:
+when it holds in both, and every combination that the implications allow, apart
+from the two of the open problem, is obtained in this way from the combinations
+of the following eighteen spaces:
 
 - the [one-point space](../spaces/one-point-space/index.md), which has all eleven properties;
 - [Sierpiński space](../spaces/sierpinski-space/index.md): first countable, second countable, separable, Lindelöf, compact, σ-compact, countably compact, sequentially compact and weakly locally compact, but not metrizable and not Hausdorff;

@@ -13,6 +13,7 @@ references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}
   - {source: nyikos-2007, locator: "§4", note: "examples exist whenever the continuum is at most ℵ₂; a model without them would need 𝔱 > ω₁ and 𝔟 < 𝔠"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: "ℵ₁ ≤ 𝔱 ≤ 𝔟 ≤ 𝔠"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: "the Franklin–Rajagopalan space, and the example under 𝔱 = ω₁; the problem listed as open"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §13, Example 13.1, pp. 159–161", note: "the example under 𝔟 = 𝔠"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers"}

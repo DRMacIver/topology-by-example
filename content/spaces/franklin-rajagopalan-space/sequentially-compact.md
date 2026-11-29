@@ -26,9 +26,10 @@ finitely often. So all but finitely many $u_j$ lie in $B(\gamma, \mu, F)$.
 *All but finitely many terms are indices.* Pass to the subsequence $(w_k)$ of
 indices. We find a nondecreasing subsequence. Call $n$ a *peak* if $w_m < w_n$
 for all $m > n$. Infinitely many peaks would give a strictly decreasing
-sequence of ordinals, which is impossible. So there is a last peak, and every $n$
-beyond it has some $m > n$ with $w_m \ge w_n$; starting beyond the last peak and
-choosing such $m$ repeatedly gives a nondecreasing subsequence $(w'_j)$. Its set
+sequence of ordinals, which is impossible. So there are only finitely many
+peaks, and every $n$ beyond all of them has some $m > n$ with $w_m \ge w_n$;
+starting beyond the peaks and choosing such $m$ repeatedly gives a
+nondecreasing subsequence $(w'_j)$. Its set
 of terms is countable, so by the theorem that
 [every countable set of indices of a tower is bounded](../../theorems/tower-countable-sets-bounded.md)
 it has an upper bound in $\tau$, and hence, since $\tau$ is well ordered, a least
