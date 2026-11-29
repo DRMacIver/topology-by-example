@@ -98,8 +98,8 @@ file that `lake build` checks.
 ## The site
 
 The published site is generated from `content/` by `topology_by_example.site` (templates and
-static assets in `src/topology_by_example/site/`): a front page with the current slice's row table
-and a "decide a row" control, a page for every property, space, theorem, operator, axiom and slice,
+static assets in `src/topology_by_example/site/`): a front page presenting each published study (its minimal
+impossible combinations, the combinations that occur with an example each, and a "decide a combination" control), a page for every property, space, theorem, operator, axiom and slice,
 the full grid, an errata page tracking where the sources disagree with us or with each other, and an
 About page. Every page is computed from the content. **The site lists only what has been proved in
 Lean; unformalised content never appears in a publishing build** (the build prints what it left out;

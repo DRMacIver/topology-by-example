@@ -366,9 +366,17 @@ pages (statement, "See it in Lean", consistency references, what uses them). `uv
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
 what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
 whole row is not determined by Lean-verified material (left out entirely); body links to excluded items
-(shown as plain text). A slice row is shown as realisable/impossible only if its witness/refutation is
-Lean-verified; otherwise it is *expected* (the content records an answer not yet in Lean; nothing
-unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
+(shown as plain text). A study is never shown as a table of all 2^n rows: the front page (every published study,
+in `Site.study_order`) and each study page list its **minimal impossible combinations** (one per basis implication,
+as the partial combination it forbids, with its theorem; the data shape, `slices.ImpossibleCombination`, also allows a
+chain of theorems, supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
+first, then disjoint sums of them; filterable), and, in sections of their own, combinations that are *open* (linked to an
+open problem whose `combinations` contain them, with what is known under extra axioms) or independent. The "decide a
+combination" control embeds the package's answer for every combination up to `DECIDE_LOOKUP_MAX` (8) properties and
+otherwise computes it in the browser (`site.js` `decideCombination`, tested with Node against `decide` on every
+combination of every real study; `build --decide-lookup-max -1` forces that mode). A combination counts as occurring or
+impossible only if its example/theorems are Lean-verified; otherwise it is *expected* (the content records an answer
+not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
 or cell is expected or open. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts

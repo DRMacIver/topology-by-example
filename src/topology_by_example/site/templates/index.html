@@ -8,7 +8,7 @@
   For every combination of the properties in a collection studied together it gives either an example space or a
   theorem showing that no space has that combination.</p>
   <p><strong>Every result listed on this site is proved in Lean</strong>: each theorem, each property value of a
-  space and each answer in the table below is checked by the Lean build against Mathlib
+  space and each combination listed below as occurring or impossible is checked by the Lean build against Mathlib
   (<a href="{{ root }}about.html#lean">what that means</a>).</p>
   <p>The space × property table is an index to two bodies of knowledge:
   <a href="{{ root }}spaces/index.html">studies of individual spaces</a> and
@@ -16,32 +16,31 @@
   The project is primarily AI-authored (<a href="{{ root }}about.html#authorship">details</a>).</p>
 </section>
 
-{% if slice_id %}
-{% set s = site.c.slices[slice_id] %}
-{% set rs = site.row_summary(slice_id) %}
-{% set bases = site.slice_spaces(slice_id)|select("in", s.base_spaces)|list %}
-<section aria-labelledby="slice-h">
-  <h2 id="slice-h">{{ site.link("slice", slice_id, root) }}</h2>
+{% if study_ids|length > 1 %}
+<nav class="study-toc" aria-label="Studies on this page">
+  <p>Properties are studied a few at a time. This page shows {{ study_ids|length }} studies:</p>
+  <ol>{% for sid in study_ids %}{% set ss = site.study_summary(sid) %}<li><a href="#study-{{ sid }}">{{ site.name("slice", sid) }}</a> <span class="muted">({{ ss.n }} properties; {{ ss.occurring }} of {{ ss.total }} combinations occur)</span></li>{% endfor %}</ol>
+</nav>
+{% endif %}
+{% for sid in study_ids %}
+{% set s = site.c.slices[sid] %}
+<section class="front-study" id="study-{{ sid }}" aria-labelledby="study-{{ sid }}-h">
+  <h2 id="study-{{ sid }}-h">{{ site.link("slice", sid, root) }}</h2>
   <p>The properties:
   {% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.
-  Each row of the table below is one combination of their values.</p>
-
-  <dl class="summary">
-    <div><dt>Rows</dt><dd><strong>{{ rs.by_kind.witness }}</strong> realisable · <strong>{{ rs.by_kind.refuted }}</strong> impossible{% if rs.by_kind.independent %} · <strong>{{ rs.by_kind.independent }}</strong> independent{% endif %}{% if rs.by_kind.expected %} · {{ rs.by_kind.expected }} expected{% endif %}{% if rs.by_kind.open %} · {{ rs.by_kind.open }} open{% endif %} <span class="of">of {{ rs.total }}</span></dd></div>
-    <div><dt>Theorems</dt><dd><strong>{{ site.slice_theorem_count(slice_id) }}</strong> ({{ site.slice_implications(slice_id)|length }} implications, {{ site.slice_transfers(slice_id)|length }} about constructions)</dd></div>
-    <div><dt>Basic examples</dt><dd><strong>{{ bases|length }}</strong></dd></div>
-  </dl>
-  <p class="algorithm-line">{{ m.algorithm(slice_id) }}</p>
-
-  {{ m.legend(rows=true) }}
-  {{ m.row_table(slice_id) }}
-  <p>The implications and the basic examples are on the page for <a href="{{ root }}{{ site.href('slice', slice_id) }}">{{ site.name("slice", slice_id) }}</a>.</p>
+  Of the {{ site.studies[sid].total }} ways of choosing which of them a space has, these are the ones that occur, and the
+  theorems that rule out the others.</p>
+  {{ m.study_summary(sid) }}
+  <p class="algorithm-line">{{ m.algorithm(sid) }}</p>
+  {{ m.study(sid, h=3) }}
+  <p>The theorems about the constructions and a table of the basic examples are on the page for <a href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>.</p>
 </section>
-{% endif %}
-{% if site.c.slices|length > 1 %}
+{% endfor %}
+{% set others = site.c.slices|reject("in", study_ids)|list %}
+{% if others %}
 <section aria-labelledby="slices-h">
-  <h2 id="slices-h">All collections of properties</h2>
-  <ul>{% for sid in site.c.slices|sort %}<li>{{ site.link("slice", sid, root) }}</li>{% endfor %}</ul>
+  <h2 id="slices-h">Other studies</h2>
+  <ul>{% for sid in site.study_order(others) %}<li>{{ site.link("slice", sid, root) }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 {% endblock %}

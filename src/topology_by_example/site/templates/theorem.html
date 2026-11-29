@@ -23,16 +23,18 @@
 {% set uses = site.theorem_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if t.kind == "general" %}<p>A general result: proofs on other pages cite it by link.</p>{% elif not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used yet.</p>{% endif %}
-  {% for sid, rvs in uses.refuted_by_slice %}
+  {% if t.kind == "general" %}<p>A general result: proofs on other pages cite it by link.</p>{% elif not (uses.impossible or uses.derived or uses.witnessed) %}<p>Not used yet.</p>{% endif %}
+  {% for sid, xs in uses.impossible %}
   <h3>Combinations it rules out</h3>
-  <p>In the table of {{ site.link("slice", sid, root) }}, this is the theorem cited for {{ rvs|length }} impossible combination{{ "s" if rvs|length != 1 }} of the properties:</p>
-  {{ m.row_list(sid, rvs, "Combinations ruled out by this theorem", "ref-" ~ sid) }}
+  <p>In {{ site.link("slice", sid, root) }}, no space is:</p>
+  <ul>{% for x in xs %}<li>{% if x.entry.axioms %}{{ site.combination_phrase(x.literals, initial=false) }}, assuming {% for a in x.entry.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{% else %}<a href="{{ root }}{{ site.href('slice', sid, 'x-' ~ sid ~ '-' ~ x.key) }}">{{ site.combination_phrase(x.literals, initial=false) }}</a>{% endif %}{% if x.theorems|length > 1 %} (together with {% for u in x.theorems if u != rid %}{{ site.theorem_ref(u, root, lean=false) }}{% if not loop.last %}, {% endif %}{% endfor %}){% endif %}. That rules out {{ 2 ** (site.studies[sid].n - x.literals|length) }} of the {{ site.studies[sid].total }} combinations of its properties.</li>{% endfor %}</ul>
   {% endfor %}
-  {% for sid, rvs in uses.witnessed_by_slice %}
+  {% for sid, os in uses.witnessed %}
   <h3>Examples it describes</h3>
-  <p>Used to work out the properties of the example for {{ rvs|length }} combination{{ "s" if rvs|length != 1 }} in the table of {{ site.link("slice", sid, root) }}:</p>
-  {{ m.row_list(sid, rvs, "Combinations whose example this theorem describes", "wit-" ~ sid) }}
+  <p>Used to work out the properties of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
+  <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
+  <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
+  </details>
   {% endfor %}
   {% if uses.derived %}
   <h3>Properties of spaces it gives</h3>

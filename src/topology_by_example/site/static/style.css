@@ -183,17 +183,6 @@ th.vh { padding: 0.4rem 0.2rem; text-align: center; vertical-align: bottom; }
 th.vh > span { writing-mode: vertical-rl; transform: rotate(180deg); white-space: nowrap; display: inline-block; font-weight: 600; }
 th.vh a { text-decoration: none; }
 
-/* the row table */
-table.rows { width: 100%; }
-table.rows td.b, table.rows td.b + td.b { text-align: center; padding: 0.35rem 0.25rem; min-width: 1.8rem; }
-table.rows .code-col { white-space: nowrap; }
-table.rows .code-col a { text-decoration: none; }
-table.rows td.answer { min-width: 14rem; }
-table.rows tr.k-refuted td.answer { color: var(--muted); }
-table.rows tr.k-refuted .val-true, table.rows tr.k-refuted .val-false { opacity: 0.8; }
-table.rows td.hit { background: var(--surface-2); font-weight: 700; }
-table.rows td.hit .val { text-decoration: underline; text-underline-offset: 0.2em; }
-table.rows tr:target > *, table.rows tr.flash > * { background: var(--target); }
 .res { font-weight: 600; color: var(--fg); }
 .res-refuted { color: var(--muted); }
 .req { color: var(--muted); font-size: 0.9em; }
@@ -245,12 +234,44 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); width
 .decide-out { font-size: 1.02rem; min-height: 1.6em; }
 .decide-out code { font-size: 0.95em; margin-right: 0.4em; }
 
+/* ----- a study's combinations: impossible ones, those that occur, open ones */
+
+.study section > p, .study .legend { max-width: var(--measure); }
+ul.imp-list, ul.occ-list, ul.open-list { list-style: none; padding: 0; margin: 0.6rem 0 1rem; max-width: var(--wide); }
+ul.imp-list li { margin: 0; padding: 0.4rem 0.2rem 0.4rem 0.8rem; border-left: 3px solid var(--rule-strong);
+  margin-bottom: 0.35rem; scroll-margin-top: 1rem; }
+ul.imp-list .combo, ul.open-list .combo { font-weight: 600; }
+ol.chain { margin: 0.2rem 0 0; padding-left: 1.6rem; }
+ol.chain li { margin: 0.1rem 0; }
+ul.occ-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr)); gap: 0.4rem 0.8rem; }
+ul.occ-list > li { margin: 0; padding: 0.35rem 0.7rem 0.45rem; border: 1px solid var(--rule); border-radius: 4px;
+  background: var(--bg); scroll-margin-top: 1rem; min-width: 0; }
+ul.occ-list > li[hidden] { display: none; }
+ul.occ-list p { margin: 0; max-width: none; }
+.example { font-size: 1rem; }
+.combo-values { font-family: var(--sans); font-size: 0.85rem; line-height: 1.45; margin-top: 0.15rem !important; }
+.combo-values .has, .combo-values .lacks { display: block; }
+.combo-values .lacks { color: var(--false); }
+.combo-values .sign { display: inline-block; width: 1.1em; font-weight: 700; }
+h3.occ-group, h4.occ-group { font-family: var(--sans); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--muted); font-weight: 600; margin: 1.1rem 0 0.2rem; }
+ul.open-list > li { border-left: 3px dashed var(--rule-strong); padding: 0.2rem 0 0.2rem 0.8rem; margin-bottom: 0.6rem; }
+ul.open-list p { margin: 0.2rem 0; }
+ul.open-list li.open-row { font-family: var(--sans); font-size: 0.9rem; }
+li:target, ul.occ-list > li:target { background: var(--target); }
+details.uses-list summary { cursor: pointer; font-family: var(--sans); font-size: 0.92rem; color: var(--accent); }
+
+.study-toc { font-family: var(--sans); font-size: 0.95rem; border: 1px solid var(--rule); border-radius: 4px;
+  padding: 0.3rem 1rem; margin: 1.2rem 0; max-width: var(--measure); background: var(--surface); }
+.study-toc p { margin: 0.4rem 0 0.2rem; }
+.study-toc ol { margin: 0.2rem 0 0.5rem; }
+.front-study { scroll-margin-top: 1rem; }
+
 /* ----- non-verified states and drafts */
 
 .nv { font-family: var(--sans); color: var(--muted); font-style: italic; }
 .nv-mark { font-style: normal; display: inline-block; min-width: 1em; text-align: center; color: var(--muted); }
 .awaiting { color: var(--muted); font-size: 0.9em; }
-table.rows tr.k-expected td.answer, table.rows tr.k-open td.answer { color: var(--muted); }
 .nv-legend { font-size: 0.85rem; }
 .draft-label { font-family: var(--sans); font-size: 0.78em; border: 1px dashed var(--rule-strong); border-radius: 3px;
   padding: 0 0.3em; margin-left: 0.4em; color: var(--muted); white-space: nowrap; }
@@ -278,7 +299,6 @@ ul.refs { font-size: 0.95rem; padding-left: 1.2rem; }
 .proof-refs { font-size: 0.9rem; color: var(--muted); }
 .proof-refs .refs-label { margin: 0.6rem 0 0; font-family: var(--sans); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; }
 .proof-refs ul.refs { margin-top: 0.2rem; }
-table.rows-mini { width: auto; }
 
 /* ----- the Lean library pages */
 
@@ -319,10 +339,9 @@ ul.lean-modules li { margin: 0.5rem 0; }
   h2 { font-size: 1.25rem; }
   dl.facts { grid-template-columns: 1fr; gap: 0; }
   dl.facts dd { margin-bottom: 0.5rem; }
-  table.rows td.answer { min-width: 7.5rem; }
-  table.rows td.b, table.rows td.b + td.b { min-width: 1.4rem; padding: 0.3rem 0.1rem; }
   th, td { padding: 0.3rem 0.4rem; }
   .filters fieldset { width: 100%; }
+  .toggle { padding: 0.2rem 0.55rem; }
 }
 
 @media print {

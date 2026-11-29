@@ -78,14 +78,16 @@
 </section>
 
 {% set uses = site.space_uses(rid) %}
-{% if uses.slices or uses.built or uses.rows %}
+{% if uses.slices or uses.built or uses.examples %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
   {% if uses.slices %}<p>One of the basic examples of {% for s in uses.slices %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
   {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
-  {% for sid, rows in uses.rows %}
-  <p>Part of the example for {{ rows|length }} combination{{ "s" if rows|length != 1 }} of the properties of {{ site.link("slice", sid, root) }}:</p>
-  {{ m.row_list(sid, rows, "Combinations whose example uses " ~ site.plain("space", rid), "uses-" ~ sid) }}
+  {% for sid, os in uses.examples %}
+  <p>A summand of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
+  <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
+  <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
+  </details>
   {% endfor %}
 </section>
 {% endif %}

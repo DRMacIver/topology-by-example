@@ -207,6 +207,70 @@ def decide(c: Content, s: Slice, row: int) -> Result:
     return Unresolved("no implication refutes the row and no sum of base spaces realises it")
 
 
+# ---------------------------------------------------------------------------
+# Computed views for presenting a slice (additive helpers; decide above is unchanged)
+
+
+@dataclass(frozen=True)
+class ImpossibleCombination:
+    """A minimal impossible combination: a partial assignment ``literals`` ((property, value) in
+    slice order) that no space has, with the theorems that rule it out, in the order a reader
+    follows them. Today each is one implication of the slice's basis (``theorems`` of length one);
+    a combination may later be justified by a short chain of theorems through properties outside
+    the slice (e.g. first countable => Fréchet-Urysohn => sequential, then sequential and
+    countably compact => sequentially compact). ``axioms``: beyond ZFC (empty for the basis)."""
+
+    literals: tuple[tuple[str, bool], ...]
+    theorems: tuple[str, ...]
+    axioms: tuple[str, ...] = ()
+
+    @property
+    def key(self) -> str:
+        """A stable identifier (for anchors): the theorem ids joined by ``--``."""
+        return "--".join(self.theorems)
+
+    def violated_by(self, s: Slice, row: int) -> bool:
+        idx = {p: i for i, p in enumerate(s.properties)}
+        return all(bool(row >> idx[p] & 1) == v for p, v in self.literals)
+
+
+def impossible_combinations(c: Content, s: Slice, zfc: bool = True) -> list[ImpossibleCombination]:
+    """The minimal impossible combinations that together rule out every impossible row: one per
+    implication of the slice's basis (ZFC ones, or with ``zfc=False`` those needing axioms), as the
+    partial assignment it forbids, in :func:`decide`'s priority order (fewest literals, then theorem
+    id), so that the first one a row violates is the theorem :func:`decide` cites."""
+    idx = {p: i for i, p in enumerate(s.properties)}
+    ts = sorted(slice_theorems(c, s, zfc), key=lambda t: (len(t.forbidden()), t.id))
+    return [ImpossibleCombination(tuple(sorted(t.forbidden(), key=lambda lit: idx[lit[0]])), (t.id,), tuple(t.axioms))
+            for t in ts]
+
+
+def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str]) -> Witness | None:
+    """:func:`decide`'s step 3 over the given base spaces: the sum of those (other than the top
+    space) whose rows lie above ``row``, when their AND is exactly ``row``; else None."""
+    n = len(s.properties)
+    top = (1 << n) - 1
+    rows = base_rows(c, s)
+    above = [b for b in spaces if b != s.top_space and rows[b] is not None and rows[b] & row == row]
+    meet = top
+    for b in above:
+        meet &= rows[b]
+    if not above or meet != row:
+        return None
+    return Witness(sum_of(above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
+
+
+def conditional_results(c: Content, s: Slice, row: int) -> tuple[Witness | None, Refuted | None]:
+    """What is known about a row beyond ZFC: a witness from all base spaces, including those
+    needing axioms (only if it needs some), and the first implication needing axioms that the row
+    violates. For an unresolved row at most one of them exists (both would make it independent)."""
+    w = sum_witness(c, s, row, s.base_spaces)
+    if w is not None and not w.requires:
+        w = None
+    t = _minimal(x for x in slice_theorems(c, s, zfc=False) if violates(x, s, row))
+    return w, (None if t is None else Refuted(t.id, t.axioms))
+
+
 def pretty(e: Expr) -> str:
     """A sum of spaces as ``a + b + c``; anything else as :func:`expr_str`."""
     if isinstance(e, tuple) and e[0] == "sum" and all(isinstance(a, str) or a[0] == "sum" for a in e[1]):

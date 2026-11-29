@@ -16,7 +16,7 @@
     <a class="brand" href="{{ root }}index.html">{{ site.config.title }}</a>
     <ul>
     {% set section = page_path.split('/')[0] %}
-    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Constructions", "operators"), ("slices/index.html", "Slices", "slices"), ("axioms/index.html", "Axioms", "axioms"), ("problems/index.html", "Open problems", "problems")] + ([("lean/index.html", "Lean", "lean")] if site.lean_modules else []) + [("errata.html", "Errata", "errata.html"), ("about.html", "About", "about.html")] %}
+    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Constructions", "operators"), ("slices/index.html", "Studies", "slices"), ("axioms/index.html", "Axioms", "axioms"), ("problems/index.html", "Open problems", "problems")] + ([("lean/index.html", "Lean", "lean")] if site.lean_modules else []) + [("errata.html", "Errata", "errata.html"), ("about.html", "About", "about.html")] %}
       <li><a href="{{ root }}{{ path }}"{% if section == key %} aria-current="{{ 'page' if page_path == path else 'true' }}"{% endif %}>{{ label }}</a></li>
     {% endfor %}
     </ul>

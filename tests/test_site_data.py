@@ -3,6 +3,7 @@ record has a page, and the front page's row table agrees with the slice algorith
 
 import html as html_lib
 import re
+from pathlib import Path
 from urllib.parse import unquote
 
 import pytest
@@ -12,7 +13,9 @@ from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site.check import check_site, external_resources
-from topology_by_example.slices import Witness, check_slice, parse_row, pretty
+from topology_by_example.site.jscheck import decide_in_node, node
+from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
+                                        pretty, row_str)
 
 
 @pytest.fixture(scope="module")
@@ -51,30 +54,67 @@ def test_every_record_has_a_page(built, content):
     assert (built.out / "problems" / "index.html").is_file()
 
 
-def test_front_page_row_table(built, content):
-    s = content.slices[built.site.featured]
+def test_front_page_lists(built, content):
+    """The front page presents every published study, in order; for each, its minimal impossible
+    combinations (one per implication) and exactly the combinations that occur, each example linking
+    the spaces of the package's answer (a basic example: the space itself)."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
-    rows = re.findall(r'<tr id="row-([01]+)" data-row="\1" data-kind="(\w+)"()', html)
-    assert len(rows) == 2 ** len(s.properties)
-    report = check_slice(content, s)
-    witnesses = {code for code, kind, _ in rows if kind == "witness"}
-    expected = {code for code in (r for r, _, _ in rows)
-                if isinstance(report.results[parse_row(s, code)], Witness)}
-    assert witnesses == expected
-    if s.id == "s1":
-        assert len(rows) == 64 and len(witnesses) == 20
-        assert sum(1 for _, kind, _ in rows if kind == "refuted") == 44
-    # every witness row links exactly the spaces of decide's expression
-    for code in witnesses:
-        row_html = re.search(rf'<tr id="row-{code}".*?</tr>', html, re.S).group(0)
-        linked = re.findall(r'href="spaces/([a-z0-9-]+)\.html"', row_html)
-        expr = report.results[parse_row(s, code)].expression
-        assert " + ".join(linked) == pretty(expr), code
+    published = [sid for sid, s in content.slices.items() if not s.in_progress]
+    assert built.site.front_studies == built.site.study_order(published)
+    assert re.findall(r'<section class="front-study" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
+    assert built.site.front_studies[0] == "s1"
+    for sid in built.site.front_studies:
+        s = content.slices[sid]
+        n = len(s.properties)
+        block = re.search(rf'<section class="front-study" id="study-{sid}".*?(?=<section class="front-study"|</main>)',
+                          html, re.S).group(0)
+        report = check_slice(content, s)
+        occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', block)
+        witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
+        assert sorted(occ) == sorted(witnesses), sid
+        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', block) == [e.key for e in impossible_combinations(content, s)]
+        basic = {row_str(r, n): b for b, r in base_rows(content, s).items()}
+        sec = re.search(r'<section class="occurring".*?</section>', block, re.S).group(0)
+        for code in occ:
+            item = re.search(rf'<li id="c-{sid}-{code}".*?</li>', sec, re.S).group(0)
+            linked = re.findall(r'href="spaces/([a-z0-9-]+)\.html"', item)
+            want = [basic[code]] if code in basic else pretty(report.results[parse_row(s, code)].expression).split(" + ")
+            assert linked == want, (sid, code)
+        assert "<table" not in sec  # no wall of cells
+        if sid == "s1":
+            assert len(occ) == 20 and len(re.findall(r'<li id="x-', block)) == 7
+
+
+def _drafts_site():
+    import tempfile
+
+    return build_site(Path(tempfile.mkdtemp()) / "site", config=SiteConfig(drafts=True)).site
+
+
+@pytest.mark.skipif(node() is None, reason="node is not installed")
+def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
+    """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
+    answer on every combination of every real study, in the publishing build and (for studies in
+    progress) the drafts build; and the embedded answers are decide's."""
+    for site in (built.site, _drafts_site()):
+        for sid in site.studies:
+            s = site.full.slices[sid]
+            lookup = site.decide_model(sid, "", "lookup")
+            got = decide_in_node({sid: site.decide_model(sid, "", "computed")})[sid]
+            assert got == lookup["answers"], sid
+            for r in range(2 ** len(s.properties)):
+                res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
+                if isinstance(res, Witness):
+                    assert [lookup["bases"][i]["id"] for i in d["bases"]] == pretty(res.expression).split(" + ")
+                elif res.kind == "refuted":
+                    assert lookup["impossible"][d["imp"]]["key"] == res.theorem
+                else:
+                    assert d["kind"] in ("open", "independent", "expected")
 
 
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
-    assert "compact" not in c.main_properties  # main only in the study in progress
+    assert {p for st in c.slices.values() for p in st.properties} <= set(c.main_properties)
     for sid in c.spaces:
         html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
         for pid in c.main_properties:
@@ -105,7 +145,8 @@ def test_facts_section_follows_the_scope_rule(built):
         assert _facts_listed(html) == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
-    assert _facts_listed(lex)[:2] == ["compact", "complete-linearly-orderable"]
+    assert _facts_listed(lex)[0] == "complete-linearly-orderable"
+    assert "compact" not in _facts_listed(lex)  # a main property (of a published study), not a fact
     assert "countable-chain-condition" in _facts_listed(lex) and "finite" not in _facts_listed(lex)
 
 
@@ -322,11 +363,15 @@ def test_general_theorems_and_conditions_on_pages(built):
     assert "Open" in nyikos and 'href="../axioms/ch.html"' in nyikos
 
 
-def test_drafts_build_includes_the_study_in_progress(tmp_path):
+def test_drafts_build(tmp_path):
+    """A drafts build of the real content has every study and its banner. (Studies in progress are
+    left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
     res = build_site(tmp_path / "drafts", config=SiteConfig(drafts=True))
-    assert (res.out / "slices" / "compactness.html").is_file()
+    for sid in load_content(CONTENT_DIR).slices:
+        assert (res.out / "slices" / f"{sid}.html").is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
-    assert res.site.featured == "s1"
+    assert "drafts-banner" in (res.out / "index.html").read_text(encoding="utf-8")
+    assert res.site.front_studies[0] == "s1"
 
 
 def test_real_site_is_fully_verified(built):

@@ -1,10 +1,9 @@
 {# Shared fragments. Import with: {% import "_macros.html" as m with context %} #}
 
-{% macro legend(rows=false) %}
+{% macro legend() %}
 <div class="legend" role="note" aria-label="Legend">
   <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }}.
   Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.
-  {% if rows %}In an impossible row, the values the cited theorem forbids are <strong><u>underlined</u></strong>.{% endif %}
   {% if site.drafts %}Items labelled “not yet formalised” are not verified in Lean.{% else %}Everything listed is checked in Lean (<a href="{{ root }}about.html#lean">what that means</a>).{% endif %}</p>
 </div>
 {% endmacro %}
@@ -21,60 +20,115 @@
 
 {% macro vhead(kind, rid) %}<th scope="col" class="vh"><span><a href="{{ root }}{{ site.href(kind, rid) }}">{{ site.name(kind, rid) }}</a></span></th>{% endmacro %}
 
-{% macro row_table(sid) %}
+{# The numbers that summarise a study. #}
+{% macro study_summary(sid) %}
+{% set ss = site.study_summary(sid) %}
+<dl class="summary">
+  <div><dt>Combinations that occur</dt><dd><strong>{{ ss.occurring }}</strong> <span class="of">of {{ ss.total }}</span>{% if ss.occurring_expected %} <span class="of">(and {{ ss.occurring_expected }} expected, not yet formalised)</span>{% endif %}</dd></div>
+  <div><dt>Ruling out the rest</dt><dd><strong>{{ ss.impossible }}</strong> impossible combination{{ "s" if ss.impossible != 1 }}{% if ss.impossible_expected %} <span class="of">(and {{ ss.impossible_expected }} expected, not yet formalised)</span>{% endif %}</dd></div>
+  <div><dt>Basic examples</dt><dd><strong>{{ ss.basic }}</strong>; disjoint sums of them give the other {{ ss.sums }}</dd></div>
+  {% if ss.open %}<div><dt>Open</dt><dd><strong>{{ ss.open }}</strong> combination{{ "s" if ss.open != 1 }}</dd></div>{% endif %}
+  {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd><strong>{{ ss.independent }}</strong> combination{{ "s" if ss.independent != 1 }}</dd></div>{% endif %}
+</dl>
+{% endmacro %}
+
+{# A study's combinations: the decide control, the minimal impossible combinations, the
+   combinations that occur, and those whose status is open or independent of ZFC. ``h`` is the
+   heading level of its sections. #}
+{% macro study(sid, h=2) %}
 {% set s = site.c.slices[sid] %}
-{% set rs = site.row_summary(sid) %}
-<div class="rowtable" data-slice="{{ sid }}">
+{% set st = site.studies[sid] %}
+{% set ss = site.study_summary(sid) %}
+{% set hx = "h" ~ h %}
+<div class="study" data-study="{{ sid }}">
   <section class="decide" hidden aria-labelledby="decide-{{ sid }}">
-    <h3 id="decide-{{ sid }}">Decide a row</h3>
-    <p>Set each property to see whether some space has exactly these properties (the answers were computed when this site was built).</p>
+    <{{ hx }} id="decide-{{ sid }}">Decide a combination</{{ hx }}>
+    <p>Set each property to see whether some space has exactly these properties{% if site.decide_mode(sid) == "lookup" %} (the answers were worked out when this site was built){% else %} (worked out in your browser by the decision procedure, from the impossible combinations and basic examples below){% endif %}.</p>
     <div class="toggles">
     {% for p in s.properties %}
-      <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">true</span></label>
+      <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">yes</span></label>
     {% endfor %}
     </div>
     <div class="decide-out" aria-live="polite"></div>
-    <script type="application/json" class="decide-data">{{ site.decide_data(sid, root)|json_script }}</script>
+    <script type="application/json" class="decide-data">{{ site.decide_model(sid, root)|json_script }}</script>
   </section>
 
-  <form class="filters" hidden aria-label="Filter the rows">
-    <fieldset class="f-kind"><legend>Show</legend>
-      <label><input type="radio" name="kind-{{ sid }}" value="" checked> all rows</label>
-      <label><input type="radio" name="kind-{{ sid }}" value="witness"> realisable</label>
-      <label><input type="radio" name="kind-{{ sid }}" value="refuted"> impossible</label>
-      {% if rs.by_kind.expected %}<label><input type="radio" name="kind-{{ sid }}" value="expected"> expected</label>{% endif %}
-      {% if rs.by_kind.open %}<label><input type="radio" name="kind-{{ sid }}" value="open"> open</label>{% endif %}
-    </fieldset>
-    <fieldset class="f-props"><legend>Fix properties</legend>
-    {% for p in s.properties %}
-      <label><span>{{ site.name("property", p) }}</span>
-        <select data-index="{{ loop.index0 }}"><option value="">any</option><option value="1">true</option><option value="0">false</option></select></label>
-    {% endfor %}
-    </fieldset>
-    <p class="count" aria-live="polite"></p>
-  </form>
+  {{ nv_legend(ss.open, ss.occurring_expected or ss.impossible_expected) }}
 
-  {{ nv_legend(rs.by_kind.open, rs.by_kind.expected) }}
-  <div class="table-scroll" role="region" aria-labelledby="rows-cap-{{ sid }}" tabindex="0">
-  <table class="rows">
-    <caption id="rows-cap-{{ sid }}">All {{ rs.total }} rows of {{ site.name("slice", sid) }}: each true/false assignment of the {{ s.properties|length }} properties, with an example space or the theorem that rules it out</caption>
-    <thead><tr>
-      <th scope="col" class="code-col">No.</th>
-      {% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}
-      <th scope="col">Answer</th>
-    </tr></thead>
-    <tbody>
-    {% for rv in site.rows[sid] %}
-      <tr id="row-{{ rv.row }}" data-row="{{ rv.row }}" data-kind="{{ rv.kind }}" class="k-{{ rv.kind }}">
-        <th scope="row" class="code-col"><a href="#row-{{ rv.row }}" aria-label="Row {{ loop.index }}">{{ loop.index }}</a></th>
-        {% for b in rv.values %}<td class="b{% if rv.kind == 'refuted' and loop.index0 in rv.forbidden %} hit{% endif %}">{{ site.bool_html(b) }}</td>{% endfor %}
-        <td class="answer">{{ site.row_result_html(sid, rv, root) }}</td>
-      </tr>
+  <section class="impossible" aria-labelledby="imp-{{ sid }}">
+    <{{ hx }} id="imp-{{ sid }}">Impossible combinations</{{ hx }}>
+    <p>No space has {% if st.impossible|length == 1 %}this combination{% else %}any of these {{ st.impossible|length }} combinations{% endif %} of properties. <strong>Every combination of all
+    {{ st.n }} properties that is not listed below as occurring{% if ss.open or ss.independent %} (or as open or independent of ZFC){% endif %}
+    contains {{ "it" if st.impossible|length == 1 else "one of them" }}</strong>: together they rule out the other {{ ss.ruled_out }} of the {{ ss.total }}.</p>
+    <ul class="imp-list">
+    {% for x in st.impossible %}
+      <li id="x-{{ sid }}-{{ x.key }}"><span class="combo">{{ site.combination_phrase(x.literals) }}</span>{% if x.verified or site.drafts %}: {{ site.justification_html(x, root) }}{% if not x.verified %} {{ site.mark_html("expected") }}{% endif %}{% else %}: {{ site.mark_html("expected") }}{{ site.awaiting_html(x.awaiting) }}{% endif %}</li>
     {% endfor %}
-    </tbody>
-  </table>
-  </div>
+    </ul>
+  </section>
+
+  <section class="occurring" aria-labelledby="occ-{{ sid }}">
+    <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>
+    <p>Each with a space that has exactly that combination of properties. The basic examples come first, each with its
+    own combination; every other combination is realised by the {% if site.listed("operator", "sum") %}{{ site.link("operator", "sum", root, text="disjoint sum") }}{% else %}disjoint sum{% endif %} of the basic examples{% if s.top_space in site.c.spaces %} other than {{ site.link("space", s.top_space, root) }} (which has every property){% endif %}
+    that have all its properties.</p>
+    <form class="filters" hidden aria-label="Filter the combinations that occur">
+      <fieldset class="f-props"><legend>Fix properties</legend>
+      {% for p in s.properties %}
+        <label><span>{{ site.name("property", p) }}</span>
+          <select data-index="{{ loop.index0 }}"><option value="">either</option><option value="1">has</option><option value="0">lacks</option></select></label>
+      {% endfor %}
+      </fieldset>
+      <p class="count" aria-live="polite"></p>
+    </form>
+    <{{ "h" ~ (h + 1) }} class="occ-group">Basic examples</{{ "h" ~ (h + 1) }}>
+    <ul class="occ-list">{% for o in st.basic %}{{ occurrence(sid, o) }}{% endfor %}</ul>
+    {% for k, group in st.sum_groups() %}
+    <{{ "h" ~ (h + 1) }} class="occ-group">Sums of {{ k }} basic examples</{{ "h" ~ (h + 1) }}>
+    <ul class="occ-list">{% for o in group %}{{ occurrence(sid, o) }}{% endfor %}</ul>
+    {% endfor %}
+  </section>
+
+  {% if st.independent %}
+  <section class="independent" aria-labelledby="ind-{{ sid }}">
+    <{{ hx }} id="ind-{{ sid }}">Combinations independent of ZFC</{{ hx }}>
+    <ul class="occ-list">
+    {% for rv in st.independent %}
+      <li id="i-{{ sid }}-{{ rv.row }}"><p class="combo-values">{{ site.values_html(sid, rv.values) }}</p>
+      <p class="example">{% if rv.kind == "independent" or site.drafts %}Occurs assuming {% for a in rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, for example {{ site.expr_html(rv.expression, root) }}; impossible assuming {% for a in rv.refutation_axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}, ruled out by {{ site.theorem_ref(rv.theorem, root) }}.{% endif %}{% if rv.kind != "independent" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(rv.awaiting) }}{% endif %}</p></li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
+
+  {% if st.open %}
+  <section class="open-combos" aria-labelledby="open-{{ sid }}">
+    <{{ hx }} id="open-{{ sid }}">Combinations whose status is open</{{ hx }}>
+    <p>For these it is not known whether some space has the combination: neither an example nor a proof that there is none is known{% if site.drafts %} (in this build){% endif %}.</p>
+    <ul class="open-list">
+    {% for g in st.open %}
+      <li id="o-{{ sid }}-{{ g.key }}">
+        <p><span class="combo">{{ site.combination_phrase(g.literals) }}</span>{% if g.problem %}: whether a space has this combination is {{ site.link("problem", g.problem, root) }}.{% else %}.{% endif %} {{ site.mark_html("open") }}</p>
+        {% if g.problem and (g.rows|length > 1 or g.rows[0].values|length != g.literals|length) %}
+        <p>{% if g.rows|length == 1 %}The combination of all {{ st.n }} properties it leaves open:{% else %}The {{ g.rows|length }} combinations of all {{ st.n }} properties it leaves open:{% endif %}</p>
+        <ul>{% for rv in g.rows %}{% set cd = st.conditionals[rv.row] %}<li class="open-row" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}{% if cd %}<br>{{ site.conditional_html(cd, root) }}{% endif %}</li>{% endfor %}</ul>
+        {% else %}
+        {% set cd = st.conditionals[g.rows[0].row] %}{% if cd %}<p>{{ site.conditional_html(cd, root) }}</p>{% endif %}
+        {% endif %}
+      </li>
+    {% endfor %}
+    </ul>
+  </section>
+  {% endif %}
 </div>
+{% endmacro %}
+
+{# One combination that occurs, with its example. #}
+{% macro occurrence(sid, o) %}
+<li id="c-{{ sid }}-{{ o.rv.row }}" data-combo="{{ o.rv.row }}">
+  <p class="example">{% if o.kind == "witness" or site.drafts %}{{ site.expr_html(o.expression, root) }}{% if o.rv.requires and not o.basic %} <span class="req">(assuming {% for a in o.rv.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}{% endif %}{% if o.kind != "witness" %} {{ site.mark_html("expected") }}{{ site.awaiting_html(o.awaiting) }}{% endif %}</p>
+  <p class="combo-values">{{ site.values_html(sid, o.rv.values) }}</p>
+</li>
 {% endmacro %}
 
 {% macro matrix(spaces, props, caption, cap_id) %}
@@ -119,23 +173,6 @@
 {% endif %}
 {% endmacro %}
 
-{# Some rows of a slice's table, as a compact table of values, each linked to its place in the full table. #}
-{% macro row_list(sid, rvs, caption, cap_id) %}
-{% set s = site.c.slices[sid] %}
-<div class="table-scroll" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
-<table class="rows rows-mini">
-  <caption id="{{ cap_id }}">{{ caption }}</caption>
-  <thead><tr><th scope="col" class="code-col">No.</th>{% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
-  <tbody>
-  {% for rv in rvs %}{% set n = site.row_number(sid, rv) %}
-    <tr><th scope="row" class="code-col"><a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}" aria-label="Row {{ n }} of the table">{{ n }}</a></th>
-    {% for b in rv.values %}<td class="b">{{ site.bool_html(b) }}</td>{% endfor %}</tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
-{% endmacro %}
-
 {% macro theorem_item(t) %}
 <li>{{ site.link("theorem", t.id, root) }} {{ site.draft_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
 {% endmacro %}
@@ -149,13 +186,13 @@
 {% endif %}
 {% endmacro %}
 
-{# The decision procedure behind a slice's table: what is proved about it, with its Lean theorems. #}
+{# The decision procedure behind a study's lists: what is proved about it, with its Lean theorems. #}
 {% macro algorithm(sid) %}
 {% if site.slice_algorithm(sid) %}
-The procedure that produces this table is proved correct (each answer it gives is right) and complete (a
-combination of the properties is realised by some space exactly when it satisfies the implications).
+The decision procedure behind these lists is proved correct (each answer it gives is right) and complete (a
+combination of the properties is realised by some space exactly when it contains none of the impossible combinations).
 {% if site.lean_href("slice-correctness", sid, root) %}<span class="see-lean-group">See it in Lean: {{ site.see_lean("slice-correctness", sid, root, "correctness") }} · {{ site.see_lean("slice-completeness", sid, root, "completeness") }}</span>{% endif %}
 {% else %}
-Each answer in this table is checked individually; the procedure as a whole is not yet proved correct.
+Each answer is checked individually; the decision procedure as a whole is not yet proved correct.
 {% endif %}
 {% endmacro %}

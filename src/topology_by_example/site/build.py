@@ -41,7 +41,8 @@ from ..content import (
     space_row,
     validate_content,
 )
-from ..slices import Refuted, check_slice, row_str, slice_theorems
+from ..slices import (ImpossibleCombination, Independent, Refuted, Unresolved, Witness, check_slice,
+                      conditional_results, impossible_combinations, row_str, slice_theorems)
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
@@ -101,6 +102,14 @@ TEX_INFIX = {"sum": r"\sqcup", "product": r"\times"}
 #: The two non-verified states a reader can meet (rare; work in progress only).
 OPEN_MARK, EXPECTED_MARK = "?", "◌"
 
+#: The "decide a combination" control embeds the package's answer for every combination (looked up
+#: in the browser) for studies of at most this many properties; for larger ones it embeds the
+#: study's minimal impossible combinations and basic examples, and the browser runs the same
+#: decision procedure (``static/site.js``, ``decideCombination``; tested against ``decide`` on every
+#: combination of every real study). 2^8 = 256 compact answers are a few kilobytes; 2^11 = 2048
+#: would be tens of kilobytes on every page that shows the study.
+DECIDE_LOOKUP_MAX = 8
+
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems"}
 
@@ -113,7 +122,8 @@ class SiteConfig:
     default) gives relative links from the output directory to the files in this checkout;
     otherwise a URL prefix such as ``https://github.com/<owner>/<repo>/blob/<rev>``, to which
     the repository-relative path is appended (and ``#L<line>`` for a declaration).
-    ``featured_slice``: the slice shown on the front page (default: the first, by id).
+    ``featured_slice``: show only this slice on the front page (default: every published one, in
+    :meth:`Site.study_order`).
     ``mathjax``: where MathJax comes from, as ``(src, integrity)``: by default the vendored copy
     (a path relative to the site root, no integrity); ``MATHJAX_CDN`` loads it from jsDelivr with
     SRI. Pages with mathematics load it; others do not.
@@ -138,6 +148,9 @@ class SiteConfig:
     strict: bool = False
     lean_dir: Path | str | None = "auto"
     lint: bool | None = None
+    #: studies with at most this many properties embed every answer of the decide control; larger
+    #: ones compute it in the browser (set to -1 to compute it everywhere, e.g. to test that mode)
+    decide_lookup_max: int = DECIDE_LOOKUP_MAX
 
 
 @dataclass
@@ -204,9 +217,102 @@ class RowView:
     forbidden: frozenset[int] = frozenset()  # for a refuted row: the columns the theorem forbids
     awaiting: list[tuple[str, str]] = field(default_factory=list)  # expected: (kind, id) not yet in Lean
 
+    entry: int | None = None  # for a refuted (or expected impossible) row: its impossible combination
+
     @property
     def verified(self) -> bool:
         return self.kind in ("witness", "refuted", "independent")
+
+
+@dataclass
+class ImpossibleView:
+    """A minimal impossible combination of a study, as the pages show it."""
+
+    entry: ImpossibleCombination
+    verified: bool  # every theorem of its justification is Lean-verified
+    awaiting: list[tuple[str, str]]  # ("theorem", id) not yet in Lean
+    rows: list[RowView] = field(default_factory=list)  # the combinations it is the first to rule out
+
+    @property
+    def key(self) -> str:
+        return self.entry.key
+
+    @property
+    def literals(self) -> tuple[tuple[str, bool], ...]:
+        return self.entry.literals
+
+    @property
+    def theorems(self) -> tuple[str, ...]:
+        return self.entry.theorems
+
+
+@dataclass
+class OccurringView:
+    """A combination that occurs, with the example shown for it: a basic example's own space for
+    its combination, otherwise the decision procedure's disjoint sum of basic examples."""
+
+    rv: RowView
+    expression: Expr
+    basic: bool
+    kind: str  # witness / expected
+    awaiting: list[tuple[str, str]] = field(default_factory=list)
+    used_theorems: set[str] = field(default_factory=set)
+
+    @property
+    def summands(self) -> int:
+        return len(_expr_leaves_list(self.expression))
+
+
+@dataclass
+class OpenView:
+    """Combinations whose status is open: those an open problem asks about (its combination, which
+    may be partial, and the open combinations of the study that contain it), or a single one."""
+
+    key: str
+    literals: tuple[tuple[str, bool], ...]
+    problem: str | None
+    rows: list[RowView] = field(default_factory=list)
+
+
+@dataclass
+class Conditional:
+    """What is known about an open combination beyond ZFC."""
+
+    witness: Expr | None = None
+    witness_requires: tuple[str, ...] = ()
+    witness_kind: str | None = None  # witness / expected
+    refutation: str | None = None  # theorem id
+    refutation_axioms: tuple[str, ...] = ()
+    refutation_kind: str | None = None  # refuted / expected
+
+    def __bool__(self) -> bool:
+        return self.witness is not None or self.refutation is not None
+
+
+@dataclass
+class StudyView:
+    """Everything a page shows about a study, computed once."""
+
+    sid: str
+    n: int
+    total: int
+    impossible: list[ImpossibleView]
+    conditional: list[ImpossibleView]  # implications needing axioms (for independent and open combinations)
+    basic: list[OccurringView]
+    sums: list[OccurringView]
+    independent: list[RowView]
+    open: list[OpenView]
+    conditionals: dict[str, Conditional]  # row -> what is known beyond ZFC (open rows only)
+
+    @property
+    def occurring(self) -> list[OccurringView]:
+        return self.basic + self.sums
+
+    def sum_groups(self) -> list[tuple[int, list[OccurringView]]]:
+        out: dict[int, list[OccurringView]] = {}
+        for o in self.sums:
+            out.setdefault(o.summands, []).append(o)
+        return sorted(out.items())
 
 
 class Site:
@@ -291,21 +397,39 @@ class Site:
         self.property_order = self._property_order()
         self.space_order = [s for s in order if s in c.spaces]
         self.rows: dict[str, list[RowView]] = {}
+        self.studies: dict[str, StudyView] = {}
+        self._results: dict[str, dict[int, Any]] = {}
         for sid, s in sorted(full.slices.items()):
             report = check_slice(full, s)
-            views = [self._row_view(s, r, res) for r, res in report.results.items()]
+            self._results[sid] = report.results
+            imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
+            views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
             views.sort(key=lambda v: v.row, reverse=True)
             self.rows[sid] = views
+            self.studies[sid] = self._study_view(s, views, imp)
             for v in views:
                 if v.kind == "expected":
                     ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
                 elif v.kind == "open":
                     ex.rows_open.append((sid, v.row))
         published = [x for x in c.slices if not c.slices[x].in_progress]
-        featured = self.config.featured_slice or (min(published or c.slices) if c.slices else None)
-        if featured is not None and featured not in c.slices:
-            raise SiteError(f"featured slice {featured!r} is not in content/slices/")
+        #: the studies the front page presents, in order (``study_order``); ``featured_slice`` limits it to one
+        self.front_studies = self.study_order(published or list(c.slices))
+        if self.config.featured_slice is not None:
+            if self.config.featured_slice not in c.slices:
+                raise SiteError(f"featured slice {self.config.featured_slice!r} is not in content/slices/")
+            self.front_studies = [self.config.featured_slice]
+        featured = self.front_studies[0] if self.front_studies else None
         self.featured = featured
+
+    def study_order(self, sids) -> list[str]:
+        """Studies in the order they were set up: by their Lean module name (``S1``, ``S2``, ...;
+        the id's by default), then id."""
+        def key(sid: str):
+            name = self.all.slices[sid].lean_name or sid.upper()
+            m = re.fullmatch(r"([A-Za-z]*)(\d+)", name)
+            return (0, m.group(1), int(m.group(2)), sid) if m else (1, "", 0, name, sid)
+        return sorted(sids, key=key)
 
     @staticmethod
     def _slice_closure(c: Content, sl) -> list[str]:
@@ -390,15 +514,39 @@ class Site:
             add(sid)
         return out
 
-    def _row_view(self, s, r: int, res) -> RowView:
+    # ----- the study views: minimal impossible combinations, the combinations that occur, open ones
+
+    @staticmethod
+    def impossible_entries(c: Content, s) -> list[ImpossibleCombination]:
+        """The hook through which the package supplies a study's minimal impossible combinations
+        with their justifications (single theorems today; chains of theorems later), in the
+        priority order of the decision procedure. The build checks that they rule out exactly the
+        impossible combinations."""
+        return impossible_combinations(c, s)
+
+    def _impossible_view(self, e: ImpossibleCombination) -> ImpossibleView:
+        missing = [t for t in e.theorems if self.full.theorems[t].status != "lean"]
+        return ImpossibleView(e, not missing, [("theorem", t) for t in missing])
+
+    def _row_view(self, s, r: int, res, imp: list[ImpossibleView] | None = None) -> RowView:
         n = len(s.properties)
         rs = row_str(r, n)
         values = [ch == "1" for ch in rs]
         cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rs, res)
+        entry = None
+        if imp is not None:
+            entry = next((i for i, x in enumerate(imp) if x.entry.violated_by(s, r)), None)
+            if isinstance(res, Refuted):
+                if entry is None:
+                    raise SiteError(f"study {s.id}: combination {rs} is impossible but contains none of the "
+                                    "listed minimal impossible combinations")
+                x = imp[entry]
+                cls = type(cls)("refuted") if x.verified else type(cls)("expected", "refuted", list(x.awaiting))
+            elif entry is not None:
+                raise SiteError(f"study {s.id}: combination {rs} contains the impossible combination "
+                                f"{imp[entry].key} but the decision procedure does not rule it out")
         kind = cls.kind
-        if self.drafts and kind == "expected":
-            pass  # drafts show the expected answer with its unformalised material, still marked
-        rv = RowView(rs, values, kind, direction=cls.direction, awaiting=cls.awaiting)
+        rv = RowView(rs, values, kind, direction=cls.direction, awaiting=cls.awaiting, entry=entry)
         refuted = res if isinstance(res, Refuted) else getattr(res, "refutation", None)
         witness = getattr(res, "witness", res if hasattr(res, "expression") else None)
         if refuted is not None:
@@ -410,6 +558,84 @@ class Site:
             if rv.verified or self.drafts:
                 rv.used_theorems = self._used_theorems(witness.expression)
         return rv
+
+    def _study_view(self, s, views: list[RowView], imp: list[ImpossibleView]) -> StudyView:
+        full = self.full
+        n = len(s.properties)
+        by_row = {v.row: v for v in views}
+        for v in views:
+            if v.entry is not None:
+                imp[v.entry].rows.append(v)
+        cond = [self._impossible_view(e) for e in impossible_combinations(full, s, zfc=False)]
+        # the basic examples, each with its own combination (ZFC ones; the top space first)
+        rows = {b: space_row(full, b) for b in s.base_spaces}
+        basic: list[OccurringView] = []
+        seen: set[str] = set()
+        for b in s.base_spaces:
+            if full.spaces[b].requires:
+                continue
+            vals = [rows[b].get(p) for p in s.properties]
+            if any(v is None for v in vals):
+                continue
+            code = "".join("1" if v else "0" for v in vals)
+            rv = by_row.get(code)
+            if rv is None or code in seen or rv.direction not in (None, "witness") or rv.kind not in ("witness", "expected"):
+                continue
+            seen.add(code)
+            basic.append(self._occurring(s, rv, b, True))
+        sums = [self._occurring(s, v, v.expression, False) for v in views
+                if v.row not in seen and (v.kind == "witness" or (v.kind == "expected" and v.direction == "witness"))]
+        sums.sort(key=lambda o: (o.summands, [-int(ch) for ch in o.rv.row]))
+        independent = [v for v in views if v.kind == "independent" or v.direction == "independent"]
+        open_rows = [v for v in views if v.kind == "open"]
+        groups: dict[str, OpenView] = {}
+        for v in open_rows:
+            hits = self.problem_combinations(s, v.row)
+            if not hits:
+                groups.setdefault(v.row, OpenView(v.row, tuple(zip(s.properties, v.values)), None)).rows.append(v)
+            for key, pid, lits in hits:
+                groups.setdefault(key, OpenView(key, lits, pid)).rows.append(v)
+        conditionals = {}
+        for v in open_rows:
+            r = sum(1 << i for i, b in enumerate(v.values) if b)
+            w, t = conditional_results(full, s, r)
+            cd = Conditional()
+            if w is not None:
+                cls = classify_row(full, self.pub, self.lean_listed, s.properties, v.row, w)
+                cd.witness, cd.witness_requires, cd.witness_kind = w.expression, w.requires, cls.kind
+            if t is not None:
+                cd.refutation, cd.refutation_axioms = t.theorem, t.axioms
+                cd.refutation_kind = "refuted" if full.theorems[t.theorem].status == "lean" else "expected"
+            conditionals[v.row] = cd
+        return StudyView(s.id, n, 2 ** n, imp, cond, basic, sums, independent, list(groups.values()), conditionals)
+
+    def _occurring(self, s, rv: RowView, e: Expr, basic: bool) -> OccurringView:
+        if basic:
+            cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rv.row,
+                               Witness(e, tuple(self.full.spaces[e].requires)))
+            kind, awaiting = cls.kind, cls.awaiting
+        else:
+            kind, awaiting = rv.kind, rv.awaiting
+        used = self._used_theorems(e) if (kind == "witness" or self.drafts) else set()
+        return OccurringView(rv, e, basic, kind, awaiting, used)
+
+    def problem_combinations(self, s, row: str) -> list[tuple[str, str, tuple[tuple[str, bool], ...]]]:
+        """The open problems that ask whether a combination of the study occurs, as (key, problem
+        id, the problem's combination in study order) for each of a problem's combinations that
+        is over the study's properties and contained in ``row``."""
+        idx = {p: i for i, p in enumerate(s.properties)}
+        out = []
+        for pid in sorted(self.c.open_problems):
+            pr = self.c.open_problems[pid]
+            if pr.status != "open":
+                continue
+            for k, cl in enumerate(pr.combinations):
+                if not all(p in idx for p, _ in cl):
+                    continue
+                if all((row[idx[p]] == "1") == v for p, v in cl):
+                    key = pid if len(pr.combinations) == 1 else f"{pid}-{k + 1}"
+                    out.append((key, pid, tuple(sorted(cl, key=lambda lit: idx[lit[0]]))))
+        return out
 
     def _used_theorems(self, e: Expr) -> set[str]:
         """The theorems used at a witness's operator nodes."""
@@ -592,7 +818,8 @@ class Site:
 
     def expr_html(self, e: Expr, root: str, top: bool = True) -> Markup:
         if isinstance(e, str):
-            return self.link("space", e, root)
+            # a space this build does not list (an expected example) is named, not linked
+            return self.link("space", e, root) if e in self.c.spaces else self.full_name("space", e)
         op, args = e
         if op in INFIX:
             parts = []
@@ -1104,30 +1331,23 @@ class Site:
     # ----- uses
 
     def theorem_uses(self, tid: str) -> dict:
-        refuted = []
+        """Where a theorem is used: the minimal impossible combinations it rules out (alone or as a
+        step of a chain), the examples of combinations that occur whose properties it works out,
+        and the values of spaces it gives."""
+        impossible = []
         witnessed = []
-        for sid, rows in self.rows.items():
-            for rv in rows:
-                if rv.theorem == tid and (rv.verified or self.drafts):
-                    refuted.append((sid, rv))
-                if tid in rv.used_theorems:
-                    witnessed.append((sid, rv))
+        for sid, st in self.studies.items():
+            hits = [x for x in st.impossible + st.conditional if tid in x.theorems and (x.verified or self.drafts)]
+            if hits:
+                impossible.append((sid, hits))
+            used = [o for o in st.occurring if tid in o.used_theorems]
+            if used:
+                witnessed.append((sid, used))
         cells = self.cells + [x for xs in self.shown_facts.values() for x in xs]
         derived = [x for x in cells if x.derivation is not None and x.derivation.theorem == tid]
         order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
         derived.sort(key=lambda x: (self.space_order.index(x.space), order[x.property]))
-        def by_slice(pairs):
-            out: dict[str, list[RowView]] = {}
-            for sid, rv in pairs:
-                out.setdefault(sid, []).append(rv)
-            return list(out.items())
-
-        return {"refuted": refuted, "witnessed": witnessed, "derived": derived,
-                "refuted_by_slice": by_slice(refuted), "witnessed_by_slice": by_slice(witnessed)}
-
-    def row_number(self, sid: str, rv: RowView) -> int:
-        """A row's position in its slice's table (1-based), as the table numbers it."""
-        return self.rows[sid].index(rv) + 1
+        return {"impossible": impossible, "witnessed": witnessed, "derived": derived}
 
     @property
     def grid_totals(self) -> dict:
@@ -1142,12 +1362,13 @@ class Site:
     def space_uses(self, sid: str) -> dict:
         slices = [x for x in sorted(self.c.slices) if sid in self.c.slices[x].base_spaces]
         built = [s for s in self.space_order if sid in self.c.spaces[s].args]
-        rows = []
-        for x, views in self.rows.items():
-            used = [rv for rv in views if rv.expression is not None and sid in _expr_leaves(rv.expression)]
+        examples = []
+        for x, st in self.studies.items():
+            used = [o for o in st.occurring if not (o.basic and o.expression == sid)
+                    and sid in _expr_leaves_list(o.expression) and (o.kind == "witness" or self.drafts)]
             if used:
-                rows.append((x, used))
-        return {"slices": slices, "built": built, "rows": rows}
+                examples.append((x, used))
+        return {"slices": slices, "built": built, "examples": examples}
 
     def axiom_uses(self, aid: str) -> dict:
         def mentions(lits) -> bool:
@@ -1215,48 +1436,217 @@ class Site:
         s = self.c.slices[sid]
         return sorted(slice_theorems(self.c, s) + slice_theorems(self.c, s, zfc=False), key=lambda t: t.id)
 
-    def base_row(self, sid: str, space: str) -> list[bool | None]:
-        r = space_row(self.c, space)
-        return [r.get(p) for p in self.c.slices[sid].properties]
-
-    def row_summary(self, sid: str) -> dict:
-        rows = self.rows[sid]
-        by_kind = {k: sum(1 for r in rows if r.kind == k) for k in ("witness", "refuted", "independent", "expected", "open")}
-        return {"total": len(rows), "by_kind": by_kind}
+    def study_summary(self, sid: str) -> dict:
+        """The numbers a page shows about a study: how many combinations occur out of 2^n, how many
+        minimal impossible combinations rule out the rest, how many basic examples generate the
+        others (by disjoint sums), and how many are open, independent or not yet formalised."""
+        st = self.studies[sid]
+        occurring = st.occurring
+        return {
+            "n": st.n, "total": st.total,
+            "occurring": sum(1 for o in occurring if o.kind == "witness"),
+            "occurring_expected": sum(1 for o in occurring if o.kind != "witness"),
+            "occurring_all": len(occurring),
+            "impossible": sum(1 for x in st.impossible if x.verified),
+            "impossible_expected": sum(1 for x in st.impossible if not x.verified),
+            "impossible_all": len(st.impossible),
+            "ruled_out": sum(1 for v in self.rows[sid] if v.entry is not None),
+            "basic": len(st.basic), "sums": len(st.sums),
+            "open": len({v.row for g in st.open for v in g.rows}),
+            "independent": len(st.independent),
+        }
 
     def full_name(self, kind: str, rid: str) -> Markup:
         """The name of any item of the full content, as text (for items this build may not list)."""
-        table = {"space": self.full.spaces, "theorem": self.full.theorems}[kind]
+        table = {"space": self.full.spaces, "theorem": self.full.theorems, "problem": self.full.open_problems}[kind]
         return self.renderer.inline(table[rid].name, f"{kind} {rid}")
 
-    def row_result_html(self, sid: str, rv: RowView, root: str) -> Markup:
-        if rv.kind == "refuted" or (self.drafts and rv.direction == "refuted"):
-            out = Markup('<span class="res res-refuted">Impossible:</span> {}').format(self.link("theorem", rv.theorem, root))
-        elif rv.kind == "witness" or (self.drafts and rv.direction == "witness"):
-            req = ""
-            if rv.requires:
-                req = Markup(" <span class=\"req\">(assuming {})</span>").format(
-                    Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.requires))
-            out = Markup('<span class="res res-witness">Example:</span> {}{}').format(self.expr_html(rv.expression, root), req)
-        elif rv.kind == "independent" or (self.drafts and rv.direction == "independent"):
-            out = Markup('<span class="res res-independent">Independent of ZFC:</span> example {} under {}; '
-                         'refuted by {} under {}').format(
-                self.expr_html(rv.expression, root),
-                Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.requires),
-                self.link("theorem", rv.theorem, root),
-                Markup(", ").join(self.axiom_literal_html(a, root) for a in rv.refutation_axioms))
-        elif rv.kind == "open":
-            return self.mark_html("open", "Open: no example or refutation yet")
+    # ----- combinations, as the pages write them
+
+    def combination_phrase(self, literals, initial: bool = True) -> Markup:
+        """A (partial) combination in words: "Lindelöf and metrizable but not separable",
+        "Compact but neither σ-compact nor Lindelöf", "Not Hausdorff"."""
+        names = lambda lits: [self.renderer.inline(self.prop_phrase(p), f"property {p}") for p, _ in lits]  # noqa: E731
+        pos = names([x for x in literals if x[1]])
+        neg = names([x for x in literals if not x[1]])
+        if not neg:
+            neg_text = Markup("")
+        elif len(neg) == 1:
+            neg_text = Markup("not {}").format(neg[0])
+        elif len(neg) == 2:
+            neg_text = Markup("neither {} nor {}").format(*neg)
         else:
-            out = Markup("")
-        if rv.kind != "expected":
-            return out
-        word = {"witness": "realisable", "refuted": "impossible", "independent": "independent of ZFC"}[rv.direction]
-        waiting = Markup(", ").join(
-            Markup("{} “{}”").format(k, self.full_name(k, i)) for k, i in rv.awaiting)
-        label = self.mark_html("expected", f"Expected {word}, not yet formalised")
-        tail = Markup(' <span class="awaiting">(awaiting {})</span>').format(waiting) if rv.awaiting else Markup("")
-        return label + tail + (Markup("<br>") + out if out else Markup(""))
+            neg_text = Markup("none of {}").format(_and_list(neg))
+        if pos and neg:
+            out = Markup("{} but {}").format(_and_list(pos), neg_text)
+        elif pos:
+            out = _and_list(pos)
+        elif neg:
+            out = neg_text
+        else:
+            out = Markup("any space")
+        if initial:
+            text = str(out)
+            m = re.match(r"^((?:<[^>]+>)*)([a-z])", text)  # Latin only: "σ-compact" keeps its σ
+            if m:
+                text = m.group(1) + m.group(2).upper() + text[m.end():]
+            out = Markup(text)
+        return out
+
+    def theorem_ref(self, tid: str, root: str, lean: bool = True) -> Markup:
+        """A theorem by its name: linked if this build lists it, else as plain text; with its
+        "See it in Lean" link."""
+        if tid in self.c.theorems:
+            out = self.link("theorem", tid, root) + self.draft_html(self.c.theorems[tid].status)
+        else:
+            out = self.full_name("theorem", tid)
+        if lean and self.lean_href("theorem", tid, root):
+            out += Markup(" ") + self.see_lean("theorem", tid, root)
+        return out
+
+    def justification_html(self, x: ImpossibleView, root: str) -> Markup:
+        """Why an impossible combination does not occur: its theorem, or the chain of theorems
+        that rules it out, each linked."""
+        if len(x.theorems) == 1:
+            return Markup("ruled out by {}").format(self.theorem_ref(x.theorems[0], root))
+        steps = Markup("").join(Markup("<li>{}</li>").format(self.theorem_ref(t, root)) for t in x.theorems)
+        return Markup('ruled out by {} theorems together:<ol class="chain">{}</ol>').format(
+            _NUMBER_WORDS.get(len(x.theorems), str(len(x.theorems))), steps)
+
+    def awaiting_html(self, awaiting) -> Markup:
+        if not awaiting:
+            return Markup("")
+        names = Markup(", ").join(Markup("{} “{}”").format(k, self.full_name(k, i)) for k, i in awaiting)
+        return Markup(' <span class="awaiting">(awaiting {})</span>').format(names)
+
+    def values_html(self, sid: str, values: list[bool]) -> Markup:
+        """A full combination as two short lists: the properties it has and those it lacks."""
+        props = self.c.slices[sid].properties
+        def names(want: bool) -> list[Markup]:
+            return [self.renderer.inline(self.prop_phrase(p), f"property {p}") for p, v in zip(props, values) if v == want]
+        has, lacks = names(True), names(False)
+        parts = []
+        if has:
+            parts.append(Markup('<span class="has"><span class="sign" aria-hidden="true">✓</span>'
+                                '<span class="sr-only">Has: </span>{}</span>').format(Markup(", ").join(has)))
+        if lacks:
+            parts.append(Markup('<span class="lacks"><span class="sign" aria-hidden="true">✗</span>'
+                                '<span class="sr-only">Lacks: </span>{}</span>').format(Markup(", ").join(lacks)))
+        return Markup(" ").join(parts)
+
+    def conditional_html(self, cd: Conditional, root: str) -> Markup:
+        """What is known about an open combination under extra axioms."""
+        out = []
+        if cd.witness is not None:
+            axioms = Markup(" and ").join(self.axiom_literal_html(a, root) for a in cd.witness_requires)
+            if cd.witness_kind == "witness" or self.drafts:
+                out.append(Markup("It occurs assuming {}: for example {}.{}").format(
+                    axioms, self.expr_html(cd.witness, root),
+                    Markup(" ") + self.mark_html("expected") if cd.witness_kind != "witness" else Markup("")))
+            else:
+                out.append(Markup("It is expected to occur assuming {}. {}").format(axioms, self.mark_html("expected")))
+        if cd.refutation is not None:
+            axioms = Markup(" and ").join(self.axiom_literal_html(a, root) for a in cd.refutation_axioms)
+            out.append(Markup("It is impossible assuming {}, by {}.{}").format(
+                axioms, self.theorem_ref(cd.refutation, root),
+                Markup(" ") + self.mark_html("expected") if cd.refutation_kind != "refuted" else Markup("")))
+        return Markup(" ").join(out)
+
+    def problem_names(self, sid: str) -> list[str]:
+        return sorted({g.problem for g in self.studies[sid].open if g.problem})
+
+    # ----- the "decide a combination" control
+
+    def decide_mode(self, sid: str) -> str:
+        return "lookup" if self.studies[sid].n <= self.config.decide_lookup_max else "computed"
+
+    def decide_model(self, sid: str, root: str, mode: str | None = None) -> dict:
+        """The data the decide control needs. Both modes embed the study's minimal impossible
+        combinations, basic examples and open problems (with their names and links, rendered here);
+        ``lookup`` adds the package's answer for every combination, ``computed`` leaves the browser
+        to work it out (``decideCombination`` in ``static/site.js``, which must agree with
+        :meth:`decision` on every combination; tested)."""
+        s = self.full.slices[sid]
+        st = self.studies[sid]
+        mode = mode or self.decide_mode(sid)
+        idx = {p: i for i, p in enumerate(s.properties)}
+        names: dict[str, str] = {}
+
+        def name_key(kind: str, rid: str) -> str:
+            key = f"{kind}:{rid}"
+            names.setdefault(key, str(self.full_name(kind, rid)))
+            return key
+
+        def entry(x: ImpossibleView) -> dict:
+            return {"lits": [[idx[p], 1 if v else 0] for p, v in x.literals], "key": x.key, "verified": x.verified,
+                    "phrase": str(self.combination_phrase(x.literals, initial=False)),
+                    "why": str(self.justification_html(x, root)) if (x.verified or self.drafts) else "",
+                    "axioms": [str(self.axiom_literal_html(a, root)) for a in x.entry.axioms],
+                    "awaiting": [name_key(k, i) for k, i in _normal_awaiting(x.awaiting)]}
+
+        rows = {b: space_row(self.full, b) for b in s.base_spaces}
+        bases = []
+        for b in s.base_spaces:
+            vals = [rows[b].get(p) for p in s.properties]
+            name_key("space", b)
+            bases.append({"id": b, "top": b == s.top_space,
+                          "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
+                          "requires": list(self.full.spaces[b].requires),
+                          "verified": b in self.lean_listed,
+                          "html": str(self.expr_html(b, root))})
+        # the theorems about sums not yet formalised that a sum of basic examples waits on (the
+        # same for every sum; the browser adds them to any sum it computes)
+        sum_unverified = sorted({i for v in self.rows[sid] if v.direction == "witness" and not isinstance(v.expression, str)
+                                 for k, i in v.awaiting if k == "theorem"})
+        problems = []
+        for g in st.open:
+            if g.problem and all(p in idx for p, _ in g.literals) and g.key not in {x["key"] for x in problems}:
+                problems.append({"key": g.key, "lits": [[idx[p], 1 if v else 0] for p, v in g.literals],
+                                 "html": str(self.link("problem", g.problem, root))})
+        axioms = {a: str(self.axiom_literal_html(a, root)) for b in s.base_spaces for a in self.full.spaces[b].requires}
+        model = {
+            "mode": mode, "study": sid, "n": st.n, "drafts": self.drafts,
+            "marks": {"open": OPEN_MARK, "expected": EXPECTED_MARK},
+            "impossible": [entry(x) for x in st.impossible],
+            "conditional": [entry(x) for x in st.conditional],
+            "bases": bases,
+            "sumUnverified": [name_key("theorem", t) for t in sum_unverified],
+            "problems": problems,
+            "axioms": axioms,
+            "names": names,
+        }
+        if mode == "lookup":
+            model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
+        return model
+
+    def decision(self, sid: str, rv: RowView, model: dict) -> dict:
+        """The package's answer for one combination, in the decide control's terms: indices into the
+        model's impossible combinations, conditional implications, basic examples and problems."""
+        s = self.full.slices[sid]
+        r = sum(1 << i for i, b in enumerate(rv.values) if b)
+        res = self._results[sid][r]
+        base_index = {b: i for i, b in enumerate(s.base_spaces)}
+        d: dict[str, Any] = {"kind": rv.kind, "direction": rv.direction, "imp": rv.entry, "cimp": None,
+                             "bases": None, "cbases": None, "problems": [],
+                             "awaiting": [f"{k}:{i}" for k, i in _normal_awaiting(rv.awaiting)]}
+        st = self.studies[sid]
+
+        def first_cond() -> int | None:
+            return next((i for i, x in enumerate(st.conditional) if x.entry.violated_by(s, r)), None)
+
+        if isinstance(res, Witness):
+            d["bases"] = [base_index[x] for x in _expr_leaves_list(res.expression)]
+        elif isinstance(res, Independent):
+            d["bases"] = [base_index[x] for x in _expr_leaves_list(res.witness.expression)]
+            d["cimp"] = first_cond()
+        elif isinstance(res, Unresolved):
+            cd = st.conditionals.get(rv.row)
+            if cd is not None and cd.witness is not None:
+                d["cbases"] = [base_index[x] for x in _expr_leaves_list(cd.witness)]
+            d["cimp"] = first_cond()
+            keys = [k for k, _, _ in self.problem_combinations(s, rv.row)]
+            d["problems"] = [i for i, p in enumerate(model["problems"]) if p["key"] in keys]
+        return d
 
     def statement_text(self, t: Theorem) -> str:
         return re.sub(r"<[^>]+>", "", str(self.statement_html(t, ""))).replace("&#39;", "'")
@@ -1267,14 +1657,6 @@ class Site:
         a = self.record("axiom", aid)
         label = a.abbreviation or a.name
         return Markup("{}{}").format("¬" if neg else "", self.link("axiom", aid, root, text=label))
-
-    def decide_data(self, sid: str, root: str) -> dict:
-        s = self.c.slices[sid]
-        return {
-            "properties": list(s.properties),
-            "rows": {rv.row: {"kind": rv.kind, "html": str(self.row_result_html(sid, rv, root))}
-                     for rv in self.rows[sid]},
-        }
 
     # ----- rendering
 
@@ -1316,7 +1698,7 @@ class Site:
 
     def build_pages(self) -> None:
         c = self.c
-        self.render("index.html", "index.html", slice_id=self.featured)
+        self.render("index.html", "index.html", study_ids=self.front_studies)
         self.render("about.html", "about.html")
         self.render("grid.html", "grid.html")
         self.render("errata.html", "errata.html")
@@ -1353,6 +1735,8 @@ class Site:
         return written
 
 
+_NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+
 _KIND_WORD = {"theorem": "theorem", "lemma": "lemma", "def": "definition", "abbrev": "definition",
               "instance": "instance", "structure": "structure", "class": "class", "inductive": "inductive type",
               "opaque": "definition", "axiom": "axiom", "example": "check"}
@@ -1385,6 +1769,18 @@ def _var(v: str) -> Markup:
 def _variables(n: int) -> list[str]:
     names = ["X", "Y", "Z", "W"]
     return names[:n] if n <= len(names) else [f"X{i}" for i in range(1, n + 1)]
+
+
+def _normal_awaiting(awaiting) -> list[tuple[str, str]]:
+    """What an answer waits on, in a canonical order (spaces as they occur, then theorems by id),
+    so that the browser's decision procedure can reproduce it exactly."""
+    spaces = list(dict.fromkeys(i for k, i in awaiting if k == "space"))
+    theorems = sorted({i for k, i in awaiting if k == "theorem"})
+    return [("space", i) for i in spaces] + [("theorem", i) for i in theorems]
+
+
+def _expr_leaves_list(e: Expr) -> list[str]:
+    return list(_expr_leaves(e))
 
 
 def _expr_leaves(e: Expr) -> Iterable[str]:

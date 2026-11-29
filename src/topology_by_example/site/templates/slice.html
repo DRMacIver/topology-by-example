@@ -11,6 +11,7 @@
   {{ site.body(s.body, s.path, root, shift=0) }}
 </section>
 
+{{ m.study_summary(rid) }}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
 <section aria-labelledby="props-h">
@@ -18,40 +19,15 @@
   <ol>{% for p in s.properties %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ol>
 </section>
 
-<section aria-labelledby="imp-h">
-  <h2 id="imp-h">Implications</h2>
-  <p>The implications among these properties. Each impossible combination violates at least one; the table cites the smallest.</p>
-  <ul class="theorems">{% for t in site.slice_implications(rid) %}{{ m.theorem_item(t) }}{% endfor %}</ul>
-  <h3>Constructions</h3>
-  <p>How the properties behave under the constructions the examples are built with.</p>
+{{ m.study(rid, h=2) }}
+
+{% set waiting = s.base_spaces|reject("in", site.c.spaces)|list %}
+{% if waiting %}<p>{{ waiting|length }} further basic example{{ "s" if waiting|length != 1 }} awaiting formalisation: {% for b in waiting %}{{ site.full_name("space", b) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+
+<section aria-labelledby="cons-h">
+  <h2 id="cons-h">Constructions</h2>
+  <p>The theorems that give the properties of the examples built from the basic ones.</p>
   <ul class="theorems">{% for t in site.slice_transfers(rid) %}{{ m.theorem_item(t) }}{% endfor %}</ul>
-</section>
-
-<section aria-labelledby="base-h">
-  <h2 id="base-h">Basic examples</h2>
-  <p>Every realisable combination has an example built from these spaces as a disjoint sum: the sum of those whose
-  properties include the combination’s (or the first space, which has every property, for the combination of all of them).</p>
-  <div class="table-scroll" role="region" aria-labelledby="base-cap" tabindex="0">
-  <table class="rows">
-    <caption id="base-cap">The basic examples and their properties{% if s.top_space in site.c.spaces %}; {{ site.name('space', s.top_space) }} has all of them{% endif %}</caption>
-    <thead><tr><th scope="col">Space</th>{% for p in s.properties %}{{ m.vhead("property", p) }}{% endfor %}</tr></thead>
-    <tbody>
-    {% for b in s.base_spaces if b in site.c.spaces %}
-      {% set vals = site.base_row(rid, b) %}
-      <tr><th scope="row">{{ site.link("space", b, root) }}</th>
-      {% for p in s.properties %}{% set cell = site.cell[(b, p)] %}<td class="b">{{ site.value_html(cell.value, compact=True) }}</td>{% endfor %}</tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
-  {% set waiting = s.base_spaces|reject("in", site.c.spaces)|list %}
-  {% if waiting %}<p>{{ waiting|length }} further basic example{{ "s" if waiting|length != 1 }} awaiting formalisation: {% for b in waiting %}{{ site.full_name("space", b) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
-</section>
-
-<section aria-labelledby="rows-h">
-  <h2 id="rows-h">Every row</h2>
-  {{ m.legend(rows=true) }}
-  {{ m.row_table(rid) }}
 </section>
 
 <section aria-labelledby="grid-h">

@@ -25,7 +25,7 @@ refutation really violates its theorem, and every example really has exactly the
 procedure itself is proved correct and complete in Lean.</p>
 
 <h2 id="lean">What “proved in Lean” means here</h2>
-<p>Every theorem, every property value of a space and every answer in a table is a statement checked by the
+<p>Every theorem, every property value of a space and every combination listed as occurring or impossible is a statement checked by the
 <a href="https://lean-lang.org">Lean</a> proof assistant, building on <a href="#mathlib">Mathlib</a>, its library of
 formalised mathematics. The statements are not written by hand: a Lean file is generated from the same content as these
 pages, stating each theorem and each directly proved value (with the definitions of the properties applied to the
@@ -34,9 +34,10 @@ a consequence of verified facts by verified theorems.</p>
 <p>Every space, theorem and proof has a “See it in Lean” link to the formal statement and its proof, presented on this
 site{% if site.lean_modules %} (<a href="{{ root }}lean/index.html">the whole library</a>){% endif %}. The prose proofs are
 exposition written for people; the formal proof may take a different route.</p>
-<p>Material not yet proved in Lean is not listed. In a table a row may, rarely and only while a collection of properties
-is being worked on, be marked {{ site.mark_html("open") }} (no example or refutation is known yet) or
-{{ site.mark_html("expected") }} (the answer is believed known but is not yet proved in Lean).</p>
+<p>Material not yet proved in Lean is not listed. A combination of properties may, rarely and only while a study
+is being worked on, be marked {{ site.mark_html("open") }} (neither an example nor a proof that there is none is known
+yet; open combinations have their own section, and may be the subject of an <a href="{{ root }}problems/index.html">open
+problem</a>) or {{ site.mark_html("expected") }} (the answer is believed known but is not yet proved in Lean).</p>
 {% for sid in site.c.slices|sort %}
 <p>{{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems. {{ m.algorithm(sid) }}</p>
 {% endfor %}
