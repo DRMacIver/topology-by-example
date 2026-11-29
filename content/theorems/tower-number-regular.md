@@ -24,7 +24,8 @@ $(T_\gamma)_{\gamma \in C}$ is strictly almost decreasing, as a subfamily. If an
 infinite $S$ were almost contained in every $T_\gamma$, $\gamma \in C$, then for
 $\alpha < \tau$ and $\gamma \in C$ with $\alpha \le \gamma$, the set
 $S \setminus T_\alpha \subseteq (S \setminus T_\gamma) \cup (T_\gamma \setminus T_\alpha)$
-would be finite, which is impossible. So $(T_\gamma)_{\gamma \in C}$ is a tower,
+would be finite, so $S$ would be a pseudo-intersection of the tower, which is
+impossible. So $(T_\gamma)_{\gamma \in C}$ is a tower,
 indexed by the well-ordered set $C$.
 
 *$\tau$ is regular.* Let $\kappa = \operatorname{cf}(\tau)$, the least order type

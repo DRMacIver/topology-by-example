@@ -29,10 +29,15 @@ It is Hausdorff, since $X$ is
 and [a one-point compactification is Hausdorff exactly when the space is Hausdorff and weakly locally compact](../../theorems/one-point-compactification-t2.md).
 It is separable, since $X$ is [separable](../rational-sequence-topology/separable.md)
 and [a one-point compactification is separable exactly when the space is](../../theorems/one-point-compactification-separable.md).
-It is [sequentially compact](sequentially-compact.md) but
+Being compact, it is also
+[σ-compact](../../theorems/compact-implies-sigma-compact.md),
+[countably compact](../../theorems/compact-implies-countably-compact.md) and
+[weakly locally compact](../../theorems/compact-implies-weakly-locally-compact.md),
+and [Lindelöf](../../theorems/sigma-compact-implies-lindelof.md). It is
+[sequentially compact](sequentially-compact.md) but
 [not first countable](first-countable.md), at the point $\infty$. So a compact,
 separable, sequentially compact Hausdorff space need not be first countable.
-Being not first countable, it is neither second countable, since
+Not being first countable, it is neither second countable, since
 [second countable spaces are first countable](../../theorems/second-countable-implies-first-countable.md),
 nor metrizable, since
 [metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md).

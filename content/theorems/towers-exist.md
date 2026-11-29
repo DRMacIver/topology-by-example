@@ -8,15 +8,14 @@ lean: TopologyByExample.exists_isTower_toType
 
 Some ordinal indexes a [tower](../axioms/tower-number-aleph-one.md): there are an
 ordinal $\tau$ and infinite sets $T_\alpha \subseteq \mathbb{N}$, $\alpha < \tau$,
-such that for $\alpha < \beta < \tau$ the set $T_\beta \setminus T_\alpha$ is
-finite and $T_\alpha \setminus T_\beta$ is infinite, and no infinite
-$S \subseteq \mathbb{N}$ has $S \setminus T_\alpha$ finite for every $\alpha < \tau$.
+such that $T_\beta \subseteq^* T_\alpha$ and $T_\alpha \setminus T_\beta$ is
+infinite for $\alpha < \beta < \tau$, and the family has no infinite
+pseudo-intersection.
 
 ## Proof
 
-Write $A \subseteq^* B$ when $A \setminus B$ is finite. For every family
-$\mathcal{F}$ of subsets of $\mathbb{N}$ that has an infinite pseudo-intersection
-(an infinite set almost contained in every member), choose one such set
+For every family $\mathcal{F}$ of subsets of $\mathbb{N}$ that has an infinite
+pseudo-intersection, choose one such set
 $S_\mathcal{F}$, and choose a partition of $S_\mathcal{F}$ into two infinite sets;
 let $s(\mathcal{F})$ be the first of them. Then $s(\mathcal{F})$ is infinite,
 $s(\mathcal{F}) \subseteq^* F$ for every $F \in \mathcal{F}$, and

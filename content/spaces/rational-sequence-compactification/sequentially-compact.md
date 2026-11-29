@@ -8,16 +8,16 @@ lean: TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
 Let $(v_k)$ be a sequence in $X^*$. We find a convergent subsequence. There are
 three cases.
 
-*Some point occurs infinitely often.* If $v_k = p$ for infinitely many $k$,
-those terms form a constant subsequence, which converges to $p$.
+*Some point occurs infinitely often.* If $v_k = y$ for infinitely many $k$, for
+some point $y$, those terms form a constant subsequence, which converges to $y$.
 
 *Each point occurs only finitely often, and some $B(x, 0)$ contains infinitely
 many terms.* Let $(u_j)$ be the subsequence of the terms that lie in $B(x, 0)$.
-It converges to $x$ in $X$, and hence in $X^*$, since $X$ is open in $X^*$ with
-its own topology. Indeed, each basic neighbourhood $B(x, n)$ omits only the
-finitely many points $s_x(k)$, $k < n$, of $B(x, 0)$, each of which occurs only
-finitely often in $(u_j)$, so all but finitely many terms $u_j$ lie in
-$B(x, n)$.
+Each basic neighbourhood $B(x, n)$ omits only the finitely many points
+$s_x(k)$, $k < n$, of $B(x, 0)$, and each of them occurs only finitely often in
+$(u_j)$, so all but finitely many terms $u_j$ lie in $B(x, n)$. Hence
+$u_j \to x$ in $X$, and so in $X^*$, since $X$ is open in $X^*$ with its own
+topology.
 
 *Each $B(x, 0)$ contains only finitely many terms.* Then $v_k \to \infty$. Let
 $W$ be a neighbourhood of $\infty$; it contains a set $\{\infty\} \cup (X \setminus K)$

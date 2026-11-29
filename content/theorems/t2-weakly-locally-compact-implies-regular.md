@@ -30,7 +30,8 @@ closed.
 Now let $F$ be closed and $x \notin F$. Choose a compact set $K$ and an open set
 $W$ with $x \in W \subseteq K$. The set $C = K \cap F$ is a closed subset of the
 compact set $K$, hence compact, and $x \notin C$. By the claim there are disjoint
-open sets $U \ni x$ and $V \supseteq C$. Also $K$ is closed, being compact. Let $U' = U \cap W$
+open sets $U \ni x$ and $V \supseteq C$. Also $K$ is closed, being compact. Let
+$U' = U \cap W$
 and $V' = V \cup (X \setminus K)$. Then $U'$ is an open set containing $x$, and
 $V'$ is open. It contains $F$: a point of $F$ in $K$ lies in $C \subseteq V$, and
 a point of $F$ outside $K$ lies in $X \setminus K$. Finally

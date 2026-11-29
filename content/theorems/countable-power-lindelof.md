@@ -23,5 +23,7 @@ $\blacksquare$
 
 The converse fails: the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is
 Lindelöf, but its square, the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md),
-is not, and so neither is its countable power, of which the plane is a closed
-subspace.
+is not, and neither is its countable power: the plane is homeomorphic to the
+subspace of sequences whose terms after the second are $0$, which is closed
+since points are closed in the Sorgenfrey line, and a closed subspace of a Lindelöf space is
+Lindelöf.

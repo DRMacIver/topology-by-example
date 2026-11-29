@@ -17,9 +17,9 @@ is compact for all but finitely many $i \in I$.
 
 Write $P = \prod_{i \in I} X_i$ and $\pi_i$ for the projections. Let $J$ be the set
 of $i \in I$ for which $X_i$ is not compact, and suppose, for a contradiction, that
-$J$ is infinite. Choose distinct indices $i_0, i_1, \dots$ in $J$, and compact
-sets $K_0, K_1, \dots$ whose union is $P$ (a countable family of compact sets
-covering $P$, listed with repetitions; it is nonempty, since $P$ is).
+$J$ is infinite. Choose distinct indices $i_0, i_1, \dots$ in $J$. Since $P$ is
+σ-compact and nonempty, there are compact sets $K_0, K_1, \dots$ with union $P$
+(a countable family of compact sets, listed with repetitions if it is finite).
 
 For each $n$, the set $\pi_{i_n}(K_n)$ is compact, as the image of a compact set
 under a continuous map ([continuous images of compact spaces are compact](continuous-image-compact.md)).

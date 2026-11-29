@@ -32,6 +32,6 @@ compact, but not Lindelöf, and hence neither compact, σ-compact nor second
 countable. It is [separable](../../theorems/open-extension-separable.md), since
 the new point is dense, and [not Hausdorff](../../theorems/open-extension-not-t2.md),
 since $\omega_1$ is nonempty, and therefore not metrizable, since
-[metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md). So a
-separable, first countable, countably compact space need not be compact when it
-is not Hausdorff.
+[metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md). So
+separability, first countability, countable compactness and weak local
+compactness together do not imply compactness.

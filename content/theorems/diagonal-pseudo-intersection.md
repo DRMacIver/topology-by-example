@@ -8,9 +8,11 @@ lean: TopologyByExample.exists_infinite_forall_almostSubset
 
 Let $I$ be a countable set with a preorder $\le$ in which every two elements have
 a common upper bound, and let $(T_i)_{i \in I}$ be infinite subsets of
-$\mathbb{N}$ such that $T_j \setminus T_i$ is finite whenever $i \le j$. Then
-there is an infinite set $S \subseteq \mathbb{N}$ such that $S \setminus T_i$ is
-finite for every $i \in I$.
+$\mathbb{N}$ such that $T_j \subseteq^* T_i$ whenever $i \le j$. Then the family
+has an infinite pseudo-intersection: there is an infinite set
+$S \subseteq \mathbb{N}$ with $S \subseteq^* T_i$ for every $i \in I$. (Almost
+containment $\subseteq^*$ and pseudo-intersections are as defined for
+[towers](../axioms/tower-number-aleph-one.md).)
 
 ## Proof
 
@@ -30,6 +32,3 @@ infinite, since $x_n > n$ for every $n$. For each $k$, every $x_n$ with
 $n \ge k$ lies in $T_{i_k}$, so $S \setminus T_{i_k}$ is contained in
 $\{x_0, \dots, x_{k-1}\}$ and is finite. Every $i \in I$ is some $i_k$.
 $\blacksquare$
-
-In the language of [towers](../axioms/tower-number-aleph-one.md): $S$ is an
-infinite pseudo-intersection of the family.

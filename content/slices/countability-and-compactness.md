@@ -15,28 +15,26 @@ lean:
   correctness: TopologyByExample.Slices.S3.solve_correct_library
   completeness: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent
 ---
-This study considers eleven properties together: the six of the study of
-countability, [first countable](../properties/first-countable.md),
-[second countable](../properties/second-countable.md),
-[separable](../properties/separable.md), [Lindelöf](../properties/lindelof.md),
-[metrizable](../properties/metrizable.md) and [Hausdorff](../properties/t2.md),
-and the five further properties of the study of compactness,
-[compact](../properties/compact.md), [σ-compact](../properties/sigma-compact.md),
+This study considers eleven properties together: [first countable](../properties/first-countable.md),
+[second countable](../properties/second-countable.md), [separable](../properties/separable.md),
+[Lindelöf](../properties/lindelof.md), [metrizable](../properties/metrizable.md),
+[Hausdorff](../properties/t2.md), [compact](../properties/compact.md),
+[σ-compact](../properties/sigma-compact.md),
 [countably compact](../properties/countably-compact.md),
 [sequentially compact](../properties/sequentially-compact.md) and
 [weakly locally compact](../properties/weakly-locally-compact.md). It determines
 which of the $2^{11} = 2048$ combinations of these properties occur in a
-topological space, except for two, which form an open problem.
+topological space, with two exceptions that form an open problem.
 
 ## The implications
 
-The implications of the two smaller studies hold here. A second countable space
+Seventeen implications hold among the eleven properties. A second countable space
 is [first countable](../theorems/second-countable-implies-first-countable.md),
 [separable](../theorems/second-countable-implies-separable.md) and
 [Lindelöf](../theorems/second-countable-implies-lindelof.md). A metrizable space
 is [first countable](../theorems/metrizable-implies-first-countable.md) and
-[Hausdorff](../theorems/metrizable-implies-t2.md),
-[separable metrizable spaces are second countable](../theorems/separable-metrizable-implies-second-countable.md),
+[Hausdorff](../theorems/metrizable-implies-t2.md).
+[Separable metrizable spaces are second countable](../theorems/separable-metrizable-implies-second-countable.md),
 and [Lindelöf metrizable spaces are separable](../theorems/lindelof-metrizable-implies-separable.md).
 A compact space is [σ-compact](../theorems/compact-implies-sigma-compact.md),
 [countably compact](../theorems/compact-implies-countably-compact.md) and
@@ -46,7 +44,7 @@ A compact space is [σ-compact](../theorems/compact-implies-sigma-compact.md),
 [countably compact Lindelöf spaces are compact](../theorems/lindelof-countably-compact-implies-compact.md);
 and [weakly locally compact Lindelöf spaces are σ-compact](../theorems/lindelof-weakly-locally-compact-implies-sigma-compact.md).
 
-Three more relate the two groups of properties.
+Three more relate the countability properties to the compactness properties.
 [Sequentially compact metrizable spaces are compact](../theorems/metrizable-sequentially-compact-implies-compact.md).
 A first countable, countably compact space is sequentially compact, since
 [first countable spaces are Fréchet–Urysohn](../theorems/first-countable-implies-frechet-urysohn.md),
@@ -56,20 +54,21 @@ A second countable, weakly locally compact Hausdorff space is metrizable, since
 [weakly locally compact Hausdorff spaces are regular](../theorems/t2-weakly-locally-compact-implies-regular.md)
 and [second countable regular Hausdorff spaces are metrizable](../theorems/regular-t2-second-countable-implies-metrizable.md).
 
-These seventeen implications leave 88 of the 2048 combinations; every other
-combination is ruled out by one of them. Of the 88, 86 are realised in ZFC by
-spaces built from the examples below. The remaining two are the combinations
-first countable, separable, Hausdorff, countably compact and not compact, with
-or without weak local compactness (and hence sequentially compact, and neither
-second countable, Lindelöf, σ-compact nor metrizable). Whether either occurs in
+These implications leave 88 of the 2048 combinations; every other combination is
+ruled out by one of them. Of the 88, 86 are realised in ZFC by spaces built from
+the examples below. The other two are the combinations first countable,
+separable, Hausdorff, countably compact and not compact, with or without weak
+local compactness (these spaces are then sequentially compact, and neither second
+countable, Lindelöf, σ-compact nor metrizable). Whether either occurs in
 ZFC is [Nyikos's Problem 1](../problems/nyikos-problem-1.md). Both occur if the
 [tower number is ℵ₁](../axioms/tower-number-aleph-one.md), in particular under
-the [continuum hypothesis](../axioms/ch.md): the
+the [continuum hypothesis](../axioms/ch.md), since the
 [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md) has
 the combination with weak local compactness and its
 [countable power](../spaces/franklin-rajagopalan-power/index.md) the one
-without. Since no further implication can rule out a combination that occurs in
-some model of set theory, the seventeen implications are all that hold in ZFC.
+without. A combination that occurs in some model of set theory is not ruled out
+by any implication that holds in ZFC, so these seventeen implications are the only
+ones that hold in ZFC among the eleven properties.
 
 ## The examples
 

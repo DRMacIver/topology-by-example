@@ -34,14 +34,9 @@ therefore gives the same problem.
 Examples exist under additional axioms. Write $\mathfrak{b}$ for the least
 cardinality of a family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that
 no single $g : \mathbb{N} \to \mathbb{N}$ satisfies, for every $f \in F$,
-$f(n) \le g(n)$ for all but finitely many $n$. A *tower* is a family
-$(T_\alpha)_{\alpha < \kappa}$, indexed by an ordinal $\kappa$, of infinite
-subsets of $\mathbb{N}$ such that $T_\beta \setminus T_\alpha$ is finite and
-$T_\alpha \setminus T_\beta$ is infinite whenever $\alpha < \beta$, and such
-that no infinite $A \subseteq \mathbb{N}$ has $A \setminus T_\alpha$ finite for
-every $\alpha$. The [tower number](../axioms/tower-number-aleph-one.md)
-$\mathfrak{t}$ is the cardinality of the least ordinal that indexes a tower.
-Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
+$f(n) \le g(n)$ for all but finitely many $n$, and $\mathfrak{t}$ for the
+[tower number](../axioms/tower-number-aleph-one.md). Always
+$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
 
 - The [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md),
   built from a tower indexed by the least possible ordinal, is separable,
@@ -54,14 +49,14 @@ Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
   example.
 
 Under the [continuum hypothesis](../axioms/ch.md) both conditions hold, since
-then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \omega_1$; in particular
+then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \aleph_1$. In particular
 [the continuum hypothesis implies 𝔱 = ℵ₁](../theorems/ch-implies-tower-number-aleph-one.md),
 so the continuum hypothesis gives examples. Examples also exist whenever
-$\mathfrak{c} \le \aleph_2$, since then
-$\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces
-$\mathfrak{t} = \omega_1$ or $\mathfrak{b} = \mathfrak{c}$. No model of ZFC
-without an example is known: such a model would need $\mathfrak{t} > \omega_1$ and $\mathfrak{b} < \mathfrak{c}$,
-and so $\mathfrak{c} \ge \aleph_3$.
+$\mathfrak{c} \le \aleph_2$: then
+$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces
+$\mathfrak{t} = \aleph_1$ or $\mathfrak{b} = \mathfrak{c}$. No model of ZFC
+without an example is known. Such a model would need $\mathfrak{t} > \aleph_1$
+and $\mathfrak{b} < \mathfrak{c}$, and so $\mathfrak{c} \ge \aleph_3$.
 
 Every example gives one that is not weakly locally compact: by the theorem that
 [the countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact](../theorems/countable-power-nyikos-example.md),
@@ -75,9 +70,9 @@ Two combinations are affected: first countable, separable, Hausdorff and
 countably compact but not compact, either with or without weak local
 compactness. A space with either combination is an example for the problem,
 and every example has one of them. So whether ZFC alone realises at least one of
-the two combinations is exactly this problem, and by the countable power
-argument above it is enough to ask about the combination without weak local
-compactness. If $\mathfrak{t} = \aleph_1$, and in particular under the
-continuum hypothesis, both combinations occur: the Franklin–Rajagopalan space
-realises the one with weak local compactness, and its countable power the one
-without.
+the two combinations is exactly this problem, and, since the countable power of
+an example is an example without weak local compactness, it is enough to ask
+about the combination without weak local compactness. If $\mathfrak{t} = \aleph_1$,
+and in particular under the continuum hypothesis, both combinations occur: the
+Franklin–Rajagopalan space realises the one with weak local compactness, and its
+countable power the one without.

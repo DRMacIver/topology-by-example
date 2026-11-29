@@ -15,6 +15,7 @@ compact subsets of a space, then so is $A \cup B$.
 ## Proof
 
 Let $(x_n)$ be a sequence in $A \cup B$. Infinitely many of its terms lie in $A$,
-or infinitely many lie in $B$; say in $A$, the other case being the same with $B$
-for $A$. Those terms form a subsequence in $A$, which has a further subsequence
-converging to a point of $A \subseteq A \cup B$. $\blacksquare$
+or infinitely many lie in $B$. Exchanging the roles of $A$ and $B$, we may
+assume that infinitely many lie in $A$. Those terms form a subsequence in $A$,
+which has a further subsequence converging to a point of
+$A \subseteq A \cup B$. $\blacksquare$

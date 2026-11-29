@@ -24,11 +24,12 @@ $g(\xi) \ge \alpha$, which exists since $g$ is surjective; every $\eta < \xi$ ha
 $g(\eta) < \alpha \le g(\xi)$, so $\xi \in R$.
 
 The family $(T_\gamma)_{\gamma \in C}$ is a tower indexed by the well-ordered set
-$C$. It is strictly almost decreasing, as a subfamily of a tower. If an infinite
-$S$ had $S \setminus T_\gamma$ finite for every $\gamma \in C$, then for
-$\alpha < \tau$ and $\gamma \in C$ with $\alpha \le \gamma$ the set
+$C$. It is strictly almost decreasing, as a subfamily of a tower. If an infinite $S$
+were a pseudo-intersection of it, then for $\alpha < \tau$ and $\gamma \in C$ with
+$\alpha \le \gamma$ the set
 $S \setminus T_\alpha \subseteq (S \setminus T_\gamma) \cup (T_\gamma \setminus T_\alpha)$
-would be finite, which is impossible.
+would be finite, so $S$ would be a pseudo-intersection of the tower, which is
+impossible.
 
 The set $C$ is order-isomorphic, through $g$, to $R \subseteq \kappa$, and a
 subset of an ordinal is order-isomorphic to an ordinal $\rho \le \kappa$.
