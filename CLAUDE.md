@@ -1,0 +1,464 @@
+# Topology by Example: project guide
+
+## Aim
+
+A formalized, modernized and expanded version of Steen & Seebach's
+*Counterexamples in Topology*, for eventual online publication. The goal is a
+"complete theory" of topology over a set of binary properties: for every
+partial true/false assignment to those properties, either an example space
+realising it or a proof that none exists. Later, the same for cardinal
+invariants (each invariant a gives the property "a is countable"; each pair
+a, b gives the properties a<b, a=b, a>b).
+
+## AI authorship
+
+This project is primarily AI-authored: it is written by Claude, Anthropic's AI model,
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
+
+- **Lean file headers** follow Mathlib's observed practice. `Authors:` names the responsible
+  human only (`Authors: David R. MacIver`). Do not add Claude, Anthropic or any AI system to
+  `Authors:` or `Copyright`, and do not "fix" existing headers to include one. The AI
+  disclosure goes in the module docstring, as a final paragraph: "This file was written by
+  Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
+  and is responsible for it." Library-root import files (`lean/TopologyByExample.lean`), like
+  `Mathlib.lean`, have no header. The generator writes the same header and paragraph into the
+  generated Lean file.
+- **Upstream contributions** are submitted by the owner, never by an agent.
+  - **Mathlib:** the PR description must say which AI tools were used and how. Add the
+    `LLM-generated` label (by commenting `LLM-generated`) if the PR contains substantial
+    generated code. The submitter must understand every line and be able to justify every
+    design decision without AI. GitHub and Zulip comments must be written by the human, not by
+    an LLM. Mathlib's reviewers close low-quality LLM PRs without comment, so discuss on Zulip
+    first.
+  - **pi-Base:** unedited AI output is closed without review. A human who understands the
+    change must vouch for it (see `data/sources/pi-base/README.md`).
+- Git commits made by agents carry the `Co-Authored-By` trailer given in the session
+  instructions.
+
+## Working structure (always)
+
+- The main Claude session is for **coordinating and planning only**. All
+  actual work (reading references, extracting data, writing code, running
+  checks) is delegated to subagents.
+- Subagents must always run on **opus or a smaller model**. Always set the
+  model explicitly; never let a subagent inherit a larger model. Never use
+  forked agents.
+
+## References policy
+
+- `references/` holds copies of *Counterexamples in Topology* (Steen &
+  Seebach) and *General Topology* (Engelking). Consult them as much as needed
+  and cite them where appropriate (bibliography: `data/sources/index.yaml`).
+- **Never copy them verbatim into our output.** Definitions, descriptions and
+  proofs are written in our own words. Bare facts (names, numbering, page
+  numbers, which space has which property) are fine to record.
+- `references/` and `work/` stay out of git.
+
+### The reference copies
+
+Files in `references/` (never modify). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
+`pdftotext -layout -f N -l N` if absent) and each `README.md` there has the full page map, contents map and a
+per-book note on conventions. Read those READMEs before quoting definitions: **the books bundle separation axioms
+differently, per book/article/chapter** (summaries below and in the READMEs).
+
+| id | what | copy | text layer | page offset (printed = PDF + k) | cache / contents map |
+|---|---|---|---|---|---|
+| `steen-seebach` | *Counterexamples in Topology*, 1970 1st ed. (Holt, Rinehart and Winston) | PDF scan | no (read page images) | PDF page n holds printed pages 2n-14 (left), 2n-13 (right) | `work/steen-seebach/` |
+| `steen-seebach-2e` | *Counterexamples in Topology*, 2nd ed. (Dover 1995 reprint of Springer 1978) | PDF scan, 600 ppi | yes, OCR (spot-checked at PDF 40; not otherwise evaluated) | k = -15 (main matter) | `work/steen-seebach-2e/` |
+| `engelking` | Engelking, *General Topology*, rev. ed. 1989 (Heldermann) | PDF scan | no (no text at PDF 50) | k = -6 | - |
+| `encyclopedia-general-topology` | *Encyclopedia of General Topology*, eds. Hart, Nagata, Vaughan (articles a-1..k-11, 2 columns); copy lacks title/copyright/contents pages | PDF, 506 pp. | yes (prose good, math partial, ligature "fi" = "Ý"); use `pages-raw/` to read | **varies by section**: PDF 5-29: -2; 30-78: +1; 79-147: +4; 148-225: +7; 226-287: +9; 288-331: +11; 332-343: +13; 344-399: +15; 400-428: +17; 429-506: +20 (index = printed 503-526) | `work/refs/encyclopedia-general-topology/` (`pages/`, `pages-raw/`, `README.md` = article table with codes/authors/pages) |
+| `handbook-set-theoretic-topology` | Kunen & Vaughan (eds.), *Handbook of Set-Theoretic Topology*, North-Holland 1984, single volume, 24 chapters, printed pp. 1-1273 | PDF, 1241 pp., no contents page; also a DjVu copy of the same book, which has the contents page (DjVu page = printed + 6) | yes, OCR (prose good, math poor: "≤" appears as ",,;;;"); check images | **varies by chapter** (body offsets): ch1 -2, ch2 0, ch3 +2, ch4 +4, ch5 +5, ch6 +7, ch7 +9, ch8 +10, ch9 +11, ch10 +12, ch11 +14, ch12 +16, ch13 +17, ch14 +18, ch15 +19, ch16 +20, ch17 +21, ch18 +22, ch19 +23, ch20 +24, ch21 +26, ch22 +28, ch23 +30, ch24 +31, index +32; chapter title pages are one less; chapter first PDF pages: 4, 64, 110, 166, 197, 229, 287, 318, 337, 412, 490, 554, 587, 616, 667, 714, 741, 760, 805, 864, 888, 934, 1016, 1113, index 1233 | `work/refs/handbook-set-theoretic-topology/` (`pages/`, `README.md` = chapter table) |
+| `willard` | Willard, *General Topology*, Dover 2004 reprint of Addison-Wesley 1970 | EPUB (Dover edition) | yes (XHTML; maths mostly Unicode, complex formulas are inline images) | none: EPUB has no page numbers; cite by section/item (e.g. 14.8) | `work/refs/willard/` (`text/chNN-sNN-*.txt` one file per section, `README.md`) |
+
+Bundling of separation axioms (short; details in the READMEs):
+- Willard: regular, completely regular, normal, compact, locally compact, Lindelöf are all **unbundled** (no T1/Hausdorff);
+  T3, T4, Tychonoff add T1; only **paracompact** includes Hausdorff (20.6).
+- Encyclopedia: per article. d-2 assumes all spaces T1; d-5 compact unbundled but **locally compact includes Hausdorff**;
+  d-6/d-8 compact, countably compact and Lindelöf unbundled; d-12 **paracompact includes Hausdorff**; many other articles open
+  with "all spaces are Hausdorff / T1 / regular".
+- Handbook: per chapter. Hodel (ch1): compact spaces are Hausdorff, T3 = T1 + regular; Burke (ch9): "space" = Hausdorff;
+  Gruenhage (ch10): regular T1; van Mill (ch11): Tychonoff; Vaughan (ch12): T3 (regular T2); Nyikos (ch14): regular T2;
+  Przymusinski (ch18): completely regular; Comfort (ch24): Tychonoff; Roitman (7) and Gardner-Pfeffer (22): Hausdorff.
+- Scratch page images and transcription working files live under `work/` (gitignored).
+
+## Tools
+
+Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
+
+- `chart_images.py` (first edition) and `chart_images_2e.py` (second
+  edition), same subcommands. `prepare` extracts and deskews the chart pages,
+  fits cell grids and cuts strips into `work/<source>/charts/` (needs
+  poppler's `pdfimages`). `crop <chart> <space> <property>` crops one cell
+  with context for re-examination. `classify` produces the template-matching
+  reading.
+- `assemble_charts.py [--source ID] [--check]` (default `steen-seebach`):
+  deterministically rebuilds `data/sources/<ID>/charts/*.csv` from
+  `transcription/`. `--check` only verifies that they are up to date (the
+  test suite runs it for every source with `transcription/`).
+- `import_pibase.py [--clone work/pi-base/data] [--out data/sources/pi-base]
+  [--import-date D] [--check]`: deterministically converts a local clone of
+  `pi-base/data` (at its checked-out commit) into the `pi-base` layer. It only
+  parses the clone and never executes anything from it. Refresh procedure:
+  `data/sources/pi-base/README.md`.
+- `gen_mathlib_crosswalk_check.py [--check]` and `gen_content_check.py [--check]`: generate
+  (or verify) the Lean checks of the Mathlib crosswalk and of `content/` (see below).
+
+## Data layout
+
+```
+data/sources/
+  index.yaml                 bibliography: id, kind, authors, title, edition, year, publisher, isbn, notes
+  pi-base/                   pinned snapshot of pi-Base (kind pi-base; see below)
+  steen-seebach/             Counterexamples in Topology, 1st ed. (1970)
+  steen-seebach-2e/          Counterexamples in Topology, 2nd ed. (1978), same layout:
+    README.md                provenance/method and errata
+    properties.yaml          properties the book studies
+    spaces.yaml              the book's numbered example spaces
+    charts.yaml              metadata for each reference chart
+    charts/<chart-id>.csv    one wide CSV per chart (GENERATED; see below)
+    known_inconsistencies.yaml   optional: cross-chart disagreements in the print
+    transcription/
+      vision/<key>.csv       reading A (vision transcription), one per page (half)
+      cv/<key>.csv           reading B (template matching), same shape
+      adjudications.csv      chart,pdf_page,[half,]space,property,vision,cv,final,note
+      audit.csv              blind re-reads of sampled agreed cells
+      vision-uncertain.txt   the vision readers' judgement-call notes
+```
+
+`<key>` is `<chart>-pNNN-<L|R>` for the first edition's two-page spreads (NNN =
+PDF page, L/R = page half; adjudications have a `half` column), and
+`<chart>-pNNN` for the second edition's single pages (no `half` column).
+
+### Source kinds
+
+Every `index.yaml` entry has a `kind`. `charts` layers are the two book layers
+(the chart loader, validator, check/export/compare CLIs and chart tests only
+accept these). `pi-base` is the pi-Base snapshot. `reference` entries are
+catalogued books with no layer directory. `sources.validate_index` (run by the
+tests) checks that every directory under `data/sources/` has an entry of a layer
+kind.
+
+### The pi-Base layer
+
+`data/sources/pi-base/` is a pinned snapshot of <https://github.com/pi-base/data>
+(commit and counts in `snapshot.yaml`), generated by `tools/import_pibase.py`
+and **never edited by hand**. The files are `properties.yaml`, `spaces.yaml`,
+`theorems.yaml` and `traits.yaml`, one record per id, with the full upstream
+text. `topology_by_example.pibase` loads and validates it. Its deduction engine
+is equivalent to upstream's: forward chaining with contrapositives, giving a
+derivation per value and detecting contradictions, plus `refute(literals)`.
+Upstream stores only asserted traits.
+
+**Licence difference:** pi-Base is CC BY 4.0, so its text may be reproduced and
+quoted **with attribution** (`data/sources/pi-base/NOTICE.md`). The books may
+never be copied verbatim. Any contribution upstream (issues, PRs) needs the
+owner's own review and submission: pi-Base's AI policy closes unedited AI
+output.
+
+### Crosswalk and comparison
+
+`data/crosswalks/steen-seebach--pi-base/` is our own work, not a source:
+- `spaces.yaml` maps each book example to pi-Base spaces. Families list every
+  instance; `uncertain` rows are never compared by default; upstream errors we
+  rely on correcting are recorded as `upstream_corrections`.
+- `properties.yaml` maps each book property id (both editions) **by concept** to
+  a conjunction of pi-Base literals, with name-trap warnings.
+- `disagreements.yaml` is pinned, generated output.
+
+`topology_by_example.crosswalk` validates the crosswalk.
+
+`data/crosswalks/steen-seebach--mathlib/` maps the book to Mathlib at the pinned commit
+(`snapshot.yaml`). For each book property id it records the relation, the declarations, a
+Lean `expression`, `variants` and `warnings`. It also records the implications Mathlib proves
+(`implications.yaml`, plus `missing`) and the examples Mathlib constructs (`spaces.yaml`).
+**The YAML is the source of truth and `lake build` is its check.**
+`uv run tools/gen_mathlib_crosswalk_check.py` validates the YAML (via
+`topology_by_example.mathlib_crosswalk`) and generates
+`lean/TopologyByExample/Crosswalk/MathlibCheck.lean`. That file asserts each declaration's kind
+and module, elaborates each expression and proves each implication and fact. Edit the YAML,
+regenerate, then run `lake build` until it passes. Never edit the generated file.
+`tests/test_mathlib_crosswalk_data.py` fails if the generated file is stale, and checks the
+Counterexamples-library declarations textually. pytest never runs `lake`. See the crosswalk's
+README.
+`python -m topology_by_example.compare_pibase` compares the book's merged claims
+with pi-Base values (asserted or deduced, with derivations). It counts
+agreements, disagreements, fills, dashes and book conflicts, and flags family
+instances that differ. `--write-disagreements` re-pins the disagreements,
+keeping our `status`/`note`. The data-integrity tests fail when the computed
+set differs from the pinned one.
+
+### The two book layers
+
+Both editions use the same schema. The 61 General Reference Chart columns have
+the same property ids in both, and spaces have the same ids except where an
+edition renames an example (e.g. 109). A layer records only its own print. It is
+**never patched from another edition or source**. Differences are reported by
+the compare CLI.
+
+### Chart transcription rule
+
+A chart cell's final value is the adjudicated value if `adjudications.csv`
+has a row for it, else the value both readings agree on.
+`assemble_charts.py` refuses to run if any differing cell is unadjudicated
+or any adjudication is stale. To change a chart cell, add or change a row in
+`adjudications.csv` (with a note) and re-run `uv run tools/assemble_charts.py`.
+**Never edit `charts/*.csv` by hand.** Change a cell only on the evidence of
+the page image. Never change one to make charts agree with each other or
+with mathematical expectation. Record suspected book errors in the source
+README's errata section instead.
+
+Source layers record what the book says, mistakes included (note mistakes in
+the layer's README errata section). Our own canonical database (our own
+definitions, proofs, new spaces) is the separate `content/` layer, which cites the
+source layers (see "The canonical layer" below).
+
+### Schemas
+
+All ids are unique kebab-case slugs (`^[a-z0-9]+(-[a-z0-9]+)*$`), e.g. `t2`,
+`sigma-compact`. Page numbers are printed page numbers (ints). The YAML files
+carry the same schema in their header comments.
+
+- `index.yaml` (bibliography): list of `{id, authors, title, edition, year,
+  publisher, isbn, notes, ...}`; extra fields are allowed. Every source
+  directory must have an entry whose `id` is the directory name.
+- `properties.yaml`: list of `{id, name, aliases: [..], defined: {section:
+  str, page: int} | null, summary, notes?}`. `name` is as the book names it;
+  `summary` is a one-sentence definition **in our own words**. Which charts a
+  property appears in is derived from `charts.yaml`
+  (`Source.charts_for_property()`), not recorded here.
+- `spaces.yaml`: list of `{number: int, id, name, page: int, notes?}`, in the
+  book's order; `number` is the book's example number (plain ints 1–143).
+- `charts.yaml`: list of `{id, title, pages: [int], file, columns: [{property,
+  label}], complete?: bool, page_layout?: [...], notes?}`.
+  - `file` is relative to the source dir.
+  - `columns` gives each column's property id and its header text **as
+    printed in that chart** (labels may differ between charts). The property
+    ids must equal the CSV header after its first column, exactly and in
+    order.
+  - `complete: true` (default false) means the CSV has exactly one row for
+    every space in `spaces.yaml`; rows the book leaves blank are kept as rows
+    of empty cells.
+  - `page_layout` (optional provenance aid): `[{page, rows: [first_space,
+    last_space], columns: [first_property, last_property]}]`; pages must be
+    among `pages`, spaces must exist, properties must be columns of the chart.
+- Chart CSVs: header `space,<property-id>,...`; first column is the space
+  number; one row per space in the chart, in the book's order. Each cell is
+  exactly one of:
+  - `1`: has the property; `0`: does not;
+  - `-` (ASCII hyphen): the book prints a dash, property inapplicable;
+  - empty: blank in the book (not discussed/determined);
+  - `?`: printed in the book but unreadable/absent in our scan.
+
+  `Chart.long_form()` yields `ChartCell(space, property, mark, status)` with
+  `status` a `CellStatus` (has/lacks/inapplicable/blank/unreadable) and
+  `.value` True/False for 1/0, None otherwise.
+
+### Validation rules
+
+`topology_by_example.validate.validate` checks: the source has a bibliography
+entry; slugs and uniqueness of property/space/chart ids; unique space numbers;
+chart columns are known property ids, not repeated, with non-empty labels, and
+match the CSV header exactly and in order; chart rows reference known spaces,
+no duplicate rows, correct cell count, cells in {`1`,`0`,`-`,empty,`?`};
+`complete` charts have a row for every space; `page_layout` references are
+valid; chart files exist; chart rows are in ascending space-number order; no
+unknown fields in properties/spaces/charts entries (including nested
+`defined`, `columns` and `page_layout` mappings).
+
+Separately, `cross_chart_report` compares (space, property) pairs across
+charts. Where two or more charts give a definite mark (`1`, `0`, `-`), any
+difference is a **disagreement**. A blank or `?` is never compared. Pairs that
+are definite in one chart and blank/`?` in another are listed as **fill-in
+candidates** (informational; `--fill-in` prints the list).
+
+Genuine disagreements in the print are pinned in the source's
+`known_inconsistencies.yaml`: a list of `{space, property, marks: {<chart>:
+<mark>, ...}, note}`, validated like the other files. The check CLI reports
+disagreements as known (as printed) or unexpected. `--strict` and the
+data-integrity tests fail on any unexpected disagreement, and on any listed
+one that no longer occurs exactly as listed.
+
+### Merged view and export
+
+`topology_by_example.merged.merged_view(source)` gives one `MergedClaim` per
+(space, property) pair in any chart: the raw mark from each chart, and a
+merged `status`. The status is `has`, `lacks` or `inapplicable` when all
+definite marks agree, `conflict` when they differ, and `unknown` when no chart
+has a definite mark. For `unknown`, `unknown_reason` is `blank` (blank
+everywhere) or `unreadable` (`?` somewhere). The export CLI writes this in
+long form to stdout or `-o FILE`, with status counts on stderr. It is derived
+data: never write it into `data/`.
+
+### Compare
+
+`compare <a> <b>` compares chart cells where chart id, space number and
+property id coincide. It counts each kind per chart (same, blank→mark,
+mark→blank, 1↔0 flip, changes involving `-`, and `?` on either side, also
+counted per side), and lists every changed cell. It also reports spaces-index
+differences (id/name/page per number) and properties-index differences (ids in
+only one source; `defined` page changes).
+
+## The canonical layer (`content/`)
+
+Our own body of knowledge, citing the sources as evidence. Schema, statuses and rules:
+`content/README.md` (read it before editing content). In short:
+
+- `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
+  directly), `operators/`, `theorems/` (`implication` or `transfer`), `axioms/` (beyond ZFC),
+  `slices/`. Markdown with YAML front matter; prose in our own words, never copied from the books
+  (pi-Base text only with attribution; prefer writing fresh).
+- Every theorem and asserted value has `status` `claimed` (from sources, cited), `proved` (full
+  prose proof in the body) or `lean` (Lean-verified; `lean` names the declaration or `instance`).
+  Be honest: never mark `proved` without a complete proof.
+- **Derived values are never stored.** Rows are derived from asserted values, constructions
+  (transfer theorems) and implications, with derivations; a derived value's status is the weakest
+  status it depends on. Assert the minimal set; prefer the strongest natural negative fact.
+- **Grid rule:** adding a space means settling it on every property in `content/`; adding a
+  property means settling it on every space. A cell that cannot be settled yet is an explicit
+  `value: unknown` file saying what is known and what would settle it. `content check` (and the
+  data-integrity tests) enforce it.
+- Source values (pi-Base via cross-ids, both book editions via the crosswalk) are shown per cell
+  by `content grid`, derived from `data/` at check time and never copied into `content/`. Every
+  cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
+  pinned with a note in `data/crosswalks/content--sources/differences.yaml`; the check fails on
+  any unpinned or stale entry.
+- Slices: `decide` returns the smallest violated implication or a sum of base spaces (or the
+  independence pair); the slice check verifies all 2^n rows, the evaluation of every witness and
+  that the base rows are exactly the meet-irreducibles. `status` emits the JSON roll-up for the
+  site's front page.
+- `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
+  which states every `lean`-status theorem and value from the content and proves it; `lake build`
+  checks it. Never edit the generated file. Hand-written Lean the content names goes under
+  `lean/TopologyByExample/{Operators,Spaces,Theorems}/` (imported by the generated file).
+
+## Enumeration tooling (exploratory)
+
+`python -m topology_by_example.enumerate` projects pi-Base's theory onto a property set with a
+SAT solver (dependency `python-sat`): which of the 2^n rows are consistent, a minimal clause set
+with pi-Base citations, witnesses from pi-Base, open rows, and a sum/Horn analysis (AND-closure,
+base rows). `--preset S1|A|A+|B|B+|C|C+|D|D-|E-<chart>` or `--properties P28,P27,...`;
+`--summary` (table over presets), `--lattice` (sum structure only), `--count` (exact model
+counts, via `topology_by_example.modelcount`, a small #SAT counter), `--format json`, `-o FILE`.
+Outputs go under `work/enumerate/` (gitignored). Its sum/product preservation rules and its
+Mathlib-space tiers are **unverified heuristics**; only `content/` is canonical (the slice check
+cross-checks against the projection).
+
+## Design direction (decided by the project owner)
+
+- **The product:** two bodies of knowledge.
+  - Studies of each space: which properties hold, with justification, and for
+    an independent property exactly which set-theoretic conditions decide it.
+  - Theorems relating properties, each with the set-theoretic axioms it needs.
+
+  The space × property table is an index derived from these, not the end
+  product.
+- **Table values** are true / false / independent of ZFC, a bare third value
+  whose details live in the space study. Properties are binary within a given
+  model of set theory.
+- **Subclass properties:** a property that only makes sense for a subclass of
+  spaces is false outside that class.
+- **Parameter-dependent families** in the sources are to be split into separate
+  spaces (mechanism undecided).
+- **Definitions** will be modernised, and new spaces may be needed as a result.
+  - For now, and in formalisation work, use the source's definitions but
+    explicitly call out every place they differ from modern usage.
+  - Prefer unbundled definitions, with no separation axioms built into
+    compactness, paracompactness, etc.
+  - The owner decides contested definitions.
+- **Ambiguity:** where a source's definition is ambiguous or incomplete and an
+  obviously intended reading exists, adopt it and say so. Formalisation is the
+  check.
+- **Source layers** under `data/sources/` are evidence to be cited by the
+  canonical layer. They stay faithful to the print, including its dashes,
+  blanks and inconsistencies.
+- **Sources are claims with provenance, not facts.** Many errors are expected in
+  the book and in pi-Base. Who asserts a value is recorded separately from its
+  verification status, and Lean verification is the arbiter.
+- **Disagreements between sources are the first work queue**
+  (`data/crosswalks/*/disagreements.yaml`).
+- **Formalisation target: Lean.** Mathlib's definition is canonical wherever one
+  exists; new definitions should be in Mathlib's spirit. Our Lean code aims at
+  Mathlib-inclusion standard.
+- **Goal for a slice:** an *algorithm* that takes a row (a true/false assignment to the slice's
+  properties) and returns either a minimal theorem refuting it or an example built from a base
+  library of spaces and operators, and ultimately a Lean proof that the algorithm is correct.
+- **Horn structure:** for the S1 properties a disjoint sum has a property iff both summands do,
+  so realisable rows are closed under AND, the theory is Horn, and every realisable row is the
+  AND of the meet-irreducible ("base") rows above it; witnesses are sums of base spaces.
+- **Independence:** a row whose realisability is independent of ZFC gets a pair: an extension of
+  ZFC with a witness constructed under it, and an extension under which non-existence is a
+  theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
+  spaces (`requires`) and theorems (`axioms`) can carry required axioms.
+- **First slice (S1):** first countable, second countable, separable, Lindelöf, metrizable,
+  Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
+  `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
+  `T2Space`). Start small and do the full theory; slices are combined by split and merge.
+- **The empty space counts as connected.**
+- **Grid rule:** a core set of validated properties and spaces, with the grid completed whenever
+  one is added (see "The canonical layer").
+- **Inspiration:** Tao's Equational Theories Project: exhaustive resolution,
+  Lean as ground truth, and a dashboard of open questions.
+
+## Commands
+
+```sh
+uv sync
+uv run pytest                                          # unit tests + data-integrity tests
+uv run python -m topology_by_example.check             # validate steen-seebach
+uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
+uv run python -m topology_by_example.compare_pibase [--book steen-seebach-2e|steen-seebach] [--format text|csv|json] [-o FILE]
+uv run python -m topology_by_example.compare_pibase --write-disagreements   # re-pin after reviewing changes
+uv run tools/import_pibase.py [--check --import-date D]   # (re)import pi-Base from work/pi-base/data
+uv run python -m topology_by_example.check --source steen-seebach-2e --strict --fill-in
+uv run python -m topology_by_example.export [--source ID] [--format csv|json] [-o FILE]
+uv run python -m topology_by_example.compare steen-seebach steen-seebach-2e [--format text|csv|json] [-o FILE]
+uv run tools/assemble_charts.py --source ID [--check]  # rebuild (or verify) charts/*.csv
+uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
+uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or --row first-countable,~second-countable,...
+uv run python -m topology_by_example.content table --slice s1 [--format json] # every row with its result
+uv run python -m topology_by_example.content status --slice s1                # status roll-up (JSON)
+uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
+uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
+uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean check of content/
+uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
+```
+
+`tests/test_data_integrity.py` runs over every `charts` layer in
+`data/sources/` (and checks the index of layers). For each it checks validation,
+that only known disagreements occur, and that
+`assemble_charts.py --source <id> --check` passes. `tests/test_pibase_data.py`
+validates the pi-Base snapshot and checks that deduction finds no contradiction
+and that the counts match `snapshot.yaml`. When `work/pi-base/data` is present
+at the recorded commit, it also checks that the importer reproduces the
+snapshot exactly. It validates the crosswalk and checks the pinned
+disagreements. `tests/test_content_data.py` checks the real `content/`: validity
+against the sources and crosswalks, grid completeness, every slice check, the pinned source
+differences, and that the generated `ContentCheck.lean` is up to date. Unit-test fixtures in
+`tests/fixtures/` are synthetic toy data, never book data.
+
+## Lean
+
+The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.md`). It pins
+Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
+`leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
+**Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
+style and naming conventions, and its standard linter set is enabled. `lake build` checks two generated
+files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk) and `Generated/ContentCheck.lean`
+(every `lean`-status item of `content/`). It must pass with no errors and no new warnings.
+
+## Git
+
+Do not commit unless the user asks.
+
+## Licensing
+
+See `LICENSING.md`. Code (`lean/`, `src/`, `tests/`, `tools/`) is Apache-2.0; prose (including the bodies of `content/`) is
+CC BY 4.0; our own data (including `content/` front matter) is Apache-2.0 or CC BY 4.0 at the user's option.
+
+- New Lean files get Mathlib's header: `Copyright (c) 2026 David R. MacIver. All rights reserved.` / `Released under
+  Apache 2.0 license as described in the file LICENSE.` / `Authors: David R. MacIver` (human only; the AI
+  disclosure goes in the module docstring, see "AI authorship"). New Python files need no header.
+- Anything derived from pi-Base content (values, names, proof references) stays CC BY 4.0 with attribution per
+  `data/sources/pi-base/NOTICE.md`.
+- Code copied or adapted from other projects must be listed in `LICENSING.md` (source, licence, changes made).
+- Never reproduce the books' text; bare facts only.

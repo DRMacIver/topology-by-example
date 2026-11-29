@@ -1,0 +1,32 @@
+[project]
+name = "topology-by-example"
+version = "0.1.0"
+description = "A formalized, modernized and expanded Counterexamples in Topology: data and tooling."
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "David R. MacIver" }]
+requires-python = ">=3.12"
+dependencies = [
+    "jinja2>=3.1.6",
+    "latex2mathml>=3.81.1",
+    "markdown>=3.11.4",
+    "python-sat>=1.9.dev25",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/topology_by_example"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
