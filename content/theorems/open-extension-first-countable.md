@@ -24,7 +24,7 @@ $X$ and $x \in U$, and some $U_n$ lies in $U$, so $U_n \cup \{p\}$ lies in it. S
 $X^+$ is first countable.
 
 *If $X^+$ is first countable.* By the theorem that
-[a space is a closed subspace of its open extension](open-extension-closed-subspace.md), $X$ is a subspace of $X^+$. A subspace $S$ of a first countable
-space is first countable: if $\mathcal{B}$ is a countable neighbourhood base at
-$s \in S$, the sets $B \cap S$, $B \in \mathcal{B}$, form one in $S$.
+[a space is a closed subspace of its open extension](open-extension-closed-subspace.md),
+$X$ is a subspace of $X^+$, and
+[subspaces of first countable spaces are first countable](subspace-first-countable.md).
 $\blacksquare$

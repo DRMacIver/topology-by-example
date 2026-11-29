@@ -5,7 +5,7 @@ status: lean
 lean: TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 axiom_implication: {hypothesis: ch, conclusion: tower-number-aleph-one}
 references:
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1(a), p. 116", note: "ω₁ ≤ 𝔱, together with 𝔱 ≤ 𝔠"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §3, p. 116, and Theorem 3.1(a)", note: "𝔱 ≤ 𝔠 (stated just before the theorem) and ω₁ ≤ 𝔱 (Theorem 3.1(a))"}
 ---
 ## Statement
 

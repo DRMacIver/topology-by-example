@@ -27,7 +27,6 @@ $\pi_0^{-1}(B_0) \cap \dots \cap \pi_m^{-1}(B_m) \subseteq \prod_n U_n$.
 
 *If $X^{\mathbb{N}}$ is first countable.* The space $X$ is homeomorphic to the
 subspace of constant sequences of $X^{\mathbb{N}}$, by the theorem that
-[a space embeds in its countable power as the constant sequences](countable-power-diagonal-embedding.md).
-A subspace $S$ of a first countable space is first countable: if $\mathcal{B}$
-is a countable neighbourhood base at $s \in S$, the sets $B \cap S$,
-$B \in \mathcal{B}$, form one in $S$. So $X$ is first countable. $\blacksquare$
+[a space embeds in its countable power as the constant sequences](countable-power-diagonal-embedding.md),
+and [subspaces of first countable spaces are first countable](subspace-first-countable.md).
+$\blacksquare$

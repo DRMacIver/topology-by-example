@@ -31,6 +31,20 @@ tower along an order isomorphism gives a tower, so a tower indexed by a
 well-ordered set of cardinality $\kappa$ gives a tower indexed by an ordinal of
 cardinality $\kappa$.
 
+Equivalently, a tower may be taken to be a set $\mathcal{T}$ of infinite subsets
+of $\mathbb{N}$, with no infinite pseudo-intersection, that is well ordered by
+reverse almost containment: the relation "$B \subseteq^* A$" on $\mathcal{T}$ is
+reflexive, transitive, antisymmetric and total, and every nonempty subset of
+$\mathcal{T}$ has a member $A$ with $B \subseteq^* A$ for all its members $B$.
+The members of a tower $(T_i)_{i \in L}$ are pairwise distinct, since
+$T_i \setminus T_j$ is infinite for $i < j$, and for $i < j$ we have
+$T_j \subseteq^* T_i$ but not $T_i \subseteq^* T_j$; so $\{T_i : i \in L\}$ is
+such a set, of the same cardinality as $L$. Conversely, such a set
+$\mathcal{T}$, indexed by itself in this well order, is a tower: if $A$ precedes
+$B$, then $B \subseteq^* A$ and $A \ne B$, so $A \subseteq^* B$ fails by
+antisymmetry, that is, $A \setminus B$ is infinite. So both formulations give
+the same least cardinality $\mathfrak{t}$.
+
 The axiom **𝔱 = ℵ₁** states that $\mathfrak{t} = \aleph_1$. Since
 [the tower number is uncountable](../theorems/tower-number-uncountable.md), it
 says exactly that some tower is indexed by a well-ordered set of cardinality

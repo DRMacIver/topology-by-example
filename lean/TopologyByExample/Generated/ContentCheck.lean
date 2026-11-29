@@ -699,6 +699,9 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
 -- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+-- subspace-first-countable: Subspaces of first countable spaces are first countable
+noncomputable example := @TopologicalSpace.Subtype.firstCountableTopology
+assert_standard_axioms TopologicalSpace.Subtype.firstCountableTopology
 -- subspace-second-countable: Subspaces of second countable spaces are second countable
 noncomputable example := @TopologicalSpace.Subtype.secondCountableTopology
 assert_standard_axioms TopologicalSpace.Subtype.secondCountableTopology

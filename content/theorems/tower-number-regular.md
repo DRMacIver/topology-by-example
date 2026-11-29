@@ -9,8 +9,9 @@ references:
 ## Statement
 
 The [tower number](../axioms/tower-number-aleph-one.md) $\mathfrak{t}$ is a regular
-cardinal: it is infinite, and it is not the supremum of fewer than $\mathfrak{t}$
-smaller ordinals, that is, the cofinality of its initial ordinal is $\mathfrak{t}$.
+cardinal: it is infinite, and its initial ordinal (the least ordinal of
+cardinality $\mathfrak{t}$) has cofinality $\mathfrak{t}$, that is, it is not the
+supremum of fewer than $\mathfrak{t}$ smaller ordinals.
 
 ## Proof
 
@@ -35,13 +36,8 @@ isomorphism between $\kappa$ and $C$ gives a tower indexed by the ordinal
 $\kappa$, so $\tau \le \kappa$ by the choice of $\tau$. Always
 $\operatorname{cf}(\tau) \le \tau$, so $\tau = \operatorname{cf}(\tau)$.
 
-Let $\omega_\mathfrak{t}$ be the initial ordinal of $\mathfrak{t} = |\tau|$, and
-choose a bijection $g : \omega_\mathfrak{t} \to \tau$. The set $R$ of $\xi$ such
-that $g(\eta) < g(\xi)$ for every $\eta < \xi$ is mapped by $g$ onto a cofinal
-subset of $\tau$ (for $\alpha < \tau$, the least $\xi$ with $g(\xi) \ge \alpha$
-lies in $R$), and $g$ is increasing on $R$, so this subset has order type that of
-$R \subseteq \omega_\mathfrak{t}$, which is at most $\omega_\mathfrak{t}$. Hence
-$\tau = \operatorname{cf}(\tau) \le \omega_\mathfrak{t} \le \tau$, so $\tau$ is the
-initial ordinal of $\mathfrak{t}$, and its cofinality is $\tau$, of cardinality
-$\mathfrak{t}$.
+By the theorem that
+[the least ordinal that indexes a tower is the initial ordinal of the tower number](tower-length-initial-ordinal.md),
+$\tau$ is the initial ordinal of $\mathfrak{t}$, and its cofinality is $\tau$, of
+cardinality $\mathfrak{t}$.
 $\blacksquare$

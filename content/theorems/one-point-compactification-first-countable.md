@@ -14,6 +14,6 @@ If $X^*$ is [first countable](../properties/first-countable.md), then so is $X$.
 
 ## Proof
 
-The space $X$ is a subspace of $X^*$. If $\mathcal{B}$ is a countable
-neighbourhood base at $x \in X$ in $X^*$, the sets $B \cap X$, $B \in \mathcal{B}$,
-form a countable neighbourhood base at $x$ in $X$. $\blacksquare$
+The space $X$ is a subspace of $X^*$, and
+[subspaces of first countable spaces are first countable](subspace-first-countable.md).
+$\blacksquare$
