@@ -13,14 +13,20 @@ references:
 ---
 ## Definition
 
-The Sorgenfrey line $\mathbb{S}$ is the set $\mathbb{R}$ with the topology whose
-base is the family of half-open intervals $[a, b) = \{x : a \le x < b\}$,
-$a < b$. (The intervals form a base for a topology because they cover
-$\mathbb{R}$ and the intersection of two of them is empty or again such an
-interval.)
+The **Sorgenfrey line** $\mathbb{S}$ is the set $\mathbb{R}$ with the topology
+that has as a base the half-open intervals
+$[a, b) = \{x : a \le x < b\}$, $a < b$. They form a base for a topology: they
+cover $\mathbb{R}$, and the intersection of two of them is empty or again an
+interval of this form.
 
 ## Description
 
-The standard example of a first countable, separable, Lindelöf Hausdorff space
-that is not second countable, hence not metrizable. Its square is the
-[Sorgenfrey plane](../sorgenfrey-plane/index.md).
+The line is [first countable](first-countable.md), [separable](separable.md),
+[Lindelöf](lindelof.md) and [Hausdorff](t2.md), but it is
+[not second countable](second-countable.md). Since
+[separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md),
+it is not metrizable. So a first countable, separable, Lindelöf Hausdorff space
+need not be second countable or metrizable.
+
+Its square is the [Sorgenfrey plane](../sorgenfrey-plane/index.md), which is not
+Lindelöf; thus a product of two Lindelöf spaces need not be Lindelöf.

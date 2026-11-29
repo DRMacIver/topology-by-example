@@ -13,20 +13,27 @@ references:
 ---
 ## Definition
 
-Let $X = \mathbb{N} \times \mathbb{N}$ (with $\mathbb{N} = \{0, 1, 2, \dots\}$),
-$p = (0, 0)$, and for $m \in \mathbb{N}$ let $C_m = \{m\} \times \mathbb{N}$ be
-the $m$-th column. A set $U \subseteq X$ is open if $p \notin U$, or if
-$p \in U$ and $C_m \setminus U$ is finite for all but finitely many $m$.
+Let $X = \mathbb{N} \times \mathbb{N}$, let $p = (0, 0)$, and for
+$m \in \mathbb{N}$ let $C_m = \{m\} \times \mathbb{N}$ be the $m$-th column. A
+set $U \subseteq X$ is open if $p \notin U$, or if $p \in U$ and
+$C_m \setminus U$ is finite for all but finitely many $m$.
 
-This is a topology: the condition for sets containing $p$ is preserved by
-supersets (so by unions with anything) and by finite intersections, since
+This is a topology. The condition for sets containing $p$ is preserved by
+supersets, so by unions with arbitrary sets, and by finite intersections, since
 $C_m \setminus (U \cap V) = (C_m \setminus U) \cup (C_m \setminus V)$.
+
+Every point $x \ne p$ is isolated, since $\{x\}$ does not contain $p$ and so
+is open. A set $N$ is a neighbourhood of $p$ exactly when it contains $p$
+together with all but finitely many points of each of all but finitely many
+columns. Indeed, such a set is itself open; conversely, if $N$ contains an open
+set $U \ni p$, then $U$ satisfies this condition, and so does its superset
+$N$.
 
 ## Description
 
-A countable Hausdorff space that is not first countable: every point other
-than $p$ is isolated, and $p$ has no countable neighbourhood base.
-
-Equivalently, every point other than $p$ is isolated, and the neighbourhoods of
-$p$ are exactly the sets that contain $p$ together with all but finitely many
-points of each of all but finitely many columns.
+The space is a [countable](countable.md) [Hausdorff](t2.md) space that is
+[not first countable](first-countable.md): every point other than $p$ is
+isolated, but $p$ has no countable neighbourhood base. Since
+[second countable spaces are first countable](../../theorems/second-countable-implies-first-countable.md)
+and [metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md),
+it is neither second countable nor metrizable.
