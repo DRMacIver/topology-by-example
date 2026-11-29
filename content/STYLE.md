@@ -71,18 +71,27 @@ Exemptions are for the project owner to approve, not for the rewrite to add.
 2. `## Description`: a short orientation paragraph saying what the space is like and why it is
    interesting *mathematically*: what it distinguishes, in words. For example: "It is compact
    and first countable but not separable, so first countability and compactness together do
-   not give separability."
+   not give separability." A Description may point out what the space shows only through
+   statements established on the site: the space's own values and facts, and theorems, each
+   linked. It introduces no new claim that is not proved somewhere on the site.
 
 **Value (`spaces/<id>/<property>.md`).** `## Proof` (or no heading for a one-line proof). State
 what is to be shown if it is not obvious from the page title, then prove it, complete and
 checkable, using the notation of the space's definition. End with $\blacksquare$. Cite other
 results on the site by link, by name ("by the theorem that [separable metrizable spaces are
-second countable](…)"), never by id. Consequences for other properties may follow the proof in
-one sentence, with a link to the theorem that gives each.
+second countable](…)"), never by id. Consequences for other properties may follow the proof,
+briefly, with a link to the theorem that gives each.
+
+A long proof is broken up so that its structure is visible: state at the start what will be
+shown ("We show that $s \in S$ and that $s = M$"), then give each part as an italic lead-in
+(*Claim 1: $s \in S$.*, *Case $t = 0$.*) or as a list of cases, and finish by saying how the
+parts combine. A case left to symmetry names the symmetry once (an order-reversing bijection, a
+homeomorphism swapping two points) so that the reader can carry it out. This applies to every
+kind of page.
 
 **Fact (a value of a secondary property, e.g. `spaces/<id>/compact.md`).** Written exactly like a
 value page: the proof of the specific fact about this space, then, in a sentence, the values of
-the main properties it gives and the theorems (by link) that give them. A space page shows its
+the main properties it gives, briefly, and the theorems (by link) that give them. A space page shows its
 facts (positive ones first) in a Facts section next to its values; the site generates that
 section from the data, so the index page does not list them.
 
@@ -91,6 +100,12 @@ Never inline a general argument in a value page: if the proof is "this space has
 space with $Q$ has $P$", the value page proves $Q$ (a fact) and the theorem "$Q$ implies $P$" has
 its own page; the value $P$ then needs no page of its own. Keep a direct proof only when the
 argument is genuinely about this space.
+
+Creating a theorem page needs a verified statement and front matter, so it is not part of a prose
+rewrite. When a value or fact page you are rewriting contains a general argument (a criterion
+for all linearly ordered spaces, say), keep it, as a clearly marked aside after
+$\blacksquare$ ("Alternatively, …", "More generally, …"), complete as before, and report it as a
+candidate theorem. Do not delete it and do not fold it into the main proof.
 
 > *Before* (lexicographic square, Lindelöf): a page proving that every subset of the square has a
 > least upper bound, then that a complete linear order is compact in its order topology, then
@@ -105,7 +120,10 @@ proof, ending with $\blacksquare$. Optional remarks afterwards (a stronger form,
 argument), each a sentence or two.
 
 **Property (`properties/<id>.md`).** `## Definition`: the definition, then standard equivalent
-formulations if any, each with its one-line reason. `## Conventions` (only if needed): other
+formulations if any. Introduce each as an equivalent formulation ("Equivalently, …") and give
+its reason in a line or two; where a theorem page proves the equivalence, link it instead. Do
+not state an equivalent formulation as part of the definition, and do not state one with
+neither a reason nor a link. `## Conventions` (only if needed): other
 names for the property and other authors' variants of the definition, stated as terminology.
 
 A definition states what the property *is*, and stops. Do not attach disclaimers about what is
@@ -114,6 +132,9 @@ not require Hausdorff", "$X$ need not be T₁", "unlike some authors, …"). Whe
 an extra assumption into the same word, say so in a short terminology note under
 `## Conventions`, as a positive statement about their usage, with the citation in `references`.
 The lint (`style-disclaimer`) flags the common forms in a property's definition section.
+Conditions that are part of the definition are not disclaimers: "if … then …" clauses, cases
+and remarks such as "in particular a nonempty complete linear order has a least element" are
+fine. The ban is only on statements about what the definition does *not* assume.
 
 > *Before:* "A space $X$ is **Lindelöf** if every open cover of $X$ has a countable subcover. No
 > separation axiom is included."
@@ -178,10 +199,12 @@ The site resolves these links; a link to a file that does not exist fails the bu
 
 > A compact, first countable Hausdorff space that is not separable: the vertical segments
 > $\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise disjoint nonempty open sets.
-> So compactness and first countability together do not imply separability, and a compact
-> Hausdorff space need not be metrizable.
+> So compactness and first countability together do not imply separability. Since
+> [compact spaces are Lindelöf](…) and [Lindelöf metrizable spaces are separable](…), it is not
+> metrizable, so a compact Hausdorff space need not be metrizable.
 
-(Example 48 is in the record's references; the Lean link is the site's.)
+(Example 48 is in the record's references; the Lean link is the site's. Each consequence comes
+from the space's values and a linked theorem; nothing new is claimed.)
 
 **Before** (lexicographic square, after the compactness proof):
 
@@ -211,8 +234,8 @@ The site resolves these links; a link to a file that does not exist fails the bu
 
 **After** (the Engelking reference is in `references`):
 
-> Equivalently, every nontrivial filter with the countable intersection property has a cluster
-> point.
+> Equivalently, every nontrivial filter that is closed under countable intersections has a
+> cluster point. (…a line or two of reason…)
 >
 > ## Conventions
 >

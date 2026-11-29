@@ -11,14 +11,18 @@ lean:
 ---
 ## Definition
 
-The set $I^2 = [0, 1] \times [0, 1]$ with the lexicographic order,
-$(a, b) < (c, d)$ iff $a < c$, or $a = c$ and $b < d$, and the order topology:
-the topology whose subbase is the family of open rays
-$\{p : p < q\}$ and $\{p : p > q\}$, $q \in I^2$. Its open intervals
-$(p, q) = \{r : p < r < q\}$ and its open rays form a base.
+The underlying set is $I^2 = [0, 1] \times [0, 1]$, ordered lexicographically:
+$(a, b) < (c, d)$ iff $a < c$, or $a = c$ and $b < d$. The topology is the order
+topology, with subbase the open rays $\{s : s < q\}$ and $\{s : s > q\}$ for
+$q \in I^2$. The open intervals $(p, q) = \{r : p < r < q\}$ together with the
+open rays form a base.
 
 ## Description
 
-A compact, first countable Hausdorff space that is not separable: the vertical
-segments $\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise
-disjoint nonempty open sets.
+The space is compact, first countable and Hausdorff but not separable: the
+vertical segments $\{x\} \times (0, 1)$, $x \in I$, are uncountably many
+pairwise disjoint nonempty open sets. So compactness and first countability
+together do not imply separability. Since
+[compact spaces are Lindelöf](../../theorems/compact-implies-lindelof.md) and
+[Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
+it is not metrizable, so a compact Hausdorff space need not be metrizable.

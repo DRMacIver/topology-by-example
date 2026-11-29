@@ -5,30 +5,35 @@ lean: TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopo
 ---
 ## Proof
 
-The topology is by definition the order topology of the lexicographic order. We
-show that this order is complete: every subset $A \subseteq I^2$ has a least
-upper bound. (Applied to the reversed order, which is again a lexicographic
-order on $I^2$, the same argument gives greatest lower bounds.)
+The topology is the order topology of the lexicographic order, so it suffices
+to show that this order is complete. We show that every subset
+$A \subseteq I^2$ has a least upper bound. Greatest lower bounds then follow,
+since $(a, b) \mapsto (1 - a, 1 - b)$ is an order-reversing bijection of $I^2$
+onto itself.
 
-If $A$ is empty, $(0, 0)$ is its least upper bound. Otherwise let $x^*$ be the
-supremum in $I$ of the first coordinates of points of $A$.
+If $A$ is empty, its least upper bound is $(0, 0)$. Otherwise let $x^*$ be the
+supremum in $I$ of the first coordinates of the points of $A$. There are two
+cases.
 
-If no point of $A$ has first coordinate $x^*$, then $(x^*, 0)$ is an upper
-bound of $A$, since every point of $A$ has first coordinate $< x^*$. It is the
-least one: a smaller point $(y, s) < (x^*, 0)$ has $y < x^*$, and some point
-of $A$ has first coordinate $> y$, so lies above $(y, s)$.
+*No point of $A$ has first coordinate $x^*$.* Every point of $A$ has first
+coordinate less than $x^*$, so $(x^*, 0)$ is an upper bound of $A$. It is the
+least upper bound: a point $(y, s) < (x^*, 0)$ has $y < x^*$, so some point of
+$A$ has first coordinate greater than $y$ and therefore lies above $(y, s)$.
 
-If some point of $A$ has first coordinate $x^*$, let
-$t^* = \sup\{t : (x^*, t) \in A\}$. Then $(x^*, t^*)$ is an upper bound: points
-of $A$ have first coordinate $\le x^*$, those with first coordinate $< x^*$ lie
-below it, and those with first coordinate $x^*$ have second coordinate
-$\le t^*$. It is the least: an upper bound has first coordinate $\ge x^*$,
-because $A$ has a point with first coordinate $x^*$; so a smaller upper bound
-would be $(x^*, s)$ with $s < t^*$, but some $(x^*, t) \in A$ has $t > s$.
-$\blacksquare$
+*Some point of $A$ has first coordinate $x^*$.* Let
+$t^* = \sup\{t : (x^*, t) \in A\}$. The point $(x^*, t^*)$ is an upper bound of
+$A$: points of $A$ with first coordinate less than $x^*$ lie below it, and
+points with first coordinate $x^*$ have second coordinate at most $t^*$. It is
+the least upper bound. Any upper bound has first coordinate at least $x^*$,
+since $A$ has a point with first coordinate $x^*$, so a smaller upper bound
+would have the form $(x^*, s)$ with $s < t^*$; but some $(x^*, t) \in A$ has
+$t > s$, a contradiction. $\blacksquare$
 
-The same argument shows that a lexicographic product of two complete linear
-orders is complete. So the square is compact, since
+The same argument, with $0$ replaced by the least element of each factor, shows
+that a lexicographic product of two complete linear orders is complete.
+Consequently the square is compact, by the theorem that
 [completely linearly orderable spaces are compact](../../theorems/complete-linearly-orderable-implies-compact.md),
-hence Lindelöf; and it is Hausdorff, since
+and hence Lindelöf, by the theorem that
+[compact spaces are Lindelöf](../../theorems/compact-implies-lindelof.md). It is
+Hausdorff because
 [linearly orderable spaces are Hausdorff](../../theorems/linearly-orderable-implies-t2.md).
