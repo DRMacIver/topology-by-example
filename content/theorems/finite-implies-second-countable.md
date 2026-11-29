@@ -13,5 +13,6 @@ Every finite space is second countable.
 
 ## Proof
 
-A finite set has finitely many subsets, so a finite space has finitely many
-open sets. The family of all open sets is then a countable base. $\blacksquare$
+A finite set has finitely many subsets, so a finite space has finitely many open
+sets. The family of all open sets is a base, and it is finite, hence countable.
+$\blacksquare$

@@ -15,4 +15,5 @@ Every countable space is separable.
 
 ## Proof
 
-The whole space is a countable dense subset of itself. $\blacksquare$
+The space $X$ is a countable subset of itself, and it is dense in itself.
+$\blacksquare$

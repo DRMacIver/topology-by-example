@@ -16,6 +16,7 @@ Every metrizable space is Hausdorff.
 
 ## Proof
 
-Let $d$ be a metric inducing the topology and $x \ne y$, so $r = d(x, y) > 0$.
-The balls $B(x, r/2)$ and $B(y, r/2)$ are open and disjoint: a common point $z$
-would give $r \le d(x, z) + d(z, y) < r$. $\blacksquare$
+Let $d$ be a metric inducing the topology of $X$, and let $x \ne y$ in $X$, so
+that $r = d(x, y) > 0$. The balls $B(x, r/2)$ and $B(y, r/2)$ are open
+neighbourhoods of $x$ and $y$. They are disjoint: a common point $z$ would give
+$r \le d(x, z) + d(z, y) < r$. $\blacksquare$

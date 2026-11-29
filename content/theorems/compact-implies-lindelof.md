@@ -15,4 +15,5 @@ Every compact space is Lindelöf.
 
 ## Proof
 
-A finite subcover of an open cover is a countable subcover. $\blacksquare$
+Let $\mathcal{U}$ be an open cover of a compact space $X$. It has a finite
+subcover, and a finite subcover is countable. $\blacksquare$

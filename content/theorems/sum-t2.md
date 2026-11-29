@@ -10,13 +10,16 @@ lean: TopologyByExample.t2Space_sum_iff
 ---
 ## Statement
 
-$X \sqcup Y$ is Hausdorff if and only if $X$ and $Y$ both are.
+$X \sqcup Y$ is Hausdorff if and only if $X$ and $Y$ are both Hausdorff.
 
 ## Proof
 
-Suppose $X$ and $Y$ are Hausdorff and $p \ne q$ in $X \sqcup Y$. If both lie in
-$X$, disjoint open neighbourhoods in $X$ are open in the sum; likewise in $Y$.
-If $p \in X$ and $q \in Y$, the open sets $X$ and $Y$ separate them.
-Conversely, a subspace of a Hausdorff space is Hausdorff (intersect the
-separating sets with the subspace), and $X$, $Y$ are subspaces of the sum.
+*If $X$ and $Y$ are Hausdorff.* Let $p \ne q$ in $X \sqcup Y$. If $p$ and $q$ lie
+in the same summand, say $X$, they have disjoint open neighbourhoods in $X$, and
+these are open in $X \sqcup Y$. If $p \in X$ and $q \in Y$, the open sets $X$ and
+$Y$ separate them.
+
+*If $X \sqcup Y$ is Hausdorff.* Each of $X$ and $Y$ is a subspace of
+$X \sqcup Y$, and a subspace of a Hausdorff space is Hausdorff: intersect
+disjoint open neighbourhoods in the larger space with the subspace.
 $\blacksquare$

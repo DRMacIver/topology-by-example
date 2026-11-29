@@ -10,11 +10,11 @@ lean: instance
 ---
 ## Statement
 
-If $X$ and $Y$ are separable, so is $X \times Y$.
+If $X$ and $Y$ are separable, then so is $X \times Y$.
 
 ## Proof
 
-Let $D \subseteq X$ and $E \subseteq Y$ be countable and dense. Then $D \times E$
-is countable, and it meets every nonempty open set: such a set contains a
-nonempty open box $U \times V$, and $U$ meets $D$, $V$ meets $E$.
-$\blacksquare$
+Let $D_X \subseteq X$ and $D_Y \subseteq Y$ be countable dense sets. Then
+$D_X \times D_Y$ is countable. We show that it is dense. A nonempty open set of
+$X \times Y$ contains a nonempty open box $U \times V$. Since $U$ meets $D_X$
+and $V$ meets $D_Y$, the box $U \times V$ meets $D_X \times D_Y$. $\blacksquare$

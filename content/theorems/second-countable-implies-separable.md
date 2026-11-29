@@ -18,11 +18,8 @@ Every second countable space is separable.
 
 ## Proof
 
-Let $\mathcal{B}$ be a countable base of $X$. Choose a point $x_B \in B$ for
-each nonempty $B \in \mathcal{B}$, and let $D$ be the set of these points; $D$
-is countable. A nonempty open set $U$ is a union of members of $\mathcal{B}$,
-at least one of them nonempty, say $B$; then $x_B \in B \subseteq U$. So $D$
-meets every nonempty open set and is dense. $\blacksquare$
-
-(Alternatively, through networks: a base is a $k$-network, hence a network,
-and a space with a countable network is separable.)
+Let $\mathcal{B}$ be a countable base of $X$. For each nonempty $B \in
+\mathcal{B}$ choose a point $x_B \in B$, and let $D$ be the set of these points.
+Then $D$ is countable. We show that it is dense. A nonempty open set $U$ is a
+union of members of $\mathcal{B}$, at least one of which is nonempty, say $B$.
+Then $x_B \in B \subseteq U$, so $U$ meets $D$. $\blacksquare$

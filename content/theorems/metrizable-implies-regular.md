@@ -13,9 +13,11 @@ Every metrizable space is regular.
 
 ## Proof
 
-Let $d$ be a metric inducing the topology, $F$ a closed set and $x \notin F$.
-As $X \setminus F$ is open, some ball $B(x, 2r)$ with $r > 0$ misses $F$. The
-open sets $U = B(x, r)$ and $V = \bigcup_{y \in F} B(y, r)$ contain $x$ and $F$
-respectively. They are disjoint: if $z \in U$ and $z \in B(y, r)$ with
-$y \in F$, then $d(x, y) \le d(x, z) + d(z, y) < 2r$, so $y \in B(x, 2r)$,
-which misses $F$. $\blacksquare$
+Let $d$ be a metric inducing the topology of $X$, let $F \subseteq X$ be closed,
+and let $x \in X \setminus F$. Since $X \setminus F$ is open, there is $r > 0$
+such that the ball $B(x, 2r)$ misses $F$. Put
+$$U = B(x, r), \qquad V = \bigcup_{y \in F} B(y, r).$$
+These are open sets containing $x$ and $F$ respectively. We show that they are
+disjoint. Suppose $z \in U$ and $z \in B(y, r)$ with $y \in F$. Then
+$d(x, y) \le d(x, z) + d(z, y) < 2r$, so $y \in B(x, 2r)$, which contradicts
+$B(x, 2r) \cap F = \emptyset$. $\blacksquare$

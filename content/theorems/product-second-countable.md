@@ -10,11 +10,12 @@ lean: instance
 ---
 ## Statement
 
-If $X$ and $Y$ are second countable, so is $X \times Y$.
+If $X$ and $Y$ are second countable, then so is $X \times Y$.
 
 ## Proof
 
-If $\mathcal{B}_X$, $\mathcal{B}_Y$ are countable bases, the countably many boxes
-$B \times C$ ($B \in \mathcal{B}_X$, $C \in \mathcal{B}_Y$) form a base: an open
-set is a union of open boxes $U \times V$, and each $U \times V$ is the union of
-the boxes $B \times C$ with $B \subseteq U$, $C \subseteq V$. $\blacksquare$
+Let $\mathcal{B}_X$ and $\mathcal{B}_Y$ be countable bases of $X$ and $Y$. We show
+that the countable family of boxes $B \times C$, with $B \in \mathcal{B}_X$ and
+$C \in \mathcal{B}_Y$, is a base of $X \times Y$. An open set of $X \times Y$ is a
+union of open boxes $U \times V$, and each such box is the union of the boxes
+$B \times C$ with $B \subseteq U$ and $C \subseteq V$. $\blacksquare$

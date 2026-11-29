@@ -15,5 +15,6 @@ Every finite space is countable.
 
 ## Proof
 
-A finite set $\{x_0, \dots, x_{n-1}\}$ with distinct $x_i$ injects into
-$\mathbb{N}$ by $x_i \mapsto i$. $\blacksquare$
+Write the underlying set of a finite space as $\{x_0, \dots, x_{n-1}\}$ with the
+$x_i$ distinct. The map $x_i \mapsto i$ is an injection into $\mathbb{N}$.
+$\blacksquare$

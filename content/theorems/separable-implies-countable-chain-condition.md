@@ -11,12 +11,14 @@ cross_ids:
 ---
 ## Statement
 
-In a separable space every family of pairwise disjoint nonempty open sets is
-countable.
+Every separable space satisfies the
+[countable chain condition](../properties/countable-chain-condition.md): every
+family of pairwise disjoint nonempty open sets is countable.
 
 ## Proof
 
-Let $D$ be a countable dense subset and $\mathcal{V}$ a family of pairwise
-disjoint nonempty open sets. Each $V \in \mathcal{V}$ meets $D$; choose
-$d_V \in V \cap D$. As the members of $\mathcal{V}$ are disjoint, $V \mapsto d_V$
-is injective, so $\mathcal{V}$ is countable. $\blacksquare$
+Let $D$ be a countable dense subset of $X$, and let $\mathcal{V}$ be a family of
+pairwise disjoint nonempty open sets. Each $V \in \mathcal{V}$ meets $D$, so we
+may choose $d_V \in V \cap D$. Since the members of $\mathcal{V}$ are pairwise
+disjoint, the map $V \mapsto d_V$ is injective. It maps $\mathcal{V}$ into the
+countable set $D$, so $\mathcal{V}$ is countable. $\blacksquare$
