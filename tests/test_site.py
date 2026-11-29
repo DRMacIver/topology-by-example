@@ -1,21 +1,26 @@
 """Unit tests for the site generator, on the synthetic fixture tests/fixtures/content (no sources)."""
 
+import base64
+import hashlib
 import json
 import re
 import shutil
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import pytest
 
 from topology_by_example.content import load_content
 from topology_by_example.site import SiteConfig, SiteError, build_site
-from topology_by_example.site.build import MARKER
-from topology_by_example.site.check import check_site, internal_links, parse_page
+from topology_by_example.site import build as site_build
+from topology_by_example.site.build import MARKER, MATHJAX_CDN, MATHJAX_CDN_INTEGRITY
+from topology_by_example.site.check import check_site, external_resources, internal_links, parse_page
 from topology_by_example.site.lean_index import scan_lean
 from topology_by_example.site.render import extract_math, lint_tex, math_html
 from topology_by_example.slices import decide, parse_row, result_json, row_str
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
+VENDOR = Path(site_build.__file__).parent / "static" / "vendor"
 
 
 def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
@@ -277,18 +282,72 @@ def test_markdown_does_not_mangle_tex(tmp_path):
     assert '<span class="math">\\(a_1 * b_2 &lt; c\\)</span>' in html
     assert '<span class="math math-display">\\[\\sum_{i} x_i\\]</span>' in html
     assert "<code>$code$</code>" in html
-    # MathJax is loaded, pinned with SRI, only on pages with mathematics
+    # MathJax is loaded, from the vendored copy relative to the page, only on pages with mathematics
     src, integrity = SiteConfig().mathjax
-    assert f'<script defer src="{src}" integrity="{integrity}" crossorigin="anonymous"></script>' in html
+    assert integrity is None and not urlsplit(src).scheme
+    assert f'<script defer src="../{src}"></script>' in html
+    assert "fontPath: '[mathjax]/../mathjax-newcm-font'" in html
     assert "<noscript>" in html and 'class="tex-ignore"' in html
     about = (res.out / "about.html").read_text(encoding="utf-8")
-    assert src not in about and "<noscript>" not in about
+    assert src not in about and "<noscript>" not in about and "MathJax" not in about
 
 
-def test_mathjax_pinned():
-    src, integrity = SiteConfig().mathjax
+def test_mathjax_cdn_option(tmp_path):
+    content = _copy_fixture(tmp_path)
+    p = content / "properties" / "alpha.md"
+    p.write_text(p.read_text() + "\nInline $a_1$.\n")
+    src, integrity = MATHJAX_CDN
     assert re.search(r"mathjax@\d+\.\d+\.\d+/", src)
     assert integrity.startswith("sha256-") or integrity.startswith("sha384-")
+    res = build_site(tmp_path / "site", content, SiteConfig(mathjax=MATHJAX_CDN), with_sources=False)
+    html = (res.out / "properties" / "alpha.html").read_text(encoding="utf-8")
+    assert f'<script defer src="{src}" integrity="{integrity}" crossorigin="anonymous"></script>' in html
+    assert "fontPath" not in html
+    assert any("cdn.jsdelivr.net" in x for x in external_resources(res.out))
+
+
+def test_vendored_mathjax_is_the_pinned_release():
+    """The vendored tex-chtml.js is byte-for-byte the release the CDN option pins (its SRI hash)."""
+    data = (VENDOR / "mathjax" / "tex-chtml.js").read_bytes()
+    assert "sha256-" + base64.b64encode(hashlib.sha256(data).digest()).decode() == MATHJAX_CDN_INTEGRITY
+    for d in ("mathjax", "mathjax-newcm-font"):
+        assert "Apache License" in (VENDOR / d / "LICENSE").read_text()
+        assert json.loads((VENDOR / d / "package.json").read_text())["version"] == "4.1.3"
+
+
+def test_site_is_self_contained(tmp_path):
+    """No page or stylesheet loads anything from another host, every local resource a page names
+    exists, and everything MathJax fetches at run time (resolved from the script's own location)
+    is in the output."""
+    content = _copy_fixture(tmp_path)
+    p = content / "properties" / "alpha.md"
+    p.write_text(p.read_text() + "\nInline $\\mathbb{R}$ and\n\n$$\\mathcal{K}$$\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    assert external_resources(res.out) == []
+    html = (res.out / "properties" / "alpha.html").read_text(encoding="utf-8")
+    script = re.search(r'<script defer src="([^"]+tex-chtml\.js)"></script>', html).group(1)
+    mj = ((res.out / "properties" / script).resolve()).parent
+    assert mj == (res.out / "static" / "vendor" / "mathjax").resolve()
+    font = (mj / ".." / "mathjax-newcm-font").resolve()  # MATHJAX_VENDORED_FONT_PATH
+    assert len(list((font / "chtml" / "woff2").glob("*.woff2"))) > 50
+    assert (font / "chtml" / "dynamic" / "double-struck.js").is_file()
+    for f in ("sre/speech-worker.js", "sre/mathmaps/base.json", "sre/mathmaps/en.json",
+              "sre/mathmaps/nemeth.json", "a11y/assistive-mml.js", "input/tex/extensions/cancel.js"):
+        assert (mj / f).is_file(), f
+    for f in VENDOR.rglob("*"):
+        if f.is_file():
+            assert (res.out / "static" / "vendor" / f.relative_to(VENDOR)).is_file(), f
+
+
+def test_external_resources_detects_loads(tmp_path):
+    (tmp_path / "a.html").write_text(
+        '<link rel="stylesheet" href="https://x.example/s.css"><script src="//x.example/a.js"></script>'
+        '<img src="https://x.example/i.png"><img src="missing.png"><a href="https://ok.example/">fine</a>'
+        '<link rel="canonical" href="https://ok.example/a.html"><div style="background: url(https://x.example/b.png)"></div>'
+        '<script>fetch("https://x.example/data")</script><script type="application/json">{"u": "https://ok.example"}</script>')
+    (tmp_path / "s.css").write_text('@font-face { src: url("https://x.example/f.woff2") }')
+    found = external_resources(tmp_path)
+    assert len(found) == 7 and not any("ok.example" in x for x in found), found
 
 
 def test_no_source_comparison_on_object_pages(built):

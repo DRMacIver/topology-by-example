@@ -7,7 +7,7 @@ import pytest
 
 from topology_by_example.content import CONTENT_DIR, load_content
 from topology_by_example.site import build_site
-from topology_by_example.site.check import check_site
+from topology_by_example.site.check import check_site, external_resources
 from topology_by_example.slices import Witness, check_slice, parse_row, pretty
 
 
@@ -23,6 +23,11 @@ def built(tmp_path_factory):
 
 def test_links_resolve(built):
     assert check_site(built.out) == []
+
+
+def test_self_contained(built):
+    """Viewing the real site loads nothing from another host (MathJax and its font are vendored)."""
+    assert external_resources(built.out) == []
 
 
 def test_every_record_has_a_page(built, content):

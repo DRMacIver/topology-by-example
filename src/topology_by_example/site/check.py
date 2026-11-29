@@ -116,6 +116,85 @@ def check_site(out: Path) -> list[str]:
     return problems
 
 
+#: attributes through which an element makes the browser fetch something (hyperlinks excluded)
+_RESOURCE_ATTRS = {"script": ("src",), "link": ("href",), "img": ("src", "srcset"), "source": ("src", "srcset"),
+                   "iframe": ("src",), "embed": ("src",), "video": ("src", "poster"), "audio": ("src",),
+                   "track": ("src",), "object": ("data",), "input": ("src",), "image": ("href", "xlink:href"),
+                   "use": ("href", "xlink:href")}
+_CSS_URL = re.compile(r"""url\(\s*['"]?([^'")\s]+)|@import\s+['"]([^'"]+)""")
+_LINK_RELS_NOT_LOADED = {"canonical", "alternate", "author", "license", "help", "next", "prev", "search"}
+
+
+def _is_external(url: str) -> bool:
+    url = url.strip()
+    return (bool(urlsplit(url).scheme) and not url.startswith("data:")) or url.startswith("//")
+
+
+class _Resources(HTMLParser):
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.found: list[tuple[int, str]] = []  # (line, what) for every external load
+        self.local: list[str] = []  # scheme-less resource URLs
+        self._style = False
+        self._script = False
+
+    def _url(self, url: str, what: str) -> None:
+        for u in ([p.strip().split()[0] for p in url.split(",") if p.strip()] if "srcset" in what else [url]):
+            if _is_external(u):
+                self.found.append((self.getpos()[0], f"{what} {u!r}"))
+            elif not u.startswith(("data:", "#")):
+                self.local.append(u)
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        rels = set((a.get("rel") or "").lower().split())
+        for k in _RESOURCE_ATTRS.get(tag, ()):
+            if a.get(k) and not (tag == "link" and rels and rels <= _LINK_RELS_NOT_LOADED):
+                self._url(a[k], f"<{tag} {k}>")
+        if a.get("style"):
+            for m in _CSS_URL.finditer(a["style"]):
+                self._url(m.group(1) or m.group(2), f"<{tag} style>")
+        self._style = tag == "style"
+        self._script = tag == "script" and not a.get("src") and a.get("type") in (None, "", "text/javascript", "module")
+
+    handle_startendtag = handle_starttag
+
+    def handle_endtag(self, tag):
+        self._style = self._script = False
+
+    def handle_data(self, data):
+        if self._style:
+            for m in _CSS_URL.finditer(data):
+                self._url(m.group(1) or m.group(2), "<style>")
+        if self._script:
+            for m in re.finditer(r"""(?:https?:)?//[A-Za-z0-9.-]+\.[A-Za-z]{2,}[^\s'"]*""", data):
+                self.found.append((self.getpos()[0], f"URL in an inline script {m.group(0)!r}"))
+
+
+def external_resources(out: Path) -> list[str]:
+    """Every resource a built page or stylesheet would load from another host (scripts,
+    stylesheets, fonts, images, frames, ...; hyperlinks are not loads and are allowed), and every
+    local resource a page names that is missing. Empty for a self-contained site."""
+    out = out.resolve()
+    problems: list[str] = []
+    for path in sorted(out.rglob("*.html")):
+        p = _Resources()
+        p.feed(path.read_text(encoding="utf-8"))
+        p.close()
+        rel = path.relative_to(out)
+        problems += [f"{rel}:{line}: external {what}" for line, what in p.found]
+        for u in p.local:
+            target = (path.parent / unquote(urlsplit(u).path)).resolve()
+            if not target.is_file():
+                problems.append(f"{rel}: missing resource {u!r}")
+    for path in sorted(out.rglob("*.css")):
+        for m in _CSS_URL.finditer(path.read_text(encoding="utf-8")):
+            u = m.group(1) or m.group(2)
+            if _is_external(u):
+                problems.append(f"{path.relative_to(out)}: external url {u!r}")
+    return problems
+
+
 def internal_links(out: Path) -> dict[Path, list[str]]:
     """Every page's internal (scheme-less) links, for tests."""
     out = out.resolve()

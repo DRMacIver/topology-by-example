@@ -104,7 +104,8 @@ and a "decide a row" control, a page for every property, space, theorem, operato
 the full grid, an errata page tracking where the sources disagree with us or with each other, and an
 About page. Every page is computed from the content. **The site lists only what has been proved in
 Lean; unformalised content never appears in a publishing build** (the build prints what it left out;
-`--drafts` shows it, labelled, for local review only). Mathematics is typeset by MathJax.
+`--drafts` shows it, labelled, for local review only). Mathematics is typeset by MathJax, vendored with
+the site, so the built site is self-contained: it makes no requests to other hosts and works offline.
 
 ## Development
 

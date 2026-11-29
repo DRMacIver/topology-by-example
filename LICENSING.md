@@ -6,7 +6,7 @@ under different licences. The full texts are in [`LICENSES/`](LICENSES/)
 
 | What | Where | Licence |
 |---|---|---|
-| Code | `lean/`, `src/`, `tests/`, `tools/` | Apache-2.0 |
+| Code | `lean/`, `src/`, `tests/`, `tools/` (except the vendored third-party code below) | Apache-2.0 |
 | Prose: documentation, property definitions and summaries, notes, future space studies (written in our own words) | `README.md`, `CLAUDE.md`, `lean/README.md`, prose fields in `data/` | CC BY 4.0 |
 | Canonical layer, prose: the Markdown bodies (definitions, proofs, descriptions) | `content/` | CC BY 4.0 |
 | Canonical layer, structured data: the YAML front matter (values, statuses, ids, cross-ids) | `content/` | Apache-2.0 or CC BY 4.0, at your option |
@@ -37,9 +37,21 @@ recorded and cited; their text is not reproduced.
 
 - **pi-Base** data: CC BY 4.0, vendored in `data/sources/pi-base/` (see above).
 - **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
-- **MathJax** (<https://www.mathjax.org>, Apache-2.0): version 4.1.3, loaded by the generated site's
-  pages from jsDelivr (pinned URL with a Subresource Integrity hash, set in
-  `src/topology_by_example/site/build.py`) to typeset mathematics; not vendored.
+- **MathJax** (<https://www.mathjax.org>, <https://github.com/mathjax/MathJax>), Apache-2.0: version 4.1.3, vendored unmodified in
+  `src/topology_by_example/site/static/vendor/mathjax/` (with its `LICENSE` and `package.json`) and copied
+  into the generated site to typeset mathematics. Source: the npm package `mathjax@4.1.3`,
+  <https://registry.npmjs.org/mathjax/-/mathjax-4.1.3.tgz> (npm integrity
+  `sha512-BN/8Pkgn7G1pIDYJqd9md+JHsE/jydSYbyOZnSdSA0WziuVO8mRxdYiWFumkVVly/8U+hm9DpIIoWuvySverzw==`).
+  Only the files the site uses are included: `tex-chtml.js`, the TeX extensions it may load
+  (`input/tex/extensions/`), `a11y/assistive-mml.js`, and the speech worker with its English and
+  Nemeth maps (`sre/speech-worker.js`, `sre/mathmaps/{base,en,nemeth}.json`).
+- **MathJax New Computer Modern font** (`@mathjax/mathjax-newcm-font`, the default MathJax 4 font, based
+  on the New Computer Modern fonts), Apache-2.0 as stated in its `package.json` (the package ships no
+  licence file; `vendor/mathjax-newcm-font/LICENSE` is the Apache-2.0 text from MathJax): version 4.1.3,
+  vendored unmodified in `src/topology_by_example/site/static/vendor/mathjax-newcm-font/` (its `chtml/`
+  web fonts and glyph data only). Source: <https://registry.npmjs.org/@mathjax/mathjax-newcm-font/-/mathjax-newcm-font-4.1.3.tgz>
+  (npm integrity
+  `sha512-gzAB3dFHilHX1l5x2xUqRL+1jDQt3Fyza1DkEMVXWC4E8SvsGdlgEza47HYi2WhVcgfkvf4zgUGzuhbq3Pjlew==`).
 - **pibase-lean** (<https://github.com/felixpernegger/pibase-lean>, Apache-2.0): referenced by
   file path in `data/crosswalks/steen-seebach--mathlib/properties.yaml`; no code copied.
 - **Mathlib's `Counterexamples/SorgenfreyLine.lean`** (Copyright (c) 2022 Yury Kudryashov,

@@ -19,6 +19,7 @@ import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
+from urllib.parse import urlsplit
 
 import yaml
 from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, select_autoescape
@@ -50,18 +51,44 @@ GENERATED_CHECK = "lean/TopologyByExample/Generated/ContentCheck.lean"
 PIBASE_SITE = "https://topology.pi-base.org"
 MATHLIB_REPO = "https://github.com/leanprover-community/mathlib4"
 
-#: MathJax, pinned to an exact version on jsDelivr, with its Subresource Integrity hash (sha256 of
-#: the file as published on npm). Change both together (or point at a vendored copy).
-MATHJAX_SRC = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"
-MATHJAX_INTEGRITY = "sha256-bs0Ulwpz/Ki7EV+NaWeu+BgTXe4AkTOQYcQa2iMAcrY="
+#: MathJax 4.1.3 and its default font (mathjax-newcm 4.1.3), vendored in ``static/vendor/`` (see
+#: LICENSING.md) and copied into the site, so that a page loads nothing from another host and works
+#: offline and from ``file://``. A relative ``src`` is relative to the site root and must be this
+#: vendored layout: MathJax finds its own components (TeX extensions, the speech worker and its
+#: English maps, assistive MathML) next to the script, and is told that the font lives in the
+#: sibling ``mathjax-newcm-font/`` directory.
+MATHJAX_VENDORED = "static/vendor/mathjax/tex-chtml.js"
+MATHJAX_VENDORED_FONT_PATH = "[mathjax]/../mathjax-newcm-font"
+
+#: The same release on jsDelivr, with its Subresource Integrity hash (sha256 of the file as published
+#: on npm, which the vendored copy matches); MathJax then fetches its font from the CDN too.
+MATHJAX_CDN_SRC = "https://cdn.jsdelivr.net/npm/mathjax@4.1.3/tex-chtml.js"
+MATHJAX_CDN_INTEGRITY = "sha256-bs0Ulwpz/Ki7EV+NaWeu+BgTXe4AkTOQYcQa2iMAcrY="
+MATHJAX_CDN = (MATHJAX_CDN_SRC, MATHJAX_CDN_INTEGRITY)
 
 #: MathJax configuration: only elements of class "math" are typeset (the body carries the
 #: ignore class), with \(...\) and \[...\] as the only delimiters.
-MATHJAX_CONFIG = (
-    "window.MathJax = {tex: {inlineMath: [['\\\\(', '\\\\)']], displayMath: [['\\\\[', '\\\\]']], "
-    "processEscapes: false, processEnvironments: false}, "
-    "options: {ignoreHtmlClass: 'tex-ignore', processHtmlClass: 'math'}};"
-)
+_MATHJAX_TEX = ("tex: {inlineMath: [['\\\\(', '\\\\)']], displayMath: [['\\\\[', '\\\\]']], "
+                "processEscapes: false, processEnvironments: false}")
+_MATHJAX_OPTIONS = "ignoreHtmlClass: 'tex-ignore', processHtmlClass: 'math'"
+#: For the vendored copy: the font path, and, for a page opened from ``file://`` (where the browser
+#: refuses MathJax's speech web worker), hidden MathML for screen readers instead of speech.
+_MATHJAX_VENDORED_EXTRA = ("menuOptions: {settings: {enrich: location.protocol !== 'file:', "
+                           "assistiveMml: location.protocol === 'file:'}}")
+
+
+def mathjax_config(vendored: bool) -> str:
+    """The inline script that configures MathJax before it loads."""
+    if not vendored:
+        return f"window.MathJax = {{{_MATHJAX_TEX}, options: {{{_MATHJAX_OPTIONS}}}}};"
+    return (f"window.MathJax = {{{_MATHJAX_TEX}, options: {{{_MATHJAX_OPTIONS}, {_MATHJAX_VENDORED_EXTRA}}}, "
+            f"output: {{fontPath: '{MATHJAX_VENDORED_FONT_PATH}'}}}};")
+
+
+def _is_url(src: str) -> bool:
+    return bool(urlsplit(src).scheme) or src.startswith("/")
+
+
 _HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
 
 #: Display notation for operators in witness expressions: an infix symbol by operator id. An
@@ -84,8 +111,9 @@ class SiteConfig:
     otherwise a URL prefix such as ``https://github.com/<owner>/<repo>/blob/<rev>``, to which
     the repository-relative path is appended (and ``#L<line>`` for a declaration).
     ``featured_slice``: the slice shown on the front page (default: the first, by id).
-    ``mathjax``: the MathJax script as ``(src, integrity)``; integrity may be None (e.g. for a
-    vendored copy served with the site). Pages with mathematics load it; others do not.
+    ``mathjax``: where MathJax comes from, as ``(src, integrity)``: by default the vendored copy
+    (a path relative to the site root, no integrity); ``MATHJAX_CDN`` loads it from jsDelivr with
+    SRI. Pages with mathematics load it; others do not.
     ``drafts``: include material not yet verified in Lean, labelled as such, with a banner on
     every page (local review only; never for publishing). The default publishing build lists only
     Lean-verified results (see :mod:`.publish`).
@@ -95,7 +123,7 @@ class SiteConfig:
     source_base_url: str | None = None
     featured_slice: str | None = None
     title: str = "Topology by Example"
-    mathjax: tuple[str, str | None] = (MATHJAX_SRC, MATHJAX_INTEGRITY)
+    mathjax: tuple[str, str | None] = (MATHJAX_VENDORED, None)
     drafts: bool = False
     strict: bool = False
 
@@ -876,16 +904,21 @@ class Site:
             html = self.env.get_template(template).render(root=root, page_path=path, **ctx)
         except TemplateError as exc:
             raise SiteError(f"{path}: template {template}: {exc.__class__.__name__}: {exc}") from exc
-        self.pages[path] = self._mathjax(html)
+        self.pages[path] = self._mathjax(html, root)
 
-    def _mathjax(self, html: str) -> str:
+    def _mathjax(self, html: str, root: str) -> str:
         """Load MathJax on a page that has mathematics (including in data a script inserts)."""
         has = bool(_HAS_MATH.search(html))
         head, note = "", ""
         if has:
             src, integrity = self.config.mathjax
             sri = f' integrity="{integrity}" crossorigin="anonymous"' if integrity else ""
-            head = (f"<script>{MATHJAX_CONFIG}</script>\n"
+            vendored = not _is_url(src)
+            if vendored:
+                # relative to this page; MathJax resolves "[mathjax]" (and so the font path) from
+                # the script's own URL, whatever the page's depth
+                src = root + src
+            head = (f"<script>{mathjax_config(vendored)}</script>\n"
                     f'<script defer src="{escape(src)}"{sri}></script>')
             note = ('<noscript><p class="noscript-note">The mathematics on this page is shown as TeX source; '
                     "it is typeset by MathJax, which needs JavaScript.</p></noscript>")
