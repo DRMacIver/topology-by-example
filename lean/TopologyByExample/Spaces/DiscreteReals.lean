@@ -1,0 +1,36 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Instances.Real.Lemmas
+
+/-!
+# The real numbers with the discrete topology are not Lindelöf
+
+`WithDiscreteTopology ℝ` is a copy of `ℝ` carrying the discrete topology. A discrete Lindelöf
+space is countable, and `ℝ` is not, so this space is not Lindelöf.
+
+Its metrizability is found by instance search (every discrete space is metrizable).
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+namespace TopologyByExample.DiscreteReals
+
+/-- The real numbers with the discrete topology do not form a Lindelöf space. -/
+theorem not_lindelofSpace : ¬LindelofSpace (WithDiscreteTopology ℝ) := by
+  intro _
+  have : Countable (WithDiscreteTopology ℝ) := countable_of_Lindelof_of_discrete
+  have : Countable ℝ := Function.Injective.countable (f := WithTopology.toTopology ⊥)
+    fun _ _ h ↦ by cases h; rfl
+  exact Cardinal.not_countable_real (Set.countable_univ_iff.2 this)
+
+end TopologyByExample.DiscreteReals
