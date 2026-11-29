@@ -3,4 +3,4 @@ value: true
 status: lean
 lean: instance
 ---
-Every subset is open, by definition.
+Every subset of $\mathbb{N}$ is open, by definition.

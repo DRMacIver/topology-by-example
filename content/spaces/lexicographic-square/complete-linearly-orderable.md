@@ -29,8 +29,9 @@ since $A$ has a point with first coordinate $x^*$, so a smaller upper bound
 would have the form $(x^*, s)$ with $s < t^*$; but some $(x^*, t) \in A$ has
 $t > s$, a contradiction. $\blacksquare$
 
-The same argument shows, more generally, that
+More generally, the same argument shows that
 [a lexicographic product of two complete linear orders is complete](../../theorems/lexicographic-product-complete.md).
+
 Consequently the square is compact, by the theorem that
 [completely linearly orderable spaces are compact](../../theorems/complete-linearly-orderable-implies-compact.md),
 and hence Lindelöf, by the theorems that

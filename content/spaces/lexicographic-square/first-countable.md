@@ -35,9 +35,11 @@ In each case the sets are open and contain $p$, and every basic neighbourhood
 of $p$ contains one of them. $\blacksquare$
 
 Alternatively, apply the
-[criterion for first countability of linearly ordered spaces](../../theorems/first-countable-linear-order-criterion.md).
-The lexicographic square has the countable cofinal and coinitial subsets it
-asks for, with $n$ large enough that the points lie in $I^2$. Below $(x, t)$
-take the points $(x, t - 1/n)$ if $t > 0$, and $(x - 1/n, 1)$ if $t = 0$ and
-$x > 0$. Above $(x, t)$ take $(x, t + 1/n)$ if $t < 1$, and $(x + 1/n, 0)$ if
-$t = 1$ and $x < 1$.
+[criterion for first countability of linearly ordered spaces](../../theorems/first-countable-linear-order-criterion.md),
+which asks for countable cofinal and coinitial subsets at every point. In the
+following, $n$ ranges over the integers large enough for the points written to
+lie in $I^2$. Below $(x, t)$ take the points $(x, t - 1/n)$ if $t > 0$, and
+$(x - 1/n, 1)$ if $t = 0$ and $x > 0$. Above $(x, t)$ take $(x, t + 1/n)$ if
+$t < 1$, and $(x + 1/n, 0)$ if $t = 1$ and $x < 1$. Nothing lies below the least
+element $(0, 0)$ or above the greatest element $(1, 1)$, and there the empty set
+will do.

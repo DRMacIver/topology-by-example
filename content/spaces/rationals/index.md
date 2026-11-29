@@ -13,16 +13,18 @@ references:
 ---
 ## Definition
 
-The space is the set $\mathbb{Q}$ of rational numbers with the subspace
-topology of the Euclidean line, which is the topology of the metric
+The space is the set $\mathbb{Q}$ of rational numbers with the subspace topology
+of the Euclidean line, which is the topology of the metric
 $d(p, q) = |p - q|$.
 
 ## Description
 
-The rationals are [metrizable](metrizable.md) and [countable](countable.md),
-so they are separable, Lindelöf and σ-compact, since
+The rationals are [metrizable](metrizable.md) and [countable](countable.md). They
+are therefore separable, Lindelöf and σ-compact, since
 [countable spaces are separable](../../theorems/countable-implies-separable.md),
 [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md) and
 [countable spaces are σ-compact](../../theorems/countable-implies-sigma-compact.md).
-They are [not weakly locally compact](weakly-locally-compact.md), and so not
-compact. So a σ-compact metrizable space need not be weakly locally compact.
+They are [not weakly locally compact](weakly-locally-compact.md), so they are not
+compact, since
+[compact spaces are weakly locally compact](../../theorems/compact-implies-weakly-locally-compact.md).
+So a σ-compact metrizable space need not be weakly locally compact.

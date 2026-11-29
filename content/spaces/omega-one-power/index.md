@@ -16,16 +16,26 @@ the set of sequences of countable ordinals with the product topology.
 
 ## Description
 
-The space is first countable and Hausdorff, because $\omega_1$ is and
+The space $\omega_1$ is [first countable](../omega-one/first-countable.md), and it
+is Hausdorff, since it is [linearly orderable](../omega-one/linearly-orderable.md)
+and [linearly orderable spaces are Hausdorff](../../theorems/linearly-orderable-implies-t2.md).
+So $\omega_1^{\mathbb{N}}$ is first countable and Hausdorff, since
 [a countable power of a first countable space is first countable](../../theorems/countable-power-first-countable.md)
 and [a countable power of a Hausdorff space is Hausdorff](../../theorems/countable-power-t2.md).
-It is ω-bounded, since
-[a countable power of an ω-bounded space is ω-bounded](../../theorems/countable-power-omega-bounded.md),
-and so countably compact and, being first countable, sequentially compact. It
-is not compact, since
-[a countable power is compact exactly when the space is](../../theorems/countable-power-compact.md),
-and not weakly locally compact, since
+It is ω-bounded, since $\omega_1$ is [ω-bounded](../omega-one/omega-bounded.md) and
+[a countable power of an ω-bounded space is ω-bounded](../../theorems/countable-power-omega-bounded.md).
+It is therefore countably compact, since
+[ω-bounded spaces are countably compact](../../theorems/omega-bounded-implies-countably-compact.md),
+and, being first countable, sequentially compact, since
+[first countable spaces are Fréchet–Urysohn](../../theorems/first-countable-implies-frechet-urysohn.md),
+[Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md)
+and
+[sequential countably compact spaces are sequentially compact](../../theorems/sequential-countably-compact-implies-sequentially-compact.md).
+
+The space is not compact, since $\omega_1$ is [not compact](../omega-one/compact.md) and
+[a countable power is compact exactly when the space is](../../theorems/countable-power-compact.md).
+It is not weakly locally compact, since
 [a countable power is weakly locally compact exactly when the space is compact](../../theorems/countable-power-weakly-locally-compact.md).
-So it differs from $\omega_1$ only in weak local compactness: a sequentially
-compact, first countable Hausdorff space that is neither compact nor weakly
-locally compact.
+So, of the properties named here, it differs from $\omega_1$ only in weak local
+compactness: it is a sequentially compact, first countable Hausdorff space that
+is neither compact nor weakly locally compact.

@@ -25,8 +25,9 @@ The space is [compact](complete-linearly-orderable.md),
 [not separable](countable-chain-condition.md): the vertical segments
 $\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise disjoint
 nonempty open sets. So compactness and first countability
-together do not imply separability. Since
-[compact spaces are σ-compact](../../theorems/compact-implies-sigma-compact.md),
-[σ-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md) and
+together do not imply separability. Being compact, the space is Lindelöf, since
+[compact spaces are σ-compact](../../theorems/compact-implies-sigma-compact.md) and
+[σ-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md).
+Since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
 it is not metrizable, so a compact Hausdorff space need not be metrizable.
