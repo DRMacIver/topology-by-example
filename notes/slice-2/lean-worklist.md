@@ -28,7 +28,8 @@ What was done, by parcel (declarations as named in `content/`):
   `omegaBounded`, `instWeaklyLocallyCompactSpace`; theorems
   `countablyCompactSpace_of_omegaBounded`, `omegaBounded_pi_nat`,
   `weaklyLocallyCompactSpace_pi_nat_iff`.
-- **D.** `seqCompactSpace_pi_nat` (`Theorems/SeqCompactProduct.lean`).
+- **D.** `seqCompactSpace_pi`, for any countable index type (`Theorems/SeqCompactProduct.lean`;
+  `seqCompactSpace_pi_nat` and `seqCompactSpace_nat_fun` remain as special cases).
 - **E.** `Slices/S2/Complete.lean`, the collection's `lean` field.
 
 General results now have Lean-verified pages (`kind: general`), cited by the space and theorem
