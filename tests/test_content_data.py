@@ -134,7 +134,40 @@ def test_s1_is_formalised(content):
     assert slice_module_path("s1").is_file()
     text = render_slices(content)
     assert "example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide" in text
-    assert text.count("-- 0") >= 1 and text.count(": refuted by ") == 44 and text.count(": witness") == 20
+    s1 = text.split("section S1", 1)[1].split("end S1", 1)[0]
+    assert s1.count("-- 0") >= 1 and s1.count(": refuted by ") == 44 and s1.count(": witness") == 20
+
+
+def test_second_study(content):
+    """The compactness study: in progress, with its Lean module S2 checked against the content on
+    all 128 rows (22 realised, 106 refuted by its seven implications), and eight examples."""
+    from topology_by_example.slices import check_slice, slice_theorems
+
+    s = content.slices["compactness"]
+    assert s.in_progress and s.lean_name == "S2" and slice_module_path(s).is_file()
+    rep = check_slice(content, s)
+    assert rep.ok, rep.problems
+    kinds = [r.kind for r in rep.results.values()]
+    assert len(kinds) == 128 and kinds.count("witness") == 22 and kinds.count("refuted") == 106
+    assert len(slice_theorems(content, s)) == 7 and len(s.base_spaces) == 8
+    text = render_slices(content)
+    s2 = text.split("section S2", 1)[1].split("end S2", 1)[0]
+    assert s2.count(": refuted by ") == 106 and s2.count(": witness") == 22
+
+
+def test_axioms_meet_the_criteria(content):
+    """Every axiom states itself in Lean and cites the consistency of itself (and of its negation
+    where that is used); nothing assumes several axioms without a joint-consistency record."""
+    from topology_by_example.content import literal_consistency_cited
+
+    assert content.axioms["ch"].lean
+    assert literal_consistency_cited(content, "ch") and literal_consistency_cited(content, "~ch")
+
+
+def test_open_problems(content):
+    p = content.open_problems["nyikos-problem-1"]
+    assert p.status == "open" and p.origin == "literature" and "ch" in p.axioms
+    assert set(p.studies) == {"s1", "compactness"}
 
 
 def test_prose_lint_clean(content):

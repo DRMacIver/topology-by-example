@@ -304,8 +304,14 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 `content/README.md` (read it before editing content). In short:
 
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
-  directly), `operators/`, `theorems/` (`implication` or `transfer`), `axioms/` (beyond ZFC),
-  `slices/`. Markdown with YAML front matter; prose in our own words, never copied from the books
+  directly), `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
+  prose with the Lean declaration that proves it, cited by proofs but never used by the
+  derivation; the generated check confirms the declaration and its standard axioms, the content
+  checker that the prose says exactly what it says), `axioms/` (beyond ZFC), `slices/`,
+  `problems/` (open problems), `conditions.yaml` (side conditions such as "$X$ is nonempty":
+  a theorem with conditions applies to a space only where the space records them as established,
+  and is never in a slice's basis) and `consistency.yaml` (jointly consistent sets of axiom
+  literals). Markdown with YAML front matter; prose in our own words, never copied from the books
   (pi-Base text only with attribution; prefer writing fresh).
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
   project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
@@ -342,7 +348,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   that the base rows are exactly the meet-irreducibles. A slice's optional `lean` field names the
   Lean module and its correctness and completeness theorems (shape and axioms checked by the
   generated `SliceCheck.lean`). `status` emits the JSON roll-up for the site's front page,
-  including that field under `algorithm`.
+  including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
+  out of publishing builds) and may give its Lean module name (`lean_name`, e.g. `S2`).
 - `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
   which states every `lean`-status theorem and value from the content and proves it; `lake build`
   checks it. Never edit the generated file. Hand-written Lean the content names goes under
@@ -351,7 +358,11 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 ## The published site (`topology_by_example.site`)
 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing
-build.** `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
+build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
+published slice lists are demoted to secondary there, so they are not grid columns), and `--strict` means
+"every *published* slice, with its spaces, is fully verified". Open problems (`problems/`) are not Lean
+results and appear in every build, on an "Open problems" list and a page each; axioms have their own list and
+pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
 what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
 whole row is not determined by Lean-verified material (left out entirely); body links to excluded items
@@ -452,10 +463,26 @@ cross-checks against the projection).
 - **Horn structure:** for the S1 properties a disjoint sum has a property iff both summands do,
   so realisable rows are closed under AND, the theory is Horn, and every realisable row is the
   AND of the meet-irreducible ("base") rows above it; witnesses are sums of base spaces.
+- **Axioms beyond ZFC are tracked as their own concept**, to keep independence results under control
+  (we do no forcing of our own). Add one only when a specific result needs it, and only if its statement
+  can be formalised in Lean (the consistency proof is not) and the literature proves its consistency
+  relative to ZFC (cited; also for its negation if the negation is used). Results that use an axiom take its
+  statement as a Lean hypothesis. Joint consistency of several axiom literals is recorded (cited, or
+  inferred from one cited axiom through Lean-verified implications) only when a result assumes them
+  together. **No completeness is aimed at** for axioms, their implications or their joint consistency,
+  unlike the properties.
+- **Open problems** met on the way (from the literature or our own) are recorded in `content/problems/`
+  and shown on the site, solved or not; they are tackled where encountered, but solving them is not the
+  point, and some unknowns are fine.
 - **Independence:** a row whose realisability is independent of ZFC gets a pair: an extension of
   ZFC with a witness constructed under it, and an extension under which non-existence is a
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
+- **Second study (compactness, in progress):** compact, σ-compact, Lindelöf, countably compact,
+  sequentially compact, weakly locally compact, Hausdorff (Mathlib: `CompactSpace`, `SigmaCompactSpace`,
+  `LindelofSpace`, `CountablyCompactSpace`, `SeqCompactSpace`, `WeaklyLocallyCompactSpace`, `T2Space`).
+  Seven implications, 22 of 128 combinations, eight examples (`content/slices/compactness.md`; research in
+  `notes/slice-2-compactness-research.md`).
 - **First slice (S1):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -532,7 +559,10 @@ and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` inst
 for any base library `S1.BaseSpaces`; `Slices/S1/Complete.lean` supplies the library from the space
 files and states the unconditional results, `S1.solve_correct_library` and
 `S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
-slice's module `Slices/<Id>.lean` (`s1` → `S1`) so the generator checks it.
+slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_name` (the compactness study is
+`Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
+study; its `BaseSpaces` leaves the Sorgenfrey line, ω₁ and ω₁^ℕ as fields until their values are formalised
+(`notes/slice-2/lean-worklist.md`).
 
 ## Git
 

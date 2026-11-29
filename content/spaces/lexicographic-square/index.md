@@ -26,6 +26,7 @@ The space is [compact](complete-linearly-orderable.md),
 $\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise disjoint
 nonempty open sets. So compactness and first countability
 together do not imply separability. Since
-[compact spaces are Lindelöf](../../theorems/compact-implies-lindelof.md) and
+[compact spaces are σ-compact](../../theorems/compact-implies-sigma-compact.md),
+[σ-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md) and
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
 it is not metrizable, so a compact Hausdorff space need not be metrizable.

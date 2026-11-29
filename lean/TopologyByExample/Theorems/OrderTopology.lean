@@ -113,11 +113,10 @@ end Compact
 /-- A nonempty compact space whose topology is the order topology of a linear order is the order
 topology of a complete linear order (indeed, the given order is complete). -/
 theorem exists_completeLinearOrder_of_compactSpace {X : Type*} [TopologicalSpace X]
-    [CompactSpace X] (h : ∃ o : LinearOrder X, letI := o; OrderTopology X) (hX : ¬IsEmpty X) :
+    [CompactSpace X] (h : ∃ o : LinearOrder X, letI := o; OrderTopology X) [Nonempty X] :
     ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X := by
   obtain ⟨o, h⟩ := h
   have : OrderTopology X := h
-  have : Nonempty X := not_isEmpty_iff.1 hX
   choose u hu using exists_isLUB_of_compactSpace (α := X)
   choose l hl using exists_isGLB_of_compactSpace (α := X)
   let : CompleteLattice X :=

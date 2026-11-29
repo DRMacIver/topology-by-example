@@ -32,3 +32,15 @@
     As for first-countable: the first edition's chart is wrong, the second edition and pi-Base
     agree with our proof (rational intervals and rational intervals minus K form a countable
     base).
+- slice: null
+  source: grid
+  kind: cell
+  subject: stone-cech-naturals/sequentially-compact
+  ours: 'false'
+  theirs: steen-seebach#111 says true, we say false
+  note: >-
+    As transcribed, the first edition's chart marks Example 111 (the Stone-Čech compactification of
+    the integers) sequentially compact; the second edition and pi-Base say it is not. Our value has
+    a Lean proof (spaces/stone-cech-naturals/sequentially-compact.md): the sequence of principal
+    ultrafilters has no convergent subsequence. Not re-examined against the page image; recorded
+    here as a suspected print or transcription error of the first edition.

@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Slices.S2
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete
 
@@ -41,6 +42,201 @@ universe u
 open TopologyByExample.Slices
 
 namespace TopologyByExample.Generated.SliceCheck
+
+/-! ## Slice `compactness`: Compactness and its variants -/
+
+section S2
+
+/-! ### Properties, in slice order -/
+
+-- 0: compact
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 0).Holds X ↔ CompactSpace X := Iff.rfl
+-- 1: sigma-compact
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 1).Holds X ↔ SigmaCompactSpace X := Iff.rfl
+-- 2: lindelof
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 2).Holds X ↔ LindelofSpace X := Iff.rfl
+-- 3: countably-compact
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 3).Holds X ↔ CountablyCompactSpace X := Iff.rfl
+-- 4: sequentially-compact
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 4).Holds X ↔ SeqCompactSpace X := Iff.rfl
+-- 5: weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 5).Holds X ↔ WeaklyLocallyCompactSpace X := Iff.rfl
+-- 6: t2
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S2.prop 6).Holds X ↔ T2Space X := Iff.rfl
+
+/-! ### Clauses, in priority order -/
+
+example : TopologyByExample.Slices.S2.data.clauses = [
+    ⟨[0], some 3⟩, -- 0: compact-implies-countably-compact
+    ⟨[0], some 1⟩, -- 1: compact-implies-sigma-compact
+    ⟨[0], some 5⟩, -- 2: compact-implies-weakly-locally-compact
+    ⟨[4], some 3⟩, -- 3: sequentially-compact-implies-countably-compact
+    ⟨[1], some 2⟩, -- 4: sigma-compact-implies-lindelof
+    ⟨[2, 3], some 0⟩, -- 5: lindelof-countably-compact-implies-compact
+    ⟨[2, 5], some 1⟩ -- 6: lindelof-weakly-locally-compact-implies-sigma-compact
+    ] := by decide
+
+/-! ### Base rows, in the order of `base_spaces` -/
+
+-- 0: one-point-space (1111111)
+example : (TopologyByExample.Slices.S2.data.baseRow 0).toList = [true, true, true, true, true, true, true] := by decide
+-- 1: sierpinski-space (1111110)
+example : (TopologyByExample.Slices.S2.data.baseRow 1).toList = [true, true, true, true, true, true, false] := by decide
+-- 2: sorgenfrey-line (0010001)
+example : (TopologyByExample.Slices.S2.data.baseRow 2).toList = [false, false, true, false, false, false, true] := by decide
+-- 3: rationals (0110001)
+example : (TopologyByExample.Slices.S2.data.baseRow 3).toList = [false, true, true, false, false, false, true] := by decide
+-- 4: omega-one-power (0001101)
+example : (TopologyByExample.Slices.S2.data.baseRow 4).toList = [false, false, false, true, true, false, true] := by decide
+-- 5: discrete-naturals (0110011)
+example : (TopologyByExample.Slices.S2.data.baseRow 5).toList = [false, true, true, false, false, true, true] := by decide
+-- 6: stone-cech-naturals (1111011)
+example : (TopologyByExample.Slices.S2.data.baseRow 6).toList = [true, true, true, true, false, true, true] := by decide
+-- 7: omega-one (0001111)
+example : (TopologyByExample.Slices.S2.data.baseRow 7).toList = [false, false, false, true, true, true, true] := by decide
+-- top space: one-point-space
+example : TopologyByExample.Slices.S2.data.top = 0 := rfl
+
+/-! ### The Python algorithm's result on every row -/
+
+/-- The result of the Python `decide` on every row of `compactness`, in Python's row order. -/
+def s2Table : List (Row 7 × Outcome 7 8) := [
+    (![false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000000: witness
+    (![true, false, false, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1000000: refuted by compact-implies-countably-compact
+    (![false, true, false, false, false, false, false], .refuted ⟨[1], some 2⟩), -- 0100000: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1100000: refuted by compact-implies-countably-compact
+    (![false, false, true, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 5)) (.base 6))), -- 0010000: witness
+    (![true, false, true, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1010000: refuted by compact-implies-countably-compact
+    (![false, true, true, false, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 3)) (.base 5)) (.base 6))), -- 0110000: witness
+    (![true, true, true, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1110000: refuted by compact-implies-countably-compact
+    (![false, false, false, true, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 4)) (.base 6)) (.base 7))), -- 0001000: witness
+    (![true, false, false, true, false, false, false], .refuted ⟨[0], some 1⟩), -- 1001000: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, false, false, false], .refuted ⟨[1], some 2⟩), -- 0101000: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, false, false, false], .refuted ⟨[0], some 5⟩), -- 1101000: refuted by compact-implies-weakly-locally-compact
+    (![false, false, true, true, false, false, false], .refuted ⟨[2, 3], some 0⟩), -- 0011000: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, false, false, false], .refuted ⟨[0], some 1⟩), -- 1011000: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, false, false, false], .refuted ⟨[2, 3], some 0⟩), -- 0111000: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, false, false, false], .refuted ⟨[0], some 5⟩), -- 1111000: refuted by compact-implies-weakly-locally-compact
+    (![false, false, false, false, true, false, false], .refuted ⟨[4], some 3⟩), -- 0000100: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, false, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1000100: refuted by compact-implies-countably-compact
+    (![false, true, false, false, true, false, false], .refuted ⟨[4], some 3⟩), -- 0100100: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, false, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1100100: refuted by compact-implies-countably-compact
+    (![false, false, true, false, true, false, false], .refuted ⟨[4], some 3⟩), -- 0010100: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, true, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1010100: refuted by compact-implies-countably-compact
+    (![false, true, true, false, true, false, false], .refuted ⟨[4], some 3⟩), -- 0110100: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, true, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1110100: refuted by compact-implies-countably-compact
+    (![false, false, false, true, true, false, false], .witness (.sum (.sum (.base 1) (.base 4)) (.base 7))), -- 0001100: witness
+    (![true, false, false, true, true, false, false], .refuted ⟨[0], some 1⟩), -- 1001100: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, true, false, false], .refuted ⟨[1], some 2⟩), -- 0101100: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, true, false, false], .refuted ⟨[0], some 5⟩), -- 1101100: refuted by compact-implies-weakly-locally-compact
+    (![false, false, true, true, true, false, false], .refuted ⟨[2, 3], some 0⟩), -- 0011100: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, true, false, false], .refuted ⟨[0], some 1⟩), -- 1011100: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, true, false, false], .refuted ⟨[2, 3], some 0⟩), -- 0111100: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, true, false, false], .refuted ⟨[0], some 5⟩), -- 1111100: refuted by compact-implies-weakly-locally-compact
+    (![false, false, false, false, false, true, false], .witness (.sum (.sum (.sum (.base 1) (.base 5)) (.base 6)) (.base 7))), -- 0000010: witness
+    (![true, false, false, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1000010: refuted by compact-implies-countably-compact
+    (![false, true, false, false, false, true, false], .refuted ⟨[1], some 2⟩), -- 0100010: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1100010: refuted by compact-implies-countably-compact
+    (![false, false, true, false, false, true, false], .refuted ⟨[2, 5], some 1⟩), -- 0010010: refuted by lindelof-weakly-locally-compact-implies-sigma-compact
+    (![true, false, true, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1010010: refuted by compact-implies-countably-compact
+    (![false, true, true, false, false, true, false], .witness (.sum (.sum (.base 1) (.base 5)) (.base 6))), -- 0110010: witness
+    (![true, true, true, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1110010: refuted by compact-implies-countably-compact
+    (![false, false, false, true, false, true, false], .witness (.sum (.sum (.base 1) (.base 6)) (.base 7))), -- 0001010: witness
+    (![true, false, false, true, false, true, false], .refuted ⟨[0], some 1⟩), -- 1001010: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, false, true, false], .refuted ⟨[1], some 2⟩), -- 0101010: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, false, true, false], .refuted ⟨[1], some 2⟩), -- 1101010: refuted by sigma-compact-implies-lindelof
+    (![false, false, true, true, false, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0011010: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, false, true, false], .refuted ⟨[0], some 1⟩), -- 1011010: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, false, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0111010: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, false, true, false], .witness (.sum (.base 1) (.base 6))), -- 1111010: witness
+    (![false, false, false, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0000110: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, false, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1000110: refuted by compact-implies-countably-compact
+    (![false, true, false, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0100110: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, false, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1100110: refuted by compact-implies-countably-compact
+    (![false, false, true, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0010110: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, true, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1010110: refuted by compact-implies-countably-compact
+    (![false, true, true, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0110110: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, true, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1110110: refuted by compact-implies-countably-compact
+    (![false, false, false, true, true, true, false], .witness (.sum (.base 1) (.base 7))), -- 0001110: witness
+    (![true, false, false, true, true, true, false], .refuted ⟨[0], some 1⟩), -- 1001110: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, true, true, false], .refuted ⟨[1], some 2⟩), -- 0101110: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, true, true, false], .refuted ⟨[1], some 2⟩), -- 1101110: refuted by sigma-compact-implies-lindelof
+    (![false, false, true, true, true, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0011110: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, true, true, false], .refuted ⟨[0], some 1⟩), -- 1011110: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, true, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0111110: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, true, true, false], .witness (.base 1)), -- 1111110: witness
+    (![false, false, false, false, false, false, true], .witness (.sum (.sum (.sum (.sum (.sum (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000001: witness
+    (![true, false, false, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1000001: refuted by compact-implies-countably-compact
+    (![false, true, false, false, false, false, true], .refuted ⟨[1], some 2⟩), -- 0100001: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1100001: refuted by compact-implies-countably-compact
+    (![false, false, true, false, false, false, true], .witness (.sum (.sum (.sum (.base 2) (.base 3)) (.base 5)) (.base 6))), -- 0010001: witness
+    (![true, false, true, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1010001: refuted by compact-implies-countably-compact
+    (![false, true, true, false, false, false, true], .witness (.sum (.sum (.base 3) (.base 5)) (.base 6))), -- 0110001: witness
+    (![true, true, true, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1110001: refuted by compact-implies-countably-compact
+    (![false, false, false, true, false, false, true], .witness (.sum (.sum (.base 4) (.base 6)) (.base 7))), -- 0001001: witness
+    (![true, false, false, true, false, false, true], .refuted ⟨[0], some 1⟩), -- 1001001: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, false, false, true], .refuted ⟨[1], some 2⟩), -- 0101001: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, false, false, true], .refuted ⟨[0], some 5⟩), -- 1101001: refuted by compact-implies-weakly-locally-compact
+    (![false, false, true, true, false, false, true], .refuted ⟨[2, 3], some 0⟩), -- 0011001: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, false, false, true], .refuted ⟨[0], some 1⟩), -- 1011001: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, false, false, true], .refuted ⟨[2, 3], some 0⟩), -- 0111001: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, false, false, true], .refuted ⟨[0], some 5⟩), -- 1111001: refuted by compact-implies-weakly-locally-compact
+    (![false, false, false, false, true, false, true], .refuted ⟨[4], some 3⟩), -- 0000101: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, false, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1000101: refuted by compact-implies-countably-compact
+    (![false, true, false, false, true, false, true], .refuted ⟨[4], some 3⟩), -- 0100101: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, false, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1100101: refuted by compact-implies-countably-compact
+    (![false, false, true, false, true, false, true], .refuted ⟨[4], some 3⟩), -- 0010101: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, true, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1010101: refuted by compact-implies-countably-compact
+    (![false, true, true, false, true, false, true], .refuted ⟨[4], some 3⟩), -- 0110101: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, true, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1110101: refuted by compact-implies-countably-compact
+    (![false, false, false, true, true, false, true], .witness (.sum (.base 4) (.base 7))), -- 0001101: witness
+    (![true, false, false, true, true, false, true], .refuted ⟨[0], some 1⟩), -- 1001101: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, true, false, true], .refuted ⟨[1], some 2⟩), -- 0101101: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, true, false, true], .refuted ⟨[0], some 5⟩), -- 1101101: refuted by compact-implies-weakly-locally-compact
+    (![false, false, true, true, true, false, true], .refuted ⟨[2, 3], some 0⟩), -- 0011101: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, true, false, true], .refuted ⟨[0], some 1⟩), -- 1011101: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, true, false, true], .refuted ⟨[2, 3], some 0⟩), -- 0111101: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, true, false, true], .refuted ⟨[0], some 5⟩), -- 1111101: refuted by compact-implies-weakly-locally-compact
+    (![false, false, false, false, false, true, true], .witness (.sum (.sum (.base 5) (.base 6)) (.base 7))), -- 0000011: witness
+    (![true, false, false, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1000011: refuted by compact-implies-countably-compact
+    (![false, true, false, false, false, true, true], .refuted ⟨[1], some 2⟩), -- 0100011: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1100011: refuted by compact-implies-countably-compact
+    (![false, false, true, false, false, true, true], .refuted ⟨[2, 5], some 1⟩), -- 0010011: refuted by lindelof-weakly-locally-compact-implies-sigma-compact
+    (![true, false, true, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1010011: refuted by compact-implies-countably-compact
+    (![false, true, true, false, false, true, true], .witness (.sum (.base 5) (.base 6))), -- 0110011: witness
+    (![true, true, true, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1110011: refuted by compact-implies-countably-compact
+    (![false, false, false, true, false, true, true], .witness (.sum (.base 6) (.base 7))), -- 0001011: witness
+    (![true, false, false, true, false, true, true], .refuted ⟨[0], some 1⟩), -- 1001011: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, false, true, true], .refuted ⟨[1], some 2⟩), -- 0101011: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, false, true, true], .refuted ⟨[1], some 2⟩), -- 1101011: refuted by sigma-compact-implies-lindelof
+    (![false, false, true, true, false, true, true], .refuted ⟨[2, 3], some 0⟩), -- 0011011: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, false, true, true], .refuted ⟨[0], some 1⟩), -- 1011011: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, false, true, true], .refuted ⟨[2, 3], some 0⟩), -- 0111011: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, false, true, true], .witness (.base 6)), -- 1111011: witness
+    (![false, false, false, false, true, true, true], .refuted ⟨[4], some 3⟩), -- 0000111: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, false, false, true, true, true], .refuted ⟨[0], some 3⟩), -- 1000111: refuted by compact-implies-countably-compact
+    (![false, true, false, false, true, true, true], .refuted ⟨[4], some 3⟩), -- 0100111: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, false, false, true, true, true], .refuted ⟨[0], some 3⟩), -- 1100111: refuted by compact-implies-countably-compact
+    (![false, false, true, false, true, true, true], .refuted ⟨[4], some 3⟩), -- 0010111: refuted by sequentially-compact-implies-countably-compact
+    (![true, false, true, false, true, true, true], .refuted ⟨[0], some 3⟩), -- 1010111: refuted by compact-implies-countably-compact
+    (![false, true, true, false, true, true, true], .refuted ⟨[4], some 3⟩), -- 0110111: refuted by sequentially-compact-implies-countably-compact
+    (![true, true, true, false, true, true, true], .refuted ⟨[0], some 3⟩), -- 1110111: refuted by compact-implies-countably-compact
+    (![false, false, false, true, true, true, true], .witness (.base 7)), -- 0001111: witness
+    (![true, false, false, true, true, true, true], .refuted ⟨[0], some 1⟩), -- 1001111: refuted by compact-implies-sigma-compact
+    (![false, true, false, true, true, true, true], .refuted ⟨[1], some 2⟩), -- 0101111: refuted by sigma-compact-implies-lindelof
+    (![true, true, false, true, true, true, true], .refuted ⟨[1], some 2⟩), -- 1101111: refuted by sigma-compact-implies-lindelof
+    (![false, false, true, true, true, true, true], .refuted ⟨[2, 3], some 0⟩), -- 0011111: refuted by lindelof-countably-compact-implies-compact
+    (![true, false, true, true, true, true, true], .refuted ⟨[0], some 1⟩), -- 1011111: refuted by compact-implies-sigma-compact
+    (![false, true, true, true, true, true, true], .refuted ⟨[2, 3], some 0⟩), -- 0111111: refuted by lindelof-countably-compact-implies-compact
+    (![true, true, true, true, true, true, true], .witness (.base 0)) -- 1111111: witness
+    ]
+
+-- The table lists every row exactly once, in the order of `Row.all`.
+example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList := by decide
+-- The Lean algorithm agrees with the Python one on every row.
+example : s2Table.all (fun e ↦ TopologyByExample.Slices.S2.data.solve e.1 == e.2) = true := by decide
+
+end S2
 
 /-! ## Slice `s1`: Countability, metrizability and the Hausdorff property -/
 

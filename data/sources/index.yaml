@@ -166,6 +166,74 @@
     "S.W." (April 1970). The EPUB has no printed page numbers: cite by section
     number, item number and exercise label.
 
+- id: godel-1940
+  kind: reference
+  authors:
+    - Kurt Gödel
+  title: "The Consistency of the Axiom of Choice and of the Generalized Continuum Hypothesis with the Axioms of Set Theory"
+  edition: null
+  year: 1940
+  publisher: Princeton University Press, Princeton (Annals of Mathematics Studies, No. 3)
+  isbn: null
+  notes: >-
+    Not held in references/. Bibliographic data as cited in the bibliography of
+    Willard, General Topology (work/refs/willard/text/back-bibliography.txt) and
+    of Counterexamples in Topology, 2nd ed. (which gives the title "The
+    Consistency of the Continuum Hypothesis", Annals of Math Studies No. 3,
+    Princeton University Press, 1940); Willard's historical notes
+    (back-historical-notes.txt) credit it with the consistency of the
+    (generalized) continuum hypothesis with the axioms of set theory.
+
+- id: cohen-1963
+  kind: reference
+  authors:
+    - Paul J. Cohen
+  title: "The Independence of the Continuum Hypothesis"
+  edition: null
+  year: 1963
+  publisher: "Proceedings of the National Academy of Sciences of the U.S.A. 50, 1143-1148"
+  isbn: null
+  notes: >-
+    Not held in references/. Part II is Proc. Nat. Acad. Sci. U.S.A. 51,
+    105-110 (1964). Bibliographic data as cited in the bibliographies of
+    Willard, General Topology, and Counterexamples in Topology, 2nd ed. (MR 28
+    #1118 and #2962); Willard's historical notes credit Cohen with the
+    consistency of the negation of the continuum hypothesis.
+
+- id: nyikos-2007
+  kind: reference
+  authors:
+    - Peter Nyikos
+  title: "First countable, countably compact, noncompact spaces"
+  edition: null
+  year: 2007
+  publisher: "In: Open Problems in Topology II (E. Pearl, ed.), Elsevier, Amsterdam, pp. 217-224"
+  isbn: null
+  notes: >-
+    Not held in references/. Read as the author's PDF,
+    https://people.math.sc.edu/nyikos/1000.pdf (see
+    notes/slice-2-compactness-research.md, section 3). Problem 1 asks for a
+    ZFC example of a separable, first countable, countably compact,
+    noncompact Hausdorff space.
+
+- id: bardyla-nyikos-zdomskyy-2025
+  kind: reference
+  authors:
+    - Serhii Bardyla
+    - Peter Nyikos
+    - Lyubomyr Zdomskyy
+  title: "Countably compact extensions and cardinal characteristics of the continuum"
+  edition: null
+  year: 2025
+  publisher: "Journal of Symbolic Logic; preprint arXiv:2404.09004"
+  isbn: null
+  notes: >-
+    Not held in references/. Read online as arXiv:2404.09004v2 (see
+    notes/slice-2-compactness-research.md, section 3); cited for the current
+    status of Nyikos's problem (still open) and for Theorem 1.2 (under PFA
+    every normal first countable countably compact separable space is compact,
+    as reported there).
+
 - id: pi-base
   kind: pi-base
   authors:

@@ -1,0 +1,9 @@
+# Sets of axiom literals (axioms beyond ZFC and their negations, by id from content/axioms/) known
+# to be jointly consistent with ZFC, with the literature that shows it (content/README.md,
+# "Axioms"). Each entry: {axioms: [<literal>, ...] (at least two), references: [...], note?}.
+#
+# No completeness is aimed at: an entry is added only when a specific result on the site assumes
+# several axiom literals together. A single literal needs no entry (its axiom record cites its
+# consistency), and a set implied by one literal through Lean-verified axiom implications (general
+# theorems with `axiom_implication`) is covered by that literal's consistency.
+[]

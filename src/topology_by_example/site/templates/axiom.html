@@ -5,8 +5,9 @@
 {% block main %}
 <p class="kind">Axiom beyond ZFC</p>
 <h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ a.abbreviation }}){% endif %}</h1>
+{% if site.lean_href("axiom", rid, root) %}<p class="see-lean-line">{{ site.see_lean("axiom", rid, root, "See its statement in Lean") }}</p>{% endif %}
 <dl class="facts">
-  <div><dt>Consistency</dt><dd>{{ a.consistency }}</dd></div>
+  <div><dt>Consistency</dt><dd>{{ a.consistency }} The References below give the sources.</dd></div>
 </dl>
 <div class="prose">
 {{ site.body(a.body, a.path, root) }}
@@ -14,13 +15,23 @@
 {% set uses = site.axiom_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if uses.theorems or uses.spaces or uses["values"] %}
+  {% if uses.theorems or uses.spaces or uses["values"] or uses.problems %}
   <ul>
+  {% for p in uses.problems %}<li>Problem {{ site.link("problem", p, root) }}</li>{% endfor %}
   {% for t in uses.theorems %}<li>Theorem {{ site.link("theorem", t, root) }}</li>{% endfor %}
   {% for s in uses.spaces %}<li>Space {{ site.link("space", s, root) }}</li>{% endfor %}
   {% for s, p in uses["values"] %}<li>{{ site.link("space", s, root, fragment="p-" ~ p, text=site.name("space", s) ~ Markup(": ") ~ site.name("property", p)) }}</li>{% endfor %}
   </ul>
   {% else %}<p>Nothing uses it yet.</p>{% endif %}
 </section>
+{% if uses.relations or uses.consistency %}
+<section aria-labelledby="rel-h">
+  <h2 id="rel-h">Relations to other axioms</h2>
+  <ul>
+  {% for t in uses.relations %}<li>{{ site.link("theorem", t, root) }}</li>{% endfor %}
+  {% for r in uses.consistency %}<li>Jointly consistent with ZFC: {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.note %} ({{ r.note }}){% endif %}{% for ref in site.references(r) %}; {{ site.reference_html(ref) }}{% endfor %}</li>{% endfor %}
+  </ul>
+</section>
+{% endif %}
 {{ m.references(a) }}
 {% endblock %}

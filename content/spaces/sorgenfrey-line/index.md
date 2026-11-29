@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [51]
   pi-base: S000043
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.SorgenfreyLine
   module: TopologyByExample.Spaces.SorgenfreyLine

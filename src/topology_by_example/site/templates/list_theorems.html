@@ -13,6 +13,12 @@
 <ul class="theorems">{% for t in ots %}{{ m.theorem_item(t) }}{% endfor %}</ul>
 {% endif %}
 {% endfor %}
+{% set gts = ts|selectattr("kind", "equalto", "general")|list %}
+{% if gts %}
+<h2>General results</h2>
+<p>Results that are not implications between properties or statements about a construction: criteria, lemmas and classical theorems that proofs on other pages cite.</p>
+<ul class="theorems">{% for t in gts %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+{% endif %}
 <h2>Axioms beyond ZFC</h2>
 <p>Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}axioms/index.html">registry of axioms</a>.</p>
 {% endblock %}

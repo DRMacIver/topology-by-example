@@ -35,6 +35,7 @@ from topology_by_example.slices import (
     pretty,
     row_str,
     status_rollup,
+    slice_theorems,
     theory_projection_problems,
     unentailed_clauses,
 )
@@ -142,8 +143,126 @@ def test_slice_check_flags_missing_and_redundant_base(toy, copy):
     assert any("redundant base space(s) pair" in p for p in probs)
 
 
+TOY_AXIOM = """---
+name: Toy axiom
+consistency: cited
+lean: "True"
+references:
+  - {source: toy-book, locator: "p. 1", note: "consistency of the toy axiom"}
+  - {source: toy-book, locator: "p. 2", note: "consistency of the negation of the toy axiom"}
+---
+Toy.
+"""
+
+
+def _axiom(name: str, negation: bool = False) -> str:
+    neg = '  - {source: toy-book, locator: "p. 2", note: "consistency of the negation"}\n' if negation else ""
+    return (f'---\nname: {name}\nconsistency: cited\nlean: "True"\nreferences:\n'
+            f'  - {{source: toy-book, locator: "p. 1", note: "consistency"}}\n{neg}---\nToy.\n')
+
+
+def test_axiom_needs_lean_statement_and_consistency_references(copy):
+    write(copy / "axioms" / "bare.md", "---\nname: Bare\nconsistency: cited\n---\nToy.\n")
+    probs = validate_content(load_content(copy))
+    assert any("states itself in Lean" in p for p in probs)
+    assert any("cite the consistency of the axiom" in p for p in probs)
+
+
+def test_negated_axiom_needs_negation_reference(copy):
+    write(copy / "axioms" / "toy-axiom.md", _axiom("Toy"))
+    write(copy / "theorems" / "gamma-implies-beta.md",
+          "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\naxioms: [~toy-axiom]\nstatus: proved\n---\nx\n")
+    probs = validate_content(load_content(copy))
+    assert any("~toy-axiom is used" in p for p in probs)
+
+
+def test_joint_consistency(copy):
+    from topology_by_example.content import consistency_covered
+
+    write(copy / "axioms" / "ax-a.md", _axiom("A"))
+    write(copy / "axioms" / "ax-b.md", _axiom("B"))
+    write(copy / "axioms" / "ax-c.md", _axiom("C"))
+    write(copy / "theorems" / "gamma-implies-beta.md",
+          "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\naxioms: [ax-a, ax-b]\nstatus: proved\n---\nx\n")
+    c = load_content(copy)
+    assert any("not known to be jointly consistent" in p for p in validate_content(c))
+    # a recorded jointly consistent superset covers it
+    write(copy / "consistency.yaml",
+          "- {axioms: [ax-a, ax-b, ax-c], references: [{source: toy-book, locator: 'p. 3'}]}\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert consistency_covered(c, ["ax-a", "ax-c"]) and not consistency_covered(c, ["ax-a", "~ax-b"])
+    # or a single literal implying both, through Lean-verified axiom implications
+    (copy / "consistency.yaml").unlink()
+    for i, concl in enumerate(["ax-a", "ax-b"]):
+        write(copy / "theorems" / f"c-implies-{i}.md",
+              f"---\nname: C implies it\nkind: general\naxiom_implication: {{hypothesis: ax-c, conclusion: {concl}}}\n"
+              "status: lean\nlean: Foo.bar\n---\n## Statement\n\nC implies it.\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    # an unformalised implication does not count
+    p = copy / "theorems" / "c-implies-1.md"
+    p.write_text(p.read_text().replace("status: lean\nlean: Foo.bar\n", "status: proved\n"))
+    assert any("jointly consistent" in x for x in validate_content(load_content(copy)))
+
+
+def test_side_conditions(copy):
+    write(copy / "conditions.yaml", "- {id: nonempty, text: '{X} is nonempty', lean: Nonempty X}\n")
+    write(copy / "theorems" / "gamma-implies-beta.md",
+          "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\nconditions: [nonempty]\n"
+          "status: lean\nlean: Foo.thm\n---\nx\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    # not part of the slice's basis, and not applied to a space without the condition
+    assert "gamma-implies-beta" not in {t.id for t in slice_theorems(c, c.slices["toy"])}
+    assert space_row(c, "s001").contradictions == []  # s001 has gamma and not beta
+    # applied once the condition is established for the space: now it contradicts s001's values
+    p = copy / "spaces" / "s001" / "index.md"
+    p.write_text(p.read_text().replace("construction: base\n",
+                                       "construction: base\nconditions:\n  - {condition: nonempty, status: proved}\n"))
+    c = load_content(copy)
+    assert any("gamma-implies-beta is violated" in x for x in space_row(c, "s001").contradictions)
+    assert "[Nonempty X] :" in render(c)  # the condition is a hypothesis of the theorem's statement
+
+
+def test_general_theorem(copy):
+    write(copy / "theorems" / "big-theorem.md",
+          "---\nname: A general fact\nkind: general\nstatus: lean\nlean: Foo.bar\nconcerns: {properties: [alpha]}\n"
+          "---\n## Statement\n\nSomething.\n\n## Proof\n\nEasy. $\\blacksquare$\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    t = c.theorems["big-theorem"]
+    assert t.properties() == {"alpha"} and not c.implications() == []
+    assert "assert_standard_axioms Foo.bar" in render(c)
+    write(copy / "theorems" / "bad.md", "---\nname: Bad\nkind: general\nhypotheses: [alpha]\nstatus: proved\n---\nx\n")
+    assert any("not a field of a general theorem" in p for p in load_content(copy).problems)
+
+
+def test_problem_records(copy):
+    write(copy / "problems" / "toy-problem.md",
+          "---\nname: Toy problem\norigin: literature\nstatus: open\nstudies: [toy]\nproperties: [alpha]\n"
+          "combinations: [[alpha, ~beta]]\nreferences:\n  - {source: toy-book, locator: 'p. 9'}\n---\n"
+          "## Statement\n\nIs there such a space?\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert c.open_problems["toy-problem"].combinations == ((("alpha", True), ("beta", False)),)
+    write(copy / "problems" / "bad-problem.md",
+          "---\nname: Bad\norigin: literature\nstatus: solved-here\n---\nNo statement.\n")
+    probs = validate_content(load_content(copy))
+    assert any("settled_by" in p for p in probs) and any("cites it in 'references'" in p for p in probs)
+    assert any("'## Statement'" in p for p in probs)
+
+
+def test_in_progress_slice_field(copy):
+    p = copy / "slices" / "toy.md"
+    p.write_text(p.read_text().replace("top_space: top\n", "top_space: top\nin_progress: true\nlean_name: Toy2\n"))
+    c = load_content(copy)
+    assert c.slices["toy"].in_progress and c.published_slices() == {}
+    assert slice_lean_name(c.slices["toy"]) == "Toy2"
+
+
 def test_independent_pair(copy):
-    write(copy / "axioms" / "toy-axiom.md", "---\nname: Toy axiom\nconsistency: cited\n---\nToy.\n")
+    write(copy / "axioms" / "toy-axiom.md", TOY_AXIOM)
     write(copy / "spaces" / "s001" / "index.md",
           "---\nname: s001\nconstruction: base\nrequires: [toy-axiom]\nlean: null\n---\nNeeds the axiom.\n")
     write(copy / "theorems" / "gamma-implies-beta.md",

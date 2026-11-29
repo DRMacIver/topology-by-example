@@ -56,6 +56,7 @@ from .content import (
     Theorem,
     book_claims,
     cell_json,
+    consistency_covered,
     evaluate,
     expr_json,
     expr_spaces,
@@ -106,10 +107,12 @@ def parse_row(s: Slice, text: str) -> int:
 
 
 def slice_theorems(c: Content, s: Slice, zfc: bool = True) -> list[Theorem]:
-    """Implications all of whose properties are in the slice (ZFC ones, or the others)."""
+    """Unconditional implications all of whose properties are in the slice (ZFC ones, or the
+    others). Theorems with side conditions are not clauses about every space, so they are never
+    part of a slice's basis."""
     props = set(s.properties)
     return [t for t in c.theorems.values()
-            if t.kind == "implication" and t.properties() <= props and t.zfc == zfc]
+            if t.kind == "implication" and t.unconditional and t.properties() <= props and t.zfc == zfc]
 
 
 def violates(t: Theorem, s: Slice, row: int) -> bool:
@@ -292,8 +295,15 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
                 rep.problems.append(f"{rs}: {res.theorem} does not refute it")
         elif isinstance(res, Witness):
             _check_witness(c, s, r, res, rep)
+            if not consistency_covered(c, res.requires):
+                rep.problems.append(f"{rs}: the witness's axioms {', '.join(res.requires)} are not known to be "
+                                    "jointly consistent")
         else:
             _check_witness(c, s, r, res.witness, rep)
+            for side, lits in (("witness", res.witness.requires), ("refutation", res.refutation.axioms)):
+                if not consistency_covered(c, lits):
+                    rep.problems.append(f"{rs}: the axioms of the {side}, {', '.join(lits)}, are not known to be "
+                                        "jointly consistent")
             if not violates(c.theorems[res.refutation.theorem], s, r):
                 rep.problems.append(f"{rs}: {res.refutation.theorem} does not refute it")
     cons = consistent_rows(c, s)
@@ -331,7 +341,9 @@ def theory_projection_problems(c: Content, s: Slice) -> list[str]:
     from .pibase import And, Atom, Or, PiTheorem
 
     n = len(s.properties)
-    implications = [t for t in c.theorems.values() if t.kind == "implication" and t.zfc]
+    # Theorems with side conditions are left out: they constrain only the spaces satisfying the
+    # conditions, which are not properties, so they add no constraint among properties alone.
+    implications = [t for t in c.theorems.values() if t.kind == "implication" and t.zfc and t.unconditional]
     if all(t.properties() <= set(s.properties) for t in implications):
         return []
 
@@ -506,6 +518,7 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
     out = {
         "slice": s.id,
         "name": s.name,
+        "in_progress": s.in_progress,
         "properties": list(s.properties),
         "base_spaces": list(s.base_spaces),
         "spaces": _slice_spaces(c, s),

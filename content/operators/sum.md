@@ -20,5 +20,10 @@ A sum has each of the following properties exactly when both summands have it:
 [second countable](../theorems/sum-second-countable.md),
 [separable](../theorems/sum-separable.md),
 [Lindelöf](../theorems/sum-lindelof.md),
-[metrizable](../theorems/sum-metrizable.md) and
-[Hausdorff](../theorems/sum-t2.md).
+[metrizable](../theorems/sum-metrizable.md),
+[Hausdorff](../theorems/sum-t2.md),
+[compact](../theorems/sum-compact.md),
+[σ-compact](../theorems/sum-sigma-compact.md),
+[countably compact](../theorems/sum-countably-compact.md),
+[sequentially compact](../theorems/sum-sequentially-compact.md) and
+[weakly locally compact](../theorems/sum-weakly-locally-compact.md).

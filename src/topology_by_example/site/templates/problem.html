@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set p = rec %}
+{% block title %}{{ site.plain("problem", rid) }}{% endblock %}
+{% block main %}
+<p class="kind">Problem</p>
+<h1>{{ site.name("problem", rid) }}</h1>
+<dl class="facts">
+  <div><dt>Status</dt><dd>{{ site.problem_status_text(p.status) }}{% if p.settled_by %}: {{ site.renderer.inline(p.settled_by, "problem " ~ rid) }}{% endif %}</dd></div>
+  <div><dt>Origin</dt><dd>{% if p.origin == "literature" %}From the literature (see the References){% else %}Arose here{% endif %}</dd></div>
+  {% if p.properties %}<div><dt>Properties</dt><dd>{% for q in p.properties %}{{ site.link("property", q, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if p.combinations %}<div><dt>Combinations</dt><dd>{% for cl in p.combinations %}{% for q, v in cl %}{{ site.literal_html(q, v, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if p.axioms %}<div><dt>Axioms in known results</dt><dd>{% for a in p.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% set studies = p.studies|select("in", site.c.slices)|list %}
+  {% if studies %}<div><dt>Studies</dt><dd>{% for s in studies %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+</dl>
+<div class="prose">
+{{ site.body(p.body, p.path, root) }}
+</div>
+{{ m.references(p) }}
+{% endblock %}

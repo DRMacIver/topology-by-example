@@ -1,7 +1,7 @@
 # The canonical layer
 
 `content/` is our own body of knowledge: properties, spaces, operators on spaces, theorems,
-axioms beyond ZFC and slices. Each item is a Markdown file with YAML front matter (structured
+axioms beyond ZFC, slices (studies) and open problems. Each item is a Markdown file with YAML front matter (structured
 fields) and a Markdown + LaTeX body (prose, in our own words). The sources under
 `data/sources/` (the two editions of *Counterexamples in Topology*, the π-Base snapshot) are
 evidence cited by this layer, never truth: every value and theorem carries a **verification
@@ -37,6 +37,9 @@ operators/<id>.md
 theorems/<id>.md
 axioms/<id>.md
 slices/<id>.md
+problems/<id>.md
+conditions.yaml               side conditions theorems may carry ("X is nonempty")
+consistency.yaml              sets of axiom literals known to be jointly consistent
 ```
 
 ## Verification status
@@ -139,6 +142,7 @@ constraint, the theorems that give it and the affected rows.
 | `cross_ids` | `steen-seebach`: list of book example numbers; `pi-base`: `S000000` (checked against the book--π-Base crosswalk) |
 | `construction` | `base`, or `{operator: <operator id>, args: [<space id>, ...]}` |
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
+| `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
 | `lean` | `null` until formalised, else `{type: <Lean type with its topology instance>, module: <module>}` |
 
 Body: a self-contained definition and a short description.
@@ -199,8 +203,8 @@ pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a 
 
 Common fields: `name` (the statement in words), `kind`, `axioms` (list of axiom literals; empty or
 absent = ZFC), `status`, `lean`, `lean_proof`, `cross_ids` (`pi-base`: list of `T000000` ids
-whose chain proves it; `mathlib`: a declaration recorded in the Mathlib crosswalk), `sources`.
-Body: the statement and a prose proof.
+whose chain proves it; `mathlib`: a declaration recorded in the Mathlib crosswalk), `sources`,
+`conditions` (side conditions, below). Body: the statement and a prose proof.
 
 A slice's implications should be the mathematically basic facts about its properties, not
 whatever irredundant clause set a SAT projection produces. If the natural proof of a theorem goes
@@ -211,6 +215,18 @@ countable").
 
 - `kind: implication`: `hypotheses` (non-empty list of literals `<property id>` or
   `~<property id>`) and `conclusion` (a literal, or `false`). Stated for an arbitrary space.
+- `kind: general`: any other result: a criterion, a lemma, a classical theorem (Tychonoff's
+  theorem, "continuous images of compact spaces are compact"). It has no structured statement:
+  the body states it in a `## Statement` section (required) and proves it. Optional `concerns:
+  {properties: [...], operators: [...], spaces: [...]}` names what it is about (cross-links on
+  the site), and `axiom_implication: {hypothesis: <axiom literal>, conclusion: <axiom literal>}`
+  marks a relation between axioms (see "Axioms"). With status `lean`, `lean` names the
+  declaration that proves it (no `instance`, no `lean_proof`); the generated check confirms that
+  the declaration exists and depends only on the standard axioms (`assert_standard_axioms`), but
+  it cannot compare the prose statement with the declaration's: **that the page states exactly
+  what the Lean declaration says (no more, no less: the same hypotheses, the same direction) is
+  the content checker's responsibility.** General theorems are never used by the derivation of
+  rows; proofs on space and theorem pages cite them by link.
 - `kind: transfer`: how a property of an operator's result relates to its arguments' properties.
   `operator`, and either the shorthand `rule` + `property`, or explicit `clauses`:
   - `rule: iff-all`: the result has the property iff every argument has it;
@@ -218,21 +234,102 @@ countable").
   - `clauses`: a list of disjunctions of literals `[~]result.<property id>` or
     `[~]argN.<property id>`; the shorthands expand to these.
 
+### Side conditions
+
+A theorem may carry hypotheses that are not properties, such as "$X$ is nonempty". They are
+registered in `conditions.yaml` as `{id, text, lean}`: `text` is the reader-facing wording with
+`{X}` for the space, `lean` a Lean proposition in the space variable `X` (e.g. `Nonempty X`). A
+theorem lists them in `conditions`: condition ids for an implication, `argN.<id>` or
+`result.<id>` for a transfer theorem. The generated check adds each as a hypothesis of the
+theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).
+
+The derivation engine applies a theorem with conditions to a space **only if the space records
+every condition as established** (its `conditions` field, with a status and, for `lean`, a Lean
+proof); the derived value's status is the weakest of the theorem's and the conditions'.
+Conditions are never derived. Such a theorem is not a clause about every space, so it is never
+part of a slice's implication basis and is left out of the projected theory that the slice check
+compares with the basis (leaving it out can only weaken what the content entails, so the guard
+stays sound).
+
 ## Axioms: `axioms/<id>.md`
 
-A registry of axioms beyond ZFC: `name`, `abbreviation`, `consistency` (the cited consistency
-results). `axioms`/`requires`/`cases` refer to these by id; `~<id>` is the negation.
+Axioms beyond ZFC are first-class records, kept so that independence results stay under
+control: the project does no forcing of its own, so every consistency claim is cited. **An axiom
+gets a record only when a specific result on the site needs it**, and only if both of these
+hold:
+
+- its statement can be formalised in Lean: `lean` is the statement as a proposition (or a
+  definition of our library under `lean/TopologyByExample/Axioms/`), checked to elaborate by the
+  generated file; its consistency is *not* formalised;
+- the literature proves its consistency relative to ZFC: `references` must include one with a
+  `note` starting "consistency" citing a bibliography entry of kind `reference`, and, if the
+  negation `~<id>` is used anywhere (a theorem's `axioms`, a space's `requires`, a value's
+  `cases`, a problem's `axioms`), another with a note starting "consistency of the negation".
+  So an independence claim always rests on two citations.
+
+Fields: `name`, `abbreviation`, `consistency` (one line, in words), `lean`, `references`. Body:
+the statement (style guide, "Axiom"). Results that depend on an axiom state it as a hypothesis in
+Lean (`axiom statement → …`) and list it in `axioms`/`requires`/`cases` by id (`~<id>` is the
+negation). Relations between axioms (one implies another) are general theorems with
+`axiom_implication`, Lean-verified. The site shows each axiom with its Lean statement, its
+consistency references, its relations and everything that uses it.
+
+### Joint consistency: `consistency.yaml`
+
+A result that assumes **more than one** axiom literal needs them to be jointly consistent with
+ZFC. `consistency.yaml` lists such sets: `{axioms: [<literal>, ...] (at least two), references:
+[...], note?}`. A set of literals is *covered* if it is empty; if it is a single literal whose
+consistency its axiom record cites; if it is contained in a recorded set; or if every literal in
+it follows, through Lean-verified axiom implications (and their contrapositives), from one
+covered literal or recorded set (so the consistency of CH gives that of everything CH implies,
+with no further citation). `content check` fails if a theorem's `axioms`, a space's `requires`,
+a value's case, or the witness or refutation of a slice row (both sides of an independent row)
+assumes an uncovered set. A problem's `axioms` list separate hypotheses of separate known
+results and is not checked jointly.
+
+**No completeness is aimed at here**, in contrast with the properties: we do not try to map which
+axioms imply which or which sets are consistent. A relation or a joint-consistency record is
+added only when a specific result needs it.
+
+## Open problems: `problems/<id>.md`
+
+Open problems met by the project, from the literature or arising here, and ones since solved.
+They are not Lean results, so the site shows them in every build (a list page and a page each);
+they are tackled where encountered, but solving them is not the aim.
+
+| field | |
+|---|---|
+| `name` | display name |
+| `origin` | `literature` (cited in `references`, required) or `here` |
+| `status` | `open`, `solved-here` or `solved-elsewhere` |
+| `settled_by` | for a solved problem only (required then): what settles it, in a sentence |
+| `axioms` | axiom literals under which conditional results are known (each needs its axiom record) |
+| `studies` | the slices it affects (it may matter only when they are combined) |
+| `properties` | the properties it concerns |
+| `combinations` | the combinations it decides, each a list of property literals |
+| `notes` | paths under `notes/` to working notes on attempts (they must exist) |
+| `references` | the literature |
+
+Body: `## Statement` (required), then what is known (conditional results, with the axioms they
+use) and why it matters here, in reader terms.
 
 ## Slices: `slices/<id>.md`
 
 `name`; `properties` (ordered: a *row* is a string with one `1`/`0` per property in this order);
-`base_spaces` (the base library); `top_space` (one of them, with the all-true row); `lean`
+`base_spaces` (the base library); `top_space` (one of them, with the all-true row);
+`in_progress` (optional, default false): the slice is work in progress, checked like any other
+but **left out of publishing builds** of the site (its properties that no published slice lists
+are then not columns of the published grid; its Lean-verified spaces and theorems may still
+appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
+*published* slice is fully verified"); `lean_name` (optional): the Lean name of the slice's
+hand-written module and namespace under `TopologyByExample.Slices` (default from the id, `s1` →
+`S1`; the compactness study uses `S2`); `lean`
 (optional, absent or null until formalised): the Lean proof of the slice's algorithm, as
 `{module: <Lean module>, correctness: <declaration>, completeness: <declaration>}`, all three
 required. `correctness` must state that the Lean algorithm's outcome on every row is correct (for
 some base library in `Type`), and `completeness` that, in every universe, a row is realised by a
 space iff it satisfies the slice's clauses. Setting it needs the hand-written slice module
-`lean/TopologyByExample/Slices/<Id>.lean` (`s1` → `S1`), which the generated `SliceCheck.lean`
+`lean/TopologyByExample/Slices/<LeanName>.lean`, which the generated `SliceCheck.lean`
 checks against the content; that file imports `module` and checks both statements and that they
 use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The status
 roll-up reports it under `algorithm`. Body: what the slice shows. Tables are derived, not stored.
@@ -265,7 +362,10 @@ which states every `lean`-status theorem and value from the content (property ex
 instantiated at the space's Lean type or the operator's construction) and proves it by the named
 declaration or instance search; `lake build` checks it. Facts are checked like any other value.
 A theorem's named declaration takes the hypotheses that are type classes by instance search and
-the others (e.g. a secondary property stated as a formula), in order, as explicit arguments.
+the others (e.g. a secondary property stated as a formula), in order, as explicit arguments,
+followed by its side conditions (classes by instance search, others explicit). General theorems
+are checked for existence and standard axioms only; axioms' statements are elaborated; space
+conditions with status `lean` are proved at the space's type.
 Property expressions are elaborated with `open Set Filter Topology Cardinal`, as in the Mathlib
 crosswalk. Hand-written Lean that the content names
 lives under `lean/TopologyByExample/{Operators,Spaces,Theorems}/` and is imported by the

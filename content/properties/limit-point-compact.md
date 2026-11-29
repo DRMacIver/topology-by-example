@@ -1,0 +1,24 @@
+---
+name: Limit point compact
+aliases: [weakly countably compact]
+role: secondary
+cross_ids:
+  steen-seebach: weakly-countably-compact
+  pi-base: P000021
+lean: "∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)"
+references:
+  - {source: steen-seebach-2e, locator: "p. 19", note: "calls this property \"weakly countably compact\""}
+---
+## Definition
+
+A space $X$ is **limit point compact** if every infinite subset of $X$ has an
+accumulation point: a point $x$ every neighbourhood of which contains a point
+of the subset other than $x$.
+
+Equivalently, every closed discrete subset of $X$ is finite. A subset has no
+accumulation point exactly when it is closed and discrete (see
+[countable extent](countable-extent.md), where this is shown).
+
+## Conventions
+
+- Some authors call this property "weakly countably compact".

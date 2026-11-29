@@ -6,13 +6,14 @@
 <p class="kind">Theorem</p>
 <h1>{{ site.name("theorem", rid) }}</h1>
 
-<p class="statement">{{ site.statement_html(t, root) }}</p>
+{% if t.kind != "general" %}<p class="statement">{{ site.statement_html(t, root) }}</p>{% endif %}
 {% if site.lean_href("theorem", rid, root) %}<p class="see-lean-line">{{ site.see_lean("theorem", rid, root) }}</p>{% endif %}
 
 <dl class="facts">
   {% if t.status != "lean" %}<div><dt>Status</dt><dd>{{ site.draft_html(t.status) }}</dd></div>{% endif %}
   <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
   {% if t.kind == "transfer" %}<div><dt>Construction</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
+  {% if t.kind == "general" and (t.concerns.get("properties") or t.concerns.get("operators")) %}<div><dt>Concerns</dt><dd>{% for p in t.concerns.get("properties", ()) %}{{ site.link("property", p, root) }}{% if not loop.last or t.concerns.get("operators") %}, {% endif %}{% endfor %}{% for o in t.concerns.get("operators", ()) if site.listed("operator", o) %}{{ site.link("operator", o, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 
 <div class="prose">
@@ -22,7 +23,7 @@
 {% set uses = site.theorem_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used yet.</p>{% endif %}
+  {% if t.kind == "general" %}<p>A general result: proofs on other pages cite it by link.</p>{% elif not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used yet.</p>{% endif %}
   {% for sid, rvs in uses.refuted_by_slice %}
   <h3>Combinations it rules out</h3>
   <p>In the table of {{ site.link("slice", sid, root) }}, this is the theorem cited for {{ rvs|length }} impossible combination{{ "s" if rvs|length != 1 }} of the properties:</p>

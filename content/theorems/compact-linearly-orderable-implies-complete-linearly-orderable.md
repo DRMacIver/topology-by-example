@@ -1,7 +1,8 @@
 ---
 name: Nonempty compact linearly orderable spaces are completely linearly orderable
 kind: implication
-hypotheses: [compact, linearly-orderable, ~empty]
+hypotheses: [compact, linearly-orderable]
+conditions: [nonempty]
 conclusion: complete-linearly-orderable
 axioms: []
 status: lean

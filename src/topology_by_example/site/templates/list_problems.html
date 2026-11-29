@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Open problems{% endblock %}
+{% block main %}
+<h1>Open problems</h1>
+<p>Questions met in working out which combinations of properties occur: open problems from the literature, problems that arose here, and problems that have since been solved.</p>
+<ul>{% for p in site.problems_sorted() %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span></li>{% else %}<li>None yet.</li>{% endfor %}</ul>
+{% endblock %}

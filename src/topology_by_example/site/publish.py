@@ -25,6 +25,26 @@ from ..content import Content, Expr, evaluate, space_row
 from ..slices import Independent, Refuted, Unresolved, Witness
 
 
+def publishable(c: Content) -> Content:
+    """The content a publishing build starts from: without the slices that are in progress, and
+    with the main properties that only in-progress slices list demoted to secondary (so that they
+    are not columns of the published grid, and a published space need not be settled on them; its
+    Lean-verified values of them are shown as facts). Spaces, theorems and values are unchanged:
+    the Lean-only rule then decides what of them is listed."""
+    in_progress = {sid for sid, s in c.slices.items() if s.in_progress}
+    if not in_progress:
+        return c
+    published_props = {p for s in c.slices.values() if not s.in_progress for p in s.properties}
+    progress_props = {p for sid in in_progress for p in c.slices[sid].properties}
+    props = {pid: (dataclasses.replace(p, role="secondary")
+                   if p.main and pid in progress_props and pid not in published_props else p)
+             for pid, p in c.properties.items()}
+    out = dataclasses.replace(c, properties=props,
+                              slices={sid: s for sid, s in c.slices.items() if sid not in in_progress})
+    out._rows.clear()
+    return out
+
+
 def lean_only(c: Content) -> Content:
     """A copy of ``c`` with only Lean-verified theorems and directly proved values."""
     spaces = {
@@ -32,8 +52,8 @@ def lean_only(c: Content) -> Content:
         for sid, sp in c.spaces.items()
     }
     theorems = {tid: t for tid, t in c.theorems.items() if t.status == "lean"}
-    return Content(c.root, dict(c.properties), dict(c.operators), dict(c.axioms), spaces, theorems,
-                   dict(c.slices), list(c.problems))
+    return dataclasses.replace(c, spaces=spaces, theorems=theorems, properties=dict(c.properties),
+                               slices=dict(c.slices), problems=list(c.problems))
 
 
 @dataclass
@@ -47,6 +67,7 @@ class Exclusions:
     rows_open: list[tuple[str, str]] = field(default_factory=list)  # (slice, row)
     unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
     links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
+    in_progress: list[str] = field(default_factory=list)  # slices in progress, left out of the build
 
     @property
     def unverified(self) -> bool:
@@ -67,6 +88,8 @@ class Exclusions:
             if items:
                 out.append(f"excluded {len(items)} {label}:")
                 out += [f"  {i}: {why}" for i, why in items]
+        if self.in_progress:
+            out.append(f"left out {len(self.in_progress)} slice(s) in progress: {', '.join(self.in_progress)}")
         if self.links:
             out.append(f"{len(self.links)} body link(s) to excluded items shown as plain text:")
             out += [f"  {w} -> {t}" for w, t in self.links]

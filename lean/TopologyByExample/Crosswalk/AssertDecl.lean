@@ -7,6 +7,7 @@ module
 
 public meta import Lean.Elab.Command
 public meta import Lean.Meta.Instances
+public meta import Lean.Util.CollectAxioms
 
 /-!
 # `assert_decl`: checking the kind and home of a declaration
@@ -30,6 +31,10 @@ module. The kinds are
   from another module may appear as an axiom-like constant; any such constant whose type is a
   proposition counts as a theorem);
 * `instance`: a declaration registered as an instance (definition or theorem).
+
+The command `assert_standard_axioms n` fails unless the declaration `n` depends only on Lean's
+standard axioms (`propext`, `Classical.choice`, `Quot.sound`; any subset of them). The generated
+content check uses it for the content's general theorems, whose statements are given in prose.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -69,5 +74,17 @@ elab (name := assertDecl) "assert_decl " id:ident kind:str mod:ident : command =
   let home := env.header.moduleNames[idx.toNat]!
   unless home == mod.getId do
     throwError "{n} is defined in {home}, not in {mod.getId}"
+
+/-- The axioms a result of the project may depend on: Lean's standard three. -/
+def standardAxioms : List Name := [``propext, ``Classical.choice, ``Quot.sound]
+
+/-- `assert_standard_axioms n` fails unless the declaration `n` exists and depends only on the
+standard axioms `propext`, `Classical.choice` and `Quot.sound`. -/
+elab (name := assertStandardAxioms) "assert_standard_axioms " id:ident : command => do
+  let n ← liftCoreM <| realizeGlobalConstNoOverloadWithInfo id
+  let axioms ← liftCoreM <| Lean.collectAxioms n
+  let bad := axioms.filter (· ∉ standardAxioms)
+  unless bad.isEmpty do
+    throwError "{n} depends on non-standard axioms: {bad.toList}"
 
 end TopologyByExample.Crosswalk

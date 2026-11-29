@@ -587,3 +587,35 @@ def test_no_internal_ids_in_fixture_pages(built):
     for p in built.out.rglob("*.html"):
         html = p.read_text(encoding="utf-8")
         assert "<code>" not in html.split("<main", 1)[1], p
+
+
+def _with_study_in_progress(tmp_path) -> Path:
+    """The Lean-verified fixture plus a study in progress, over a main property (delta) that only
+    it lists and that nothing settles yet."""
+    content = leanify(_copy_fixture(tmp_path))
+    (content / "properties" / "delta.md").write_text("---\nname: Delta\n---\n## Definition\n\nDelta.\n")
+    (content / "slices" / "later.md").write_text(
+        "---\nname: Later study\nproperties: [alpha, delta]\nbase_spaces: [top, s011]\ntop_space: top\n"
+        "in_progress: true\n---\nA study in progress.\n")
+    return content
+
+
+def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
+    content = _with_study_in_progress(tmp_path)
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    out = res.out
+    assert not (out / "slices" / "later.html").exists()
+    assert (out / "slices" / "toy.html").is_file() and res.site.featured == "toy"
+    assert (out / "properties" / "delta.html").is_file()  # properties are always listed
+    assert "delta" not in res.site.c.main_properties  # but not a column of the published grid
+    assert res.exclusions.in_progress == ["later"]
+    assert check_site(out) == []
+
+
+def test_study_in_progress_is_in_drafts_builds(tmp_path):
+    content = _with_study_in_progress(tmp_path)
+    res = build_site(tmp_path / "site", content, SiteConfig(drafts=True), with_sources=False)
+    assert (res.out / "slices" / "later.html").is_file()
+    assert res.site.featured == "toy"
+    # in a drafts build the unsettled study shows open rows; --strict is about published studies
+    assert res.exclusions.rows_open or res.exclusions.rows_expected

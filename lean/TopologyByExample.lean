@@ -10,13 +10,17 @@ public import TopologyByExample.Slices.Basic
 public import TopologyByExample.Slices.Horn
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S1.Complete
+public import TopologyByExample.Slices.S2
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.OrderTopology

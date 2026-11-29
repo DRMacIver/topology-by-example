@@ -10,7 +10,7 @@ import pytest
 from topology_by_example.content import CONTENT_DIR, facts, iter_records, load_content
 from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
-from topology_by_example.site import build_site
+from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site.check import check_site, external_resources
 from topology_by_example.slices import Witness, check_slice, parse_row, pretty
 
@@ -35,11 +35,19 @@ def test_self_contained(built):
 
 
 def test_every_record_has_a_page(built, content):
-    for d, table in (("properties", content.properties), ("spaces", content.spaces),
-                     ("theorems", content.theorems), ("operators", content.operators),
-                     ("axioms", content.axioms), ("slices", content.slices)):
+    """Every listed record has a page; properties, constructions, axioms and problems are always
+    listed; a study in progress and anything not Lean-verified is left out of a publishing build."""
+    c = built.site.c
+    for d, table in (("properties", content.properties), ("spaces", c.spaces),
+                     ("theorems", c.theorems), ("operators", content.operators),
+                     ("axioms", content.axioms), ("slices", c.slices), ("problems", content.open_problems)):
         for rid in table:
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
+    for sid, s in content.slices.items():
+        assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
+    assert not (built.out / "spaces" / "omega-one.html").exists()  # not yet Lean-verified
+    assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
+    assert (built.out / "problems" / "index.html").is_file()
 
 
 def test_front_page_row_table(built, content):
@@ -64,9 +72,11 @@ def test_front_page_row_table(built, content):
 
 
 def test_every_cell_is_on_its_space_page(built, content):
-    for sid in content.spaces:
+    c = built.site.c
+    assert "compact" not in c.main_properties  # main only in the study in progress
+    for sid in c.spaces:
         html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-        for pid in content.main_properties:
+        for pid in c.main_properties:
             assert f'id="p-{pid}"' in html
         for cell in built.site.shown_facts[sid]:
             assert f'id="p-{cell.property}"' in html
@@ -107,8 +117,10 @@ def test_every_lean_field_resolves(built, content):
     """Every lean-status theorem and value, every space with a Lean type and every slice's Lean
     theorems has a "See it in Lean" target: an anchor of a declaration block on a Lean page."""
     site = built.site
+    content = site.c
     pages = _lean_pages(built)
     keys = [("theorem", t) for t, x in content.theorems.items() if x.status == "lean"]
+    keys += [("axiom", a) for a in content.axioms]
     keys += [("value", f"{s}/{p}") for s, sp in content.spaces.items() for p, v in sp.values.items() if v.status == "lean"]
     keys += [("space", s) for s, sp in content.spaces.items() if sp.lean]
     keys += [(f"slice-{r}", s) for s, sl in content.slices.items() if sl.lean for r in ("correctness", "completeness")]
@@ -122,8 +134,13 @@ def test_every_lean_field_resolves(built, content):
     t = content.theorems["complete-linearly-orderable-implies-compact"]
     assert site.lean_links[("theorem", t.id)][1] == t.lean
     # results proved by instance search land on their statement in the generated check
-    assert site.lean_links[("theorem", "compact-implies-lindelof")] == (
-        "lean/Generated/ContentCheck.html", "check-compact-implies-lindelof")
+    assert site.lean_links[("theorem", "compact-implies-sigma-compact")] == (
+        "lean/Generated/ContentCheck.html", "check-compact-implies-sigma-compact")
+    # a general theorem proved by a Mathlib declaration lands on its check, ours on the declaration
+    assert site.lean_links[("theorem", "tychonoff")] == ("lean/Generated/ContentCheck.html", "check-tychonoff")
+    assert site.lean_links[("theorem", "first-countable-linear-order-criterion")][1] == \
+        "TopologyByExample.firstCountableTopology_of_countable_cofinal"
+    assert site.lean_links[("axiom", "ch")] == ("lean/Generated/ContentCheck.html", "check-ch")
     assert site.lean_links[("space", "k-topology")][1] == "TopologyByExample.KTopology"
 
 
@@ -138,7 +155,8 @@ def test_see_it_in_lean_links_resolve(built):
                 assert f'<section class="lean-decl" id="{unquote(frag)}"' in target.read_text(encoding="utf-8"), (p, href)
             n += 1
     assert n > 80
-    for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-lindelof.html",
+    for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
+                "theorems/tychonoff.html", "axioms/ch.html",
                 "index.html", "slices/s1.html", "properties/lindelof.html"):
         assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
 
@@ -167,8 +185,9 @@ def _ref_items(html: str) -> list[str] | None:
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "operators",
-             "Axiom": "axioms", "Slice": "slices"}
+             "Axiom": "axioms", "Slice": "slices", "Problem": "problems"}
     checked = 0
+    content = built.site.c
     for rec in iter_records(content):
         kind = type(rec).__name__
         refs = record_references(rec, ctx)
@@ -290,6 +309,22 @@ def test_no_source_comparison_outside_errata(built):
         html = p.read_text(encoding="utf-8")
         for marker in ("What the sources say", "Chart", "disagree", "≠", "deduced", "π-Base:"):
             assert marker not in html, (p.name, marker)
+
+
+def test_general_theorems_and_conditions_on_pages(built):
+    index = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert ">General results</h2>" in index and "theorems/tychonoff.html" in index.replace("../", "")
+    page = (built.out / "theorems" / "compact-linearly-orderable-implies-complete-linearly-orderable.html")
+    assert "Assume that" in page.read_text(encoding="utf-8")
+    nyikos = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
+    assert "Open" in nyikos and 'href="../axioms/ch.html"' in nyikos
+
+
+def test_drafts_build_includes_the_study_in_progress(tmp_path):
+    res = build_site(tmp_path / "drafts", config=SiteConfig(drafts=True))
+    assert (res.out / "slices" / "compactness.html").is_file()
+    assert (res.out / "spaces" / "omega-one.html").is_file()
+    assert res.site.featured == "s1"
 
 
 def test_real_site_is_fully_verified(built):

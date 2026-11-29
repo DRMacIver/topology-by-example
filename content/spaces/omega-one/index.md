@@ -1,0 +1,48 @@
+---
+name: First uncountable ordinal
+aliases: ["ω₁", "open ordinal space [0, Ω)", "the space of countable ordinals"]
+cross_ids:
+  steen-seebach: [42]
+  pi-base: S000035
+construction: base
+lean: null
+references:
+  - {source: steen-seebach-2e, locator: "Example 42", note: "as the open ordinal space [0, Ω)"}
+---
+## Definition
+
+Let $\omega_1$ be the first uncountable ordinal: the set of countable ordinals,
+well ordered by $<$. The space $\omega_1$ carries the order topology, with
+subbase the rays $\{s : s < \beta\}$ and $\{s : s > \alpha\}$. For
+$\alpha \le \beta$ write $[\alpha, \beta] = \{s : \alpha \le s \le \beta\}$ and
+$[0, \beta) = \{s : s < \beta\}$.
+
+Two facts about $\omega_1$ are used throughout. Every $\alpha < \omega_1$ is a
+countable ordinal, so $[0, \alpha]$ is countable. And every countable set
+$A \subseteq \omega_1$ is bounded: its supremum $\sup A$ is a countable union of
+countable sets, hence countable, so $\sup A < \omega_1$.
+
+Each $[0, \alpha]$ is open, being the ray $\{s : s < \alpha + 1\}$.
+
+## Description
+
+The space is [linearly orderable](linearly-orderable.md), hence Hausdorff, by
+the theorem that
+[linearly orderable spaces are Hausdorff](../../theorems/linearly-orderable-implies-t2.md);
+[first countable](first-countable.md); [ω-bounded](omega-bounded.md), hence
+countably compact, since
+[ω-bounded spaces are countably compact](../../theorems/omega-bounded-implies-countably-compact.md);
+[weakly locally compact](weakly-locally-compact.md); and
+[not compact](compact.md). So it is not separable, since
+[separable ω-bounded spaces are compact](../../theorems/separable-omega-bounded-implies-compact.md),
+and not Lindelöf, since
+[countably compact Lindelöf spaces are compact](../../theorems/lindelof-countably-compact-implies-compact.md).
+It is sequentially compact, because
+[first countable spaces are Fréchet–Urysohn](../../theorems/first-countable-implies-frechet-urysohn.md),
+[Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md)
+and
+[sequential countably compact spaces are sequentially compact](../../theorems/sequential-countably-compact-implies-sequentially-compact.md);
+hence it is not metrizable, since
+[sequentially compact metrizable spaces are compact](../../theorems/metrizable-sequentially-compact-implies-compact.md).
+So a sequentially compact, first countable, weakly locally compact Hausdorff
+space need not be compact.

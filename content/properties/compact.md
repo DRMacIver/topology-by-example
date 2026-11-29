@@ -1,7 +1,6 @@
 ---
 name: Compact
 aliases: [quasi-compact]
-role: secondary
 cross_ids:
   steen-seebach: compact
   pi-base: P000016

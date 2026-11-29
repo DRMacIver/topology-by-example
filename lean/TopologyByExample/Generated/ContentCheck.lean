@@ -11,9 +11,12 @@ public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.OrderTopology
@@ -52,12 +55,15 @@ namespace TopologyByExample.Generated.ContentCheck
 assert_decl CompactSpace "class" Mathlib.Topology.Defs.Filter
 assert_decl Countable "class" Mathlib.Basic.Countable.Defs
 assert_decl Countable.LindelofSpace "instance" Mathlib.Topology.Compactness.Lindelof
+assert_decl CountablyCompactSpace "class" Mathlib.Topology.Compactness.CountablyCompact
 assert_decl DiscreteTopology "class" Mathlib.Topology.Order
 assert_decl FirstCountableTopology "class" Mathlib.Topology.Bases
 assert_decl LindelofSpace "class" Mathlib.Topology.Compactness.Lindelof
 assert_decl RegularSpace "class" Mathlib.Topology.Separation.Regular
 assert_decl SecondCountableTopology "class" Mathlib.Topology.Bases
 assert_decl SecondCountableTopology.toHereditarilyLindelof "instance" Mathlib.Topology.Compactness.Lindelof
+assert_decl SeqCompactSpace "class" Mathlib.Topology.Defs.Sequences
+assert_decl SigmaCompactSpace "class" Mathlib.Topology.Compactness.SigmaCompact
 assert_decl T2Space "class" Mathlib.Topology.Separation.Hausdorff
 assert_decl TopologicalSpace.Countable.to_separableSpace "instance" Mathlib.Topology.Bases
 assert_decl TopologicalSpace.DiscreteTopology.metrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
@@ -69,7 +75,7 @@ assert_decl TopologicalSpace.SeparableSpace "class" Mathlib.Topology.Bases
 assert_decl TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.t2Space_of_metrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl UniformSpace.secondCountable_of_separable "instance" Mathlib.Topology.UniformSpace.Cauchy
-assert_decl instLindelofSpaceOfCompactSpace "instance" Mathlib.Topology.Compactness.Lindelof
+assert_decl WeaklyLocallyCompactSpace "class" Mathlib.Topology.Defs.Filter
 
 /-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/
 
@@ -88,18 +94,24 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Countable X
+-- countably-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    CountablyCompactSpace X
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
--- empty
-example (X : Type u) [TopologicalSpace X] : Prop :=
-    IsEmpty X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
 -- first-countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FirstCountableTopology X
+-- frechet-urysohn
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    FrechetUrysohnSpace X
+-- limit-point-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)
 -- lindelof
 example (X : Type u) [TopologicalSpace X] : Prop :=
     LindelofSpace X
@@ -109,6 +121,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.MetrizableSpace X
+-- omega-bounded
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∀ s : Set X, s.Countable → IsCompact (closure s)
 -- regular
 example (X : Type u) [TopologicalSpace X] : Prop :=
     RegularSpace X
@@ -118,12 +133,34 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- separable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.SeparableSpace X
+-- sequential
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    SequentialSpace X
+-- sequentially-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    SeqCompactSpace X
+-- sigma-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    SigmaCompactSpace X
 -- t2
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T2Space X
+-- weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    WeaklyLocallyCompactSpace X
+
+/-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/
+
+-- ch
+example : Prop :=
+    Cardinal.continuum.{0} = Cardinal.aleph 1
 
 /-! ## Operators: each construction is a topological space -/
 
+-- countable-power
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (ℕ → X) :=
+    inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X × Y) :=
@@ -137,31 +174,47 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 
 -- arens-fort-space
 noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferInstance
+-- discrete-naturals
+noncomputable example : TopologicalSpace ℕ := inferInstance
 -- discrete-reals
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
 -- k-topology
 noncomputable example : TopologicalSpace TopologyByExample.KTopology := inferInstance
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
+-- omega-one: not formalised
+-- omega-one-power: not formalised
 -- one-point-space
 noncomputable example : TopologicalSpace Unit := inferInstance
+-- rationals
+noncomputable example : TopologicalSpace ℚ := inferInstance
 -- sierpinski-space
 noncomputable example : TopologicalSpace Prop := inferInstance
 -- sorgenfrey-line
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-plane
 noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) := inferInstance
+-- stone-cech-naturals
+noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 
 /-! ## Theorems with status `lean` -/
 
--- compact-implies-lindelof: Compact spaces are Lindelöf
+-- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
-    LindelofSpace X :=
+    CountablyCompactSpace X :=
+    inferInstance
+-- compact-implies-sigma-compact: Compact spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
+    SigmaCompactSpace X :=
+    inferInstance
+-- compact-implies-weakly-locally-compact: Compact spaces are weakly locally compact
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
+    WeaklyLocallyCompactSpace X :=
     inferInstance
 -- compact-linearly-orderable-implies-complete-linearly-orderable: Nonempty compact linearly orderable spaces are completely linearly orderable
-example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, letI := o; OrderTopology X) (h3 : ¬(IsEmpty X)) :
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [Nonempty X] :
     ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
-    TopologyByExample.exists_completeLinearOrder_of_compactSpace h2 h3
+    TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     CompactSpace X :=
@@ -170,6 +223,18 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, l
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     ∃ o : LinearOrder X, letI := o; OrderTopology X :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+-- continuous-image-compact: Continuous images of compact spaces are compact
+noncomputable example := @Function.Surjective.compactSpace
+assert_standard_axioms Function.Surjective.compactSpace
+-- continuous-image-countably-compact: Continuous images of countably compact sets are countably compact
+noncomputable example := @IsCountablyCompact.image
+assert_standard_axioms IsCountablyCompact.image
+-- continuous-image-separable: Continuous images of separable spaces are separable
+noncomputable example := @DenseRange.separableSpace
+assert_standard_axioms DenseRange.separableSpace
+-- countable-cover-by-half-open-intervals: Countably many half-open intervals cover a second countable linear order
+noncomputable example := @TopologyByExample.exists_countable_forall_mem_Ico
+assert_standard_axioms TopologyByExample.exists_countable_forall_mem_Ico
 -- countable-implies-lindelof: Countable spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     LindelofSpace X :=
@@ -178,6 +243,33 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 example (X : Type u) [TopologicalSpace X] [Countable X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- countable-implies-sigma-compact: Countable spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.sigmaCompactSpace_of_countable
+-- countable-power-compact: A countable power is compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    CompactSpace (ℕ → X) ↔ CompactSpace X :=
+    TopologyByExample.compactSpace_pi_nat_iff
+-- countable-power-first-countable: A countable power of a first countable space is first countable
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+    FirstCountableTopology (ℕ → X) :=
+    inferInstance
+-- countable-power-omega-bounded: status proved
+-- countable-power-t2: A countable power of a Hausdorff space is Hausdorff
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T2Space (ℕ → X) :=
+    inferInstance
+-- countable-power-weakly-locally-compact: status proved
+-- countable-product-sequentially-compact: status proved
+-- countably-compact-implies-limit-point-compact: Countably compact spaces are limit point compact
+example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
+    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.limitPointCompact_of_countablyCompactSpace
+-- discrete-compact-implies-finite: Compact discrete spaces are finite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
+    Finite X :=
+    finite_of_compact_of_discrete
 -- discrete-countable-extent-implies-countable: Discrete spaces with countable extent are countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
@@ -186,6 +278,14 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologicalSpace.MetrizableSpace X :=
     inferInstance
+-- discrete-implies-weakly-locally-compact: Discrete spaces are weakly locally compact
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    WeaklyLocallyCompactSpace X :=
+    inferInstance
+-- finite-implies-compact: Finite spaces are compact
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    CompactSpace X :=
+    Finite.compactSpace
 -- finite-implies-countable: Finite spaces are countable
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     Countable X :=
@@ -194,6 +294,28 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- first-countable-implies-frechet-urysohn: First countable spaces are Fréchet–Urysohn
+example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
+    FrechetUrysohnSpace X :=
+    inferInstance
+-- first-countable-linear-order-criterion: A criterion for first countability of linearly ordered spaces
+noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_cofinal
+assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cofinal
+-- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
+example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
+    SequentialSpace X :=
+    inferInstance
+-- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
+noncomputable example := @TopologyByExample.ProdLex.instCompleteLinearOrder
+assert_standard_axioms TopologyByExample.ProdLex.instCompleteLinearOrder
+-- limit-point-compact-implies-countable-extent: Limit point compact spaces have countable extent
+example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.countableExtent_of_limitPointCompact h1
+-- lindelof-countably-compact-implies-compact: Countably compact Lindelöf spaces are compact
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [CountablyCompactSpace X] :
+    CompactSpace X :=
+    LindelofSpace.compactSpace
 -- lindelof-implies-countable-extent: Lindelöf spaces have countable extent
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
@@ -202,6 +324,10 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- lindelof-weakly-locally-compact-implies-sigma-compact: Weakly locally compact Lindelöf spaces are σ-compact
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [WeaklyLocallyCompactSpace X] :
+    SigmaCompactSpace X :=
+    TopologyByExample.sigmaCompactSpace_of_lindelofSpace_of_weaklyLocallyCompactSpace
 -- linearly-orderable-implies-t2: Linearly orderable spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
     T2Space X :=
@@ -218,6 +344,18 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     T2Space X :=
     inferInstance
+-- metrizable-sequentially-compact-implies-compact: Sequentially compact metrizable spaces are compact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [SeqCompactSpace X] :
+    CompactSpace X :=
+    letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; compactSpace_iff_seqCompactSpace.mpr inferInstance
+-- omega-bounded-implies-countably-compact: status proved
+-- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
+noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
+assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- product-compact: A product of two nonempty spaces is compact iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    CompactSpace (X × Y) ↔ CompactSpace X ∧ CompactSpace Y :=
+    TopologyByExample.compactSpace_prod_iff
 -- product-first-countable: A product of two first countable spaces is first countable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] :
     FirstCountableTopology (X × Y) :=
@@ -234,10 +372,25 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [SecondCountabl
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace.SeparableSpace X] [TopologicalSpace.SeparableSpace Y] :
     TopologicalSpace.SeparableSpace (X × Y) :=
     inferInstance
+-- product-sigma-compact: A product of two nonempty spaces is σ-compact iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    SigmaCompactSpace (X × Y) ↔ SigmaCompactSpace X ∧ SigmaCompactSpace Y :=
+    TopologyByExample.sigmaCompactSpace_prod_iff
 -- product-t2: A product of two Hausdorff spaces is Hausdorff
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] :
     T2Space (X × Y) :=
     inferInstance
+-- product-weakly-locally-compact: A product of two nonempty spaces is weakly locally compact iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    WeaklyLocallyCompactSpace (X × Y) ↔ WeaklyLocallyCompactSpace X ∧ WeaklyLocallyCompactSpace Y :=
+    TopologyByExample.weaklyLocallyCompactSpace_prod_iff
+-- regular-t2-second-countable-implies-metrizable: Regular Hausdorff second countable spaces are metrizable
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
+    TopologicalSpace.MetrizableSpace X :=
+    inferInstance
+-- second-countable-generated-topology: The topology generated by two second countable topologies is second countable
+noncomputable example := @TopologyByExample.secondCountableTopology_inf
+assert_standard_axioms TopologyByExample.secondCountableTopology_inf
 -- second-countable-implies-first-countable: Second countable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     FirstCountableTopology X :=
@@ -258,6 +411,33 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
     letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; UniformSpace.secondCountable_of_separable X
+-- separable-omega-bounded-implies-compact: Separable ω-bounded spaces are compact
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded h2
+-- sequential-countably-compact-implies-sequentially-compact: Sequential countably compact spaces are sequentially compact
+example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
+    SeqCompactSpace X :=
+    inferInstance
+-- sequentially-compact-implies-countably-compact: Sequentially compact spaces are countably compact
+example (X : Type u) [TopologicalSpace X] [SeqCompactSpace X] :
+    CountablyCompactSpace X :=
+    inferInstance
+-- sigma-compact-implies-lindelof: σ-compact spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
+    LindelofSpace X :=
+    inferInstance
+-- subspace-second-countable: Subspaces of second countable spaces are second countable
+noncomputable example := @TopologicalSpace.Subtype.secondCountableTopology
+assert_standard_axioms TopologicalSpace.Subtype.secondCountableTopology
+-- sum-compact: A disjoint sum is compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    CompactSpace (X ⊕ Y) ↔ CompactSpace X ∧ CompactSpace Y :=
+    TopologyByExample.compactSpace_sum_iff
+-- sum-countably-compact: A disjoint sum is countably compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    CountablyCompactSpace (X ⊕ Y) ↔ CountablyCompactSpace X ∧ CountablyCompactSpace Y :=
+    TopologyByExample.countablyCompactSpace_sum_iff
 -- sum-first-countable: A disjoint sum is first countable iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     FirstCountableTopology (X ⊕ Y) ↔ FirstCountableTopology X ∧ FirstCountableTopology Y :=
@@ -278,10 +458,29 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace.SeparableSpace (X ⊕ Y) ↔ TopologicalSpace.SeparableSpace X ∧ TopologicalSpace.SeparableSpace Y :=
     TopologicalSpace.separableSpace_sum_iff
+-- sum-sequentially-compact: A disjoint sum is sequentially compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    SeqCompactSpace (X ⊕ Y) ↔ SeqCompactSpace X ∧ SeqCompactSpace Y :=
+    TopologyByExample.seqCompactSpace_sum_iff
+-- sum-sigma-compact: A disjoint sum is σ-compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    SigmaCompactSpace (X ⊕ Y) ↔ SigmaCompactSpace X ∧ SigmaCompactSpace Y :=
+    TopologyByExample.sigmaCompactSpace_sum_iff
 -- sum-t2: A disjoint sum is Hausdorff iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     T2Space (X ⊕ Y) ↔ T2Space X ∧ T2Space Y :=
     TopologyByExample.t2Space_sum_iff
+-- sum-weakly-locally-compact: A disjoint sum is weakly locally compact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    WeaklyLocallyCompactSpace (X ⊕ Y) ↔ WeaklyLocallyCompactSpace X ∧ WeaklyLocallyCompactSpace Y :=
+    TopologyByExample.weaklyLocallyCompactSpace_sum_iff
+-- t2-weakly-locally-compact-implies-regular: Weakly locally compact Hausdorff spaces are regular
+example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
+    RegularSpace X :=
+    inferInstance
+-- tychonoff: Tychonoff's theorem
+noncomputable example := @isCompact_univ_pi
+assert_standard_axioms isCompact_univ_pi
 
 /-! ## Asserted values with status `lean` -/
 
@@ -294,6 +493,15 @@ example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
 -- arens-fort-space: t2 = true
 example : T2Space TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instT2Space
+-- discrete-naturals: countable = true
+example : Countable ℕ :=
+    inferInstance
+-- discrete-naturals: discrete = true
+example : DiscreteTopology ℕ :=
+    inferInstance
+-- discrete-naturals: finite = false
+example : ¬(Finite ℕ) :=
+    Infinite.not_finite
 -- discrete-reals: countable = false
 example : ¬(Countable (WithDiscreteTopology ℝ)) :=
     TopologyByExample.DiscreteReals.not_countable
@@ -324,6 +532,15 @@ example : DiscreteTopology Unit :=
 -- one-point-space: finite = true
 example : Finite Unit :=
     inferInstance
+-- rationals: countable = true
+example : Countable ℚ :=
+    inferInstance
+-- rationals: metrizable = true
+example : TopologicalSpace.MetrizableSpace ℚ :=
+    inferInstance
+-- rationals: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace ℚ) :=
+    TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
 -- sierpinski-space: finite = true
 example : Finite Prop :=
     inferInstance
@@ -348,5 +565,23 @@ example : T2Space TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-plane: countable-extent = false
 example : ¬(∀ s : Set (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.SorgenfreyLine.not_countableExtent_prod
+-- stone-cech-naturals: compact = true
+example : CompactSpace (Ultrafilter ℕ) :=
+    inferInstance
+-- stone-cech-naturals: separable = true
+example : TopologicalSpace.SeparableSpace (Ultrafilter ℕ) :=
+    TopologyByExample.StoneCechNaturals.separableSpace
+-- stone-cech-naturals: sequentially-compact = false
+example : ¬(SeqCompactSpace (Ultrafilter ℕ)) :=
+    TopologyByExample.StoneCechNaturals.not_seqCompactSpace
+-- stone-cech-naturals: t2 = true
+example : T2Space (Ultrafilter ℕ) :=
+    inferInstance
+
+/-! ## Side conditions established for spaces, with status `lean` -/
+
+-- Condition nonempty of sorgenfrey-line
+example : Nonempty TopologyByExample.SorgenfreyLine :=
+    inferInstance
 
 end TopologyByExample.Generated.ContentCheck

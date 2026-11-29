@@ -34,16 +34,10 @@ described as symmetric follow from the ones before them by applying this map.
 In each case the sets are open and contain $p$, and every basic neighbourhood
 of $p$ contains one of them. $\blacksquare$
 
-Alternatively, a space carrying the order topology of a linear order is first
-countable if, for every point $p$, the set $\{s : s < p\}$ has a countable
-cofinal subset $\{a_m\}$ and the set $\{s : s > p\}$ has a countable coinitial
-subset $\{b_n\}$. Indeed, the sets $(a_m, b_n)$ are then countably many open
-sets containing $p$ (with the ray $\{s : s < b_n\}$ in place of the interval if
-nothing lies below $p$, the ray $\{s : s > a_m\}$ if nothing lies above $p$, and
-the whole space if both), and a basic open set $(a, b)$ containing $p$ contains
-$(a_m, b_n)$ for any $a_m \ge a$ and $b_n \le b$, which exist by cofinality;
-rays containing $p$ are handled in the same way. The lexicographic square has
-such subsets, with $n$ large enough that the points lie in $I^2$. Below $(x, t)$
+Alternatively, apply the
+[criterion for first countability of linearly ordered spaces](../../theorems/first-countable-linear-order-criterion.md).
+The lexicographic square has the countable cofinal and coinitial subsets it
+asks for, with $n$ large enough that the points lie in $I^2$. Below $(x, t)$
 take the points $(x, t - 1/n)$ if $t > 0$, and $(x - 1/n, 1)$ if $t = 0$ and
 $x > 0$. Above $(x, t)$ take $(x, t + 1/n)$ if $t < 1$, and $(x + 1/n, 0)$ if
 $t = 1$ and $x < 1$.

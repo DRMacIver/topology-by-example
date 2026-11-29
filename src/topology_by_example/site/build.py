@@ -45,7 +45,7 @@ from ..slices import Refuted, check_slice, row_str, slice_theorems
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
-from .publish import Exclusions, classify_row, expr_leaves, lean_only, listed_spaces
+from .publish import Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable
 from .render import EXCLUDED, Renderer, SiteError, math_html
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
@@ -102,7 +102,7 @@ TEX_INFIX = {"sum": r"\sqcup", "product": r"\times"}
 OPEN_MARK, EXPECTED_MARK = "?", "◌"
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
-             "operator": "operators", "axiom": "axioms", "slice": "slices"}
+             "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems"}
 
 
 @dataclass
@@ -216,8 +216,12 @@ class Site:
 
     def __init__(self, c: Content, out_dir: Path, config: SiteConfig, sources: Sources,
                  repo_root: Path = REPO_ROOT):
-        self.full = c
+        #: everything in content/ (for resolving links to items a build leaves out)
+        self.all = c
         self.drafts = config.drafts
+        #: what this build starts from: everything with drafts; otherwise without the slices in
+        #: progress (``publish.publishable``)
+        self.full = c if config.drafts else publishable(c)
         self.out = out_dir.resolve()
         self.config = config
         self.src = sources
@@ -262,6 +266,7 @@ class Site:
         ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
                      for sp in full.spaces.values() for v in sp.values.values() if v.status != "lean"]
         ex.spaces = excluded
+        ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
         if self.drafts:
             self.c = full
         else:
@@ -274,7 +279,12 @@ class Site:
         self.fact_cells = all_facts(c)
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
         self._compute_facts()
+        # --strict: every published slice is fully verified (its rows, and its spaces' cells);
+        # spaces in no slice are listed or left out by the Lean-only rule alone
+        in_slices = {x for sl in full.slices.values() for x in self._slice_closure(full, sl)}
         for x in grid(full):
+            if full.slices and x.space not in in_slices:
+                continue
             if x.status != "lean":
                 state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
                 ex.unverified_cells.append((x.space, x.property, state))
@@ -291,10 +301,26 @@ class Site:
                     ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
                 elif v.kind == "open":
                     ex.rows_open.append((sid, v.row))
-        featured = self.config.featured_slice or (min(c.slices) if c.slices else None)
+        published = [x for x in c.slices if not c.slices[x].in_progress]
+        featured = self.config.featured_slice or (min(published or c.slices) if c.slices else None)
         if featured is not None and featured not in c.slices:
             raise SiteError(f"featured slice {featured!r} is not in content/slices/")
         self.featured = featured
+
+    @staticmethod
+    def _slice_closure(c: Content, sl) -> list[str]:
+        """A slice's base spaces and the spaces they are built from."""
+        out: list[str] = []
+
+        def add(x: str) -> None:
+            if x in c.spaces and x not in out:
+                out.append(x)
+                for a in c.spaces[x].args:
+                    add(a)
+
+        for b in sl.base_spaces:
+            add(b)
+        return out
 
     def _property_order(self) -> list[str]:
         """The main properties: the slices' in slice order, then the rest by id."""
@@ -419,7 +445,8 @@ class Site:
 
     def record(self, kind: str, rid: str):
         table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
-                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices}[kind]
+                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
+                 "problem": self.c.open_problems}[kind]
         if rid not in table:
             raise SiteError(f"reference to unknown {kind} {rid!r}")
         return table[rid]
@@ -450,8 +477,9 @@ class Site:
 
     def _excluded_link(self, rel: str, kind: str, rid: str):
         """A body link to an item the full content has but this build does not list."""
-        table = {"property": self.full.properties, "space": self.full.spaces, "theorem": self.full.theorems,
-                 "operator": self.full.operators, "axiom": self.full.axioms, "slice": self.full.slices}[kind]
+        table = {"property": self.all.properties, "space": self.all.spaces, "theorem": self.all.theorems,
+                 "operator": self.all.operators, "axiom": self.all.axioms, "slice": self.all.slices,
+                 "problem": self.all.open_problems}[kind]
         if rid not in table:
             return None
         if (self._current_body, rel) not in self.exclusions.links:
@@ -498,7 +526,25 @@ class Site:
         return Markup("{} {}").format("Not" if initial else "not", link)
 
     def statement_html(self, t: Theorem, root: str) -> Markup:
-        """The theorem's statement generated from its structured fields."""
+        """The theorem's statement generated from its structured fields (a general theorem states
+        itself in its body: here, its name), preceded by its side conditions, if any."""
+        if t.kind == "general":
+            return self.name("theorem", t.id)
+        body = self._statement_html(t, root)
+        if not t.conditions:
+            return body
+        vars_ = ["X"] if t.kind == "implication" else _variables(self.c.operators[t.operator].arity)
+
+        def var(role):
+            if role is None or t.kind == "implication":
+                return "X"
+            return "the result" if role == "result" else vars_[int(role[3:]) - 1]
+
+        conds = [Markup(self.renderer.inline(self.c.conditions[cid].wording(var(role)), f"condition {cid}"))
+                 for role, cid in t.conditions]
+        return Markup("Assume that {}. {}").format(_and_list(conds), body)
+
+    def _statement_html(self, t: Theorem, root: str) -> Markup:
         if t.kind == "implication":
             hyps = [self.literal_html(p, v, root, initial=(i == 0)) for i, (p, v) in enumerate(t.hypotheses)]
             joined = _and_list(hyps)
@@ -672,6 +718,10 @@ class Site:
             if p.lean and ("item", pid) in self.check_anchor:
                 add(("property", pid), self._lean_target(None, ("item", pid), f"property {pid}"),
                     Markup("Property: {}").format(self.name("property", pid)), self.href("property", pid))
+        for aid, a in c.axioms.items():
+            if a.lean and ("item", aid) in self.check_anchor:
+                add(("axiom", aid), self._lean_target(None, ("item", aid), f"axiom {aid}"),
+                    Markup("Axiom: {}").format(self.name("axiom", aid)), self.href("axiom", aid))
         for oid, o in c.operators.items():
             if o.lean and ("item", oid) in self.check_anchor:
                 add(("operator", oid), self._lean_target(None, ("item", oid), f"operator {oid}"),
@@ -1112,7 +1162,19 @@ class Site:
             "spaces": [s for s in self.space_order if mentions(self.c.spaces[s].requires)],
             "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
                        if any(mentions(cs.axioms) for cs in v.cases)],
+            "problems": sorted(p for p, pr in self.c.open_problems.items() if mentions(pr.axioms)),
+            "relations": sorted(t.id for t in self.c.theorems.values()
+                                if t.axiom_implication and mentions(t.axiom_implication)),
+            "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
         }
+
+    def problems_sorted(self) -> list:
+        order = {"open": 0, "solved-here": 1, "solved-elsewhere": 2}
+        return sorted(self.c.open_problems.values(), key=lambda p: (order[p.status], p.id))
+
+    @staticmethod
+    def problem_status_text(status: str) -> str:
+        return {"open": "Open", "solved-here": "Solved here", "solved-elsewhere": "Solved elsewhere"}[status]
 
     def slices_with_property(self, pid: str) -> list:
         return [s for s in sorted(self.c.slices.values(), key=lambda s: s.id) if pid in s.properties]
@@ -1264,7 +1326,8 @@ class Site:
         self.render("errata.html", "errata.html")
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
-                                  ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html")):
+                                  ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
+                                  ("problem", c.open_problems, "problem.html")):
             self.render(self.page_path(kind), f"list_{KIND_DIRS[kind]}.html")
             for rid in table:
                 self.render(self.page_path(kind, rid), tmpl, rid=rid, rec=table[rid])

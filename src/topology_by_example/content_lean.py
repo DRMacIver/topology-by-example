@@ -126,8 +126,19 @@ def _space_binders(vars_: list[str]) -> list[str]:
     return [f"({' '.join(vars_)} : Type u)"] + [f"[TopologicalSpace {v}]" for v in vars_]
 
 
+def _condition_binders(c: Content, t: Theorem, term: dict) -> list[str]:
+    """Binders for a theorem's side conditions (after its property hypotheses): a class as an
+    instance binder, anything else as an explicit hypothesis ``(cN : ...)``."""
+    out = []
+    for i, (role, cid) in enumerate(t.conditions, start=1):
+        e = _substitute_x(c.conditions[cid].lean, term[role])
+        out.append(f"[{e}]" if CLASS_EXPR_RE.match(c.conditions[cid].lean) else f"(c{i} : {e})")
+    return out
+
+
 def _implication(c: Content, t: Theorem) -> list[str]:
     hyps = [_binder(c, p, v, "X", i) for i, (p, v) in enumerate(t.hypotheses, start=1)]
+    hyps += _condition_binders(c, t, {None: "X"})
     binders = _space_binders(["X"]) + hyps
     concl = "False" if t.conclusion is None else _lit(c, *t.conclusion, "X")
     proof = _proof(t.lean, t.lean_proof)
@@ -139,12 +150,19 @@ def _implication(c: Content, t: Theorem) -> list[str]:
     return [f"example {' '.join(binders)} :", f"    {concl} :=", f"    {proof}"]
 
 
+def _general(t: Theorem) -> list[str]:
+    """A general theorem: its statement is prose, so the check confirms that the declaration
+    exists (the site's "See it in Lean" target) and depends only on the standard axioms. That the
+    page states exactly what the declaration says is the content checker's responsibility."""
+    return [f"noncomputable example := @{t.lean}", f"assert_standard_axioms {t.lean}"]
+
+
 def _transfer(c: Content, t: Theorem) -> list[str]:
     op = c.operators[t.operator]
     vars_ = list(ARG_VARS[: op.arity])
     result = op.lean.format(**{f"arg{i}": v for i, v in enumerate(vars_, start=1)})
     term = {"result": result, **{f"arg{i}": v for i, v in enumerate(vars_, start=1)}}
-    binders = _space_binders(vars_)
+    binders = _space_binders(vars_) + _condition_binders(c, t, term)
     proof = _proof(t.lean, t.lean_proof)
     if t.rule == "iff-all":
         p = t.rule_property
@@ -190,6 +208,15 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
         lines.append(f"example {' '.join(_space_binders(['X']))} : Prop :=")
         lines.append(f"    {p.lean}")
 
+    lines += ["", "/-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/", ""]
+    for aid, a in c.axioms.items():
+        if a.lean is None:
+            lines.append(f"-- {aid}: no Lean statement")
+            continue
+        lines.append(f"-- {aid}")
+        lines.append("example : Prop :=")
+        lines.append(f"    {a.lean}")
+
     lines += ["", "/-! ## Operators: each construction is a topological space -/", ""]
     for oid, o in c.operators.items():
         if o.lean is None:
@@ -216,7 +243,8 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"-- {tid}: status {t.status}")
             continue
         lines.append(f"-- {tid}: {t.name}")
-        lines += _implication(c, t) if t.kind == "implication" else _transfer(c, t)
+        lines += {"implication": _implication, "transfer": _transfer}[t.kind](c, t) if t.kind != "general" \
+            else _general(t)
 
     lines += ["", "/-! ## Asserted values with status `lean` -/", ""]
     for sid, sp in c.spaces.items():
@@ -227,6 +255,16 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"-- {sid}: {pid} = {v.value}")
             lines.append(f"example : {_lit(c, pid, v.value == 'true', ty)} :=")
             lines.append(f"    {_proof(v.lean, v.lean_proof)}")
+
+    lines += ["", "/-! ## Side conditions established for spaces, with status `lean` -/", ""]
+    for sid, sp in c.spaces.items():
+        for cid, sc in sp.conditions.items():
+            if sc.status != "lean":
+                continue
+            lines.append(f"-- Condition {cid} of {sid}")
+            e = _substitute_x(c.conditions[cid].lean, sp.lean["type"])
+            lines.append(f"example : {e} :=")
+            lines.append(f"    {_proof(sc.lean, sc.lean_proof)}")
 
     lines += ["", "end TopologyByExample.Generated.ContentCheck", ""]
     return "\n".join(lines)
@@ -278,13 +316,18 @@ namespace TopologyByExample.Generated.SliceCheck
 """
 
 
-def slice_lean_name(slice_id: str) -> str:
-    """The Lean namespace (and module basename) of a slice: ``s1`` -> ``S1``."""
-    return "".join(part[:1].upper() + part[1:] for part in slice_id.split("-"))
+def slice_lean_name(s) -> str:
+    """The Lean namespace (and module basename) of a slice: its ``lean_name`` if given, else from
+    the id (``s1`` -> ``S1``). Accepts a slice or a slice id."""
+    if not isinstance(s, str):
+        if s.lean_name:
+            return s.lean_name
+        s = s.id
+    return "".join(part[:1].upper() + part[1:] for part in s.split("-"))
 
 
-def slice_module_path(slice_id: str, lean_dir: Path = LEAN_DIR) -> Path:
-    return lean_dir / "TopologyByExample" / "Slices" / f"{slice_lean_name(slice_id)}.lean"
+def slice_module_path(s, lean_dir: Path = LEAN_DIR) -> Path:
+    return lean_dir / "TopologyByExample" / "Slices" / f"{slice_lean_name(s)}.lean"
 
 
 def _lean_bools(values) -> str:
@@ -327,9 +370,9 @@ def _lean_expr(e, index: dict[str, int]) -> str:
 def _render_slice(c: Content, s) -> list[str]:
     from .slices import Refuted, Witness, base_rows, decide, row_str
 
-    ns = f"TopologyByExample.Slices.{slice_lean_name(s.id)}"
+    ns = f"TopologyByExample.Slices.{slice_lean_name(s)}"
     n, m = len(s.properties), len(s.base_spaces)
-    lines = [f"/-! ## Slice `{s.id}`: {s.name} -/", "", f"section {slice_lean_name(s.id)}", "", "/-! ### Properties, in slice order -/", ""]
+    lines = [f"/-! ## Slice `{s.id}`: {s.name} -/", "", f"section {slice_lean_name(s)}", "", "/-! ### Properties, in slice order -/", ""]
     for i, pid in enumerate(s.properties):
         e = c.properties[pid].lean
         if e is None:
@@ -357,7 +400,7 @@ def _render_slice(c: Content, s) -> list[str]:
     lines.append(f"-- top space: {s.top_space}")
     lines.append(f"example : {ns}.data.top = {index[s.top_space]} := rfl")
     lines += ["", "/-! ### The Python algorithm's result on every row -/", ""]
-    table = f"{slice_lean_name(s.id).lower()}Table"
+    table = f"{slice_lean_name(s).lower()}Table"
     lines.append(f"/-- The result of the Python `decide` on every row of `{s.id}`, in Python's row order. -/")
     lines.append(f"def {table} : List (Row {n} × Outcome {n} {m}) := [")
     clause_index = {t.id: (hyps, concl) for t, hyps, concl in cls}
@@ -381,7 +424,7 @@ def _render_slice(c: Content, s) -> list[str]:
     lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by decide")
     if s.lean is not None:
         lines += _render_slice_theorems(s, ns, n, m)
-    lines += ["", f"end {slice_lean_name(s.id)}", ""]
+    lines += ["", f"end {slice_lean_name(s)}", ""]
     return lines
 
 
@@ -411,8 +454,8 @@ def _render_slice_theorems(s, ns: str, n: int, m: int) -> list[str]:
 
 def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check of the slices for (valid, slice-checked) content. Deterministic."""
-    formalised = [s for s in c.slices.values() if slice_module_path(s.id, lean_dir).is_file()]
-    imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s.id)}" for s in formalised]
+    formalised = [s for s in c.slices.values() if slice_module_path(s, lean_dir).is_file()]
+    imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised]
     for s in formalised:
         if s.lean is not None and f"public import {s.lean['module']}" not in imports:
             imports.append(f"public import {s.lean['module']}")
@@ -422,7 +465,7 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
     lines.append("")
     for s in c.slices.values():
         if s not in formalised:
-            lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s.id)}", ""]
+            lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
             continue
         lines += _render_slice(c, s)
     lines += ["end TopologyByExample.Generated.SliceCheck", ""]

@@ -2,6 +2,6 @@
 {% block title %}Axioms beyond ZFC{% endblock %}
 {% block main %}
 <h1>Axioms beyond ZFC</h1>
-<p>A theorem or space that needs more than ZFC names the axioms it assumes. Their consistency is cited, not formalised.</p>
+<p>A theorem or space that needs more than ZFC names the axioms it assumes. Each axiom's statement is formalised; its consistency with ZFC, and that of its negation where the negation is used, is cited from the literature, not formalised. Only axioms that some result here needs are listed.</p>
 <ul>{% for aid in site.c.axioms|sort %}<li>{{ site.link("axiom", aid, root) }}{% if site.c.axioms[aid].abbreviation %} ({{ site.c.axioms[aid].abbreviation }}){% endif %}</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
 {% endblock %}

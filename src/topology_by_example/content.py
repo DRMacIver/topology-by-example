@@ -41,7 +41,10 @@ PIBASE_T_RE = re.compile(r"^T[0-9]{6}$")
 STATUSES = ("claimed", "proved", "lean")
 STATUS_RANK = {s: i for i, s in enumerate(STATUSES)}
 VALUES = ("true", "false", "independent", "unknown")
-THEOREM_KINDS = ("implication", "transfer")
+#: ``implication`` and ``transfer`` theorems are statements about properties that the derivation of
+#: rows uses; a ``general`` theorem is any other result, stated in prose (with the Lean declaration
+#: that proves it), cited by proofs but never used by the derivation.
+THEOREM_KINDS = ("implication", "transfer", "general")
 RULES = ("iff-all", "all-implies")
 #: A property's role: ``main`` properties are the columns of the grid and of slices (the grid rule
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
@@ -51,7 +54,12 @@ BOOKS = ("steen-seebach", "steen-seebach-2e")
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
-SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "references"})
+SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references"})
+#: An established side condition of a space (``conditions`` entry): which condition, and its proof.
+SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
+#: A side condition (``content/conditions.yaml`` entry): reader-facing wording with ``{X}`` for the
+#: space, and a Lean proposition in the space variable ``X``.
+CONDITION_KEYS = frozenset({"id", "text", "lean"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
@@ -63,13 +71,26 @@ REFERENCE_KEYS = frozenset({"source", "locator", "note"})
 #: *Counterexamples in Topology* is cited, never the first.
 UNCITABLE_SOURCES = {"steen-seebach": "cite the second edition, steen-seebach-2e, instead of the first"}
 OPERATOR_KEYS = frozenset({"name", "arity", "lean", "stub", "references"})
-AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "references"})
+AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "lean", "references"})
+#: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
+#: and of its negation: a note starting with these words (case-insensitive).
+CONSISTENCY_NOTE = "consistency"
+NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "axioms", "status", "lean", "lean_proof", "cross_ids", "sources", "references"}
+     "conditions", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof", "cross_ids", "sources",
+     "references"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
-SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "references"})
+SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
+                        "references"})
+#: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
+CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
+PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
+                          "combinations", "notes", "references"})
+#: Where an open problem comes from: the literature (cited in ``references``) or this project.
+PROBLEM_ORIGINS = ("literature", "here")
+PROBLEM_STATUSES = ("open", "solved-here", "solved-elsewhere")
 #: The Lean theorems about a slice's algorithm: the module that states them, the correctness
 #: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
 SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
@@ -134,6 +155,18 @@ class Axiom:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
+    #: the statement as a Lean proposition (checked to elaborate; consistency is not formalised)
+    lean: str | None = None
+
+
+@dataclass
+class ConsistencyRecord:
+    """A set of axiom literals recorded as jointly consistent with ZFC (``content/consistency.yaml``),
+    with the literature that shows it."""
+
+    axioms: tuple[str, ...]
+    references: tuple[Reference, ...]
+    note: str | None = None
 
 
 @dataclass(frozen=True)
@@ -163,6 +196,28 @@ class Value:
         return {"true": True, "false": False}.get(self.value)
 
 
+@dataclass(frozen=True)
+class Condition:
+    """A side condition a theorem may carry beyond its property literals ("$X$ is nonempty")."""
+
+    id: str
+    text: str  # reader-facing, with {X} for the space
+    lean: str  # a Lean proposition in the space variable X
+
+    def wording(self, var: str = "X") -> str:
+        return self.text.replace("{X}", f"${var}$")
+
+
+@dataclass(frozen=True)
+class SpaceCondition:
+    """A side condition established for a space, with its proof status."""
+
+    condition: str
+    status: Any
+    lean: str | None = None
+    lean_proof: str | None = None
+
+
 @dataclass
 class Space:
     id: str
@@ -177,6 +232,8 @@ class Space:
     path: Path
     values: dict[str, Value] = field(default_factory=dict)
     references: tuple[Reference, ...] = ()
+    #: side conditions established for the space (condition id -> its record)
+    conditions: dict[str, SpaceCondition] = field(default_factory=dict)
 
 
 @dataclass
@@ -201,10 +258,25 @@ class Theorem:
     rule: str | None = None
     clauses: tuple[tuple[RoleLiteral, ...], ...] = ()
     references: tuple[Reference, ...] = ()
+    #: side conditions, as (role, condition id): role ``None`` for an implication (the space X),
+    #: ``result`` or ``argN`` for a transfer theorem. A theorem with conditions is applied to a
+    #: space only where each condition is established for it (``Space.conditions``), and is never
+    #: part of a slice's implication basis or of the projected theory.
+    conditions: tuple[tuple[str | None, str], ...] = ()
+    #: for a ``general`` theorem: the properties, operators and spaces it concerns (cross-links)
+    concerns: dict[str, tuple[str, ...]] = field(default_factory=dict)
+    #: for a ``general`` theorem relating axioms: (hypothesis literal, conclusion literal), e.g.
+    #: ("ch", "b-equals-c"); used to infer joint consistency (see ``consistency_covered``)
+    axiom_implication: tuple[str, str] | None = None
 
     @property
     def zfc(self) -> bool:
         return not self.axioms
+
+    @property
+    def unconditional(self) -> bool:
+        """No side conditions: the theorem is a clause about every space."""
+        return not self.conditions
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
@@ -223,6 +295,8 @@ class Theorem:
     def properties(self) -> set[str]:
         if self.kind == "implication":
             return {p for p, _ in self.forbidden()}
+        if self.kind == "general":
+            return set(self.concerns.get("properties", ()))
         return {p for c in self.clauses for _, p, _ in c}
 
 
@@ -239,6 +313,30 @@ class Slice:
     #: algorithm correct and complete, or None if not formalised.
     lean: dict[str, str] | None = None
     references: tuple[Reference, ...] = ()
+    #: the Lean name of the slice's hand-written module and namespace under
+    #: ``TopologyByExample.Slices`` (default: from the id, ``s1`` -> ``S1``)
+    lean_name: str | None = None
+    #: work in progress: checked like any slice, but left out of publishing builds of the site
+    in_progress: bool = False
+
+
+@dataclass
+class Problem:
+    """An open (or solved) problem met by the project: ``content/problems/<id>.md``."""
+
+    id: str
+    name: str
+    origin: str  # one of PROBLEM_ORIGINS
+    status: str  # one of PROBLEM_STATUSES
+    settled_by: str | None
+    axioms: tuple[str, ...]
+    studies: tuple[str, ...]
+    properties: tuple[str, ...]
+    combinations: tuple[tuple[Literal, ...], ...]
+    notes: tuple[str, ...]
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
 
 
 @dataclass
@@ -251,6 +349,12 @@ class Content:
     theorems: dict[str, Theorem] = field(default_factory=dict)
     slices: dict[str, Slice] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
+    #: side conditions theorems may carry (``content/conditions.yaml``)
+    conditions: dict[str, Condition] = field(default_factory=dict)
+    #: open problems (``content/problems/``); not to be confused with ``problems`` (load errors)
+    open_problems: dict[str, Problem] = field(default_factory=dict)
+    #: jointly consistent sets of axiom literals (``content/consistency.yaml``)
+    consistency: list[ConsistencyRecord] = field(default_factory=list)
 
     @property
     def main_properties(self) -> dict[str, Property]:
@@ -261,6 +365,10 @@ class Content:
     def secondary_properties(self) -> dict[str, Property]:
         """The secondary properties (facts only), in content order."""
         return {pid: p for pid, p in self.properties.items() if not p.main}
+
+    def published_slices(self) -> dict[str, Slice]:
+        """The slices that are not in progress."""
+        return {sid: s for sid, s in self.slices.items() if not s.in_progress}
 
     def implications(self, axioms: Iterable[str] = ()) -> list[Theorem]:
         allowed = set(axioms)
@@ -451,7 +559,8 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
         c.axioms[aid] = Axiom(aid, _str(meta, "name"), _str(meta, "abbreviation", required=False),
-                              _str(meta, "consistency"), body, path, _references(meta))
+                              _str(meta, "consistency"), body, path, _references(meta),
+                              _str(meta, "lean", required=False))
 
     def thm(tid, meta, body, path):
         _check_keys(meta, THEOREM_KEYS)
@@ -464,10 +573,39 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             _mapping(meta, "cross_ids", THEOREM_XIDS), _sources(meta), body, path,
             references=_references(meta),
         )
+        raw_conds = meta.get("conditions") or []
+        if not isinstance(raw_conds, list) or not all(isinstance(x, str) and x for x in raw_conds):
+            raise _Bad("'conditions' must be a list of condition ids (argN.<id> or result.<id> for a transfer)")
+        if kind == "general":
+            for k in ("hypotheses", "conclusion", "operator", "property", "rule", "clauses", "conditions"):
+                if k in meta:
+                    raise _Bad(f"{k!r} is not a field of a general theorem (state it in the body)")
+            raw = meta.get("concerns") or {}
+            if not isinstance(raw, dict) or set(raw) - CONCERNS_KEYS:
+                raise _Bad("'concerns' must be a mapping with keys among properties, operators, spaces")
+            t.concerns = {k: _str_list(raw, k) for k in raw}
+            ai = meta.get("axiom_implication")
+            if ai is not None:
+                if not isinstance(ai, dict) or set(ai) != {"hypothesis", "conclusion"} \
+                        or not all(isinstance(v, str) and v for v in ai.values()):
+                    raise _Bad("'axiom_implication' must be {hypothesis: <axiom literal>, conclusion: <axiom literal>}")
+                t.axiom_implication = (ai["hypothesis"], ai["conclusion"])
+            c.theorems[tid] = t
+            return
+        if "axiom_implication" in meta:
+            raise _Bad("'axiom_implication' is a field of general theorems only")
+        if "concerns" in meta:
+            raise _Bad("'concerns' is a field of general theorems only")
         if kind == "implication":
             for k in ("operator", "property", "rule", "clauses"):
                 if k in meta:
                     raise _Bad(f"{k!r} is a transfer field")
+            conds = []
+            for x in raw_conds:
+                if not ID_RE.match(x):
+                    raise _Bad(f"condition {x!r} of an implication is a condition id")
+                conds.append((None, x))
+            t.conditions = tuple(conds)
             hyps = meta.get("hypotheses")
             if not isinstance(hyps, list) or not hyps:
                 raise _Bad("'hypotheses' must be a non-empty list of literals")
@@ -498,6 +636,13 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                 if not isinstance(raw, list) or not raw or not all(isinstance(x, list) and x for x in raw):
                     raise _Bad("'clauses' must be a non-empty list of non-empty lists of literals")
                 t.clauses = tuple(tuple(parse_role_literal(lit) for lit in cl) for cl in raw)
+            conds = []
+            for x in raw_conds:
+                role, dot, cid = x.partition(".")
+                if not dot or not (role == "result" or re.fullmatch(r"arg[1-9][0-9]*", role)) or not ID_RE.match(cid):
+                    raise _Bad(f"condition {x!r} of a transfer theorem is not of the form argN.<id> or result.<id>")
+                conds.append((role, cid))
+            t.conditions = tuple(conds)
         c.theorems[tid] = t
 
     def sl(sid, meta, body, path):
@@ -508,14 +653,39 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
                 raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>}, each a Lean name")
+        in_progress = meta.get("in_progress", False)
+        if not isinstance(in_progress, bool):
+            raise _Bad("'in_progress' must be true or false")
+        lean_name = _str(meta, "lean_name", required=False)
+        if lean_name is not None and not re.fullmatch(r"[A-Z][A-Za-z0-9]*", lean_name):
+            raise _Bad("'lean_name' must be a capitalised Lean identifier such as S2")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
-                              _str(meta, "top_space"), body, path, lean, _references(meta))
+                              _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress)
+
+    def prob(pid, meta, body, path):
+        _check_keys(meta, PROBLEM_KEYS)
+        origin, status = meta.get("origin"), meta.get("status")
+        if origin not in PROBLEM_ORIGINS:
+            raise _Bad(f"'origin' must be one of {', '.join(PROBLEM_ORIGINS)}")
+        if status not in PROBLEM_STATUSES:
+            raise _Bad(f"'status' must be one of {', '.join(PROBLEM_STATUSES)}")
+        combos = meta.get("combinations") or []
+        if not isinstance(combos, list) or not all(isinstance(x, list) and x for x in combos):
+            raise _Bad("'combinations' must be a list of non-empty lists of property literals")
+        c.open_problems[pid] = Problem(
+            pid, _str(meta, "name"), origin, status, _str(meta, "settled_by", required=False),
+            _str_list(meta, "axioms"), _str_list(meta, "studies"), _str_list(meta, "properties"),
+            tuple(tuple(parse_literal(x) for x in cl) for cl in combos), _str_list(meta, "notes"),
+            body, path, _references(meta))
 
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
     _load_dir(root, "axioms", c, ax)
     _load_dir(root, "theorems", c, thm)
     _load_dir(root, "slices", c, sl)
+    _load_dir(root, "problems", c, prob)
+    _load_conditions(c)
+    _load_consistency(c)
 
     # expand rule shorthands once operators are known
     for t in c.theorems.values():
@@ -531,6 +701,63 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if p.name != "README.md":
                 c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
     return c
+
+
+CONDITIONS_FILE = "conditions.yaml"
+
+
+def _load_conditions(c: Content) -> None:
+    """``content/conditions.yaml``: the side conditions theorems may carry."""
+    path = c.root / CONDITIONS_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{CONDITIONS_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list):
+        c.problems.append(f"{CONDITIONS_FILE}: must be a list of {{id, text, lean}}")
+        return
+    for e in raw:
+        if (not isinstance(e, dict) or set(e) != CONDITION_KEYS
+                or not all(isinstance(e[k], str) and e[k].strip() for k in CONDITION_KEYS)):
+            c.problems.append(f"{CONDITIONS_FILE}: entry {e!r} must be {{id, text, lean}}, all non-empty strings")
+            continue
+        if not ID_RE.match(e["id"]) or e["id"] in c.conditions:
+            c.problems.append(f"{CONDITIONS_FILE}: id {e['id']!r} is not a fresh kebab-case id")
+            continue
+        if "{X}" not in e["text"]:
+            c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: text must mention the space as {{X}}")
+        c.conditions[e["id"]] = Condition(e["id"], e["text"], e["lean"])
+
+
+CONSISTENCY_FILE = "consistency.yaml"
+
+
+def _load_consistency(c: Content) -> None:
+    """``content/consistency.yaml``: sets of axiom literals jointly consistent with ZFC."""
+    path = c.root / CONSISTENCY_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{CONSISTENCY_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list):
+        c.problems.append(f"{CONSISTENCY_FILE}: must be a list of {{axioms, references, note?}}")
+        return
+    for e in raw:
+        try:
+            if not isinstance(e, dict) or set(e) - {"axioms", "references", "note"}:
+                raise _Bad(f"entry {e!r} must be {{axioms: [<literal>, ...], references: [...], note?}}")
+            lits = _str_list(e, "axioms")
+            if len(lits) < 2:
+                raise _Bad(f"entry {e!r}: a joint-consistency record lists at least two axiom literals")
+            c.consistency.append(ConsistencyRecord(lits, _references(e), e.get("note")))
+        except _Bad as exc:
+            c.problems.append(f"{CONSISTENCY_FILE}: {exc}")
 
 
 def _load_space(c: Content, d: Path) -> None:
@@ -555,9 +782,18 @@ def _load_space(c: Content, d: Path) -> None:
         if lean is not None:
             if not isinstance(lean, dict) or set(lean) - SPACE_LEAN_KEYS or not isinstance(lean.get("type"), str):
                 raise _Bad("'lean' must be null or {type: <Lean type>, module: <module>}")
+        conds: dict[str, SpaceCondition] = {}
+        raw_conds = meta.get("conditions") or []
+        if not isinstance(raw_conds, list):
+            raise _Bad("'conditions' must be a list of {condition, status, lean?, lean_proof?}")
+        for e in raw_conds:
+            if not isinstance(e, dict) or set(e) - SPACE_CONDITION_KEYS or not isinstance(e.get("condition"), str):
+                raise _Bad(f"condition entry {e!r} must be {{condition: <id>, status, lean?, lean_proof?}}")
+            st, ln, pf = _status_fields(e)
+            conds[e["condition"]] = SpaceCondition(e["condition"], st, ln, pf)
         sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
                    operator, args, _str_list(meta, "requires"), lean, body, index,
-                   references=_references(meta))
+                   references=_references(meta), conditions=conds)
     except _Bad as exc:
         c.problems.append(f"{index.relative_to(root)}: {exc}")
         return
@@ -668,13 +904,39 @@ def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[Gro
     return known, problems
 
 
-def _implication_ground(theorems: Iterable[Theorem], subject: str) -> list[GroundClause]:
-    return [(t.id, t.status, tuple((subject, p, v) for p, v in t.implication_clause())) for t in theorems]
+def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | None, str]) -> str | None:
+    """The weakest status of the side conditions of ``t`` for the given subjects (role -> subject),
+    or None if some condition is not established for its subject (then ``t`` does not apply)."""
+    statuses = []
+    for role, cid in t.conditions:
+        subj = subjects.get(role)
+        sp = c.spaces.get(subj) if (c is not None and subj is not None) else None
+        sc = sp.conditions.get(cid) if sp is not None else None
+        if sc is None or sc.status not in STATUS_RANK:
+            return None
+        statuses.append(sc.status)
+    return weakest(statuses)
 
 
-def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[str]) -> list[GroundClause]:
+def _implication_ground(theorems: Iterable[Theorem], subject: str, c: Content | None = None) -> list[GroundClause]:
     out = []
     for t in theorems:
+        cs = _conditions_status(c, t, {None: subject})
+        if cs is None:
+            continue
+        out.append((t.id, weakest([t.status, cs]), tuple((subject, p, v) for p, v in t.implication_clause())))
+    return out
+
+
+def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[str],
+                     c: Content | None = None) -> list[GroundClause]:
+    out = []
+    roles = {"result": result, **{f"arg{i}": a for i, a in enumerate(args, start=1)}}
+    for t in theorems:
+        cs = _conditions_status(c, t, roles)
+        if cs is None:
+            continue
+        status = weakest([t.status, cs])
         for cl in t.clauses:
             lits = []
             for role, p, v in cl:
@@ -686,7 +948,7 @@ def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[st
                         break
                     lits.append((args[k], p, v))
             else:
-                out.append((t.id, t.status, tuple(lits)))
+                out.append((t.id, status, tuple(lits)))
     return out
 
 
@@ -706,9 +968,9 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     for a in args:
         for p, d in a.derivations.items():
             facts.setdefault((a.subject, p), d)
-    clauses = _implication_ground(c.implications(axioms), subject)
+    clauses = _implication_ground(c.implications(axioms), subject, c)
     if operator is not None:
-        clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args])
+        clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args], c)
     known, problems = propagate(facts, clauses)
     row = Row(subject)
     for (s, p), d in known.items():
@@ -815,6 +1077,7 @@ class References:
     book_properties: dict[str, set[str]] | None = None  # edition -> property ids
     book_spaces: dict[str, set[int]] | None = None  # edition -> example numbers
     bibliography: set[str] | None = None
+    bibliography_kinds: dict[str, str] | None = None  # id -> kind (charts, pi-base, reference)
     pibase: Any = None  # PiBase
     pibase_crosswalk: Any = None  # crosswalk.Crosswalk
     mathlib_crosswalk: Any = None  # mathlib_crosswalk.MathlibCrosswalk
@@ -833,6 +1096,7 @@ def load_references() -> References:
         book_properties={b: {p.id for p in s.properties} for b, s in books.items()},
         book_spaces={b: {sp.number for sp in s.spaces} for b, s in books.items()},
         bibliography={e["id"] for e in index},
+        bibliography_kinds={e["id"]: e.get("kind") for e in index},
         pibase=load_pibase(SOURCES_DIR / "pi-base"),
         pibase_crosswalk=load_crosswalk(),
         mathlib_crosswalk=load_mathlib_crosswalk(),
@@ -871,13 +1135,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     rel = lambda p: str(p.relative_to(c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
-                        ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices)):
+                        ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),
+                        ("problem", c.open_problems)):
         for i in table:
             if not ID_RE.match(i):
                 problems.append(f"{kind} id {i!r} is not a kebab-case slug")
     all_ids: dict[str, str] = {}
     for kind, table in (("property", c.properties), ("space", c.spaces), ("theorem", c.theorems),
-                        ("operator", c.operators), ("axiom", c.axioms), ("slice", c.slices)):
+                        ("operator", c.operators), ("axiom", c.axioms), ("slice", c.slices),
+                        ("problem", c.open_problems)):
         for i in table:
             if i in all_ids:
                 problems.append(f"id {i!r} is used by both a {all_ids[i]} and a {kind}")
@@ -932,7 +1198,24 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for pid in sorted(t.properties()):
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
-        if t.kind == "implication":
+        for role, cid in t.conditions:
+            if cid not in c.conditions:
+                problems.append(f"{where}: condition {cid!r} is not in content/{CONDITIONS_FILE}")
+            if t.kind == "transfer" and role != "result" and t.operator in c.operators \
+                    and int(role[3:]) > c.operators[t.operator].arity:
+                problems.append(f"{where}: condition on {role} exceeds the arity of {t.operator}")
+        if t.kind == "general":
+            if t.lean is not None and (t.lean == "instance" or t.lean_proof is not None
+                                       or not re.fullmatch(r"[\w.'₀-₉]+", t.lean)):
+                problems.append(f"{where}: a general theorem's lean names the declaration that proves it "
+                                "(no 'instance', no lean_proof)")
+            if "## Statement" not in t.body:
+                problems.append(f"{where}: a general theorem states itself in a '## Statement' section")
+            for key, table in (("operators", c.operators), ("spaces", c.spaces)):
+                for x in t.concerns.get(key, ()):
+                    if x not in table:
+                        problems.append(f"{where}: concerns unknown {key[:-1]} {x!r}")
+        elif t.kind == "implication":
             props = [p for p, _ in t.hypotheses]
             if len(set(props)) != len(props) or (t.conclusion is not None and t.conclusion[0] in props):
                 problems.append(f"{where}: a property occurs twice")
@@ -962,6 +1245,12 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     for sid, sp in c.spaces.items():
         where = rel(sp.path)
         _axiom_refs(c, sp.requires, where, problems)
+        for cid, sc in sp.conditions.items():
+            if cid not in c.conditions:
+                problems.append(f"{where}: condition {cid!r} is not in content/{CONDITIONS_FILE}")
+            _status_problems(f"{where} (condition {cid})", sc.status, sc.lean, sc.lean_proof, problems)
+            if sc.status == "lean" and sp.lean is None:
+                problems.append(f"{where}: condition {cid} has status lean, but the space has no lean type")
         if sp.operator is not None:
             op = c.operators.get(sp.operator)
             if op is None:
@@ -1050,12 +1339,72 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             from .content_lean import slice_lean_name, slice_module_path
             from .mathlib_crosswalk import LEAN_DIR
 
-            if not slice_module_path(slid).is_file():
+            if not slice_module_path(s).is_file():
                 problems.append(f"{where}: 'lean' is given, but there is no Lean module "
-                                f"TopologyByExample.Slices.{slice_lean_name(slid)} to check the slice data against")
+                                f"TopologyByExample.Slices.{slice_lean_name(s)} to check the slice data against")
             mod = LEAN_DIR.joinpath(*s.lean["module"].split(".")).with_suffix(".lean")
             if not mod.is_file():
                 problems.append(f"{where}: Lean module {s.lean['module']} not found ({mod.relative_to(REPO_ROOT)})")
+
+    # axioms: a Lean statement, and literature for the consistency of the axiom (and of its
+    # negation wherever the negation is used)
+    used_negated = axiom_negations_used(c)
+    for aid, a in c.axioms.items():
+        where = rel(a.path)
+        if a.lean is None:
+            problems.append(f"{where}: an axiom states itself in Lean ('lean': a proposition)")
+        notes = [(r, (r.note or "").strip().lower()) for r in a.references]
+        lit = lambda r: refs.bibliography_kinds is None or refs.bibliography_kinds.get(r.source) == "reference"  # noqa: E731
+        if not any(n.startswith(CONSISTENCY_NOTE) and not n.startswith(NEGATION_CONSISTENCY_NOTE) and lit(r)
+                   for r, n in notes):
+            problems.append(f"{where}: cite the consistency of the axiom: a reference to a bibliography entry of "
+                            f"kind reference with a note starting {CONSISTENCY_NOTE!r}")
+        if aid in used_negated and not any(n.startswith(NEGATION_CONSISTENCY_NOTE) and lit(r) for r, n in notes):
+            problems.append(f"{where}: ~{aid} is used, so cite the consistency of the negation: a reference with a "
+                            f"note starting {NEGATION_CONSISTENCY_NOTE!r}")
+
+    # joint consistency: every result assuming several axiom literals is covered
+    for rec in c.consistency:
+        _axiom_refs(c, rec.axioms, CONSISTENCY_FILE, problems)
+        if not rec.references:
+            problems.append(f"{CONSISTENCY_FILE}: {', '.join(rec.axioms)}: cite the joint consistency in 'references'")
+        for r in rec.references:
+            _reference_problems(r, CONSISTENCY_FILE, refs, problems)
+    for tid, t in c.theorems.items():
+        if t.axiom_implication is not None:
+            _axiom_refs(c, t.axiom_implication, rel(t.path), problems)
+        if t.axioms and not consistency_covered(c, t.axioms):
+            problems.append(f"{rel(t.path)}: the axioms {', '.join(t.axioms)} are not known to be jointly consistent "
+                            f"(record it in content/{CONSISTENCY_FILE})")
+    for sid, sp in c.spaces.items():
+        if sp.requires and not consistency_covered(c, sp.requires):
+            problems.append(f"{rel(sp.path)}: the axioms {', '.join(sp.requires)} are not known to be jointly "
+                            f"consistent (record it in content/{CONSISTENCY_FILE})")
+        for pid, v in sp.values.items():
+            for cs in v.cases:
+                if not consistency_covered(c, cs.axioms):
+                    problems.append(f"{rel(v.path)}: the case axioms {', '.join(cs.axioms) or '(none)'} are not known "
+                                    f"to be jointly consistent")
+
+    # open problems
+    for pid, pr in c.open_problems.items():
+        where = rel(pr.path)
+        _axiom_refs(c, pr.axioms, where, problems)
+        for x in pr.studies:
+            if x not in c.slices:
+                problems.append(f"{where}: unknown study (slice) {x!r}")
+        for x in list(pr.properties) + [q for cl in pr.combinations for q, _ in cl]:
+            if x not in c.properties:
+                problems.append(f"{where}: unknown property {x!r}")
+        if (pr.status == "open") != (pr.settled_by is None):
+            problems.append(f"{where}: 'settled_by' is given exactly when the status is solved-here or solved-elsewhere")
+        if pr.origin == "literature" and not pr.references:
+            problems.append(f"{where}: a problem from the literature cites it in 'references'")
+        for n in pr.notes:
+            if not n.startswith("notes/") or not (REPO_ROOT / n).exists():
+                problems.append(f"{where}: note {n!r} is not a path under notes/ that exists")
+        if "## Statement" not in pr.body:
+            problems.append(f"{where}: a problem states itself in a '## Statement' section")
 
     # references
     for record in iter_records(c):
@@ -1065,10 +1414,88 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     return problems
 
 
+def _negate(lit: str) -> str:
+    return lit[1:] if lit.startswith("~") else "~" + lit
+
+
+def literal_consistency_cited(c: Content, lit: str) -> bool:
+    """Does the axiom record cite the consistency of this single literal (the axiom, or its
+    negation)?"""
+    a = c.axioms.get(lit.lstrip("~"))
+    if a is None:
+        return False
+    want = NEGATION_CONSISTENCY_NOTE if lit.startswith("~") else CONSISTENCY_NOTE
+    for r in a.references:
+        n = (r.note or "").strip().lower()
+        if n.startswith(want) and (lit.startswith("~") or not n.startswith(NEGATION_CONSISTENCY_NOTE)):
+            return True
+    return False
+
+
+def axiom_consequences(c: Content, lit: str) -> set[str]:
+    """``lit`` and every literal that Lean-verified axiom implications (general theorems with
+    ``axiom_implication``) derive from it, using each implication and its contrapositive."""
+    impl = [t.axiom_implication for t in c.theorems.values()
+            if t.kind == "general" and t.axiom_implication is not None and t.status == "lean"]
+    out, todo = {lit}, [lit]
+    while todo:
+        x = todo.pop()
+        for h, k in impl:
+            for a, b in ((h, k), (_negate(k), _negate(h))):
+                if a == x and b not in out:
+                    out.add(b)
+                    todo.append(b)
+    return out
+
+
+def consistency_covered(c: Content, literals: Iterable[str]) -> bool:
+    """Is the set of axiom literals known to be jointly consistent with ZFC (relative to ZFC)?
+    Yes if it is empty; if it is one literal whose consistency the axiom record cites; if it is
+    contained in a recorded jointly consistent set; or if a single literal with cited consistency
+    (or a recorded set) implies each of its literals through Lean-verified axiom implications. No
+    completeness is aimed at: records are added only as results need them."""
+    lits = set(literals)
+    if not lits:
+        return True
+    if len(lits) == 1 and literal_consistency_cited(c, next(iter(lits))):
+        return True
+    bases: list[set[str]] = [set(r.axioms) for r in c.consistency]
+    bases += [{x} for a in c.axioms for x in (a, "~" + a) if literal_consistency_cited(c, x)]
+    for base in bases:
+        reach = set().union(*(axiom_consequences(c, x) for x in base))
+        if lits <= reach and not any(_negate(x) in reach for x in lits):
+            return True
+    return False
+
+
+def axiom_negations_used(c: Content) -> set[str]:
+    """The axioms whose negation some theorem, space, value case or problem uses."""
+    lits = [a for t in c.theorems.values() for a in t.axioms]
+    lits += [a for sp in c.spaces.values() for a in sp.requires]
+    lits += [a for sp in c.spaces.values() for v in sp.values.values() for cs in v.cases for a in cs.axioms]
+    lits += [a for pr in c.open_problems.values() for a in pr.axioms]
+    return {a[1:] for a in lits if a.startswith("~")}
+
+
+def axiom_uses(c: Content, aid: str) -> dict[str, list]:
+    """What depends on the axiom ``aid`` or its negation: theorems, spaces, values (as
+    (space, property)) and problems."""
+    def mentions(lits) -> bool:
+        return any(a.lstrip("~") == aid for a in lits)
+
+    return {
+        "theorems": sorted(t.id for t in c.theorems.values() if mentions(t.axioms)),
+        "spaces": sorted(s for s, sp in c.spaces.items() if mentions(sp.requires)),
+        "values": sorted((s, p) for s, sp in c.spaces.items() for p, v in sp.values.items()
+                         if any(mentions(cs.axioms) for cs in v.cases)),
+        "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
+    }
+
+
 def iter_records(c: Content) -> Iterable[Any]:
     """Every record of the content: properties, operators, axioms, theorems, slices, spaces and
     their value files (each has ``body``, ``path`` and ``references``)."""
-    for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices):
+    for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices, c.open_problems):
         yield from table.values()
     for sp in c.spaces.values():
         yield sp

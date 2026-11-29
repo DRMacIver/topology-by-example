@@ -21,6 +21,12 @@ do: [first countable](../theorems/product-first-countable.md),
 The converse fails when one factor is empty: then the product is empty, and the
 empty space has all five properties whatever the other factor is.
 
+A product of two nonempty spaces is
+[compact](../theorems/product-compact.md),
+[σ-compact](../theorems/product-sigma-compact.md) or
+[weakly locally compact](../theorems/product-weakly-locally-compact.md)
+exactly when both factors are.
+
 The [Lindelöf](../properties/lindelof.md) property is not preserved: the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is the square of the
 Lindelöf [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and is not

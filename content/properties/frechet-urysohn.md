@@ -1,0 +1,13 @@
+---
+name: Fréchet–Urysohn
+aliases: [Fréchet, Frechet-Urysohn]
+role: secondary
+cross_ids:
+  pi-base: P000080
+lean: FrechetUrysohnSpace X
+---
+## Definition
+
+A space $X$ is **Fréchet–Urysohn** if for every set $A \subseteq X$ and every
+point $x \in \overline{A}$ there is a sequence of points of $A$ converging to
+$x$.

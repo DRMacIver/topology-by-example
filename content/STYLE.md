@@ -85,9 +85,11 @@ proves it. Otherwise delete it.
   the theorem that gives it.
 - **Alternatives** ("Alternatively, …") give another complete argument, short, using no notion
   the site does not define.
-- **General arguments** belong on theorem pages (see "Factoring"). Creating a theorem page is
-  not part of a prose rewrite: when a page you rewrite contains a general argument (a criterion
-  for all linearly ordered spaces, say), keep it as a clearly marked aside ("More generally,
+- **General arguments** belong on theorem pages (see "Factoring"), of whichever kind fits: an
+  implication between properties, a statement about a construction, or a *general theorem* (a
+  criterion, a lemma, a classical result such as Tychonoff's theorem). An aside is the exception.
+  Creating a theorem page is not part of a prose rewrite: when a page you rewrite contains a
+  general argument that has no page yet, keep it as a clearly marked aside ("More generally,
   …"), complete as before, and report it as a candidate theorem. Do not delete it and do not
   fold it into the main proof.
 
@@ -95,8 +97,10 @@ proves it. Otherwise delete it.
 
 A proof about a space is a specific fact about that space plus general theorems. If the proof is
 "this space has $Q$, and every space with $Q$ has $P$", the space's page proves $Q$ (a fact) and
-the theorem "$Q$ implies $P$" has its own page; $P$ then needs no page of its own. Keep a direct
-proof only when the argument is genuinely about this space.
+the theorem "$Q$ implies $P$" has its own page; $P$ then needs no page of its own. A general
+argument that is not an implication between properties (a criterion for first countability of
+ordered spaces, a covering lemma) is a general theorem with its own page, which the proof cites
+by link. Keep a direct proof only when the argument is genuinely about this space.
 
 > *Before* (lexicographic square, Lindelöf): a page proving that every subset of the square has a
 > least upper bound, then that a complete linear order is compact, then that compact spaces are
@@ -132,8 +136,17 @@ linking theorem. The site lists a space's facts in their own section, so the spa
 does not.
 
 **Theorem (`theorems/<id>.md`).** `## Statement`: the theorem in one sentence; link each property
-in it that is not first-course material. `## Proof`. Remarks after the proof follow "Asides and
+in it that is not first-course material. State every side condition the front matter records
+("If $X$ and $Y$ are nonempty, …"). `## Proof`. Remarks after the proof follow "Asides and
 remarks".
+
+**General theorem (`kind: general`).** The `## Statement` is the only statement the page has, so
+it must say exactly what the Lean declaration named in the front matter proves: the same
+hypotheses (including nonemptiness, countability of an index set, a topology being the order
+topology), the same conclusion, and only the direction proved (if Lean proves "if", do not write
+"if and only if"). Fix the notation there. If you are unsure what the declaration says, leave the
+statement alone and report it. Cite a general theorem from other pages by link with its name or
+statement, like any other theorem.
 
 **Property (`properties/<id>.md`).** `## Definition`: the definition, then standard equivalent
 formulations, each introduced by "Equivalently, …" with its reason in a line or two (or a link
@@ -163,7 +176,13 @@ theorem page that proves it.
 
 **Axiom (`axioms/<id>.md`).** `## Statement`: the axiom, named in bold in the sentence that
 states it ("The **continuum hypothesis** states that …"), then equivalent forms, each with a
-reason, as for a property.
+reason, as for a property. Consistency results are cited in `references`, never argued.
+
+**Problem (`problems/<id>.md`).** `## Statement`: the question in one sentence, every term defined
+or linked. `## What is known`: partial and conditional results, each with the axioms it assumes
+(linked to their pages when the site has them, otherwise defined in a sentence), with no proofs
+of results that are only cited. A section saying in reader terms which combinations of
+properties the problem decides. No inline citations: the literature is in `references`.
 
 **Collection of properties (`slices/<id>.md`).** An introduction naming the properties, each
 linked to its property page, and saying what is determined: which combinations of them occur.

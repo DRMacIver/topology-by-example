@@ -29,13 +29,13 @@ since $A$ has a point with first coordinate $x^*$, so a smaller upper bound
 would have the form $(x^*, s)$ with $s < t^*$; but some $(x^*, t) \in A$ has
 $t > s$, a contradiction. $\blacksquare$
 
-The same argument, with $0$ replaced by the least element of each factor and
-the reflection replaced by reversing both orders, shows that a lexicographic
-product of two complete linear orders is complete.
+The same argument shows, more generally, that
+[a lexicographic product of two complete linear orders is complete](../../theorems/lexicographic-product-complete.md).
 Consequently the square is compact, by the theorem that
 [completely linearly orderable spaces are compact](../../theorems/complete-linearly-orderable-implies-compact.md),
-and hence Lindelöf, by the theorem that
-[compact spaces are Lindelöf](../../theorems/compact-implies-lindelof.md). It is
+and hence Lindelöf, by the theorems that
+[compact spaces are σ-compact](../../theorems/compact-implies-sigma-compact.md) and
+[σ-compact spaces are Lindelöf](../../theorems/sigma-compact-implies-lindelof.md). It is
 [linearly orderable](../../theorems/complete-linearly-orderable-implies-linearly-orderable.md),
 and so Hausdorff, because
 [linearly orderable spaces are Hausdorff](../../theorems/linearly-orderable-implies-t2.md).

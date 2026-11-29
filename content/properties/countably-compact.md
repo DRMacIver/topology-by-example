@@ -1,0 +1,41 @@
+---
+name: Countably compact
+aliases: []
+cross_ids:
+  steen-seebach: countably-compact
+  pi-base: P000019
+  mathlib: CountablyCompactSpace
+lean: CountablyCompactSpace X
+references:
+  - {source: engelking, locator: "Section 3.10", note: "includes the Hausdorff property in the definition of a countably compact space"}
+---
+## Definition
+
+A space $X$ is **countably compact** if every countable open cover of $X$ has a
+finite subcover.
+
+Equivalently, every sequence $x_0, x_1, x_2, \dots$ in $X$ has a *cluster
+point*: a point $y$ such that every neighbourhood of $y$ contains $x_n$ for
+infinitely many $n$.
+
+- Suppose that some sequence $(x_n)$ has no cluster point. For each $m$ let
+  $U_m$ be the set of points $y$ having an open neighbourhood that contains
+  $x_n$ for no $n \ge m$. Each $U_m$ is open, $U_0 \subseteq U_1 \subseteq \cdots$, and the
+  $U_m$ cover $X$, since every point has a neighbourhood containing only
+  finitely many terms. A finite subfamily is contained in a single $U_m$, which
+  does not contain $x_m$. So the countable open cover $\{U_m\}$ has no finite
+  subcover.
+- Conversely, suppose that the countable open cover $U_0, U_1, \dots$ has no
+  finite subcover, and choose $x_n \notin U_0 \cup \dots \cup U_n$. A point $y$
+  lies in some $U_m$, which is a neighbourhood of $y$ containing $x_n$ for no
+  $n \ge m$; so $y$ is not a cluster point of $(x_n)$.
+
+Equivalently again, every countable family of closed sets with the finite
+intersection property has nonempty intersection: pass to complements.
+
+## Conventions
+
+- Some authors additionally require a countably compact space to be Hausdorff.
+- In a T₁ space countable compactness is equivalent to every infinite subset
+  having an accumulation point; in general the latter property is weaker and is
+  called [limit point compactness](limit-point-compact.md).

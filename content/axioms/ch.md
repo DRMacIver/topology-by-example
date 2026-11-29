@@ -2,6 +2,10 @@
 name: Continuum hypothesis
 abbreviation: CH
 consistency: "CH is consistent with ZFC (Gödel, 1938, via the constructible universe); so is its negation (Cohen, 1963, by forcing). Both relative to the consistency of ZFC."
+lean: "Cardinal.continuum.{0} = Cardinal.aleph 1"
+references:
+  - {source: godel-1940, locator: "the whole monograph", note: "consistency of CH with ZFC, relative to the consistency of ZF"}
+  - {source: cohen-1963, locator: "parts I and II", note: "consistency of the negation of CH with ZFC, by forcing"}
 ---
 ## Statement
 
