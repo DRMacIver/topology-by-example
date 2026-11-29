@@ -7,8 +7,13 @@ module
 
 public import Mathlib
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Spaces.SorgenfreyPlane
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -85,23 +90,28 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 
 /-! ## Spaces: each Lean type carries a topology -/
 
--- arens-fort-space: not formalised
+-- arens-fort-space
+noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferInstance
 -- discrete-reals
-example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
--- k-topology: not formalised
--- lexicographic-square: not formalised
+noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
+-- k-topology
+noncomputable example : TopologicalSpace TopologyByExample.KTopology := inferInstance
+-- lexicographic-square
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
 -- one-point-space
-example : TopologicalSpace Unit := inferInstance
+noncomputable example : TopologicalSpace Unit := inferInstance
 -- sierpinski-space
-example : TopologicalSpace Prop := inferInstance
--- sorgenfrey-line: not formalised
--- sorgenfrey-plane: not formalised
+noncomputable example : TopologicalSpace Prop := inferInstance
+-- sorgenfrey-line
+noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
+-- sorgenfrey-plane
+noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) := inferInstance
 
 /-! ## Theorems with status `lean` -/
 
--- lindelof-metrizable-implies-second-countable: Lindelöf metrizable spaces are second countable
+-- lindelof-metrizable-implies-separable: Lindelöf metrizable spaces are separable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
-    SecondCountableTopology X :=
+    TopologicalSpace.SeparableSpace X :=
     inferInstance
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
@@ -174,12 +184,45 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 
 /-! ## Asserted values with status `lean` -/
 
+-- arens-fort-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
+    TopologyByExample.ArensFort.not_firstCountableTopology
+-- arens-fort-space: lindelof = true
+example : LindelofSpace TopologyByExample.ArensFort :=
+    TopologyByExample.ArensFort.instLindelofSpace
+-- arens-fort-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.ArensFort :=
+    TopologyByExample.ArensFort.instSeparableSpace
+-- arens-fort-space: t2 = true
+example : T2Space TopologyByExample.ArensFort :=
+    TopologyByExample.ArensFort.instT2Space
 -- discrete-reals: lindelof = false
 example : ¬(LindelofSpace (WithDiscreteTopology ℝ)) :=
     TopologyByExample.DiscreteReals.not_lindelofSpace
 -- discrete-reals: metrizable = true
 example : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
     inferInstance
+-- k-topology: metrizable = false
+example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KTopology) :=
+    TopologyByExample.KTopology.not_metrizableSpace
+-- k-topology: second-countable = true
+example : SecondCountableTopology TopologyByExample.KTopology :=
+    TopologyByExample.KTopology.instSecondCountableTopology
+-- k-topology: t2 = true
+example : T2Space TopologyByExample.KTopology :=
+    TopologyByExample.KTopology.instT2Space
+-- lexicographic-square: first-countable = true
+example : FirstCountableTopology TopologyByExample.LexicographicSquare :=
+    TopologyByExample.LexicographicSquare.instFirstCountableTopology
+-- lexicographic-square: lindelof = true
+example : LindelofSpace TopologyByExample.LexicographicSquare :=
+    TopologyByExample.LexicographicSquare.instLindelofSpace
+-- lexicographic-square: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LexicographicSquare) :=
+    TopologyByExample.LexicographicSquare.not_separableSpace
+-- lexicographic-square: t2 = true
+example : T2Space TopologyByExample.LexicographicSquare :=
+    TopologyByExample.LexicographicSquare.instT2Space
 -- one-point-space: metrizable = true
 example : TopologicalSpace.MetrizableSpace Unit :=
     inferInstance
@@ -192,5 +235,23 @@ example : SecondCountableTopology Prop :=
 -- sierpinski-space: t2 = false
 example : ¬(T2Space Prop) :=
     TopologyByExample.Sierpinski.not_t2Space
+-- sorgenfrey-line: first-countable = true
+example : FirstCountableTopology TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.instFirstCountableTopology
+-- sorgenfrey-line: lindelof = true
+example : LindelofSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.instLindelofSpace
+-- sorgenfrey-line: second-countable = false
+example : ¬(SecondCountableTopology TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SorgenfreyLine.not_secondCountableTopology
+-- sorgenfrey-line: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.instSeparableSpace
+-- sorgenfrey-line: t2 = true
+example : T2Space TopologyByExample.SorgenfreyLine :=
+    TopologyByExample.SorgenfreyLine.instT2Space
+-- sorgenfrey-plane: lindelof = false
+example : ¬(LindelofSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine)) :=
+    TopologyByExample.SorgenfreyLine.not_lindelofSpace_prod
 
 end TopologyByExample.Generated.ContentCheck

@@ -89,6 +89,24 @@ def test_s1_shape(content):
     assert decide(content, s, parse_row(s, "101101")).expression == ("sum", ("k-topology", "sorgenfrey-line"))
 
 
+def test_s1_basis_equivalent_not_equal_to_pibase_projection(content, refs):
+    """Our S1 basis has "metrizable and Lindelöf => separable", where the projection of π-Base's
+    theory has "... => second countable": syntactically different, logically equivalent."""
+    from topology_by_example.enumerate import project
+    from topology_by_example.pibase import Atom
+    from topology_by_example.slices import consistent_rows, slice_theorems, unentailed_clauses
+
+    s = content.slices["s1"]
+    idx = {p: i for i, p in enumerate(s.properties)}
+    ours = [frozenset((idx[p], v) for p, v in t.forbidden()) for t in slice_theorems(content, s)]
+    proj = project(refs.pibase.theorem_list(),
+                   [Atom(content.properties[p].cross_ids["pi-base"], True) for p in s.properties])
+    theirs = [frozenset(cl.literals) for cl in proj.clauses]
+    assert set(ours) != set(theirs)
+    assert sorted(proj.consistent) == consistent_rows(content, s)
+    assert unentailed_clauses(ours, consistent_rows(content, s), theirs, proj.consistent) == ([], [])
+
+
 def test_generated_lean_up_to_date(content, refs):
     expected = render(content, refs.mathlib_crosswalk)
     assert GENERATED.is_file(), f"{GENERATED} is missing; run `uv run {GENERATOR}`"

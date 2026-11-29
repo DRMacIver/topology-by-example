@@ -19,7 +19,9 @@ for every slice with a hand-written Lean module ``TopologyByExample.Slices.<Id>`
 ``S1``), it checks that module's data against the content (property order and expressions, the
 Horn clauses in the algorithm's priority order, the base rows and the top space) and that the
 Lean algorithm ``SliceData.solve`` gives exactly the Python :func:`~.slices.decide` result on
-every row (the Python table is emitted as data and compared by ``decide``).
+every row (the Python table is emitted as data and compared by ``decide``). If the slice's ``lean``
+field names its correctness and completeness theorems, it checks that they exist, have the
+expected statements and use only Lean's standard axioms.
 
 So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.py [--check]``.
 """
@@ -191,7 +193,8 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"-- {sid}: not formalised")
             continue
         lines.append(f"-- {sid}")
-        lines.append(f"example : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance")
+        # `noncomputable`: a space's topology may be defined noncomputably (e.g. from ℝ).
+        lines.append(f"noncomputable example : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance")
 
     lines += ["", "/-! ## Theorems with status `lean` -/", ""]
     for tid, t in c.theorems.items():
@@ -238,8 +241,11 @@ with the content's Lean expressions; the Horn clauses, in the priority order of 
 algorithm (fewest literals, then theorem id); the base rows, in the order of `base_spaces`, as
 derived by the content tooling; and the top space. It then checks, by kernel evaluation, that
 the Lean algorithm `SliceData.solve` returns exactly the result of the Python implementation
-(`topology_by_example.slices.decide`) on every row. If the content, the Python and the Lean
-drift apart, `lake build` fails.
+(`topology_by_example.slices.decide`) on every row. If the slice's `lean` field names theorems
+for the algorithm, it checks that the correctness theorem has the statement of correctness on
+every row (for some base library in `Type`), that the completeness theorem states, in every
+universe, that a row is realised iff it is consistent, and that both use only the standard
+axioms. If the content, the Python and the Lean drift apart, `lake build` fails.
 
 The generator was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -359,7 +365,33 @@ def _render_slice(c: Content, s) -> list[str]:
     lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by decide")
     lines.append("-- The Lean algorithm agrees with the Python one on every row.")
     lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by decide")
+    if s.lean is not None:
+        lines += _render_slice_theorems(s, ns, n, m)
     lines += ["", f"end {slice_lean_name(s.id)}", ""]
+    return lines
+
+
+#: The axioms a slice's correctness and completeness theorems may use (Lean's standard three).
+STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
+
+
+def _render_slice_theorems(s, ns: str, n: int, m: int) -> list[str]:
+    """Checks of the slice's ``lean`` field: the named theorems exist, have the statement shape of
+    correctness (for some base library in `Type`) and of universe-polymorphic completeness, and
+    use only the standard axioms."""
+    corr, comp = s.lean["correctness"], s.lean["completeness"]
+    lines = ["", "/-! ### The algorithm's correctness and completeness theorems -/", ""]
+    lines.append(f"-- correctness: {corr}")
+    lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
+    lines.append(f"    ({ns}.data.solve r).Correct {ns}.data {ns}.prop B r :=")
+    lines.append(f"  ⟨_, fun r ↦ {corr} r⟩")
+    lines.append(f"-- completeness, in every universe: {comp}")
+    lines.append(f"example : ∀ r : Row {n}, (∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r :=")
+    lines.append(f"  fun r ↦ {comp} r")
+    for d in (corr, comp):
+        lines.append(f"/-- info: '{d}' depends on axioms: [{', '.join(STANDARD_AXIOMS)}] -/")
+        lines.append("#guard_msgs (whitespace := lax) in")
+        lines.append(f"#print axioms {d}")
     return lines
 
 
@@ -367,6 +399,9 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check of the slices for (valid, slice-checked) content. Deterministic."""
     formalised = [s for s in c.slices.values() if slice_module_path(s.id, lean_dir).is_file()]
     imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s.id)}" for s in formalised]
+    for s in formalised:
+        if s.lean is not None and f"public import {s.lean['module']}" not in imports:
+            imports.append(f"public import {s.lean['module']}")
     if not imports:
         imports = ["public import TopologyByExample.Slices.Horn"]
     lines = _SLICE_HEADER.format(imports="\n".join(imports), generator=GENERATOR).splitlines()

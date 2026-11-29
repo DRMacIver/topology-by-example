@@ -5,7 +5,9 @@ cross_ids:
   steen-seebach: [51]
   pi-base: S000043
 construction: base
-lean: null
+lean:
+  type: TopologyByExample.SorgenfreyLine
+  module: TopologyByExample.Spaces.SorgenfreyLine
 ---
 ## Definition
 
@@ -21,8 +23,7 @@ that is not second countable, hence not metrizable. The book calls it the right
 half-open interval topology (Example 51). Its square is the
 [Sorgenfrey plane](../sorgenfrey-plane/index.md).
 
-Mathlib's `Counterexamples` library (`Counterexamples/SorgenfreyLine.lean`)
-defines it as `Counterexample.SorgenfreyLine` (ℝₗ) and proves it first
-countable, separable, completely normal, not metrizable and not second
-countable; that library has no prebuilt cache, so these are not yet checked in
-our Lean project.
+In Lean it is `TopologyByExample.SorgenfreyLine` (notation ℝₗ), adapted from
+Mathlib's `Counterexamples/SorgenfreyLine.lean`; every value asserted here is
+verified there. We add the Lindelöf property and direct proofs that the line is
+not second countable and not metrizable.

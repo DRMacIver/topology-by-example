@@ -1,6 +1,7 @@
 ---
 value: true
-status: proved
+status: lean
+lean: TopologyByExample.LexicographicSquare.instLindelofSpace
 ---
 ## Proof
 
@@ -11,10 +12,12 @@ of the first coordinates of points of $A$. If no point of $A$ has first
 coordinate $x^*$, then $(x^*, 0)$ is an upper bound, and it is the least one:
 an upper bound $(y, s) < (x^*, 0)$ has $y < x^*$, but some point of $A$ has
 first coordinate $> y$. If some point of $A$ has first coordinate $x^*$, let
-$t^* = \sup\{t : (x^*, t) \in A\}$; then $(x^*, t^*)$ is an upper bound, and a
-smaller upper bound would be $(x^*, s)$ with $s < t^*$ (points with first
-coordinate $< x^*$ lie below $A$'s points in column $x^*$), but some
-$(x^*, t) \in A$ has $t > s$.
+$t^* = \sup\{t : (x^*, t) \in A\}$. Then $(x^*, t^*)$ is an upper bound: no
+point of $A$ has first coordinate $> x^*$, points with first coordinate
+$< x^*$ lie below it, and points in column $x^*$ have second coordinate
+$\le t^*$. It is the least: any upper bound has first coordinate $\ge x^*$,
+because $A$ has a point in column $x^*$, so a smaller upper bound would be
+$(x^*, s)$ with $s < t^*$; but some $(x^*, t) \in A$ has $t > s$.
 
 *Compactness.* Let $\mathcal{U}$ be an open cover, $m = (0, 0)$ the least and
 $M = (1, 1)$ the greatest element, and let $S$ be the set of $c$ such that the
@@ -33,3 +36,7 @@ Then $m \in S$; let $s = \sup S$ and choose $U \in \mathcal{U}$ containing $s$.
 
 So $[m, M] = I^2$ is covered by finitely many members of $\mathcal{U}$.
 $\blacksquare$
+
+The Lean proof shows the first step in general (a lexicographic product of
+complete linear orders is a complete linear order) and takes the second from
+Mathlib (a complete linear order is compact in its order topology).

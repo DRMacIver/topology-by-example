@@ -58,7 +58,11 @@ THEOREM_KEYS = frozenset(
      "axioms", "status", "lean", "lean_proof", "cross_ids", "sources"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
-SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space"})
+SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean"})
+#: The Lean theorems about a slice's algorithm: the module that states them, the correctness
+#: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
+SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
+LEAN_NAME_RE = re.compile(r"^[\w'₀-₉]+(\.[\w'₀-₉]+)*$")
 
 Literal = tuple[str, bool]  # (property id, value)
 #: A literal of a transfer clause: (role, property id, value); role is "result" or "argN".
@@ -197,6 +201,9 @@ class Slice:
     top_space: str
     body: str
     path: Path
+    #: ``{module, correctness, completeness}``: the Lean declarations proving the slice's
+    #: algorithm correct and complete, or None if not formalised.
+    lean: dict[str, str] | None = None
 
 
 @dataclass
@@ -431,8 +438,14 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
 
     def sl(sid, meta, body, path):
         _check_keys(meta, SLICE_KEYS)
+        lean = meta.get("lean")
+        if lean is not None:
+            if (not isinstance(lean, dict) or set(lean) != SLICE_LEAN_KEYS
+                    or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
+                raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
+                           "completeness: <declaration>}, each a Lean name")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
-                              _str(meta, "top_space"), body, path)
+                              _str(meta, "top_space"), body, path, lean)
 
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
@@ -966,6 +979,16 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             problems.append(f"{where}: top_space must be one of base_spaces")
         if "sum" not in c.operators:
             problems.append(f"{where}: the slice algorithm needs the operator 'sum'")
+        if s.lean is not None:
+            from .content_lean import slice_lean_name, slice_module_path
+            from .mathlib_crosswalk import LEAN_DIR
+
+            if not slice_module_path(slid).is_file():
+                problems.append(f"{where}: 'lean' is given, but there is no Lean module "
+                                f"TopologyByExample.Slices.{slice_lean_name(slid)} to check the slice data against")
+            mod = LEAN_DIR.joinpath(*s.lean["module"].split(".")).with_suffix(".lean")
+            if not mod.is_file():
+                problems.append(f"{where}: Lean module {s.lean['module']} not found ({mod.relative_to(REPO_ROOT)})")
     return problems
 
 

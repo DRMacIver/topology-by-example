@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Slices.S1
+public import TopologyByExample.Slices.S1.Complete
 
 /-!
 # Machine check of the slices against the canonical content
@@ -20,8 +21,11 @@ with the content's Lean expressions; the Horn clauses, in the priority order of 
 algorithm (fewest literals, then theorem id); the base rows, in the order of `base_spaces`, as
 derived by the content tooling; and the top space. It then checks, by kernel evaluation, that
 the Lean algorithm `SliceData.solve` returns exactly the result of the Python implementation
-(`topology_by_example.slices.decide`) on every row. If the content, the Python and the Lean
-drift apart, `lake build` fails.
+(`topology_by_example.slices.decide`) on every row. If the slice's `lean` field names theorems
+for the algorithm, it checks that the correctness theorem has the statement of correctness on
+every row (for some base library in `Type`), that the completeness theorem states, in every
+universe, that a row is realised iff it is consistent, and that both use only the standard
+axioms. If the content, the Python and the Lean drift apart, `lake build` fails.
 
 The generator was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -65,7 +69,7 @@ example : TopologyByExample.Slices.S1.data.clauses = [
     ⟨[1], some 0⟩, -- 2: second-countable-implies-first-countable
     ⟨[1], some 3⟩, -- 3: second-countable-implies-lindelof
     ⟨[1], some 2⟩, -- 4: second-countable-implies-separable
-    ⟨[4, 3], some 1⟩, -- 5: lindelof-metrizable-implies-second-countable
+    ⟨[4, 3], some 2⟩, -- 5: lindelof-metrizable-implies-separable
     ⟨[4, 2], some 1⟩ -- 6: separable-metrizable-implies-second-countable
     ] := by decide
 
@@ -151,11 +155,11 @@ def s1Table : List (Row 6 × Outcome 6 8) := [
     (![false, true, true, false, true, true], .refuted ⟨[4], some 0⟩), -- 011011: refuted by metrizable-implies-first-countable
     (![true, true, true, false, true, true], .refuted ⟨[1], some 3⟩), -- 111011: refuted by second-countable-implies-lindelof
     (![false, false, false, true, true, true], .refuted ⟨[4], some 0⟩), -- 000111: refuted by metrizable-implies-first-countable
-    (![true, false, false, true, true, true], .refuted ⟨[4, 3], some 1⟩), -- 100111: refuted by lindelof-metrizable-implies-second-countable
+    (![true, false, false, true, true, true], .refuted ⟨[4, 3], some 2⟩), -- 100111: refuted by lindelof-metrizable-implies-separable
     (![false, true, false, true, true, true], .refuted ⟨[4], some 0⟩), -- 010111: refuted by metrizable-implies-first-countable
     (![true, true, false, true, true, true], .refuted ⟨[1], some 2⟩), -- 110111: refuted by second-countable-implies-separable
     (![false, false, true, true, true, true], .refuted ⟨[4], some 0⟩), -- 001111: refuted by metrizable-implies-first-countable
-    (![true, false, true, true, true, true], .refuted ⟨[4, 3], some 1⟩), -- 101111: refuted by lindelof-metrizable-implies-second-countable
+    (![true, false, true, true, true, true], .refuted ⟨[4, 2], some 1⟩), -- 101111: refuted by separable-metrizable-implies-second-countable
     (![false, true, true, true, true, true], .refuted ⟨[4], some 0⟩), -- 011111: refuted by metrizable-implies-first-countable
     (![true, true, true, true, true, true], .witness (.base 0)) -- 111111: witness
     ]
@@ -164,6 +168,22 @@ def s1Table : List (Row 6 × Outcome 6 8) := [
 example : s1Table.map (·.1.toList) = (Row.all 6).map Row.toList := by decide
 -- The Lean algorithm agrees with the Python one on every row.
 example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide
+
+/-! ### The algorithm's correctness and completeness theorems -/
+
+-- correctness: TopologyByExample.Slices.S1.solve_correct_library
+example : ∃ B : Fin 8 → TopCat.{0}, ∀ r : Row 6,
+    (TopologyByExample.Slices.S1.data.solve r).Correct TopologyByExample.Slices.S1.data TopologyByExample.Slices.S1.prop B r :=
+  ⟨_, fun r ↦ TopologyByExample.Slices.S1.solve_correct_library r⟩
+-- completeness, in every universe: TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent
+example : ∀ r : Row 6, (∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S1.prop X r) ↔ TopologyByExample.Slices.S1.data.Consistent r :=
+  fun r ↦ TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent r
+/-- info: 'TopologyByExample.Slices.S1.solve_correct_library' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S1.solve_correct_library
+/-- info: 'TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent
 
 end S1
 

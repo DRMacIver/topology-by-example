@@ -1,6 +1,7 @@
 ---
 value: true
-status: proved
+status: lean
+lean: TopologyByExample.LexicographicSquare.instFirstCountableTopology
 ---
 ## Proof
 
@@ -26,3 +27,8 @@ integers large enough that the points written lie in $I^2$.
 
 In each case the sets are open, contain $p$, and every basic neighbourhood of
 $p$ contains one of them. $\blacksquare$
+
+The Lean proof is organised differently: a linear order with the order
+topology is first countable when every set $\{s < p\}$ has a countable
+cofinal subset and every set $\{s > p\}$ a countable coinitial one, and the
+lexicographic square has such subsets.

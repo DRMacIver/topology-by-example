@@ -1,6 +1,9 @@
 name = "TopologyByExample"
 version = "0.1.0"
 defaultTargets = ["TopologyByExample"]
+# `lake lint` runs Batteries' environment linters (docBlame, simpNF, ...), which Mathlib's CI
+# runs separately from the syntax linters `lake build` applies.
+lintDriver = "batteries/runLinter"
 
 # Options recommended for Mathlib-downstream projects, plus Mathlib's standard
 # linter set (as `weak.` options, so they apply under `lake build` and in the

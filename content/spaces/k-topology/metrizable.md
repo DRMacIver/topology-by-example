@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.KTopology.not_metrizableSpace
 ---
 ## Proof
 
@@ -21,3 +22,6 @@ $(1/n - \delta, 1/n + \delta) \setminus K \subseteq W$. The interval
 $(1/n - \delta, 1/n + \delta) \cap (-\varepsilon, \varepsilon)$ is a nonempty open
 interval, hence uncountable, while $K$ is countable; a point of it outside $K$
 lies in both $V$ and $W$. So $V \cap W \neq \emptyset$. $\blacksquare$
+
+The Lean proof shows non-regularity in the same way and takes "metrizable
+spaces are regular" from Mathlib's instances.

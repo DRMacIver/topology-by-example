@@ -324,8 +324,10 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   any unpinned or stale entry.
 - Slices: `decide` returns the smallest violated implication or a sum of base spaces (or the
   independence pair); the slice check verifies all 2^n rows, the evaluation of every witness and
-  that the base rows are exactly the meet-irreducibles. `status` emits the JSON roll-up for the
-  site's front page.
+  that the base rows are exactly the meet-irreducibles. A slice's optional `lean` field names the
+  Lean module and its correctness and completeness theorems (shape and axioms checked by the
+  generated `SliceCheck.lean`). `status` emits the JSON roll-up for the site's front page,
+  including that field under `algorithm`.
 - `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
   which states every `lean`-status theorem and value from the content and proves it; `lake build`
   checks it. Never edit the generated file. Hand-written Lean the content names goes under
@@ -462,8 +464,13 @@ Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with t
 style and naming conventions, and its standard linter set is enabled. `lake build` checks three generated
 files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
 (every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
-data against `content/`, and the Lean algorithm against Python's `decide` on every row). It must
-pass with no errors and no new warnings.
+data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
+correctness and completeness theorems the slice's `lean` field names). It must pass with no errors
+and no warnings. `lake build` applies the syntax linters (line length, headers, style); `lake env
+lean File.lean` does not. Before calling a build warning-free, rebuild our library from scratch
+(`rm -rf lean/.lake/build`; Mathlib's cache is elsewhere and untouched): an incremental build once
+hid header warnings that a clean one showed. `lake lint` runs the environment linters
+(`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
@@ -471,9 +478,11 @@ priority order, base rows, top space), witness expressions `Expr` (base spaces a
 grow by further operators) and the algorithm `SliceData.solve`. Its theorems
 (`not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`,
 `exists_realises_iff_consistent`) assume valid clauses, sum-conjunctive properties, a base library
-and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1;
-its completeness takes an `S1.BaseSpaces` whose five fields not yet formalised are supplied from
-the space files. Name a slice's module `Slices/<Id>.lean` (`s1` → `S1`) so the generator checks it.
+and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1
+for any base library `S1.BaseSpaces`; `Slices/S1/Complete.lean` supplies the library from the space
+files and states the unconditional results, `S1.solve_correct_library` and
+`S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
+slice's module `Slices/<Id>.lean` (`s1` → `S1`) so the generator checks it.
 
 ## Git
 

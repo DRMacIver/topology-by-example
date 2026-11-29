@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.ArensFort.not_firstCountableTopology
 ---
 ## Proof
 
@@ -15,3 +16,7 @@ $x_k \in U_k \setminus V$, so no $U_k$ is contained in $V$. Hence
 $\{U_k\}$ is not a neighbourhood base at $p$. $\blacksquare$
 
 It follows that $X$ is not second countable and not metrizable (derived).
+
+The Lean proof takes another route: no sequence of points other than $p$
+converges to $p$, although $p$ lies in the closure of $X \setminus \{p\}$; so
+$X$ is not sequential, while every first countable space is.

@@ -7,7 +7,9 @@ cross_ids:
 construction:
   operator: product
   args: [sorgenfrey-line, sorgenfrey-line]
-lean: null
+lean:
+  type: TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine
+  module: TopologyByExample.Spaces.SorgenfreyPlane
 ---
 ## Definition
 
@@ -24,6 +26,9 @@ the product theorems; the only value asserted here is that the plane is not
 Lindelöf, from which "not second countable" and "not metrizable" are derived.
 The book's Example 84 is this space.
 
-Mathlib's `Counterexamples.SorgenfreyLine` proves that the antidiagonal is
-closed and discrete of cardinality $\mathfrak{c}$ and that the plane is not
-normal (no prebuilt cache; not yet checked here).
+In Lean the plane is the product type
+`TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine`, with no
+new type of its own. `TopologyByExample.Spaces.SorgenfreyPlane`, adapted from
+Mathlib's `Counterexamples/SorgenfreyLine.lean`, proves that each antidiagonal
+is closed and discrete of cardinality $\mathfrak{c}$, and hence that the plane
+is neither Lindelöf nor normal.

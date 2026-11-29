@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.LexicographicSquare.not_separableSpace
 ---
 ## Proof
 
@@ -11,4 +12,4 @@ and there are uncountably many. A countable set meets only countably many of
 them, so it is not dense. $\blacksquare$
 
 Being not separable, the square is not second countable; being Lindelöf and
-not second countable, it is not metrizable (both derived).
+not separable, it is not metrizable (both derived).

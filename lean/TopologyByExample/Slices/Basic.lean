@@ -84,7 +84,6 @@ theorem toList_injective : Function.Injective (toList (n := n)) := List.ofFn_inj
 @[simp]
 theorem toList_inj {r s : Row n} : r.toList = s.toList ↔ r = s := toList_injective.eq_iff
 
-@[simp]
 theorem inf_apply_eq_true {r s : Row n} {i : Fin n} :
     (r ⊓ s) i = true ↔ r i = true ∧ s i = true := by
   rw [Pi.inf_apply]

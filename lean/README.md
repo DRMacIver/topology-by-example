@@ -51,6 +51,32 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   Claude (Anthropic's AI model) under his direction. See "AI authorship" in `../CLAUDE.md`.
 - `lakefile.toml` sets Mathlib's recommended options (`autoImplicit false` etc.) and turns on
   Mathlib's standard linter set (`weak.linter.mathlibStandardSet`). Treat its warnings as errors.
+  These syntax linters (line length, file headers, style) run under `lake build`, on every
+  module of the library, but not under `lake env lean File.lean`, which ignores the lakefile's
+  options. The environment linters (`docBlame` for missing docstrings, `simpNF`, ...) are not run
+  by `lake build`; run them with `lake lint` (Batteries' `runLinter`, set as the lint driver).
+  Before calling the library warning-free, rebuild it from scratch (`rm -rf .lake/build`, which
+  leaves Mathlib's cache in `.lake/packages/` alone) and run `lake lint`.
+
+## The main result
+
+The slice S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff) is
+settled in Lean with no hypotheses, in `TopologyByExample/Slices/S1/Complete.lean`:
+
+```lean
+-- correctness of the decision algorithm on every row
+theorem TopologyByExample.Slices.S1.solve_correct_library (r : Row 6) :
+    (data.solve r).Correct data prop library.space r
+-- completeness, in every universe
+theorem TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent (r : Row 6) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- exactly 20 of the 64 rows are realised by a space
+theorem TopologyByExample.Slices.S1.ncard_setOf_realisable :
+    {r : Row 6 | ∃ X : TopCat.{u}, Realises X r}.ncard = 20
+```
+
+All three depend only on the axioms `propext`, `Classical.choice` and `Quot.sound`
+(`#print axioms`; the generated `SliceCheck.lean` checks this for the first two).
 
 ## Files
 
@@ -68,7 +94,8 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   from `../content/slices/`. For each slice with a module `Slices/<Id>.lean`, it checks the
   module's properties, clauses (in the algorithm's priority order), base rows and top space
   against the content, and that `SliceData.solve` returns exactly the Python `decide` result on
-  every row. Do not edit it by hand.
+  every row. If the slice's `lean` field names correctness and completeness theorems, it imports
+  their module and checks their statements and axioms. Do not edit it by hand.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -87,10 +114,31 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any
   `S1.BaseSpaces`, whose one-point, Sierpiński and discrete-ℝ fields are filled in and whose
   other five fields come from the space files (via `S1.realises_kTopology` etc.).
+- `TopologyByExample/Slices/S1/Complete.lean`: the base library `S1.baseSpaces` (noncomputable)
+  built from the space files, and the unconditional results above: `S1.solve_correct_library`,
+  `S1.exists_topCat_realises_iff_consistent`, `S1.ncard_setOf_realisable`, and a worked refuted
+  row and witnessed row. `content/slices/s1.md` names the first two in its `lean` field.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is not Hausdorff.
 - `TopologyByExample/Spaces/DiscreteReals.lean`: `WithDiscreteTopology ℝ` is not Lindelöf.
+- `TopologyByExample/Spaces/KTopology.lean`: the K-topology `TopologyByExample.KTopology` (ℝₖ):
+  second countable, Hausdorff, not regular, not metrizable, not normal.
+- `TopologyByExample/Spaces/SorgenfreyLine.lean`: the Sorgenfrey line
+  `TopologyByExample.SorgenfreyLine` (ℝₗ): first countable, separable, Lindelöf, completely
+  normal, Hausdorff, not second countable, not metrizable. Adapted from Mathlib's
+  `Counterexamples/SorgenfreyLine.lean` (see `../LICENSING.md`).
+- `TopologyByExample/Spaces/SorgenfreyPlane.lean`: the Sorgenfrey plane, the product type
+  `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
+  continuum, so it is neither Lindelöf (`SorgenfreyLine.not_lindelofSpace_prod`) nor normal. Also
+  adapted from Mathlib's Counterexamples.
+- `TopologyByExample/Spaces/LexicographicSquare.lean`: the lexicographically ordered unit square
+  `TopologyByExample.LexicographicSquare` (`unitInterval ×ₗ unitInterval` with the order
+  topology): first countable, compact (so Lindelöf), connected, Hausdorff, not separable; with
+  general lemmas on lexicographic products of linear orders.
+- `TopologyByExample/Spaces/ArensFort.lean`: the Arens–Fort space `TopologyByExample.ArensFort`:
+  countable (so separable and Lindelöf), Hausdorff, regular, normal, not compact, not
+  sequential, not first countable.
 
 ## Licence
 

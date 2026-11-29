@@ -1,6 +1,7 @@
 ---
 value: false
-status: proved
+status: lean
+lean: TopologyByExample.SorgenfreyLine.not_secondCountableTopology
 ---
 ## Proof
 
@@ -11,4 +12,6 @@ injective and $\mathcal{B}$ is uncountable. $\blacksquare$
 
 Being separable and not second countable, the line is not metrizable (derived
 via [separable-metrizable-implies-second-countable](../../theorems/separable-metrizable-implies-second-countable.md)).
-(Mathlib's `Counterexamples.SorgenfreyLine` also proves both negative facts.)
+(Mathlib's `Counterexamples.SorgenfreyLine` also proves both negative facts,
+through the non-normality of the plane; the Lean proof here is the direct
+argument above.)

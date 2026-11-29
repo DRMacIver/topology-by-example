@@ -132,7 +132,7 @@ theorem compl_singleton_mem_columnFilter (x : ArensFort) : {x}ᶜ ∈ columnFilt
     (finite_singleton (equivProd x).2).eventually_cofinite_notMem.mono fun _ hn h ↦
       hn (congrArg Prod.snd (congrArg equivProd h))
 
-instance : T2Space ArensFort := by
+instance instT2Space : T2Space ArensFort := by
   refine t2Space_iff_disjoint_nhds.2 fun x y hxy ↦ ?_
   wlog hy : y ≠ basePoint generalizing x y
   · exact (this y x hxy.symm fun h ↦ hxy (h.trans (not_not.1 hy).symm)).symm
@@ -173,10 +173,10 @@ theorem not_compactSpace : ¬CompactSpace ArensFort := by
   exact Nat.succ_injective (congrArg Prod.fst (equivProd.symm.injective h))
 
 /-- The Arens–Fort space is separable, since it is countable. -/
-instance : TopologicalSpace.SeparableSpace ArensFort := inferInstance
+instance instSeparableSpace : TopologicalSpace.SeparableSpace ArensFort := inferInstance
 
 /-- The Arens–Fort space is Lindelöf, since it is countable. -/
-instance : LindelofSpace ArensFort := inferInstance
+instance instLindelofSpace : LindelofSpace ArensFort := inferInstance
 
 /-- The Arens–Fort space is normal, being regular and Lindelöf. -/
 instance : NormalSpace ArensFort := inferInstance

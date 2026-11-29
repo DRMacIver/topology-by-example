@@ -1,6 +1,7 @@
 ---
 value: true
-status: proved
+status: lean
+lean: TopologyByExample.SorgenfreyLine.instFirstCountableTopology
 ---
 ## Proof
 
@@ -9,4 +10,5 @@ neighbourhood $N$ of $x$ contains a basic $[a, b) \ni x$, so $a \le x < b$, and
 then $[x, x + 1/n) \subseteq [a, b) \subseteq N$ once $1/n < b - x$.
 $\blacksquare$
 
-(Also proved in Mathlib's `Counterexamples.SorgenfreyLine`.)
+(Also proved in Mathlib's `Counterexamples.SorgenfreyLine`, from which the
+Lean proof is adapted; it uses the intervals $[x, r)$ with $r$ rational.)

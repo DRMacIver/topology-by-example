@@ -5,7 +5,9 @@ cross_ids:
   steen-seebach: [48]
   pi-base: S000041
 construction: base
-lean: null
+lean:
+  type: TopologyByExample.LexicographicSquare
+  module: TopologyByExample.Spaces.LexicographicSquare
 ---
 ## Definition
 
@@ -22,6 +24,6 @@ segment $\{x\} \times (0, 1)$ is open. It is the S1 base space for the row
 "first countable, Lindelöf, Hausdorff, but not separable". The book's
 Example 48 is this space.
 
-Mathlib has the ingredients (the type `Lex (unitInterval × unitInterval)`, the
-order topology `Preorder.topology`, compactness of complete linear orders) but
-does not construct this example.
+In Lean it is `TopologyByExample.LexicographicSquare`, Mathlib's lexicographic
+product `unitInterval ×ₗ unitInterval` with the order topology
+(`Preorder.topology`); Mathlib does not construct this example itself.

@@ -33,6 +33,7 @@ from topology_by_example.slices import (
     pretty,
     row_str,
     status_rollup,
+    unentailed_clauses,
 )
 
 FIXTURE = Path(__file__).parent / "fixtures" / "content"
@@ -209,6 +210,31 @@ def test_status_rollup(toy):
     assert r["theorems"]["by_status"] == {"claimed": 0, "proved": 3, "lean": 1}
     assert r["asserted_values"]["by_status"]["claimed"] == 1
     assert "top/gamma" in r["remaining_for_lean"]["values"]
+    assert r["algorithm"] == {"status": "not formalised", "module": None, "correctness": None, "completeness": None}
+    assert r["remaining_for_lean"]["algorithm_correctness"] == "not formalised"
+
+
+def _toy_slice_with(lean: str) -> str:
+    return ("---\nname: Toy slice\nproperties: [alpha, beta, gamma]\nbase_spaces: [top, s011, s110, s001]\n"
+            f"top_space: top\n{lean}---\nToy slice.\n")
+
+
+def test_slice_lean_field_schema(copy):
+    write(copy / "slices" / "toy.md", _toy_slice_with("lean:\n  module: A.B\n  correctness: A.c\n"))
+    probs = validate_content(load_content(copy))
+    assert any("'lean' must be null or {module" in p for p in probs)
+
+
+def test_slice_lean_field_needs_lean_modules(copy):
+    write(copy / "slices" / "toy.md", _toy_slice_with(
+        "lean:\n  module: TopologyByExample.Slices.NoSuch\n  correctness: A.c\n  completeness: A.d\n"))
+    c = load_content(copy)
+    text = "\n".join(validate_content(c))
+    assert "no Lean module TopologyByExample.Slices.Toy" in text
+    assert "Lean module TopologyByExample.Slices.NoSuch not found" in text
+    r = status_rollup(c, c.slices["toy"])
+    assert r["algorithm"] == {"status": "lean", "module": "TopologyByExample.Slices.NoSuch",
+                              "correctness": "A.c", "completeness": "A.d"}
 
 
 def test_compare_pinned():
@@ -232,3 +258,21 @@ def test_render_lean(toy):
     assert "example (X : Type u) [TopologicalSpace X] [ToyAlpha X] :\n    ToyBeta X :=\n    inferInstance" in text
     assert "-- sum-alpha: status proved" in text
     assert "TopologicalSpace (X ⊕ Y)" in text
+
+
+def test_clause_sets_compared_by_logical_equivalence():
+    # Over properties 0, 1, 2: "0 => 1" with "0 and 2 => ... " in two equivalent forms.
+    # A clause is the assignment it forbids. Basis A: {0:T,1:F}, {1:T,2:F}; basis B adds the
+    # consequence {0:T,2:F} and is syntactically different but has the same models.
+    a = [frozenset({(0, True), (1, False)}), frozenset({(1, True), (2, False)})]
+    b = a + [frozenset({(0, True), (2, False)})]
+
+    def models(cls):
+        return [r for r in range(8) if not any(all(bool(r >> i & 1) == v for i, v in k) for k in cls)]
+
+    assert models(a) == models(b)
+    assert unentailed_clauses(a, models(a), b, models(b)) == ([], [])
+    # A genuinely different theory is reported, on the side whose clause the other does not entail.
+    c = [frozenset({(0, True), (1, False)})]
+    not_ours, not_theirs = unentailed_clauses(a, models(a), c, models(c))
+    assert not_ours == [frozenset({(1, True), (2, False)})] and not_theirs == []

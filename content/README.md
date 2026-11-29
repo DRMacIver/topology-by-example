@@ -118,6 +118,13 @@ absent = ZFC), `status`, `lean`, `lean_proof`, `cross_ids` (`pi-base`: list of `
 whose chain proves it; `mathlib`: a declaration recorded in the Mathlib crosswalk), `sources`.
 Body: the statement and a prose proof.
 
+A slice's implications should be the mathematically basic facts about its properties, not
+whatever irredundant clause set a SAT projection produces. If the natural proof of a theorem goes
+through a stronger or more elementary statement about the slice's properties, that statement is
+the theorem and the other is a derived consequence (so "metrizable and Lindelöf ⇒ separable" is
+the theorem, and "... ⇒ second countable" follows from it and "metrizable and separable ⇒ second
+countable").
+
 - `kind: implication`: `hypotheses` (non-empty list of literals `<property id>` or
   `~<property id>`) and `conclusion` (a literal, or `false`). Stated for an arbitrary space.
 - `kind: transfer`: how a property of an operator's result relates to its arguments' properties.
@@ -135,12 +142,22 @@ results). `axioms`/`requires`/`cases` refer to these by id; `~<id>` is the negat
 ## Slices: `slices/<id>.md`
 
 `name`; `properties` (ordered: a *row* is a string with one `1`/`0` per property in this order);
-`base_spaces` (the base library); `top_space` (one of them, with the all-true row). Body: what the
-slice shows. Tables are derived, not stored.
+`base_spaces` (the base library); `top_space` (one of them, with the all-true row); `lean`
+(optional, absent or null until formalised): the Lean proof of the slice's algorithm, as
+`{module: <Lean module>, correctness: <declaration>, completeness: <declaration>}`, all three
+required. `correctness` must state that the Lean algorithm's outcome on every row is correct (for
+some base library in `Type`), and `completeness` that, in every universe, a row is realised by a
+space iff it satisfies the slice's clauses. Setting it needs the hand-written slice module
+`lean/TopologyByExample/Slices/<Id>.lean` (`s1` → `S1`), which the generated `SliceCheck.lean`
+checks against the content; that file imports `module` and checks both statements and that they
+use only Lean's standard axioms (`propext`, `Classical.choice`, `Quot.sound`). The status
+roll-up reports it under `algorithm`. Body: what the slice shows. Tables are derived, not stored.
 
 The slice algorithm `decide(slice, row)` returns one of:
 
-- `refuted`: the smallest ZFC implication over the slice's properties that the row violates;
+- `refuted`: the smallest ZFC implication over the slice's properties that the row violates:
+  the one with the fewest literals (its hypotheses, plus its conclusion unless that is `false`),
+  ties broken by the alphabetically first theorem id;
 - `witness`: an expression; canonically the disjoint `sum` of the base spaces (other than the top
   space) whose rows lie above the row, or the top space for the all-true row;
 - `independent`: a pair, a witness under one extension of ZFC (spaces with `requires`) and a
@@ -151,8 +168,10 @@ The slice check mirrors the eventual Lean correctness theorem: every one of the 
 result; a refutation really violates its theorem; a witness evaluates, through the transfer
 theorems and the base rows, to exactly the row; the base rows are exactly the meet-irreducible
 consistent rows plus the top row (redundant or missing base spaces are reported). It also
-cross-checks against π-Base: the consistent rows and clause set must equal those of π-Base's
-theory projected onto the slice (`topology_by_example.enumerate`), and each implication's π-Base
+cross-checks against π-Base: the slice's implications must be logically equivalent to π-Base's
+theory projected onto the slice (`topology_by_example.enumerate`): the same consistent rows, and
+each of our implications entailed by the projection and each clause of the projection entailed by
+our implications. The clause sets need not be syntactically equal. Each implication's π-Base
 citations must refute what it forbids.
 
 ## Lean
@@ -162,4 +181,6 @@ which states every `lean`-status theorem and value from the content (property ex
 instantiated at the space's Lean type or the operator's construction) and proves it by the named
 declaration or instance search; `lake build` checks it. Hand-written Lean that the content names
 lives under `lean/TopologyByExample/{Operators,Spaces,Theorems}/` and is imported by the
-generated file.
+generated file. The same command writes `lean/TopologyByExample/Generated/SliceCheck.lean`, which
+checks each formalised slice's Lean data and algorithm against the content and the theorems its
+`lean` field names (see "Slices").

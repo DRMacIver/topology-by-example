@@ -336,10 +336,31 @@ def _check_witness(c: Content, s: Slice, r: int, w: Witness, rep: SliceReport) -
 # Cross-check against pi-Base and the books
 
 
+def violates_clause(literals: Iterable[tuple[int, bool]], row: int) -> bool:
+    """The row has every literal of the (forbidden) assignment: it violates the clause."""
+    return all(bool(row >> i & 1) == v for i, v in literals)
+
+
+def unentailed_clauses(ours: Sequence[frozenset], our_consistent: Iterable[int], theirs: Sequence[frozenset],
+                       their_consistent: Iterable[int]) -> tuple[list[frozenset], list[frozenset]]:
+    """Compare two clause sets over a slice's properties by **logical equivalence**, not syntax.
+
+    A clause (the assignment it forbids, as ``(index, value)`` literals) is entailed by a theory iff
+    no model of the theory violates it. Returns (our clauses not entailed by their theory, their
+    clauses not entailed by ours); both are empty iff the theories have the same models. Two
+    different but equivalent bases (e.g. one with "metrizable and Lindelöf => separable", the other
+    with "... => second countable") therefore give no differences."""
+    ours_m, theirs_m = list(our_consistent), list(their_consistent)
+    not_ours = [k for k in sorted(set(ours), key=sorted) if any(violates_clause(k, r) for r in theirs_m)]
+    not_theirs = [k for k in sorted(set(theirs), key=sorted) if any(violates_clause(k, r) for r in ours_m)]
+    return not_ours, not_theirs
+
+
 def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
     """Differences between the slice and pi-Base's theory projected onto the slice's properties
-    (consistent rows, clause set) and the implications' pi-Base citations (which must refute the
-    assignment the implication forbids). Each a dict {slice, source, kind, subject, ours, theirs}.
+    (consistent rows; clauses of either side not entailed by the other's theory, which compares
+    the two clause sets by logical equivalence, not syntax) and the implications' pi-Base
+    citations (which must refute the assignment the implication forbids). Each a dict {slice, source, kind, subject, ours, theirs}.
     Space rows are compared cell by cell in the grid (:func:`source_differences`)."""
     from .enumerate import project
     from .pibase import Atom, refute
@@ -365,9 +386,10 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
     our_clauses = {frozenset((idx[p], v) for p, v in t.forbidden()): t.id for t in slice_theorems(c, s)}
     their_clauses = {frozenset(cl.literals): cl.theorems for cl in proj.clauses}
     fmt = lambda k: ", ".join(literal_str((s.properties[i], v)) for i, v in sorted(k))  # noqa: E731
-    for k in sorted(set(our_clauses) - set(their_clauses), key=sorted):
+    not_ours, not_theirs = unentailed_clauses(list(our_clauses), ours, list(their_clauses), proj.consistent)
+    for k in not_ours:
         diff("clause", our_clauses[k], f"forbids {fmt(k)}", None)
-    for k in sorted(set(their_clauses) - set(our_clauses), key=sorted):
+    for k in not_theirs:
         diff("clause", fmt(k), None, f"forbids {fmt(k)} by {', '.join(their_clauses[k])}")
     for t in slice_theorems(c, s):
         cites = t.cross_ids.get("pi-base") or []
@@ -453,7 +475,13 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         "remaining_for_lean": {
             "theorems": sorted(t.id for t in theorems if t.status != "lean"),
             "values": sorted(f"{v.space}/{v.property}" for v in values if v.status != "lean"),
-            "algorithm_correctness": "not formalised",
+            "algorithm_correctness": "not formalised" if s.lean is None else "formalised",
+        },
+        "algorithm": {
+            "status": "not formalised" if s.lean is None else "lean",
+            "module": None if s.lean is None else s.lean["module"],
+            "correctness": None if s.lean is None else s.lean["correctness"],
+            "completeness": None if s.lean is None else s.lean["completeness"],
         },
     }
     if cells is not None:

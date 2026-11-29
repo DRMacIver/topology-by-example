@@ -1,6 +1,5 @@
 /-
-Copyright (c) 2022 Yury Kudryashov. All rights reserved.
-Copyright (c) 2026 David R. MacIver. All rights reserved.
+Copyright (c) 2022 Yury Kudryashov, 2026 David R. MacIver. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Yury Kudryashov, David R. MacIver
 -/

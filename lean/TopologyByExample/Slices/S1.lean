@@ -55,7 +55,8 @@ the Python implementation of the algorithm on all 64 rows.
   the algorithm, for any `S1.BaseSpaces`, the base library. Three of its eight spaces are filled
   in here; the other five are fields to be supplied from the space files. Completeness holds
   in every universe: the witness, built in `Type`, is lifted with `ULift`
-  (`S1.Realises.of_homeomorph`).
+  (`S1.Realises.of_homeomorph`). `TopologyByExample.Slices.S1.Complete` supplies the library and
+  states both unconditionally.
 * `S1.realises_kTopology` etc.: for each base row, the few facts from which the whole row
   follows by the clauses (the values the content asserts for that space).
 
@@ -139,7 +140,7 @@ algorithm prefers them (fewest literals, then theorem id):
 2. `second-countable-implies-first-countable`
 3. `second-countable-implies-lindelof`
 4. `second-countable-implies-separable`
-5. `lindelof-metrizable-implies-second-countable`
+5. `lindelof-metrizable-implies-separable`
 6. `separable-metrizable-implies-second-countable`
 
 The base rows are those of the base spaces in the content's order, and the top space is the
@@ -147,7 +148,7 @@ one-point space. -/
 def data : SliceData 6 8 where
   clauses :=
     [⟨[4], some 0⟩, ⟨[4], some 5⟩, ⟨[1], some 0⟩, ⟨[1], some 3⟩, ⟨[1], some 2⟩,
-      ⟨[4, 3], some 1⟩, ⟨[4, 2], some 1⟩]
+      ⟨[4, 3], some 2⟩, ⟨[4, 2], some 1⟩]
   baseRow :=
     ![![true, true, true, true, true, true],
       ![true, true, true, true, false, false],
@@ -176,7 +177,7 @@ theorem valid : data.Valid prop.{u} := by
     exact (inferInstance : SeparableSpace X)
   · have : MetrizableSpace X := h 4 (by simp)
     have : LindelofSpace X := h 3 (by simp)
-    exact (inferInstance : SecondCountableTopology X)
+    exact (inferInstance : SeparableSpace X)
   · have : MetrizableSpace X := h 4 (by simp)
     have : SeparableSpace X := h 2 (by simp)
     let := pseudoMetrizableSpaceUniformity X
