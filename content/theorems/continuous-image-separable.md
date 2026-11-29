@@ -13,6 +13,7 @@ is separable.
 
 ## Proof
 
-Let $D \subseteq X$ be countable and dense. Then $f(D)$ is countable, and its
-closure contains $f(\overline{D}) = f(X)$ by continuity, hence contains
-$\overline{f(X)} = Y$. $\blacksquare$
+Let $D \subseteq X$ be countable and dense. Then $f(D)$ is countable. By
+continuity, $f(X) = f(\overline{D}) \subseteq \overline{f(D)}$, so $\overline{f(D)}$
+contains $f(X)$ and hence contains $\overline{f(X)} = Y$. Thus $f(D)$ is dense in
+$Y$. $\blacksquare$

@@ -14,8 +14,8 @@ compact.
 
 ## Proof
 
-Let $y \in Y$ and choose $x$ with $f(x) = y$, a compact set $K$ and an open set
-$U$ with $x \in U \subseteq K$. Then $f(K)$ is compact, since
+Let $y \in Y$. Choose $x$ with $f(x) = y$, a compact set $K$ and an open set $U$
+with $x \in U \subseteq K$. Then $f(K)$ is compact, since
 [continuous images of compact sets are compact](continuous-image-compact.md),
-and $f(U)$ is open, since $f$ is open, with $y \in f(U) \subseteq f(K)$.
+and $f(U)$ is open, since $f$ is open. Also $y \in f(U) \subseteq f(K)$.
 $\blacksquare$

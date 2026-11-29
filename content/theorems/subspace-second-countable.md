@@ -13,10 +13,10 @@ is second countable.
 
 ## Proof
 
-If $\mathcal{B}$ is a countable base of $X$ and $S \subseteq X$, the sets
-$B \cap S$, $B \in \mathcal{B}$, are countably many open sets of $S$, and every
-open set $U \cap S$ of $S$ ($U$ open in $X$) is the union of those $B \cap S$
-with $B \subseteq U$. $\blacksquare$
+Let $\mathcal{B}$ be a countable base of $X$, and let $S \subseteq X$. The sets
+$B \cap S$, $B \in \mathcal{B}$, are countably many open sets of $S$. Every open
+set of $S$ has the form $U \cap S$ with $U$ open in $X$, and it is the union of
+those $B \cap S$ with $B \subseteq U$. $\blacksquare$
 
 Since [second countable spaces are Lindelöf](second-countable-implies-lindelof.md),
-every subspace of a second countable space is Lindelöf.
+every subspace of a second countable space is also Lindelöf.
