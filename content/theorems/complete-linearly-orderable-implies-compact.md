@@ -48,12 +48,5 @@ $s < M$. There are two cases.
 Hence $s = M \in S$, and $X$ is covered by finitely many members of
 $\mathcal{U}$. $\blacksquare$
 
-Conversely, if a nonempty space is compact in the order topology of a linear
-order, that order is complete. Suppose a subset $A$ has no least upper bound,
-and let $B$ be its set of upper bounds; then $A$ has no greatest element and $B$
-has no least element. The rays $\{x : x < a\}$, $a \in A$, and
-$\{x : x > b\}$, $b \in B$, cover $X$: a point that is not an upper bound lies
-below some $a \in A$, and an upper bound lies above some smaller one. A finite
-subfamily misses the largest of its points $a$ if it uses any (that point is in
-$A$, so below every $b \in B$), and otherwise the least of its points $b$ (or
-any point, if it is empty). Greatest lower bounds follow by reversing the order.
+Conversely,
+[a nonempty compact space carrying the order topology of a linear order is completely linearly orderable](compact-linearly-orderable-implies-complete-linearly-orderable.md).

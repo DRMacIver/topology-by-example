@@ -34,15 +34,16 @@ described as symmetric follow from the ones before them by applying this map.
 In each case the sets are open and contain $p$, and every basic neighbourhood
 of $p$ contains one of them. $\blacksquare$
 
-Alternatively, a linearly ordered space is first countable if and only if, for
-every point $p$, the set $\{s : s < p\}$ has a countable cofinal subset and the
-set $\{s : s > p\}$ has a countable coinitial subset. If $\{a_n\}$ and $\{b_n\}$
-are such subsets, the sets $(a_m, b_n)$, with rays in place of intervals where
-one of the two sets is empty, form a countable neighbourhood base at $p$.
-Conversely, suppose $\{s : s < p\}$ is nonempty and $U_1, U_2, \dots$ is a
-countable neighbourhood base at $p$. Then there are points $a_n < p$ with
-$(a_n, p] \subseteq U_n$, and they are cofinal below $p$: for $a < p$, the ray
-$\{s : s > a\}$ contains some $U_n$, hence $(a_n, p]$, so $a_n \ge a$. The
-lexicographic square has such subsets. Below $(x, t)$ take the points
-$(x, t - 1/n)$ if $t > 0$, and $(x - 1/n, 1)$ if $t = 0$ and $x > 0$;
-symmetrically above.
+Alternatively, a space carrying the order topology of a linear order is first
+countable if, for every point $p$, the set $\{s : s < p\}$ has a countable
+cofinal subset $\{a_m\}$ and the set $\{s : s > p\}$ has a countable coinitial
+subset $\{b_n\}$. Indeed, the sets $(a_m, b_n)$ are then countably many open
+sets containing $p$ (with the ray $\{s : s < b_n\}$ in place of the interval if
+nothing lies below $p$, the ray $\{s : s > a_m\}$ if nothing lies above $p$, and
+the whole space if both), and a basic open set $(a, b)$ containing $p$ contains
+$(a_m, b_n)$ for any $a_m \ge a$ and $b_n \le b$, which exist by cofinality;
+rays containing $p$ are handled in the same way. The lexicographic square has
+such subsets, with $n$ large enough that the points lie in $I^2$. Below $(x, t)$
+take the points $(x, t - 1/n)$ if $t > 0$, and $(x - 1/n, 1)$ if $t = 0$ and
+$x > 0$. Above $(x, t)$ take $(x, t + 1/n)$ if $t < 1$, and $(x + 1/n, 0)$ if
+$t = 1$ and $x < 1$.

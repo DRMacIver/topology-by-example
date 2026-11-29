@@ -19,9 +19,12 @@ open rays form a base.
 
 ## Description
 
-The space is compact, first countable and Hausdorff but not separable: the
-vertical segments $\{x\} \times (0, 1)$, $x \in I$, are uncountably many
-pairwise disjoint nonempty open sets. So compactness and first countability
+The space is [compact](complete-linearly-orderable.md),
+[first countable](first-countable.md) and
+[Hausdorff](complete-linearly-orderable.md) but
+[not separable](countable-chain-condition.md): the vertical segments
+$\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise disjoint
+nonempty open sets. So compactness and first countability
 together do not imply separability. Since
 [compact spaces are Lindelöf](../../theorems/compact-implies-lindelof.md) and
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),

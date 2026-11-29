@@ -9,8 +9,6 @@ lean: instance
 cross_ids:
   pi-base: [T000011, T000093, T000271, T000440]
   mathlib: TopologicalSpace.SecondCountableTopology.to_separableSpace
-references:
-  - {source: pi-base, locator: T000271, note: "start of the route through networks"}
 ---
 ## Statement
 

@@ -17,4 +17,6 @@ $\{\emptyset, \{\ast\}\}$.
 
 ## Description
 
-The topology is both discrete and indiscrete.
+The space is [finite](finite.md) and [discrete](discrete.md), and so
+metrizable, since
+[discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).

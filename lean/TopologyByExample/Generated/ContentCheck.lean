@@ -17,6 +17,8 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.SecondCountable
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -89,6 +91,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- discrete
 example (X : Type u) [TopologicalSpace X] : Prop :=
     DiscreteTopology X
+-- empty
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    IsEmpty X
 -- finite
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Finite X
@@ -153,6 +158,10 @@ noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × To
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     LindelofSpace X :=
     inferInstance
+-- compact-linearly-orderable-implies-complete-linearly-orderable: Nonempty compact linearly orderable spaces are completely linearly orderable
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, letI := o; OrderTopology X) (h3 : ¬(IsEmpty X)) :
+    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
+    TopologyByExample.exists_completeLinearOrder_of_compactSpace h2 h3
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     CompactSpace X :=

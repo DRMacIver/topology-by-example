@@ -20,3 +20,5 @@ public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.SecondCountable

@@ -20,6 +20,6 @@ every subset is open.
 
 Being discrete, it is metrizable, since
 [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).
-Being uncountable, it is [not Lindelöf](countable.md), and therefore, since
+Being discrete and uncountable, it is [not Lindelöf](countable.md), and therefore, since
 [second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md),
 not second countable. So a metrizable space need not be second countable.
