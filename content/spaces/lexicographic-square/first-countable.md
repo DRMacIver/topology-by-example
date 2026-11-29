@@ -5,41 +5,11 @@ lean: TopologyByExample.LexicographicSquare.instFirstCountableTopology
 ---
 ## Proof
 
-Let $p \in I^2$. Every neighbourhood of $p$ contains a basic open set
-containing $p$: an open interval $(a, b)$ with $a < p < b$, a ray
-$\{s : s < b\}$ with $p < b$, or a ray $\{s : s > a\}$ with $a < p$. It
-therefore suffices to find a countable sequence of open sets containing $p$
-such that, for every $a < p$ (respectively $b > p$), all but finitely many of
-the sets lie above $a$ (respectively below $b$). Write $p = (x, t)$. In each
-case below, $n$ ranges over the integers large enough for the points written to
-lie in $I^2$. The map $(y, u) \mapsto (1 - y, 1 - u)$ reverses the order, so it
-is a homeomorphism of the square onto itself, and the statements below
-described as symmetric follow from the ones before them by applying this map.
-
-- $0 < t < 1$: take the intervals $((x, t - 1/n), (x, t + 1/n))$. If $a < p$,
-  then either $a$ has first coordinate less than $x$, or $a = (x, s)$ with
-  $s < t$; in both cases $(x, t - 1/n) > a$ for large $n$. The case $b > p$ is
-  symmetric.
-- $t = 0$ and $x > 0$: take $((x - 1/n, 0), (x, 1/n))$. A point $a < (x, 0)$ has
-  first coordinate $y < x$, and $(x - 1/n, 0) > a$ once $x - 1/n > y$. A point
-  $b > (x, 0)$ is either $(x, u)$ with $u > 0$, and then $(x, 1/n) < b$ once
-  $1/n < u$, or has first coordinate greater than $x$, and then
-  $(x, 1/n) < b$ for every $n$.
-- $t = 1$ and $x < 1$: symmetrically, take $((x, 1 - 1/n), (x + 1/n, 1))$.
-- $p = (0, 0)$, the least element: take the rays $\{s : s < (0, 1/n)\}$. Nothing
-  lies below $p$, and $b > p$ is handled as in the case $t = 0$.
-- $p = (1, 1)$, the greatest element: symmetrically, take the rays
-  $\{s : s > (1, 1 - 1/n)\}$.
-
-In each case the sets are open and contain $p$, and every basic neighbourhood
-of $p$ contains one of them. $\blacksquare$
-
-Alternatively, apply the
-[criterion for first countability of linearly ordered spaces](../../theorems/first-countable-linear-order-criterion.md),
-which asks for countable cofinal and coinitial subsets at every point. In the
-following, $n$ ranges over the integers large enough for the points written to
-lie in $I^2$. Below $(x, t)$ take the points $(x, t - 1/n)$ if $t > 0$, and
-$(x - 1/n, 1)$ if $t = 0$ and $x > 0$. Above $(x, t)$ take $(x, t + 1/n)$ if
-$t < 1$, and $(x + 1/n, 0)$ if $t = 1$ and $x < 1$. Nothing lies below the least
-element $(0, 0)$ or above the greatest element $(1, 1)$, and there the empty set
-will do.
+The interval $I = [0, 1]$ with its usual order is densely ordered, since
+$(a + b)/2$ lies between any $a < b$, and it has the least element $0$ and the
+greatest element $1$. Its order topology is the Euclidean topology, which is
+first countable, the intervals of length $1/n$ around a point $x$, intersected
+with $I$, forming a neighbourhood base at $x$. So the square is first countable,
+by the theorem that
+[a lexicographic product of two densely ordered first countable linear orders, the second with a least and a greatest element, is first countable](../../theorems/lexicographic-product-first-countable.md).
+$\blacksquare$

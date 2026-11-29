@@ -6,31 +6,14 @@ lean: TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopo
 ## Proof
 
 The topology is the order topology of the lexicographic order, so it suffices
-to show that this order is complete. We show that every subset
-$A \subseteq I^2$ has a least upper bound. Greatest lower bounds then follow,
-since $(a, b) \mapsto (1 - a, 1 - b)$ is an order-reversing bijection of $I^2$
-onto itself.
-
-If $A$ is empty, its least upper bound is $(0, 0)$. Otherwise let $x^*$ be the
-supremum in $I$ of the first coordinates of the points of $A$. There are two
-cases.
-
-*No point of $A$ has first coordinate $x^*$.* Every point of $A$ has first
-coordinate less than $x^*$, so $(x^*, 0)$ is an upper bound of $A$. It is the
-least upper bound: a point $(y, s) < (x^*, 0)$ has $y < x^*$, so some point of
-$A$ has first coordinate greater than $y$ and therefore lies above $(y, s)$.
-
-*Some point of $A$ has first coordinate $x^*$.* Let
-$t^* = \sup\{t : (x^*, t) \in A\}$. The point $(x^*, t^*)$ is an upper bound of
-$A$: points of $A$ with first coordinate less than $x^*$ lie below it, and
-points with first coordinate $x^*$ have second coordinate at most $t^*$. It is
-the least upper bound. Any upper bound has first coordinate at least $x^*$,
-since $A$ has a point with first coordinate $x^*$, so a smaller upper bound
-would have the form $(x^*, s)$ with $s < t^*$; but some $(x^*, t) \in A$ has
-$t > s$, a contradiction. $\blacksquare$
-
-More generally, the same argument shows that
+to show that this order is complete. The interval $I = [0, 1]$ with its usual
+order is a complete linear order: a subset of $I$ is bounded in $\mathbb{R}$, so
+if it is nonempty it has a least upper bound and a greatest lower bound in
+$\mathbb{R}$, and these lie in $I$; the empty set has least upper bound $0$ and
+greatest lower bound $1$. So the lexicographic order on $I^2 = I \times I$ is
+complete, by the theorem that
 [a lexicographic product of two complete linear orders is complete](../../theorems/lexicographic-product-complete.md).
+$\blacksquare$
 
 Consequently the square is compact, by the theorem that
 [completely linearly orderable spaces are compact](../../theorems/complete-linearly-orderable-implies-compact.md),

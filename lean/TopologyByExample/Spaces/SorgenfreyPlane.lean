@@ -99,7 +99,10 @@ theorem isClosed_of_subset_antidiagonal {s : Set (ℝₗ × ℝₗ)} {c : ℝₗ
     rwa [← add_le_add_iff_left, hs _ H, add_le_add_iff_right]
 
 open Subtype in
-instance (c : ℝₗ) : DiscreteTopology {x : ℝₗ × ℝₗ | x.1 + x.2 = c} :=
+/-- Every antidiagonal `{(x, y) : ℝₗ × ℝₗ | x + y = c}` is discrete in the subspace topology, since
+all its subsets are closed. -/
+instance instDiscreteTopologyAntidiagonal (c : ℝₗ) :
+    DiscreteTopology {x : ℝₗ × ℝₗ | x.1 + x.2 = c} :=
   discreteTopology_iff_forall_isClosed.2 fun C ↦ isClosed_induced_iff.2
     ⟨val '' C, isClosed_of_subset_antidiagonal <| coe_image_subset _ C,
       preimage_image_eq _ val_injective⟩

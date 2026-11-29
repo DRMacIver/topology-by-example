@@ -145,7 +145,9 @@ instance instT2Space : T2Space ArensFort := by
   · rw [nhds_of_ne hx]
     exact hxy
 
-instance : RegularSpace ArensFort := by
+/-- The Arens–Fort space is regular: a neighbourhood of a point that contains the base point is
+closed, and every other point is isolated. -/
+instance instRegularSpace : RegularSpace ArensFort := by
   refine .of_exists_mem_nhds_isClosed_subset fun x s hs ↦ ?_
   by_cases hp : basePoint ∈ s
   · exact ⟨s, hs, isClosed_of_basePoint_mem hp, subset_rfl⟩
@@ -212,7 +214,7 @@ instance instSeparableSpace : TopologicalSpace.SeparableSpace ArensFort := infer
 instance instLindelofSpace : LindelofSpace ArensFort := inferInstance
 
 /-- The Arens–Fort space is normal, being regular and Lindelöf. -/
-instance : NormalSpace ArensFort := inferInstance
+instance instNormalSpace : NormalSpace ArensFort := inferInstance
 
 /-- No sequence of points other than the base point converges to the base point. -/
 theorem not_tendsto_basePoint {x : ℕ → ArensFort} (hx : ∀ k, x k ≠ basePoint) :

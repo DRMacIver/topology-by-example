@@ -19,7 +19,10 @@ shows that it is compact and Hausdorff, and that the principal ultrafilters are 
 
 * `TopologyByExample.StoneCechNaturals.separableSpace`: the space is separable;
 * `TopologyByExample.StoneCechNaturals.not_seqCompactSpace`: the sequence of principal
-  ultrafilters `pure n` has no convergent subsequence, so the space is not sequentially compact.
+  ultrafilters `pure n` has no convergent subsequence, so the space is not sequentially compact;
+* `TopologyByExample.StoneCechNaturals.existsUnique_continuous_comp_pure_eq`: the universal
+  property: every map from `ℕ` to a compact Hausdorff space extends uniquely to a continuous map
+  on the space.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -53,5 +56,14 @@ theorem not_seqCompactSpace : ¬SeqCompactSpace (Ultrafilter ℕ) := by
       eventually_atTop.1 (hp.eventually ((ultrafilter_isOpen_basic Aᶜ).mem_nhds hAc))
     have h1 : φ (2 * N) ∉ A := by simpa using hN (2 * N) (by omega)
     exact h1 ⟨N, rfl⟩
+
+/-- The universal property of the Stone–Čech compactification of `ℕ`: every map `f` from `ℕ` to a
+compact Hausdorff space has exactly one continuous extension `g` to the space of ultrafilters,
+in the sense that `g (pure n) = f n` for every `n`. -/
+theorem existsUnique_continuous_comp_pure_eq {γ : Type*} [TopologicalSpace γ] [T2Space γ]
+    [CompactSpace γ] (f : ℕ → γ) : ∃! g : Ultrafilter ℕ → γ, Continuous g ∧ g ∘ pure = f :=
+  ⟨Ultrafilter.extend f, ⟨continuous_ultrafilter_extend f, ultrafilter_extend_extends f⟩,
+    fun _ hg ↦ denseRange_pure.equalizer hg.1 (continuous_ultrafilter_extend f)
+      (hg.2.trans (ultrafilter_extend_extends f).symm)⟩
 
 end TopologyByExample.StoneCechNaturals

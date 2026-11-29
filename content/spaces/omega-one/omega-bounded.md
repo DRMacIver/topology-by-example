@@ -8,7 +8,7 @@ lean: TopologyByExample.OmegaOne.omegaBounded
 We apply the theorem that
 [a linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact](../../theorems/bounded-countable-sets-omega-bounded.md).
 Its hypotheses hold for $\omega_1$ as follows. The order has the least element
-$0$, and every countable subset of $\omega_1$ is bounded above. Each ray
+$0$, and [every countable subset of $\omega_1$ is bounded above](results/countable-sets-bounded.md). Each ray
 $\{s : s \le \beta\}$ is closed, its complement being the open ray
 $\{s : s > \beta\}$. It remains to show that each closed interval $[\alpha, \beta]$
 is compact.

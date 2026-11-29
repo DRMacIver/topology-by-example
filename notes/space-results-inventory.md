@@ -16,21 +16,72 @@ except where the space's page would also want the statement as a result. Values 
 results now, and would become facts if the property is ever added. Plumbing (the type synonym,
 `toReal`, order isomorphisms, the topology instance itself) is left out.
 
-Headline: candidate results in Lean per space (done = converted):
+Headline: candidate results in Lean per space (done = converted; status after the writing pass of
+2026-11-29, on top of commit 20d8625):
 
 | space | candidates | done |
 |---|---|---|
-| Sorgenfrey line | 8 | 1 |
-| Sorgenfrey plane | 6 | 0 |
-| K-topology | 6 | 0 |
-| Arens–Fort space | 7 | 0 |
-| lexicographic square | 2 (+2 factoring items) | 0 |
-| ω₁ | 6 | 0 |
-| ω₁^ℕ | 0 | 0 |
-| βℕ (Stone–Čech) | 0 of ours; 4 in Mathlib | 0 |
-| rationals | 0 of ours; 3 in Mathlib | 0 |
-| Sierpiński space | 0 of ours; 2 in Mathlib | 0 |
-| discrete naturals, discrete reals, one-point space | 0 | 0 |
+| Sorgenfrey line | 8 | 6 results (all rows except the two below) |
+| Sorgenfrey plane | 6 | 7 results |
+| K-topology | 6 | 3 results |
+| Arens–Fort space | 7 | 3 results, 2 facts |
+| lexicographic square | 2 (+2 factoring items) | 1 result; both factoring items done |
+| ω₁ | 6 | 6 results |
+| ω₁^ℕ | 0 | - |
+| βℕ (Stone–Čech) | 0 of ours; 4 in Mathlib | 2 results (one via a new two-line corollary) |
+| rationals | 0 of ours; 3 in Mathlib | 2 results |
+| Sierpiński space | 0 of ours; 2 in Mathlib | 1 result |
+| discrete naturals, discrete reals, one-point space | 0 | - |
+
+## Status after the writing pass
+
+Done (result files under `content/spaces/<space>/results/`, all `status: lean`):
+
+- **Sorgenfrey line:** `finer-than-euclidean` (`continuous_toReal`, cited by `t2.md`),
+  `half-open-intervals-clopen` (`isClopen_Ico`), `totally-disconnected`
+  (`instTotallyDisconnectedSpace`, newly named), `compact-subsets-countable` (existing; given an
+  `order` and a reference), `continuous-addition` (`instContinuousAdd`, newly named; aside: translations
+  are homeomorphisms), `completely-normal` (`instCompletelyNormalSpace`). `OrderClosedTopology` named
+  `instOrderClosedTopology` but given no result. Skipped: `exists_rat_lt_forall_lt_of_isCompact`
+  (kept as Claim 1 of the compact-subsets result), `denseRange_ratCast` (it is the separability proof).
+- **Sorgenfrey plane:** `antidiagonals-closed`, `subsets-of-antidiagonals-closed`,
+  `antidiagonals-discrete` (`instDiscreteTopologyAntidiagonal`, newly named),
+  `antidiagonals-cardinality`, `antidiagonals-not-separable`,
+  `rational-irrational-points-not-separated`, `not-normal`. `countable-extent.md` now cites the first,
+  third and fourth. Skipped: `isSeparable_antidiagonal` (trivial: in a separable space every subset is
+  contained in the closure of a countable set; the result's remark makes the point instead).
+- **K-topology:** `zero-and-k-not-separated` (cited by `regular.md`), `euclidean-away-from-zero`,
+  `compact-sets-avoiding-zero` (cited by `sigma-compact.md`, whose two claims moved into them).
+  Skipped: `isOpen_iff` (the content's definition), `isClosed_kSet` (one line by the definition),
+  `not_normalSpace`/`not_pseudoMetrizableSpace` (general consequences of not regular; the general step
+  "T₁ normal ⇒ regular" has no theorem page).
+- **Arens–Fort space:** results `sets-containing-p-closed`, `no-sequence-converges-to-p` (the
+  `first-countable.md` aside now cites it), `normal` (`instNormalSpace`, newly named; direct proof);
+  facts `regular.md` (`instRegularSpace`, newly named) and `sequential.md` (false,
+  `not_sequentialSpace`; Fréchet–Urysohn false and first countable false follow by theorems).
+  Skipped: `isOpen_iff` (the definition), isolated points (one line from the definition).
+- **Lexicographic square:** result `connected` (`instConnectedSpace`), citing a new general theorem
+  `theorems/dense-complete-order-connected.md` (Mathlib `ordered_connected_space`). Factoring:
+  `complete-linearly-orderable.md` now cites `lexicographic-product-complete`; new general theorem
+  `theorems/lexicographic-product-first-countable.md` (`ProdLex.firstCountableTopology`), cited by
+  `first-countable.md` (the five-case argument and the criterion aside are gone). Skipped:
+  `fst_eq_of_mem_Ioo` (as the inventory suggested).
+- **ω₁:** `uncountable`, `initial-segments-countable` (`countable_Iio`), `countable-sets-bounded`,
+  `no-greatest-element`, `closed-initial-segments-compact`, `closed-initial-segments-open`; cited from
+  `index.md`, `first-countable.md`, `omega-bounded.md`, `weakly-locally-compact.md`. Skipped:
+  `countable_Iic` (a remark after the `countable_Iio` result).
+- **βℕ:** `universal-property` (new corollary
+  `StoneCechNaturals.existsUnique_continuous_comp_pure_eq` of Mathlib's `continuous_ultrafilter_extend`,
+  `ultrafilter_extend_extends`, `denseRange_pure`), `totally-disconnected` (Mathlib
+  `instTotallyDisconnectedSpaceUltrafilter`). Skipped: clopen basic sets (already in the definition),
+  `denseRange_pure` (it is the separability proof).
+- **Rationals:** `compact-sets-have-empty-interior` (`Rat.interior_compact_eq_empty`, cited by
+  `weakly-locally-compact.md`), `totally-disconnected` (`Rat.instTotallyDisconnectedSpace`). Skipped:
+  `Rat.dense_compl_compact` (equivalent restatement), `Rat.not_countably_generated_cocompact` (technical).
+- **Sierpiński space:** `classifies-open-sets` (`continuous_Prop`). Skipped: `nhds_true`, `nhds_false`,
+  `isOpen_singleton_true` (immediate from the definition).
+
+The "natural but missing" lists below are untouched: nothing new was proved.
 
 ## Sorgenfrey line (`Spaces/SorgenfreyLine.lean`, namespace `SorgenfreyLine`)
 

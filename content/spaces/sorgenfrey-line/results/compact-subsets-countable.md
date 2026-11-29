@@ -2,6 +2,9 @@
 name: Compact subsets are countable
 status: lean
 lean: TopologyByExample.SorgenfreyLine.countable_of_isCompact
+order: 4
+references:
+  - {source: steen-seebach-2e, locator: "Example 51"}
 ---
 ## Statement
 

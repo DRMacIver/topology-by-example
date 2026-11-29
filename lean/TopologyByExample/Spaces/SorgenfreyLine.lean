@@ -181,10 +181,13 @@ theorem continuous_toReal : Continuous toReal :=
     rw [ContinuousAt, Tendsto, map_toReal_nhds]
     exact inf_le_left
 
-instance : OrderClosedTopology ℝₗ :=
+/-- The order of the Sorgenfrey line is closed: `{(x, y) | x ≤ y}` is closed in `ℝₗ × ℝₗ`, since
+the topology is finer than the Euclidean one. -/
+instance instOrderClosedTopology : OrderClosedTopology ℝₗ :=
   ⟨(isClosed_le_prod (α := ℝ)).preimage (continuous_toReal.prodMap continuous_toReal)⟩
 
-instance : ContinuousAdd ℝₗ := by
+/-- Addition is continuous on the Sorgenfrey line. -/
+instance instContinuousAdd : ContinuousAdd ℝₗ := by
   refine ⟨continuous_iff_continuousAt.2 ?_⟩
   rintro ⟨x, y⟩
   rw [ContinuousAt, nhds_prod_eq, nhds_eq_comap (x + y), tendsto_comap_iff,
@@ -201,7 +204,9 @@ theorem isClopen_Iio (a : ℝₗ) : IsClopen (Iio a) := by
 theorem isClopen_Ico (a b : ℝₗ) : IsClopen (Ico a b) :=
   (isClopen_Ici a).inter (isClopen_Iio b)
 
-instance : TotallyDisconnectedSpace ℝₗ :=
+/-- The Sorgenfrey line is totally disconnected: if a preconnected set contains `x` and `y`, then
+the clopen rays `[x, ∞)` and `[y, ∞)` contain it, so `y ≤ x` and `x ≤ y`. -/
+instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace ℝₗ :=
   ⟨fun _ _ hs x hx y hy =>
     le_antisymm (hs.subset_isClopen (isClopen_Ici x) ⟨x, hx, self_mem_Ici⟩ hy)
       (hs.subset_isClopen (isClopen_Ici y) ⟨y, hy, self_mem_Ici⟩ hx)⟩

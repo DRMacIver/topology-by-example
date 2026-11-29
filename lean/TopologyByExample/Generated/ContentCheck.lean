@@ -303,6 +303,9 @@ assert_standard_axioms TopologyByExample.seqCompactSpace_pi
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.limitPointCompact_of_countablyCompactSpace
+-- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
+noncomputable example := @ordered_connected_space
+assert_standard_axioms ordered_connected_space
 -- discrete-compact-implies-finite: Compact discrete spaces are finite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
@@ -345,6 +348,9 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
 -- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
 noncomputable example := @TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
+-- lexicographic-product-first-countable: A lexicographic product of densely ordered first countable linear orders, the second with least and greatest elements, is first countable
+noncomputable example := @TopologyByExample.ProdLex.firstCountableTopology
+assert_standard_axioms TopologyByExample.ProdLex.firstCountableTopology
 -- limit-point-compact-implies-countable-extent: Limit point compact spaces have countable extent
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
@@ -536,6 +542,12 @@ example : Countable TopologyByExample.ArensFort :=
 -- arens-fort-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
     TopologyByExample.ArensFort.not_firstCountableTopology
+-- arens-fort-space: regular = true
+example : RegularSpace TopologyByExample.ArensFort :=
+    TopologyByExample.ArensFort.instRegularSpace
+-- arens-fort-space: sequential = false
+example : ¬(SequentialSpace TopologyByExample.ArensFort) :=
+    TopologyByExample.ArensFort.not_sequentialSpace
 -- arens-fort-space: t2 = true
 example : T2Space TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instT2Space
@@ -650,9 +662,99 @@ example : T2Space (Ultrafilter ℕ) :=
 
 /-! ## Results about spaces with status `lean`: each declaration exists and uses only the standard axioms -/
 
+-- Result arens-fort-space/sets-containing-p-closed: Every set containing $p$ is closed
+noncomputable example := @TopologyByExample.ArensFort.isClosed_of_basePoint_mem
+assert_standard_axioms TopologyByExample.ArensFort.isClosed_of_basePoint_mem
+-- Result arens-fort-space/no-sequence-converges-to-p: No sequence of other points converges to $p$
+noncomputable example := @TopologyByExample.ArensFort.not_tendsto_basePoint
+assert_standard_axioms TopologyByExample.ArensFort.not_tendsto_basePoint
+-- Result arens-fort-space/normal: The space is normal
+noncomputable example := @TopologyByExample.ArensFort.instNormalSpace
+assert_standard_axioms TopologyByExample.ArensFort.instNormalSpace
+-- Result k-topology/zero-and-k-not-separated: The point $0$ and the set $K$ cannot be separated
+noncomputable example := @TopologyByExample.KTopology.not_disjoint_nhdsSet_kSet_nhds_zero
+assert_standard_axioms TopologyByExample.KTopology.not_disjoint_nhdsSet_kSet_nhds_zero
+-- Result k-topology/euclidean-away-from-zero: Away from $0$ the K-topology agrees with the Euclidean topology
+noncomputable example := @TopologyByExample.KTopology.continuousAt_toReal_symm
+assert_standard_axioms TopologyByExample.KTopology.continuousAt_toReal_symm
+-- Result k-topology/compact-sets-avoiding-zero: Euclidean compact sets not containing $0$ are compact
+noncomputable example := @TopologyByExample.KTopology.isCompact_image_toReal_symm
+assert_standard_axioms TopologyByExample.KTopology.isCompact_image_toReal_symm
+-- Result lexicographic-square/connected: The square is connected
+noncomputable example := @TopologyByExample.LexicographicSquare.instConnectedSpace
+assert_standard_axioms TopologyByExample.LexicographicSquare.instConnectedSpace
+-- Result omega-one/uncountable: The space is uncountable
+noncomputable example := @TopologyByExample.OmegaOne.instUncountable
+assert_standard_axioms TopologyByExample.OmegaOne.instUncountable
+-- Result omega-one/initial-segments-countable: Initial segments are countable
+noncomputable example := @TopologyByExample.OmegaOne.countable_Iio
+assert_standard_axioms TopologyByExample.OmegaOne.countable_Iio
+-- Result omega-one/countable-sets-bounded: Countable sets are bounded above
+noncomputable example := @TopologyByExample.OmegaOne.bddAbove_of_countable
+assert_standard_axioms TopologyByExample.OmegaOne.bddAbove_of_countable
+-- Result omega-one/no-greatest-element: There is no greatest element
+noncomputable example := @TopologyByExample.OmegaOne.instNoMaxOrder
+assert_standard_axioms TopologyByExample.OmegaOne.instNoMaxOrder
+-- Result omega-one/closed-initial-segments-compact: Closed initial segments are compact
+noncomputable example := @TopologyByExample.OmegaOne.isCompact_Iic
+assert_standard_axioms TopologyByExample.OmegaOne.isCompact_Iic
+-- Result omega-one/closed-initial-segments-open: Closed initial segments are open
+noncomputable example := @TopologyByExample.OmegaOne.isOpen_Iic
+assert_standard_axioms TopologyByExample.OmegaOne.isOpen_Iic
+-- Result rationals/compact-sets-have-empty-interior: Compact sets have empty interior
+noncomputable example := @Rat.interior_compact_eq_empty
+assert_standard_axioms Rat.interior_compact_eq_empty
+-- Result rationals/totally-disconnected: The rationals are totally disconnected
+noncomputable example := @Rat.instTotallyDisconnectedSpace
+assert_standard_axioms Rat.instTotallyDisconnectedSpace
+-- Result sierpinski-space/classifies-open-sets: Continuous maps to Sierpiński space are open sets
+noncomputable example := @continuous_Prop
+assert_standard_axioms continuous_Prop
+-- Result sorgenfrey-line/finer-than-euclidean: The topology is finer than the Euclidean topology
+noncomputable example := @TopologyByExample.SorgenfreyLine.continuous_toReal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.continuous_toReal
+-- Result sorgenfrey-line/half-open-intervals-clopen: Half-open intervals are clopen
+noncomputable example := @TopologyByExample.SorgenfreyLine.isClopen_Ico
+assert_standard_axioms TopologyByExample.SorgenfreyLine.isClopen_Ico
+-- Result sorgenfrey-line/totally-disconnected: The line is totally disconnected
+noncomputable example := @TopologyByExample.SorgenfreyLine.instTotallyDisconnectedSpace
+assert_standard_axioms TopologyByExample.SorgenfreyLine.instTotallyDisconnectedSpace
 -- Result sorgenfrey-line/compact-subsets-countable: Compact subsets are countable
 noncomputable example := @TopologyByExample.SorgenfreyLine.countable_of_isCompact
 assert_standard_axioms TopologyByExample.SorgenfreyLine.countable_of_isCompact
+-- Result sorgenfrey-line/continuous-addition: Addition is continuous
+noncomputable example := @TopologyByExample.SorgenfreyLine.instContinuousAdd
+assert_standard_axioms TopologyByExample.SorgenfreyLine.instContinuousAdd
+-- Result sorgenfrey-line/completely-normal: The line is completely normal
+noncomputable example := @TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace
+assert_standard_axioms TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace
+-- Result sorgenfrey-plane/antidiagonals-closed: Antidiagonals are closed
+noncomputable example := @TopologyByExample.SorgenfreyLine.isClosed_antidiagonal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.isClosed_antidiagonal
+-- Result sorgenfrey-plane/subsets-of-antidiagonals-closed: Every subset of an antidiagonal is closed
+noncomputable example := @TopologyByExample.SorgenfreyLine.isClosed_of_subset_antidiagonal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.isClosed_of_subset_antidiagonal
+-- Result sorgenfrey-plane/antidiagonals-discrete: Antidiagonals are discrete
+noncomputable example := @TopologyByExample.SorgenfreyLine.instDiscreteTopologyAntidiagonal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.instDiscreteTopologyAntidiagonal
+-- Result sorgenfrey-plane/antidiagonals-cardinality: Antidiagonals have the cardinality of the continuum
+noncomputable example := @TopologyByExample.SorgenfreyLine.cardinal_antidiagonal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.cardinal_antidiagonal
+-- Result sorgenfrey-plane/antidiagonals-not-separable: Antidiagonals are not separable
+noncomputable example := @TopologyByExample.SorgenfreyLine.not_separableSpace_antidiagonal
+assert_standard_axioms TopologyByExample.SorgenfreyLine.not_separableSpace_antidiagonal
+-- Result sorgenfrey-plane/rational-irrational-points-not-separated: The rational and irrational points of an antidiagonal cannot be separated
+noncomputable example := @TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_irrational_antidiag
+assert_standard_axioms TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_irrational_antidiag
+-- Result sorgenfrey-plane/not-normal: The plane is not normal
+noncomputable example := @TopologyByExample.SorgenfreyLine.not_normalSpace_prod
+assert_standard_axioms TopologyByExample.SorgenfreyLine.not_normalSpace_prod
+-- Result stone-cech-naturals/universal-property: Every map from $\mathbb{N}$ to a compact Hausdorff space extends uniquely
+noncomputable example := @TopologyByExample.StoneCechNaturals.existsUnique_continuous_comp_pure_eq
+assert_standard_axioms TopologyByExample.StoneCechNaturals.existsUnique_continuous_comp_pure_eq
+-- Result stone-cech-naturals/totally-disconnected: The space is totally disconnected
+noncomputable example := @instTotallyDisconnectedSpaceUltrafilter
+assert_standard_axioms instTotallyDisconnectedSpaceUltrafilter
 
 /-! ## Side conditions established for spaces, with status `lean` -/
 

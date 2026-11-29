@@ -19,13 +19,12 @@ subbase the rays $\{s : s < \beta\}$ and $\{s : s > \alpha\}$. For
 $\alpha \le \beta$ write $[\alpha, \beta] = \{s : \alpha \le s \le \beta\}$, and
 write $[0, \beta) = \{s : s < \beta\}$.
 
-Two facts about $\omega_1$ are used throughout. Every $\alpha < \omega_1$ is a
-countable ordinal, so $[0, \alpha]$ is countable. And every countable set
-$A \subseteq \omega_1$ is bounded above: its supremum $\sup A$ is the union of
-the ordinals in $A$, a countable union of countable sets, hence countable, so
-$\sup A < \omega_1$.
-
-Each $[0, \alpha]$ is open, being the ray $\{s : s < \alpha + 1\}$.
+Two facts about $\omega_1$ are used throughout:
+[every initial segment $[0, \alpha)$ is countable](results/initial-segments-countable.md),
+and hence so is every $[0, \alpha]$, and
+[every countable subset of $\omega_1$ is bounded above](results/countable-sets-bounded.md).
+Each $[0, \alpha]$ is [open](results/closed-initial-segments-open.md), being the
+ray $\{s : s < \alpha + 1\}$.
 
 ## Description
 
