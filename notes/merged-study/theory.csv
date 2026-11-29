@@ -1,0 +1,18 @@
+priority,forbidden combination,theorems (chain in reading order),statuses,lean
+1,"compact, ~countably-compact",compact-implies-countably-compact,lean,instance
+2,"compact, ~sigma-compact",compact-implies-sigma-compact,lean,instance
+3,"compact, ~weakly-locally-compact",compact-implies-weakly-locally-compact,lean,instance
+4,"~first-countable, metrizable",metrizable-implies-first-countable,lean,instance
+5,"metrizable, ~t2",metrizable-implies-t2,lean,instance
+6,"~first-countable, second-countable",second-countable-implies-first-countable,lean,instance
+7,"second-countable, ~lindelof",second-countable-implies-lindelof,lean,instance
+8,"second-countable, ~separable",second-countable-implies-separable,lean,instance
+9,"~countably-compact, sequentially-compact",sequentially-compact-implies-countably-compact,lean,instance
+10,"~lindelof, sigma-compact",sigma-compact-implies-lindelof,lean,instance
+11,"first-countable, countably-compact, ~sequentially-compact",first-countable-implies-frechet-urysohn ; frechet-urysohn-implies-sequential ; sequential-countably-compact-implies-sequentially-compact,lean ; lean ; lean,instance ; instance ; instance
+12,"lindelof, ~compact, countably-compact",lindelof-countably-compact-implies-compact,lean,LindelofSpace.compactSpace
+13,"~separable, lindelof, metrizable",lindelof-metrizable-implies-separable,lean,instance
+14,"lindelof, ~sigma-compact, weakly-locally-compact",lindelof-weakly-locally-compact-implies-sigma-compact,lean,TopologyByExample.sigmaCompactSpace_of_lindelofSpace_of_weaklyLocallyCompactSpace
+15,"metrizable, ~compact, sequentially-compact",metrizable-sequentially-compact-implies-compact,lean,compactSpace_iff_seqCompactSpace
+16,"~second-countable, separable, metrizable",separable-metrizable-implies-second-countable,lean,UniformSpace.secondCountable_of_separable
+17,"second-countable, ~metrizable, t2, weakly-locally-compact",t2-weakly-locally-compact-implies-regular ; regular-t2-second-countable-implies-metrizable,lean ; lean,instance ; instance

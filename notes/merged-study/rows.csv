@@ -1,0 +1,89 @@
+row (FC SC sep Lin met T2 cpt σc cc sc WLC),result,detail
+00000000000,witness,sierpinski-space + discrete-reals + k-topology + lexicographic-square + rationals + omega-one-power + discrete-naturals + stone-cech-naturals + omega-one + baire-space + double-arrow + rational-sequence-topology + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10000000000,witness,sierpinski-space + discrete-reals + k-topology + lexicographic-square + rationals + omega-one-power + discrete-naturals + omega-one + baire-space + double-arrow + rational-sequence-topology + omega-one-open-extension + omega-one-power-open-extension
+00100000000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-topology + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10100000000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + baire-space + double-arrow + rational-sequence-topology + omega-one-open-extension + omega-one-power-open-extension
+00010000000,witness,sierpinski-space + k-topology + lexicographic-square + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-compactification
+10010000000,witness,sierpinski-space + k-topology + lexicographic-square + rationals + discrete-naturals + baire-space + double-arrow
+00110000000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-compactification
+10110000000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + baire-space + double-arrow
+11110000000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + baire-space
+00000100000,witness,discrete-reals + k-topology + lexicographic-square + rationals + omega-one-power + discrete-naturals + stone-cech-naturals + omega-one + baire-space + double-arrow + rational-sequence-topology + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10000100000,witness,discrete-reals + k-topology + lexicographic-square + rationals + omega-one-power + discrete-naturals + omega-one + baire-space + double-arrow + rational-sequence-topology
+00100100000,witness,k-topology + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-topology + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10100100000,witness,k-topology + rationals + discrete-naturals + baire-space + double-arrow + rational-sequence-topology
+00010100000,witness,k-topology + lexicographic-square + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-compactification
+10010100000,witness,k-topology + lexicographic-square + rationals + discrete-naturals + baire-space + double-arrow
+00110100000,witness,k-topology + rationals + discrete-naturals + stone-cech-naturals + baire-space + double-arrow + rational-sequence-compactification
+10110100000,witness,k-topology + rationals + discrete-naturals + baire-space + double-arrow
+11110100000,witness,k-topology + rationals + discrete-naturals + baire-space
+10001100000,witness,discrete-reals + rationals + discrete-naturals + baire-space
+11111100000,witness,rationals + discrete-naturals + baire-space
+00010001000,witness,sierpinski-space + k-topology + lexicographic-square + rationals + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10010001000,witness,sierpinski-space + k-topology + lexicographic-square + rationals + discrete-naturals + double-arrow
+00110001000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10110001000,witness,sierpinski-space + k-topology + rationals + discrete-naturals + double-arrow
+11110001000,witness,sierpinski-space + k-topology + rationals + discrete-naturals
+00010101000,witness,k-topology + lexicographic-square + rationals + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10010101000,witness,k-topology + lexicographic-square + rationals + discrete-naturals + double-arrow
+00110101000,witness,k-topology + rationals + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10110101000,witness,k-topology + rationals + discrete-naturals + double-arrow
+11110101000,witness,k-topology + rationals + discrete-naturals
+11111101000,witness,rationals + discrete-naturals
+00000000100,witness,sierpinski-space + lexicographic-square + omega-one-power + stone-cech-naturals + omega-one + double-arrow + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+00100000100,witness,sierpinski-space + stone-cech-naturals + double-arrow + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+00000100100,witness,lexicographic-square + omega-one-power + stone-cech-naturals + omega-one + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+00100100100,witness,stone-cech-naturals + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+00000000110,witness,sierpinski-space + lexicographic-square + omega-one-power + omega-one + double-arrow + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10000000110,witness,sierpinski-space + lexicographic-square + omega-one-power + omega-one + double-arrow + omega-one-open-extension + omega-one-power-open-extension
+00100000110,witness,sierpinski-space + double-arrow + rational-sequence-compactification + omega-one-open-extension + omega-one-power-open-extension + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10100000110,witness,sierpinski-space + double-arrow + omega-one-open-extension + omega-one-power-open-extension
+00000100110,witness,lexicographic-square + omega-one-power + omega-one + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10000100110,witness,lexicographic-square + omega-one-power + omega-one + double-arrow
+00100100110,witness,double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-power-plus-compactification
+10100100110,open (Nyikos's Problem 1),under t = aleph_1 (so under CH): franklin-rajagopalan-power
+00000000001,witness,sierpinski-space + discrete-reals + lexicographic-square + discrete-naturals + stone-cech-naturals + omega-one + double-arrow + rational-sequence-topology + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+10000000001,witness,sierpinski-space + discrete-reals + lexicographic-square + discrete-naturals + omega-one + double-arrow + rational-sequence-topology + omega-one-open-extension
+00100000001,witness,sierpinski-space + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-topology + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+10100000001,witness,sierpinski-space + discrete-naturals + double-arrow + rational-sequence-topology + omega-one-open-extension
+00000100001,witness,discrete-reals + lexicographic-square + discrete-naturals + stone-cech-naturals + omega-one + double-arrow + rational-sequence-topology + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+10000100001,witness,discrete-reals + lexicographic-square + discrete-naturals + omega-one + double-arrow + rational-sequence-topology
+00100100001,witness,discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-topology + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+10100100001,witness,discrete-naturals + double-arrow + rational-sequence-topology
+10001100001,witness,discrete-reals + discrete-naturals
+00010001001,witness,sierpinski-space + lexicographic-square + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10010001001,witness,sierpinski-space + lexicographic-square + discrete-naturals + double-arrow
+00110001001,witness,sierpinski-space + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10110001001,witness,sierpinski-space + discrete-naturals + double-arrow
+11110001001,witness,sierpinski-space + discrete-naturals
+00010101001,witness,lexicographic-square + discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10010101001,witness,lexicographic-square + discrete-naturals + double-arrow
+00110101001,witness,discrete-naturals + stone-cech-naturals + double-arrow + rational-sequence-compactification
+10110101001,witness,discrete-naturals + double-arrow
+11111101001,witness,discrete-naturals
+00000000101,witness,sierpinski-space + lexicographic-square + stone-cech-naturals + omega-one + double-arrow + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+00100000101,witness,sierpinski-space + stone-cech-naturals + double-arrow + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+00000100101,witness,lexicographic-square + stone-cech-naturals + omega-one + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+00100100101,witness,stone-cech-naturals + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+00010011101,witness,sierpinski-space + lexicographic-square + stone-cech-naturals + double-arrow + rational-sequence-compactification
+00110011101,witness,sierpinski-space + stone-cech-naturals + double-arrow + rational-sequence-compactification
+00010111101,witness,lexicographic-square + stone-cech-naturals + double-arrow + rational-sequence-compactification
+00110111101,witness,stone-cech-naturals + double-arrow + rational-sequence-compactification
+00000000111,witness,sierpinski-space + lexicographic-square + omega-one + double-arrow + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+10000000111,witness,sierpinski-space + lexicographic-square + omega-one + double-arrow + omega-one-open-extension
+00100000111,witness,sierpinski-space + double-arrow + rational-sequence-compactification + omega-one-open-extension + franklin-rajagopalan-plus-compactification
+10100000111,witness,sierpinski-space + double-arrow + omega-one-open-extension
+00000100111,witness,lexicographic-square + omega-one + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+10000100111,witness,lexicographic-square + omega-one + double-arrow
+00100100111,witness,double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification
+10100100111,open (Nyikos's Problem 1),under t = aleph_1 (so under CH): franklin-rajagopalan-space
+00010011111,witness,sierpinski-space + lexicographic-square + double-arrow + rational-sequence-compactification
+10010011111,witness,sierpinski-space + lexicographic-square + double-arrow
+00110011111,witness,sierpinski-space + double-arrow + rational-sequence-compactification
+10110011111,witness,sierpinski-space + double-arrow
+11110011111,witness,sierpinski-space
+00010111111,witness,lexicographic-square + double-arrow + rational-sequence-compactification
+10010111111,witness,lexicographic-square + double-arrow
+00110111111,witness,double-arrow + rational-sequence-compactification
+10110111111,witness,double-arrow
+11111111111,witness,one-point-space

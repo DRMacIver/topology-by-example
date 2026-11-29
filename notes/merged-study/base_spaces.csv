@@ -1,0 +1,19 @@
+index,row (FC SC sep Lin met T2 cpt σc cc sc WLC),space,status
+0,11111111111,one-point-space,existing
+1,11110011111,sierpinski-space,existing
+2,10001100001,discrete-reals,existing
+3,11110101000,k-topology,existing
+4,10010111111,lexicographic-square,existing
+5,11111101000,rationals,existing
+6,10000100110,omega-one-power,existing
+7,11111101001,discrete-naturals,existing
+8,00110111101,stone-cech-naturals,existing
+9,10000100111,omega-one,existing
+10,11111100000,baire-space,new
+11,10110111111,double-arrow,new
+12,10100100001,rational-sequence-topology,new
+13,00110111111,rational-sequence-compactification,new
+14,10100000111,omega-one-open-extension,new
+15,10100000110,omega-one-power-open-extension,new
+16,00100100111,franklin-rajagopalan-plus-compactification,new
+17,00100100110,franklin-rajagopalan-power-plus-compactification,new

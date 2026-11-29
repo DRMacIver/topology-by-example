@@ -1,0 +1,63 @@
+pi-base consistent rows parsed: 88
+ours: 88 equal to pi-Base: True
+prime implicates (minimal impossible partial assignments): 60
+    ~first-countable, second-countable
+    ~first-countable, metrizable
+    second-countable, ~separable
+    second-countable, ~lindelof
+    ~lindelof, compact
+    ~lindelof, sigma-compact
+    metrizable, ~t2
+    compact, ~sigma-compact
+    compact, ~countably-compact
+    compact, ~weakly-locally-compact
+    ~countably-compact, sequentially-compact
+    first-countable, compact, ~sequentially-compact
+    first-countable, countably-compact, ~sequentially-compact
+    ~second-countable, separable, metrizable
+    ~second-countable, lindelof, metrizable
+    ~second-countable, metrizable, compact
+    ~second-countable, metrizable, sigma-compact
+    ~second-countable, metrizable, countably-compact
+    ~second-countable, metrizable, sequentially-compact
+    second-countable, ~compact, countably-compact
+    second-countable, ~compact, sequentially-compact
+    second-countable, compact, ~sequentially-compact
+    second-countable, ~sigma-compact, countably-compact
+    second-countable, ~sigma-compact, sequentially-compact
+    second-countable, ~sigma-compact, weakly-locally-compact
+    second-countable, countably-compact, ~sequentially-compact
+    second-countable, countably-compact, ~weakly-locally-compact
+    second-countable, sequentially-compact, ~weakly-locally-compact
+    ~separable, lindelof, metrizable
+    separable, ~lindelof, metrizable
+    ~separable, metrizable, compact
+    ~separable, metrizable, sigma-compact
+    ~separable, metrizable, countably-compact
+    ~separable, metrizable, sequentially-compact
+    ~lindelof, metrizable, countably-compact
+    ~lindelof, metrizable, sequentially-compact
+    lindelof, ~compact, countably-compact
+    lindelof, ~compact, sequentially-compact
+    lindelof, ~sigma-compact, countably-compact
+    lindelof, ~sigma-compact, sequentially-compact
+    lindelof, ~sigma-compact, weakly-locally-compact
+    lindelof, countably-compact, ~weakly-locally-compact
+    lindelof, sequentially-compact, ~weakly-locally-compact
+    metrizable, ~compact, countably-compact
+    metrizable, ~compact, sequentially-compact
+    metrizable, compact, ~sequentially-compact
+    metrizable, ~sigma-compact, countably-compact
+    metrizable, ~sigma-compact, sequentially-compact
+    metrizable, countably-compact, ~sequentially-compact
+    metrizable, countably-compact, ~weakly-locally-compact
+    metrizable, sequentially-compact, ~weakly-locally-compact
+    ~compact, sigma-compact, countably-compact
+    ~compact, sigma-compact, sequentially-compact
+    sigma-compact, countably-compact, ~weakly-locally-compact
+    sigma-compact, sequentially-compact, ~weakly-locally-compact
+    second-countable, ~metrizable, t2, compact
+    second-countable, ~metrizable, t2, countably-compact
+    second-countable, ~metrizable, t2, sequentially-compact
+    second-countable, ~metrizable, t2, weakly-locally-compact
+    separable, metrizable, ~sigma-compact, weakly-locally-compact

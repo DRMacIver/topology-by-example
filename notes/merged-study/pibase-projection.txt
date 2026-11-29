@@ -1,0 +1,494 @@
+# custom
+
+Columns (letter = position in each row string):
+  a  P28                        = P000028  First countable  [Mathlib: FirstCountableTopology; book: first-countable]
+  b  P27                        = P000027  Second countable  [Mathlib: SecondCountableTopology; book: second-countable]
+  c  P26                        = P000026  Separable  [Mathlib: SeparableSpace; book: separable]
+  d  P18                        = P000018  Lindelöf  [Mathlib: LindelofSpace; book: lindelof]
+  e  P53                        = P000053  Metrizable  [Mathlib: MetrizableSpace; book: metrizable]
+  f  P3                         = P000003  T_2  [Mathlib: T2Space; book: t2]
+  g  P16                        = P000016  Compact  [Mathlib: CompactSpace; book: compact]
+  h  P17                        = P000017  σ-compact  [Mathlib: SigmaCompactSpace; book: sigma-compact]
+  i  P19                        = P000019  Countably compact  [Mathlib: countably compact (Mathlib); book: countably-compact]
+  j  P20                        = P000020  Sequentially compact  [Mathlib: SeqCompactSpace; book: sequentially-compact]
+  k  P23                        = P000023  Weakly locally compact  [Mathlib: WeaklyLocallyCompactSpace; book: locally-compact]
+
+2^11 = 2048 rows; 88 consistent with the theorems; 36 witnessed; 52 open.
+Derived clauses (irredundant): 17 (found 18); sizes {2: 10, 3: 6, 4: 1}; 0 not refuted by pi-Base's unit propagation.
+Witness set: 36 spaces (11 in Mathlib, 16 incl. Mathlib-built). Base under one-step sums: 19; under sums and products: 19.
+Mathlib defines 11/11 columns. Disagreements (2e): 7 on these properties, 7 on the witness set, 1 both.
+Excluded as witnesses: S000147, S000148 (CH spaces). SAT calls 270; 2.65 s.
+
+## Clauses over the columns (each: a minimal impossible combination; pi-Base theorems refuting it)
+  P28 | ~P27                                                   by T000270
+  P28 | ~P53                                                   by T000020, T000130, T000264
+  ~P27 | P26                                                   by T000011, T000093, T000271, T000440
+  ~P27 | P18                                                   by T000272, T000360, T000364
+  P18 | ~P17                                                   by T000122
+  ~P53 | P3                                                    by T000032, T000086, T000407, T000408
+  ~P16 | P17                                                   by T000121
+  ~P16 | P19                                                   by T000001
+  ~P16 | P23                                                   by T000006, T000007
+  P19 | ~P20                                                   by T000003
+  ~P28 | ~P19 | P20                                            by T000183, T000184, T000223
+  P27 | ~P26 | ~P53                                            by T000020, T000021, T000062, T000129, T000264
+  P27 | ~P18 | ~P53                                            by T000264, T000712, T000714
+  ~P18 | P16 | ~P19                                            by T000106
+  ~P18 | P17 | ~P23                                            by T000005, T000053, T000237
+  ~P53 | P16 | ~P19                                            by T000407, T000520, T000738
+  ~P27 | P53 | ~P3 | ~P23                                      by T000115, T000196, T000516, T000610
+
+## Consistent rows
+  row          witnesses (chosen first; tier)
+  00000000000  OPEN (1 partially known candidates)
+  10000000000  OPEN (0 partially known candidates)
+  00100000000  OPEN (1 partially known candidates)
+  10100000000  OPEN (0 partially known candidates)
+  00010000000  S000017 Cocountable topology on mathbb R (book) (+2 more)
+                 = sum: S000010 Sierpinski space  +  S000155 Fortissimo space of size ℵ1  (unverified)
+                 = sum: S000010 Sierpinski space  +  S000157 Fortissimo space of size aleph_2  (unverified)
+  10010000000  OPEN (0 partially known candidates)
+  00110000000  OPEN (1 partially known candidates)
+  10110000000  OPEN (0 partially known candidates)
+  11110000000  OPEN (0 partially known candidates)
+  00000100000  S000222 Product space omega^2^mathfrakc (mathlib-built) (+10 more)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000218 Product omega_1times(omega_1+1)  (unverified)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000104 Product of the first-uncountable ordinal with the continuum-power of unit intervals  (unverified)
+  10000100000  S000063 Michael line (book) (+3 more)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000035 Ordinal space omega_1  (unverified)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000038 Long ray  (unverified)
+  00100100000  S000101 Product space omega^c (mathlib-built) (+3 more)
+                 = sum: S000108 Stone-Čech compactification betaomega of the integers  +  S000070 Half-disc topology  (unverified)
+                 = sum: S000108 Stone-Čech compactification betaomega of the integers  +  S000068 Deleted diameter topology  (unverified)
+  10100100000  S000074 Niemytzki plane (book) (+4 more)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000057 Rational sequence topology  (unverified)
+                 = sum: S000043 Sorgenfrey line  +  S000057 Rational sequence topology  (unverified)
+  00010100000  S000022 Fortissimo space on mathbb R (book) (+4 more)
+                 = sum: S000043 Sorgenfrey line  +  S000036 Ordinal space omega_1+1  (unverified)
+                 = sum: S000043 Sorgenfrey line  +  S000154 Fort space on the real numbers  (unverified)
+  10010100000  OPEN (2 partially known candidates)
+  00110100000  OPEN (1 partially known candidates)
+  10110100000  S000043 Sorgenfrey line (mathlib) (+2 more)
+                 = sum: S000030 Countable product of reals mathbb R^omega  +  S000105 Helly space  (unverified)
+                 = sum: S000030 Countable product of reals mathbb R^omega  +  S000093 Double arrow space  (unverified)
+  11110100000  S000061 Pointed irrational extension of mathbb R (book) (+2 more)
+                 = sum: S000030 Countable product of reals mathbb R^omega  +  S000072 Arens square  (unverified)
+                 = sum: S000030 Countable product of reals mathbb R^omega  +  S000123 Roy's lattice space  (unverified)
+  10001100000  S000129 Wheel without its hub (book) (+4 more)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000003 Discrete topology on mathbb R  (unverified)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000219 Discrete space of size 2^c  (unverified)
+  11111100000  S000030 Countable product of reals mathbb R^omega (mathlib) (+6 more)
+  00010001000  OPEN (1 partially known candidates)
+  10010001000  OPEN (0 partially known candidates)
+  00110001000  S000145 Free ultrafilter topology on omega (other) (+1 more)
+                 = sum: S000010 Sierpinski space  +  S000023 Arens-Fort Space  (unverified)
+                 = sum: S000010 Sierpinski space  +  S000111 Single ultrafilter subspace of betaomega  (unverified)
+  10110001000  OPEN (0 partially known candidates)
+  11110001000  OPEN (0 partially known candidates)
+  00010101000  OPEN (3 partially known candidates)
+  10010101000  OPEN (2 partially known candidates)
+  00110101000  S000096 Appert space (book) (+6 more)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000108 Stone-Čech compactification betaomega of the integers  (unverified)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000103 Continuum power of [0,1]  (unverified)
+  10110101000  S000143 Butterfly space (other) [only witness]
+                 = sum: S000027 Rational numbers mathbb Q  +  S000105 Helly space  (unverified)
+                 = sum: S000027 Rational numbers mathbb Q  +  S000093 Double arrow space  (unverified)
+  11110101000  S000072 Arens square (book) (+13 more)
+  11111101000  S000027 Rational numbers mathbb Q (mathlib) (+7 more)
+  00000000100  OPEN (1 partially known candidates)
+  00100000100  OPEN (1 partially known candidates)
+  00000100100  OPEN (4 partially known candidates)
+  00100100100  OPEN (4 partially known candidates)
+  00000000110  OPEN (1 partially known candidates)
+  10000000110  OPEN (0 partially known candidates)
+  00100000110  OPEN (1 partially known candidates)
+  10100000110  OPEN (1 partially known candidates)
+  00000100110  S000040 Altered long ray (book) [only witness]
+  10000100110  OPEN (3 partially known candidates)
+  00100100110  OPEN (3 partially known candidates)
+  10100100110  OPEN (3 partially known candidates)
+  00000000001  OPEN (0 partially known candidates)
+  10000000001  S000082 Sum of continuum-many Right Ray Topology on the Reals (other) [only witness]
+                 = sum: S000010 Sierpinski space  +  S000219 Discrete space of size 2^c  (unverified)
+                 = sum: S000035 Ordinal space omega_1  +  S000005 Odd-Even Topology  (unverified)
+  00100000001  OPEN (0 partially known candidates)
+  10100000001  S000009 Particular point topology on mathbb R (book) (+2 more)
+                 = sum: S000057 Rational sequence topology  +  S000010 Sierpinski space  (unverified)
+                 = sum: S000057 Rational sequence topology  +  S000004 Indiscrete topology on 0,1  (unverified)
+  00000100001  S000091 Thomas plank (book) (+1 more)
+                 = sum: S000002 Discrete topology on omega  +  S000218 Product omega_1times(omega_1+1)  (unverified)
+                 = sum: S000002 Discrete topology on omega  +  S000104 Product of the first-uncountable ordinal with the continuum-power of unit intervals  (unverified)
+  10000100001  S000153 Open long ray (other) [only witness]
+                 = sum: S000002 Discrete topology on omega  +  S000035 Ordinal space omega_1  (unverified)
+                 = sum: S000002 Discrete topology on omega  +  S000038 Long ray  (unverified)
+  00100100001  OPEN (1 partially known candidates)
+  10100100001  S000057 Rational sequence topology (book) [only witness]
+  10001100001  S000003 Discrete topology on mathbb R (mathlib) (+1 more)
+  00010001001  OPEN (0 partially known candidates)
+  10010001001  OPEN (0 partially known candidates)
+  00110001001  OPEN (0 partially known candidates)
+  10110001001  OPEN (0 partially known candidates)
+  11110001001  S000049 Divisor topology (book) (+13 more)
+                 = sum: S000010 Sierpinski space  +  S000033 Ordinal space omega+omega  (unverified)
+                 = sum: S000010 Sierpinski space  +  S000025 Euclidean real numbers mathbb R  (unverified)
+  00010101001  OPEN (0 partially known candidates)
+  10010101001  OPEN (0 partially known candidates)
+  00110101001  OPEN (0 partially known candidates)
+  10110101001  OPEN (0 partially known candidates)
+  11111101001  S000002 Discrete topology on omega (mathlib) (+8 more)
+  00000000101  OPEN (0 partially known candidates)
+  00100000101  OPEN (0 partially known candidates)
+  00000100101  S000104 Product of the first-uncountable ordinal with the continuum-power of unit intervals (mathlib-built) [only witness]
+                 = sum: S000035 Ordinal space omega_1  +  S000103 Continuum power of [0,1]  (unverified)
+                 = sum: S000108 Stone-Čech compactification betaomega of the integers  +  S000035 Ordinal space omega_1  (unverified)
+  00100100101  OPEN (2 partially known candidates)
+  00010011101  OPEN (1 partially known candidates)
+  00110011101  OPEN (1 partially known candidates)
+  00010111101  OPEN (2 partially known candidates)
+  00110111101  S000108 Stone-Čech compactification betaomega of the integers (mathlib) (+1 more)
+  00000000111  OPEN (0 partially known candidates)
+  10000000111  OPEN (0 partially known candidates)
+  00100000111  OPEN (0 partially known candidates)
+  10100000111  OPEN (2 partially known candidates)
+  00000100111  S000218 Product omega_1times(omega_1+1) (mathlib-built) [only witness]
+                 = sum: S000035 Ordinal space omega_1  +  S000036 Ordinal space omega_1+1  (unverified)
+                 = sum: S000035 Ordinal space omega_1  +  S000154 Fort space on the real numbers  (unverified)
+  10000100111  S000035 Ordinal space omega_1 (mathlib) (+2 more)
+  00100100111  OPEN (1 partially known candidates)
+  10100100111  OPEN (1 partially known candidates)
+  00010011111  S000024 Modified Fort space on mathbb R (book) (+1 more)
+                 = sum: S000010 Sierpinski space  +  S000036 Ordinal space omega_1+1  (unverified)
+                 = sum: S000010 Sierpinski space  +  S000154 Fort space on the real numbers  (unverified)
+  10010011111  S000014 Either-Or Topology (book) (+3 more)
+                 = sum: S000010 Sierpinski space  +  S000041 Lexicographically ordered unit square [0,1]^2  (unverified)
+                 = sum: S000010 Sierpinski space  +  S000095 Concentric circles  (unverified)
+  00110011111  S000029 One-point compactification of mathbb Q (mathlib) (+6 more)
+  10110011111  OPEN (0 partially known candidates)
+  11110011111  S000010 Sierpinski space (mathlib) (+32 more)
+  00010111111  S000036 Ordinal space omega_1+1 (mathlib) (+4 more)
+  10010111111  S000041 Lexicographically ordered unit square [0,1]^2 (mathlib-built) (+2 more)
+  00110111111  OPEN (0 partially known candidates)
+  10110111111  S000105 Helly space (book) (+1 more)
+  11111111111  S000162 The Singleton (mathlib) (+18 more)
+
+## Open rows (52; showing 30)
+  00000100100  true: P3, P19; false: P28, P27, P26, P18, P53, P16, P17, P20, P23
+      candidate S000207 Cohen's modification of omega_1times(omega_1+1): settle P19=1, P20=0
+      candidate S000092 Thomas corkscrew: settle P28=0, P26=0, P19=1, P20=0
+      candidate S000090 Hewitt's condensed corkscrew: settle P28=0, P26=0, P19=1, P20=0
+      candidate S000180 Solomon's scattered space: settle P28=0, P26=0, P19=1, P20=0
+  00100100100  true: P26, P3, P19; false: P28, P27, P18, P53, P16, P17, P20, P23
+      candidate S000109 Novak space: settle P23=0
+      candidate S000092 Thomas corkscrew: settle P28=0, P26=1, P19=1, P20=0
+      candidate S000090 Hewitt's condensed corkscrew: settle P28=0, P26=1, P19=1, P20=0
+      candidate S000180 Solomon's scattered space: settle P28=0, P26=1, P19=1, P20=0
+  00010101000  true: P18, P3, P17; false: P28, P27, P26, P53, P16, P19, P20, P23
+      candidate S000191 Dieudonné plank: settle P17=1
+      candidate S000181 Countable σ-product σ(omega_1+1)^omega: settle P26=0
+      candidate S000130 Tangora's connected space: settle P28=0, P27=0, P26=0, P18=1, P17=1
+  10000100110  true: P28, P3, P19, P20; false: P27, P26, P18, P53, P16, P17, P23
+      candidate S000092 Thomas corkscrew: settle P28=1, P26=0, P19=1, P20=1
+      candidate S000090 Hewitt's condensed corkscrew: settle P28=1, P26=0, P19=1, P20=1
+      candidate S000180 Solomon's scattered space: settle P28=1, P26=0, P19=1, P20=1
+  00100100110  true: P26, P3, P19, P20; false: P28, P27, P18, P53, P16, P17, P23
+      candidate S000092 Thomas corkscrew: settle P28=0, P26=1, P19=1, P20=1
+      candidate S000090 Hewitt's condensed corkscrew: settle P28=0, P26=1, P19=1, P20=1
+      candidate S000180 Solomon's scattered space: settle P28=0, P26=1, P19=1, P20=1
+  10100100110  true: P28, P26, P3, P19, P20; false: P27, P18, P53, P16, P17, P23
+      candidate S000092 Thomas corkscrew: settle P28=1, P26=1, P19=1, P20=1
+      candidate S000090 Hewitt's condensed corkscrew: settle P28=1, P26=1, P19=1, P20=1
+      candidate S000180 Solomon's scattered space: settle P28=1, P26=1, P19=1, P20=1
+  10010100000  true: P28, P18, P3; false: P27, P26, P53, P16, P17, P19, P20, P23
+      candidate S000171 Brian's stack of Bernstein sets: settle P26=0, P17=0
+      candidate S000130 Tangora's connected space: settle P28=1, P27=0, P26=0, P18=1, P17=0
+  10010101000  true: P28, P18, P3, P17; false: P27, P26, P53, P16, P19, P20, P23
+      candidate S000171 Brian's stack of Bernstein sets: settle P26=0, P17=1
+      candidate S000130 Tangora's connected space: settle P28=1, P27=0, P26=0, P18=1, P17=1
+  00100100101  true: P26, P3, P19, P23; false: P28, P27, P18, P53, P16, P17, P20
+      candidate S000109 Novak space: settle P23=1
+      candidate S000173 Product of long ray and continuum power of a closed interval: settle P26=1, P19=1, P20=0
+  00010111101  true: P18, P3, P16, P17, P19, P23; false: P28, P27, P26, P53, P20
+      candidate S000078 Tychonoff plank: settle P20=0
+      candidate S000196 Long circle: settle P20=0
+  10100000111  true: P28, P26, P19, P20, P23; false: P27, P18, P53, P3, P16, P17
+      candidate S000195 Join of cofinite and left-ray topologies on omega_1: settle P23=1
+      candidate S000217 Left ray topology on omega_1: settle P19=1, P20=1
+  00000000000  true: -; false: P28, P27, P26, P18, P53, P3, P16, P17, P19, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=0, P18=0, P16=0, P17=0, P19=0, P20=0, P23=0
+  00100000000  true: P26; false: P28, P27, P18, P53, P3, P16, P17, P19, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=1, P18=0, P16=0, P17=0, P19=0, P20=0, P23=0
+  00110000000  true: P26, P18; false: P28, P27, P53, P3, P16, P17, P19, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=1, P18=1, P16=0, P17=0, P19=0, P20=0, P23=0
+  00110100000  true: P26, P18, P3; false: P28, P27, P53, P16, P17, P19, P20, P23
+      candidate S000130 Tangora's connected space: settle P28=0, P27=0, P26=1, P18=1, P17=0
+  00010001000  true: P18, P17; false: P28, P27, P26, P53, P3, P16, P19, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=0, P18=1, P16=0, P17=1, P19=0, P20=0, P23=0
+  00000000100  true: P19; false: P28, P27, P26, P18, P53, P3, P16, P17, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=0, P18=0, P16=0, P17=0, P19=1, P20=0, P23=0
+  00100000100  true: P26, P19; false: P28, P27, P18, P53, P3, P16, P17, P20, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=1, P18=0, P16=0, P17=0, P19=1, P20=0, P23=0
+  00000000110  true: P19, P20; false: P28, P27, P26, P18, P53, P3, P16, P17, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=0, P18=0, P16=0, P17=0, P19=1, P20=1, P23=0
+  00100000110  true: P26, P19, P20; false: P28, P27, P18, P53, P3, P16, P17, P23
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=1, P18=0, P16=0, P17=0, P19=1, P20=1, P23=0
+  10100000110  true: P28, P26, P19, P20; false: P27, P18, P53, P3, P16, P17, P23
+      candidate S000195 Join of cofinite and left-ray topologies on omega_1: settle P23=0
+  00100100001  true: P26, P3, P23; false: P28, P27, P18, P53, P16, P17, P19, P20
+      candidate S000173 Product of long ray and continuum power of a closed interval: settle P26=1, P19=0, P20=0
+  00010011101  true: P18, P16, P17, P19, P23; false: P28, P27, P26, P53, P3, P20
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=0, P18=1, P16=1, P17=1, P19=1, P20=0, P23=1
+  00110011101  true: P26, P18, P16, P17, P19, P23; false: P28, P27, P53, P3, P20
+      candidate S000183 KP Hart's non-sequentially discrete modified cocountable topology: settle P26=1, P18=1, P16=1, P17=1, P19=1, P20=0, P23=1
+  00100100111  true: P26, P3, P19, P20, P23; false: P28, P27, P18, P53, P16, P17
+      candidate S000173 Product of long ray and continuum power of a closed interval: settle P26=1, P19=1, P20=1
+  10100100111  true: P28, P26, P3, P19, P20, P23; false: P27, P18, P53, P16, P17
+      candidate S000197 Rudin's nonmetrizable manifold: settle P19=1, P20=1
+  10000000000  true: P28; false: P27, P26, P18, P53, P3, P16, P17, P19, P20, P23
+  10100000000  true: P28, P26; false: P27, P18, P53, P3, P16, P17, P19, P20, P23
+  10010000000  true: P28, P18; false: P27, P26, P53, P3, P16, P17, P19, P20, P23
+  10110000000  true: P28, P26, P18; false: P27, P53, P3, P16, P17, P19, P20, P23
+
+## Small witness set (one per witnessed row, by preference: mathlib, mathlib-built, book, simple, other)
+  S000162 The Singleton [mathlib; Mathlib: Unit] row 11111111111
+  S000010 Sierpinski space [mathlib; Mathlib: Sierpiński space (Prop); book #11] row 11110011111
+  S000027 Rational numbers mathbb Q [mathlib; Mathlib: ℚ; book #30] row 11111101000
+  S000002 Discrete topology on omega [mathlib; Mathlib: ℕ; book #2] row 11111101001
+  S000029 One-point compactification of mathbb Q [mathlib; Mathlib: OnePoint ℚ; book #35] row 00110011111
+  S000043 Sorgenfrey line [mathlib; Mathlib: Sorgenfrey line (Counterexamples); book #51] row 10110100000
+  S000035 Ordinal space omega_1 [mathlib; Mathlib: ordinal ω₁; book #42] row 10000100111
+  S000036 Ordinal space omega_1+1 [mathlib; Mathlib: ordinal ω₁+1; book #43] row 00010111111
+  S000003 Discrete topology on mathbb R [mathlib; Mathlib: ⊥ topology on ℝ; book #3] row 10001100001
+  S000030 Countable product of reals mathbb R^omega [mathlib; Mathlib: ℕ → ℝ; book #36] row 11111100000
+  S000108 Stone-Čech compactification betaomega of the integers [mathlib; Mathlib: StoneCech ℕ; book #111] row 00110111101
+  S000101 Product space omega^c [mathlib-built; Mathlib: ℝ → ℕ; book #103] row 00100100000
+  S000218 Product omega_1times(omega_1+1) [mathlib-built; Mathlib: ω₁ × (ω₁+1)] row 00000100111; only witness for 00000100111
+  S000222 Product space omega^2^mathfrakc [mathlib-built; Mathlib: Set ℝ → ℕ; book #103] row 00000100000
+  S000041 Lexicographically ordered unit square [0,1]^2 [mathlib-built; Mathlib: Lex (I × I) with the order topology; book #48] row 10010111111
+  S000104 Product of the first-uncountable ordinal with the continuum-power of unit intervals [mathlib-built; Mathlib: ω₁ × (ℝ → I); book #106] row 00000100101; only witness for 00000100101
+  S000072 Arens square [book; book #80] row 11110101000
+  S000096 Appert space [book; book #98] row 00110101000
+  S000049 Divisor topology [book; book #57] row 11110001001
+  S000105 Helly space [book; book #107] row 10110111111
+  S000063 Michael line [book; book #71] row 10000100000
+  S000091 Thomas plank [book; book #93] row 00000100001
+  S000074 Niemytzki plane [book; book #82] row 10100100000
+  S000040 Altered long ray [book; book #47] row 00000100110; only witness for 00000100110
+  S000014 Either-Or Topology [book; book #17] row 10010011111
+  S000129 Wheel without its hub [book; book #132] row 10001100000
+  S000057 Rational sequence topology [book; book #65] row 10100100001; only witness for 10100100001
+  S000022 Fortissimo space on mathbb R [book; book #25] row 00010100000
+  S000024 Modified Fort space on mathbb R [book; book #27] row 00010011111
+  S000017 Cocountable topology on mathbb R [book; book #20] row 00010000000
+  S000009 Particular point topology on mathbb R [book; book #10] row 10100000001
+  S000061 Pointed irrational extension of mathbb R [book; book #69] row 11110100000
+  S000145 Free ultrafilter topology on omega [other] row 00110001000
+  S000153 Open long ray [other] row 10000100001; only witness for 10000100001
+  S000143 Butterfly space [other] row 10110101000; only witness for 10110101000
+  S000082 Sum of continuum-many Right Ray Topology on the Reals [other] row 10000000001; only witness for 10000000001
+
+## Constructions (EXPLORATORY, UNVERIFIED; one step from other rows' witnesses)
+  rows obtainable: 21/36
+  base under sums (19): S000162 The Singleton, S000010 Sierpinski space, S000002 Discrete topology on omega, S000035 Ordinal space omega_1, S000036 Ordinal space omega_1+1, S000003 Discrete topology on mathbb R, S000146 Countable product of rationals mathbb Q^omega, S000023 Arens-Fort Space, S000103 Continuum power of [0,1], S000041 Lexicographically ordered unit square [0,1]^2, S000072 Arens square, S000105 Helly space, S000074 Niemytzki plane, S000027 Rational numbers mathbb Q, S000029 One-point compactification of mathbb Q, S000040 Altered long ray, S000057 Rational sequence topology, S000190 Indiscrete topology on 0,1,2, S000022 Fortissimo space on mathbb R
+  base under sums and products (19): S000162 The Singleton, S000010 Sierpinski space, S000002 Discrete topology on omega, S000035 Ordinal space omega_1, S000036 Ordinal space omega_1+1, S000003 Discrete topology on mathbb R, S000146 Countable product of rationals mathbb Q^omega, S000023 Arens-Fort Space, S000103 Continuum power of [0,1], S000041 Lexicographically ordered unit square [0,1]^2, S000072 Arens square, S000105 Helly space, S000074 Niemytzki plane, S000027 Rational numbers mathbb Q, S000029 One-point compactification of mathbb Q, S000040 Altered long ray, S000057 Rational sequence topology, S000190 Indiscrete topology on 0,1,2, S000022 Fortissimo space on mathbb R
+  rule P000003: sum up/down, product --/down
+  rule P000016: sum up/down, product up/----
+  rule P000017: sum up/down, product up/----
+  rule P000018: sum up/down, product --/----
+  rule P000019: sum up/down, product --/----
+  rule P000020: sum up/down, product up/----
+  rule P000023: sum up/down, product up/----
+  rule P000026: sum up/down, product up/----
+  rule P000027: sum up/down, product --/down
+  rule P000028: sum up/down, product up/down
+  rule P000053: sum up/down, product up/down
+  extra rule (sum): P000137=False: a sum of nonempty spaces is nonempty
+  extra rule (sum): P000125=True: a sum of two nonempty spaces has at least two points
+  extra rule (sum): P000036=False: X and Y are disjoint nonempty clopen sets of X + Y (definition of connected)
+  extra rule (product): P000137=False: a product of nonempty spaces is nonempty
+
+## Disagreements (data/crosswalks/steen-seebach--pi-base/disagreements.yaml, 2nd edition)
+  both: #35 second-countable (S000029): book {'metrizability': '1', 'general': '0'} vs pi-Base False
+  on these properties: 7; on witness spaces: 7
+
+## Set-theoretic flags (witnesses and open-row candidates)
+  S000109 Novak space:
+      description: ...^\mathfrak{c}$ is a regular cardinal, while it is consistent with ZFC that it isn't....
+  S000171 Brian's stack of Bernstein sets:
+      description: ...o:416752}} by Will Brian, providing an example in ZFC for an uncountable, Hausdorff, first-countable, s...
+
+## Sum structure (disjoint sums of nonempty spaces; rules UNVERIFIED)
+  a P28                        and      P000028: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary.
+  b P27                        and      P000027: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary.
+  c P26                        and      P000026: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces
+  d P18                        and      P000018: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces
+  e P53                        and      P000053: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary. / This property is preserved by arbitrary disjoint unions (see ).
+  f P3                         and      P000003: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary.
+  g P16                        and      P000016: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary with respect to closed sets. / This property is preserved by finite disjoint unions.
+  h P17                        and      P000017: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces
+  i P19                        and      P000019: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary with respect to closed sets.
+  j P20                        and      P000020: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary with respect to closed sets.
+  k P23                        and      P000023: and: standard: X and Y are clopen in X + Y; the property passes to clopen subspaces and to a union of two disjoint clopen pieces; pi-Base meta: This property is hereditary with respect to closed sets.
+  sum-conjunctive columns (11): P28, P27, P26, P18, P53, P3, P16, P17, P19, P20, P23
+  consistent rows projected onto them: 88; closed under AND: True
+  projected clauses (17), Horn: True
+    P27 => P28                                         by T000090, T000130
+    P53 => P28                                         by T000020, T000130, T000264
+    P27 => P26                                         by T000011, T000093, T000271, T000440
+    P27 => P18                                         by T000011, T000254, T000260, T000271
+    P17 => P18                                         by T000122
+    P53 => P3                                          by T000032, T000086, T000112, T000113, T000114, T000153, T000154, T000181, T000195, T000264, T000268, T000328
+    P16 => P17                                         by T000121
+    P16 => P19                                         by T000001
+    P16 => P23                                         by T000006, T000007
+    P20 => P19                                         by T000003
+    P28 & P19 => P20                                   by T000183, T000184, T000223
+    P26 & P53 => P27                                   by T000020, T000021, T000062, T000129, T000264
+    P18 & P53 => P27                                   by T000020, T000062, T000128, T000264
+    P18 & P19 => P16                                   by T000106
+    P18 & P23 => P17                                   by T000005, T000053, T000237
+    P53 & P19 => P16                                   by T000012, T000014, T000056, T000107, T000264, T000586
+    P27 & P3 & P23 => P53                              by T000011, T000023, T000026, T000035, T000053, T000090, T000113, T000118, T000119, T000149, T000254, T000260, T000265, T000271
+  base rows (meet-irreducible, plus the top row if consistent): 13; every consistent row is the AND of the base rows above it: True
+    11111100000  S000030 Countable product of reals mathbb R^omega [mathlib]  (7 witnesses; next: S000028 Irrational numbers mathbb Rsetminusmathbb Q, S000146 Countable product of rationals mathbb Q^omega)
+    11110101000  S000072 Arens square [book]  (14 witnesses; next: S000123 Roy's lattice space, S000053 Prime integer topology)
+    11111101000  S000027 Rational numbers mathbb Q [mathlib]  (8 witnesses; next: S000113 Topologist's sine curve, S000120 Infinite cage)
+    10100100110  NO WITNESS (open base row)
+    10001100001  S000003 Discrete topology on mathbb R [mathlib]  (2 witnesses; next: S000219 Discrete space of size 2^c)
+    11111101001  S000002 Discrete topology on omega [mathlib]  (9 witnesses; next: S000033 Ordinal space omega+omega, S000025 Euclidean real numbers mathbb R)
+    00110111101  S000108 Stone-Čech compactification betaomega of the integers [mathlib]  (2 witnesses; next: S000103 Continuum power of [0,1])
+    10100100111  NO WITNESS (open base row)
+    11110011111  S000010 Sierpinski space [mathlib]  (33 witnesses; next: S000004 Indiscrete topology on 0,1, S000190 Indiscrete topology on 0,1,2)
+    10010111111  S000041 Lexicographically ordered unit square [0,1]^2 [mathlib-built]  (3 witnesses; next: S000095 Concentric circles, S000212 Lexicographically ordered Hilbert cube [0,1]^omega)
+    00110111111  NO WITNESS (open base row)
+    10110111111  S000105 Helly space [book]  (2 witnesses; next: S000093 Double arrow space)
+    11111111111  S000162 The Singleton [mathlib]  (19 witnesses; next: S000163 The Empty Space, S000001 Discrete topology on 0,1)
+  every consistent row as the AND of base rows above it:
+    00000000000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 10001100001, 11111101001, 00110111101, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000000000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 10001100001, 11111101001, 10100100111, 11110011111, 10010111111, 10110111111, 11111111111}
+    00100000000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 11111101001, 00110111101, 10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    10100000000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 11111101001, 10100100111, 11110011111, 10110111111, 11111111111}
+    00010000000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 00110111101, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010000000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 11110011111, 10010111111, 10110111111, 11111111111}
+    00110000000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 00110111101, 11110011111, 00110111111, 10110111111, 11111111111}
+    10110000000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 11110011111, 10110111111, 11111111111}
+    11110000000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 11110011111, 11111111111}
+    00000100000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 10001100001, 11111101001, 00110111101, 10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000100000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 10001100001, 11111101001, 10100100111, 10010111111, 10110111111, 11111111111}
+    00100100000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 11111101001, 00110111101, 10100100111, 00110111111, 10110111111, 11111111111}
+    10100100000 = AND{11111100000, 11110101000, 11111101000, 10100100110, 11111101001, 10100100111, 10110111111, 11111111111}
+    00010100000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 00110111101, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010100000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 10010111111, 10110111111, 11111111111}
+    00110100000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 00110111101, 00110111111, 10110111111, 11111111111}
+    10110100000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 10110111111, 11111111111}
+    11110100000 = AND{11111100000, 11110101000, 11111101000, 11111101001, 11111111111}
+    10001100000 = AND{11111100000, 11111101000, 10001100001, 11111101001, 11111111111}
+    11111100000 = AND{11111100000, 11111101000, 11111101001, 11111111111}
+    00010001000 = AND{11110101000, 11111101000, 11111101001, 00110111101, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010001000 = AND{11110101000, 11111101000, 11111101001, 11110011111, 10010111111, 10110111111, 11111111111}
+    00110001000 = AND{11110101000, 11111101000, 11111101001, 00110111101, 11110011111, 00110111111, 10110111111, 11111111111}
+    10110001000 = AND{11110101000, 11111101000, 11111101001, 11110011111, 10110111111, 11111111111}
+    11110001000 = AND{11110101000, 11111101000, 11111101001, 11110011111, 11111111111}
+    00010101000 = AND{11110101000, 11111101000, 11111101001, 00110111101, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010101000 = AND{11110101000, 11111101000, 11111101001, 10010111111, 10110111111, 11111111111}
+    00110101000 = AND{11110101000, 11111101000, 11111101001, 00110111101, 00110111111, 10110111111, 11111111111}
+    10110101000 = AND{11110101000, 11111101000, 11111101001, 10110111111, 11111111111}
+    11110101000 = AND{11110101000, 11111101000, 11111101001, 11111111111}
+    11111101000 = AND{11111101000, 11111101001, 11111111111}
+    00000000100 = AND{10100100110, 00110111101, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    00100000100 = AND{10100100110, 00110111101, 10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    00000100100 = AND{10100100110, 00110111101, 10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    00100100100 = AND{10100100110, 00110111101, 10100100111, 00110111111, 10110111111, 11111111111}
+    00000000110 = AND{10100100110, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000000110 = AND{10100100110, 10100100111, 11110011111, 10010111111, 10110111111, 11111111111}
+    00100000110 = AND{10100100110, 10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    10100000110 = AND{10100100110, 10100100111, 11110011111, 10110111111, 11111111111}
+    00000100110 = AND{10100100110, 10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000100110 = AND{10100100110, 10100100111, 10010111111, 10110111111, 11111111111}
+    00100100110 = AND{10100100110, 10100100111, 00110111111, 10110111111, 11111111111}
+    10100100110 = AND{10100100110, 10100100111, 10110111111, 11111111111}
+    00000000001 = AND{10001100001, 11111101001, 00110111101, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000000001 = AND{10001100001, 11111101001, 10100100111, 11110011111, 10010111111, 10110111111, 11111111111}
+    00100000001 = AND{11111101001, 00110111101, 10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    10100000001 = AND{11111101001, 10100100111, 11110011111, 10110111111, 11111111111}
+    00000100001 = AND{10001100001, 11111101001, 00110111101, 10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000100001 = AND{10001100001, 11111101001, 10100100111, 10010111111, 10110111111, 11111111111}
+    00100100001 = AND{11111101001, 00110111101, 10100100111, 00110111111, 10110111111, 11111111111}
+    10100100001 = AND{11111101001, 10100100111, 10110111111, 11111111111}
+    10001100001 = AND{10001100001, 11111101001, 11111111111}
+    00010001001 = AND{11111101001, 00110111101, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010001001 = AND{11111101001, 11110011111, 10010111111, 10110111111, 11111111111}
+    00110001001 = AND{11111101001, 00110111101, 11110011111, 00110111111, 10110111111, 11111111111}
+    10110001001 = AND{11111101001, 11110011111, 10110111111, 11111111111}
+    11110001001 = AND{11111101001, 11110011111, 11111111111}
+    00010101001 = AND{11111101001, 00110111101, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010101001 = AND{11111101001, 10010111111, 10110111111, 11111111111}
+    00110101001 = AND{11111101001, 00110111101, 00110111111, 10110111111, 11111111111}
+    10110101001 = AND{11111101001, 10110111111, 11111111111}
+    11111101001 = AND{11111101001, 11111111111}
+    00000000101 = AND{00110111101, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    00100000101 = AND{00110111101, 10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    00000100101 = AND{00110111101, 10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    00100100101 = AND{00110111101, 10100100111, 00110111111, 10110111111, 11111111111}
+    00010011101 = AND{00110111101, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    00110011101 = AND{00110111101, 11110011111, 00110111111, 10110111111, 11111111111}
+    00010111101 = AND{00110111101, 10010111111, 00110111111, 10110111111, 11111111111}
+    00110111101 = AND{00110111101, 00110111111, 10110111111, 11111111111}
+    00000000111 = AND{10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000000111 = AND{10100100111, 11110011111, 10010111111, 10110111111, 11111111111}
+    00100000111 = AND{10100100111, 11110011111, 00110111111, 10110111111, 11111111111}
+    10100000111 = AND{10100100111, 11110011111, 10110111111, 11111111111}
+    00000100111 = AND{10100100111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10000100111 = AND{10100100111, 10010111111, 10110111111, 11111111111}
+    00100100111 = AND{10100100111, 00110111111, 10110111111, 11111111111}
+    10100100111 = AND{10100100111, 10110111111, 11111111111}
+    00010011111 = AND{11110011111, 10010111111, 00110111111, 10110111111, 11111111111}
+    10010011111 = AND{11110011111, 10010111111, 10110111111, 11111111111}
+    00110011111 = AND{11110011111, 00110111111, 10110111111, 11111111111}
+    10110011111 = AND{11110011111, 10110111111, 11111111111}
+    11110011111 = AND{11110011111, 11111111111}
+    00010111111 = AND{10010111111, 00110111111, 10110111111, 11111111111}
+    10010111111 = AND{10010111111, 10110111111, 11111111111}
+    00110111111 = AND{00110111111, 10110111111, 11111111111}
+    10110111111 = AND{10110111111, 11111111111}
+    11111111111 = top
+  full rows that are not a sum of two other consistent rows (base spaces needed with sums only): 13
+    11111100000, 11110101000, 11111101000, 10100100110, 10001100001, 11111101001, 00110111101, 10100100111, 11110011111, 10010111111, 00110111111, 10110111111, 11111111111
+  open rows realised by iterated sums of witnessed rows (37):
+    00000000000 = 10000000001 + 00010000000
+    10000000000 = 10000000001 + 10000100000
+    00100000000 = 10100000001 + 00110001000
+    10100000000 = 10100000001 + 10100100000
+    10010000000 = 10110100000 + 10010011111
+    00110000000 = 00110001000 + 10110100000
+    10110000000 = 11110001001 + 10110100000
+    11110000000 = 11110001001 + 11110100000
+    10010100000 = 10110100000 + 10010111111
+    00110100000 = 00110101000 + 10110100000
+    00010001000 = 00110001000 + 00010011111
+    10010001000 = 10110101000 + 10010011111
+    10110001000 = 11110001001 + 10110101000
+    11110001000 = 11110001001 + 11110101000
+    00010101000 = 00110101000 + 00010111111
+    10010101000 = 10110101000 + 10010111111
+    00000000100 = 00000000110 + 00000100101
+    00000100100 = 00000100110 + 00000100101
+    00000000110 = 00000100110 + 00010011111
+    00000000001 = 10000000001 + 00000100001
+    00100000001 = 10100000001 + 00110011111
+    00100100001 = 10100100001 + 00110111101
+    00010001001 = 11110001001 + 00010011111
+    10010001001 = 11110001001 + 10010011111
+    00110001001 = 11110001001 + 00110011111
+    10110001001 = 11110001001 + 10110111111
+    00010101001 = 11111101001 + 00010111111
+    10010101001 = 11111101001 + 10010111111
+    00110101001 = 11111101001 + 00110111101
+    10110101001 = 11111101001 + 10110111111
+    00000000101 = 00000100101 + 00010011111
+    00010011101 = 00010011111 + 00110111101
+    00110011101 = 00110011111 + 00110111101
+    00010111101 = 00010111111 + 00110111101
+    00000000111 = 10000100111 + 00010011111
+    10000000111 = 10000100111 + 10010011111
+    10110011111 = 11110011111 + 10110111111
+
