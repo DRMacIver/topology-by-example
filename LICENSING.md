@@ -39,8 +39,21 @@ recorded and cited; their text is not reproduced.
 - **Mathlib**: Apache-2.0, a dependency of the Lean code, not vendored.
 - **pibase-lean** (<https://github.com/felixpernegger/pibase-lean>, Apache-2.0): referenced by
   file path in `data/crosswalks/steen-seebach--mathlib/properties.yaml`; no code copied.
+- **Mathlib's `Counterexamples/SorgenfreyLine.lean`** (Copyright (c) 2022 Yury Kudryashov,
+  Apache-2.0; <https://github.com/leanprover-community/mathlib4>, commit
+  `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`, our Mathlib pin): adapted into
+  `lean/TopologyByExample/Spaces/SorgenfreyLine.lean` and
+  `lean/TopologyByExample/Spaces/SorgenfreyPlane.lean`, which keep the original copyright and
+  author in their headers. Changes: namespace `Counterexample` renamed to `TopologyByExample`;
+  the line and plane material split into two files; the line's instances given explicit names;
+  `not_secondCountableTopology` and `not_metrizableSpace` reproved directly instead of via the
+  non-normality of the plane; `not_separableSpace_antidiagonal` reproved via the new
+  `not_countable_antidiagonal`. Added: the Lindelöf instance for the line and its lemma
+  `exists_countable_forall_mem_Ico`, the `T2Space` instance, `toReal_le_toReal`,
+  `toReal_lt_toReal`, `not_countable_antidiagonal` and `not_lindelofSpace_prod` (the plane is
+  not Lindelöf).
 
 Any code adapted from other Apache-2.0 projects will be listed here, with its
-source and a statement of the changes made. (None so far.)
+source and a statement of the changes made.
 
 We attribute our sources whether or not a licence requires it.
