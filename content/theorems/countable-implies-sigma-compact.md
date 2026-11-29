@@ -13,5 +13,5 @@ Every [countable](../properties/countable.md) space is
 
 ## Proof
 
-A countable space is the union of its singletons, which are countably many and
-each compact (finite). $\blacksquare$
+A countable space is the union of its singletons. They are countably many, and
+each is compact, being finite. $\blacksquare$

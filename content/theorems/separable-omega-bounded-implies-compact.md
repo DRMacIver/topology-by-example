@@ -12,5 +12,5 @@ Every separable [ω-bounded](../properties/omega-bounded.md) space is compact.
 
 ## Proof
 
-A countable dense set has closure the whole space, and this closure is compact.
-$\blacksquare$
+Let $D$ be a countable dense subset of the space. Its closure is the whole space,
+and is compact since the space is ω-bounded. $\blacksquare$

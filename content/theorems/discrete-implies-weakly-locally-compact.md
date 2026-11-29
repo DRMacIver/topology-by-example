@@ -13,5 +13,5 @@ Every [discrete](../properties/discrete.md) space is
 
 ## Proof
 
-In a discrete space the singleton $\{x\}$ is open and, being finite, compact; so
-it is a compact neighbourhood of $x$. $\blacksquare$
+Let $x$ be a point of a discrete space. The singleton $\{x\}$ is open, and it is
+compact, being finite. So it is a compact neighbourhood of $x$. $\blacksquare$

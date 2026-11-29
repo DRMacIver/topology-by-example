@@ -15,8 +15,9 @@ Every [sequentially compact](../properties/sequentially-compact.md) space is
 
 ## Proof
 
-We use the characterisation of countable compactness by cluster points of
+We use the characterisation of
+[countable compactness](../properties/countably-compact.md) by cluster points of
 sequences. Let $(x_n)$ be a sequence in a sequentially compact space. Some
 subsequence $x_{n_k}$ converges to a point $y$. Every neighbourhood of $y$
-contains $x_{n_k}$ for all large $k$, hence $x_n$ for infinitely many $n$, so
-$y$ is a cluster point of $(x_n)$. $\blacksquare$
+contains $x_{n_k}$ for all large $k$, hence contains $x_n$ for infinitely many
+$n$. So $y$ is a cluster point of $(x_n)$. $\blacksquare$

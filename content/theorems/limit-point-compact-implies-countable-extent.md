@@ -15,5 +15,5 @@ Every [limit point compact](../properties/limit-point-compact.md) space has
 
 ## Proof
 
-An uncountable subset is infinite, so it has an accumulation point.
+Every uncountable subset is infinite, so it has an accumulation point.
 $\blacksquare$

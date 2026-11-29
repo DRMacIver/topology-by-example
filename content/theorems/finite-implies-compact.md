@@ -12,5 +12,5 @@ Every finite space is compact.
 
 ## Proof
 
-A finite space has only finitely many open sets, so every open cover is finite
+A finite space has only finitely many open sets, so every open cover is finite,
 and is its own finite subcover. $\blacksquare$

@@ -17,7 +17,9 @@ subset has an accumulation point.
 ## Proof
 
 Let $A$ be an infinite subset of a countably compact space $X$, and choose
-distinct points $a_0, a_1, \dots$ of $A$. The sequence $(a_n)$ has a cluster
-point $y$. Every neighbourhood of $y$ contains $a_n$ for infinitely many $n$,
-hence a point of $A$ other than $y$, since the $a_n$ are distinct. So $y$ is an
-accumulation point of $A$. $\blacksquare$
+distinct points $a_0, a_1, \dots$ of $A$. By the characterisation of
+[countable compactness](../properties/countably-compact.md) by cluster points of
+sequences, the sequence $(a_n)$ has a cluster point $y$. Every neighbourhood of
+$y$ contains $a_n$ for infinitely many $n$, hence contains a point of $A$ other
+than $y$, since the $a_n$ are distinct. So $y$ is an accumulation point of $A$.
+$\blacksquare$

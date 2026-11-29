@@ -15,6 +15,6 @@ Every [Fréchet–Urysohn](../properties/frechet-urysohn.md) space is
 
 ## Proof
 
-Let $A$ be sequentially closed and $x \in \overline{A}$. Some sequence in $A$
-converges to $x$, so $x \in A$. Hence $\overline{A} = A$ and $A$ is closed.
-$\blacksquare$
+Let $A$ be a sequentially closed subset of a Fréchet–Urysohn space, and let
+$x \in \overline{A}$. Some sequence in $A$ converges to $x$, so $x \in A$. Hence
+$\overline{A} = A$, and $A$ is closed. $\blacksquare$

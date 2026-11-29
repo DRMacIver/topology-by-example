@@ -10,12 +10,13 @@ cross_ids:
 ---
 ## Statement
 
-Every first countable space is [Fréchet–Urysohn](../properties/frechet-urysohn.md).
+Every first countable space is
+[Fréchet–Urysohn](../properties/frechet-urysohn.md).
 
 ## Proof
 
-Let $x \in \overline{A}$, and let $B_0 \supseteq B_1 \supseteq \cdots$ be a
-decreasing neighbourhood base at $x$ (see
-[first countable](../properties/first-countable.md)). Each $B_n$ meets $A$;
-choose $a_n \in B_n \cap A$. Every neighbourhood of $x$ contains some $B_m$, and
-hence $a_n$ for all $n \ge m$. So $a_n \to x$. $\blacksquare$
+Let $X$ be first countable, $A \subseteq X$ and $x \in \overline{A}$. Let
+$B_0 \supseteq B_1 \supseteq \cdots$ be a decreasing neighbourhood base at $x$
+(see [first countable](../properties/first-countable.md)). Each $B_n$ meets $A$,
+so we may choose $a_n \in B_n \cap A$. Every neighbourhood of $x$ contains some
+$B_m$, and hence $a_n$ for all $n \ge m$. So $a_n \to x$. $\blacksquare$

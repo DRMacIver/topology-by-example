@@ -16,14 +16,20 @@ $X$ and $Y$ are both weakly locally compact.
 
 ## Proof
 
-*If $X$ and $Y$ are weakly locally compact.* Given $(x, y)$, choose compact
-sets $K \ni x$, $L \ni y$ and open sets $U$, $V$ with $x \in U \subseteq K$ and
-$y \in V \subseteq L$. Then $U \times V$ is open and contained in $K \times L$,
-which is compact by [the theorem for compact factors](product-compact.md)
-(applied to the nonempty subspaces $K$ and $L$).
+*If $X$ and $Y$ are weakly locally compact.* Let $(x, y) \in X \times Y$. Choose
+compact sets $K$ and $L$ and open sets $U$ and $V$ with $x \in U \subseteq K$ and
+$y \in V \subseteq L$. Then $U \times V$ is an open set containing $(x, y)$, and
+it is contained in $K \times L$. The set $K \times L$ is compact, by the theorem
+that
+[a product of two nonempty spaces is compact if and only if both factors are](product-compact.md)
+applied to the nonempty subspaces $K$ and $L$.
 
 *If $X \times Y$ is weakly locally compact.* The projection $p$ onto $X$ is
-continuous, open and, since $Y$ is nonempty, surjective, so $X$ is weakly
-locally compact by the theorem that
+continuous and open, and it is surjective since $Y$ is nonempty. So $X$ is
+weakly locally compact, by the theorem that
 [weak local compactness passes to open continuous images](open-image-weakly-locally-compact.md).
 Exchanging the roles of $X$ and $Y$ gives the same for $Y$. $\blacksquare$
+
+The hypothesis that both spaces are nonempty is needed for the second direction
+only: if $Y$ is empty, then $X \times Y$ is empty, and so weakly locally
+compact, whatever $X$ is.

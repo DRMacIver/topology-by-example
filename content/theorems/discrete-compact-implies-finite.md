@@ -12,7 +12,7 @@ Every compact [discrete](../properties/discrete.md) space is finite.
 
 ## Proof
 
-The singletons $\{x\}$, $x \in X$, are open and cover $X$. A finite subcover
-consists of finitely many singletons, and no singleton can be omitted from it,
-since $\{x\}$ is the only member of the cover containing $x$. So $X$ is finite.
-$\blacksquare$
+Let $X$ be compact and discrete. The singletons $\{x\}$, $x \in X$, are open and
+cover $X$, so finitely many of them cover $X$. No singleton can be omitted from
+a subcover, since $\{x\}$ is the only member of the cover containing $x$. So $X$
+has finitely many points. $\blacksquare$

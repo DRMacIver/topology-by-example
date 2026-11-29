@@ -14,5 +14,5 @@ Every compact space is [σ-compact](../properties/sigma-compact.md).
 
 ## Proof
 
-A compact space $X$ is the union of the countably many compact sets
-$K_n = X$, $n \in \mathbb{N}$. $\blacksquare$
+A compact space $X$ is the union of the countably many compact sets $K_n = X$,
+$n \in \mathbb{N}$. $\blacksquare$

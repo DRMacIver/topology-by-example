@@ -21,10 +21,9 @@ if and only if $X$ is compact.
 and so it is weakly locally compact, since
 [compact spaces are weakly locally compact](compact-implies-weakly-locally-compact.md).
 
-*If $X^{\mathbb{N}}$ is weakly locally compact.* If $X$ is empty, it is
-compact. Otherwise $X^{\mathbb{N}}$ is a weakly locally compact product of
-nonempty spaces, so all but finitely many of its factors are compact, by the
-theorem that
+*If $X^{\mathbb{N}}$ is weakly locally compact.* If $X$ is empty, it is compact.
+Otherwise $X^{\mathbb{N}}$ is a weakly locally compact product of nonempty
+spaces, so all but finitely many of its factors are compact, by the theorem that
 [a weakly locally compact product of nonempty spaces has only finitely many non-compact factors](weakly-locally-compact-product-cofinitely-compact.md).
-Every factor is $X$ and there are infinitely many factors, so $X$ is compact.
+There are infinitely many factors, and each is $X$. So $X$ is compact.
 $\blacksquare$

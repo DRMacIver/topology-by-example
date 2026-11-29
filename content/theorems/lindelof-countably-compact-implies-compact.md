@@ -15,6 +15,6 @@ compact.
 
 ## Proof
 
-An open cover has a countable subcover, because the space is Lindelöf, and
-that countable open cover has a finite subcover, because the space is
-countably compact. $\blacksquare$
+Let $\mathcal{U}$ be an open cover of the space. It has a countable subcover,
+since the space is Lindelöf, and this countable open cover has a finite
+subcover, since the space is countably compact. $\blacksquare$

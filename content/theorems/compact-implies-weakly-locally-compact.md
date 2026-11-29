@@ -10,9 +10,10 @@ cross_ids:
 ---
 ## Statement
 
-Every compact space is [weakly locally compact](../properties/weakly-locally-compact.md).
+Every compact space is
+[weakly locally compact](../properties/weakly-locally-compact.md).
 
 ## Proof
 
-If $X$ is compact, then $X$ itself is a compact neighbourhood of every point:
-it is compact and contains the open set $X$. $\blacksquare$
+Let $X$ be compact and $x \in X$. The set $X$ is compact, and it is an open set
+containing $x$, so it is a compact neighbourhood of $x$. $\blacksquare$
