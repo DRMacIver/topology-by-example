@@ -1,0 +1,34 @@
+# Pinned differences between the canonical layer (content/) and the sources.
+#
+# GENERATED CHECK, HAND-PINNED. `python -m topology_by_example.content check` computes:
+#   - for every slice, its differences from pi-Base's theory projected onto the slice
+#     (consistent rows, clause set) and from the implications' pi-Base citations
+#     (source: pi-base);
+#   - for every grid cell (space x property), each source that disagrees with our value or
+#     has a value where we have `unknown` (source: grid; `theirs` lists the flags).
+# The check fails unless the computed list equals this one (`note` is ignored), so every
+# difference is reviewed and recorded here rather than silently accepted.
+#
+# Each entry: {slice, source, kind, subject, ours, theirs, note}.
+- slice: null
+  source: grid
+  kind: cell
+  subject: k-topology/first-countable
+  ours: 'true'
+  theirs: steen-seebach#64 says false, we say true
+  note: >-
+    First edition's General Reference Chart marks Example 64 (Smirnov's deleted sequence
+    topology) not first countable; the second edition and pi-Base say first countable. Our
+    value is derived from a proof that the space is second countable
+    (spaces/k-topology/second-countable.md). As transcribed, the first-edition mark is a print error corrected in the second edition; it
+    is also pinned (unadjudicated) in data/crosswalks/steen-seebach--pi-base/disagreements.yaml.
+- slice: null
+  source: grid
+  kind: cell
+  subject: k-topology/second-countable
+  ours: 'true'
+  theirs: steen-seebach#64 says false, we say true
+  note: >-
+    As for first-countable: the first edition's chart is wrong, the second edition and pi-Base
+    agree with our proof (rational intervals and rational intervals minus K form a countable
+    base).
