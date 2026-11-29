@@ -839,6 +839,78 @@ def test_unformalised_results_are_left_out(tmp_path, built_raw):
     assert "not yet formalised" in sec
 
 
+# ---------------------------------------------------------------------------
+# Where a theorem or result is cited
+
+
+def _with_citations(tmp_path, keep: tuple[str, ...] = ()) -> Path:
+    """The Lean-verified fixture (except ``keep``) plus a general theorem cited from a value proof,
+    from a result about a space and from another theorem's proof, a general theorem nothing cites,
+    and a citation of an implication from a space's description."""
+    content = _copy_fixture(tmp_path)
+    general = "---\nname: {}\nkind: general\nstatus: proved\n---\n## Statement\n\nA toy statement.\n\n## Proof\n\nToy.\n"
+    (content / "theorems" / "toy-general.md").write_text(general.format("The toy general theorem"))
+    (content / "theorems" / "toy-uncited.md").write_text(general.format("An uncited toy theorem"))
+    for rel, line in (("spaces/s110/alpha.md", "Also by [the general theorem](../../theorems/toy-general.md)."),
+                      ("spaces/s110/results/toy-first.md", "See [the general theorem](../../../theorems/toy-general.md)."),
+                      ("theorems/sum-alpha.md", "By [the general theorem](toy-general.md)."),
+                      ("spaces/s001/index.md", "Compare [the implication](../../theorems/alpha-implies-beta.md).")):
+        p = content / rel
+        p.write_text(p.read_text() + "\n" + line + "\n")
+    return leanify(content, keep)
+
+
+def _uses_section(html: str) -> str | None:
+    m = re.search(r'<section aria-labelledby="uses-h">.*?</section>', html, re.S)
+    return m.group(0) if m else None
+
+
+def test_general_theorem_lists_where_it_is_cited(tmp_path):
+    res = build_site(tmp_path / "site", _with_citations(tmp_path), with_sources=False)
+    out = res.out
+    assert check_site(out) == []
+    sec = _uses_section((out / "theorems" / "toy-general.html").read_text(encoding="utf-8"))
+    assert sec is not None and "A general result" not in sec and "Not used yet" not in sec
+    hrefs = re.findall(r'<li><a href="([^"]+)"', sec)
+    # spaces first (in page order: results, then proofs), then theorems
+    assert hrefs == ["../spaces/s110.html#r-toy-first", "../spaces/s110.html#p-alpha", "../theorems/sum-alpha.html"]
+    assert sec.index("Cited on space pages") < sec.index("Cited in proofs of other theorems")
+    assert "s110 — The first toy result" in sec and "s110 — alpha" in sec.lower()
+    # nothing cites it: no section, no placeholder
+    uncited = (out / "theorems" / "toy-uncited.html").read_text(encoding="utf-8")
+    assert _uses_section(uncited) is None and "A general result" not in uncited
+    # an implication lists prose citations with the uses the derivation makes of it
+    sec = _uses_section((out / "theorems" / "alpha-implies-beta.html").read_text(encoding="utf-8"))
+    assert "Cited on space pages" in sec and '<a href="../spaces/s001.html">s001</a>' in sec
+
+
+def test_result_lists_where_it_is_cited(tmp_path):
+    res = build_site(tmp_path / "site", _with_citations(tmp_path), with_sources=False)
+    html = (res.out / "spaces" / "s110.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="result-detail" id="r-toy-lemma".*?</section>', html, re.S).group(0)
+    line = re.search(r'<p class="how used-in">(.*?)</p>', sec, re.S).group(1)
+    # in the order of the spaces, each in page order; places on the same page by their local names
+    assert re.findall(r'href="([^"]+)"', line) == ["../spaces/s011.html", "../spaces/s110.html#r-toy-first",
+                                                   "../spaces/s110.html#p-alpha"]
+    assert ">s011<" in line
+    assert "the proof that it is alpha" in line.lower() and "“The first toy result”" in line
+    # a result nothing cites has no such line
+    first = re.search(r'<section class="result-detail" id="r-toy-first".*?</section>', html, re.S).group(0)
+    assert "used-in" not in first
+
+
+def test_citations_from_excluded_material_are_not_listed(tmp_path):
+    content = _with_citations(tmp_path, keep=("spaces/s110/results/toy-first.md", "theorems/sum-alpha.md"))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    sec = _uses_section((res.out / "theorems" / "toy-general.html").read_text(encoding="utf-8"))
+    assert re.findall(r'<li><a href="([^"]+)"', sec) == ["../spaces/s110.html#p-alpha"]
+    assert "Cited in proofs of other theorems" not in sec
+    drafts = build_site(tmp_path / "drafts", content, SiteConfig(drafts=True), with_sources=False)
+    sec = _uses_section((drafts.out / "theorems" / "toy-general.html").read_text(encoding="utf-8"))
+    assert re.findall(r'<li><a href="([^"]+)"', sec) == ["../spaces/s110.html#r-toy-first", "../spaces/s110.html#p-alpha",
+                                                         "../theorems/sum-alpha.html"]
+
+
 def test_link_to_missing_result_fails_the_build(tmp_path):
     content = leanify(_copy_fixture(tmp_path))
     p = content / "spaces" / "s001" / "index.md"

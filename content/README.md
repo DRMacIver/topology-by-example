@@ -299,7 +299,8 @@ a result by a relative link to its file (`[…](results/<id>.md)` from the space
 `[…](../<space>/results/<id>.md)` from another space's page, `[…](../spaces/<space>/results/<id>.md)`
 from a theorem page); the site turns it into a link to the result's section, and the build fails
 on a link to a result that does not exist. A publishing build shows only `lean` results; a link to
-another one is shown as plain text, and `--drafts` shows it labelled. A general argument still
+another one is shown as plain text, and `--drafts` shows it labelled. Under a result that other
+prose cites, the site adds a "Used in" line listing those places. A general argument still
 belongs in a general theorem (see "Factoring").
 
 ## The grid rule
@@ -350,7 +351,9 @@ countable").
   it cannot compare the prose statement with the declaration's: **that the page states exactly
   what the Lean declaration says (no more, no less: the same hypotheses, the same direction) is
   the content checker's responsibility.** General theorems are never used by the derivation of
-  rows; proofs on space and theorem pages cite them by link.
+  rows; proofs on space and theorem pages cite them by link, and the theorem's page lists the places
+  that do ("Where it is used"; omitted while nothing cites it). The pages of implications and
+  transfer theorems list those citations too, after the uses the derivation makes of them.
 - `kind: transfer`: how a property of an operator's result relates to its arguments' properties.
   `operator`, and either the shorthand `rule` + `property`, or explicit `clauses`:
   - `rule: iff-all`: the result has the property iff every argument has it;

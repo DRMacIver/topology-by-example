@@ -401,3 +401,16 @@ def test_sorgenfrey_line_results(built):
     assert 'href="../lean/Spaces/SorgenfreyLine.html#TopologyByExample.SorgenfreyLine.countable_of_isCompact"' in sec
     proof = re.search(r'<section class="cell-detail" id="p-sigma-compact".*?</section>', html, re.S).group(0)
     assert 'href="../spaces/sorgenfrey-line.html#r-compact-subsets-countable"' in proof
+
+
+def test_general_theorem_lists_where_it_is_cited(built):
+    """A general theorem's page lists the proofs that cite it, linking to each proof's section."""
+    html = (built.out / "theorems" / "bounded-countable-sets-omega-bounded.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section aria-labelledby="uses-h">.*?</section>', html, re.S).group(0)
+    assert "Cited on space pages" in sec and "A general result" not in html
+    assert '<a href="../spaces/omega-one.html#p-omega-bounded">' in sec
+    # and the result about the Sorgenfrey line says which proof uses it
+    line = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="result-detail" id="r-compact-subsets-countable".*?</section>', line, re.S).group(0)
+    assert re.search(r'<p class="how used-in">Used in: <a href="\.\./spaces/sorgenfrey-line\.html#p-sigma-compact">'
+                     r'the proof that it is not σ-compact</a>', sec)

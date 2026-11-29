@@ -236,6 +236,29 @@ class Renderer:
         html = md.convert(stripped)
         return Markup(restore_math(html, spans, where))
 
+    def content_links(self, text: str, source_file: Path) -> list[str]:
+        """The content files a Markdown body links to, as paths relative to the content root, in
+        order and without repetition: the links :meth:`body` resolves through ``content_url``
+        (the same parse, so links in code or mathematics are not counted)."""
+        where = str(source_file)
+        base = source_file.resolve().parent
+        stripped, _ = extract_math(text, where)
+        out: list[str] = []
+
+        def collect(href: str) -> str:
+            if not (re.match(r"^[a-z][a-z0-9+.-]*:", href) or href.startswith(("//", "#"))):
+                target = Path(posixpath.normpath(str(base / href.partition("#")[0])))
+                try:
+                    rel = target.relative_to(self.content_root).as_posix()
+                except ValueError:
+                    rel = None
+                if rel is not None and rel not in out:
+                    out.append(rel)
+            return href
+
+        markdown.Markdown(extensions=["tables", "fenced_code", "sane_lists", _Ext(collect, 0)]).convert(stripped)
+        return out
+
     def markdown(self, text: str, where: str) -> Markup:
         """Render Markdown that is not a content body (a Lean docstring): mathematics typeset,
         links left as written."""

@@ -394,7 +394,12 @@ labelled "not yet formalised", with a banner on every page. `... serve [--build]
 127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
 cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
-in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs; a **References** section at the bottom of each page is exactly `record_references` (a value's own
+in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs. **Backlinks**
+(`Site.citations`, computed from the body links of the prose a build shows, so never from excluded material): a theorem's
+"Where it is used" section lists the places whose prose cites it (space pages, at the cited proof's or result's anchor;
+other theorems; anything else), after the uses its derivations make of it and without repeating them, and is omitted
+for a general theorem nothing cites; a result cited elsewhere gets a "Used in" line; constructions and axioms list
+their citations too. A **References** section at the bottom of each page is exactly `record_references` (a value's own
 references sit with its proof). The Lean library `lean/TopologyByExample/**` is presented as reading pages under
 `lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
 with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it

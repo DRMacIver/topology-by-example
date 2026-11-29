@@ -165,6 +165,22 @@
 {% endmacro %}
 
 {# A proof's own references, shown with the proof. #}
+{# Where the prose of other pages cites a record (``site.citations``): a list per group, under
+   headings of level ``h``. #}
+{% macro citations(groups, h=3) %}
+{% set hx = "h" ~ h %}
+{% for g, xs in groups %}
+<{{ hx }}>{{ {"space": "Cited on space pages", "theorem": "Cited in proofs of other theorems", "other": "Cited elsewhere"}[g] }}</{{ hx }}>
+<ul class="citations">{% for x in xs %}<li><a href="{{ root }}{{ x.href }}">{{ x.label }}</a></li>{% endfor %}</ul>
+{% endfor %}
+{% endmacro %}
+
+{# The same, as one line under a result on the page of the space ``sid`` (places on that page by
+   their local labels). #}
+{% macro used_in(groups, sid) %}
+{% if groups %}<p class="how used-in">Used in: {% for g, xs in groups %}{% set outer = loop %}{% for x in xs %}<a href="{{ root }}{{ x.href }}">{{ x.local if x.space == sid else x.label }}</a>{% if not (loop.last and outer.last) %}; {% endif %}{% endfor %}{% endfor %}.</p>{% endif %}
+{% endmacro %}
+
 {% macro proof_references(rec) %}
 {% set refs = site.references(rec) %}
 {% if refs %}

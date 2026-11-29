@@ -39,6 +39,7 @@
     {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
     {% if site.lean_href("result", r.key, root) %}<p class="how">{{ site.see_lean("result", r.key, root) }}</p>{% endif %}
     <div class="prose">{{ site.body(r.body, r.path, root, shift=2) }}</div>
+    {{ m.used_in(site.citations("result", r.key), rid) }}
     {{ m.proof_references(r) }}
   </section>
   {% endfor %}
