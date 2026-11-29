@@ -56,7 +56,9 @@ neighbourhoods. If `𝔱 > ℵ₁` the index `ω₁` has no countable neighbourh
   `WeaklyLocallyCompactSpace`, `TotallySeparatedSpace`, `SeqCompactSpace`,
   `CountablyCompactSpace`.
 * `TopologyByExample.FranklinRajagopalan.isCompact_basic`,
-  `TopologyByExample.FranklinRajagopalan.isClopen_basic`: basic sets are compact and clopen.
+  `TopologyByExample.FranklinRajagopalan.isClopen_basic`,
+  `TopologyByExample.FranklinRajagopalan.isCompact_and_isClopen_basic`: basic sets are compact
+  and clopen.
 * `TopologyByExample.FranklinRajagopalan.not_compactSpace`: the space is not compact.
 * `TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq` and
   `TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne`: the space
@@ -67,8 +69,9 @@ neighbourhoods. If `𝔱 > ℵ₁` the index `ω₁` has no countable neighbourh
   have compact closure.
 * `TopologyByExample.FranklinRajagopalan.isOpen_range_nat`,
   `TopologyByExample.FranklinRajagopalan.dense_range_nat`,
-  `TopologyByExample.FranklinRajagopalan.isDiscrete_range_nat`: the natural numbers are open,
-  dense and discrete.
+  `TopologyByExample.FranklinRajagopalan.isDiscrete_range_nat`,
+  `TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat`: the natural numbers
+  are open, dense and discrete.
 
 ## Implementation notes
 
@@ -440,6 +443,11 @@ theorem isDiscrete_range_nat : IsDiscrete (range nat) :=
   isDiscrete_iff_forall_mem_exists_isOpen.2 fun _ ⟨n, hn⟩ ↦
     ⟨{nat n}, isOpen_singleton_nat n, by subst hn; simp⟩
 
+/-- The natural numbers form an open, dense, discrete subspace. -/
+theorem isOpen_dense_isDiscrete_range_nat :
+    IsOpen (range nat) ∧ Dense (range nat) ∧ IsDiscrete (range nat) :=
+  ⟨isOpen_range_nat, dense_range_nat, isDiscrete_range_nat⟩
+
 /-! ### Compactness of the basic sets -/
 
 /-- The basic set `basic ⊥ i ∅`: the indices `j ≤ i` and the natural numbers in `cotower i`. -/
@@ -565,6 +573,11 @@ theorem isCompact_basic (g : WithBot Index) (i : Index) (F : Finset ℕ) :
 theorem isClopen_basic (g : WithBot Index) (i : Index) (F : Finset ℕ) :
     IsClopen (basic g i F) :=
   ⟨(isCompact_basic g i F).isClosed, isOpen_basic g i F⟩
+
+/-- Every basic set is compact, open and closed. -/
+theorem isCompact_and_isClopen_basic (g : WithBot Index) (i : Index) (F : Finset ℕ) :
+    IsCompact (basic g i F) ∧ IsClopen (basic g i F) :=
+  ⟨isCompact_basic g i F, isClopen_basic g i F⟩
 
 /-- The Franklin–Rajagopalan space is locally compact: every point has a neighbourhood basis of
 compact open sets. -/

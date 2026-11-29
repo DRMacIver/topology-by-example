@@ -6,6 +6,8 @@ conclusion: compact
 status: lean
 lean: compactSpace_iff_seqCompactSpace
 lean_proof: "letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; compactSpace_iff_seqCompactSpace.mpr inferInstance"
+cross_ids:
+  pi-base: [T000003, T000407, T000520, T000738]
 ---
 ## Statement
 

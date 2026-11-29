@@ -1012,13 +1012,14 @@ def test_conditional_spaces_in_a_study(tmp_path):
     sec = _section(html, "open-combos")
     row = re.search(r'<li class="open-row" data-combo="001">.*?</li>', sec, re.S).group(0)
     assert "It occurs assuming" in row and 'href="axioms/toy-axiom.html"' in row
-    assert 'href="spaces/s011.html"' in row and 'href="spaces/s001.html"' in row
+    # the single conditional space with exactly the combination is the example
+    assert 'href="spaces/s001.html"' in row and 'href="spaces/s011.html"' not in row
     m = _model(html)
     ids = [b["id"] for b in m["bases"]]
     assert ids == ["top", "s011", "s110", "s001"] and m["bases"][3]["conditional"] is True
     d = m["answers"]["001"]
-    assert d["kind"] == "open" and [ids[i] for i in d["cbases"]] == ["s011", "s001"] and d["caxioms"] == ["toy-axiom"]
-    assert m["conditionalWitnesses"]["001"] == {"bases": [1, 3], "axioms": ["toy-axiom"]}
+    assert d["kind"] == "open" and [ids[i] for i in d["cbases"]] == ["s001"] and d["caxioms"] == ["toy-axiom"]
+    assert m["conditionalWitnesses"]["001"] == {"bases": [3], "axioms": ["toy-axiom"]}
     assert "toy-axiom" in m["axioms"]
     assert check_site(res.out) == []
     if node() is not None:
@@ -1039,7 +1040,7 @@ def test_independent_value_on_the_space_page(tmp_path):
     assert "false" in items[0] and 'href="../axioms/toy-axiom.html"' in items[0] and "¬" not in items[0]
     assert "true" in items[1] and "¬" in items[1]
     m = _model((res.out / "index.html").read_text(encoding="utf-8"))
-    assert m["conditionalWitnesses"]["001"] == {"bases": [1, 3], "axioms": ["toy-axiom"]}
+    assert m["conditionalWitnesses"]["001"] == {"bases": [3], "axioms": ["toy-axiom"]}
     assert check_site(res.out) == []
     # one case not in Lean: the value (and so the space) is not verified
     p = content / "spaces" / "s001" / "beta.md"

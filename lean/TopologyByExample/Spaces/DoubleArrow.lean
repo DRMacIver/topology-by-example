@@ -59,8 +59,9 @@ interval of a complete linear order, it inherits Mathlib's complete linear order
 * `TopologyByExample.DoubleArrow.continuous_proj`, `TopologyByExample.DoubleArrow.surjective_proj`,
   `TopologyByExample.DoubleArrow.encard_proj_preimage_singleton`,
   `TopologyByExample.DoubleArrow.proj_preimage_zero`,
-  `TopologyByExample.DoubleArrow.proj_preimage_one`: the projection onto `[0, 1]` is a continuous
-  surjection, two-to-one over `(0, 1)` and one-to-one over `0` and `1`.
+  `TopologyByExample.DoubleArrow.proj_preimage_one`,
+  `TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres`: the projection onto
+  `[0, 1]` is a continuous surjection, two-to-one over `(0, 1)` and one-to-one over `0` and `1`.
 
 ## Provenance
 
@@ -76,8 +77,9 @@ predecessor is compared with `[0, 1]` by cardinality.
 ## References
 
 * L. A. Steen and J. A. Seebach, *Counterexamples in Topology*, Example 95.
-* P. Alexandroff and P. Urysohn, *Mémoire sur les espaces topologiques compacts*, Verh. Akad.
-  Wetensch. Amsterdam 14 (1929).
+* P. Alexandroff and P. Urysohn, *Mémoire sur les espaces topologiques compacts*, Verh. Nederl.
+  Akad. Wetensch. Afd. Naturk. Sect. I 14 (1929), 1–96 (the attribution of the space is that of
+  R. Hodel, *Handbook of Set-Theoretic Topology*, ch. 1, Example 14.4).
 
 ## Tags
 
@@ -318,6 +320,16 @@ theorem lt_of_proj_lt {p q : DoubleArrow} (h : proj p < proj q) : p < q :=
 theorem encard_proj_preimage_singleton {x : unitInterval} (hx : 0 < x) (hx' : x < 1) :
     (proj ⁻¹' {x}).encard = 2 := by
   rw [proj_preimage_singleton hx hx', encard_pair lower_covBy_upper.lt.ne]
+
+/-- The projection onto `[0, 1]` is a continuous surjection; its fibre over each `x` with
+`0 < x < 1` is `{(x, 0), (x, 1)}`, its fibre over `0` is `{(0, 1)}` and its fibre over `1` is
+`{(1, 0)}`. -/
+theorem continuous_surjective_proj_and_fibres :
+    Continuous proj ∧ Function.Surjective proj ∧
+      (∀ x (hx : 0 < x) (hx' : x < 1), proj ⁻¹' {x} = {lower x hx, upper x hx'}) ∧
+      proj ⁻¹' {0} = {upper 0 zero_lt_one} ∧ proj ⁻¹' {1} = {lower 1 zero_lt_one} :=
+  ⟨continuous_proj, surjective_proj, fun _ hx hx' ↦ proj_preimage_singleton hx hx',
+    proj_preimage_zero, proj_preimage_one⟩
 
 /-! ### The space values -/
 

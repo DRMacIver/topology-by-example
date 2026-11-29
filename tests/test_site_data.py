@@ -163,7 +163,11 @@ def test_every_lean_field_resolves(built, content):
     pages = _lean_pages(built)
     keys = [("theorem", t) for t, x in content.theorems.items() if x.status == "lean"]
     keys += [("axiom", a) for a in content.axioms]
-    keys += [("value", f"{s}/{p}") for s, sp in content.spaces.items() for p, v in sp.values.items() if v.status == "lean"]
+    keys += [("value", f"{s}/{p}") for s, sp in content.spaces.items() for p, v in sp.values.items()
+             if v.status == "lean" and v.value != "independent"]
+    # an independent value links each of its cases to its own declaration
+    keys += [("case", f"{s}/{p}/{k}") for s, sp in content.spaces.items() for p, v in sp.values.items()
+             if v.value == "independent" for k, cs in enumerate(v.cases, start=1) if cs.status == "lean"]
     keys += [("space", s) for s, sp in content.spaces.items() if sp.lean]
     keys += [(f"slice-{r}", s) for s, sl in content.slices.items() if sl.lean for r in ("correctness", "completeness")]
     assert len(keys) > 60

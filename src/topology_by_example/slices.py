@@ -428,7 +428,9 @@ def conditional_results(c: Content, s: Slice, row: int) -> tuple[Witness | None,
     some). Failing that, for a row an open problem asks about (:func:`row_problems`): a sum of base
     and ``conditional_spaces`` whose rows are derived under one axiom literal of the problem's
     ``axioms`` together with what Lean-verified axiom implications derive from it
-    (:func:`~topology_by_example.content.axiom_consequences`). Its ``requires`` is that literal.
+    (:func:`~topology_by_example.content.axiom_consequences`): a single one of those spaces whose
+    row is exactly the row if there is one (conditional spaces first), else the canonical sum. Its
+    ``requires`` is that literal.
     Of several such literals the weakest is preferred (one that no other found literal implies),
     then the problem's order."""
     w = sum_witness(c, s, row, s.base_spaces)
@@ -447,7 +449,11 @@ def _problem_witness(c: Content, s: Slice, row: int) -> Witness | None:
             if lit in found:
                 continue
             ctx = axiom_consequences(c, lit)
-            w = sum_witness(c, s, row, list(s.base_spaces) + list(s.conditional_spaces), sorted(ctx))
+            # a single space with exactly the row reads best; otherwise the canonical sum
+            w = next((x for b in list(s.conditional_spaces) + list(s.base_spaces)
+                      if (x := sum_witness(c, s, row, [b], sorted(ctx))) is not None), None)
+            if w is None:
+                w = sum_witness(c, s, row, list(s.base_spaces) + list(s.conditional_spaces), sorted(ctx))
             if w is not None:
                 found[lit] = (Witness(w.expression, (lit,)), ctx)
     for lit, (w, ctx) in found.items():

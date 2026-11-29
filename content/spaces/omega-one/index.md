@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [42]
   pi-base: S000035
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OmegaOne
   module: TopologyByExample.Spaces.OmegaOne

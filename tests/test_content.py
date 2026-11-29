@@ -912,7 +912,8 @@ def test_conditional_spaces(copy):
     assert space_row(c, "s001").get("beta") is None and space_row(c, "s001", ["toy-axiom"]).get("beta") is False
     assert check_slice(c, s).problems == []
     w, t = conditional_results(c, s, parse_row(s, "001"))
-    assert w == Witness(("sum", ("s011", "s001")), ("toy-axiom",)) and t is None
+    # a single space with exactly the row is preferred to the canonical sum
+    assert w == Witness("s001", ("toy-axiom",)) and t is None
     w, _ = conditional_results(c, s, parse_row(s, "000"))
     assert w == Witness(("sum", (("sum", ("s011", "s110")), "s001")), ("toy-axiom",))
     assert conditional_results(c, s, parse_row(s, "011")) == (None, None)  # no problem asks about it
@@ -976,7 +977,7 @@ def test_independent_value_resolves_under_its_case_axioms(copy):
     s = c.slices["toy"]
     assert check_slice(c, s).problems == []
     w, _ = conditional_results(c, s, parse_row(s, "001"))
-    assert w == Witness(("sum", ("s011", "s001")), ("toy-axiom",))
+    assert w == Witness("s001", ("toy-axiom",))
     # through a Lean-verified axiom implication: a stronger axiom gives the toy axiom's case
     sf.write(copy / "axioms" / "strong-axiom.md", sf.TOY_AXIOM.replace("Toy axiom", "Strong axiom"))
     sf.write(copy / "theorems" / "strong-implies-toy.md",

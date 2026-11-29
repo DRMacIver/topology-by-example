@@ -1,0 +1,55 @@
+---
+name: Baire space
+aliases: ["ℕ^ℕ", "ω^ω", "countable power of the countably infinite discrete space"]
+cross_ids:
+  pi-base: S000028
+construction:
+  operator: countable-power
+  args: [discrete-naturals]
+lean:
+  type: "ℕ → ℕ"
+  module: TopologyByExample.Spaces.BaireSpace
+forms:
+  subject: the Baire space
+---
+## Definition
+
+The **Baire space** $\mathbb{N}^{\mathbb{N}}$ is the
+[countable power](../../operators/countable-power.md) of the
+[countably infinite discrete space](../discrete-naturals/index.md): the set of
+all sequences $f = (f(0), f(1), \dots)$ of natural numbers, with the product
+topology of the discrete topology on $\mathbb{N}$.
+
+Equivalently, the sets
+$N_s = \{f : f(k) = s_k \text{ for } k < n\}$, for finite sequences
+$s = (s_0, \dots, s_{n-1})$ of natural numbers, form a base. Each $N_s$ is a basic
+open set of the product topology, since it restricts only the first $n$
+coordinates. Conversely, a basic open set $\prod_k U_k$ of the product, with
+$U_k = \mathbb{N}$ for $k \ge n$, contains with each of its points $f$ the set
+$N_s$ for $s = (f(0), \dots, f(n-1))$.
+
+## Description
+
+The countably infinite discrete space is first countable, second countable,
+separable, metrizable and Hausdorff, and these properties pass to countable
+powers: a countable power is
+[first countable](../../theorems/countable-power-first-countable.md),
+[second countable](../../theorems/countable-power-second-countable.md),
+[separable](../../theorems/countable-power-separable.md),
+[metrizable](../../theorems/countable-power-metrizable.md) or
+[Hausdorff](../../theorems/countable-power-t2.md) exactly when the space is.
+So $\mathbb{N}^{\mathbb{N}}$ has all five properties, and it is Lindelöf, since
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md).
+
+The discrete space $\mathbb{N}$ is not compact, since it is
+[infinite](../discrete-naturals/finite.md) and
+[compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md),
+so $\mathbb{N}^{\mathbb{N}}$ is not σ-compact and not weakly locally compact, since
+a countable power is [σ-compact](../../theorems/countable-power-sigma-compact.md)
+and [weakly locally compact](../../theorems/countable-power-weakly-locally-compact.md)
+only when the space is compact. It is therefore not compact, not countably
+compact and not sequentially compact, since a countable power is
+[compact](../../theorems/countable-power-compact.md),
+[countably compact](../../theorems/countable-power-countably-compact.md) or
+[sequentially compact](../../theorems/countable-power-sequentially-compact.md)
+only when the space is. So a separable metrizable space need not be σ-compact.

@@ -2,12 +2,13 @@
 name: "Nyikos's Problem 1: a separable, first countable, countably compact, noncompact Hausdorff space in ZFC"
 origin: literature
 status: open
-axioms: [ch]
-studies: [s1, compactness]
+axioms: [ch, tower-number-aleph-one]
+studies: [s1, compactness, countability-and-compactness]
 properties: [first-countable, separable, countably-compact, compact, weakly-locally-compact, t2]
 combinations:
   - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
   - [first-countable, separable, countably-compact, t2, ~compact, ~weakly-locally-compact]
+notes: [notes/merged-study/plan.md]
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}
@@ -33,28 +34,38 @@ therefore gives the same problem.
 Examples exist under additional axioms. Write $\mathfrak{b}$ for the least
 cardinality of a family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that
 no single $g : \mathbb{N} \to \mathbb{N}$ satisfies, for every $f \in F$,
-$f(n) \le g(n)$ for all but finitely many $n$. A *tower* is a sequence
-$(T_\alpha)_{\alpha < \kappa}$, indexed by an ordinal $\kappa$, of infinite subsets
-of $\mathbb{N}$ such that $T_\beta \setminus T_\alpha$ is finite whenever
-$\alpha < \beta$, and such that no infinite $A \subseteq \mathbb{N}$ has
-$A \setminus T_\alpha$ finite for every $\alpha$; write $\mathfrak{t}$ for the least
-length $\kappa$ of a tower. Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
+$f(n) \le g(n)$ for all but finitely many $n$. A *tower* is a family
+$(T_\alpha)_{\alpha < \kappa}$, indexed by an ordinal $\kappa$, of infinite
+subsets of $\mathbb{N}$ such that $T_\beta \setminus T_\alpha$ is finite and
+$T_\alpha \setminus T_\beta$ is infinite whenever $\alpha < \beta$, and such
+that no infinite $A \subseteq \mathbb{N}$ has $A \setminus T_\alpha$ finite for
+every $\alpha$. The [tower number](../axioms/tower-number-aleph-one.md)
+$\mathfrak{t}$ is the cardinality of the least ordinal that indexes a tower.
+Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
 
-- If $\mathfrak{t} = \omega_1$, the space of Franklin and Rajagopalan, built on
-  $\mathbb{N}$ from a tower of length $\omega_1$, is an example. It is
-  moreover [weakly locally compact](../properties/weakly-locally-compact.md),
-  [sequentially compact](../properties/sequentially-compact.md) and normal.
+- The [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md),
+  built from a tower indexed by the least possible ordinal, is separable,
+  Hausdorff, sequentially compact (so countably compact) and weakly locally
+  compact, but not compact, and it is first countable exactly when
+  $\mathfrak{t} = \aleph_1$. So if $\mathfrak{t} = \aleph_1$ it is an example.
+  Its [countable power](../spaces/franklin-rajagopalan-power/index.md) is then an
+  example that is not weakly locally compact.
 - If $\mathfrak{b} = \mathfrak{c}$, a construction of van Douwen gives an
   example.
 
 Under the [continuum hypothesis](../axioms/ch.md) both conditions hold, since
-then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \omega_1$; so the
-continuum hypothesis gives an example. Examples also exist whenever
+then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \omega_1$; in particular
+[the continuum hypothesis implies 𝔱 = ℵ₁](../theorems/ch-implies-tower-number-aleph-one.md),
+so the continuum hypothesis gives examples. Examples also exist whenever
 $\mathfrak{c} \le \aleph_2$, since then
 $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces
 $\mathfrak{t} = \omega_1$ or $\mathfrak{b} = \mathfrak{c}$. No model of ZFC
 without an example is known: such a model would need $\mathfrak{t} > \omega_1$ and $\mathfrak{b} < \mathfrak{c}$,
 and so $\mathfrak{c} \ge \aleph_3$.
+
+Every example gives one that is not weakly locally compact: by the theorem that
+[the countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact](../theorems/countable-power-nyikos-example.md),
+the countable power of an example is an example that is not weakly locally compact.
 
 ## Why it matters here
 
@@ -64,6 +75,9 @@ Two combinations are affected: first countable, separable, Hausdorff and
 countably compact but not compact, either with or without weak local
 compactness. A space with either combination is an example for the problem,
 and every example has one of them. So whether ZFC alone realises at least one of
-the two combinations is exactly this problem. Under the continuum hypothesis
-the space of Franklin and Rajagopalan, which is weakly locally compact,
-realises the combination with weak local compactness.
+the two combinations is exactly this problem, and by the countable power
+argument above it is enough to ask about the combination without weak local
+compactness. If $\mathfrak{t} = \aleph_1$, and in particular under the
+continuum hypothesis, both combinations occur: the Franklin–Rajagopalan space
+realises the one with weak local compactness, and its countable power the one
+without.

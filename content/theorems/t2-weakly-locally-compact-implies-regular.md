@@ -5,6 +5,8 @@ hypotheses: [t2, weakly-locally-compact]
 conclusion: regular
 status: lean
 lean: instance
+cross_ids:
+  pi-base: [T000196, T000610, T000115, T000146]
 ---
 ## Statement
 

@@ -167,7 +167,8 @@ def test_axioms_meet_the_criteria(content):
 def test_open_problems(content):
     p = content.open_problems["nyikos-problem-1"]
     assert p.status == "open" and p.origin == "literature" and "ch" in p.axioms
-    assert set(p.studies) == {"s1", "compactness"}
+    assert "tower-number-aleph-one" in p.axioms
+    assert set(p.studies) == {"s1", "compactness", "countability-and-compactness"}
 
 
 def test_prose_lint_clean(content):

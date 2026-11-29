@@ -67,6 +67,17 @@ recorded and cited; their text is not reproduced.
   `exists_countable_forall_mem_Ico`, the `T2Space` instance, `toReal_le_toReal`,
   `toReal_lt_toReal`, `not_countable_antidiagonal` and `not_lindelofSpace_prod` (the plane is
   not Lindelöf).
+- **Mathlib's `Counterexamples/SeparableNotSecondCountable.lean`** (Copyright (c) 2025 Yury G.
+  Kudryashov, Apache-2.0; <https://github.com/leanprover-community/mathlib4>, commit
+  `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`, our Mathlib pin): the proofs of
+  `RealProdLexBool.instSeparableSpace` and `RealProdLexBool.not_secondCountableTopology` adapted
+  into `instSeparableSpace` and `not_secondCountableTopology` in
+  `lean/TopologyByExample/Spaces/DoubleArrow.lean`, for the double arrow space. Changes: the space
+  is a closed interval of `unitInterval ×ₗ Bool` instead of `ℝ ×ₗ Bool`; the dense set is built
+  from an arbitrary countable dense subset of `[0, 1]` instead of the rationals; the case analysis
+  goes through `DoubleArrow.induction` and its order lemmas; the countable set of points with an
+  immediate predecessor is compared with `[0, 1]` by cardinality. The file's Provenance section
+  records the same.
 
 Any code adapted from other Apache-2.0 projects will be listed here, with its
 source and a statement of the changes made.

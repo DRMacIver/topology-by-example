@@ -56,8 +56,9 @@ compactification of the space.
   `LocallyCompactSpace` (hence `WeaklyLocallyCompactSpace`), `TotallySeparatedSpace`.
 * `TopologyByExample.RationalSequence.isClosed_irrationals`,
   `TopologyByExample.RationalSequence.isDiscrete_irrationals`,
-  `TopologyByExample.RationalSequence.cardinal_irrationals`: the irrationals are a closed discrete
-  set of size continuum.
+  `TopologyByExample.RationalSequence.cardinal_irrationals`,
+  `TopologyByExample.RationalSequence.isClosed_isDiscrete_cardinal_irrationals`: the irrationals
+  are a closed discrete set of size continuum.
 * `TopologyByExample.RationalSequence.not_countableExtent`,
   `TopologyByExample.RationalSequence.not_lindelofSpace`,
   `TopologyByExample.RationalSequence.not_compactSpace`,
@@ -362,6 +363,11 @@ theorem cardinal_irrationals : #irrationals = 𝔠 := by
 theorem not_countable_irrationals : ¬irrationals.Countable := by
   rw [← countable_coe_iff, ← Cardinal.mk_le_aleph0_iff, cardinal_irrationals, not_le]
   exact Cardinal.aleph0_lt_continuum
+
+/-- The irrationals form a closed discrete set of cardinality `𝔠`. -/
+theorem isClosed_isDiscrete_cardinal_irrationals :
+    IsClosed irrationals ∧ IsDiscrete irrationals ∧ #irrationals = 𝔠 :=
+  ⟨isClosed_irrationals, isDiscrete_irrationals, cardinal_irrationals⟩
 
 /-- The rational sequence topology does not have countable extent: the irrationals are an
 uncountable set with no accumulation point (they form a closed discrete set). -/

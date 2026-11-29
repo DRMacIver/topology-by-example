@@ -303,6 +303,9 @@ hypotheses are explicit arguments.
   (`IsTower`): the diagonal lemma (countable directed almost decreasing families have infinite
   pseudo-intersections), countable sets of indices of a tower are bounded, restriction along
   cofinal maps.
+- `TopologyByExample/Theorems/NyikosPower.lean`: the countable power of a first countable,
+  separable, countably compact, noncompact Hausdorff space is again one, and is not weakly
+  locally compact.
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.

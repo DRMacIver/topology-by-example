@@ -553,10 +553,10 @@ need not be syntactically equal. Each clause's π-Base citations must refute wha
 
 **What is known about an open row beyond ZFC** (`slices.conditional_results`): first, a sum of
 base spaces that needs axioms (spaces with `requires`); failing that, for each axiom literal in
-the `axioms` of the problem that asks about the row, a sum of base and conditional spaces whose
-rows are derived under that literal and everything Lean-verified axiom implications derive from
-it (so a witness under 𝔱 = ℵ₁ is also found from CH ⇒ 𝔱 = ℵ₁); the weakest such literal is
-reported. For example:
+the `axioms` of the problem that asks about the row, a single base or conditional space whose row,
+derived under that literal and everything Lean-verified axiom implications derive from it, is
+exactly the row (conditional spaces first), or else the canonical sum of such spaces (so a witness
+under 𝔱 = ℵ₁ is also found from CH ⇒ 𝔱 = ℵ₁); the weakest such literal is reported. For example:
 
 ```yaml
 conditional_spaces: [franklin-rajagopalan-space, franklin-rajagopalan-power]

@@ -4,6 +4,8 @@ aliases: [ω₁^ℕ, ω₁^ω]
 construction:
   operator: countable-power
   args: [omega-one]
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.OmegaOne"
   module: TopologyByExample.Spaces.OmegaOnePower

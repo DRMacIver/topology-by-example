@@ -373,8 +373,9 @@ The generator was written by Claude (Anthropic's AI model) working under the dir
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
--- Generated lines are not wrapped.
+-- Generated lines are not wrapped, and the per-row tables are long.
 set_option linter.style.longLine false
+set_option linter.longDeclaration false
 
 @[expose] public section
 
