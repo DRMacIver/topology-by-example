@@ -20,7 +20,7 @@ from topology_by_example.content import (
     space_row,
     validate_content,
 )
-from topology_by_example.content_lean import render
+from topology_by_example.content_lean import _render_slice, render, render_slices, slice_lean_name
 from topology_by_example.slices import (
     Independent,
     Refuted,
@@ -215,6 +215,16 @@ def test_compare_pinned():
     d = {"slice": None, "source": "grid", "kind": "cell", "subject": "a/b", "ours": "true", "theirs": "x"}
     assert compare_pinned([d], [dict(d, note="why")]) == []
     assert compare_pinned([d], []) and compare_pinned([], [d])
+
+
+def test_render_slices(toy):
+    assert slice_lean_name("s1") == "S1" and slice_lean_name("big-slice") == "BigSlice"
+    assert "-- slice toy: no Lean module TopologyByExample.Slices.Toy" in render_slices(toy, lean_dir=FIXTURE)
+    text = "\n".join(_render_slice(toy, toy.slices["toy"]))
+    assert "(TopologyByExample.Slices.Toy.prop 0).Holds X ↔" in text
+    assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
+    assert text.count("    (![") == 8
+    assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
 
 
 def test_render_lean(toy):

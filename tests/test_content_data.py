@@ -17,7 +17,16 @@ from topology_by_example.content import (
     load_references,
     validate_content,
 )
-from topology_by_example.content_lean import GENERATED, GENERATED_MODULE, GENERATOR, render
+from topology_by_example.content_lean import (
+    GENERATED,
+    GENERATED_MODULE,
+    GENERATOR,
+    SLICE_GENERATED,
+    SLICE_GENERATED_MODULE,
+    render,
+    render_slices,
+    slice_module_path,
+)
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.slices import (
     check_slice,
@@ -91,3 +100,20 @@ def test_generated_lean_up_to_date(content, refs):
 def test_lean_root_imports_generated_check():
     root = (LEAN_DIR / "TopologyByExample.lean").read_text(encoding="utf-8")
     assert f"import {GENERATED_MODULE}" in root
+    assert f"import {SLICE_GENERATED_MODULE}" in root
+
+
+def test_generated_slice_check_up_to_date(content):
+    expected = render_slices(content)
+    assert SLICE_GENERATED.is_file(), f"{SLICE_GENERATED} is missing; run `uv run {GENERATOR}`"
+    assert SLICE_GENERATED.read_text(encoding="utf-8") == expected, (
+        f"{SLICE_GENERATED} is out of date; run `uv run {GENERATOR}` and then `lake build` in lean/"
+    )
+
+
+def test_s1_is_formalised(content):
+    """S1 has a Lean module, so the slice check covers its data and all 64 rows."""
+    assert slice_module_path("s1").is_file()
+    text = render_slices(content)
+    assert "example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide" in text
+    assert text.count("-- 0") >= 1 and text.count(": refuted by ") == 44 and text.count(": witness") == 20
