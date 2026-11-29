@@ -6,7 +6,8 @@ axioms: [ch]
 studies: [s1, compactness]
 properties: [first-countable, separable, countably-compact, compact, t2]
 combinations:
-  - [first-countable, separable, countably-compact, t2, ~compact]
+  - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
+  - [first-countable, separable, countably-compact, t2, ~compact, ~weakly-locally-compact]
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}
@@ -18,44 +19,51 @@ references:
 ---
 ## Statement
 
-Is there, provably in ZFC, a separable, first countable,
-[countably compact](../properties/countably-compact.md) Hausdorff space that
-is not compact?
+Is there, provably in ZFC, a [separable](../properties/separable.md),
+[first countable](../properties/first-countable.md),
+[countably compact](../properties/countably-compact.md)
+[Hausdorff](../properties/t2.md) space that is not compact?
 
 ## What is known
 
-Such a space is regular: a first countable, countably compact Hausdorff space
-is always regular. So asking for regularity, or for a regular T₁ space, gives
-the same problem.
+Such a space is regular, since a first countable, countably compact Hausdorff
+space is always regular. Asking for a regular space, or for a regular T₁ space,
+therefore gives the same problem.
 
 Examples exist under additional axioms. Write $\mathfrak{b}$ for the least
-cardinality of a family of functions $\mathbb{N} \to \mathbb{N}$ that is not
-bounded by a single function modulo finitely many values, and $\mathfrak{t}$ for
-the least length of a *tower*: a sequence of infinite subsets of $\mathbb{N}$,
-decreasing modulo finite sets, with no infinite set almost contained in all of
-them. Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
+cardinality of a family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that
+no single $g : \mathbb{N} \to \mathbb{N}$ satisfies, for every $f \in F$,
+$f(n) \le g(n)$ for all but finitely many $n$. A *tower* is a sequence
+$(T_\alpha)_{\alpha < \kappa}$, indexed by an ordinal $\kappa$, of infinite subsets
+of $\mathbb{N}$ such that $T_\beta \setminus T_\alpha$ is finite whenever
+$\alpha < \beta$, and such that no infinite $A \subseteq \mathbb{N}$ has
+$A \setminus T_\alpha$ finite for every $\alpha$; write $\mathfrak{t}$ for the least
+length $\kappa$ of a tower. Always $\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
 
 - If $\mathfrak{t} = \omega_1$, the space of Franklin and Rajagopalan, built on
   $\mathbb{N}$ from a tower of length $\omega_1$, is an example. It is
-  moreover locally compact, sequentially compact and normal.
+  moreover [weakly locally compact](../properties/weakly-locally-compact.md),
+  [sequentially compact](../properties/sequentially-compact.md) and normal.
 - If $\mathfrak{b} = \mathfrak{c}$, a construction of van Douwen gives an
   example.
 
 Under the [continuum hypothesis](../axioms/ch.md) both conditions hold, since
 then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \omega_1$; so the
 continuum hypothesis gives an example. Examples also exist whenever
-$\mathfrak{c} \le \aleph_2$. No model of ZFC without an example is known: such
-a model would need $\mathfrak{t} > \omega_1$ and $\mathfrak{b} < \mathfrak{c}$,
+$\mathfrak{c} \le \aleph_2$, since then
+$\omega_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces
+$\mathfrak{t} = \omega_1$ or $\mathfrak{b} = \mathfrak{c}$. No model of ZFC
+without an example is known: such a model would need $\mathfrak{t} > \omega_1$ and $\mathfrak{b} < \mathfrak{c}$,
 and so $\mathfrak{c} \ge \aleph_3$.
 
 ## Why it matters here
 
-First countability, separability and the Hausdorff property belong to one
-collection of properties studied here, and the compactness properties to
-another. When the two are considered together, two combinations of their
-properties are affected: being separable, first countable, countably compact
-and Hausdorff but not compact, with or without weak local compactness. A space
-with either combination is an example for this problem, and conversely, so
-whether ZFC realises at least one of the two combinations is exactly this
-problem. Under the continuum hypothesis the example above, which is weakly
-locally compact, realises one of them.
+The problem concerns the combinations of the properties first countable,
+separable, Hausdorff, countably compact, compact and weakly locally compact.
+Two combinations are affected: first countable, separable, Hausdorff and
+countably compact but not compact, either with or without weak local
+compactness. A space with either combination is an example for the problem,
+and every example has one of them. So whether ZFC alone realises at least one of
+the two combinations is exactly this problem. Under the continuum hypothesis
+the space of Franklin and Rajagopalan, which is weakly locally compact,
+realises the combination with weak local compactness.

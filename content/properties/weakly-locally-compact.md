@@ -12,8 +12,8 @@ references:
 ## Definition
 
 A space $X$ is **weakly locally compact** if every point of $X$ has a compact
-neighbourhood: a compact set $K \subseteq X$ containing an open set that
-contains the point.
+neighbourhood: a compact set $K \subseteq X$ that contains an open set
+containing the point.
 
 ## Conventions
 

@@ -20,8 +20,8 @@ infinitely many $n$.
 
 - Suppose that some sequence $(x_n)$ has no cluster point. For each $m$ let
   $U_m$ be the set of points $y$ having an open neighbourhood that contains
-  $x_n$ for no $n \ge m$. Each $U_m$ is open, $U_0 \subseteq U_1 \subseteq \cdots$, and the
-  $U_m$ cover $X$, since every point has a neighbourhood containing only
+  $x_n$ for no $n \ge m$. Each $U_m$ is open and $U_0 \subseteq U_1 \subseteq \cdots$.
+  The $U_m$ cover $X$, since every point has a neighbourhood containing only
   finitely many terms. A finite subfamily is contained in a single $U_m$, which
   does not contain $x_m$. So the countable open cover $\{U_m\}$ has no finite
   subcover.
@@ -30,12 +30,22 @@ infinitely many $n$.
   lies in some $U_m$, which is a neighbourhood of $y$ containing $x_n$ for no
   $n \ge m$; so $y$ is not a cluster point of $(x_n)$.
 
-Equivalently again, every countable family of closed sets with the finite
-intersection property has nonempty intersection: pass to complements.
+Equivalently, every countable family of closed sets with the finite
+intersection property has a nonempty intersection: pass to complements.
 
 ## Conventions
 
 - Some authors additionally require a countably compact space to be Hausdorff.
-- In a T₁ space countable compactness is equivalent to every infinite subset
-  having an accumulation point; in general the latter property is weaker and is
-  called [limit point compactness](limit-point-compact.md).
+- The condition that every infinite subset has an accumulation point is
+  [limit point compactness](limit-point-compact.md).
+  [Countably compact spaces are limit point compact](../theorems/countably-compact-implies-limit-point-compact.md),
+  and in a T₁ space the two properties agree. Indeed, let $(x_n)$ be a sequence
+  without a cluster point in a T₁ space. No value occurs for infinitely many
+  $n$, so the set $A$ of values is infinite. If $y$ were an accumulation point
+  of $A$, every neighbourhood of $y$ would contain infinitely many points of
+  $A$ (remove the finitely many others, a closed set, from the neighbourhood),
+  hence $x_n$ for infinitely many $n$, and $y$ would be a cluster point. In
+  general the two differ: $\mathbb{N} \times \{0, 1\}$, with the open sets
+  $U \times \{0, 1\}$ for $U \subseteq \mathbb{N}$, is limit point compact,
+  since $(n, 1 - i)$ is an accumulation point of any set containing $(n, i)$,
+  but the cover by the sets $\{n\} \times \{0, 1\}$ has no finite subcover.

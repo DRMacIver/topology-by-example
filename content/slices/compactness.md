@@ -24,18 +24,17 @@ Seven implications hold among the seven properties. A compact space is
 [σ-compact](../theorems/compact-implies-sigma-compact.md),
 [countably compact](../theorems/compact-implies-countably-compact.md) and
 [weakly locally compact](../theorems/compact-implies-weakly-locally-compact.md).
-[σ-compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md),
+Further, [σ-compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md),
 and [sequentially compact spaces are countably compact](../theorems/sequentially-compact-implies-countably-compact.md).
-Two more concern Lindelöf spaces:
+The last two concern Lindelöf spaces:
 [countably compact Lindelöf spaces are compact](../theorems/lindelof-countably-compact-implies-compact.md),
 and [weakly locally compact Lindelöf spaces are σ-compact](../theorems/lindelof-weakly-locally-compact-implies-sigma-compact.md).
-None of them involves the Hausdorff property.
+None of the seven involves the Hausdorff property.
 
-Exactly twenty-two of the 128 combinations occur: precisely those that violate
-none of the seven implications. Every other combination is ruled out by one of
-the implications, and each of the twenty-two is realised by a space built from
-the examples below. Nothing beyond ZFC is needed, for the implications or for
-the examples.
+Exactly 22 of the 128 combinations occur: precisely those that violate none of
+the seven implications. Every other combination is ruled out by one of the
+implications, and each of the 22 is realised by a space built from the examples
+below. Nothing beyond ZFC is needed, for the implications or for the examples.
 
 ## The examples
 
@@ -71,5 +70,5 @@ way from the combinations of the following eight spaces:
 
 Each space page proves the values stated for it. None of the eight can be
 omitted: the one-point space is the only one with all seven properties, and
-none of the other seven combinations is obtained from the combinations of the
-remaining spaces in this way.
+none of the other seven is obtained from the combinations of the remaining
+spaces in this way.

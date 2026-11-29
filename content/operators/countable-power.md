@@ -15,7 +15,9 @@ many $n$.
 ## Notes
 
 If $X$ is [first countable](../theorems/countable-power-first-countable.md) or
-[Hausdorff](../theorems/countable-power-t2.md), so is $X^{\mathbb{N}}$;
-$X^{\mathbb{N}}$ is [compact exactly when $X$ is](../theorems/countable-power-compact.md);
-it is [ω-bounded if $X$ is](../theorems/countable-power-omega-bounded.md); and
-it is [weakly locally compact exactly when $X$ is compact](../theorems/countable-power-weakly-locally-compact.md).
+[Hausdorff](../theorems/countable-power-t2.md), so is $X^{\mathbb{N}}$.
+The space $X^{\mathbb{N}}$ is
+[compact exactly when $X$ is](../theorems/countable-power-compact.md) and
+[weakly locally compact exactly when $X$ is compact](../theorems/countable-power-weakly-locally-compact.md).
+If $X$ is [ω-bounded](../theorems/countable-power-omega-bounded.md), so is
+$X^{\mathbb{N}}$.
