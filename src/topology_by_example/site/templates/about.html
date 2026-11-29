@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}About{% endblock %}
+{% block main %}
+<h1>About this project</h1>
+<div class="prose">
+<p><strong>{{ site.config.title }}</strong> is a formalised, modernised and expanded successor to Lynn Arthur Steen and
+J. Arthur Seebach, Jr.’s <cite>Counterexamples in Topology</cite>. Its aim is a complete theory of topology over a
+chosen set of properties: for every true/false assignment to them, either an example space that realises it or a
+proof that none exists.</p>
+
+<h2 id="method">Method</h2>
+<p><strong>Sources are evidence, not truth.</strong> Both editions of <cite>Counterexamples in Topology</cite> and the
+<a href="#pi-base">π-Base</a> database are transcribed faithfully, mistakes included, and every value they give is
+treated as a claim with provenance. Where they disagree with each other or with us, the page for the space says so
+and the disagreement is recorded with a note.</p>
+<p><strong>Values are claims until proved.</strong> Our own definitions, space studies and theorems are written in
+our own words. Each theorem and each value we assert directly carries a verification status, recorded separately
+from who else claims it. Most values in the grid are not asserted at all but <em>derived</em> from a few asserted
+ones by the theorems (implications, and transfer theorems for constructions such as sums and products); every derived
+value shows its derivation.</p>
+<p><strong>Slices.</strong> Properties are studied in slices. For a slice, an <em>algorithm</em> takes any row (a
+true/false assignment to the slice’s properties) and returns either the smallest theorem that rules it out or an
+example built from a small library of base spaces with operators such as the disjoint sum. A check run on every build
+verifies each answer: every refutation really violates its theorem, and every example really has exactly the row,
+computed through the transfer theorems. The goal is a Lean-verified algorithm: a machine-checked proof that it is
+correct for every row.</p>
+
+<h2 id="statuses">Verification statuses</h2>
+<dl class="statuses">
+{% for st in STATUSES|reverse %}
+  <div><dt>{{ site.status_html(st) }}</dt><dd>{{ STATUS_INFO[st][2] }}
+  {% if st == "lean" %}The content names the Lean declaration (or Lean’s instance search proves it); a generated Lean file states every such theorem and value from the content and proves it, and the Lean build checks it.{% elif st == "proved" %}The proof is meant to be checkable by a competent topologist; nothing is marked proved without a complete proof.{% else %}We rely on the cited sources.{% endif %}</dd></div>
+{% endfor %}
+</dl>
+<p>A derived value has the <em>weakest</em> status of everything it depends on: a value derived through a proved theorem
+from Lean-verified facts is only “proved”. Statuses are shown with a text label and a mark of a different shape
+(○ claimed, ◐ proved, ● Lean), never by colour alone.</p>
+
+{% for sid, roll in site.rollups.items() %}
+<p>Currently, slice {{ site.link("slice", sid, root) }} has {{ roll.theorems.total }} theorems ({{ roll.theorems.by_status.lean }} Lean-verified)
+and {{ roll.asserted_values.total }} asserted values ({{ roll.asserted_values.by_status.lean }} Lean-verified,
+{{ roll.asserted_values.by_status.proved }} proved, {{ roll.asserted_values.by_status.claimed }} claimed).
+The correctness of its algorithm is {{ roll.remaining_for_lean.algorithm_correctness }} in Lean.</p>
+{% endfor %}
+
+<h2 id="authorship">Authorship</h2>
+<p>This project is <strong>primarily AI-authored</strong>: it is written by Claude, Anthropic’s AI model, working under
+the direction of David R. MacIver, who reviews it and is responsible for it. This includes the definitions, proofs and
+descriptions on this site, the Lean code and the tooling that generates the site.</p>
+
+<h2 id="sources">Sources and attribution</h2>
+<h3 id="pi-base">π-Base</h3>
+<p>This site includes material from the <strong>π-Base</strong> data repository,
+<cite>pi-Base/data: a community database of topological counterexamples</cite>, by the pi-Base Community, Steven
+Clontz and James Dabbs (<a href="https://github.com/pi-base/data">github.com/pi-base/data</a>; live site
+<a href="https://topology.pi-base.org">topology.pi-base.org</a>; DOI 10.5281/zenodo.15850332), licensed under
+<a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.
+{% if site.src.pibase_snapshot %}We use the snapshot at commit <code>{{ site.src.pibase_snapshot.commit }}</code>
+({{ site.src.pibase_snapshot.commit_date }}), converted in format only.{% endif %}
+The π-Base values, names and theorem identifiers shown on this site come from it; links go to the π-Base site.
+The material is provided as-is, without warranties. π-Base does not endorse this project.</p>
+
+<h3 id="mathlib">Mathlib</h3>
+<p>Lean verification is against <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
+Mathlib’s definitions are canonical wherever one exists.</p>
+
+<h3 id="books">Books</h3>
+<p>The books are cited as references; their text is never reproduced. Bare facts (names, numbering, page numbers,
+which space the charts say has which property) are recorded and cited.</p>
+<ul class="bib">
+{% for e in site.src.bibliography if e.kind in ("charts", "reference") %}<li id="bib-{{ e.id }}">{{ site.bib_citation(e) }}</li>{% endfor %}
+</ul>
+{% if not site.src.bibliography %}<p class="muted">(No bibliography was loaded for this build.)</p>{% endif %}
+
+<h2 id="licences">Licences</h2>
+<ul>
+  <li>Prose (definitions, proofs, descriptions): <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</li>
+  <li>Our structured data (values, statuses, identifiers, cross-references, transcriptions, crosswalks): Apache-2.0 or CC BY 4.0, at your option.</li>
+  <li>Code (the Lean library, the Python tooling, this site’s generator, templates, style sheet and script): <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache-2.0</a>.</li>
+  <li>π-Base material, and anything derived from it: CC BY 4.0, attributed to π-Base as above.</li>
+</ul>
+<p>Mathematics is rendered to MathML when the site is built; no third-party code, fonts or styles are included in or loaded by these pages.</p>
+</div>
+{% endblock %}

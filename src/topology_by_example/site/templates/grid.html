@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}The grid{% endblock %}
+{% block main %}
+<h1>The grid</h1>
+{% set totals = site.grid_totals %}
+<p>Every space × every property: {{ totals.cells }} cells, {{ totals.asserted }} asserted and {{ totals.derived }} derived;
+{% for st in STATUSES|reverse %}{{ totals.by_status[st] }} {{ STATUS_INFO[st][1] }}{% if not loop.last %}, {% endif %}{% endfor %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} open{% endif %}{% if totals.flagged %}; {{ totals.flagged }} where a source disagrees{% endif %}.
+Each cell links to the derivation and the sources on the space’s page.</p>
+{{ m.legend() }}
+{{ m.matrix(site.space_order, site.property_order, "Every space × every property: value and verification status", "grid-cap") }}
+{% endblock %}

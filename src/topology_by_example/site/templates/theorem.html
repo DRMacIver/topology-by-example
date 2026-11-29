@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set t = rec %}
+{% block title %}{{ t.name }}{% endblock %}
+{% block main %}
+<p class="kind">{{ "Implication" if t.kind == "implication" else "Transfer theorem" }} <code>{{ rid }}</code></p>
+<h1>{{ site.name("theorem", rid) }}</h1>
+
+<p class="statement">{{ site.statement_html(t, root) }}</p>
+
+<dl class="facts">
+  <div><dt>Status</dt><dd>{{ site.status_html(t.status) }}{% if t.status == "lean" %} — {{ site.lean_proof_html(t.lean, root, rid ~ ":") }}{% endif %}</dd></div>
+  <div><dt>Axioms</dt><dd>{% if t.axioms %}assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %} beyond ZFC{% else %}ZFC only{% endif %}</dd></div>
+  {% if t.kind == "transfer" %}<div><dt>Operator</dt><dd>{{ site.link("operator", t.operator, root) }}</dd></div>{% endif %}
+  {% set ml = t.cross_ids.get("mathlib") %}
+  {% if ml %}<div><dt>Mathlib</dt><dd>{{ site.lean_decl_html(ml, root) }}</dd></div>{% endif %}
+  {% set pbs = t.cross_ids.get("pi-base") or [] %}
+  {% if pbs %}<div><dt>π-Base</dt><dd>{% for i in pbs %}<a href="{{ site.pibase_url('T', i) }}">{{ i }}</a>{% if not loop.last %}, {% endif %}{% endfor %} <span class="muted">(a chain of π-Base theorems giving this one)</span></dd></div>{% endif %}
+</dl>
+{{ m.citations(t.sources) }}
+
+<div class="prose">
+{{ site.body(t.body, t.path, root) }}
+</div>
+
+{% set uses = site.theorem_uses(rid) %}
+<section aria-labelledby="uses-h">
+  <h2 id="uses-h">Where it is used</h2>
+  {% if not (uses.refuted or uses.derived or uses.witnessed) %}<p>Not used by any row or derived value yet.</p>{% endif %}
+  {% if uses.refuted %}
+  <h3>Rows it rules out</h3>
+  <p>The slice algorithm cites this theorem (the smallest one violated) for {{ uses.refuted|length }} row{{ "s" if uses.refuted|length != 1 }}:</p>
+  <p class="codes">{% for sid, rv in uses.refuted %}<a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}"><code>{{ rv.row }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if uses.witnessed %}
+  <h3>Witnesses it evaluates</h3>
+  <p>Used to compute the row of the example for {{ uses.witnessed|length }} row{{ "s" if uses.witnessed|length != 1 }}:</p>
+  <p class="codes">{% for sid, rv in uses.witnessed %}<a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}"><code>{{ rv.row }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  {% endif %}
+  {% if uses.derived %}
+  <h3>Values it derives</h3>
+  <ul>
+  {% for cell in uses.derived %}
+    <li>{{ site.link("space", cell.space, root) }}: <a href="{{ root }}{{ site.href('space', cell.space, 'p-' ~ cell.property) }}">{{ site.c.properties[cell.property].name }}</a> {{ site.value_html(cell.value) }} {{ site.status_html(cell.status) }}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</section>
+{% endblock %}

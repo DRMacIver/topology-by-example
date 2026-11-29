@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Operators{% endblock %}
+{% block main %}
+<h1>Operators</h1>
+<ul>{% for oid in site.c.operators|sort %}{% set o = site.c.operators[oid] %}<li>{{ site.link("operator", oid, root) }} — arity {{ o.arity }}{% if o.lean %}, Lean <code>{{ o.lean }}</code>{% endif %}</li>{% endfor %}</ul>
+{% endblock %}

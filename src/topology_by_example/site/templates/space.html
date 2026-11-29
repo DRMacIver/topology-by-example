@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set sp = rec %}
+{% block title %}{{ sp.name }}{% endblock %}
+{% block main %}
+<p class="kind">Space <code>{{ rid }}</code></p>
+<h1>{{ site.name("space", rid) }}</h1>
+{% if sp.aliases %}<p class="aliases">Also: {% for a in sp.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+
+<dl class="facts">
+  <div><dt>Construction</dt><dd>{% if sp.operator %}{{ site.link("operator", sp.operator, root) }} of {% for a in sp.args %}{{ site.link("space", a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}: {{ site.expr_html((sp.operator, sp.args), root) }}{% else %}a base space (defined directly){% endif %}</dd></div>
+  {% if sp.requires %}<div><dt>Assumes</dt><dd>{% for a in sp.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  <div><dt>Lean</dt><dd>{% if sp.lean %}<code>{{ sp.lean.type }}</code>{% if sp.lean.module %} in {{ site.lean_module_html(sp.lean.module, root) }}{% endif %}{% else %}not yet formalised{% endif %}</dd></div>
+  {% for n in sp.cross_ids.get("steen-seebach") or [] %}
+  <div><dt>Counterexamples in Topology</dt><dd>Example {{ n }}{% for ed in ["steen-seebach", "steen-seebach-2e"] %}{% set bs = site.book_space(ed, n) %}{% if bs %}{% if loop.first %}: {% else %}; {% endif %}“{{ bs.name }}”, p. {{ bs.page }} ({{ site.bib_short(ed) }}){% endif %}{% endfor %}</dd></div>
+  {% endfor %}
+  {% set pb = sp.cross_ids.get("pi-base") %}
+  {% if pb %}<div><dt>π-Base</dt><dd><a href="{{ site.pibase_url('S', pb) }}">{{ pb }}</a>{% set n = site.pibase_name("S", pb) %}{% if n %} “{{ n }}”{% endif %}</dd></div>{% endif %}
+</dl>
+
+<div class="prose">
+{{ site.body(sp.body, sp.path, root) }}
+</div>
+
+<section aria-labelledby="row-h">
+  <h2 id="row-h">Properties</h2>
+  {{ m.legend() }}
+  <div class="table-scroll" role="region" aria-labelledby="row-cap" tabindex="0">
+  <table class="detail">
+    <caption id="row-cap">{{ sp.name }}: every property, its value, status, how it is known, and what the sources say</caption>
+    <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">Sources</th></tr></thead>
+    <tbody>
+    {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}
+      <tr><th scope="row"><a href="#p-{{ p }}">{{ site.name("property", p) }}</a></th>
+      <td>{{ site.value_html(cell.value) }}</td>
+      <td>{{ site.status_html(cell.status) }}</td>
+      <td>{{ m.how(cell, true) }}</td>
+      <td class="srcs">{{ m.srcs(cell) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="details-h">
+  <h2 id="details-h">Value by value</h2>
+  {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}{% set v = sp.values.get(p) %}{% set d = cell.derivation %}
+  <section class="cell-detail" id="p-{{ p }}" aria-labelledby="p-{{ p }}-h">
+    <h3 id="p-{{ p }}-h">{{ site.link("property", p, root) }}: {{ site.value_html(cell.value) }} {{ site.status_html(cell.status) }}</h3>
+    {% if cell.value == "independent" and v %}
+      <p class="how">Asserted: independent of ZFC.</p>
+      <ul>{% for cs in v.cases %}<li>{{ site.value_html("true" if cs.value else "false") }} under {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} + {% endif %}{% else %}ZFC{% endfor %}</li>{% endfor %}</ul>
+    {% elif d is none %}
+      <p class="how">{% if cell.recorded_unknown %}An open question.{% else %}Not determined by the content.{% endif %}</p>
+    {% elif d.asserted %}
+      <p class="how">Asserted here{% if v and v.status == "lean" %}; {{ site.lean_proof_html(v.lean, root, rid ~ ": " ~ p ~ " =") }}{% endif %}</p>
+    {% else %}
+      {% set t = site.c.theorems[d.theorem] %}
+      <p class="how">Derived by the theorem “{{ site.link("theorem", t.id, root) }}” {{ site.status_html(t.status) }} from:</p>
+      <ul class="premises">
+      {% for subj, q, val in d.premises|unique %}{% set pc = site.cell[(subj, q)] %}
+        <li>{% if subj == rid %}<a href="#p-{{ q }}">this space is {{ "" if val else "not " }}{{ site.prop_phrase(q) }}</a>{% else %}{{ site.link("space", subj, root) }} is <a href="{{ root }}{{ site.href('space', subj, 'p-' ~ q) }}">{{ "" if val else "not " }}{{ site.prop_phrase(q) }}</a>{% endif %} {{ site.status_html(pc.status) }} <span class="muted">({{ "asserted" if pc.derivation and pc.derivation.asserted else "derived" }})</span></li>
+      {% endfor %}
+      </ul>
+      <p class="muted">Its status is the weakest of the theorem’s and the premises’.</p>
+    {% endif %}
+    {% if v %}
+      <div class="prose">{{ site.body(v.body, v.path, root, shift=2) }}</div>
+      {{ m.citations(v.sources) }}
+    {% endif %}
+    {% set srcs = site.cell_sources(cell) %}
+    {% if srcs %}
+    <h4>What the sources say</h4>
+    <ul class="sources">
+    {% for s in srcs %}
+      <li{% if s.flagged %} class="disagree"{% endif %}>{% if s.url %}<a href="{{ s.url }}">{{ s.label }}</a>{% else %}{{ s.label }}{% endif %}{{ ":" }} {{ site.value_html(s.value) if s.value in ("true", "false", "independent", "unknown") else s.value }} <span class="muted">({{ s.detail }})</span>{% if s.flagged %} <strong class="flag-text"><span aria-hidden="true">≠</span> disagrees with our value</strong>{% endif %}</li>
+    {% endfor %}
+    </ul>
+    {% set note = site.src.pinned_notes.get(rid ~ "/" ~ p) %}
+    {% if note %}<p class="note"><strong>Note on the disagreement:</strong> {{ note }}</p>{% endif %}
+    {% endif %}
+  </section>
+  {% endfor %}
+</section>
+
+{% set uses = site.space_uses(rid) %}
+{% if uses.slices or uses.built or uses.rows %}
+<section aria-labelledby="uses-h">
+  <h2 id="uses-h">Where it is used</h2>
+  {% if uses.slices %}<p>Base space of {% for s in uses.slices %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
+  {% for sid, rows in uses.rows %}
+  <p>Part of the example for {{ rows|length }} row{{ "s" if rows|length != 1 }} of {{ site.link("slice", sid, root) }}:
+  {% for rv in rows %}<a href="{{ root }}{{ site.href('slice', sid, 'row-' ~ rv.row) }}"><code>{{ rv.row }}</code></a>{% if not loop.last %} {% endif %}{% endfor %}</p>
+  {% endfor %}
+</section>
+{% endif %}
+{% endblock %}

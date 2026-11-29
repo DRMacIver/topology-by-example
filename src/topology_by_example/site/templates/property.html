@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set p = rec %}
+{% block title %}{{ p.name }}{% endblock %}
+{% block main %}
+<p class="kind">Property <code>{{ rid }}</code></p>
+<h1>{{ site.name("property", rid) }}</h1>
+{% if p.aliases %}<p class="aliases">Also: {% for a in p.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+
+<dl class="facts">
+  {% if p.lean %}<div><dt>Lean</dt><dd><code>{{ p.lean }}</code>{% if p.cross_ids.get("mathlib") %} — {{ site.lean_decl_html(p.cross_ids["mathlib"], root) }}{% endif %}</dd></div>{% endif %}
+  {% set book = p.cross_ids.get("steen-seebach") %}
+  {% if book %}
+  {% for ed in ["steen-seebach", "steen-seebach-2e"] %}{% set bp = site.book_property(ed, book) %}
+  <div><dt>{{ site.bib_label(ed) }}</dt><dd>{% if bp %}“{{ bp.name }}”{% if bp.aliases %} (also {{ bp.aliases|join(", ") }}){% endif %}{% if bp.defined %}, defined in {{ bp.defined.section }}, p. {{ bp.defined.page }}{% endif %}{% else %}property id <code>{{ book }}</code>{% endif %}</dd></div>
+  {% endfor %}
+  {% endif %}
+  {% set pb = p.cross_ids.get("pi-base") %}
+  {% if pb %}<div><dt>π-Base</dt><dd><a href="{{ site.pibase_url('P', pb) }}">{{ pb }}</a>{% set n = site.pibase_name("P", pb) %}{% if n %} “{{ n }}”{% endif %}</dd></div>{% endif %}
+</dl>
+
+<div class="prose">
+{{ site.body(p.body, p.path, root) }}
+</div>
+
+<section aria-labelledby="thm-h">
+  <h2 id="thm-h">Theorems</h2>
+  {% set ts = site.theorems_for_property(rid) %}
+  {% if ts %}<ul class="theorems">{% for t in ts %}{{ m.theorem_item(t) }}{% endfor %}</ul>{% else %}<p>None yet.</p>{% endif %}
+</section>
+
+<section aria-labelledby="col-h">
+  <h2 id="col-h">Every space</h2>
+  <div class="table-scroll" role="region" aria-labelledby="col-cap" tabindex="0">
+  <table class="detail">
+    <caption id="col-cap">{{ p.name }}: its value on every space, with status and how it is known</caption>
+    <thead><tr><th scope="col">Space</th><th scope="col">Value</th><th scope="col">Status</th><th scope="col">How</th><th scope="col">Sources</th></tr></thead>
+    <tbody>
+    {% for sid in site.space_order %}{% set cell = site.cell[(sid, rid)] %}
+      <tr><th scope="row"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ rid) }}">{{ site.name("space", sid) }}</a></th>
+      <td>{{ site.value_html(cell.value) }}</td>
+      <td>{{ site.status_html(cell.status) }}</td>
+      <td>{{ m.how(cell, false) }}</td>
+      <td class="srcs">{{ m.srcs(cell) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% set sls = site.slices_with_property(rid) %}
+{% if sls %}
+<section aria-labelledby="sl-h"><h2 id="sl-h">Slices</h2>
+<ul>{% for s in sls %}<li>{{ site.link("slice", s.id, root) }}</li>{% endfor %}</ul></section>
+{% endif %}
+{% endblock %}

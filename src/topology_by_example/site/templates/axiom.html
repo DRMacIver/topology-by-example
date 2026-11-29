@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% set a = rec %}
+{% block title %}{{ a.name }}{% endblock %}
+{% block main %}
+<p class="kind">Axiom beyond ZFC <code>{{ rid }}</code></p>
+<h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ a.abbreviation }}){% endif %}</h1>
+<dl class="facts">
+  <div><dt>Consistency</dt><dd>{{ a.consistency }}</dd></div>
+</dl>
+<div class="prose">
+{{ site.body(a.body, a.path, root) }}
+</div>
+{% set uses = site.axiom_uses(rid) %}
+<section aria-labelledby="uses-h">
+  <h2 id="uses-h">Where it is used</h2>
+  {% if uses.theorems or uses.spaces or uses["values"] %}
+  <ul>
+  {% for t in uses.theorems %}<li>Theorem {{ site.link("theorem", t, root) }}</li>{% endfor %}
+  {% for s in uses.spaces %}<li>Space {{ site.link("space", s, root) }}</li>{% endfor %}
+  {% for s, p in uses["values"] %}<li>{{ site.link("space", s, root, fragment="p-" ~ p, text=site.c.spaces[s].name ~ ": " ~ site.c.properties[p].name) }}</li>{% endfor %}
+  </ul>
+  {% else %}<p>Nothing uses it yet.</p>{% endif %}
+</section>
+{% endblock %}

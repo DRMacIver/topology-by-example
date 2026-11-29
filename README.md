@@ -45,13 +45,14 @@ lean/                      Lean 4 project (TopologyByExample) on a pinned Mathli
 src/topology_by_example/   Python tooling (load, validate, export, compare; pi-Base
                            loader, deduction engine, crosswalk, compare_pibase;
                            content/slices: the canonical layer; enumerate: SAT projection
-                           of pi-Base's theory, exploratory)
+                           of pi-Base's theory, exploratory; site: the static site generator)
 tools/                     standalone scripts (PEP 723; `uv run tools/<script>.py`):
                            chart_images.py / chart_images_2e.py (page images, cell
                            crops, template reading), assemble_charts.py (builds
                            charts/ from transcription/), import_pibase.py (imports
                            a pi-Base snapshot from a local clone)
 tests/                     pytest suite (synthetic fixtures + data-integrity checks)
+_site/                     the generated static site (gitignored; built by topology_by_example.site)
 ```
 
 The source layers are evidence. They record bare facts from the books (names,
@@ -95,6 +96,14 @@ implication refuting it or a disjoint sum of eight base spaces realising it, and
 verifies every answer. `tools/gen_content_check.py` turns the `lean`-status content into a Lean
 file that `lake build` checks.
 
+## The site
+
+The published site is generated from `content/` by `topology_by_example.site` (templates and
+static assets in `src/topology_by_example/site/`): a front page with the current slice's row table
+and a "decide a row" control, a page for every property, space, theorem, operator, axiom and slice,
+the full grid, and an About page. Every page is computed from the content; mathematics is rendered
+to MathML at build time, so pages need no JavaScript or external resources to read.
+
 ## Development
 
 Requires [uv](https://docs.astral.sh/uv/).
@@ -119,6 +128,8 @@ uv run python -m topology_by_example.content status --slice s1  # status roll-up
 uv run python -m topology_by_example.content grid    # every space x property cell, with sources
 uv run tools/gen_content_check.py    # regenerate the Lean check of content/
 uv run python -m topology_by_example.enumerate --preset S1   # exploratory: pi-Base's theory projected by SAT
+uv run python -m topology_by_example.site build   # generate the static site into _site/ from content/
+uv run python -m topology_by_example.site serve   # preview it locally
 (cd lean && lake build)              # build the Lean project: checks the Mathlib crosswalk and content/
 ```
 

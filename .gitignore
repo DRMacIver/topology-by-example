@@ -24,3 +24,4 @@ lean/.lake/
 
 # OS / editor
 .DS_Store
+_site/

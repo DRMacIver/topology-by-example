@@ -1,0 +1,112 @@
+{# Shared fragments. Import with: {% import "_macros.html" as m with context %} #}
+
+{% macro legend(rows=false) %}
+<div class="legend" role="note" aria-label="Legend">
+  <p><strong>Status:</strong>
+  {% for st in STATUSES|reverse %}{{ site.status_html(st) }} <span class="legend-desc">{{ STATUS_INFO[st][2] }}</span>{% if not loop.last %} · {% endif %}{% endfor %}
+  </p>
+  <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }} · {{ site.value_html("unknown") }} (an open question)
+  · <span class="flag" aria-hidden="true">≠</span> a source disagrees.{% if rows %} In an impossible row, the values the cited theorem forbids are <strong><u>underlined</u></strong>.{% endif %}
+  A derived value has the weakest status of everything it depends on.
+  <a href="{{ root }}about.html#statuses">More on statuses</a>.</p>
+</div>
+{% endmacro %}
+
+{% macro vhead(kind, rid) %}<th scope="col" class="vh"><span><a href="{{ root }}{{ site.href(kind, rid) }}">{{ site.name(kind, rid) }}</a></span></th>{% endmacro %}
+
+{% macro row_table(sid) %}
+{% set s = site.c.slices[sid] %}
+<div class="rowtable" data-slice="{{ sid }}">
+  <section class="decide" hidden aria-labelledby="decide-{{ sid }}">
+    <h3 id="decide-{{ sid }}">Decide a row</h3>
+    <p>Set each property; the answer is the slice algorithm’s, computed when this site was built.</p>
+    <div class="toggles">
+    {% for p in s.properties %}
+      <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">true</span></label>
+    {% endfor %}
+    </div>
+    <div class="decide-out" aria-live="polite"></div>
+    <script type="application/json" class="decide-data">{{ site.decide_data(sid, root)|json_script }}</script>
+  </section>
+
+  <form class="filters" hidden aria-label="Filter the rows">
+    <fieldset class="f-kind"><legend>Show</legend>
+      <label><input type="radio" name="kind-{{ sid }}" value="" checked> all rows</label>
+      <label><input type="radio" name="kind-{{ sid }}" value="witness"> realisable</label>
+      <label><input type="radio" name="kind-{{ sid }}" value="refuted"> impossible</label>
+    </fieldset>
+    <fieldset class="f-props"><legend>Fix properties</legend>
+    {% for p in s.properties %}
+      <label><span>{{ site.name("property", p) }}</span>
+        <select data-index="{{ loop.index0 }}"><option value="">any</option><option value="1">true</option><option value="0">false</option></select></label>
+    {% endfor %}
+    </fieldset>
+    <fieldset class="f-status"><legend>Status</legend>
+      <label><span class="sr-only">Status</span><select class="status-filter"><option value="">any</option>{% for st in STATUSES|reverse %}<option value="{{ st }}">{{ STATUS_INFO[st][1] }}</option>{% endfor %}</select></label>
+    </fieldset>
+    <p class="count" aria-live="polite"></p>
+  </form>
+
+  <div class="table-scroll" role="region" aria-labelledby="rows-cap-{{ sid }}" tabindex="0">
+  <table class="rows">
+    <caption id="rows-cap-{{ sid }}">All {{ site.rows[sid]|length }} rows of {{ site.name("slice", sid) }}: each true/false assignment of the {{ s.properties|length }} properties, with an example space or the theorem that rules it out</caption>
+    <thead><tr>
+      <th scope="col" class="code-col">Row</th>
+      {% for p in s.properties %}{{ vhead("property", p) }}{% endfor %}
+      <th scope="col">Answer</th>
+      <th scope="col">Status</th>
+    </tr></thead>
+    <tbody>
+    {% for rv in site.rows[sid] %}
+      <tr id="row-{{ rv.row }}" data-row="{{ rv.row }}" data-kind="{{ rv.kind }}" data-status="{{ rv.status or '' }}" class="k-{{ rv.kind }}">
+        <th scope="row" class="code-col"><a href="#row-{{ rv.row }}"><code>{{ rv.row }}</code></a></th>
+        {% for b in rv.values %}<td class="b{% if loop.index0 in rv.forbidden %} hit{% endif %}">{{ site.bool_html(b) }}</td>{% endfor %}
+        <td class="answer">{{ site.row_result_html(sid, rv, root) }}<span class="st-inline"> {{ site.status_html(rv.status) }}</span></td>
+        <td class="st">{{ site.status_html(rv.status) }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro matrix(spaces, props, caption, cap_id) %}
+<div class="table-scroll" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
+<table class="matrix">
+  <caption id="{{ cap_id }}">{{ caption }}</caption>
+  <thead><tr><th scope="col" class="corner">Space</th>{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
+  <tbody>
+  {% for sid in spaces %}
+    <tr>
+      <th scope="row">{{ site.link("space", sid, root) }}</th>
+      {% for p in props %}{% set cell = site.cell[(sid, p)] %}
+      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.c.spaces[sid].name }} — {{ site.c.properties[p].name }}: {{ cell.value }}{% if cell.status %} ({{ STATUS_INFO[cell.status][1] }}){% endif %}{% if cell.flags %}; {{ cell.flags|join('; ') }}{% endif %}">{{ site.value_html(cell.value, compact=True) }}{{ site.status_html(cell.status, compact=True) }}{% if cell.flags %}<span class="flag" aria-hidden="true">≠</span><span class="sr-only">; a source disagrees</span>{% endif %}</a></td>
+      {% endfor %}
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endmacro %}
+
+{% macro citations(sources) %}
+{% if sources %}
+<p class="cites">Sources: {% for s in sources %}{{ site.bib_label(s.source) }}{% if s.locator %}, {{ s.locator }}{% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+{% endif %}
+{% endmacro %}
+
+{% macro theorem_item(t) %}
+<li>{{ site.link("theorem", t.id, root) }} {{ site.status_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
+{% endmacro %}
+
+{% macro how(cell, here) %}
+{% set d = cell.derivation %}
+{% if cell.value == "independent" %}asserted: independent of ZFC
+{% elif d is none %}{% if cell.recorded_unknown %}open question{% else %}not determined{% endif %}
+{% elif d.asserted %}asserted
+{% else %}by {{ site.link("theorem", d.theorem, root) }}
+{% endif %}
+{% endmacro %}
+
+{% macro srcs(cell) %}{% for s in site.cell_sources(cell) %}<span class="src{% if s.flagged %} disagree{% endif %}" title="{{ s.label }}: {{ s.value }} ({{ s.detail }})">{{ s.short }}&nbsp;{{ site.src_value_html(s.value) }}{% if s.flagged %}<span class="flag" aria-hidden="true">≠</span><span class="sr-only"> (disagrees with our value)</span>{% endif %}</span>{% if not loop.last %} {% endif %}{% else %}—{% endfor %}{% endmacro %}

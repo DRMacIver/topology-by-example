@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Properties{% endblock %}
+{% block main %}
+<h1>Properties</h1>
+<div class="table-scroll" role="region" aria-labelledby="cap" tabindex="0">
+<table class="detail">
+  <caption id="cap">Every property, with its Lean expression and cross-references</caption>
+  <thead><tr><th scope="col">Property</th><th scope="col">Lean</th><th scope="col">π-Base</th><th scope="col">Theorems</th></tr></thead>
+  <tbody>
+  {% for p in site.property_order %}{% set rec = site.c.properties[p] %}
+    <tr><th scope="row">{{ site.link("property", p, root) }}</th>
+    <td>{% if rec.lean %}<code>{{ rec.lean }}</code>{% else %}—{% endif %}</td>
+    <td>{% set pb = rec.cross_ids.get("pi-base") %}{% if pb %}<a href="{{ site.pibase_url('P', pb) }}">{{ pb }}</a>{% else %}—{% endif %}</td>
+    <td>{{ site.theorems_for_property(p)|length }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

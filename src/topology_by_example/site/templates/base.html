@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>{% block title %}{% endblock %} · {{ site.config.title }}</title>
+<link rel="stylesheet" href="{{ root }}static/style.css">
+<script src="{{ root }}static/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <nav aria-label="Site">
+    <a class="brand" href="{{ root }}index.html">{{ site.config.title }}</a>
+    <ul>
+    {% set section = page_path.split('/')[0] %}
+    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Operators", "operators"), ("slices/index.html", "Slices", "slices"), ("about.html", "About", "about.html")] %}
+      <li><a href="{{ root }}{{ path }}"{% if section == key %} aria-current="{{ 'page' if page_path == path else 'true' }}"{% endif %}>{{ label }}</a></li>
+    {% endfor %}
+    </ul>
+  </nav>
+</header>
+<main id="main">
+{% block main %}{% endblock %}
+</main>
+<footer class="site-footer">
+  <p>Primarily AI-authored: written by Claude, Anthropic’s AI model, under the direction of David R. MacIver, who reviews it and is responsible for it. <a href="{{ root }}about.html">About the project and its sources</a>.</p>
+  <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Includes material from <a href="{{ root }}about.html#pi-base">π-Base</a> (CC BY 4.0).</p>
+</footer>
+</body>
+</html>

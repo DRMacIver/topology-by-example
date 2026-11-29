@@ -331,6 +331,21 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   checks it. Never edit the generated file. Hand-written Lean the content names goes under
   `lean/TopologyByExample/{Operators,Spaces,Theorems}/` (imported by the generated file).
 
+## The published site (`topology_by_example.site`)
+
+`uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]`
+generates a static site (default `_site/`, gitignored) from `content/`; `... serve [--build] [--port N]`
+previews it on 127.0.0.1 (serving the checkout, so relative links to Lean sources work). The generator
+is `src/topology_by_example/site/` (`build.py` views and pages, `render.py` Markdown + LaTeX → MathML
+via `latex2mathml` at build time, `lean_index.py` declaration locations, `check.py` HTML and link
+checker); Jinja2 templates in `site/templates/`, hand-written CSS/JS in `site/static/`. **Pages are
+generated only from `content/` and the package's computed views** (rows and derivations, `grid`,
+`decide`/`check_slice`, `status_rollup`, source values and pinned difference notes): never write a fact
+about a space, property or theorem into a template. The build fails on invalid content, a body link
+that does not resolve, unrenderable math, an undefined template variable, malformed HTML or a broken
+internal link/anchor. `--source-base-url` (default: relative links into the checkout) sets where Lean
+source links point. Tests: `tests/test_site.py` (fixture), `tests/test_site_data.py` (real site).
+
 ## Enumeration tooling (exploratory)
 
 `python -m topology_by_example.enumerate` projects pi-Base's theory onto a property set with a
@@ -421,6 +436,8 @@ uv run python -m topology_by_example.content grid [--format json]             # 
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean check of content/
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
+uv run python -m topology_by_example.site build [--out DIR]   # the static site (default _site/)
+uv run python -m topology_by_example.site serve [--build]     # preview at http://127.0.0.1:8000/_site/index.html
 ```
 
 `tests/test_data_integrity.py` runs over every `charts` layer in
@@ -442,9 +459,21 @@ The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.
 Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
 `leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
 **Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
-style and naming conventions, and its standard linter set is enabled. `lake build` checks two generated
-files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk) and `Generated/ContentCheck.lean`
-(every `lean`-status item of `content/`). It must pass with no errors and no new warnings.
+style and naming conventions, and its standard linter set is enabled. `lake build` checks three generated
+files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
+(every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
+data against `content/`, and the Lean algorithm against Python's `decide` on every row). It must
+pass with no errors and no new warnings.
+
+**Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
+properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
+priority order, base rows, top space), witness expressions `Expr` (base spaces and sums, meant to
+grow by further operators) and the algorithm `SliceData.solve`. Its theorems
+(`not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`,
+`exists_realises_iff_consistent`) assume valid clauses, sum-conjunctive properties, a base library
+and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1;
+its completeness takes an `S1.BaseSpaces` whose five fields not yet formalised are supplied from
+the space files. Name a slice's module `Slices/<Id>.lean` (`s1` → `S1`) so the generator checks it.
 
 ## Git
 

@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Slices{% endblock %}
+{% block main %}
+<h1>Slices</h1>
+<p>A slice is a set of properties studied together: every true/false assignment to them gets an example or a refutation.</p>
+<ul>{% for sid in site.c.slices|sort %}{% set rs = site.row_summary(sid) %}<li>{{ site.link("slice", sid, root) }}: {{ site.c.slices[sid].properties|length }} properties, {{ rs.total }} rows ({{ rs.by_kind.witness }} realisable, {{ rs.by_kind.refuted }} impossible)</li>{% endfor %}</ul>
+{% endblock %}

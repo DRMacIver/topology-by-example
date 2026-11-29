@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set o = rec %}
+{% block title %}{{ o.name }}{% endblock %}
+{% block main %}
+<p class="kind">Operator <code>{{ rid }}</code></p>
+<h1>{{ site.name("operator", rid) }}</h1>
+<dl class="facts">
+  <div><dt>Arity</dt><dd>{{ o.arity }}</dd></div>
+  <div><dt>Notation</dt><dd>{{ site.operator_formula(rid, ["X", "Y", "Z", "W"][:o.arity] if o.arity <= 4 else []) }}</dd></div>
+  <div><dt>Lean</dt><dd>{% if o.lean %}<code>{{ o.lean }}</code>{% else %}not yet formalised{% endif %}{% if o.stub %} (placeholder){% endif %}</dd></div>
+</dl>
+<div class="prose">
+{{ site.body(o.body, o.path, root) }}
+</div>
+<section aria-labelledby="tr-h">
+  <h2 id="tr-h">Transfer theorems</h2>
+  {% set ts = site.sorted_theorems()|selectattr("operator", "equalto", rid)|list %}
+  {% if ts %}<ul class="theorems">{% for t in ts %}{{ m.theorem_item(t) }}{% endfor %}</ul>{% else %}<p>None yet.</p>{% endif %}
+</section>
+{% set built = site.space_order|select("in", site.spaces_built_with(rid))|list %}
+{% if built %}
+<section aria-labelledby="sp-h">
+  <h2 id="sp-h">Spaces built with it</h2>
+  <ul>{% for b in built %}<li>{{ site.link("space", b, root) }}: {{ site.expr_html((rid, site.c.spaces[b].args), root) }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set s = rec %}
+{% set roll = site.rollups[rid] %}
+{% block title %}{{ s.name }}{% endblock %}
+{% block main %}
+<p class="kind">Slice <code>{{ rid }}</code></p>
+<h1>{{ site.name("slice", rid) }}</h1>
+
+<section aria-labelledby="intro-h">
+  <h2 id="intro-h" class="sr-only">Introduction</h2>
+  {{ site.body(s.body, s.path, root, shift=0) }}
+</section>
+
+<section aria-labelledby="props-h">
+  <h2 id="props-h">Properties</h2>
+  <ol>{% for p in s.properties %}<li>{{ site.link("property", p, root) }}{% if site.c.properties[p].lean %} — <code>{{ site.c.properties[p].lean }}</code>{% endif %}</li>{% endfor %}</ol>
+</section>
+
+<section aria-labelledby="imp-h">
+  <h2 id="imp-h">Implications</h2>
+  <p>The implications among the slice’s properties. Each impossible row violates at least one; the table cites the smallest.</p>
+  <ul class="theorems">{% for t in site.slice_implications(rid) %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+  <h3>Transfer theorems</h3>
+  <p>How the properties behave under the operators the witnesses and base spaces are built with.</p>
+  <ul class="theorems">{% for t in site.slice_transfers(rid) %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+</section>
+
+<section aria-labelledby="base-h">
+  <h2 id="base-h">Base spaces</h2>
+  <div class="table-scroll" role="region" aria-labelledby="base-cap" tabindex="0">
+  <table class="rows">
+    <caption id="base-cap">The base library: each space’s row over the slice{% if s.top_space %}; {{ site.c.spaces[s.top_space].name }} is the top (all-true) space{% endif %}</caption>
+    <thead><tr><th scope="col">Space</th>{% for p in s.properties %}{{ m.vhead("property", p) }}{% endfor %}<th scope="col">Row</th></tr></thead>
+    <tbody>
+    {% for b in s.base_spaces %}
+      {% set vals = site.base_row(rid, b) %}
+      <tr><th scope="row">{{ site.link("space", b, root) }}</th>
+      {% for p in s.properties %}{% set cell = site.cell[(b, p)] %}<td class="b">{{ site.value_html(cell.value, compact=True) }}{{ site.status_html(cell.status, compact=True) }}</td>{% endfor %}
+      <td><code>{% for v in vals %}{{ "1" if v else ("0" if v is not none else "?") }}{% endfor %}</code></td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section aria-labelledby="rows-h">
+  <h2 id="rows-h">Every row</h2>
+  {{ m.legend(rows=true) }}
+  {{ m.row_table(rid) }}
+</section>
+
+<section aria-labelledby="grid-h">
+  <h2 id="grid-h">Grid for the slice</h2>
+  {{ m.matrix(roll.spaces, s.properties, "The slice’s spaces × its properties: value and status of each cell", "slice-grid-cap") }}
+  <p>The <a href="{{ root }}grid.html">full grid</a> has every space and every property.</p>
+</section>
+
+{% if not roll.check.ok %}
+<section aria-labelledby="problems-h">
+  <h2 id="problems-h">Slice check problems</h2>
+  <ul>{% for x in roll.check.problems %}<li>{{ x }}</li>{% endfor %}</ul>
+</section>
+{% endif %}
+{% endblock %}

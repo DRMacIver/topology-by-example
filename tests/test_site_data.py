@@ -1,0 +1,68 @@
+"""Data test: the real site builds from content/, every internal link resolves, every content
+record has a page, and the front page's row table agrees with the slice algorithm."""
+
+import re
+
+import pytest
+
+from topology_by_example.content import CONTENT_DIR, load_content
+from topology_by_example.site import build_site
+from topology_by_example.site.check import check_site
+from topology_by_example.slices import Witness, check_slice, parse_row, pretty
+
+
+@pytest.fixture(scope="module")
+def content():
+    return load_content(CONTENT_DIR)
+
+
+@pytest.fixture(scope="module")
+def built(tmp_path_factory):
+    return build_site(tmp_path_factory.mktemp("site") / "site")
+
+
+def test_links_resolve(built):
+    assert check_site(built.out) == []
+
+
+def test_every_record_has_a_page(built, content):
+    for d, table in (("properties", content.properties), ("spaces", content.spaces),
+                     ("theorems", content.theorems), ("operators", content.operators),
+                     ("axioms", content.axioms), ("slices", content.slices)):
+        for rid in table:
+            assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
+
+
+def test_front_page_row_table(built, content):
+    s = content.slices[built.site.featured]
+    html = (built.out / "index.html").read_text(encoding="utf-8")
+    rows = re.findall(r'<tr id="row-([01]+)" data-row="\1" data-kind="(\w+)" data-status="(\w*)"', html)
+    assert len(rows) == 2 ** len(s.properties)
+    report = check_slice(content, s)
+    witnesses = {code for code, kind, _ in rows if kind == "witness"}
+    expected = {code for code in (r for r, _, _ in rows)
+                if isinstance(report.results[parse_row(s, code)], Witness)}
+    assert witnesses == expected
+    if s.id == "s1":
+        assert len(rows) == 64 and len(witnesses) == 20
+        assert sum(1 for _, kind, _ in rows if kind == "refuted") == 44
+    # every witness row links exactly the spaces of decide's expression
+    for code in witnesses:
+        row_html = re.search(rf'<tr id="row-{code}".*?</tr>', html, re.S).group(0)
+        linked = re.findall(r'href="spaces/([a-z0-9-]+)\.html"', row_html)
+        expr = report.results[parse_row(s, code)].expression
+        assert " + ".join(linked) == pretty(expr), code
+
+
+def test_every_cell_is_on_its_space_page(built, content):
+    for sid in content.spaces:
+        html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        for pid in content.properties:
+            assert f'id="p-{pid}"' in html
+
+
+def test_attribution_and_authorship(built):
+    about = (built.out / "about.html").read_text(encoding="utf-8")
+    assert "primarily AI-authored" in about
+    assert "CC BY 4.0" in about and "π-Base" in about
+    assert "does not endorse" in about

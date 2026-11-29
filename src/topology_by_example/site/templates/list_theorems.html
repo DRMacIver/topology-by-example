@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% block title %}Theorems{% endblock %}
+{% block main %}
+<h1>Theorems</h1>
+{% set ts = site.sorted_theorems() %}
+<h2>Implications</h2>
+<ul class="theorems">{% for t in ts if t.kind == "implication" %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+{% for oid in site.c.operators|sort %}
+{% set ots = ts|selectattr("operator", "equalto", oid)|list %}
+{% if ots %}
+<h2>Transfer theorems: {{ site.link("operator", oid, root) }}</h2>
+<ul class="theorems">{% for t in ots %}{{ m.theorem_item(t) }}{% endfor %}</ul>
+{% endif %}
+{% endfor %}
+<h2>Axioms beyond ZFC</h2>
+<p>Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}axioms/index.html">registry of axioms</a>.</p>
+{% endblock %}

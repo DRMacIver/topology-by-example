@@ -1,0 +1,19 @@
+"""The published site: a static site generated from the canonical layer (``content/``).
+
+* :mod:`.build` computes the views (grid, slice tables, derivations, source comparison, status
+  roll-up) and renders the pages with the Jinja2 templates in ``templates/``;
+* :mod:`.render` turns content bodies (Markdown + LaTeX) into HTML with MathML, rewriting links
+  between content files into links between pages;
+* :mod:`.lean_index` locates the Lean declarations the content names;
+* :mod:`.check` checks a built site (well-formed HTML, every internal link and anchor resolves).
+
+Static assets (``static/style.css``, ``static/site.js``) are copied into the output. CLI::
+
+    python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
+    python -m topology_by_example.site serve [--out DIR] [--port N]
+"""
+
+from .build import BuildResult, SiteConfig, Sources, build_site, load_sources
+from .render import SiteError
+
+__all__ = ["BuildResult", "SiteConfig", "SiteError", "Sources", "build_site", "load_sources"]
