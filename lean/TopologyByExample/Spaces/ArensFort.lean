@@ -24,8 +24,9 @@ filter `cofinite.curry cofinite` on `ℕ × ℕ`: every point other than `p` is 
 neighbourhood filter of `p` is `pure p ⊔ F`.
 
 It is a countable Hausdorff space (so separable and Lindelöf), and it is regular and normal, but
-it is not compact and not first countable. In fact it is not even a sequential space: no sequence
-of points other than `p` converges to `p`, so `{p}ᶜ` is sequentially closed, but it is not closed.
+it is not weakly locally compact (so not compact) and not first countable. In fact it is not even
+a sequential space: no sequence of points other than `p` converges to `p`, so `{p}ᶜ` is
+sequentially closed, but it is not closed.
 
 ## Main definitions
 
@@ -43,7 +44,8 @@ of points other than `p` converges to `p`, so `{p}ᶜ` is sequentially closed, b
   neighbourhood filters.
 * Instances: `Countable`, `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `T2Space`,
   `RegularSpace`, `NormalSpace`.
-* `TopologyByExample.ArensFort.not_compactSpace`.
+* `TopologyByExample.ArensFort.not_compactSpace`,
+  `TopologyByExample.ArensFort.not_weaklyLocallyCompactSpace`.
 * `TopologyByExample.ArensFort.not_tendsto_basePoint`: no sequence avoiding `p` converges to `p`.
 * `TopologyByExample.ArensFort.basePoint_mem_closure_compl`: `p` lies in the closure of `{p}ᶜ`.
 * `TopologyByExample.ArensFort.not_sequentialSpace`,
@@ -56,7 +58,7 @@ of points other than `p` converges to `p`, so `{p}ᶜ` is sequentially closed, b
 
 ## Tags
 
-Arens–Fort space, counterexample, first countable, sequential space
+Arens–Fort space, counterexample, first countable, sequential space, locally compact
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -171,6 +173,37 @@ theorem not_compactSpace : ¬CompactSpace ArensFort := by
   refine infinite_range_of_injective (fun a b h ↦ ?_) (hS.isCompact.finite
     (isDiscrete_compl_basePoint.mono hSp))
   exact Nat.succ_injective (congrArg Prod.fst (equivProd.symm.injective h))
+
+/-- The base point has no compact neighbourhood, so the Arens–Fort space is not weakly locally
+compact. A neighbourhood `K` of the base point meets infinitely many columns `{m} × ℕ` with
+`m ≠ 0`; one point of `K` from each of them forms an infinite closed discrete subset of `K`. -/
+theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace ArensFort := by
+  intro _
+  obtain ⟨K, hK, hKn⟩ := exists_compact_mem_nhds basePoint
+  rw [nhds_basePoint] at hKn
+  set M := {m : ℕ | m ≠ 0 ∧ ∀ᶠ n in cofinite, equivProd.symm (m, n) ∈ K}
+  have hM : M ∈ cofinite :=
+    (finite_singleton 0).eventually_cofinite_notMem.and (mem_columnFilter.1 hKn.2)
+  choose f hf using fun m : M ↦ m.property.2.exists
+  set D := range fun m : M ↦ equivProd.symm (m.val, f m)
+  have hD : IsClosed D := by
+    refine isOpen_compl_iff.1 (isOpen_iff.2 fun _ ↦ .of_forall fun m ↦ ?_)
+    have : {n | equivProd.symm (m, n) ∈ D}.Subsingleton := by
+      rintro _ ⟨k, hk⟩ _ ⟨l, hl⟩
+      obtain ⟨rfl, rfl⟩ := Prod.ext_iff.1 (equivProd.symm.injective hk)
+      obtain ⟨hkl, rfl⟩ := Prod.ext_iff.1 (equivProd.symm.injective hl)
+      rw [Subtype.ext hkl]
+    exact eventually_cofinite.2 (by simpa using this.finite)
+  have hDp : D ⊆ {basePoint}ᶜ := by
+    rintro _ ⟨k, rfl⟩ h
+    exact k.property.1 (congrArg Prod.fst (equivProd.symm.injective h))
+  have hinj : Function.Injective fun m : M ↦ equivProd.symm (m.val, f m) := fun a b h ↦
+    Subtype.ext (congrArg Prod.fst (equivProd.symm.injective h))
+  have : Infinite M := (compl_compl M ▸ (mem_cofinite.1 hM).infinite_compl).to_subtype
+  refine infinite_range_of_injective hinj ((hK.of_isClosed_subset hD ?_).finite
+    (isDiscrete_compl_basePoint.mono hDp))
+  rintro _ ⟨k, rfl⟩
+  exact hf k
 
 /-- The Arens–Fort space is separable, since it is countable. -/
 instance instSeparableSpace : TopologicalSpace.SeparableSpace ArensFort := inferInstance
