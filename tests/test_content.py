@@ -17,6 +17,7 @@ from topology_by_example.content import (
     grid,
     grid_problems,
     grid_totals,
+    iter_records,
     load_content,
     parse_expr,
     space_row,
@@ -679,3 +680,71 @@ def test_lint_flags_disclaimers_in_definitions_only():
     # outside a property's definition section the same words are ordinary mathematics
     assert not [f for f in lint_body(body, "spaces/x/index.md") if f.rule == "style-disclaimer"]
     assert not [f for f in lint_body("A product of normal spaces need not be normal.\n", "theorems/t.md")]
+
+
+# ---------------------------------------------------------------------------
+# Results about a single space
+
+
+def test_space_results(toy, copy):
+    sp = toy.spaces["s110"]
+    assert list(sp.results) == ["toy-first", "toy-lemma"]  # by order, then id
+    r = sp.results["toy-lemma"]
+    assert r.key == "s110/toy-lemma" and r.status == "proved" and r.order is None and r.axioms == ()
+    assert r in list(iter_records(toy))
+    assert "-- Result" not in render(toy, lean_dir=FIXTURE)  # only lean-status results are checked
+    idx = copy / "spaces" / "s110" / "index.md"
+    idx.write_text(idx.read_text().replace("lean: null", "lean: {type: Toy, module: Toy}"))
+    f = copy / "spaces" / "s110" / "results" / "toy-lemma.md"
+    f.write_text(f.read_text().replace("status: proved", "status: lean\nlean: Toy.lemma"))
+    c = load_content(copy)
+    assert validate_content(c) == []
+    text = render(c, lean_dir=FIXTURE)
+    assert ("-- Result s110/toy-lemma: A toy lemma about $s_{110}$\nnoncomputable example := @Toy.lemma\n"
+            "assert_standard_axioms Toy.lemma") in text
+
+
+def test_space_result_schema_errors(copy):
+    d = copy / "spaces" / "s110" / "results"
+    write(d / "a.md", "---\nname: A\nstatus: proved\nvalue: true\n---\n## Statement\n\nx\n")
+    write(d / "b.md", "---\nname: B\nstatus: proved\norder: first\n---\n## Statement\n\nx\n")
+    write(d / "c.md", "---\nname: C\nstatus: lean\nlean: Toy.c\nlean_proof: trivial\n---\n## Statement\n\nx\n")
+    write(d / "notes.txt", "x\n")
+    write(copy / "spaces" / "s110" / "other" / "x.md", "x\n")
+    probs = load_content(copy).problems
+    assert any("results/a.md" in p and "unknown field(s): value" in p for p in probs)
+    assert any("results/b.md" in p and "'order' must be an integer" in p for p in probs)
+    assert any("results/c.md" in p and "no lean_proof" in p for p in probs)
+    assert any("results/notes.txt" in p for p in probs)
+    assert any("s110/other" in p for p in probs)
+
+
+def test_space_result_validation(copy):
+    d = copy / "spaces" / "s110" / "results"
+    write(d / "no-statement.md", "---\nname: N\nstatus: proved\n---\nJust prose.\n")
+    write(d / "lean-no-type.md", "---\nname: L\nstatus: lean\nlean: Toy.l\n---\n## Statement\n\nx\n")
+    write(d / "instance.md", "---\nname: I\nstatus: lean\nlean: instance\n---\n## Statement\n\nx\n")
+    write(d / "claimed.md", "---\nname: C\nstatus: claimed\n---\n## Statement\n\nx\n")
+    write(d / "missing-lean.md", "---\nname: M\nstatus: lean\n---\n## Statement\n\nx\n")
+    write(d / "axiom.md", "---\nname: X\nstatus: proved\naxioms: [nope]\n---\n## Statement\n\nx\n")
+    write(d / "Bad_Id.md", "---\nname: B\nstatus: proved\n---\n## Statement\n\nx\n")
+    probs = validate_content(load_content(copy))
+
+    def has(f, text):
+        return any(f"results/{f}.md" in p and text in p for p in probs)
+
+    assert has("no-statement", "'## Statement'")
+    assert has("lean-no-type", "the space has no lean type")
+    assert has("instance", "no 'instance'")
+    assert has("claimed", "must cite its sources")
+    assert has("missing-lean", "'lean' must be given exactly when status is lean")
+    assert has("axiom", "axiom 'nope' is not in content/axioms/")
+    assert has("Bad_Id", "not a kebab-case slug")
+
+
+def test_slice_order_field(copy):
+    p = copy / "slices" / "toy.md"
+    p.write_text(p.read_text().replace("top_space: top\n", "top_space: top\norder: 3\n"))
+    assert load_content(copy).slices["toy"].order == 3
+    p.write_text(p.read_text().replace("order: 3\n", "order: early\n"))
+    assert any("'order' must be an integer" in x for x in load_content(copy).problems)

@@ -14,7 +14,10 @@ generated file
 * for every property with a ``definition_note``, confirms that the declarations proving its prose
   definition equivalent to the formal one exist;
 * for every asserted value with status ``lean`` (of a main or a secondary property), states the
-  property (or its negation) at the space's Lean type and proves it the same way.
+  property (or its negation) at the space's Lean type and proves it the same way;
+* for every result about a space (``spaces/<id>/results/``) with status ``lean``, as for a general
+  theorem, confirms that the declaration exists and depends only on the standard axioms (its
+  statement is prose: that the page says what the declaration says is the content checker's job).
 
 An implication proved by a named declaration (``lean: <name>``, no ``lean_proof``) is applied to
 its hypotheses that are not type classes, in order, as explicit arguments; class hypotheses are
@@ -264,6 +267,15 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"-- {sid}: {pid} = {v.value}")
             lines.append(f"example : {_lit(c, pid, v.value == 'true', ty)} :=")
             lines.append(f"    {_proof(v.lean, v.lean_proof)}")
+
+    lines += ["", "/-! ## Results about spaces with status `lean`: each declaration exists and uses only the "
+              "standard axioms -/", ""]
+    for sid, sp in c.spaces.items():
+        for r in sp.results.values():
+            if r.status != "lean":
+                continue
+            lines.append(f"-- Result {r.key}: {r.name}")
+            lines += [f"noncomputable example := @{r.lean}", f"assert_standard_axioms {r.lean}"]
 
     lines += ["", "/-! ## Side conditions established for spaces, with status `lean` -/", ""]
     for sid, sp in c.spaces.items():

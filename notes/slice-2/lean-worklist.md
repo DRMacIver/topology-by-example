@@ -3,7 +3,8 @@
 Working note for the formalisation agents, prepared 2026-11-29, updated the same day when the
 parcels below were completed and wired in. Not reader-facing.
 
-The study is `content/slices/compactness.md` (Lean name `S2`, `in_progress: true`).
+The study is `content/slices/compactness.md` (Lean name `S2`). It is published: `in_progress` was
+removed once its prose had been rewritten and checked (commit cc1b28d).
 
 ## Status: done
 
@@ -13,7 +14,9 @@ is entirely `lean`, and the algorithm is settled unconditionally in
 `S2.exists_topCat_realises_iff_consistent` (both named in the collection's `lean` field and
 checked by the generated `SliceCheck.lean`) and `S2.ncard_setOf_realisable` (22 of 128), all on
 the three standard axioms. `site build --drafts` shows no expected or open combination for the
-study.
+study. Its prose (properties, problem page, introduction, spaces, implication, construction and
+general theorem pages) has been through the rewrite-and-check pipeline (Sonnet rewrite, Opus
+check).
 
 What was done, by parcel (declarations as named in `content/`):
 
@@ -43,11 +46,6 @@ moved from `Spaces/OmegaOne.lean` to `Theorems/OrderTopology.lean`),
 
 ## What remains
 
-- The study's prose has not yet been through the rewrite-and-check pipeline (Sonnet rewrite,
-  Opus check); after that the owner may remove `in_progress: true`. The proofs changed to follow
-  the Lean route (Sorgenfrey line and K-topology σ-compactness, ω₁'s first countability,
-  ω-boundedness and weak local compactness, the countable-power theorems, "ω-bounded ⇒
-  countably compact") are plain first drafts.
 - The hard formalisation for the later merge of the two studies
   (`notes/slice-2-compactness-research.md`, sections 3 and 6):
   - **CH-conditional Franklin–Rajagopalan space** for the two Nyikos combinations: an

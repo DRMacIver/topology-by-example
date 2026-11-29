@@ -3,6 +3,7 @@ name: "Compactness and its variants"
 properties: [compact, sigma-compact, lindelof, countably-compact, sequentially-compact, weakly-locally-compact, t2]
 base_spaces: [one-point-space, sierpinski-space, sorgenfrey-line, rationals, omega-one-power, discrete-naturals, stone-cech-naturals, omega-one]
 top_space: one-point-space
+order: 2
 lean_name: S2
 lean:
   module: TopologyByExample.Slices.S2.Complete

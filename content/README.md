@@ -27,12 +27,15 @@ at your option (see `../LICENSING.md`).
 
 Every id is a kebab-case slug (`^[a-z0-9]+(-[a-z0-9]+)*$`), stable once published, and unique
 across all kinds. The id is the file name (or, for a space, the directory name); it is not
-repeated in the front matter. Unknown front-matter fields are errors.
+repeated in the front matter. Unknown front-matter fields are errors. A result about a space is
+named by its space and its own id (`<space>/<id>`); its id need only be unique among that space's
+results.
 
 ```
 properties/<id>.md
 spaces/<id>/index.md          the space
 spaces/<id>/<property-id>.md  a value we assert directly about the space (or an open question)
+spaces/<id>/results/<id>.md   a result about the space (its own theory; shown on its page)
 operators/<id>.md
 theorems/<id>.md
 axioms/<id>.md
@@ -178,6 +181,34 @@ a value proof. A value whose proof is genuinely about the particular space stays
 `value: unknown` records an **open question** deliberately: the body must say what is known and
 what would settle it. It is an error if the theorems already derive the value.
 
+### Results: `spaces/<id>/results/<id>.md`
+
+A space's own theory: results about that one space that are of interest in themselves ("every
+compact subset of the Sorgenfrey line is countable"), whether or not any proof cites them. They
+are shown in a **Results** section of the space's page, each with an anchor, and have no page of
+their own; they are not listed among the theorems. Their semantics are those of a general theorem
+(see "Theorems"): stated in prose, proved by a named Lean declaration, **never used by the
+derivation of rows**.
+
+| field | |
+|---|---|
+| `name` | a short title for the reader ("Compact subsets are countable"); may contain TeX |
+| `status` | `claimed`, `proved` or `lean`, as above (`claimed` must cite `sources`) |
+| `lean` | with status `lean` (and only then): the declaration that proves it (no `instance`, no `lean_proof`); the space must have a Lean type |
+| `axioms` | optional: axiom literals beyond ZFC it assumes (taken as hypotheses of the declaration; jointly consistent, as for theorems) |
+| `order` | optional integer: its position on the page; results with an `order` come first, by it, then the rest by id |
+| `sources`, `references` | as for other records |
+
+Body: `## Statement` (required) and `## Proof`, as for a general theorem: the statement must say
+exactly what the Lean declaration says (the content checker's responsibility). The generated check
+confirms that the declaration exists and depends only on the standard axioms. Proofs anywhere cite
+a result by a relative link to its file (`[…](results/<id>.md)` from the space's value pages,
+`[…](../<space>/results/<id>.md)` from another space's page, `[…](../spaces/<space>/results/<id>.md)`
+from a theorem page); the site turns it into a link to the result's section, and the build fails
+on a link to a result that does not exist. A publishing build shows only `lean` results; a link to
+another one is shown as plain text, and `--drafts` shows it labelled. A general argument still
+belongs in a general theorem (see "Factoring").
+
 ## The grid rule
 
 We maintain a core set of validated properties and spaces, and the space × property grid over
@@ -317,6 +348,8 @@ use) and why it matters here, in reader terms.
 
 `name`; `properties` (ordered: a *row* is a string with one `1`/`0` per property in this order);
 `base_spaces` (the base library); `top_space` (one of them, with the all-true row);
+`order` (optional integer): the study's position on the site's front page and in the list of
+studies (studies without one follow, by Lean module name, then id);
 `in_progress` (optional, default false): the slice is work in progress, checked like any other
 but **left out of publishing builds** of the site (its properties that no published slice lists
 are then not columns of the published grid; its Lean-verified spaces and theorems may still
@@ -364,8 +397,8 @@ declaration or instance search; `lake build` checks it. Facts are checked like a
 A theorem's named declaration takes the hypotheses that are type classes by instance search and
 the others (e.g. a secondary property stated as a formula), in order, as explicit arguments,
 followed by its side conditions (classes by instance search, others explicit). General theorems
-are checked for existence and standard axioms only; axioms' statements are elaborated; space
-conditions with status `lean` are proved at the space's type.
+and results about spaces are checked for existence and standard axioms only; axioms' statements
+are elaborated; space conditions with status `lean` are proved at the space's type.
 Property expressions are elaborated with `open Set Filter Topology Cardinal`, as in the Mathlib
 crosswalk. Hand-written Lean that the content names
 lives under `lean/TopologyByExample/{Operators,Spaces,Theorems}/` and is imported by the

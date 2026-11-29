@@ -58,6 +58,7 @@ _SCOPED_ATTR = re.compile(r"(?:scoped|local)\[[^\]]*\]\s*")
 _IDENT_START = re.compile(r"[^\s:({\[⦃]")
 _LABEL = re.compile(r"^-- ([a-z0-9]+(?:-[a-z0-9]+)*)(?:: (.*))?$")
 _VALUE_LABEL = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*) = ")
+_RESULT_LABEL = re.compile(r"^-- Result ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 
 
 @dataclass
@@ -369,7 +370,8 @@ def parse_module(text: str, name: str, path: str) -> Module:
             if full:
                 anchor = anchor_for(full, line)
             elif subject:
-                anchor = anchor_for("check-" + subject[1].replace("/", "--"), line)
+                prefix = "check-result-" if subject[0] == "result" else "check-"
+                anchor = anchor_for(prefix + subject[1].replace("/", "--"), line)
             else:
                 anchor = anchor_for(f"l{line}", line)
             body_start = len(chunk) - len(chunk.lstrip()) + len(head) + len(kw)
@@ -396,7 +398,11 @@ def parse_module(text: str, name: str, path: str) -> Module:
 
 def _subject(label: str) -> tuple[str, str] | None:
     """The content item a generated check's comment names: "id" or "id: …" (a theorem, property,
-    space or operator; ids are unique across kinds) or "space: property = value"."""
+    space or operator; ids are unique across kinds), "space: property = value", or "Result
+    space/result: …" (a result about a space)."""
+    r = _RESULT_LABEL.match(label)
+    if r:
+        return ("result", r.group(1))
     m = _LABEL.match(label)
     if not m:
         return None

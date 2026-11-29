@@ -30,6 +30,21 @@
 </section>
 {% endif %}
 
+{% if sp.results %}
+<section aria-labelledby="results-h">
+  <h2 id="results-h">Results</h2>
+  {% for r in sp.results.values() %}{% set a = site.result_anchor(r.id) %}
+  <section class="result-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
+    <h3 id="{{ a }}-h">{{ site.result_name(r) }} {{ site.draft_html(r.status) }}</h3>
+    {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
+    {% if site.lean_href("result", r.key, root) %}<p class="how">{{ site.see_lean("result", r.key, root) }}</p>{% endif %}
+    <div class="prose">{{ site.body(r.body, r.path, root, shift=2) }}</div>
+    {{ m.proof_references(r) }}
+  </section>
+  {% endfor %}
+</section>
+{% endif %}
+
 <section aria-labelledby="row-h">
   <h2 id="row-h">Properties</h2>
   {{ m.legend() }}

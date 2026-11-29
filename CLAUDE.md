@@ -303,7 +303,10 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 `content/README.md` (read it before editing content). In short:
 
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
-  directly), `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
+  directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
+  not any proof cites them: semantics as for a general theorem, shown in a Results section of the
+  space's page with an anchor and no page of their own, cited by link from any proof, never used by
+  the derivation), `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
   prose with the Lean declaration that proves it, cited by proofs but never used by the
   derivation; the generated check confirms the declaration and its standard axioms, the content
   checker that the prose says exactly what it says), `axioms/` (beyond ZFC), `slices/`,
@@ -349,9 +352,11 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   Lean module and its correctness and completeness theorems (shape and axioms checked by the
   generated `SliceCheck.lean`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
-  out of publishing builds) and may give its Lean module name (`lean_name`, e.g. `S2`).
+  out of publishing builds), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
+  on the front page (`order`).
 - `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
-  which states every `lean`-status theorem and value from the content and proves it; `lake build`
+  which states every `lean`-status theorem and value from the content and proves it (general theorems and
+  results about spaces: the declaration exists and uses only the standard axioms); `lake build`
   checks it. Never edit the generated file. Hand-written Lean the content names goes under
   `lean/TopologyByExample/{Operators,Spaces,Theorems}/` (imported by the generated file).
 
@@ -381,7 +386,8 @@ or cell is expected or open. `--drafts` (local review only, never published) inc
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
-cites them); a **References** section at the bottom of each page is exactly `record_references` (a value's own
+cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
+in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs; a **References** section at the bottom of each page is exactly `record_references` (a value's own
 references sit with its proof). The Lean library `lean/TopologyByExample/**` is presented as reading pages under
 `lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
 with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it

@@ -648,6 +648,12 @@ example : ¬(SeqCompactSpace (Ultrafilter ℕ)) :=
 example : T2Space (Ultrafilter ℕ) :=
     inferInstance
 
+/-! ## Results about spaces with status `lean`: each declaration exists and uses only the standard axioms -/
+
+-- Result sorgenfrey-line/compact-subsets-countable: Compact subsets are countable
+noncomputable example := @TopologyByExample.SorgenfreyLine.countable_of_isCompact
+assert_standard_axioms TopologyByExample.SorgenfreyLine.countable_of_isCompact
+
 /-! ## Side conditions established for spaces, with status `lean` -/
 
 -- Condition nonempty of sorgenfrey-line

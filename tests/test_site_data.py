@@ -62,7 +62,7 @@ def test_front_page_lists(built, content):
     published = [sid for sid, s in content.slices.items() if not s.in_progress]
     assert built.site.front_studies == built.site.study_order(published)
     assert re.findall(r'<section class="front-study" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
-    assert built.site.front_studies[0] == "s1"
+    assert built.site.front_studies[:2] == ["s1", "compactness"]  # by their order field
     for sid in built.site.front_studies:
         s = content.slices[sid]
         n = len(s.properties)
@@ -233,8 +233,8 @@ def test_references_sections_match_record_references(built, content):
     for rec in iter_records(content):
         kind = type(rec).__name__
         refs = record_references(rec, ctx)
-        if kind == "Value":
-            continue  # shown with the proof (below)
+        if kind in ("Value", "SpaceResult"):
+            continue  # shown with the proof or the result (below)
         html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
         items = _ref_items(html)
         if not refs:
@@ -254,6 +254,10 @@ def test_references_sections_match_record_references(built, content):
             refs = record_references(v, ctx)
             sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', html, re.S).group(0)
             assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, pid)
+        for rid, r in sp.results.items():
+            refs = record_references(r, ctx)
+            sec = re.search(rf'<section class="result-detail" id="r-{rid}".*?</section>', html, re.S).group(0)
+            assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, rid)
 
 
 def test_pibase_names_are_typeset(built):
@@ -378,3 +382,13 @@ def test_real_site_is_fully_verified(built):
     """S1 is fully formalised: no row or cell is expected or open, nothing is excluded."""
     ex = built.exclusions
     assert not ex.unverified, "\n".join(ex.lines())
+
+
+def test_sorgenfrey_line_results(built):
+    """A result about one space sits on that space's page; the σ-compactness proof cites it."""
+    html = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="result-detail" id="r-compact-subsets-countable".*?</section>', html, re.S).group(0)
+    assert "Compact subsets are countable" in sec
+    assert 'href="../lean/Spaces/SorgenfreyLine.html#TopologyByExample.SorgenfreyLine.countable_of_isCompact"' in sec
+    proof = re.search(r'<section class="cell-detail" id="p-sigma-compact".*?</section>', html, re.S).group(0)
+    assert 'href="../spaces/sorgenfrey-line.html#r-compact-subsets-countable"' in proof

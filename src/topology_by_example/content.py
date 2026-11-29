@@ -71,6 +71,11 @@ SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
 VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources", "references"})
+#: A result about one space (``spaces/<id>/results/<slug>.md``): its short title, status and the
+#: Lean declaration proving it, axioms beyond ZFC it assumes, an optional position on the page.
+RESULT_KEYS = frozenset({"name", "status", "lean", "axioms", "order", "sources", "references"})
+#: The directory of a space's results, inside the space's directory.
+RESULTS_DIR = "results"
 CASE_KEYS = frozenset({"axioms", "value"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
@@ -87,7 +92,7 @@ THEOREM_KEYS = frozenset(
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
-                        "references"})
+                        "order", "references"})
 #: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
 CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
 PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
@@ -213,6 +218,32 @@ class Value:
         return {"true": True, "false": False}.get(self.value)
 
 
+@dataclass
+class SpaceResult:
+    """A result about one space, part of that space's own theory: stated in prose (``## Statement``)
+    with the Lean declaration that proves it, like a general theorem. It is shown on the space's page
+    (never on a page of its own), may be cited by any proof, and is never used by the derivation of
+    rows. ``spaces/<space>/results/<id>.md``."""
+
+    space: str
+    id: str  # unique among the space's results
+    name: str
+    status: Any
+    lean: str | None
+    axioms: tuple[str, ...]
+    #: position on the space's page (results without one follow, by id)
+    order: int | None
+    sources: tuple[dict, ...]
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
+
+    @property
+    def key(self) -> str:
+        """``<space>/<id>``: how the result is named across the content."""
+        return f"{self.space}/{self.id}"
+
+
 @dataclass(frozen=True)
 class Condition:
     """A side condition a theorem may carry beyond its property literals ("$X$ is nonempty")."""
@@ -251,6 +282,8 @@ class Space:
     references: tuple[Reference, ...] = ()
     #: side conditions established for the space (condition id -> its record)
     conditions: dict[str, SpaceCondition] = field(default_factory=dict)
+    #: results about the space (``results/<id>.md``), in page order (``order``, then id)
+    results: dict[str, SpaceResult] = field(default_factory=dict)
 
 
 @dataclass
@@ -335,6 +368,8 @@ class Slice:
     lean_name: str | None = None
     #: work in progress: checked like any slice, but left out of publishing builds of the site
     in_progress: bool = False
+    #: position among the studies on the site's front page (None: after those with one)
+    order: int | None = None
 
 
 @dataclass
@@ -694,8 +729,12 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         lean_name = _str(meta, "lean_name", required=False)
         if lean_name is not None and not re.fullmatch(r"[A-Z][A-Za-z0-9]*", lean_name):
             raise _Bad("'lean_name' must be a capitalised Lean identifier such as S2")
+        order = meta.get("order")
+        if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
+            raise _Bad("'order' must be an integer")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
-                              _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress)
+                              _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress,
+                              order)
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -861,6 +900,37 @@ def _load_space(c: Content, d: Path) -> None:
                                          vbody, path, _references(meta))
         except _Bad as exc:
             c.problems.append(f"{rel}: {exc}")
+    for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        if sub.name != RESULTS_DIR:
+            c.problems.append(f"{sub.relative_to(root)}: a space directory holds only value files and {RESULTS_DIR}/")
+    _load_results(c, sp, d / RESULTS_DIR)
+
+
+def _load_results(c: Content, sp: Space, d: Path) -> None:
+    """``spaces/<id>/results/*.md``: the results about the space, in page order."""
+    if not d.is_dir():
+        return
+    found: list[SpaceResult] = []
+    for path in sorted(p for p in d.iterdir() if not p.name.startswith(".")):
+        rel = path.relative_to(c.root)
+        if path.is_dir() or path.suffix != ".md":
+            c.problems.append(f"{rel}: {RESULTS_DIR}/ holds only result files <id>.md")
+            continue
+        try:
+            meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+            if "lean_proof" in meta:
+                raise _Bad("a result names the declaration that proves it in 'lean' (no lean_proof)")
+            _check_keys(meta, RESULT_KEYS)
+            status, lean, _ = _status_fields(meta)
+            order = meta.get("order")
+            if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
+                raise _Bad("'order' must be an integer")
+            found.append(SpaceResult(sp.id, path.stem, _str(meta, "name"), status, lean, _str_list(meta, "axioms"),
+                                     order, _sources(meta), body, path, _references(meta)))
+        except _Bad as exc:
+            c.problems.append(f"{rel}: {exc}")
+    found.sort(key=lambda r: (r.order is None, r.order or 0, r.id))
+    sp.results = {r.id: r for r in found}
 
 
 # ---------------------------------------------------------------------------
@@ -1336,6 +1406,24 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             if v.value == "independent" and len({cs.value for cs in v.cases}) < 2:
                 problems.append(f"{vw}: an independent value needs cases with both values")
             _source_refs(v.sources, vw, refs, problems)
+        for r in sp.results.values():
+            rw = rel(r.path)
+            if not ID_RE.match(r.id):
+                problems.append(f"{rw}: result id {r.id!r} is not a kebab-case slug")
+            _status_problems(rw, r.status, r.lean, None, problems)
+            if r.lean is not None and (r.lean == "instance" or not re.fullmatch(r"[\w.'₀-₉]+", r.lean)):
+                problems.append(f"{rw}: a result's lean names the declaration that proves it (no 'instance')")
+            if r.status == "lean" and sp.lean is None:
+                problems.append(f"{rw}: status lean, but the space has no lean type")
+            if r.status == "claimed" and not r.sources:
+                problems.append(f"{rw}: a claimed result must cite its sources")
+            if "## Statement" not in r.body:
+                problems.append(f"{rw}: a result states itself in a '## Statement' section")
+            _axiom_refs(c, r.axioms, rw, problems)
+            if r.axioms and not consistency_covered(c, r.axioms):
+                problems.append(f"{rw}: the axioms {', '.join(r.axioms)} are not known to be jointly consistent "
+                                f"(record it in content/{CONSISTENCY_FILE})")
+            _source_refs(r.sources, rw, refs, problems)
 
     # derivations: no contradictions, no cycles; redundant assertions
     for sid in c.spaces:
@@ -1509,12 +1597,13 @@ def axiom_negations_used(c: Content) -> set[str]:
     lits += [a for sp in c.spaces.values() for a in sp.requires]
     lits += [a for sp in c.spaces.values() for v in sp.values.values() for cs in v.cases for a in cs.axioms]
     lits += [a for pr in c.open_problems.values() for a in pr.axioms]
+    lits += [a for sp in c.spaces.values() for r in sp.results.values() for a in r.axioms]
     return {a[1:] for a in lits if a.startswith("~")}
 
 
 def axiom_uses(c: Content, aid: str) -> dict[str, list]:
     """What depends on the axiom ``aid`` or its negation: theorems, spaces, values (as
-    (space, property)) and problems."""
+    (space, property)), results about spaces (as (space, result id)) and problems."""
     def mentions(lits) -> bool:
         return any(a.lstrip("~") == aid for a in lits)
 
@@ -1523,18 +1612,20 @@ def axiom_uses(c: Content, aid: str) -> dict[str, list]:
         "spaces": sorted(s for s, sp in c.spaces.items() if mentions(sp.requires)),
         "values": sorted((s, p) for s, sp in c.spaces.items() for p, v in sp.values.items()
                          if any(mentions(cs.axioms) for cs in v.cases)),
+        "results": sorted((s, r) for s, sp in c.spaces.items() for r, x in sp.results.items() if mentions(x.axioms)),
         "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
     }
 
 
 def iter_records(c: Content) -> Iterable[Any]:
-    """Every record of the content: properties, operators, axioms, theorems, slices, spaces and
-    their value files (each has ``body``, ``path`` and ``references``)."""
+    """Every record of the content: properties, operators, axioms, theorems, slices, spaces, their
+    value files and their results (each has ``body``, ``path`` and ``references``)."""
     for table in (c.properties, c.operators, c.axioms, c.theorems, c.slices, c.open_problems):
         yield from table.values()
     for sp in c.spaces.values():
         yield sp
         yield from sp.values.values()
+        yield from sp.results.values()
 
 
 def _reference_problems(r: Reference, where: str, refs: References, problems: list[str]) -> None:

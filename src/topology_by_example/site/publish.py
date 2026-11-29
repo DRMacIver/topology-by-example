@@ -46,9 +46,11 @@ def publishable(c: Content) -> Content:
 
 
 def lean_only(c: Content) -> Content:
-    """A copy of ``c`` with only Lean-verified theorems and directly proved values."""
+    """A copy of ``c`` with only Lean-verified theorems, directly proved values and results about
+    spaces."""
     spaces = {
-        sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items() if v.status == "lean"})
+        sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items() if v.status == "lean"},
+                                 results={r: x for r, x in sp.results.items() if x.status == "lean"})
         for sid, sp in c.spaces.items()
     }
     theorems = {tid: t for tid, t in c.theorems.items() if t.status == "lean"}
@@ -62,6 +64,7 @@ class Exclusions:
 
     theorems: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
     values: list[tuple[str, str]] = field(default_factory=list)  # ("space/property", reason)
+    results: list[tuple[str, str]] = field(default_factory=list)  # ("space/result", reason)
     spaces: list[tuple[str, str]] = field(default_factory=list)  # (id, reason)
     rows_expected: list[tuple[str, str, str, str]] = field(default_factory=list)  # (slice, row, direction, awaiting)
     rows_open: list[tuple[str, str]] = field(default_factory=list)  # (slice, row)
@@ -84,7 +87,7 @@ class Exclusions:
             out.append(f"NOT VERIFIED: {len(self.unverified_cells)} grid cell(s)")
             out += [f"  {s}/{p}: {st}" for s, p, st in self.unverified_cells]
         for label, items in (("theorem(s)", self.theorems), ("directly proved value(s)", self.values),
-                             ("space(s)", self.spaces)):
+                             ("result(s) about spaces", self.results), ("space(s)", self.spaces)):
             if items:
                 out.append(f"excluded {len(items)} {label}:")
                 out += [f"  {i}: {why}" for i, why in items]

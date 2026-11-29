@@ -613,6 +613,9 @@ def _toy_lean(root: Path, content: Path, drop: str | None = None) -> Path:
         for pid, v in sp.values.items():
             if v.status == "lean" and f"{sid}/{pid}" != drop:
                 lines.append(f"-- {sid}: {pid} = {v.value}\nexample : True := TopologyByExample.Toy.alpha_beta\n")
+        for r in sp.results.values():
+            if r.status == "lean" and r.key != drop:
+                lines.append(f"-- Result {r.key}: {r.name}\nexample : True := trivial\n")
     for tid, t in c.theorems.items():
         if t.status == "lean" and tid != drop:
             lines.append(f"-- {tid}: {t.name}\nexample : True := trivial\n")
@@ -641,6 +644,9 @@ def test_lean_pages_and_see_it_in_lean(tmp_path):
     assert 'href="../lean/Generated/ContentCheck.html#check-s110--alpha"' in s110
     check = (out / "lean" / "Generated" / "ContentCheck.html").read_text(encoding="utf-8")
     assert 'id="check-s110--alpha"' in check and 'id="check-sum-alpha"' in check
+    # a result about a space: its "See it in Lean" goes to its statement in the check
+    assert 'href="../lean/Generated/ContentCheck.html#check-result-s110--toy-lemma"' in s110
+    assert 'id="check-result-s110--toy-lemma"' in check
     # every "See it in Lean" link lands on a declaration block (or a module page)
     for p in out.rglob("*.html"):
         for href in re.findall(r'class="see-lean" href="([^"]+)"', p.read_text(encoding="utf-8")):
@@ -754,3 +760,66 @@ def test_study_in_progress_is_in_drafts_builds(tmp_path):
     assert 'href="slices/later.html"' in (res.out / "index.html").read_text(encoding="utf-8")
     # in a drafts build the unsettled study shows open rows; --strict is about published studies
     assert res.exclusions.rows_open or res.exclusions.rows_expected
+
+
+# ---------------------------------------------------------------------------
+# Results about a single space
+
+
+def test_space_results_section(built):
+    out = built.out
+    html = (out / "spaces" / "s110.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section aria-labelledby="results-h">.*?(?=<section aria-labelledby="row-h">)', html, re.S).group(0)
+    assert '<h2 id="results-h">Results</h2>' in sec
+    # in page order, each with an anchor, its title, statement and proof
+    assert re.findall(r'<section class="result-detail" id="(r-[a-z0-9-]+)"', sec) == ["r-toy-first", "r-toy-lemma"]
+    assert "<h4>Statement</h4>" in sec and "<h4>Proof</h4>" in sec
+    assert 'A toy lemma about <span class="math">' in sec
+    # links between results, from a value proof of the space, and from another space's page
+    assert 'href="../spaces/s110.html#r-toy-lemma"' in sec and 'href="../spaces/s110.html#p-alpha"' in sec
+    detail = re.search(r'<section class="cell-detail" id="p-alpha".*?</section>', html, re.S).group(0)
+    assert 'href="../spaces/s110.html#r-toy-lemma"' in detail
+    assert 'href="../spaces/s110.html#r-toy-lemma"' in (out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    # the Results section sits after the space's description and before its properties and proofs
+    assert html.index('id="results-h"') < html.index('id="row-h"') < html.index('id="details-h"')
+    # no page of its own, and not in the theorem index
+    assert not (out / "spaces" / "s110").exists()
+    assert "toy-lemma" not in (out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "draft-label" not in sec
+
+
+def test_unformalised_results_are_left_out(tmp_path, built_raw):
+    assert ("s110/toy-lemma", "status proved") in built_raw.exclusions.results
+    content = leanify(_copy_fixture(tmp_path), keep=("spaces/s110/results/toy-lemma.md",))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "spaces" / "s110.html").read_text(encoding="utf-8")
+    assert 'id="r-toy-first"' in html and 'id="r-toy-lemma"' not in html
+    # links to it are plain text
+    assert '<span class="excluded-ref">a toy lemma</span>' in html
+    assert ("spaces/s110/alpha.md", "spaces/s110/results/toy-lemma.md") in res.exclusions.links
+    assert check_site(res.out) == []
+    drafts = build_site(tmp_path / "drafts", content, SiteConfig(drafts=True), with_sources=False)
+    html = (drafts.out / "spaces" / "s110.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="result-detail" id="r-toy-lemma".*?</section>', html, re.S).group(0)
+    assert "not yet formalised" in sec
+
+
+def test_link_to_missing_result_fails_the_build(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    p = content / "spaces" / "s001" / "index.md"
+    p.write_text(p.read_text() + "\nSee [nothing](../s110/results/no-such-result.md).\n")
+    with pytest.raises(SiteError, match="no-such-result"):
+        build_site(tmp_path / "site", content, with_sources=False)
+
+
+def test_study_order_field():
+    from types import SimpleNamespace
+
+    from topology_by_example.site.build import Site
+
+    def sl(order=None, lean_name=None):
+        return SimpleNamespace(order=order, lean_name=lean_name)
+
+    fake = SimpleNamespace(all=SimpleNamespace(slices={
+        "s1": sl(), "s2": sl(), "later": sl(order=2), "first": sl(order=1, lean_name="S9")}))
+    assert Site.study_order(fake, ["s2", "s1", "later", "first"]) == ["first", "later", "s1", "s2"]

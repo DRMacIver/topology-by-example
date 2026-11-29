@@ -15,12 +15,13 @@
 {% set uses = site.axiom_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if uses.theorems or uses.spaces or uses["values"] or uses.problems %}
+  {% if uses.theorems or uses.spaces or uses["values"] or uses.results or uses.problems %}
   <ul>
   {% for p in uses.problems %}<li>Problem {{ site.link("problem", p, root) }}</li>{% endfor %}
   {% for t in uses.theorems %}<li>Theorem {{ site.link("theorem", t, root) }}</li>{% endfor %}
   {% for s in uses.spaces %}<li>Space {{ site.link("space", s, root) }}</li>{% endfor %}
   {% for s, p in uses["values"] %}<li>{{ site.link("space", s, root, fragment="p-" ~ p, text=site.name("space", s) ~ Markup(": ") ~ site.name("property", p)) }}</li>{% endfor %}
+  {% for r in uses.results %}<li>{{ site.link("space", r.space, root, fragment=site.result_anchor(r.id), text=site.name("space", r.space) ~ Markup(": ") ~ site.result_name(r)) }}</li>{% endfor %}
   </ul>
   {% else %}<p>Nothing uses it yet.</p>{% endif %}
 </section>

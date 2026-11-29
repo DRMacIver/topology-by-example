@@ -202,8 +202,8 @@ ul.theorems li { margin: 0.3rem 0; }
 
 /* ----- per-value sections on a space page */
 
-.cell-detail { border-top: 1px solid var(--rule); margin-top: 1.2rem; padding-top: 0.2rem; scroll-margin-top: 1rem; }
-.cell-detail:target { background: linear-gradient(to right, var(--target), transparent 60%); }
+.cell-detail, .result-detail { border-top: 1px solid var(--rule); margin-top: 1.2rem; padding-top: 0.2rem; scroll-margin-top: 1rem; }
+.cell-detail:target, .result-detail:target { background: linear-gradient(to right, var(--target), transparent 60%); }
 .cell-detail h3 .val { font-size: 0.8em; font-weight: 500; margin-left: 0.3em; }
 .how { font-family: var(--sans); font-size: 0.95rem; }
 

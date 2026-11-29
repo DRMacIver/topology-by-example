@@ -32,6 +32,7 @@ from ..content import (
     Cell,
     Content,
     Expr,
+    RESULTS_DIR,
     Theorem,
     all_facts,
     evaluate,
@@ -371,6 +372,8 @@ class Site:
         ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
         ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
                      for sp in full.spaces.values() for v in sp.values.values() if v.status != "lean"]
+        ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
+                      if r.status != "lean"]
         ex.spaces = excluded
         ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
         if self.drafts:
@@ -423,12 +426,16 @@ class Site:
         self.featured = featured
 
     def study_order(self, sids) -> list[str]:
-        """Studies in the order they were set up: by their Lean module name (``S1``, ``S2``, ...;
-        the id's by default), then id."""
+        """Studies in their ``order`` (the field of the study record); those without one after, in
+        the order they were set up: by their Lean module name (``S1``, ``S2``, ...; the id's by
+        default), then id."""
         def key(sid: str):
-            name = self.all.slices[sid].lean_name or sid.upper()
+            sl = self.all.slices[sid]
+            if sl.order is not None:
+                return (0, sl.order, sid)
+            name = sl.lean_name or sid.upper()
             m = re.fullmatch(r"([A-Za-z]*)(\d+)", name)
-            return (0, m.group(1), int(m.group(2)), sid) if m else (1, "", 0, name, sid)
+            return (1, m.group(1), int(m.group(2)), sid) if m else (2, "", 0, name, sid)
         return sorted(sids, key=key)
 
     @staticmethod
@@ -699,7 +706,21 @@ class Site:
                 return self.href("space", sid)
             if stem in self.c.spaces[sid].values:
                 return self.href("space", sid, f"p-{stem}")
+        if len(parts) == 4 and parts[0] == "spaces" and parts[2] == RESULTS_DIR and parts[3].endswith(".md"):
+            # a result about a space: its section on the space's page
+            sid, rid = parts[1], parts[3][:-3]
+            if sid in self.c.spaces and rid in self.c.spaces[sid].results:
+                return self.href("space", sid, self.result_anchor(rid))
+            if sid in self.all.spaces and rid in self.all.spaces[sid].results:
+                if (self._current_body, rel) not in self.exclusions.links:
+                    self.exclusions.links.append((self._current_body, rel))
+                return EXCLUDED
         return None
+
+    @staticmethod
+    def result_anchor(rid: str) -> str:
+        """The id of a result's section on its space's page (values use ``p-<property>``)."""
+        return f"r-{rid}"
 
     def _excluded_link(self, rel: str, kind: str, rid: str):
         """A body link to an item the full content has but this build does not list."""
@@ -725,6 +746,10 @@ class Site:
     def name(self, kind: str, rid: str) -> Markup:
         rec = self.record(kind, rid)
         return self.renderer.inline(rec.name, f"{kind} {rid}")
+
+    def result_name(self, r) -> Markup:
+        """A result's short title (it has no page of its own: it is a section of its space's page)."""
+        return self.renderer.inline(r.name, f"result {r.key}")
 
     def plain(self, kind: str, rid: str) -> str:
         """A name as plain text (for titles and attributes): TeX kept, its delimiters dropped."""
@@ -941,6 +966,11 @@ class Site:
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         self.predicate(pid, v.bool_value is not False, subject=self.name("space", sid)),
                         self.href("space", sid, f"p-{pid}"))
+            for r in sp.results.values():
+                if r.status == "lean":
+                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
+                        Markup("{}: {}").format(self.name("space", sid), self.result_name(r)),
+                        self.href("space", sid, self.result_anchor(r.id)))
         for pid, p in c.properties.items():
             if p.lean and ("item", pid) in self.check_anchor:
                 add(("property", pid), self._lean_target(None, ("item", pid), f"property {pid}"),
@@ -968,7 +998,8 @@ class Site:
 
     def lean_href(self, kind: str, rid: str, root: str) -> str | None:
         """Where "See it in Lean" goes for a content item (``kind`` theorem, space, value
-        (``rid`` "space/property"), property, operator, slice-correctness, slice-completeness)."""
+        (``rid`` "space/property"), result (``rid`` "space/result"), property, operator,
+        slice-correctness, slice-completeness)."""
         t = self.lean_links.get((kind, rid))
         if t is None:
             return None
@@ -1379,6 +1410,8 @@ class Site:
             "spaces": [s for s in self.space_order if mentions(self.c.spaces[s].requires)],
             "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
                        if any(mentions(cs.axioms) for cs in v.cases)],
+            "results": [self.c.spaces[s].results[r] for s in self.space_order for r, x in self.c.spaces[s].results.items()
+                        if mentions(x.axioms)],
             "problems": sorted(p for p, pr in self.c.open_problems.items() if mentions(pr.axioms)),
             "relations": sorted(t.id for t in self.c.theorems.values()
                                 if t.axiom_implication and mentions(t.axiom_implication)),

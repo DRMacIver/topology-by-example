@@ -153,6 +153,16 @@ value page, followed, in a sentence, by the values of other properties it gives,
 linking theorem. The site lists a space's facts in their own section, so the space's index page
 does not.
 
+**Result about a space (`spaces/<id>/results/<id>.md`).** A piece of the space's own theory,
+shown in the Results section of the space's page. The front-matter `name` is a short title ("Compact
+subsets are countable"). `## Statement`: the result as mathematics about the space, in the notation
+fixed on the space's page ($\mathbb{S}$, $I$, …); like a general theorem's, it must say exactly what
+the formally verified declaration says. `## Proof`, as for any proof. A result may be included
+because it is interesting in its own right, whether or not another proof cites it; say what it is
+and prove it, in the same plain tone as everything else (no "remarkably", "beautiful",
+"striking"). A result is a specific fact about this one space: an argument that works for every
+space with some property is a general theorem (see "Factoring"), and the result's proof cites it.
+
 **Theorem (`theorems/<id>.md`).** `## Statement`: the theorem in one sentence; link each property
 in it that is not first-course material. State every side condition the front matter records
 ("If $X$ and $Y$ are nonempty, …"). `## Proof`. Remarks after the proof follow "Asides and
@@ -228,6 +238,10 @@ that has no page of its own is cited through the theorem or fact page that estab
 | `spaces/a/index.md` | space `b` | `[Sorgenfrey plane](../b/index.md)` |
 | `spaces/a/<p>.md` | theorem `t` | `[separable metrizable spaces are second countable](../../theorems/t.md)` |
 | `spaces/a/<p>.md` | property `q` | `[Lindelöf](../../properties/q.md)` |
+| `spaces/a/<p>.md` | result `r` of `a` | `[every compact subset of $\mathbb{S}$ is countable](results/r.md)` |
+| `spaces/a/results/r.md` | value `p` of `a`, result `u` of `a` | `[Lindelöf](../p.md)`, `[…](u.md)` |
+| `spaces/a/<p>.md` | result `r` of space `b` | `[…](../b/results/r.md)` |
+| `theorems/t.md` | result `r` of space `b` | `[…](../spaces/b/results/r.md)` |
 | `theorems/t.md` | theorem `u` | `[…](u.md)` |
 | `properties/p.md` | property `q` | `[separable](q.md)` |
 | `slices/s.md` | space `b`, theorem `t`, property `q` | `[one-point space](../spaces/b/index.md)`, `(../theorems/t.md)`, `(../properties/q.md)` |
