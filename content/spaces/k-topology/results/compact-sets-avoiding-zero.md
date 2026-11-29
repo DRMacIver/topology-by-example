@@ -23,6 +23,7 @@ $C$ is compact in the K-topology. $\blacksquare$
 The condition $0 \notin C$ is needed: the Euclidean compact set
 $K \cup \{0\}$ is not compact in the K-topology. Indeed, $K$ is closed in the
 K-topology, and it is discrete in the subspace topology, since each $1/n$ has a
-Euclidean open interval around it that meets $K$ only in $1/n$. An infinite discrete
-space is not compact, so $K$ is a closed subset of $K \cup \{0\}$ that is not
+Euclidean open interval around it that meets $K$ only in $1/n$. Since
+[compact discrete spaces are finite](../../../theorems/discrete-compact-implies-finite.md)
+and $K$ is infinite, $K$ is a closed subset of $K \cup \{0\}$ that is not
 compact, and hence $K \cup \{0\}$ is not compact.

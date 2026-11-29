@@ -29,9 +29,10 @@ It follows that the space is not second countable and not metrizable, since
 [second countable spaces are first countable](../../theorems/second-countable-implies-first-countable.md)
 and [metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md).
 
-Alternatively,
-[no sequence of points other than $p$ converges to $p$](results/no-sequence-converges-to-p.md),
-whereas in a first countable space every non-isolated point is such a limit: for
-a countable neighbourhood base $N_1, N_2, \dots$ at $p$, choose
-$x_k \ne p$ in $N_1 \cap \dots \cap N_k$. Here $p$ is not isolated: $\{p\}$
-is not open, since it misses every point of each column $C_m$, $m \ge 1$.
+Alternatively, the point $p$ is not isolated, since $\{p\}$ is not open:
+$C_m \setminus \{p\} = C_m$ is infinite for every $m \ge 1$. So $p$ lies in the
+closure of $X \setminus \{p\}$. If the space were first countable, it would be
+[Fréchet–Urysohn](../../properties/frechet-urysohn.md), since
+[first countable spaces are Fréchet–Urysohn](../../theorems/first-countable-implies-frechet-urysohn.md),
+and some sequence of points of $X \setminus \{p\}$ would converge to $p$. But
+[no sequence of points other than $p$ converges to $p$](results/no-sequence-converges-to-p.md).

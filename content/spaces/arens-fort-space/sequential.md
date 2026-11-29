@@ -12,7 +12,7 @@ Since [no sequence of points of $A$ converges to $p$](results/no-sequence-conver
 $y \ne p$, so $y \in A$.
 
 *$A$ is not closed.* Its complement $\{p\}$ is not open, since it contains $p$
-and misses every point of each column $C_m$ with $m \ge 1$. $\blacksquare$
+while $C_m \setminus \{p\} = C_m$ is infinite for every $m \ge 1$. $\blacksquare$
 
 Since [Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md),
 the space is not Fréchet–Urysohn, and since
