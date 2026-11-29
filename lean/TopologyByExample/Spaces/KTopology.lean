@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.Real.Lemmas
@@ -22,6 +23,10 @@ The K-topology is finer than the usual topology, so it is Hausdorff, and it is s
 It makes `K` closed while every neighbourhood of `0` comes arbitrarily close to `K`, so the closed
 set `K` and the point `0` cannot be separated by open sets. Hence the space is not regular, and in
 particular it is neither metrizable nor normal.
+
+Away from `0` the K-topology agrees with the usual topology, so the sets
+`{x | 1 / (m + 1) ≤ |x| ≤ n}`, which are compact in the usual topology and avoid `0`, are compact
+in the K-topology too. Together with `{0}` they show that `ℝₖ` is σ-compact.
 
 ## Main definitions
 
@@ -44,6 +49,9 @@ particular it is neither metrizable nor normal.
 * `TopologyByExample.KTopology.not_regularSpace`: `ℝₖ` is not regular.
 * `TopologyByExample.KTopology.not_metrizableSpace`: `ℝₖ` is not metrizable.
 * `TopologyByExample.KTopology.not_normalSpace`: `ℝₖ` is not normal.
+* `TopologyByExample.KTopology.continuousAt_toReal_symm`: away from `0`, the identity from `ℝ` to
+  `ℝₖ` is continuous.
+* `TopologyByExample.KTopology.instSigmaCompactSpace`: `ℝₖ` is σ-compact.
 
 ## Notation
 
@@ -238,6 +246,57 @@ theorem not_metrizableSpace : ¬MetrizableSpace ℝₖ := fun _ ↦
 /-- `ℝₖ` is not normal. -/
 theorem not_normalSpace : ¬NormalSpace ℝₖ := fun _ ↦
   not_regularSpace inferInstance
+
+/-- `K ∪ {0}` is closed in `ℝ`: it is the range of a sequence together with its limit `0`. -/
+theorem isClosed_insert_zero_kSet : IsClosed (insert 0 kSet) := by
+  have : Tendsto (fun n : ℕ ↦ ((n : ℝ) + 1)⁻¹) atTop (𝓝 0) := by
+    simpa only [one_div] using tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)
+  exact this.isCompact_insert_range.isClosed
+
+/-- Away from `0`, the K-topology agrees with the usual topology: the identity from `ℝ` to `ℝₖ`
+is continuous at every `x ≠ 0`. At points of `K` the neighbourhoods are the usual ones; at other
+points `x ≠ 0`, the set `ℝ \ (K ∪ {0})` is a usual neighbourhood of `x` missing `K`. -/
+theorem continuousAt_toReal_symm {x : ℝ} (hx : x ≠ 0) : ContinuousAt toReal.symm x := by
+  by_cases hK : x ∈ kSet
+  · rw [ContinuousAt, nhds_eq_of_mem (by simpa using hK), tendsto_comap_iff]
+    simp only [Function.comp_def, Equiv.apply_symm_apply]
+    exact tendsto_id
+  · rw [ContinuousAt, nhds_eq_of_notMem (by simpa using hK), tendsto_comap_iff]
+    simp only [Function.comp_def, Equiv.apply_symm_apply]
+    refine tendsto_nhdsWithin_iff.2 ⟨tendsto_id, ?_⟩
+    filter_upwards [isClosed_insert_zero_kSet.isOpen_compl.mem_nhds (by simp [hx, hK])] with y hy
+    exact fun h ↦ hy (.inr h)
+
+/-- A set that is compact in the usual topology and does not contain `0` is compact in the
+K-topology. -/
+theorem isCompact_image_toReal_symm {C : Set ℝ} (hC : IsCompact C) (h0 : (0 : ℝ) ∉ C) :
+    IsCompact (toReal.symm '' C) :=
+  hC.image_of_continuousOn fun _ hx ↦
+    (continuousAt_toReal_symm fun h ↦ h0 (h ▸ hx)).continuousWithinAt
+
+/-- `ℝₖ` is σ-compact: it is the union of `{0}` and the sets `{x | 1 / (m + 1) ≤ |x| ≤ n}`,
+which are compact by `isCompact_image_toReal_symm`. -/
+instance instSigmaCompactSpace : SigmaCompactSpace ℝₖ := by
+  refine .of_countable (insert {toReal.symm 0} (range fun p : ℕ × ℕ ↦
+    toReal.symm '' {x : ℝ | ((p.1 : ℝ) + 1)⁻¹ ≤ |x| ∧ |x| ≤ p.2})) ((countable_range _).insert _)
+    ?_ ?_
+  · simp only [forall_mem_insert, isCompact_singleton, forall_mem_range, true_and]
+    rintro ⟨m, n⟩
+    refine isCompact_image_toReal_symm (isCompact_Icc.of_isClosed_subset
+      ((isClosed_le continuous_const continuous_abs).inter
+        (isClosed_le continuous_abs continuous_const)) fun x hx ↦ abs_le.1 hx.2) fun h ↦ ?_
+    have := h.1
+    rw [abs_zero] at this
+    exact (inv_pos.2 m.cast_add_one_pos).not_ge this
+  · refine eq_univ_of_forall fun x ↦ ?_
+    by_cases hx : toReal x = 0
+    · exact mem_sUnion_of_mem (by simp [← hx]) (mem_insert _ _)
+    · obtain ⟨m, hm⟩ := exists_nat_one_div_lt (abs_pos.2 hx)
+      obtain ⟨n, hn⟩ := exists_nat_ge |toReal x|
+      refine mem_sUnion.2 ⟨_, mem_insert_of_mem _ ⟨(m, n), rfl⟩, toReal x, ⟨?_, hn⟩,
+        toReal.symm_apply_apply x⟩
+      rw [← one_div]
+      exact hm.le
 
 end KTopology
 
