@@ -28,7 +28,14 @@ integers large enough that the points written lie in $I^2$.
 In each case the sets are open, contain $p$, and every basic neighbourhood of
 $p$ contains one of them. $\blacksquare$
 
-Alternatively: a linear order with the order
-topology is first countable when every set $\{s < p\}$ has a countable
-cofinal subset and every set $\{s > p\}$ a countable coinitial one, and the
-lexicographic square has such subsets.
+Alternatively: a linearly ordered space is first countable if and only if, for
+every point $p$, the set $\{s : s < p\}$ has a countable cofinal subset and the
+set $\{s : s > p\}$ has a countable coinitial subset. (Given such subsets
+$\{a_n\}$ and $\{b_n\}$, the sets $(a_m, b_n)$, with the rays in place of
+intervals where a set is empty, form a countable neighbourhood base at $p$;
+conversely, if $\{s : s < p\}$ is nonempty, a countable neighbourhood base
+$U_1, U_2, \dots$ at $p$ gives points $a_n < p$ with $(a_n, p] \subseteq U_n$,
+and these are cofinal below $p$: for $a < p$ the open ray $\{s : s > a\}$
+contains some $U_n$, hence $(a_n, p]$, so $a_n \ge a$.) The lexicographic square has such subsets: below $(x, t)$ the points
+$(x, t - 1/n)$ if $t > 0$, and $(x - 1/n, 1)$ if $t = 0$ and $x > 0$;
+symmetrically above.

@@ -27,6 +27,6 @@ $C_m \setminus (U \cap V) = (C_m \setminus U) \cup (C_m \setminus V)$.
 A countable Hausdorff space that is not first countable: every point other
 than $p$ is isolated, and $p$ has no countable neighbourhood base.
 
-Equivalently, the topology is the finest topology in which every set containing
-all but finitely many points of all but finitely many columns is a
-neighbourhood of $p$.
+Equivalently, every point other than $p$ is isolated, and the neighbourhoods of
+$p$ are exactly the sets that contain $p$ together with all but finitely many
+points of each of all but finitely many columns.

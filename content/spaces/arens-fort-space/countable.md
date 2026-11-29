@@ -1,0 +1,10 @@
+---
+value: true
+status: lean
+lean: instance
+---
+The set $\mathbb{N} \times \mathbb{N}$ is countable.
+
+So the space is separable and Lindelöf, since
+[countable spaces are separable](../../theorems/countable-implies-separable.md)
+and [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).

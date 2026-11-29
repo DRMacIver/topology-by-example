@@ -19,5 +19,6 @@ $(p, q) = \{r : p < r < q\}$ and its open rays form a base.
 
 ## Description
 
-A compact, first countable Hausdorff space that is not separable: each vertical
-segment $\{x\} \times (0, 1)$ is open.
+A compact, first countable Hausdorff space that is not separable: the vertical
+segments $\{x\} \times (0, 1)$, $x \in I$, are uncountably many pairwise
+disjoint nonempty open sets.

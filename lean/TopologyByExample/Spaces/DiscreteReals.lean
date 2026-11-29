@@ -12,8 +12,9 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 /-!
 # The real numbers with the discrete topology are not Lindelöf
 
-`WithDiscreteTopology ℝ` is a copy of `ℝ` carrying the discrete topology. A discrete Lindelöf
-space is countable, and `ℝ` is not, so this space is not Lindelöf.
+`WithDiscreteTopology ℝ` is a copy of `ℝ` carrying the discrete topology. It is uncountable
+(`TopologyByExample.DiscreteReals.not_countable`). A discrete Lindelöf space is countable, so this
+space is not Lindelöf.
 
 Its metrizability is found by instance search (every discrete space is metrizable).
 
@@ -25,12 +26,14 @@ David R. MacIver, who reviews it and is responsible for it.
 
 namespace TopologyByExample.DiscreteReals
 
-/-- The real numbers with the discrete topology do not form a Lindelöf space. -/
-theorem not_lindelofSpace : ¬LindelofSpace (WithDiscreteTopology ℝ) := by
-  intro _
-  have : Countable (WithDiscreteTopology ℝ) := countable_of_Lindelof_of_discrete
+/-- The real numbers with the discrete topology are uncountable. -/
+theorem not_countable : ¬Countable (WithDiscreteTopology ℝ) := fun _ ↦ by
   have : Countable ℝ := Function.Injective.countable (f := WithTopology.toTopology ⊥)
     fun _ _ h ↦ by cases h; rfl
   exact Cardinal.not_countable_real (Set.countable_univ_iff.2 this)
+
+/-- The real numbers with the discrete topology do not form a Lindelöf space. -/
+theorem not_lindelofSpace : ¬LindelofSpace (WithDiscreteTopology ℝ) := fun _ ↦
+  not_countable countable_of_Lindelof_of_discrete
 
 end TopologyByExample.DiscreteReals

@@ -11,7 +11,7 @@ $U_x \in \mathcal{U}$ and $b_x > x$ with $[x, b_x) \subseteq U_x$.
 Let $W = \bigcup_x (x, b_x)$, a union of Euclidean open intervals. In the
 Euclidean topology $\mathbb{R}$ is second countable, so every family of
 Euclidean open sets has a countable subfamily with the same union (the
-argument of [second-countable-implies-lindelof](../../theorems/second-countable-implies-lindelof.md),
+argument that [second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md),
 applied to the subspace $W$); hence there are countably many points $x_1, x_2,
 \dots$ with $W = \bigcup_k (x_k, b_{x_k})$.
 

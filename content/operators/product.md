@@ -12,8 +12,8 @@ $V$ open in $Y$.
 
 ## Notes
 
-If one factor is empty, so is the product; so the theorems about
-products are stated in the direction "both factors have the property, hence
-so does the product", which holds without any nonemptiness assumption.
+If one factor is empty, so is the product. The theorems about products are
+therefore stated in one direction: if both factors have a property, so does
+the product.
 The Lindelöf property is not preserved: the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md)
 is the square of a Lindelöf space and is not Lindelöf.

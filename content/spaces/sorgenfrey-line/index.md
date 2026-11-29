@@ -13,10 +13,11 @@ references:
 ---
 ## Definition
 
-The set $\mathbb{R}$ with the topology whose base is the family of half-open
-intervals $[a, b) = \{x : a \le x < b\}$, $a < b$. (The intervals form a base
-for a topology because the intersection of two of them is empty or again such
-an interval.)
+The Sorgenfrey line $\mathbb{S}$ is the set $\mathbb{R}$ with the topology whose
+base is the family of half-open intervals $[a, b) = \{x : a \le x < b\}$,
+$a < b$. (The intervals form a base for a topology because they cover
+$\mathbb{R}$ and the intersection of two of them is empty or again such an
+interval.)
 
 ## Description
 

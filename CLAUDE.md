@@ -320,8 +320,16 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 - **Derived values are never stored.** Rows are derived from asserted values, constructions
   (transfer theorems) and implications, with derivations; a derived value's status is the weakest
   status it depends on. Assert the minimal set; prefer the strongest natural negative fact.
-- **Grid rule:** adding a space means settling it on every property in `content/`; adding a
-  property means settling it on every space. A cell that cannot be settled yet is an explicit
+- **Factoring:** a space's proof is a specific fact about the space plus general theorems; general
+  arguments are theorems, never inlined in a value proof. **Secondary properties**
+  (`role: secondary`: e.g. compact, regular, countable chain condition, being the order topology
+  of a complete linear order) carry these intermediate facts: they are not columns of the grid or
+  of any slice, the grid rule does not apply to them, theorems may mention them anywhere, and a
+  space's values of them are its *facts* (`content.facts`). A secondary property that a later
+  slice needs is promoted to main. The slice check fails if the content's theorems, projected onto
+  a slice's properties, imply anything the slice's implications do not.
+- **Grid rule:** adding a space means settling it on every main property in `content/`; adding a
+  main property means settling it on every space. A cell that cannot be settled yet is an explicit
   `value: unknown` file saying what is known and what would settle it. `content check` (and the
   data-integrity tests) enforce it.
 - Source values (pi-Base via cross-ids, both book editions via the crosswalk) are shown per cell
@@ -357,9 +365,11 @@ labelled "not yet formalised", with a banner on every page. `... serve [--build]
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
 time, `lean_index.py` declaration locations, `check.py` HTML/link/anchor checker); Jinja2 templates in
-`site/templates/`, hand-written CSS/JS in `site/static/`. MathJax is loaded from a pinned jsDelivr URL with
-SRI (`MATHJAX_SRC`/`MATHJAX_INTEGRITY` in `build.py`, overridable as `SiteConfig.mathjax`) on pages with
-mathematics. **Pages are generated only from `content/` and the package's computed views** (rows and
+`site/templates/`, hand-written CSS/JS in `site/static/`. MathJax 4.1.3 and its font are vendored in
+`site/static/vendor/` (see LICENSING.md; never edit them) and loaded, on pages with mathematics, from the
+site itself: **a page loads nothing from another host** (`check.external_resources`, tested) and works
+offline and from `file://`. `SiteConfig.mathjax` (`MATHJAX_VENDORED` by default; `MATHJAX_CDN`, pinned with
+SRI, via `build --mathjax-cdn`) chooses where it comes from. **Pages are generated only from `content/` and the package's computed views** (rows and
 derivations, `grid`, `decide`/`check_slice`, source comparisons and pinned notes, which appear only on the
 errata page): never write a fact about a space, property or theorem into a template. The build fails on
 invalid content, a body link that does not resolve, broken math, an undefined template variable, malformed
@@ -421,6 +431,12 @@ cross-checks against the projection).
   touches front matter.
 - **Results are proved in Lean before they are listed:** the published site shows only Lean-verified
   results; anything not yet formalised is left out (or, for a slice row, marked expected/open).
+- **Proofs are factored:** a space's proof is a specific fact about the space plus general
+  theorems; general arguments are theorems, not inlined. Secondary properties carry the
+  intermediate facts (a property useful only for intermediate proofs, or one a later slice will
+  make main); each space lists its facts.
+- **Definitions state what a property is and stop:** no disclaimers about what is not assumed;
+  another author's extra assumption is a positive terminology note (`content/STYLE.md`).
 - **Goal for a slice:** an *algorithm* that takes a row (a true/false assignment to the slice's
   properties) and returns either a minimal theorem refuting it or an example built from a base
   library of spaces and operators, and ultimately a Lean proof that the algorithm is correct.

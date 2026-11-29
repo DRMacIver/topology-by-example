@@ -10,8 +10,11 @@ module loads and validates them and evaluates what they imply:
   the transfer theorems of its operator) and the implications, with a derivation and a
   verification status for every value;
 * :func:`evaluate` does the same for an expression over spaces and operators;
-* :func:`grid` is the space x property grid: every cell's value, derivation, status, and what the
-  sources say.
+* :func:`grid` is the space x property grid over the **main** properties: every cell's value,
+  derivation, status, and what the sources say;
+* :func:`facts` lists a space's **facts**: its known values of the *secondary* properties
+  (intermediate properties that theorems and value proofs pass through, but that are not columns
+  of the grid or of any slice), positive ones first, with derivations.
 
 The slice algorithm (``decide``), the slice check, the status roll-up and the CLI are in
 :mod:`topology_by_example.slices` (run ``python -m topology_by_example.content``).
@@ -40,9 +43,13 @@ STATUS_RANK = {s: i for i, s in enumerate(STATUSES)}
 VALUES = ("true", "false", "independent", "unknown")
 THEOREM_KINDS = ("implication", "transfer")
 RULES = ("iff-all", "all-implies")
+#: A property's role: ``main`` properties are the columns of the grid and of slices (the grid rule
+#: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
+#: and in the facts of spaces.
+ROLES = ("main", "secondary")
 BOOKS = ("steen-seebach", "steen-seebach-2e")
 
-PROPERTY_KEYS = frozenset({"name", "aliases", "cross_ids", "lean", "references"})
+PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "references"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
@@ -98,6 +105,12 @@ class Property:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
+    #: ``main`` (a column of the grid and of slices) or ``secondary`` (facts only); see ROLES.
+    role: str = "main"
+
+    @property
+    def main(self) -> bool:
+        return self.role == "main"
 
 
 @dataclass
@@ -238,6 +251,16 @@ class Content:
     theorems: dict[str, Theorem] = field(default_factory=dict)
     slices: dict[str, Slice] = field(default_factory=dict)
     problems: list[str] = field(default_factory=list)
+
+    @property
+    def main_properties(self) -> dict[str, Property]:
+        """The main properties (the grid's columns), in content order."""
+        return {pid: p for pid, p in self.properties.items() if p.main}
+
+    @property
+    def secondary_properties(self) -> dict[str, Property]:
+        """The secondary properties (facts only), in content order."""
+        return {pid: p for pid, p in self.properties.items() if not p.main}
 
     def implications(self, axioms: Iterable[str] = ()) -> list[Theorem]:
         allowed = set(axioms)
@@ -406,9 +429,12 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
 
     def prop(pid, meta, body, path):
         _check_keys(meta, PROPERTY_KEYS)
+        role = meta.get("role", "main")
+        if role not in ROLES:
+            raise _Bad(f"'role' must be one of {', '.join(ROLES)}")
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
-            _str(meta, "lean", required=False), body, path, _references(meta),
+            _str(meta, "lean", required=False), body, path, _references(meta), role,
         )
 
     def op(oid, meta, body, path):
@@ -1009,6 +1035,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for pid in s.properties:
             if pid not in c.properties:
                 problems.append(f"{where}: unknown property {pid!r}")
+            elif not c.properties[pid].main:
+                problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
         for b in s.base_spaces + (s.top_space,):
@@ -1111,13 +1139,14 @@ _BOOK_VALUE = {"has": "true", "lacks": "false"}
 
 
 def grid(c: Content, refs: References | None = None, books: Mapping | None = None) -> list[Cell]:
-    """Every (space, property) cell, in content order, with what the sources say and flags."""
+    """Every (space, main property) cell, in content order, with what the sources say and flags.
+    Secondary properties are not columns of the grid: see :func:`facts`."""
     refs = refs or References()
     deductions: dict = {}
     cells = []
     for sid, sp in c.spaces.items():
         row = space_row(c, sid)
-        for pid, p in c.properties.items():
+        for pid, p in c.main_properties.items():
             v = sp.values.get(pid)
             d = row.derivations.get(pid)
             recorded_unknown = v is not None and v.value == "unknown"
@@ -1148,6 +1177,34 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                 flags.append("unrecorded unknown")
             cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags))
     return cells
+
+
+def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
+    """The facts of a space: every secondary property whose value for it is known (asserted in a
+    value file of the space, or derived through the theorems), as cells (``sources`` and ``flags``
+    empty), positive values first, then negative and independent ones, each group in content
+    order. A secondary property with no known value is simply absent (the grid rule does not apply
+    to secondary properties); an explicit ``value: unknown`` file is listed as ``unknown``."""
+    sp = c.spaces[sid]
+    row = space_row(c, sid, axioms)
+    out = []
+    for pid in c.secondary_properties:
+        v = sp.values.get(pid)
+        d = row.derivations.get(pid)
+        if v is not None and v.value == "independent":
+            out.append(Cell(sid, pid, "independent", v.status, d, False, {}, []))
+        elif d is not None:
+            out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, []))
+        elif v is not None and v.value == "unknown":
+            out.append(Cell(sid, pid, "unknown", None, None, True, {}, []))
+    order = {"true": 0, "false": 1, "independent": 2, "unknown": 3}
+    return sorted(out, key=lambda x: order[x.value])  # stable: content order within each group
+
+
+def all_facts(c: Content) -> list[Cell]:
+    """:func:`facts` of every space, in content order (for looking up the premises of derivations
+    that pass through secondary properties, together with :func:`grid`)."""
+    return [x for sid in c.spaces for x in facts(c, sid)]
 
 
 def _flag(source: str, theirs: str, ours: str, flags: list[str]) -> None:

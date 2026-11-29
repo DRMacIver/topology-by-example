@@ -28,8 +28,8 @@ disagree with the front matter, leave both alone and report it.
 
 ## Forbidden material
 
-The lint (`uv run python -m topology_by_example.content check`) rejects these. Each has a
-reason:
+The lint (`uv run python -m topology_by_example.content check`) rejects these (and the
+disclaimers described under "Property" below). Each has a reason:
 
 1. **Project-internal framing.** Slice ids (`S1`) and the word "slice"; "base space", "top
    space"; rows written as bit-strings (`101101`); "the algorithm"; "asserted" and "derived"
@@ -80,6 +80,26 @@ results on the site by link, by name ("by the theorem that [separable metrizable
 second countable](…)"), never by id. Consequences for other properties may follow the proof in
 one sentence, with a link to the theorem that gives each.
 
+**Fact (a value of a secondary property, e.g. `spaces/<id>/compact.md`).** Written exactly like a
+value page: the proof of the specific fact about this space, then, in a sentence, the values of
+the main properties it gives and the theorems (by link) that give them. A space page shows its
+facts (positive ones first) in a Facts section next to its values; the site generates that
+section from the data, so the index page does not list them.
+
+**Factoring.** A proof about a space is a specific fact about that space plus general theorems.
+Never inline a general argument in a value page: if the proof is "this space has $Q$, and every
+space with $Q$ has $P$", the value page proves $Q$ (a fact) and the theorem "$Q$ implies $P$" has
+its own page; the value $P$ then needs no page of its own. Keep a direct proof only when the
+argument is genuinely about this space.
+
+> *Before* (lexicographic square, Lindelöf): a page proving that every subset of the square has a
+> least upper bound, then that a complete linear order is compact in its order topology, then
+> that compact spaces are Lindelöf.
+>
+> *After:* the fact page "completely linearly orderable" proves only that the lexicographic order
+> on $I^2$ is complete; the theorems [completely linearly orderable spaces are compact](…) and
+> [compact spaces are Lindelöf](…) have their own pages, and Lindelöf follows from them.
+
 **Theorem (`theorems/<id>.md`).** `## Statement`: the theorem in one sentence. `## Proof`: the
 proof, ending with $\blacksquare$. Optional remarks afterwards (a stronger form, an alternative
 argument), each a sentence or two.
@@ -87,6 +107,19 @@ argument), each a sentence or two.
 **Property (`properties/<id>.md`).** `## Definition`: the definition, then standard equivalent
 formulations if any, each with its one-line reason. `## Conventions` (only if needed): other
 names for the property and other authors' variants of the definition, stated as terminology.
+
+A definition states what the property *is*, and stops. Do not attach disclaimers about what is
+not assumed, not required, not included or not meant ("No separation axiom is included", "we do
+not require Hausdorff", "$X$ need not be T₁", "unlike some authors, …"). Where other authors build
+an extra assumption into the same word, say so in a short terminology note under
+`## Conventions`, as a positive statement about their usage, with the citation in `references`.
+The lint (`style-disclaimer`) flags the common forms in a property's definition section.
+
+> *Before:* "A space $X$ is **Lindelöf** if every open cover of $X$ has a countable subcover. No
+> separation axiom is included."
+>
+> *After:* "A space $X$ is **Lindelöf** if every open cover of $X$ has a countable subcover." and,
+> under Conventions, "Some authors additionally require a Lindelöf space to be regular."
 
 **Operator (`operators/<id>.md`).** `## Definition`: the construction and its topology.
 `## Notes`: basic facts a reader needs (e.g. which properties it preserves).

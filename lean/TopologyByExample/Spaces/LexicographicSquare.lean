@@ -12,6 +12,7 @@ public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.UnitInterval
+public import TopologyByExample.Theorems.CountableChainCondition
 
 /-!
 # The lexicographically ordered unit square
@@ -48,15 +49,19 @@ General results about lexicographic products `α ×ₗ β` of linear orders:
 * `TopologyByExample.ProdLex.firstCountableTopology`: the lexicographic product of two densely
   ordered first-countable linear orders, the second bounded, is first countable in its order
   topology.
-* `TopologyByExample.ProdLex.not_separableSpace`: if `α` is uncountable and `β` has a nonempty open
-  interval, then `α ×ₗ β` is not separable in its order topology.
+* `TopologyByExample.ProdLex.not_countableChainCondition`,
+  `TopologyByExample.ProdLex.not_separableSpace`: if `α` is uncountable and `β` has a nonempty
+  open interval, then `α ×ₗ β` does not satisfy the countable chain condition, and so is not
+  separable, in its order topology.
 * `TopologyByExample.firstCountableTopology_of_countable_cofinal`: a linear order with the order
   topology is first countable if every `Set.Iio a` has a countable cofinal subset and every
   `Set.Ioi a` has a countable coinitial subset.
 
 The lexicographic square:
 
+* `TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology`
 * `TopologyByExample.LexicographicSquare.instFirstCountableTopology`
+* `TopologyByExample.LexicographicSquare.not_countableChainCondition`
 * `TopologyByExample.LexicographicSquare.not_separableSpace`
 * `TopologyByExample.LexicographicSquare.instCompactSpace`
 * `TopologyByExample.LexicographicSquare.instLindelofSpace`
@@ -322,18 +327,37 @@ theorem fst_eq_of_mem_Ioo {x : α} {a c : β} {z : α ×ₗ β}
   le_antisymm (monotone_fst _ _ hz.2.le) (monotone_fst _ _ hz.1.le)
 
 /-- If `α` is uncountable and `β` has a nonempty open interval `(a, c)`, then the lexicographic
-product `α ×ₗ β` is not separable in its order topology: the open intervals from `(x, a)` to
-`(x, c)`, `x : α`, are uncountably many pairwise disjoint nonempty open sets. -/
-theorem not_separableSpace [Uncountable α] [TopologicalSpace (α ×ₗ β)] [OrderTopology (α ×ₗ β)]
-    {a b c : β} (hab : a < b) (hbc : b < c) : ¬SeparableSpace (α ×ₗ β) := by
-  intro _
-  have hd : (univ : Set α).PairwiseDisjoint fun x ↦ Ioo (toLex (x, a)) (toLex (x, c)) :=
-    fun x _ y _ hxy ↦ Set.disjoint_left.2 fun z hzx hzy ↦
+product `α ×ₗ β` does not satisfy the countable chain condition in its order topology: the open
+intervals from `(x, a)` to `(x, c)`, `x : α`, are uncountably many pairwise disjoint nonempty open
+sets. -/
+theorem not_countableChainCondition [Uncountable α] [TopologicalSpace (α ×ₗ β)]
+    [OrderTopology (α ×ₗ β)] {a b c : β} (hab : a < b) (hbc : b < c) :
+    ¬∀ S : Set (Set (α ×ₗ β)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable := by
+  intro h
+  set f : α → Set (α ×ₗ β) := fun x ↦ Ioo (toLex (x, a)) (toLex (x, c))
+  have hne (x : α) : (f x).Nonempty :=
+    ⟨toLex (x, b), toLex_lt_toLex.2 (Or.inr ⟨rfl, hab⟩), toLex_lt_toLex.2 (Or.inr ⟨rfl, hbc⟩)⟩
+  have hdisj {x y : α} (hxy : x ≠ y) : Disjoint (f x) (f y) :=
+    Set.disjoint_left.2 fun z hzx hzy ↦
       hxy ((fst_eq_of_mem_Ioo hzx).symm.trans (fst_eq_of_mem_Ioo hzy))
-  refine not_countable_univ (hd.countable_of_isOpen (fun _ _ ↦ isOpen_Ioo) fun x _ ↦
-    ⟨toLex (x, b), ?_, ?_⟩)
-  · exact toLex_lt_toLex.2 (Or.inr ⟨rfl, hab⟩)
-  · exact toLex_lt_toLex.2 (Or.inr ⟨rfl, hbc⟩)
+  have hinj : Function.Injective f := fun x y hxy ↦ by
+    by_contra hxy'
+    obtain ⟨z, hz⟩ := hne x
+    exact Set.disjoint_left.1 (hdisj hxy') hz (hxy ▸ hz)
+  have hc := h (range f) (by rintro _ ⟨x, rfl⟩; exact ⟨isOpen_Ioo, hne x⟩) <| by
+    rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hxy
+    exact hdisj fun h ↦ hxy (h ▸ rfl)
+  have := hc.preimage_of_injOn hinj.injOn
+  rw [preimage_range] at this
+  exact not_countable_univ this
+
+/-- If `α` is uncountable and `β` has a nonempty open interval `(a, c)`, then the lexicographic
+product `α ×ₗ β` is not separable in its order topology, since it does not satisfy the countable
+chain condition. -/
+theorem not_separableSpace [Uncountable α] [TopologicalSpace (α ×ₗ β)] [OrderTopology (α ×ₗ β)]
+    {a b c : β} (hab : a < b) (hbc : b < c) : ¬SeparableSpace (α ×ₗ β) := fun _ ↦
+  not_countableChainCondition hab hbc (countableChainCondition_of_separableSpace (X := α ×ₗ β))
 
 end ProdLex
 
@@ -360,11 +384,23 @@ instance instOrderTopology : OrderTopology LexicographicSquare := ⟨rfl⟩
 instance instFirstCountableTopology : FirstCountableTopology LexicographicSquare :=
   ProdLex.firstCountableTopology
 
+/-- The lexicographic square is the order topology of a complete linear order. -/
+theorem exists_completeLinearOrder_orderTopology :
+    ∃ o : CompleteLinearOrder LexicographicSquare, letI := o; OrderTopology LexicographicSquare :=
+  ⟨ProdLex.instCompleteLinearOrder, instOrderTopology⟩
+
+/-- The lexicographic square does not satisfy the countable chain condition: the vertical open
+segments `{x} × (0, 1)` are uncountably many pairwise disjoint nonempty open sets. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set LexicographicSquare), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable := by
+  obtain ⟨b, hb₀, hb₁⟩ := exists_between (show (0 : unitInterval) < 1 from zero_lt_one)
+  exact ProdLex.not_countableChainCondition hb₀ hb₁
+
 /-- The lexicographic square is not separable: the vertical open segments `{x} × (0, 1)` are
 uncountably many pairwise disjoint nonempty open sets. -/
-theorem not_separableSpace : ¬SeparableSpace LexicographicSquare := by
-  obtain ⟨b, hb₀, hb₁⟩ := exists_between (show (0 : unitInterval) < 1 from zero_lt_one)
-  exact ProdLex.not_separableSpace hb₀ hb₁
+theorem not_separableSpace : ¬SeparableSpace LexicographicSquare := fun _ ↦
+  not_countableChainCondition countableChainCondition_of_separableSpace
 
 /-- The lexicographic square is compact, being a complete linear order with the order topology. -/
 instance instCompactSpace : CompactSpace LexicographicSquare := inferInstance

@@ -8,7 +8,6 @@ cross_ids:
 lean: TopologicalSpace.MetrizableSpace X
 references:
   - {source: steen-seebach-2e, locator: "p. 37", note: "definition"}
-  - {source: steen-seebach-2e, locator: "p. 38", note: "metrizable uniformities"}
 ---
 ## Definition
 
@@ -17,6 +16,5 @@ open balls $B(x, r) = \{y : d(x, y) < r\}$ form a base for $\tau$.
 
 ## Conventions
 
-- The weaker notion of a *pseudometrizable* space drops the requirement that
-  distinct points have positive distance.
-- A metrizable *uniformity* is a different notion, not this property.
+- A space is *pseudometrizable* if its topology is induced in the same way by a
+  pseudometric, in which distinct points may have distance $0$.

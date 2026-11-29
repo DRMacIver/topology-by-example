@@ -14,6 +14,9 @@ public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.OrderTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!
@@ -38,15 +41,24 @@ set_option linter.style.longLine false
 
 universe u
 
+open Set Filter Topology Cardinal
+
 namespace TopologyByExample.Generated.ContentCheck
 
 /-! ## Mathlib declarations cited by the content -/
 
+assert_decl CompactSpace "class" Mathlib.Topology.Defs.Filter
+assert_decl Countable "class" Mathlib.Basic.Countable.Defs
+assert_decl Countable.LindelofSpace "instance" Mathlib.Topology.Compactness.Lindelof
+assert_decl DiscreteTopology "class" Mathlib.Topology.Order
 assert_decl FirstCountableTopology "class" Mathlib.Topology.Bases
 assert_decl LindelofSpace "class" Mathlib.Topology.Compactness.Lindelof
+assert_decl RegularSpace "class" Mathlib.Topology.Separation.Regular
 assert_decl SecondCountableTopology "class" Mathlib.Topology.Bases
 assert_decl SecondCountableTopology.toHereditarilyLindelof "instance" Mathlib.Topology.Compactness.Lindelof
 assert_decl T2Space "class" Mathlib.Topology.Separation.Hausdorff
+assert_decl TopologicalSpace.Countable.to_separableSpace "instance" Mathlib.Topology.Bases
+assert_decl TopologicalSpace.DiscreteTopology.metrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.MetrizableSpace "class" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.PseudoMetrizableSpace.firstCountableTopology "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.SecondCountableTopology.to_firstCountableTopology "instance" Mathlib.Topology.Bases
@@ -55,18 +67,46 @@ assert_decl TopologicalSpace.SeparableSpace "class" Mathlib.Topology.Bases
 assert_decl TopologicalSpace.instSecondCountableTopologyOfLindelofSpaceOfPseudoMetrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.t2Space_of_metrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl UniformSpace.secondCountable_of_separable "instance" Mathlib.Topology.UniformSpace.Cauchy
+assert_decl instLindelofSpaceOfCompactSpace "instance" Mathlib.Topology.Compactness.Lindelof
 
 /-! ## Properties: each `lean` expression is a `Prop` about a space `X` -/
 
+-- compact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    CompactSpace X
+-- complete-linearly-orderable
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+-- countable-chain-condition
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable
+-- countable-extent
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)
+-- countable
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    Countable X
+-- discrete
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    DiscreteTopology X
+-- finite
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    Finite X
 -- first-countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FirstCountableTopology X
 -- lindelof
 example (X : Type u) [TopologicalSpace X] : Prop :=
     LindelofSpace X
+-- linearly-orderable
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    ∃ o : LinearOrder X, letI := o; OrderTopology X
 -- metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.MetrizableSpace X
+-- regular
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    RegularSpace X
 -- second-countable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     SecondCountableTopology X
@@ -109,13 +149,61 @@ noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × To
 
 /-! ## Theorems with status `lean` -/
 
+-- compact-implies-lindelof: Compact spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
+    LindelofSpace X :=
+    inferInstance
+-- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_exists_completeLinearOrder h1
+-- complete-linearly-orderable-implies-linearly-orderable: Completely linearly orderable spaces are linearly orderable
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
+    ∃ o : LinearOrder X, letI := o; OrderTopology X :=
+    TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+-- countable-implies-lindelof: Countable spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    LindelofSpace X :=
+    inferInstance
+-- countable-implies-separable: Countable spaces are separable
+example (X : Type u) [TopologicalSpace X] [Countable X] :
+    TopologicalSpace.SeparableSpace X :=
+    inferInstance
+-- discrete-countable-extent-implies-countable: Discrete spaces with countable extent are countable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
+    Countable X :=
+    TopologyByExample.countable_of_countableExtent h2
+-- discrete-implies-metrizable: Discrete spaces are metrizable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologicalSpace.MetrizableSpace X :=
+    inferInstance
+-- finite-implies-countable: Finite spaces are countable
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    Countable X :=
+    inferInstance
+-- finite-implies-second-countable: Finite spaces are second countable
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    SecondCountableTopology X :=
+    inferInstance
+-- lindelof-implies-countable-extent: Lindelöf spaces have countable extent
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.countableExtent_of_lindelofSpace
 -- lindelof-metrizable-implies-separable: Lindelöf metrizable spaces are separable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- linearly-orderable-implies-t2: Linearly orderable spaces are Hausdorff
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
+    T2Space X :=
+    TopologyByExample.t2Space_of_exists_linearOrder h1
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     FirstCountableTopology X :=
+    inferInstance
+-- metrizable-implies-regular: Metrizable spaces are regular
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    RegularSpace X :=
     inferInstance
 -- metrizable-implies-t2: Metrizable spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
@@ -153,6 +241,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.countableChainCondition_of_separableSpace
 -- separable-metrizable-implies-second-countable: Separable metrizable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
@@ -184,53 +276,47 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 
 /-! ## Asserted values with status `lean` -/
 
+-- arens-fort-space: countable = true
+example : Countable TopologyByExample.ArensFort :=
+    inferInstance
 -- arens-fort-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
     TopologyByExample.ArensFort.not_firstCountableTopology
--- arens-fort-space: lindelof = true
-example : LindelofSpace TopologyByExample.ArensFort :=
-    TopologyByExample.ArensFort.instLindelofSpace
--- arens-fort-space: separable = true
-example : TopologicalSpace.SeparableSpace TopologyByExample.ArensFort :=
-    TopologyByExample.ArensFort.instSeparableSpace
 -- arens-fort-space: t2 = true
 example : T2Space TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instT2Space
--- discrete-reals: lindelof = false
-example : ¬(LindelofSpace (WithDiscreteTopology ℝ)) :=
-    TopologyByExample.DiscreteReals.not_lindelofSpace
--- discrete-reals: metrizable = true
-example : TopologicalSpace.MetrizableSpace (WithDiscreteTopology ℝ) :=
+-- discrete-reals: countable = false
+example : ¬(Countable (WithDiscreteTopology ℝ)) :=
+    TopologyByExample.DiscreteReals.not_countable
+-- discrete-reals: discrete = true
+example : DiscreteTopology (WithDiscreteTopology ℝ) :=
     inferInstance
--- k-topology: metrizable = false
-example : ¬(TopologicalSpace.MetrizableSpace TopologyByExample.KTopology) :=
-    TopologyByExample.KTopology.not_metrizableSpace
+-- k-topology: regular = false
+example : ¬(RegularSpace TopologyByExample.KTopology) :=
+    TopologyByExample.KTopology.not_regularSpace
 -- k-topology: second-countable = true
 example : SecondCountableTopology TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instSecondCountableTopology
 -- k-topology: t2 = true
 example : T2Space TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instT2Space
+-- lexicographic-square: complete-linearly-orderable = true
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
+    TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
+-- lexicographic-square: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.LexicographicSquare), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LexicographicSquare.not_countableChainCondition
 -- lexicographic-square: first-countable = true
 example : FirstCountableTopology TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.instFirstCountableTopology
--- lexicographic-square: lindelof = true
-example : LindelofSpace TopologyByExample.LexicographicSquare :=
-    TopologyByExample.LexicographicSquare.instLindelofSpace
--- lexicographic-square: separable = false
-example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.LexicographicSquare) :=
-    TopologyByExample.LexicographicSquare.not_separableSpace
--- lexicographic-square: t2 = true
-example : T2Space TopologyByExample.LexicographicSquare :=
-    TopologyByExample.LexicographicSquare.instT2Space
--- one-point-space: metrizable = true
-example : TopologicalSpace.MetrizableSpace Unit :=
+-- one-point-space: discrete = true
+example : DiscreteTopology Unit :=
     inferInstance
--- one-point-space: second-countable = true
-example : SecondCountableTopology Unit :=
+-- one-point-space: finite = true
+example : Finite Unit :=
     inferInstance
--- sierpinski-space: second-countable = true
-example : SecondCountableTopology Prop :=
+-- sierpinski-space: finite = true
+example : Finite Prop :=
     inferInstance
 -- sierpinski-space: t2 = false
 example : ¬(T2Space Prop) :=
@@ -250,8 +336,8 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-line: t2 = true
 example : T2Space TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instT2Space
--- sorgenfrey-plane: lindelof = false
-example : ¬(LindelofSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine)) :=
-    TopologyByExample.SorgenfreyLine.not_lindelofSpace_prod
+-- sorgenfrey-plane: countable-extent = false
+example : ¬(∀ s : Set (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.SorgenfreyLine.not_countableExtent_prod
 
 end TopologyByExample.Generated.ContentCheck

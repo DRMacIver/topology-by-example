@@ -84,12 +84,52 @@ are not references.
 |---|---|
 | `name` | display name |
 | `aliases` | list of other names |
+| `role` | `main` (the default) or `secondary`; see below |
 | `cross_ids` | `steen-seebach`: book property id (either edition); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
 
 Body: the definition (with standard equivalent formulations), then, if needed, a
 **Conventions** section on other names and other authors' variants of the definition, stated
 as terminology, with the citations in `references`.
+
+### Main and secondary properties
+
+A **main** property is one of the properties the project is building a complete theory of: a
+column of the grid and of slices, to be settled on every space (the grid rule). A **secondary**
+property (`role: secondary`) carries intermediate facts: it is used by the proofs of values and
+theorems about main properties, but it is not (yet) a subject of the theory itself. Typical
+examples are properties whose negation is uninteresting (being the order topology of a complete
+linear order) and properties that will become main properties of a later slice (compact,
+regular), which are secondary until then and are promoted by changing `role`.
+
+A secondary property is a full property record (definition body, `lean` expression, cross-ids,
+references), with these differences:
+
+- it is never a column of the grid (`grid`) or of a slice's table; a slice's `properties` may list
+  only main properties (`content check` fails otherwise);
+- the grid rule does not apply: a space need not settle it, and no `value: unknown` file is needed
+  where its value is not known;
+- theorems (implications and transfer theorems) may mention it anywhere, and derivations of main
+  values may pass through it.
+
+A space's values of secondary properties are its **facts**. A fact is stored exactly like any
+other directly proved value (`spaces/<id>/<property>.md`, with `value`, `status`, `lean` and a
+proof body) or derived by the theorems, and derived facts are never stored.
+`topology_by_example.content.facts(content, space)` lists a space's facts: every secondary
+property whose value for it is known (directly proved or derived, as a `Cell` with its
+derivation and status), positive values first, then negative and independent ones, then
+explicit open questions. `all_facts(content)` gives the facts of every space, the companion of
+`grid` for looking up the premises of a derivation that passes through a secondary property.
+`space_row` derives both kinds of value; `grid`, the slice tables and the status roll-up are over
+main properties only (the roll-up reports the theorems and facts outside the slice that its
+spaces' rows depend on under `supporting_theorems` and `facts`).
+
+**The slice's theory is guarded.** A slice's implications are a statement about its (main)
+properties. The slice check projects **all** ZFC implications of the content, including those
+through secondary properties, onto the slice's properties (with the SAT projection of
+`topology_by_example.enumerate`) and fails if they rule out a row that the slice's implications
+allow: such a consequence is either an error or a missing basis theorem. The problem names the
+constraint, the theorems that give it and the affected rows.
 
 ## Spaces: `spaces/<id>/index.md`
 
@@ -105,7 +145,7 @@ Body: a self-contained definition and a short description.
 
 ### Values: `spaces/<id>/<property-id>.md`
 
-One file per value we **assert directly**:
+One file per value we **assert directly**, of a main property or (a fact) of a secondary one:
 
 | field | |
 |---|---|
@@ -124,14 +164,22 @@ through a `claimed` theorem is only `claimed`). Assert the minimal set of values
 row follows, preferring the strongest natural fact for a negative value. An asserted value that
 contradicts the theorems is an error.
 
+**Factoring.** A space's proof is a specific fact about the space plus general theorems. When the
+natural proof of a value is "the space has property $Q$, and every space with $Q$ has $P$", record
+$Q$ as a fact of the space (introducing $Q$ as a secondary property if it is not yet a property,
+preferring established properties with π-Base or Mathlib names), state "$Q \Rightarrow P$" as a
+theorem, and do not store $P$: it is derived. A general argument is a theorem, never inlined in
+a value proof. A value whose proof is genuinely about the particular space stays direct.
+
 `value: unknown` records an **open question** deliberately: the body must say what is known and
 what would settle it. It is an error if the theorems already derive the value.
 
 ## The grid rule
 
 We maintain a core set of validated properties and spaces, and the space × property grid over
-them must be complete: **adding a space means settling it on every property in `content/`;
-adding a property means settling it on every space.** `content check` enforces it: every cell
+them must be complete: **adding a space means settling it on every main property in `content/`;
+adding a main property means settling it on every space** (secondary properties are exempt; see
+"Main and secondary properties"). `content check` enforces it: every cell
 must be determined (asserted or derived) or recorded as an explicit `unknown`. Every source value
 is only a claim, so this applies to every cell, not just those the sources leave open.
 
@@ -215,7 +263,11 @@ citations must refute what it forbids.
 `uv run tools/gen_content_check.py` writes `lean/TopologyByExample/Generated/ContentCheck.lean`,
 which states every `lean`-status theorem and value from the content (property expressions
 instantiated at the space's Lean type or the operator's construction) and proves it by the named
-declaration or instance search; `lake build` checks it. Hand-written Lean that the content names
+declaration or instance search; `lake build` checks it. Facts are checked like any other value.
+A theorem's named declaration takes the hypotheses that are type classes by instance search and
+the others (e.g. a secondary property stated as a formula), in order, as explicit arguments.
+Property expressions are elaborated with `open Set Filter Topology Cardinal`, as in the Mathlib
+crosswalk. Hand-written Lean that the content names
 lives under `lean/TopologyByExample/{Operators,Spaces,Theorems}/` and is imported by the
 generated file. The same command writes `lean/TopologyByExample/Generated/SliceCheck.lean`, which
 checks each formalised slice's Lean data and algorithm against the content and the theorems its

@@ -10,6 +10,7 @@ public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.CountableExtent
 
 /-!
 # The Sorgenfrey plane
@@ -25,6 +26,8 @@ continuum. Hence the plane is neither Lindelöf nor normal, although the line is
 
 * `TopologyByExample.SorgenfreyLine.isClosed_antidiagonal`
 * `TopologyByExample.SorgenfreyLine.cardinal_antidiagonal`
+* `TopologyByExample.SorgenfreyLine.not_countableExtent_prod`: the plane does not have countable
+  extent.
 * `TopologyByExample.SorgenfreyLine.not_lindelofSpace_prod`: the plane is not Lindelöf.
 * `TopologyByExample.SorgenfreyLine.not_normalSpace_prod`: the plane is not normal.
 * `TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_irrational_antidiag`: an explicit pair of
@@ -32,7 +35,8 @@ continuum. Hence the plane is neither Lindelöf nor normal, although the line is
 
 ## Provenance
 
-Everything here except `not_countable_antidiagonal` and `not_lindelofSpace_prod` is adapted from
+Everything here except `not_countable_antidiagonal`, `not_countableExtent_prod` and
+`not_lindelofSpace_prod` is adapted from
 Mathlib's `Counterexamples/SorgenfreyLine.lean` by Yury Kudryashov, at the Mathlib commit this
 project pins. The changes are the namespace (`Counterexample` became `TopologyByExample`) and the
 split into a separate file; `not_separableSpace_antidiagonal` now goes through
@@ -100,11 +104,17 @@ instance (c : ℝₗ) : DiscreteTopology {x : ℝₗ × ℝₗ | x.1 + x.2 = c} 
     ⟨val '' C, isClosed_of_subset_antidiagonal <| coe_image_subset _ C,
       preimage_image_eq _ val_injective⟩
 
+/-- The Sorgenfrey plane `ℝₗ × ℝₗ` does not have countable extent: the antidiagonal is an
+uncountable set with no accumulation point (it is closed and discrete). -/
+theorem not_countableExtent_prod :
+    ¬∀ s : Set (ℝₗ × ℝₗ), ¬s.Countable → ∃ x, AccPt x (𝓟 s) := fun h ↦
+  not_countable_antidiagonal 0 <| countableExtent_iff.1 h _ (isClosed_antidiagonal 0)
+    (isDiscrete_iff_discreteTopology.2 inferInstance)
+
 /-- The Sorgenfrey plane `ℝₗ × ℝₗ` is not a Lindelöf space: the antidiagonal is a closed,
 discrete, uncountable subset. -/
 theorem not_lindelofSpace_prod : ¬LindelofSpace (ℝₗ × ℝₗ) := fun _ ↦
-  not_countable_antidiagonal 0 <|
-    (isClosed_antidiagonal 0).isLindelof.countable inferInstance
+  not_countableExtent_prod countableExtent_of_lindelofSpace
 
 /-- The Sorgenfrey plane `ℝₗ × ℝₗ` is not a normal space. -/
 theorem not_normalSpace_prod : ¬NormalSpace (ℝₗ × ℝₗ) :=

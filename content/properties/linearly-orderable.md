@@ -1,0 +1,14 @@
+---
+name: Linearly orderable
+aliases: [LOTS, linearly ordered topological space, orderable]
+role: secondary
+cross_ids:
+  pi-base: P000133
+lean: "∃ o : LinearOrder X, letI := o; OrderTopology X"
+---
+## Definition
+
+A space $X$ is **linearly orderable** if there is a linear order $<$ on $X$
+whose order topology is the topology of $X$. The order topology is the topology
+with subbase the open rays $\{x : x < a\}$ and $\{x : x > a\}$, $a \in X$; the
+open rays and the open intervals $(a, b) = \{x : a < x < b\}$ form a base.

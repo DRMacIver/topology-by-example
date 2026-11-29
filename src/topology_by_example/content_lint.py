@@ -1,7 +1,7 @@
 """Lint for the prose bodies of ``content/``: flag material that does not belong in reader-facing
 mathematics (rules and reasons: ``content/STYLE.md``).
 
-Three categories:
+Four categories:
 
 * ``lean``: talk about Lean or Mathlib (the site presents the Lean itself, by a link from each
   page): the words Lean and Mathlib, ``TopologyByExample.`` names, code spans, "instance";
@@ -9,7 +9,12 @@ Three categories:
   rows as bit-strings, "the algorithm", "asserted", "derived" as a pipeline term, transfer
   theorems, crosswalks, the tooling;
 * ``source``: inline citation (citations go in the record's ``references``): "the book",
-  editions, author names from the bibliography, π-Base and its ids, "Example N", page numbers.
+  editions, author names from the bibliography, π-Base and its ids, "Example N", page numbers;
+* ``style``: disclaimers attached to a property's definition ("No separation axiom is included",
+  "is not assumed", "need not be", "we do not require"): a definition states what the property is
+  and stops. These rules apply only to the ``## Definition`` section of ``properties/`` pages (the
+  text before any other heading); another author's extra assumption goes in a positive terminology
+  note under ``## Conventions``.
 
 Display and inline maths (``$$…$$``, ``$…$``) and link targets are ignored; code spans are
 reported once (``lean-code``) and then ignored by the other rules.
@@ -39,13 +44,15 @@ EXEMPTION_KEYS = frozenset({"file", "rule", "match", "reason"})
 @dataclass(frozen=True)
 class Rule:
     id: str
-    category: str  # lean / internal / source
+    category: str  # lean / internal / source / style
     pattern: re.Pattern
     why: str
+    #: None: every body; "definition": only the definition section of a property page.
+    scope: str | None = None
 
 
-def _r(id: str, category: str, pattern: str, why: str, flags: int = 0) -> Rule:
-    return Rule(id, category, re.compile(pattern, flags), why)
+def _r(id: str, category: str, pattern: str, why: str, flags: int = 0, scope: str | None = None) -> Rule:
+    return Rule(id, category, re.compile(pattern, flags), why, scope)
 
 
 _I = re.IGNORECASE
@@ -91,6 +98,15 @@ RULES: tuple[Rule, ...] = (
        "inline citation of π-Base: put it in the record's references", _I),
     _r("source-example", "source", r"\bExamples? [0-9]+", "a book example number: put it in the references", _I),
     _r("source-page", "source", r"\bpp?\. ?[0-9]+", "a page number: put it in the references"),
+    # disclaimers in a definition
+    _r("style-disclaimer", "style",
+       r"\bno\b[^.]{0,60}?\b(?:is|are)\s+(?:included|assumed|required|built\s+in)\b"
+       r"|\b(?:is|are)\s+not\s+(?:assumed|required|included)\b|\bneed\s+not\s+be\b"
+       r"|\bwe\s+do\s+not\s+(?:require|assume)\b|\bdoes\s+not\s+(?:include|require|assume)\b"
+       r"|\bunlike\s+(?:some|other|many)\s+authors\b",
+       "a disclaimer about what the definition does not assume: state the definition and stop; put "
+       "another author's extra assumption in a positive terminology note under Conventions", _I,
+       scope="definition"),
 )
 RULE_IDS = {r.id for r in RULES}
 
@@ -121,13 +137,31 @@ def _mask(text: str, pattern: re.Pattern) -> str:
     return pattern.sub(lambda m: re.sub(r"[^\n]", " ", m.group(0)), text)
 
 
+_LATER_HEADING = re.compile(r"^#{1,6} (?!Definition\b).*", re.MULTILINE)
+
+
+def _definition_section(text: str, file: str) -> str | None:
+    """The text of a property page's definition section (everything before the first heading
+    other than "Definition", later text blanked), or None for other files."""
+    if not file.replace("\\", "/").startswith("properties/"):
+        return None
+    m = _LATER_HEADING.search(text)
+    return text if m is None else text[: m.start()] + re.sub(r"[^\n]", " ", text[m.start():])
+
+
 def lint_body(body: str, file: str) -> list[Finding]:
     text = body
     for m in _MASKS:
         text = _mask(text, m)
+    definition = _definition_section(text, file)
     out = []
     for rule in RULES:
-        scan = text if rule.id == "lean-code" else _mask(text, _CODE)
+        if rule.scope == "definition":
+            if definition is None:
+                continue
+            scan = _mask(definition, _CODE)
+        else:
+            scan = text if rule.id == "lean-code" else _mask(text, _CODE)
         for m in rule.pattern.finditer(scan):
             line = scan.count("\n", 0, m.start()) + 1
             out.append(Finding(file, line, rule.id, rule.category, m.group(0), rule.why))

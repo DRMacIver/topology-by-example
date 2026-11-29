@@ -18,7 +18,10 @@ one character per property in slice order (``1`` true, ``0`` false), e.g. ``1011
 :func:`check_slice` mirrors the eventual correctness theorem: every row gets a result; a
 refutation really violates the cited theorem; a witness expression evaluates, through the
 recorded transfer theorems and base rows, to exactly the row; and the base rows are exactly the
-meet-irreducible consistent rows plus the top row. :func:`pibase_crosscheck` compares the slice
+meet-irreducible consistent rows plus the top row. It also guards the slice's theory
+(:func:`theory_projection_problems`): all the content's implications, including those through
+secondary properties, projected onto the slice's properties, must entail nothing that the
+slice's own implications do not. :func:`pibase_crosscheck` compares the slice
 with pi-Base (the theory projected by :mod:`topology_by_example.enumerate`, and the spaces' rows).
 
 CLI (``python -m topology_by_example.content``)::
@@ -57,6 +60,7 @@ from .content import (
     expr_json,
     expr_spaces,
     expr_str,
+    facts,
     grid,
     grid_problems,
     grid_totals,
@@ -298,6 +302,7 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
     for b, r in rows.items():
         if r is not None and not c.spaces[b].requires:
             have.setdefault(r, []).append(b)
+    rep.problems += theory_projection_problems(c, s)
     for r, bs in sorted(have.items()):
         if len(bs) > 1:
             rep.problems.append(f"redundant base spaces with the same row {row_str(r, n)}: {', '.join(bs)}")
@@ -312,6 +317,43 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
         if all(any(violates(u, s, r) for u in others) for r in range(1 << n) if violates(t, s, r)):
             rep.notes.append(f"implication {t.id} is implied by the others over the slice")
     return rep
+
+
+def theory_projection_problems(c: Content, s: Slice) -> list[str]:
+    """The slice's implication basis must be the whole theory of the content over the slice's
+    properties. Every ZFC implication of the content (also those mentioning properties outside the
+    slice, e.g. secondary properties) is projected onto the slice's properties with a SAT solver
+    (:func:`topology_by_example.enumerate.project`); a row consistent with the slice's implications
+    but not with the projection means that the other theorems together imply a constraint among
+    the slice's properties that the basis lacks (an error, or a missing basis theorem). One
+    problem per such constraint, naming the rows it rules out and the theorems that give it."""
+    from .enumerate import project
+    from .pibase import And, Atom, Or, PiTheorem
+
+    n = len(s.properties)
+    implications = [t for t in c.theorems.values() if t.kind == "implication" and t.zfc]
+    if all(t.properties() <= set(s.properties) for t in implications):
+        return []
+
+    def atom(lit: tuple[str, bool]) -> Atom:
+        return Atom(lit[0], lit[1])
+
+    theory = [PiTheorem(t.id, atom(t.hypotheses[0]) if len(t.hypotheses) == 1 else And(tuple(map(atom, t.hypotheses))),
+                        Or(()) if t.conclusion is None else atom(t.conclusion), (), "")
+              for t in implications]
+    proj = project(theory, [Atom(p, True) for p in s.properties])
+    extra = sorted(set(consistent_rows(c, s)) - set(proj.consistent))
+    out = []
+    for cl in proj.clauses:
+        rows = [r for r in extra if cl.violated_by(r)]
+        if rows:
+            forbids = ", ".join(literal_str((s.properties[i], v)) for i, v in cl.literals)
+            out.append(f"the content's theorems forbid {forbids} (by {', '.join(cl.theorems)}), which the slice's "
+                       f"implications allow; affected rows: {', '.join(row_str(r, n) for r in rows)}")
+    if extra and not out:  # not expected: the irredundant clauses cut out exactly the projection
+        out.append("the content's theorems rule out rows the slice's implications allow: "
+                   + ", ".join(row_str(r, n) for r in extra))
+    return out
 
 
 def _check_witness(c: Content, s: Slice, r: int, w: Witness, rep: SliceReport) -> None:
@@ -450,6 +492,10 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         t for t in c.theorems.values() if t.kind == "transfer" and t.operator in ops and t.properties() <= props
     ]
     values = [v for x in _slice_spaces(c, s) for p, v in c.spaces[x].values.items() if p in props]
+    # Theorems and facts through secondary properties that the slice's spaces depend on.
+    used = _supporting(c, s)
+    supporting = [c.theorems[t] for t in sorted(used["theorems"])]
+    fact_values = [c.spaces[x].values[p] for x, p in sorted(used["facts"])]
 
     def by_status(items) -> dict:
         return {st: sum(1 for i in items if i.status == st) for st in STATUSES}
@@ -472,9 +518,11 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
             "by_status": by_status(theorems),
         },
         "asserted_values": {"total": len(values), "by_status": by_status(values)},
+        "supporting_theorems": {"total": len(supporting), "by_status": by_status(supporting)},
+        "facts": {"total": len(fact_values), "by_status": by_status(fact_values)},
         "remaining_for_lean": {
-            "theorems": sorted(t.id for t in theorems if t.status != "lean"),
-            "values": sorted(f"{v.space}/{v.property}" for v in values if v.status != "lean"),
+            "theorems": sorted(t.id for t in theorems + supporting if t.status != "lean"),
+            "values": sorted(f"{v.space}/{v.property}" for v in values + fact_values if v.status != "lean"),
             "algorithm_correctness": "not formalised" if s.lean is None else "formalised",
         },
         "algorithm": {
@@ -489,6 +537,40 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         out["grid"] = grid_totals(sl_cells)
         out["grid_all"] = grid_totals(cells)
     return out
+
+
+def _supporting(c: Content, s: Slice) -> dict[str, set]:
+    """The theorems outside the slice's own (implications not over the slice's properties, transfer
+    theorems about other properties) and the directly proved facts (values of properties outside
+    the slice) that the slice's spaces' rows over the slice's properties depend on."""
+    props = set(s.properties)
+    own = {t.id for t in slice_theorems(c, s)} | {
+        t.id for t in c.theorems.values() if t.kind == "transfer" and t.properties() <= props}
+    theorems: set[str] = set()
+    fact_ids: set[tuple[str, str]] = set()
+    seen: set[tuple[str, str]] = set()
+
+    def visit(sid: str, pid: str) -> None:
+        if (sid, pid) in seen:
+            return
+        seen.add((sid, pid))
+        d = space_row(c, sid).derivations.get(pid)
+        if d is None:
+            return
+        if d.asserted:
+            if pid not in props:
+                fact_ids.add((sid, pid))
+            return
+        if d.theorem not in own:
+            theorems.add(d.theorem)
+        for subj, q, _ in d.premises:
+            if subj in c.spaces:
+                visit(subj, q)
+
+    for x in _slice_spaces(c, s):
+        for p in s.properties:
+            visit(x, p)
+    return {"theorems": theorems, "facts": fact_ids}
 
 
 # ---------------------------------------------------------------------------
@@ -512,7 +594,8 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
     from .content_lint import lint_content
 
     problems = validate_content(c, refs) + lint_content(c)
-    info = [f"content: {len(c.properties)} properties, {len(c.spaces)} spaces, {len(c.operators)} operators, "
+    info = [f"content: {len(c.main_properties)} main and {len(c.secondary_properties)} secondary properties, "
+            f"{len(c.spaces)} spaces, {len(c.operators)} operators, "
             f"{len(c.theorems)} theorems, {len(c.axioms)} axioms, {len(c.slices)} slices"]
     if problems:
         return problems, info
@@ -587,15 +670,23 @@ def main(argv: list[str] | None = None) -> int:
         if args.id not in c.spaces:
             ap.error(f"unknown space {args.id!r}")
         row = space_row(c, args.id)
-        for pid in c.properties:
+
+        def show(pid: str) -> None:
             d = row.derivations.get(pid)
             if d is None:
-                print(f"{pid:20} unknown")
+                print(f"  {pid:28} unknown")
             elif d.asserted:
-                print(f"{pid:20} {str(d.value).lower():6} {d.status:8} asserted")
+                print(f"  {pid:28} {str(d.value).lower():6} {d.status:8} asserted")
             else:
                 prem = ", ".join(f"{s}:{literal_str((q, v))}" for s, q, v in d.premises)
-                print(f"{pid:20} {str(d.value).lower():6} {d.status:8} by {d.theorem} from {prem}")
+                print(f"  {pid:28} {str(d.value).lower():6} {d.status:8} by {d.theorem} from {prem}")
+
+        print("row (main properties):")
+        for pid in c.main_properties:
+            show(pid)
+        print("facts (secondary properties):")
+        for cell in facts(c, args.id):
+            show(cell.property)
         return 0
     if args.slice not in c.slices:
         ap.error(f"unknown slice {args.slice!r}; known: {', '.join(c.slices)}")

@@ -11,8 +11,13 @@ generated file
 * for every theorem with status ``lean``, states it from the content (implications over an
   arbitrary space; transfer theorems over arbitrary argument spaces) and proves it by the named
   declaration, by ``lean_proof``, or by instance search (``lean: instance``);
-* for every asserted value with status ``lean``, states the property (or its negation) at the
-  space's Lean type and proves it the same way.
+* for every asserted value with status ``lean`` (of a main or a secondary property), states the
+  property (or its negation) at the space's Lean type and proves it the same way.
+
+An implication proved by a named declaration (``lean: <name>``, no ``lean_proof``) is applied to
+its hypotheses that are not type classes, in order, as explicit arguments; class hypotheses are
+found by instance search. The file opens ``Set Filter Topology Cardinal``, the context in which
+the Mathlib crosswalk's expressions are elaborated, so property expressions may use its notation.
 
 It also generates ``lean/TopologyByExample/Generated/SliceCheck.lean`` (:func:`render_slices`):
 for every slice with a hand-written Lean module ``TopologyByExample.Slices.<Id>`` (``s1`` ->
@@ -75,6 +80,8 @@ set_option linter.style.longLine false
 
 universe u
 
+open Set Filter Topology Cardinal
+
 namespace TopologyByExample.Generated.ContentCheck
 """
 
@@ -120,9 +127,16 @@ def _space_binders(vars_: list[str]) -> list[str]:
 
 
 def _implication(c: Content, t: Theorem) -> list[str]:
-    binders = _space_binders(["X"]) + [_binder(c, p, v, "X", i) for i, (p, v) in enumerate(t.hypotheses, start=1)]
+    hyps = [_binder(c, p, v, "X", i) for i, (p, v) in enumerate(t.hypotheses, start=1)]
+    binders = _space_binders(["X"]) + hyps
     concl = "False" if t.conclusion is None else _lit(c, *t.conclusion, "X")
-    return [f"example {' '.join(binders)} :", f"    {concl} :=", f"    {_proof(t.lean, t.lean_proof)}"]
+    proof = _proof(t.lean, t.lean_proof)
+    if t.lean_proof is None and t.lean != "instance":
+        # A named declaration takes the class hypotheses by instance search and the others, in
+        # order, as explicit arguments.
+        explicit = [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")]
+        proof = " ".join([proof] + explicit)
+    return [f"example {' '.join(binders)} :", f"    {concl} :=", f"    {proof}"]
 
 
 def _transfer(c: Content, t: Theorem) -> list[str]:

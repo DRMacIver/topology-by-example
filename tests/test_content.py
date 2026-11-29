@@ -10,7 +10,9 @@ from pathlib import Path
 import pytest
 
 from topology_by_example.content import (
+    all_facts,
     evaluate,
+    facts,
     expand_rule,
     grid,
     grid_problems,
@@ -33,6 +35,7 @@ from topology_by_example.slices import (
     pretty,
     row_str,
     status_rollup,
+    theory_projection_problems,
     unentailed_clauses,
 )
 
@@ -443,3 +446,119 @@ def test_fixture_lint_only_flags_the_slice_word(toy):
     from topology_by_example.content_lint import lint_content
 
     assert [p for p in lint_content(toy) if "internal-slice]" not in p] == []
+
+
+# ---------------------------------------------------------------------------
+# Secondary properties
+
+
+def _secondary(copy: Path, pid: str = "delta", lean: str = "ToyDelta X") -> None:
+    write(copy / "properties" / f"{pid}.md", f"---\nname: {pid.title()}\nrole: secondary\nlean: \"{lean}\"\n---\nA secondary property.\n")
+
+
+def _implication(copy: Path, tid: str, hyps: str, concl: str, status: str = "proved", lean: str = "") -> None:
+    write(copy / "theorems" / f"{tid}.md",
+          f"---\nname: {tid}\nkind: implication\nhypotheses: [{hyps}]\nconclusion: {concl}\nstatus: {status}\n{lean}---\nx\n")
+
+
+def test_secondary_property_schema(copy):
+    write(copy / "properties" / "delta.md", "---\nname: Delta\nrole: tertiary\n---\nx\n")
+    assert any("'role' must be one of main, secondary" in p for p in validate_content(load_content(copy)))
+    _secondary(copy)
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert list(c.main_properties) == ["alpha", "beta", "gamma"] and list(c.secondary_properties) == ["delta"]
+    # not a column of the grid, so the grid rule does not ask for it to be settled anywhere
+    cells = grid(c)
+    assert {x.property for x in cells} == {"alpha", "beta", "gamma"} and grid_problems(cells) == []
+    # a slice may list only main properties
+    write(copy / "slices" / "toy.md", "---\nname: Toy slice\nproperties: [alpha, beta, gamma, delta]\n"
+          "base_spaces: [top, s011, s110, s001]\ntop_space: top\n---\nToy slice.\n")
+    assert any("'delta' is a secondary property" in p for p in validate_content(load_content(copy)))
+
+
+def test_facts_asserted_and_derived(copy):
+    _secondary(copy)
+    _secondary(copy, "epsilon", "ToyEpsilon X")
+    _implication(copy, "delta-implies-epsilon", "delta", "epsilon")
+    write(copy / "spaces" / "s001" / "delta.md", "---\nvalue: true\nstatus: proved\n---\nToy fact.\n")
+    write(copy / "spaces" / "s011" / "epsilon.md", "---\nvalue: false\nstatus: proved\n---\nToy fact.\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    fs = facts(c, "s001")
+    assert [(x.property, x.value) for x in fs] == [("delta", "true"), ("epsilon", "true")]
+    assert fs[0].derivation.asserted and fs[1].derivation.theorem == "delta-implies-epsilon"
+    fs = facts(c, "s011")
+    assert [(x.property, x.value) for x in fs] == [("delta", "false"), ("epsilon", "false")]
+    assert facts(c, "top") == []  # nothing is known about delta or epsilon there, and nothing needs to be
+    assert {(x.space, x.property) for x in all_facts(c)} == {
+        ("s001", "delta"), ("s001", "epsilon"), ("s011", "delta"), ("s011", "epsilon")}
+    # positive facts first, then negative ones, each in content order; explicit open questions last
+    _secondary(copy, "zeta", "ToyZeta X")
+    write(copy / "spaces" / "s110" / "delta.md", "---\nvalue: false\nstatus: proved\n---\nToy fact.\n")
+    write(copy / "spaces" / "s110" / "zeta.md", "---\nvalue: true\nstatus: proved\n---\nToy fact.\n")
+    write(copy / "spaces" / "s110" / "epsilon.md", "---\nvalue: unknown\n---\nRecorded as an open question here.\n")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert [(x.property, x.value) for x in facts(c, "s110")] == [("zeta", "true"), ("delta", "false"), ("epsilon", "unknown")]
+
+
+def test_main_value_derived_through_fact(copy):
+    _secondary(copy)
+    (copy / "spaces" / "s001" / "gamma.md").unlink()
+    write(copy / "spaces" / "s001" / "delta.md", "---\nvalue: true\nstatus: proved\n---\nToy fact.\n")
+    _implication(copy, "delta-implies-gamma", "delta", "gamma")
+    c = load_content(copy)
+    assert validate_content(c) == []
+    d = space_row(c, "s001").derivations["gamma"]
+    assert d.theorem == "delta-implies-gamma" and d.premises == (("s001", "delta", True),)
+    assert check_slice(c, c.slices["toy"]).problems == []
+    r = status_rollup(c, c.slices["toy"])
+    assert r["supporting_theorems"]["total"] == 1 and r["facts"]["total"] == 1
+
+
+def test_theory_projection_guard_passes(copy):
+    # alpha => delta => beta only re-proves the slice's own alpha => beta
+    _secondary(copy)
+    _implication(copy, "alpha-implies-delta", "alpha", "delta")
+    _implication(copy, "delta-implies-beta", "delta", "beta")
+    c = load_content(copy)
+    assert theory_projection_problems(c, c.slices["toy"]) == []
+    assert check_slice(c, c.slices["toy"]).problems == []
+
+
+def test_theory_projection_guard_fails(copy):
+    # gamma => delta => beta implies gamma => beta, which the slice's implications do not
+    _secondary(copy)
+    _implication(copy, "gamma-implies-delta", "gamma", "delta")
+    _implication(copy, "delta-implies-beta", "delta", "beta")
+    c = load_content(copy)
+    probs = theory_projection_problems(c, c.slices["toy"])
+    assert len(probs) == 1
+    assert "forbid ~beta, gamma" in probs[0]
+    assert "delta-implies-beta" in probs[0] and "gamma-implies-delta" in probs[0]
+    assert probs[0].endswith("affected rows: 001")
+    assert any(p in check_slice(c, c.slices["toy"]).problems for p in probs)
+
+
+def test_render_lean_named_implication_with_non_class_hypothesis(copy):
+    _secondary(copy, "delta", "∀ s : Set X, s.Countable")
+    _implication(copy, "alpha-delta-implies-beta", "alpha, delta", "beta", "lean", "lean: Toy.foo\n")
+    text = render(load_content(copy), lean_dir=FIXTURE)
+    assert ("example (X : Type u) [TopologicalSpace X] [ToyAlpha X] (h2 : ∀ s : Set X, s.Countable) :\n"
+            "    ToyBeta X :=\n    Toy.foo h2") in text
+    assert "open Set Filter Topology Cardinal" in text
+
+
+def test_lint_flags_disclaimers_in_definitions_only():
+    from topology_by_example.content_lint import lint_body
+
+    body = ("## Definition\n\nA space is **nice** if every open cover has a countable subcover. No separation\n"
+            "axiom is included. Hausdorffness is not assumed, and a nice space need not be T₁.\n\n"
+            "## Conventions\n\n- Some authors additionally require nice spaces to be regular; such a space need\n"
+            "  not be normal.\n")
+    found = [(f.line, f.text) for f in lint_body(body, "properties/nice.md") if f.rule == "style-disclaimer"]
+    assert [t for _, t in found] == ["No separation\naxiom is included", "is not assumed", "need not be"]
+    # outside a property's definition section the same words are ordinary mathematics
+    assert not [f for f in lint_body(body, "spaces/x/index.md") if f.rule == "style-disclaimer"]
+    assert not [f for f in lint_body("A product of normal spaces need not be normal.\n", "theorems/t.md")]

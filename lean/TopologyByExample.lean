@@ -17,3 +17,6 @@ public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.OrderTopology

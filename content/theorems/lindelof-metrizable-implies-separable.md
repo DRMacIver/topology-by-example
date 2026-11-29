@@ -23,5 +23,5 @@ It is dense: a nonempty open set $U$ contains a ball $B(x, 1/n)$, and $x$ lies
 in $B(p, 1/n)$ for some $p \in D_n$, so $d(x, p) < 1/n$ and
 $p \in B(x, 1/n) \subseteq U$. $\blacksquare$
 
-With [separable-metrizable-implies-second-countable](separable-metrizable-implies-second-countable.md)
+Since [separable metrizable spaces are second countable](separable-metrizable-implies-second-countable.md),
 it follows that a Lindelöf metrizable space is second countable.

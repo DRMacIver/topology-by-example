@@ -21,6 +21,5 @@ finite intersections of a countable generating family form a countable base.
 
 ## Conventions
 
-- Older names are "completely separable" and "perfectly separable"; neither
-  has anything to do with [separable](separable.md) beyond being implied by it
-  in metrizable spaces.
+- Older names for this property are "completely separable" and "perfectly
+  separable".

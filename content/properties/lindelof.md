@@ -14,7 +14,7 @@ references:
 ## Definition
 
 A space $X$ is **Lindelöf** if every open cover of $X$ has a countable
-subcover. No separation axiom is included.
+subcover.
 
 Equivalently, every nontrivial filter with the countable intersection
 property has a cluster point. Being *hereditarily Lindelöf* (every subspace
@@ -22,6 +22,5 @@ Lindelöf) is stronger.
 
 ## Conventions
 
-- Some authors include a separation axiom, defining Lindelöf spaces to be
-  regular. Results quoted from such sources need that hypothesis checked.
+- Some authors additionally require a Lindelöf space to be regular.
 - In the Russian literature the property is called "finally compact".
