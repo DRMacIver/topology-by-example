@@ -16,14 +16,15 @@ $W^*$ onto $W^\top$ that is the identity on $W$ and sends $\infty$ to $\top$.
 
 ## Proof
 
-*$W^\top$ is compact and Hausdorff.* It is Hausdorff, as is every space with an order
-topology. Every nonempty subset $S$ of $W^\top$ has a least element, since $W$ is well
-ordered, and a least upper bound: the least element of the set of upper bounds of $S$,
-which contains $\top$. So $W^\top$ is a complete linear order, and every closed interval
-of a complete linear order is compact, by the theorem that
-[closed intervals of a conditionally complete linear order are compact](conditionally-complete-order-compact-intervals.md);
-the whole space is such an interval, from its least element to $\top$ (if $W$ is empty,
-$W^\top$ is a single point).
+*$W^\top$ is compact and Hausdorff.* It is Hausdorff, as is
+[every linearly orderable space](linearly-orderable-implies-t2.md). The order of $W^\top$
+is a well-order, since $W$ is well ordered and $\top$ is above all of $W$. So every nonempty
+subset $S$ of $W^\top$ has a least element, which is its greatest lower bound, and a least
+upper bound: the least element of the set of upper bounds of $S$, which contains $\top$. In
+particular $W^\top$ satisfies the hypothesis of the theorem that
+[closed intervals of a conditionally complete linear order are compact](conditionally-complete-order-compact-intervals.md).
+The whole space $W^\top$ is such an interval, from its least element (which is $\top$ if
+$W$ is empty) to $\top$, so it is compact.
 
 *$W$ is a subspace of $W^\top$.* For $\beta \in W$ the traces on $W$ of the rays
 $\{s : s < \beta\}$ and $\{s : s > \beta\}$ of $W^\top$ are the corresponding rays of $W$;
@@ -42,4 +43,6 @@ $\blacksquare$
 
 For example, the one-point compactification of the space $\omega_1$ of countable ordinals
 is the space $[0, \omega_1]$ of ordinals at most $\omega_1$, and that of the discrete space
-$\mathbb{N}$ is the ordinal space $[0, \omega]$.
+$\mathbb{N}$ is the ordinal space $[0, \omega]$, since the order topology of $\mathbb{N}$
+is discrete: $\{0\} = \{s : s < 1\}$ and $\{n\} = \{s : n - 1 < s < n + 1\}$ for
+$n \ge 1$.

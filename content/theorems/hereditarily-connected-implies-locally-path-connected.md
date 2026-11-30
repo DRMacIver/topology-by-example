@@ -15,8 +15,8 @@ Every [hereditarily connected](../properties/hereditarily-connected.md) space is
 
 ## Proof
 
-Let $X$ be hereditarily connected. We show that every open set $U \subseteq X$ is
-path connected; then every neighbourhood of a point contains an open, path
+Let $X$ be hereditarily connected. We show that every nonempty open set $U \subseteq X$
+is path connected; then every neighbourhood of a point contains an open, path
 connected neighbourhood of it.
 
 Let $x, y \in U$. Of any two points of a hereditarily connected space, one lies in
