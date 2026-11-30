@@ -3,7 +3,7 @@
 {% set p = rec %}
 {% block title %}{{ site.plain("problem", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Problem</p>
+{{ m.crumb("problems/index.html", "Open problems") }}
 <h1>{{ site.name("problem", rid) }}</h1>
 <dl class="facts">
   <div><dt>Status</dt><dd>{{ site.problem_status_text(p.status) }}{% if p.settled_by %}: {{ site.renderer.inline(p.settled_by, "problem " ~ rid) }}{% endif %}</dd></div>

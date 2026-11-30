@@ -125,6 +125,15 @@ DEFAULT_LITERATURE_SEARCH = "We have not found this question in the literature, 
 #: An entry of a problem's ``lean`` list: a Lean declaration the problem's page relies on, and what
 #: it proves, in one sentence of reader-facing prose.
 PROBLEM_LEAN_KEYS = frozenset({"declaration", "statement"})
+#: the front page's record (``content/home.md``): its featured items, each a link to a page
+HOME_FILE = "home.md"
+HOME_KEYS = frozenset({"featured"})
+FEATURED_KEYS = frozenset({"link", "title", "blurb"})
+#: what a featured item may link to, as a path relative to content/ (as in a body link): a page
+#: of a record, a value of a space, or a result about a space
+FEATURED_LINK_RE = re.compile(
+    r"^(?:(?:properties|theorems|operators|axioms|slices|problems)/[a-z0-9-]+\.md"
+    r"|spaces/[a-z0-9-]+/(?:index|[a-z0-9-]+|results/[a-z0-9-]+)\.md)$")
 #: Where an open problem comes from: the literature (cited in ``references``) or this project.
 PROBLEM_ORIGINS = ("literature", "here")
 PROBLEM_STATUSES = ("open", "solved-here", "solved-elsewhere")
@@ -526,6 +535,26 @@ class Problem:
 
 
 @dataclass
+class Featured:
+    """An item the front page features: a link to a page (``link``, relative to content/, as in a
+    body link), its link text (``title``) and a sentence about it (``blurb``); both may carry TeX."""
+
+    link: str
+    title: str
+    blurb: str
+
+
+@dataclass
+class Home:
+    """The front page's record, ``content/home.md``: the introduction (its body) and the featured
+    items, in order."""
+
+    featured: tuple[Featured, ...]
+    body: str
+    path: Path
+
+
+@dataclass
 class Content:
     root: Path
     properties: dict[str, Property] = field(default_factory=dict)
@@ -544,6 +573,8 @@ class Content:
     #: the canonical order of the main properties, most basic first (``content/property-order.yaml``;
     #: empty if the file is absent), which breaks ties between derivations
     property_order: list[str] = field(default_factory=list)
+    #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
+    home: Home | None = None
 
     @property
     def main_properties(self) -> dict[str, Property]:
@@ -977,6 +1008,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_conditions(c)
     _load_consistency(c)
     _load_property_order(c)
+    _load_home(c)
 
     # expand rule shorthands once operators are known
     for t in c.theorems.values():
@@ -992,6 +1024,29 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             if p.name != "README.md":
                 c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
     return c
+
+
+def _load_home(c: Content) -> None:
+    """``content/home.md``: the front page's introduction and featured items."""
+    path = c.root / HOME_FILE
+    if not path.is_file():
+        return
+    try:
+        meta, body = split_front_matter(path.read_text(encoding="utf-8"))
+        _check_keys(meta, HOME_KEYS)
+        raw = meta.get("featured") or []
+        if not isinstance(raw, list):
+            raise _Bad("'featured' must be a list of {link, title, blurb}")
+        items = []
+        for x in raw:
+            if not isinstance(x, dict) or set(x) != FEATURED_KEYS:
+                raise _Bad("each featured item must have exactly the fields link, title and blurb")
+            if not all(isinstance(v, str) and v.strip() and "\n" not in v.strip() for v in x.values()):
+                raise _Bad("a featured item's link, title and blurb are non-empty one-line strings")
+            items.append(Featured(x["link"].strip(), x["title"].strip(), x["blurb"].strip()))
+        c.home = Home(tuple(items), body, path)
+    except _Bad as exc:
+        c.problems.append(f"{HOME_FILE}: {exc}")
 
 
 CONDITIONS_FILE = "conditions.yaml"
@@ -2061,6 +2116,17 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for x in pr.lean:
             if "\n" in x.statement:
                 problems.append(f"{where}: the statement of {x.declaration} is one sentence on one line")
+
+    # the front page's featured items: each links to a page of the content, once
+    if c.home is not None:
+        seen: set[str] = set()
+        for f in c.home.featured:
+            if not FEATURED_LINK_RE.match(f.link) or not (c.root / f.link).is_file():
+                problems.append(f"{HOME_FILE}: featured link {f.link!r} is not a page of the content (a record, a "
+                                "value of a space or a result about a space, relative to content/)")
+            if f.link in seen:
+                problems.append(f"{HOME_FILE}: featured link {f.link!r} is listed twice")
+            seen.add(f.link)
 
     # references
     for record in iter_records(c):

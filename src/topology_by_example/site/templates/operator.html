@@ -3,7 +3,7 @@
 {% set o = rec %}
 {% block title %}{{ site.plain("operator", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Construction</p>
+{{ m.crumb("constructions/index.html", "Constructions") }}
 <h1>{{ site.name("operator", rid) }}</h1>
 <dl class="facts">
   <div><dt>Notation</dt><dd>{{ site.operator_formula(rid, ["X", "Y", "Z", "W"][:o.arity] if o.arity <= 4 else []) }}</dd></div>

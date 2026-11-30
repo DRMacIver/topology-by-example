@@ -3,7 +3,7 @@
 {% set sp = rec %}
 {% block title %}{{ site.plain("space", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Space</p>
+{{ m.crumb("spaces/index.html", "Spaces") }}
 <h1>{{ site.name("space", rid) }}</h1>
 {% if sp.aliases %}<p class="aliases">Also: {% for a in sp.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% if sp.operator or sp.requires %}
@@ -108,6 +108,14 @@
   <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
   </details>
   {% endfor %}
+</section>
+{% endif %}
+{% set sim = site.similar_spaces(rid) %}
+{% if sim %}
+<section aria-labelledby="similar-h">
+  <h2 id="similar-h">Spaces most like this one</h2>
+  <p>The spaces whose values in the table above differ from this space’s in the fewest properties.</p>
+  <ul class="similar">{% for o, diff in sim %}<li>{{ site.link("space", o, root) }}: {{ site.difference_html(diff, root) }}.</li>{% endfor %}</ul>
 </section>
 {% endif %}
 {{ m.references(sp) }}

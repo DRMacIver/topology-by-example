@@ -85,6 +85,8 @@ class Exclusions:
     cells_explained: list[tuple[str, str, str]] = field(default_factory=list)
     links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
     in_progress: list[str] = field(default_factory=list)  # slices in progress, left out of the build
+    #: the front page's featured items (content/home.md links) whose pages this build leaves out
+    featured: list[str] = field(default_factory=list)
 
     @property
     def rows_unexplained(self) -> list[tuple[str, str]]:
@@ -122,6 +124,8 @@ class Exclusions:
                 out += [f"  {i}: {why}" for i, why in items]
         if self.in_progress:
             out.append(f"left out {len(self.in_progress)} slice(s) in progress: {', '.join(self.in_progress)}")
+        if self.featured:
+            out.append(f"left out {len(self.featured)} featured item(s) of the front page: {', '.join(self.featured)}")
         if self.links:
             out.append(f"{len(self.links)} body link(s) to excluded items shown as plain text:")
             out += [f"  {w} -> {t}" for w, t in self.links]

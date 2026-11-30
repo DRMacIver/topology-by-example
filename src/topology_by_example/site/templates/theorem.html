@@ -3,7 +3,7 @@
 {% set t = rec %}
 {% block title %}{{ site.plain("theorem", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Theorem</p>
+{{ m.crumb("theorems/index.html", "Theorems") }}
 <h1>{{ site.name("theorem", rid) }}</h1>
 
 {% if t.kind != "general" %}<p class="statement">{{ site.statement_html(t, root) }}</p>{% endif %}

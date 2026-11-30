@@ -3,22 +3,9 @@
 {% block title %}Theorems{% endblock %}
 {% block main %}
 <h1>Theorems</h1>
-{% set ts = site.sorted_theorems() %}
-<h2>Implications</h2>
-<ul class="theorems">{% for t in ts if t.kind == "implication" %}{{ m.theorem_item(t) }}{% endfor %}</ul>
-{% for oid in site.c.operators|sort %}
-{% set ots = ts|selectattr("operator", "equalto", oid)|list %}
-{% if ots %}
-<h2>Constructions: {{ site.link("operator", oid, root) }}</h2>
-<ul class="theorems">{% for t in ots %}{{ m.theorem_item(t) }}{% endfor %}</ul>
-{% endif %}
-{% endfor %}
-{% set gts = ts|selectattr("kind", "equalto", "general")|list %}
-{% if gts %}
-<h2>General results</h2>
-<p>Results that are not implications between properties or statements about a construction: criteria, lemmas and classical theorems that proofs on other pages cite.</p>
-<ul class="theorems">{% for t in gts %}{{ m.theorem_item(t) }}{% endfor %}</ul>
-{% endif %}
-<h2>Axioms beyond ZFC</h2>
-<p>Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}axioms/index.html">registry of axioms</a>.</p>
+<p>The theorems relating the properties, each with its proof. Theorems and spaces that need more than ZFC name the axioms they assume; see the <a href="{{ root }}{{ site.page_path('axiom') }}">axioms beyond ZFC</a>.</p>
+{{ m.filter_box("theorem-list", "theorems") }}
+<div id="theorem-list">
+{{ m.theorem_groups(site.sorted_theorems(), h=2) }}
+</div>
 {% endblock %}

@@ -5,27 +5,52 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>{% block title %}{% endblock %} · {{ site.config.title }}</title>
+{# Marks the page as scripted before it is drawn, so that the controls only a script can drive
+   (the menu button, filter boxes) are laid out from the start and the no-script fallbacks are not. #}
+<script>document.documentElement.classList.add("js");</script>
 <link rel="stylesheet" href="{{ root }}static/style.css">
 <script src="{{ root }}static/site.js" defer></script>
 <!--MATHJAX-->
 </head>
-<body class="tex-ignore">
+<body class="tex-ignore{% block body_class %}{% endblock %}">
 <a class="skip" href="#main">Skip to content</a>
+{% set section = page_path.split('/')[0] %}
 <header class="site-header">
-  <nav aria-label="Site">
-    <a class="brand" href="{{ root }}index.html">{{ site.config.title }}</a>
-    <ul>
-    {% set section = page_path.split('/')[0] %}
-    {% for path, label, key in [("grid.html", "Grid", "grid.html"), ("spaces/index.html", "Spaces", "spaces"), ("properties/index.html", "Properties", "properties"), ("theorems/index.html", "Theorems", "theorems"), ("operators/index.html", "Constructions", "operators"), ("slices/index.html", "Studies", "slices"), ("axioms/index.html", "Axioms", "axioms"), ("problems/index.html", "Open problems", "problems")] + ([("lean/index.html", "Lean", "lean")] if site.lean_modules else []) + [("errata.html", "Errata", "errata.html"), ("about.html", "About", "about.html")] %}
-      <li><a href="{{ root }}{{ path }}"{% if section == key %} aria-current="{{ 'page' if page_path == path else 'true' }}"{% endif %}>{{ label }}</a></li>
-    {% endfor %}
-    </ul>
-  </nav>
+  <a class="brand" href="{{ root }}index.html"{% if page_path == "index.html" %} aria-current="page"{% endif %}>{{ site.config.title }}</a>
+  {# With a script, a button that opens and closes the menu; without one, a link to it (the menu
+     shows itself as the target of the link). Only on narrow screens. #}
+  <button type="button" class="menu-button js-only" aria-expanded="false" aria-controls="site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</button>
+  <a class="menu-link no-js-only" href="#site-nav"><span class="menu-icon" aria-hidden="true"></span>Menu</a>
 </header>
 {% if site.drafts %}
 <div class="drafts-banner" role="alert"><strong>Draft build.</strong> This build contains results not yet verified in Lean, labelled “not yet formalised”. It is for review only and must not be published.</div>
 {% endif %}
-<main id="main">
+<div class="layout">
+<nav id="site-nav" class="site-nav" aria-label="Site">
+  <div class="quick-find js-only" role="search" data-root="{{ root }}" data-index="{{ root }}static/search-index.js">
+    <label for="quick-find-input">Find a page</label>
+    <input id="quick-find-input" type="search" autocomplete="off" spellcheck="false" placeholder="A space, property, theorem…" aria-describedby="quick-find-status">
+    <p id="quick-find-status" class="sr-only" aria-live="polite"></p>
+    <ul class="quick-find-results" hidden></ul>
+  </div>
+  <ul class="nav-home"><li><a href="{{ root }}index.html"{% if page_path == "index.html" %} aria-current="page"{% endif %}>Home</a></li></ul>
+  {% for heading, items in site.nav_groups %}
+  <p class="nav-heading" id="nav-{{ heading|lower }}">{{ heading }}</p>
+  <ul aria-labelledby="nav-{{ heading|lower }}">
+  {% for x in items %}
+    {% set here = section == x.section %}
+    <li{% if here %} class="here"{% endif %}><a href="{{ root }}{{ x.path }}"{% if here %} aria-current="{{ 'page' if page_path == x.path else 'true' }}"{% endif %}>{{ x.label }}{% if x.count is not none %} <span class="nav-count">{{ x.count }}</span>{% endif %}</a>
+    {% if x.children %}
+      <ul class="nav-sub">{% for href, name in x.children %}<li><a href="{{ root }}{{ href }}"{% if page_path == href %} aria-current="page"{% endif %}>{{ name }}</a></li>{% endfor %}</ul>
+    {% endif %}
+    </li>
+  {% endfor %}
+  </ul>
+  {% endfor %}
+  <p class="no-js-only nav-close"><a href="#main">Close the menu</a></p>
+</nav>
+<div class="page">
+<main id="main" tabindex="-1">
 <!--MATHJAX-NOSCRIPT-->
 {% block main %}{% endblock %}
 </main>
@@ -33,5 +58,7 @@
   <p>Primarily AI-authored: written by Claude, Anthropic’s AI model, under the direction of David R. MacIver, who reviews it and is responsible for it. <a href="{{ root }}about.html">About the project and its sources</a>.</p>
   <p>Prose CC BY 4.0; data Apache-2.0 or CC BY 4.0; code Apache-2.0. Includes material from <a href="{{ root }}about.html#pi-base">π-Base</a> (CC BY 4.0).</p>
 </footer>
+</div>
+</div>
 </body>
 </html>

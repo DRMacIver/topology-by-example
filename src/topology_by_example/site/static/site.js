@@ -1,5 +1,8 @@
-/* Topology by Example: the filter of the combinations that occur, and the "decide a combination"
-   control. Pages are complete without this script; it only reveals and drives the controls.
+/* Topology by Example: the menu button, the listing filters and the "find a page" box, the filter
+   of the combinations that occur, and the "decide a combination" control. Pages are complete
+   without this script: every page and listing is reachable and shown in full without it, and
+   the controls only a script can drive are not shown (the page's <html> gets the class "js" from
+   an inline script in its head, before it is drawn, so nothing shifts when this one runs).
 
    The decide control has two modes, chosen at build time per study (site/build.py,
    DECIDE_LOOKUP_MAX):
@@ -164,7 +167,7 @@
     }
     if (dir === "witness") {
       out = '<span class="res res-witness">Occurs:</span> ' + (shown ? "for example " + sumHtml(m, d.bases) + "; " : "") +
-        '<a href="' + (m.listPage || "") + '#c-' + m.study + '-' + code + '">in the list</a>.';
+        '<a href="#c-' + m.study + '-' + code + '">in the list</a>.';
       if (d.kind === "expected") out = mark(m, "expected", "Expected to occur, not yet formalised") +
         awaitingHtml(m, d.awaiting) + "<br>" + out;
       return out;
@@ -278,7 +281,130 @@
     update();
   }
 
+  /* ----- the menu, listing filters and the "find a page" box */
+
+  /* Text for matching: lower case, without accents ("Lindelöf" matches "lindelof"). */
+  function fold(text) {
+    var t = String(text).toLowerCase();
+    return t.normalize ? t.normalize("NFD").replace(/[\u0300-\u036f]/g, "") : t;
+  }
+
+  function matches(haystack, query) {
+    var words = fold(query).split(/\s+/).filter(Boolean);
+    var h = fold(haystack);
+    return words.every(function (w) { return h.indexOf(w) >= 0; });
+  }
+
+  /* On narrow screens the sidebar is behind the Menu button (without a script, behind a link to it). */
+  function initMenu() {
+    var button = document.querySelector(".menu-button");
+    var nav = document.getElementById("site-nav");
+    if (!button || !nav) return;
+    nav.setAttribute("tabindex", "-1");
+    function setOpen(open, focus) {
+      nav.classList.toggle("open", open);
+      button.setAttribute("aria-expanded", open ? "true" : "false");
+      /* focus the menu itself (not its search box, which would raise a phone's keyboard): the
+         next Tab reaches its first control */
+      if (open && focus) nav.focus();
+      if (!open && focus) button.focus();
+    }
+    button.addEventListener("click", function () {
+      setOpen(button.getAttribute("aria-expanded") !== "true", true);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && nav.classList.contains("open")) setOpen(false, true);
+    });
+    /* following a link to this page's own content closes the menu */
+    nav.addEventListener("click", function (e) {
+      var a = e.target.closest ? e.target.closest("a") : null;
+      if (a && nav.classList.contains("open")) setOpen(false, false);
+    });
+  }
+
+  /* A filter box narrows the items (data-filter) of its listing; a group (data-filter-group) with
+     no item left is hidden. */
+  function initListFilter(box) {
+    var target = document.getElementById(box.getAttribute("data-filter-target"));
+    var input = box.querySelector("input");
+    var count = box.querySelector(".filter-count");
+    if (!target || !input) return;
+    var items = Array.prototype.slice.call(target.querySelectorAll("[data-filter]"));
+    var groups = Array.prototype.slice.call(target.querySelectorAll("[data-filter-group]"));
+    function apply() {
+      var q = input.value.trim();
+      var shown = 0;
+      items.forEach(function (el) {
+        var ok = !q || matches(el.getAttribute("data-filter"), q);
+        el.hidden = !ok;
+        if (ok) shown++;
+      });
+      groups.forEach(function (g) { g.hidden = !g.querySelector("[data-filter]:not([hidden])"); });
+      count.textContent = q ? (shown ? shown + " of " + items.length + " shown." : "Nothing matches.") : "";
+    }
+    input.addEventListener("input", apply);
+    apply();
+  }
+
+  /* The sidebar's "find a page" box: loads the site's index (a script, so that it works from
+     file:// too) when first used, and lists the pages whose name or other names match. */
+  var FIND_MAX = 12;
+  function initQuickFind(box) {
+    var input = box.querySelector("input");
+    var list = box.querySelector(".quick-find-results");
+    var status = box.querySelector("#quick-find-status");
+    var root = box.getAttribute("data-root") || "";
+    var loading = false;
+    function load(then) {
+      if (window.TBX_SEARCH) return then();
+      if (loading) return;
+      loading = true;
+      var s = document.createElement("script");
+      s.src = box.getAttribute("data-index");
+      s.onload = then;
+      document.head.appendChild(s);
+    }
+    function esc(t) {
+      return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; });
+    }
+    function show() {
+      var q = input.value.trim();
+      if (!q || !window.TBX_SEARCH) { list.hidden = true; list.innerHTML = ""; status.textContent = ""; return; }
+      var hits = window.TBX_SEARCH.filter(function (x) { return matches(x.n + " | " + x.a.join(" | "), q); });
+      /* names that start with the query first */
+      var fq = fold(q);
+      hits.sort(function (a, b) { return (fold(a.n).indexOf(fq) === 0 ? 0 : 1) - (fold(b.n).indexOf(fq) === 0 ? 0 : 1); });
+      list.innerHTML = hits.slice(0, FIND_MAX).map(function (x) {
+        return '<li><a href="' + esc(root + x.h) + '"><span class="qf-kind">' + esc(x.k) + "</span> " + esc(x.n) + "</a></li>";
+      }).join("") || '<li class="qf-none">Nothing matches.</li>';
+      list.hidden = false;
+      status.textContent = hits.length ? hits.length + (hits.length === 1 ? " page matches" : " pages match") +
+        (hits.length > FIND_MAX ? "; the first " + FIND_MAX + " are listed." : ".") : "Nothing matches.";
+    }
+    input.addEventListener("focus", function () { load(show); });
+    input.addEventListener("input", function () { load(show); });
+    input.addEventListener("keydown", function (e) {
+      if (e.key === "Enter") {
+        var a = list.querySelector("a");
+        if (a) { e.preventDefault(); window.location.href = a.getAttribute("href"); }
+      } else if (e.key === "ArrowDown") {
+        var first = list.querySelector("a");
+        if (first) { e.preventDefault(); first.focus(); }
+      }
+    });
+    list.addEventListener("keydown", function (e) {
+      var links = Array.prototype.slice.call(list.querySelectorAll("a"));
+      var i = links.indexOf(document.activeElement);
+      if (i < 0) return;
+      if (e.key === "ArrowDown" && i + 1 < links.length) { e.preventDefault(); links[i + 1].focus(); }
+      if (e.key === "ArrowUp") { e.preventDefault(); (i > 0 ? links[i - 1] : input).focus(); }
+    });
+  }
+
   function init() {
+    initMenu();
+    Array.prototype.forEach.call(document.querySelectorAll(".list-filter"), initListFilter);
+    Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });

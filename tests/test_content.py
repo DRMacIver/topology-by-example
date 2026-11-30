@@ -1407,3 +1407,23 @@ def test_open_cell_field_shapes(copy):
     assert validate_content(c) == [] and c.open_problems["delta-question"].literature_search == "Asked by nobody we know of."
     p.write_text(p.read_text().replace("origin: here\n", "origin: literature\n"))
     assert any("'literature_search' is for a problem of our own" in x for x in load_content(copy).problems)
+
+
+def test_home_record(copy, toy):
+    """content/home.md: the front page's introduction and featured items, validated (each links a
+    page of the content, once) and linted as prose."""
+    from topology_by_example.content_lint import lint_content
+
+    assert [f.link for f in toy.home.featured] == ["spaces/s011/index.md", "properties/beta.md", "spaces/s011/beta.md"]
+    assert toy.home.body.startswith("A toy introduction")
+    assert validate_content(toy) == []
+    home = copy / "home.md"
+    text = home.read_text(encoding="utf-8")
+    home.write_text(text.replace("properties/beta.md", "spaces/s011/index.md"), encoding="utf-8")
+    assert any("listed twice" in p for p in validate_content(load_content(copy)))
+    home.write_text(text.replace("properties/beta.md", "properties/../properties/beta.md"), encoding="utf-8")
+    assert any("is not a page of the content" in p for p in validate_content(load_content(copy)))
+    home.write_text(text.replace("A toy property", "A property in Lean"), encoding="utf-8")
+    assert any("home.md" in p and "[lean-word]" in p for p in lint_content(load_content(copy)))
+    home.write_text("---\nfeatured: [x]\nextra: 1\n---\nBody.\n", encoding="utf-8")
+    assert any(p.startswith("home.md: unknown field") for p in load_content(copy).problems)

@@ -3,7 +3,7 @@
 {% set s = rec %}
 {% block title %}{{ site.plain("slice", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Properties studied together</p>
+{{ m.crumb("studies/index.html", "Studies") }}
 <h1>{{ site.name("slice", rid) }}</h1>
 
 <section aria-labelledby="intro-h">
@@ -37,4 +37,5 @@
 </section>
 
 {{ m.references(s) }}
+{{ m.prev_next(site.study_neighbours(rid), "slice", "study") }}
 {% endblock %}

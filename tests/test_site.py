@@ -70,7 +70,7 @@ def test_every_record_has_a_page(built, lean_content):
     c = load_content(lean_content)
     out = built.out
     for d, table in (("properties", c.properties), ("spaces", c.spaces), ("theorems", c.theorems),
-                     ("operators", c.operators), ("axioms", c.axioms), ("slices", c.slices)):
+                     ("constructions", c.operators), ("axioms", c.axioms), ("studies", c.slices)):
         assert (out / d / "index.html").is_file()
         for rid in table:
             assert (out / d / f"{rid}.html").is_file(), (d, rid)
@@ -106,12 +106,12 @@ def test_study_lists_match_decide(built, lean_content):
     c = load_content(lean_content)
     s = c.slices["toy"]
     n = len(s.properties)
-    html = (built.out / "index.html").read_text(encoding="utf-8")
-    page = (built.out / "slices" / "toy.html").read_text(encoding="utf-8")
+    front = (built.out / "index.html").read_text(encoding="utf-8")
+    html = page = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
     results = {row_str(r, n): decide(c, s, r) for r in range(2 ** n)}
-    # the front page links the list of the combinations that occur on the study's page, where every
-    # one is listed once; the basic examples first, each with its own combination
-    assert not _occurring(html) and 'href="slices/toy.html#occ-toy"' in _section(html, "occurring-link")
+    # the front page lists the study and links its page, where every combination that occurs is
+    # listed once; the basic examples first, each with its own combination
+    assert not _occurring(front) and "decide-data" not in front and 'href="studies/toy.html"' in front
     occ = _occurring(page)
     assert sorted(occ) == sorted(code for code, res in results.items() if res.kind == "witness")
     basic = [row_str(base_rows(c, s)[b], n) for b in s.base_spaces]
@@ -125,11 +125,10 @@ def test_study_lists_match_decide(built, lean_content):
     # one minimal impossible combination per implication, in the decision procedure's order
     assert _impossible(html) == [e.key for e in impossible_combinations(c, s)] == ["alpha-implies-beta"]
     imp_html = _section(html, "impossible")
-    assert 'href="theorems/alpha-implies-beta.html"' in imp_html and "Alpha but not beta" in imp_html
+    assert 'href="../theorems/alpha-implies-beta.html"' in imp_html and "Alpha but not beta" in imp_html
     # the decide control: every answer embedded (a small study), and the package's answer
     m = _model(html)
     assert m["mode"] == "lookup" and set(m["answers"]) == set(results)
-    assert m["listPage"] == "slices/toy.html" and "listPage" not in _model(page)  # answers link to the list
     for code, d in m["answers"].items():
         res = results[code]
         assert d["kind"] == res.kind, code
@@ -170,11 +169,11 @@ def test_browser_decision_procedure_matches_the_package(built, built_raw, tmp_pa
 def test_computed_mode(tmp_path, lean_content):
     """Beyond the threshold the control embeds no answers; it is forced here on the small fixture."""
     res = build_site(tmp_path / "site", lean_content, SiteConfig(decide_lookup_max=-1), with_sources=False)
-    m = _model((res.out / "index.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
     assert m["mode"] == "computed" and "answers" not in m
     assert [b["id"] for b in m["bases"]] == ["top", "s011", "s110", "s001"]
     assert m["impossible"][0]["lits"] == [[0, 1], [1, 0]]
-    assert "worked out in your browser" in (res.out / "index.html").read_text(encoding="utf-8")
+    assert "worked out in your browser" in (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
     assert site_build.DECIDE_LOOKUP_MAX >= 6  # the real studies (six and seven properties) look answers up
 
 
@@ -185,18 +184,18 @@ def test_chains_of_theorems(tmp_path, monkeypatch):
     chain = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain]))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    imp = _section((res.out / "index.html").read_text(encoding="utf-8"), "impossible")
+    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "impossible")
     item = re.search(r'<li id="x-toy-alpha-implies-beta--sum-alpha">.*?</li>\s*</ul>', imp, re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
     assert item.index("theorems/alpha-implies-beta.html") < item.index("theorems/sum-alpha.html")
     assert "expected, not yet formalised" not in item
     page = (res.out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
-    assert "Combinations it rules out" in page and "slices/toy.html#x-toy-alpha-implies-beta--sum-alpha" in page
+    assert "Combinations it rules out" in page and "studies/toy.html#x-toy-alpha-implies-beta--sum-alpha" in page
     # with a theorem of the chain unformalised, the entry (and what it rules out) is expected
     chain2 = ImpossibleCombination(chain.literals, ("alpha-implies-beta", "sum-gamma"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain2]))
     res = build_site(tmp_path / "site2", content, with_sources=False)
-    imp = _section((res.out / "index.html").read_text(encoding="utf-8"), "impossible")
+    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "impossible")
     assert "expected, not yet formalised" in imp and "(awaiting theorem “Sum gamma”)" in imp
     assert {r for _, r, d, _ in res.exclusions.rows_expected if d == "refuted"} == {"100", "101"}
     # entries that do not rule out exactly the impossible combinations fail the build
@@ -288,12 +287,12 @@ def test_raw_fixture_excludes_unformalised(built_raw):
     assert {s for s, _ in ex.spaces} == {"top", "s011", "s110", "s001", "pair"}
     assert not list((out / "spaces").glob("[!i]*.html"))
     assert not (out / "theorems" / "sum-alpha.html").exists()
-    html = (out / "index.html").read_text(encoding="utf-8")
+    html = (out / "studies" / "toy.html").read_text(encoding="utf-8")
     # alpha => beta is Lean-verified, so the impossible combination is listed as a result; every
     # combination that occurs is expected (no space is Lean-verified), and links no space
     assert _impossible(html) == ["alpha-implies-beta"]
     assert "expected" not in _section(html, "impossible")
-    page = (out / "slices" / "toy.html").read_text(encoding="utf-8")
+    page = (out / "studies" / "toy.html").read_text(encoding="utf-8")
     occ = _section(page, "occurring")
     assert len(_occurring(page)) == 6 and occ.count("expected, not yet formalised") == 6
     assert "spaces/" not in occ and "nv-legend" in html
@@ -317,7 +316,7 @@ def test_partly_formalised_space_is_left_out(tmp_path):
     assert dict(ex.spaces) == {"s001": "not Lean-verified on alpha, beta",
                                "pair": "built from unlisted space(s) s001"}
     assert ex.values == [("s001/beta", "status proved")]
-    m = _model((res.out / "index.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
     assert any(d["kind"] == "expected" for d in m["answers"].values())
     for s, r, d, awaiting in ex.rows_expected:
         assert "space s001" in awaiting
@@ -350,13 +349,13 @@ def _with_open_problem(tmp_path) -> Path:
 def test_open_combinations(tmp_path):
     res = build_site(tmp_path / "site", _with_open_problem(tmp_path), with_sources=False)
     assert sorted(r for _, r in res.exclusions.rows_open) == ["000", "001"]
-    html = (res.out / "index.html").read_text(encoding="utf-8")
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
     sec = _section(html, "open-combos")
     assert "Combinations whose status is open" in sec
     # the combination the problem asks about links to it, with what is known under the extra axiom
     item = re.search(r'<li id="o-toy-toy-problem">.*?</li>\s*(?=<li|</ul>)', sec, re.S).group(0)
-    assert 'href="problems/toy-problem.html"' in item and "Gamma but neither alpha nor beta" in item
-    assert "It occurs assuming" in item and 'href="axioms/ch.html"' in item and 'href="spaces/s001ch.html"' in item
+    assert 'href="../problems/toy-problem.html"' in item and "Gamma but neither alpha nor beta" in item
+    assert "It occurs assuming" in item and 'href="../axioms/ch.html"' in item and 'href="../spaces/s001ch.html"' in item
     assert re.search(r'<li id="o-toy-000">', sec)  # an open combination no problem asks about
     # never mixed into the other lists
     assert "001" not in _occurring(html) and "000" not in _occurring(html)
@@ -377,7 +376,7 @@ def test_drafts_build(tmp_path):
     html = (out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
     assert "not yet formalised" in html
     # expected combinations still carry their mark, alongside the unformalised example
-    occ = _section((out / "slices" / "toy.html").read_text(encoding="utf-8"), "occurring")
+    occ = _section((out / "studies" / "toy.html").read_text(encoding="utf-8"), "occurring")
     assert "expected, not yet formalised" in occ and 'href="../spaces/' in occ
     assert check_site(out) == []
 
@@ -808,8 +807,8 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
     content = _with_study_in_progress(tmp_path)
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     out = res.out
-    assert not (out / "slices" / "later.html").exists()
-    assert (out / "slices" / "toy.html").is_file() and res.site.featured == "toy"
+    assert not (out / "studies" / "later.html").exists()
+    assert (out / "studies" / "toy.html").is_file() and res.site.featured == "toy"
     assert (out / "properties" / "delta.html").is_file()  # properties are always listed
     assert "delta" not in res.site.c.main_properties  # but not a column of the published grid
     assert res.exclusions.in_progress == ["later"]
@@ -819,9 +818,9 @@ def test_study_in_progress_is_left_out_of_publishing_builds(tmp_path):
 def test_study_in_progress_is_in_drafts_builds(tmp_path):
     content = _with_study_in_progress(tmp_path)
     res = build_site(tmp_path / "site", content, SiteConfig(drafts=True), with_sources=False)
-    assert (res.out / "slices" / "later.html").is_file()
+    assert (res.out / "studies" / "later.html").is_file()
     assert res.site.front_studies == ["toy"]  # the front page presents published studies only
-    assert 'href="slices/later.html"' in (res.out / "index.html").read_text(encoding="utf-8")
+    assert 'href="studies/later.html"' in (res.out / "index.html").read_text(encoding="utf-8")
     # in a drafts build the unsettled study shows open rows; --strict is about published studies
     assert res.exclusions.rows_open or res.exclusions.rows_expected
 
@@ -971,7 +970,7 @@ def test_real_chain_in_a_study(tmp_path):
     decide control (both modes)."""
     content = leanify(sf.chain_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    html = (res.out / "index.html").read_text(encoding="utf-8")
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
     assert _impossible(html) == [sf.CHAIN_KEY]
     item = re.search(rf'<li id="x-toy-{sf.CHAIN_KEY}">.*?</li>\s*</ul>', _section(html, "impossible"), re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
@@ -979,7 +978,7 @@ def test_real_chain_in_a_study(tmp_path):
     m = _model(html)
     assert m["answers"]["100"]["kind"] == "refuted" and m["impossible"][m["answers"]["100"]["imp"]]["key"] == sf.CHAIN_KEY
     page = (res.out / "theorems" / "delta-implies-beta.html").read_text(encoding="utf-8")
-    assert f"slices/toy.html#x-toy-{sf.CHAIN_KEY}" in page
+    assert f"studies/toy.html#x-toy-{sf.CHAIN_KEY}" in page
     assert not res.exclusions.unverified
     ref = str(res.site.clause_ref(sf.CHAIN_KEY, ""))
     assert ref.index("theorems/alpha-implies-delta.html") < ref.index("theorems/delta-implies-beta.html")
@@ -1002,8 +1001,8 @@ def test_open_combinations_explained_by_a_problem(tmp_path):
     assert sorted(ex.rows_explained) == [("toy", "000", "toy-problem"), ("toy", "001", "toy-problem")]
     assert ex.rows_unexplained == [] and not ex.unverified
     assert any("open because an open problem asks about them" in line for line in ex.lines())
-    sec = _section((res.out / "index.html").read_text(encoding="utf-8"), "open-combos")
-    assert re.search(r'<li id="o-toy-toy-problem">', sec) and 'href="problems/toy-problem.html"' in sec
+    sec = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "open-combos")
+    assert re.search(r'<li id="o-toy-toy-problem">', sec) and 'href="../problems/toy-problem.html"' in sec
     assert check_site(res.out) == []
     # the fixture whose open combination 000 no problem asks about still fails --strict
     with pytest.raises(SiteError, match="strict"):
@@ -1014,12 +1013,12 @@ def test_conditional_spaces_in_a_study(tmp_path):
     """A conditional space gives the open combinations an example under the problem's axiom."""
     content = leanify(sf.conditional_study(_copy_fixture(tmp_path)))
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
-    html = (res.out / "index.html").read_text(encoding="utf-8")
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
     sec = _section(html, "open-combos")
     row = re.search(r'<li class="open-row" data-combo="001">.*?</li>', sec, re.S).group(0)
-    assert "It occurs assuming" in row and 'href="axioms/toy-axiom.html"' in row
+    assert "It occurs assuming" in row and 'href="../axioms/toy-axiom.html"' in row
     # the single conditional space with exactly the combination is the example
-    assert 'href="spaces/s001.html"' in row and 'href="spaces/s011.html"' not in row
+    assert 'href="../spaces/s001.html"' in row and 'href="../spaces/s011.html"' not in row
     m = _model(html)
     ids = [b["id"] for b in m["bases"]]
     assert ids == ["top", "s011", "s110", "s001"] and m["bases"][3]["conditional"] is True
@@ -1049,7 +1048,7 @@ def test_independent_value_on_the_space_page(tmp_path):
     assert len(items) == 2
     assert "false" in items[0] and 'href="../axioms/toy-axiom.html"' in items[0] and "¬" not in items[0]
     assert "true" in items[1] and "¬" in items[1]
-    m = _model((res.out / "index.html").read_text(encoding="utf-8"))
+    m = _model((res.out / "studies" / "toy.html").read_text(encoding="utf-8"))
     assert m["conditionalWitnesses"]["001"] == {"bases": [3], "axioms": ["toy-axiom"]}
     assert check_site(res.out) == []
     # one case not in Lean: the value (and so the space) is not verified
@@ -1215,7 +1214,7 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     assert "<title>The space X^ℕ · " in s011
     assert '<span class="math">\\(\\omega_1\\)</span>' in page("spaces/s110.html")
     # the decide control's embedded model carries the typeset name (the script typesets it on insertion)
-    study = page("slices/toy.html")
+    study = page("studies/toy.html")
     # the combinations it rules out name it, typeset, in the generated sentences
     assert gd in _section(study, "impossible")
     assert "class=\\\"math\\\"" in study.split('class="decide-data"', 1)[1].split("</script>", 1)[0]
@@ -1232,3 +1231,109 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
         text = re.sub(r"<[^>]+>", " ", text)
         bad = re.search(r".{0,40}(?:\$|\\[A-Za-z(]|G_δ|X\^).{0,40}", text)
         assert bad is None, (f, bad.group(0))
+
+
+# ----- navigation, the front page and leading on
+
+
+def test_every_page_has_the_site_menu_and_landmarks(built):
+    """Every page: a skip link first, the site menu (a labelled <nav> with a no-script link to it and
+    a scripted button), one <main id="main">; the menu marks the current section."""
+    for p in built.out.rglob("*.html"):
+        html = p.read_text(encoding="utf-8")
+        assert html.index('<a class="skip" href="#main">') < html.index('<nav id="site-nav"'), p
+        assert '<button type="button" class="menu-button js-only" aria-expanded="false" aria-controls="site-nav">' in html
+        assert '<a class="menu-link no-js-only" href="#site-nav">' in html
+        assert html.count('<main id="main"') == 1
+        # the page marks itself as scripted before it is drawn (so the menu does not jump)
+        assert html.index('classList.add("js")') < html.index('<link rel="stylesheet"')
+    page = (built.out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav id="site-nav".*?</nav>', page, re.S).group(0)
+    assert re.search(r'<a href="\.\./spaces/index\.html" aria-current="true">Spaces', nav)
+    assert nav.count("aria-current") == 1
+    study = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    nav = re.search(r'<nav id="site-nav".*?</nav>', study, re.S).group(0)
+    assert 'href="../studies/toy.html" aria-current="page"' in nav  # the study itself, under Studies
+    for heading in ("Explore", "Results", "Frontier", "About"):
+        assert f'<p class="nav-heading" id="nav-{heading.lower()}">{heading}</p>' in nav
+    # a page without the menu is reported by the checker
+    (built.out / "bare.html").write_text('<html><body><main id="main"><p>x</p></main></body></html>')
+    try:
+        problems = check_site(built.out)
+        assert any("bare.html: no skip link" in x for x in problems)
+        assert any("bare.html: no site menu" in x for x in problems)
+    finally:
+        (built.out / "bare.html").unlink()
+
+
+def test_front_page_introduces_and_features(built, built_raw):
+    html = (built.out / "index.html").read_text(encoding="utf-8")
+    # the introduction is content/home.md's body, its links resolved
+    assert 'A toy introduction that links <a href="properties/alpha.html">the property alpha</a>' in html
+    # counts from the content
+    assert "<strong>5</strong> spaces" in html and "<strong>4</strong> theorems" in html
+    # ways in, then the featured items in order, each a link and a sentence
+    feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
+    assert re.findall(r'<a href="([^"]+)">', feat) == ["spaces/s011.html", "properties/beta.html",
+                                                       "spaces/s011.html#p-beta"]
+    assert '<span class="math">\\(\\beta\\)</span>' in feat
+    assert html.index('id="ways-h"') < html.index('id="featured-h"') < html.index('id="studies-h"')
+    # a featured item whose page a publishing build leaves out is dropped, and reported
+    raw = (built_raw.out / "index.html").read_text(encoding="utf-8")
+    assert "spaces/s011.html" not in raw and built_raw.exclusions.featured == ["spaces/s011/index.md", "spaces/s011/beta.md"]
+    assert not any(w == "home.md" for w, _ in built_raw.exclusions.links)
+    assert any("featured item" in x for x in built_raw.exclusions.lines())
+
+
+def test_home_record_is_validated(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    home = content / "home.md"
+    home.write_text(home.read_text().replace("spaces/s011/index.md", "spaces/nowhere/index.md"))
+    with pytest.raises(SiteError, match="featured link 'spaces/nowhere/index.md' is not a page"):
+        build_site(tmp_path / "a", content, with_sources=False)
+    home.write_text("---\nfeatured:\n  - link: properties/beta.md\n    title: T\n---\nIntro.\n")
+    with pytest.raises(SiteError, match="exactly the fields link, title and blurb"):
+        build_site(tmp_path / "b", content, with_sources=False)
+    home.unlink()  # the record is optional: no introduction, no featured items
+    res = build_site(tmp_path / "c", content, with_sources=False)
+    assert 'class="featured"' not in (res.out / "index.html").read_text(encoding="utf-8")
+
+
+def test_listings_have_filters_and_groups(built):
+    for rel, target in (("spaces/index.html", "space-list"), ("properties/index.html", "property-list"),
+                        ("theorems/index.html", "theorem-list")):
+        html = (built.out / rel).read_text(encoding="utf-8")
+        # the filter box is shown only with a script; without one, the listing shows everything
+        assert f'<div class="list-filter js-only" data-filter-target="{target}">' in html, rel
+        lst = re.search(rf'<div id="{target}">(.*)</div>', html, re.S).group(1)
+        assert "data-filter-group" in lst and " hidden" not in lst
+    spaces = (built.out / "spaces" / "index.html").read_text(encoding="utf-8")
+    assert re.findall(r'<li data-filter="([^"]+)"><a href="\.\./spaces/([a-z0-9]+)\.html"', spaces)[-1][1] == "pair"  # built, last
+    assert "Built from other spaces" in spaces
+    theorems = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Implications" in theorems and "Constructions: " in theorems
+
+
+def test_search_index(built):
+    text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")
+    assert text.startswith("window.TBX_SEARCH = ") and text.endswith(";\n")
+    index = json.loads(text[len("window.TBX_SEARCH = "):-2])
+    hrefs = {x["h"] for x in index}
+    assert {"spaces/s011.html", "properties/alpha.html", "studies/toy.html", "theorems/alpha-implies-beta.html",
+            "constructions/sum.html"} <= hrefs
+    assert all((built.out / h).is_file() for h in hrefs)
+
+
+def test_lead_on_links(built):
+    # a space page: the spaces most like it, each with how it differs
+    s011 = (built.out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    sim = re.search(r'<section aria-labelledby="similar-h">.*?</section>', s011, re.S).group(0)
+    assert "Spaces most like this one" in sim and 'href="../spaces/top.html"' in sim and "the same except that it is" in sim
+    # the breadcrumb says where a page belongs
+    assert '<nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a>' in s011
+    # a property page: examples of spaces with and without it, then its theorems
+    alpha = (built.out / "properties" / "alpha.html").read_text(encoding="utf-8")
+    ex = re.search(r'<section aria-labelledby="ex-h">.*?</section>', alpha, re.S).group(0)
+    assert "Spaces that are alpha" in ex and "Spaces that are not alpha" in ex
+    # a study page: the others, previous and next (one study here: none)
+    assert "prev-next" not in (built.out / "studies" / "toy.html").read_text(encoding="utf-8")

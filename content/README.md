@@ -1,7 +1,8 @@
 # The canonical layer
 
 `content/` is our own body of knowledge: properties, spaces, operators on spaces, theorems,
-axioms beyond ZFC, slices (studies) and open problems. Each item is a Markdown file with YAML front matter (structured
+axioms beyond ZFC, slices (studies) and open problems, plus the front page's introduction and
+featured items (`home.md`). Each item is a Markdown file with YAML front matter (structured
 fields) and a Markdown + LaTeX body (prose, in our own words). The sources under
 `data/sources/` (the second edition of *Counterexamples in Topology*, the π-Base snapshot) are
 evidence cited by this layer, never truth: every value and theorem carries a **verification
@@ -645,6 +646,35 @@ The status roll-up counts `open` rows and lists the problems that explain them
 beyond ZFC; `site build --strict` accepts a row that is open because a recorded open problem asks
 about it, and fails only on rows not yet formalised (expected) or open with no problem to explain
 them.
+
+## The front page: `home.md`
+
+`home.md` (optional) is the front page's own record: its body is the introduction, shown under the
+site's title, and its front matter lists the **featured items**, "places to start", in order:
+
+```yaml
+featured:
+  - link: spaces/sorgenfrey-plane/normal.md      # a page of the content, relative to content/
+    title: Why the Sorgenfrey plane is not normal
+    blurb: The points $(x, -x)$ with $x$ rational and ... # one sentence, exactly true of the page
+```
+
+- `link` is a path relative to `content/`, as in a body link: a record (`properties/<id>.md`,
+  `theorems/`, `operators/`, `axioms/`, `slices/`, `problems/`), a space (`spaces/<id>/index.md`),
+  one of its values (`spaces/<id>/<property>.md`, shown as that value's proof) or a result
+  (`spaces/<id>/results/<id>.md`). It must exist, and no item may be listed twice
+  (`validate_content`).
+- `title` (the link text) and `blurb` are one-line strings, which may carry inline TeX and no
+  links. Every featured item is a fact about the page it links to, so it lives here, never in a
+  template.
+- The body and every title and blurb are prose: the lint applies (no "we" for the project, no Lean,
+  no inline citations, no project vocabulary), and the body's links resolve like any body's.
+- A **publishing build drops** an item whose page it does not show (not yet verified in Lean) and
+  reports it with the other exclusions (`featured`); a link to a page that does not exist fails
+  `content check` and the build.
+
+The rest of the front page (counts, the ways in, the one-line summary of each study) is computed at
+build time.
 
 ## Lean
 

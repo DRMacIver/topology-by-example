@@ -1,4 +1,5 @@
-"""Static checks of a built site: well-formed HTML, and every internal link and anchor resolves.
+"""Static checks of a built site: well-formed HTML, every page has the site's landmarks (a skip
+link, the site menu and the main content), and every internal link and anchor resolves.
 
 Used by the build (which fails on any problem) and by the tests. Links with a scheme
 (``https:``, ``mailto:``) are not followed. A relative link must name an existing file; a link
@@ -27,9 +28,14 @@ class _Page(HTMLParser):
         self.problems: list[str] = []
         self.in_script = False
         self.text: list[str] = []
+        #: the landmarks every page has: (tag, id, aria-label, class) of each <nav>, <main> and <a>
+        #: whose href is "#main"
+        self.landmarks: list[tuple[str, str | None, str | None, str | None]] = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag in ("nav", "main") or (tag == "a" and a.get("href") == "#main"):
+            self.landmarks.append((tag, a.get("id"), a.get("aria-label"), a.get("class")))
         if a.get("id"):
             if a["id"] in self.ids:
                 self.problems.append(f"line {self.getpos()[0]}: duplicate id {a['id']!r}")
@@ -84,6 +90,22 @@ def parse_page(path: Path) -> _Page:
     return p
 
 
+def landmark_problems(page: _Page) -> list[str]:
+    """What a page lacks of the structure every page has: a skip link to ``#main`` before
+    anything else that is landmarked, the site menu (``<nav id="site-nav" aria-label="Site">``) and
+    exactly one ``<main id="main">``."""
+    out = []
+    lm = page.landmarks
+    if not lm or lm[0][0] != "a":
+        out.append('no skip link (<a href="#main">) at the start of the page')
+    if not any(t == "nav" and i == "site-nav" and label == "Site" for t, i, label, _ in lm):
+        out.append('no site menu (<nav id="site-nav" aria-label="Site">)')
+    mains = [i for t, i, _, _ in lm if t == "main"]
+    if mains != ["main"]:
+        out.append(f'needs exactly one <main id="main">, has {len(mains)}')
+    return out
+
+
 def check_site(out: Path) -> list[str]:
     out = out.resolve()
     pages = {p.resolve(): parse_page(p) for p in sorted(out.rglob("*.html"))}
@@ -91,6 +113,7 @@ def check_site(out: Path) -> list[str]:
     for path, page in pages.items():
         rel = path.relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
+        problems += [f"{rel}: {x}" for x in landmark_problems(page)]
         if _UNRENDERED.search("".join(page.text)):
             problems.append(f"{rel}: unrendered template syntax in the text")
         for href, line in page.links:

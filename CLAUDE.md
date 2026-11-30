@@ -404,16 +404,14 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
 published slice lists are demoted to secondary there, so they are not grid columns), and `--strict` means
 "every *published* slice, with its spaces, is fully verified" (open rows that a recorded open problem
-explains are allowed and shown as open). The front page shows each study's summary, impossible combinations,
-open combinations and decide control; the list of combinations that occur is on the study's page. Open problems (`problems/`) are not Lean
+explains are allowed and shown as open). Open problems (`problems/`) are not Lean
 results and appear in every build, on an "Open problems" list (grouped: from the literature, then questions of
 our own) and a page each, which lists the grid cells it asks; axioms have their own list and
 pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
 what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
 whole row is not determined by Lean-verified material, apart from explained open cells (left out entirely); body links to excluded items
-(shown as plain text). A study is never shown as a table of all 2^n rows: the front page (every published study,
-in `Site.study_order`) and each study page list its **minimal impossible combinations** (one per basis clause, as
+(shown as plain text). A study is never shown as a table of all 2^n rows: its page (under `studies/`) lists its **minimal impossible combinations** (one per basis clause, as
 the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
 supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
 first, then disjoint sums of them; filterable), and, in sections of their own, combinations that are *open* (linked to an
@@ -441,6 +439,30 @@ in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results
 `Generated/ContentCheck.lean`. The build fails if a declaration the content names is missing. Reader-facing pages
 other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
 the real-content build runs the prose lint (`SiteConfig.lint`).
+
+**Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
+`<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
+aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
+`file://`), Home, *Explore* (Spaces, Properties, the grid, Constructions), *Results* (Theorems, Studies with each study
+beneath), *Frontier* (Open problems, Axioms beyond ZFC), *About* (About, Errata, the Lean library); the current
+section and page carry `aria-current`. It is sticky on wide screens and folds behind the Menu button below 56rem.
+**It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
+is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination
+filters) are laid out from the start and hidden without a script, while the no-script fallbacks (`.no-js-only`: a
+Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden with one; nothing shifts on load.
+`check.check_site` requires on every page a skip link to `#main` first, the site menu and exactly one
+`<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
+operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
+`content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
+(from the content), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
+show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
+control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
+a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most
+`SIMILAR_MAX`, differing in at most `SIMILAR_MAX_DIFF` main properties, with the differences in words); on a property
+page, examples of spaces with and without it (`property_examples`, those proved directly first) before the full
+table, and its theorems grouped by kind; previous/next between studies. **Listings** (spaces: defined directly, then
+built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
+filter box (`.list-filter`, items `data-filter`, groups `data-filter-group`) that shows everything without a script.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build

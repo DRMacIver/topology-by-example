@@ -3,7 +3,7 @@
 {% set a = rec %}
 {% block title %}{{ site.plain("axiom", rid) }}{% endblock %}
 {% block main %}
-<p class="kind">Axiom beyond ZFC</p>
+{{ m.crumb("axioms/index.html", "Axioms beyond ZFC") }}
 <h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ site.renderer.inline(a.abbreviation, "axiom " ~ rid) }}){% endif %}</h1>
 {% if site.lean_href("axiom", rid, root) %}<p class="see-lean-line">{{ site.see_lean("axiom", rid, root, "See its statement in Lean") }}</p>{% endif %}
 <dl class="facts">

@@ -11,6 +11,7 @@ template variable, and (after writing) any internal link or anchor that does not
 from __future__ import annotations
 
 import dataclasses
+import functools
 import json
 import os
 import re
@@ -32,6 +33,7 @@ from ..content import (
     Content,
     Expr,
     Forms,
+    HOME_FILE,
     RESULTS_DIR,
     Theorem,
     all_facts,
@@ -113,6 +115,25 @@ DECIDE_LOOKUP_MAX = 8
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
              "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems"}
+#: where each kind's pages are in the built site (named as the reader meets them: a slice is a
+#: "study", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
+OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "studies"}
+
+#: The sidebar: groups of destinations, in order. Each destination is (page, label, kind whose
+#: count is shown or None); the pages of a kind's directory count as that destination's section.
+NAV_GROUPS = (
+    ("Explore", (("spaces/index.html", "Spaces", "space"), ("properties/index.html", "Properties", "property"),
+                 ("grid.html", "The grid", None), ("constructions/index.html", "Constructions", "operator"))),
+    ("Results", (("theorems/index.html", "Theorems", "theorem"), ("studies/index.html", "Studies", "slice"))),
+    ("Frontier", (("problems/index.html", "Open problems", "problem"), ("axioms/index.html", "Axioms beyond ZFC", "axiom"))),
+    ("About", (("about.html", "About this site", None), ("errata.html", "Errata", None),
+               ("lean/index.html", "The Lean library", None))),
+)
+
+#: how many "spaces most like this one" a space page lists, and the most properties they may differ in
+SIMILAR_MAX, SIMILAR_MAX_DIFF = 6, 3
+#: how many example spaces a property page names for each value before "and N more"
+EXAMPLES_MAX = 6
 
 
 @dataclass
@@ -802,7 +823,7 @@ class Site:
 
     @staticmethod
     def page_path(kind: str, rid: str | None = None) -> str:
-        d = KIND_DIRS[kind]
+        d = OUT_DIRS[kind]
         return f"{d}/index.html" if rid is None else f"{d}/{rid}.html"
 
     def record(self, kind: str, rid: str):
@@ -1824,6 +1845,134 @@ class Site:
                 examples.append((x, used))
         return {"slices": slices, "built": built, "examples": examples}
 
+    # ----- navigation, the front page, and leading on from a page
+
+    def _table(self, kind: str) -> dict:
+        return {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
+                "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
+                "problem": self.c.open_problems}[kind]
+
+    @functools.cached_property
+    def nav_groups(self) -> list[tuple[str, list[dict]]]:
+        """The sidebar (``NAV_GROUPS``): per group, its destinations, each with its page, label,
+        section (the first component of the pages that belong to it), count and, for the studies,
+        each study as a child (page, name)."""
+        out = []
+        for heading, items in NAV_GROUPS:
+            xs = []
+            for path, label, kind in items:
+                if path.startswith("lean/") and not self.lean_modules:
+                    continue
+                children = ([(self.href("slice", s), self.name("slice", s)) for s in self.study_order(self.c.slices)]
+                            if kind == "slice" else [])
+                xs.append({"path": path, "label": label, "section": path.split("/")[0],
+                           "count": len(self._table(kind)) if kind else None, "children": children})
+            out.append((heading, xs))
+        return out
+
+    @functools.cached_property
+    def counts(self) -> dict[str, int]:
+        """What the front page counts."""
+        return {"spaces": len(self.c.spaces), "properties": len(self.c.properties),
+                "main_properties": len(self.c.main_properties), "theorems": len(self.c.theorems),
+                "studies": len(self.c.slices), "constructions": len(self.c.operators),
+                "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
+                "problems": len(self.c.open_problems)}
+
+    def home_body(self, root: str) -> Markup:
+        """The front page's introduction (``content/home.md``), or nothing."""
+        home = self.all.home
+        return self.body(home.body, home.path, root) if home is not None else Markup("")
+
+    def home_featured(self) -> list[dict]:
+        """The front page's featured items (``content/home.md``) that this build shows: each with its
+        ``href`` (from the site root), ``title`` and ``blurb`` (markup). An item whose page this build
+        does not show (in a publishing build: not yet verified in Lean) is left out, and listed in
+        the exclusions."""
+        home = self.all.home
+        if home is None:
+            return []
+        out = []
+        for f in home.featured:
+            self._current_body = HOME_FILE
+            links = len(self.exclusions.links)
+            href = self.content_url(f.link)
+            del self.exclusions.links[links:]  # an excluded featured item is reported as such, below
+            if href is None:
+                raise SiteError(f"{HOME_FILE}: featured link {f.link!r} has no page")
+            if href is EXCLUDED:
+                self.exclusions.featured.append(f.link)
+                continue
+            out.append({"href": href, "title": self.renderer.inline(f.title, f"{HOME_FILE} {f.link}"),
+                        "blurb": self.renderer.inline(f.blurb, f"{HOME_FILE} {f.link}")})
+        return out
+
+    @functools.cached_property
+    def spaces_built(self) -> list[str]:
+        """The listed spaces built from others by a construction, in the order of the spaces list."""
+        return [s for s in self.space_order if self.c.spaces[s].operator]
+
+    def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
+        """The spaces most like ``sid``: those whose values of the main properties differ from its
+        values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
+        order of the spaces list), at most ``SIMILAR_MAX``; each with the differences, as (property,
+        the other space's value)."""
+        props = self.property_order
+        mine = [self.cell[(sid, p)].value for p in props]
+        out = []
+        for i, o in enumerate(self.space_order):
+            if o == sid:
+                continue
+            diff = [(p, self.cell[(o, p)].value) for p, m in zip(props, mine) if self.cell[(o, p)].value != m]
+            if len(diff) <= SIMILAR_MAX_DIFF:
+                out.append((len(diff), i, o, diff))
+        out.sort(key=lambda x: (x[0], x[1]))
+        return [(o, d) for _, _, o, d in out[:SIMILAR_MAX]]
+
+    def difference_html(self, diff: list[tuple[str, str]], root: str) -> Markup:
+        """How a space like another differs from it, from :meth:`similar_spaces`."""
+        if not diff:
+            return Markup("the same value of every property in the table")
+        if all(v in ("true", "false") for _, v in diff):
+            return Markup("the same except that it {}").format(
+                self.predicates([self._item("property", p, v == "true") for p, v in diff], root=root))
+        return Markup("the same except in {}").format(
+            _and_list([self.link("property", p, root, text=self.renderer.inline(self.prop_phrase(p), f"property {p}"))
+                       for p, _ in diff]))
+
+    def property_examples(self, pid: str, value: bool) -> tuple[list[Cell], int]:
+        """A few listed spaces with this value of a main property, those whose page proves it
+        directly first (at most ``EXAMPLES_MAX``), and how many there are in all."""
+        want = "true" if value else "false"
+        cells = [self.cell[(s, pid)] for s in self.space_order if self.cell[(s, pid)].value == want]
+        direct = [x for x in cells if x.derivation is not None and x.derivation.asserted]
+        return (direct + [x for x in cells if x not in direct])[:EXAMPLES_MAX], len(cells)
+
+    def study_neighbours(self, sid: str) -> tuple[str | None, str | None]:
+        """The studies before and after ``sid`` in :meth:`study_order`."""
+        order = self.study_order(self.c.slices)
+        i = order.index(sid)
+        return (order[i - 1] if i > 0 else None, order[i + 1] if i + 1 < len(order) else None)
+
+    def filter_text(self, kind: str, rid: str) -> str:
+        """What a listing's filter box matches an item against: its name and aliases, as text."""
+        rec = self.record(kind, rid)
+        names = [self.plain(kind, rid)] + [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]
+        return " | ".join(names)
+
+    def search_index(self) -> list[dict]:
+        """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
+        the site root)."""
+        out = []
+        for kind, label in (("space", "Space"), ("property", "Property"), ("slice", "Study"), ("theorem", "Theorem"),
+                            ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
+            ids = self.space_order if kind == "space" else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower())
+            for rid in ids:
+                rec = self.record(kind, rid)
+                out.append({"k": label, "n": self.plain(kind, rid), "h": self.href(kind, rid),
+                            "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
+        return out
+
     def axiom_uses(self, aid: str) -> dict:
         def mentions(lits) -> bool:
             return any(a.lstrip("~") == aid for a in lits)
@@ -2094,13 +2243,13 @@ class Site:
     def decide_mode(self, sid: str) -> str:
         return "lookup" if self.studies[sid].n <= self.config.decide_lookup_max else "computed"
 
-    def decide_model(self, sid: str, root: str, mode: str | None = None, list_page: str = "") -> dict:
+    def decide_model(self, sid: str, root: str, mode: str | None = None) -> dict:
         """The data the decide control needs. Both modes embed the study's minimal impossible
         combinations, basic examples and open problems (with their names and links, rendered here);
         ``lookup`` adds the package's answer for every combination, ``computed`` leaves the browser
         to work it out (``decideCombination`` in ``static/site.js``, which must agree with
-        :meth:`decision` on every combination; tested). ``list_page``: the page whose list of the
-        combinations that occur an answer links to (empty: the same page)."""
+        :meth:`decision` on every combination; tested). Answers link to the lists on the same page
+        (the study's page)."""
         s = self.full.slices[sid]
         st = self.studies[sid]
         mode = mode or self.decide_mode(sid)
@@ -2165,8 +2314,6 @@ class Site:
         }
         if cond_witnesses:
             model["conditionalWitnesses"] = cond_witnesses
-        if list_page:
-            model["listPage"] = list_page
         if mode == "lookup":
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
@@ -2259,7 +2406,7 @@ class Site:
 
     def build_pages(self) -> None:
         c = self.c
-        self.render("index.html", "index.html", study_ids=self.front_studies)
+        self.render("index.html", "index.html", study_ids=self.front_studies, featured=self.home_featured())
         self.render("about.html", "about.html")
         self.render("grid.html", "grid.html")
         self.render("errata.html", "errata.html")
@@ -2293,8 +2440,14 @@ class Site:
             written.append(p)
         static = Path(__file__).parent / "static"
         shutil.copytree(static, out / "static")
+        # the index the sidebar's "find a page" box loads when first used (a script, not JSON, so
+        # that it loads from file:// too)
+        (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
+                                        encoding="utf-8")
         return written
 
+
+SEARCH_INDEX = "static/search-index.js"
 
 _NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 

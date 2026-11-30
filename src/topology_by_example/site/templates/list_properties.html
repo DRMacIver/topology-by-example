@@ -1,24 +1,28 @@
 {% extends "base.html" %}
+{% import "_macros.html" as m with context %}
 {% block title %}Properties{% endblock %}
 {% block main %}
 <h1>Properties</h1>
-<p>The properties every space here is settled on: each space page gives each one’s value, with its proof.</p>
-<div class="table-scroll" role="region" aria-labelledby="cap" tabindex="0">
-<table class="detail">
-  <caption id="cap">The properties of the systematic tables</caption>
-  <thead><tr><th scope="col">Property</th><th scope="col">Theorems</th></tr></thead>
-  <tbody>
-  {% for p in site.property_order %}
-    <tr><th scope="row">{{ site.link("property", p, root) }}</th>
-    <td>{{ site.theorems_for_property(p)|length }}</td></tr>
-  {% endfor %}
-  </tbody>
-</table>
-</div>
+<p>Every space here is settled on each of the properties of the <a href="{{ root }}grid.html">grid</a>: its page gives each one’s value, with its proof. They are grouped by the study that works out their combinations.</p>
+{{ m.filter_box("property-list", "properties") }}
+<div id="property-list">
+{% for g, ps in site.property_groups %}
+<section data-filter-group aria-labelledby="pg-{{ g or 'other' }}">
+<h2 id="pg-{{ g or 'other' }}">{% if g %}{{ site.link("slice", g, root) }}{% else %}Other properties{% endif %}</h2>
+<ul class="item-list">
+{% for p in ps %}{% set have, total = site.property_examples(p, true) %}
+  <li data-filter="{{ site.filter_text('property', p) }}">{{ site.link("property", p, root) }} <span class="item-note">{{ total }} of the {{ site.c.spaces|length }} spaces have it; {{ site.theorems_for_property(p)|length }} theorems</span></li>
+{% endfor %}
+</ul>
+</section>
+{% endfor %}
 {% set sec = site.c.secondary_properties|sort %}
 {% if sec %}
+<section data-filter-group aria-labelledby="secondary">
 <h2 id="secondary">Properties used in proofs</h2>
-<p>Properties used along the way in proofs; they are not part of the systematic tables. A space page lists those it has under Facts.</p>
-<ul>{% for p in sec %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul>
+<p>Properties used along the way in proofs; they are not columns of the grid. A space page lists those it has under Facts.</p>
+<ul class="item-list">{% for p in sec %}<li data-filter="{{ site.filter_text('property', p) }}">{{ site.link("property", p, root) }}</li>{% endfor %}</ul>
+</section>
 {% endif %}
+</div>
 {% endblock %}

@@ -34,24 +34,23 @@
 
 {# A study's combinations: the decide control, the minimal impossible combinations, the
    combinations that occur, and those whose status is open or independent of ZFC. ``h`` is the
-   heading level of its sections. With ``occurring`` false (the front page), the combinations that
-   occur are not listed but linked on the study's own page. #}
-{% macro study(sid, h=2, occurring=true) %}
+   heading level of its sections. #}
+{% macro study(sid, h=2) %}
 {% set s = site.c.slices[sid] %}
 {% set st = site.studies[sid] %}
 {% set ss = site.study_summary(sid) %}
 {% set hx = "h" ~ h %}
 <div class="study" data-study="{{ sid }}">
-  <section class="decide" hidden aria-labelledby="decide-{{ sid }}">
+  <section class="decide js-only" aria-labelledby="decide-{{ sid }}">
     <{{ hx }} id="decide-{{ sid }}">Decide a combination</{{ hx }}>
-    <p>Set each property to see whether some space has exactly these properties{% if site.decide_mode(sid) == "lookup" %} (the answers were worked out when this site was built){% else %} (worked out in your browser by the decision procedure, from the impossible combinations{% if occurring %} and basic examples{% endif %} below{% if not occurring %} and the basic examples{% endif %}){% endif %}.</p>
+    <p>Set each property to see whether some space has exactly these properties{% if site.decide_mode(sid) == "lookup" %} (the answers were worked out when this site was built){% else %} (worked out in your browser by the decision procedure, from the impossible combinations and basic examples below){% endif %}.</p>
     <div class="toggles">
     {% for p in s.properties %}
       <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">yes</span></label>
     {% endfor %}
     </div>
     <div class="decide-out" aria-live="polite"></div>
-    <script type="application/json" class="decide-data">{{ site.decide_model(sid, root, list_page="" if occurring else root ~ site.href("slice", sid))|json_script }}</script>
+    <script type="application/json" class="decide-data">{{ site.decide_model(sid, root)|json_script }}</script>
   </section>
 
   {{ nv_legend(ss.open, ss.occurring_expected or ss.impossible_expected) }}
@@ -68,13 +67,12 @@
     </ul>
   </section>
 
-  {% if occurring %}
   <section class="occurring" aria-labelledby="occ-{{ sid }}">
     <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>
     <p>Each with a space that has exactly that combination of properties. The basic examples come first, each with its
     own combination; every other combination is realised by the {% if site.listed("operator", "sum") %}{{ site.link("operator", "sum", root, text="disjoint sum") }}{% else %}disjoint sum{% endif %} of the basic examples{% if s.top_space in site.c.spaces %} other than {{ site.link("space", s.top_space, root) }} (which has every property){% endif %}
     that have all its properties.</p>
-    <form class="filters" hidden aria-label="Filter the combinations that occur">
+    <form class="filters js-only" aria-label="Filter the combinations that occur">
       <fieldset class="f-props"><legend>Fix properties</legend>
       {% for p in s.properties %}
         <label><span>{{ site.name("property", p) }}</span>
@@ -90,12 +88,6 @@
     <ul class="occ-list">{% for o in group %}{{ occurrence(sid, o) }}{% endfor %}</ul>
     {% endfor %}
   </section>
-  {% else %}
-  <section class="occurring-link" aria-labelledby="occ-{{ sid }}">
-    <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>
-    <p>The {{ ss.basic }} basic examples and the disjoint sums of them that realise the other {{ ss.sums }} combinations are listed, each with its combination of properties, on the page for <a href="{{ root }}{{ site.href('slice', sid, 'occ-' ~ sid) }}">{{ site.name("slice", sid) }}</a>.</p>
-  </section>
-  {% endif %}
 
   {% if st.independent %}
   <section class="independent" aria-labelledby="ind-{{ sid }}">
@@ -204,7 +196,7 @@
 {% endmacro %}
 
 {% macro theorem_item(t) %}
-<li>{{ site.link("theorem", t.id, root) }} {{ site.draft_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
+<li data-filter="{{ site.filter_text('theorem', t.id) }}">{{ site.link("theorem", t.id, root) }} {{ site.draft_html(t.status) }}{% if t.axioms %} <span class="req">(assumes {% for a in t.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %})</span>{% endif %}</li>
 {% endmacro %}
 
 {# How a cell is known, linked to its proof or derivation (section id p-<property> on the space page). #}
@@ -249,5 +241,67 @@ Each answer is checked individually; the decision procedure as a whole is not ye
   {% endfor %}
   </ul>
 </section>
+{% endif %}
+{% endmacro %}
+
+{# "You are here": the listing a page belongs to, above its title. #}
+{% macro crumb(path, label) %}
+<nav class="crumbs" aria-label="Breadcrumb"><a href="{{ root }}index.html">Home</a><span class="crumb-sep" aria-hidden="true"> › </span><a href="{{ root }}{{ path }}">{{ label }}</a></nav>
+{% endmacro %}
+
+{# A box that narrows the listing ``target`` (an element id) as one types: items carry
+   ``data-filter`` (the text matched), groups of them ``data-filter-group``. Without a script it is
+   not shown, and the listing shows everything. #}
+{% macro filter_box(target, what) %}
+<div class="list-filter js-only" data-filter-target="{{ target }}">
+  <label for="filter-{{ target }}">Filter the {{ what }}</label>
+  <input id="filter-{{ target }}" type="search" autocomplete="off" spellcheck="false" placeholder="Type part of a name">
+  <p class="filter-count" aria-live="polite"></p>
+</div>
+{% endmacro %}
+
+{# Theorems in groups: implications, then those about each construction, then general results;
+   headings of level ``h``. Each group carries ``data-filter-group`` for a filter box. #}
+{% macro theorem_groups(ts, h=2, intro=true) %}
+{% set hx = "h" ~ h %}
+{% set imps = ts|selectattr("kind", "equalto", "implication")|list %}
+{% if imps %}
+<section data-filter-group aria-labelledby="tg-imp-{{ h }}">
+<{{ hx }} id="tg-imp-{{ h }}">Implications <span class="group-count">{{ imps|length }}</span></{{ hx }}>
+{% if intro %}<p>One property, or several together, implies another.</p>{% endif %}
+<ul class="theorems">{% for t in imps %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endif %}
+{% for oid in site.c.operators|sort %}
+{% set ots = ts|selectattr("operator", "equalto", oid)|list %}
+{% if ots %}
+<section data-filter-group aria-labelledby="tg-op-{{ oid }}-{{ h }}">
+<{{ hx }} id="tg-op-{{ oid }}-{{ h }}">Constructions: {{ site.link("operator", oid, root) }} <span class="group-count">{{ ots|length }}</span></{{ hx }}>
+<ul class="theorems">{% for t in ots %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endif %}
+{% endfor %}
+{% set gts = ts|selectattr("kind", "equalto", "general")|list %}
+{% if gts %}
+<section data-filter-group aria-labelledby="tg-gen-{{ h }}">
+<{{ hx }} id="tg-gen-{{ h }}">General results <span class="group-count">{{ gts|length }}</span></{{ hx }}>
+{% if intro %}<p>Results that are not implications between properties or statements about a construction: criteria, lemmas and classical theorems that proofs on other pages cite.</p>{% endif %}
+<ul class="theorems">{% for t in gts %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endif %}
+{% endmacro %}
+
+{# A study in one line: how many of its combinations occur, and how many are open or independent. #}
+{% macro study_line(sid) %}{% set ss = site.study_summary(sid) %}{{ ss.n }} properties: {{ ss.occurring }} of the {{ ss.total }} combinations occur{% if ss.occurring_expected %} (and {{ ss.occurring_expected }} expected, not yet formalised){% endif %}{% if ss.independent %}, {{ ss.independent }} {{ "is" if ss.independent == 1 else "are" }} independent of ZFC{% endif %}{% if ss.open %}, {{ ss.open }} {{ "is" if ss.open == 1 else "are" }} open{% endif %}, and the other {{ ss.total - ss.occurring_all - ss.open - ss.independent }} are impossible.{% endmacro %}
+
+{# Links to the previous and next pages of a listing in its order: ``pair`` is (previous id or
+   none, next id or none). #}
+{% macro prev_next(pair, kind, what) %}
+{% set prev, next = pair %}
+{% if prev or next %}
+<nav class="prev-next" aria-label="Previous and next {{ what }}">
+  {% if prev %}<a class="prev" href="{{ root }}{{ site.href(kind, prev) }}" rel="prev"><span class="pn-label">Previous {{ what }}</span> {{ site.name(kind, prev) }}</a>{% endif %}
+  {% if next %}<a class="next" href="{{ root }}{{ site.href(kind, next) }}" rel="next"><span class="pn-label">Next {{ what }}</span> {{ site.name(kind, next) }}</a>{% endif %}
+</nav>
 {% endif %}
 {% endmacro %}

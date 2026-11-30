@@ -259,6 +259,11 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
         # above; the rest only for mathematics outside TeX)
         findings += [f for t in display_strings(record) if t not in texts for f in lint_body(t, rel, MATH_RULES)]
         problems += _apply(findings, exemptions, used)
+    if c.home is not None:
+        # the front page: its introduction, and each featured item's title and blurb, are prose
+        rel = str(c.home.path.relative_to(c.root))
+        texts = [c.home.body] + [x for f in c.home.featured for x in (f.title, f.blurb)]
+        problems += _apply([f for t in texts for f in lint_body(t, rel)], exemptions, used)
     for name, strings in (("conditions.yaml", [x for cd in c.conditions.values() for x in _forms_strings(cd.forms)]),
                           ("consistency.yaml", [x for r in c.consistency for x in
                                                 ([r.note] if isinstance(r.note, str) else []) +

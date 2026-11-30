@@ -2,45 +2,80 @@
 {% import "_macros.html" as m with context %}
 {% block title %}Home{% endblock %}
 {% block main %}
-<section class="intro">
-  <h1>{{ site.config.title }}</h1>
-  <p class="lede">A formalised, modernised successor to Steen and Seebach’s <cite>Counterexamples in Topology</cite>.
-  For every combination of the properties in a collection studied together it gives either an example space or a
-  theorem showing that no space has that combination.</p>
-  <p><strong>Every result listed on this site is proved in Lean</strong>: each theorem, each property value of a
-  space and each combination listed below as occurring or impossible is checked by the Lean build against Mathlib
-  (<a href="{{ root }}about.html#lean">what that means</a>).</p>
-  <p>The space × property table is an index to two bodies of knowledge:
-  <a href="{{ root }}spaces/index.html">studies of individual spaces</a> and
-  <a href="{{ root }}theorems/index.html">theorems relating properties</a>.
-  The project is primarily AI-authored (<a href="{{ root }}about.html#authorship">details</a>).</p>
+{% set n = site.counts %}
+<section class="hero" aria-labelledby="hero-h">
+  <h1 id="hero-h">{{ site.config.title }}</h1>
+  <div class="lede">{{ site.home_body(root) }}</div>
+  <ul class="stats" aria-label="What is here">
+    <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.properties }}</strong> propert{{ "ies" if n.properties != 1 else "y" }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ n.theorems }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.studies }}</strong> stud{{ "ies" if n.studies != 1 else "y" }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ n.open_problems }}</strong> open problem{{ "s" if n.open_problems != 1 }}</a></li>
+  </ul>
 </section>
 
-{% if study_ids|length > 1 %}
-<nav class="study-toc" aria-label="Studies on this page">
-  <p>Properties are studied a few at a time. This page shows {{ study_ids|length }} studies:</p>
-  <ol>{% for sid in study_ids %}{% set ss = site.study_summary(sid) %}<li><a href="#study-{{ sid }}">{{ site.name("slice", sid) }}</a> <span class="muted">({{ ss.n }} properties; {{ ss.occurring }} of {{ ss.total }} combinations occur)</span></li>{% endfor %}</ol>
-</nav>
-{% endif %}
-{% for sid in study_ids %}
-{% set s = site.c.slices[sid] %}
-<section class="front-study" id="study-{{ sid }}" aria-labelledby="study-{{ sid }}-h">
-  <h2 id="study-{{ sid }}-h">{{ site.link("slice", sid, root) }}</h2>
-  <p>The properties:
-  {% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.
-  Of the {{ site.studies[sid].total }} ways of choosing which of them a space has, below are the theorems that rule
-  out those that do not occur; the page for the study lists those that occur, each with an example.</p>
-  {{ m.study_summary(sid) }}
-  <p class="algorithm-line">{{ m.algorithm(sid) }}</p>
-  {{ m.study(sid, h=3, occurring=false) }}
-  <p>The theorems about the constructions and a table of the basic examples are on the page for <a href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>.</p>
+<section class="pillars" aria-labelledby="diff-h">
+  <h2 id="diff-h">What is different here</h2>
+  <ul class="pillar-list">
+    <li><p class="pillar-title">Checked by computer</p>
+      <p>{% if site.drafts %}In a published build every result shown is proved in the Lean proof assistant; this draft build also shows results not yet proved there, labelled “not yet formalised”.{% else %}Every result shown here, each theorem and each property of each space, is proved in the Lean proof assistant and checked against its library of mathematics, Mathlib.{% endif %}
+      <a href="{{ root }}about.html#lean">What “proved in Lean” means</a></p></li>
+    <li><p class="pillar-title">Every combination</p>
+      <p>A study takes a few properties and settles every way of choosing which of them a space has: by a space with exactly that combination, or by a theorem showing that there is none.</p></li>
+    <li><p class="pillar-title">Clear about the limits</p>
+      <p>Where the answer depends on axioms beyond ZFC, both sides are given, each under its axiom; questions that are still open are listed as open problems.</p></li>
+  </ul>
+  <p class="lineage">The site grew out of Steen and Seebach’s <cite>Counterexamples in Topology</cite>, with modern definitions and corrections to the sources recorded on the <a href="{{ root }}errata.html">errata page</a>. <a href="{{ root }}about.html">More about the site</a>.</p>
 </section>
-{% endfor %}
-{% set others = site.c.slices|reject("in", study_ids)|list %}
-{% if others %}
-<section aria-labelledby="slices-h">
-  <h2 id="slices-h">Other studies</h2>
-  <ul>{% for sid in site.study_order(others) %}<li>{{ site.link("slice", sid, root) }}</li>{% endfor %}</ul>
+
+<section class="ways-in" aria-labelledby="ways-h">
+  <h2 id="ways-h">Ways in</h2>
+  <ul class="cards">
+    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('space') }}">Browse the spaces</a>
+      <p>{{ n.spaces }} space{{ "s" if n.spaces != 1 }}, each with the properties it has and a proof of each.</p></li>
+    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('property') }}">Look up a property</a>
+      <p>Its definition, the theorems about it, and which spaces have it.</p></li>
+    {% if site.c.slices %}
+    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('slice') }}">Is there a space that is … but not …?</a>
+      <p>Choose the properties a space should have and lack, and see an example or the theorem that rules it out.</p></li>
+    {% endif %}
+    <li class="card"><a class="card-link" href="{{ root }}grid.html">See everything at once</a>
+      <p>The grid: every space against every property, each entry linked to its proof.</p></li>
+    {% if site.c.open_problems %}
+    <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('problem') }}">What is not known</a>
+      <p>{% if n.open_problems %}{{ n.open_problems }} open problem{{ "s" if n.open_problems != 1 }} met along the way, with what is known about each.{% else %}Problems met along the way, and how they were solved.{% endif %}</p></li>
+    {% endif %}
+  </ul>
+</section>
+
+{% if featured %}
+<section class="featured" aria-labelledby="featured-h">
+  <h2 id="featured-h">Places to start</h2>
+  <ul class="featured-list">
+  {% for f in featured %}
+    <li><a href="{{ root }}{{ f.href }}">{{ f.title }}</a>
+      <p>{{ f.blurb }}</p></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
+{% if study_ids %}
+<section class="front-studies" aria-labelledby="studies-h">
+  <h2 id="studies-h">The studies</h2>
+  <p>Each settles every combination of a few properties. Its page lists the combinations that occur, each with an example, and those that do not, each with the theorem that rules it out, and lets you look one up.</p>
+  <ul class="study-cards">
+  {% for sid in study_ids %}{% set ss = site.study_summary(sid) %}
+    <li class="study-card" id="study-{{ sid }}"><a class="card-link" href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>
+      <p class="study-props">{% for p in site.c.slices[sid].properties %}{{ site.name("property", p) }}{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      <p class="study-count">{{ m.study_line(sid) }}</p></li>
+  {% endfor %}
+  </ul>
+  {% set others = site.c.slices|reject("in", study_ids)|list %}
+  {% if others %}
+  <p>Other studies: {% for sid in site.study_order(others) %}{{ site.link("slice", sid, root) }}{% if site.c.slices[sid].in_progress %} (in progress){% endif %}{% if not loop.last %}; {% endif %}{% endfor %}.</p>
+  {% endif %}
 </section>
 {% endif %}
 {% endblock %}

@@ -1,7 +1,9 @@
 """Data test: the real site builds from content/, every internal link resolves, every content
-record has a page, and the front page's row table agrees with the slice algorithm."""
+record has a page, the front page presents the studies and content/home.md, and each study's
+page agrees with the slice algorithm."""
 
 import html as html_lib
+import json
 import re
 from pathlib import Path
 from urllib.parse import unquote
@@ -12,6 +14,7 @@ from topology_by_example.content import CONTENT_DIR, facts, iter_records, load_c
 from topology_by_example.content_lint import RULES
 from topology_by_example.content_references import load_reference_context, record_references
 from topology_by_example.site import SiteConfig, build_site
+from topology_by_example.site import build as site_build
 from topology_by_example.site.check import check_site, external_resources
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
@@ -42,12 +45,12 @@ def test_every_record_has_a_page(built, content):
     listed; a study in progress and anything not Lean-verified is left out of a publishing build."""
     c = built.site.c
     for d, table in (("properties", content.properties), ("spaces", c.spaces),
-                     ("theorems", c.theorems), ("operators", content.operators),
-                     ("axioms", content.axioms), ("slices", c.slices), ("problems", content.open_problems)):
+                     ("theorems", c.theorems), ("constructions", content.operators),
+                     ("axioms", content.axioms), ("studies", c.slices), ("problems", content.open_problems)):
         for rid in table:
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
-        assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
+        assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
     # all four studies are published
     assert [sid for sid, s in content.slices.items() if s.in_progress] == []
     assert len(c.slices) == len(content.slices) and len(c.spaces) == len(content.spaces)  # every space is listed
@@ -58,29 +61,31 @@ def test_every_record_has_a_page(built, content):
 
 
 def test_front_page_lists(built, content):
-    """The front page presents every published study, in order; for each, its minimal impossible
-    combinations (one per implication) and a link to the study's page, which lists exactly the
-    combinations that occur, each example linking the spaces of the package's answer (a basic
-    example: the space itself)."""
+    """The front page introduces the site (from content/home.md), features its chosen items, and
+    lists every published study, in order, with its one-line summary and a link to its page; it
+    carries no study's lists or decide control. Each study's page lists exactly the combinations
+    that occur and its minimal impossible combinations, each example linking the spaces of the
+    package's answer (a basic example: the space itself)."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
     published = [sid for sid, s in content.slices.items() if not s.in_progress]
     assert built.site.front_studies == built.site.study_order(published)
-    assert re.findall(r'<section class="front-study" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
+    assert re.findall(r'<li class="study-card" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
     assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness",
                                         "separation"]  # by their order field
+    assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
         n = len(s.properties)
-        block = re.search(rf'<section class="front-study" id="study-{sid}".*?(?=<section class="front-study"|</main>)',
-                          html, re.S).group(0)
+        block = re.search(rf'<li class="study-card" id="study-{sid}">.*?</li>', html, re.S).group(0)
+        ss = built.site.study_summary(sid)
+        assert f'href="studies/{sid}.html"' in block and f"{ss['occurring']} of the {ss['total']} combinations occur" in block
         report = check_slice(content, s)
-        assert not re.findall(r'<li id="c-', block)  # the combinations that occur are on the study's page
-        assert f'href="slices/{sid}.html#occ-{sid}"' in block
-        page = (built.out / "slices" / f"{sid}.html").read_text(encoding="utf-8")
+        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
         assert sorted(occ) == sorted(witnesses), sid
-        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', block) == [e.key for e in impossible_combinations(content, s)]
+        imp = re.search(r'<section class="impossible".*?</section>', page, re.S).group(0)
+        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', imp) == [e.key for e in impossible_combinations(content, s)]
         basic = {row_str(r, n): b for b, r in base_rows(content, s).items()}
         sec = re.search(r'<section class="occurring".*?</section>', page, re.S).group(0)
         for code in occ:
@@ -89,16 +94,17 @@ def test_front_page_lists(built, content):
             want = [basic[code]] if code in basic else pretty(report.results[parse_row(s, code)].expression).split(" + ")
             assert linked == want, (sid, code)
         assert "<table" not in sec  # no wall of cells
+        assert 'class="decide' in page and "decide-data" in page
         if sid == "s1":
-            assert len(occ) == 20 and len(re.findall(r'<li id="x-', block)) == 7
+            assert len(occ) == 20 and len(re.findall(r'<li id="x-', imp)) == 7
         if sid == "countability-and-compactness":
-            assert len(occ) == 86 and len(re.findall(r'<li id="x-', block)) == 17
+            assert len(occ) == 86 and len(re.findall(r'<li id="x-', imp)) == 17
             assert built.site.decide_mode(sid) == "computed"
-            assert re.findall(r'<li class="open-row" data-combo="([01]+)"', block) == ["10100100111", "10100100110"]
+            assert re.findall(r'<li class="open-row" data-combo="([01]+)"', page) == ["10100100111", "10100100110"]
         if sid == "separation":
-            assert len(occ) == 19 and len(re.findall(r'<li id="x-', block)) == 10
+            assert len(occ) == 19 and len(re.findall(r'<li id="x-', imp)) == 10
             assert built.site.decide_mode(sid) == "computed"
-            assert len(re.findall(r'<ol class="chain">', block)) == 3  # three refutations are chains
+            assert len(re.findall(r'<ol class="chain">', imp)) == 3  # three refutations are chains
 
 
 def _drafts_site():
@@ -220,7 +226,7 @@ def test_see_it_in_lean_links_resolve(built):
     assert n > 80
     for rel in ("spaces/k-topology.html", "spaces/lexicographic-square.html", "theorems/compact-implies-sigma-compact.html",
                 "theorems/tychonoff.html", "axioms/ch.html",
-                "index.html", "slices/s1.html", "properties/lindelof.html"):
+                "studies/s1.html", "properties/lindelof.html"):
         assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
 
 
@@ -247,8 +253,8 @@ def _ref_items(html: str) -> list[str] | None:
 
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
-    kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "operators",
-             "Axiom": "axioms", "Slice": "slices", "Problem": "problems"}
+    kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
+             "Axiom": "axioms", "Slice": "studies", "Problem": "problems"}
     checked = 0
     content = built.site.c
     for rec in iter_records(content):
@@ -297,7 +303,7 @@ _UI_RULES = {"lean-word", "lean-code", "internal-slice"}
 
 def _reader_text(html: str) -> str:
     """The visible text of a page's main content, without its References section."""
-    main = html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+    main = html.split('<main id="main" tabindex="-1">', 1)[1].split("</main>", 1)[0]
     main = re.sub(r"<script.*?</script>|<noscript>.*?</noscript>", "", main, flags=re.S)
     main = re.sub(r'<section class="references".*?</section>|<div class="proof-refs">.*?</div>', "", main, flags=re.S)
     return html_lib.unescape(re.sub(r"<[^>]+>", " ", main))
@@ -317,7 +323,7 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
     assert len(pages) > 50
     for p in pages:
         html = p.read_text(encoding="utf-8")
-        main = html.split('<main id="main">', 1)[1]
+        main = html.split('<main id="main" tabindex="-1">', 1)[1]
         assert "<code>" not in main, p
         text = _reader_text(html)
         for r in rules:
@@ -381,7 +387,7 @@ def test_no_source_comparison_outside_errata(built):
 
 def test_general_theorems_and_conditions_on_pages(built):
     index = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
-    assert ">General results</h2>" in index and "theorems/tychonoff.html" in index.replace("../", "")
+    assert '>General results <span class="group-count">' in index and "theorems/tychonoff.html" in index.replace("../", "")
     page = (built.out / "theorems" / "compact-linearly-orderable-implies-complete-linearly-orderable.html")
     assert "is nonempty, " in page.read_text(encoding="utf-8")  # the side condition joins the hypotheses
     product = (built.out / "theorems" / "product-compact.html").read_text(encoding="utf-8")
@@ -402,7 +408,7 @@ def test_drafts_build(tmp_path):
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
     res = build_site(tmp_path / "drafts", config=SiteConfig(drafts=True))
     for sid in load_content(CONTENT_DIR).slices:
-        assert (res.out / "slices" / f"{sid}.html").is_file()
+        assert (res.out / "studies" / f"{sid}.html").is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
     assert "drafts-banner" in (res.out / "index.html").read_text(encoding="utf-8")
     assert res.site.front_studies[0] == "s1"
@@ -443,9 +449,9 @@ def test_merged_study_beyond_zfc(built, content):
     recorded wording."""
     site = built.site
     sid = "countability-and-compactness"
-    page = (built.out / "slices" / f"{sid}.html").read_text(encoding="utf-8")
+    page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
     sec = re.search(rf'<section class="conditional" id="conditional-{sid}".*?</section>', page, re.S).group(0)
-    text = re.sub(r"\s+([,.])", r"\1", " ".join(_reader_text(f'<main id="main">{sec}</main>').split()))
+    text = re.sub(r"\s+([,.])", r"\1", " ".join(_reader_text(f'<main id="main" tabindex="-1">{sec}</main>').split()))
     assert "Assuming \\(\\mathfrak{t} = \\aleph_1\\), both open combinations occur, so exactly the 88 combinations that contain none of the " \
            "impossible combinations occur." in text
     assert "Assuming CH, both open combinations occur" in text
@@ -470,7 +476,7 @@ def test_merged_study_beyond_zfc(built, content):
             assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
     # the axiom page lists the study that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
-    assert f'href="../slices/{sid}.html#conditional-{sid}"' in ax and "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
+    assert f'href="../studies/{sid}.html#conditional-{sid}"' in ax and "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
 
 
 def test_holding_directory_is_not_presented(built):
@@ -538,3 +544,30 @@ def test_bibliography_states_each_year_once(built):
         if bid in years:
             assert plain.count(years[bid]) == 1 and f", {years[bid]}." in plain, (bid, plain)
     assert "DOI 10.1090/S0002-9939-1981-0601748-4." in about
+
+
+def test_front_page_and_navigation(built, content):
+    """The real front page: the introduction and every featured item of content/home.md (all
+    published), counts from the content, ways in; the sidebar lists every published study."""
+    html = (built.out / "index.html").read_text(encoding="utf-8")
+    assert built.exclusions.featured == []
+    feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
+    assert len(re.findall(r"<li>", feat)) == len(content.home.featured) >= 4
+    assert f"<strong>{len(built.site.c.spaces)}</strong> spaces" in html
+    assert f"<strong>{len(built.site.c.theorems)}</strong> theorems" in html
+    nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
+    for sid in built.site.front_studies:
+        assert f'href="studies/{sid}.html"' in nav
+    assert 'href="lean/index.html"' in nav
+    # the search index names every listed space
+    text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")
+    index = json.loads(text[len("window.TBX_SEARCH = "):-2])
+    assert {x["h"] for x in index if x["k"] == "Space"} == {f"spaces/{s}.html" for s in built.site.c.spaces}
+
+
+def test_spaces_most_like_this_one(built):
+    html = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section aria-labelledby="similar-h">.*?</section>', html, re.S).group(0)
+    items = re.findall(r"<li>.*?</li>", sec, re.S)
+    assert 1 <= len(items) <= site_build.SIMILAR_MAX
+    assert all("the same" in x for x in items)
