@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.WarsawCircle"
-  module: TopologyByExample.Wip.SineCurves
+  module: TopologyByExample.Spaces.SineCurves
 forms:
   subject: the Warsaw circle
 ---

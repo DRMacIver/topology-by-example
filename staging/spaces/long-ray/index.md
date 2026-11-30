@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LongRay
-  module: TopologyByExample.Wip.LongRay
+  module: TopologyByExample.Spaces.LongRay
 references:
   - {source: steen-seebach-2e, locator: "Example 45", note: "as the long line"}
 forms:

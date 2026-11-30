@@ -72,6 +72,12 @@ and connected.
   nonempty open sets meet is locally connected.
 * `TopologyByExample.locallyConnectedSpace_of_orderTopology`: a densely ordered conditionally
   complete linear order is locally connected.
+* `TopologyByExample.locallyConnectedSpace_of_exists_linearOrder`,
+  `TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder`: a connected (path
+  connected) linearly orderable space is locally connected (locally path connected), since the
+  order-connected components of the neighbourhoods of a point form a neighbourhood basis and are
+  connected (path connected): `Set.OrdConnected.isPreconnected_of_preconnectedSpace`,
+  `Set.OrdConnected.isPathConnected_of_pathPreconnectedSpace`.
 * `TopologyByExample.totallySeparatedSpace_of_wellFoundedLT`: a well-ordered set with its order
   topology is totally separated.
 * `TopologyByExample.joinedIn_of_convex`: two points of a convex set are joined by a path in any
@@ -352,6 +358,89 @@ theorem locallyConnectedSpace_of_orderTopology {α : Type*} [ConditionallyComple
   locallyConnectedSpace_iff_connected_subsets.2 fun _ _ hU ↦
     ⟨ordConnectedComponent _ _, ordConnectedComponent_mem_nhds.2 hU,
       Set.OrdConnected.isPreconnected inferInstance, ordConnectedComponent_subset⟩
+
+/-! ### Linearly orderable spaces -/
+
+section Order
+
+variable {α : Type*} [LinearOrder α] [TopologicalSpace α] [OrderTopology α]
+
+/-- In a linear order with its order topology, the clamp `x ↦ max a (min x b)` is continuous. -/
+theorem continuous_max_min (a b : α) : Continuous fun x : α ↦ max a (min x b) :=
+  continuous_const.max (continuous_id.min continuous_const)
+
+omit [TopologicalSpace α] [OrderTopology α] in
+/-- For `a ≤ b`, the clamp `x ↦ max a (min x b)` takes the values `a` and `b`, and every value it
+takes lies in any order-connected set containing `a` and `b`. -/
+theorem range_max_min_subset {s : Set α} (hs : s.OrdConnected) {a b : α} (ha : a ∈ s) (hb : b ∈ s)
+    (hab : a ≤ b) :
+    a ∈ range (fun x : α ↦ max a (min x b)) ∧ b ∈ range (fun x : α ↦ max a (min x b)) ∧
+      range (fun x : α ↦ max a (min x b)) ⊆ s := by
+  refine ⟨⟨a, by simp [hab]⟩, ⟨b, by simp [hab]⟩, ?_⟩
+  rintro _ ⟨x, rfl⟩
+  exact hs.out ha hb ⟨le_max_left _ _, max_le hab (min_le_right _ _)⟩
+
+/-- In a preconnected linear order with its order topology, every order-connected set is
+preconnected. -/
+theorem _root_.Set.OrdConnected.isPreconnected_of_preconnectedSpace [PreconnectedSpace α]
+    {s : Set α} (hs : s.OrdConnected) : IsPreconnected s := by
+  refine isPreconnected_of_forall_pair fun a ha b hb ↦ ?_
+  rcases le_total a b with hab | hba
+  · obtain ⟨h₁, h₂, h₃⟩ := range_max_min_subset hs ha hb hab
+    exact ⟨_, h₃, h₁, h₂, isPreconnected_range (continuous_max_min a b)⟩
+  · obtain ⟨h₁, h₂, h₃⟩ := range_max_min_subset hs hb ha hba
+    exact ⟨_, h₃, h₂, h₁, isPreconnected_range (continuous_max_min b a)⟩
+
+/-- In a path preconnected linear order with its order topology, every nonempty order-connected
+set is path connected. -/
+theorem _root_.Set.OrdConnected.isPathConnected_of_pathPreconnectedSpace [PathPreconnectedSpace α]
+    {s : Set α} (hs : s.OrdConnected) (hne : s.Nonempty) : IsPathConnected s := by
+  have : Nonempty α := hne.to_subtype.map Subtype.val
+  have := PathPreconnectedSpace.pathConnectedSpace (X := α)
+  refine isPathConnected_iff.2 ⟨hne, fun a ha b hb ↦ ?_⟩
+  rcases le_total a b with hab | hba
+  · obtain ⟨h₁, h₂, h₃⟩ := range_max_min_subset hs ha hb hab
+    exact ((isPathConnected_range (continuous_max_min a b)).joinedIn a h₁ b h₂).mono h₃
+  · obtain ⟨h₁, h₂, h₃⟩ := range_max_min_subset hs hb ha hba
+    exact (((isPathConnected_range (continuous_max_min b a)).joinedIn b h₁ a h₂).mono h₃).symm
+
+/-- In a linear order with its order topology, the order-connected components at `x` of the
+neighbourhoods of `x` form a basis of the neighbourhoods of `x`. -/
+theorem hasBasis_nhds_ordConnectedComponent (x : α) :
+    (𝓝 x).HasBasis (fun s : Set α ↦ s ∈ 𝓝 x) fun s ↦ ordConnectedComponent s x :=
+  ⟨fun t ↦ ⟨fun ht ↦ ⟨t, ht, ordConnectedComponent_subset⟩,
+    fun ⟨_, hs, hst⟩ ↦ mem_of_superset (ordConnectedComponent_mem_nhds.2 hs) hst⟩⟩
+
+/-- A path preconnected linear order with its order topology is locally path connected. -/
+theorem locallyPathConnectedSpace_of_orderTopology_of_pathPreconnectedSpace
+    [PathPreconnectedSpace α] : LocallyPathConnectedSpace α :=
+  .of_bases hasBasis_nhds_ordConnectedComponent fun x _ hs ↦
+    Set.OrdConnected.isPathConnected_of_pathPreconnectedSpace inferInstance
+      ⟨x, self_mem_ordConnectedComponent.2 (mem_of_mem_nhds hs)⟩
+
+/-- A preconnected linear order with its order topology is locally connected. -/
+theorem locallyConnectedSpace_of_orderTopology_of_preconnectedSpace [PreconnectedSpace α] :
+    LocallyConnectedSpace α :=
+  locallyConnectedSpace_iff_connected_subsets.2 fun x _ hU ↦
+    ⟨ordConnectedComponent _ x, ordConnectedComponent_mem_nhds.2 hU,
+      Set.OrdConnected.isPreconnected_of_preconnectedSpace inferInstance,
+      ordConnectedComponent_subset⟩
+
+end Order
+
+/-- A path connected linearly orderable space is locally path connected. -/
+theorem locallyPathConnectedSpace_of_exists_linearOrder
+    (h : ∃ o : LinearOrder X, letI := o; OrderTopology X) [PathPreconnectedSpace X] :
+    LocallyPathConnectedSpace X := by
+  obtain ⟨o, h⟩ := h
+  exact locallyPathConnectedSpace_of_orderTopology_of_pathPreconnectedSpace
+
+/-- A connected linearly orderable space is locally connected. -/
+theorem locallyConnectedSpace_of_exists_linearOrder
+    (h : ∃ o : LinearOrder X, letI := o; OrderTopology X) [PreconnectedSpace X] :
+    LocallyConnectedSpace X := by
+  obtain ⟨o, h⟩ := h
+  exact locallyConnectedSpace_of_orderTopology_of_preconnectedSpace
 
 /-- Two points of a convex set `s` of a real topological vector space are joined by a path in any
 set `t` containing `s`. -/

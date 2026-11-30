@@ -7,7 +7,7 @@ cross_ids:
 construction: base
 lean:
   type: "TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Wip.SingleUltrafilter
+  module: TopologyByExample.Spaces.SingleUltrafilter
 references:
   - {source: steen-seebach-2e, locator: "Example 114, pp. 136–137", note: "on the positive integers, for a nonprincipal ultrafilter"}
 forms:

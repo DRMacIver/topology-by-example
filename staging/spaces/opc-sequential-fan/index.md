@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "OnePoint TopologyByExample.SequentialFan"
-  module: TopologyByExample.Wip.OpcSequentialFan
+  module: TopologyByExample.Spaces.OpcSequentialFan
 forms:
   subject: the one-point compactification of the sequential fan
 references:

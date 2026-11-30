@@ -8,7 +8,7 @@ module
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Theorems.GridProperties
-public import TopologyByExample.Wip.Fortissimo
+public import TopologyByExample.Theorems.FortissimoSpaces
 
 /-!
 # The modified Fort space

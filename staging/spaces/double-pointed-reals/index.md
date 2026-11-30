@@ -9,7 +9,7 @@ construction:
   args: [real-line, indiscrete-pair]
 lean:
   type: ℝ × WithTopology Bool ⊤
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 references:
   - {source: steen-seebach-2e, locator: "Example 62, pp. 84–85", note: "defined as the product of the real line with the two-point indiscrete space"}
 forms:

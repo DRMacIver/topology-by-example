@@ -42,6 +42,8 @@ compactification of the discrete space `ℕ`.
   linear order `W` with a least element (an instance).
 * `TopologyByExample.exists_onePoint_homeomorph_withTop_of_wellFoundedLT`: the one-point
   compactification of a well order `W` is `WithTop W`.
+* `TopologyByExample.exists_onePoint_homeomorph_withTop_of_conditionallyCompleteLinearOrderBot`:
+  the same for a conditionally complete linear order `W` with a least element.
 * `TopologyByExample.onePointHomeomorphWithTop_coe`,
   `TopologyByExample.onePointHomeomorphWithTop_infty`: the homeomorphism is the identity on `W`
   and sends `∞` to `⊤`.
@@ -113,6 +115,15 @@ for a well-ordered space `W` with its order topology there is a homeomorphism fr
 theorem exists_onePoint_homeomorph_withTop_of_wellFoundedLT [WellFoundedLT W] :
     ∃ e : OnePoint W ≃ₜ WithTop W, (∀ x : W, e x = x) ∧ e ∞ = ⊤ :=
   have := compactSpace_withTop_of_wellFoundedLT (W := W)
+  ⟨onePointHomeomorphWithTop W, onePointHomeomorphWithTop_coe, onePointHomeomorphWithTop_infty⟩
+
+/-- **The one-point compactification of a conditionally complete linear order with a least element
+is the order with a greatest element added**: if `W` is such an order with its order topology, there
+is a homeomorphism from `OnePoint W` to `WithTop W`, with its order topology, that is the identity
+on `W` and sends `∞` to `⊤`. -/
+theorem exists_onePoint_homeomorph_withTop_of_conditionallyCompleteLinearOrderBot
+    {W : Type*} [ConditionallyCompleteLinearOrderBot W] [TopologicalSpace W] [OrderTopology W] :
+    ∃ e : OnePoint W ≃ₜ WithTop W, (∀ x : W, e x = x) ∧ e ∞ = ⊤ :=
   ⟨onePointHomeomorphWithTop W, onePointHomeomorphWithTop_coe, onePointHomeomorphWithTop_infty⟩
 
 end TopologyByExample

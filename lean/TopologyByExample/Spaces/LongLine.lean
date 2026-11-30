@@ -5,7 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LongRay
+public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Theorems.LexicographicSum
 
 /-!
 # The long line

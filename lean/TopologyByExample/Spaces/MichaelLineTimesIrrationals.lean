@@ -9,7 +9,7 @@ public import Mathlib.Analysis.Normed.Group.FunctionSeries
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.MetricSpace.PiNat
 public import TopologyByExample.Theorems.Paracompactness
-public import TopologyByExample.Wip.MichaelLine
+public import TopologyByExample.Spaces.MichaelLine
 
 /-!
 # The Michael line times the irrationals

@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.CircleTwoOrigins
-  module: TopologyByExample.Wip.LinesWithOrigins
+  module: TopologyByExample.Spaces.CircleTwoOrigins
 forms:
   subject: the circle with two origins
 ---

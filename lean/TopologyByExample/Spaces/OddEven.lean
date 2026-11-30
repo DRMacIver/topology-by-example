@@ -8,10 +8,12 @@ module
 public import Mathlib.Data.Nat.Bits
 public import Mathlib.Logic.Equiv.Nat
 public import Mathlib.Topology.Constructions
+public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.WithTopology
+public import TopologyByExample.Operators.ProductTransfers
 
 /-!
-# The odd–even topology
+# The odd–even topology and the deleted integer topology
 
 The *odd–even topology* on `ℕ` is the partition topology of the pairs `{2k, 2k + 1}`: a set is
 open if and only if, with any number, it contains the other member of its pair. It is the topology
@@ -20,9 +22,15 @@ induced from the discrete topology by `n ↦ n / 2`.
 The space appears in the grid as the product of the countably infinite discrete space `ℕ` with the
 two-point indiscrete space; this file proves that the two are homeomorphic, by `(k, b) ↦ 2k + b`.
 
+The *deleted integer topology* on `ℝ \ ℤ` is likewise a partition topology, that of the intervals
+`(n, n + 1)`: it is induced from the discrete `ℤ` by `x ↦ ⌊x⌋`, and it is homeomorphic to the
+product of the discrete `ℤ` with the indiscrete topology on `(0, 1)`, by `x ↦ (⌊x⌋, x - ⌊x⌋)`.
+
 ## Main definitions
 
 * `TopologyByExample.oddEvenTopology`: the odd–even topology on `ℕ`.
+* `TopologyByExample.deletedIntegerTopology`: the deleted integer topology on
+  `TopologyByExample.DeletedInteger.Carrier`, the reals that are not integers.
 
 ## Main statements
 
@@ -30,10 +38,13 @@ two-point indiscrete space; this file proves that the two are homeomorphic, by `
 * `TopologyByExample.oddEvenHomeomorph`, `TopologyByExample.nonempty_homeomorph_oddEvenTopology`:
   the odd–even topology is homeomorphic to the product of the discrete `ℕ` with the two-point
   indiscrete space.
+* `TopologyByExample.isOpen_deletedIntegerTopology_iff`,
+  `TopologyByExample.nonempty_homeomorph_deletedIntegerTopology`: the open sets of the deleted
+  integer topology, and its homeomorphism with `ℤ × (0, 1)`, the second factor indiscrete.
 
 ## Tags
 
-odd–even topology, partition topology
+odd–even topology, deleted integer topology, partition topology
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -89,5 +100,63 @@ def oddEvenHomeomorph : ℕ × WithTopology Bool ⊤ ≃ₜ WithTopology ℕ odd
 theorem nonempty_homeomorph_oddEvenTopology :
     Nonempty (ℕ × WithTopology Bool ⊤ ≃ₜ WithTopology ℕ oddEvenTopology) :=
   ⟨oddEvenHomeomorph⟩
+
+/-! ### The deleted integer topology -/
+
+namespace DeletedInteger
+
+/-- The real numbers that are not integers. -/
+abbrev Carrier : Type := {x : ℝ // x ∉ range ((↑) : ℤ → ℝ)}
+
+/-- A real number that is not an integer has positive fractional part. -/
+theorem fract_pos (x : Carrier) : 0 < Int.fract (x : ℝ) :=
+  Int.fract_pos.2 fun h ↦ x.property ⟨_, h.symm⟩
+
+/-- `x ↦ (⌊x⌋, x - ⌊x⌋)`, a bijection from `ℝ \ ℤ` onto `ℤ × (0, 1)`. -/
+noncomputable def equiv : Carrier ≃ ℤ × Ioo (0 : ℝ) 1 where
+  toFun x := (⌊(x : ℝ)⌋, ⟨Int.fract (x : ℝ), fract_pos x, Int.fract_lt_one _⟩)
+  invFun p := ⟨p.1 + p.2, by
+    rintro ⟨m, hm⟩
+    have h := Int.fract_intCast (R := ℝ) m
+    rw [hm, Int.fract_intCast_add, Int.fract_eq_self.2 ⟨p.2.property.1.le, p.2.property.2⟩] at h
+    exact p.2.property.1.ne' h⟩
+  left_inv x := Subtype.ext (Int.floor_add_fract _)
+  right_inv := by
+    rintro ⟨n, t, ht₀, ht₁⟩
+    have hf : Int.fract t = t := Int.fract_eq_self.2 ⟨ht₀.le, ht₁⟩
+    have hfl : ⌊t⌋ = 0 := Int.floor_eq_zero_iff.2 ⟨ht₀.le, ht₁⟩
+    ext
+    · simp [Int.floor_intCast_add, hfl]
+    · simp [Int.fract_intCast_add, hf]
+
+end DeletedInteger
+
+/-- The *deleted integer topology* on `ℝ \ ℤ`: the partition topology of the intervals
+`(n, n + 1)`, induced from the discrete `ℤ` by `x ↦ ⌊x⌋`. -/
+@[instance_reducible]
+noncomputable def deletedIntegerTopology : TopologicalSpace DeletedInteger.Carrier :=
+  .induced (fun x ↦ ⌊(x : ℝ)⌋) inferInstance
+
+/-- A set is open in the deleted integer topology if and only if, with any point, it contains
+every point of the same interval `(n, n + 1)`. -/
+theorem isOpen_deletedIntegerTopology_iff {s : Set DeletedInteger.Carrier} :
+    IsOpen[deletedIntegerTopology] s ↔
+      ∀ x y : DeletedInteger.Carrier, ⌊(x : ℝ)⌋ = ⌊(y : ℝ)⌋ → x ∈ s → y ∈ s := by
+  constructor
+  · rintro ⟨t, -, rfl⟩ x y hxy hx
+    simpa [mem_preimage, ← hxy] using hx
+  · intro h
+    refine ⟨(fun x : DeletedInteger.Carrier ↦ ⌊(x : ℝ)⌋) '' s, isOpen_discrete _, ?_⟩
+    ext y
+    exact ⟨fun ⟨x, hx, hxy⟩ ↦ h x y hxy hx, fun hy ↦ ⟨y, hy, rfl⟩⟩
+
+/-- The deleted integer topology on `ℝ \ ℤ` is homeomorphic to the product of the discrete space
+`ℤ` with the indiscrete topology on `(0, 1)`. -/
+theorem nonempty_homeomorph_deletedIntegerTopology :
+    Nonempty (WithTopology DeletedInteger.Carrier deletedIntegerTopology ≃ₜ
+      ℤ × WithTopology (Ioo (0 : ℝ) 1) ⊤) :=
+  ⟨homeomorphProdOfIndiscrete (fun x : DeletedInteger.Carrier ↦ ⌊(x : ℝ)⌋)
+    (DeletedInteger.equiv.trans <| Equiv.prodCongr (Equiv.refl ℤ) (WithTopology.equiv _ ⊤).symm)
+    fun _ ↦ rfl⟩
 
 end TopologyByExample

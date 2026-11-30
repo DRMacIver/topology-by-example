@@ -8,7 +8,7 @@ construction:
   args: [sierpinski-space, sierpinski-space]
 lean:
   type: Prop × Prop
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 forms:
   subject: the square of Sierpiński space
 ---

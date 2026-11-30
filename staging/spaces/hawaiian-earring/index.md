@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.HawaiianEarring"
-  module: TopologyByExample.Wip.Earring
+  module: TopologyByExample.Spaces.Earring
 forms:
   subject: the Hawaiian earring
 ---

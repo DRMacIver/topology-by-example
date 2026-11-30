@@ -6,7 +6,7 @@ cross_ids:
 construction: base
 lean:
   type: "TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)"
-  module: TopologyByExample.Wip.FreeUltrafilterTopology
+  module: TopologyByExample.Spaces.FreeUltrafilterTopology
 forms:
   subject: the free ultrafilter topology
 ---

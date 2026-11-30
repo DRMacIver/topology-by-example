@@ -7,7 +7,7 @@ cross_ids:
 construction: base
 lean:
   type: TopologyByExample.Appert
-  module: TopologyByExample.Wip.AppertSpace
+  module: TopologyByExample.Spaces.AppertSpace
 references:
   - {source: steen-seebach-2e, locator: "Example 98, pp. 117–118", note: "on the positive integers, with $1$ as the special point"}
 forms:

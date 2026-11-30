@@ -8,7 +8,7 @@ construction:
   args: [right-order-reals, discrete-reals]
 lean:
   type: Topology.WithUpper ℝ × WithDiscreteTopology ℝ
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 forms:
   subject: the right order reals times the discrete reals
 ---
@@ -26,13 +26,13 @@ closed and is a copy of $R$, so the space is the disjoint sum of uncountably man
 Within a layer nothing can be separated: any two nonempty open subsets of a layer meet. So the
 space is [not T₁](../../theorems/product-t1.md), and it is
 [not regular](../../theorems/product-regular.md) and
-[not semiregular](../../theorems/product-discrete-second-factor-semiregular.md), but it is
-[normal](../../theorems/product-discrete-second-factor-normal.md), and even
-[completely normal](../../theorems/product-discrete-second-factor-completely-normal.md), and
-[extremally disconnected](../../theorems/product-discrete-second-factor-extremally-disconnected.md).
+[not semiregular](../../theorems/product-with-discrete-second-factor-semiregular.md), but it is
+[normal](../../theorems/product-with-discrete-second-factor-normal.md), and even
+[completely normal](../../theorems/product-with-discrete-second-factor-completely-normal.md), and
+[extremally disconnected](../../theorems/product-with-discrete-second-factor-extremally-disconnected.md).
 
 Like $R$, the space is
-[not countably paracompact](../../theorems/product-discrete-second-factor-countably-paracompact.md),
+[not countably paracompact](../../theorems/product-with-discrete-second-factor-countably-paracompact.md),
 and with uncountably many disjoint open layers it is
 [not separable](../../theorems/product-separable-second-factor.md). Yet every nonempty set has an
 accumulation point, just below any of its points: the space is

@@ -12,7 +12,7 @@ references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 9 (Burke), Example 6.4(i), p. 391"}
 lean:
   type: "TopologyByExample.MichaelLine × (ℕ → ℕ)"
-  module: TopologyByExample.Wip.MichaelLineTimesIrrationals
+  module: TopologyByExample.Spaces.MichaelLineTimesIrrationals
 ---
 ## Definition
 

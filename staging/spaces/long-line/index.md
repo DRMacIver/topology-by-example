@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LongLine
-  module: TopologyByExample.Wip.LongLine
+  module: TopologyByExample.Spaces.LongLine
 forms:
   subject: the long line
 ---

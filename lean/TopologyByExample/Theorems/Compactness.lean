@@ -38,7 +38,9 @@ second study of the project uses.
   space to a Hausdorff space, the neighbourhoods of the only preimage of a point are the
   preimages of the neighbourhoods of that point;
 * `IsSeqCompact.union`, `isSeqCompact_singleton`: a union of two sequentially compact sets, and a
-  singleton, are sequentially compact.
+  singleton, are sequentially compact;
+* `TopologyByExample.seqCompactSpace_of_compactSpace_of_countable`: a countable compact space is
+  sequentially compact (with no separation axiom).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -249,5 +251,61 @@ theorem nhds_eq_comap_of_preimage_singleton {X Y : Type*} [TopologicalSpace X]
   refine mem_comap.2 ⟨(f '' Uᶜ)ᶜ, hC.isOpen_compl.mem_nhds hy, fun z hz ↦ hUN ?_⟩
   by_contra hzU
   exact hz ⟨z, hzU, rfl⟩
+
+/-! ### Countable compact spaces -/
+
+/-- If, for every open set `U` containing `a`, only finitely many indices `n` in an infinite set
+`s` have `x n ∉ U`, then some subsequence of `x` converges to `a`. -/
+theorem exists_strictMono_tendsto_of_finite {x : ℕ → X} {a : X} {s : Set ℕ} (hs : s.Infinite)
+    (h : ∀ U, IsOpen U → a ∈ U → {n | n ∈ s ∧ x n ∉ U}.Finite) :
+    ∃ φ : ℕ → ℕ, StrictMono φ ∧ Tendsto (x ∘ φ) atTop (𝓝 a) := by
+  obtain ⟨φ, hφ, hφs⟩ := extraction_of_frequently_atTop (Nat.frequently_atTop_iff_infinite.2 hs)
+  refine ⟨φ, hφ, (nhds_basis_opens a).tendsto_right_iff.2 fun U ⟨haU, hU⟩ ↦ ?_⟩
+  have hfin : ∀ᶠ n in atTop, n ∉ {n | n ∈ s ∧ x n ∉ U} := by
+    rw [← Nat.cofinite_eq_atTop]
+    exact (h U hU haU).compl_mem_cofinite
+  filter_upwards [hφ.tendsto_atTop.eventually hfin] with n hn
+  by_contra hxn
+  exact hn ⟨hφs n, hxn⟩
+
+/-- A countable compact space is sequentially compact. No separation axiom is assumed. -/
+theorem seqCompactSpace_of_compactSpace_of_countable [CompactSpace X] [Countable X] :
+    SeqCompactSpace X := by
+  refine ⟨fun x _ ↦ ?_⟩
+  by_contra hcon
+  push Not at hcon
+  have : Nonempty X := ⟨x 0⟩
+  obtain ⟨e, he⟩ := exists_surjective_nat X
+  -- For every point `a` and every infinite set of indices, some open set containing `a` misses
+  -- infinitely many of the terms with those indices.
+  have step : ∀ (a : X) (s : Set ℕ), s.Infinite →
+      ∃ U, IsOpen U ∧ a ∈ U ∧ {n | n ∈ s ∧ x n ∉ U}.Infinite := by
+    intro a s hs
+    by_contra hU
+    push Not at hU
+    obtain ⟨φ, hφ, hlim⟩ := exists_strictMono_tendsto_of_finite hs hU
+    exact hcon a (mem_univ a) φ hφ hlim
+  choose! U hUo hUa hUinf using step
+  -- The nested infinite sets of indices.
+  let S : ℕ → Set ℕ := fun k ↦
+    Nat.rec (motive := fun _ ↦ Set ℕ) univ (fun k s ↦ {n | n ∈ s ∧ x n ∉ U (e k) s}) k
+  have hSsucc : ∀ k, S (k + 1) = {n | n ∈ S k ∧ x n ∉ U (e k) (S k)} := fun _ ↦ rfl
+  have hSinf : ∀ k, (S k).Infinite := by
+    intro k
+    induction k with
+    | zero => exact infinite_univ
+    | succ k ih => rw [hSsucc]; exact hUinf _ _ ih
+  have hSanti : Antitone S :=
+    antitone_nat_of_succ_le fun k ↦ by rw [hSsucc]; exact fun n hn ↦ hn.1
+  obtain ⟨t, ht⟩ := isCompact_univ.elim_finite_subcover (fun k ↦ U (e k) (S k))
+    (fun k ↦ hUo _ _ (hSinf k)) fun y _ ↦ by
+      obtain ⟨k, rfl⟩ := he y
+      exact mem_iUnion.2 ⟨k, hUa _ _ (hSinf k)⟩
+  obtain ⟨n, hn⟩ := (hSinf (t.sup id + 1)).nonempty
+  obtain ⟨k, hk, hxk⟩ := mem_iUnion₂.1 (ht (mem_univ (x n)))
+  have hkn : n ∈ S (k + 1) :=
+    hSanti (Nat.succ_le_succ (Finset.le_sup (f := id) hk)) hn
+  rw [hSsucc] at hkn
+  exact hkn.2 hxk
 
 end TopologyByExample

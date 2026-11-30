@@ -10,7 +10,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedTychonoffPlank"
-  module: TopologyByExample.Wip.DeletedTychonoffPlank
+  module: TopologyByExample.Spaces.DeletedTychonoffPlank
 references:
   - {source: engelking, locator: "Problem 3.12.20(a), p. 237", note: 'calls this space the Tychonoff plank'}
 forms:

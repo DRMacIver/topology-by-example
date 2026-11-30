@@ -9,7 +9,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OpenLongRay
-  module: TopologyByExample.Wip.LongRay
+  module: TopologyByExample.Spaces.LongRay
 forms:
   subject: the open long ray
 ---

@@ -5,12 +5,18 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Order.UpperLowerSetTopology
+public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.Product
+public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
-# Products with an indiscrete factor, and the factors of a product
+# Products with an indiscrete or a discrete factor, and the factors of a product
 
 If `Y` is indiscrete, the open sets of `X × Y` are exactly the sets `U ×ˢ univ` with `U` open in
 `X`: the first projection `X × Y → X` is inducing, and it is surjective when `Y` is nonempty. A
@@ -19,7 +25,20 @@ U`), so every property defined from the lattice of open sets passes both ways al
 this for Lindelöfness, extremal disconnectedness, countable paracompactness and being of second
 category, and deduce the corresponding statements for `X × Y`. Moreover, when `Y` has two distinct
 points, every point `(x, y)` of `X × Y` is in the closure of its twin `(x, y')`, so every nonempty
-set of `X × Y` has an accumulation point and `X × Y` is limit point compact.
+set of `X × Y` has an accumulation point and `X × Y` is limit point compact. Normality passes to
+the domain of a surjective inducing map, and complete and perfect normality to the domain of any
+inducing map, so `X × Y` is normal, completely normal or perfectly normal if and only if `X` is.
+
+If `D` is discrete, `X × D` is homeomorphic to the disjoint sum of `|D|` copies of `X`, and when
+`D` is nonempty each copy is an open and closed subspace. So for normality, complete and perfect
+normality, semiregularity, extremal disconnectedness, paracompactness and countable
+paracompactness, `X × D` and `D × X` have the property if and only if `X` has it.
+
+Two lemmas identify spaces defined by an induced topology with products: if the topology of `X` is
+induced by `f : X → Y`, and `e : X ≃ Y × Z` has first component `f` with `Z` indiscrete, then `e`
+is a homeomorphism. And the product of two upper set (Alexandrov) topologies is the upper set
+topology of the product order; in particular a subset of `D × Prop`, for `D` discrete and `Prop`
+the Sierpiński space, is open exactly when with each `(d, False)` it contains `(d, True)`.
 
 Separately, a separable, first countable or second countable product of two spaces has the property
 in each factor whose companion is nonempty, and likewise for discreteness: the projection onto a
@@ -41,6 +60,17 @@ They complement the transfer results of `Operators/Product.lean`.
   `TopologyByExample.extremallyDisconnected_prod_iff_of_indiscreteTopology`,
   `TopologyByExample.countablyParacompactSpace_prod_iff_of_indiscreteTopology`,
   `TopologyByExample.not_isMeagre_univ_prod_iff_of_indiscreteTopology`;
+* `Topology.IsInducing.normalSpace_of_surjective`,
+  `TopologyByExample.normalSpace_prod_iff_of_indiscreteTopology`,
+  `TopologyByExample.completelyNormalSpace_prod_iff_of_indiscreteTopology`,
+  `TopologyByExample.perfectlyNormalSpace_prod_iff_of_indiscreteTopology`;
+* `TopologyByExample.Homeomorph.sigmaEquivProdOfDiscrete`: `(Σ _ : D, X) ≃ₜ D × X` for discrete
+  `D`;
+* `TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right` and `_left`, and likewise for
+  `completelyNormalSpace`, `perfectlyNormalSpace`, `semiregularSpace`, `extremallyDisconnected`,
+  `paracompactSpace` and `countablyParacompactSpace`;
+* `Topology.IsUpperSet.prod`, `TopologyByExample.isOpen_prod_prop_iff`;
+* `TopologyByExample.homeomorphProdOfIndiscrete`, `TopologyByExample.homeomorphOfInduced`;
 * `TopologyByExample.separableSpace_of_prod_left`,
   `TopologyByExample.firstCountableTopology_of_prod_left`,
   `TopologyByExample.secondCountableTopology_of_prod_left`,
@@ -48,8 +78,9 @@ They complement the transfer results of `Operators/Product.lean`.
 
 ## Tags
 
-product, indiscrete, inducing map, Lindelöf, extremally disconnected, countably paracompact,
-meagre, separable, first countable, second countable, discrete
+product, indiscrete, discrete, inducing map, Lindelöf, extremally disconnected, countably
+paracompact, meagre, separable, first countable, second countable, normal, completely normal,
+perfectly normal, semiregular, paracompact, upper set topology
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -172,6 +203,14 @@ theorem countablyParacompactSpace_iff_of_surjective (hf : IsInducing f) (hs : Su
       obtain ⟨b, hb, hab⟩ := hvu ha
       exact hf.mem_of_isOpen_of_eq (hU'o u hu) hab hb
 
+/-- The domain of a surjective inducing map into a normal space is normal. -/
+theorem normalSpace_of_surjective [NormalSpace X] (hf : IsInducing f) (hs : Surjective f) :
+    NormalSpace X' where
+  normal s t hs' ht' hst := by
+    obtain ⟨s₀, hs₀, rfl⟩ := hf.isClosed_iff.1 hs'
+    obtain ⟨t₀, ht₀, rfl⟩ := hf.isClosed_iff.1 ht'
+    exact (normal_separation hs₀ ht₀ (hst.of_preimage hs)).preimage hf.continuous
+
 end Topology.IsInducing
 
 namespace TopologyByExample
@@ -243,7 +282,217 @@ theorem not_isMeagre_univ_prod_iff_of_indiscreteTopology [Nonempty Y] :
     ¬IsMeagre (univ : Set (X × Y)) ↔ ¬IsMeagre (univ : Set X) :=
   (isInducing_fst_of_indiscreteTopology.isMeagre_univ_iff_of_surjective Prod.fst_surjective).not
 
+/-- If `Y` is indiscrete and nonempty, `X × Y` is normal if and only if `X` is. -/
+theorem normalSpace_prod_iff_of_indiscreteTopology [Nonempty Y] :
+    NormalSpace (X × Y) ↔ NormalSpace X :=
+  ⟨fun _ ↦ normalSpace_of_normalSpace_prod_left (Y := Y), fun _ ↦
+    isInducing_fst_of_indiscreteTopology.normalSpace_of_surjective Prod.fst_surjective⟩
+
+/-- If `Y` is indiscrete and nonempty, `X × Y` is completely normal if and only if `X` is. -/
+theorem completelyNormalSpace_prod_iff_of_indiscreteTopology [Nonempty Y] :
+    CompletelyNormalSpace (X × Y) ↔ CompletelyNormalSpace X :=
+  ⟨fun _ ↦ completelyNormalSpace_of_completelyNormalSpace_prod_left (Y := Y), fun _ ↦
+    isInducing_fst_of_indiscreteTopology.completelyNormalSpace⟩
+
+/-- If `Y` is indiscrete and nonempty, `X × Y` is perfectly normal if and only if `X` is. -/
+theorem perfectlyNormalSpace_prod_iff_of_indiscreteTopology [Nonempty Y] :
+    PerfectlyNormalSpace (X × Y) ↔ PerfectlyNormalSpace X :=
+  ⟨fun _ ↦ perfectlyNormalSpace_of_perfectlyNormalSpace_prod_left (Y := Y), fun _ ↦
+    isInducing_fst_of_indiscreteTopology.perfectlyNormalSpace⟩
+
 end Indiscrete
+
+/-! ### Products with a discrete factor -/
+
+namespace Homeomorph
+
+/-- If `D` is discrete, the disjoint sum of copies of `X` indexed by `D` is homeomorphic to
+`D × X`. -/
+def sigmaEquivProdOfDiscrete (D X : Type*) [TopologicalSpace D] [DiscreteTopology D]
+    [TopologicalSpace X] : (Σ _ : D, X) ≃ₜ D × X where
+  toEquiv := Equiv.sigmaEquivProd D X
+  continuous_toFun := continuous_sigma fun _ ↦ continuous_const.prodMk continuous_id
+  continuous_invFun := continuous_prod_of_discrete_left.2 fun d ↦ by
+    exact continuous_sigmaMk (σ := fun _ : D ↦ X) (i := d)
+
+end Homeomorph
+
+section Discrete
+
+/-- If `Y` is discrete, `X × Y` is homeomorphic to the disjoint sum of copies of `X` indexed by
+`Y`. -/
+private def prodHomeomorphSigmaRight [DiscreteTopology Y] : X × Y ≃ₜ Σ _ : Y, X :=
+  (_root_.Homeomorph.prodComm X Y).trans (Homeomorph.sigmaEquivProdOfDiscrete Y X).symm
+
+/-- If `X` is discrete, `X × Y` is homeomorphic to the disjoint sum of copies of `Y` indexed by
+`X`. -/
+private def prodHomeomorphSigmaLeft [DiscreteTopology X] : X × Y ≃ₜ Σ _ : X, Y :=
+  (Homeomorph.sigmaEquivProdOfDiscrete X Y).symm
+
+/-- If `Y` is discrete and nonempty, `X × Y` is normal if and only if `X` is. -/
+theorem normalSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y] [Nonempty Y] :
+    NormalSpace (X × Y) ↔ NormalSpace X := by
+  rw [Homeomorph.normalSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)).normalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is normal if and only if `Y` is. -/
+theorem normalSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X] [Nonempty X] :
+    NormalSpace (X × Y) ↔ NormalSpace Y := by
+  rw [Homeomorph.normalSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)).normalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is completely normal if and only if `X` is. -/
+theorem completelyNormalSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y]
+    [Nonempty Y] : CompletelyNormalSpace (X × Y) ↔ CompletelyNormalSpace X := by
+  rw [Homeomorph.completelyNormalSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ (IsEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)).isInducing.completelyNormalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is completely normal if and only if `Y` is. -/
+theorem completelyNormalSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X]
+    [Nonempty X] : CompletelyNormalSpace (X × Y) ↔ CompletelyNormalSpace Y := by
+  rw [Homeomorph.completelyNormalSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ (IsEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)).isInducing.completelyNormalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is perfectly normal if and only if `X` is. -/
+theorem perfectlyNormalSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y]
+    [Nonempty Y] : PerfectlyNormalSpace (X × Y) ↔ PerfectlyNormalSpace X := by
+  rw [Homeomorph.perfectlyNormalSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ (IsEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)).isInducing.perfectlyNormalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is perfectly normal if and only if `Y` is. -/
+theorem perfectlyNormalSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X]
+    [Nonempty X] : PerfectlyNormalSpace (X × Y) ↔ PerfectlyNormalSpace Y := by
+  rw [Homeomorph.perfectlyNormalSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ (IsEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)).isInducing.perfectlyNormalSpace, fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is semiregular if and only if `X` is. -/
+theorem semiregularSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y] [Nonempty Y] :
+    SemiregularSpace (X × Y) ↔ SemiregularSpace X := by
+  rw [Homeomorph.semiregularSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ .of_isOpenEmbedding (IsOpenEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)), fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is semiregular if and only if `Y` is. -/
+theorem semiregularSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X] [Nonempty X] :
+    SemiregularSpace (X × Y) ↔ SemiregularSpace Y := by
+  rw [Homeomorph.semiregularSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ .of_isOpenEmbedding (IsOpenEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)), fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is extremally disconnected if and only if `X` is. -/
+theorem extremallyDisconnected_prod_iff_of_discreteTopology_right [DiscreteTopology Y]
+    [Nonempty Y] : ExtremallyDisconnected (X × Y) ↔ ExtremallyDisconnected X := by
+  rw [Homeomorph.extremallyDisconnected_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ ExtremallyDisconnected.of_isOpenEmbedding (IsOpenEmbedding.sigmaMk
+    (σ := fun _ : Y ↦ X) (i := Classical.arbitrary Y)), fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is extremally disconnected if and only if `Y` is. -/
+theorem extremallyDisconnected_prod_iff_of_discreteTopology_left [DiscreteTopology X]
+    [Nonempty X] : ExtremallyDisconnected (X × Y) ↔ ExtremallyDisconnected Y := by
+  rw [Homeomorph.extremallyDisconnected_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ ExtremallyDisconnected.of_isOpenEmbedding (IsOpenEmbedding.sigmaMk
+    (σ := fun _ : X ↦ Y) (i := Classical.arbitrary X)), fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is paracompact if and only if `X` is. -/
+theorem paracompactSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y] [Nonempty Y] :
+    ParacompactSpace (X × Y) ↔ ParacompactSpace X := by
+  rw [Homeomorph.paracompactSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)).paracompactSpace, fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is paracompact if and only if `Y` is. -/
+theorem paracompactSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X] [Nonempty X] :
+    ParacompactSpace (X × Y) ↔ ParacompactSpace Y := by
+  rw [Homeomorph.paracompactSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)).paracompactSpace, fun _ ↦ inferInstance⟩
+
+/-- If `Y` is discrete and nonempty, `X × Y` is countably paracompact if and only if `X` is. -/
+theorem countablyParacompactSpace_prod_iff_of_discreteTopology_right [DiscreteTopology Y]
+    [Nonempty Y] : CountablyParacompactSpace (X × Y) ↔ CountablyParacompactSpace X := by
+  rw [Homeomorph.countablyParacompactSpace_iff prodHomeomorphSigmaRight]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : Y ↦ X)
+    (i := Classical.arbitrary Y)).countablyParacompactSpace, fun _ ↦ inferInstance⟩
+
+/-- If `X` is discrete and nonempty, `X × Y` is countably paracompact if and only if `Y` is. -/
+theorem countablyParacompactSpace_prod_iff_of_discreteTopology_left [DiscreteTopology X]
+    [Nonempty X] : CountablyParacompactSpace (X × Y) ↔ CountablyParacompactSpace Y := by
+  rw [Homeomorph.countablyParacompactSpace_iff prodHomeomorphSigmaLeft]
+  exact ⟨fun _ ↦ (IsClosedEmbedding.sigmaMk (σ := fun _ : X ↦ Y)
+    (i := Classical.arbitrary X)).countablyParacompactSpace, fun _ ↦ inferInstance⟩
+
+/-- If the upper set topology is the topology of two preorders, then it is the topology of their
+product, with the product order. -/
+theorem _root_.Topology.IsUpperSet.prod {α β : Type*} [Preorder α] [Preorder β]
+    [TopologicalSpace α] [TopologicalSpace β] [Topology.IsUpperSet α] [Topology.IsUpperSet β] :
+    Topology.IsUpperSet (α × β) :=
+  Topology.isUpperSet_iff_nhds.2 fun a ↦ by
+    rw [nhds_prod_eq, Topology.IsUpperSet.nhds_eq_principal_Ici,
+      Topology.IsUpperSet.nhds_eq_principal_Ici, prod_principal_principal, Ici_prod_Ici]
+
+/-- If `D` is discrete, a subset of `D × Prop` is open if and only if, with any point `(d, False)`,
+it contains `(d, True)`. -/
+theorem isOpen_prod_prop_iff {D : Type*} [TopologicalSpace D] [DiscreteTopology D]
+    {U : Set (D × Prop)} : IsOpen U ↔ ∀ d, (d, False) ∈ U → (d, True) ∈ U := by
+  constructor
+  · intro hU d hd
+    have : ((d, True) : D × Prop) ⤳ (d, False) :=
+      specializes_prod.2 ⟨specializes_rfl, Topology.IsUpperSet.specializes_iff_le.2 fun h ↦ h.elim⟩
+    exact this.mem_open hU hd
+  · intro h
+    refine isOpen_iff_mem_nhds.2 fun ⟨d, p⟩ hp ↦ ?_
+    rw [nhds_prod_eq, nhds_discrete, Topology.IsUpperSet.nhds_eq_principal_Ici]
+    refine mem_prod_iff.2 ⟨{d}, rfl, Ici p, mem_principal_self _, ?_⟩
+    rintro ⟨d', q⟩ ⟨rfl, hpq : p ≤ q⟩
+    by_cases hq : q
+    · by_cases hp' : p
+      · simpa [hq, hp'] using hp
+      · exact eq_true hq ▸ h d' (by simpa [hp'] using hp)
+    · have : ¬p := fun h' ↦ hq (hpq h')
+      simpa [hq, this] using hp
+
+end Discrete
+
+/-! ### Topologies induced into a product with an indiscrete factor -/
+
+/-- If `X` carries the topology induced by `f : X → Y`, then `f` (read on `WithTopology`) is an
+inducing map. -/
+theorem isInducing_comp_ofTopology_induced {X Y : Type*} [TopologicalSpace Y] (f : X → Y) :
+    IsInducing (f ∘ WithTopology.ofTopology (t := .induced f ‹_›)) := by
+  refine ⟨TopologicalSpace.ext ?_⟩
+  ext s
+  rw [WithTopology.isOpen_iff, isOpen_induced_iff, isOpen_induced_iff]
+  refine exists_congr fun v ↦ and_congr_right fun _ ↦ ?_
+  constructor
+  · rintro h
+    ext x
+    simpa using congrArg (x.ofTopology ∈ ·) h
+  · rintro rfl
+    rfl
+
+/-- If the topology of `X` is induced by `f : X → Y`, and `e : X ≃ Y × Z` has first component `f`
+where `Z` is indiscrete, then `e` is a homeomorphism. -/
+def homeomorphProdOfIndiscrete {X Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
+    [IndiscreteTopology Z] (f : X → Y) (e : X ≃ Y × Z) (he : ∀ x, (e x).1 = f x) :
+    WithTopology X (.induced f ‹_›) ≃ₜ Y × Z :=
+  ((WithTopology.equiv X _).trans e).toHomeomorphOfIsInducing <|
+    isInducing_fst_of_indiscreteTopology.of_comp_iff.1 <| by
+      convert isInducing_comp_ofTopology_induced f using 1
+      funext x
+      exact he _
+
+/-- If the topology of `X` is induced by an equivalence `e : X ≃ Y`, then `e` is a
+homeomorphism. -/
+def homeomorphOfInduced {X Y : Type*} [TopologicalSpace Y] (e : X ≃ Y) :
+    WithTopology X (.induced e ‹_›) ≃ₜ Y :=
+  ((WithTopology.equiv X _).trans e).toHomeomorphOfIsInducing
+    (isInducing_comp_ofTopology_induced e)
 
 /-! ### The factors of a product -/
 

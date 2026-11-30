@@ -7,7 +7,7 @@ cross_ids:
 construction: base
 lean:
   type: PrimeSpectrum ℤ
-  module: TopologyByExample.Wip.BatchTwoExtensions
+  module: TopologyByExample.Spaces.PrimeIdealTopology
 references:
   - {source: steen-seebach-2e, locator: "Example 56, p. 79", note: "the prime ideals of $\\mathbb{Z}$, with the sets of prime ideals not containing a given positive integer as a base"}
 forms:

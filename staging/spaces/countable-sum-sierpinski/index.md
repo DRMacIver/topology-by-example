@@ -9,7 +9,7 @@ construction:
   args: [discrete-naturals, sierpinski-space]
 lean:
   type: ℕ × Prop
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 references:
   - {source: steen-seebach-2e, locator: "Example 55, p. 78", note: "on the positive integers, a set being open when with each odd number it contains the next even number"}
 forms:
@@ -33,8 +33,8 @@ number it contains the next even number.
 
 The space is [T₀](../../theorems/product-t0.md), since Sierpiński space is, but
 [not T₁](../../theorems/product-t1.md): the point $(n, 1)$ lies in the closure of $(n, 0)$. Like
-Sierpiński space it is [normal](../../theorems/product-discrete-first-factor-normal.md), and even
-[completely normal](../../theorems/product-discrete-first-factor-completely-normal.md), but
+Sierpiński space it is [normal](../../theorems/product-with-discrete-first-factor-normal.md), and even
+[completely normal](../../theorems/product-with-discrete-first-factor-completely-normal.md), but
 [not regular](../../theorems/product-regular.md).
 
 Every point has a finite open neighbourhood, so the space is

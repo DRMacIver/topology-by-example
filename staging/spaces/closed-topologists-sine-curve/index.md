@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ClosedTopologistsSineCurve"
-  module: TopologyByExample.Wip.SineCurves
+  module: TopologyByExample.Spaces.SineCurves
 references:
   - {source: willard, locator: "27.3(a), 27A", note: "the topologist's sine curve as a connected space that is not path connected; a variant in which the graph over x > 0 is joined to the half-line y = 0, x ≤ 0"}
 forms:

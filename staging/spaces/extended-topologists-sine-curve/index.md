@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ExtendedTopologistsSineCurve"
-  module: TopologyByExample.Wip.SineCurves
+  module: TopologyByExample.Spaces.SineCurves
 forms:
   subject: the extended topologist's sine curve
 ---

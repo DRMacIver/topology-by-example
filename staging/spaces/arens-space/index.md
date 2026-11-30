@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ArensSpace"
-  module: TopologyByExample.Wip.ArensSpace
+  module: TopologyByExample.Spaces.ArensSpace
 forms:
   subject: Arens space
 references:

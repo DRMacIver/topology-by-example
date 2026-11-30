@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.Niemytzki
-  module: TopologyByExample.Wip.NiemytzkiPlane
+  module: TopologyByExample.Spaces.NiemytzkiPlane
 references:
   - {source: willard, locator: "Exercise 4B", note: "definition, as the Moore plane"}
   - {source: willard, locator: "14.11(a), 15.3(b)", note: "completely regular but not normal"}

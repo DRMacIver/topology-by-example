@@ -8,7 +8,7 @@ construction:
   args: [rationals, discrete-reals]
 lean:
   type: ℚ × WithDiscreteTopology ℝ
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 forms:
   subject: the rationals times the discrete reals
 ---

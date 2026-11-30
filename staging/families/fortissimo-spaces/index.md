@@ -7,7 +7,7 @@ conditions:
 lean:
   binders: "(X : Type u)"
   space: TopologyByExample.Fortissimo X
-  module: TopologyByExample.Wip.Fortissimo
+  module: TopologyByExample.Theorems.FortissimoSpaces
 references:
   - {source: steen-seebach-2e, locator: "Example 25, p. 53", note: "on an uncountable set, as a topology on $X$ with a particular point"}
 forms:

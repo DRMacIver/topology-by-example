@@ -9,7 +9,7 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Wip.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlexandrovSpaces
 
 /-!
 # The pseudocircle

@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.MetricFan"
-  module: TopologyByExample.Wip.MetricFan
+  module: TopologyByExample.Spaces.MetricFan
 forms:
   subject: the metric fan
 ---

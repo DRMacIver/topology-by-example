@@ -8,7 +8,7 @@ construction:
   args: [opc-rationals, opc-rationals]
 lean:
   type: "OnePoint ℚ × OnePoint ℚ"
-  module: TopologyByExample.Wip.BatchTwoExtensions
+  module: TopologyByExample.Spaces.OpcRationalsSquare
 ---
 ## Definition
 

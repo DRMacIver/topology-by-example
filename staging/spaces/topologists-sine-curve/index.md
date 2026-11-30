@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.TopologistsSineCurve"
-  module: TopologyByExample.Wip.SineCurves
+  module: TopologyByExample.Spaces.SineCurves
 references:
   - {source: willard, locator: "27.3(a), 27A", note: "a variant in which the graph over x > 0 is joined to the half-line y = 0, x ≤ 0: connected but not path connected"}
 forms:

@@ -38,6 +38,10 @@ is meagre in itself is empty" (`TopologyByExample.isEmpty_of_baireSpace_of_isMea
   that the preimage of that open set lies inside it, its domain is a Baire space. The special case
   of two topologies on one set, the finer one with this property, is
   `TopologyByExample.baireSpace_of_le`.
+* `TopologyByExample.baireSpace_of_isOpen_of_dense`: a space with a dense open Baire subspace is a
+  Baire space.
+* `TopologyByExample.baireSpace_of_forall_specializes`: a space with a point whose closure is the
+  whole space is a Baire space.
 * `TopologyByExample.not_isMeagre_univ_of_hasIsolatedPoint`: a space with an isolated point is of
   second category; `TopologyByExample.hasIsolatedPoint_of_countable_of_not_isMeagre_univ`: a
   countable T₁ space of second category has an isolated point.
@@ -218,6 +222,37 @@ theorem baireSpace_of_le {X : Type*} {t s : TopologicalSpace X} [@BaireSpace X s
     @BaireSpace X t :=
   @baireSpace_of_continuous_of_surjective X X t s _ id (continuous_id_of_le hle)
     Function.surjective_id h
+
+/-- A space with a dense open subset that is a Baire space (in the subspace topology) is a Baire
+space. -/
+theorem baireSpace_of_isOpen_of_dense {Y : Type*} [TopologicalSpace Y] {U : Set Y} (hU : IsOpen U)
+    (hd : Dense U) [BaireSpace U] : BaireSpace Y := by
+  refine ⟨fun f hfo hfd ↦ ?_⟩
+  have hint : Dense (⋂ n, ((↑) : U → Y) ⁻¹' f n) :=
+    dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_subtypeVal)
+      fun n ↦ (hfd n).preimage hU.isOpenMap_subtypeVal
+  refine (hd.denseRange_subtypeVal.dense_image continuous_subtypeVal hint).mono ?_
+  rintro _ ⟨y, hy, rfl⟩
+  exact mem_iInter.2 fun n ↦ mem_iInter.1 hy n
+
+/-! ### Spaces with a generic point -/
+
+section Generic
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A space with a point whose closure is the whole space is a Baire space: every dense open set
+contains that point, so a countable intersection of dense open sets contains it too, and is dense
+because the point is. -/
+theorem baireSpace_of_forall_specializes (p : X) (h : ∀ x, p ⤳ x) : BaireSpace X where
+  baire_property f hfo hfd := by
+    have hp : p ∈ ⋂ n, f n := mem_iInter.2 fun n ↦ by
+      obtain ⟨x, hx⟩ := (hfd n).nonempty_iff.2 ⟨p⟩
+      exact (h x).mem_open (hfo n) hx
+    refine dense_iff_closure_eq.2 (eq_univ_of_forall fun x ↦ ?_)
+    exact closure_mono (singleton_subset_iff.2 hp) (specializes_iff_mem_closure.1 (h x))
+
+end Generic
 
 /-! ### Isolated points and second category -/
 

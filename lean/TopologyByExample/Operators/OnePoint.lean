@@ -30,7 +30,9 @@ locally compact (through Mathlib's instance `NormalSpace (OnePoint X)`). This fi
   weakly locally compact;
 * separability: `OnePoint X` is separable if and only if `X` is, since adding the point at
   infinity to a countable dense subset of `X` gives a countable dense subset of `OnePoint X`;
-* first and second countability pass from `OnePoint X` down to `X`, an open subspace.
+* first and second countability pass from `OnePoint X` down to `X`, an open subspace;
+* countability: `OnePoint X` is countable if and only if `X` is
+  (`TopologyByExample.countable_onePoint_iff`).
 
 ## Main statements
 
@@ -67,12 +69,17 @@ disconnectedness, total separatedness and zero-dimensionality pass from `OnePoin
 of a weakly locally compact zero-dimensional space is zero-dimensional
 (`TopologyByExample.zeroDimensionalSpace_onePoint`, an instance, with no Hausdorff assumption), and
 that of a locally connected space is locally connected if the point at infinity has a base of
-preconnected neighbourhoods (`TopologyByExample.locallyConnectedSpace_onePoint`).
+preconnected neighbourhoods (`TopologyByExample.locallyConnectedSpace_onePoint`). If `X` is
+connected, then either `X` is compact or `OnePoint X` is connected
+(`TopologyByExample.compactSpace_or_preconnectedSpace_onePoint`): when `X` is not compact it is
+dense in `OnePoint X`. Extremal disconnectedness and total path disconnectedness also pass from
+`OnePoint X` to `X` (`TopologyByExample.extremallyDisconnected_of_onePoint`,
+`TopologyByExample.totallyPathDisconnectedSpace_of_onePoint`).
 
 ## Tags
 
 one-point compactification, Alexandroff compactification, separable, Hausdorff, sequentially
-compact, locally connected, zero-dimensional
+compact, locally connected, zero-dimensional, countable, extremally disconnected
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -139,6 +146,11 @@ theorem secondCountableTopology_of_onePoint [SecondCountableTopology (OnePoint X
 section OnePoint
 
 variable {X : Type*} [TopologicalSpace X]
+
+omit [TopologicalSpace X] in
+/-- The one-point compactification of `X` is countable if and only if `X` is. -/
+theorem countable_onePoint_iff : Countable (OnePoint X) ↔ Countable X :=
+  Option.countable_iff
 
 /-- The one-point compactification of `X` is T₀ if and only if `X` is. -/
 theorem t0Space_onePoint_iff : T0Space (OnePoint X) ↔ T0Space X :=
@@ -342,6 +354,15 @@ theorem locallyConnectedSpace_onePoint [LocallyConnectedSpace X] {ι : Type*} {p
     · rintro _ ⟨y, hy, rfl⟩
       exact hVU hy
 
+/-- If `X` is connected, then `X` is compact or its one-point compactification is connected: when
+`X` is not compact it is dense in `OnePoint X`, and the closure of a connected set is connected. -/
+theorem compactSpace_or_preconnectedSpace_onePoint [PreconnectedSpace X] :
+    CompactSpace X ∨ PreconnectedSpace (OnePoint X) := by
+  by_cases h : CompactSpace X
+  · exact Or.inl h
+  · have := not_compactSpace_iff.1 h
+    exact Or.inr inferInstance
+
 end OnePointConnectedness
 
 end TopologyByExample
@@ -373,6 +394,17 @@ instance [ScatteredSpace X] : ScatteredSpace (OnePoint X) := by
 theorem scatteredSpace_onePoint_iff : ScatteredSpace (OnePoint X) ↔ ScatteredSpace X :=
   ⟨fun _ ↦ ScatteredSpace.of_injective OnePoint.coe_injective OnePoint.continuous_coe,
     fun _ ↦ inferInstance⟩
+
+/-- If the one-point compactification of `X` is extremally disconnected, so is `X`, an open
+subspace of it. -/
+theorem extremallyDisconnected_of_onePoint [ExtremallyDisconnected (OnePoint X)] :
+    ExtremallyDisconnected X :=
+  ExtremallyDisconnected.of_isOpenEmbedding OnePoint.isOpenEmbedding_coe
+
+/-- If the one-point compactification of `X` is totally path disconnected, so is `X`. -/
+theorem totallyPathDisconnectedSpace_of_onePoint
+    [TotallyPathDisconnectedSpace (OnePoint X)] : TotallyPathDisconnectedSpace X :=
+  .of_injective OnePoint.coe_injective OnePoint.continuous_coe
 
 end TopologyByExample
 

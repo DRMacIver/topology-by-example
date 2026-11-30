@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SmallClasses
-public import TopologyByExample.Wip.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlexandrovSpaces
 
 /-!
 # A poset with two zeros

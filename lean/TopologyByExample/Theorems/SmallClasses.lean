@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.LocallyConstant.Basic
+public import Mathlib.Topology.Metrizable.CompletelyMetrizable
 public import Mathlib.Topology.Separation.AlexandrovDiscrete
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.HomeomorphInvariance
@@ -44,6 +45,13 @@ No separation axiom is assumed anywhere unless it is stated.
 * `TopologyByExample.AlmostDiscreteSpace.scatteredSpace`, `.completelyNormalSpace`, `.countable`:
   an almost discrete space is scattered and completely normal, and countable if it satisfies the
   countable chain condition.
+* `TopologyByExample.isCompletelyMetrizableSpace_of_almostDiscreteSpace`: a first countable almost
+  discrete T₁ space is completely metrizable, being a closed subspace of a countable product of
+  discrete spaces.
+* `TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace`: an
+  almost discrete space that is not semiregular is extremally disconnected.
+* `TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace`: a
+  completely normal hyperconnected space is hereditarily connected.
 * `TopologyByExample.AnticompactSpace.totallyPathDisconnectedSpace`, `.finite`, `.countable`:
   an anticompact T₁ space is totally path disconnected; an anticompact compact space is finite; an
   anticompact σ-compact space is countable.
@@ -194,6 +202,8 @@ instance (priority := 100) locallyPathConnectedSpace : LocallyPathConnectedSpace
 end HereditarilyConnectedSpace
 
 /-! ### Almost discrete spaces -/
+
+open TopologicalSpace
 
 /-- In a space in which every point other than `p` is isolated, every set not containing `p` is
 open. -/
@@ -378,5 +388,161 @@ theorem anticompactSpace_iff (e : X ≃ₜ Y) : AnticompactSpace X ↔ Anticompa
   ⟨fun _ ↦ anticompactSpace_of e, fun _ ↦ anticompactSpace_of e.symm⟩
 
 end Homeomorph
+
+/-! ### Almost discrete spaces -/
+
+/-- A first countable almost discrete T₁ space is completely metrizable: it is a closed subspace
+of a countable product of discrete spaces. -/
+theorem isCompletelyMetrizableSpace_of_almostDiscreteSpace [T1Space X] [FirstCountableTopology X]
+    [AlmostDiscreteSpace X] : IsCompletelyMetrizableSpace X := by
+  classical
+  obtain ⟨p, -, hiso⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := X)
+  obtain ⟨V, hV⟩ := (𝓝 p).exists_antitone_basis
+  have hpV : ∀ k, p ∈ V k := fun k ↦ mem_of_mem_nhds (hV.mem k)
+  -- Every point other than `p` lies outside some `V k`.
+  have hout : ∀ y, y ≠ p → ∃ k, y ∉ V k := fun y hy ↦ by
+    obtain ⟨k, -, hk⟩ := hV.toHasBasis.mem_iff.1 (isOpen_compl_singleton.mem_nhds hy.symm)
+    exact ⟨k, fun hyk ↦ hk hyk rfl⟩
+  let _ : TopologicalSpace (Option X) := ⊥
+  have : DiscreteTopology (Option X) := ⟨rfl⟩
+  let g : X → ℕ → Option X := fun y k ↦ if y ∈ V k then none else some y
+  have hgp : g p = fun _ ↦ none := funext fun k ↦ by simp [g, hpV k]
+  have hg_some : ∀ y z k, g y k = some z → y = z ∧ y ∉ V k := fun y z k h ↦ by
+    by_cases hy : y ∈ V k
+    · simp [g, hy] at h
+    · simp only [g, hy] at h
+      exact ⟨Option.some_injective _ h, hy⟩
+  have hg_none : ∀ y k, g y k = none ↔ y ∈ V k := fun y k ↦ by
+    by_cases hy : y ∈ V k <;> simp [g, hy]
+  have hcont : Continuous g := by
+    refine continuous_pi fun k ↦ continuous_iff_continuousAt.2 fun y ↦ ?_
+    by_cases hy : y = p
+    · rw [hy]
+      refine tendsto_const_nhds.congr' ?_
+      filter_upwards [hV.mem k] with z hz
+      rw [(hg_none p k).2 (hpV k), (hg_none z k).2 hz]
+    · rw [ContinuousAt, (isOpen_singleton_iff_nhds_eq_pure y).1 (hiso y hy)]
+      exact tendsto_pure_nhds _ _
+  have hinj : Function.Injective g := by
+    have key : ∀ y z, y ≠ p → g y = g z → y = z := fun y z hy h ↦ by
+      obtain ⟨k, hk⟩ := hout y hy
+      have hyk : g y k = some y := by simp [g, hk]
+      exact ((hg_some z y k (h ▸ hyk)).1).symm
+    intro y z h
+    by_cases hy : y = p
+    · by_cases hz : z = p
+      · rw [hy, hz]
+      · exact (key z y hz h.symm).symm
+    · exact key y z hy h
+  have hclosed : IsClosedMap g := by
+    intro C hC
+    refine isOpen_compl_iff.1 (isOpen_iff_mem_nhds.2 fun w hw ↦ ?_)
+    by_cases hw' : ∃ k y, w k = some y
+    · obtain ⟨k, y, hk⟩ := hw'
+      have h₀ : ({some y} : Set (Option X)) ∈ 𝓝 (w k) :=
+        hk ▸ (isOpen_discrete {some y}).mem_nhds rfl
+      have h₁ : {w' : ℕ → Option X | w' k = some y} ∈ 𝓝 w :=
+        (continuous_apply k).continuousAt.preimage_mem_nhds h₀
+      by_cases hyC : y ∈ C
+      · have h₂ : w ≠ g y := fun hwy ↦ hw ⟨y, hyC, hwy.symm⟩
+        filter_upwards [h₁, isOpen_compl_singleton.mem_nhds h₂] with w' hw'k hw'y
+        rintro ⟨c, -, rfl⟩
+        obtain ⟨rfl, -⟩ := hg_some c y k hw'k
+        exact hw'y rfl
+      · filter_upwards [h₁] with w' hw'k
+        rintro ⟨c, hc, rfl⟩
+        obtain ⟨rfl, -⟩ := hg_some c y k hw'k
+        exact hyC hc
+    · push Not at hw'
+      have hwp : w = g p := by
+        rw [hgp]
+        funext k
+        exact Option.eq_none_iff_forall_ne_some.2 (hw' k)
+      have hpC : p ∉ C := fun hp ↦ hw ⟨p, hp, hwp.symm⟩
+      obtain ⟨k, -, hk⟩ := hV.toHasBasis.mem_iff.1 (hC.isOpen_compl.mem_nhds hpC)
+      have h₀ : ({none} : Set (Option X)) ∈ 𝓝 (w k) := by
+        rw [hwp, hgp]
+        exact (isOpen_discrete {none}).mem_nhds rfl
+      have h₁ : {w' : ℕ → Option X | w' k = none} ∈ 𝓝 w :=
+        (continuous_apply k).continuousAt.preimage_mem_nhds h₀
+      filter_upwards [h₁] with w' hw'k
+      rintro ⟨c, hc, rfl⟩
+      exact hk ((hg_none c k).1 hw'k) hc
+  exact (Topology.IsClosedEmbedding.of_continuous_injective_isClosedMap hcont hinj
+    hclosed).IsCompletelyMetrizableSpace
+
+/-- An almost discrete space that is not semiregular is extremally disconnected. No separation
+axiom is assumed; a T₁ almost discrete space is always semiregular. -/
+theorem extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace
+    [AlmostDiscreteSpace X] (h : ¬SemiregularSpace X) : ExtremallyDisconnected X := by
+  obtain ⟨p, -, hiso⟩ := AlmostDiscreteSpace.exists_not_isOpen_singleton (X := X)
+  -- A set is open as soon as it is a neighbourhood of `p` when it contains `p`.
+  have hopen : ∀ s : Set X, (p ∈ s → s ∈ 𝓝 p) → IsOpen s := fun s hs ↦
+    isOpen_iff_mem_nhds.2 fun y hy ↦ by
+      by_cases hyp : y = p
+      · rw [hyp] at hy ⊢
+        exact hs hy
+      · exact mem_of_superset ((hiso y hyp).mem_nhds rfl) (singleton_subset_iff.2 hy)
+  -- Taking the closure of a set adds at most the point `p`.
+  have hcl : ∀ s : Set X, closure s ⊆ insert p s := fun s y hy ↦ by
+    by_cases hyp : y = p
+    · exact .inl hyp
+    · obtain ⟨z, hzy, hzs⟩ := mem_closure_iff.1 hy {y} (hiso y hyp) rfl
+      rw [mem_singleton_iff.1 hzy] at hzs
+      exact .inr hzs
+  refine ⟨fun U hU ↦ ?_⟩
+  by_contra hcU
+  refine h ⟨isTopologicalBasis_of_isOpen_of_nhds (fun s hs ↦ ?_) fun a u hau hu ↦ ?_⟩
+  · rw [← show interior (closure s) = s from hs]
+    exact isOpen_interior
+  by_cases hap : a = p
+  · -- An open set containing `p` is closed, hence regular open.
+    refine ⟨u, ?_, hau, subset_rfl⟩
+    have hclu : closure u = u :=
+      (subset_antisymm (fun y hy ↦ (hcl u hy).elim (fun hyp ↦ hyp ▸ hap ▸ hau) id)
+        subset_closure)
+    change interior (closure u) = u
+    rw [hclu, hu.interior_eq]
+  · -- The singleton of an isolated point is regular open, or else `closure U` would be open.
+    refine ⟨{a}, ?_, rfl, singleton_subset_iff.2 hau⟩
+    change interior (closure {a}) = {a}
+    refine subset_antisymm (fun y hy ↦ ?_) (interior_maximal subset_closure (hiso a hap))
+    rcases hcl {a} (interior_subset hy) with hyp | hya
+    · exfalso
+      refine hcU (hopen _ fun hpU ↦ ?_)
+      have hW : interior (closure {a}) ∈ 𝓝 p := isOpen_interior.mem_nhds (hyp ▸ hy)
+      obtain ⟨z, hzW, hzU⟩ := mem_closure_iff_nhds.1 hpU _ hW
+      rcases hcl {a} (interior_subset hzW) with hzp | hza
+      · exact mem_of_superset (hU.mem_nhds (hzp ▸ hzU)) subset_closure
+      · refine mem_of_superset hW fun w hw ↦ ?_
+        rcases hcl {a} (interior_subset hw) with hwp | hwa
+        · exact hwp ▸ hpU
+        · rw [mem_singleton_iff.1 hwa, ← mem_singleton_iff.1 hza]
+          exact subset_closure hzU
+    · exact hya
+
+/-! ### Hyperconnected spaces -/
+
+/-- A completely normal hyperconnected space is hereditarily connected: two separated nonempty
+sets would have disjoint nonempty open neighbourhoods. -/
+theorem hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace
+    [PreirreducibleSpace X] [CompletelyNormalSpace X] : HereditarilyConnectedSpace X := by
+  refine ⟨fun s u v hu hv _ hsu hsv ↦ ?_⟩
+  by_contra hne
+  have h₁ : Disjoint (closure (s ∩ u)) (s ∩ v) := by
+    refine Set.disjoint_left.2 fun y hyc ⟨_, hyv⟩ ↦ ?_
+    obtain ⟨z, hzv, hzs, hzu⟩ := mem_closure_iff.1 hyc v hv hyv
+    exact hne ⟨z, hzs, hzu, hzv⟩
+  have h₂ : Disjoint (s ∩ u) (closure (s ∩ v)) := by
+    refine Set.disjoint_right.2 fun y hyc ⟨_, hyu⟩ ↦ ?_
+    obtain ⟨z, hzu, hzs, hzv⟩ := mem_closure_iff.1 hyc u hu hyu
+    exact hne ⟨z, hzs, hzu, hzv⟩
+  obtain ⟨U, V, hU, hV, hAU, hBV, hUV⟩ :=
+    separatedNhds_iff_disjoint.2 (CompletelyNormalSpace.completely_normal h₁ h₂)
+  obtain ⟨y, hy⟩ := hsu
+  obtain ⟨z, hz⟩ := hsv
+  obtain ⟨w, -, hwU, hwV⟩ := PreirreducibleSpace.isPreirreducible_univ U V hU hV
+    ⟨y, trivial, hAU hy⟩ ⟨z, trivial, hBV hz⟩
+  exact Set.disjoint_left.1 hUV hwU hwV
 
 end TopologyByExample

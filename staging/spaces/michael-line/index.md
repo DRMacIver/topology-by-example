@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.MichaelLine"
-  module: TopologyByExample.Wip.MichaelLine
+  module: TopologyByExample.Spaces.MichaelLine
 references:
   - {source: engelking, locator: "Example 5.1.32, pp. 309–310", note: "the Michael line and its product with the irrationals"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 9 (Burke), §6, p. 390 and Example 6.4, p. 391"}

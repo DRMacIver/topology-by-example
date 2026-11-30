@@ -368,7 +368,7 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   nonempty closed sets, so not normal when `X` is a T₁ space with two points. Connectedness: path
   connected and locally path connected; for nonempty `X`, not totally disconnected, totally
   separated or zero-dimensional. The further properties: always hyperconnected, with an isolated
-  point and of second category; ultraconnected or scattered iff `X` is.
+  point and of second category; ultraconnected or scattered iff `X` is; hereditarily connected iff `X` is.
 - `TopologyByExample/Operators/OnePoint.lean`: the one-point compactification `OnePoint X` is
   Hausdorff iff `X` is Hausdorff and weakly locally compact, separable iff `X` is, and first or
   second countable only if `X` is. Separation: T₀ and T₁ iff `X` is; T₂½ iff `X` is Hausdorff
@@ -378,18 +378,30 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   connectedness, total disconnectedness, total separatedness and zero-dimensionality pass to `X`;
   zero-dimensional if `X` is zero-dimensional and weakly locally compact; locally connected if
   `X` is and `∞` has a base of preconnected neighbourhoods. Scattered, and satisfies the
-  countable chain condition, iff `X` does.
+  countable chain condition, iff `X` does. Countable iff `X` is; extremal disconnectedness and
+  total path disconnectedness pass to `X`; if `X` is connected, `X` is compact or `OnePoint X` is
+  connected.
 - `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X`
   (`X` with a new point whose only neighbourhood is the whole space; the book's *open
   extension*): its open and closed sets, closures, specialisation order and convergence; it is
   compact and ultraconnected, T₀ or Alexandrov exactly when `X` is, and not T₁ when `X` is
-  nonempty.
+  nonempty. Transfers: always sequentially and limit point compact, paracompact and normal; first
+  or second countable, separable, ccc, locally (path) connected, hyperconnected, scattered,
+  completely normal or hereditarily connected iff `X` is; extremally disconnected iff `X` is
+  hyperconnected; for nonempty `X` not R₀, totally disconnected or indiscrete, of second category
+  iff `X` is; when it is semiregular.
 - `TopologyByExample/Operators/ProductTransfers.lean`: products with an indiscrete factor (their
   open sets are the `U ×ˢ univ`; limit point compact when the factor has two points; Lindelöf,
   extremally disconnected, countably paracompact or of second category iff the other factor is,
-  through invariance along surjective inducing maps) and the factors of a separable, first
-  countable, second countable or discrete product.
-- `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
+  through invariance along surjective inducing maps; normal, completely or perfectly normal iff
+  the other factor is), products with a discrete factor (normal, completely or perfectly normal,
+  semiregular, extremally disconnected, paracompact or countably paracompact iff the other factor
+  is, through `(Σ _ : D, X) ≃ₜ D × X`), the factors of a separable, first countable, second
+  countable or discrete product, homeomorphisms from induced topologies onto products with an
+  indiscrete factor, and products of upper set topologies.
+- `TopologyByExample/Operators/Sum.lean`: sums `Σ i, X i` of families (normal, completely or
+  perfectly normal, semiregular, paracompact or countably paracompact when every summand is);
+  first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties and for T₀, R₀, T₁, T₂½,
   regularity, complete regularity, normality, complete and perfect normality. Connectedness: a sum
   of two nonempty spaces is not connected or path connected; local (path) connectedness, total
@@ -458,7 +470,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   locally path connected; the general facts come from `Theorems/ProdLex.lean`.
 - `TopologyByExample/Spaces/ArensFort.lean`: the Arens–Fort space `TopologyByExample.ArensFort`:
   countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
-  (so not compact), not sequential, not first countable; perfectly normal.
+  (so not compact), not sequential, not first countable; perfectly normal; its compact sets are
+  finite.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
 - `TopologyByExample/Spaces/StoneCechNaturals.lean`: the Stone–Čech compactification of `ℕ`,
   `Ultrafilter ℕ`: separable, not sequentially compact (the principal ultrafilters have no
@@ -535,7 +548,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (the Cantor set's universal properties, embeddings, the Baire metric).
 - `TopologyByExample/Spaces/CocountableReals.lean`: the cocountable topology on `ℝ`.
 - `TopologyByExample/Spaces/OddEven.lean`: the odd–even topology on `ℕ` is the product of the
-  discrete `ℕ` with the two-point indiscrete space.
+  discrete `ℕ` with the two-point indiscrete space; the deleted integer topology on `ℝ \ ℤ` is the
+  product of the discrete `ℤ` with the indiscrete `(0, 1)`.
 - `TopologyByExample/Spaces/OpcRationals.lean`: the one-point compactification `OnePoint ℚ`:
   every neighbourhood of `∞` is dense, so it is strongly connected and not semiregular, and `∞`
   is a dispersion point.
@@ -546,12 +560,61 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   `OnePoint OmegaOne × Set.Iio (ω + 1)`: the deleted plank is an open subspace that is not
   normal, so the plank is not completely normal.
 - `TopologyByExample/Spaces/OmegaOneTimesSuccessor.lean`: `ω₁ × [0, ω₁]` is not normal.
+- `TopologyByExample/Spaces/AppertSpace.lean`: Appert space, `ℕ` with `0` the only non-isolated
+  point, whose neighbourhoods are the sets of density one containing it.
+- `TopologyByExample/Spaces/ArensSpace.lean`: Arens's space `S₂`.
+- `TopologyByExample/Spaces/Brooms.lean`: the infinite broom and the closed infinite broom.
+- `TopologyByExample/Spaces/CircleTwoOrigins.lean`: the circle with two origins, the one-point
+  compactification of the line with two origins.
+- `TopologyByExample/Spaces/CompactComplement.lean`: the compact complement topology on `ℝ`.
+- `TopologyByExample/Spaces/DeletedTychonoffPlank.lean`: the deleted Tychonoff plank,
+  pseudocompact and not countably compact.
+- `TopologyByExample/Spaces/DivisorTopology.lean`: the divisor topology on `{2, 3, 4, …}`.
+- `TopologyByExample/Spaces/Earring.lean`: the Hawaiian earring.
+- `TopologyByExample/Spaces/EitherOr.lean`: the either–or topology on `[-1, 1]`, homeomorphic to
+  the sum of the excluded point topology on `ℝ` and the two-point discrete space.
+- `TopologyByExample/Spaces/FreeUltrafilterTopology.lean`: the ultrafilter topology on `ℕ` of a
+  (free) ultrafilter.
+- `TopologyByExample/Spaces/IndiscreteSums.lean`: the sums of a point and of two copies of the
+  two-point indiscrete space.
+- `TopologyByExample/Spaces/InterlockingInterval.lean`: the interlocking interval topology.
+- `TopologyByExample/Spaces/KhalimskyLine.lean`: the Khalimsky (digital) line.
+- `TopologyByExample/Spaces/LongRay.lean`, `TopologyByExample/Spaces/LongLine.lean`: the long ray,
+  the open long ray, the closed long ray (`OnePoint LongRay`) and the long line.
+- `TopologyByExample/Spaces/MetricFan.lean`, `TopologyByExample/Spaces/SequentialFan.lean`,
+  `TopologyByExample/Spaces/OpcSequentialFan.lean`: the metric fan, the sequential fan `S_ω`, and
+  their common one-point compactification.
+- `TopologyByExample/Spaces/MichaelLine.lean`,
+  `TopologyByExample/Spaces/MichaelLineTimesIrrationals.lean`: the Michael line, and its product
+  with the irrationals (`ℕ → ℕ`), which is not countably paracompact.
+- `TopologyByExample/Spaces/ModifiedFort.lean`: the modified Fort space.
+- `TopologyByExample/Spaces/NestedInterval.lean`: the nested interval topology on `(0, 1)`,
+  homeomorphic to the product of the right order topology on `ℕᵒᵈ` with an indiscrete space.
+- `TopologyByExample/Spaces/NiemytzkiPlane.lean`: the Niemytzki (Moore) plane.
+- `TopologyByExample/Spaces/OpcArensFort.lean`: the one-point compactification of the Arens–Fort
+  space is not semiregular.
+- `TopologyByExample/Spaces/OpcRationalsSquare.lean`: the square of `OnePoint ℚ` is not
+  semiregular.
+- `TopologyByExample/Spaces/OverlappingInterval.lean`: the overlapping interval topology on
+  `[-1, 1]`.
+- `TopologyByExample/Spaces/PosetTwoZeros.lean`: a poset with two zeros, with its upper set
+  topology.
+- `TopologyByExample/Spaces/PrimeIdealTopology.lean`: the prime ideal topology `PrimeSpectrum ℤ`.
+- `TopologyByExample/Spaces/Pseudocircle.lean`: the pseudocircle.
+- `TopologyByExample/Spaces/SimpleProducts.lean`: products of simple spaces: the Sierpiński square,
+  the discrete `ℕ` times Sierpiński space (the Hjalmar Ekdal topology), and the right order
+  topology on `ℝ` times the discrete `ℝ`.
+- `TopologyByExample/Spaces/SineCurves.lean`: the topologist's sine curve, its closed and extended
+  forms, and the Warsaw circle.
+- `TopologyByExample/Spaces/SingleUltrafilter.lean`: the single ultrafilter space, `ℕ` with one
+  point added whose neighbourhoods are given by an ultrafilter.
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
   spaces are limit point compact; separable ω-bounded spaces are compact; compactness,
   σ-compactness and weak local compactness of binary products of nonempty spaces, and
-  compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact.
+  compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact; a
+  countable compact space is sequentially compact.
 - `TopologyByExample/Theorems/Connectedness.lean`: path connectedness without nonemptiness
   (`PathPreconnectedSpace`) and the implications between the connectedness properties that
   Mathlib lacks: totally disconnected ⇒ T₁; preconnected (or locally connected) and totally
@@ -559,7 +622,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   zero-dimensional ⇒ Alexandrov-discrete ⇒ locally path connected; preconnected and locally path
   connected ⇒ path connected; a point whose closure is everything gives path and local path
   connectedness; transfers along maps; preirreducible ⇒ locally connected; densely ordered
-  conditionally complete orders are locally connected, well orders totally separated.
+  conditionally complete orders are locally connected, well orders totally separated; connected
+  (path connected) linearly orderable spaces are locally connected (locally path connected).
 - `TopologyByExample/Theorems/CofiniteTopology.lean`: the cofinite topology on any type: maps with
   closed fibres into it are continuous; with at least continuum many points it is path connected
   and locally path connected; it is sequentially compact; on an infinite type separable and not
@@ -614,7 +678,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   countable paracompactness; closed subspaces.
 - `TopologyByExample/Theorems/Category.lean`: complete metrizability, Baire spaces and second
   category: weakly locally compact metrizable ⇒ completely metrizable; countably compact regular
-  ⇒ Baire; Baire spaces from finer topologies; an isolated point gives second category; a countable
+  ⇒ Baire; Baire spaces from finer topologies, from dense open Baire subspaces and from a point
+  whose closure is everything; an isolated point gives second category; a countable
   T₁ space of second category has an isolated point; the empty space is meagre in itself, the
   one-point space is not.
 - `TopologyByExample/Theorems/ConnectednessExtremes.lean`: hyperconnected, ultraconnected and
@@ -681,25 +746,41 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/WithTopology.lean`: `Countable` and `Nontrivial` instances for
   Mathlib's `WithTopology X t`.
 - `TopologyByExample/Theorems/SmallClasses.lean`: almost discrete, hereditarily connected and
-  anticompact spaces (with Mathlib's Alexandrov spaces): their implications, invariance under
-  homeomorphism, and the tactics `nonempty_of_literal` and `nontrivial_of_literal` used by the
+  anticompact spaces (with Mathlib's Alexandrov spaces): their implications (among them: first
+  countable almost discrete T₁ ⇒ completely metrizable; almost discrete and not semiregular ⇒
+  extremally disconnected; completely normal hyperconnected ⇒ hereditarily connected), invariance
+  under homeomorphism, and the tactics `nonempty_of_literal` and `nontrivial_of_literal` used by the
   side conditions.
 - `TopologyByExample/Theorems/OnePointCompactification.lean`: points all of whose neighbourhoods
   are dense (continuous maps to Hausdorff spaces are constant; not semiregular); when the
   one-point compactification is connected; the one-point compactification of a first countable
   space is sequentially compact.
 - `TopologyByExample/Theorems/OnePointWithTop.lean`: the one-point compactification of a well
-  order `W` is `WithTop W`.
+  order `W`, or of a conditionally complete linear order with a least element, is `WithTop W`.
+- `TopologyByExample/Theorems/AlexandrovSpaces.lean`: Alexandrov spaces and upper and lower set
+  topologies: scatteredness, T₀, finiteness of compact sets; a topology generated by a point-finite
+  family is Alexandrov; a second countable Alexandrov T₀ space is countable.
+- `TopologyByExample/Theorems/OrderIntervals.lean`: a closed interval of a conditionally complete
+  linear order with a countable order-dense subset is order-isomorphic and homeomorphic to
+  `[0, 1]`; path connectedness and first countability from such sets; conditionally complete
+  linear orders from least upper bounds; further facts about order topologies.
+- `TopologyByExample/Theorems/LexicographicSum.lean`: least upper bounds and countable order-dense
+  sets in lexicographic sums `α ⊕ₗ β`.
+- `TopologyByExample/Theorems/LinesWithOrigins.lean`: `WithOrigins X p I`, `X` with the point `p`
+  replaced by one origin for each `i : I`, and the family of lines with several origins
+  (`LineWithOrigins I`).
 - `TopologyByExample/Theorems/CocountableTopology.lean`: the cocountable topology
   `CocountableTopology X` on any type, and its theory on an uncountable set.
 - `TopologyByExample/Theorems/ParticularPointTopologies.lean`,
   `TopologyByExample/Theorems/ExcludedPointTopologies.lean`,
   `TopologyByExample/Theorems/FortSpaces.lean`,
+  `TopologyByExample/Theorems/FortissimoSpaces.lean`,
   `TopologyByExample/Theorems/CountableOrdinalSpaces.lean`,
   `TopologyByExample/Theorems/RightOrderTopologies.lean`: the theory of the families of particular
   point topologies (`ClosedExtension X` for discrete `X`), excluded point topologies
   (`OpenExtension X`), Fort spaces (`OnePoint X`, with the countable one homeomorphic to
-  `ω + 1`), ordinal spaces `Set.Iio α` and right order topologies (`Topology.WithUpper X`).
+  `ω + 1`), Fortissimo spaces, ordinal spaces `Set.Iio α` and right order topologies
+  (`Topology.WithUpper X`).
 - `TopologyByExample/Theorems/RightOrderLeftRay.lean`: the left ray topology on `ω₁` is the right
   order topology of `ω₁` reversed.
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the

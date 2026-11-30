@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.ClosedInfiniteBroom"
-  module: TopologyByExample.Wip.Brooms
+  module: TopologyByExample.Spaces.Brooms
 forms:
   subject: the closed infinite broom
 ---

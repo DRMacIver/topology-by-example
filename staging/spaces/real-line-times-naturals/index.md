@@ -8,7 +8,7 @@ construction:
   args: [real-line, discrete-naturals]
 lean:
   type: ℝ × ℕ
-  module: TopologyByExample.Wip.BatchTwoProducts
+  module: TopologyByExample.Spaces.SimpleProducts
 forms:
   subject: the real line times the natural numbers
 ---

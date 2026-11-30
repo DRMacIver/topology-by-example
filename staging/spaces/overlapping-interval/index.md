@@ -9,7 +9,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.OverlappingInterval"
-  module: TopologyByExample.Wip.OverlappingInterval
+  module: TopologyByExample.Spaces.OverlappingInterval
 references:
   - {source: steen-seebach-2e, locator: "Example 53, p. 77", note: "definition"}
 forms:

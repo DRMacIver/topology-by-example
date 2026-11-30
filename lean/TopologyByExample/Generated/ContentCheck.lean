@@ -14,48 +14,80 @@ public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.ProductTransfers
 public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.AppertSpace
 public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
+public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.Earring
+public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPlank
 public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.IndiscreteSums
+public import TopologyByExample.Spaces.InterlockingInterval
 public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.LongLine
+public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.MetricFan
+public import TopologyByExample.Spaces.MichaelLine
+public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.OmegaOneTimesSuccessor
+public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
+public import TopologyByExample.Spaces.OpcRationalsSquare
+public import TopologyByExample.Spaces.OpcSequentialFan
+public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Spaces.PosetTwoZeros
+public import TopologyByExample.Spaces.PrimeIdealTopology
+public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Spaces.RationalsPower
 public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealPower
+public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.SimpleProducts
+public import TopologyByExample.Spaces.SineCurves
+public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.Sphere
@@ -65,6 +97,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
@@ -79,10 +112,13 @@ public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.FortSpaces
+public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.LexicographicSum
+public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
@@ -90,6 +126,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
+public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.Paracompactness
@@ -1136,6 +1173,10 @@ example (X : Type u) [TopologicalSpace X] :
 -- one-point-compactification
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (OnePoint X) :=
+    inferInstance
+-- open-extension
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
@@ -2693,6 +2734,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologyByExample.ScatteredSpace X :=
     TopologyByExample.AlmostDiscreteSpace.scatteredSpace
+-- almost-discrete-not-semiregular-implies-extremally-disconnected: Almost discrete spaces that are not semiregular are extremally disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
+    ExtremallyDisconnected X :=
+    TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace h2
 -- anticompact-compact-implies-finite: Anticompact compact spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
@@ -2708,6 +2753,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 -- baire-continuous-surjection: A space mapping onto a Baire space so that nonempty open sets contain preimages of nonempty open sets is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_of_surjective
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
+-- baire-dense-open-subspace: A space with a dense open Baire subspace is a Baire space
+noncomputable example := @TopologyByExample.baireSpace_of_isOpen_of_dense
+assert_standard_axioms TopologyByExample.baireSpace_of_isOpen_of_dense
 -- baire-finer-topology: A finer topology whose nonempty open sets contain nonempty open sets of a Baire topology is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_le
 assert_standard_axioms TopologyByExample.baireSpace_of_le
@@ -2722,6 +2770,9 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (S
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
+-- bounded-countable-sets-sequentially-compact-order: A first countable space with a linear order whose closed intervals are compact and whose countable sets are bounded is sequentially compact
+noncomputable example := @TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
+assert_standard_axioms TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
 -- ch-implies-tower-number-aleph-one: The continuum hypothesis implies $\mathfrak{t} = \aleph_1$
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
@@ -2747,6 +2798,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (FirstCountableTopology X) :=
     TopologyByExample.ClosedExtension.firstCountableTopology_iff
+-- closed-extension-hereditarily-connected: A closed extension is hereditarily connected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
+    TopologyByExample.ClosedExtension.hereditarilyConnectedSpace_iff
 -- closed-extension-hyperconnected: A closed extension is hyperconnected
 example (X : Type u) [TopologicalSpace X] :
     ((PreirreducibleSpace (TopologyByExample.ClosedExtension X))) :=
@@ -2840,9 +2895,16 @@ assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 -- closed-subspace-normal: Closed subspaces of normal spaces are normal
 noncomputable example := @Topology.IsClosedEmbedding.normalSpace
 assert_standard_axioms Topology.IsClosedEmbedding.normalSpace
+-- closed-subspace-paracompact: Closed subspaces of paracompact spaces are paracompact
+noncomputable example := @Topology.IsClosedEmbedding.paracompactSpace
+assert_standard_axioms Topology.IsClosedEmbedding.paracompactSpace
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
+-- compact-countable-implies-sequentially-compact: Countable compact spaces are sequentially compact
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
+    SeqCompactSpace X :=
+    TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -2964,6 +3026,15 @@ example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace 
 -- countable-cover-by-half-open-intervals: Countably many half-open intervals cover a second countable linear order
 noncomputable example := @TopologyByExample.exists_countable_forall_mem_Ico
 assert_standard_axioms TopologyByExample.exists_countable_forall_mem_Ico
+-- countable-dense-interval-arc: A closed interval with a countable order-dense subset is an arc
+noncomputable example := @TopologyByExample.nonempty_homeomorph_Icc_of_countable_dense
+assert_standard_axioms TopologyByExample.nonempty_homeomorph_Icc_of_countable_dense
+-- countable-dense-intervals-first-countable: A linearly ordered space whose closed intervals have countable order-dense subsets is first countable
+noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_dense
+assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_dense
+-- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
+noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
+assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
 -- countable-first-countable-implies-second-countable: Countable first countable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [FirstCountableTopology X] :
     SecondCountableTopology X :=
@@ -3203,6 +3274,9 @@ assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_i
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyParacompactSpace_of_preirreducibleSpace
+-- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
+noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
+assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
 -- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
 noncomputable example := @ordered_connected_space
 assert_standard_axioms ordered_connected_space
@@ -3215,6 +3289,9 @@ assert_standard_axioms TopologyByExample.apply_eq_of_forall_mem_nhds_dense
 -- dense-neighbourhoods-not-semiregular: If every neighbourhood of a point is dense and one is not the whole space, the space is not semiregular
 noncomputable example := @TopologyByExample.not_semiregularSpace_of_forall_mem_nhds_dense
 assert_standard_axioms TopologyByExample.not_semiregularSpace_of_forall_mem_nhds_dense
+-- dense-point-baire: A space with a point whose closure is the whole space is a Baire space
+noncomputable example := @TopologyByExample.baireSpace_of_forall_specializes
+assert_standard_axioms TopologyByExample.baireSpace_of_forall_specializes
 -- dense-point-locally-path-connected: A space with a point whose closure is the whole space is locally path connected
 noncomputable example := @TopologyByExample.locallyPathConnectedSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.locallyPathConnectedSpace_of_forall_specializes
@@ -3328,6 +3405,9 @@ example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     T25Space X :=
     inferInstance
+-- g-delta-completely-metrizable: A G-delta subset of a completely metrizable space is completely metrizable
+noncomputable example := @IsGδ.isCompletelyMetrizableSpace
+assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
@@ -3359,6 +3439,10 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
     TopologyByExample.ScatteredSpace.countable
+-- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
+example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
+    TopologyByExample.HereditarilyConnectedSpace X :=
+    TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace
 -- hyperconnected-implies-countable-chain-condition: Hyperconnected spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -3489,6 +3573,12 @@ assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 -- lexicographic-product-first-countable: A lexicographic product of densely ordered first countable linear orders, the second with least and greatest elements, is first countable
 noncomputable example := @TopologyByExample.ProdLex.firstCountableTopology
 assert_standard_axioms TopologyByExample.ProdLex.firstCountableTopology
+-- lexicographic-sum-conditionally-complete: Least upper bounds in a lexicographic sum
+noncomputable example := @TopologyByExample.SumLex.exists_isLUB
+assert_standard_axioms TopologyByExample.SumLex.exists_isLUB
+-- lexicographic-sum-countable-dense: Countable order-dense sets in a lexicographic sum
+noncomputable example := @TopologyByExample.SumLex.exists_countable_dense
+assert_standard_axioms TopologyByExample.SumLex.exists_countable_dense
 -- limit-point-compact-implies-countable-extent: Limit point compact spaces have countable extent
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
@@ -3517,6 +3607,10 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [PerfectlyNormalSpac
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X :=
     TopologyByExample.sigmaCompactSpace_of_lindelofSpace_of_weaklyLocallyCompactSpace
+-- linearly-orderable-connected-implies-locally-connected: Connected linearly orderable spaces are locally connected
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [PreconnectedSpace X] :
+    LocallyConnectedSpace X :=
+    TopologyByExample.locallyConnectedSpace_of_exists_linearOrder h1
 -- linearly-orderable-implies-completely-normal: Linearly orderable spaces are completely normal
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
     CompletelyNormalSpace X :=
@@ -3525,6 +3619,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
     T2Space X :=
     TopologyByExample.t2Space_of_exists_linearOrder h1
+-- linearly-orderable-path-connected-implies-locally-path-connected: Path connected linearly orderable spaces are locally path connected
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [TopologyByExample.PathPreconnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder h1
 -- locally-compact-implies-weakly-locally-compact: Locally compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -3591,6 +3689,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [WeaklyLocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     TopologyByExample.isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+-- no-greatest-element-not-compact: A linearly ordered space without a greatest element is not compact
+noncomputable example := @TopologyByExample.not_compactSpace_of_noMaxOrder
+assert_standard_axioms TopologyByExample.not_compactSpace_of_noMaxOrder
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
@@ -3629,13 +3730,28 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((CompletelyRegularSpace (OnePoint X)) → (CompletelyRegularSpace X)) :=
     fun _ ↦ TopologyByExample.completelyRegularSpace_of_onePoint
+-- one-point-compactification-conditionally-complete-order: The one-point compactification of a conditionally complete linear order with a least element is the order with a greatest element added
+noncomputable example := @TopologyByExample.exists_onePoint_homeomorph_withTop_of_conditionallyCompleteLinearOrderBot
+assert_standard_axioms TopologyByExample.exists_onePoint_homeomorph_withTop_of_conditionallyCompleteLinearOrderBot
 -- one-point-compactification-connected-criterion: A one-point compactification is connected iff the space has no nonempty compact clopen subset
 noncomputable example := @TopologyByExample.preconnectedSpace_onePoint_iff
 assert_standard_axioms TopologyByExample.preconnectedSpace_onePoint_iff
+-- one-point-compactification-connected: The one-point compactification of a connected space that is not compact is connected
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace X) → (CompactSpace X) ∨ (PreconnectedSpace (OnePoint X))) :=
+    fun _ ↦ TopologyByExample.compactSpace_or_preconnectedSpace_onePoint
 -- one-point-compactification-countable-chain-condition: A one-point compactification satisfies the countable chain condition iff the space does
 example (X : Type u) [TopologicalSpace X] :
     (∀ S : Set (Set (OnePoint X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ccc_onePoint_iff
+-- one-point-compactification-countable: A one-point compactification is countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (Countable (OnePoint X)) ↔ (Countable X) :=
+    TopologyByExample.countable_onePoint_iff
+-- one-point-compactification-extremally-disconnected: If a one-point compactification is extremally disconnected, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((ExtremallyDisconnected (OnePoint X)) → (ExtremallyDisconnected X)) :=
+    fun _ ↦ TopologyByExample.extremallyDisconnected_of_onePoint
 -- one-point-compactification-first-countable-sequentially-compact: The one-point compactification of a first countable space is sequentially compact
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology X) → (SeqCompactSpace (OnePoint X))) :=
@@ -3710,6 +3826,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TotallyDisconnectedSpace (OnePoint X)) → (TotallyDisconnectedSpace X)) :=
     fun _ ↦ TopologyByExample.totallyDisconnectedSpace_of_onePoint
+-- one-point-compactification-totally-path-disconnected: If a one-point compactification is totally path disconnected, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.TotallyPathDisconnectedSpace (OnePoint X)) → (TopologyByExample.TotallyPathDisconnectedSpace X)) :=
+    fun _ ↦ TopologyByExample.totallyPathDisconnectedSpace_of_onePoint
 -- one-point-compactification-totally-separated: If a one-point compactification is totally separated, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((TotallySeparatedSpace (OnePoint X)) → (TotallySeparatedSpace X)) :=
@@ -3729,9 +3849,219 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+-- open-extension-alexandrov: An open extension is Alexandrov iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
+    TopologyByExample.OpenExtension.alexandrovDiscrete_iff
+-- open-extension-compact: An open extension is compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.instCompactSpace
+-- open-extension-completely-normal: An open extension is completely normal iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (CompletelyNormalSpace (TopologyByExample.OpenExtension X)) ↔ (CompletelyNormalSpace X) :=
+    TopologyByExample.OpenExtension.completelyNormalSpace_iff
+-- open-extension-connected: An open extension is connected
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.preconnectedSpace
+-- open-extension-countable-chain-condition: An open extension satisfies the countable chain condition iff the space does
+example (X : Type u) [TopologicalSpace X] :
+    (∀ S : Set (Set (TopologyByExample.OpenExtension X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.OpenExtension.countableChainCondition_iff
+-- open-extension-countable: An open extension is countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (Countable (TopologyByExample.OpenExtension X)) ↔ (Countable X) :=
+    TopologyByExample.OpenExtension.countable_iff
+-- open-extension-countably-compact: An open extension is countably compact
+example (X : Type u) [TopologicalSpace X] :
+    ((CountablyCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.countablyCompactSpace
+-- open-extension-countably-paracompact: An open extension is countably paracompact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.countablyParacompactSpace
+-- open-extension-extremally-disconnected: An open extension is extremally disconnected iff the space is hyperconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((ExtremallyDisconnected (TopologyByExample.OpenExtension X)) → (PreirreducibleSpace X)) ∧ ((PreirreducibleSpace X) → (ExtremallyDisconnected (TopologyByExample.OpenExtension X))) :=
+    ⟨TopologyByExample.OpenExtension.extremallyDisconnected_iff.1, TopologyByExample.OpenExtension.extremallyDisconnected_iff.2⟩
+-- open-extension-first-countable: An open extension is first countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (FirstCountableTopology (TopologyByExample.OpenExtension X)) ↔ (FirstCountableTopology X) :=
+    TopologyByExample.OpenExtension.firstCountableTopology_iff
+-- open-extension-hereditarily-connected: An open extension is hereditarily connected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.HereditarilyConnectedSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.HereditarilyConnectedSpace X) :=
+    TopologyByExample.OpenExtension.hereditarilyConnectedSpace_iff
+-- open-extension-hyperconnected: An open extension is hyperconnected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (PreirreducibleSpace (TopologyByExample.OpenExtension X)) ↔ (PreirreducibleSpace X) :=
+    TopologyByExample.OpenExtension.preirreducibleSpace_iff
+-- open-extension-limit-point-compact: An open extension is limit point compact
+example (X : Type u) [TopologicalSpace X] :
+    ((∀ s : Set (TopologyByExample.OpenExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s))) :=
+    TopologyByExample.OpenExtension.limitPointCompact
+-- open-extension-lindelof: An open extension is Lindelöf
+example (X : Type u) [TopologicalSpace X] :
+    ((LindelofSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.lindelofSpace
+-- open-extension-locally-connected: An open extension is locally connected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (LocallyConnectedSpace (TopologyByExample.OpenExtension X)) ↔ (LocallyConnectedSpace X) :=
+    TopologyByExample.OpenExtension.locallyConnectedSpace_iff
+-- open-extension-locally-path-connected: An open extension is locally path connected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (LocallyPathConnectedSpace (TopologyByExample.OpenExtension X)) ↔ (LocallyPathConnectedSpace X) :=
+    TopologyByExample.OpenExtension.locallyPathConnectedSpace_iff
+-- open-extension-locally-relatively-compact: An open extension is locally relatively compact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.locallyRelativelyCompactSpace
+-- open-extension-normal: An open extension is normal
+example (X : Type u) [TopologicalSpace X] :
+    ((NormalSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.normalSpace
+-- open-extension-not-completely-metrizable: The open extension of a nonempty space is not completely metrizable
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_isCompletelyMetrizableSpace
+-- open-extension-not-completely-regular: The open extension of a nonempty space is not completely regular
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((CompletelyRegularSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_completelyRegularSpace
+-- open-extension-not-discrete: The open extension of a nonempty space is not discrete
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((DiscreteTopology (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_discreteTopology
+-- open-extension-not-functionally-hausdorff: The open extension of a nonempty space is not functionally Hausdorff
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.FunctionallyHausdorffSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_functionallyHausdorffSpace
+-- open-extension-not-indiscrete: The open extension of a nonempty space is not indiscrete
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((IndiscreteTopology (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_indiscreteTopology
+-- open-extension-not-metrizable: The open extension of a nonempty space is not metrizable
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologicalSpace.MetrizableSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_metrizableSpace
+-- open-extension-not-perfectly-normal: The open extension of a nonempty space is not perfectly normal
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((PerfectlyNormalSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_perfectlyNormalSpace
+-- open-extension-not-r0: The open extension of a nonempty space is not R₀
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((R0Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_r0Space
+-- open-extension-not-regular: The open extension of a nonempty space is not regular
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((RegularSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_regularSpace
+-- open-extension-not-semiregular: The open extension of a nonempty hyperconnected space is not semiregular
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((PreirreducibleSpace X) → (TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X)) → False) :=
+    fun _ ↦ TopologyByExample.OpenExtension.not_semiregularSpace
+-- open-extension-not-t1: The open extension of a nonempty space is not T₁
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T1Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_t1Space
+-- open-extension-not-t2: The open extension of a nonempty space is not Hausdorff
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_t2Space
+-- open-extension-not-totally-disconnected: The open extension of a nonempty space is not totally disconnected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TotallyDisconnectedSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_totallyDisconnectedSpace
+-- open-extension-not-totally-path-disconnected: The open extension of a nonempty space is not totally path disconnected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_totallyPathDisconnectedSpace
+-- open-extension-not-totally-separated: The open extension of a nonempty space is not totally separated
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TotallySeparatedSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_totallySeparatedSpace
+-- open-extension-not-urysohn: The open extension of a nonempty space is not Urysohn
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T25Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_t25Space
+-- open-extension-not-zero-dimensional: The open extension of a nonempty space is not zero-dimensional
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((ZeroDimensionalSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_zeroDimensionalSpace
+-- open-extension-open-subspace: A space is an open subspace of its open extension
+noncomputable example := @TopologyByExample.OpenExtension.isOpenEmbedding_some
+assert_standard_axioms TopologyByExample.OpenExtension.isOpenEmbedding_some
+-- open-extension-paracompact: An open extension is paracompact
+example (X : Type u) [TopologicalSpace X] :
+    ((ParacompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.paracompactSpace
+-- open-extension-path-connected: An open extension is path connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.pathPreconnectedSpace
+-- open-extension-pseudocompact: An open extension is pseudocompact
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PseudocompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.pseudocompactSpace
+-- open-extension-scattered: An open extension is scattered iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.ScatteredSpace X) :=
+    TopologyByExample.OpenExtension.scatteredSpace_iff
+-- open-extension-second-category: The open extension of a nonempty space is of second category iff the space is
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    (¬ IsMeagre (Set.univ : Set (TopologyByExample.OpenExtension X))) ↔ (¬ IsMeagre (Set.univ : Set X)) :=
+    TopologyByExample.OpenExtension.not_isMeagre_univ_iff
+-- open-extension-second-countable: An open extension is second countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (SecondCountableTopology (TopologyByExample.OpenExtension X)) ↔ (SecondCountableTopology X) :=
+    TopologyByExample.OpenExtension.secondCountableTopology_iff
+-- open-extension-semiregular-subspace: If an open extension is semiregular, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.SemiregularSpace X)) :=
+    fun _ ↦ TopologyByExample.OpenExtension.semiregularSpace_of_semiregularSpace
+-- open-extension-semiregular: The open extension of a regular space that is not hyperconnected is semiregular
+example (X : Type u) [TopologicalSpace X] :
+    ((RegularSpace X) → (PreirreducibleSpace X) ∨ (TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X))) :=
+    fun _ ↦ or_iff_not_imp_left.2 TopologyByExample.OpenExtension.semiregularSpace_of_not_preirreducibleSpace
+-- open-extension-separable: An open extension is separable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologicalSpace.SeparableSpace (TopologyByExample.OpenExtension X)) ↔ (TopologicalSpace.SeparableSpace X) :=
+    TopologyByExample.OpenExtension.separableSpace_iff
+-- open-extension-sequentially-compact: An open extension is sequentially compact
+example (X : Type u) [TopologicalSpace X] :
+    ((SeqCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.seqCompactSpace
+-- open-extension-sigma-compact: An open extension is σ-compact
+example (X : Type u) [TopologicalSpace X] :
+    ((SigmaCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.sigmaCompactSpace
+-- open-extension-sigma-locally-compact: An open extension is σ-locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((SigmaCompactSpace (TopologyByExample.OpenExtension X) ∧ WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.sigmaCompactSpace_and_weaklyLocallyCompactSpace
+-- open-extension-strongly-connected: An open extension is strongly connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.StronglyConnectedSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.stronglyConnectedSpace
+-- open-extension-t0: An open extension is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (T0Space (TopologyByExample.OpenExtension X)) ↔ (T0Space X) :=
+    TopologyByExample.OpenExtension.t0Space_iff
+-- open-extension-ultraconnected: An open extension is ultraconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.instUltraconnectedSpace
+-- open-extension-weakly-locally-compact: An open extension is weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X))) :=
+    TopologyByExample.OpenExtension.weaklyLocallyCompactSpace
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- open-sequentially-closed-set-traps-paths: A path cannot leave an open sequentially closed set
+noncomputable example := @TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
+assert_standard_axioms TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
 -- open-sets-meet-locally-connected: Hyperconnected spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
     LocallyConnectedSpace X :=
@@ -3774,6 +4104,9 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
+-- point-finite-generated-topology-alexandrov: A topology generated by a point-finite family is Alexandrov
+noncomputable example := @TopologyByExample.alexandrovDiscrete_generateFrom
+assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
 -- point-in-every-closure-hyperconnected: A space with a point whose closure is the whole space is hyperconnected
 noncomputable example := @TopologyByExample.preirreducibleSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.preirreducibleSpace_of_forall_specializes
@@ -3847,6 +4180,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (PreirreducibleSpace (X × Y)) ↔ (PreirreducibleSpace X) ∧ (PreirreducibleSpace Y) :=
     TopologyByExample.preirreducibleSpace_prod_iff
+-- product-indiscrete-completely-normal: A product with a nonempty indiscrete second factor is completely normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((IndiscreteTopology Y) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_indiscreteTopology.2, fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_indiscreteTopology.1⟩
 -- product-indiscrete-countably-paracompact: A product with a nonempty indiscrete second factor is countably paracompact iff the first factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (TopologyByExample.CountablyParacompactSpace X) → (TopologyByExample.CountablyParacompactSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (TopologyByExample.CountablyParacompactSpace (X × Y)) → (TopologyByExample.CountablyParacompactSpace X)) :=
@@ -3866,6 +4203,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (LindelofSpace X) → (LindelofSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (LindelofSpace (X × Y)) → (LindelofSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.lindelofSpace_prod_iff_of_indiscreteTopology.2, fun _ ↦ TopologyByExample.lindelofSpace_prod_iff_of_indiscreteTopology.1⟩
+-- product-indiscrete-normal: A product with a nonempty indiscrete second factor is normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((IndiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_indiscreteTopology.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_indiscreteTopology.1⟩
+-- product-indiscrete-perfectly-normal: A product with a nonempty indiscrete second factor is perfectly normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((IndiscreteTopology Y) → (PerfectlyNormalSpace X) → (PerfectlyNormalSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_indiscreteTopology.2, fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_indiscreteTopology.1⟩
 -- product-indiscrete-second-category: A product of a space of second category with a nonempty indiscrete space is of second category
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (¬ IsMeagre (Set.univ : Set X)) → (¬ IsMeagre (Set.univ : Set (X × Y)))) :=
@@ -4013,6 +4358,62 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (WeaklyLocallyCompactSpace (X × Y)) ↔ (WeaklyLocallyCompactSpace X) ∧ (WeaklyLocallyCompactSpace Y) :=
     TopologyByExample.weaklyLocallyCompactSpace_prod_iff
+-- product-with-discrete-first-factor-completely-normal: A product with a nonempty discrete first factor is completely normal iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (CompletelyNormalSpace Y) → (CompletelyNormalSpace (X × Y))) ∧ ((DiscreteTopology X) → (CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-countably-paracompact: A product with a nonempty discrete first factor is countably paracompact iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (TopologyByExample.CountablyParacompactSpace Y) → (TopologyByExample.CountablyParacompactSpace (X × Y))) ∧ ((DiscreteTopology X) → (TopologyByExample.CountablyParacompactSpace (X × Y)) → (TopologyByExample.CountablyParacompactSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.countablyParacompactSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.countablyParacompactSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-extremally-disconnected: A product with a nonempty discrete first factor is extremally disconnected iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (ExtremallyDisconnected Y) → (ExtremallyDisconnected (X × Y))) ∧ ((DiscreteTopology X) → (ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected Y)) :=
+    ⟨fun _ ↦ TopologyByExample.extremallyDisconnected_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.extremallyDisconnected_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-normal: A product with a nonempty discrete first factor is normal iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (NormalSpace Y) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology X) → (NormalSpace (X × Y)) → (NormalSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-paracompact: A product with a nonempty discrete first factor is paracompact iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (ParacompactSpace Y) → (ParacompactSpace (X × Y))) ∧ ((DiscreteTopology X) → (ParacompactSpace (X × Y)) → (ParacompactSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-perfectly-normal: A product with a nonempty discrete first factor is perfectly normal iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (PerfectlyNormalSpace Y) → (PerfectlyNormalSpace (X × Y))) ∧ ((DiscreteTopology X) → (PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-first-factor-semiregular: A product with a nonempty discrete first factor is semiregular iff the second factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((DiscreteTopology X) → (TopologyByExample.SemiregularSpace Y) → (TopologyByExample.SemiregularSpace (X × Y))) ∧ ((DiscreteTopology X) → (TopologyByExample.SemiregularSpace (X × Y)) → (TopologyByExample.SemiregularSpace Y)) :=
+    ⟨fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_left.2, fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_left.1⟩
+-- product-with-discrete-second-factor-completely-normal: A product with a nonempty discrete second factor is completely normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.completelyNormalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-countably-paracompact: A product with a nonempty discrete second factor is countably paracompact iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.CountablyParacompactSpace X) → (TopologyByExample.CountablyParacompactSpace (X × Y))) ∧ ((DiscreteTopology Y) → (TopologyByExample.CountablyParacompactSpace (X × Y)) → (TopologyByExample.CountablyParacompactSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.countablyParacompactSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.countablyParacompactSpace_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-extremally-disconnected: A product with a nonempty discrete second factor is extremally disconnected iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (ExtremallyDisconnected X) → (ExtremallyDisconnected (X × Y))) ∧ ((DiscreteTopology Y) → (ExtremallyDisconnected (X × Y)) → (ExtremallyDisconnected X)) :=
+    ⟨fun _ ↦ TopologyByExample.extremallyDisconnected_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.extremallyDisconnected_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-normal: A product with a nonempty discrete second factor is normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.normalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-paracompact: A product with a nonempty discrete second factor is paracompact iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (ParacompactSpace X) → (ParacompactSpace (X × Y))) ∧ ((DiscreteTopology Y) → (ParacompactSpace (X × Y)) → (ParacompactSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-perfectly-normal: A product with a nonempty discrete second factor is perfectly normal iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (PerfectlyNormalSpace X) → (PerfectlyNormalSpace (X × Y))) ∧ ((DiscreteTopology Y) → (PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.perfectlyNormalSpace_prod_iff_of_discreteTopology_right.1⟩
+-- product-with-discrete-second-factor-semiregular: A product with a nonempty discrete second factor is semiregular iff the first factor is
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((DiscreteTopology Y) → (TopologyByExample.SemiregularSpace X) → (TopologyByExample.SemiregularSpace (X × Y))) ∧ ((DiscreteTopology Y) → (TopologyByExample.SemiregularSpace (X × Y)) → (TopologyByExample.SemiregularSpace X)) :=
+    ⟨fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.semiregularSpace_prod_iff_of_discreteTopology_right.1⟩
 -- product-zero-dimensional: A product of two nonempty spaces is zero-dimensional iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (ZeroDimensionalSpace (X × Y)) ↔ (ZeroDimensionalSpace X) ∧ (ZeroDimensionalSpace Y) :=
@@ -4155,6 +4556,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLo
 example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
+-- strictly-increasing-continuous-embedding: A continuous strictly increasing map between linearly ordered spaces is an embedding
+noncomputable example := @TopologyByExample.isInducing_of_strictMono_of_continuous
+assert_standard_axioms TopologyByExample.isInducing_of_strictMono_of_continuous
 -- strongly-connected-completely-regular-implies-indiscrete: Strongly connected completely regular spaces are indiscrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] :
     IndiscreteTopology X :=
@@ -4415,10 +4819,18 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (ZeroDimensionalSpace (X ⊕ Y)) ↔ (ZeroDimensionalSpace X) ∧ (ZeroDimensionalSpace Y) :=
     TopologyByExample.zeroDimensionalSpace_sum_iff
+-- t0-alexandrov-second-countable-implies-countable: Second countable Alexandrov T₀ spaces are countable
+example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [SecondCountableTopology X] :
+    Countable X :=
+    TopologyByExample.countable_of_alexandrovDiscrete_of_secondCountableTopology
 -- t0-regular-implies-urysohn: Regular T₀ spaces are Urysohn
 example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
     T25Space X :=
     TopologyByExample.t25Space_of_t0Space_of_regularSpace
+-- t1-first-countable-almost-discrete-implies-completely-metrizable: First countable almost discrete T₁ spaces are completely metrizable
+example (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.isCompletelyMetrizableSpace_of_almostDiscreteSpace
 -- t1-implies-r0: T₁ spaces are R₀
 example (X : Type u) [TopologicalSpace X] [T1Space X] :
     R0Space X :=
@@ -4543,6 +4955,9 @@ example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [Perfect
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
+-- well-founded-order-closed-rays-open-scattered: A space ordered so that every nonempty set has a minimal element and closed initial rays are open is scattered
+noncomputable example := @TopologyByExample.scatteredSpace_of_wellFoundedLT_of_isOpen_Iic
+assert_standard_axioms TopologyByExample.scatteredSpace_of_wellFoundedLT_of_isOpen_Iic
 -- well-order-closed-rays-open-scattered: A well-ordered space whose closed initial rays are open is scattered
 noncomputable example := @TopologyByExample.scatteredSpace_of_isOpen_Iic
 assert_standard_axioms TopologyByExample.scatteredSpace_of_isOpen_Iic
@@ -5157,6 +5572,58 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ hereditarily-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.HereditarilyConnectedSpace X := by
+  have s1 : TopologyByExample.HereditarilyConnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreirreducibleSpace Empty := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Empty)
+    have v_hyperconnected : PreirreducibleSpace Empty := (i_2 v_indiscrete)
+    have i_3 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_3 v_indiscrete)
+    have i_4 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Empty) → (CompletelyNormalSpace Empty) → TopologyByExample.HereditarilyConnectedSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Empty)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Empty := (i_5 v_hyperconnected v_completely_normal)
+    exact v_hereditarily_connected
+  have s2 : TopologyByExample.HereditarilyConnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PreirreducibleSpace Unit := by
+      intro h1
+      exact (TopologyByExample.preirreducibleSpace_of_indiscreteTopology : PreirreducibleSpace Unit)
+    have v_hyperconnected : PreirreducibleSpace Unit := (i_2 v_indiscrete)
+    have i_3 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_3 v_indiscrete)
+    have i_4 : (PerfectlyNormalSpace Unit) → CompletelyNormalSpace Unit := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Unit)
+    have v_completely_normal : CompletelyNormalSpace Unit := (i_4 v_perfectly_normal)
+    have i_5 : (PreirreducibleSpace Unit) → (CompletelyNormalSpace Unit) → TopologyByExample.HereditarilyConnectedSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.hereditarilyConnectedSpace_of_preirreducibleSpace_of_completelyNormalSpace : TopologyByExample.HereditarilyConnectedSpace Unit)
+    have v_hereditarily_connected : TopologyByExample.HereditarilyConnectedSpace Unit := (i_5 v_hyperconnected v_completely_normal)
+    exact v_hereditarily_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.hereditarilyConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditarilyConnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ hereditarily-lindelof
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     HereditarilyLindelofSpace X := by

@@ -23,6 +23,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationVariants
+public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # The closed extension of a space
@@ -84,7 +85,10 @@ locally connected), because its new point lies in every nonempty open set
 (`TopologyByExample.ClosedExtension.instPathPreconnectedSpace`,
 `TopologyByExample.ClosedExtension.instLocallyPathConnectedSpace`). If `X` is nonempty, the closed
 extension is not T₁, so not totally disconnected or totally separated, and it is not
-zero-dimensional (`TopologyByExample.ClosedExtension.not_totallyDisconnectedSpace`, ...).
+zero-dimensional (`TopologyByExample.ClosedExtension.not_totallyDisconnectedSpace`, ...). The
+closed extension of `X` is hereditarily connected if and only if `X` is
+(`TopologyByExample.ClosedExtension.hereditarilyConnectedSpace_iff`): its open sets are `∅` and
+the open sets of `X` with the new point added, and these form a chain when the open sets of `X` do.
 
 ## References
 
@@ -660,6 +664,50 @@ instance instAlexandrovDiscrete [AlexandrovDiscrete X] :
     exact isOpen_iInter₂ fun s hs ↦ (hS s hs).1
 
 end Alexandrov
+
+end ClosedExtension
+
+end TopologyByExample
+
+/-! ### Hereditary connectedness -/
+
+namespace TopologyByExample
+
+namespace ClosedExtension
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The closed extension of a hereditarily connected space is hereditarily connected: its open
+sets are `∅` and the open sets of `X` with the new point added, and these form a chain when the open
+sets of `X` do. -/
+instance instHereditarilyConnectedSpace [HereditarilyConnectedSpace X] :
+    HereditarilyConnectedSpace (ClosedExtension X) := by
+  rw [hereditarilyConnectedSpace_iff_isChain_isOpen]
+  have hX := (hereditarilyConnectedSpace_iff_isChain_isOpen (X := X)).1 inferInstance
+  have key : ∀ u v : Set (ClosedExtension X), IsOpen u → IsOpen v → v.Nonempty →
+      some ⁻¹' u ⊆ some ⁻¹' v → u ⊆ v := by
+    intro u v _ hv hvne huv z hz
+    cases z with
+    | point => exact point_mem_of_isOpen hv hvne
+    | coe x => exact huv hz
+  intro u hu v hv _
+  rcases v.eq_empty_or_nonempty with rfl | hvne
+  · exact Or.inr (empty_subset _)
+  rcases u.eq_empty_or_nonempty with rfl | hune
+  · exact Or.inl (empty_subset _)
+  by_cases htr : some ⁻¹' u = some ⁻¹' v
+  · exact Or.inl (key u v hu hv hvne htr.le)
+  rcases hX (isOpen_iff.1 hu).1 (isOpen_iff.1 hv).1 htr with h | h
+  · exact Or.inl (key u v hu hv hvne h)
+  · exact Or.inr (key v u hv hu hune h)
+
+/-- The closed extension of `X` is hereditarily connected if and only if `X` is: `X` is a subspace
+of its closed extension, and conversely the open sets of the extension form a chain when those of
+`X` do. -/
+theorem hereditarilyConnectedSpace_iff :
+    HereditarilyConnectedSpace (ClosedExtension X) ↔ HereditarilyConnectedSpace X :=
+  ⟨fun _ ↦ ⟨fun s ↦ isEmbedding_some.isInducing.isPreconnected_image.1
+    (HereditarilyConnectedSpace.isPreconnected (some '' s))⟩, fun _ ↦ inferInstance⟩
 
 end ClosedExtension
 

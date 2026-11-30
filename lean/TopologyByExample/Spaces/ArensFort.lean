@@ -57,6 +57,7 @@ sequentially closed, but it is not closed.
   `TopologyByExample.ArensFort.not_weaklyLocallyCompactSpace`.
 * `TopologyByExample.ArensFort.not_tendsto_basePoint`: no sequence avoiding `p` converges to `p`.
 * `TopologyByExample.ArensFort.basePoint_mem_closure_compl`: `p` lies in the closure of `{p}ᶜ`.
+* `TopologyByExample.ArensFort.finite_of_isCompact`: every compact subset is finite.
 * `TopologyByExample.ArensFort.not_sequentialSpace`,
   `TopologyByExample.ArensFort.not_frechetUrysohnSpace`,
   `TopologyByExample.ArensFort.not_firstCountableTopology`.
@@ -341,6 +342,60 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected ArensFort := by
     eq_univ_of_forall fun n ↦ hodd _ n (odd_two_mul_add_one k)
   simp only [mem_ofPred_eq, this]
   exact infinite_univ
+
+end ArensFort
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter
+
+namespace ArensFort
+
+/-- A set of points other than the base point that meets all but finitely many columns in finite
+sets is closed. -/
+theorem isClosed_of_finite_columns {D : Set ArensFort}
+    (hD : ∀ᶠ m in cofinite, {n | equivProd.symm (m, n) ∈ D}.Finite) : IsClosed D :=
+  isOpen_compl_iff.1 (isOpen_iff.2 fun _ ↦ hD.mono fun _ hm ↦ by simpa [eventually_cofinite])
+
+/-- Every compact subset of the Arens–Fort space is finite. If a compact set met some column in
+infinitely many points, or met infinitely many columns, it would contain an infinite closed
+discrete set. -/
+theorem finite_of_isCompact {K : Set ArensFort} (hK : IsCompact K) : K.Finite := by
+  have hdisc (D : Set ArensFort) (hDK : D ⊆ K) (hDp : basePoint ∉ D)
+      (hD : ∀ᶠ m in cofinite, {n | equivProd.symm (m, n) ∈ D}.Finite) : D.Finite :=
+    (hK.of_isClosed_subset (isClosed_of_finite_columns hD) hDK).finite
+      (isDiscrete_compl_basePoint.mono fun _ hx h ↦ hDp (h ▸ hx))
+  by_cases hA : ∃ m, {n | equivProd.symm (m, n) ∈ K \ {basePoint}}.Infinite
+  · obtain ⟨m, hm⟩ := hA
+    set D := {x | x ∈ K \ {basePoint} ∧ (equivProd x).1 = m}
+    have hfin : D.Finite := by
+      refine hdisc D (fun _ h ↦ h.1.1) (fun h ↦ h.1.2 rfl)
+        ((finite_singleton m).eventually_cofinite_notMem.mono fun k hk ↦ ?_)
+      exact finite_empty.subset fun n hn ↦ hk (by simpa [D] using hn.2)
+    have hinj : Function.Injective fun n ↦ equivProd.symm (m, n) := fun a b h ↦ by
+      simpa using equivProd.symm.injective h
+    refine absurd ((hfin.preimage hinj.injOn).subset fun n hn ↦ ?_) hm
+    exact ⟨hn, by simp⟩
+  · push Not at hA
+    refine ((hdisc (K \ {basePoint}) sdiff_subset (fun h ↦ h.2 rfl)
+      (.of_forall hA)).insert basePoint).subset fun x hx ↦ ?_
+    by_cases h : x = basePoint
+    · exact Or.inl h
+    · exact Or.inr ⟨hx, h⟩
+
+/-- Every cofinite set belongs to the column filter. -/
+theorem columnFilter_le_cofinite : columnFilter ≤ cofinite :=
+  le_cofinite_iff_compl_singleton_mem.2 compl_singleton_mem_columnFilter
+
+/-- The column filter is not trivial. -/
+instance columnFilter_neBot : columnFilter.NeBot := by
+  rw [columnFilter, map_neBot_iff, ← forall_mem_nonempty_iff_neBot]
+  intro s hs
+  obtain ⟨m, hm⟩ := (mem_curry_iff.1 hs).exists
+  obtain ⟨n, hn⟩ := hm.exists
+  exact ⟨_, hn⟩
 
 end ArensFort
 

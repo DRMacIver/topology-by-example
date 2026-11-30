@@ -5,19 +5,20 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.LocallyConvex.WithSeminorms
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Baire.LocallyCompactRegular
+public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import Mathlib.Topology.Compactness.Paracompact
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Separation.Connected
-public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!
-# Lines with several origins
+# Spaces with several origins, and the lines with several origins
 
 ## The construction
 
@@ -42,10 +43,10 @@ not isolated, every neighbourhood of one origin has all the origins in its closu
 semiregular, and for infinitely many origins it is neither locally relatively compact nor
 countably paracompact.
 
-## The family and the circle
+## The family
 
-`LineWithOrigins I` is the real line with `0` replaced by the origins `i : I`. The circle with two
-origins, `CircleTwoOrigins`, is the circle with `1` replaced by two origins.
+`LineWithOrigins I` is the real line with `0` replaced by the origins `i : I`. (The circle with two
+origins, `TopologyByExample.CircleTwoOrigins`, is in `TopologyByExample.Spaces.CircleTwoOrigins`.)
 
 ## Main statements
 
@@ -54,8 +55,6 @@ origins, `CircleTwoOrigins`, is the circle with `1` replaced by two origins.
   origin in its closure.
 * `TopologyByExample.WithOrigins.finite_setOf_origin_mem`: a compact set contains finitely many
   origins.
-* `TopologyByExample.baireSpace_of_isOpen_of_dense`: a space with a dense open Baire subspace is a
-  Baire space.
 * `TopologyByExample.LineWithOrigins`: the values of the family (`t1Space`,
   `firstCountableTopology`, `separableSpace`, `pathPreconnectedSpace`, `locallyPathConnectedSpace`,
   `baireSpace`, `locallyCompactSpace`, `not_pseudocompactSpace`, `not_semiregularSpace`,
@@ -64,13 +63,10 @@ origins, `CircleTwoOrigins`, is the circle with `1` replaced by two origins.
   `not_countablyParacompactSpace`, `not_countableExtent`) and its results.
 * `TopologyByExample.WithOrigins.onePointHomeomorph`: for finitely many origins, the one-point
   compactification of `WithOrigins X p I` is `WithOrigins (OnePoint X) p I`.
-* `TopologyByExample.CircleTwoOrigins`: the values of the circle with two origins, and
-  `TopologyByExample.CircleTwoOrigins.nonempty_homeomorph_onePoint`: it is the one-point
-  compactification of the line with two origins.
 
 ## Tags
 
-line with two origins, non-Hausdorff manifold, circle with two origins
+line with two origins, non-Hausdorff manifold
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -84,20 +80,6 @@ open scoped OnePoint
 universe u v
 
 namespace TopologyByExample
-
-/-! ### A dense open Baire subspace -/
-
-/-- A space with a dense open subset that is a Baire space (in the subspace topology) is a Baire
-space. -/
-theorem baireSpace_of_isOpen_of_dense {Y : Type*} [TopologicalSpace Y] {U : Set Y} (hU : IsOpen U)
-    (hd : Dense U) [BaireSpace U] : BaireSpace Y := by
-  refine ⟨fun f hfo hfd ↦ ?_⟩
-  have hint : Dense (⋂ n, ((↑) : U → Y) ⁻¹' f n) :=
-    dense_iInter_of_isOpen (fun n ↦ (hfo n).preimage continuous_subtypeVal)
-      fun n ↦ (hfd n).preimage hU.isOpenMap_subtypeVal
-  refine (hd.denseRange_subtypeVal.dense_image continuous_subtypeVal hint).mono ?_
-  rintro _ ⟨y, hy, rfl⟩
-  exact mem_iInter.2 fun n ↦ mem_iInter.1 hy n
 
 /-! ### The construction -/
 
@@ -786,72 +768,5 @@ theorem exists_isOpen_homeomorph_real (q : LineWithOrigins I) :
     ⟨(isOpenEmbedding_chart i).isEmbedding.toHomeomorph.symm⟩⟩
 
 end LineWithOrigins
-
-/-! ### The circle with two origins -/
-
-/-- The *circle with two origins*: the circle with the point `1` replaced by two points. -/
-abbrev CircleTwoOrigins : Type :=
-  WithOrigins Circle 1 Bool
-
-namespace CircleTwoOrigins
-
-open WithOrigins
-
-instance : (𝓝[≠] (1 : Circle)).NeBot :=
-  have := Circle.nontrivial
-  inferInstance
-
-/-- The circle with two origins is T₁. -/
-theorem t1Space : T1Space CircleTwoOrigins :=
-  inferInstance
-
-/-- The circle with two origins is compact. -/
-theorem compactSpace : CompactSpace CircleTwoOrigins :=
-  WithOrigins.compactSpace
-
-/-- The circle with two origins is second countable. -/
-theorem secondCountableTopology : SecondCountableTopology CircleTwoOrigins :=
-  WithOrigins.secondCountableTopology
-
-/-- The circle with two origins is path connected. -/
-theorem pathPreconnectedSpace : PathPreconnectedSpace CircleTwoOrigins :=
-  have := Circle.nontrivial
-  WithOrigins.pathPreconnectedSpace
-
-/-- The circle with two origins is locally path connected. -/
-theorem locallyPathConnectedSpace : LocallyPathConnectedSpace CircleTwoOrigins :=
-  have := Circle.locallyPathConnectedSpace
-  inferInstance
-
-/-- The circle with two origins is a Baire space. -/
-theorem baireSpace : BaireSpace CircleTwoOrigins :=
-  WithOrigins.baireSpace
-
-/-- The circle with two origins is not semiregular. -/
-theorem not_semiregularSpace : ¬SemiregularSpace CircleTwoOrigins :=
-  WithOrigins.not_semiregularSpace
-
-/-- Any neighbourhood of one origin meets any neighbourhood of the other. -/
-theorem inter_nonempty_of_mem_nhds {U V : Set CircleTwoOrigins} (hU : U ∈ 𝓝 (origin false))
-    (hV : V ∈ 𝓝 (origin true)) : (U ∩ V).Nonempty :=
-  let ⟨_, _, h⟩ := exists_mk_mem_inter hU hV
-  ⟨_, h⟩
-
-/-- The circle with two origins is the one-point compactification of the line with two
-origins. -/
-theorem nonempty_homeomorph_onePoint :
-    Nonempty (OnePoint (LineWithOrigins Bool) ≃ₜ CircleTwoOrigins) := by
-  obtain ⟨e⟩ := Circle.nonempty_onePoint_real_homeomorph
-  let r : Circle ≃ₜ Circle := Homeomorph.mulLeft (e ((0 : ℝ) : OnePoint ℝ))⁻¹
-  exact ⟨onePointHomeomorph.trans (WithOrigins.congr (e.trans r) (by simp [r]))⟩
-
-/-- The circle with two origins is not strongly connected: the real part of the projection to the
-circle is a nonconstant continuous real function. -/
-theorem not_stronglyConnectedSpace : ¬StronglyConnectedSpace CircleTwoOrigins := by
-  intro ⟨h⟩
-  have := h ⟨fun q ↦ ((proj q : Circle) : ℂ).re, by fun_prop⟩ (mk 1 false) (mk (-1) false)
-  norm_num at this
-
-end CircleTwoOrigins
 
 end TopologyByExample

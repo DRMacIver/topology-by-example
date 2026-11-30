@@ -6,10 +6,10 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.ProdLex
-public import TopologyByExample.Wip.BatchTwoImplications
-public import TopologyByExample.Wip.OrderIntervals
 
 /-!
 # The long ray, the open long ray and the closed long ray
@@ -512,16 +512,6 @@ theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace OpenLongRay := fun _ �
 end OpenLongRay
 
 /-! ### The closed long ray -/
-
-open OnePoint in
-/-- **The one-point compactification of a conditionally complete linear order with a least element
-is the order with a greatest element added**: if `W` is such an order with its order topology, there
-is a homeomorphism from `OnePoint W` to `WithTop W`, with its order topology, that is the identity
-on `W` and sends `∞` to `⊤`. -/
-theorem exists_onePoint_homeomorph_withTop_of_conditionallyCompleteLinearOrderBot
-    {W : Type*} [ConditionallyCompleteLinearOrderBot W] [TopologicalSpace W] [OrderTopology W] :
-    ∃ e : OnePoint W ≃ₜ WithTop W, (∀ x : W, e x = x) ∧ e ∞ = ⊤ :=
-  ⟨onePointHomeomorphWithTop W, onePointHomeomorphWithTop_coe, onePointHomeomorphWithTop_infty⟩
 
 namespace ClosedLongRay
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.SingleUltrafilter
+public import TopologyByExample.Spaces.SingleUltrafilter
 
 /-!
 # The free ultrafilter topology

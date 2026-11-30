@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.Pseudocircle"
-  module: TopologyByExample.Wip.Pseudocircle
+  module: TopologyByExample.Spaces.Pseudocircle
 forms:
   subject: the pseudocircle
 ---

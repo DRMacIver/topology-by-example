@@ -10,7 +10,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "OnePoint TopologyByExample.ArensFort"
-  module: TopologyByExample.Wip.OpcArensFort
+  module: TopologyByExample.Spaces.OpcArensFort
 forms:
   subject: the one-point compactification of the Arens–Fort space
 ---
