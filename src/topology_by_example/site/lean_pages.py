@@ -41,7 +41,7 @@ from urllib.parse import quote
 
 from markupsafe import Markup
 from pygments.lexers import get_lexer_by_name
-from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String, Token
+from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
 LIBRARY = "TopologyByExample"
 CONTENT_CHECK = f"{LIBRARY}.Generated.ContentCheck"

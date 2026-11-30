@@ -203,11 +203,14 @@
   isbn: null
   doi: 10.1090/S0002-9939-1981-0601748-4
   notes: >-
-    Not held in references/ and not read. Details from the AMS journal
-    listing (URL path proc/1981-081-04/S0002-9939-1981-0601748-4) and from the
-    bibliography of Kalemba and Plewik, arXiv:1701.04322, reference [10]. The
-    space formalised here was reconstructed from the description of the
-    example, not checked against the paper.
+    Held in references/ as S0002-9939-1981-0601748-4.pdf (two pages, PDF page
+    1 = printed p. 652, with a text layer), and read on 2026-11-30. A Shorter
+    Note: the construction is on p. 652 (second paragraph), the proof of
+    regularity in the third paragraph, the proof that the space is not
+    completely regular in the fourth, and a remark on p. 653 adjoins a second
+    point b. Received 3 March 1980, revised 6 May 1980; MSC (1970) 54D10,
+    54C30. The space formalised here (mysior-space) is the paper's space,
+    with the extra point a written as infinity.
 
 - id: bardyla-nyikos-zdomskyy-2025
   kind: reference

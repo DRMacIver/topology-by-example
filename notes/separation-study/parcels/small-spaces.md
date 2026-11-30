@@ -1,5 +1,7 @@
 # Parcel: three small spaces for the separation study
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the separation study is published (`content/slices/separation.md`); every parcel is integrated, and `Wip/` files named here have moved to their final modules. Where it differs from the repository, the repository is right.
+
 Working note (AI agent, 2026-11-29). Lean files under `lean/TopologyByExample/Wip/` (not imported by
 anything; they move to `Spaces/` at integration). All three build with no warnings, pass
 `lake exe runLinter TopologyByExample.Wip.<Name>`, contain no `sorry`, and every declaration checked

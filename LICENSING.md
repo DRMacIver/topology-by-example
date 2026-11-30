@@ -7,7 +7,7 @@ under different licences. The full texts are in [`LICENSES/`](LICENSES/)
 | What | Where | Licence |
 |---|---|---|
 | Code | `lean/`, `src/`, `tests/`, `tools/` (except the vendored third-party code below) | Apache-2.0 |
-| Prose: documentation, property definitions and summaries, notes, future space studies (written in our own words) | `README.md`, `CLAUDE.md`, `lean/README.md`, prose fields in `data/` | CC BY 4.0 |
+| Prose: documentation, property definitions and summaries, working notes (written in our own words) | `README.md`, `CLAUDE.md`, `LICENSING.md`, `lean/README.md`, the Markdown files in `notes/`, prose fields in `data/` | CC BY 4.0 |
 | Canonical layer, prose: the Markdown bodies (definitions, proofs, descriptions) | `content/` | CC BY 4.0 |
 | Canonical layer, structured data: the YAML front matter (values, statuses, ids, cross-ids) | `content/` | Apache-2.0 or CC BY 4.0, at your option |
 | Our own data: indexes, chart transcriptions, adjudications, crosswalks | `data/sources/steen-seebach-2e/`, `data/crosswalks/` | Apache-2.0 or CC BY 4.0, at your option |
@@ -28,10 +28,10 @@ does not endorse this project.
 
 ## Books
 
-The books in `references/` (Steen & Seebach, *Counterexamples in Topology*;
-Engelking, *General Topology*) are not part of this repository and are not
-redistributed. Facts taken from them (names, numbering, chart entries) are
-recorded and cited; their text is not reproduced.
+The books and papers in `references/` (Steen & Seebach, *Counterexamples in Topology*, and the
+other works catalogued in `data/sources/index.yaml`) are not part of this repository and are not
+redistributed. Facts taken from them (names, numbering, chart entries) are recorded and cited;
+their text is not reproduced.
 
 ## Third-party material
 
@@ -63,10 +63,13 @@ recorded and cited; their text is not reproduced.
   the line and plane material split into two files; the line's instances given explicit names;
   `not_secondCountableTopology` and `not_metrizableSpace` reproved directly instead of via the
   non-normality of the plane; `not_separableSpace_antidiagonal` reproved via the new
-  `not_countable_antidiagonal`. Added: the Lindelöf instance for the line and its lemma
-  `exists_countable_forall_mem_Ico`, the `T2Space` instance, `toReal_le_toReal`,
-  `toReal_lt_toReal`, `not_countable_antidiagonal` and `not_lindelofSpace_prod` (the plane is
-  not Lindelöf).
+  `not_countable_antidiagonal`. Added (our own): the Lindelöf instance for the line (its key
+  step, `exists_countable_forall_mem_Ico`, is in `lean/TopologyByExample/Theorems/OrderTopology.lean`),
+  the `T2Space` instance, `toReal_le_toReal`, `toReal_lt_toReal`, the countability of compact
+  sets and the failure of σ-compactness, hereditary Lindelöfness and perfect normality of the
+  line, and, for the plane, `not_countable_antidiagonal`, `not_countableExtent_prod` and
+  `not_lindelofSpace_prod` (the plane is not Lindelöf). Each file's Provenance section records
+  the same.
 - **Mathlib's `Counterexamples/SeparableNotSecondCountable.lean`** (Copyright (c) 2025 Yury G.
   Kudryashov, Apache-2.0; <https://github.com/leanprover-community/mathlib4>, commit
   `d747d5237e0ed5c590edf2e8a9bf17702373c0a4`, our Mathlib pin): the proofs of

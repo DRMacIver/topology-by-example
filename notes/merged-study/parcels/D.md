@@ -1,5 +1,7 @@
 # Parcel D: towers and the tower number 𝔱 (Lean)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study is published (`content/slices/countability-and-compactness.md`); every parcel is integrated. Where it differs from the repository, the repository is right.
+
 Status: **all seven stages done**, no `sorry`, no warnings under `lake build`, `runLinter` passes on both
 modules, main theorems depend only on `propext`, `Classical.choice`, `Quot.sound`.
 

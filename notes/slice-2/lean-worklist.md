@@ -1,5 +1,7 @@
 # Lean work list for the second study (compactness)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study these scripts explored is published (`content/slices/countability-and-compactness.md`). Where it differs from the repository, the repository is right.
+
 Working note for the formalisation agents, prepared 2026-11-29, updated the same day when the
 parcels below were completed and wired in. Not reader-facing.
 

@@ -1,5 +1,7 @@
 # Parcel F (double arrow): Lean status
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study is published (`content/slices/countability-and-compactness.md`); every parcel is integrated. Where it differs from the repository, the repository is right.
+
 Working note, not reader-facing. Written by an AI agent (Claude), 2026-11-29.
 
 All four files build with `lake build TopologyByExample.Spaces.DoubleArrow` (which builds the three

@@ -57,7 +57,7 @@ from pysat.solvers import Solver
 
 from . import REPO_ROOT, SOURCES_DIR
 from .modelcount import Propagator
-from .pibase import And, Atom, Formula, Or, PiBase, PiProperty, PiTheorem, deduce, evaluate, formula_properties, load_pibase
+from .pibase import And, Atom, Formula, PiBase, PiProperty, PiTheorem, deduce, evaluate, formula_properties, load_pibase
 
 PIBASE_DIR = SOURCES_DIR / "pi-base"
 CROSSWALK_PIBASE = REPO_ROOT / "data" / "crosswalks" / "steen-seebach--pi-base"

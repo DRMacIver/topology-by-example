@@ -18,8 +18,7 @@
 {% set sec = site.c.secondary_properties|sort %}
 {% if sec %}
 <h2 id="secondary">Properties used in proofs</h2>
-<p>Properties used along the way in proofs (for example, compactness of a space on the way to its Lindelöf
-property); they are not part of the systematic tables. A space page lists those it has under Facts.</p>
+<p>Properties used along the way in proofs; they are not part of the systematic tables. A space page lists those it has under Facts.</p>
 <ul>{% for p in sec %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ul>
 {% endif %}
 {% endblock %}

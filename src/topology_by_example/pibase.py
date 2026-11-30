@@ -142,11 +142,6 @@ def evaluate(f: Formula, values: Mapping[str, bool]) -> bool | None:
     return False if all(r is False for r in results) else None
 
 
-def conjunction_of(literals: Iterable[tuple[str, bool]]) -> Formula:
-    atoms = tuple(Atom(p, v) for p, v in literals)
-    return atoms[0] if len(atoms) == 1 else And(atoms)
-
-
 # ---------------------------------------------------------------------------
 # Records
 

@@ -50,8 +50,8 @@ def test_every_record_has_a_page(built, content):
         assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
     # all four studies are published
     assert [sid for sid, s in content.slices.items() if s.in_progress] == []
-    assert len(c.slices) == 4 and len(c.spaces) == len(content.spaces) == 27  # every space is listed
-    assert len(c.main_properties) == 19
+    assert len(c.slices) == len(content.slices) and len(c.spaces) == len(content.spaces)  # every space is listed
+    assert set(c.main_properties) == set(content.main_properties)
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
@@ -94,7 +94,7 @@ def test_front_page_lists(built, content):
         if sid == "countability-and-compactness":
             assert len(occ) == 86 and len(re.findall(r'<li id="x-', block)) == 17
             assert built.site.decide_mode(sid) == "computed"
-            assert re.findall(rf'<li class="open-row" data-combo="([01]+)"', block) == ["10100100111", "10100100110"]
+            assert re.findall(r'<li class="open-row" data-combo="([01]+)"', block) == ["10100100111", "10100100110"]
         if sid == "separation":
             assert len(occ) == 19 and len(re.findall(r'<li id="x-', block)) == 10
             assert built.site.decide_mode(sid) == "computed"

@@ -56,8 +56,6 @@ def test_charts_match_transcription(source_id):
     transcription/ (the two raw readings plus adjudications.csv)."""
     if not (SOURCES_DIR / source_id / "transcription").is_dir():
         pytest.skip(f"data/sources/{source_id} has no transcription/ directory")
-    if not ASSEMBLE.exists():
-        pytest.skip("tools/assemble_charts.py is absent")
     # The script is stdlib-only (its PEP 723 block has no dependencies), so the
     # test interpreter can run it directly; this is what `uv run` would do.
     result = subprocess.run(

@@ -59,8 +59,7 @@ descriptions on this site, the Lean code and the tooling that generates the site
 <h3 id="pi-base">π-Base</h3>
 <p>This site includes material from the <strong>π-Base</strong> data repository,
 <cite>pi-Base/data: a community database of topological counterexamples</cite>, by the pi-Base Community, Steven
-Clontz and James Dabbs (<a href="https://github.com/pi-base/data">github.com/pi-base/data</a>; live site
-<a href="https://topology.pi-base.org">topology.pi-base.org</a>; DOI 10.5281/zenodo.15850332), licensed under
+Clontz and James Dabbs{% set where = site.pibase_where() %}{% if where %} ({{ where }}){% endif %}, licensed under
 <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 International (CC BY 4.0)</a>.
 {% if site.src.pibase_snapshot %}We use the snapshot at commit <code>{{ site.src.pibase_snapshot.commit }}</code>
 ({{ site.src.pibase_snapshot.commit_date }}), converted in format only.{% endif %}
@@ -68,7 +67,7 @@ The π-Base values, names and theorem identifiers shown on this site come from i
 The material is provided as-is, without warranties. π-Base does not endorse this project.</p>
 
 <h3 id="mathlib">Mathlib</h3>
-<p>Lean verification builds on <a href="https://github.com/leanprover-community/mathlib4">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
+<p>Lean verification builds on <a href="{{ site.mathlib_repo }}">Mathlib</a> (Apache-2.0){% if site.src.mathlib_snapshot %}, pinned at commit <code>{{ site.src.mathlib_snapshot.commit }}</code>{% endif %}.
 Mathlib’s definitions are canonical wherever one exists.</p>
 
 <h3 id="books">Books</h3>

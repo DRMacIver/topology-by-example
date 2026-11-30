@@ -40,8 +40,10 @@ data/
                            to Mathlib declarations; the YAML is checked by `lake build`
     content--sources/      pinned differences between content/ and the sources
 content/                   the canonical layer: our properties, spaces, operators, theorems,
-                           axioms and slices (Markdown + YAML front matter; see content/README.md)
-lean/                      Lean 4 project (TopologyByExample) on a pinned Mathlib
+                           axioms, slices and open problems (Markdown + YAML front matter; see
+                           content/README.md)
+lean/                      Lean 4 project (TopologyByExample) on a pinned Mathlib (see lean/README.md)
+notes/                     working notes from finished studies (not maintained; see notes/README.md)
 src/topology_by_example/   Python tooling (load, validate, export, compare; pi-Base
                            loader, deduction engine, crosswalk, compare_pibase;
                            content/slices: the canonical layer; enumerate: SAT projection
@@ -50,7 +52,8 @@ tools/                     standalone scripts (PEP 723; `uv run tools/<script>.p
                            chart_images_2e.py (page images, cell crops,
                            template reading), assemble_charts.py (builds
                            charts/ from transcription/), import_pibase.py (imports
-                           a pi-Base snapshot from a local clone)
+                           a pi-Base snapshot from a local clone), gen_content_check.py
+                           and gen_mathlib_crosswalk_check.py (generate the Lean checks)
 tests/                     pytest suite (synthetic fixtures + data-integrity checks)
 _site/                     the generated static site (gitignored; built by topology_by_example.site)
 ```
@@ -66,10 +69,9 @@ converted by `tools/import_pibase.py`. pi-Base's data is licensed under CC BY
 4.0, so unlike the books its text is reproduced in full, with attribution
 (`data/sources/pi-base/NOTICE.md`). Every source value, book or pi-Base, is
 a claim with provenance. The crosswalk in `data/crosswalks/` maps the book to
-pi-Base by concept, and `compare_pibase` lists where they disagree. Those
-disagreements are pinned and are the first work queue. Contributions back
-to pi-Base need the project owner's own review: pi-Base's AI policy closes
-unedited AI output.
+pi-Base by concept, and `compare_pibase` lists where they disagree; those
+disagreements are pinned. Contributions back to pi-Base need the project
+owner's own review: pi-Base's AI policy closes unedited AI output.
 
 The reference charts were transcribed twice independently: once by vision
 reading and once by template matching. Every cell where the two readings differ
@@ -89,8 +91,8 @@ adding a space means settling it on every property, and adding a property means 
 every space (an unsettled cell is an explicit, documented open question). For each cell the tools
 show what π-Base and the book say, and every disagreement is pinned with a note.
 
-Four studies are published, each with its decision procedure proved correct and complete in
-Lean: S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff; 20 of
+Four studies are published, each with its decision procedure proved correct in Lean, and complete
+apart from the combinations an open problem asks about: S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff; 20 of
 64 combinations occur), the compactness study (compact, σ-compact, Lindelöf, countably compact,
 sequentially compact, weakly locally compact, Hausdorff; 22 of 128) and their merger, the
 eleven-property study of countability, metrizability and compactness. In the merged study 86
@@ -137,17 +139,18 @@ uv run tools/assemble_charts.py --source steen-seebach-2e --check   # charts/ up
 uv run python -m topology_by_example.check --source pi-base          # validate the pi-Base snapshot
 uv run python -m topology_by_example.compare_pibase   # book vs pi-Base
 uv run tools/import_pibase.py        # refresh pi-Base from work/pi-base/data (see data/sources/pi-base/README.md)
-uv run tools/gen_mathlib_crosswalk_check.py   # regenerate the Lean check of the Mathlib crosswalk
+uv run tools/gen_mathlib_crosswalk_check.py [--check]   # regenerate (verify) the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.content check   # validate content/, the grid and the slices
 uv run python -m topology_by_example.content decide --slice s1 --row 101101   # run the slice algorithm
 uv run python -m topology_by_example.content table --slice s1   # every row of a slice
 uv run python -m topology_by_example.content status --slice s1  # status roll-up (JSON)
 uv run python -m topology_by_example.content grid    # every space x property cell, with sources
-uv run tools/gen_content_check.py    # regenerate the Lean check of content/
+uv run tools/gen_content_check.py [--check]   # regenerate (verify) the Lean checks of content/ and the slices
 uv run python -m topology_by_example.enumerate --preset S1   # exploratory: pi-Base's theory projected by SAT
 uv run python -m topology_by_example.site build   # generate the static site into _site/ from content/
 uv run python -m topology_by_example.site serve   # preview it locally
-(cd lean && lake build)              # build the Lean project: checks the Mathlib crosswalk and content/
+(cd lean && lake exe cache get && lake build)   # build the Lean project: checks the Mathlib crosswalk and content/
+(cd lean && lake lint)               # the environment linters
 ```
 
 ## Licence

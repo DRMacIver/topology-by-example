@@ -1,0 +1,21 @@
+# Working notes
+
+Research notes, build plans and hand-off files written by agents while the studies were built.
+They are **working notes**: not reader-facing, not part of the canonical layer, and not maintained.
+They may be stale relative to `content/` and `lean/`, which are authoritative wherever the two
+differ. Each note opens with a one-line status. Keep them for the record; do not cite them from
+`content/`.
+
+| Path | What it is | Status |
+|---|---|---|
+| `slice-2-compactness-research.md` | Research for the second study (compactness): candidate properties, witnesses, the base spaces, and the first look at merging it with S1 (which meets Nyikos's problem). | Finished: the study is published (`content/slices/compactness.md`). |
+| `slice-2/` | Scripts (`closure.py`, `base.py`) and data (`zfc_base_rows.csv`) for the closure and base rows of the merged eleven-property study; `lean-worklist.md`, the Lean work list for the compactness study. | Finished. |
+| `merged-study/` | Build plan (`plan.md`), analysis scripts and tables, and the hand-off files of each Lean parcel (`parcels/`) for the merged study of countability and compactness. | Finished: published as `content/slices/countability-and-compactness.md`. |
+| `separation-study/` | Research (`research.md`), analysis script and tables, and the parcels (`parcels/`) for the study of the separation axioms. | Finished: published as `content/slices/separation.md`. |
+| `space-results-inventory.md` | Inventory of the Lean results about single spaces, for the pass that wrote `content/spaces/<id>/results/`. | Finished. |
+
+The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are
+not tested.
+
+These notes were written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews them and is responsible for them.

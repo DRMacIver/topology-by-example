@@ -1,5 +1,7 @@
 # Separation-axiom study: research note
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the separation study is published (`content/slices/separation.md`); every parcel is integrated, and `Wip/` files named here have moved to their final modules. Where it differs from the repository, the repository is right.
+
 Research note prepared by an AI agent (Claude) for planning the next study, dated 2026-11-29. It is
 a working document, not reader-facing content. It was written while other agents were editing
 `content/`, `src/` and `lean/`; nothing there was changed and `lake build` was not run.
@@ -253,6 +255,13 @@ argument]**.
   The reason: for a countably infinite set K of such x, the points (y, y − k), k ∈ K, lie on U_y and on
   the diagonals U_k. They avoid the countably many exceptional points of the U_k for all but
   countably many y. Inducting on n gives f(a) = 0 **[own reconstruction]**.
+- *2026-11-30: checked against the paper* (`references/S0002-9939-1981-0601748-4.pdf`, p. 652).
+  The construction above is exactly the paper's: same closed half-plane plus one point, same two
+  segments (vertical, and slope 1 to the right, height 2, closed at the base, open at the top),
+  "all but finitely many", and neighbourhoods of a given by x > n for n = 1, 2, .... The regularity
+  and non-CR arguments are the paper's in substance (the paper uses closed unit intervals
+  [n − 1, n] and the zero set of f; the formalisation uses open intervals and any closed set C).
+  Bibliographic details confirmed.
 - Its row on the eleven: ¬FC (cofinite filters on an uncountable segment), ¬sep, ¬Lin (the axis is
   closed discrete), T₂, ¬cpt, ¬σc, ¬cc, ¬sc, and ¬WLC at a. That is `00000100000`.
 - Lean: a type `ℝ × ℝ≥0 ⊕ Unit` (or `Option`) with `TopologicalSpace.mkOfNhds`. Regularity is case

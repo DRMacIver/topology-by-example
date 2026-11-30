@@ -21,9 +21,13 @@ working under the direction of David R. MacIver, who reviews it and is responsib
   disclosure goes in the module docstring, as a final paragraph: "This file was written by
   Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
   and is responsible for it." Library-root import files (`lean/TopologyByExample.lean`), like
-  `Mathlib.lean`, have no header. The generator writes the same header and paragraph into the
-  generated Lean file.
-- **Upstream contributions** are submitted by the owner, never by an agent.
+  `Mathlib.lean`, have no header. The generators write the same header into the generated Lean
+  files, whose docstrings say instead that the generator was written by Claude under his direction.
+  A file adapted from someone else's code keeps the original copyright and authors in its header
+  as well (the Sorgenfrey files, adapted from Mathlib; see `LICENSING.md`).
+- **Upstream contributions** are submitted by the owner, never by an agent. None is planned at
+  present (the owner wants to talk to the Lean community first); the rules below say how one
+  would be made.
   - **Mathlib:** the PR description must say which AI tools were used and how. Add the
     `LLM-generated` label (by commenting `LLM-generated`) if the PR contains substantial
     generated code. The submitter must understand every line and be able to justify every
@@ -46,12 +50,14 @@ working under the direction of David R. MacIver, who reviews it and is responsib
 
 ## References policy
 
-- `references/` holds copies of *Counterexamples in Topology* (Steen &
-  Seebach) and *General Topology* (Engelking).
+- `references/` holds the owner's copies of the books and papers in the table below
+  (*Counterexamples in Topology*, Engelking, the *Encyclopedia of General Topology*, the
+  *Handbook of Set-Theoretic Topology*, Willard and Mysior's paper).
 - **Only the second edition of *Counterexamples in Topology* is used**: the Dover
   reprint of the 1978 Springer edition
   (source id `steen-seebach-2e`). An earlier extraction of the 1970 first edition, from a much
-  poorer scan, was deliberately removed as superseded; do not recreate it. Consult them as much as needed
+  poorer scan, was deliberately removed as superseded; do not recreate it (the
+  first-edition scan is not used). Consult the references as much as needed
   and cite them where appropriate (bibliography: `data/sources/index.yaml`).
 - **Never copy them verbatim into our output.** Definitions, descriptions and
   proofs are written in our own words. Bare facts (names, numbering, page
@@ -61,17 +67,18 @@ working under the direction of David R. MacIver, who reviews it and is responsib
 ### The reference copies
 
 Files in `references/` (never modify). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
-`pdftotext -layout -f N -l N` if absent) and each `README.md` there has the full page map, contents map and a
+`pdftotext -layout -f N -l N` if absent); where a cache has a `README.md`, it has the full page map, contents map and a
 per-book note on conventions. Read those READMEs before quoting definitions: **the books bundle separation axioms
 differently, per book/article/chapter** (summaries below and in the READMEs).
 
 | id | what | copy | text layer | page offset (printed = PDF + k) | cache / contents map |
 |---|---|---|---|---|---|
-| `steen-seebach-2e` | *Counterexamples in Topology*, 2nd ed. (Dover 1995 reprint of Springer 1978) | PDF scan, 600 ppi | yes, OCR (spot-checked at PDF 40; not otherwise evaluated) | k = -15 (main matter) | `work/steen-seebach-2e/` |
+| `steen-seebach-2e` | *Counterexamples in Topology*, 2nd ed. (Dover 1995 reprint of Springer 1978) | PDF scan, 600 ppi | yes, OCR (spot-checked at PDF 40; not otherwise evaluated) | k = -15 (main matter) | `work/refs/steen-seebach-2e-text/` (text per page); chart images in `work/steen-seebach-2e/` |
 | `engelking` | Engelking, *General Topology*, rev. ed. 1989 (Heldermann) | PDF scan | no (no text at PDF 50) | k = -6 | - |
 | `encyclopedia-general-topology` | *Encyclopedia of General Topology*, eds. Hart, Nagata, Vaughan (articles a-1..k-11, 2 columns); copy lacks title/copyright/contents pages | PDF, 506 pp. | yes (prose good, math partial, ligature "fi" = "Ý"); use `pages-raw/` to read | **varies by section**: PDF 5-29: -2; 30-78: +1; 79-147: +4; 148-225: +7; 226-287: +9; 288-331: +11; 332-343: +13; 344-399: +15; 400-428: +17; 429-506: +20 (index = printed 503-526) | `work/refs/encyclopedia-general-topology/` (`pages/`, `pages-raw/`, `README.md` = article table with codes/authors/pages) |
 | `handbook-set-theoretic-topology` | Kunen & Vaughan (eds.), *Handbook of Set-Theoretic Topology*, North-Holland 1984, single volume, 24 chapters, printed pp. 1-1273 | PDF, 1241 pp., no contents page; also a DjVu copy of the same book, which has the contents page (DjVu page = printed + 6) | yes, OCR (prose good, math poor: "≤" appears as ",,;;;"); check images | **varies by chapter** (body offsets): ch1 -2, ch2 0, ch3 +2, ch4 +4, ch5 +5, ch6 +7, ch7 +9, ch8 +10, ch9 +11, ch10 +12, ch11 +14, ch12 +16, ch13 +17, ch14 +18, ch15 +19, ch16 +20, ch17 +21, ch18 +22, ch19 +23, ch20 +24, ch21 +26, ch22 +28, ch23 +30, ch24 +31, index +32; chapter title pages are one less; chapter first PDF pages: 4, 64, 110, 166, 197, 229, 287, 318, 337, 412, 490, 554, 587, 616, 667, 714, 741, 760, 805, 864, 888, 934, 1016, 1113, index 1233 | `work/refs/handbook-set-theoretic-topology/` (`pages/`, `README.md` = chapter table) |
 | `willard` | Willard, *General Topology*, Dover 2004 reprint of Addison-Wesley 1970 | EPUB (Dover edition) | yes (XHTML; maths mostly Unicode, complex formulas are inline images) | none: EPUB has no page numbers; cite by section/item (e.g. 14.8) | `work/refs/willard/` (`text/chNN-sNN-*.txt` one file per section, `README.md`) |
+| `mysior-1981` | Mysior, "A regular space which is not completely regular", Proc. AMS 81 (1981), no. 4, 652–653 | `S0002-9939-1981-0601748-4.pdf` (2 pp.) | yes (prose good; ≤/≥ lost, check page images) | k = +651 (PDF 1 = p. 652) | `work/refs/mysior-1981/` (400 dpi page renders only) |
 
 Bundling of separation axioms (short; details in the READMEs):
 - Willard: regular, completely regular, normal, compact, locally compact, Lindelöf are all **unbundled** (no T1/Hausdorff);
@@ -124,6 +131,10 @@ data/sources/
       adjudications.csv      chart,pdf_page,space,property,vision,cv,final,note
       audit.csv              blind re-reads of sampled agreed cells
       vision-uncertain.txt   the vision readers' judgement-call notes
+data/crosswalks/
+  steen-seebach--pi-base/    the book mapped to pi-Base; pinned disagreements (see below)
+  steen-seebach--mathlib/    the book mapped to Mathlib, checked by `lake build` (see below)
+  content--sources/          differences.yaml: pinned differences between content/ and the sources
 ```
 
 `<key>` is `<chart>-pNNN` (NNN = PDF page).
@@ -385,7 +396,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   which states every `lean`-status theorem and value from the content and proves it (general theorems and
   results about spaces: the declaration exists and uses only the standard axioms); `lake build`
   checks it. Never edit the generated file. Hand-written Lean the content names goes under
-  `lean/TopologyByExample/{Operators,Spaces,Theorems}/` (imported by the generated file).
+  `lean/TopologyByExample/{Axioms,Operators,Spaces,Theorems}/` (imported by the generated file).
 
 ## The published site (`topology_by_example.site`)
 
@@ -488,8 +499,10 @@ cross-checks against the projection).
 - **Sources are claims with provenance, not facts.** Many errors are expected in
   the book and in pi-Base. Who asserts a value is recorded separately from its
   verification status, and Lean verification is the arbiter.
-- **Disagreements between sources are the first work queue**
-  (`data/crosswalks/*/disagreements.yaml`).
+- **Source disagreements are tracked, not led with.** Work is driven by the studies; where a
+  source disagrees with our content the difference is pinned with a note
+  (`data/crosswalks/content--sources/differences.yaml`, shown on the site's errata page), and
+  book–π-Base disagreements are pinned in `data/crosswalks/steen-seebach--pi-base/disagreements.yaml`.
 - **Formalisation target: Lean.** Mathlib's definition is canonical wherever one
   exists; new definitions should be in Mathlib's spirit. Our Lean code aims at
   Mathlib-inclusion standard.
@@ -527,6 +540,13 @@ cross-checks against the projection).
   ZFC with a witness constructed under it, and an extension under which non-existence is a
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
+- **Studies.** Start small and do the full theory of a few properties; studies are combined by
+  split and merge. Four are published (all in `content/slices/`); the grid is 27 spaces × 19 main
+  properties.
+- **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
+  Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
+  `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
+  `T2Space`). 20 of 64 combinations, eight basic examples (`content/slices/s1.md`).
 - **Second study (compactness, published):** compact, σ-compact, Lindelöf, countably compact,
   sequentially compact, weakly locally compact, Hausdorff (Mathlib: `CompactSpace`, `SigmaCompactSpace`,
   `LindelofSpace`, `CountablyCompactSpace`, `SeqCompactSpace`, `WeaklyLocallyCompactSpace`, `T2Space`).
@@ -546,16 +566,12 @@ cross-checks against the projection).
   completely regular and the normality properties assume no T₁. Ten clauses (seven implications and three
   chains through the secondary property R₀ and Urysohn's lemma), 19 of 512 combinations, ten basic examples
   (among them Mysior's space, the two-point indiscrete space, the cofinite naturals and a countable Hausdorff
-  non-Urysohn space), all in ZFC. Promoting its eight new properties to main filled the grid (27 × 19); three
-  cells stay open, each asked by an open problem: whether the Franklin–Rajagopalan space is completely normal
+  non-Urysohn space), all in ZFC. Its eight new properties are main, so the grid settles them on every space;
+  three cells stay open, each asked by an open problem: whether the Franklin–Rajagopalan space is completely normal
   (`franklin-rajagopalan-complete-normality`) and whether its countable power, and that power's sum with the
   one-point compactification of the rational sequence topology, are normal
   (`franklin-rajagopalan-power-normality`); both are questions of our own. They decide no combination of
   the study. The open problems list has three: these two and Nyikos's Problem 1 (from the literature). Research and parcels in `notes/separation-study/`.
-- **First study (S1):** first countable, second countable, separable, Lindelöf, metrizable,
-  Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
-  `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
-  `T2Space`). Start small and do the full theory; slices are combined by split and merge.
 - **The empty space counts as connected.**
 - **Grid rule:** a core set of validated properties and spaces, with the grid completed whenever
   one is added (see "The canonical layer").
@@ -577,15 +593,20 @@ uv run python -m topology_by_example.export [--source ID] [--format csv|json] [-
 uv run python -m topology_by_example.compare A B [--format text|csv|json] [-o FILE]   # any two chart layers
 uv run tools/assemble_charts.py --source ID [--check]  # rebuild (or verify) charts/*.csv
 uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
-uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or --row first-countable,~second-countable,...
+uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or by literals, one per property:
+uv run python -m topology_by_example.content decide --slice s1 --row first-countable,~second-countable,separable,lindelof,~metrizable,t2
 uv run python -m topology_by_example.content table --slice s1 [--format json] # every row with its result
 uv run python -m topology_by_example.content status --slice s1                # status roll-up (JSON)
 uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
 uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
-uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean check of content/
+uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
+uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
-uv run python -m topology_by_example.site serve [--build]     # preview at http://127.0.0.1:8000/_site/index.html
+uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
+uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
+(cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
+(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
 `tests/test_data_integrity.py` runs over every `charts` layer in
@@ -598,8 +619,9 @@ at the recorded commit, it also checks that the importer reproduces the
 snapshot exactly. It validates the crosswalk and checks the pinned
 disagreements. `tests/test_content_data.py` checks the real `content/`: validity
 against the sources and crosswalks, grid completeness, every slice check, the pinned source
-differences, and that the generated `ContentCheck.lean` is up to date. Unit-test fixtures in
-`tests/fixtures/` are synthetic toy data, never book data.
+differences, and that the generated `ContentCheck.lean` is up to date. `tests/test_site.py` (fixture) and
+`tests/test_site_data.py` (the real site) test the site. Unit-test fixtures in `tests/fixtures/` (and the variants
+built by `tests/study_fixtures.py`) are synthetic toy data, never book or π-Base data.
 
 ## Lean
 
@@ -651,12 +673,20 @@ unconditional results (`S3.solve_correct_library`, `S3.exists_topCat_realises_if
 open rows, `S3.ncard_setOf_realisable_mem_library`: between 86 and 88); `Slices/S3/Conditional.lean` proves
 completeness and the count of 88 under `𝔱 = ℵ₁` and under CH, each axiom an explicit hypothesis (named in
 the study record's `conditional` field and checked by `SliceCheck.lean` with the axiom statements as
-hypotheses). `lean/TopologyByExample/Wip/` is a holding directory for files of a study still being
-written: not imported by the library root, not built, and not presented on the site's Lean pages.
+hypotheses).
+
+**`Wip/`, the holding directory.** When several agents write Lean for a study in parallel, put the
+new files under `lean/TopologyByExample/Wip/` (module `TopologyByExample.Wip.<Name>`): the library
+root does not import it, so `lake build` does not build it (build a file with `lake build
+TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
+(`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
+`git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
+the directory once it is empty. It does not exist at present.
 
 ## Git
 
-Do not commit unless the user asks.
+Commit each coherent unit of work directly to `main` as it lands (a checkpoint), without asking,
+unless the session's instructions say otherwise; never push unless asked.
 
 ## Licensing
 

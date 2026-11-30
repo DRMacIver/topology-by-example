@@ -24,7 +24,10 @@ lean/.lake/
 
 # OS / editor
 .DS_Store
+
+# The built site, and scratch builds beside it (e.g. _site_drafts/ for a --drafts review)
 _site/
+_site_*/
 
 # Agent worktrees
 .claude/worktrees/

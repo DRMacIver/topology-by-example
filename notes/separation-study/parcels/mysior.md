@@ -1,5 +1,7 @@
 # Parcel: Mysior's space (regular, not completely regular)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the separation study is published (`content/slices/separation.md`); every parcel is integrated, and `Wip/` files named here have moved to their final modules. Where it differs from the repository, the repository is right.
+
 File: `lean/TopologyByExample/Wip/Mysior.lean` (module `TopologyByExample.Wip.Mysior`, namespace
 `TopologyByExample.Mysior`, ~700 lines). Status: **all stages done**. It builds with no warnings,
 `lake exe runLinter TopologyByExample.Wip.Mysior` passes, there is no `sorry`, and every result

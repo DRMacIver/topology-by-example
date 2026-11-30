@@ -1,5 +1,7 @@
 # Build plan: the merged study (eleven properties)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study is published (`content/slices/countability-and-compactness.md`); every parcel is integrated. Where it differs from the repository, the repository is right.
+
 Working note, not reader-facing. Prepared 2026-11-29 by an AI agent (Claude) against the repository
 at commit 20d8625 (clean tree at the start; another agent was editing `content/spaces/` and
 `lean/TopologyByExample/Spaces/` while this was written, so nothing there was changed). It builds on

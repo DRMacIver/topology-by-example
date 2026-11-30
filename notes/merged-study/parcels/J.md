@@ -1,5 +1,7 @@
 # Parcels J1 and J2: the Franklin–Rajagopalan space (Lean)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study is published (`content/slices/countability-and-compactness.md`); every parcel is integrated. Where it differs from the repository, the repository is right.
+
 Status: **stages 1–7 done** (normality not attempted, as allowed). No `sorry`, no warnings under
 `lake build TopologyByExample.Wip.FranklinRajagopalan`, `lake exe runLinter` passes, and every main
 declaration depends only on `propext`, `Classical.choice`, `Quot.sound` (`#print axioms`).

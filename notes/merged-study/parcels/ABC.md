@@ -1,5 +1,7 @@
 # Parcels A, B, C: operator Lean (countable power, open extension, one-point compactification)
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the merged study is published (`content/slices/countability-and-compactness.md`); every parcel is integrated. Where it differs from the repository, the repository is right.
+
 Working note, not reader-facing. Written by an AI agent (Claude) for the build plan
 `notes/merged-study/plan.md`, section 2.3. Status: all three modules compile with no warnings
 (`lake build TopologyByExample.Operators.{CountablePower,OpenExtension,OnePoint}`), pass

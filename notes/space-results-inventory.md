@@ -1,5 +1,7 @@
 # Inventory of candidate results about single spaces
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the writing pass it served is done; the results it led to are in `content/spaces/*/results/`. Where it differs from the repository, the repository is right.
+
 Working note for the writing pass that converts and adds results about single spaces
 (`content/spaces/<id>/results/<id>.md`; schema in `content/README.md`, "Results", and writing rules in
 `content/STYLE.md`). Prepared 2026-11-29 at commit 904eb1a plus the change that introduced results.

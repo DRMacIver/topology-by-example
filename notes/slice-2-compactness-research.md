@@ -1,5 +1,7 @@
 # Slice 2 (compactness) research note
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the compactness study it planned is published (`content/slices/compactness.md`). Where it differs from the repository, the repository is right.
+
 Research note prepared by an AI agent (Claude) for planning the second slice, dated 2026-11-29.
 It is a working document, not reader-facing content. Arguments tagged **[own]** are the agent's
 own and are unverified until formalised.

@@ -1,5 +1,7 @@
 # Parcel: separation axioms for the Franklin–Rajagopalan space and its relatives
 
+> **Status (2026-11-30): finished.** A working note kept for the record, not maintained: the separation study is published (`content/slices/separation.md`); every parcel is integrated, and `Wip/` files named here have moved to their final modules. Where it differs from the repository, the repository is right.
+
 Working note (AI agent, 2026-11-29). File: `lean/TopologyByExample/Wip/FranklinRajagopalanSeparation.lean`
 (module `TopologyByExample.Wip.FranklinRajagopalanSeparation`; namespaces
 `TopologyByExample.FranklinRajagopalan` and `TopologyByExample.FranklinRajagopalanPower`). It imports

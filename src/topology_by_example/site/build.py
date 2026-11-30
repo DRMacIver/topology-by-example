@@ -13,7 +13,6 @@ from __future__ import annotations
 import dataclasses
 import json
 import os
-import posixpath
 import re
 import shutil
 from dataclasses import dataclass, field
@@ -1277,9 +1276,6 @@ class Site:
             return "Open question" if cell.recorded_unknown else "Not determined"
         return "Follows from theorems"
 
-    def bool_html(self, b: bool) -> Markup:
-        return self.value_html("true" if b else "false", compact=True)
-
     # ----- Lean: the library's reading pages, and "See it in Lean" links
 
     def _load_lean(self) -> None:
@@ -1431,9 +1427,6 @@ class Site:
             return Markup("")
         return Markup('<a class="see-lean" href="{}">{}</a>').format(href, text)
 
-    def literal_text(self, pid: str, value: bool | None) -> Markup:
-        return self.predicate(pid, value is not False)
-
     def predicate(self, pid: str, value: bool, subject: Any = None, root: str | None = None,
                   initial: bool = False, form: str = "singular") -> Markup:
         """A property as a predicate of a space, from its recorded forms: "is (not) compact",
@@ -1573,12 +1566,16 @@ class Site:
                 return Markup("{} {}").format(word, self.renderer.inline(table[rid].name, rid))
         return Markup("{}").format(rid)
 
+    @property
+    def mathlib_repo(self) -> str:
+        """Mathlib's repository, as the pinned Mathlib snapshot records it."""
+        return self.src.mathlib_snapshot.get("repository", MATHLIB_REPO)
+
     def mathlib_module_url(self, module: str) -> str | None:
         commit = self.src.mathlib_snapshot.get("commit")
         if not commit or not module.startswith("Mathlib"):
             return None
-        repo = self.src.mathlib_snapshot.get("repository", MATHLIB_REPO)
-        return f"{repo}/blob/{commit}/{module.replace('.', '/')}.lean"
+        return f"{self.mathlib_repo}/blob/{commit}/{module.replace('.', '/')}.lean"
 
     # ----- references (the bottom of every page)
 
@@ -1633,6 +1630,19 @@ class Site:
         if e.get("doi"):
             out += Markup(". DOI {}").format(e["doi"])
         return out + Markup(".")
+
+    def pibase_where(self) -> Markup:
+        """Where π-Base is found, from its bibliography entry: its repository, live site and DOI."""
+        e = self.bib_entry("pi-base") or {}
+        parts = []
+        if e.get("url"):
+            parts.append(Markup('<a href="{}">{}</a>').format(e["url"], e["url"].removeprefix("https://")))
+        if e.get("live_site"):
+            parts.append(Markup('live site\n<a href="{}">{}</a>').format(
+                e["live_site"], e["live_site"].removeprefix("https://")))
+        if e.get("doi"):
+            parts.append(Markup("DOI {}").format(e["doi"]))
+        return Markup("; ").join(parts)
 
     def pibase_url(self, kind: str, uid: str, prop: str | None = None) -> str:
         base = self.src.pibase_snapshot.get("live_site", PIBASE_SITE).rstrip("/")
@@ -2072,9 +2082,6 @@ class Site:
                 out.append((sid, k))
         return out
 
-    def problem_names(self, sid: str) -> list[str]:
-        return sorted({g.problem for g in self.studies[sid].open if g.problem})
-
     # ----- the "decide a combination" control
 
     def decide_mode(self, sid: str) -> str:
@@ -2187,9 +2194,6 @@ class Site:
             keys = [k for k, _, _ in self.problem_combinations(s, rv.row)]
             d["problems"] = [i for i, p in enumerate(model["problems"]) if p["key"] in keys]
         return d
-
-    def statement_text(self, t: Theorem) -> str:
-        return re.sub(r"<[^>]+>", "", str(self.statement_html(t, ""))).replace("&#39;", "'")
 
     def axiom_literal_text(self, lit: str) -> str:
         """An axiom literal in plain text: its abbreviation (or name); a negation in the axiom's
