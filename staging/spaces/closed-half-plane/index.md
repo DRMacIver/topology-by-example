@@ -1,0 +1,39 @@
+---
+name: Closed upper half-plane
+aliases: ['$\mathbb{R} \times [0, \infty)$', closed half-plane]
+cross_ids:
+  pi-base: S000225
+construction:
+  operator: product
+  args: [real-line, half-open-interval]
+lean:
+  type: "ℝ × Set.Ico (0 : ℝ) 1"
+  module: TopologyByExample.Wip.ClosedHalfPlane
+forms:
+  subject: the closed upper half-plane
+---
+## Definition
+
+The space is the product $\mathbb{R} \times [0, 1)$ of the
+[real line](../real-line/index.md) and the
+[interval $[0, 1)$](../half-open-interval/index.md).
+
+Equivalently, it is the **closed upper half-plane**
+$H = \{(x, y) \in \mathbb{R}^2 : y \ge 0\}$ with the topology it inherits from
+the [Euclidean plane](../plane/index.md):
+[the product is homeomorphic to $H$, a closed subset of the plane](results/homeomorphic-to-half-plane.md).
+
+## Description
+
+The half-plane is the local model of a surface with boundary: a point $(x, 0)$
+of the boundary line has neighbourhoods that are half-discs.
+Its factors are completely metrizable, σ-compact, weakly locally compact, path
+connected and locally path connected, and the line is not compact; each of these
+passes to the product, since
+[a product of two nonempty spaces is completely metrizable iff both factors are](../../theorems/product-completely-metrizable.md),
+and likewise for
+[σ-compactness](../../theorems/product-sigma-compact.md),
+[weak local compactness](../../theorems/product-weakly-locally-compact.md),
+[path connectedness](../../theorems/product-path-connected.md),
+[local path connectedness](../../theorems/product-locally-path-connected.md) and
+[compactness](../../theorems/product-compact.md).
