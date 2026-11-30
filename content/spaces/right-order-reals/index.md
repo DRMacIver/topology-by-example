@@ -37,7 +37,9 @@ rays $(c_n, \to)$ along a sequence $c_n$ with no lower bound show, and it is
 [meagre in itself](../../families/right-order-topologies/values/not-second-category.md), being the
 union of the closed rays $(\leftarrow, c_n]$ along a sequence with no upper bound. It is still
 [weakly locally compact](../../families/right-order-topologies/values/weakly-locally-compact.md),
-each closed ray $[a, \to)$ being a compact neighbourhood of the points above $a$. It is
-[hyperconnected](../../theorems/hereditarily-connected-implies-hyperconnected.md) and
-[locally path connected](../../theorems/hereditarily-connected-implies-locally-path-connected.md),
-and so [path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md).
+each closed ray $[a, \to)$ being a compact neighbourhood of the points above $a$. Like every right order topology it is
+[hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md),
+and so [hyperconnected](../../theorems/hereditarily-connected-implies-hyperconnected.md),
+[locally path connected](../../theorems/hereditarily-connected-implies-locally-path-connected.md)
+and [ultraconnected](../../theorems/hereditarily-connected-implies-ultraconnected.md), hence
+[path connected](../../theorems/ultraconnected-implies-path-connected.md).

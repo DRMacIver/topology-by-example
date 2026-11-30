@@ -38,7 +38,8 @@ Whatever the size of $X$, the space is [compact](values/compact.md), [Hausdorff]
 [zero-dimensional](values/zero-dimensional.md), and it is
 [sequentially compact](values/sequentially-compact.md), since
 [every injective sequence converges to $\infty$](results/injective-sequences-converge.md). Every
-point of $X$ is isolated. If $X$ is finite, so is the space, and it is discrete. If $X$ is
+point of $X$ is isolated. If $X$ is finite, so is the space, and it is discrete, since then
+$\{\infty\}$ has finite complement and is open. If $X$ is
 infinite, $\infty$ is the only point that is not isolated, so the space is
 [almost discrete](values/almost-discrete.md).
 
@@ -49,7 +50,7 @@ Whether $X$ is countable decides first countability. If $X$ is countable, the sp
 [ordinal space of a countable successor ordinal](../../spaces/countable-successor-ordinal/index.md)
 at $\alpha = \omega + 1$ is this space, and is studied with the other countable ordinal spaces. If
 $X$ is uncountable, the point $\infty$ has
-[no countable neighbourhood base](values/not-first-countable.md). The uncountably many isolated
-points are pairwise disjoint nonempty open sets, so the space does not satisfy the countable chain
-condition, since
+[no countable neighbourhood base](values/not-first-countable.md). The singletons of the uncountably
+many points of $X$ are pairwise disjoint nonempty open sets, so the space does not satisfy the countable chain
+condition; more generally,
 [an almost discrete space satisfying the countable chain condition is countable](../../theorems/almost-discrete-countable-chain-condition-implies-countable.md).

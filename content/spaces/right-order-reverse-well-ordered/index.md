@@ -36,7 +36,8 @@ The space is [compact](../../families/right-order-topologies/values/compact.md),
 least element, and [scattered](../../families/right-order-topologies/values/scattered.md), since
 every nonempty subset has a greatest element. For each point $x$ the set of points below $x$ is
 empty or has a greatest element, so the space is
-[first countable](../../families/right-order-topologies/values/first-countable.md). Being countable,
-it has a countable base of open rays and is second countable. It is
+[first countable](../../families/right-order-topologies/values/first-countable.md). Being also
+countable, it is second countable, since
+[countable first countable spaces are second countable](../../theorems/countable-first-countable-implies-second-countable.md). It is
 [T₀](../../families/right-order-topologies/values/t0.md) but not T₁, since
 [the closure of a point $x$ is $\{y : y \le x\}$](../../families/right-order-topologies/results/closure-of-point.md).

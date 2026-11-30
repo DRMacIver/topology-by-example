@@ -36,8 +36,9 @@ The closed interval $[0, 1]$ and its rational points are other examples.
 The space is [compact](../../families/right-order-topologies/values/compact.md), since $X$ has a
 least element, and
 [second countable](../../families/right-order-topologies/values/second-countable.md), since $X$
-embeds in the real line. Its greatest element lies in every nonempty open set, so no nowhere dense
-set contains it, and the space is
+embeds in the real line. Its greatest element lies in every nonempty open set, so a set containing it
+is dense and not nowhere dense; hence no countable family of nowhere dense sets covers the space,
+and it is
 [of second category](../../families/right-order-topologies/values/second-category.md). Yet it is
 [not scattered](../../families/right-order-topologies/values/not-scattered.md). So, unlike the
 [right order topology on the natural numbers](../right-order-naturals/index.md), it is of second

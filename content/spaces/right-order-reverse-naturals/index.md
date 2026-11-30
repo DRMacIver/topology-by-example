@@ -33,9 +33,11 @@ the sets $\{0, 1, \dots, n\}$.
 
 The space is [scattered](../../families/right-order-topologies/values/scattered.md), since every
 nonempty subset has a greatest element, and
-[first countable](../../families/right-order-topologies/values/first-countable.md). Being countable,
-it has a countable base of open rays, so it is second countable and Lindelöf. But it is
+[first countable](../../families/right-order-topologies/values/first-countable.md). Being also
+countable, it is second countable, since
+[countable first countable spaces are second countable](../../theorems/countable-first-countable-implies-second-countable.md),
+and Lindelöf, since [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md). But it is
 [not countably compact](../../families/right-order-topologies/values/not-countably-compact.md): the
 open rays from the points of $X$ cover it, and no finitely many of them do, since $X$ has no least
 element. So it is a Lindelöf, scattered space that is not compact, and, like every right order
-topology, hereditarily connected.
+topology, [hereditarily connected](../../families/right-order-topologies/values/hereditarily-connected.md).

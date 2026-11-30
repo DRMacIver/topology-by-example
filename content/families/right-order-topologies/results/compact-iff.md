@@ -1,5 +1,5 @@
 ---
-name: Compact if and only if there is a least element
+name: Compact if and only if empty or with a least element
 status: lean
 lean: Topology.IsUpper.compactSpace_iff
 order: 7

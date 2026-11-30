@@ -88,7 +88,7 @@ the rays $\{x : x < a\}$.
 ## Description
 
 Every right order topology is [T₀](values/t0.md), and
-[the closure of a point $x$ is the set of points below it](results/closure-of-point.md), so a space
+[the closure of a point $x$ is the set of points $y \le x$](results/closure-of-point.md), so a space
 with at least two points is not T₁. [The open sets form a chain](results/open-sets-chain.md), so
 the space is [hereditarily connected](values/hereditarily-connected.md):
 [any two nonempty open sets meet](results/open-sets-meet.md), and
@@ -121,4 +121,7 @@ $\omega_1$. The [Sierpiński space](../../spaces/sierpinski-space/index.md) is t
 topology on a two-point chain, and the [one-point space](../../spaces/one-point-space/index.md) and
 the [empty space](../../spaces/empty-space/index.md) are those on a one-point and an empty chain.
 The [left ray topology on $\omega_1$](../../spaces/left-ray-omega-one/index.md) is the right order
-topology on $\omega_1$ with its order reversed, and has a page of its own.
+topology on $\omega_1$ with its order reversed. None of the six spaces below covers it, and it has a
+page of its own: in the reversed order $\omega_1$ is uncountable, has no least element and has no
+countable coinitial subset, so, unlike the natural numbers in reverse order, it is
+[countably compact](results/countably-compact-iff.md) but [not Lindelöf](results/lindelof-iff.md).

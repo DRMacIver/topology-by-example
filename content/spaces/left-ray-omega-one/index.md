@@ -50,6 +50,9 @@ the whole space, so the space is [path connected](path-connected.md) and
 [locally path connected](locally-path-connected.md).
 
 The space is [the right order topology on $\omega_1$ with its order reversed](results/right-order-topology.md).
-In that order $\omega_1$ has a greatest element and no least element, and every nonempty subset has
-a greatest element. The space is thus one of the
-[right order topologies](../../families/right-order-topologies/index.md).
+In that order $\omega_1$ has a greatest element and no least element, every nonempty subset has a
+greatest element, and no countable subset is coinitial. The space is thus one of the
+[right order topologies](../../families/right-order-topologies/index.md), though none of the six
+spaces listed with them covers it: of those it is closest to the
+[right order topology on the natural numbers in reverse order](../right-order-reverse-naturals/index.md), which is countable and Lindelöf but not countably compact, while this
+space is uncountable, countably compact and not Lindelöf.

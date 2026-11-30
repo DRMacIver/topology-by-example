@@ -30,7 +30,8 @@ The *diagonal* is $\{(s, s) : s < \omega_1\}$, and the *top edge* is $\omega_1 \
 ## Description
 
 The first factor is normal, since it is [linearly orderable](../omega-one/linearly-orderable.md) and
-[linearly orderable spaces are completely normal](../../theorems/linearly-orderable-implies-completely-normal.md),
+[linearly orderable spaces are completely normal](../../theorems/linearly-orderable-implies-completely-normal.md)
+and [completely normal spaces are normal](../../theorems/completely-normal-implies-normal.md),
 and the second factor is compact and Hausdorff. Their product is [not normal](normal.md): the
 diagonal and the top edge are disjoint closed sets without disjoint neighbourhoods. So the product
 of a normal space with a compact Hausdorff space need not be normal.
