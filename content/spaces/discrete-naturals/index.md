@@ -9,7 +9,7 @@ witness: {X: ℕ}
 example: "the natural numbers $\\mathbb{N}$"
 example_name: 'the discrete space $\mathbb{N}$'
 cross_ids:
-  steen-seebach: [2]
+  steen-seebach: [2, 135]
   pi-base: S000002
 construction: base
 lean:
@@ -24,6 +24,12 @@ forms:
 A countably infinite set $X$ with the discrete topology, in which every subset is
 open. Any bijection of $X$ onto $\mathbb{N}$ is a homeomorphism, so every such space
 is homeomorphic to $\mathbb{N}$ with the discrete topology.
+
+A metric on a countably infinite set in which distinct points are at distance at least
+$1$ gives this space: each open ball of radius $1$ is a single point, so every point is
+isolated. An example is Sierpiński's metric $d(x_i, x_j) = 1 + 1/(i + j)$ for
+$i \neq j$ on a set $\{x_1, x_2, \dots\}$; the triangle inequality holds since all
+distances between distinct points lie in $(1, 2)$.
 
 ## Description
 

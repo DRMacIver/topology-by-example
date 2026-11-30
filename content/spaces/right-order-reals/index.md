@@ -9,6 +9,7 @@ witness: {X: "ℝ"}
 witness_proofs:
   embeds-in-reals: "⟨id, strictMono_id⟩"
 example: 'the real line $\mathbb{R}$'
+example_name: 'the right order topology on $\mathbb{R}$'
 cross_ids:
   steen-seebach: [49, 50]
   pi-base: S000042

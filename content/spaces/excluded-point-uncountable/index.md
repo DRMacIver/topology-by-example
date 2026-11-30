@@ -9,6 +9,7 @@ witness: {X: "WithDiscreteTopology ℝ"}
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 example: "the real numbers $\\mathbb{R}$ as ordinary points"
+example_name: 'the excluded point topology on $\mathbb{R}$'
 cross_ids:
   steen-seebach: [15]
   pi-base: S000013

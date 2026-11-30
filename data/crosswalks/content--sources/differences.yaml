@@ -66,3 +66,35 @@
   theirs: "steen-seebach-2e#35 says conflict, we say false"
   note: >-
     The book's own charts disagree (the General Reference Chart marks it 0, the Metrizability chart 1; recorded in the book layer's known_inconsistencies.yaml). The space is not second countable, indeed not first countable at the point at infinity (verified in Lean, OpcRationals.not_firstCountableTopology); π-Base (S000029) agrees.
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-broom/locally-relatively-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#119 says true, we say false"
+  note: >-
+    A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the vertex has compact closure in it. So it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-broom/sigma-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#119 says true, we say false"
+  note: >-
+    A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the vertex has compact closure in it. So it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-broom/weakly-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#119 says true, we say false"
+  note: >-
+    A book error in the charts (the text of Example 119 discusses only connectedness, local connectedness and path connectedness, not local compactness). The infinite broom is not locally compact at its vertex $(0, 0)$: every neighbourhood of the vertex contains, for some small $x > 0$, the points $(x, x/(n+1))$ of the bristles, which converge to $(x, 0)$, a point not in the broom, so no neighbourhood of the vertex has compact closure in it. So it is not weakly locally compact; π-Base (S000116) agrees. Verified in Lean (InfiniteBroom.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: double-pointed-reals/second-category
+  ours: "true"
+  theirs: "steen-seebach-2e#62 says false, we say true"
+  note: >-
+    A book error in the charts. The double pointed reals are the product of the real line with a two-point indiscrete space; the real line is of second category (Baire category theorem), and a product of a space of second category with a nonempty indiscrete space is of second category, since its open sets are exactly the sets $U \times I$ with $U$ open in the first factor, so the projection carries nowhere dense sets to nowhere dense sets and a meagre product would give a meagre real line. π-Base (S000054) agrees. Verified in Lean (not_isMeagre_univ_prod_iff_of_indiscreteTopology).

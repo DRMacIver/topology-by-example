@@ -10,6 +10,7 @@ construction:
 references:
   - {source: engelking, locator: "Example 5.1.32, pp. 309–310", note: "with the space of irrational numbers as the second factor"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 9 (Burke), Example 6.4(i), p. 391"}
+  - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
 lean:
   type: "TopologyByExample.MichaelLine × (ℕ → ℕ)"
   module: TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -31,8 +32,9 @@ with $x$ irrational has the neighbourhood base $\{x\} \times N(f, n)$,
 $n \in \mathbb{N}$; a point $(q, f)$ with $q$ rational has the neighbourhood
 base $(q - 1/k, q + 1/k) \times N(f, n)$, $k \ge 1$, $n \in \mathbb{N}$.
 
-The space is named after Michael's example, which uses the space of irrational
-numbers, with the Euclidean topology, as the second factor.
+The space of irrational numbers, with the subspace topology of the real line, is
+homeomorphic to $\mathbb{N}^{\mathbb{N}}$ by a classical theorem of Baire, so the space is
+Michael's product of $M$ with the irrational numbers.
 
 ## Description
 

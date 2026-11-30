@@ -5,7 +5,7 @@ lean: "TopologyByExample.OpenExtension {arg1}"
 notation: '{arg1}^{\triangledown}'
 phrase: "the open extension of {arg1}"
 references:
-  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 47", note: "the open extension topology; the excluded point topology as the open extension of a discrete space"}
+  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the open extension topology; the excluded point topology as the open extension of a discrete space"}
 ---
 ## Definition
 

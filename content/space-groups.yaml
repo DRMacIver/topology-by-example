@@ -6,33 +6,56 @@
 # spaces: [<space or family id>, ...]}. See content/README.md, "Space groups".
 - id: finite
   name: Finite spaces
-  spaces: [empty-space, one-point-space, sierpinski-space]
+  spaces: [empty-space, one-point-space, sierpinski-space, sierpinski-square, point-plus-sierpinski,
+           point-plus-indiscrete-pair, two-indiscrete-pairs, indiscrete-pair-closed-extension,
+           indiscrete-pair-open-extension, pseudocircle]
 - id: euclidean
   name: Euclidean spaces and manifolds
   spaces: [real-line, unit-interval, half-open-interval, plane, closed-half-plane, circle, sphere, torus]
 - id: metric
   name: Other metrizable spaces
-  spaces: [rationals, cantor-set, comb-space, real-power, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c]
+  spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
+           baire-metric-c, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
-  spaces: [discrete-spaces, indiscrete-spaces, odd-even, cofinite-topology, cocountable-topology,
-           double-pointed-cocountable]
+  spaces: [discrete-spaces, indiscrete-spaces, odd-even, double-pointed-reals, countable-sum-sierpinski,
+           cofinite-topology, cocountable-topology, double-pointed-cocountable]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
-  spaces: [particular-point-topologies, excluded-point-topologies, fort-spaces, arens-fort-space]
+  spaces: [particular-point-topologies, excluded-point-topologies, either-or, rationals-open-extension,
+           fort-spaces, fortissimo-spaces, modified-fort, arens-fort-space]
 - id: ordered
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, lexicographic-square, double-arrow,
-           tychonoff-plank, omega-one-times-successor, omega-one-power, omega-one-closed-extension,
-           omega-one-power-closed-extension, cone-lexicographic-square, left-ray-omega-one,
-           right-order-topologies]
+           tychonoff-plank, deleted-tychonoff-plank, omega-one-times-successor, omega-one-power,
+           omega-one-closed-extension, omega-one-power-closed-extension, cone-lexicographic-square,
+           left-ray-omega-one, right-order-topologies, right-order-reals-times-discrete-reals,
+           nested-interval, poset-two-zeros]
+- id: long-lines
+  name: Long lines and non-Hausdorff manifolds
+  spaces: [long-ray, open-long-ray, long-line, closed-long-ray, lines-with-origins, circle-two-origins]
 - id: real-line-refinements
   name: Refinements of the real line
-  spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology]
+  spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
+           michael-line-times-irrationals, niemytzki-plane]
+- id: coarse-real-topologies
+  name: Coarser topologies on the real line
+  spaces: [compact-complement, overlapping-interval, interlocking-interval]
+- id: integers
+  name: Topologies on the integers
+  spaces: [khalimsky-line, divisor-topology, prime-ideal-topology, appert-space, single-ultrafilter,
+           free-ultrafilter-topology]
 - id: compactifications
   name: Compactifications
-  spaces: [opc-rationals, rational-sequence-compactification, stone-cech-naturals]
+  spaces: [opc-rationals, opc-rationals-square, rational-sequence-compactification, stone-cech-naturals]
+- id: fans
+  name: Fans and sequential spaces
+  spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort]
+- id: continua
+  name: Plane continua
+  spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
+           extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
+           hawaiian-earring]
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, non-urysohn-space, mysior-space, vaughan-space]

@@ -707,6 +707,16 @@
     contradict the book''s own claim that the space is T1); the obviously intended reading, {x} together
     with the lattice points not in A, is exactly pi-Base''s definition (all but finitely many points of
     each row), and similarly for y.'
+  upstream_corrections:
+  - space: S000185
+    field: description
+    upstream: 'Equivalently, the one-point compactification of {S202}.'
+    corrected: 'S185 is not the one-point compactification of the metric fan S202; that space is S97.'
+    reason: 'The one-point compactification of the metric fan is homeomorphic to that of the sequential fan
+      (proved in Lean here, a result on the content row opc-sequential-fan), which is S97, book #99: it is
+      not first countable at the added point. The space S185 actually defines (the lattice points with two
+      added points, one with neighbourhoods containing all but finitely many columns, the other all but
+      finitely many rows) is a different, second countable space. No content row covers S185.'
 - number: 100
   name: Minimal Hausdorff Topology
   correspondence: counterexamples-id

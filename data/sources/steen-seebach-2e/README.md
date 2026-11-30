@@ -176,3 +176,15 @@ found between the charts so far; which value is correct has not yet been
 investigated. Further errata (chart cells contradicting the text, etc.) go
 here, one bullet per erratum, with the location (page/example/chart) and a
 short description.
+
+- **Examples 116–118, item 4, p. 138 (text).** The point to which no path from $(0, 0)$ can be
+  joined is printed as $(4\pi, 0)$, which is not on the topologist's sine curve; presumably
+  $(1/(4\pi), 0)$ is meant (checked on the page image, PDF p. 153).
+- **Example 24, countable chain condition (charts).** Marked as satisfied; the uncountable Fort
+  space has uncountably many isolated points, so it fails. The text does not discuss it. Pinned in
+  `data/crosswalks/content--sources/differences.yaml`.
+- **Example 62, second category (charts).** Marked as failing; the double pointed reals (the real
+  line times a two-point indiscrete space) are of second category. Pinned likewise.
+- **Example 119, weakly locally compact, locally relatively compact, σ-locally compact (charts).**
+  Marked as satisfied; the infinite broom is not locally compact at its vertex. The text does not
+  discuss local compactness. Pinned likewise.

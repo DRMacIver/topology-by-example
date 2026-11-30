@@ -2,13 +2,19 @@
 name: Baire space
 aliases: ['$\mathbb{N}^{\mathbb{N}}$', '$\omega^\omega$', "countable power of the countably infinite discrete space"]
 cross_ids:
+  steen-seebach: [31, 102]
   pi-base: S000028
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 construction:
   operator: countable-power
   args: [discrete-naturals]
 lean:
   type: "ℕ → ℕ"
   module: TopologyByExample.Spaces.BaireSpace
+references:
+  - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
+  - {source: willard, locator: "24K", note: "the irrationals as a countable power of the discrete natural numbers"}
 forms:
   subject: the Baire space
 ---
@@ -54,3 +60,8 @@ Being Lindelöf and not compact, it is not countably compact, since
 and hence not sequentially compact, since
 [sequentially compact spaces are countably compact](../../theorems/sequentially-compact-implies-countably-compact.md).
 So a separable metrizable space need not be σ-compact.
+
+The space of irrational numbers, with the subspace topology of the real line, is
+homeomorphic to $\mathbb{N}^{\mathbb{N}}$; this is a classical theorem of Baire. So is
+the countable power $\mathbb{Z}^{\mathbb{Z}}$ of the discrete integers, since
+[a bijection between $\mathbb{Z}$ and $\mathbb{N}$ carries one power to the other](results/integer-power.md).

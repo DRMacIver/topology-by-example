@@ -99,6 +99,8 @@ instance : Countable ArensFort := inferInstanceAs (Countable (ℕ × ℕ))
 
 instance : DecidableEq ArensFort := inferInstanceAs (DecidableEq (ℕ × ℕ))
 
+instance : Nonempty ArensFort := inferInstanceAs (Nonempty (ℕ × ℕ))
+
 /-- The special point `(0, 0)` of the Arens–Fort space, the only point that is not isolated. -/
 def basePoint : ArensFort := equivProd.symm (0, 0)
 

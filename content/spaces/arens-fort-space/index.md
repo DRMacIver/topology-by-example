@@ -4,6 +4,8 @@ aliases: [Arens-Fort space]
 cross_ids:
   steen-seebach: [26]
   pi-base: S000023
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 construction: base
 lean:
   type: TopologyByExample.ArensFort

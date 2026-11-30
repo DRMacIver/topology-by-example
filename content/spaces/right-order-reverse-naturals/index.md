@@ -10,6 +10,7 @@ witness_proofs:
   countable: "inferInstanceAs (Countable ℕ)"
   nontrivial: "inferInstanceAs (Nontrivial ℕ)"
 example: "the natural numbers in reverse order"
+example_name: 'the right order topology on the reversed natural numbers'
 cross_ids:
   steen-seebach: [49]
   pi-base: S000199

@@ -2,8 +2,8 @@
 name: Odd–even topology
 aliases: [odd-even topology]
 cross_ids:
-  steen-seebach: [6]
-  pi-base: S000005
+  steen-seebach: [6, 7]
+  pi-base: [S000005, S000006]
 construction:
   operator: product
   args: [discrete-naturals, indiscrete-pair]
@@ -26,6 +26,15 @@ gives the space its name: it is
 unions of pairs $\{2k, 2k + 1\}$. Numbering from $1$ instead, the shift $n \mapsto n + 1$
 carries these pairs to the pairs $\{2k - 1, 2k\}$ of positive integers, an odd number
 and the even number after it.
+
+Every property of the space shown here other than its description by pairs follows from
+properties that all countably infinite discrete spaces share and properties that all
+indiscrete spaces with at least two points share. So it holds equally for the product of
+any countably infinite discrete space with any indiscrete space of at least two points.
+One such product is the *deleted integer topology*: the set $\mathbb{R} \setminus \mathbb{Z}$
+whose open sets are the unions of intervals $(n, n + 1)$, $n \in \mathbb{Z}$, which is
+[homeomorphic to $\mathbb{Z} \times (0, 1)$](results/deleted-integer.md), with
+$\mathbb{Z}$ discrete and $(0, 1)$ indiscrete.
 
 ## Description
 
