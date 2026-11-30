@@ -1,0 +1,216 @@
+# Roadmap: state and outstanding work
+
+Status: **maintained**. Unlike the other files under `notes/`, this one is kept current: update it whenever a batch
+is integrated or a plan changes. Read it after [`AGENTS.md`](../AGENTS.md). Written 2026-11-30, after batch 3 of
+grid completion was pushed. Every count below was checked against the repository at commit `e22e64b`.
+
+## 1. State
+
+The authoritative counts come from the tools, not from this file:
+
+- `uv run python -m topology_by_example.content check`: properties, spaces, operators, theorems, axioms, slices,
+  the grid's cells by value and status, each study's rows, and the pinned source differences.
+- `uv run python -m topology_by_example.remaining --all`: per-space progress, the staged spaces, and every source
+  space not yet imported.
+- `docs/agents/state.md`: what each study, phase and batch built (spaces, theory, Lean files).
+
+At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; the Checks and Pages workflows passed):
+
+| | |
+|---|---|
+| grid | 183 rows × 44 main properties = 8,052 cells: 8,047 Lean-verified (six of them independent of ZFC, each case in Lean) and 5 open, each asked by a recorded open problem |
+| pages | 168: 156 spaces with a page each, and 12 families whose 27 member rows share their family's page; 22 space groups |
+| properties | 44 main, 22 secondary |
+| theorems | 629, all Lean-verified: 209 implications, 274 transfers, 145 general, 1 characterisation |
+| operators | 6: sum, product, countable power, one-point compactification, closed extension, open extension |
+| studies | 6, all published (`content/slices/`) |
+| axioms beyond ZFC | 2: CH and 𝔱 = ℵ₁ |
+| open problems | 4: Nyikos's Problem 1 and Vaughan's question (from the literature); the complete normality of the Franklin–Rajagopalan space and the normality of its countable power (our own) |
+| pinned source differences | 26 (21 grid cells, 5 differences of a study from π-Base's projected theory) |
+| source spaces not imported | 57 by `remaining --all`: 46 π-Base spaces, and 11 generic book examples (#5, 12, 16, 32, 33, 34, 39, 110, 134, 137, 138) that are constructions or collections and need no page |
+| staged | 1: the wheel without its hub (§3.2) |
+
+## 2. Current phase: complete the grid
+
+**No new study until the grid is complete.** The current phase imports every space of π-Base and of the book that we
+lack and settles every cell, basics first rather than exotic witnesses; cells that cannot be resolved become recorded
+open questions. Spaces matter more than properties: the first pass covers all spaces against the book's chart
+properties. The plan and its sizing are in `notes/grid-completion/plan.md` (with `spaces.csv`, `spaces-hand.csv`,
+`cells-*.csv`); each batch has its own directory `notes/grid-completion/batch-N/` (research note, parcel briefs,
+hand-back summary). Batches 1–3 and the property phase are integrated (status lines in `plan.md` §5).
+
+Governing decisions (details in `docs/agents/design.md`):
+
+- **The property set of this pass** is the book's chart properties: 44 main properties (plan §1). Deliberately
+  deferred: the bundled duplicates (the book's T₃–T₆ with T₁ built in), the cardinality classes (left for the cardinal
+  invariants), and a second tier of nine chart columns needing new definitions or hard cells everywhere (metacompact,
+  countably metacompact, fully normal, fully T₄, arc connected, locally arc connected, biconnected, has a dispersion
+  point, σ-locally finite base).
+- **Families**: one page per family, one grid row per member; only enough of the parameter range to populate each
+  distinct row (a sufficient hypothesis per member, not a classification of the parameters).
+- **Homeomorphic spaces share one row and page**, even when the homeomorphism is unproved; a notable special case of
+  a family may have its own page when it has substantial material of its own.
+- **Open cells are acceptable** when each is asked by a recorded open problem; a result known in the literature but
+  not yet formalised gets a serious Lean attempt instead.
+- **Obvious or folklore results still get proper pages**, never presented as new.
+- The phase runs without sign-off on each batch: announce the batch's contents and proceed; the owner gives
+  feedback from the published site.
+
+## 3. Next: batch 4
+
+### 3.1 The 46 source spaces
+
+Classified in `notes/grid-completion/batch-3/research.md` §7 (with the plan's §5.2 table for batches 4 and 5); about
+46 rows, so the import ends at about 230 rows, with about 12 rows likely to keep open cells or need conditional
+cases. The groups (π-Base ids; book numbers where the book has the space):
+
+| group | spaces | what it needs |
+|---|---|---|
+| powers of size 𝔠 and products with them | [0, 1]^𝔠 (S103, #105), ω^𝔠 (S101, #103), ω^(2^𝔠) (S222), ω₁ × [0, 1]^𝔠 (S104, #106), long ray × [0, 1]^𝔠 (S173), the Helly space (S105, #107) | a proposed unary operator `continuum-power` (research §3.2: transfers copied from `countable-power` where they hold for any index set, plus separability by Hewitt–Marczewski–Pondiczery and the failure of first countability); A. H. Stone's non-normality of ω^ω₁; [0, 1]^𝔠 not completely normal, not sequentially compact |
+| corkscrews | Tychonoff corkscrew (S88, #90), deleted Tychonoff corkscrew (S89, #91), Thomas corkscrew (S92, #94), Hewitt's condensed corkscrew (S90, #92) | the plank-gluing construction; the sources disagree on S88's compactness cells; S90 has 12 cells neither source settles |
+| countable connected spaces | Gustin's sequence space (S122, #125), Roy's lattice space and subspace (S123, S124; #126, #127) | the machinery of batch 3's Golomb and Kirch spaces, with heavier combinatorics |
+| spaces built under CH | the two Luzin sets (S147, S148), Miller's biconnected set (S128, #131) | rows with `requires: [ch]`, using the existing `ch` axiom |
+| box product | the countable box product of ℝ (S107, #109) | normality and paracompactness are open in ZFC (true under CH, and under 𝔡 = 𝔠): open cells asked by an open problem, with a conditional case under CH |
+| a join on ω₁ + 1 | the join of the cofinite and a modified closed-ray topology on ω₁ + 1 (S211) | five cells neither source settles; path connectedness may depend on whether ℵ₁ < 𝔠 |
+| Bernstein-type sets | Bernstein's connected set (S121, #124), Brian's stack of Bernstein sets (S171) | transfinite constructions of length 𝔠; S121 has 12 cells neither source settles |
+| hard ZFC classics | weak topology on ℓ² (S21), Erdős space (S142), pseudo-arc (S127, #130), Tangora's space (S130, #133), Duncan's space (S132, #136), Bing's Example G and Michael's subspace (S136, S137; #142, #143), Novak space (S109, #112), Rudin's Dowker space and its Hewitt realcompactification (S138, S208), Rudin's nonmetrizable manifold (S197), Pol's space (S174) | research-level constructions or hard theorems |
+| recent and obscure | Gao's space (S100), van Douwen's space (S161), Misra's space and subspace (S177, S178), σ(ω₁+1)^ω (S181), KP Hart's space (S183), Kannan–Rajagopalan–Hart (S172), the Peng–Wu group (S179), Solomon's space (S180), Cohen's modification (S207), lexicographic [0, 1]^ω and ℤ^ω₁ (S212, S214), the Mysior plane (S215; not our Mysior's space), the Ellentuck topology (S223) | papers to read; several have many cells neither source settles |
+
+Suggested opening (research §7): the Mysior plane, Erdős space, Duncan's space, the two lexicographic orders, the
+Ellentuck topology and Cohen's modification (one or two parcels), and the CH rows. Start the batch as batches 2 and 3
+started: `remaining --all --format json`, a research note choosing the batch and marking claims verified or
+expected, parcel briefs (`docs/agents/working-method.md`).
+
+### 3.2 The wheel without its hub (deferred from batch 3)
+
+Book #132, π-Base S000129: the punctured closed unit disc, with the topology generated by the Euclidean open sets and
+the open radial intervals inside the open disc. Its scaffold is `staging/spaces/wheel-without-hub/index.md` (front
+matter and a placeholder definition) with the stub `lean/TopologyByExample/Wip/WheelWithoutHub.lean`; both are tracked
+(the tests pass with them tracked). `uv run python -m topology_by_example.remaining wheel-without-hub` gives the
+worklist (44 cells; a suggested set of 5 assertions, 2 of them necessarily direct).
+
+The plan, from the batch-3 parcel that deferred it (the cells are expected, not verified):
+
+- **Values to assert** (they settle the whole row through our theorems, by `remaining --assume`): completely
+  metrizable, a closed discrete subset of cardinality 𝔠 (the secondary fact), path connected, locally path connected,
+  not weakly locally compact: the same set as the radial metric space (`content/spaces/radial-metric/`).
+- **Lean type**: a subtype of ℂ (the punctured closed disc), with the topology `generateFrom` (Euclidean open sets ∪
+  open radial intervals in the open disc).
+- **Complete metrizability**: prove that this topology is the one induced by Φ = (val, ψ) : X → ℂ × RadialMetric,
+  where ψ(r u) = (1/r − 1) u for |u| = 1; then Φ is an embedding with closed range, so X is completely metrizable.
+- **Local path connectedness** at the points of the rim circle, by paths along arcs (through the argument); in the open
+  disc it comes from the radial intervals and Euclidean discs.
+- **Expected**: the same row as the radial metric space but **not homeomorphic** to it: the points with no compact
+  neighbourhood form the rim circle (of size 𝔠) here and only the origin in the radial metric space. Two pages; the
+  pages may say they are not homeomorphic only if a result proves it.
+
+The deferral was a matter of time (the topology-equivalence proof is the heavy part), not of difficulty in principle.
+
+## 4. Smaller follow-ups from batch 3
+
+Each was checked against the repository on 2026-11-30.
+
+- **`nonempty` conditions.** 18 older rows (none from batch 3) have no established `nonempty` condition, so theorems
+  that need it do not apply to them or to constructions over them: `appert-space`, `double-arrow`, the four
+  Franklin–Rajagopalan rows (`franklin-rajagopalan-space`, `-plus-compactification`, `-power`,
+  `-power-plus-compactification`), `free-ultrafilter-topology`, `indiscrete-pair-closed-extension`,
+  `indiscrete-pair-open-extension`, `k-topology`, `omega-one-closed-extension`, `omega-one-power-closed-extension`,
+  `prime-ideal-topology`, `rational-sequence-compactification`, `rational-sequence-topology`,
+  `rationals-open-extension`, `single-ultrafilter`, `stone-cech-naturals` (found with `established_conditions`;
+  `empty-space` rightly lacks it). The closed and open extensions are always nonempty (they add a point), but no
+  transfer passes `nonempty` through them: a small general fix, then `lean: instance` or a witness for the rest.
+- **The alias "minimal Hausdorff topology"** on `non-urysohn-space` (with cross-ids book #100 and π-Base S000098)
+  rests on a homeomorphism with the book's Example 100 that is written out (the explicit map is in
+  `notes/grid-completion/batch-3/handbacks/summary.md`, "No new row") but **not formalised**, and the page does not
+  claim minimality. Either formalise the homeomorphism (and possibly minimality) or reconsider the alias. **The owner
+  has not decided.**
+- **Candidate general theorem pages** the parcels suggested (optional; add those that cost little and that a page
+  already uses): almost discrete spaces are paracompact; Fort spaces are Fréchet–Urysohn; the fortissimo space on an
+  uncountable set is not weakly locally compact; `SubmetrizableSpace.of_continuous_injective`; a continuous open image
+  of a nonempty Baire space is of second category; continuous maps to Urysohn spaces identify points whose
+  neighbourhoods have meeting closures; the collapse lemmas for T₁, normal, perfectly normal and paracompact;
+  `scatteredSpace_of_continuous_of_finite_preimage` and `WithOrigins.seqCompactSpace`; the localized Baire lemma
+  (plane topologies); the closed-projection-along-a-compact-set lemma (plane continua).
+- **References left out** because they were not checked or the source is not in the bibliography
+  (`data/sources/index.yaml`): Gillman–Jerison 6Q (Katětov's subspace; not in the bibliography), Math.SE threads (the
+  finer topologies on ℝ), Engelking 4.3.24 (the small non-Hausdorff spaces; Engelking is in the bibliography, but the
+  citation was not checked), Bing for the √3 construction of the irrational slope topology (unverified). Add any of
+  them only after checking it, with the source in the bibliography.
+- **Internal wording on the errata page.** The notes of the five pinned slice differences of the connectedness
+  study (theorems about zero-dimensional spaces that π-Base lacks; `data/crosswalks/content--sources/differences.yaml`) end with "an upstream
+  report is the owner's decision": internal wording that the site's errata page shows. Reword them as plain facts.
+  (Recollection was "two older notes"; the repository has five entries with the clause.)
+- **An awkward sentence in the long circle's proofs** was noticed in batch 3's checks and not fixed. Not identified
+  here with certainty; candidates are the cross-page phrasings "As on the page proving that M* is not sequential"
+  (`content/spaces/long-circle/locally-path-connected.md`) and "the map f shown continuous on the page proving that
+  M* is path connected" (`results/closed-long-ray-quotient.md`). Fix in a prose pass, front matter untouched.
+- **Lemmas that could be rehomed** (left where they are at integration): `totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl`
+  in `Spaces/KnasterKuratowskiFan.lean` (to `Theorems/Disconnectedness.lean`; it uses a fan lemma), `t25Space_of_exists_closure`
+  in `Spaces/ArensPlane.lean`, the general `AlexandroffDuplicate` in `Spaces/ConcentricCircles.lean` (or a
+  `Theorems/AlexandroffDuplicate.lean`, then update the `lean:` fields of the two concentric-circles results), and
+  the `DoubleArrow` lemmas in `Spaces/StrongParallelLine.lean` (to `Spaces/DoubleArrow.lean`).
+- **The Alexandroff square's definition** explains in prose why its generating sets give the book's neighbourhoods;
+  no Lean result backs that equivalence (the batch-3 summary flagged the paragraph for the content check). Confirm it
+  is accurate, or prove the equivalence as a result.
+- **The Lean stub written by `tools/new_space.py`** names Claude in its AI-disclosure paragraph; an agent of another
+  system must correct it in the files it writes (or the generator could take the system's name as an option).
+
+## 5. π-Base: what we have that it lacks
+
+`notes/pi-base-gaps/` holds an analysis against the pinned snapshot, made before batch 3 was integrated (the 57 batch-3
+rows counted as staged; they are all published now): **53 values** π-Base has no value for (34 traits on 20 π-Base
+spaces would let its own theorems deduce all of them), **6 implications** of ours its theorems do not give (a seventh,
+Baire ⇒ second category, fails only at the empty space), and **one correction**: the integer broom is not completely
+normal (π-Base S000118 asserts it is; pinned, and recorded in the crosswalk's `upstream_corrections`). Regenerate it
+before use (`notes/pi-base-gaps/README.md`). Any contribution upstream is made by the owner, never by an agent, and
+none is planned.
+
+## 6. Later, not scheduled
+
+- **The remaining properties**: the second tier above; the cardinality classes; then the roughly 175 π-Base
+  properties outside the book's charts (selection games, homotopy and manifold properties, k-spaces and networks,
+  the fixed point property, functional-analytic compacta, the fine structure of convergence, non-Hausdorff order
+  theory). The grid rule applies to each: a new main property is settled on every space.
+- **Cardinal invariants** (the aim's second half): each invariant a gives the property "a is countable", each pair
+  a, b the properties a < b, a = b, a > b.
+- **Modernised definitions**: the project uses the sources' definitions for now, calling out every difference from
+  modern usage; adopting modern definitions may need new spaces, and contested definitions are the owner's to decide.
+- **A proof of Anderson's theorem** (ℓ² ≅ ℝ^ω): welcome, not required.
+- **Family pages for ordinals**: ω₁, [0, ω₁] (`omega-one-plus-one`) and the left ray topology on ω₁ have pages of
+  their own outside the families (batch 1's reversible decision D2, `notes/grid-completion/batch-1/research.md` §5);
+  the right-order family page already explains why none of its members covers the left ray on ω₁. Folding them into
+  family pages was discussed; under the special-case rule they may keep their pages if they have material enough.
+- **New studies and merges** come after the grid is complete, chosen with the minimal-unresolved-combinations tool
+  (`python -m topology_by_example.frontier`, `docs/agents/tools.md`; run it per study or property group). Known
+  candidates: merging the separation study with the countability and compactness studies (its sizing,
+  `notes/separation-study/research.md`, found many combinations depending on ◇, 𝔭 > ℵ₁, SH, MA or PFA; a merge only up
+  to complete regularity is smaller); a merge of the connectedness study with properties that products do not
+  preserve (Lindelöf, countably compact, normal), which will need witnesses combined otherwise than by products.
+- **Operators for connectedness merges**: *bridged sums* (a disjoint sum whose pieces are then joined by copies of
+  [0, 1], or by identifying points), and *path-connectifying* constructions: a hedgehog-like space over X (X × [0, 1]
+  with X × {1} collapsed, X × {0} carrying the topology of X, distinct spines otherwise separated; neighbourhoods of
+  base points should be uniform, U × [0, ε), to keep first countability and metrizability) and the ordinary cone,
+  which are expected to preserve complementary sets of properties (unverified analysis). The non-Hausdorff,
+  cardinality-preserving variant is the existing closed extension. The connectedness study's research
+  (`notes/connectedness-study/research.md`) checked that bridged sums work for its properties.
+- **Nyikos's Problem 1**: two earlier attempts by agents produced nothing usable; leave it unless the owner asks to
+  revisit.
+- **Tooling at scale**: `notes/grid-completion/plan.md` §4(e) lists what may not scale as the grid grows (the
+  `frontier` enumeration, the single generated `ContentCheck.lean`, which could be split per space or batch).
+- **Contributions by others**: the eventual aim is an open resource to which others add spaces, properties and
+  theorems or settle open problems; contributions are not invited yet. Design every change so that such an addition
+  is self-contained and checkable; the open problems and any open cells are the natural entry points.
+
+## 7. Decisions only the owner makes
+
+- Contested definitions (routine ones are made by the agent and reported).
+- Any upstream contribution (Mathlib, π-Base), and when to talk to those communities.
+- When to invite contributions, and the contributions policy.
+- How the README, `lean/README.md` and the site's About page describe authorship once an AI system other than Claude
+  contributes: they say the project is written by Claude, which stays true of the existing material.
+- The alias "minimal Hausdorff topology" on `non-urysohn-space` (§4).
+- Rows whose independence has no clean consistency result in the literature, when one arises.
+- Any change to the Mathlib pin, and any move to branches or pull requests.
+
+This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
+and is responsible for it.

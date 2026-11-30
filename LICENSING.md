@@ -7,7 +7,7 @@ under different licences. The full texts are in [`LICENSES/`](LICENSES/)
 | What | Where | Licence |
 |---|---|---|
 | Code | `lean/`, `src/`, `tests/`, `tools/` (except the vendored third-party code below) | Apache-2.0 |
-| Prose: documentation, property definitions and summaries, working notes (written in our own words) | `README.md`, `CLAUDE.md`, `LICENSING.md`, `lean/README.md`, the Markdown files in `notes/`, prose fields in `data/` | CC BY 4.0 |
+| Prose: documentation, property definitions and summaries, working notes (written in our own words) | `README.md`, `AGENTS.md`, `CLAUDE.md`, `docs/`, `LICENSING.md`, `lean/README.md`, the Markdown files in `notes/`, prose fields in `data/` | CC BY 4.0 |
 | Canonical layer, prose: the Markdown bodies (definitions, proofs, descriptions) | `content/` | CC BY 4.0 |
 | Canonical layer, structured data: the YAML front matter (values, statuses, ids, cross-ids) | `content/` | Apache-2.0 or CC BY 4.0, at your option |
 | Our own data: indexes, chart transcriptions, adjudications, crosswalks | `data/sources/steen-seebach-2e/`, `data/crosswalks/` | Apache-2.0 or CC BY 4.0, at your option |

@@ -47,8 +47,9 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   docstring (see `TopologyByExample/Sanity.lean`). The library root `TopologyByExample.lean`
   is an import list only and, like `Mathlib.lean`, has no header.
 - Authorship follows Mathlib's practice: the header's `Authors:` line names the responsible
-  human (David R. MacIver) only, and the module docstring states that the file was written by
-  Claude (Anthropic's AI model) under his direction. See "AI authorship" in `../CLAUDE.md`.
+  human (David R. MacIver) only, and the module docstring states which AI system wrote the file
+  under his direction (Claude, Anthropic's AI model, for every file so far). See "AI authorship"
+  in `../AGENTS.md`.
 - `lakefile.toml` sets Mathlib's recommended options (`autoImplicit false` etc.) and turns on
   Mathlib's standard linter set (`weak.linter.mathlibStandardSet`). Treat its warnings as errors.
   These syntax linters (line length, file headers, style) run under `lake build`, on every

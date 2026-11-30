@@ -74,11 +74,14 @@ data/
     steen-seebach--mathlib/  our mapping of the book's properties, implications and examples
                            to Mathlib declarations; the YAML is checked by `lake build`
     content--sources/      pinned differences between content/ and the sources
+AGENTS.md, docs/agents/    the guide for agents (AI or human) working in the repository; CLAUDE.md adds
+                           Claude Code's own rules
 content/                   the canonical layer: our properties, spaces, operators, theorems,
                            axioms, slices and open problems (Markdown + YAML front matter; see
                            content/README.md)
 lean/                      Lean 4 project (TopologyByExample) on a pinned Mathlib (see lean/README.md)
-notes/                     working notes from finished studies (not maintained; see notes/README.md)
+notes/                     working notes from finished studies and batches (not maintained; see
+                           notes/README.md), and the roadmap of outstanding work (notes/ROADMAP.md)
 src/topology_by_example/   Python tooling (load, validate, export, compare; pi-Base
                            loader, deduction engine, crosswalk, compare_pibase;
                            content/slices: the canonical layer; enumerate: SAT projection

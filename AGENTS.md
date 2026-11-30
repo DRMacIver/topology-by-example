@@ -1,0 +1,232 @@
+# Topology by Example: guide for agents
+
+This is the guide for any AI agent (or person) working in this repository. It holds what every session must know;
+the detail is in the reference documents listed at the end, under `docs/agents/`. **After this file, read
+[`notes/ROADMAP.md`](notes/ROADMAP.md)**: the state of the project and every outstanding plan. Tool-specific
+additions live in their own files (`CLAUDE.md` for Claude Code, which imports this one).
+
+## Aim
+
+A formalized, modernized and expanded version of Steen & Seebach's
+*Counterexamples in Topology*, for eventual online publication. The goal is a
+"complete theory" of topology over a set of binary properties: for every
+partial true/false assignment to those properties, either an example space
+realising it or a proof that none exists. Later, the same for cardinal
+invariants (each invariant a gives the property "a is countable"; each pair
+a, b gives the properties a<b, a=b, a>b).
+
+The real product is two bodies of knowledge: studies of individual spaces (which properties hold, with proofs) and
+theorems relating properties (each with the set-theoretic axioms it needs). The space × property grid is an index
+derived from them (`docs/agents/design.md`).
+
+## Hard rules
+
+- **References.** The policy below; never put the local file names of the reference copies in a tracked file.
+- **Sources are claims with provenance, not facts.** The book and π-Base contain errors; Lean verification is the
+  arbiter. A source layer under `data/sources/` records only its own source, mistakes included, and is **never
+  patched from another source** or "corrected"; suspected errors go in the layer's README errata, and differences
+  between our content and a source are pinned with a note in `data/crosswalks/content--sources/differences.yaml`.
+- **Results are proved in Lean before they are listed.** The published site shows only Lean-verified results;
+  nothing is marked `proved` without a complete proof, and derived values are never stored (`docs/agents/content.md`).
+- **Never edit generated files or imported layers by hand**: `data/sources/*/charts/*.csv` (change
+  `transcription/adjudications.csv` and run `tools/assemble_charts.py`), the π-Base snapshot
+  (`tools/import_pibase.py`), the pinned book–π-Base disagreements (`compare_pibase --write-disagreements`),
+  `lean/TopologyByExample/Crosswalk/MathlibCheck.lean`, `Generated/ContentCheck.lean` and `Generated/SliceCheck.lean`
+  (regenerate them with `tools/gen_mathlib_crosswalk_check.py` and `tools/gen_content_check.py`).
+- **Lean.** Mathlib is pinned (`lean/lake-manifest.json`, `docs/agents/lean.md`). Never build Mathlib from source:
+  always `lake exe cache get`. Never run `lake update` or change the pin unless the owner asks. `lake build` must
+  pass with no errors and no warnings (check from a clean build of our library: `rm -rf lean/.lake/build`), and
+  `lake lint` must pass. Lean follows Mathlib's style and aims at Mathlib-inclusion standard.
+- **Prose.** Reader-facing prose (the bodies of `content/`) is mathematical exposition for a mathematician, written
+  to [`content/STYLE.md`](content/STYLE.md): no project-internal framing (slices, base spaces, rows,
+  "asserted"/"derived"), no inline citations (they go in each record's `references`, shown at the bottom of the
+  page), no talk of Lean or Mathlib (the site links each item to its Lean), definitions stated straight with no
+  disclaimers, all in our own words. The prose lint (run by `content check`) enforces much of this. Prose is
+  written or polished in one pass and its mathematical content checked in a separate, independent pass by the
+  strongest model available; a prose rewrite never touches front matter, and never overwrites the owner's own
+  edits to a page.
+- **Never claim that an open question, or a result, is new.** An open problem of our own carries an honest
+  `literature_search` sentence; a folklore result written up here is presented plainly, cited only where a
+  reference was actually checked.
+- **Upstream contributions** (Mathlib, π-Base) are made by the owner only, never by an agent, and none is planned
+  (rules under "AI authorship"). Do not present results as awaiting submission or compile upstream candidate lists;
+  note a gap in the repository and leave it.
+- **Contributions are not invited yet.** Public text (README, the site's About page) says the project is a work in
+  progress whose contributions policy is undecided, and does not invite pull requests or promise responses; design changes so that a later contributor's addition (a space, a
+  property, a theorem, a settled open problem) is a self-contained, checkable change.
+- **Never commit** anything under `work/` or `references/` (both gitignored), secrets, or the local file names of
+  the reference copies.
+
+## References policy
+
+- `references/` holds the owner's copies of the books and papers in the table of
+  [`docs/agents/references.md`](docs/agents/references.md)
+  (*Counterexamples in Topology*, Engelking, the *Encyclopedia of General Topology*, the
+  *Handbook of Set-Theoretic Topology*, Willard and Mysior's paper).
+- **Only the second edition of *Counterexamples in Topology* is used**: the Dover
+  reprint of the 1978 Springer edition (source id `steen-seebach-2e`). An earlier extraction of
+  the 1970 first edition, from a much poorer scan, was deliberately removed as superseded; do not
+  recreate it (the first-edition scan is not used). Consult the references as much as needed
+  and cite them where appropriate (bibliography: `data/sources/index.yaml`).
+- **Never copy them verbatim into our output.** Definitions, descriptions and
+  proofs are written in our own words. Bare facts (names, numbering, page
+  numbers, which space has which property) are fine to record.
+- `references/` and `work/` stay out of git.
+
+## AI authorship
+
+This project is primarily AI-authored, working under the direction of David R. MacIver, who reviews it and is
+responsible for it. Everything up to the end of November 2026 was written by Claude (Anthropic's AI model); other
+AI agents may write from now on. The project does not hide that it is AI-authored: it follows Mathlib's
+conventions for disclosure and is transparent wherever a convention is unclear.
+
+- **Lean file headers** follow Mathlib's observed practice. `Authors:` names the responsible human only
+  (`Authors: David R. MacIver`). Do not add any AI system or its vendor to `Authors:` or `Copyright`, and do not
+  "fix" existing headers to include one. The AI disclosure goes in the module docstring, as a final paragraph
+  naming **the AI system that actually wrote the file**: "This file was written by <system> (<vendor>'s AI model)
+  working under the direction of David R. MacIver, who reviews it and is responsible for it." Existing files keep
+  their disclosure; a file substantially rewritten by another system names both. Library-root import files
+  (`lean/TopologyByExample.lean`), like `Mathlib.lean`, have no header. The generators write the same header into
+  the generated Lean files, whose docstrings say instead that the generator was written by Claude under his
+  direction. A file adapted from someone else's code keeps the original copyright and authors in its header as
+  well (the Sorgenfrey files, adapted from Mathlib; see `LICENSING.md`). Notes and briefs under `notes/` end with
+  the same kind of disclosure paragraph. The Lean stub that `tools/new_space.py` writes names Claude: an agent of
+  another system corrects that paragraph in the files it writes.
+- **Upstream contributions** are submitted by the owner, never by an agent. None is planned at
+  present (the owner wants to talk to the Lean community first); the rules below say how one
+  would be made.
+  - **Mathlib:** the PR description must say which AI tools were used and how. Add the
+    `LLM-generated` label (by commenting `LLM-generated`) if the PR contains substantial
+    generated code. The submitter must understand every line and be able to justify every
+    design decision without AI. GitHub and Zulip comments must be written by the human, not by
+    an LLM. Mathlib's reviewers close low-quality LLM PRs without comment, so discuss on Zulip
+    first.
+  - **pi-Base:** unedited AI output is closed without review. A human who understands the
+    change must vouch for it (see `data/sources/pi-base/README.md`).
+- Git commits made by an agent carry a `Co-Authored-By` trailer naming that agent, as its tool prescribes.
+
+## Repository map
+
+```
+AGENTS.md, CLAUDE.md       this guide; Claude Code's additions
+docs/agents/               the detailed reference documents (index below)
+notes/ROADMAP.md           state and outstanding plans; notes/ holds research notes and batch records
+data/sources/              source layers: the book (steen-seebach-2e), the π-Base snapshot, bibliography
+data/crosswalks/           book ↔ π-Base, book ↔ Mathlib, pinned differences of content/ from the sources
+content/                   the canonical layer: properties, spaces, families, operators, theorems,
+                           axioms, slices (studies), open problems (schema: content/README.md)
+staging/                   spaces and families being prepared, outside content/ (tools/new_space.py)
+lean/                      the Lean library TopologyByExample on pinned Mathlib (lean/README.md);
+                           lean/TopologyByExample/Wip/ is the holding directory for work in progress
+src/topology_by_example/   Python package: loaders, validation, deduction, content, slices, site, tools
+tools/                     standalone scripts (uv run tools/<script>.py)
+tests/                     pytest: synthetic fixtures and data-integrity checks
+.github/workflows/         CI: checks.yml (tests, checks, Lean build and lint), pages.yml (the site)
+references/, work/         gitignored: reference copies; scratch work and agents' notebooks
+```
+
+## Commands
+
+```sh
+uv sync
+uv run pytest                                          # unit tests + data-integrity tests
+uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
+uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
+uv run python -m topology_by_example.compare_pibase [--format text|csv|json] [-o FILE]
+uv run python -m topology_by_example.compare_pibase --write-disagreements   # re-pin after reviewing changes
+uv run tools/import_pibase.py [--check --import-date D]   # (re)import pi-Base from work/pi-base/data
+uv run python -m topology_by_example.check --source steen-seebach-2e --strict --fill-in
+uv run python -m topology_by_example.export [--source ID] [--format csv|json] [-o FILE]
+uv run python -m topology_by_example.compare A B [--format text|csv|json] [-o FILE]   # any two chart layers
+uv run tools/assemble_charts.py --source ID [--check]  # rebuild (or verify) charts/*.csv
+uv run python -m topology_by_example.content check     # validate content/, grid, slices, source differences
+uv run python -m topology_by_example.content decide --slice s1 --row 101101   # or by literals, one per property:
+uv run python -m topology_by_example.content decide --slice s1 --row first-countable,~second-countable,separable,lindelof,~metrizable,t2
+uv run python -m topology_by_example.content table --slice s1 [--format json] # every row with its result
+uv run python -m topology_by_example.content status --slice s1                # status roll-up (JSON)
+uv run python -m topology_by_example.content grid [--format json]             # every space x property cell
+uv run python -m topology_by_example.content space sorgenfrey-plane           # a derived row with derivations
+uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
+uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
+uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
+uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
+uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--assume p,~q] [--format json]   # what remains for a space
+uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
+uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
+uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
+uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
+uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
+uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
+uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
+uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
+uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
+uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
+uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
+(cd lean && lake exe cache get && lake build)          # build the Lean library (never Mathlib from source)
+(cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
+```
+
+Continuous integration runs `uv run pytest`, `content check`, the two generators with `--check`,
+`lake build --wfail` and `lake lint`, and `site build --strict` (`.github/workflows/`). The test suite is described
+in `docs/agents/tools.md`.
+
+## Working method
+
+The method that has worked is a coordinating session that plans and verifies, with the work delegated to worker
+agents where the tool has them; an agent without sub-agents does the same steps serially. In order: a **research
+note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** that write only under `staging/` and
+`lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned
+parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the
+mathematics of the prose** (each definition against the Lean type, each result against its declaration, every
+sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with a
+clean build and every check; then **push and confirm CI**.
+
+Lessons: briefs mark each claim as verified or expected, and workers check expected claims before building on
+them; descriptions say only what is proved or linked (no non-homeomorphism or "unlike X" claim without a result);
+each parcel runs the real generator on a scratch copy before handing back; long-running workers keep a notebook
+under `work/` so they can be resumed, and deliver results in stages; when workers run in parallel no worker
+commits. Briefs for hard problems expect success and leave the rigour to the separate check. Details, the
+worker's conditions and the hand-back format: [`docs/agents/working-method.md`](docs/agents/working-method.md).
+
+## Git
+
+- Commit each coherent unit of work directly to `main` as it lands (a checkpoint), without asking, unless the
+  session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
+  so that nothing another agent staged is swept in.
+- Push `main` to the public repository at verified checkpoints: clean `lake build` and `lake lint`,
+  `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated. Then confirm that
+  CI (the Checks and Pages workflows) passes.
+- No branches or pull requests are used at present. Never force-push. Do not create other repositories or contact
+  upstream projects.
+- Never commit anything under `work/` or `references/`.
+
+## Licensing
+
+See `LICENSING.md`. Code (`lean/`, `src/`, `tests/`, `tools/`) is Apache-2.0; prose (including the bodies of `content/`) is
+CC BY 4.0; our own data (including `content/` front matter) is Apache-2.0 or CC BY 4.0 at the user's option.
+
+- New Lean files get Mathlib's header: `Copyright (c) 2026 David R. MacIver. All rights reserved.` / `Released under
+  Apache 2.0 license as described in the file LICENSE.` / `Authors: David R. MacIver` (human only; the AI
+  disclosure goes in the module docstring, see "AI authorship"). New Python files need no header.
+- Anything derived from pi-Base content (values, names, proof references) stays CC BY 4.0 with attribution per
+  `data/sources/pi-base/NOTICE.md`.
+- Code copied or adapted from other projects must be listed in `LICENSING.md` (source, licence, changes made).
+- Never reproduce the books' text; bare facts only.
+
+## Reference documents
+
+Read the ones your task touches. Most hold, unabridged, sections that used to be in `CLAUDE.md`;
+`working-method.md` and the conventions at the end of `design.md` were added when the guide was split.
+
+| File | Read it when |
+|---|---|
+| [`notes/ROADMAP.md`](notes/ROADMAP.md) | always, after this file: current state, the next batch, follow-ups, later plans, the owner's open decisions |
+| [`docs/agents/design.md`](docs/agents/design.md) | before proposing a change of direction or design: the owner's decisions and conventions |
+| [`docs/agents/state.md`](docs/agents/state.md) | to know what each study, phase and batch built (counts, spaces, Lean files) |
+| [`docs/agents/working-method.md`](docs/agents/working-method.md) | before running or joining a batch of work: pipeline, worker conditions, lessons |
+| [`docs/agents/content.md`](docs/agents/content.md) | before editing `content/` (with `content/README.md` and `content/STYLE.md`) |
+| [`docs/agents/data.md`](docs/agents/data.md) | before touching `data/`: source layers, crosswalks, chart transcription, schemas |
+| [`docs/agents/references.md`](docs/agents/references.md) | before consulting or citing a reference copy: ids, page offsets, bundling conventions |
+| [`docs/agents/lean.md`](docs/agents/lean.md) | before writing Lean (with `lean/README.md`): build rules, slice framework, `Wip/` |
+| [`docs/agents/site.md`](docs/agents/site.md) | before changing the site generator, templates or assets |
+| [`docs/agents/tools.md`](docs/agents/tools.md) | before using or changing `tools/`, `enumerate`, `frontier`, `remaining`, or the tests |

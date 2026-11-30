@@ -1,0 +1,103 @@
+# Tools
+
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before using or changing the scripts in `tools/` or the exploratory tools (`enumerate`, `frontier`, `remaining`).
+
+## Scripts in `tools/`
+
+Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
+
+- `chart_images_2e.py [--pdf PATH]`: reads the `steen-seebach-2e` PDF (default path in the
+  script; see `work/refs/FILES.md`). `prepare` extracts and deskews the chart pages,
+  fits cell grids and cuts strips into `work/<source>/charts/` (needs
+  poppler's `pdfimages`). `crop <chart> <space> <property>` crops one cell
+  with context for re-examination. `classify` produces the template-matching
+  reading.
+- `assemble_charts.py [--source ID] [--check]` (default `steen-seebach-2e`):
+  deterministically rebuilds `data/sources/<ID>/charts/*.csv` from
+  `transcription/`. `--check` only verifies that they are up to date (the
+  test suite runs it for every source with `transcription/`).
+- `import_pibase.py [--clone work/pi-base/data] [--out data/sources/pi-base]
+  [--import-date D] [--check]`: deterministically converts a local clone of
+  `pi-base/data` (at its checked-out commit) into the `pi-base` layer. It only
+  parses the clone and never executes anything from it. Refresh procedure:
+  `data/sources/pi-base/README.md`.
+- `gen_mathlib_crosswalk_check.py [--check]` and `gen_content_check.py [--check]`: generate
+  (or verify) the Lean checks of the Mathlib crosswalk and of `content/` (see `data.md` and `content.md`).
+- `new_space.py <id> --name "…" [--pibase S…] [--book N] [--lean-type "…"] [--construction "op(a, b)"]`,
+  then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
+  `content/`, so the shared check passes meanwhile) with a Lean stub in `lean/TopologyByExample/Wip/`, check it
+  on a copy of `content/`, and `git mv` it into `content/spaces/` when complete (`topology_by_example.staging`;
+  workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=… --example "…"` scaffolds a
+  member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
+  `content/families/` with its first member.
+
+## Enumeration and frontier tooling (exploratory)
+
+`python -m topology_by_example.enumerate` projects pi-Base's theory onto a property set with a
+SAT solver (dependency `python-sat`): which of the 2^n rows are consistent, a minimal clause set
+with pi-Base citations, witnesses from pi-Base, open rows, and a sum/Horn analysis (AND-closure,
+base rows). `--preset S1|A|A+|B|B+|C|C+|D|D-|E-<chart>` or `--properties P28,P27,...`;
+`--summary` (table over presets), `--lattice` (sum structure only), `--count` (exact model
+counts, via `topology_by_example.modelcount`, a small #SAT counter), `--format json`, `-o FILE`.
+Outputs go under `work/enumerate/` (gitignored). Its sum/product preservation rules and its
+Mathlib-space tiers are **unverified heuristics**; only `content/` is canonical (the slice check
+cross-checks against the projection).
+
+`python -m topology_by_example.frontier` maps what `content/` leaves unsettled, to choose what to import or
+prove next. It enumerates, exactly up to `--max-size` literals (default 5), every **minimal unresolved
+combination** of property values: consistent with the content's implication theorems (a SAT check over all
+properties, main and secondary, side conditions as variables; status at least `--status`, default `lean`;
+axioms only those `--assume`d, so ZFC by default) but realised by no known space, while every smaller
+sub-combination is. Known spaces are the content's spaces and their closure under the recorded operators,
+evaluated by the content's own derivation and kept only when not dominated (`--max-depth`, default to the
+fixpoint; `--jobs N` worker processes). Each combination is annotated with the open problem or open cell that
+asks it, whether π-Base's theorems refute it, which π-Base spaces and book examples have it (marking ours),
+and whether it is witnessed under one more axiom through an independent value. The text report gives counts
+by size and category (problem, pibase-theorem, source-space, under-axiom, residue), the spaces and π-Base
+theorems to import ranked by how many combinations they settle (with a greedy cover), the residue (settled by
+no source and asked by no problem: candidates for new open problems) and every combination; `--format json|csv`
+gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
+`--no-sources`, `--top N`, `-o FILE`. Outputs go under `work/frontier/` (gitignored). Tests:
+`tests/test_frontier.py` (synthetic content, plus a small run on the real data). It does not scale to 44
+properties by brute force (its enumeration over 88 literals to size 6 grows about 60-fold, its construction
+closure quadratically in spaces): run it per study or property group (`--study`, `--properties`).
+
+`python -m topology_by_example.remaining` is the worklist for adding a space and the grid phase's progress
+report. For a space of `content/`, a staged one (`staging/spaces/<id>/`, loaded on top by
+`content.load_staged_spaces`), or one not yet anywhere (`--pibase S…`, `--book N`, `--construction "op(a, b)"`;
+`--assume p,~q` adds proposed values): the derived row with status; per main property the sources' values
+(π-Base asserted or deduced, with the last theorem, its premises and the whole chain; the book's merged mark, through
+the properties' cross-ids; "no π-Base property"/"no book column" where there is none), disagreements, and the
+*prediction* where they agree; predicted values our theorems refute; a **greedy** suggested set of values (main or
+secondary) from which our theorems (status at least `--status`, default `lean`) derive every predicted value; the
+**necessarily direct** cells (no other predicted value gives them) and, among them, the theory gaps (π-Base deduces
+them; the π-Base theorems none of ours cites, and the π-Base properties outside our vocabulary it starts from); what
+a construction's transfer theorems give. New spaces are assumed `nonempty` (`--conditions`). `--all` reports every
+content and staged space and every source space not yet ours (π-Base spaces, and book examples with no π-Base
+counterpart); `--gaps [--properties p,P000022]` ranks the π-Base theorems inside our vocabulary (plus named π-Base
+properties) by how many necessarily direct cells each alone would make derivable, lists those outside it that
+π-Base's deductions use, and the single-property implications π-Base gives and our theorems do not refute
+the negation of (printed with a caution: π-Base may bundle differently). For a member of a family it states the
+hypothesis its row holds under and marks the values inherited from the family (`family value <family>/<id>`); staged
+members and staged families (`staging/families/`) are loaded too. A source space not yet ours that the crosswalk
+lists among the instances of a book example one of our members carries (`remaining.family_instance`) is flagged as
+an instance of that family, with the members' hypotheses: if it satisfies one, that member's row covers it (once
+the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it then counts as imported and is no
+longer listed), otherwise it needs a new member. Source values are predictions to verify;
+the tool never writes `content/`. Tests: `tests/test_remaining.py`.
+
+## Tests
+
+`tests/test_data_integrity.py` runs over every `charts` layer in
+`data/sources/` (and checks the index of layers). For each it checks validation,
+that only known disagreements occur, and that
+`assemble_charts.py --source <id> --check` passes. `tests/test_pibase_data.py`
+validates the pi-Base snapshot and checks that deduction finds no contradiction
+and that the counts match `snapshot.yaml`. When `work/pi-base/data` is present
+at the recorded commit, it also checks that the importer reproduces the
+snapshot exactly. It validates the crosswalk and checks the pinned
+disagreements. `tests/test_content_data.py` checks the real `content/`: validity
+against the sources and crosswalks, grid completeness, every slice check, the pinned source
+differences, and that the generated `ContentCheck.lean` is up to date. `tests/test_site.py` (fixture) and
+`tests/test_site_data.py` (the real site) test the site. Unit-test fixtures in `tests/fixtures/` (and the variants
+built by `tests/study_fixtures.py`) are synthetic toy data, never book or π-Base data.

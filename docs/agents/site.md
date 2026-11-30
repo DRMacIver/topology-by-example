@@ -1,0 +1,143 @@
+# The published site (`topology_by_example.site`)
+
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before changing the site generator, its templates or static assets.
+
+
+**The site lists only what has been proved in Lean; unformalised content never appears in a publishing
+build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
+published slice lists are demoted to secondary there, so they are not grid columns), and `--strict` means
+"every *published* slice, with its spaces, is fully verified" (open rows that a recorded open problem
+explains are allowed and shown as open). Open problems (`problems/`) are not Lean
+results and appear in every build, on an "Open problems" list (grouped: from the literature, then questions of
+our own) and a page each, which lists the grid cells it asks; axioms have their own list and
+pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
+[--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
+what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
+whole row is not determined by Lean-verified material, apart from explained open cells (left out entirely); body links to excluded items
+(shown as plain text). A study is never shown as a table of all 2^n rows: its page (under `studies/`) lists its **minimal impossible combinations** (one per basis clause, as
+the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
+supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
+first, then their disjoint sums, or their products in a study whose `combine` is `product`; filterable), and, in sections of their own, combinations that are *open* (linked to an
+open problem whose `combinations` contain them, with what is known under extra axioms) or independent. The "decide a
+combination" control embeds the package's answer for every combination up to `DECIDE_LOOKUP_MAX` (8) properties and
+otherwise computes it in the browser (`site.js` `decideCombination`, tested with Node against `decide` on every
+combination of every real study; `build --decide-lookup-max -1` forces that mode). A combination counts as occurring or
+impossible only if its example/theorems are Lean-verified; otherwise it is *expected* (the content records an answer
+not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
+or cell is expected or open, except a row that is open because a recorded open problem asks about it. `--drafts` (local review only, never published) includes unformalised material,
+labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
+127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition and
+description, the family's results `r-<id>`, the members' rows side by side with the differing properties marked,
+the family's values `v-<id>` with proofs, under two subheadings ("For every space of the family", "Under
+conditions"), each headed by what it states (a value that restates its only condition,
+whose family condition names that `property`, is headed by the property alone and introduced as the condition;
+legends say values are proved once for the family), then a section per member `m-<member>`
+leading with its condition, its `example` and how it differs from the other members, then everything a space page
+has, every id prefixed `m-<member>-`), with an "On this page" list of these sections and the members. A family with one member says so and shows
+its one row, with no comparison between members. A member is named by what its row covers ("Indiscrete space with at least
+two points"), its familiar example's name an alias; members have no page, and every link to a member (or its values and results) goes to its section
+(`Site.href`, `Site.anchor`). The grid's rows and the spaces index are in the groups of `space-groups.yaml` (a heading row per group that
+folds it, a section per group), the grid has a heading row per family above its members (a rule beneath the last member, `tr.family-end`,
+closes the block), the spaces list gives the family once with its members beneath (in a ruled block), and
+search finds both. A **construction's page** lists its transfer theorems grouped as the properties index
+groups the properties, each under the property it says of the constructed space
+(`Site.theorems_by_property_group`; secondary properties under "Properties used in proofs"). Pages list a space's main values and, in a **Facts** section, its positive facts
+and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
+cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
+in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs. **Backlinks**
+(`Site.citations`, computed from the body links of the prose a build shows, so never from excluded material): a theorem's
+"Where it is used" section lists the places whose prose cites it (space pages, at the cited proof's or result's anchor;
+other theorems; anything else), after the uses its derivations make of it and without repeating them, and is omitted
+for a general theorem nothing cites; a result cited elsewhere gets a "Used in" line; constructions and axioms list
+their citations too. A **References** section at the bottom of each page is exactly `record_references` (a value's own
+references sit with its proof). The Lean library `lean/TopologyByExample/**` (except the holding directory `Wip/`) is presented as reading pages under
+`lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
+with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it
+in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
+`Generated/ContentCheck.lean`. A built space's construction line, the spaces list and a study's sums and products
+say the construction in words: the operator's `phrase` (`"the product of {arg1} and {arg2}"`; default "the <name> of
+..."; a product of a space with itself is "the square of X", `build.SQUARE_OPERATORS`), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
+`example_name` linked to the member's section (in a formula, without its article: "Discrete space $\mathbb{N}$ ×
+..."). The build fails if a declaration the content names is missing. Reader-facing pages
+other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
+the real-content build runs the prose lint (`SiteConfig.lint`).
+
+**Navigation.** Every page has a slim header (the site's name; on narrow screens a Menu button) and a **sidebar**,
+`<nav id="site-nav" aria-label="Site">`, in groups (`build.NAV_GROUPS`): a "find a page" box (searches names and
+aliases in `static/search-index.js`, written at build time and loaded on first use, as a script so that it works from
+`file://`), Home, *Explore* (Spaces, Properties, the grid, Constructions), *Results* (Theorems, Studies with each study
+beneath), *Frontier* (Open problems, Axioms beyond ZFC), *About* (About, Errata, the Lean library); the current
+section and page carry `aria-current`. It is sticky on wide screens and folds behind the Menu button below 56rem.
+**It works without JavaScript**: an inline script in each page's head adds the class `js` to `<html>` before the page
+is drawn, so script-only controls (`.js-only`: the Menu button, filter boxes, the decide control and the combination
+filters) are laid out from the start and hidden without a script, while the no-script fallbacks (`.no-js-only`: a
+Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden with one; nothing shifts on load.
+`check.check_site` requires on every page a skip link to `#main` first, the site menu and exactly one
+`<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
+operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
+`content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
+(from the content: the grid's rows, the pages they are on (one per space that is not a member, one per family),
+the main properties and the supporting (secondary) ones, theorems, studies, open problems), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
+show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
+control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
+a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most
+`SIMILAR_MAX`, differing in at most `SIMILAR_MAX_DIFF` main properties, with the differences in words); on a property
+page, examples of spaces with and without it (`property_examples`, those proved directly first) before the full
+table, and its theorems grouped by kind; previous/next between studies. **Listings** (spaces: by the groups of `space-groups.yaml`, else
+defined directly, then built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
+filter box (`.list-filter`, items `data-filter`, groups `data-filter-group`) that shows everything without a script.
+A group longer than `LIST_SECTIONS_MIN` (40) falls into sections: the spaces alphabetically by plain name (with a line
+of letters to jump to; a family is one entry, under its own name, with its members beneath:
+`Site.space_list_entries`, `Site.alpha_sections_entries`), the implications by the property their conclusion is
+about (`Site.alpha_sections`, `Site.implications_by_conclusion`).
+
+**The grid page** (`templates/grid.html`, rows written by `Site.grid_body` rather than the template engine) is built
+for ~230 rows × 44 columns: the header row and the space column are sticky inside the table's own scroll box; each
+column group has a button folding it to a narrow stub; script-only controls (`.grid-tools`) filter the rows by name
+and aliases (`<tr data-filter>`) and by up to three properties a space must have or lack (true or false cells only),
+all from the table itself (`site.js` `gridRowMatches`, tested with Node); without a script the whole table shows. A
+cell is `<td class="t|f|i|u"><a href="spaces/<id>.html#p-<property>"><i>true</i></a></td>` (for a member of a
+family, a link to its section of the family's page, `#m-<id>-p-<property>`). A family has a heading row
+(`tr.family-row`) above its members (`tr.member-row`); the filters show it when one of its members is shown, and
+folding a column group narrows it with the rest. The value in words is
+visually hidden (screen readers read it with the row and column headers, real `<th scope>`), the mark (✓ ✗ ⊥ ?) is
+drawn by the stylesheet with an empty text alternative, and hover text is added by the script. Measured on the
+synthetic 230 × 44 tree (`tests/big_fixture.py`): about 780 KB (41 KB gzipped); the previous markup (a title and
+two spans per cell, about 290 bytes) would have been about 2.9 MB.
+
+**The properties by strength.** A study's minimal impossible combinations of the form "A but not B" are the
+implications between single properties: the study page draws them, right after the introduction, as a diagram
+(`site/hierarchy.py` picks them; `site/dag.py` lays them out at build time, Sugiyama-style, and emits inline SVG: no
+script, no external library, colours from the CSS variables). It draws the transitive reduction (an implication that
+follows from others is named beneath as "also proved directly"); a chain of theorems is a dashed arrow; boxes link to
+property pages, arrows to theorem pages (a chain to its list entry); labels are plain text (`Site.plain`), since
+MathJax cannot typeset SVG text. Rows or columns are chosen per diagram (`direction="auto"`); a diagram keeps at least
+three quarters of its size and scrolls sideways in its own box on a phone. A collapsed `<details>` beneath lists the same
+implications with their "See it in Lean" links and carries their `#x-<study>-<key>` anchors (`site.js` opens it when a
+link lands inside). The other minimal impossible combinations (several hypotheses) are listed as results right after it, each
+stated as its theorem (or chain) with the combination it rules out as the consequence; then come the decide
+control, the combinations that occur, the open and independent ones and the results beyond ZFC. Copy that
+names how examples are combined (the summary, the occurring lists' headings, the About page) is computed from
+each study's `combine` and the operator's record (`Site.combine_words`, `Site.combine_groups`). The grid
+groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, properties)): a study whose properties all belong to another study
+has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
+properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
+properties"), then under "Other properties". The properties index uses the same groups. It draws the same
+kind of diagram for the Lean-verified implications between single main properties, one diagram per study's
+group of columns (a named group joins the diagram its `diagram` field names: the five groups of the property
+phase join the separation, countability-and-compactness and connectedness diagrams), and lists the
+implications between properties of different diagrams after them (`hierarchy.property_overview`).
+
+Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
+`render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
+time, `lean_pages.py` the textual Lean parser and highlighter, `check.py` HTML/link/anchor checker); Jinja2 templates in
+`site/templates/`, hand-written CSS/JS in `site/static/`. MathJax 4.1.3 and its font are vendored in
+`site/static/vendor/` (see LICENSING.md; never edit them) and loaded, on pages with mathematics, from the
+site itself: **a page loads nothing from another host** (`check.external_resources`, tested) and works
+offline and from `file://`. `SiteConfig.mathjax` (`MATHJAX_VENDORED` by default; `MATHJAX_CDN`, pinned with
+SRI, via `build --mathjax-cdn`) chooses where it comes from. **Pages are generated only from `content/` and the package's computed views** (rows and
+derivations, `grid`, `decide`/`check_slice`, source comparisons and pinned notes, which appear only on the
+errata page): never write a fact about a space, property or theorem into a template. The build fails on
+invalid content, a body link that does not resolve, broken math, an undefined template variable, malformed
+HTML or a broken internal link/anchor. Tests: `tests/test_site.py` (fixture), `tests/test_site_data.py`
+(real site).

@@ -16,8 +16,9 @@ Tooling: `topology_by_example.content` (loader, validator, derivation, grid) and
 [`STYLE.md`](STYLE.md) (audience, page structure, links, typesetting). They never contain
 project-internal framing (slices, base spaces, rows, "asserted"/"derived"), inline citations
 (those go in `references`, shown at the bottom of every page) or talk about Lean or Mathlib (the
-site links each page to its Lean proof). Reader-facing prose is written by a Sonnet pass and
-checked for mathematical content by Opus; a prose rewrite never touches the front matter. The
+site links each page to its Lean proof). Reader-facing prose is written or polished in one pass and
+its mathematical content is checked in a separate, independent pass by the strongest model
+available; a prose rewrite never touches the front matter. The
 prose lint (`topology_by_example.content_lint`, run by `content check` and the data tests)
 enforces the forbidden categories; rare exemptions go in `lint-exemptions.yaml` with a reason.
 Names, aliases, forms, axiom labels and reference notes may carry inline TeX (`$G_\delta$`): the

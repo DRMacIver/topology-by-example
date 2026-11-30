@@ -1,0 +1,110 @@
+# The Lean library
+
+Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, with `lean/README.md` (every file described), before writing or moving Lean.
+
+## Build and conventions
+
+The Lean 4 project is in `lean/` (library `TopologyByExample`; see `lean/README.md`). It pins
+Mathlib to commit `d747d5237e0ed5c590edf2e8a9bf17702373c0a4` (2026-11-29) with toolchain
+`leanprover/lean4:v4.37.0-rc1`. Build from `lean/` with `lake exe cache get`, then `lake build`.
+**Never build Mathlib from source**: always use the prebuilt cache. Lean code follows Mathlib's
+style and naming conventions, and its standard linter set is enabled. `lake build` checks three generated
+files: `Crosswalk/MathlibCheck.lean` (the Mathlib crosswalk), `Generated/ContentCheck.lean`
+(every `lean`-status item of `content/`) and `Generated/SliceCheck.lean` (each formalised slice's
+data against `content/`, the Lean algorithm against Python's `decide` on every row, and the
+correctness and completeness theorems the slice's `lean` field names). It must pass with no errors
+and no warnings. `lake build` applies the syntax linters (line length, headers, style); `lake env
+lean File.lean` does not. Before calling a build warning-free, rebuild our library from scratch
+(`rm -rf lean/.lake/build`; Mathlib's cache is elsewhere and untouched): an incremental build once
+hid header warnings that a clean one showed. `lake lint` runs the environment linters
+(`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
+
+**Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
+properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
+priority order, base rows, top space), witness expressions `Expr` (binary trees over the base spaces,
+`Expr.base` and `Expr.node`; the node carries no operation) and the algorithm `SliceData.solve`. A tree is
+evaluated by a `Combinator`, `.sum` or `.prod` (`Expr.evalBy`; `Expr.eval` reads every node as the disjoint
+sum), for properties conjunctive for it (`SpaceProperty.SumConjunctive`, or `ProdConjunctive`: a product of
+nonempty spaces has the property iff both factors do) and admissible base spaces (nonempty, for products).
+Its theorems (`not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`,
+`exists_realises_iff_consistent`; for any combinator `Outcome.CorrectBy`, `solve_correct_by`,
+`exists_realises_iff_consistent_by`, and for products `solve_correct_prod`,
+`exists_realises_iff_consistent_prod`, `ncard_setOf_realises_prod`) assume valid clauses, conjunctive
+properties, a base library and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1
+for any base library `S1.BaseSpaces`; `Slices/S1/Complete.lean` supplies the library from the space
+files and states the unconditional results, `S1.solve_correct_library` and
+`S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
+slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_name` (the compactness study is
+`Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
+study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library and states the unconditional
+results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
+`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). The study of the
+separation axioms is `Slices/S4.lean` and `Slices/S4/Complete.lean` (`S4.solve_correct_library`,
+`S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), named in
+`content/slices/separation.md`'s `lean` field; the separation axioms' general theorems are in
+`Theorems/Separation.lean`, products in `Operators/Product.lean`, the invariance of every property under
+homeomorphism and the characterisation of spaces with at most one point in
+`Theorems/HomeomorphInvariance.lean`, and the new spaces in `Spaces/` (`Mysior`,
+`IndiscretePair`, `CofiniteNat`, `NonUrysohn`, ...). The connectedness study is `Slices/S6.lean` (with
+`S6.prodConjunctive`; `S6.solve_correct` reads witnesses as products) and `Slices/S6/Complete.lean`
+(`S6.solve_correct_library`, `S6.exists_topCat_realises_iff_consistent`, `S6.ncard_setOf_realisable`: 41 of
+1024), named in `content/slices/connectedness.md`'s `lean` field; its general theorems are in
+`Theorems/Connectedness.lean` (with `PathPreconnectedSpace`, path connectedness without nonemptiness),
+`Theorems/Indiscrete.lean` and `Theorems/SierpinskiContinuum.lean` (Sierpiński's theorem on countable
+partitions of continua, `IsPreconnected.subsingleton_setOf_inter_nonempty`), and its new spaces include
+`Spaces/CombSpace`, `Spaces/ConeLexicographicSquare`, `Spaces/CofiniteReal`, `Spaces/TwoLimitSequence`
+and `Spaces/UnitInterval`.
+The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
+rows). A slice's `lean` field
+may also name its `count` theorem (the number of realised rows), checked like the others.
+
+**Studies with open rows.** `Slices/Open.lean` extends the framework to a study whose rows include
+some an open problem asks about: `SliceData.solveExcept` sets them aside (answering `open`), with
+`solveExcept_correct`, completeness outside them, completeness given spaces for them, and bounds on the
+number of realised rows. `Slices/S3.lean` instantiates it for the merged study (`S3.openRows`, the two rows
+of Nyikos's question); `Slices/S3/Complete.lean` supplies the eighteen base spaces and states the
+unconditional results (`S3.solve_correct_library`, `S3.exists_topCat_realises_iff_consistent` outside the
+open rows, `S3.ncard_setOf_realisable_mem_library`: between 86 and 88); `Slices/S3/Conditional.lean` proves
+completeness and the count of 88 under `𝔱 = ℵ₁` and under CH, each axiom an explicit hypothesis (named in
+the study record's `conditional` field and checked by `SliceCheck.lean` with the axiom statements as
+hypotheses). The study of metrizability, normality and compactness is `Slices/S5.lean` (four open rows,
+`S5.openRows`), `Slices/S5/Complete.lean` (nineteen base spaces, Vaughan's space among them;
+`S5.solve_correct_library`, `S5.exists_topCat_realises_iff_consistent` outside the open rows,
+`S5.ncard_setOf_realisable_mem_library`: between 118 and 122) and `Slices/S5/Conditional.lean` (under `𝔱 = ℵ₁`
+and under CH: completeness outside the two non-normal open rows `S5.nonNormalOpenRows`,
+`S5.exists_topCat_realises_iff_consistent_of_towerNumber` and `..._of_ch`, and
+`S5.ncard_setOf_realisable_mem_of_towerNumber`: between 120 and 122; the record's `conditional` entries name
+them, with `except`; `S5.exists_realises_nonNormalOpenRows_iff_t2` reduces the two non-normal open rows
+to the Hausdorff form of Vaughan's question). Its new theorems include `Theorems/CountablyCompactRegular.lean` (first countable,
+countably compact Hausdorff spaces are regular), `Theorems/PlankNotNormal.lean` (the plank argument for
+non-normal products), `Theorems/SeparationQuotient.lean` (what the T₀ quotient inherits; normal iff its
+quotient is) and `Theorems/Katetov.lean`; its new spaces
+`Spaces/VaughanSpace` (first countable, countably compact, Hausdorff, not normal, in ZFC),
+`Spaces/LeftRay` and the Franklin–Rajagopalan variants (`FranklinRajagopalanInitial`, `...Point`,
+`...Plank`, `...Sums`).
+
+**The property phase.** The definitions of the grid's later properties (functionally Hausdorff,
+semiregular, pseudocompact, locally relatively compact, countably paracompact, ultraconnected, strongly
+connected, totally path disconnected, scattered, has an isolated point, sequentially discrete), regular open
+sets, the subsingleton and indiscrete instances and the tactic `subsingleton_space` (side conditions of
+spaces with at most one point) are in `Theorems/GridProperties.lean`; their invariance under homeomorphism
+in `Theorems/HomeomorphInvariance.lean`. Their theory: `Theorems/SeparationVariants.lean`,
+`Theorems/CompactnessVariants.lean`, `Theorems/Paracompactness.lean` (with Jones's lemma for countable
+paracompactness and one direction of Ishikawa's characterisation), `Theorems/Category.lean` (Baire spaces,
+second category, complete metrizability), `Theorems/ConnectednessExtremes.lean`,
+`Theorems/Disconnectedness.lean`, and the countable chain condition along maps in
+`Theorems/CountableChainCondition.lean`. Their transfers are with the other transfers in
+`Operators/{Sum,Product,CountablePower,OnePoint,ClosedExtension}.lean`, and each space's values in its file
+under `Spaces/` (the cofinite family's in `Theorems/CofiniteTopology.lean`; the empty and one-point spaces'
+in `Theorems/Category.lean`). The instances of `Theorems/CompactnessVariants.lean` make local relative compactness and weak local
+compactness imply each other under R₁, a cycle that instance search handles, as Mathlib's for
+`LocallyCompactSpace`.
+
+**`Wip/`, the holding directory.** When several agents write Lean for a study in parallel, put the
+new files under `lean/TopologyByExample/Wip/` (module `TopologyByExample.Wip.<Name>`): the library
+root does not import it, so `lake build` does not build it (build a file with `lake build
+TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
+(`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
+`git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
+the directory once it is empty. At present it holds only `WheelWithoutHub.lean`, the stub of a row
+deferred from batch 3.

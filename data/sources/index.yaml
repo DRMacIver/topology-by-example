@@ -89,7 +89,7 @@
     publisher and isbn are null because no printed page of the copy gives
     them. Articles carry
     letter-number codes (a-1 .. k-11) grouped in sections A-K; printed page =
-    PDF page + a constant that changes at each section boundary (see CLAUDE.md
+    PDF page + a constant that changes at each section boundary (see docs/agents/references.md
     and work/refs/encyclopedia-general-topology/README.md). The preface
     cites Engelking [E] and the Kunen-Vaughan Handbook [KV] as standard
     references.
@@ -115,7 +115,7 @@
     book: our primary copy is a PDF (1241 PDF pages, with an OCR text layer,
     no table of contents page), and a DjVu copy has the contents page; the
     title and copyright pages of both are the 1984 ones. Printed page = PDF page + an offset that
-    changes at every chapter boundary (see CLAUDE.md and
+    changes at every chapter boundary (see docs/agents/references.md and
     work/refs/handbook-set-theoretic-topology/README.md); DjVu page =
     printed page + 6. Chapters are single-author articles with their own
     conventions on separation axioms.

@@ -1,5 +1,8 @@
 # Working notes
 
+**Notes written before 2026-11-30's guide split cite sections of `CLAUDE.md` ("AI authorship", "Git", the Lean
+section, `Wip/`, ...) that now live in [`AGENTS.md`](../AGENTS.md) and [`docs/agents/`](../docs/agents/).**
+
 **2026-11-30: the two one-point extensions were renamed to the book's names.** The construction
 whose new point lies in every nonempty open set (`X` a closed subspace; Steen and Seebach,
 Example 12) is now the *closed extension* (`closed-extension`, Lean `ClosedExtension`), and the one
@@ -22,6 +25,9 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 | `separation-study/` | Research (`research.md`), analysis script and tables, and the parcels (`parcels/`) for the study of the separation axioms. | Finished: published as `content/slices/separation.md`. |
 | `highlights-study/` | Research (`research.md`, with the property-set variants it compared in the subdirectories and `variants.csv`), `vaughan-search.md` (Vaughan's paper and two side questions), analysis script, and the parcels (`parcels/`) for the study of metrizability, normality and compactness. | Finished: published as `content/slices/metrizability-normality-compactness.md`. |
 | `connectedness-study/` | Research and the design of product witnesses (`research.md`), analysis script and tables, and the parcels (`parcels/`) for the connectedness study. | Finished: published as `content/slices/connectedness.md`. |
+| `ROADMAP.md` | The state of the project and every outstanding plan. | **Maintained**: the one file here kept current. |
+| `grid-completion/` | The plan for completing the grid (`plan.md`, with per-space and per-cell tables and its script), and per phase or batch (`properties/`, `batch-1/` to `batch-3/`) the research note, parcel briefs and hand-backs. | Batches 1–3 and the property phase integrated; batch 4 next (`ROADMAP.md`). |
+| `pi-base-gaps/` | What our content has that the pinned π-Base snapshot lacks (`report.md`), with the scripts that produced it. | One-off, stale: regenerate before use. |
 | `space-results-inventory.md` | Inventory of the Lean results about single spaces, for the pass that wrote `content/spaces/<id>/results/`. | Finished. |
 
 The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are

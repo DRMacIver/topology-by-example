@@ -395,7 +395,7 @@ public import Mathlib.Topology.Basic
 
 {PLACEHOLDER}: {what}. Start from the worklist
 `uv run python -m topology_by_example.remaining {sid}`. At integration this file moves out of `Wip/`
-(see CLAUDE.md, "`Wip/`, the holding directory").
+(see docs/agents/lean.md, "`Wip/`, the holding directory").
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
