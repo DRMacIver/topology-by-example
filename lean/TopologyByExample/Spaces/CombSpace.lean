@@ -10,6 +10,7 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Homotopy.Contractible
 public import Mathlib.Topology.Separation.CompletelyRegular
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # The comb space
@@ -116,11 +117,6 @@ theorem isCompact_comb : IsCompact comb :=
 /-- The comb is a closed subset of the plane. -/
 theorem isClosed_comb : IsClosed comb := isCompact_comb.isClosed
 
-/-- If two points `x`, `y` lie in a convex set `s ⊆ t`, then they are joined in `t`. -/
-theorem joinedIn_of_convex {s t : Set (ℝ × ℝ)} (hs : Convex ℝ s) (hst : s ⊆ t) {x y : ℝ × ℝ}
-    (hx : x ∈ s) (hy : y ∈ s) : JoinedIn t x y :=
-  ((hs.isPathConnected ⟨x, hx⟩).joinedIn x hx y hy).mono hst
-
 /-- A comb with an arbitrary set `T ⊆ [0, 1]` of teeth is path connected. -/
 theorem isPathConnected_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) : IsPathConnected (combOf T) := by
   set s := combOf T
@@ -132,7 +128,7 @@ theorem isPathConnected_combOf {T : Set ℝ} (hT : T ⊆ Icc 0 1) : IsPathConnec
     · exact joinedIn_of_convex hbase subset_union_left hp h0
     · have hfoot : (p.1, (0 : ℝ)) ∈ Icc (0 : ℝ) 1 ×ˢ ({0} : Set ℝ) := ⟨hT hp1, rfl⟩
       refine JoinedIn.trans ?_ (joinedIn_of_convex hbase subset_union_left hfoot h0)
-      refine joinedIn_of_convex ((convex_singleton p.1).prod (convex_Icc 0 1)) ?_
+      refine joinedIn_of_convex (E := ℝ × ℝ) ((convex_singleton p.1).prod (convex_Icc 0 1)) ?_
         (x := p) ⟨rfl, hp2⟩ ⟨rfl, ⟨le_rfl, zero_le_one⟩⟩
       rintro q ⟨hq1, hq2⟩
       exact Or.inr ⟨(mem_singleton_iff.1 hq1) ▸ hp1, hq2⟩

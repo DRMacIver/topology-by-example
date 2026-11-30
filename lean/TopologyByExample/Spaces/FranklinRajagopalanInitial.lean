@@ -11,6 +11,7 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # The first `ω₁` levels of the Franklin–Rajagopalan space
@@ -40,7 +41,9 @@ separable space, so if the space is completely normal then `2 ^ ℵ₁ ≤ 𝔠`
 if `FR` is. Whether it is completely normal when `2 ^ ℵ₁ = 𝔠` is open here.
 
 The sum `FR₁ ⊕ ℕ` with the discrete natural numbers has the same values except that it is not
-countably (or sequentially) compact, in ZFC.
+countably (or sequentially) compact, in ZFC. The normality argument uses
+`TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen`
+(`TopologyByExample.Theorems.Separation`).
 
 ## Main definitions
 
@@ -69,8 +72,12 @@ countably (or sequentially) compact, in ZFC.
   compact exactly when `𝔱 = ℵ₁`.
 * `TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum`: if completely
   normal then `2 ^ ℵ₁ ≤ 𝔠`.
-* `TopologyByExample.FranklinRajagopalanInitial.not_countablyCompactSpace_sum_nat` and its
-  neighbours: the sum with `ℕ`.
+* `TopologyByExample.FranklinRajagopalanInitial.instZeroDimensionalSpace`: the space is
+  zero-dimensional, a subspace of the zero-dimensional space `FR`.
+
+The values of the sum `FR₁ ⊕ ℕ`
+(`TopologyByExample.FranklinRajagopalanInitial.not_countablyCompactSpace_sum_nat` and its
+neighbours) are in `TopologyByExample.Spaces.FranklinRajagopalanSums`.
 
 ## Tags
 
@@ -87,16 +94,6 @@ open Cardinal hiding univ
 open scoped TopologyByExample Ordinal
 
 namespace TopologyByExample
-
-/-- In a regular space, the union of a compact set `K` and a clopen set `N` has disjoint
-neighbourhoods from any closed set `B` disjoint from both. -/
-theorem separatedNhds_union_of_isCompact_of_isClopen {Z : Type*} [TopologicalSpace Z]
-    [RegularSpace Z] {K N B : Set Z} (hK : IsCompact K) (hN : IsClopen N) (hB : IsClosed B)
-    (hKB : Disjoint K B) (hNB : Disjoint N B) : SeparatedNhds (K ∪ N) B := by
-  obtain ⟨U, V, hU, hV, hKU, hBV, hUV⟩ := SeparatedNhds.of_isCompact_isClosed hK hB hKB
-  refine ⟨U ∪ N, V \ N, hU.union hN.isOpen, hV.sdiff hN.isClosed,
-    union_subset_union_left N hKU, fun x hx ↦ ⟨hBV hx, fun h ↦ disjoint_left.1 hNB h hx⟩, ?_⟩
-  exact disjoint_union_left.2 ⟨hUV.mono_right sdiff_subset, disjoint_sdiff_right⟩
 
 namespace FranklinRajagopalan
 
@@ -578,60 +575,12 @@ example : RegularSpace FranklinRajagopalanInitial := inferInstance
 /-- The space is completely regular. -/
 example : CompletelyRegularSpace FranklinRajagopalanInitial := inferInstance
 
-/-! ### The sum with the discrete natural numbers -/
+/-! ### Connectedness -/
 
-/-- The discrete natural numbers are not countably compact: they are Lindelöf and not
-compact. -/
-theorem not_countablyCompactSpace_nat : ¬CountablyCompactSpace ℕ := fun _ ↦
-  not_compactSpace_iff.2 (inferInstance : NoncompactSpace ℕ) LindelofSpace.compactSpace
-
-/-- The sum with the discrete natural numbers is normal. -/
-instance instNormalSpaceSumNat : NormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
-
-/-- The sum with the discrete natural numbers is first countable. -/
-instance instFirstCountableTopologySumNat :
-    FirstCountableTopology (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
-
-/-- The sum with the discrete natural numbers is separable. -/
-instance instSeparableSpaceSumNat : SeparableSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
-  inferInstance
-
-/-- The sum with the discrete natural numbers is Hausdorff. -/
-instance instT2SpaceSumNat : T2Space (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
-
-/-- The sum with the discrete natural numbers is weakly locally compact. -/
-theorem weaklyLocallyCompactSpace_sum_nat :
-    WeaklyLocallyCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
-  weaklyLocallyCompactSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
-
-/-- The sum with the discrete natural numbers is not Lindelöf. -/
-theorem not_lindelofSpace_sum_nat : ¬LindelofSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
-  not_lindelofSpace (lindelofSpace_sum_iff.1 h).1
-
-/-- **The sum with the discrete natural numbers is not countably compact, in ZFC.** -/
-theorem not_countablyCompactSpace_sum_nat :
-    ¬CountablyCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
-  not_countablyCompactSpace_nat (countablyCompactSpace_sum_iff.1 h).2
-
-/-- The sum with the discrete natural numbers is not sequentially compact. -/
-theorem not_seqCompactSpace_sum_nat : ¬SeqCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
-  fun _ ↦ not_countablyCompactSpace_sum_nat inferInstance
-
-/-- The sum with the discrete natural numbers is not perfectly normal. -/
-theorem not_perfectlyNormalSpace_sum_nat :
-    ¬PerfectlyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
-  not_perfectlyNormalSpace (perfectlyNormalSpace_sum_iff.1 h).1
-
-/-- The sum with the discrete natural numbers is completely normal exactly when the space is. -/
-theorem completelyNormalSpace_sum_nat_iff :
-    CompletelyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) ↔
-      CompletelyNormalSpace FranklinRajagopalanInitial :=
-  completelyNormalSpace_sum_iff.trans (and_iff_left inferInstance)
-
-/-- If `𝔠 < 2 ^ ℵ₁`, the sum with the discrete natural numbers is not completely normal. -/
-theorem not_completelyNormalSpace_sum_nat_of_continuum_lt (h : 𝔠 < 2 ^ (ℵ₁ : Cardinal.{0})) :
-    ¬CompletelyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun hcn ↦
-  not_completelyNormalSpace_of_continuum_lt h (completelyNormalSpace_sum_nat_iff.1 hcn)
+/-- The initial part of the Franklin–Rajagopalan space is zero-dimensional: it is a subspace of
+the zero-dimensional Franklin–Rajagopalan space. -/
+instance instZeroDimensionalSpace : ZeroDimensionalSpace FranklinRajagopalanInitial :=
+  zeroDimensionalSpace_of_isInducing isOpenEmbedding_val.isInducing
 
 end FranklinRajagopalanInitial
 

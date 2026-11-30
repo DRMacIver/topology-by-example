@@ -62,7 +62,11 @@ neighbourhoods. If `𝔱 > ℵ₁` the index `ω₁` has no countable neighbourh
   `TopologyByExample.FranklinRajagopalan.isClopen_basic`,
   `TopologyByExample.FranklinRajagopalan.isCompact_and_isClopen_basic`: basic sets are compact
   and clopen.
-* `TopologyByExample.FranklinRajagopalan.not_compactSpace`: the space is not compact.
+* `TopologyByExample.FranklinRajagopalan.not_compactSpace`,
+  `TopologyByExample.FranklinRajagopalan.not_sigmaCompactSpace`: the space is not compact, and not
+  σ-compact.
+* `TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact`: a compact set has its
+  indices bounded.
 * `TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq` and
   `TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne`: the space
   is first countable if `𝔱 = ℵ₁`, and not first countable otherwise.
@@ -1052,6 +1056,22 @@ theorem not_completelyNormalSpace_of_continuum_eq_aleph_one (h : Cardinal.contin
     ¬CompletelyNormalSpace FranklinRajagopalan :=
   not_completelyNormalSpace_of_towerNumber_eq_continuum
     (le_antisymm towerNumber_le_continuum (h.le.trans aleph_one_le_towerNumber))
+
+/-! ### Compact sets -/
+
+/-- A compact set of the Franklin–Rajagopalan space has its indices bounded: they form a compact
+set of the well order of indices, with its order topology. -/
+theorem exists_forall_le_of_isCompact {K : Set FranklinRajagopalan} (hK : IsCompact K) :
+    ∃ α, ∀ j, index j ∈ K → j ≤ α := by
+  let := Preorder.topology Index
+  have : OrderTopology Index := ⟨rfl⟩
+  obtain ⟨α, hα⟩ := (isClosedEmbedding_index.isCompact_preimage hK).bddAbove
+  exact ⟨α, fun j hj ↦ hα hj⟩
+
+/-- The Franklin–Rajagopalan space is not σ-compact: otherwise it would be Lindelöf, and a
+countably compact Lindelöf space is compact. -/
+theorem not_sigmaCompactSpace : ¬SigmaCompactSpace FranklinRajagopalan := fun _ ↦
+  not_compactSpace LindelofSpace.compactSpace
 
 end FranklinRajagopalan
 

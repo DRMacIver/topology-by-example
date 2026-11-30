@@ -5,8 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.NoetherianSpace
-public import Mathlib.Topology.Separation.Hausdorff
+public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.WithTopology
 
 /-!
@@ -33,6 +34,13 @@ first and second countable.
   point.
 * `TopologyByExample.CofiniteNat.eq_of_continuous`: every continuous map to a Hausdorff space is
   constant.
+* `TopologyByExample.CofiniteNat.locallyConnectedSpace`: the space is locally connected (any two
+  nonempty open sets meet, so every open set is connected).
+* `TopologyByExample.CofiniteNat.not_forall_joined`,
+  `TopologyByExample.CofiniteNat.not_pathConnectedSpace`,
+  `TopologyByExample.CofiniteNat.pathComponent_eq_singleton`: the space is not path connected;
+  indeed its path components are points, by Sierpiński's theorem (a countable T₁ space has only
+  constant paths).
 
 ## Tags
 
@@ -54,13 +62,11 @@ theorem countable : Countable (CofiniteTopology ℕ) := inferInstance
 /-- In the cofinite topology on `ℕ`, two nonempty open sets meet. -/
 theorem nonempty_inter {U V : Set (CofiniteTopology ℕ)} (hU : IsOpen U) (hV : IsOpen V)
     (hU' : U.Nonempty) (hV' : V.Nonempty) : (U ∩ V).Nonempty :=
-  nonempty_preirreducible_inter hU hV hU' hV'
+  TopologyByExample.CofiniteTopology.nonempty_inter hU hV hU' hV'
 
 /-- The cofinite topology on `ℕ` is not Hausdorff: two nonempty open sets always meet. -/
-theorem not_t2Space : ¬T2Space (CofiniteTopology ℕ) := fun _ ↦ by
-  obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ :=
-    t2_separation (x := CofiniteTopology.of 0) (y := CofiniteTopology.of 1) (by simp)
-  exact (nonempty_inter hU hV ⟨_, hxU⟩ ⟨_, hyV⟩).ne_empty hUV.inter_eq
+theorem not_t2Space : ¬T2Space (CofiniteTopology ℕ) :=
+  TopologyByExample.CofiniteTopology.not_t2Space
 
 /-- The neighbourhood filter of a point in the cofinite topology on `ℕ` is countably
 generated. -/
@@ -85,17 +91,13 @@ theorem isCompact (s : Set (CofiniteTopology ℕ)) : IsCompact s :=
 theorem connectedSpace : ConnectedSpace (CofiniteTopology ℕ) := inferInstance
 
 /-- In the cofinite topology on `ℕ`, every infinite subset is dense. -/
-theorem dense_of_infinite {s : Set (CofiniteTopology ℕ)} (hs : s.Infinite) : Dense s := by
-  refine dense_iff_inter_open.2 fun U hU hU' ↦ ?_
-  have hfin : Uᶜ.Finite := CofiniteTopology.isOpen_iff.1 hU hU'
-  obtain ⟨x, hxs, hxU⟩ := (hs.sdiff hfin).nonempty
-  exact ⟨x, by simpa using hxU, hxs⟩
+theorem dense_of_infinite {s : Set (CofiniteTopology ℕ)} (hs : s.Infinite) : Dense s :=
+  TopologyByExample.CofiniteTopology.dense_of_infinite hs
 
 /-- In the cofinite topology on `ℕ`, an injective sequence converges to every point. -/
 theorem tendsto_of_injective {u : ℕ → CofiniteTopology ℕ} (hu : Function.Injective u)
-    (x : CofiniteTopology ℕ) : Tendsto u atTop (𝓝 x) := by
-  rw [CofiniteTopology.nhds_eq, ← Nat.cofinite_eq_atTop]
-  exact hu.tendsto_cofinite.mono_right le_sup_right
+    (x : CofiniteTopology ℕ) : Tendsto u atTop (𝓝 x) :=
+  TopologyByExample.CofiniteTopology.tendsto_of_injective hu x
 
 /-- Every continuous map from the cofinite topology on `ℕ` to a Hausdorff space is constant. -/
 theorem eq_of_continuous {Y : Type*} [TopologicalSpace Y] [T2Space Y]
@@ -105,5 +107,25 @@ theorem eq_of_continuous {Y : Type*} [TopologicalSpace Y] [T2Space Y]
   obtain ⟨z, hzU, hzV⟩ :=
     nonempty_inter (hU.preimage hf) (hV.preimage hf) ⟨x, hxU⟩ ⟨y, hyV⟩
   exact hUV.le_bot ⟨hzU, hzV⟩
+
+/-! ### Connectedness and paths -/
+
+/-- The cofinite topology on `ℕ` is locally connected: any two nonempty open sets meet, so every
+open set is connected. -/
+theorem locallyConnectedSpace : LocallyConnectedSpace (CofiniteTopology ℕ) :=
+  locallyConnectedSpace_of_preirreducibleSpace
+
+/-- The cofinite topology on `ℕ` is not path connected: not every two points are joined by a
+path. -/
+theorem not_forall_joined : ¬∀ x y : CofiniteTopology ℕ, Joined x y := fun h ↦
+  absurd (h (CofiniteTopology.of 0) (CofiniteTopology.of 1)).eq_of_countable (by simp)
+
+/-- The cofinite topology on `ℕ` is not a path-connected space. -/
+theorem not_pathConnectedSpace : ¬PathConnectedSpace (CofiniteTopology ℕ) := fun h ↦
+  not_forall_joined h.joined
+
+/-- In the cofinite topology on `ℕ`, the path component of a point is that point alone. -/
+theorem pathComponent_eq_singleton (x : CofiniteTopology ℕ) : pathComponent x = {x} :=
+  pathComponent_eq_singleton_of_countable x
 
 end TopologyByExample.CofiniteNat

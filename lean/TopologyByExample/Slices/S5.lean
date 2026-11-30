@@ -10,7 +10,7 @@ public import Mathlib.Topology.Metrizable.Urysohn
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Open
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Wip.CountablyCompactRegular
+public import TopologyByExample.Theorems.CountablyCompactRegular
 
 /-!
 # The highlights study: metrizability, normality and compactness
@@ -64,12 +64,8 @@ its subspace of the first `ω₁` levels, FR⁺ its one-point compactification):
 | 18 | `11010000101` | Vaughan's space | `vaughanSpace` |
 
 Vaughan's space (J. E. Vaughan, 1979) is first countable, countably compact, Hausdorff, not
-normal and not separable. It is not yet formalised. So base libraries come in two parts: an
-`S5.AvailableSpaces` has the first eighteen base spaces, and an `S5.BaseSpaces` adds Vaughan's
-space. With the eighteen alone the algorithm `S5.dataAvailable.solveExcept S5.pendingRows` (the
-same clauses, the first eighteen base rows) sets aside, besides the open rows, the two consistent
-rows `S5.vaughanRows` that need Vaughan's space: the first countable, countably compact regular
-spaces that are neither normal nor separable.
+normal and not separable; it is the only base space realising a consistent row that is regular,
+first countable and countably compact but neither normal nor separable.
 
 ## Main statements
 
@@ -89,13 +85,8 @@ For any base library `S5.BaseSpaces`:
   library);
 * `S5.ncard_setOf_realisable_mem`: between 118 and 122 of the 2048 rows are realised by a space.
 
-For any library of the eighteen available spaces `S5.AvailableSpaces`:
-
-* `S5.mem_vaughanRows_iff`: the rows needing Vaughan's space are exactly the consistent rows that
-  are regular, first countable and countably compact but neither normal nor separable;
-* `S5.solve_correct_available`, `S5.exists_realises_iff_consistent_available`: correctness, and
-  completeness outside the six rows `S5.pendingRows`;
-* `S5.ncard_setOf_realisable_mem_available`: between 116 and 122 rows are realised.
+The base spaces are supplied, and these results stated unconditionally, in
+`TopologyByExample.Slices.S5.Complete`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -401,85 +392,11 @@ theorem exists_realises_open_iff_nyikos :
   rw [data.exists_mem_realises_iff valid consistentExtensions_openRows]
   simp [nyikosCells, prop, firstCountable, separable, countablyCompact, regular, compact]
 
-/-! ### The rows that need Vaughan's space -/
-
-/-- Vaughan's row, `11010000101`, the base row 18: Hausdorff, regular, first countable, countably
-and sequentially compact, and none of the other six properties. -/
-def vaughanRow : Row 11 := ![true, true, false, true, false, false, false, false, true, false, true]
-
-/-- Vaughan's row is the base row 18. -/
-theorem baseRow_eighteen : data.baseRow 18 = vaughanRow := by decide
-
-/-- Vaughan's row without the Hausdorff property, `01010000101`. -/
-def vaughanRowNotT2 : Row 11 :=
-  ![false, true, false, true, false, false, false, false, true, false, true]
-
-/-- The two consistent rows whose witness needs Vaughan's space: no meet of the other eighteen
-base rows is either of them. -/
-def vaughanRows : List (Row 11) := [vaughanRow, vaughanRowNotT2]
-
-/-- The partial assignment of Vaughan's space: regular, first countable, countably compact, not
-normal and not separable. -/
-def vaughanCells : List (Fin 11 × Bool) :=
-  [(1, true), (2, false), (3, true), (5, false), (8, true)]
-
-/-- The rows that need Vaughan's space are exactly the consistent rows that are regular, first
-countable and countably compact, but neither normal nor separable. -/
-theorem consistentExtensions_vaughanRows : data.ConsistentExtensions vaughanCells vaughanRows := by
-  decide +kernel
-
-/-- The rows that need Vaughan's space are exactly the consistent rows that are regular, first
-countable and countably compact, but neither normal nor separable. -/
-theorem mem_vaughanRows_iff {r : Row 11} :
-    r ∈ vaughanRows ↔ data.Consistent r ∧ r 1 = true ∧ r 2 = false ∧ r 3 = true ∧ r 5 = false ∧
-      r 8 = true := by
-  rw [consistentExtensions_vaughanRows r]
-  simp [Row.Extends, vaughanCells]
-
-/-- Some space realises one of the rows that need Vaughan's space if and only if some space is
-regular, first countable and countably compact, but neither normal nor separable. -/
-theorem exists_realises_vaughanRows_iff :
-    (∃ r ∈ vaughanRows, ∃ X : TopCat.{u}, Realises X r) ↔
-      ∃ X : TopCat.{u}, RegularSpace X ∧ ¬NormalSpace X ∧ FirstCountableTopology X ∧
-        ¬SeparableSpace X ∧ CountablyCompactSpace X := by
-  rw [data.exists_mem_realises_iff valid consistentExtensions_vaughanRows]
-  simp [vaughanCells, prop, firstCountable, separable, countablyCompact, regular, normal]
-
-/-- The combinatorial data of S5 restricted to the eighteen base spaces available without
-Vaughan's space: the same clauses and the first eighteen base rows. -/
-def dataAvailable : SliceData 11 18 where
-  clauses := data.clauses
-  baseRow b := baseRows b.castSucc
-  top := 0
-
-/-- The clauses of the restricted data are those of S5, so they are theorems. -/
-theorem valid_available : dataAvailable.Valid prop.{u} := valid
-
-/-- The rows the restricted algorithm sets aside: the four open rows and the two that need
-Vaughan's space. -/
-def pendingRows : List (Row 11) := openRows ++ vaughanRows
-
-/-- Every consistent row of S5 other than the six pending ones is the row of its witness
-expression over the eighteen available base spaces. Checked by kernel evaluation over all 2048
-rows. -/
-theorem coversExcept_available : dataAvailable.CoversExcept pendingRows := by decide +kernel
-
-/-- Exactly 116 of the 2048 rows of S5 are consistent and not pending. -/
-theorem card_consistent_not_mem_pending :
-    ((Row.all 11).filter fun r ↦
-      decide (dataAvailable.Consistent r) && !Row.memB pendingRows r).length = 116 := by
-  decide +kernel
-
-/-- The restricted data has the same consistent rows as S5. -/
-theorem consistent_available_iff {r : Row 11} : dataAvailable.Consistent r ↔ data.Consistent r :=
-  Iff.rfl
-
 /-! ### The base libraries and the main theorems -/
 
-/-- A library of the eighteen base spaces of S5 available without Vaughan's space: a space in
-`Type` realising each of the first eighteen base rows. The spaces are supplied in
-`TopologyByExample.Slices.S5.Complete`. -/
-structure AvailableSpaces : Type 1 where
+/-- A base library of S5: a space in `Type` realising each of the nineteen base rows. The spaces
+are supplied in `TopologyByExample.Slices.S5.Complete`. -/
+structure BaseSpaces : Type 1 where
   /-- The one-point space (row `11111111111`). -/
   onePointSpace : TopCat.{0}
   onePointSpace_realises : Realises onePointSpace (data.baseRow 0)
@@ -542,32 +459,9 @@ structure AvailableSpaces : Type 1 where
   franklinRajagopalanTimesCompactification : TopCat.{0}
   franklinRajagopalanTimesCompactification_realises :
     Realises franklinRajagopalanTimesCompactification (data.baseRow 17)
-
-/-- A base library of S5: the eighteen available base spaces and Vaughan's space. -/
-structure BaseSpaces : Type 1 extends AvailableSpaces where
   /-- Vaughan's space (row `11010000101`). -/
   vaughanSpace : TopCat.{0}
   vaughanSpace_realises : Realises vaughanSpace (data.baseRow 18)
-
-/-- The eighteen available base spaces as a `SliceData.Library` of the restricted data. -/
-def AvailableSpaces.library (A : AvailableSpaces) : dataAvailable.Library prop.{0} where
-  space := ![A.onePointSpace, A.indiscretePair, A.sierpinskiSpace, A.cofiniteNaturals,
-    A.doubleArrow, A.rationalSequenceCompactification, A.lexicographicSquare,
-    A.franklinRajagopalanPlusCompactification, A.omegaOne, A.baireSpace, A.discreteReals,
-    A.stoneCechNaturals, A.kTopology, A.rationalSequenceTopology, A.leftRayOmegaOne,
-    A.franklinRajagopalanOmegaOnePlusNaturals, A.franklinRajagopalanPlusPoint,
-    A.franklinRajagopalanTimesCompactification]
-  realises b := by
-    fin_cases b
-    exacts [A.onePointSpace_realises, A.indiscretePair_realises, A.sierpinskiSpace_realises,
-      A.cofiniteNaturals_realises, A.doubleArrow_realises,
-      A.rationalSequenceCompactification_realises, A.lexicographicSquare_realises,
-      A.franklinRajagopalanPlusCompactification_realises, A.omegaOne_realises,
-      A.baireSpace_realises, A.discreteReals_realises, A.stoneCechNaturals_realises,
-      A.kTopology_realises, A.rationalSequenceTopology_realises, A.leftRayOmegaOne_realises,
-      A.franklinRajagopalanOmegaOnePlusNaturals_realises,
-      A.franklinRajagopalanPlusPoint_realises,
-      A.franklinRajagopalanTimesCompactification_realises]
 
 /-- The base library as a `SliceData.Library`, indexed as in the module docstring. -/
 def BaseSpaces.library (B : BaseSpaces) : data.Library prop.{0} where
@@ -629,37 +523,6 @@ theorem ncard_setOf_realisable_mem (B : BaseSpaces) :
   have := data.ncard_mem_Icc (O := openRows) (S := {r | ∃ X : TopCat.{u}, Realises X r})
     (fun r hr hO ↦ (exists_realises_iff_consistent B hO).2 hr) fun _ ⟨_, hX⟩ ↦ valid.consistent hX
   rwa [card_consistent, card_consistent_not_mem] at this
-
-/-- **Correctness of the S5 algorithm without Vaughan's space**, for any library of the eighteen
-available base spaces: on every row it cites a clause the row violates (and no space realises
-the row), returns a sum of available base spaces realising the row, or answers `open`, which it
-does exactly for the six pending rows (the four open rows and the two that need Vaughan's
-space). -/
-theorem solve_correct_available (A : AvailableSpaces) (r : Row 11) :
-    (dataAvailable.solveExcept pendingRows r).Correct dataAvailable pendingRows prop
-      A.library.space r :=
-  dataAvailable.solveExcept_correct valid_available sumConjunctive A.library coversExcept_available
-    r
-
-/-- **Completeness of S5 without Vaughan's space**, for any library of the eighteen available base
-spaces: a row other than the six pending ones is realised by some topological space (in any
-given universe) if and only if it satisfies the twenty clauses. -/
-theorem exists_realises_iff_consistent_available (A : AvailableSpaces) {r : Row 11}
-    (hr : r ∉ pendingRows) : (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r :=
-  ⟨fun ⟨_, hX⟩ ↦ valid.consistent hX, fun hc ↦ exists_realises_of_exists_realises
-    ((dataAvailable.exists_realises_iff_consistent_of_not_mem valid_available sumConjunctive
-      A.library coversExcept_available hr).2 hc)⟩
-
-/-- Given the eighteen available base spaces, between 116 and 122 of the 2048 rows of S5 are
-realised by a space (in any universe). -/
-theorem ncard_setOf_realisable_mem_available (A : AvailableSpaces) :
-    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 116 122 := by
-  have := dataAvailable.ncard_mem_Icc (O := pendingRows)
-    (S := {r | ∃ X : TopCat.{u}, Realises X r})
-    (fun r hr hO ↦ (exists_realises_iff_consistent_available A hO).2 hr)
-    fun _ ⟨_, hX⟩ ↦ valid.consistent hX
-  rwa [show ((Row.all 11).filter fun r ↦ decide (dataAvailable.Consistent r)).length = 122 from
-    card_consistent, card_consistent_not_mem_pending] at this
 
 /-! ### Worked examples -/
 

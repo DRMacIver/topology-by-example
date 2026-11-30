@@ -7,7 +7,6 @@ module
 
 public import Mathlib.Topology.Connected.PathConnected
 public import Mathlib.Topology.Separation.Regular
-public import TopologyByExample.Spaces.CofiniteNat
 
 /-!
 # Sierpiński's theorem on countable closed partitions of continua
@@ -31,7 +30,8 @@ As a consequence, every continuous map from a compact preconnected Hausdorff spa
 the unit interval) to a countable T₁ space is constant, since its fibres are countably many
 pairwise disjoint closed sets covering the domain. So a countable T₁ space has only constant
 paths: its path components are points, and it is not path connected unless it has at most one
-point. We apply this to the cofinite topology on `ℕ`.
+point. (The application to the cofinite topology on `ℕ` is in
+`TopologyByExample.Spaces.CofiniteNat`.)
 
 ## Main statements
 
@@ -45,8 +45,6 @@ point. We apply this to the cofinite topology on `ℕ`.
 * `Joined.eq_of_countable`, `pathComponent_eq_singleton_of_countable`,
   `not_pathConnectedSpace_of_countable`: in a countable T₁ space only equal points are joined by a
   path, path components are points, and the space is not path connected if it is nontrivial.
-* `TopologyByExample.CofiniteNat.not_forall_joined`: the cofinite topology on `ℕ` is not path
-  connected.
 
 ## References
 
@@ -248,21 +246,5 @@ theorem not_pathConnectedSpace_of_countable [Nontrivial Y] : ¬PathConnectedSpac
 
 end Countable
 
-namespace TopologyByExample.CofiniteNat
-
-/-- The cofinite topology on `ℕ` is not path connected: not every two points are joined by a
-path. -/
-theorem not_forall_joined : ¬∀ x y : CofiniteTopology ℕ, Joined x y := fun h ↦
-  absurd (h (CofiniteTopology.of 0) (CofiniteTopology.of 1)).eq_of_countable (by simp)
-
-/-- The cofinite topology on `ℕ` is not a path-connected space. -/
-theorem not_pathConnectedSpace : ¬PathConnectedSpace (CofiniteTopology ℕ) := fun h ↦
-  not_forall_joined h.joined
-
-/-- In the cofinite topology on `ℕ`, the path component of a point is that point alone. -/
-theorem pathComponent_eq_singleton (x : CofiniteTopology ℕ) : pathComponent x = {x} :=
-  pathComponent_eq_singleton_of_countable x
-
-end TopologyByExample.CofiniteNat
 
 end

@@ -10,6 +10,7 @@ public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Metrizable.Basic
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.SecondCountable
 
 /-!
@@ -61,6 +62,17 @@ in the K-topology too. Together with `{0}` they show that `ℝₖ` is σ-compact
 
 * `TopologyByExample.KTopology.instT25Space`: the K-topology is Urysohn (T₂½), being finer than
   the Euclidean topology.
+
+## Connectedness
+
+The K-topology is connected, not path connected and not locally connected
+(`TopologyByExample.KTopology.preconnectedSpace`,
+`TopologyByExample.KTopology.not_pathPreconnectedSpace`,
+`TopologyByExample.KTopology.not_locallyConnectedSpace`). It agrees with the usual topology away
+from `0`, so `(-∞, 0)` and `(0, ∞)` are connected, and `0` lies in the closure of both. A path
+from `0` to `1` would have a compact image containing all of the closed discrete set
+`K = {1 / n}`, which is infinite. A connected neighbourhood of `0` missing `K` would contain some
+positive point `p` and hence, being connected, the point `1 / n < p` of `K`.
 
 ## References
 
@@ -308,6 +320,106 @@ instance instSigmaCompactSpace : SigmaCompactSpace ℝₖ := by
 /-- The K-topology is Urysohn (T₂½): it is finer than the Euclidean topology of `ℝ`, which is. -/
 instance instT25Space : T25Space KTopology :=
   T25Space.of_injective_continuous toReal.injective continuous_toReal
+
+/-! ### Connectedness -/
+
+/-- The point `0` of the K-topology is not in `K`. -/
+theorem toReal_symm_zero_notMem : toReal (toReal.symm 0) ∉ kSet := by
+  simpa using zero_notMem_kSet
+
+/-- Every neighbourhood of `0` in the K-topology contains a positive point. -/
+theorem exists_pos_mem_of_mem_nhds {V : Set KTopology} (hV : V ∈ 𝓝 (toReal.symm 0)) :
+    ∃ p : ℝ, 0 < p ∧ p ∉ kSet ∧ toReal.symm p ∈ V := by
+  obtain ⟨ε, hε, hεV⟩ := (nhds_basis_of_notMem toReal_symm_zero_notMem).mem_iff.1 hV
+  obtain ⟨p, ⟨hp0, hpε⟩, hpK⟩ := (countable_kSet.dense_compl ℝ).inter_open_nonempty
+    (Ioo 0 ε) isOpen_Ioo (nonempty_Ioo.2 hε)
+  refine ⟨p, hp0, hpK, hεV ?_⟩
+  simp only [mem_preimage, Equiv.apply_symm_apply]
+  exact ⟨⟨by linarith, by linarith⟩, hpK⟩
+
+/-- The K-topology is connected. The sets `(-∞, 0)` and `(0, ∞)` are connected, the K-topology
+agreeing with the usual one away from `0`, and `0` lies in the closure of each. -/
+theorem preconnectedSpace : PreconnectedSpace KTopology := by
+  have hcont (s : Set ℝ) (hs : (0 : ℝ) ∉ s) : ContinuousOn toReal.symm s := fun x hx ↦
+    (continuousAt_toReal_symm fun h ↦ hs (h ▸ hx)).continuousWithinAt
+  have hpos : IsPreconnected (toReal.symm '' Ioi 0) :=
+    isPreconnected_Ioi.image _ (hcont _ fun h ↦ lt_irrefl _ h)
+  have hneg : IsPreconnected (toReal.symm '' Iio 0) :=
+    isPreconnected_Iio.image _ (hcont _ fun h ↦ lt_irrefl _ h)
+  have hpos' : toReal.symm 0 ∈ closure (toReal.symm '' Ioi 0) :=
+    mem_closure_iff_nhds.2 fun V hV ↦ by
+      obtain ⟨p, hp, -, hpV⟩ := exists_pos_mem_of_mem_nhds hV
+      exact ⟨_, hpV, p, hp, rfl⟩
+  have hneg' : toReal.symm 0 ∈ closure (toReal.symm '' Iio 0) := by
+    refine (mem_closure_iff_nhds_basis (nhds_basis_of_notMem toReal_symm_zero_notMem)).2
+      fun ε hε ↦ ⟨toReal.symm (-(ε / 2)), ⟨-(ε / 2), by simp only [mem_Iio]; linarith, rfl⟩, ?_⟩
+    simp only [mem_preimage, Equiv.apply_symm_apply, Set.mem_sdiff]
+    refine ⟨⟨by linarith, by linarith⟩, fun ⟨n, hn⟩ ↦ ?_⟩
+    have : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := inv_pos.2 n.cast_add_one_pos
+    linarith
+  have h := (hneg.subset_closure (subset_insert _ _) (insert_subset hneg' subset_closure)).union
+    (toReal.symm 0) (mem_insert _ _) (mem_insert _ _)
+    (hpos.subset_closure (subset_insert _ _) (insert_subset hpos' subset_closure))
+  refine ⟨?_⟩
+  convert h using 1
+  refine (eq_univ_of_forall fun x ↦ ?_).symm
+  rcases lt_trichotomy (toReal x) 0 with hx | hx | hx
+  · exact .inl (.inr ⟨toReal x, hx, by simp⟩)
+  · exact .inl (.inl (by rw [← hx]; simp))
+  · exact .inr (.inr ⟨toReal x, hx, by simp⟩)
+
+/-- The set `K` is infinite. -/
+theorem infinite_kSet : kSet.Infinite :=
+  infinite_range_of_injective fun m n h ↦ by simpa using h
+
+/-- `K` is a discrete subset of the K-topology. -/
+theorem isDiscrete_kSet : IsDiscrete (toReal ⁻¹' kSet) := by
+  refine isDiscrete_iff_forall_mem_exists_isOpen.2 fun y hy ↦ ?_
+  obtain ⟨W, hW, hWo, hyW⟩ := eventually_nhds_iff.1 (eventually_mem_kSet_imp_eq hy)
+  refine ⟨toReal ⁻¹' W, isOpen_preimage_toReal hWo, ?_⟩
+  ext z
+  simp only [mem_inter_iff, mem_preimage, mem_singleton_iff]
+  refine ⟨fun hz ↦ toReal.injective (hW _ hz.1 hz.2), ?_⟩
+  rintro rfl
+  exact ⟨hyW, hy⟩
+
+/-- The K-topology is not path connected: no path joins `0` to `1`. The image of such a path
+would be compact and, by the intermediate value theorem, contain all of the closed set `K`, which
+is infinite and discrete. -/
+theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace KTopology := fun h ↦ by
+  obtain ⟨γ⟩ := h.joined (toReal.symm 0) (toReal.symm 1)
+  have hIcc : Icc (0 : ℝ) 1 ⊆ range (toReal ∘ γ) := by
+    simpa using intermediate_value_univ 0 1 (continuous_toReal.comp γ.continuous)
+  have hsub : toReal ⁻¹' kSet ⊆ range γ := fun x hx ↦ by
+    obtain ⟨n, hn⟩ := hx
+    have hn0 : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := inv_pos.2 n.cast_add_one_pos
+    have hn1 : ((n : ℝ) + 1)⁻¹ ≤ 1 := inv_le_one_of_one_le₀ (by simp)
+    obtain ⟨t, ht⟩ := hIcc ⟨hn0.le, hn1⟩
+    exact ⟨t, toReal.injective (ht.trans hn)⟩
+  have hfin : (toReal ⁻¹' kSet).Finite :=
+    (((isCompact_range γ.continuous).inter_left isClosed_kSet).finite
+      (isDiscrete_kSet.mono inter_subset_left)).subset fun x hx ↦ ⟨hx, hsub hx⟩
+  exact infinite_kSet (hfin.of_preimage toReal.surjective)
+
+/-- The K-topology is not locally connected at `0`. A connected open set containing `0` and
+missing `K` contains a positive point `p`; choosing `1 / n < p` in `K`, the open sets
+`(-∞, 1 / n)` and `(1 / n, ∞)` would split it. -/
+theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace KTopology := fun h ↦ by
+  obtain ⟨V, hVU, hVo, h0V, hVc⟩ := locallyConnectedSpace_iff_subsets_isOpen_isConnected.1 h
+    (toReal.symm 0) _ (isOpen_compl_kSet.mem_nhds toReal_symm_zero_notMem)
+  obtain ⟨p, hp, -, hpV⟩ := exists_pos_mem_of_mem_nhds (hVo.mem_nhds h0V)
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hp
+  rw [one_div] at hn
+  have hk : ((n : ℝ) + 1)⁻¹ ∈ kSet := inv_natCast_add_one_mem_kSet n
+  have hk0 : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := inv_pos.2 n.cast_add_one_pos
+  obtain ⟨z, -, hz₁, hz₂⟩ := hVc.isPreconnected _ _ (isOpen_preimage_toReal isOpen_Iio)
+    (isOpen_preimage_toReal isOpen_Ioi) (fun x hx ↦ by
+      rcases lt_trichotomy (toReal x) ((n : ℝ) + 1)⁻¹ with h | h | h
+      · exact .inl h
+      · exact absurd (h ▸ hk) (hVU hx)
+      · exact .inr h)
+    ⟨_, h0V, by simpa using hk0⟩ ⟨toReal.symm p, hpV, by simpa using hn⟩
+  exact lt_asymm (show toReal z < _ from hz₁) hz₂
 
 end KTopology
 

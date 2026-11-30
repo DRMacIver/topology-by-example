@@ -23,13 +23,21 @@ public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.CofiniteReal
+public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.FranklinRajagopalanPlank
+public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.NonUrysohn
@@ -42,20 +50,30 @@ public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.TwoLimitSequence
+public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
@@ -157,15 +175,15 @@ example : TopologyByExample.Slices.S2.data.top = 0 := rfl
 
 /-- The result of the Python `decide` on every row of `compactness`, in Python's row order. -/
 def s2Table : List (Row 7 × Outcome 7 8) := [
-    (![false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000000: witness
+    (![false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000000: witness
     (![true, false, false, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1000000: refuted by compact-implies-countably-compact
     (![false, true, false, false, false, false, false], .refuted ⟨[1], some 2⟩), -- 0100000: refuted by sigma-compact-implies-lindelof
     (![true, true, false, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1100000: refuted by compact-implies-countably-compact
-    (![false, false, true, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 5)) (.base 6))), -- 0010000: witness
+    (![false, false, true, false, false, false, false], .witness (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 5)) (.base 6))), -- 0010000: witness
     (![true, false, true, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1010000: refuted by compact-implies-countably-compact
-    (![false, true, true, false, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 3)) (.base 5)) (.base 6))), -- 0110000: witness
+    (![false, true, true, false, false, false, false], .witness (.node (.node (.node (.base 1) (.base 3)) (.base 5)) (.base 6))), -- 0110000: witness
     (![true, true, true, false, false, false, false], .refuted ⟨[0], some 3⟩), -- 1110000: refuted by compact-implies-countably-compact
-    (![false, false, false, true, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 4)) (.base 6)) (.base 7))), -- 0001000: witness
+    (![false, false, false, true, false, false, false], .witness (.node (.node (.node (.base 1) (.base 4)) (.base 6)) (.base 7))), -- 0001000: witness
     (![true, false, false, true, false, false, false], .refuted ⟨[0], some 1⟩), -- 1001000: refuted by compact-implies-sigma-compact
     (![false, true, false, true, false, false, false], .refuted ⟨[1], some 2⟩), -- 0101000: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, false, false, false], .refuted ⟨[0], some 5⟩), -- 1101000: refuted by compact-implies-weakly-locally-compact
@@ -181,7 +199,7 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1010100: refuted by compact-implies-countably-compact
     (![false, true, true, false, true, false, false], .refuted ⟨[4], some 3⟩), -- 0110100: refuted by sequentially-compact-implies-countably-compact
     (![true, true, true, false, true, false, false], .refuted ⟨[0], some 3⟩), -- 1110100: refuted by compact-implies-countably-compact
-    (![false, false, false, true, true, false, false], .witness (.sum (.sum (.base 1) (.base 4)) (.base 7))), -- 0001100: witness
+    (![false, false, false, true, true, false, false], .witness (.node (.node (.base 1) (.base 4)) (.base 7))), -- 0001100: witness
     (![true, false, false, true, true, false, false], .refuted ⟨[0], some 1⟩), -- 1001100: refuted by compact-implies-sigma-compact
     (![false, true, false, true, true, false, false], .refuted ⟨[1], some 2⟩), -- 0101100: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, true, false, false], .refuted ⟨[0], some 5⟩), -- 1101100: refuted by compact-implies-weakly-locally-compact
@@ -189,22 +207,22 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, true, true, false, false], .refuted ⟨[0], some 1⟩), -- 1011100: refuted by compact-implies-sigma-compact
     (![false, true, true, true, true, false, false], .refuted ⟨[2, 3], some 0⟩), -- 0111100: refuted by lindelof-countably-compact-implies-compact
     (![true, true, true, true, true, false, false], .refuted ⟨[0], some 5⟩), -- 1111100: refuted by compact-implies-weakly-locally-compact
-    (![false, false, false, false, false, true, false], .witness (.sum (.sum (.sum (.base 1) (.base 5)) (.base 6)) (.base 7))), -- 0000010: witness
+    (![false, false, false, false, false, true, false], .witness (.node (.node (.node (.base 1) (.base 5)) (.base 6)) (.base 7))), -- 0000010: witness
     (![true, false, false, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1000010: refuted by compact-implies-countably-compact
     (![false, true, false, false, false, true, false], .refuted ⟨[1], some 2⟩), -- 0100010: refuted by sigma-compact-implies-lindelof
     (![true, true, false, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1100010: refuted by compact-implies-countably-compact
     (![false, false, true, false, false, true, false], .refuted ⟨[2, 5], some 1⟩), -- 0010010: refuted by lindelof-weakly-locally-compact-implies-sigma-compact
     (![true, false, true, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1010010: refuted by compact-implies-countably-compact
-    (![false, true, true, false, false, true, false], .witness (.sum (.sum (.base 1) (.base 5)) (.base 6))), -- 0110010: witness
+    (![false, true, true, false, false, true, false], .witness (.node (.node (.base 1) (.base 5)) (.base 6))), -- 0110010: witness
     (![true, true, true, false, false, true, false], .refuted ⟨[0], some 3⟩), -- 1110010: refuted by compact-implies-countably-compact
-    (![false, false, false, true, false, true, false], .witness (.sum (.sum (.base 1) (.base 6)) (.base 7))), -- 0001010: witness
+    (![false, false, false, true, false, true, false], .witness (.node (.node (.base 1) (.base 6)) (.base 7))), -- 0001010: witness
     (![true, false, false, true, false, true, false], .refuted ⟨[0], some 1⟩), -- 1001010: refuted by compact-implies-sigma-compact
     (![false, true, false, true, false, true, false], .refuted ⟨[1], some 2⟩), -- 0101010: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, false, true, false], .refuted ⟨[1], some 2⟩), -- 1101010: refuted by sigma-compact-implies-lindelof
     (![false, false, true, true, false, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0011010: refuted by lindelof-countably-compact-implies-compact
     (![true, false, true, true, false, true, false], .refuted ⟨[0], some 1⟩), -- 1011010: refuted by compact-implies-sigma-compact
     (![false, true, true, true, false, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0111010: refuted by lindelof-countably-compact-implies-compact
-    (![true, true, true, true, false, true, false], .witness (.sum (.base 1) (.base 6))), -- 1111010: witness
+    (![true, true, true, true, false, true, false], .witness (.node (.base 1) (.base 6))), -- 1111010: witness
     (![false, false, false, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0000110: refuted by sequentially-compact-implies-countably-compact
     (![true, false, false, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1000110: refuted by compact-implies-countably-compact
     (![false, true, false, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0100110: refuted by sequentially-compact-implies-countably-compact
@@ -213,7 +231,7 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1010110: refuted by compact-implies-countably-compact
     (![false, true, true, false, true, true, false], .refuted ⟨[4], some 3⟩), -- 0110110: refuted by sequentially-compact-implies-countably-compact
     (![true, true, true, false, true, true, false], .refuted ⟨[0], some 3⟩), -- 1110110: refuted by compact-implies-countably-compact
-    (![false, false, false, true, true, true, false], .witness (.sum (.base 1) (.base 7))), -- 0001110: witness
+    (![false, false, false, true, true, true, false], .witness (.node (.base 1) (.base 7))), -- 0001110: witness
     (![true, false, false, true, true, true, false], .refuted ⟨[0], some 1⟩), -- 1001110: refuted by compact-implies-sigma-compact
     (![false, true, false, true, true, true, false], .refuted ⟨[1], some 2⟩), -- 0101110: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, true, true, false], .refuted ⟨[1], some 2⟩), -- 1101110: refuted by sigma-compact-implies-lindelof
@@ -221,15 +239,15 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, true, true, true, false], .refuted ⟨[0], some 1⟩), -- 1011110: refuted by compact-implies-sigma-compact
     (![false, true, true, true, true, true, false], .refuted ⟨[2, 3], some 0⟩), -- 0111110: refuted by lindelof-countably-compact-implies-compact
     (![true, true, true, true, true, true, false], .witness (.base 1)), -- 1111110: witness
-    (![false, false, false, false, false, false, true], .witness (.sum (.sum (.sum (.sum (.sum (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000001: witness
+    (![false, false, false, false, false, false, true], .witness (.node (.node (.node (.node (.node (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 0000001: witness
     (![true, false, false, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1000001: refuted by compact-implies-countably-compact
     (![false, true, false, false, false, false, true], .refuted ⟨[1], some 2⟩), -- 0100001: refuted by sigma-compact-implies-lindelof
     (![true, true, false, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1100001: refuted by compact-implies-countably-compact
-    (![false, false, true, false, false, false, true], .witness (.sum (.sum (.sum (.base 2) (.base 3)) (.base 5)) (.base 6))), -- 0010001: witness
+    (![false, false, true, false, false, false, true], .witness (.node (.node (.node (.base 2) (.base 3)) (.base 5)) (.base 6))), -- 0010001: witness
     (![true, false, true, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1010001: refuted by compact-implies-countably-compact
-    (![false, true, true, false, false, false, true], .witness (.sum (.sum (.base 3) (.base 5)) (.base 6))), -- 0110001: witness
+    (![false, true, true, false, false, false, true], .witness (.node (.node (.base 3) (.base 5)) (.base 6))), -- 0110001: witness
     (![true, true, true, false, false, false, true], .refuted ⟨[0], some 3⟩), -- 1110001: refuted by compact-implies-countably-compact
-    (![false, false, false, true, false, false, true], .witness (.sum (.sum (.base 4) (.base 6)) (.base 7))), -- 0001001: witness
+    (![false, false, false, true, false, false, true], .witness (.node (.node (.base 4) (.base 6)) (.base 7))), -- 0001001: witness
     (![true, false, false, true, false, false, true], .refuted ⟨[0], some 1⟩), -- 1001001: refuted by compact-implies-sigma-compact
     (![false, true, false, true, false, false, true], .refuted ⟨[1], some 2⟩), -- 0101001: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, false, false, true], .refuted ⟨[0], some 5⟩), -- 1101001: refuted by compact-implies-weakly-locally-compact
@@ -245,7 +263,7 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1010101: refuted by compact-implies-countably-compact
     (![false, true, true, false, true, false, true], .refuted ⟨[4], some 3⟩), -- 0110101: refuted by sequentially-compact-implies-countably-compact
     (![true, true, true, false, true, false, true], .refuted ⟨[0], some 3⟩), -- 1110101: refuted by compact-implies-countably-compact
-    (![false, false, false, true, true, false, true], .witness (.sum (.base 4) (.base 7))), -- 0001101: witness
+    (![false, false, false, true, true, false, true], .witness (.node (.base 4) (.base 7))), -- 0001101: witness
     (![true, false, false, true, true, false, true], .refuted ⟨[0], some 1⟩), -- 1001101: refuted by compact-implies-sigma-compact
     (![false, true, false, true, true, false, true], .refuted ⟨[1], some 2⟩), -- 0101101: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, true, false, true], .refuted ⟨[0], some 5⟩), -- 1101101: refuted by compact-implies-weakly-locally-compact
@@ -253,15 +271,15 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     (![true, false, true, true, true, false, true], .refuted ⟨[0], some 1⟩), -- 1011101: refuted by compact-implies-sigma-compact
     (![false, true, true, true, true, false, true], .refuted ⟨[2, 3], some 0⟩), -- 0111101: refuted by lindelof-countably-compact-implies-compact
     (![true, true, true, true, true, false, true], .refuted ⟨[0], some 5⟩), -- 1111101: refuted by compact-implies-weakly-locally-compact
-    (![false, false, false, false, false, true, true], .witness (.sum (.sum (.base 5) (.base 6)) (.base 7))), -- 0000011: witness
+    (![false, false, false, false, false, true, true], .witness (.node (.node (.base 5) (.base 6)) (.base 7))), -- 0000011: witness
     (![true, false, false, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1000011: refuted by compact-implies-countably-compact
     (![false, true, false, false, false, true, true], .refuted ⟨[1], some 2⟩), -- 0100011: refuted by sigma-compact-implies-lindelof
     (![true, true, false, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1100011: refuted by compact-implies-countably-compact
     (![false, false, true, false, false, true, true], .refuted ⟨[2, 5], some 1⟩), -- 0010011: refuted by lindelof-weakly-locally-compact-implies-sigma-compact
     (![true, false, true, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1010011: refuted by compact-implies-countably-compact
-    (![false, true, true, false, false, true, true], .witness (.sum (.base 5) (.base 6))), -- 0110011: witness
+    (![false, true, true, false, false, true, true], .witness (.node (.base 5) (.base 6))), -- 0110011: witness
     (![true, true, true, false, false, true, true], .refuted ⟨[0], some 3⟩), -- 1110011: refuted by compact-implies-countably-compact
-    (![false, false, false, true, false, true, true], .witness (.sum (.base 6) (.base 7))), -- 0001011: witness
+    (![false, false, false, true, false, true, true], .witness (.node (.base 6) (.base 7))), -- 0001011: witness
     (![true, false, false, true, false, true, true], .refuted ⟨[0], some 1⟩), -- 1001011: refuted by compact-implies-sigma-compact
     (![false, true, false, true, false, true, true], .refuted ⟨[1], some 2⟩), -- 0101011: refuted by sigma-compact-implies-lindelof
     (![true, true, false, true, false, true, true], .refuted ⟨[1], some 2⟩), -- 1101011: refuted by sigma-compact-implies-lindelof
@@ -2591,22 +2609,22 @@ example : TopologyByExample.Slices.S1.data.top = 0 := rfl
 
 /-- The result of the Python `decide` on every row of `s1`, in Python's row order. -/
 def s1Table : List (Row 6 × Outcome 6 8) := [
-    (![false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 000000: witness
-    (![true, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 100000: witness
+    (![false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 000000: witness
+    (![true, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 100000: witness
     (![false, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010000: refuted by second-countable-implies-first-countable
     (![true, true, false, false, false, false], .refuted ⟨[1], some 3⟩), -- 110000: refuted by second-countable-implies-lindelof
-    (![false, false, true, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 3)) (.base 4)) (.base 5)) (.base 7))), -- 001000: witness
-    (![true, false, true, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 3)) (.base 4)) (.base 5))), -- 101000: witness
+    (![false, false, true, false, false, false], .witness (.node (.node (.node (.node (.base 1) (.base 3)) (.base 4)) (.base 5)) (.base 7))), -- 001000: witness
+    (![true, false, true, false, false, false], .witness (.node (.node (.node (.base 1) (.base 3)) (.base 4)) (.base 5))), -- 101000: witness
     (![false, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 011000: refuted by second-countable-implies-first-countable
     (![true, true, true, false, false, false], .refuted ⟨[1], some 3⟩), -- 111000: refuted by second-countable-implies-lindelof
-    (![false, false, false, true, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 3)) (.base 4)) (.base 6)) (.base 7))), -- 000100: witness
-    (![true, false, false, true, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 3)) (.base 4)) (.base 6))), -- 100100: witness
+    (![false, false, false, true, false, false], .witness (.node (.node (.node (.node (.base 1) (.base 3)) (.base 4)) (.base 6)) (.base 7))), -- 000100: witness
+    (![true, false, false, true, false, false], .witness (.node (.node (.node (.base 1) (.base 3)) (.base 4)) (.base 6))), -- 100100: witness
     (![false, true, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010100: refuted by second-countable-implies-first-countable
     (![true, true, false, true, false, false], .refuted ⟨[1], some 2⟩), -- 110100: refuted by second-countable-implies-separable
-    (![false, false, true, true, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 3)) (.base 4)) (.base 7))), -- 001100: witness
-    (![true, false, true, true, false, false], .witness (.sum (.sum (.base 1) (.base 3)) (.base 4))), -- 101100: witness
+    (![false, false, true, true, false, false], .witness (.node (.node (.node (.base 1) (.base 3)) (.base 4)) (.base 7))), -- 001100: witness
+    (![true, false, true, true, false, false], .witness (.node (.node (.base 1) (.base 3)) (.base 4))), -- 101100: witness
     (![false, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 011100: refuted by second-countable-implies-first-countable
-    (![true, true, true, true, false, false], .witness (.sum (.base 1) (.base 3))), -- 111100: witness
+    (![true, true, true, true, false, false], .witness (.node (.base 1) (.base 3))), -- 111100: witness
     (![false, false, false, false, true, false], .refuted ⟨[4], some 0⟩), -- 000010: refuted by metrizable-implies-first-countable
     (![true, false, false, false, true, false], .refuted ⟨[4], some 5⟩), -- 100010: refuted by metrizable-implies-t2
     (![false, true, false, false, true, false], .refuted ⟨[4], some 0⟩), -- 010010: refuted by metrizable-implies-first-countable
@@ -2623,20 +2641,20 @@ def s1Table : List (Row 6 × Outcome 6 8) := [
     (![true, false, true, true, true, false], .refuted ⟨[4], some 5⟩), -- 101110: refuted by metrizable-implies-t2
     (![false, true, true, true, true, false], .refuted ⟨[4], some 0⟩), -- 011110: refuted by metrizable-implies-first-countable
     (![true, true, true, true, true, false], .refuted ⟨[4], some 5⟩), -- 111110: refuted by metrizable-implies-t2
-    (![false, false, false, false, false, true], .witness (.sum (.sum (.sum (.sum (.sum (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 000001: witness
-    (![true, false, false, false, false, true], .witness (.sum (.sum (.sum (.sum (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 100001: witness
+    (![false, false, false, false, false, true], .witness (.node (.node (.node (.node (.node (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 000001: witness
+    (![true, false, false, false, false, true], .witness (.node (.node (.node (.node (.base 2) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 100001: witness
     (![false, true, false, false, false, true], .refuted ⟨[1], some 0⟩), -- 010001: refuted by second-countable-implies-first-countable
     (![true, true, false, false, false, true], .refuted ⟨[1], some 3⟩), -- 110001: refuted by second-countable-implies-lindelof
-    (![false, false, true, false, false, true], .witness (.sum (.sum (.sum (.base 3) (.base 4)) (.base 5)) (.base 7))), -- 001001: witness
-    (![true, false, true, false, false, true], .witness (.sum (.sum (.base 3) (.base 4)) (.base 5))), -- 101001: witness
+    (![false, false, true, false, false, true], .witness (.node (.node (.node (.base 3) (.base 4)) (.base 5)) (.base 7))), -- 001001: witness
+    (![true, false, true, false, false, true], .witness (.node (.node (.base 3) (.base 4)) (.base 5))), -- 101001: witness
     (![false, true, true, false, false, true], .refuted ⟨[1], some 0⟩), -- 011001: refuted by second-countable-implies-first-countable
     (![true, true, true, false, false, true], .refuted ⟨[1], some 3⟩), -- 111001: refuted by second-countable-implies-lindelof
-    (![false, false, false, true, false, true], .witness (.sum (.sum (.sum (.base 3) (.base 4)) (.base 6)) (.base 7))), -- 000101: witness
-    (![true, false, false, true, false, true], .witness (.sum (.sum (.base 3) (.base 4)) (.base 6))), -- 100101: witness
+    (![false, false, false, true, false, true], .witness (.node (.node (.node (.base 3) (.base 4)) (.base 6)) (.base 7))), -- 000101: witness
+    (![true, false, false, true, false, true], .witness (.node (.node (.base 3) (.base 4)) (.base 6))), -- 100101: witness
     (![false, true, false, true, false, true], .refuted ⟨[1], some 0⟩), -- 010101: refuted by second-countable-implies-first-countable
     (![true, true, false, true, false, true], .refuted ⟨[1], some 2⟩), -- 110101: refuted by second-countable-implies-separable
-    (![false, false, true, true, false, true], .witness (.sum (.sum (.base 3) (.base 4)) (.base 7))), -- 001101: witness
-    (![true, false, true, true, false, true], .witness (.sum (.base 3) (.base 4))), -- 101101: witness
+    (![false, false, true, true, false, true], .witness (.node (.node (.base 3) (.base 4)) (.base 7))), -- 001101: witness
+    (![true, false, true, true, false, true], .witness (.node (.base 3) (.base 4))), -- 101101: witness
     (![false, true, true, true, false, true], .refuted ⟨[1], some 0⟩), -- 011101: refuted by second-countable-implies-first-countable
     (![true, true, true, true, false, true], .witness (.base 3)), -- 111101: witness
     (![false, false, false, false, true, true], .refuted ⟨[4], some 0⟩), -- 000011: refuted by metrizable-implies-first-countable
@@ -2757,14 +2775,14 @@ example : TopologyByExample.Slices.S4.data.top = 0 := rfl
 
 /-- The result of the Python `decide` on every row of `separation`, in Python's row order. -/
 def s4Table : List (Row 9 × Outcome 9 10) := [
-    (![false, false, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8)) (.base 9))), -- 000000000: witness
-    (![true, false, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8))), -- 100000000: witness
+    (![false, false, false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8)) (.base 9))), -- 000000000: witness
+    (![true, false, false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8))), -- 100000000: witness
     (![false, true, false, false, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010000000: refuted by t1-implies-t0
-    (![true, true, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 110000000: witness
+    (![true, true, false, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 110000000: witness
     (![false, false, true, false, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001000000: refuted by t2-implies-t1
     (![true, false, true, false, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101000000: refuted by t2-implies-t1
     (![false, true, true, false, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011000000: refuted by t1-implies-t0
-    (![true, true, true, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 111000000: witness
+    (![true, true, true, false, false, false, false, false, false], .witness (.node (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 111000000: witness
     (![false, false, false, true, false, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 000100000: refuted by urysohn-implies-t2
     (![true, false, false, true, false, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 100100000: refuted by urysohn-implies-t2
     (![false, true, false, true, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010100000: refuted by t1-implies-t0
@@ -2772,8 +2790,8 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![false, false, true, true, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001100000: refuted by t2-implies-t1
     (![true, false, true, true, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101100000: refuted by t2-implies-t1
     (![false, true, true, true, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011100000: refuted by t1-implies-t0
-    (![true, true, true, true, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5))), -- 111100000: witness
-    (![false, false, false, false, true, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 9))), -- 000010000: witness
+    (![true, true, true, true, false, false, false, false, false], .witness (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5))), -- 111100000: witness
+    (![false, false, false, false, true, false, false, false, false], .witness (.node (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 9))), -- 000010000: witness
     (![true, false, false, false, true, false, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100010000: refuted by t0-regular-implies-urysohn
     (![false, true, false, false, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010010000: refuted by t1-implies-t0
     (![true, true, false, false, true, false, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110010000: refuted by t0-regular-implies-urysohn
@@ -2788,7 +2806,7 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![false, false, true, true, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001110000: refuted by t2-implies-t1
     (![true, false, true, true, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101110000: refuted by t2-implies-t1
     (![false, true, true, true, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011110000: refuted by t1-implies-t0
-    (![true, true, true, true, true, false, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4))), -- 111110000: witness
+    (![true, true, true, true, true, false, false, false, false], .witness (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 4))), -- 111110000: witness
     (![false, false, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 000001000: refuted by completely-regular-implies-regular
     (![true, false, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 100001000: refuted by completely-regular-implies-regular
     (![false, true, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 010001000: refuted by completely-regular-implies-regular
@@ -2805,7 +2823,7 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![true, false, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 101101000: refuted by completely-regular-implies-regular
     (![false, true, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 011101000: refuted by completely-regular-implies-regular
     (![true, true, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 111101000: refuted by completely-regular-implies-regular
-    (![false, false, false, false, true, true, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 9))), -- 000011000: witness
+    (![false, false, false, false, true, true, false, false, false], .witness (.node (.node (.node (.base 1) (.base 2)) (.base 3)) (.base 9))), -- 000011000: witness
     (![true, false, false, false, true, true, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100011000: refuted by t0-regular-implies-urysohn
     (![false, true, false, false, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 010011000: refuted by t1-implies-t0
     (![true, true, false, false, true, true, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110011000: refuted by t0-regular-implies-urysohn
@@ -2820,9 +2838,9 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![false, false, true, true, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 001111000: refuted by t2-implies-t1
     (![true, false, true, true, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 101111000: refuted by t2-implies-t1
     (![false, true, true, true, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 011111000: refuted by t1-implies-t0
-    (![true, true, true, true, true, true, false, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 3))), -- 111111000: witness
-    (![false, false, false, false, false, false, true, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 8)) (.base 9))), -- 000000100: witness
-    (![true, false, false, false, false, false, true, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 8))), -- 100000100: witness
+    (![true, true, true, true, true, true, false, false, false], .witness (.node (.node (.base 1) (.base 2)) (.base 3))), -- 111111000: witness
+    (![false, false, false, false, false, false, true, false, false], .witness (.node (.node (.node (.base 1) (.base 2)) (.base 8)) (.base 9))), -- 000000100: witness
+    (![true, false, false, false, false, false, true, false, false], .witness (.node (.node (.base 1) (.base 2)) (.base 8))), -- 100000100: witness
     (![false, true, false, false, false, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010000100: refuted by t1-implies-t0
     (![true, true, false, false, false, false, true, false, false], .refuted ⟨[1, 6], some 4⟩), -- 110000100: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
     (![false, false, true, false, false, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 001000100: refuted by t2-implies-t1
@@ -2869,7 +2887,7 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![true, false, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 101101100: refuted by completely-regular-implies-regular
     (![false, true, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 011101100: refuted by completely-regular-implies-regular
     (![true, true, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 111101100: refuted by completely-regular-implies-regular
-    (![false, false, false, false, true, true, true, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 9))), -- 000011100: witness
+    (![false, false, false, false, true, true, true, false, false], .witness (.node (.node (.base 1) (.base 2)) (.base 9))), -- 000011100: witness
     (![true, false, false, false, true, true, true, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100011100: refuted by t0-regular-implies-urysohn
     (![false, true, false, false, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 010011100: refuted by t1-implies-t0
     (![true, true, false, false, true, true, true, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110011100: refuted by t0-regular-implies-urysohn
@@ -2884,7 +2902,7 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![false, false, true, true, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 001111100: refuted by t2-implies-t1
     (![true, false, true, true, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 101111100: refuted by t2-implies-t1
     (![false, true, true, true, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 011111100: refuted by t1-implies-t0
-    (![true, true, true, true, true, true, true, false, false], .witness (.sum (.base 1) (.base 2))), -- 111111100: witness
+    (![true, true, true, true, true, true, true, false, false], .witness (.node (.base 1) (.base 2))), -- 111111100: witness
     (![false, false, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 000000010: refuted by completely-normal-implies-normal
     (![true, false, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 100000010: refuted by completely-normal-implies-normal
     (![false, true, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 010000010: refuted by completely-normal-implies-normal
@@ -2949,8 +2967,8 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![true, false, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 101111010: refuted by completely-normal-implies-normal
     (![false, true, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 011111010: refuted by completely-normal-implies-normal
     (![true, true, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 111111010: refuted by completely-normal-implies-normal
-    (![false, false, false, false, false, false, true, true, false], .witness (.sum (.sum (.base 1) (.base 8)) (.base 9))), -- 000000110: witness
-    (![true, false, false, false, false, false, true, true, false], .witness (.sum (.base 1) (.base 8))), -- 100000110: witness
+    (![false, false, false, false, false, false, true, true, false], .witness (.node (.node (.base 1) (.base 8)) (.base 9))), -- 000000110: witness
+    (![true, false, false, false, false, false, true, true, false], .witness (.node (.base 1) (.base 8))), -- 100000110: witness
     (![false, true, false, false, false, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 010000110: refuted by t1-implies-t0
     (![true, true, false, false, false, false, true, true, false], .refuted ⟨[1, 6], some 4⟩), -- 110000110: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
     (![false, false, true, false, false, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 001000110: refuted by t2-implies-t1
@@ -2997,7 +3015,7 @@ def s4Table : List (Row 9 × Outcome 9 10) := [
     (![true, false, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 101101110: refuted by completely-regular-implies-regular
     (![false, true, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 011101110: refuted by completely-regular-implies-regular
     (![true, true, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 111101110: refuted by completely-regular-implies-regular
-    (![false, false, false, false, true, true, true, true, false], .witness (.sum (.base 1) (.base 9))), -- 000011110: witness
+    (![false, false, false, false, true, true, true, true, false], .witness (.node (.base 1) (.base 9))), -- 000011110: witness
     (![true, false, false, false, true, true, true, true, false], .refuted ⟨[0, 4], some 3⟩), -- 100011110: refuted by t0-regular-implies-urysohn
     (![false, true, false, false, true, true, true, true, false], .refuted ⟨[1], some 0⟩), -- 010011110: refuted by t1-implies-t0
     (![true, true, false, false, true, true, true, true, false], .refuted ⟨[0, 4], some 3⟩), -- 110011110: refuted by t0-regular-implies-urysohn

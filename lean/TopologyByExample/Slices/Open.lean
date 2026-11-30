@@ -48,6 +48,10 @@ every row and complete on every row outside `O`.
   and only if some space has the partial assignment the set-aside rows extend.
 * `TopologyByExample.Slices.SliceData.ncard_mem_Icc`: the number of realisable rows lies between
   the number of consistent rows outside `O` and the number of consistent rows.
+* `TopologyByExample.Slices.SliceData.ncard_setOf_realises_by`,
+  `TopologyByExample.Slices.SliceData.ncard_setOf_realises_prod`: for a slice with no open rows,
+  the number of realised rows is the number of consistent rows, with witnesses read through any
+  combinator, or as products.
 * `TopologyByExample.Slices.Row.card_filter_eq_length`: counting rows with a property, as a
   `Finset` cardinality, is the same as counting them in the list `Row.all n`, which kernel
   evaluation does quickly.
@@ -139,7 +143,7 @@ def Outcome.toOpen : Outcome n m → OpenOutcome n m
 /-- The leaves of an expression: its base spaces, from left to right. -/
 def Expr.leaves {ι : Type} : Expr ι → List ι
   | .base i => [i]
-  | .sum e f => e.leaves ++ f.leaves
+  | .node e f => e.leaves ++ f.leaves
 
 /-- A compact summary of an outcome: the index of the refuting clause, the indices of the base
 spaces of the witness (from left to right), or `open`. Used to compare the algorithm with another
@@ -147,7 +151,8 @@ implementation on many rows with a small table. -/
 inductive OutcomeCode : Type where
   /-- Refuted by the clause with this index (in priority order). -/
   | refuted (i : ℕ) : OutcomeCode
-  /-- Witnessed by the sum of the base spaces with these indices, from left to right. -/
+  /-- Witnessed by the combination (sum or product) of the base spaces with these indices, from
+  left to right. -/
   | witness (bs : List ℕ) : OutcomeCode
   /-- Set aside as open. -/
   | «open» : OutcomeCode
@@ -398,6 +403,30 @@ theorem ncard_setOf_realises_mem_Icc {P : Fin n → SpaceProperty.{u}} (hD : D.V
         ((Row.all n).filter fun r ↦ decide (D.Consistent r)).length :=
   ncard_mem_Icc (fun _ hr hO ↦ (exists_realises_iff_consistent_of_not_mem hD hP L hC hO).2 hr)
     fun _ ⟨_, hX⟩ ↦ hD.consistent hX
+
+/-- **The number of realised rows**, through a combinator. Under the hypotheses of
+`solve_correct_by`, the number of rows realised by spaces in `Type u` is the number of
+consistent rows, counted in `Row.all n` (which kernel evaluation computes quickly). -/
+theorem ncard_setOf_realises_by {P : Fin n → SpaceProperty.{u}} {c : Combinator}
+    (hD : D.Valid P) (hP : ∀ i, (P i).Conjunctive c) (L : D.Library P)
+    (hA : ∀ b, c.Admissible (L.space b)) (hC : D.Covers) :
+    {r : Row n | ∃ X : TopCat.{u}, Realises P X r}.ncard =
+      ((Row.all n).filter fun r ↦ decide (D.Consistent r)).length := by
+  have : {r : Row n | ∃ X : TopCat.{u}, Realises P X r} =
+      ↑(Finset.univ.filter fun r : Row n ↦ D.Consistent r) := by
+    ext r
+    simp [exists_realises_iff_consistent_by hD hP L hA hC]
+  rw [this, Set.ncard_coe_finset, Row.card_filter_eq_length]
+
+/-- **The number of realised rows, with product witnesses.** Under the hypotheses of
+`solve_correct_prod`, the number of rows realised by spaces in `Type u` is the number of
+consistent rows. -/
+theorem ncard_setOf_realises_prod {P : Fin n → SpaceProperty.{u}} (hD : D.Valid P)
+    (hP : ∀ i, (P i).ProdConjunctive) (L : D.Library P) (hne : ∀ b, Nonempty (L.space b))
+    (hC : D.Covers) :
+    {r : Row n | ∃ X : TopCat.{u}, Realises P X r}.ncard =
+      ((Row.all n).filter fun r ↦ decide (D.Consistent r)).length :=
+  ncard_setOf_realises_by (c := .prod) hD hP L hne hC
 
 end SliceData
 

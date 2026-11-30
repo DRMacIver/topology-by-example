@@ -5,11 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Connected.Separation
 public import Mathlib.Topology.InductiveDimension.Classes
-public import TopologyByExample.Operators.Sum
+public import Mathlib.Topology.Irreducible
+public import Mathlib.Topology.Order.T5
+public import TopologyByExample.Theorems.OrderJumps
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # Implications between the connectedness properties
@@ -44,8 +48,8 @@ and connected.
   closure is the whole space is path preconnected and locally path connected.
 * `TopologyByExample.TotallyDisconnectedSpace.t1Space`: a totally disconnected space is T₁
   (an instance).
-* `TopologyByExample.TotallySeparatedSpace.t25Space`: a totally separated space is T₂½ (Urysohn)
-  (an instance).
+* `TopologyByExample.not_preconnectedSpace_of_nontrivial`: a nontrivial totally disconnected
+  space is not preconnected.
 * `TopologyByExample.discreteTopology_of_preconnectedSpace`: a preconnected totally disconnected
   space is discrete (it has at most one point).
 * `TopologyByExample.discreteTopology_of_locallyConnectedSpace`: a locally connected totally
@@ -56,6 +60,24 @@ and connected.
   zero-dimensional space is Alexandrov-discrete, its components being its minimal open sets.
 * `TopologyByExample.locallyPathConnectedSpace_of_locallyConnectedSpace_of_zeroDimensionalSpace`:
   a locally connected zero-dimensional space is locally path connected.
+* `TopologyByExample.preconnectedSpace_of_surjective`,
+  `TopologyByExample.totallyDisconnectedSpace_of_injective`,
+  `TopologyByExample.totallySeparatedSpace_of_injective`,
+  `TopologyByExample.zeroDimensionalSpace_of_isInducing`: a continuous image of a preconnected
+  space is preconnected; total disconnectedness and total separatedness pass back along
+  continuous injections, and zero-dimensionality to subspaces.
+* `TopologyByExample.locallyConnectedSpace_of_preirreducibleSpace`: a space in which any two
+  nonempty open sets meet is locally connected.
+* `TopologyByExample.locallyConnectedSpace_of_orderTopology`: a densely ordered conditionally
+  complete linear order is locally connected.
+* `TopologyByExample.totallySeparatedSpace_of_wellFoundedLT`: a well-ordered set with its order
+  topology is totally separated.
+* `TopologyByExample.joinedIn_of_convex`: two points of a convex set are joined by a path in any
+  larger set.
+
+The implication "totally separated implies T₂½" is
+`TopologyByExample.TotallySeparatedSpace.t25Space`, an instance in
+`TopologyByExample.Theorems.Separation`.
 
 ## Tags
 
@@ -180,16 +202,6 @@ instance (priority := 100) TotallyDisconnectedSpace.t1Space [TotallyDisconnected
     T1Space X :=
   ⟨fun x ↦ connectedComponent_eq_singleton x ▸ isClosed_connectedComponent⟩
 
-/-- A totally separated space is T₂½ (Urysohn): two distinct points lie in complementary clopen
-sets, which are neighbourhoods of the points with disjoint closures. -/
-instance (priority := 100) TotallySeparatedSpace.t25Space [TotallySeparatedSpace X] :
-    T25Space X :=
-  t25Space_of_exists_nhds_disjoint_closure fun _ _ hxy ↦ by
-    obtain ⟨U, hU, hxU, hyU⟩ := exists_isClopen_of_totally_separated hxy
-    refine ⟨U, hU.isOpen.mem_nhds hxU, Uᶜ, hU.compl.isOpen.mem_nhds hyU, ?_⟩
-    rw [hU.isClosed.closure_eq, hU.compl.isClosed.closure_eq]
-    exact disjoint_compl_right
-
 /-- A preconnected totally disconnected space has at most one point, so it is discrete. -/
 theorem discreteTopology_of_preconnectedSpace [PreconnectedSpace X]
     [TotallyDisconnectedSpace X] : DiscreteTopology X :=
@@ -254,5 +266,90 @@ theorem locallyPathConnectedSpace_of_locallyConnectedSpace_of_zeroDimensionalSpa
     [LocallyConnectedSpace X] [ZeroDimensionalSpace X] : LocallyPathConnectedSpace X :=
   have := alexandrovDiscrete_of_locallyConnectedSpace (X := X)
   inferInstance
+
+/-! ### Transfers along maps -/
+
+section Maps
+
+/-- A continuous image of a preconnected space is preconnected. -/
+theorem preconnectedSpace_of_surjective [PreconnectedSpace X] {f : X → Y}
+    (hf : Function.Surjective f) (hf' : Continuous f) : PreconnectedSpace Y :=
+  ⟨image_univ_of_surjective hf ▸ isPreconnected_univ.image f hf'.continuousOn⟩
+
+/-- A space with at most one point is preconnected. -/
+theorem preconnectedSpace_of_subsingleton [Subsingleton X] : PreconnectedSpace X :=
+  ⟨(Set.subsingleton_of_subsingleton (s := univ)).isPreconnected⟩
+
+/-- If `X` maps continuously and injectively into a totally disconnected space, then `X` is
+totally disconnected. -/
+theorem totallyDisconnectedSpace_of_injective [TotallyDisconnectedSpace Y] {f : X → Y}
+    (hf : Continuous f) (hinj : Function.Injective f) : TotallyDisconnectedSpace X :=
+  ⟨fun s _ hs ↦ subsingleton_of_image hinj s (hs.image f hf.continuousOn).subsingleton⟩
+
+/-- If `X` maps continuously and injectively into a totally separated space, then `X` is totally
+separated: the preimage of a clopen set separating the images of two points separates them. -/
+theorem totallySeparatedSpace_of_injective [TotallySeparatedSpace Y] {f : X → Y}
+    (hf : Continuous f) (hinj : Function.Injective f) : TotallySeparatedSpace X :=
+  totallySeparatedSpace_iff_exists_isClopen.2 fun _ _ hxy ↦
+    let ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated (hinj.ne hxy)
+    ⟨f ⁻¹' U, hU.preimage hf, hx, hy⟩
+
+/-- A space inducing its topology from a zero-dimensional space is zero-dimensional: the
+preimages of clopen sets form a base. In particular a subspace of a zero-dimensional space is
+zero-dimensional. -/
+theorem zeroDimensionalSpace_of_isInducing [ZeroDimensionalSpace Y] {f : X → Y}
+    (hf : IsInducing f) : ZeroDimensionalSpace X :=
+  .of_isTopologicalBasis (u := preimage f '' {s | IsClopen s})
+    (by rintro _ ⟨s, hs, rfl⟩; exact IsClopen.preimage hs hf.continuous)
+    (hf.isTopologicalBasis isTopologicalBasis_isClopen)
+
+/-- Zero-dimensionality is invariant under homeomorphisms. -/
+theorem zeroDimensionalSpace_congr (e : X ≃ₜ Y) :
+    ZeroDimensionalSpace X ↔ ZeroDimensionalSpace Y :=
+  ⟨fun _ ↦ zeroDimensionalSpace_of_isInducing e.symm.isInducing,
+    fun _ ↦ zeroDimensionalSpace_of_isInducing e.isInducing⟩
+
+end Maps
+
+/-! ### Further criteria -/
+
+/-- A nontrivial totally disconnected space is not preconnected. -/
+theorem not_preconnectedSpace_of_nontrivial [TotallyDisconnectedSpace X] [Nontrivial X] :
+    ¬PreconnectedSpace X := fun _ ↦
+  not_subsingleton X subsingleton_of_preconnected_totallyDisconnected
+
+/-- A space in which any two nonempty open sets meet is locally connected: every open set is
+preirreducible, hence preconnected. -/
+theorem locallyConnectedSpace_of_preirreducibleSpace [PreirreducibleSpace X] :
+    LocallyConnectedSpace X :=
+  locallyConnectedSpace_iff_subsets_isOpen_isConnected.2 fun x _ hU ↦
+    ⟨interior _, interior_subset, isOpen_interior, mem_interior_iff_mem_nhds.2 hU,
+      ⟨x, mem_interior_iff_mem_nhds.2 hU⟩,
+      (PreirreducibleSpace.isPreirreducible_univ.open_subset isOpen_interior
+        (subset_univ _)).isPreconnected⟩
+
+/-- A well-ordered set with its order topology is totally separated: for `a < b`, the least
+element `d` of `(a, b]` covers `a`, and `Set.Iic a = Set.Iio d` is clopen. -/
+theorem totallySeparatedSpace_of_wellFoundedLT {α : Type*} [LinearOrder α] [TopologicalSpace α]
+    [OrderTopology α] [WellFoundedLT α] : TotallySeparatedSpace α :=
+  totallySeparatedSpace_of_exists_covBy fun a b hab ↦ by
+    obtain ⟨d, hd, hmin⟩ := wellFounded_lt.has_min (Ioc a b) ⟨b, hab, le_rfl⟩
+    exact ⟨a, d, le_rfl, ⟨hd.1, fun c hac hcd ↦ hmin c ⟨hac, (hcd.trans_le hd.2).le⟩ hcd⟩, hd.2⟩
+
+/-- A densely ordered conditionally complete linear order is locally connected in its order
+topology: every neighbourhood of a point contains the order-connected component of the point in
+it, which is again a neighbourhood and is connected. -/
+theorem locallyConnectedSpace_of_orderTopology {α : Type*} [ConditionallyCompleteLinearOrder α]
+    [TopologicalSpace α] [OrderTopology α] [DenselyOrdered α] : LocallyConnectedSpace α :=
+  locallyConnectedSpace_iff_connected_subsets.2 fun _ _ hU ↦
+    ⟨ordConnectedComponent _ _, ordConnectedComponent_mem_nhds.2 hU,
+      Set.OrdConnected.isPreconnected inferInstance, ordConnectedComponent_subset⟩
+
+/-- Two points of a convex set `s` of a real topological vector space are joined by a path in any
+set `t` containing `s`. -/
+theorem joinedIn_of_convex {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E]
+    [IsTopologicalAddGroup E] [ContinuousSMul ℝ E] {s t : Set E} (hs : Convex ℝ s) (hst : s ⊆ t)
+    {x y : E} (hx : x ∈ s) (hy : y ∈ s) : JoinedIn t x y :=
+  ((hs.isPathConnected ⟨x, hx⟩).joinedIn x hx y hy).mono hst
 
 end TopologyByExample

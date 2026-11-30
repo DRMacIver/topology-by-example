@@ -7,12 +7,11 @@ module
 
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import TopologyByExample.Operators.Product
+public import TopologyByExample.Slices.Open
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.Rationals
-public import TopologyByExample.Wip.ConnectednessCellsGeneral
-public import TopologyByExample.Wip.ConnectednessProduct
-public import TopologyByExample.Wip.HornProd
-public import TopologyByExample.Wip.UnitInterval
+public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # The connectedness study
@@ -58,8 +57,8 @@ properties. Its base library has thirteen nonempty spaces:
 Witnesses are **products** of base spaces, not sums: a disjoint sum of two nonempty spaces is
 never connected, while each of the ten properties holds of a product of two nonempty spaces
 exactly when it holds of both factors (`S6.prodConjunctive`). The algorithm and its witness trees
-are those of `TopologyByExample.Slices.Horn`; the binary node of a witness expression, written
-`Expr.sum`, is read as the product by `Expr.evalBy .prod`.
+are those of `TopologyByExample.Slices.Horn`; the node of a witness expression (`Expr.node`) is
+read as the product by `Expr.evalBy .prod`.
 
 Exactly 41 of the 1024 rows are consistent, and each is the meet of the base rows above it. No
 row is open and no axiom beyond ZFC is used.

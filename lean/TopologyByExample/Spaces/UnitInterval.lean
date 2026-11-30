@@ -37,6 +37,8 @@ theorem).
   disconnected.
 * `TopologyByExample.UnitInterval.infinite`, `TopologyByExample.UnitInterval.mk_eq_continuum`: the
   interval is infinite, of the cardinality of the continuum.
+* `TopologyByExample.UnitInterval.not_countable_Ioo`: every nonempty open interval of `[0, 1]` is
+  uncountable.
 * `TopologyByExample.UnitInterval.exists_isFixedPt`: every continuous self-map has a fixed point.
 
 ## Tags
@@ -94,5 +96,16 @@ theorem exists_isFixedPt {f : I → I} (hf : Continuous f) : ∃ x, Function.IsF
     exists_mem_Icc_isFixedPt hf.continuousOn (zero_le_one' I) (nonneg' (t := f 0))
       (le_one' (t := f 1))
   exact ⟨c, hc⟩
+
+/-- A nonempty open interval of `[0, 1]` is uncountable. -/
+theorem not_countable_Ioo {x y : unitInterval} (h : x < y) :
+    ¬(Ioo x y).Countable := by
+  intro hc
+  have hsub : Ioo (x : ℝ) y ⊆ Subtype.val '' Ioo x y := fun r hr ↦
+    ⟨⟨r, (unitInterval.nonneg x).trans hr.1.le, hr.2.le.trans (unitInterval.le_one y)⟩, hr, rfl⟩
+  have hcr := (hc.image Subtype.val).mono hsub
+  have := Cardinal.mk_Ioo_real (show (x : ℝ) < y from h)
+  rw [← Cardinal.le_aleph0_iff_set_countable] at hcr
+  exact (this ▸ hcr).not_gt Cardinal.aleph0_lt_continuum
 
 end TopologyByExample.UnitInterval

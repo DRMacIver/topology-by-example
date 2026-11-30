@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import Mathlib.Topology.Order.WithTop
-public import TopologyByExample.Spaces.OmegaOne
+public import Mathlib.Topology.Separation.Regular
 
 /-!
 # Products that are not normal: the plank argument
@@ -32,7 +32,9 @@ space `ω₁ × (ω₁ + 1)`.
 * `TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto`: the general argument.
 * `TopologyByExample.not_normalSpace_prod_withTop`: for a well order `W` with no greatest element
   in which countable sets are bounded above, `W × WithTop W` is not normal.
-* `TopologyByExample.OmegaOne.not_normalSpace_prod_withTop`: `ω₁ × (ω₁ + 1)` is not normal.
+
+The case of `ω₁` itself, `TopologyByExample.OmegaOne.not_normalSpace_prod_withTop`, is in
+`TopologyByExample.Spaces.OmegaOne`.
 
 ## Tags
 
@@ -104,10 +106,5 @@ theorem not_normalSpace_prod_withTop {W : Type*} [LinearOrder W] [TopologicalSpa
   refine ⟨u, _, tendsto_atTop_isLUB hu.monotone hz, fun n ↦ ?_⟩
   rw [hsucc]
   exact hb (u n) _ ((le_max_right _ _).trans_lt (hf (u n)))
-
-/-- **`ω₁ × (ω₁ + 1)` is not normal**: the diagonal and the top edge `ω₁ × {ω₁}` are disjoint
-closed sets that cannot be separated. -/
-theorem OmegaOne.not_normalSpace_prod_withTop : ¬NormalSpace (OmegaOne × WithTop OmegaOne) :=
-  TopologyByExample.not_normalSpace_prod_withTop fun _ hs ↦ OmegaOne.bddAbove_of_countable hs
 
 end TopologyByExample

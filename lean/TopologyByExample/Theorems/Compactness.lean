@@ -11,7 +11,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Constructions.SumProd
-public import Mathlib.Topology.Separation.Basic
+public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 
 /-!
@@ -34,6 +34,9 @@ second study of the project uses.
 * `TopologyByExample.countableExtent_of_limitPointCompact`;
 * `TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded`;
 * `TopologyByExample.compactSpace_prod_iff`, `compactSpace_pi_nat_iff`;
+* `TopologyByExample.nhds_eq_comap_of_preimage_singleton`: for a continuous map from a compact
+  space to a Hausdorff space, the neighbourhoods of the only preimage of a point are the
+  preimages of the neighbourhoods of that point;
 * `IsSeqCompact.union`, `isSeqCompact_singleton`: a union of two sequentially compact sets, and a
   singleton, are sequentially compact.
 
@@ -224,5 +227,27 @@ theorem compactSpace_pi_nat_iff : CompactSpace (ℕ → X) ↔ CompactSpace X :=
   · infer_instance
   · exact Function.Surjective.compactSpace (continuous_apply 0)
       fun x ↦ ⟨fun _ ↦ x, rfl⟩
+
+/-! ### Neighbourhoods and maps from compact spaces -/
+
+/-- If `f` is a continuous map from a compact space to a Hausdorff space and `x` is the only point
+mapped to `y`, then the neighbourhoods of `x` are the preimages of the neighbourhoods of `y`. -/
+theorem nhds_eq_comap_of_preimage_singleton {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [CompactSpace X] [T2Space Y] {f : X → Y}
+    (hf : Continuous f) {x : X} {y : Y} (h : f ⁻¹' {y} = {x}) : 𝓝 x = comap f (𝓝 y) := by
+  have hfx : f x = y := by
+    have : x ∈ f ⁻¹' {y} := h ▸ rfl
+    exact this
+  refine le_antisymm (hfx ▸ (hf.tendsto x).le_comap) fun N hN ↦ ?_
+  obtain ⟨U, hUN, hU, hxU⟩ := mem_nhds_iff.1 hN
+  have hC : IsClosed (f '' Uᶜ) := (hU.isClosed_compl.isCompact.image hf).isClosed
+  have hy : y ∉ f '' Uᶜ := by
+    rintro ⟨z, hz, hzy⟩
+    have : z ∈ f ⁻¹' {y} := hzy
+    rw [h] at this
+    exact hz (this ▸ hxU)
+  refine mem_comap.2 ⟨(f '' Uᶜ)ᶜ, hC.isOpen_compl.mem_nhds hy, fun z hz ↦ hUN ?_⟩
+  by_contra hzU
+  exact hz ⟨z, hzU, rfl⟩
 
 end TopologyByExample

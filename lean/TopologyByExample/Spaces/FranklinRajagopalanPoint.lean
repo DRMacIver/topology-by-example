@@ -71,7 +71,6 @@ dropped.
   `TopologyByExample.FranklinRajagopalanPoint.not_exists_isCompact_mem_nhds_infty`.
 * Consequences: the space is not normal, completely regular, completely normal, perfectly
   normal, metrizable, Lindelöf, σ-compact or second countable.
-* `TopologyByExample.t25Space_of_totallySeparatedSpace`: a totally separated space is Urysohn.
 
 ## Tags
 
@@ -86,18 +85,6 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample
-
-/-- A totally separated space is Urysohn: a clopen set containing one of two points and not
-the other is a closed neighbourhood of the first, and its complement one of the second. -/
-theorem t25Space_of_totallySeparatedSpace {X : Type*} [TopologicalSpace X]
-    [TotallySeparatedSpace X] : T25Space X where
-  t2_5 x y h := by
-    obtain ⟨U, hU, hx, hy⟩ := exists_isClopen_of_totally_separated h
-    have h₁ : U ∈ (𝓝 x).lift' closure :=
-      hU.isClosed.closure_eq ▸ mem_lift' (hU.isOpen.mem_nhds hx)
-    have h₂ : Uᶜ ∈ (𝓝 y).lift' closure :=
-      hU.compl.isClosed.closure_eq ▸ mem_lift' (hU.compl.isOpen.mem_nhds hy)
-    exact disjoint_of_disjoint_of_mem disjoint_compl_right h₁ h₂
 
 namespace FranklinRajagopalan
 
@@ -404,7 +391,7 @@ instance instT2Space : T2Space FranklinRajagopalanPoint := inferInstance
 
 /-- The space is Urysohn (T₂½). -/
 instance instT25Space : T25Space FranklinRajagopalanPoint :=
-  t25Space_of_totallySeparatedSpace
+  TotallySeparatedSpace.t25Space
 
 /-- The space is T₀. -/
 example : T0Space FranklinRajagopalanPoint := inferInstance

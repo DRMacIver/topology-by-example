@@ -5,13 +5,15 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Slices.S6
+public import TopologyByExample.Spaces.CofiniteReal
+public import TopologyByExample.Spaces.CombSpace
+public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.Mysior
-public import TopologyByExample.Wip.CofiniteReal
-public import TopologyByExample.Wip.CombSpace
-public import TopologyByExample.Wip.ConeLexicographicSquare
-public import TopologyByExample.Wip.ConnectednessCells
-public import TopologyByExample.Wip.S6
-public import TopologyByExample.Wip.TwoLimitSequence
+public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.TwoLimitSequence
 
 /-!
 # The connectedness study, unconditionally
@@ -182,7 +184,7 @@ example (X : Type u) [TopologicalSpace X] :
 The base spaces above it are the lexicographic square, the comb, the cone over the lexicographic
 square and the unit interval, and the algorithm returns their product. -/
 example : data.solve ![true, false, false, false, false, false, false, true, true, true] =
-    .witness ((((Expr.base 6).sum (.base 7)).sum (.base 8)).sum (.base 11)) := by
+    .witness ((((Expr.base 6).node (.base 7)).node (.base 8)).node (.base 11)) := by
   decide +kernel
 
 /-- So that product has the row. -/
@@ -190,15 +192,15 @@ example : Realises
     (((LexicographicSquare × CombSpace) × ConeLexicographicSquare) × unitInterval)
     ![true, false, false, false, false, false, false, true, true, true] :=
   data.realises_of_solve_eq_witness_prod prodConjunctive library nonempty_library covers
-    (e := (((Expr.base 6).sum (.base 7)).sum (.base 8)).sum (.base 11)) (by decide +kernel)
+    (e := (((Expr.base 6).node (.base 7)).node (.base 8)).node (.base 11)) (by decide +kernel)
 
 /-- The first two factors suffice: the product of the lexicographic square and the comb is
 connected, but neither path connected nor locally connected, and it is Hausdorff. -/
 example : Realises (LexicographicSquare × CombSpace)
     ![true, false, false, false, false, false, false, true, true, true] := by
   have h := Expr.realises_evalBy_prod prodConjunctive nonempty_library library.realises
-    ((Expr.base 6).sum (.base 7))
-  have hr : ((Expr.base 6).sum (.base 7)).row data.baseRow =
+    ((Expr.base 6).node (.base 7))
+  have hr : ((Expr.base 6).node (.base 7)).row data.baseRow =
       ![true, false, false, false, false, false, false, true, true, true] := by
     decide +kernel
   rw [hr] at h
@@ -208,7 +210,7 @@ example : Realises (LexicographicSquare × CombSpace)
 above it are the discrete natural numbers, the rationals and the two-point indiscrete space, and
 the algorithm returns their product. -/
 example : data.solve ![false, false, false, false, false, false, true, false, false, false] =
-    .witness (((Expr.base 1).sum (.base 2)).sum (.base 12)) := by
+    .witness (((Expr.base 1).node (.base 2)).node (.base 12)) := by
   decide +kernel
 
 /-- So the product of the discrete natural numbers, the rationals and the two-point indiscrete
@@ -217,6 +219,6 @@ connected, totally disconnected, totally separated, T₀, T₁ nor Hausdorff. -/
 example : Realises ((ℕ × ℚ) × WithTopology Bool ⊤)
     ![false, false, false, false, false, false, true, false, false, false] :=
   data.realises_of_solve_eq_witness_prod prodConjunctive library nonempty_library covers
-    (e := ((Expr.base 1).sum (.base 2)).sum (.base 12)) (by decide +kernel)
+    (e := ((Expr.base 1).node (.base 2)).node (.base 12)) (by decide +kernel)
 
 end TopologyByExample.Slices.S6

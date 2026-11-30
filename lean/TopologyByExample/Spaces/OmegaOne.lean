@@ -10,8 +10,10 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.WellOrder
 
 /-!
@@ -86,6 +88,24 @@ The general lemmas used are `TopologyByExample.firstCountableTopology_of_countab
   `TopologyByExample.OmegaOne.bddAbove_of_isClosed`: an unbounded closed set contains a limit of
   smaller points of it, so a closed set of isolated points is bounded;
 * `TopologyByExample.OmegaOne.exists_gt_and_forall_gt`.
+
+## A coherent sequence
+
+`TopologyByExample.OmegaOne.coherentSeq` is a family of finite-to-one functions
+`coherentSeq μ : ω₁ → ℕ` (on the ordinals below `μ`), any two of which differ at only finitely
+many points below the smaller index (`TopologyByExample.OmegaOne.finite_coherentSeq_le`,
+`TopologyByExample.OmegaOne.finite_coherentSeq_ne`). Also: the parity of countable ordinals
+(`TopologyByExample.OmegaOne.toOrd_succ`, `Ordinal.mod_two_eq_zero_or_one`,
+`Ordinal.add_one_mod_two`), and two unbounded sets of countable ordinals interleave below some
+limit ordinal (`TopologyByExample.OmegaOne.exists_isSuccLimit_of_not_bddAbove`). These are used
+for Vaughan's space.
+
+## Connectedness and products
+
+`ω₁` is totally separated, as every well order is, and hence zero-dimensional, being Hausdorff
+and locally compact (`TopologyByExample.OmegaOne.instTotallySeparatedSpace`,
+`TopologyByExample.OmegaOne.instZeroDimensionalSpace`). The product `ω₁ × (ω₁ + 1)` is not normal
+(`TopologyByExample.OmegaOne.not_normalSpace_prod_withTop`, by the plank argument).
 
 ## References
 
@@ -300,6 +320,211 @@ theorem exists_gt_and_forall_gt (δ : OmegaOne) (x : ℕ → OmegaOne) : ∃ b, 
 countable sets of countable ordinals are bounded. -/
 theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace OmegaOne :=
   not_perfectlyNormalSpace_of_bddAbove_of_countable fun _ ↦ bddAbove_of_countable
+
+/-- **`ω₁ × (ω₁ + 1)` is not normal**: the diagonal and the top edge `ω₁ × {ω₁}` are disjoint
+closed sets that cannot be separated. -/
+theorem not_normalSpace_prod_withTop : ¬NormalSpace (OmegaOne × WithTop OmegaOne) :=
+  TopologyByExample.not_normalSpace_prod_withTop fun _ hs ↦ OmegaOne.bddAbove_of_countable hs
+
+/-! ### Connectedness -/
+
+/-- `ω₁` is totally separated, as every well order is. -/
+instance instTotallySeparatedSpace : TotallySeparatedSpace OmegaOne :=
+  totallySeparatedSpace_of_wellFoundedLT
+
+/-- `ω₁` is zero-dimensional: it is totally disconnected, Hausdorff and locally compact. -/
+instance instZeroDimensionalSpace : ZeroDimensionalSpace OmegaOne := inferInstance
+
+/-! ### A coherent sequence of finite-to-one functions -/
+
+/-- A finite set of countable ordinals below a nonzero `μ` has an upper bound below `μ`. -/
+theorem exists_lt_forall_le_of_finite {μ : OmegaOne} (hμ : ⊥ < μ) {s : Set OmegaOne}
+    (hs : s.Finite) (hsμ : ∀ x ∈ s, x < μ) : ∃ β < μ, ∀ x ∈ s, x ≤ β := by
+  rcases s.eq_empty_or_nonempty with rfl | hne
+  · exact ⟨⊥, hμ, by simp⟩
+  · exact ⟨sSup s, hsμ _ (hne.csSup_mem hs), fun x hx ↦ le_csSup hs.bddAbove hx⟩
+
+/-- An enumeration of the (countably many) countable ordinals below `a`, when there are any. -/
+noncomputable def enumIio (a : OmegaOne) : ℕ → OmegaOne :=
+  open Classical in
+  if h : (Iio a).Nonempty then ((countable_Iio a).exists_eq_range h).choose else fun _ ↦ a
+
+theorem enumIio_lt {a : OmegaOne} (h : (Iio a).Nonempty) (j : ℕ) : enumIio a j < a := by
+  have := ((countable_Iio a).exists_eq_range h).choose_spec
+  rw [enumIio, dite_eq_left_of_eq_true (eq_true h)]
+  exact (this.symm ▸ mem_range_self j : _ ∈ Iio a)
+
+theorem exists_enumIio_eq {a γ : OmegaOne} (h : γ < a) : ∃ j, enumIio a j = γ := by
+  have hne : (Iio a).Nonempty := ⟨γ, h⟩
+  have := ((countable_Iio a).exists_eq_range hne).choose_spec
+  rw [enumIio, dite_eq_left_of_eq_true (eq_true hne)]
+  have hγ : γ ∈ Iio a := h
+  rw [this] at hγ
+  exact hγ
+
+/-- The least index `j` with `γ ≤ enumIio a j` (for `γ < a`). -/
+noncomputable def enumIdx (a γ : OmegaOne) : ℕ :=
+  open Classical in
+  if h : γ < a then
+    Nat.find (p := fun j ↦ γ ≤ enumIio a j) ((exists_enumIio_eq h).imp fun _ h ↦ h.ge)
+  else 0
+
+theorem le_enumIio_enumIdx {a γ : OmegaOne} (h : γ < a) : γ ≤ enumIio a (enumIdx a γ) := by
+  classical
+  rw [enumIdx, dite_eq_left_of_eq_true (eq_true h)]
+  exact Nat.find_spec (p := fun j ↦ γ ≤ enumIio a j) _
+
+theorem enumIdx_le {a γ : OmegaOne} {j : ℕ} (h : γ ≤ enumIio a j) : enumIdx a γ ≤ j := by
+  classical
+  rw [enumIdx]
+  split_ifs with hγ
+  · exact Nat.find_min' (p := fun j ↦ γ ≤ enumIio a j) _ h
+  · exact Nat.zero_le j
+
+/-- A coherent sequence of finite-to-one functions on the countable ordinals: `coherentSeq a` is a
+function on the ordinals below `a` taking each value only finitely often
+(`TopologyByExample.OmegaOne.finite_coherentSeq_le`), and `coherentSeq a` and `coherentSeq μ`
+differ at only finitely many ordinals below `μ` when `μ < a`
+(`TopologyByExample.OmegaOne.finite_coherentSeq_ne`). For `γ < a`, if `j` is least with
+`γ ≤ enumIio a j`, its value at `γ` is the larger of `j` and the value at `γ` of the function for
+`enumIio a j`. Values outside `Iio a` are irrelevant. -/
+noncomputable def coherentSeq : OmegaOne → OmegaOne → ℕ :=
+  wellFounded_lt.fix fun a rec γ ↦
+    if h : γ < a then
+      max (enumIdx a γ) (rec (enumIio a (enumIdx a γ)) (enumIio_lt ⟨γ, h⟩ _) γ)
+    else 0
+
+theorem coherentSeq_of_lt {a γ : OmegaOne} (h : γ < a) :
+    coherentSeq a γ = max (enumIdx a γ) (coherentSeq (enumIio a (enumIdx a γ)) γ) := by
+  rw [coherentSeq, WellFounded.fix_eq, dite_eq_left_of_eq_true (eq_true h)]
+
+theorem coherentSeq_spec (a : OmegaOne) :
+    (∀ n, {γ | γ < a ∧ coherentSeq a γ ≤ n}.Finite) ∧
+      ∀ μ < a, {γ | γ < μ ∧ coherentSeq a γ ≠ coherentSeq μ γ}.Finite := by
+  induction a using WellFoundedLT.induction with
+  | _ a ih =>
+  rcases (Iio a).eq_empty_or_nonempty with he | hne
+  · have h0 : ∀ γ, ¬γ < a := fun γ hγ ↦ (he ▸ hγ : γ ∈ (∅ : Set OmegaOne))
+    exact ⟨fun n ↦ by simp [h0], fun μ hμ ↦ (h0 μ hμ).elim⟩
+  set c := enumIio a
+  refine ⟨fun n ↦ ?_, fun μ hμ ↦ ?_⟩
+  · have hfin : (⋃ j ∈ Iic n, ({c j} ∪ {γ | γ < c j ∧ coherentSeq (c j) γ ≤ n})).Finite :=
+      (finite_Iic n).biUnion fun j _ ↦ (finite_singleton (c j)).union
+        ((ih (c j) (enumIio_lt hne j)).1 n)
+    refine hfin.subset ?_
+    rintro γ ⟨hγ, hn⟩
+    rw [coherentSeq_of_lt hγ, max_le_iff] at hn
+    refine mem_biUnion (x := enumIdx a γ) hn.1 ?_
+    rcases (le_enumIio_enumIdx hγ).lt_or_eq with hlt | heq
+    · exact Or.inr ⟨hlt, hn.2⟩
+    · exact Or.inl heq
+  · obtain ⟨J, hJ⟩ := exists_enumIio_eq hμ
+    have key : ∀ j, {γ | γ < c j ∧ γ < μ ∧ coherentSeq (c j) γ ≠ coherentSeq μ γ}.Finite := by
+      intro j
+      rcases lt_trichotomy (c j) μ with h | h | h
+      · exact ((ih μ hμ).2 (c j) h).subset fun γ hγ ↦ ⟨hγ.1, Ne.symm hγ.2.2⟩
+      · exact (finite_empty).subset fun γ (hγ : _ ∧ _ ∧ _) ↦ hγ.2.2 (h ▸ rfl)
+      · exact ((ih (c j) (enumIio_lt hne j)).2 μ h).subset fun γ hγ ↦ ⟨hγ.2.1, hγ.2.2⟩
+    have hfin : (⋃ j ∈ Iic J, (({c j} ∪ {γ | γ < c j ∧ coherentSeq (c j) γ < j}) ∪
+        {γ | γ < c j ∧ γ < μ ∧ coherentSeq (c j) γ ≠ coherentSeq μ γ})).Finite :=
+      (finite_Iic J).biUnion fun j _ ↦ ((finite_singleton (c j)).union
+        (((ih (c j) (enumIio_lt hne j)).1 j).subset (t := {γ | γ < c j ∧ coherentSeq (c j) γ < j})
+          fun _ hγ ↦ ⟨hγ.1, hγ.2.le⟩)).union (key j)
+    refine hfin.subset ?_
+    rintro γ ⟨hγμ, hne'⟩
+    have hγ : γ < a := hγμ.trans hμ
+    have hj : enumIdx a γ ≤ J := enumIdx_le (hJ ▸ hγμ.le)
+    refine mem_biUnion (x := enumIdx a γ) hj ?_
+    rw [coherentSeq_of_lt hγ] at hne'
+    rcases (le_enumIio_enumIdx hγ).lt_or_eq with hlt | heq
+    · by_cases hsm : coherentSeq (c (enumIdx a γ)) γ < enumIdx a γ
+      · exact Or.inl (Or.inr ⟨hlt, hsm⟩)
+      · rw [max_eq_right (not_lt.1 hsm)] at hne'
+        exact Or.inr ⟨hlt, hγμ, hne'⟩
+    · exact Or.inl (Or.inl heq)
+
+/-- Each function of the coherent sequence takes each value only finitely often. -/
+theorem finite_coherentSeq_le (a : OmegaOne) (n : ℕ) :
+    {γ | γ < a ∧ coherentSeq a γ ≤ n}.Finite :=
+  (coherentSeq_spec a).1 n
+
+/-- Two functions of the coherent sequence differ at only finitely many points. -/
+theorem finite_coherentSeq_ne {a μ : OmegaOne} (h : μ < a) :
+    {γ | γ < μ ∧ coherentSeq a γ ≠ coherentSeq μ γ}.Finite :=
+  (coherentSeq_spec a).2 μ h
+
+/-- Below a nonzero `μ ≤ a`, `coherentSeq a` exceeds any given `n` on a final segment. -/
+theorem exists_lt_forall_lt_coherentSeq {a μ : OmegaOne} (hμ : ⊥ < μ) (hμa : μ ≤ a) (n : ℕ) :
+    ∃ β < μ, ∀ γ, β < γ → γ < μ → n < coherentSeq a γ := by
+  obtain ⟨β, hβ, hs⟩ := exists_lt_forall_le_of_finite hμ (s := {γ | γ < μ ∧ coherentSeq a γ ≤ n})
+    ((finite_coherentSeq_le a n).subset fun γ hγ ↦ ⟨hγ.1.trans_le hμa, hγ.2⟩) fun _ h ↦ h.1
+  exact ⟨β, hβ, fun γ hβγ hγμ ↦ not_le.1 fun hle ↦ (hs γ ⟨hγμ, hle⟩).not_gt hβγ⟩
+
+/-- Below a nonzero `μ < a`, `coherentSeq a` and `coherentSeq μ` agree on a final segment. -/
+theorem exists_lt_forall_coherentSeq_eq {a μ : OmegaOne} (hμ : ⊥ < μ) (hμa : μ < a) :
+    ∃ β < μ, ∀ γ, β < γ → γ < μ → coherentSeq a γ = coherentSeq μ γ := by
+  obtain ⟨β, hβ, hs⟩ := exists_lt_forall_le_of_finite hμ (finite_coherentSeq_ne hμa)
+    fun _ h ↦ h.1
+  exact ⟨β, hβ, fun γ hβγ hγμ ↦ not_not.1 fun hne ↦ (hs γ ⟨hγμ, hne⟩).not_gt hβγ⟩
+
+/-! ### Parity and alternating sequences -/
+
+open scoped Ordinal in
+theorem toOrd_succ (x : OmegaOne) : toOrd (succ x) = toOrd x + 1 := by
+  have hlt : toOrd x + 1 < ω₁ := by
+    rw [← Order.succ_eq_add_one]
+    exact (Cardinal.isSuccLimit_omega 1).succ_lt (toOrd_lt_omega_one x)
+  have hx : x < mk ⟨toOrd x + 1, hlt⟩ := by
+    rw [← toOrd_lt_toOrd, toOrd_mk]
+    change toOrd x < toOrd x + 1
+    rw [← Order.succ_eq_add_one]
+    exact lt_succ _
+  refine le_antisymm ?_ ?_
+  · have := toOrd_le_toOrd.2 (succ_le_of_lt hx)
+    rwa [toOrd_mk] at this
+  · rw [← Order.succ_eq_add_one]
+    exact succ_le_of_lt (toOrd_lt_toOrd.2 (lt_succ x))
+
+theorem _root_.Ordinal.mod_two_eq_zero_or_one (o : Ordinal) : o % 2 = 0 ∨ o % 2 = 1 := by
+  rcases eq_or_ne (o % 2) 0 with h | h
+  · exact Or.inl h
+  · refine Or.inr (le_antisymm ?_ (Order.one_le_iff_ne_zero.2 h))
+    have : o % 2 < succ 1 := by
+      rw [Order.succ_eq_add_one, one_add_one_eq_two]
+      exact Ordinal.mod_lt o two_ne_zero
+    exact lt_succ_iff.1 this
+
+theorem _root_.Ordinal.add_one_mod_two (o : Ordinal) : (o + 1) % 2 = (o % 2 + 1) % 2 := by
+  conv_lhs => rw [← Ordinal.div_add_mod o 2]
+  rw [add_assoc, Ordinal.mul_add_mod_self]
+
+/-- Two unbounded sets of countable ordinals interleave below some limit: there is a limit `μ`
+such that both sets have points in every interval `(β, μ)`, `β < μ`. -/
+theorem exists_isSuccLimit_of_not_bddAbove {A B : Set OmegaOne} (hA : ¬BddAbove A)
+    (hB : ¬BddAbove B) :
+    ∃ μ, IsSuccLimit μ ∧ ∀ β < μ, (∃ a ∈ A, β < a ∧ a < μ) ∧ ∃ b ∈ B, β < b ∧ b < μ := by
+  rw [not_bddAbove_iff] at hA hB
+  choose fA hfA using hA
+  choose fB hfB using hB
+  let t : ℕ → OmegaOne := fun n ↦ Nat.rec ⊥ (fun _ y ↦ fB (fA y)) n
+  have ht : ∀ n, t (n + 1) = fB (fA (t n)) := fun _ ↦ rfl
+  have hlt : ∀ n, t n < fA (t n) ∧ fA (t n) < t (n + 1) := fun n ↦
+    ⟨(hfA (t n)).2, (ht n).symm ▸ (hfB _).2⟩
+  have hmono : StrictMono t := strictMono_nat_of_lt_succ fun n ↦ (hlt n).1.trans (hlt n).2
+  have hbdd : BddAbove (range t) := bddAbove_of_countable (countable_range t)
+  set μ := ⨆ n, t n
+  have hle : ∀ n, t n ≤ μ := le_ciSup hbdd
+  have hlt' : ∀ n, t n < μ := fun n ↦ (hmono n.lt_succ_self).trans_le (hle (n + 1))
+  have hex : ∀ β < μ, ∃ n, β < t n := fun β hβ ↦ exists_lt_of_lt_ciSup hβ
+  refine ⟨μ, ⟨not_isMin_of_lt (hlt' 0), isSuccPrelimit_iff_succ_lt.2 fun a ha ↦ ?_⟩,
+    fun β hβ ↦ ?_⟩
+  · obtain ⟨n, hn⟩ := hex a ha
+    exact (succ_le_of_lt hn).trans_lt (hlt' n)
+  · obtain ⟨n, hn⟩ := hex β hβ
+    refine ⟨⟨fA (t n), (hfA _).1, hn.trans (hlt n).1, (hlt n).2.trans (hlt' (n + 1))⟩,
+      t (n + 1), ?_, hn.trans (hmono n.lt_succ_self), hlt' (n + 1)⟩
+    rw [ht]
+    exact (hfB _).1
 
 end OmegaOne
 

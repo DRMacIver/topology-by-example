@@ -10,10 +10,11 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Topology.Algebra.Module.LocallyConvex
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Wip.ConnectednessBasis
-public import TopologyByExample.Wip.ConnectednessOperators
-public import TopologyByExample.Wip.Katetov
-public import TopologyByExample.Wip.LexicographicSquarePaths
+public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.Katetov
 
 /-!
 # The cone over the lexicographic square
@@ -72,12 +73,13 @@ paths in `L`, which stay in one vertical fibre.
   `not_perfectlyNormalSpace`.
 * `TopologyByExample.ConeLexicographicSquare.fst_eq_of_joinedIn`: a path avoiding the apex keeps a
   constant first coordinate in the lexicographic square.
-* `TopologyByExample.locallyConnectedSpace_onePoint`: the one-point compactification of a locally
-  connected space is locally connected if the point at infinity has a base of preconnected
-  neighbourhoods.
-* `TopologyByExample.nhds_eq_comap_of_preimage_singleton`: for a continuous map from a compact
-  space to a Hausdorff space, the neighbourhoods of a point that is the only preimage of `y` are
-  the preimages of the neighbourhoods of `y`.
+
+The general facts used, `TopologyByExample.locallyConnectedSpace_onePoint` (the one-point
+compactification of a locally connected space is locally connected if the point at infinity has a
+base of preconnected neighbourhoods) and `TopologyByExample.nhds_eq_comap_of_preimage_singleton`
+(for a continuous map from a compact space to a Hausdorff space, the neighbourhoods of a point that
+is the only preimage of `y` are the preimages of the neighbourhoods of `y`), are in
+`TopologyByExample.Operators.OnePoint` and `TopologyByExample.Theorems.Compactness`.
 
 ## References
 
@@ -98,52 +100,6 @@ open Set Filter Topology TopologicalSpace OnePoint
 
 namespace TopologyByExample
 
-/-! ### General facts -/
-
-section General
-
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- The one-point compactification of a locally connected space is locally connected, provided
-the point at infinity has a neighbourhood base of preconnected sets. -/
-theorem locallyConnectedSpace_onePoint [LocallyConnectedSpace X] {ι : Type*} {p : ι → Prop}
-    {s : ι → Set (OnePoint X)} (h : (𝓝 (∞ : OnePoint X)).HasBasis p s)
-    (hs : ∀ i, p i → IsPreconnected (s i)) : LocallyConnectedSpace (OnePoint X) := by
-  refine locallyConnectedSpace_iff_connected_subsets.2 fun x U hU ↦ ?_
-  induction x using OnePoint.rec with
-  | infty =>
-    obtain ⟨i, hi, hiU⟩ := h.mem_iff.1 hU
-    exact ⟨s i, h.mem_of_mem hi, hs i hi, hiU⟩
-  | coe x =>
-    rw [nhds_coe_eq, mem_map] at hU
-    obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.1 ‹_› x _ hU
-    refine ⟨(↑) '' V, ?_, hVc.image _ continuous_coe.continuousOn, ?_⟩
-    · rw [nhds_coe_eq]
-      exact image_mem_map hV
-    · rintro _ ⟨y, hy, rfl⟩
-      exact hVU hy
-
-/-- If `f` is a continuous map from a compact space to a Hausdorff space and `x` is the only point
-mapped to `y`, then the neighbourhoods of `x` are the preimages of the neighbourhoods of `y`. -/
-theorem nhds_eq_comap_of_preimage_singleton [CompactSpace X] [T2Space Y] {f : X → Y}
-    (hf : Continuous f) {x : X} {y : Y} (h : f ⁻¹' {y} = {x}) : 𝓝 x = comap f (𝓝 y) := by
-  have hfx : f x = y := by
-    have : x ∈ f ⁻¹' {y} := h ▸ rfl
-    exact this
-  refine le_antisymm (hfx ▸ (hf.tendsto x).le_comap) fun N hN ↦ ?_
-  obtain ⟨U, hUN, hU, hxU⟩ := mem_nhds_iff.1 hN
-  have hC : IsClosed (f '' Uᶜ) := (hU.isClosed_compl.isCompact.image hf).isClosed
-  have hy : y ∉ f '' Uᶜ := by
-    rintro ⟨z, hz, hzy⟩
-    have : z ∈ f ⁻¹' {y} := hzy
-    rw [h] at this
-    exact hz (this ▸ hxU)
-  refine mem_comap.2 ⟨(f '' Uᶜ)ᶜ, hC.isOpen_compl.mem_nhds hy, fun z hz ↦ hUN ?_⟩
-  by_contra hzU
-  exact hz ⟨z, hzU, rfl⟩
-
-end General
-
 /-! ### The cone -/
 
 /-- The cone over the lexicographic square: the one-point compactification of
@@ -161,7 +117,7 @@ instance instLocallyCompactSpaceIio : LocallyCompactSpace (Iio (1 : unitInterval
 /-- The half-open unit interval `[0, 1)` is locally path connected, as an open subset of the
 convex set `[0, 1]`. -/
 instance instLocallyPathConnectedSpaceIio : LocallyPathConnectedSpace (Iio (1 : unitInterval)) :=
-  have : LocallyPathConnectedSpace unitInterval := (convex_Icc (0 : ℝ) 1).locallyPathConnectedSpace
+  have : LocallyPathConnectedSpace unitInterval := UnitInterval.locallyPathConnectedSpace
   isOpen_Iio.locallyPathConnectedSpace
 
 /-- The half-open unit interval `[0, 1)` is nonempty. -/

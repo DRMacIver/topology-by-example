@@ -27,12 +27,16 @@ This file makes that precise and proves the decision algorithm correct.
 * `TopologyByExample.Slices.SliceData.Consistent`: a row satisfies every clause (decidable).
 * `TopologyByExample.Slices.SliceData.solve`: the algorithm. It returns the first clause the row
   violates (`Outcome.refuted`), or else a witness expression (`Outcome.witness`): the top base
-  space for the all-true row, and otherwise the left-nested disjoint sum of the base spaces
-  other than the top space whose rows lie above the row, in index order.
+  space for the all-true row, and otherwise the left-nested tree (`Expr.nodeList`) of the base
+  spaces other than the top space whose rows lie above the row, in index order, read as their
+  disjoint sum or, for a slice witnessed by products, as their product.
 * `TopologyByExample.Slices.SliceData.Covers`: the finite combinatorial fact that makes the
   algorithm complete: for every consistent row, the witness expression has exactly that row.
   It is decidable, so for a concrete slice `by decide` proves it by kernel evaluation.
 * `TopologyByExample.Slices.SliceData.Library`: base spaces realising the base rows.
+* `TopologyByExample.Slices.Outcome.CorrectBy`: correctness of an outcome of the algorithm, with
+  witnesses read through a combinator. For the sum it is `Outcome.Correct`
+  (`Outcome.correctBy_sum_iff`).
 
 ## Main statements
 
@@ -43,6 +47,17 @@ This file makes that precise and proves the decision algorithm correct.
 * `TopologyByExample.Slices.SliceData.solve_correct`: both at once, for every row.
 * `TopologyByExample.Slices.SliceData.exists_realises_iff_consistent`: completeness: a row is
   realised by some space if and only if it is consistent.
+* `TopologyByExample.Slices.SliceData.realises_of_solve_eq_witness_by`,
+  `TopologyByExample.Slices.SliceData.solve_correct_by`,
+  `TopologyByExample.Slices.SliceData.exists_realises_iff_consistent_by`: the same three for
+  witnesses read through any combinator, given that the base spaces are admissible for it; for
+  the sum they are the three statements above.
+* `TopologyByExample.Slices.SliceData.realises_of_solve_eq_witness_prod`,
+  `TopologyByExample.Slices.SliceData.solve_correct_prod`,
+  `TopologyByExample.Slices.SliceData.exists_realises_iff_consistent_prod`: their instances for
+  products, for a slice of product-conjunctive properties with nonempty base spaces.
+  Refutations do not depend on the combinator: `SliceData.not_realises_of_solve_eq_refuted`
+  applies as it stands.
 * `TopologyByExample.Slices.SliceData.Consistent.inf`: consistent rows (models of a Horn
   theory) are closed under meets.
 * `TopologyByExample.Slices.SliceData.realises_of_determines`: a space realises a row as soon as
@@ -56,6 +71,14 @@ space, rather than by the empty space, to match the content's slice algorithm
 (`top_space` in `content/slices/`). The empty space would also work for the slice S1, since it
 has all six S1 properties and is a unit for the disjoint sum, but a designated top space works
 for any slice, including those with properties the empty space lacks.
+
+A slice witnessed by products uses the same designated top space. Like every base space of such
+a slice it must be nonempty; a one-point space is the natural choice, since it has every
+product-conjunctive property that holds of some nonempty space and is a unit for the product up
+to homeomorphism. (The empty space, a unit for sums, is absorbing for products and is never a
+factor.) Nonemptiness is a hypothesis on the base library (`∀ b, Nonempty (L.space b)`) and
+passes to every product expression (`Expr.nonempty_evalBy_prod`); refutations still hold for
+every space, empty or not, since `SliceData.Valid` quantifies over all spaces.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -154,13 +177,14 @@ def above (r : Row n) : List (Fin m) :=
   (List.finRange m).filter fun b ↦ b != D.top && r.leB (D.baseRow b)
 
 /-- The witness expression for a row: the top base space for the all-true row; otherwise the
-left-nested disjoint sum of `D.above r` (or the top space, if that list is empty, which for a
-consistent row cannot happen when `D.Covers`). -/
+left-nested tree (a disjoint sum, or a product, according to the evaluation) of `D.above r`
+(or the top space, if that list is empty, which for a consistent row cannot happen when
+`D.Covers`). -/
 def witnessExpr (r : Row n) : Expr (Fin m) :=
   if (List.finRange n).all r then .base D.top
   else match D.above r with
     | [] => .base D.top
-    | b :: bs => .sumList b bs
+    | b :: bs => .nodeList b bs
 
 /-- **The decision algorithm.** The first violated clause, if there is one, and otherwise the
 witness expression. -/
@@ -283,6 +307,84 @@ theorem exists_realises_iff_consistent {P : Fin n → SpaceProperty.{u}} (hD : D
     (∃ X : TopCat.{u}, Realises P X r) ↔ D.Consistent r := by
   refine ⟨fun ⟨X, hX⟩ ↦ hD.consistent hX, fun hr ↦ ?_⟩
   exact ⟨_, realises_of_solve_eq_witness hP L hC (solve_eq_witness_iff.2 ⟨hr, rfl⟩)⟩
+
+/-! ### Witnesses read through a combinator -/
+
+/-- What it means for an outcome of the algorithm on the row `r` to be correct when witnesses
+are read through the combinator `c`: a refutation cites a clause of the slice that `r` violates,
+and no space realises `r`; a witness expression denotes, through `c`, a space realising `r`. -/
+def _root_.TopologyByExample.Slices.Outcome.CorrectBy (c : Combinator) (D : SliceData n m)
+    (P : Fin n → SpaceProperty.{u}) (B : Fin m → TopCat.{u}) (r : Row n) : Outcome n m → Prop
+  | .refuted c' => c' ∈ D.clauses ∧ c'.eval r = false ∧
+      ∀ (X : Type u) [TopologicalSpace X], ¬Realises P X r
+  | .witness e => Realises P (e.evalBy c B) r
+
+/-- Read through the disjoint sum, correctness is `Outcome.Correct`. -/
+theorem _root_.TopologyByExample.Slices.Outcome.correctBy_sum_iff {D : SliceData n m}
+    {P : Fin n → SpaceProperty.{u}} {B : Fin m → TopCat.{u}} {r : Row n} {o : Outcome n m} :
+    o.CorrectBy .sum D P B r ↔ o.Correct D P B r := by
+  cases o
+  · rfl
+  · simp only [Outcome.CorrectBy, Outcome.Correct]
+    rw [Expr.evalBy_sum]
+
+/-- **Correctness of witnesses**, through a combinator. If every property is conjunctive for the
+combinator, the base spaces are admissible and realise the base rows and `D.Covers` holds, then
+the space a witness expression denotes realises the row. -/
+theorem realises_of_solve_eq_witness_by {P : Fin n → SpaceProperty.{u}} {c : Combinator}
+    (hP : ∀ i, (P i).Conjunctive c) (L : D.Library P) (hA : ∀ b, c.Admissible (L.space b))
+    (hC : D.Covers) {r : Row n} {e : Expr (Fin m)} (h : D.solve r = .witness e) :
+    Realises P (e.evalBy c L.space) r := by
+  obtain ⟨hr, rfl⟩ := solve_eq_witness_iff.1 h
+  simpa only [hC r hr] using Expr.realises_evalBy hP hA L.realises (D.witnessExpr r)
+
+/-- **Correctness of the decision algorithm**, through a combinator. If every clause of the
+slice is a theorem, every property is conjunctive for the combinator, the base spaces are
+admissible and realise the base rows and `D.Covers` holds, then the algorithm's outcome on every
+row is correct. -/
+theorem solve_correct_by {P : Fin n → SpaceProperty.{u}} {c : Combinator} (hD : D.Valid P)
+    (hP : ∀ i, (P i).Conjunctive c) (L : D.Library P) (hA : ∀ b, c.Admissible (L.space b))
+    (hC : D.Covers) (r : Row n) : (D.solve r).CorrectBy c D P L.space r := by
+  rcases h : D.solve r with c' | e
+  · exact ⟨(mem_clauses_of_solve_eq_refuted h).1, (mem_clauses_of_solve_eq_refuted h).2,
+      not_realises_of_solve_eq_refuted hD h⟩
+  · exact realises_of_solve_eq_witness_by hP L hA hC h
+
+/-- **Completeness**, through a combinator. Under the hypotheses of `solve_correct_by`, a row is
+realised by some space in `Type u` if and only if it satisfies every clause of the slice. -/
+theorem exists_realises_iff_consistent_by {P : Fin n → SpaceProperty.{u}} {c : Combinator}
+    (hD : D.Valid P) (hP : ∀ i, (P i).Conjunctive c) (L : D.Library P)
+    (hA : ∀ b, c.Admissible (L.space b)) (hC : D.Covers) (r : Row n) :
+    (∃ X : TopCat.{u}, Realises P X r) ↔ D.Consistent r := by
+  refine ⟨fun ⟨X, hX⟩ ↦ hD.consistent hX, fun hr ↦ ?_⟩
+  exact ⟨_, realises_of_solve_eq_witness_by hP L hA hC (solve_eq_witness_iff.2 ⟨hr, rfl⟩)⟩
+
+/-! ### Products -/
+
+/-- **Correctness of product witnesses.** If every property is product-conjunctive, the base
+spaces are nonempty and realise the base rows and `D.Covers` holds, then the product a witness
+expression denotes realises the row. -/
+theorem realises_of_solve_eq_witness_prod {P : Fin n → SpaceProperty.{u}}
+    (hP : ∀ i, (P i).ProdConjunctive) (L : D.Library P) (hne : ∀ b, Nonempty (L.space b))
+    (hC : D.Covers) {r : Row n} {e : Expr (Fin m)} (h : D.solve r = .witness e) :
+    Realises P (e.evalBy .prod L.space) r :=
+  realises_of_solve_eq_witness_by (c := .prod) hP L hne hC h
+
+/-- **Correctness of the decision algorithm with product witnesses.** If every clause of the
+slice is a theorem, every property is product-conjunctive, the base spaces are nonempty and
+realise the base rows and `D.Covers` holds, then the algorithm's outcome on every row is correct,
+with witness expressions read as products. -/
+theorem solve_correct_prod {P : Fin n → SpaceProperty.{u}} (hD : D.Valid P)
+    (hP : ∀ i, (P i).ProdConjunctive) (L : D.Library P) (hne : ∀ b, Nonempty (L.space b))
+    (hC : D.Covers) (r : Row n) : (D.solve r).CorrectBy .prod D P L.space r :=
+  solve_correct_by (c := .prod) hD hP L hne hC r
+
+/-- **Completeness with product witnesses.** Under the hypotheses of `solve_correct_prod`, a row
+is realised by some space in `Type u` if and only if it satisfies every clause of the slice. -/
+theorem exists_realises_iff_consistent_prod {P : Fin n → SpaceProperty.{u}} (hD : D.Valid P)
+    (hP : ∀ i, (P i).ProdConjunctive) (L : D.Library P) (hne : ∀ b, Nonempty (L.space b))
+    (hC : D.Covers) (r : Row n) : (∃ X : TopCat.{u}, Realises P X r) ↔ D.Consistent r :=
+  exists_realises_iff_consistent_by (c := .prod) hD hP L hne hC r
 
 /-! ### Completing a row from a few of its values -/
 

@@ -8,32 +8,30 @@ module
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
 public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Slices.S5
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
+public import TopologyByExample.Spaces.FranklinRajagopalanPlank
+public import TopologyByExample.Spaces.FranklinRajagopalanPoint
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StoneCechNaturals
-public import TopologyByExample.Wip.FranklinRajagopalanInitial
-public import TopologyByExample.Wip.FranklinRajagopalanPlank
-public import TopologyByExample.Wip.FranklinRajagopalanPoint
-public import TopologyByExample.Wip.LeftRay
-public import TopologyByExample.Wip.S5
+public import TopologyByExample.Spaces.VaughanSpace
 
 /-!
-# The highlights study, with the available base spaces
+# The highlights study: the base spaces and the unconditional results
 
 `TopologyByExample.Slices.S5` proves the decision algorithm of the highlights study correct, and
-complete outside its four open rows, for any base library `S5.BaseSpaces`, and does the same
-without Vaughan's space for any library `S5.AvailableSpaces` of the other eighteen base spaces.
-This file supplies those eighteen spaces from the space files. Vaughan's space is not yet
-formalised, so the results that use it take as an explicit argument a space `V` realising
-Vaughan's row `S5.vaughanRow` (Hausdorff, first countable, countably compact, neither normal nor
-separable: `S5.realises_vaughanSpace` says which values suffice).
+complete outside its four open rows, for any base library `S5.BaseSpaces`. This file supplies the
+nineteen base spaces from the space files and states both results unconditionally.
 
 ## The base spaces
 
@@ -48,29 +46,17 @@ say which values, for an arbitrary space. The spaces are, in the order of `S5.da
 `Ultrafilter ℕ`, `TopologyByExample.KTopology`, `TopologyByExample.RationalSequence`,
 `TopologyByExample.LeftRay`, `TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ`,
 `TopologyByExample.FranklinRajagopalanPoint` and
-`FranklinRajagopalan × OnePoint FranklinRajagopalan`; then Vaughan's space.
+`FranklinRajagopalan × OnePoint FranklinRajagopalan` and `TopologyByExample.VaughanSpace`.
 
 ## Main statements
 
-Without Vaughan's space, unconditionally:
-
-* `S5.solve_correct_available_library`: **correctness.** On every row the algorithm
-  `S5.dataAvailable.solveExcept S5.pendingRows` either cites one of the twenty clauses that the
-  row violates, and no topological space (in any universe) realises the row, or returns a sum of
-  available base spaces that realises the row, or answers `open`, which it does exactly on the
-  six pending rows: the four open rows and the two rows `S5.vaughanRows` that need Vaughan's
-  space.
-* `S5.exists_topCat_realises_iff_consistent_of_not_mem_pendingRows`: **completeness outside the
-  six pending rows**, in every universe.
-* `S5.ncard_setOf_realisable_mem_available_library`: between 116 and 122 of the 2048 rows are
-  realised.
-
-Given a space `V` realising Vaughan's row:
-
-* `S5.solve_correct_library_of_vaughan`, `S5.exists_topCat_realises_iff_consistent_of_vaughan`:
-  correctness of `S5.data.solveExcept S5.openRows`, and completeness outside the four open rows;
-* `S5.ncard_setOf_realisable_mem_of_vaughan`: between 118 and 122 rows are realised;
-* `S5.exists_realises_vaughanRows_of_vaughan`: both rows that need Vaughan's space are realised.
+* `S5.solve_correct_library`: **correctness.** On every row the algorithm
+  `S5.data.solveExcept S5.openRows` either cites one of the twenty clauses that the row violates,
+  and no topological space (in any universe) realises the row, or returns a sum of base spaces
+  that realises the row, or answers `open`, which it does exactly on the four open rows.
+* `S5.exists_topCat_realises_iff_consistent`: **completeness outside the four open rows**, in
+  every universe.
+* `S5.ncard_setOf_realisable_mem_library`: between 118 and 122 of the 2048 rows are realised.
 
 On the open rows:
 
@@ -287,7 +273,7 @@ theorem realises_franklinRajagopalanTimesCompactification [T2Space X] [RegularSp
 /-- A first countable, countably compact Hausdorff space that is neither normal nor separable
 has Vaughan's row `11010000101`. -/
 theorem realises_vaughanSpace [T2Space X] [FirstCountableTopology X] [CountablyCompactSpace X]
-    (hn : ¬NormalSpace X) (hs : ¬SeparableSpace X) : Realises X vaughanRow :=
+    (hn : ¬NormalSpace X) (hs : ¬SeparableSpace X) : Realises X (data.baseRow 18) :=
   data.realises_of_determines valid
     (cells := [(0, true), (3, true), (8, true), (2, false), (5, false)])
     ⟨iff_of_true ‹T2Space X› rfl, iff_of_true ‹FirstCountableTopology X› rfl,
@@ -435,11 +421,16 @@ theorem realises_prod_franklinRajagopalan_onePoint :
     FranklinRajagopalan.not_normalSpace_prod_onePoint
     FranklinRajagopalan.not_firstCountableTopology_prod_onePoint
 
-/-! ### The available base library and the main theorems without Vaughan's space -/
+/-- Vaughan's space realises the row `11010000101`: it is first countable, countably compact and
+Hausdorff, but neither normal nor separable. -/
+theorem realises_vaughanSpace_space : Realises (TopCat.of VaughanSpace) (data.baseRow 18) :=
+  realises_vaughanSpace (X := VaughanSpace) VaughanSpace.not_normalSpace
+    VaughanSpace.not_separableSpace
 
-/-- The eighteen base spaces of the highlights study available without Vaughan's space, from the
-space files. -/
-def availableSpaces : AvailableSpaces where
+/-! ### The base library and the main theorems -/
+
+/-- The nineteen base spaces of the highlights study, from the space files. -/
+def baseSpaces : BaseSpaces where
   onePointSpace := TopCat.of Unit
   onePointSpace_realises := realises_unit
   indiscretePair := TopCat.of (WithTopology Bool ⊤)
@@ -479,75 +470,33 @@ def availableSpaces : AvailableSpaces where
   franklinRajagopalanTimesCompactification :=
     TopCat.of (FranklinRajagopalan × OnePoint FranklinRajagopalan)
   franklinRajagopalanTimesCompactification_realises := realises_prod_franklinRajagopalan_onePoint
+  vaughanSpace := TopCat.of VaughanSpace
+  vaughanSpace_realises := realises_vaughanSpace_space
 
-/-- The eighteen available base spaces as a `SliceData.Library` of `S5.dataAvailable`. -/
-abbrev availableLibrary : dataAvailable.Library prop.{0} := availableSpaces.library
+/-- The base library of the highlights study. -/
+abbrev library : data.Library prop.{0} := baseSpaces.library
 
-/-- **Correctness of the algorithm of the highlights study without Vaughan's space**,
-unconditionally. On every row `r`, the algorithm either returns a clause of the study that `r`
-violates, and no topological space in any universe realises `r`; or returns an expression, a
-disjoint sum of the eighteen available base spaces, whose space realises `r`; or answers `open`,
-which it does exactly when `r` is one of the four open rows or one of the two rows that need
-Vaughan's space. -/
-theorem solve_correct_available_library (r : Row 11) :
-    (dataAvailable.solveExcept pendingRows r).Correct dataAvailable pendingRows prop
-      availableLibrary.space r :=
-  solve_correct_available availableSpaces r
+/-- **Correctness of the algorithm of the highlights study**, unconditionally. On every row `r`,
+the algorithm either returns a clause of the study that `r` violates, and no topological space in
+any universe realises `r`; or returns an expression, a disjoint sum of base spaces, whose space
+realises `r`; or answers `open`, which it does exactly when `r` is one of the four open rows. -/
+theorem solve_correct_library (r : Row 11) :
+    (data.solveExcept openRows r).Correct data openRows prop library.space r :=
+  solve_correct baseSpaces r
 
-/-- **Completeness of the highlights study outside the six pending rows**, unconditionally and in
-every universe: a row other than the four open ones and the two that need Vaughan's space is
-realised by some topological space if and only if it satisfies the twenty clauses. -/
-theorem exists_topCat_realises_iff_consistent_of_not_mem_pendingRows {r : Row 11}
-    (hr : r ∉ pendingRows) : (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r :=
-  exists_realises_iff_consistent_available availableSpaces hr
-
-/-- Between 116 and 122 of the 2048 combinations of the eleven properties of the highlights study
-are realised by a topological space (in any universe). -/
-theorem ncard_setOf_realisable_mem_available_library :
-    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 116 122 :=
-  ncard_setOf_realisable_mem_available availableSpaces
-
-/-! ### The main theorems, given Vaughan's space -/
-
-/-- The base library of the highlights study: the eighteen available spaces and a space `V`
-realising Vaughan's row. -/
-def baseSpacesOfVaughan (V : TopCat.{0}) (hV : Realises V vaughanRow) : BaseSpaces :=
-  { availableSpaces with
-    vaughanSpace := V
-    vaughanSpace_realises := baseRow_eighteen ▸ hV }
-
-/-- **Correctness of the algorithm of the highlights study, given Vaughan's space.** If `V`
-realises Vaughan's row, then on every row `r` the algorithm either returns a clause of the study
-that `r` violates, and no topological space in any universe realises `r`; or returns an
-expression, a disjoint sum of base spaces, whose space realises `r`; or answers `open`, which it
-does exactly when `r` is one of the four open rows. -/
-theorem solve_correct_library_of_vaughan (V : TopCat.{0}) (hV : Realises V vaughanRow)
-    (r : Row 11) :
-    (data.solveExcept openRows r).Correct data openRows prop
-      (baseSpacesOfVaughan V hV).library.space r :=
-  solve_correct (baseSpacesOfVaughan V hV) r
-
-/-- **Completeness of the highlights study outside the open rows, given Vaughan's space**, in
-every universe: if some space realises Vaughan's row, a row other than the four open ones is
-realised by some topological space if and only if it satisfies the twenty clauses. -/
-theorem exists_topCat_realises_iff_consistent_of_vaughan (V : TopCat.{0})
-    (hV : Realises V vaughanRow) {r : Row 11} (hr : r ∉ openRows) :
+/-- **Completeness of the highlights study outside the open rows**, unconditionally and in every
+universe: a row other than the four open ones is realised by some topological space if and only
+if it satisfies the twenty clauses. -/
+theorem exists_topCat_realises_iff_consistent {r : Row 11} (hr : r ∉ openRows) :
     (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r :=
-  exists_realises_iff_consistent (baseSpacesOfVaughan V hV) hr
+  exists_realises_iff_consistent baseSpaces hr
 
-/-- Given a space realising Vaughan's row, between 118 and 122 of the 2048 combinations of the
-eleven properties of the highlights study are realised by a topological space (in any
-universe). -/
-theorem ncard_setOf_realisable_mem_of_vaughan (V : TopCat.{0}) (hV : Realises V vaughanRow) :
+/-- Between 118 and 122 of the 2048 combinations of the eleven properties of the highlights study
+are realised by a topological space (in any universe): the 118 consistent rows other than the open
+ones, and possibly the open ones. -/
+theorem ncard_setOf_realisable_mem_library :
     {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 118 122 :=
-  ncard_setOf_realisable_mem (baseSpacesOfVaughan V hV)
-
-/-- Given a space realising Vaughan's row, both rows that need Vaughan's space are realised. -/
-theorem exists_realises_vaughanRows_of_vaughan (V : TopCat.{0}) (hV : Realises V vaughanRow) :
-    ∀ r ∈ vaughanRows, ∃ X : TopCat.{u}, Realises X r := by
-  have hd : ∀ r ∈ vaughanRows, r ∉ openRows := by decide +kernel
-  exact fun r hr ↦ (exists_topCat_realises_iff_consistent_of_vaughan V hV (hd r hr)).2
-    ((consistentExtensions_vaughanRows r).1 hr).1
+  ncard_setOf_realisable_mem baseSpaces
 
 /-! ### The open rows -/
 

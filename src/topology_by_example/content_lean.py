@@ -41,7 +41,10 @@ with open rows, those of ``solveExcept`` and of completeness outside the open ro
 Lean's standard axioms; likewise its ``count`` theorem (the number of realised rows: the number of
 consistent rows, or for a study with open rows at least that number less the open rows), and each
 entry of the slice's ``conditional`` list (completeness, and the count, with the recorded axioms'
-statements as hypotheses in order). Finally, it confirms that the Lean declarations an open
+statements as hypotheses in order). Witness expressions are emitted with the shared tree
+constructor ``Expr.node``; a study whose witnesses are products (slice attribute ``combine:
+product``; the default is ``sum``) reads them through the product combinator, so its correctness
+theorem must have the shape ``(data.solve r).CorrectBy .prod data prop B r``. Finally, it confirms that the Lean declarations an open
 problem's ``lean`` list names exist and use only the standard axioms. The file imports each
 formalised slice's module and every module under ``Slices/<Id>/``, and, when a problem names Lean
 results, every hand-written module under ``Axioms/``, ``Operators/``, ``Spaces/`` and ``Theorems/``.
@@ -441,22 +444,44 @@ def _lean_clause(hyps: list[int], concl: int | None) -> str:
     return f"⟨[{', '.join(map(str, hyps))}], {'none' if concl is None else f'some {concl}'}⟩"
 
 
-def _lean_expr(e, index: dict[str, int]) -> str:
+#: The ways a study's witnesses may combine base spaces (the slice attribute ``combine``, default
+#: ``sum``): the content operator a witness expression's nodes use, and the Lean ``Combinator``
+#: that reads the node of a witness tree (``Expr.node``) as that operator.
+COMBINATORS = {"sum": ".sum", "product": ".prod"}
+
+
+def slice_combine(s) -> str:
+    """How the slice's witnesses combine base spaces: ``sum`` (the default) or ``product``.
+
+    Read from the slice's ``combine`` attribute when it has one (a study whose properties are
+    product-conjunctive, such as connectedness, combines its base spaces by products)."""
+    combine = getattr(s, "combine", None) or "sum"
+    if combine not in COMBINATORS:
+        raise ValueError(f"slice {s.id}: unknown combine {combine!r} (expected one of {sorted(COMBINATORS)})")
+    return combine
+
+
+def _lean_expr(e, index: dict[str, int], combine: str = "sum") -> str:
+    """A witness expression as a Lean `Expr` term. The tree is shared by every study: its node
+    (`Expr.node`) is read as the study's combinator when the tree is evaluated, so every node of
+    the expression must be the study's ``combine`` operator."""
     if isinstance(e, str):
         return f".base {index[e]}"
     op, args = e
-    if op != "sum" or len(args) != 2:
-        raise ValueError(f"operator {op!r} is not supported in Lean witness expressions yet")
-    return f".sum ({_lean_expr(args[0], index)}) ({_lean_expr(args[1], index)})"
+    if op != combine or len(args) != 2:
+        raise ValueError(f"operator {op!r} is not supported in Lean witness expressions of a study combining by "
+                         f"{combine!r}")
+    return f".node ({_lean_expr(args[0], index, combine)}) ({_lean_expr(args[1], index, combine)})"
 
 
-def _expr_leaves(e, index: dict[str, int]) -> list[int]:
+def _expr_leaves(e, index: dict[str, int], combine: str = "sum") -> list[int]:
     if isinstance(e, str):
         return [index[e]]
     op, args = e
-    if op != "sum" or len(args) != 2:
-        raise ValueError(f"operator {op!r} is not supported in Lean witness expressions yet")
-    return [k for a in args for k in _expr_leaves(a, index)]
+    if op != combine or len(args) != 2:
+        raise ValueError(f"operator {op!r} is not supported in Lean witness expressions of a study combining by "
+                         f"{combine!r}")
+    return [k for a in args for k in _expr_leaves(a, index, combine)]
 
 
 def _hyps(c: Content, axioms) -> tuple[str, str]:
@@ -504,6 +529,7 @@ def _render_slice(c: Content, s) -> list[str]:
 
     ns = f"TopologyByExample.Slices.{slice_lean_name(s)}"
     n, m = len(s.properties), len(s.base_spaces)
+    combine = slice_combine(s)
     lines = [f"/-! ## Slice `{s.id}`: {s.name} -/", "", f"section {slice_lean_name(s)}", "", "/-! ### Properties, in slice order -/", ""]
     for i, pid in enumerate(s.properties):
         e = c.properties[pid].lean
@@ -538,12 +564,12 @@ def _render_slice(c: Content, s) -> list[str]:
     clause_index = {x.id: (k, hyps, concl) for k, (x, hyps, concl) in enumerate(cls)}
     opened = [r for r, res in enumerate(results) if isinstance(res, Open)]
     if opened:
-        lines += _render_open_table(s, ns, n, results, opened, clause_index, index)
+        lines += _render_open_table(s, ns, n, results, opened, clause_index, index, combine)
     else:
-        lines += _render_full_table(s, ns, n, m, results, clause_index, index)
+        lines += _render_full_table(s, ns, n, m, results, clause_index, index, combine)
     total = sum(1 for res in results if not isinstance(res, Refuted))
     if s.lean is not None:
-        lines += _render_slice_theorems(s, ns, n, m, open_rows=bool(opened))
+        lines += _render_slice_theorems(s, ns, n, m, open_rows=bool(opened), combine=combine)
         if s.lean.get("count"):
             lines.append(f"-- the number of realised rows: {s.lean['count']}")
             lines += _render_count(ns, n, total, len(opened), s.lean["count"])
@@ -554,7 +580,7 @@ def _render_slice(c: Content, s) -> list[str]:
     return lines
 
 
-def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index) -> list[str]:
+def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index, combine: str = "sum") -> list[str]:
     """The Python result on every row as full outcomes, compared with `SliceData.solve` (a study
     with no open rows). Both checks use `decide +kernel`: the elaborator's `decide` exceeds the
     recursion limit on a table of 512 rows, and the kernel is no slower on the smaller ones."""
@@ -569,7 +595,7 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index)
             out = f".refuted {_lean_clause(*clause_index[res.theorem][1:])}"
             note = f"refuted by {res.theorem}"
         else:
-            out = f".witness ({_lean_expr(res.expression, index)})"
+            out = f".witness ({_lean_expr(res.expression, index, combine)})"
             note = "witness"
         sep = "," if r < (1 << n) - 1 else ""
         lines.append(f"    ({_lean_row(r >> i & 1 for i in range(n))}, {out}){sep} -- {row_str(r, n)}: {note}")
@@ -584,7 +610,7 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index)
     return lines
 
 
-def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index) -> list[str]:
+def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index, combine: str = "sum") -> list[str]:
     """For a study with open rows: the module's `openRows` against the content's open rows, and
     the Python result on every row as a compact `OutcomeCode` (refuting clause index, witness
     base indices from left to right, or `open`) in the order of `Row.all`, compared with
@@ -611,7 +637,7 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index)
         elif isinstance(res, Open):
             out, note = ".open", f"open ({res.problem})"
         else:
-            out, note = f".witness [{', '.join(map(str, _expr_leaves(res.expression, index)))}]", "witness"
+            out, note = f".witness [{', '.join(map(str, _expr_leaves(res.expression, index, combine)))}]", "witness"
         sep = "," if r < (1 << n) - 1 else ""
         lines.append(f"    {out}{sep} -- {row_str(r, n)}: {note}")
     lines.append("    ]")
@@ -628,16 +654,28 @@ def _render_open_table(s, ns: str, n: int, results, opened, clause_index, index)
 STANDARD_AXIOMS = ("propext", "Classical.choice", "Quot.sound")
 
 
-def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False) -> list[str]:
+def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False,
+                           combine: str = "sum") -> list[str]:
     """Checks of the slice's ``lean`` field: the named theorems exist, have the statement shape of
     correctness (for some base library in `Type`) and of universe-polymorphic completeness, and
     use only the standard axioms. For a study with open rows, the shapes are those of the
     algorithm with the open rows set aside: correctness of `solveExcept` (which answers `open`
-    exactly on the open rows), and completeness on every row that is not open."""
+    exactly on the open rows), and completeness on every row that is not open. For a study whose
+    witnesses are products (``combine: product``), correctness reads the witness trees through the
+    product combinator: `(data.solve r).CorrectBy .prod data prop B r`."""
     corr, comp = s.lean["correctness"], s.lean["completeness"]
     lines = ["", "/-! ### The algorithm's correctness and completeness theorems -/", ""]
     lines.append(f"-- correctness: {corr}")
-    if open_rows:
+    if combine != "sum" and open_rows:
+        raise ValueError(f"slice {s.id}: a study combining by {combine!r} with open rows is not supported in Lean yet")
+    if combine != "sum":
+        lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
+        lines.append(f"    ({ns}.data.solve r).CorrectBy {COMBINATORS[combine]} {ns}.data {ns}.prop B r :=")
+        lines.append(f"  ⟨_, fun r ↦ {corr} r⟩")
+        lines.append(f"-- completeness, in every universe: {comp}")
+        lines.append(f"example : ∀ r : Row {n}, (∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r :=")
+        lines.append(f"  fun r ↦ {comp} r")
+    elif open_rows:
         lines.append(f"example : ∃ B : Fin {m} → TopCat.{{0}}, ∀ r : Row {n},")
         lines.append(f"    ({ns}.data.solveExcept {ns}.openRows r).Correct {ns}.data {ns}.openRows {ns}.prop B r :=")
         lines.append(f"  ⟨_, fun r ↦ {corr} (r := r)⟩")

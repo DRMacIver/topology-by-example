@@ -111,7 +111,7 @@ example (X : Type u) [TopologicalSpace X] :
 base spaces above it are `ω₁^ℕ`, the Stone–Čech compactification of `ℕ` and `ω₁`, and the
 algorithm returns their disjoint sum. -/
 example : data.solve ![false, false, false, true, false, false, true] =
-    .witness (((Expr.base 4).sum (.base 6)).sum (.base 7)) := by
+    .witness (((Expr.base 4).node (.base 6)).node (.base 7)) := by
   decide
 
 /-- So that sum is countably compact and Hausdorff, and neither compact, σ-compact, Lindelöf,
@@ -119,6 +119,6 @@ sequentially compact nor weakly locally compact. -/
 example : Realises (((ℕ → OmegaOne) ⊕ Ultrafilter ℕ) ⊕ OmegaOne)
     ![false, false, false, true, false, false, true] :=
   data.realises_of_solve_eq_witness sumConjunctive library covers
-    (e := ((Expr.base 4).sum (.base 6)).sum (.base 7)) (by decide)
+    (e := ((Expr.base 4).node (.base 6)).node (.base 7)) (by decide)
 
 end TopologyByExample.Slices.S2

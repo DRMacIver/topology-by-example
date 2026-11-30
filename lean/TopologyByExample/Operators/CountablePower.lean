@@ -67,6 +67,16 @@ is (`TopologyByExample.t0Space_pi_nat_iff`, ...,
 normality, complete normality and perfect normality pass from the power to `X`
 (`TopologyByExample.normalSpace_of_normalSpace_pi_nat`, ...), a retract and a subspace.
 
+## Connectedness properties
+
+`ℕ → X` is connected, path connected, totally disconnected, totally separated or
+zero-dimensional if and only if `X` is (`TopologyByExample.preconnectedSpace_pi_nat_iff`, ...,
+`TopologyByExample.zeroDimensionalSpace_pi_nat_iff`). It is locally connected if and only if `X`
+is locally connected and connected, and locally path connected if and only if `X` is locally
+path connected and path connected (`TopologyByExample.locallyConnectedSpace_pi_nat_iff`,
+`TopologyByExample.locallyPathConnectedSpace_pi_nat_iff`), by Mathlib's criteria for arbitrary
+products: all but finitely many factors must be connected. None of these needs `X` nonempty.
+
 ## Tags
 
 weakly locally compact, σ-compact, product, countable power, Tychonoff, diagonal argument
@@ -263,5 +273,70 @@ theorem perfectlyNormalSpace_of_perfectlyNormalSpace_pi_nat
   isEmbedding_const_pi_nat.isInducing.perfectlyNormalSpace
 
 end PiNatSeparation
+
+/-! ### Connectedness properties -/
+
+section PiNatConnectedness
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A countable power `ℕ → X` is preconnected if and only if `X` is. -/
+theorem preconnectedSpace_pi_nat_iff : PreconnectedSpace (ℕ → X) ↔ PreconnectedSpace X := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
+  rcases isEmpty_or_nonempty X with _ | _
+  · exact preconnectedSpace_of_subsingleton
+  · exact preconnectedSpace_of_surjective (f := fun p : ℕ → X ↦ p 0) (Function.surjective_eval 0)
+      (continuous_apply 0)
+
+/-- A countable power `ℕ → X` is path preconnected if and only if `X` is. -/
+theorem pathPreconnectedSpace_pi_nat_iff :
+    PathPreconnectedSpace (ℕ → X) ↔ PathPreconnectedSpace X := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
+  rcases isEmpty_or_nonempty X with _ | _
+  · infer_instance
+  · exact pathPreconnectedSpace_of_surjective (f := fun p : ℕ → X ↦ p 0)
+      (Function.surjective_eval 0) (continuous_apply 0)
+
+/-- A countable power `ℕ → X` is locally connected if and only if `X` is locally connected and
+preconnected: all but finitely many factors of a locally connected product are preconnected. -/
+theorem locallyConnectedSpace_pi_nat_iff :
+    LocallyConnectedSpace (ℕ → X) ↔ LocallyConnectedSpace X ∧ PreconnectedSpace X := by
+  rcases isEmpty_or_nonempty X with _ | _
+  · exact iff_of_true inferInstance ⟨inferInstance, preconnectedSpace_of_subsingleton⟩
+  rw [Pi.locallyConnectedSpace_iff, or_iff_right (not_isEmpty_of_nonempty _)]
+  refine ⟨fun ⟨h, hfin⟩ ↦ ⟨h 0, by_contra fun hc ↦ infinite_univ (hfin.subset fun _ _ ↦ hc)⟩,
+    fun ⟨h, hc⟩ ↦ ⟨fun _ ↦ h, finite_empty.subset fun _ h ↦ h hc⟩⟩
+
+/-- A countable power `ℕ → X` is locally path connected if and only if `X` is locally path
+connected and path preconnected. -/
+theorem locallyPathConnectedSpace_pi_nat_iff :
+    LocallyPathConnectedSpace (ℕ → X) ↔
+      LocallyPathConnectedSpace X ∧ PathPreconnectedSpace X := by
+  rcases isEmpty_or_nonempty X with _ | _
+  · exact iff_of_true inferInstance ⟨inferInstance, inferInstance⟩
+  rw [Pi.locallyPathConnectedSpace_iff, or_iff_right (not_isEmpty_of_nonempty _),
+    pathPreconnectedSpace_iff_pathConnectedSpace]
+  refine ⟨fun ⟨h, hfin⟩ ↦ ⟨h 0, by_contra fun hc ↦ infinite_univ (hfin.subset fun _ _ ↦ hc)⟩,
+    fun ⟨h, hc⟩ ↦ ⟨fun _ ↦ h, finite_empty.subset fun _ h ↦ h hc⟩⟩
+
+/-- A countable power `ℕ → X` is totally disconnected if and only if `X` is. -/
+theorem totallyDisconnectedSpace_pi_nat_iff :
+    TotallyDisconnectedSpace (ℕ → X) ↔ TotallyDisconnectedSpace X :=
+  ⟨fun _ ↦ totallyDisconnectedSpace_of_injective isEmbedding_const_pi_nat.continuous
+    isEmbedding_const_pi_nat.injective, fun _ ↦ inferInstance⟩
+
+/-- A countable power `ℕ → X` is totally separated if and only if `X` is. -/
+theorem totallySeparatedSpace_pi_nat_iff :
+    TotallySeparatedSpace (ℕ → X) ↔ TotallySeparatedSpace X :=
+  ⟨fun _ ↦ totallySeparatedSpace_of_injective isEmbedding_const_pi_nat.continuous
+    isEmbedding_const_pi_nat.injective, fun _ ↦ inferInstance⟩
+
+/-- A countable power `ℕ → X` is zero-dimensional if and only if `X` is. -/
+theorem zeroDimensionalSpace_pi_nat_iff :
+    ZeroDimensionalSpace (ℕ → X) ↔ ZeroDimensionalSpace X :=
+  ⟨fun _ ↦ zeroDimensionalSpace_of_isInducing isEmbedding_const_pi_nat.isInducing,
+    fun _ ↦ inferInstance⟩
+
+end PiNatConnectedness
 
 end TopologyByExample

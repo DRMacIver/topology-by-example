@@ -13,7 +13,8 @@ public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Wip.PlankNotNormal
+public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
 # The product of the Franklin–Rajagopalan space with its one-point compactification
@@ -50,10 +51,13 @@ hence compact. Not being normal, it is neither completely nor perfectly normal, 
   normal.
 * `TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_onePoint`: `FR⁺` is not first
   countable.
-* `TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact`: a compact set of `FR`
-  has its indices bounded.
-* `TopologyByExample.seqCompactSpace_onePoint`, `TopologyByExample.instSeqCompactSpaceProd`,
-  `TopologyByExample.sigmaCompactSpace_of_isCountablyGenerated_nhds_infty`: general facts used.
+* The general facts used, `TopologyByExample.seqCompactSpace_onePoint`,
+  `TopologyByExample.sigmaCompactSpace_of_isCountablyGenerated_nhds_infty`
+  (`TopologyByExample.Operators.OnePoint`) and `TopologyByExample.instSeqCompactSpaceProd`
+  (`TopologyByExample.Theorems.SeqCompactProduct`), and the facts about `FR` itself,
+  `TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact` (a compact set of `FR` has
+  its indices bounded) and `TopologyByExample.FranklinRajagopalan.not_sigmaCompactSpace`
+  (`TopologyByExample.Spaces.FranklinRajagopalan`), are in other files.
 * The values of `FR × FR⁺` on the other properties, in the namespace
   `TopologyByExample.FranklinRajagopalan` (`not_compactSpace_prod_onePoint`,
   `not_lindelofSpace_prod_onePoint`, `not_firstCountableTopology_prod_onePoint`, ...).
@@ -72,80 +76,9 @@ open Set Filter Topology TopologicalSpace OnePoint
 
 namespace TopologyByExample
 
-/-! ### General facts -/
-
-section General
-
-variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
-
-/-- The one-point compactification of a sequentially compact space is sequentially compact: a
-sequence either takes the value `∞` infinitely often, or eventually lies in `X` and has a
-subsequence converging in `X`. -/
-instance seqCompactSpace_onePoint [SeqCompactSpace X] : SeqCompactSpace (OnePoint X) := by
-  refine ⟨fun u _ ↦ ?_⟩
-  by_cases hinf : ∃ᶠ n in atTop, u n = ∞
-  · obtain ⟨φ, hφ, hu⟩ := extraction_of_frequently_atTop hinf
-    exact ⟨∞, mem_univ _, φ, hφ, tendsto_const_nhds.congr fun n ↦ (hu n).symm⟩
-  · have hX : ∀ᶠ n in atTop, ∃ x : X, u n = x := (not_frequently.1 hinf).mono fun n hn ↦ by
-      cases h : u n with
-      | infty => exact absurd h hn
-      | coe x => exact ⟨x, rfl⟩
-    obtain ⟨φ, hφ, hu⟩ := extraction_of_eventually_atTop hX
-    choose v hv using hu
-    obtain ⟨a, -, ψ, hψ, ha⟩ := (isSeqCompact_univ : IsSeqCompact (univ : Set X))
-      (fun n ↦ mem_univ (v n))
-    refine ⟨a, mem_univ _, φ ∘ ψ, hφ.comp hψ, ((continuous_coe.tendsto a).comp ha).congr
-      fun n ↦ ?_⟩
-    simp [hv]
-
-/-- A product of two sequentially compact sets is sequentially compact. -/
-theorem IsSeqCompact.prod {s : Set X} {t : Set Y} (hs : IsSeqCompact s) (ht : IsSeqCompact t) :
-    IsSeqCompact (s ×ˢ t) := by
-  intro u hu
-  obtain ⟨a, ha, φ, hφ, hua⟩ := hs fun n ↦ (hu n).1
-  obtain ⟨b, hb, ψ, hψ, hub⟩ := ht fun n ↦ (hu (φ n)).2
-  exact ⟨(a, b), ⟨ha, hb⟩, φ ∘ ψ, hφ.comp hψ,
-    (hua.comp hψ.tendsto_atTop).prodMk_nhds hub⟩
-
-/-- A product of two sequentially compact spaces is sequentially compact. -/
-instance instSeqCompactSpaceProd [SeqCompactSpace X] [SeqCompactSpace Y] :
-    SeqCompactSpace (X × Y) :=
-  ⟨univ_prod_univ (α := X) (β := Y) ▸ IsSeqCompact.prod isSeqCompact_univ isSeqCompact_univ⟩
-
-/-- If the point at infinity of the one-point compactification of a T₁ space `X` has a countable
-neighbourhood basis, then `X` is σ-compact: the complements of the basic neighbourhoods are
-compact sets of `X`, and every point of `X` lies in one of them, since `{x}ᶜ` is a neighbourhood
-of `∞`. -/
-theorem sigmaCompactSpace_of_isCountablyGenerated_nhds_infty [T1Space X]
-    [(𝓝 (∞ : OnePoint X)).IsCountablyGenerated] : SigmaCompactSpace X := by
-  obtain ⟨K, hK, hKb⟩ := (hasBasis_nhds_infty (X := X)).exists_antitone_subbasis
-  refine ⟨⟨K, fun n ↦ (hK n).2, eq_univ_of_forall fun x ↦ ?_⟩⟩
-  obtain ⟨n, -, hn⟩ := hKb.toHasBasis.mem_iff.1
-    (isClosed_singleton.isOpen_compl.mem_nhds (OnePoint.coe_ne_infty x).symm :
-      ({(x : OnePoint X)}ᶜ : Set (OnePoint X)) ∈ 𝓝 ∞)
-  refine mem_iUnion.2 ⟨n, ?_⟩
-  by_contra hx
-  exact hn (Or.inl ⟨x, hx, rfl⟩) rfl
-
-end General
-
 namespace FranklinRajagopalan
 
-/-! ### Compact sets and the one-point compactification -/
-
-/-- A compact set of the Franklin–Rajagopalan space has its indices bounded: they form a compact
-set of the well order of indices, with its order topology. -/
-theorem exists_forall_le_of_isCompact {K : Set FranklinRajagopalan} (hK : IsCompact K) :
-    ∃ α, ∀ j, index j ∈ K → j ≤ α := by
-  let := Preorder.topology Index
-  have : OrderTopology Index := ⟨rfl⟩
-  obtain ⟨α, hα⟩ := (isClosedEmbedding_index.isCompact_preimage hK).bddAbove
-  exact ⟨α, fun j hj ↦ hα hj⟩
-
-/-- The Franklin–Rajagopalan space is not σ-compact: otherwise it would be Lindelöf, and a
-countably compact Lindelöf space is compact. -/
-theorem not_sigmaCompactSpace : ¬SigmaCompactSpace FranklinRajagopalan := fun _ ↦
-  not_compactSpace LindelofSpace.compactSpace
+/-! ### The one-point compactification -/
 
 /-- **The one-point compactification of the Franklin–Rajagopalan space is not first countable**,
 whatever the tower number: a countable neighbourhood basis at `∞` would make the space

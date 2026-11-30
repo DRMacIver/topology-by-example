@@ -8,6 +8,8 @@ module
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Theorems.Separation
+public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # Countability and separation properties of the one-point compactification
@@ -40,9 +42,27 @@ Regularity, complete regularity, complete normality and perfect normality pass t
 subspace; and if `X` is not normal, `OnePoint X` is not completely normal
 (`TopologyByExample.not_completelyNormalSpace_onePoint`).
 
+## Compactness properties
+
+`OnePoint X` is sequentially compact if `X` is (`TopologyByExample.seqCompactSpace_onePoint`, an
+instance). If `X` is T₁ and the point at infinity has a countable neighbourhood base, then `X` is
+σ-compact (`TopologyByExample.sigmaCompactSpace_of_isCountablyGenerated_nhds_infty`).
+
+## Connectedness properties
+
+`X` is an open subspace of `OnePoint X`, so local connectedness, local path connectedness, total
+disconnectedness, total separatedness and zero-dimensionality pass from `OnePoint X` to `X`
+(`TopologyByExample.locallyConnectedSpace_of_onePoint`, ...,
+`TopologyByExample.zeroDimensionalSpace_of_onePoint`). Conversely, the one-point compactification
+of a weakly locally compact zero-dimensional space is zero-dimensional
+(`TopologyByExample.zeroDimensionalSpace_onePoint`, an instance, with no Hausdorff assumption), and
+that of a locally connected space is locally connected if the point at infinity has a base of
+preconnected neighbourhoods (`TopologyByExample.locallyConnectedSpace_onePoint`).
+
 ## Tags
 
-one-point compactification, Alexandroff compactification, separable, Hausdorff
+one-point compactification, Alexandroff compactification, separable, Hausdorff, sequentially
+compact, locally connected, zero-dimensional
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -172,5 +192,146 @@ theorem not_completelyNormalSpace_onePoint (h : ¬NormalSpace X) :
   not_completelyNormalSpace_of_isInducing isOpenEmbedding_coe.isInducing h
 
 end OnePoint
+
+/-! ### Compactness properties -/
+
+section OnePointCompactness
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The one-point compactification of a sequentially compact space is sequentially compact: a
+sequence either takes the value `∞` infinitely often, or eventually lies in `X` and has a
+subsequence converging in `X`. -/
+instance seqCompactSpace_onePoint [SeqCompactSpace X] : SeqCompactSpace (OnePoint X) := by
+  refine ⟨fun u _ ↦ ?_⟩
+  by_cases hinf : ∃ᶠ n in atTop, u n = ∞
+  · obtain ⟨φ, hφ, hu⟩ := extraction_of_frequently_atTop hinf
+    exact ⟨∞, mem_univ _, φ, hφ, tendsto_const_nhds.congr fun n ↦ (hu n).symm⟩
+  · have hX : ∀ᶠ n in atTop, ∃ x : X, u n = x := (not_frequently.1 hinf).mono fun n hn ↦ by
+      cases h : u n with
+      | infty => exact absurd h hn
+      | coe x => exact ⟨x, rfl⟩
+    obtain ⟨φ, hφ, hu⟩ := extraction_of_eventually_atTop hX
+    choose v hv using hu
+    obtain ⟨a, -, ψ, hψ, ha⟩ := (isSeqCompact_univ : IsSeqCompact (univ : Set X))
+      (fun n ↦ mem_univ (v n))
+    refine ⟨a, mem_univ _, φ ∘ ψ, hφ.comp hψ, ((continuous_coe.tendsto a).comp ha).congr
+      fun n ↦ ?_⟩
+    simp [hv]
+
+/-- If the point at infinity of the one-point compactification of a T₁ space `X` has a countable
+neighbourhood basis, then `X` is σ-compact: the complements of the basic neighbourhoods are
+compact sets of `X`, and every point of `X` lies in one of them, since `{x}ᶜ` is a neighbourhood
+of `∞`. -/
+theorem sigmaCompactSpace_of_isCountablyGenerated_nhds_infty [T1Space X]
+    [(𝓝 (∞ : OnePoint X)).IsCountablyGenerated] : SigmaCompactSpace X := by
+  obtain ⟨K, hK, hKb⟩ := (hasBasis_nhds_infty (X := X)).exists_antitone_subbasis
+  refine ⟨⟨K, fun n ↦ (hK n).2, eq_univ_of_forall fun x ↦ ?_⟩⟩
+  obtain ⟨n, -, hn⟩ := hKb.toHasBasis.mem_iff.1
+    (isClosed_singleton.isOpen_compl.mem_nhds (OnePoint.coe_ne_infty x).symm :
+      ({(x : OnePoint X)}ᶜ : Set (OnePoint X)) ∈ 𝓝 ∞)
+  refine mem_iUnion.2 ⟨n, ?_⟩
+  by_contra hx
+  exact hn (Or.inl ⟨x, hx, rfl⟩) rfl
+
+end OnePointCompactness
+
+/-! ### Connectedness properties -/
+
+section OnePointConnectedness
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- If `OnePoint X` is locally connected, so is `X`, an open subspace. -/
+theorem locallyConnectedSpace_of_onePoint [LocallyConnectedSpace (OnePoint X)] :
+    LocallyConnectedSpace X :=
+  OnePoint.isOpenEmbedding_coe.locallyConnectedSpace
+
+/-- If `OnePoint X` is locally path connected, so is `X`, an open subspace. -/
+theorem locallyPathConnectedSpace_of_onePoint [LocallyPathConnectedSpace (OnePoint X)] :
+    LocallyPathConnectedSpace X :=
+  OnePoint.isOpenEmbedding_coe.locallyPathConnectedSpace
+
+/-- If `OnePoint X` is totally disconnected, so is `X`, a subspace. -/
+theorem totallyDisconnectedSpace_of_onePoint [TotallyDisconnectedSpace (OnePoint X)] :
+    TotallyDisconnectedSpace X :=
+  totallyDisconnectedSpace_of_injective OnePoint.continuous_coe OnePoint.coe_injective
+
+/-- If `OnePoint X` is totally separated, so is `X`, a subspace. -/
+theorem totallySeparatedSpace_of_onePoint [TotallySeparatedSpace (OnePoint X)] :
+    TotallySeparatedSpace X :=
+  totallySeparatedSpace_of_injective OnePoint.continuous_coe OnePoint.coe_injective
+
+/-- If `OnePoint X` is zero-dimensional, so is `X`, a subspace. -/
+theorem zeroDimensionalSpace_of_onePoint [ZeroDimensionalSpace (OnePoint X)] :
+    ZeroDimensionalSpace X :=
+  zeroDimensionalSpace_of_isInducing OnePoint.isOpenEmbedding_coe.isInducing
+
+/-- In a weakly locally compact zero-dimensional space, every open set contains a compact clopen
+neighbourhood of each of its points. -/
+theorem exists_isCompact_isClopen_mem_of_isOpen [ZeroDimensionalSpace X]
+    [WeaklyLocallyCompactSpace X] {U : Set X} (hU : IsOpen U) {x : X} (hx : x ∈ U) :
+    ∃ V : Set X, IsCompact V ∧ IsClopen V ∧ x ∈ V ∧ V ⊆ U := by
+  obtain ⟨K, hK, hxK⟩ := exists_compact_mem_nhds x
+  obtain ⟨V, hV, hxV, hVU⟩ := exists_isClopen_mem_of_isOpen (hU.inter isOpen_interior)
+    ⟨hx, mem_interior_iff_mem_nhds.2 hxK⟩
+  exact ⟨V, hK.of_isClosed_subset hV.isClosed (hVU.trans (inter_subset_right.trans
+    interior_subset)), hV, hxV, hVU.trans inter_subset_left⟩
+
+/-- The image in `OnePoint X` of a compact clopen set of `X` is clopen. -/
+theorem OnePoint.isClopen_image_coe {V : Set X} (hc : IsCompact V) (hV : IsClopen V) :
+    IsClopen ((↑) '' V : Set (OnePoint X)) :=
+  ⟨OnePoint.isClosed_image_coe.2 ⟨hV.isClosed, hc⟩,
+    OnePoint.isOpenEmbedding_coe.isOpenMap _ hV.isOpen⟩
+
+/-- The one-point compactification of a weakly locally compact zero-dimensional space is
+zero-dimensional. At a point of `X`, the images of the compact clopen neighbourhoods form a base.
+At the new point, a neighbourhood is the complement of a compact set, which is covered by
+finitely many compact clopen sets; the complement of the image of their union is a clopen
+neighbourhood of the new point inside the given one. -/
+instance zeroDimensionalSpace_onePoint [ZeroDimensionalSpace X] [WeaklyLocallyCompactSpace X] :
+    ZeroDimensionalSpace (OnePoint X) := by
+  refine .of_isTopologicalBasis (u := {s | IsClopen s}) (fun _ hs ↦ hs) <|
+    isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ hs.isOpen) fun z U hz hU ↦ ?_
+  induction z using OnePoint.rec with
+  | infty =>
+    rw [OnePoint.isOpen_iff_of_mem hz] at hU
+    choose V hVc hV hxV _ using fun x : X ↦
+      exists_isCompact_isClopen_mem_of_isOpen isOpen_univ (mem_univ x)
+    obtain ⟨t, ht⟩ := hU.2.elim_finite_subcover V (fun x ↦ (hV x).isOpen)
+      fun x _ ↦ mem_iUnion.2 ⟨x, hxV x⟩
+    have hWc : IsCompact (⋃ i ∈ t, V i) := t.isCompact_biUnion fun i _ ↦ hVc i
+    have hW : IsClopen (⋃ i ∈ t, V i) := t.finite_toSet.isClopen_biUnion fun i _ ↦ hV i
+    refine ⟨((↑) '' ⋃ i ∈ t, V i)ᶜ, (OnePoint.isClopen_image_coe hWc hW).compl,
+      fun ⟨_, _, h⟩ ↦ OnePoint.coe_ne_infty _ h, fun w hw ↦ ?_⟩
+    induction w using OnePoint.rec with
+    | infty => exact hz
+    | coe y => exact not_not.1 fun hy ↦ hw (mem_image_of_mem _ (ht hy))
+  | coe x =>
+    obtain ⟨V, hVc, hV, hxV, hVU⟩ := exists_isCompact_isClopen_mem_of_isOpen
+      (hU.preimage OnePoint.continuous_coe) hz
+    exact ⟨(↑) '' V, OnePoint.isClopen_image_coe hVc hV, mem_image_of_mem _ hxV,
+      image_subset_iff.2 hVU⟩
+
+/-- The one-point compactification of a locally connected space is locally connected, provided
+the point at infinity has a neighbourhood base of preconnected sets. -/
+theorem locallyConnectedSpace_onePoint [LocallyConnectedSpace X] {ι : Type*} {p : ι → Prop}
+    {s : ι → Set (OnePoint X)} (h : (𝓝 (∞ : OnePoint X)).HasBasis p s)
+    (hs : ∀ i, p i → IsPreconnected (s i)) : LocallyConnectedSpace (OnePoint X) := by
+  refine locallyConnectedSpace_iff_connected_subsets.2 fun x U hU ↦ ?_
+  induction x using OnePoint.rec with
+  | infty =>
+    obtain ⟨i, hi, hiU⟩ := h.mem_iff.1 hU
+    exact ⟨s i, h.mem_of_mem hi, hs i hi, hiU⟩
+  | coe x =>
+    rw [nhds_coe_eq, mem_map] at hU
+    obtain ⟨V, hV, hVc, hVU⟩ := locallyConnectedSpace_iff_connected_subsets.1 ‹_› x _ hU
+    refine ⟨(↑) '' V, ?_, hVc.image _ continuous_coe.continuousOn, ?_⟩
+    · rw [nhds_coe_eq]
+      exact image_mem_map hV
+    · rintro _ ⟨y, hy, rfl⟩
+      exact hVU hy
+
+end OnePointConnectedness
 
 end TopologyByExample

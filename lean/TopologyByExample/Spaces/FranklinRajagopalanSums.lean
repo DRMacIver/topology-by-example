@@ -6,11 +6,13 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Spaces.DiscreteNat
+public import TopologyByExample.Spaces.FranklinRajagopalanInitial
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 
 /-!
-# The Franklin–Rajagopalan space and its power, summed with a compactification: separation
+# Sums of Franklin–Rajagopalan spaces: separation
 
 The one-point compactification `K` of the rational sequence topology is compact Hausdorff, hence
 normal, but not completely normal, since it contains the rational sequence topology, which is not
@@ -28,6 +30,13 @@ with `K` is normal exactly when `FR^ℕ` is, and neither completely nor perfectl
 * `TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff`,
   `TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace_sum_onePoint`,
   `TopologyByExample.FranklinRajagopalanPower.not_perfectlyNormalSpace_sum_onePoint`.
+
+The sum `FR₁ ⊕ ℕ` of the first `ω₁` levels of the Franklin–Rajagopalan space with the discrete
+natural numbers is normal, first countable, separable, Hausdorff and weakly locally compact, but
+neither Lindelöf nor countably compact nor perfectly normal, in ZFC; it is completely normal
+exactly when `FR₁` is (`TopologyByExample.FranklinRajagopalanInitial.instNormalSpaceSumNat`, ...,
+`TopologyByExample.FranklinRajagopalanInitial.not_countablyCompactSpace_sum_nat`,
+`TopologyByExample.FranklinRajagopalanInitial.completelyNormalSpace_sum_nat_iff`).
 
 ## Tags
 
@@ -111,3 +120,60 @@ theorem not_perfectlyNormalSpace_sum_onePoint :
   not_perfectlyNormalSpace (perfectlyNormalSpace_sum_iff.1 h).1
 
 end TopologyByExample.FranklinRajagopalan
+
+namespace TopologyByExample.FranklinRajagopalanInitial
+
+open Set Filter Topology TopologicalSpace
+open Cardinal hiding univ
+
+/-! ### The sum with the discrete natural numbers -/
+
+/-- The sum with the discrete natural numbers is normal. -/
+instance instNormalSpaceSumNat : NormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+
+/-- The sum with the discrete natural numbers is first countable. -/
+instance instFirstCountableTopologySumNat :
+    FirstCountableTopology (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+
+/-- The sum with the discrete natural numbers is separable. -/
+instance instSeparableSpaceSumNat : SeparableSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
+  inferInstance
+
+/-- The sum with the discrete natural numbers is Hausdorff. -/
+instance instT2SpaceSumNat : T2Space (FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+
+/-- The sum with the discrete natural numbers is weakly locally compact. -/
+theorem weaklyLocallyCompactSpace_sum_nat :
+    WeaklyLocallyCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
+  weaklyLocallyCompactSpace_sum_iff.2 ⟨inferInstance, inferInstance⟩
+
+/-- The sum with the discrete natural numbers is not Lindelöf. -/
+theorem not_lindelofSpace_sum_nat : ¬LindelofSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
+  not_lindelofSpace (lindelofSpace_sum_iff.1 h).1
+
+/-- **The sum with the discrete natural numbers is not countably compact, in ZFC.** -/
+theorem not_countablyCompactSpace_sum_nat :
+    ¬CountablyCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
+  DiscreteNat.not_countablyCompactSpace (countablyCompactSpace_sum_iff.1 h).2
+
+/-- The sum with the discrete natural numbers is not sequentially compact. -/
+theorem not_seqCompactSpace_sum_nat : ¬SeqCompactSpace (FranklinRajagopalanInitial ⊕ ℕ) :=
+  fun _ ↦ not_countablyCompactSpace_sum_nat inferInstance
+
+/-- The sum with the discrete natural numbers is not perfectly normal. -/
+theorem not_perfectlyNormalSpace_sum_nat :
+    ¬PerfectlyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun h ↦
+  not_perfectlyNormalSpace (perfectlyNormalSpace_sum_iff.1 h).1
+
+/-- The sum with the discrete natural numbers is completely normal exactly when the space is. -/
+theorem completelyNormalSpace_sum_nat_iff :
+    CompletelyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) ↔
+      CompletelyNormalSpace FranklinRajagopalanInitial :=
+  completelyNormalSpace_sum_iff.trans (and_iff_left inferInstance)
+
+/-- If `𝔠 < 2 ^ ℵ₁`, the sum with the discrete natural numbers is not completely normal. -/
+theorem not_completelyNormalSpace_sum_nat_of_continuum_lt (h : 𝔠 < 2 ^ (ℵ₁ : Cardinal.{0})) :
+    ¬CompletelyNormalSpace (FranklinRajagopalanInitial ⊕ ℕ) := fun hcn ↦
+  not_completelyNormalSpace_of_continuum_lt h (completelyNormalSpace_sum_nat_iff.1 hcn)
+
+end TopologyByExample.FranklinRajagopalanInitial

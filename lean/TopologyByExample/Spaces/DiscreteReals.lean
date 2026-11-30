@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.Real.Lemmas
+public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.WithTopology
 
 /-!
 # The real numbers with the discrete topology are not Lindelöf
@@ -17,6 +19,9 @@ public import Mathlib.Topology.Instances.Real.Lemmas
 space is not Lindelöf.
 
 Its metrizability is found by instance search (every discrete space is metrizable).
+
+The space is not connected (`TopologyByExample.DiscreteReals.not_preconnectedSpace`): it is
+nontrivial and totally disconnected.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -35,5 +40,9 @@ theorem not_countable : ¬Countable (WithDiscreteTopology ℝ) := fun _ ↦ by
 /-- The real numbers with the discrete topology do not form a Lindelöf space. -/
 theorem not_lindelofSpace : ¬LindelofSpace (WithDiscreteTopology ℝ) := fun _ ↦
   not_countable countable_of_Lindelof_of_discrete
+
+/-- The discrete space `ℝ` is not connected. -/
+theorem not_preconnectedSpace : ¬PreconnectedSpace (WithDiscreteTopology ℝ) :=
+  not_preconnectedSpace_of_nontrivial
 
 end TopologyByExample.DiscreteReals

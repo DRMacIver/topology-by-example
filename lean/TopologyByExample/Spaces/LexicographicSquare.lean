@@ -11,7 +11,10 @@ public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.IsLUB
+public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.UnitInterval
+public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.Separation
 
@@ -59,6 +62,20 @@ general facts about lexicographic products used here, are in `TopologyByExample.
 
 * `TopologyByExample.LexicographicSquare.not_perfectlyNormalSpace`: the lexicographic square is not
   perfectly normal.
+
+## Connectedness and paths
+
+The lexicographic square is locally connected, as every densely ordered conditionally complete
+linear order is (`TopologyByExample.LexicographicSquare.instLocallyConnectedSpace`). Paths never
+leave a vertical fibre `{x} × [0, 1]`: if a path joined two points with first coordinates `x < y`,
+its image would be connected, hence would contain every point between them, and in particular the
+open vertical segments `{z} × (0, 1)` for `x < z < y`; their preimages would be uncountably many
+pairwise disjoint nonempty open subsets of `[0, 1]`, which is impossible since `[0, 1]` is
+separable. Conversely each fibre is a copy of `[0, 1]`, so two points are joined by a path exactly
+when they lie in the same fibre (`TopologyByExample.LexicographicSquare.joined_iff`). Hence the
+lexicographic square, although connected, is neither path connected nor locally path connected
+(`TopologyByExample.LexicographicSquare.not_pathPreconnectedSpace`,
+`TopologyByExample.LexicographicSquare.not_locallyPathConnectedSpace`).
 
 ## References
 
@@ -150,6 +167,90 @@ theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace LexicographicSquare :=
   have := hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
     (X := LexicographicSquare)
   not_countableChainCondition countableChainCondition_of_hereditarilyLindelofSpace
+
+/-! ### Connectedness and paths -/
+
+/-- The lexicographic square is locally connected. -/
+instance instLocallyConnectedSpace : LocallyConnectedSpace LexicographicSquare :=
+  locallyConnectedSpace_of_orderTopology
+
+/-- If the first coordinate of `a` is smaller than that of `b`, then no path joins `a` to `b`:
+the preimages of the vertical open segments between them would be uncountably many pairwise
+disjoint nonempty open subsets of `[0, 1]`. -/
+theorem not_joined_of_fst_lt {a b : LexicographicSquare} (h : (ofLex a).1 < (ofLex b).1) :
+    ¬Joined a b := by
+  rintro ⟨γ⟩
+  have hsub : Icc a b ⊆ range γ :=
+    (isPreconnected_range γ.continuous).Icc_subset ⟨0, γ.source⟩ ⟨1, γ.target⟩
+  let f : unitInterval → Set unitInterval := fun z ↦ γ ⁻¹' Ioo (toLex (z, 0)) (toLex (z, 1))
+  have hhalf : (0 : unitInterval) < ⟨1 / 2, by norm_num, by norm_num⟩ ∧
+      (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval) < 1 :=
+    ⟨show (0 : ℝ) < 1 / 2 by norm_num, show (1 / 2 : ℝ) < 1 by norm_num⟩
+  refine UnitInterval.not_countable_Ioo h (PairwiseDisjoint.countable_of_isOpen (s := f) ?_
+    (fun z _ ↦ isOpen_Ioo.preimage γ.continuous) fun z hz ↦ ?_)
+  · intro z _ w _ hzw
+    exact (Set.disjoint_left.2 fun p hpz hpw ↦ hzw
+      ((ProdLex.fst_eq_of_mem_Ioo hpz).symm.trans (ProdLex.fst_eq_of_mem_Ioo hpw))).preimage γ
+  · set m : LexicographicSquare := toLex (z, ⟨1 / 2, by norm_num, by norm_num⟩)
+    have hm : m ∈ Icc a b :=
+      ⟨(Prod.Lex.lt_iff.2 (Or.inl hz.1)).le, (Prod.Lex.lt_iff.2 (Or.inl hz.2)).le⟩
+    obtain ⟨s, hs⟩ := hsub hm
+    refine ⟨s, ?_⟩
+    simp only [f, mem_preimage, hs]
+    exact ⟨Prod.Lex.toLex_lt_toLex.2 (Or.inr ⟨rfl, hhalf.1⟩),
+      Prod.Lex.toLex_lt_toLex.2 (Or.inr ⟨rfl, hhalf.2⟩)⟩
+
+/-- Two points of the lexicographic square joined by a path have the same first coordinate:
+every path stays in one vertical fibre. -/
+theorem fst_eq_of_joined {a b : LexicographicSquare} (h : Joined a b) :
+    (ofLex a).1 = (ofLex b).1 := by
+  rcases lt_trichotomy (ofLex a).1 (ofLex b).1 with hab | hab | hab
+  · exact absurd h (not_joined_of_fst_lt hab)
+  · exact hab
+  · exact absurd h.symm (not_joined_of_fst_lt hab)
+
+/-- The map `t ↦ (x, t)` from `[0, 1]` onto the vertical fibre over `x` is continuous. -/
+theorem continuous_toLex_mk (x : unitInterval) :
+    Continuous fun t : unitInterval ↦ (toLex (x, t) : LexicographicSquare) := by
+  let J : Set LexicographicSquare := Icc (toLex (x, 0)) (toLex (x, 1))
+  have hmem (t : unitInterval) : toLex (x, t) ∈ J :=
+    ⟨Prod.Lex.toLex_le_toLex.2 (Or.inr ⟨rfl, unitInterval.nonneg'⟩),
+      Prod.Lex.toLex_le_toLex.2 (Or.inr ⟨rfl, unitInterval.le_one'⟩)⟩
+  let g : unitInterval → J := fun t ↦ ⟨toLex (x, t), hmem t⟩
+  have hmono : Monotone g := fun s t hst ↦
+    Subtype.mk_le_mk.2 (Prod.Lex.toLex_le_toLex.2 (Or.inr ⟨rfl, hst⟩))
+  have hsurj : Function.Surjective g := by
+    rintro ⟨p, hp1, hp2⟩
+    have hfst : (ofLex p).1 = x :=
+      le_antisymm (Prod.Lex.monotone_fst _ _ hp2) (Prod.Lex.monotone_fst _ _ hp1)
+    refine ⟨(ofLex p).2, Subtype.ext ?_⟩
+    change toLex (x, (ofLex p).2) = p
+    rw [← hfst]
+    rfl
+  exact continuous_subtypeVal.comp (hmono.continuous_of_surjective hsurj)
+
+/-- Two points of the lexicographic square are joined by a path if and only if they have the same
+first coordinate: the path components are the vertical fibres. -/
+theorem joined_iff {a b : LexicographicSquare} : Joined a b ↔ (ofLex a).1 = (ofLex b).1 := by
+  refine ⟨fst_eq_of_joined, fun h ↦ ?_⟩
+  obtain ⟨γ⟩ : Joined (ofLex a).2 (ofLex b).2 := UnitInterval.joined _ _
+  refine ⟨⟨⟨fun t ↦ toLex ((ofLex a).1, γ t),
+    (continuous_toLex_mk _).comp γ.continuous⟩, ?_, ?_⟩⟩
+  · simp
+  · simp only [Path.target]
+    rw [h]
+    rfl
+
+/-- The lexicographic square is not path connected: no path joins its least element `(0, 0)` to
+its greatest element `(1, 1)`. -/
+theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace LexicographicSquare := fun h ↦
+  zero_ne_one (α := unitInterval)
+    (fst_eq_of_joined (h.joined (toLex (0, 0)) (toLex (1, 1))))
+
+/-- The lexicographic square is not locally path connected: a connected, locally path connected
+space is path connected. -/
+theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace LexicographicSquare :=
+  fun _ ↦ not_pathPreconnectedSpace pathPreconnectedSpace_of_locallyPathConnectedSpace
 
 end LexicographicSquare
 

@@ -6,7 +6,9 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Order
+public import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Separation.Hausdorff
+public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.Separation
 
 /-!
@@ -20,7 +22,14 @@ Its countability properties (it is finite, so second countable) are found by ins
 
 ## Separation axioms
 
+* `TopologyByExample.Sierpinski.t0Space`: the Sierpiński space is T₀.
 * `TopologyByExample.Sierpinski.not_t1Space`: the Sierpiński space is not T₁.
+
+## Connectedness
+
+Every point lies in the closure of `True`, so the space is path connected and locally path
+connected (`TopologyByExample.Sierpinski.pathPreconnectedSpace`,
+`TopologyByExample.Sierpinski.locallyPathConnectedSpace`).
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -41,9 +50,30 @@ theorem not_t2Space : ¬T2Space Prop := by
 
 /-! ### Separation axioms -/
 
+/-- The Sierpiński space is T₀ (Mathlib: its topology is the upper topology of the order on
+`Prop`). -/
+theorem t0Space : T0Space Prop := inferInstance
+
 /-- The Sierpiński space is not T₁: the only neighbourhood of `False` is the whole space, so
 `True` specializes to `False`. -/
 theorem not_t1Space : ¬T1Space Prop := fun _ ↦
   true_ne_false (specializes_iff_nhds.2 (nhds_false ▸ le_top : 𝓝 True ≤ 𝓝 False)).eq
+
+/-! ### Connectedness -/
+
+/-- Every point of the Sierpiński space `Prop` lies in the closure of `True`. -/
+theorem true_specializes (p : Prop) : True ⤳ p := by
+  rcases Classical.propComplete p with rfl | rfl
+  · exact specializes_rfl
+  · rw [specializes_iff_nhds, nhds_false]
+    exact le_top
+
+/-- The Sierpiński space is path connected. -/
+theorem pathPreconnectedSpace : PathPreconnectedSpace Prop :=
+  pathPreconnectedSpace_of_forall_specializes True true_specializes
+
+/-- The Sierpiński space is locally path connected. -/
+theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Prop :=
+  locallyPathConnectedSpace_of_forall_specializes True true_specializes
 
 end TopologyByExample.Sierpinski

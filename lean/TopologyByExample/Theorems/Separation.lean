@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib.Topology.Compactness.CountablyCompact
+public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Separation.NotNormal
@@ -28,6 +29,8 @@ the ones that have no name of their own in unbundled form:
   `TopologyByExample.r0Space_of_perfectlyNormalSpace`: T₁, regular and perfectly normal spaces
   are R₀ (symmetric specialization).
 * `TopologyByExample.t25Space_of_t0Space_of_regularSpace`: a regular T₀ space is T₂½.
+* `TopologyByExample.TotallySeparatedSpace.t25Space`: a totally separated space is T₂½ (an
+  instance).
 * `TopologyByExample.t1Space_of_t0Space_of_perfectlyNormalSpace`: a perfectly normal T₀ space is
   T₁.
 * `TopologyByExample.completelyRegularSpace_of_regularSpace_of_normalSpace`,
@@ -38,6 +41,8 @@ the ones that have no name of their own in unbundled form:
 
 ## General facts
 
+* `TopologyByExample.t25Space_of_exists_nhds_disjoint_closure`: a space is T₂½ if any two
+  distinct points have neighbourhoods with disjoint closures.
 * `TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure`: a regular space in
   which the closure of every point is a Gδ set and every point has a countably compact
   neighbourhood is first countable. Hence countably compact perfectly normal spaces and weakly
@@ -58,6 +63,8 @@ the ones that have no name of their own in unbundled form:
   normal.
 * `TopologyByExample.not_completelyNormalSpace_of_isInducing`: a space with a subspace that is not
   normal is not completely normal.
+* `TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen`: in a regular space, the union
+  of a compact set and a clopen set has disjoint neighbourhoods from a disjoint closed set.
 * `TopologyByExample.two_pow_mk_le_two_pow_mk_dense_of_completelyNormalSpace`: Jones's lemma for
   completely normal spaces, for any discrete subspace rather than a closed one, and its
   consequences `TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace` and
@@ -104,6 +111,24 @@ theorem r0Space_of_regularSpace [RegularSpace X] : R0Space X := inferInstance
 
 /-- A perfectly normal space is R₀. -/
 theorem r0Space_of_perfectlyNormalSpace [PerfectlyNormalSpace X] : R0Space X := inferInstance
+
+/-- A space is T₂½ if any two distinct points have neighbourhoods with disjoint closures. -/
+theorem t25Space_of_exists_nhds_disjoint_closure {Z : Type*} [TopologicalSpace Z]
+    (h : ∀ ⦃x y : Z⦄, x ≠ y → ∃ s ∈ 𝓝 x, ∃ t ∈ 𝓝 y, Disjoint (closure s) (closure t)) :
+    T25Space Z where
+  t2_5 _ _ hxy := by
+    obtain ⟨s, hs, t, ht, hst⟩ := h hxy
+    exact disjoint_of_disjoint_of_mem hst (mem_lift' hs) (mem_lift' ht)
+
+/-- A totally separated space is T₂½ (Urysohn): two distinct points lie in complementary clopen
+sets, which are neighbourhoods of the points with disjoint closures. -/
+instance (priority := 100) TotallySeparatedSpace.t25Space [TotallySeparatedSpace X] :
+    T25Space X :=
+  t25Space_of_exists_nhds_disjoint_closure fun _ _ hxy ↦ by
+    obtain ⟨U, hU, hxU, hyU⟩ := exists_isClopen_of_totally_separated hxy
+    refine ⟨U, hU.isOpen.mem_nhds hxU, Uᶜ, hU.compl.isOpen.mem_nhds hyU, ?_⟩
+    rw [hU.isClosed.closure_eq, hU.compl.isClosed.closure_eq]
+    exact disjoint_compl_right
 
 /-- A regular T₀ space is T₂½ (Urysohn). -/
 theorem t25Space_of_t0Space_of_regularSpace [T0Space X] [RegularSpace X] : T25Space X :=
@@ -268,6 +293,16 @@ theorem firstCountableTopology_of_weaklyLocallyCompactSpace_of_perfectlyNormalSp
       ⟨K, hKx, hK.isCountablyCompact⟩
 
 /-! ### Normality and complete normality -/
+
+/-- In a regular space, the union of a compact set `K` and a clopen set `N` has disjoint
+neighbourhoods from any closed set `B` disjoint from both. -/
+theorem separatedNhds_union_of_isCompact_of_isClopen {Z : Type*} [TopologicalSpace Z]
+    [RegularSpace Z] {K N B : Set Z} (hK : IsCompact K) (hN : IsClopen N) (hB : IsClosed B)
+    (hKB : Disjoint K B) (hNB : Disjoint N B) : SeparatedNhds (K ∪ N) B := by
+  obtain ⟨U, V, hU, hV, hKU, hBV, hUV⟩ := SeparatedNhds.of_isCompact_isClosed hK hB hKB
+  refine ⟨U ∪ N, V \ N, hU.union hN.isOpen, hV.sdiff hN.isClosed,
+    union_subset_union_left N hKU, fun x hx ↦ ⟨hBV hx, fun h ↦ disjoint_left.1 hNB h hx⟩, ?_⟩
+  exact disjoint_union_left.2 ⟨hUV.mono_right sdiff_subset, disjoint_sdiff_right⟩
 
 /-- A retract of a normal space is normal: if `g ∘ f = id` for continuous maps `f : X → Y` and
 `g : Y → X` and `Y` is normal, then so is `X`. -/

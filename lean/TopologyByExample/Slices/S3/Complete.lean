@@ -505,7 +505,7 @@ the sum of the Franklin–Rajagopalan space with that compactification, and the 
 their disjoint sum. -/
 example : data.solveExcept openRows
     ![false, false, true, false, false, true, false, false, true, true, true] =
-      .witness (((Expr.base 11).sum (.base 13)).sum (.base 16)) := by
+      .witness (((Expr.base 11).node (.base 13)).node (.base 16)) := by
   decide +kernel
 
 /-- So that sum realises the row. -/
@@ -514,6 +514,6 @@ example : Realises
       (FranklinRajagopalan ⊕ OnePoint RationalSequence))
     ![false, false, true, false, false, true, false, false, true, true, true] :=
   data.realises_of_solveExcept_eq_witness sumConjunctive library coversExcept
-    (e := ((Expr.base 11).sum (.base 13)).sum (.base 16)) (by decide +kernel)
+    (e := ((Expr.base 11).node (.base 13)).node (.base 16)) (by decide +kernel)
 
 end TopologyByExample.Slices.S3

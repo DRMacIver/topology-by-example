@@ -13,6 +13,7 @@ public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # The open extension of a space
@@ -56,6 +57,15 @@ The open extension is T₀ if and only if `X` is (`TopologyByExample.OpenExtensi
 regular, completely regular or perfectly normal; and it is normal if and only if no two disjoint
 closed sets of `X` are both nonempty (`TopologyByExample.OpenExtension.normalSpace_iff`), so not
 normal when `X` is a T₁ space with two points (`TopologyByExample.OpenExtension.not_normalSpace`).
+
+## Connectedness properties
+
+The open extension of any space is path connected and locally path connected (hence connected and
+locally connected), because its new point lies in every nonempty open set
+(`TopologyByExample.OpenExtension.instPathPreconnectedSpace`,
+`TopologyByExample.OpenExtension.instLocallyPathConnectedSpace`). If `X` is nonempty, the open
+extension is not T₁, so not totally disconnected or totally separated, and it is not
+zero-dimensional (`TopologyByExample.OpenExtension.not_totallyDisconnectedSpace`, ...).
 
 ## References
 
@@ -440,6 +450,42 @@ theorem not_normalSpace [T1Space X] [Nontrivial X] : ¬NormalSpace (OpenExtensio
   intro h
   rcases normalSpace_iff.1 h {x} {y} isClosed_singleton isClosed_singleton
     (disjoint_singleton.2 hxy) with h' | h' <;> exact (singleton_nonempty _).ne_empty h'
+
+end OpenExtension
+
+/-! ### Connectedness properties -/
+
+namespace OpenExtension
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The open extension of any space is path preconnected: the new point specializes to every
+point, so it is joined to every point by a path. -/
+instance instPathPreconnectedSpace : PathPreconnectedSpace (OpenExtension X) :=
+  pathPreconnectedSpace_of_forall_specializes point point_specializes
+
+/-- The open extension of any space is locally path connected: every neighbourhood of a point
+contains the new point, so it is path connected. -/
+instance instLocallyPathConnectedSpace : LocallyPathConnectedSpace (OpenExtension X) :=
+  locallyPathConnectedSpace_of_forall_specializes point point_specializes
+
+/-- The open extension of a nonempty space is not totally disconnected: it is not T₁. -/
+theorem not_totallyDisconnectedSpace [Nonempty X] :
+    ¬TotallyDisconnectedSpace (OpenExtension X) :=
+  fun _ ↦ not_t1Space (X := X) inferInstance
+
+/-- The open extension of a nonempty space is not totally separated. -/
+theorem not_totallySeparatedSpace [Nonempty X] : ¬TotallySeparatedSpace (OpenExtension X) :=
+  fun _ ↦ not_totallyDisconnectedSpace (X := X) inferInstance
+
+/-- The open extension of a nonempty space is not zero-dimensional: being connected, it would be
+indiscrete, but the new point is a nonempty open set other than the whole space. -/
+theorem not_zeroDimensionalSpace [Nonempty X] : ¬ZeroDimensionalSpace (OpenExtension X) :=
+  fun _ ↦ by
+    have := indiscreteTopology_of_preconnectedSpace (X := OpenExtension X)
+    rcases (IndiscreteTopology.isOpen_iff _).1 (isOpen_singleton_point (X := X)) with h | h
+    · exact (singleton_nonempty _).ne_empty h
+    · exact some_ne_point (Classical.arbitrary X) (h ▸ mem_univ _ : _ ∈ ({point} : Set _))
 
 end OpenExtension
 

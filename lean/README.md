@@ -145,6 +145,64 @@ Franklin–Rajagopalan space is normal and not perfectly normal, and not complet
 regular (`Mysior.instRegularSpace`, `Mysior.not_completelyRegularSpace`). Again everything depends
 only on `propext`, `Classical.choice` and `Quot.sound`.
 
+The study of metrizability, normality and compactness (Hausdorff, regular, normal, first and
+second countable, separable, Lindelöf, compact, countably compact, metrizable, sequentially
+compact; Lean name `S5`) has four open rows: the first countable, separable, countably compact
+regular spaces that are not compact (Nyikos's question), split by normality and the Hausdorff
+property. It is settled outside them in ZFC from twenty clauses and nineteen base spaces, among
+them Vaughan's space, in `TopologyByExample/Slices/S5/Complete.lean`, and outside the two
+non-normal open rows under `𝔱 = ℵ₁`, in `Slices/S5/Conditional.lean`:
+
+```lean
+theorem TopologyByExample.Slices.S5.solve_correct_library (r : Row 11) :
+    (data.solveExcept openRows r).Correct data openRows prop library.space r
+theorem TopologyByExample.Slices.S5.exists_topCat_realises_iff_consistent {r : Row 11}
+    (hr : r ∉ openRows) : (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- between 118 and 122 of the 2048 rows are realised
+theorem TopologyByExample.Slices.S5.ncard_setOf_realisable_mem_library :
+    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 118 122
+-- under 𝔱 = ℵ₁ (and so under CH, `..._of_ch`): complete outside the two non-normal open rows
+theorem TopologyByExample.Slices.S5.exists_topCat_realises_iff_consistent_of_towerNumber
+    (h : 𝔱 = Cardinal.aleph 1) {r : Row 11} (hr : r ∉ nonNormalOpenRows) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+theorem TopologyByExample.Slices.S5.ncard_setOf_realisable_mem_of_towerNumber
+    (h : 𝔱 = Cardinal.aleph 1) :
+    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 120 122
+```
+
+The study of connectedness (connected, path connected, locally connected, locally path connected,
+totally disconnected, totally separated, zero-dimensional, T₀, T₁, Hausdorff; Lean name `S6`) is
+settled in ZFC from thirteen clauses and thirteen base spaces, in
+`TopologyByExample/Slices/S6/Complete.lean`. No disjoint sum of two nonempty spaces is connected,
+so its witnesses are *products* of base spaces: the same algorithm and witness trees, with the
+node of a tree read as the binary product (`Expr.evalBy .prod`):
+
+```lean
+theorem TopologyByExample.Slices.S6.solve_correct_library (r : Row 10) :
+    (data.solve r).CorrectBy .prod data prop library.space r
+theorem TopologyByExample.Slices.S6.exists_topCat_realises_iff_consistent (r : Row 10) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- exactly 41 of the 1024 rows are realised by a space
+theorem TopologyByExample.Slices.S6.ncard_setOf_realisable :
+    {r : Row 10 | ∃ X : TopCat.{u}, Realises X r}.ncard = 41
+```
+
+On the way the library proves, among others: **Sierpiński's theorem** (a compact connected
+Hausdorff space is not a countable union of two or more pairwise disjoint nonempty closed sets,
+`IsPreconnected.subsingleton_setOf_inter_nonempty`), so that a countable T₁ space has only
+constant paths and the cofinite topology on `ℕ` is connected but not path connected
+(`CofiniteNat.not_forall_joined`); **Vaughan's space**, a ZFC first countable, countably compact
+Hausdorff space that is not normal (`VaughanSpace.not_normalSpace`, `not_separableSpace`); the
+**plank argument** for non-normality of products (`not_normalSpace_prod_of_forall_exists_tendsto`;
+`ω₁ × (ω₁ + 1)` and `FR × FR⁺` are not normal); that **first countable, countably compact
+Hausdorff spaces are regular** (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`);
+Katětov's theorem on completely normal products (`not_completelyNormalSpace_prod`); and the
+**product framework** of `Slices/Basic.lean` and `Slices/Horn.lean`, which proves the algorithm
+correct and complete for witnesses combined by any `Combinator` (`solve_correct_by`,
+`exists_realises_iff_consistent_by`), and in particular by products of nonempty spaces
+(`solve_correct_prod`, `exists_realises_iff_consistent_prod`, `ncard_setOf_realises_prod`). All of
+it depends only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -172,16 +230,21 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
-  space). Rows are `Fin n → Bool` with pointwise `⊓`; witnesses are terms of `Expr (Fin m)`
-  (base spaces and binary disjoint sums, extensible by further operators) interpreted in
-  `TopCat`. `SliceData.solve` is the algorithm: the first violated clause, or the left-nested sum
-  of the non-top base spaces above the row (the top space for the all-true row). Given that the
-  clauses are theorems (`SliceData.Valid`), the properties are sum-conjunctive, a `Library` of
-  base spaces realising the base rows, and the decidable fact `SliceData.Covers` (every
-  consistent row is the meet of the base rows above it, by `decide`), it proves
-  `not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct` and
-  `exists_realises_iff_consistent`. `realises_of_determines` completes a space's row from a few
-  of its values.
+  space). Rows are `Fin n → Bool` with pointwise `⊓`; witnesses are terms of `Expr (Fin m)`,
+  binary trees over the base spaces (`Expr.base`, `Expr.node`), interpreted in `TopCat` with
+  each node read as the disjoint sum (`Expr.eval`) or as any `Combinator`, the sum or the
+  product (`Expr.evalBy`). `SliceData.solve` is the algorithm: the first violated clause, or the
+  left-nested tree of the non-top base spaces above the row (the top space for the all-true
+  row). Given that the clauses are theorems (`SliceData.Valid`), the properties are
+  sum-conjunctive, a `Library` of base spaces realising the base rows, and the decidable fact
+  `SliceData.Covers` (every consistent row is the meet of the base rows above it, by `decide`),
+  it proves `not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`
+  and `exists_realises_iff_consistent`; the same for witnesses read through a combinator
+  (`Outcome.CorrectBy`, `solve_correct_by`, `exists_realises_iff_consistent_by`, given
+  properties conjunctive for it and admissible base spaces), in particular for products of
+  nonempty spaces and product-conjunctive properties (`SpaceProperty.ProdConjunctive`,
+  `solve_correct_prod`, `exists_realises_iff_consistent_prod`). `realises_of_determines`
+  completes a space's row from a few of its values.
 - `TopologyByExample/Slices/S1.lean`: the slice S1. `S1.valid`, `S1.sumConjunctive`,
   `S1.covers` (by `decide`); `S1.not_realises_of_solve_eq_refuted` (unconditional, every
   universe); `S1.solve_correct` and `S1.exists_realises_iff_consistent` for any
@@ -207,7 +270,8 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
   (`exists_realises_iff_consistent_of_not_mem`) and given spaces for them
   (`exists_realises_iff_consistent_of_open`), bounds on the number of realised rows, and the
   compact outcome codes (`OutcomeCode`, `OpenOutcome.code`) that the generated check compares with
-  Python.
+  Python; and, for a study with no open rows, the number of realised rows read through a
+  combinator (`ncard_setOf_realises_by`, `ncard_setOf_realises_prod`).
 - `TopologyByExample/Slices/S3.lean`: the merged study of the eleven properties (Lean name `S3`),
   for any base library `S3.BaseSpaces` (18 base spaces): `S3.data` (17 clauses, two of them chains
   through secondary properties), `S3.valid`, `S3.sumConjunctive`, the two open rows `S3.openRows`
@@ -238,47 +302,110 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Slices/S4/Complete.lean`: the base library `S4.baseSpaces` and the
   unconditional results `S4.solve_correct_library`, `S4.exists_topCat_realises_iff_consistent` and
   `S4.ncard_setOf_realisable` (19), with a worked refuted row and two witnessed rows.
+- `TopologyByExample/Slices/S5.lean`: the study of metrizability, normality and compactness
+  (Lean name `S5`), for any base library `S5.BaseSpaces` (19 base spaces): `S5.data` (20 clauses,
+  four of them chains), `S5.valid`, `S5.sumConjunctive`, the four open rows `S5.openRows`
+  (`S5.mem_openRows_iff`, `S5.exists_realises_open_iff_nyikos`), `S5.coversExcept`,
+  `S5.card_consistent` (122), `S5.solve_correct`, `S5.exists_realises_iff_consistent` (outside
+  the open rows) and `S5.ncard_setOf_realisable_mem` (between 118 and 122 rows).
+- `TopologyByExample/Slices/S5/Complete.lean`: the row lemmas `S5.realises_*`, the base library
+  `S5.baseSpaces` (19 spaces, Vaughan's space last) and the unconditional results
+  `S5.solve_correct_library`, `S5.exists_topCat_realises_iff_consistent` and
+  `S5.ncard_setOf_realisable_mem_library`; the open rows' reduction to the Hausdorff form of
+  Nyikos's question (`S5.exists_realises_open_iff_nyikos_t2`).
+- `TopologyByExample/Slices/S5/Conditional.lean`: under `𝔱 = ℵ₁` (and under CH) the
+  Franklin–Rajagopalan space and its sum with the indiscrete pair realise the two normal open
+  rows, so the study is complete outside the two non-normal open rows
+  (`S5.exists_topCat_realises_iff_consistent_of_towerNumber`, `..._of_ch`) and between 120 and 122
+  rows are realised (`S5.ncard_setOf_realisable_mem_of_towerNumber`).
+- `TopologyByExample/Slices/S6.lean`: the connectedness study (Lean name `S6`), for any base
+  library `S6.BaseSpaces` (13 nonempty base spaces): `S6.data` (13 clauses, three of them chains
+  through discreteness and indiscreteness), `S6.valid`, `S6.prodConjunctive`, `S6.covers`,
+  `S6.card_consistent` (41), `S6.solve_correct` (witnesses read as products) and
+  `S6.exists_realises_iff_consistent`.
+- `TopologyByExample/Slices/S6/Complete.lean`: the base library `S6.baseSpaces` and the
+  unconditional results `S6.solve_correct_library`, `S6.exists_topCat_realises_iff_consistent`
+  and `S6.ncard_setOf_realisable` (41), with worked refuted and witnessed rows.
 - `TopologyByExample/Operators/CountablePower.lean`: countable powers `ℕ → X`: a weakly locally
   compact (or σ-compact) product of nonempty spaces has only finitely many non-compact factors,
   so `ℕ → X` is weakly locally compact (or σ-compact) iff `X` is compact; `ℕ → X` is first
   countable, second countable, metrizable or Hausdorff iff `X` is, separable or sequentially
   compact iff `X` is (for nonempty `X`), and `X` is Lindelöf or countably compact if `ℕ → X` is.
   Separation: `ℕ → X` is T₀, R₀, T₁, T₂½, regular or completely regular iff `X` is; normality,
-  complete and perfect normality pass from `ℕ → X` to `X`.
+  complete and perfect normality pass from `ℕ → X` to `X`. Connectedness: `ℕ → X` is connected,
+  path connected, totally disconnected, totally separated or zero-dimensional iff `X` is, and
+  locally (path) connected iff `X` is locally (path) connected and (path) connected.
 - `TopologyByExample/Operators/Product.lean`: separation axioms of binary products: T₀, R₀, T₁,
   T₂, T₂½, regularity, complete regularity and metrizability of `X × Y` (nonempty factors) iff of
   both factors
   (with the T₂½ instances for `X × Y` and `∀ i, Z i`, which Mathlib lacks); normality, complete
-  and perfect normality pass from the product to the factors.
+  and perfect normality pass from the product to the factors. Connectedness: for nonempty factors,
+  `X × Y` is connected, path connected, locally (path) connected, totally disconnected, totally
+  separated, zero-dimensional or discrete iff both factors are (with the instances Mathlib lacks
+  for path connectedness, total separatedness and zero-dimensionality of `X × Y` and `∀ i, Z i`).
 - `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X` (`X` with
   one new point, contained in every nonempty open set): it is first or second countable,
   Lindelöf, compact, σ-compact, countably, sequentially or weakly locally compact exactly when `X`
   is, always separable, and not Hausdorff when `X` is nonempty. Separation: T₀ iff `X` is; not R₀
   (so not T₁, regular or perfectly normal) when `X` is nonempty; normal iff `X` has no two disjoint
-  nonempty closed sets, so not normal when `X` is a T₁ space with two points.
+  nonempty closed sets, so not normal when `X` is a T₁ space with two points. Connectedness: path
+  connected and locally path connected; for nonempty `X`, not totally disconnected, totally
+  separated or zero-dimensional.
 - `TopologyByExample/Operators/OnePoint.lean`: the one-point compactification `OnePoint X` is
   Hausdorff iff `X` is Hausdorff and weakly locally compact, separable iff `X` is, and first or
   second countable only if `X` is. Separation: T₀ and T₁ iff `X` is; T₂½ iff `X` is Hausdorff
   and weakly locally compact (and, for T₁ `X`, the same for regularity, complete regularity and
-  normality); not completely normal when `X` is not normal.
+  normality); not completely normal when `X` is not normal. Sequentially compact if `X` is; `X`
+  σ-compact if `X` is T₁ and `∞` has a countable neighbourhood base. Connectedness: local (path)
+  connectedness, total disconnectedness, total separatedness and zero-dimensionality pass to `X`;
+  zero-dimensional if `X` is zero-dimensional and weakly locally compact; locally connected if
+  `X` is and `∞` has a base of preconnected neighbourhoods.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties and for T₀, R₀, T₁, T₂½,
-  regularity, complete regularity, normality, complete and perfect normality.
-- `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is not Hausdorff, and
-  not T₁.
+  regularity, complete regularity, normality, complete and perfect normality. Connectedness: a sum
+  of two nonempty spaces is not connected or path connected; local (path) connectedness, total
+  disconnectedness, total separatedness and zero-dimensionality hold of `X ⊕ Y` iff of both.
+- `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is T₀, not T₁, not
+  Hausdorff, path connected and locally path connected.
+- `TopologyByExample/Spaces/DiscreteNat.lean`: the discrete space `ℕ` is not connected and not
+  countably compact.
 - `TopologyByExample/Spaces/IndiscretePair.lean`: the two-point indiscrete space
   `WithTopology Bool ⊤`: not T₀, perfectly normal, connected.
 - `TopologyByExample/Spaces/CofiniteNat.lean`: the cofinite topology on `ℕ`
-  (`CofiniteTopology ℕ`): countable, second countable, compact, T₁, not Hausdorff.
+  (`CofiniteTopology ℕ`): countable, second countable, compact, T₁, not Hausdorff, connected and
+  locally connected but not path connected (its path components are points, by Sierpiński's
+  theorem).
+- `TopologyByExample/Spaces/CofiniteReal.lean`: the cofinite topology on `ℝ`: compact, T₁, not
+  Hausdorff, not first countable, separable, sequentially compact, path connected and locally
+  path connected.
+- `TopologyByExample/Spaces/TwoLimitSequence.lean`: a convergent sequence with two limits
+  `TopologyByExample.TwoLimitSequence`: compact, second countable, T₁, totally disconnected, not
+  Hausdorff.
+- `TopologyByExample/Spaces/UnitInterval.lean`: the unit interval: compact, metrizable, path
+  connected, locally path connected, not totally disconnected; its open intervals are
+  uncountable.
+- `TopologyByExample/Spaces/CombSpace.lean`: the comb space `TopologyByExample.CombSpace`:
+  compact, metrizable, path connected (indeed contractible), not locally connected; and the
+  deleted comb, connected but not path connected.
+- `TopologyByExample/Spaces/ConeLexicographicSquare.lean`: the cone over the lexicographic square
+  (the one-point compactification of `L × [0, 1)`): compact, first countable, Hausdorff, path
+  connected, locally connected, not locally path connected, not separable, not completely
+  normal.
+- `TopologyByExample/Spaces/LeftRay.lean`: the left ray topology on `ω₁`
+  (`TopologyByExample.LeftRay`): T₀, not T₁, completely normal, first countable, separable,
+  sequentially compact, weakly locally compact, not Lindelöf, path and locally path connected.
 - `TopologyByExample/Spaces/NonUrysohn.lean`: a countable Hausdorff space
-  `TopologyByExample.NonUrysohn` that is not Urysohn (T₂½) and not countably compact.
+  `TopologyByExample.NonUrysohn` that is not Urysohn (T₂½) and not countably compact; totally
+  disconnected.
 - `TopologyByExample/Spaces/Mysior.lean`: Mysior's space `TopologyByExample.Mysior`: regular, not
   completely regular (every continuous real function is constant on co-countably many points of
   the base line and the point at infinity), totally separated; not first countable, separable,
   Lindelöf, countably compact or weakly locally compact.
-- `TopologyByExample/Spaces/DiscreteReals.lean`: `WithDiscreteTopology ℝ` is not Lindelöf.
+- `TopologyByExample/Spaces/DiscreteReals.lean`: `WithDiscreteTopology ℝ` is not Lindelöf and
+  not connected.
 - `TopologyByExample/Spaces/KTopology.lean`: the K-topology `TopologyByExample.KTopology` (ℝₖ):
-  second countable, σ-compact, Hausdorff, Urysohn (T₂½), not regular, not metrizable, not normal.
+  second countable, σ-compact, Hausdorff, Urysohn (T₂½), not regular, not metrizable, not normal;
+  connected, but not path connected and not locally connected.
 - `TopologyByExample/Spaces/SorgenfreyLine.lean`: the Sorgenfrey line
   `TopologyByExample.SorgenfreyLine` (ℝₗ): first countable, separable, Lindelöf, completely
   normal, Hausdorff, not second countable, not metrizable, not σ-compact (its compact subsets are
@@ -292,8 +419,9 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/LexicographicSquare.lean`: the lexicographically ordered unit square
   `TopologyByExample.LexicographicSquare` (`unitInterval ×ₗ unitInterval` with the order
   topology): first countable, compact (so Lindelöf), connected, Hausdorff, not separable, not
-  second countable, not metrizable, not perfectly normal; the general facts come from
-  `Theorems/ProdLex.lean`.
+  second countable, not metrizable, not perfectly normal; locally connected, connected but not
+  path connected (two points are joined by a path iff they lie in the same vertical fibre), not
+  locally path connected; the general facts come from `Theorems/ProdLex.lean`.
 - `TopologyByExample/Spaces/ArensFort.lean`: the Arens–Fort space `TopologyByExample.ArensFort`:
   countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
   (so not compact), not sequential, not first countable; perfectly normal.
@@ -304,7 +432,9 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/OmegaOne.lean`: the first uncountable ordinal
   `TopologyByExample.OmegaOne`, the type `(ω₁ : Ordinal.{0}).ToType` with its order topology:
   linearly orderable, first countable, ω-bounded (so countably and sequentially compact), weakly
-  locally compact, Hausdorff, not compact, not Lindelöf, not separable, not perfectly normal.
+  locally compact, Hausdorff, not compact, not Lindelöf, not separable, not perfectly normal;
+  totally separated and zero-dimensional; `ω₁ × (ω₁ + 1)` is not normal. Also a coherent sequence
+  of finite-to-one functions on `ω₁` (`OmegaOne.coherentSeq`), used for Vaughan's space.
 - `TopologyByExample/Spaces/DoubleArrow.lean`: Alexandroff's double arrow space
   `TopologyByExample.DoubleArrow` (a closed interval of `unitInterval ×ₗ Bool` with the order
   topology): a complete linear order, so compact and Hausdorff; first countable, separable,
@@ -334,13 +464,57 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
   regular, not completely normal, not perfectly normal (whether it is normal is open here).
 - `TopologyByExample/Spaces/FranklinRajagopalanSums.lean`: the sums of the Franklin–Rajagopalan
   space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
-  is completely or perfectly normal, and the second is normal iff the power is.
+  is completely or perfectly normal, and the second is normal iff the power is; and the sum
+  `FR₁ ⊕ ℕ` of the first `ω₁` levels with the discrete naturals: normal, first countable,
+  separable, not Lindelöf and not countably compact in ZFC.
+- `TopologyByExample/Spaces/FranklinRajagopalanInitial.lean`: the first `ω₁` levels `FR₁` of the
+  Franklin–Rajagopalan space, in ZFC a separable, first countable, normal, zero-dimensional space
+  that is not Lindelöf; countably (and sequentially) compact iff `𝔱 = ℵ₁`; not completely normal
+  when `𝔠 < 2 ^ ℵ₁`. Its sum with `ℕ` is in `FranklinRajagopalanSums.lean`.
+- `TopologyByExample/Spaces/FranklinRajagopalanPoint.lean`: the Franklin–Rajagopalan space with a
+  point at infinity on the integers: separable, sequentially compact, totally separated (so
+  Urysohn), not regular, not compact, not first countable.
+- `TopologyByExample/Spaces/FranklinRajagopalanPlank.lean`: `FR × FR⁺`, with `FR⁺` the one-point
+  compactification: separable, sequentially compact, completely regular, Hausdorff, not normal (by
+  the plank argument), not first countable (in ZFC).
+- `TopologyByExample/Spaces/VaughanSpace.lean`: Vaughan's space `TopologyByExample.VaughanSpace`
+  (Proc. AMS 1979), built in ZFC with an explicit coherent sequence: zero-dimensional, first
+  countable, locally compact, ω-bounded (so countably compact and not separable), Hausdorff and
+  not normal.
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
   spaces are limit point compact; separable ω-bounded spaces are compact; compactness,
   σ-compactness and weak local compactness of binary products of nonempty spaces, and
   compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact.
+- `TopologyByExample/Theorems/Connectedness.lean`: path connectedness without nonemptiness
+  (`PathPreconnectedSpace`) and the implications between the connectedness properties that
+  Mathlib lacks: totally disconnected ⇒ T₁; preconnected (or locally connected) and totally
+  disconnected ⇒ discrete; preconnected and zero-dimensional ⇒ indiscrete; locally connected and
+  zero-dimensional ⇒ Alexandrov-discrete ⇒ locally path connected; preconnected and locally path
+  connected ⇒ path connected; a point whose closure is everything gives path and local path
+  connectedness; transfers along maps; preirreducible ⇒ locally connected; densely ordered
+  conditionally complete orders are locally connected, well orders totally separated.
+- `TopologyByExample/Theorems/CofiniteTopology.lean`: the cofinite topology on any type: maps with
+  closed fibres into it are continuous; with at least continuum many points it is path connected
+  and locally path connected; it is sequentially compact; on an infinite type separable and not
+  Hausdorff; on an uncountable type not first countable.
+- `TopologyByExample/Theorems/CountablyCompactRegular.lean`: a first countable, countably compact
+  Hausdorff space is regular (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`).
+- `TopologyByExample/Theorems/Katetov.lean`: Katětov's theorem: if `X × Y` is completely normal
+  and `Y` has a nontrivial convergent sequence, every closed set of `X` is a Gδ; so `X × Y` is not
+  completely normal when `X` is not perfectly normal.
+- `TopologyByExample/Theorems/LowerSetTopology.lean`: Mathlib's lower set topology: convergence,
+  Lindelöf and compact iff a countable (finite) cofinal set, sequential compactness, normality
+  (upward directed), T₀ and complete normality (partial and linear orders), separability.
+- `TopologyByExample/Theorems/PlankNotNormal.lean`: the plank argument: the product of `X` with a
+  Hausdorff `Y` is not normal when the graph of a map `X → Y` and a horizontal line cannot be
+  separated by convergent sequences; so `W × (W + 1)` is not normal for a well order `W` with no
+  maximum whose countable sets are bounded.
+- `TopologyByExample/Theorems/SierpinskiContinuum.lean`: boundary bumping and Sierpiński's
+  theorem: a compact preconnected subset of a Hausdorff space covered by countably many pairwise
+  disjoint closed sets meets at most one of them; so a countable T₁ space has only constant
+  paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it.
 - `TopologyByExample/Theorems/CountableExtent.lean`: countable extent (every uncountable set has
@@ -374,14 +548,14 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
   countable topologies on the same type is second countable.
 - `TopologyByExample/Theorems/Separation.lean`: implications between the separation axioms that
   Mathlib proves only anonymously or through chains (T₁, regular, perfectly normal ⇒ R₀; T₀ ∧
-  regular ⇒ T₂½; Urysohn's lemma in unbundled forms); regular hereditarily Lindelöf ⇒ perfectly
+  regular ⇒ T₂½; totally separated ⇒ T₂½; Urysohn's lemma in unbundled forms); regular hereditarily Lindelöf ⇒ perfectly
   normal; Lindelöf perfectly normal ⇒ hereditarily Lindelöf ⇒ ccc; countable normal T₁ ⇒
   perfectly normal; regular weakly locally compact ⇒ completely regular; perfectly normal with a
   countably compact or weakly locally compact neighbourhood of each point ⇒ first countable;
   normality from a continuous map into a normal space (so retracts of normal spaces are normal);
   Jones's lemma for completely normal separable spaces.
 - `TopologyByExample/Theorems/SeqCompactProduct.lean`: countable products of sequentially
-  compact spaces are sequentially compact (the diagonal argument).
+  compact spaces are sequentially compact (the diagonal argument); binary products too.
 - `TopologyByExample/Theorems/Towers.lean`: almost inclusion `s ⊆* t` and towers on `ℕ`
   (`IsTower`): the diagonal lemma (countable directed almost decreasing families have infinite
   pseudo-intersections), countable sets of indices of a tower are bounded, restriction along

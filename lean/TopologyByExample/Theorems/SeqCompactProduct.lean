@@ -9,7 +9,7 @@ public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.Constructions
 
 /-!
-# Countable products of sequentially compact spaces
+# Products of sequentially compact spaces
 
 A countable product of sequentially compact spaces is sequentially compact. The proof is the
 classical diagonal argument: one refines a subsequence once for each coordinate and then takes
@@ -27,6 +27,8 @@ the diagonal.
   sequentially compact (an instance).
 * `TopologyByExample.seqCompactSpace_pi_nat`, `TopologyByExample.seqCompactSpace_nat_fun`: the
   special cases `∀ n : ℕ, X n` and `ℕ → X`.
+* `TopologyByExample.IsSeqCompact.prod`, `TopologyByExample.instSeqCompactSpaceProd`: a product of
+  two sequentially compact sets (spaces) is sequentially compact.
 
 No separation axioms are needed.
 
@@ -114,5 +116,23 @@ theorem seqCompactSpace_pi_nat {X : ℕ → Type*} [∀ n, TopologicalSpace (X n
 theorem seqCompactSpace_nat_fun {X : Type*} [TopologicalSpace X] [SeqCompactSpace X] :
     SeqCompactSpace (ℕ → X) :=
   inferInstance
+
+/-! ### Binary products -/
+
+/-- A product of two sequentially compact sets is sequentially compact. -/
+theorem IsSeqCompact.prod {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] {s : Set X}
+    {t : Set Y} (hs : IsSeqCompact s) (ht : IsSeqCompact t) :
+    IsSeqCompact (s ×ˢ t) := by
+  intro u hu
+  obtain ⟨a, ha, φ, hφ, hua⟩ := hs fun n ↦ (hu n).1
+  obtain ⟨b, hb, ψ, hψ, hub⟩ := ht fun n ↦ (hu (φ n)).2
+  exact ⟨(a, b), ⟨ha, hb⟩, φ ∘ ψ, hφ.comp hψ,
+    (hua.comp hψ.tendsto_atTop).prodMk_nhds hub⟩
+
+/-- A product of two sequentially compact spaces is sequentially compact. -/
+instance instSeqCompactSpaceProd {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+    [SeqCompactSpace X] [SeqCompactSpace Y] :
+    SeqCompactSpace (X × Y) :=
+  ⟨univ_prod_univ (α := X) (β := Y) ▸ IsSeqCompact.prod isSeqCompact_univ isSeqCompact_univ⟩
 
 end TopologyByExample

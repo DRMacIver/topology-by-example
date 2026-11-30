@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.S5Complete
+public import TopologyByExample.Slices.S5.Complete
 
 /-!
 # The highlights study under `𝔱 = ℵ₁`
@@ -16,13 +16,12 @@ property. If the tower number `𝔱` is `ℵ₁`, the Franklin–Rajagopalan spa
 it realises the normal Hausdorff open row `S5.rowA`, and its sum with the two-point indiscrete
 space realises the normal non-Hausdorff open row `S5.rowC`. The two non-normal open rows
 `S5.rowB` and `S5.rowD` (`S5.nonNormalOpenRows`) are not settled under any hypothesis here. So
-under `𝔱 = ℵ₁` the decision procedure is complete on every row except those two (and, without
-Vaughan's space, the two rows that need it). The continuum hypothesis implies `𝔱 = ℵ₁`, so the
-same holds under it.
+under `𝔱 = ℵ₁` the decision procedure is complete on every row except those two. The continuum
+hypothesis implies `𝔱 = ℵ₁`, so the same holds under it.
 
 Every hypothesis is an explicit argument (`towerNumber = Cardinal.aleph 1`, or
-`Cardinal.continuum.{0} = Cardinal.aleph 1` for the continuum hypothesis, and a space realising
-Vaughan's row), so the results depend only on the standard axioms.
+`Cardinal.continuum.{0} = Cardinal.aleph 1` for the continuum hypothesis), so the results depend
+only on the standard axioms.
 
 ## Main statements
 
@@ -33,15 +32,12 @@ Vaughan's row), so the results depend only on the standard axioms.
 * `S5.mem_nonNormalOpenRows_iff`: the two remaining rows are the consistent rows that are first
   countable, separable, countably compact and regular, but neither normal nor compact;
 * `S5.exists_topCat_realises_iff_consistent_of_towerNumber`: under `𝔱 = ℵ₁`, a row other than the
-  two non-normal open rows and the two rows that need Vaughan's space is realised by some
-  topological space (in any universe) if and only if it satisfies the twenty clauses;
-  `S5.exists_topCat_realises_iff_consistent_of_towerNumber_of_vaughan`: the same given Vaughan's
-  space, outside the two non-normal open rows only;
-* `S5.ncard_setOf_realisable_mem_of_towerNumber` (118 to 122 rows) and
-  `S5.ncard_setOf_realisable_mem_of_towerNumber_of_vaughan` (120 to 122 rows);
-* `S5.exists_topCat_realises_iff_consistent_of_ch`,
-  `S5.exists_topCat_realises_iff_consistent_of_ch_of_vaughan`: the completeness statements under
-  the continuum hypothesis.
+  two non-normal open rows is realised by some topological space (in any universe) if and only if
+  it satisfies the twenty clauses;
+* `S5.ncard_setOf_realisable_mem_of_towerNumber`: under `𝔱 = ℵ₁`, between 120 and 122 rows are
+  realised;
+* `S5.exists_topCat_realises_iff_consistent_of_ch`: the completeness statement under the
+  continuum hypothesis.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -106,14 +102,6 @@ theorem card_consistent_not_mem_nonNormalOpenRows :
       decide (data.Consistent r) && !Row.memB nonNormalOpenRows r).length = 120 := by
   decide +kernel
 
-/-- Exactly 118 of the 2048 rows are consistent, not one of the non-normal open rows and not one
-of the rows that need Vaughan's space. -/
-theorem card_consistent_not_mem_nonNormalOpenRows_append_vaughanRows :
-    ((Row.all 11).filter fun r ↦
-      decide (data.Consistent r) && !Row.memB (nonNormalOpenRows ++ vaughanRows) r).length =
-        118 := by
-  decide +kernel
-
 /-! ### Under `𝔱 = ℵ₁` -/
 
 section TowerNumber
@@ -144,50 +132,23 @@ theorem exists_realises_normalOpenRows_of_towerNumber :
       realises_sum_franklinRajagopalan_withTopology_bool_top_rowC_of_towerNumber h⟩
 
 /-- **Completeness of the highlights study under `𝔱 = ℵ₁`**, in every universe: a row other than
-the two non-normal open rows and the two rows that need Vaughan's space is realised by some
-topological space if and only if it satisfies the twenty clauses. -/
+the two non-normal open rows is realised by some topological space if and only if it satisfies
+the twenty clauses. -/
 theorem exists_topCat_realises_iff_consistent_of_towerNumber {r : Row 11}
-    (hr : r ∉ nonNormalOpenRows ++ vaughanRows) :
-    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r := by
-  rw [List.mem_append, not_or] at hr
-  by_cases ho : r ∈ openRows
-  · exact ⟨fun ⟨_, hX⟩ ↦ valid.consistent hX, fun _ ↦ exists_realises_of_exists_realises
-      (exists_realises_normalOpenRows_of_towerNumber h r
-        (mem_normalOpenRows_of_mem_openRows ho hr.1))⟩
-  · exact exists_topCat_realises_iff_consistent_of_not_mem_pendingRows
-      (by rw [pendingRows, List.mem_append, not_or]; exact ⟨ho, hr.2⟩)
-
-/-- **Completeness of the highlights study under `𝔱 = ℵ₁`, given Vaughan's space**, in every
-universe: if some space realises Vaughan's row, a row other than the two non-normal open rows is
-realised by some topological space if and only if it satisfies the twenty clauses. -/
-theorem exists_topCat_realises_iff_consistent_of_towerNumber_of_vaughan (V : TopCat.{0})
-    (hV : Realises V vaughanRow) {r : Row 11} (hr : r ∉ nonNormalOpenRows) :
+    (hr : r ∉ nonNormalOpenRows) :
     (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r := by
   by_cases ho : r ∈ openRows
   · exact ⟨fun ⟨_, hX⟩ ↦ valid.consistent hX, fun _ ↦ exists_realises_of_exists_realises
       (exists_realises_normalOpenRows_of_towerNumber h r
         (mem_normalOpenRows_of_mem_openRows ho hr))⟩
-  · exact exists_topCat_realises_iff_consistent_of_vaughan V hV ho
+  · exact exists_topCat_realises_iff_consistent ho
 
-/-- If `𝔱 = ℵ₁`, between 118 and 122 of the 2048 combinations of the eleven properties of the
+/-- If `𝔱 = ℵ₁`, between 120 and 122 of the 2048 combinations of the eleven properties of the
 highlights study are realised by a topological space (in any universe). -/
 theorem ncard_setOf_realisable_mem_of_towerNumber :
-    {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 118 122 := by
-  have := data.ncard_mem_Icc (O := nonNormalOpenRows ++ vaughanRows)
-    (S := {r | ∃ X : TopCat.{u}, Realises X r})
-    (fun r hr hO ↦ (exists_topCat_realises_iff_consistent_of_towerNumber h hO).2 hr)
-    fun _ ⟨_, hX⟩ ↦ valid.consistent hX
-  rwa [card_consistent, card_consistent_not_mem_nonNormalOpenRows_append_vaughanRows] at this
-
-/-- If `𝔱 = ℵ₁` and some space realises Vaughan's row, between 120 and 122 of the 2048
-combinations of the eleven properties of the highlights study are realised by a topological space
-(in any universe). -/
-theorem ncard_setOf_realisable_mem_of_towerNumber_of_vaughan (V : TopCat.{0})
-    (hV : Realises V vaughanRow) :
     {r : Row 11 | ∃ X : TopCat.{u}, Realises X r}.ncard ∈ Set.Icc 120 122 := by
   have := data.ncard_mem_Icc (O := nonNormalOpenRows) (S := {r | ∃ X : TopCat.{u}, Realises X r})
-    (fun r hr hO ↦ (exists_topCat_realises_iff_consistent_of_towerNumber_of_vaughan h V hV hO).2
-      hr)
+    (fun r hr hO ↦ (exists_topCat_realises_iff_consistent_of_towerNumber h hO).2 hr)
     fun _ ⟨_, hX⟩ ↦ valid.consistent hX
   rwa [card_consistent, card_consistent_not_mem_nonNormalOpenRows] at this
 
@@ -201,22 +162,12 @@ variable (h : Cardinal.continuum.{0} = Cardinal.aleph 1)
 include h
 
 /-- **Completeness of the highlights study under the continuum hypothesis**, in every universe:
-a row other than the two non-normal open rows and the two rows that need Vaughan's space is
-realised by some topological space if and only if it satisfies the twenty clauses. -/
-theorem exists_topCat_realises_iff_consistent_of_ch {r : Row 11}
-    (hr : r ∉ nonNormalOpenRows ++ vaughanRows) :
+a row other than the two non-normal open rows is realised by some topological space if and only
+if it satisfies the twenty clauses. -/
+theorem exists_topCat_realises_iff_consistent_of_ch {r : Row 11} (hr : r ∉ nonNormalOpenRows) :
     (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r :=
   exists_topCat_realises_iff_consistent_of_towerNumber
     (towerNumber_eq_aleph_one_of_continuum_eq h) hr
-
-/-- **Completeness of the highlights study under the continuum hypothesis, given Vaughan's
-space**, in every universe: a row other than the two non-normal open rows is realised by some
-topological space if and only if it satisfies the twenty clauses. -/
-theorem exists_topCat_realises_iff_consistent_of_ch_of_vaughan (V : TopCat.{0})
-    (hV : Realises V vaughanRow) {r : Row 11} (hr : r ∉ nonNormalOpenRows) :
-    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r :=
-  exists_topCat_realises_iff_consistent_of_towerNumber_of_vaughan
-    (towerNumber_eq_aleph_one_of_continuum_eq h) V hV hr
 
 end ContinuumHypothesis
 

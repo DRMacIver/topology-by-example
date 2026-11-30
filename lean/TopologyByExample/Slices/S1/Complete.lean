@@ -112,7 +112,7 @@ example (X : Type u) [TopologicalSpace X] : ¬Realises X ![true, false, false, t
 spaces above it are the K-topology, the Sorgenfrey line, the Sorgenfrey plane and the Arens–Fort
 space, and the algorithm returns their disjoint sum. -/
 example : data.solve ![false, false, true, false, false, true] =
-    .witness ((((Expr.base 3).sum (.base 4)).sum (.base 5)).sum (.base 7)) := by
+    .witness ((((Expr.base 3).node (.base 4)).node (.base 5)).node (.base 7)) := by
   decide
 
 /-- So that sum is separable and Hausdorff, and neither first countable, second countable,
@@ -120,6 +120,6 @@ Lindelöf nor metrizable. -/
 example : Realises (((KTopology ⊕ SorgenfreyLine) ⊕ SorgenfreyLine × SorgenfreyLine) ⊕ ArensFort)
     ![false, false, true, false, false, true] :=
   data.realises_of_solve_eq_witness sumConjunctive library covers
-    (e := (((Expr.base 3).sum (.base 4)).sum (.base 5)).sum (.base 7)) (by decide)
+    (e := (((Expr.base 3).node (.base 4)).node (.base 5)).node (.base 7)) (by decide)
 
 end TopologyByExample.Slices.S1

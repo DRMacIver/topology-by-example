@@ -156,20 +156,20 @@ example (X : Type u) [TopologicalSpace X] :
 T₁, Hausdorff, Urysohn nor perfectly normal. The base spaces above it are `ω₁` and the two-point
 indiscrete space, and the algorithm returns their sum. -/
 example : data.solve ![false, false, false, false, true, true, true, true, false] =
-    .witness ((Expr.base 1).sum (.base 9)) := by
+    .witness ((Expr.base 1).node (.base 9)) := by
   decide +kernel
 
 /-- So the sum of `ω₁` and the two-point indiscrete space has that row. -/
 example : Realises (OmegaOne ⊕ WithTopology Bool ⊤)
     ![false, false, false, false, true, true, true, true, false] :=
   data.realises_of_solve_eq_witness sumConjunctive library covers
-    (e := (Expr.base 1).sum (.base 9)) (by decide +kernel)
+    (e := (Expr.base 1).node (.base 9)) (by decide +kernel)
 
 /-- A witnessed row: T₀ and normal, and none of the other seven properties. The base spaces above
 it are `ω₁`, the one-point compactification of the rational sequence topology and the Sierpiński
 space, and the algorithm returns their disjoint sum. -/
 example : data.solve ![true, false, false, false, false, false, true, false, false] =
-    .witness (((Expr.base 1).sum (.base 2)).sum (.base 8)) := by
+    .witness (((Expr.base 1).node (.base 2)).node (.base 8)) := by
   decide +kernel
 
 /-- So that sum is T₀ and normal, and neither T₁, Hausdorff, Urysohn, regular, completely regular,
@@ -177,6 +177,6 @@ completely normal nor perfectly normal. -/
 example : Realises ((OmegaOne ⊕ OnePoint RationalSequence) ⊕ Prop)
     ![true, false, false, false, false, false, true, false, false] :=
   data.realises_of_solve_eq_witness sumConjunctive library covers
-    (e := ((Expr.base 1).sum (.base 2)).sum (.base 8)) (by decide +kernel)
+    (e := ((Expr.base 1).node (.base 2)).node (.base 8)) (by decide +kernel)
 
 end TopologyByExample.Slices.S4

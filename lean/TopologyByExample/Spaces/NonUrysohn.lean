@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Separation.Regular
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
 # A countable Hausdorff space that is not Urysohn
@@ -50,6 +51,13 @@ compact.
 * `TopologyByExample.NonUrysohn.eq_of_continuous`: a continuous map to a Urysohn space agrees on
   the two poles.
 * `TopologyByExample.NonUrysohn.not_countablyCompactSpace`: the space is not countably compact.
+
+## Connectedness
+
+The space is totally disconnected
+(`TopologyByExample.NonUrysohn.instTotallyDisconnectedSpace`): its isolated points are clopen,
+and a set containing two points that are not isolated splits into two open pieces. Not being
+Urysohn, it is not totally separated.
 
 ## Tags
 
@@ -301,6 +309,35 @@ theorem not_countablyCompactSpace : ¬CountablyCompactSpace NonUrysohn := fun h 
   obtain ⟨U, hU, hmid⟩ := exists_mem_nhds_eventually_mid_notMem x
   obtain ⟨n, hn, hn'⟩ := ((hx.frequently hU).and_eventually hmid).exists
   exact hn' hn
+
+/-! ### Total disconnectedness -/
+
+/-- A set containing every isolated point is open. -/
+theorem isOpen_of_forall_iso_mem {U : Set NonUrysohn} (h : ∀ i n m, iso i n m ∈ U) : IsOpen U :=
+  isOpen_iff.2 ⟨fun i _ ↦ .of_forall fun _ m ↦ h i _ m, fun _ _ ↦ .of_forall fun _ i ↦ h i _ _⟩
+
+/-- The countable non-Urysohn space is totally disconnected. A preconnected set containing an
+isolated point is that point, since the point is clopen. A preconnected set with no isolated
+points and containing a point `x` lies in the union of the open sets `{x} ∪ I` and `{x}ᶜ`, where
+`I` is the set of isolated points; it meets both only in points of `I`, so it is `{x}`. -/
+instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace NonUrysohn := by
+  refine (totallyDisconnectedSpace_iff _).2 fun t _ ht x hx y hy ↦ ?_
+  by_cases hiso : ∃ i n m, iso i n m ∈ t
+  · obtain ⟨i, n, m, h⟩ := hiso
+    have hsub := ht.subset_isClopen ⟨isClosed_singleton_iso i n m, isOpen_singleton_iso i n m⟩
+      ⟨_, h, rfl⟩
+    exact (hsub hx).trans (hsub hy).symm
+  · simp only [not_exists] at hiso
+    by_contra hxy
+    obtain ⟨z, hzt, hz₁, hz₂⟩ := ht (insert x (range fun p : Bool × ℕ × ℕ ↦ iso p.1 p.2.1 p.2.2))
+      {x}ᶜ (isOpen_of_forall_iso_mem fun i n m ↦ .inr ⟨(i, n, m), rfl⟩)
+      (isOpen_of_forall_iso_mem fun i n m h ↦ hiso i n m (h ▸ hx)) (fun z _ ↦ by
+        by_cases h : z = x
+        · exact .inl (.inl h)
+        · exact .inr h) ⟨x, hx, mem_insert _ _⟩ ⟨y, hy, Ne.symm hxy⟩
+    rcases hz₁ with rfl | ⟨p, rfl⟩
+    · exact hz₂ rfl
+    · exact hiso _ _ _ hzt
 
 end NonUrysohn
 

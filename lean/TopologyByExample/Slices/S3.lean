@@ -494,7 +494,7 @@ weakly locally compact. The base spaces above it, other than the top one, are th
 discrete natural numbers and the Baire space, and the algorithm returns their sum. -/
 example : data.solveExcept openRows
     ![true, true, true, true, true, true, false, false, false, false, false] =
-      .witness (((Expr.base 5).sum (.base 7)).sum (.base 10)) := by
+      .witness (((Expr.base 5).node (.base 7)).node (.base 10)) := by
   decide +kernel
 
 end TopologyByExample.Slices.S3

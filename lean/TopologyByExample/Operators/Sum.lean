@@ -12,9 +12,11 @@ public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.PerfectlyNormal
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.Connectedness
 
 /-!
-# Countability properties, metrizability and separation axioms of a disjoint sum
+# Countability properties, metrizability, separation axioms and connectedness of a disjoint sum
 
 For each of first countability, second countability, separability, the Lindelöf property,
 metrizability and the Hausdorff property, the binary disjoint sum `X ⊕ Y` has the property if and
@@ -40,6 +42,14 @@ and metrizability, and the equivalences for the other five properties.
   `TopologyByExample.perfectlyNormalSpace_sum_iff`.
 * `TopologyByExample.SeparatedNhds.sum`: two sets of `X ⊕ Y` have disjoint open neighbourhoods if
   their traces on each summand do.
+* `TopologyByExample.not_preconnectedSpace_sum`, `TopologyByExample.not_pathPreconnectedSpace_sum`:
+  a sum of two nonempty spaces is neither connected nor path connected;
+  `TopologyByExample.locallyConnectedSpace_sum_iff`,
+  `TopologyByExample.locallyPathConnectedSpace_sum_iff`,
+  `TopologyByExample.totallyDisconnectedSpace_sum_iff`,
+  `TopologyByExample.totallySeparatedSpace_sum_iff`,
+  `TopologyByExample.zeroDimensionalSpace_sum_iff`: the other connectedness properties hold of a
+  sum if and only if they hold of both summands.
 
 ## Separation axioms
 
@@ -173,14 +183,6 @@ theorem t1Space_sum_iff : T1Space (X ⊕ Y) ↔ T1Space X ∧ T1Space Y :=
     fun ⟨_, _⟩ ↦ inferInstance⟩
 
 /-! ### T₂½ -/
-
-/-- A space is T₂½ if any two distinct points have neighbourhoods with disjoint closures. -/
-theorem t25Space_of_exists_nhds_disjoint_closure {Z : Type*} [TopologicalSpace Z]
-    (h : ∀ ⦃x y : Z⦄, x ≠ y → ∃ s ∈ 𝓝 x, ∃ t ∈ 𝓝 y, Disjoint (closure s) (closure t)) :
-    T25Space Z where
-  t2_5 _ _ hxy := by
-    obtain ⟨s, hs, t, ht, hst⟩ := h hxy
-    exact disjoint_of_disjoint_of_mem hst (mem_lift' hs) (mem_lift' ht)
 
 /-- The disjoint sum of two T₂½ spaces is T₂½. -/
 instance [T25Space X] [T25Space Y] : T25Space (X ⊕ Y) := by
@@ -344,5 +346,115 @@ theorem perfectlyNormalSpace_sum_iff :
     (IsEmbedding.inr (X := X)).isInducing.perfectlyNormalSpace⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
 
 end Separation
+
+/-! ### Connectedness properties -/
+
+section Connectedness
+
+open Set
+
+/-- A sum of two nonempty spaces is not preconnected: a preconnected set lies in one summand. -/
+theorem not_preconnectedSpace_sum [Nonempty X] [Nonempty Y] : ¬PreconnectedSpace (X ⊕ Y) :=
+  fun _ ↦ by
+    rcases Sum.isPreconnected_iff.1 (isPreconnected_univ (α := X ⊕ Y)) with
+      ⟨t, -, ht⟩ | ⟨t, -, ht⟩
+    · obtain ⟨x, -, hx⟩ := ht.subset (mem_univ (Sum.inr (Classical.arbitrary Y)))
+      exact Sum.inl_ne_inr hx
+    · obtain ⟨x, -, hx⟩ := ht.subset (mem_univ (Sum.inl (Classical.arbitrary X)))
+      exact Sum.inr_ne_inl hx
+
+/-- A sum of two nonempty spaces is not path preconnected. -/
+theorem not_pathPreconnectedSpace_sum [Nonempty X] [Nonempty Y] :
+    ¬PathPreconnectedSpace (X ⊕ Y) :=
+  fun _ ↦ not_preconnectedSpace_sum (X := X) (Y := Y) inferInstance
+
+/-- The image of a clopen set of `X` in `X ⊕ Y` is clopen. -/
+theorem isClopen_image_inl {s : Set X} (hs : IsClopen s) : IsClopen (Sum.inl '' s : Set (X ⊕ Y)) :=
+  ⟨IsClosedEmbedding.inl.isClosedMap _ hs.isClosed, IsOpenEmbedding.inl.isOpenMap _ hs.isOpen⟩
+
+/-- The image of a clopen set of `Y` in `X ⊕ Y` is clopen. -/
+theorem isClopen_image_inr {s : Set Y} (hs : IsClopen s) : IsClopen (Sum.inr '' s : Set (X ⊕ Y)) :=
+  ⟨IsClosedEmbedding.inr.isClosedMap _ hs.isClosed, IsOpenEmbedding.inr.isOpenMap _ hs.isOpen⟩
+
+/-- The sum of two locally connected spaces is locally connected. -/
+instance [LocallyConnectedSpace X] [LocallyConnectedSpace Y] : LocallyConnectedSpace (X ⊕ Y) :=
+  locallyConnectedSpace_iff_isTopologicalBasis_isOpen_isPreconnected.2 <| by
+    refine (IsTopologicalBasis.isOpen_isPreconnected (α := X)).sum
+      (IsTopologicalBasis.isOpen_isPreconnected (α := Y)) |>.of_isOpen_of_subset
+      (fun _ hs ↦ hs.1) ?_
+    rintro _ (⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩)
+    · exact ⟨IsOpenEmbedding.inl.isOpenMap _ hs.1,
+        hs.2.image _ continuous_inl.continuousOn⟩
+    · exact ⟨IsOpenEmbedding.inr.isOpenMap _ hs.1,
+        hs.2.image _ continuous_inr.continuousOn⟩
+
+/-- A sum of spaces is locally connected if and only if both summands are. -/
+theorem locallyConnectedSpace_sum_iff :
+    LocallyConnectedSpace (X ⊕ Y) ↔ LocallyConnectedSpace X ∧ LocallyConnectedSpace Y :=
+  ⟨fun _ ↦ ⟨(IsOpenEmbedding.inl (X := X) (Y := Y)).locallyConnectedSpace,
+      (IsOpenEmbedding.inr (X := X) (Y := Y)).locallyConnectedSpace⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A sum of spaces is locally path connected if and only if both summands are. -/
+theorem locallyPathConnectedSpace_sum_iff :
+    LocallyPathConnectedSpace (X ⊕ Y) ↔
+      LocallyPathConnectedSpace X ∧ LocallyPathConnectedSpace Y :=
+  ⟨fun _ ↦ ⟨(IsOpenEmbedding.inl (X := X) (Y := Y)).locallyPathConnectedSpace,
+      (IsOpenEmbedding.inr (X := X) (Y := Y)).locallyPathConnectedSpace⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A sum of spaces is totally disconnected if and only if both summands are. -/
+theorem totallyDisconnectedSpace_sum_iff :
+    TotallyDisconnectedSpace (X ⊕ Y) ↔ TotallyDisconnectedSpace X ∧ TotallyDisconnectedSpace Y :=
+  ⟨fun _ ↦ ⟨totallyDisconnectedSpace_of_injective (f := (Sum.inl : X → X ⊕ Y)) continuous_inl
+        Sum.inl_injective,
+      totallyDisconnectedSpace_of_injective (f := (Sum.inr : Y → X ⊕ Y)) continuous_inr
+        Sum.inr_injective⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The sum of two totally separated spaces is totally separated. -/
+instance [TotallySeparatedSpace X] [TotallySeparatedSpace Y] :
+    TotallySeparatedSpace (X ⊕ Y) :=
+  totallySeparatedSpace_iff_exists_isClopen.2 fun a b hab ↦ by
+    rcases a with x | y <;> rcases b with x' | y'
+    · obtain ⟨U, hU, hx, hx'⟩ :=
+        exists_isClopen_of_totally_separated fun h : x = x' ↦ hab (congrArg _ h)
+      exact ⟨Sum.inl '' U, isClopen_image_inl hU, mem_image_of_mem _ hx,
+        fun ⟨z, hz, e⟩ ↦ hx' (Sum.inl_injective e ▸ hz)⟩
+    · exact ⟨range Sum.inl, isClopen_range_inl, mem_range_self x,
+        fun ⟨_, e⟩ ↦ Sum.inl_ne_inr e⟩
+    · exact ⟨range Sum.inr, isClopen_range_inr, mem_range_self y,
+        fun ⟨_, e⟩ ↦ Sum.inr_ne_inl e⟩
+    · obtain ⟨U, hU, hy, hy'⟩ :=
+        exists_isClopen_of_totally_separated fun h : y = y' ↦ hab (congrArg _ h)
+      exact ⟨Sum.inr '' U, isClopen_image_inr hU, mem_image_of_mem _ hy,
+        fun ⟨z, hz, e⟩ ↦ hy' (Sum.inr_injective e ▸ hz)⟩
+
+/-- A sum of spaces is totally separated if and only if both summands are. -/
+theorem totallySeparatedSpace_sum_iff :
+    TotallySeparatedSpace (X ⊕ Y) ↔ TotallySeparatedSpace X ∧ TotallySeparatedSpace Y :=
+  ⟨fun _ ↦ ⟨totallySeparatedSpace_of_injective (f := (Sum.inl : X → X ⊕ Y)) continuous_inl
+        Sum.inl_injective,
+      totallySeparatedSpace_of_injective (f := (Sum.inr : Y → X ⊕ Y)) continuous_inr
+        Sum.inr_injective⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The sum of two zero-dimensional spaces is zero-dimensional: the images of the clopen sets of
+the summands form a base. -/
+instance [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] : ZeroDimensionalSpace (X ⊕ Y) :=
+  .of_isTopologicalBasis
+    (by
+      rintro _ (⟨s, hs, rfl⟩ | ⟨s, hs, rfl⟩)
+      exacts [isClopen_image_inl hs, isClopen_image_inr hs])
+    (isTopologicalBasis_isClopen.sum isTopologicalBasis_isClopen)
+
+/-- A sum of spaces is zero-dimensional if and only if both summands are. -/
+theorem zeroDimensionalSpace_sum_iff :
+    ZeroDimensionalSpace (X ⊕ Y) ↔ ZeroDimensionalSpace X ∧ ZeroDimensionalSpace Y :=
+  ⟨fun _ ↦ ⟨zeroDimensionalSpace_of_isInducing (IsEmbedding.inl (X := X) (Y := Y)).isInducing,
+      zeroDimensionalSpace_of_isInducing (IsEmbedding.inr (X := X) (Y := Y)).isInducing⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end Connectedness
 
 end TopologyByExample

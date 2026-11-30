@@ -78,7 +78,7 @@ theorem encode_injective : Function.Injective encode := by
   rintro (_ | _) (_ | _) h <;> simp_all [encode]
 
 /-- The space is countable. -/
-instance : Countable TwoLimitSequence := encode_injective.countable
+instance instCountable : Countable TwoLimitSequence := encode_injective.countable
 
 /-- No term of the sequence is a limit. -/
 @[simp] theorem nat_ne_lim (n : ℕ) (i : Bool) : nat n ≠ lim i := nofun
@@ -87,7 +87,7 @@ instance : Countable TwoLimitSequence := encode_injective.countable
 theorem nat_injective : Function.Injective nat := fun _ _ h ↦ nat.inj h
 
 /-- A set is open if, whenever it contains a limit, it contains all large natural numbers. -/
-instance : TopologicalSpace TwoLimitSequence where
+instance instTopologicalSpace : TopologicalSpace TwoLimitSequence where
   IsOpen U := ∀ i, lim i ∈ U → ∀ᶠ n in atTop, nat n ∈ U
   isOpen_univ := by simp
   isOpen_inter s t hs ht i hi := (hs i hi.1).and (ht i hi.2)
@@ -138,7 +138,7 @@ theorem tendsto_nat (i : Bool) : Tendsto nat atTop (𝓝 (lim i)) :=
   (hasBasis_nhds_lim i).tendsto_right_iff.2 fun N _ ↦ eventually_ge_atTop N
 
 /-- The space is first countable. -/
-instance : FirstCountableTopology TwoLimitSequence where
+instance instFirstCountableTopology : FirstCountableTopology TwoLimitSequence where
   nhds_generated_countable
     | nat n => by rw [nhds_nat]; infer_instance
     | lim i => (hasBasis_nhds_lim i).isCountablyGenerated
@@ -147,7 +147,7 @@ instance : FirstCountableTopology TwoLimitSequence where
 theorem secondCountableTopology : SecondCountableTopology TwoLimitSequence := inferInstance
 
 /-- Points are closed: the space is T₁. -/
-instance : T1Space TwoLimitSequence where
+instance instT1Space : T1Space TwoLimitSequence where
   t1 x := by
     rw [← isOpen_compl_iff]
     intro i _
@@ -156,7 +156,7 @@ instance : T1Space TwoLimitSequence where
     | lim j => exact Eventually.of_forall fun n h ↦ nat_ne_lim n j h
 
 /-- The space is compact: the sequence with one limit is compact, and one point remains. -/
-instance : CompactSpace TwoLimitSequence where
+instance instCompactSpace : CompactSpace TwoLimitSequence where
   isCompact_univ := by
     have : (univ : Set TwoLimitSequence) = insert (lim false) (range nat) ∪ {lim true} := by
       ext (_ | (_ | _)) <;> simp
@@ -173,7 +173,7 @@ theorem subset_singleton_of_isPreconnected {t : Set TwoLimitSequence} (ht : IsPr
   ht.subset_isClopen (isClopen_singleton_nat n) ⟨nat n, hn, rfl⟩
 
 /-- The space is totally disconnected. -/
-instance : TotallyDisconnectedSpace TwoLimitSequence where
+instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace TwoLimitSequence where
   isTotallyDisconnected_univ t _ ht := by
     intro x hx y hy
     cases x with

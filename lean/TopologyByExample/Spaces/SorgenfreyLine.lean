@@ -67,6 +67,12 @@ countability of compact sets and the failure of σ-compactness.
   `TopologyByExample.SorgenfreyLine.instHereditarilyLindelofSpace`: the Sorgenfrey line is
   hereditarily Lindelöf, and so (`instPerfectlyNormalSpace`) perfectly normal.
 
+## Connectedness
+
+The Sorgenfrey line is zero-dimensional
+(`TopologyByExample.SorgenfreyLine.instZeroDimensionalSpace`): the half-open intervals `[a, b)`
+are clopen and form a base.
+
 ## References
 
 * L. A. Steen and J. A. Seebach, *Counterexamples in Topology*, Example 51.
@@ -396,6 +402,14 @@ hereditarily Lindelöf. -/
 instance instPerfectlyNormalSpace : PerfectlyNormalSpace ℝₗ :=
   have : RegularSpace ℝₗ := regularSpace_of_t1Space_of_normalSpace
   perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
+
+/-- The Sorgenfrey line is zero-dimensional: the clopen intervals `[a, b)` with `a < b` form a
+neighbourhood base at `a`. -/
+instance instZeroDimensionalSpace : ZeroDimensionalSpace ℝₗ :=
+  zeroDimensionalSpace_iff_nhds_hasBasis_isClopen.2 fun x ↦
+    (nhds_basis_Ico x).to_hasBasis'
+      (fun y hy ↦ ⟨Ico x y, ⟨isClopen_Ico x y, left_mem_Ico.2 hy⟩, subset_rfl⟩)
+      fun _ hs ↦ hs.1.isOpen.mem_nhds hs.2
 
 end SorgenfreyLine
 
