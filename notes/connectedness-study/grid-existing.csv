@@ -1,0 +1,28 @@
+space,row (C PC LC LPC TD TS ZD),asserted cells (how),derived cells (by what),difficulty,confidence
+one-point-space,1111111,none (a one-point space is both discrete and indiscrete),LC LPC TD TS ZD from discrete; C from indiscrete; PC from C and LPC,trivial,high
+discrete-naturals,0011111,~C (two disjoint nonempty clopen singletons),LC LPC TD TS ZD from discrete; ~PC from ~C,trivial,high
+discrete-reals,0011111,~C (as above),as above,trivial,high
+rationals,0000111,ZD (Mathlib: countable and completely regular => zero-dimensional; or TotallyDisconnectedSpace Q instance),TS TD from ZD and T0; ~C ~LC from C&TD=>discrete and LC&TD=>discrete with ~discrete (discrete=>WLC and Q is not WLC),easy,high
+arens-fort-space,0000111,none if the theorem 'countable completely regular => zero-dimensional' is recorded (Arens-Fort is countable and completely regular),ZD TS TD; ~C ~LC via ~discrete (discrete=>FC; Arens-Fort is not FC),easy,high
+baire-space,0000111,none (countable-power transfer: a countable power of a zero-dimensional space is zero-dimensional),ZD TS TD; ~C ~LC via ~discrete (discrete=>WLC; Baire space is not WLC),easy,high
+double-arrow,0000111,ZD (the intervals [(a 1) (b 0)] are clopen),TS TD; ~C ~LC via ~discrete (discrete and compact => finite; needs ~finite or assert ~C directly),easy-medium,high
+omega-one,0000111,ZD (intervals (a b] are clopen in an ordinal),TS TD; ~C ~LC via ~discrete (discrete=>metrizable; omega-one is not),easy,high
+omega-one-power,0000111,none (countable-power transfer of ZD),as for baire-space (~discrete: not metrizable),easy,high
+sorgenfrey-line,0000111,ZD ([a b) clopen; Mathlib Counterexamples has TotallyDisconnectedSpace),TS TD; ~C ~LC via ~discrete (not metrizable),easy,high
+sorgenfrey-plane,0000111,none (product transfer of ZD),as above,easy,high
+rational-sequence-topology,0000111,ZD (basic neighbourhoods {x} plus a tail of irrationals converging to x are clopen and compact),TS TD; ~C ~LC via ~discrete (not metrizable),easy,high
+rational-sequence-compactification,0000111,ZD (or a one-point-compactification transfer: X WLC T2 TD => X* TD; then Mathlib's WLC & T2 & TD => ZD instance),TS TD; ~C ~LC via ~discrete,medium-easy,high
+stone-cech-naturals,0000111,TS (Mathlib: StoneCech of a discrete space is extremally disconnected; ED & T2 => TS instance),TD; ZD from compact & T2 & TD (Mathlib instance) as a theorem; ~C ~LC via ~discrete,easy,high
+franklin-rajagopalan-space,0000111,ZD (its basic neighbourhoods are compact clopen; depends on the Lean construction),TS TD; ~C ~LC via ~discrete (not metrizable),easy-medium,high
+franklin-rajagopalan-power,0000111,none (countable-power transfer of ZD),as above,easy,high
+franklin-rajagopalan-plus-compactification,0000111,none (sum transfers),as above,easy,high
+franklin-rajagopalan-power-plus-compactification,0000111,none (sum transfers),as above,easy,high
+mysior-space,0000110,TS (singletons of isolated points and the wedges U_x are clopen: Mysior.isClopen_wedge exists),TD; ~ZD from ZD=>completely regular (Mathlib instance) and the existing ~CR; ~C ~LC via ~discrete (discrete=>FC; Mysior is not FC),easy,high
+non-urysohn-space,0000100,TD (isolated points are clopen singletons; the non-isolated points form a discrete subspace),~TS from the new theorem 'totally separated => Urysohn' and existing ~Urysohn; ~ZD from ZD&T0=>TS; ~C ~LC via ~discrete (discrete=>WLC; it is not WLC),easy,high
+cofinite-naturals,1010000,C (two nonempty open sets meet); LC (every nonempty open set is an infinite cofinite space so connected); ~PC (Sierpinski's theorem: [0 1] is not a countable union of at least two disjoint nonempty closed sets),~LPC (C&LPC=>PC); ~TD ~TS ~ZD (C&TD=>discrete=>T2 and C&ZD=>LPC),medium (Sierpinski's theorem; not in Mathlib),high
+indiscrete-pair,1111001,none if the secondary property indiscrete is added (indiscrete => connected; LPC; ZD),PC from C&LPC; ~TD ~TS from ~T1,trivial,high
+k-topology,1000000,C ((-inf 0] and (0 inf) carry the usual topology and 0 is in the closure of (0 inf)); ~PC (paths are paths in R; the path components are (-inf 0] and (0 inf)); ~LC (at 0 the component of 0 in (-1/N 1/N)\K is (-1/N 0]),~LPC ~TD ~TS ~ZD,medium-easy,high
+lexicographic-square,1010000,C (dense complete order: existing theorem dense-complete-order-connected); LC (open order intervals are connected); ~PC (a path's image is an order interval containing uncountably many disjoint open vertical segments; their preimages are uncountably many disjoint nonempty open subsets of [0 1]),~LPC ~TD ~TS ~ZD,easy-medium,high
+sierpinski-space,1111000,C (two points: the only open sets are empty {1} and all); LPC (finite => Alexandrov discrete => LPC Mathlib instance),PC LC; ~TD ~TS from ~T1; ~ZD from ZD&T0=>TS=>T2 and ~T2,trivial,high
+omega-one-open-extension,1111000,none (new transfers: an open extension is path connected and locally path connected: t |-> p for t>0 is a path from x to p),C LC; ~TD ~TS from ~T1; ~ZD from ZD&T0=>TS=>T2 and ~T2,easy,high
+omega-one-power-open-extension,1111000,none (as above),as above,easy,high

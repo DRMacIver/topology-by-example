@@ -1,0 +1,42 @@
+row,connected,path-connected,locally-connected,locally-path-connected,totally-disconnected,totally-separated,zero-dimensional,t0,t1,t2,class,witness (product of base spaces),base row
+0000000000,0,0,0,0,0,0,0,0,0,0,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space × two-limit-sequence × lexicographic-square × comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+0000000100,0,0,0,0,0,0,0,1,0,0,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space × two-limit-sequence × lexicographic-square × comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+0000000110,0,0,0,0,0,0,0,1,1,0,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space × two-limit-sequence × lexicographic-square × comb-space × lexicographic-square-cone × cofinite-reals × unit-interval,
+0000000111,0,0,0,0,0,0,0,1,1,1,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space × lexicographic-square × comb-space × lexicographic-square-cone × unit-interval,
+0000001000,0,0,0,0,0,0,1,0,0,0,disconnected,discrete-naturals × rationals × indiscrete-pair,
+0000100110,0,0,0,0,1,0,0,1,1,0,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space × two-limit-sequence,yes
+0000100111,0,0,0,0,1,0,0,1,1,1,disconnected,discrete-naturals × rationals × mysior-space × non-urysohn-space,yes
+0000110111,0,0,0,0,1,1,0,1,1,1,disconnected,discrete-naturals × rationals × mysior-space,yes
+0000111111,0,0,0,0,1,1,1,1,1,1,disconnected,discrete-naturals × rationals,yes
+0010000000,0,0,1,0,0,0,0,0,0,0,disconnected,discrete-naturals × lexicographic-square × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+0010000100,0,0,1,0,0,0,0,1,0,0,disconnected,discrete-naturals × lexicographic-square × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+0010000110,0,0,1,0,0,0,0,1,1,0,disconnected,discrete-naturals × lexicographic-square × lexicographic-square-cone × cofinite-reals × unit-interval,
+0010000111,0,0,1,0,0,0,0,1,1,1,disconnected,discrete-naturals × lexicographic-square × lexicographic-square-cone × unit-interval,
+0011000000,0,0,1,1,0,0,0,0,0,0,disconnected,discrete-naturals × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+0011000100,0,0,1,1,0,0,0,1,0,0,disconnected,discrete-naturals × sierpinski-space × cofinite-reals × unit-interval,
+0011000110,0,0,1,1,0,0,0,1,1,0,disconnected,discrete-naturals × cofinite-reals × unit-interval,
+0011000111,0,0,1,1,0,0,0,1,1,1,disconnected,discrete-naturals × unit-interval,
+0011001000,0,0,1,1,0,0,1,0,0,0,disconnected,discrete-naturals × indiscrete-pair,
+0011111111,0,0,1,1,1,1,1,1,1,1,disconnected,discrete-naturals,yes
+1000000000,1,0,0,0,0,0,0,0,0,0,"connected, not path connected",lexicographic-square × comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+1000000100,1,0,0,0,0,0,0,1,0,0,"connected, not path connected",lexicographic-square × comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+1000000110,1,0,0,0,0,0,0,1,1,0,"connected, not path connected",lexicographic-square × comb-space × lexicographic-square-cone × cofinite-reals × unit-interval,
+1000000111,1,0,0,0,0,0,0,1,1,1,"connected, not path connected",lexicographic-square × comb-space × lexicographic-square-cone × unit-interval,
+1010000000,1,0,1,0,0,0,0,0,0,0,"connected, not path connected",lexicographic-square × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+1010000100,1,0,1,0,0,0,0,1,0,0,"connected, not path connected",lexicographic-square × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+1010000110,1,0,1,0,0,0,0,1,1,0,"connected, not path connected",lexicographic-square × lexicographic-square-cone × cofinite-reals × unit-interval,
+1010000111,1,0,1,0,0,0,0,1,1,1,"connected, not path connected",lexicographic-square × lexicographic-square-cone × unit-interval,yes
+1100000000,1,1,0,0,0,0,0,0,0,0,path connected,comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+1100000100,1,1,0,0,0,0,0,1,0,0,path connected,comb-space × lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+1100000110,1,1,0,0,0,0,0,1,1,0,path connected,comb-space × lexicographic-square-cone × cofinite-reals × unit-interval,
+1100000111,1,1,0,0,0,0,0,1,1,1,path connected,comb-space × lexicographic-square-cone × unit-interval,yes
+1110000000,1,1,1,0,0,0,0,0,0,0,path connected,lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+1110000100,1,1,1,0,0,0,0,1,0,0,path connected,lexicographic-square-cone × sierpinski-space × cofinite-reals × unit-interval,
+1110000110,1,1,1,0,0,0,0,1,1,0,path connected,lexicographic-square-cone × cofinite-reals × unit-interval,
+1110000111,1,1,1,0,0,0,0,1,1,1,path connected,lexicographic-square-cone × unit-interval,yes
+1111000000,1,1,1,1,0,0,0,0,0,0,path connected,sierpinski-space × cofinite-reals × unit-interval × indiscrete-pair,
+1111000100,1,1,1,1,0,0,0,1,0,0,path connected,sierpinski-space × cofinite-reals × unit-interval,yes
+1111000110,1,1,1,1,0,0,0,1,1,0,path connected,cofinite-reals × unit-interval,yes
+1111000111,1,1,1,1,0,0,0,1,1,1,path connected,unit-interval,yes
+1111001000,1,1,1,1,0,0,1,0,0,0,path connected,indiscrete-pair,yes
+1111111111,1,1,1,1,1,1,1,1,1,1,path connected,one-point-space,yes

@@ -1,0 +1,14 @@
+key,hypotheses,conclusion,in pi-Base projection,Lean
+path-connected-implies-connected,PC,C,yes,Mathlib PathConnectedSpace.connectedSpace (empty case trivial)
+locally-path-connected-implies-locally-connected,LPC,LC,yes,Mathlib instance (LocallyPathConnected.lean:200)
+totally-separated-implies-totally-disconnected,TS,TD,yes,Mathlib TotallySeparatedSpace.totallyDisconnectedSpace
+totally-disconnected-implies-t1,TD,T1,yes,"new, easy: components are closed (isClosed_connectedComponent)"
+totally-separated-implies-t2,TS,T2,yes,Mathlib TotallySeparatedSpace.t2Space
+t2-implies-t1,T2,T1,yes,existing content theorem
+t1-implies-t0,T1,T0,yes,existing content theorem
+connected-locally-path-connected-implies-path-connected,C & LPC,PC,yes,Mathlib pathConnectedSpace_iff_connectedSpace (empty case trivial)
+connected-totally-disconnected-implies-discrete--discrete-implies-locally-connected,C & TD,LC,yes,chain via secondary discrete: Mathlib subsingleton_of_preconnected_totallyDisconnected; DiscreteTopology.toLocallyConnectedSpace
+locally-connected-totally-disconnected-implies-discrete--discrete-implies-zero-dimensional,LC & TD,ZD,yes,chain via secondary discrete: new easy (components open singletons); Mathlib instance ZD of discrete
+zero-dimensional-t0-implies-totally-separated,ZD & T0,TS,yes,Mathlib instance (TotallyDisconnected.lean:379)
+connected-zero-dimensional-implies-indiscrete--indiscrete-implies-locally-path-connected,C & ZD,LPC,no (new),chain via new secondary indiscrete: new easy (only clopens are empty and whole); Mathlib IndiscreteTopology.toAlexandrovDiscrete + AlexandrovDiscrete.locallyPathConnectedSpace
+locally-connected-zero-dimensional-implies-locally-path-connected,LC & ZD,LPC,no (new),"new, easy-medium: components are open, clopen and zero-dimensional, hence indiscrete"

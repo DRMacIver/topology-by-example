@@ -1,0 +1,14 @@
+index,row,connected,path-connected,locally-connected,locally-path-connected,totally-disconnected,totally-separated,zero-dimensional,t0,t1,t2,space,status
+0,1111111111,1,1,1,1,1,1,1,1,1,1,one-point-space,existing
+1,0011111111,0,0,1,1,1,1,1,1,1,1,discrete-naturals,existing
+2,0000111111,0,0,0,0,1,1,1,1,1,1,rationals,existing
+3,0000110111,0,0,0,0,1,1,0,1,1,1,mysior-space,existing
+4,0000100111,0,0,0,0,1,0,0,1,1,1,non-urysohn-space,existing
+5,0000100110,0,0,0,0,1,0,0,1,1,0,two-limit-sequence,new
+6,1010000111,1,0,1,0,0,0,0,1,1,1,lexicographic-square,existing
+7,1100000111,1,1,0,0,0,0,0,1,1,1,comb-space,new
+8,1110000111,1,1,1,0,0,0,0,1,1,1,lexicographic-square-cone,new
+9,1111000100,1,1,1,1,0,0,0,1,0,0,sierpinski-space,existing
+10,1111000110,1,1,1,1,0,0,0,1,1,0,cofinite-reals,new
+11,1111000111,1,1,1,1,0,0,0,1,1,1,unit-interval,new
+12,1111001000,1,1,1,1,0,0,1,0,0,0,indiscrete-pair,existing
