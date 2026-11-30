@@ -1,0 +1,65 @@
+# Full book-property and source-space inventory
+
+Status: active, 2026-11-30. Supersedes the first-pass scope of `plan.md`.
+
+## Completion target
+
+Account for all 61 book chart columns on every existing space and every space
+represented in the pinned π-Base and second-edition Steen–Seebach layers.
+Five bundled separation columns may be conjunctions of canonical properties.
+Include countability and the other three cardinality predicates, without requiring
+a general cardinal-invariants framework. Additional π-Base properties are excluded.
+Family and homeomorphism identifications require explicit coverage accounting;
+generic book constructions must be accounted for rather than silently omitted.
+
+Every settled entry requires Lean verification. After reasonable effort an
+unresolved entry is recorded as an open problem and work proceeds, as the owner
+explicitly instructed for this goal. Records must distinguish a mathematical
+question from a known result whose formalisation remains incomplete; they must
+never imply novelty or present an unproved assertion as verified.
+
+Completion requires a source-column mapping, source-space coverage accounting,
+complete rows (including documented unresolved entries), exposition and source
+provenance, generated checks, clean Lean build and lint, Python checks, strict
+site build, publication and successful CI. Existing studies must remain valid.
+
+## Starting point and work order
+
+The starting checkout is clean at f1c3f1c. The roadmap records 183 rows and
+44 main properties, confirmed by fresh `content check` (8,047 Lean cells and
+five documented open cells). `remaining --all --format json` confirms 57 source
+records not yet covered and one staged space. No added property is promoted to main
+before its existing-row coverage is ready.
+
+1. Formalise missing definitions and common implications, with staged records.
+   Initial parcels: metacompactness/countable metacompactness; cardinal predicates.
+2. Audit the remaining seven topological columns against source definitions,
+   particularly fully normal/fully T4 terminology and empty-space conventions.
+3. Settle expanded columns on existing rows, integrating complete property groups.
+4. Import remaining source spaces with the expanded vocabulary; reassess family
+   instances whenever new properties distinguish formerly identical rows.
+5. Audit every source column and source space against the published grid.
+
+## Auditable inventories
+
+`book-column-coverage.csv` accounts for each of the 61 chart columns in source
+order: 43 existing main definitions, five conjunctions, countability currently
+secondary, and twelve missing definitions. Expressions include `book_bundles`
+from canonical records; in particular semiregularity and extremal disconnectedness
+require T2 when interpreting the book. This inventory records definition coverage,
+not completed proof coverage on all rows.
+
+`source-space-worklist.csv` is the initial snapshot of `remaining --all --format
+json`, including existing, staged and missing source records. Counts in its last
+two columns refer only to the old 44-property vocabulary and must not be read as
+completion of the expanded goal. Generic book examples remain visible for review.
+
+## Active parcels
+
+- `covering_properties`: definitions and basic implications for metacompactness
+  and countable metacompactness; Wip Lean and staging/theory/covering-properties.
+- `cardinality_properties`: three new cardinal predicates, invariance and basic
+  implications; Wip Lean and staging/theory/cardinality-properties.
+
+This note was written by Codex (OpenAI's AI system) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.

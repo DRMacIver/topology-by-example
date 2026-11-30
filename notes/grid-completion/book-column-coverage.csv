@@ -1,0 +1,62 @@
+book_column,canonical_expression,inventory_status
+t0,t0,existing-main
+t1,t1,existing-main
+t2,t2,existing-main
+t2-half,urysohn,existing-main
+t3,regular,existing-main
+t3-half,completely-regular,existing-main
+t4,normal,existing-main
+t5,completely-normal,existing-main
+urysohn,functionally-hausdorff,existing-main
+semiregular,semiregular & t2,existing-main
+regular,regular & t1,existing-conjunction
+completely-regular,completely-regular & t1,existing-conjunction
+normal,normal & t1,existing-conjunction
+completely-normal,completely-normal & t1,existing-conjunction
+perfectly-normal,perfectly-normal & t1,existing-conjunction
+compact,compact,existing-main
+sigma-compact,sigma-compact,existing-main
+lindelof,lindelof,existing-main
+countably-compact,countably-compact,existing-main
+sequentially-compact,sequentially-compact,existing-main
+weakly-countably-compact,limit-point-compact,existing-main
+pseudocompact,pseudocompact,existing-main
+locally-compact,weakly-locally-compact,existing-main
+strongly-locally-compact,locally-relatively-compact,existing-main
+sigma-locally-compact,sigma-locally-compact,existing-main
+separable,separable,existing-main
+second-countable,second-countable,existing-main
+first-countable,first-countable,existing-main
+countable-chain-condition,countable-chain-condition,existing-main
+paracompact,paracompact,existing-main
+metacompact,,definition-needed
+countably-paracompact,countably-paracompact,existing-main
+countably-metacompact,,definition-needed
+fully-normal,,definition-needed
+fully-t4,,definition-needed
+connected,connected,existing-main
+path-connected,path-connected,existing-main
+arc-connected,,definition-needed
+hyperconnected,hyperconnected,existing-main
+ultraconnected,ultraconnected,existing-main
+locally-connected,locally-connected,existing-main
+locally-path-connected,locally-path-connected,existing-main
+locally-arc-connected,,definition-needed
+biconnected,,definition-needed
+has-dispersion-point,,definition-needed
+totally-path-disconnected,totally-path-disconnected,existing-main
+totally-disconnected,totally-disconnected,existing-main
+totally-separated,totally-separated,existing-main
+extremally-disconnected,extremally-disconnected & t2,existing-main
+zero-dimensional,zero-dimensional,existing-main
+scattered,scattered,existing-main
+discrete,discrete,existing-main
+metrizable,metrizable,existing-main
+sigma-locally-finite-base,,definition-needed
+topologically-complete,completely-metrizable,existing-main
+second-category,second-category,existing-main
+countable,countable,existing-secondary
+cardinality-less-than-c,,definition-needed
+cardinality-c,,definition-needed
+cardinality-at-most-2-to-c,,definition-needed
+strongly-connected,strongly-connected,existing-main

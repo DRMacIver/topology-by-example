@@ -32,6 +32,15 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 
 ## 2. Current phase: complete the grid
 
+**Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
+on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base
+spaces. The former 44-property first pass below is historical scope, not the
+completion target. Include the nine deferred topological properties and all four
+cardinality predicates; bundled separation columns may be explicit conjunctions.
+Additional π-Base properties are outside this goal. See
+`notes/grid-completion/full-inventory.md` for the current execution record.
+
+
 **No new study until the grid is complete.** The current phase imports every space of π-Base and of the book that we
 lack and settles every cell, basics first rather than exotic witnesses; cells that cannot be resolved become recorded
 open questions. Spaces matter more than properties: the first pass covers all spaces against the book's chart
