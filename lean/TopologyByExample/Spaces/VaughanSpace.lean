@@ -5,11 +5,19 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Connected.LocallyPathConnected
+public import Mathlib.Topology.InductiveDimension.Classes
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Vaughan's space
@@ -356,7 +364,6 @@ theorem isOpen_basic {x : VaughanSpace} {k : OmegaOne × ℕ} (hk : IsIndex x k)
     let ⟨_, hk', hs⟩ := exists_basic_subset hk hy
     (hasBasis_nhds _).mem_of_superset hk' hs
 
-
 /-! ### Separation: the basic neighbourhoods are clopen -/
 
 theorem isClosed_of_forall {s : Set VaughanSpace}
@@ -516,7 +523,6 @@ instance instFirstCountableTopology : FirstCountableTopology VaughanSpace :=
     ((countable_Iic (rank x)).prod countable_univ).mono fun _ hk ↦
       mem_prod.2 ⟨mem_Iic.2 (hk.elim (fun h ↦ h ▸ bot_le) le_of_lt), mem_univ _⟩⟩⟩
 
-
 /-- `T₃.₅`, by Mathlib's instance for zero-dimensional `T₀` spaces; recorded for reference. -/
 example : T35Space VaughanSpace := inferInstance
 
@@ -641,7 +647,6 @@ theorem not_separableSpace : ¬SeparableSpace VaughanSpace := fun _ ↦ by
   rw [hdense.closure_eq] at this
   exact (lt_succ α).not_ge (this (mem_univ (pt (succ α) 0)))
 
-
 /-! ### Not normal -/
 
 theorem tipColour_eq_true_iff {α : OmegaOne} : tipColour α = true ↔ toOrd α % 2 = 0 ∧ α ≠ ⊥ := by
@@ -745,7 +750,6 @@ theorem not_normalSpace : ¬NormalSpace VaughanSpace := fun _ ↦ by
   obtain ⟨z, hzV, hzW⟩ := mem_closure_iff_nhds.1 h₂ V (hVo.mem_nhds (hUV h₁))
   exact disjoint_left.1 hVW hzV hzW
 
-
 /-! ### Consequences
 
 The remaining values follow from the facts above by general theorems; we record them here. -/
@@ -816,6 +820,90 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace VaughanSpace := fun 
 /-- Vaughan's space is not locally path connected, since it is not locally connected. -/
 theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace VaughanSpace := fun _ ↦
   not_locallyConnectedSpace inferInstance
+
+end VaughanSpace
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Order
+open scoped TopologyByExample
+
+/-! ### Vaughan's space -/
+
+namespace VaughanSpace
+
+open OmegaOne
+
+/-- **Vaughan's space does not satisfy the countable chain condition**: the singletons of the
+points `pt (succ α) 0`, for countable ordinals `α`, are uncountably many disjoint nonempty open
+sets. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set VaughanSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable := by
+  intro h
+  let f : OmegaOne → Set VaughanSpace := fun α ↦ {pt (succ α) 0}
+  have hpt {a b : OmegaOne} (hab : pt (succ a) 0 = pt (succ b) 0) : a = b := by
+    simp only [pt.injEq, and_true] at hab
+    exact succ_injective hab
+  have hf : Function.Injective f := fun a b hab ↦ hpt (singleton_injective hab)
+  have hopen (α : OmegaOne) : IsOpen (f α) := by
+    change IsOpen {pt (succ α) 0}
+    rw [← basic_pt_of_not_isSuccLimit (not_isSuccLimit_succ α) 0 (⊥, 0)]
+    exact isOpen_basic (isIndex_bot _ _)
+  have hc := h (range f) (by rintro _ ⟨α, rfl⟩; exact ⟨hopen α, singleton_nonempty _⟩) (by
+    rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ hne
+    exact disjoint_singleton.2 fun heq ↦ hne (by rw [hpt heq]))
+  exact not_countable_univ (by simpa using hc.preimage hf)
+
+/-- **Vaughan's space is scattered.** In a nonempty set take the least rank `α` of its points. A
+point `pt α i` of the set is isolated in it, since its basic neighbourhood `basic (pt α i) (⊥, 0)`
+has no other point of rank at most `α`. Otherwise any point of rank `α` of the set is: its basic
+neighbourhood `basic x (⊥, 0)` has its points of rank at most `α`, and those of rank `α` other than
+`x` are points `pt α j`, or (for `x = top α b`) the other top point, of the other colour. -/
+instance instScatteredSpace : ScatteredSpace VaughanSpace := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  obtain ⟨_, ⟨x, hxs, rfl⟩, hmin⟩ := wellFounded_lt.has_min _ (hs.image rank)
+  have hrank : ∀ y ∈ s, rank y ≤ rank x → rank y = rank x := fun y hy hle ↦
+    le_antisymm hle (not_lt.1 (hmin _ ⟨y, hy, rfl⟩))
+  have hbasic (z : VaughanSpace) : basic z (⊥, 0) ∈ 𝓝 z :=
+    (hasBasis_nhds z).mem_of_mem (isIndex_bot z 0)
+  by_cases hp : ∃ i, pt (rank x) i ∈ s
+  · obtain ⟨i, hi⟩ := hp
+    refine ⟨_, hi, _, hbasic _, ?_⟩
+    rintro y ⟨hyb, hys⟩
+    obtain ⟨δ, rfl⟩ := exists_pt_of_mem_basic_pt hyb
+    have hδ : δ = rank x := hrank _ hys (rank_le_of_mem_basic (x := pt (rank x) i) hyb)
+    rw [hδ]
+    rfl
+  push Not at hp
+  refine ⟨x, hxs, _, hbasic x, ?_⟩
+  rintro y ⟨hyb, hys⟩
+  have hy : rank y = rank x := hrank y hys (rank_le_of_mem_basic hyb)
+  cases x with
+  | pt β i => exact absurd hxs (hp i)
+  | tip β hβ =>
+    rcases hyb with rfl | ⟨j, rfl, -⟩
+    · rfl
+    · exact absurd hys (hp j)
+  | top μ hμ b =>
+    obtain ⟨-, -, hcol, -⟩ := hyb
+    cases y with
+    | pt δ j =>
+      change δ = μ at hy
+      subst hy
+      exact absurd hys (hp j)
+    | tip δ hδ =>
+      change δ = μ at hy
+      subst hy
+      exact absurd hμ hδ
+    | top ν hν c =>
+      change ν = μ at hy
+      subst hy
+      change c = b at hcol
+      subst hcol
+      rfl
 
 end VaughanSpace
 

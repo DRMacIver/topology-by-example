@@ -12,9 +12,17 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The cone over the lexicographic square
@@ -384,6 +392,28 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace ConeLexicographicSqu
 /-- The cone is not perfectly normal, since it is not completely normal. -/
 theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace ConeLexicographicSquare := fun _ ↦
   not_completelyNormalSpace inferInstance
+
+end ConeLexicographicSquare
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+open scoped NNReal
+
+/-! ### The cone over the lexicographic square -/
+
+namespace ConeLexicographicSquare
+
+/-- The cone over the lexicographic square does not satisfy the countable chain condition: it
+contains the product of the square with `[0, 1)` as an open subspace, and the square does not. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set ConeLexicographicSquare), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable :=
+  not_countableChainCondition_of_isOpenEmbedding OnePoint.isOpenEmbedding_coe <|
+    not_countableChainCondition_of_surjective continuous_fst Prod.fst_surjective
+      LexicographicSquare.not_countableChainCondition
 
 end ConeLexicographicSquare
 

@@ -58,6 +58,16 @@ and only if `X` is, and `X` is Lindelöf or countably compact if `ℕ → X` is.
 
 (The companion statement for compactness, `TopologyByExample.compactSpace_pi_nat_iff`, is in
 `TopologyByExample.Theorems.Compactness`.)
+* The further properties: `TopologyByExample.functionallyHausdorffSpace_pi_nat_iff`,
+  `TopologyByExample.semiregularSpace_pi_nat`,
+  `TopologyByExample.pseudocompactSpace_of_pseudocompactSpace_pi_nat`,
+  `TopologyByExample.isCompletelyMetrizableSpace_pi_nat_iff`,
+  `TopologyByExample.not_isMeagre_univ_of_pi_nat`,
+  `TopologyByExample.preirreducibleSpace_pi_nat_iff` (and its ultraconnected and strongly connected
+  relatives), `TopologyByExample.scatteredSpace_pi_nat_iff`,
+  `TopologyByExample.discreteTopology_pi_nat_iff`,
+  `TopologyByExample.totallyPathDisconnectedSpace_pi_nat_iff`,
+  `TopologyByExample.ccc_of_ccc_pi_nat`.
 
 ## Separation axioms
 
@@ -338,5 +348,186 @@ theorem zeroDimensionalSpace_pi_nat_iff :
     fun _ ↦ inferInstance⟩
 
 end PiNatConnectedness
+
+end TopologyByExample
+
+/-! ### Functional Hausdorffness and semiregularity -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The countable power `ℕ → X` is functionally Hausdorff if and only if `X` is. -/
+theorem functionallyHausdorffSpace_pi_nat_iff :
+    FunctionallyHausdorffSpace (ℕ → X) ↔ FunctionallyHausdorffSpace X :=
+  ⟨fun _ ↦ .of_injective_continuous isEmbedding_const_pi_nat.injective
+    isEmbedding_const_pi_nat.continuous, fun _ ↦ inferInstance⟩
+
+/-- The countable power of a semiregular space is semiregular. -/
+theorem semiregularSpace_pi_nat [SemiregularSpace X] : SemiregularSpace (ℕ → X) :=
+  inferInstance
+
+end TopologyByExample
+
+/-! ### Limit point compactness, pseudocompactness and local relative compactness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- If the countable power `ℕ → X` is pseudocompact, so is `X`. -/
+theorem pseudocompactSpace_of_pseudocompactSpace_pi_nat [PseudocompactSpace (ℕ → X)] :
+    PseudocompactSpace X := by
+  rcases isEmpty_or_nonempty X with hX | hX
+  · infer_instance
+  · exact .of_surjective (continuous_apply 0) fun x ↦ ⟨fun _ ↦ x, rfl⟩
+
+end TopologyByExample
+
+/-! ### Complete metrizability and second category -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The countable power `ℕ → X` is completely metrizable if and only if `X` is: `X` is a closed
+subspace of its countable power (the constant sequences). -/
+theorem isCompletelyMetrizableSpace_pi_nat_iff :
+    IsCompletelyMetrizableSpace (ℕ → X) ↔ IsCompletelyMetrizableSpace X := by
+  refine ⟨fun _ ↦ IsClosedEmbedding.IsCompletelyMetrizableSpace ⟨isEmbedding_const_pi_nat, ?_⟩,
+    fun _ ↦ inferInstance⟩
+  have : T2Space X := isEmbedding_const_pi_nat.t2Space
+  have : range (fun x : X ↦ fun _ : ℕ ↦ x) = ⋂ n : ℕ, {g : ℕ → X | g n = g 0} := by
+    ext g
+    simp only [mem_range, mem_iInter, mem_ofPred_eq]
+    exact ⟨by rintro ⟨x, rfl⟩ _; rfl, fun h ↦ ⟨g 0, funext fun n ↦ (h n).symm⟩⟩
+  rw [this]
+  exact isClosed_iInter fun n ↦ isClosed_eq (continuous_apply n) (continuous_apply 0)
+
+/-- If the countable power `ℕ → X` is of second category in itself, so is `X`. -/
+theorem not_isMeagre_univ_of_pi_nat (h : ¬IsMeagre (univ : Set (ℕ → X))) :
+    ¬IsMeagre (univ : Set X) := fun hX ↦ by
+  have hc : Continuous fun g : ℕ → X ↦ g 0 := continuous_apply 0
+  have ho : IsOpenMap fun g : ℕ → X ↦ g 0 := isOpenMap_eval 0
+  exact h (by simpa using hX.preimage_of_isOpenMap hc ho)
+
+end TopologyByExample
+
+/-! ### Hyperconnectedness, ultraconnectedness and strong connectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Countable powers -/
+
+section CountablePower
+
+omit [TopologicalSpace X] in
+/-- The evaluation at `0` maps `ℕ → X` onto `X`. -/
+private theorem surjective_eval_zero : Function.Surjective fun f : ℕ → X ↦ f 0 :=
+  fun x ↦ ⟨fun _ ↦ x, rfl⟩
+
+/-- The countable power `ℕ → X` is hyperconnected if and only if `X` is. -/
+theorem preirreducibleSpace_pi_nat_iff : PreirreducibleSpace (ℕ → X) ↔ PreirreducibleSpace X := by
+  refine ⟨fun _ ↦ ?_, fun _ ↦ inferInstance⟩
+  exact surjective_eval_zero.preirreducibleSpace (continuous_apply 0)
+
+/-- The countable power `ℕ → X` is ultraconnected if and only if `X` is. -/
+theorem ultraconnectedSpace_pi_nat_iff : UltraconnectedSpace (ℕ → X) ↔ UltraconnectedSpace X :=
+  ⟨fun _ ↦ ultraconnectedSpace_of_surjective surjective_eval_zero (continuous_apply 0),
+    fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is strongly connected if and only if `X` is. -/
+theorem stronglyConnectedSpace_pi_nat_iff :
+    StronglyConnectedSpace (ℕ → X) ↔ StronglyConnectedSpace X :=
+  ⟨fun _ ↦ stronglyConnectedSpace_of_surjective surjective_eval_zero (continuous_apply 0),
+    fun _ ↦ inferInstance⟩
+
+end CountablePower
+
+end TopologyByExample
+
+/-! ### Discreteness, scatteredness, extremal disconnectedness and total path disconnectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Countable powers -/
+
+section Power
+
+/-- The countable power `ℕ → X` is scattered if and only if `X` has at most one point. If `a ≠ b`
+in `X`, the sequences with values in `{a, b}` form a nonempty set without isolated points:
+changing one far-out coordinate of such a sequence gives nearby ones. -/
+theorem scatteredSpace_pi_nat_iff : ScatteredSpace (ℕ → X) ↔ Subsingleton X := by
+  classical
+  refine ⟨fun _ ↦ ⟨fun a b ↦ ?_⟩, fun _ ↦ inferInstance⟩
+  by_contra hab
+  let S : Set (ℕ → X) := {f | ∀ n, f n = a ∨ f n = b}
+  let sw : X → X := fun z ↦ if z = a then b else a
+  have hsw : ∀ z, sw z ≠ z := fun z ↦ by
+    by_cases hz : z = a
+    · simp [sw, hz, Ne.symm hab]
+    · simp [sw, hz, Ne.symm hz]
+  have hswS : ∀ z, sw z = a ∨ sw z = b := fun z ↦ by
+    by_cases hz : z = a
+    · simp [sw, hz]
+    · simp [sw, hz]
+  obtain ⟨f, hf, U, hU, hUS⟩ :=
+    ScatteredSpace.exists_isolated (s := S) ⟨fun _ ↦ a, fun _ ↦ Or.inl rfl⟩
+  let g : ℕ → ℕ → X := fun k ↦ update f k (sw (f k))
+  have hg : Tendsto g atTop (𝓝 f) := tendsto_pi_nhds.2 fun i ↦
+    tendsto_const_nhds.congr' ((eventually_ne_atTop i).mono fun k hk ↦
+      (update_of_ne hk.symm _ _).symm)
+  obtain ⟨k, hk⟩ := (hg.eventually hU).exists
+  have hgS : g k ∈ S := fun i ↦ by
+    by_cases hi : i = k
+    · subst hi
+      simpa [g] using hswS (f i)
+    · simpa [g, update_of_ne hi] using hf i
+  have hgf : g k = f := hUS ⟨hk, hgS⟩
+  exact hsw (f k) (by simpa [g] using congrFun hgf k)
+
+/-- The countable power `ℕ → X` is discrete if and only if `X` has at most one point. -/
+theorem discreteTopology_pi_nat_iff : DiscreteTopology (ℕ → X) ↔ Subsingleton X :=
+  ⟨fun _ ↦ scatteredSpace_pi_nat_iff.1 inferInstance, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is totally path disconnected if and only if `X` is. -/
+theorem totallyPathDisconnectedSpace_pi_nat_iff :
+    TotallyPathDisconnectedSpace (ℕ → X) ↔ TotallyPathDisconnectedSpace X :=
+  ⟨fun _ ↦ TotallyPathDisconnectedSpace.of_injective (f := fun x : X ↦ fun _ : ℕ ↦ x)
+    (fun _ _ h ↦ congrFun h 0) (continuous_pi fun _ ↦ continuous_id), fun _ ↦ inferInstance⟩
+
+end Power
+
+end TopologyByExample
+
+/-! ### Paracompactness, countable paracompactness and the countable chain condition -/
+
+namespace TopologyByExample
+
+open Set Function Topology
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- If the countable power `X^ℕ` satisfies the countable chain condition, so does `X`. -/
+theorem ccc_of_ccc_pi_nat
+    (h : ∀ S : Set (Set (ℕ → X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable :=
+  ccc_of_continuous_surjective (continuous_apply 0) (fun x ↦ ⟨fun _ ↦ x, rfl⟩) h
 
 end TopologyByExample

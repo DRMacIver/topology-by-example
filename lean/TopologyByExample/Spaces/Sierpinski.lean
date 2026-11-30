@@ -8,8 +8,16 @@ module
 public import Mathlib.Topology.Order
 public import Mathlib.Topology.Order.LowerUpperTopology
 public import Mathlib.Topology.Separation.Hausdorff
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Sierpiński space is not Hausdorff
@@ -77,3 +85,20 @@ theorem locallyPathConnectedSpace : LocallyPathConnectedSpace Prop :=
   locallyPathConnectedSpace_of_forall_specializes True true_specializes
 
 end TopologyByExample.Sierpinski
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace Sierpinski
+
+/-- The Sierpiński space is hyperconnected: its open point `True` lies in every nonempty open
+set. -/
+theorem preirreducibleSpace : PreirreducibleSpace Prop :=
+  preirreducibleSpace_of_forall_specializes True true_specializes
+
+end Sierpinski
+
+end TopologyByExample

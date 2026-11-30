@@ -10,8 +10,16 @@ public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Metrizable.Basic
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The K-topology on the real line
@@ -420,6 +428,108 @@ theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace KTopology := fun h �
       · exact .inr h)
     ⟨_, h0V, by simpa using hk0⟩ ⟨toReal.symm p, hpV, by simpa using hn⟩
   exact lt_asymm (show toReal z < _ from hz₁) hz₂
+
+end KTopology
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+open scoped Cardinal
+
+/-! ### The K-topology -/
+
+namespace KTopology
+
+/-- The K-topology is nonempty. -/
+instance : Nonempty KTopology := inferInstanceAs (Nonempty ℝ)
+
+/-- The K-topology is functionally Hausdorff: the identity to `ℝ` is a continuous injection. -/
+instance functionallyHausdorffSpace : FunctionallyHausdorffSpace KTopology :=
+  functionallyHausdorffSpace_iff_real.2 fun _ _ hxy ↦
+    ⟨⟨toReal, continuous_toReal⟩, toReal.injective.ne hxy⟩
+
+/-- The K-topology is not semiregular. The open set `ℝ \ K` contains `0`; any regular open set `V`
+with `0 ∈ V ⊆ ℝ \ K` contains a set `(-ε, ε) \ K`, so its closure contains the usual open interval
+`(-ε, ε)`, whose points of `K` then lie in the interior of the closure of `V`, that is, in `V`. -/
+theorem not_semiregularSpace : ¬SemiregularSpace KTopology := by
+  intro ⟨h⟩
+  have h0 : toReal (toReal.symm 0) ∉ kSet := toReal_symm_zero_notMem
+  obtain ⟨V, hVreg, h0V, hVK⟩ :=
+    h.isOpen_iff.1 isOpen_compl_kSet (toReal.symm 0) (by simpa using h0)
+  have hVo : IsOpen V := hVreg ▸ isOpen_interior
+  obtain ⟨ε, hε, hεV⟩ := (nhds_basis_of_notMem h0).mem_iff.1 (hVo.mem_nhds h0V)
+  have hsub : toReal ⁻¹' Ioo (-ε) ε ⊆ closure V := by
+    intro x hx
+    simp only [mem_preimage, Equiv.apply_symm_apply, zero_sub, zero_add] at hεV hx
+    by_cases hxK : toReal x ∈ kSet
+    · rw [mem_closure_iff_nhds_basis (nhds_basis_of_mem hxK)]
+      intro δ hδ
+      obtain ⟨p, ⟨hp1, hp2⟩, hpK⟩ := (countable_kSet.dense_compl ℝ).inter_open_nonempty
+        (Ioo (toReal x - δ) (toReal x + δ) ∩ Ioo (-ε) ε) (isOpen_Ioo.inter isOpen_Ioo)
+        ⟨toReal x, ⟨by linarith, by linarith⟩, hx⟩
+      exact ⟨toReal.symm p, hεV (by simpa using ⟨hp2, hpK⟩), by simpa using hp1⟩
+    · exact subset_closure (hεV ⟨hx, hxK⟩)
+  have hint : toReal ⁻¹' Ioo (-ε) ε ⊆ V := by
+    rw [← show interior (closure V) = V from hVreg]
+    exact interior_maximal hsub (isOpen_preimage_toReal isOpen_Ioo)
+  obtain ⟨n, hn⟩ := exists_nat_one_div_lt hε
+  have hmem : toReal.symm ((n : ℝ) + 1)⁻¹ ∈ toReal ⁻¹' Ioo (-ε) ε := by
+    have hpos : (0 : ℝ) < ((n : ℝ) + 1)⁻¹ := inv_pos.2 n.cast_add_one_pos
+    simp only [mem_preimage, Equiv.apply_symm_apply, mem_Ioo]
+    exact ⟨by linarith, by simpa [one_div] using hn⟩
+  have := hVK (hint hmem)
+  simp only [mem_preimage, Equiv.apply_symm_apply, mem_compl_iff] at this
+  exact this (inv_natCast_add_one_mem_kSet n)
+
+/-- The K-topology is not pseudocompact: the identity to `ℝ` is an unbounded continuous real
+function. -/
+theorem not_pseudocompactSpace : ¬PseudocompactSpace KTopology := by
+  intro ⟨h⟩
+  obtain ⟨⟨b, hb⟩, -⟩ := h ⟨toReal, continuous_toReal⟩
+  obtain ⟨x, hx⟩ := exists_gt b
+  exact (hb ⟨toReal.symm x, by simp⟩).not_gt hx
+
+/-- The K-topology is not totally path disconnected: `t ↦ 1 + t` is a path from `1` to `2`, the
+K-topology agreeing with the usual topology away from `0`. -/
+theorem not_totallyPathDisconnectedSpace : ¬TotallyPathDisconnectedSpace KTopology := by
+  intro ⟨h⟩
+  have hcont : Continuous fun t : unitInterval ↦ toReal.symm (1 + (t : ℝ)) := by
+    refine continuous_iff_continuousAt.2 fun t ↦ ?_
+    have hne : (1 : ℝ) + t ≠ 0 := by have := t.property.1; linarith
+    exact (continuousAt_toReal_symm hne).comp (f := fun t : unitInterval ↦ 1 + (t : ℝ))
+      (continuous_const.add continuous_subtypeVal).continuousAt
+  have hj : Joined (toReal.symm 1) (toReal.symm 2) :=
+    ⟨{ toFun := fun t ↦ toReal.symm (1 + (t : ℝ))
+       continuous_toFun := hcont
+       source' := by simp
+       target' := by norm_num }⟩
+  have := congrArg toReal (h _ _ hj)
+  norm_num at this
+
+/-- The K-topology is a Baire space: it is finer than the usual topology, and every nonempty open
+set contains a nonempty usual open set (around a point other than `0`, where the two topologies
+agree). -/
+theorem baireSpace : BaireSpace KTopology := by
+  refine baireSpace_of_continuous_of_surjective continuous_toReal toReal.surjective
+    fun U hU ⟨x, hx⟩ ↦ ?_
+  obtain ⟨y, hy0, hyU⟩ : ∃ y : ℝ, y ≠ 0 ∧ toReal.symm y ∈ U := by
+    by_cases hx0 : toReal x = 0
+    · obtain ⟨p, hp, -, hpU⟩ := exists_pos_mem_of_mem_nhds
+        (by rw [← hx0, Equiv.symm_apply_apply]; exact hU.mem_nhds hx)
+      exact ⟨p, hp.ne', hpU⟩
+    · exact ⟨toReal x, hx0, by simpa using hx⟩
+  have hnhds : toReal.symm ⁻¹' U ∈ 𝓝 y := continuousAt_toReal_symm hy0 (hU.mem_nhds hyU)
+  refine ⟨interior (toReal.symm ⁻¹' U), isOpen_interior,
+    ⟨y, mem_interior_iff_mem_nhds.2 hnhds⟩, fun z hz ↦ ?_⟩
+  have hz' : toReal z ∈ toReal.symm ⁻¹' U := interior_subset (mem_preimage.1 hz)
+  rwa [mem_preimage, Equiv.symm_apply_apply] at hz'
+
+/-- The K-topology is of second category in itself. -/
+theorem not_isMeagre_univ : ¬IsMeagre (Set.univ : Set KTopology) :=
+  haveI := baireSpace
+  not_isMeagre_univ_of_baireSpace
 
 end KTopology
 

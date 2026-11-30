@@ -9,11 +9,19 @@ public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Order.Compact
 public import Mathlib.Topology.Order.MonotoneConvergence
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.WellOrder
 
 /-!
@@ -525,6 +533,46 @@ theorem exists_isSuccLimit_of_not_bddAbove {A B : Set OmegaOne} (hA : ¬BddAbove
       t (n + 1), ?_, hn.trans (hmono n.lt_succ_self), hlt' (n + 1)⟩
     rw [ht]
     exact (hfB _).1
+
+end OmegaOne
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace OmegaOne
+
+/-- `ω₁` is scattered: the least element of a nonempty set is isolated in it. -/
+theorem scatteredSpace : ScatteredSpace OmegaOne :=
+  scatteredSpace_of_isOpen_Iic isOpen_Iic
+
+/-- `ω₁` does not satisfy the countable chain condition: the successor ordinals are uncountably
+many isolated points. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set OmegaOne), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable := by
+  intro h
+  have hsucc (a : OmegaOne) : ({Order.succ a} : Set OmegaOne) = Ioi a ∩ Iic (Order.succ a) := by
+    ext x
+    simp only [mem_singleton_iff, mem_inter_iff, mem_Ioi, mem_Iic, ← Order.succ_le_iff]
+    exact ⟨fun hx ↦ ⟨hx.ge, hx.le⟩, fun hx ↦ le_antisymm hx.2 hx.1⟩
+  have hinj : Function.Injective fun a : OmegaOne ↦ ({Order.succ a} : Set OmegaOne) :=
+    fun a b hab ↦ Order.succ_injective (singleton_injective hab)
+  refine not_countable_univ (α := OmegaOne)
+    (countable_of_injective_of_countable_image hinj.injOn ?_)
+  rw [image_univ]
+  refine h _ ?_ ?_
+  · rintro _ ⟨a, rfl⟩
+    refine ⟨?_, singleton_nonempty _⟩
+    simp only
+    rw [hsucc]
+    exact isOpen_Ioi.inter (isOpen_Iic _)
+  rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ hab
+  exact disjoint_singleton.2 fun h ↦ hab (congrArg _ h)
 
 end OmegaOne
 

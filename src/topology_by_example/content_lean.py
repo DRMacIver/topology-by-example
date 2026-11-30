@@ -195,8 +195,8 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
     proof = _proof(t.lean, t.lean_proof)
     if t.rule == "iff-all":
         p = t.rule_property
-        rhs = " ∧ ".join(_expr(c, p, v) for v in vars_)
-        return [f"example {' '.join(binders)} :", f"    {_expr(c, p, term['result'])} ↔ {rhs} :=", f"    {proof}"]
+        rhs = " ∧ ".join(f"({_expr(c, p, v)})" for v in vars_)
+        return [f"example {' '.join(binders)} :", f"    ({_expr(c, p, term['result'])}) ↔ {rhs} :=", f"    {proof}"]
     if t.rule == "all-implies":
         p = t.rule_property
         hyps = [_binder(c, p, True, v, i) for i, v in enumerate(vars_, start=1)]

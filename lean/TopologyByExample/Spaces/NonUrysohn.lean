@@ -7,7 +7,15 @@ module
 
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Separation.Regular
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # A countable Hausdorff space that is not Urysohn
@@ -338,6 +346,148 @@ instance instTotallyDisconnectedSpace : TotallyDisconnectedSpace NonUrysohn := b
     rcases hz₁ with rfl | ⟨p, rfl⟩
     · exact hz₂ rfl
     · exact hiso _ _ _ hzt
+
+end NonUrysohn
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+open scoped NNReal
+
+/-! ### The countable non-Urysohn space -/
+
+namespace NonUrysohn
+
+/-- A point of the closure of a set that is isolated lies in the set. -/
+theorem iso_mem_of_mem_closure {s : Set NonUrysohn} {i : Bool} {n m : ℕ}
+    (h : iso i n m ∈ closure s) : iso i n m ∈ s := by
+  obtain ⟨_, rfl, hx⟩ := mem_closure_iff.1 h _ (isOpen_singleton_iso i n m) rfl
+  exact hx
+
+/-- The basic neighbourhood `midNhd n M` is closed. -/
+theorem isClosed_midNhd (n M : ℕ) : IsClosed (midNhd n M) := by
+  refine closure_subset_iff_isClosed.1 fun x hx ↦ ?_
+  rcases x with j | k | ⟨j, k, m⟩
+  · obtain ⟨y, hy, hy'⟩ := mem_closure_iff.1 hx _ (isOpen_poleNhd j (n + 1)) (by simp)
+    rcases y with _ | _ | _ <;> simp_all
+  · obtain ⟨y, hy, hy'⟩ := mem_closure_iff.1 hx _ (isOpen_midNhd k 0) (by simp)
+    rcases y with _ | _ | _ <;> simp_all
+  · exact iso_mem_of_mem_closure hx
+
+/-- The basic neighbourhood `poleNhd i N` is regular open: the closure adds only points `mid n`,
+and every neighbourhood of `mid n` contains points on the other side. -/
+theorem isRegularOpen_poleNhd (i : Bool) (N : ℕ) : IsRegularOpen (poleNhd i N) := by
+  refine subset_antisymm (fun x hx ↦ ?_)
+    (interior_maximal subset_closure (isOpen_poleNhd i N))
+  have hxc := interior_subset hx
+  rcases x with j | k | ⟨j, k, m⟩
+  · obtain ⟨y, hy, hy'⟩ := mem_closure_iff.1 hxc _ (isOpen_poleNhd j 0) (by simp)
+    rcases y with _ | _ | _ <;> simp_all
+  · obtain ⟨M, -, hM⟩ := (hasBasis_nhds_mid k).mem_iff.1 (mem_interior_iff_mem_nhds.1 hx)
+    have := iso_mem_of_mem_closure (hM (a := iso (!i) k M) (by simp))
+    simp at this
+  · exact iso_mem_of_mem_closure hxc
+
+/-- The countable non-Urysohn space is semiregular: its basic neighbourhoods are regular open. -/
+instance instSemiregularSpace : SemiregularSpace NonUrysohn := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ IsRegularOpen.isOpen hs)
+    fun x U hx hU ↦ ?_
+  rcases x with i | n | ⟨i, n, m⟩
+  · obtain ⟨N, -, hN⟩ := (hasBasis_nhds_pole i).mem_iff.1 (hU.mem_nhds hx)
+    exact ⟨poleNhd i N, isRegularOpen_poleNhd i N, by simp, hN⟩
+  · obtain ⟨M, -, hM⟩ := (hasBasis_nhds_mid n).mem_iff.1 (hU.mem_nhds hx)
+    exact ⟨midNhd n M, IsClopen.isRegularOpen ⟨isClosed_midNhd n M, isOpen_midNhd n M⟩,
+      by simp, hM⟩
+  · exact ⟨{iso i n m},
+      IsClopen.isRegularOpen ⟨isClosed_singleton_iso i n m, isOpen_singleton_iso i n m⟩, rfl,
+      singleton_subset_iff.2 hx⟩
+
+/-- The countable non-Urysohn space is scattered: a nonempty set contains an isolated point, or a
+point `mid n`, isolated in it by `midNhd n 0`, or else a pole, isolated in it by `poleNhd i 0`. -/
+instance instScatteredSpace : ScatteredSpace NonUrysohn := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases hiso : ∃ i n m, iso i n m ∈ s
+  · obtain ⟨i, n, m, h⟩ := hiso
+    exact ⟨_, h, _, (isOpen_singleton_iso i n m).mem_nhds rfl, inter_subset_left⟩
+  push Not at hiso
+  by_cases hmid : ∃ n, mid n ∈ s
+  · obtain ⟨n, h⟩ := hmid
+    refine ⟨_, h, _, (hasBasis_nhds_mid n).mem_of_mem (i := 0) trivial, ?_⟩
+    rintro (j | k | ⟨j, k, m⟩) ⟨hy, hy'⟩
+    · simp at hy
+    · simp_all
+    · exact absurd hy' (hiso j k m)
+  push Not at hmid
+  obtain ⟨x, hx⟩ := hs
+  rcases x with i | n | ⟨i, n, m⟩
+  · refine ⟨_, hx, _, (hasBasis_nhds_pole i).mem_of_mem (i := 0) trivial, ?_⟩
+    rintro (j | k | ⟨j, k, m⟩) ⟨hy, hy'⟩
+    · simp_all
+    · exact absurd hy' (hmid k)
+    · exact absurd hy' (hiso j k m)
+  · exact absurd hx (hmid n)
+  · exact absurd hx (hiso i n m)
+
+/-- The column `n` with its limit `mid n` is compact. -/
+theorem isCompact_column (n : ℕ) :
+    IsCompact (insert (mid n) (range (iso false n)) ∪ insert (mid n) (range (iso true n))) := by
+  have ht (i : Bool) : Tendsto (iso i n) atTop (𝓝 (mid n)) :=
+    (hasBasis_nhds_mid n).tendsto_right_iff.2 fun M _ ↦
+      (eventually_ge_atTop M).mono fun m hm ↦ iso_mem_midNhd.2 ⟨rfl, hm⟩
+  exact (ht false).isCompact_insert_range.union (ht true).isCompact_insert_range
+
+/-- **The countable non-Urysohn space is pseudocompact.** Continuity at the poles bounds a
+continuous real function on the columns from some `N` on, together with their limits `mid n`, which
+lie in the closure of the basic neighbourhoods of the poles; the finitely many columns before `N`
+are compact. -/
+instance instPseudocompactSpace : PseudocompactSpace NonUrysohn := by
+  refine ⟨fun f ↦ ?_⟩
+  suffices h : Bornology.IsBounded (range f) from ⟨h.bddAbove, h.bddBelow⟩
+  have hN (i : Bool) : ∃ N, poleNhd i N ⊆ f ⁻¹' Metric.ball (f (pole i)) 1 := by
+    obtain ⟨N, -, hN⟩ := (hasBasis_nhds_pole i).mem_iff.1
+      (f.continuous.continuousAt.preimage_mem_nhds (Metric.ball_mem_nhds _ one_pos))
+    exact ⟨N, hN⟩
+  choose N hN using hN
+  set M := max (N false) (N true)
+  have hmono (i : Bool) (hi : N i ≤ M) : poleNhd i M ⊆ poleNhd i (N i) := by
+    rintro (j | k | ⟨j, k, m⟩) h
+    · exact h
+    · exact h
+    · exact ⟨h.1, hi.trans h.2⟩
+  set U := poleNhd false M ∪ poleNhd true M
+  have hU : Bornology.IsBounded (f '' U) := by
+    refine ((Metric.isBounded_ball (x := f (pole false)) (r := 1)).union
+      (Metric.isBounded_ball (x := f (pole true)) (r := 1))).subset ?_
+    rintro _ ⟨p, hp | hp, rfl⟩
+    · exact .inl (hN false (hmono false (le_max_left _ _) hp))
+    · exact .inr (hN true (hmono true (le_max_right _ _) hp))
+  have hcl : Bornology.IsBounded (f '' closure U) :=
+    hU.closure.subset (image_closure_subset_closure_image f.continuous)
+  set K := ⋃ n < M, (insert (mid n) (range (iso false n)) ∪ insert (mid n) (range (iso true n)))
+  have hK : IsCompact K := (finite_lt_nat M).isCompact_biUnion fun n _ ↦ isCompact_column n
+  refine (hcl.union (hK.image f.continuous).isBounded).subset ?_
+  rintro _ ⟨p, rfl⟩
+  rcases p with i | n | ⟨i, n, m⟩
+  · refine .inl (mem_image_of_mem f (subset_closure ?_))
+    cases i
+    · exact .inl (by simp)
+    · exact .inr (by simp)
+  · by_cases h : n < M
+    · exact .inr (mem_image_of_mem f (mem_iUnion₂.2 ⟨n, h, Or.inl (mem_insert _ _)⟩))
+    · exact .inl (mem_image_of_mem f
+        (closure_mono subset_union_left (mid_mem_closure_poleNhd (not_lt.1 h))))
+  · by_cases h : n < M
+    · refine .inr (mem_image_of_mem f (mem_iUnion₂.2 ⟨n, h, ?_⟩))
+      cases i
+      · exact Or.inl (Or.inr ⟨m, rfl⟩)
+      · exact Or.inr (Or.inr ⟨m, rfl⟩)
+    · refine .inl (mem_image_of_mem f (subset_closure ?_))
+      cases i
+      · exact .inl (by simp [not_lt.1 h])
+      · exact .inr (by simp [not_lt.1 h])
 
 end NonUrysohn
 

@@ -12,8 +12,16 @@ public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.Product
 public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 
 /-!
@@ -201,6 +209,23 @@ theorem not_completelyNormalSpace_prod_onePoint :
 theorem not_perfectlyNormalSpace_prod_onePoint :
     ¬PerfectlyNormalSpace (FranklinRajagopalan × OnePoint FranklinRajagopalan) := fun h ↦
   not_normalSpace_prod_onePoint h.toNormalSpace
+
+end FranklinRajagopalan
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Order
+open scoped TopologyByExample
+
+namespace FranklinRajagopalan
+
+/-- **The product of the Franklin–Rajagopalan space with its one-point compactification is
+scattered**, as a product of two scattered spaces. -/
+theorem scatteredSpace_prod_onePoint :
+    ScatteredSpace (FranklinRajagopalan × OnePoint FranklinRajagopalan) :=
+  inferInstance
 
 end FranklinRajagopalan
 

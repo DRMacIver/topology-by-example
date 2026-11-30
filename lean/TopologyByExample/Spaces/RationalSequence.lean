@@ -10,10 +10,19 @@ public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.NumberTheory.Real.Irrational
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.Instances.Int
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import Mathlib.Topology.Separation.NotNormal
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The rational sequence topology
@@ -451,6 +460,52 @@ theorem tendsto_of_forall_mem_basicNhd {u : ℕ → RationalSequence} {x : Ratio
   · exact absurd (h ▸ mem_basicNhd_self x n) hk
   · refine mem_biUnion (x := j) (mem_Iio.2 (not_le.1 fun hj' ↦ hk ?_)) hj.symm
     exact hj ▸ seq_mem_basicNhd hj'
+
+end RationalSequence
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+open scoped Cardinal
+
+/-! ### The rational sequence topology -/
+
+namespace RationalSequence
+
+/-- The rational sequence topology is scattered. A nonempty set with a rational point has that
+point isolated in it; a nonempty set of irrational points has each of them isolated in it, since a
+basic neighbourhood of an irrational point contains no other irrational point. -/
+theorem scatteredSpace : ScatteredSpace RationalSequence := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s ⟨x, hx⟩ ↦ ?_
+  by_cases hq : ∃ y ∈ s, ¬Irrational (toReal y)
+  · obtain ⟨y, hy, hyq⟩ := hq
+    exact ⟨y, hy, {y}, (isOpen_singleton_of_not_irrational hyq).mem_nhds rfl,
+      inter_subset_left⟩
+  · push Not at hq
+    exact ⟨x, hx, basicNhd x 0, basicNhd_mem_nhds x 0, fun y hy ↦
+      basicNhd_inter_irrationals_subset x 0 ⟨hy.1, hq y hy.2⟩⟩
+
+/-- The integers form a closed set of the rational sequence topology. -/
+theorem isClosed_preimage_range_intCast :
+    IsClosed (toReal ⁻¹' range ((↑) : ℤ → ℝ)) :=
+  Int.isClosedEmbedding_coe_real.isClosed_range.preimage continuous_toReal
+
+/-- The rational sequence topology is not pseudocompact: the integers form an infinite closed set
+of isolated points. -/
+theorem not_pseudocompactSpace : ¬PseudocompactSpace RationalSequence := by
+  refine not_pseudocompactSpace_of_isClosed_of_isOpen_singleton ?_
+    isClosed_preimage_range_intCast ?_
+  · exact (infinite_range_of_injective Int.cast_injective).preimage
+      (toReal.surjective.range_eq ▸ subset_univ _)
+  · rintro x ⟨n, hn⟩
+    exact isOpen_singleton_of_not_irrational (hn ▸ Int.not_irrational n)
+
+/-- The rational sequence topology is not countably paracompact: it is separable, and the
+irrationals form a closed discrete subset of cardinality `𝔠`. -/
+theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace RationalSequence :=
+  isClosed_irrationals.not_countablyParacompactSpace_of_continuum_le_mk cardinal_irrationals.ge
 
 end RationalSequence
 

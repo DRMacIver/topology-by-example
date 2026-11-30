@@ -10,7 +10,15 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Arens–Fort space
@@ -280,6 +288,59 @@ theorem not_firstCountableTopology : ¬FirstCountableTopology ArensFort := fun _
 /-- The Arens–Fort space is perfectly normal, being a countable normal T₁ space. -/
 instance instPerfectlyNormalSpace : PerfectlyNormalSpace ArensFort :=
   perfectlyNormalSpace_of_countable
+
+end ArensFort
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace ArensFort
+
+/-- The Arens–Fort space is scattered: every point other than the base point is isolated. -/
+theorem scatteredSpace : ScatteredSpace ArensFort :=
+  scatteredSpace_of_forall_ne_isOpen_singleton basePoint fun _ ↦ isOpen_singleton_of_ne
+
+/-- The Arens–Fort space is not extremally disconnected. The points of the even columns other than
+column `0` form an open set `E`; its closure contains the base point (every neighbourhood of the
+base point meets almost every column) but no point of an odd column (those points are isolated),
+so it is not open. -/
+theorem not_extremallyDisconnected : ¬ExtremallyDisconnected ArensFort := by
+  intro hED
+  set E : Set ArensFort := {x | Even (equivProd x).1 ∧ (equivProd x).1 ≠ 0}
+  have hEo : IsOpen E := isOpen_iff.2 fun h ↦ absurd rfl h.2
+  have hp : basePoint ∈ closure E := by
+    refine mem_closure_iff_nhds.2 fun U hU ↦ ?_
+    rw [nhds_basePoint] at hU
+    have h2 : Function.Injective fun k : ℕ ↦ 2 * k + 2 := fun a b h ↦ by simp only at h; omega
+    obtain ⟨k, hk⟩ := (h2.tendsto_cofinite.eventually (mem_columnFilter.1 hU.2)).exists
+    obtain ⟨n, hn⟩ := hk.exists
+    refine ⟨_, hn, ?_⟩
+    simp only [E, mem_ofPred_eq, Equiv.apply_symm_apply]
+    exact ⟨⟨k + 1, by omega⟩, by omega⟩
+  have hodd (m n : ℕ) (hm : Odd m) : equivProd.symm (m, n) ∉ closure E := by
+    have hne : equivProd.symm (m, n) ≠ basePoint := fun h ↦ by
+      have := congrArg (fun x ↦ (equivProd x).1) h
+      simp only [Equiv.apply_symm_apply, basePoint] at this
+      exact Nat.not_even_iff_odd.2 hm (by rw [this]; exact ⟨0, rfl⟩)
+    intro hc
+    obtain ⟨y, hy, hyE⟩ :=
+      mem_closure_iff.1 hc _ (isOpen_singleton_of_ne hne) (mem_singleton _)
+    rw [mem_singleton_iff] at hy
+    subst hy
+    exact Nat.not_even_iff_odd.2 hm (by simpa using hyE.1)
+  have hfin := isOpen_iff_finite.1 (hED.open_closure E hEo) hp
+  refine (infinite_range_of_injective (f := fun k : ℕ ↦ 2 * k + 1)
+    (fun a b h ↦ by simp only at h; omega)) (hfin.subset ?_)
+  rintro _ ⟨k, rfl⟩
+  have : {n | equivProd.symm (2 * k + 1, n) ∉ closure E} = univ :=
+    eq_univ_of_forall fun n ↦ hodd _ n (odd_two_mul_add_one k)
+  simp only [mem_ofPred_eq, this]
+  exact infinite_univ
 
 end ArensFort
 

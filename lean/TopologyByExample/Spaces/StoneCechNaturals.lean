@@ -8,8 +8,17 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Logic.Equiv.List
 public import Mathlib.Topology.Compactification.StoneCech
+public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Stone–Čech compactification of the natural numbers
@@ -162,3 +171,87 @@ theorem not_completelyNormalSpace : ¬CompletelyNormalSpace (Ultrafilter ℕ) :=
   not_completelyNormalSpace_of_continuum_le_mk mk_range_branchUltrafilter.ge
 
 end TopologyByExample.StoneCechNaturals
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Spaces of ultrafilters -/
+
+section Ultrafilter
+
+universe u
+
+/-- The space of ultrafilters on a type (its Stone–Čech compactification as a discrete space) is
+projective among compact Hausdorff spaces: a map from it lifts along a continuous surjection by
+lifting its values at the principal ultrafilters and extending. -/
+theorem projective_ultrafilter (α : Type u) : CompactT2.Projective (Ultrafilter α) := by
+  intro Y Z _ _ _ _ _ _ f g hf hg g_sur
+  choose s hs using g_sur
+  refine ⟨Ultrafilter.extend (s ∘ f ∘ pure), continuous_ultrafilter_extend _, ?_⟩
+  refine denseRange_pure.equalizer (hg.comp (continuous_ultrafilter_extend _)) hf ?_
+  ext a
+  simp [hs]
+
+/-- The space of ultrafilters on a type is extremally disconnected. -/
+theorem extremallyDisconnected_ultrafilter (α : Type u) : ExtremallyDisconnected (Ultrafilter α) :=
+  CompactT2.Projective.extremallyDisconnected (projective_ultrafilter α)
+
+/-- The space of ultrafilters on an infinite type is not scattered: the free ultrafilters form a
+nonempty set without isolated points, since an infinite set splits into two disjoint infinite
+sets, each lying in some free ultrafilter. -/
+theorem not_scatteredSpace_ultrafilter (α : Type u) [Infinite α] :
+    ¬ScatteredSpace (Ultrafilter α) := by
+  intro h
+  set C : Set (Ultrafilter α) := {u | (u : Filter α) ≤ cofinite}
+  have hne : C.Nonempty := ⟨Ultrafilter.of cofinite, Ultrafilter.of_le _⟩
+  refine hne.ne_empty (h.eq_empty_of_preperfect C (preperfect_iff_nhds.2 fun u hu U hU ↦ ?_))
+  obtain ⟨_, ⟨A, rfl⟩, huA, hAU⟩ := ultrafilterBasis_is_basis.mem_nhds_iff.1 hU
+  change A ∈ u at huA
+  have hA : A.Infinite := fun hfin ↦
+    Ultrafilter.compl_notMem_iff.2 huA (hu hfin.compl_mem_cofinite)
+  set e := hA.natEmbedding A
+  have hinj (k : ℕ) : Function.Injective fun n ↦ (e (2 * n + k) : α) := fun m n hmn ↦ by
+    have := e.injective (Subtype.ext hmn)
+    omega
+  set B := range fun n ↦ (e (2 * n + 0) : α)
+  set D := range fun n ↦ (e (2 * n + 1) : α)
+  have hBD : Disjoint B D := by
+    refine disjoint_left.2 ?_
+    rintro _ ⟨m, rfl⟩ ⟨n, hn⟩
+    have := e.injective (Subtype.ext hn)
+    omega
+  obtain ⟨T, hTA, hTinf, hTu⟩ : ∃ T ⊆ A, T.Infinite ∧ T ∉ u := by
+    by_cases hB : B ∈ u
+    · refine ⟨D, ?_, infinite_range_of_injective (hinj 1), fun hD ↦ ?_⟩
+      · rintro _ ⟨n, rfl⟩
+        exact (e _).property
+      · have := Ultrafilter.nonempty_of_mem (inter_mem hB hD)
+        rw [hBD.inter_eq] at this
+        exact not_nonempty_empty this
+    · refine ⟨B, ?_, infinite_range_of_injective (hinj 0), hB⟩
+      rintro _ ⟨n, rfl⟩
+      exact (e _).property
+  have := hTinf.cofinite_inf_principal_neBot
+  set v := Ultrafilter.of (cofinite ⊓ 𝓟 T)
+  have hTv : T ∈ v := Ultrafilter.of_le _ (mem_inf_of_right (mem_principal_self T))
+  exact ⟨v, ⟨hAU (show A ∈ v from mem_of_superset hTv hTA),
+    (Ultrafilter.of_le _).trans inf_le_left⟩, fun hvu ↦ hTu (hvu ▸ hTv)⟩
+
+end Ultrafilter
+
+/-! ### Further properties -/
+
+namespace StoneCechNaturals
+
+/-- `βℕ` is extremally disconnected. -/
+theorem extremallyDisconnected : ExtremallyDisconnected (Ultrafilter ℕ) :=
+  extremallyDisconnected_ultrafilter ℕ
+
+/-- `βℕ` is not scattered: its remainder `ℕ*` is nonempty and has no isolated point. -/
+theorem not_scatteredSpace : ¬ScatteredSpace (Ultrafilter ℕ) :=
+  not_scatteredSpace_ultrafilter ℕ
+
+end StoneCechNaturals
+
+end TopologyByExample

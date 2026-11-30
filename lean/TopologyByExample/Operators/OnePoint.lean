@@ -7,9 +7,17 @@ module
 
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
-public import TopologyByExample.Theorems.Separation
 public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Countability and separation properties of the one-point compactification
@@ -31,6 +39,8 @@ locally compact (through Mathlib's instance `NormalSpace (OnePoint X)`). This fi
 * `TopologyByExample.t2Space_onePoint_iff`: the converse as well.
 * `TopologyByExample.separableSpace_onePoint_iff`: `OnePoint X` is separable if and only if `X`
   is.
+* `TopologyByExample.scatteredSpace_onePoint_iff`, `TopologyByExample.ccc_onePoint_iff`:
+  scatteredness and the countable chain condition of the one-point compactification.
 
 ## Separation axioms
 
@@ -333,5 +343,62 @@ theorem locallyConnectedSpace_onePoint [LocallyConnectedSpace X] {ι : Type*} {p
       exact hVU hy
 
 end OnePointConnectedness
+
+end TopologyByExample
+
+/-! ### Discreteness, scatteredness, extremal disconnectedness and total path disconnectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### The one-point compactification and the open extension -/
+
+/-- The one-point compactification of a scattered space is scattered: a set meeting the space
+has an isolated point there, and otherwise it is the point at infinity alone. -/
+instance [ScatteredSpace X] : ScatteredSpace (OnePoint X) := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases h : (s ∩ range ((↑) : X → OnePoint X)).Nonempty
+  · exact ScatteredSpace.exists_isolated_of_isOpenEmbedding OnePoint.isOpenEmbedding_coe h
+  · obtain ⟨z, hz⟩ := hs
+    have hinf : s ⊆ {(OnePoint.infty : OnePoint X)} := fun w hw ↦ by
+      induction w using OnePoint.rec with
+      | infty => rfl
+      | coe x => exact absurd ⟨_, hw, x, rfl⟩ h
+    exact ⟨z, hz, univ, univ_mem, fun w hw ↦ (hinf hw.2).trans (hinf hz).symm⟩
+
+/-- The one-point compactification of `X` is scattered if and only if `X` is. -/
+theorem scatteredSpace_onePoint_iff : ScatteredSpace (OnePoint X) ↔ ScatteredSpace X :=
+  ⟨fun _ ↦ ScatteredSpace.of_injective OnePoint.coe_injective OnePoint.continuous_coe,
+    fun _ ↦ inferInstance⟩
+
+end TopologyByExample
+
+/-! ### Paracompactness, countable paracompactness and the countable chain condition -/
+
+namespace TopologyByExample
+
+open Set Function Topology
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The one-point compactification of `X` satisfies the countable chain condition if and only if
+`X` does: at most one member of a disjoint family contains the point at infinity. -/
+theorem ccc_onePoint_iff :
+    (∀ S : Set (Set (OnePoint X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) ↔
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) := by
+  refine ⟨ccc_of_isOpenEmbedding OnePoint.isOpenEmbedding_coe, fun hX S hS hd ↦ ?_⟩
+  have hinf : {s ∈ S | (OnePoint.infty : OnePoint X) ∈ s}.Subsingleton :=
+    fun s₁ h₁ s₂ h₂ ↦ hd.elim h₁.1 h₂.1 (not_disjoint_iff.2 ⟨_, h₁.2, h₂.2⟩)
+  refine ((countable_setOf_preimage_nonempty_of_ccc OnePoint.continuous_coe hX
+    (fun s hs ↦ (hS s hs).1) hd).union hinf.countable).mono fun s hs ↦ ?_
+  obtain ⟨z, hz⟩ := (hS s hs).2
+  induction z using OnePoint.rec with
+  | infty => exact Or.inr ⟨hs, hz⟩
+  | coe x => exact Or.inl ⟨hs, x, hz⟩
 
 end TopologyByExample

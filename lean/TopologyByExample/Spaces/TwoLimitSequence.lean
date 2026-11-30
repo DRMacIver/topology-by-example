@@ -8,6 +8,14 @@ module
 public import Mathlib.Topology.Compactness.Compact
 public import Mathlib.Topology.Connected.TotallyDisconnected
 public import Mathlib.Topology.Separation.Hausdorff
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # A convergent sequence with two limits
@@ -215,6 +223,78 @@ theorem eq_of_continuous {Y : Type*} [TopologicalSpace Y] [T2Space Y] {f : TwoLi
     (hf : Continuous f) : f (lim false) = f (lim true) :=
   tendsto_nhds_unique ((hf.tendsto _).comp (tendsto_nat false))
     ((hf.tendsto _).comp (tendsto_nat true))
+
+end TwoLimitSequence
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+open scoped NNReal
+
+/-! ### The convergent sequence with two limits -/
+
+namespace TwoLimitSequence
+
+/-- A term of the sequence in the closure of a set lies in the set. -/
+theorem nat_mem_of_mem_closure {s : Set TwoLimitSequence} {n : ℕ} (h : nat n ∈ closure s) :
+    nat n ∈ s := by
+  obtain ⟨_, rfl, hx⟩ := mem_closure_iff.1 h _ (isOpen_singleton_nat n) rfl
+  exact hx
+
+/-- An open set containing all large terms of the sequence has both limits in its closure. -/
+theorem lim_mem_closure {s : Set TwoLimitSequence} (h : ∀ᶠ n in atTop, nat n ∈ s) (i : Bool) :
+    lim i ∈ closure s :=
+  mem_closure_of_tendsto (tendsto_nat i) h
+
+/-- The convergent sequence with two limits is not semiregular: a regular open set containing one
+limit contains all large terms, so its closure contains a neighbourhood of the other limit. -/
+theorem not_semiregularSpace : ¬SemiregularSpace TwoLimitSequence := by
+  intro h
+  rw [semiregularSpace_iff_isRegularOpen] at h
+  obtain ⟨V, hV, hfV, hVU⟩ := h.isOpen_iff.1 (isOpen_limNhd false 0) (lim false) rfl
+  obtain ⟨N, hN⟩ := eventually_atTop.1 (hV.isOpen false hfV)
+  have hsub : limNhd true N ⊆ closure V := by
+    rintro (n | j) hx
+    · exact subset_closure (hN n hx)
+    · rw [show j = true from hx]
+      exact lim_mem_closure (eventually_atTop.2 ⟨N, hN⟩) true
+  have hmem : lim true ∈ V := by
+    rw [← hV]
+    exact interior_maximal hsub (isOpen_limNhd true N) rfl
+  exact absurd (hVU hmem) (by simp)
+
+/-- The convergent sequence with two limits is not extremally disconnected: the closure of the open
+set of even terms contains the limits but no odd term, so it is not open. -/
+theorem not_extremallyDisconnected : ¬ExtremallyDisconnected TwoLimitSequence := by
+  intro h
+  set E : Set TwoLimitSequence := range fun n ↦ nat (2 * n)
+  have hE : IsOpen E := isOpen_iff.2 fun i ⟨n, hn⟩ ↦ by cases hn
+  have hlim : lim false ∈ closure E :=
+    (mem_closure_iff_nhds_basis (hasBasis_nhds_lim false)).2 fun N _ ↦
+      ⟨nat (2 * N), ⟨N, rfl⟩, by simp; omega⟩
+  obtain ⟨N, hN⟩ := eventually_atTop.1 ((h.open_closure E hE) false hlim)
+  obtain ⟨n, hn⟩ := nat_mem_of_mem_closure (hN (2 * N + 1) (by omega))
+  have := nat.inj hn
+  omega
+
+/-- The convergent sequence with two limits is scattered: a nonempty set contains an isolated term
+of the sequence, or else a limit, isolated in it by `limNhd i 0`. -/
+instance instScatteredSpace : ScatteredSpace TwoLimitSequence := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases hnat : ∃ n, nat n ∈ s
+  · obtain ⟨n, h⟩ := hnat
+    exact ⟨_, h, _, (isOpen_singleton_nat n).mem_nhds rfl, inter_subset_left⟩
+  push Not at hnat
+  obtain ⟨x, hx⟩ := hs
+  rcases x with n | i
+  · exact absurd hx (hnat n)
+  · refine ⟨_, hx, _, (isOpen_limNhd i 0).mem_nhds rfl, ?_⟩
+    rintro (n | j) ⟨hy, hy'⟩
+    · exact absurd hy' (hnat n)
+    · rw [show j = i from hy]
+      rfl
 
 end TwoLimitSequence
 

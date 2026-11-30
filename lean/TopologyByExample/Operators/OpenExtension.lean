@@ -11,9 +11,17 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
-public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The open extension of a space
@@ -49,6 +57,11 @@ and only if `X` is. It is always separable, whatever `X` is, since the new point
   `secondCountableTopology_iff`, `lindelofSpace_iff`, `compactSpace_iff`,
   `sigmaCompactSpace_iff`, `countablyCompactSpace_iff`, `seqCompactSpace_iff`,
   `weaklyLocallyCompactSpace_iff`: the properties that the open extension shares with `X`.
+* `TopologyByExample.OpenExtension.instPreirreducibleSpace`,
+  `TopologyByExample.OpenExtension.ultraconnectedSpace_iff`,
+  `TopologyByExample.OpenExtension.scatteredSpace_iff`,
+  `TopologyByExample.OpenExtension.not_isMeagre_univ`: the open extension is hyperconnected and of
+  second category, and ultraconnected or scattered exactly when the space is.
 
 ## Separation axioms
 
@@ -486,6 +499,102 @@ theorem not_zeroDimensionalSpace [Nonempty X] : ¬ZeroDimensionalSpace (OpenExte
     rcases (IndiscreteTopology.isOpen_iff _).1 (isOpen_singleton_point (X := X)) with h | h
     · exact (singleton_nonempty _).ne_empty h
     · exact some_ne_point (Classical.arbitrary X) (h ▸ mem_univ _ : _ ∈ ({point} : Set _))
+
+end OpenExtension
+
+end TopologyByExample
+
+/-! ### Complete metrizability and second category -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+namespace OpenExtension
+
+/-- The new point of the open extension is isolated. -/
+instance hasIsolatedPoint : HasIsolatedPoint (OpenExtension X) :=
+  ⟨⟨point, isOpen_singleton_point⟩⟩
+
+/-- The open extension of any space is of second category in itself: its new point is
+isolated. -/
+theorem not_isMeagre_univ : ¬IsMeagre (univ : Set (OpenExtension X)) :=
+  not_isMeagre_univ_of_hasIsolatedPoint
+
+end OpenExtension
+
+end TopologyByExample
+
+/-! ### Hyperconnectedness, ultraconnectedness and strong connectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### The open extension -/
+
+namespace OpenExtension
+
+/-- The open extension of any space is hyperconnected: every nonempty open set contains the new
+point. -/
+instance instPreirreducibleSpace : PreirreducibleSpace (OpenExtension X) :=
+  .of_forall_nonempty_inter fun _ _ hU hV hUne hVne ↦
+    ⟨point, point_mem_of_isOpen hU hUne, point_mem_of_isOpen hV hVne⟩
+
+/-- The open extension of `X` is ultraconnected if and only if `X` is. A point of `X` specialises
+in the open extension only to points of `X`, exactly as in `X`; the new point specialises to every
+point. -/
+theorem ultraconnectedSpace_iff :
+    UltraconnectedSpace (OpenExtension X) ↔ UltraconnectedSpace X := by
+  refine ⟨fun _ ↦ ultraconnectedSpace_iff_exists_specializes.2 fun x y ↦ ?_,
+    fun _ ↦ ultraconnectedSpace_iff_exists_specializes.2 fun z w ↦ ?_⟩
+  · obtain ⟨z, hx, hy⟩ := UltraconnectedSpace.exists_specializes (x : OpenExtension X) y
+    cases z with
+    | point => exact (not_some_specializes_point x hx).elim
+    | coe z =>
+      exact ⟨z, isEmbedding_some.isInducing.specializes_iff.1 hx,
+        isEmbedding_some.isInducing.specializes_iff.1 hy⟩
+  · cases z with
+    | point => exact ⟨w, point_specializes w, specializes_rfl⟩
+    | coe x =>
+      cases w with
+      | point => exact ⟨x, specializes_rfl, point_specializes _⟩
+      | coe y =>
+        obtain ⟨z, hx, hy⟩ := UltraconnectedSpace.exists_specializes x y
+        exact ⟨z, hx.map continuous_some, hy.map continuous_some⟩
+
+end OpenExtension
+
+end TopologyByExample
+
+/-! ### Discreteness, scatteredness, extremal disconnectedness and total path disconnectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+namespace OpenExtension
+
+/-- The open extension of a scattered space is scattered: the new point is isolated, and a set
+missing it lies in the subspace `X`. -/
+instance [ScatteredSpace X] : ScatteredSpace (OpenExtension X) := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases hp : point ∈ s
+  · exact ⟨_, hp, {point}, isOpen_singleton_point.mem_nhds rfl, inter_subset_left⟩
+  · refine ScatteredSpace.exists_isolated_of_isEmbedding isEmbedding_some (fun z hz ↦ ?_) hs
+    rw [range_some]
+    rintro rfl
+    exact hp hz
+
+/-- The open extension of `X` is scattered if and only if `X` is. -/
+theorem scatteredSpace_iff : ScatteredSpace (OpenExtension X) ↔ ScatteredSpace X :=
+  ⟨fun _ ↦ ScatteredSpace.of_injective some_injective continuous_some, fun _ ↦ inferInstance⟩
 
 end OpenExtension
 

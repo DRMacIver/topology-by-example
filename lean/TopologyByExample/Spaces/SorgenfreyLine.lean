@@ -11,9 +11,17 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.Regular
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Sorgenfrey line
@@ -410,6 +418,36 @@ instance instZeroDimensionalSpace : ZeroDimensionalSpace ℝₗ :=
     (nhds_basis_Ico x).to_hasBasis'
       (fun y hy ↦ ⟨Ico x y, ⟨isClopen_Ico x y, left_mem_Ico.2 hy⟩, subset_rfl⟩)
       fun _ hs ↦ hs.1.isOpen.mem_nhds hs.2
+
+end SorgenfreyLine
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### The Sorgenfrey line and the Sorgenfrey plane -/
+
+namespace SorgenfreyLine
+
+open scoped SorgenfreyLine
+
+/-- The Sorgenfrey line is a Baire space: every nonempty open set contains a half-open interval
+`[x, y)`, hence the preimage of the usual open interval `(x, y)`. -/
+theorem baireSpace : BaireSpace ℝₗ := by
+  refine baireSpace_of_continuous_of_surjective continuous_toReal toReal.surjective
+    fun U hU ⟨x, hx⟩ ↦ ?_
+  obtain ⟨y, hxy, hyU⟩ := isOpen_iff.1 hU x hx
+  refine ⟨Ioo (toReal x) (toReal y), isOpen_Ioo, nonempty_Ioo.2 (toReal_lt_toReal.2 hxy),
+    fun z hz ↦ hyU ?_⟩
+  obtain ⟨h1, h2⟩ := hz
+  exact ⟨(toReal_lt_toReal.1 h1).le, toReal_lt_toReal.1 h2⟩
+
+/-- The Sorgenfrey line is of second category in itself. -/
+theorem not_isMeagre_univ : ¬IsMeagre (Set.univ : Set ℝₗ) :=
+  haveI := baireSpace
+  not_isMeagre_univ_of_baireSpace
 
 end SorgenfreyLine
 

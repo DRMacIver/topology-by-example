@@ -6,9 +6,17 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The left ray topology on `ω₁`
@@ -220,6 +228,33 @@ instance instPathPreconnectedSpace : PathPreconnectedSpace LeftRay :=
 `0`. -/
 instance instLocallyPathConnectedSpace : LocallyPathConnectedSpace LeftRay :=
   locallyPathConnectedSpace_of_forall_specializes ⊥ fun _ ↦ specializes_iff.2 bot_le
+
+end LeftRay
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace LeftRay
+
+/-- The left ray on `ω₁` is hyperconnected: every nonempty open set contains `0`. -/
+theorem preirreducibleSpace : PreirreducibleSpace LeftRay := inferInstance
+
+/-- The left ray on `ω₁` is ultraconnected: the closures of `a` and `b` are the final segments
+from `a` and from `b`, which both contain `max a b`. -/
+theorem ultraconnectedSpace : UltraconnectedSpace LeftRay :=
+  ⟨fun a b ↦ ⟨max a b, by rw [closure_singleton]; exact le_max_left a b,
+    by rw [closure_singleton]; exact le_max_right a b⟩⟩
+
+/-- The left ray on `ω₁` is scattered: the least element of a nonempty set is isolated in it,
+since the initial segment `[0, a]` is open. -/
+theorem scatteredSpace : ScatteredSpace LeftRay :=
+  scatteredSpace_of_isOpen_Iic fun a ↦
+    Topology.IsLowerSet.isOpen_iff_isLowerSet.2 (IsLowerSet.Iic a)
 
 end LeftRay
 

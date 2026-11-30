@@ -14,9 +14,17 @@ public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The lexicographically ordered unit square
@@ -251,6 +259,25 @@ theorem not_pathPreconnectedSpace : ¬PathPreconnectedSpace LexicographicSquare 
 space is path connected. -/
 theorem not_locallyPathConnectedSpace : ¬LocallyPathConnectedSpace LexicographicSquare :=
   fun _ ↦ not_pathPreconnectedSpace pathPreconnectedSpace_of_locallyPathConnectedSpace
+
+end LexicographicSquare
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace LexicographicSquare
+
+/-- The lexicographic square is not totally path disconnected: a vertical segment is a path
+joining two distinct points. -/
+theorem not_totallyPathDisconnectedSpace : ¬TotallyPathDisconnectedSpace LexicographicSquare :=
+  fun ⟨h⟩ ↦ by
+    have := h (toLex (0, 0)) (toLex (0, 1)) (joined_iff.2 rfl)
+    simp at this
 
 end LexicographicSquare
 

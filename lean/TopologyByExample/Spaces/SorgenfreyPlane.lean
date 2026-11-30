@@ -10,7 +10,15 @@ public import Mathlib.Topology.Baire.LocallyCompactRegular
 public import Mathlib.Topology.Instances.Irrational
 public import Mathlib.Topology.Separation.NotNormal
 public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Sorgenfrey plane
@@ -196,3 +204,44 @@ theorem not_separatedNhds_rat_irrational_antidiag :
     exact hxn.2
 
 end TopologyByExample.SorgenfreyLine
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+open scoped Cardinal
+
+/-! ### Category and countable paracompactness -/
+
+namespace SorgenfreyLine
+
+open scoped SorgenfreyLine
+
+/-- The Sorgenfrey plane is a Baire space: every nonempty open set contains a half-open box
+`[a, a') × [b, b')`, hence the preimage of the usual open box `(a, a') × (b, b')`. -/
+theorem baireSpace_prod : BaireSpace (ℝₗ × ℝₗ) := by
+  refine baireSpace_of_continuous_of_surjective
+    (f := Prod.map toReal toReal) (continuous_toReal.prodMap continuous_toReal)
+    (toReal.surjective.prodMap toReal.surjective) fun U hU ⟨⟨a, b⟩, hab⟩ ↦ ?_
+  obtain ⟨⟨a', b'⟩, ⟨ha, hb⟩, hU'⟩ :=
+    ((nhds_basis_Ico a).prod_nhds (nhds_basis_Ico b)).mem_iff.1 (hU.mem_nhds hab)
+  refine ⟨Ioo (toReal a) (toReal a') ×ˢ Ioo (toReal b) (toReal b'),
+    isOpen_Ioo.prod isOpen_Ioo, (nonempty_Ioo.2 (toReal_lt_toReal.2 ha)).prod
+      (nonempty_Ioo.2 (toReal_lt_toReal.2 hb)), fun ⟨z, w⟩ hz ↦ hU' ?_⟩
+  obtain ⟨⟨h1, h2⟩, h3, h4⟩ := hz
+  exact ⟨⟨(toReal_lt_toReal.1 h1).le, toReal_lt_toReal.1 h2⟩,
+    (toReal_lt_toReal.1 h3).le, toReal_lt_toReal.1 h4⟩
+
+/-- The Sorgenfrey plane is of second category in itself. -/
+theorem not_isMeagre_univ_prod : ¬IsMeagre (Set.univ : Set (ℝₗ × ℝₗ)) :=
+  haveI := baireSpace_prod
+  not_isMeagre_univ_of_baireSpace
+
+/-- The Sorgenfrey plane is not countably paracompact: it is separable, and the antidiagonal
+`x + y = 0` is a closed discrete subset of cardinality `𝔠`. -/
+theorem not_countablyParacompactSpace_prod : ¬CountablyParacompactSpace (ℝₗ × ℝₗ) :=
+  (isClosed_antidiagonal 0).not_countablyParacompactSpace_of_continuum_le_mk
+    (cardinal_antidiagonal 0).ge
+
+end SorgenfreyLine
+
+end TopologyByExample

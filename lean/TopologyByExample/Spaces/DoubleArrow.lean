@@ -13,6 +13,7 @@ public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Order.MonotoneContinuity
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.UnitInterval
+public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderJumps
@@ -513,6 +514,24 @@ instance instZeroDimensionalSpace : ZeroDimensionalSpace DoubleArrow := inferIns
 Lindelöf. -/
 instance instPerfectlyNormalSpace : PerfectlyNormalSpace DoubleArrow :=
   perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
+
+end DoubleArrow
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace DoubleArrow
+
+/-- The double arrow space is uncountable: it maps onto the unit interval. -/
+theorem not_countable : ¬Countable DoubleArrow := fun _ ↦
+  not_countable_univ (α := unitInterval) (by
+    rw [← surjective_proj.range_eq]
+    exact countable_range proj)
 
 end DoubleArrow
 

@@ -5,7 +5,16 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Algebra.Module.PerfectSpace
 public import Mathlib.Topology.Instances.RatLemmas
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The rational numbers are not weakly locally compact
@@ -31,3 +40,19 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace ℚ := fun h
   exact hK0
 
 end TopologyByExample.Rationals
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+/-! ### Further properties -/
+
+namespace Rationals
+
+/-- The rationals have no isolated point. -/
+theorem not_hasIsolatedPoint : ¬HasIsolatedPoint ℚ :=
+  hasIsolatedPoint_iff_not_perfectSpace.not_left.2 inferInstance
+
+end Rationals
+
+end TopologyByExample

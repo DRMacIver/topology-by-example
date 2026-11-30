@@ -7,7 +7,15 @@ module
 
 public import Mathlib.Topology.Connected.Separation
 public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The Franklin–Rajagopalan space with a point at infinity on the integers
@@ -573,6 +581,74 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace FranklinRajagopalanPoint := 
 /-- The space is not second countable. -/
 theorem not_secondCountableTopology : ¬SecondCountableTopology FranklinRajagopalanPoint :=
   fun _ ↦ not_firstCountableTopology inferInstance
+
+end FranklinRajagopalanPoint
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Order
+open scoped TopologyByExample
+
+/-! ### The point at infinity -/
+
+namespace FranklinRajagopalanPoint
+
+open FranklinRajagopalan
+
+/-- **The space is scattered**: a set meeting the Franklin–Rajagopalan space, an open scattered
+subspace, has a point isolated in it, and otherwise it is `{infty}`. -/
+instance instScatteredSpace : ScatteredSpace FranklinRajagopalanPoint := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases h : (s ∩ range some).Nonempty
+  · exact ScatteredSpace.exists_isolated_of_isOpenEmbedding isOpenEmbedding_some h
+  · obtain ⟨z, hz⟩ := hs
+    have hinf : s ⊆ {infty} := fun w hw ↦ by
+      cases w with
+      | infty => rfl
+      | coe x => exact absurd ⟨_, hw, x, rfl⟩ h
+    exact ⟨z, hz, univ, univ_mem, fun w hw ↦ (hinf hw.2).trans (hinf hz).symm⟩
+
+/-- **The space is not semiregular.** If `V` is regular open and contains `infty`, it contains a
+basic neighbourhood `nbhdInfty α F` of `infty`, and its closure contains every index above some
+`α'`. For an index `β` above both, a basic set at `β` with lower bound `max α' α`, less finitely
+many natural numbers, has its indices in the closure of `V` and its natural numbers in
+`nbhdInfty α F`; so `β` lies in the interior of the closure of `V`, which is `V`. Since a basic
+neighbourhood of `infty` contains no index, no regular open set containing `infty` lies inside
+one. -/
+theorem not_semiregularSpace : ¬SemiregularSpace FranklinRajagopalanPoint := by
+  intro hX
+  let α₀ : Index := Classical.arbitrary _
+  obtain ⟨v, hv, hinf, hvN⟩ :=
+    (semiregularSpace_iff_isRegularOpen.1 hX).mem_nhds_iff.1 (nbhdInfty_mem_nhds α₀ ∅)
+  have hv' : IsRegularOpen v := hv
+  have hvn : v ∈ 𝓝 infty := hv'.isOpen.mem_nhds hinf
+  obtain ⟨p, -, hp⟩ := hasBasis_nhds_infty.mem_iff.1 hvn
+  obtain ⟨α, hα⟩ := exists_forall_some_index_mem_closure hvn
+  obtain ⟨β, hβ⟩ := exists_gt (max α p.1)
+  have hfin : (shiftedTower (max α p.1) \ shiftedTower p.1).Finite :=
+    almostSubset_iff.1 (isTower_shiftedTower.almostSubset_of_le (le_max_right α p.1))
+  classical
+  have hsub : basic (max α p.1 : Index) β (p.2 ∪ hfin.toFinset) ⊆ some ⁻¹' closure v := by
+    intro x hx
+    cases x with
+    | nat n =>
+      rw [nat_mem_basic, lowCotower_coe] at hx
+      obtain ⟨-, hng, hnF⟩ := hx
+      have hn : n ∈ shiftedTower (max α p.1) := by simpa [cotower] using hng
+      have h₁ : n ∉ p.2 := fun h ↦ hnF (Finset.mem_union_left _ h)
+      have h₂ : n ∈ shiftedTower p.1 := by_contra fun h ↦
+        hnF (Finset.mem_union_right _ (hfin.mem_toFinset.2 ⟨hn, h⟩))
+      exact subset_closure (hp (some_nat_mem_nbhdInfty.2 ⟨h₂, h₁⟩))
+    | index j =>
+      rw [index_mem_basic, WithBot.coe_lt_coe] at hx
+      exact hα j ((le_max_left α p.1).trans_lt hx.1)
+  have hmem : (↑(index β) : FranklinRajagopalanPoint) ∈ interior (closure v) := by
+    rw [mem_interior_iff_mem_nhds, nhds_some, mem_map]
+    exact mem_of_superset (basic_mem_nhds (WithBot.coe_lt_coe.2 hβ) _) hsub
+  rw [isRegularOpen_iff.1 hv'] at hmem
+  exact some_index_notMem_nbhdInfty α₀ β ∅ (hvN hmem)
 
 end FranklinRajagopalanPoint
 

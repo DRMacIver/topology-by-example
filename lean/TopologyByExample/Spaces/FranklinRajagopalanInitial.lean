@@ -10,8 +10,16 @@ public import Mathlib.Topology.Instances.Nat
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # The first `ω₁` levels of the Franklin–Rajagopalan space
@@ -581,6 +589,61 @@ example : CompletelyRegularSpace FranklinRajagopalanInitial := inferInstance
 the zero-dimensional Franklin–Rajagopalan space. -/
 instance instZeroDimensionalSpace : ZeroDimensionalSpace FranklinRajagopalanInitial :=
   zeroDimensionalSpace_of_isInducing isOpenEmbedding_val.isInducing
+
+end FranklinRajagopalanInitial
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Order
+open scoped TopologyByExample
+
+/-! ### The first `ω₁` levels -/
+
+namespace FranklinRajagopalanInitial
+
+open FranklinRajagopalan
+
+/-- **The space is scattered**, as a subspace of the scattered Franklin–Rajagopalan space. -/
+instance instScatteredSpace : ScatteredSpace FranklinRajagopalanInitial :=
+  ScatteredSpace.of_injective Subtype.val_injective continuous_subtypeVal
+
+/-- **The space is countably paracompact**: its indices form a closed copy of `ω₁`, which is
+countably compact, and every other point is isolated. -/
+instance instCountablyParacompactSpace : CountablyParacompactSpace FranklinRajagopalanInitial := by
+  refine countablyParacompactSpace_of_isCountablyCompact (K := range indexPoint) ?_
+    fun y hy ↦ ?_
+  · rw [← image_univ]
+    exact (isCountablyCompact_univ_iff.2 inferInstance).image
+      isClosedEmbedding_indexPoint.continuous
+  · rcases natPoint_or_indexPoint y with ⟨n, rfl⟩ | ⟨x, rfl⟩
+    · exact isOpen_of_forall_eq_natPoint fun z hz ↦ ⟨n, hz⟩
+    · exact absurd (mem_range_self x) hy
+
+/-- If `𝔱 = ℵ₁`, the space is limit point compact, being countably compact. -/
+theorem limitPointCompact_of_towerNumber_eq (h : 𝔱 = Cardinal.aleph 1) :
+    ∀ s : Set FranklinRajagopalanInitial, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
+  have := countablyCompactSpace_of_towerNumber_eq h
+  limitPointCompact_of_countablyCompactSpace
+
+/-- If `𝔱 ≠ ℵ₁`, the space is not limit point compact: it is T₁, so it would be countably
+compact. -/
+theorem not_limitPointCompact_of_towerNumber_ne (h : 𝔱 ≠ Cardinal.aleph 1) :
+    ¬∀ s : Set FranklinRajagopalanInitial, s.Infinite → ∃ x, AccPt x (𝓟 s) := fun hl ↦
+  not_countablyCompactSpace_of_towerNumber_ne h (countablyCompactSpace_of_limitPointCompact hl)
+
+/-- If `𝔱 = ℵ₁`, the space is pseudocompact, being countably compact. -/
+theorem pseudocompactSpace_of_towerNumber_eq (h : 𝔱 = Cardinal.aleph 1) :
+    PseudocompactSpace FranklinRajagopalanInitial :=
+  have := countablyCompactSpace_of_towerNumber_eq h
+  inferInstance
+
+/-- If `𝔱 ≠ ℵ₁`, the space is not pseudocompact: it is normal, so it would be limit point
+compact. -/
+theorem not_pseudocompactSpace_of_towerNumber_ne (h : 𝔱 ≠ Cardinal.aleph 1) :
+    ¬PseudocompactSpace FranklinRajagopalanInitial := fun _ ↦
+  not_limitPointCompact_of_towerNumber_ne h limitPointCompact_of_normalSpace_of_pseudocompactSpace
 
 end FranklinRajagopalanInitial
 

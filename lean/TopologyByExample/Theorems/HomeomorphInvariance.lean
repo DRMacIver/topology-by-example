@@ -11,6 +11,7 @@ public import Mathlib.Topology.Connected.LocallyConnected
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.GridProperties
 
 /-!
 # Invariance of properties under homeomorphism
@@ -34,6 +35,8 @@ the one-point space.
   homeomorphism shows that being (completely) linearly orderable is invariant.
 * `TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton`: a space with at most one
   point is homeomorphic to `Empty` or to `Unit`.
+* `TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff` and its relatives: the further
+  properties (functional Hausdorffness, semiregularity, pseudocompactness, ...) are invariant too.
 
 ## Tags
 
@@ -382,5 +385,208 @@ theorem nonempty_homeomorph_empty_or_unit_of_subsingleton (X : Type*) [Topologic
   · exact .inl ⟨Homeomorph.empty⟩
   · have : Unique X := uniqueOfSubsingleton x
     exact .inr ⟨Homeomorph.homeomorphOfUnique X Unit⟩
+
+/-! ### Invariance of the further properties -/
+
+section FurtherProperties
+
+open TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+namespace Homeomorph
+
+private theorem functionallyHausdorffSpace_of (e : X ≃ₜ Y) [h : FunctionallyHausdorffSpace X] :
+    FunctionallyHausdorffSpace Y := by
+  refine ⟨fun x y hxy ↦ ?_⟩
+  obtain ⟨f, hx, hy⟩ := h.exists_continuousMap (e.symm x) (e.symm y) (e.symm.injective.ne hxy)
+  exact ⟨f.comp e.symm.toContinuousMap, hx, hy⟩
+
+/-- Being functionally Hausdorff is invariant under homeomorphism. -/
+theorem functionallyHausdorffSpace_iff (e : X ≃ₜ Y) :
+    FunctionallyHausdorffSpace X ↔ FunctionallyHausdorffSpace Y :=
+  ⟨fun _ ↦ functionallyHausdorffSpace_of e, fun _ ↦ functionallyHausdorffSpace_of e.symm⟩
+
+private theorem semiregularSpace_of (e : X ≃ₜ Y) [SemiregularSpace X] : SemiregularSpace Y := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ IsRegularOpen.isOpen hs) ?_
+  intro y U hy hU
+  obtain ⟨V, hV, hyV, hVU⟩ :=
+    (semiregularSpace_iff_isRegularOpen.1 ‹_›).exists_subset_of_mem_open
+      (show e.symm y ∈ e ⁻¹' U by simpa using hy) (hU.preimage e.continuous)
+  refine ⟨e.symm ⁻¹' V, (isRegularOpen_preimage e.symm).2 hV, hyV, fun z hz ↦ ?_⟩
+  simpa using hVU hz
+
+/-- Semiregularity is invariant under homeomorphism. -/
+theorem semiregularSpace_iff (e : X ≃ₜ Y) : SemiregularSpace X ↔ SemiregularSpace Y :=
+  ⟨fun _ ↦ semiregularSpace_of e, fun _ ↦ semiregularSpace_of e.symm⟩
+
+private theorem pseudocompactSpace_of (e : X ≃ₜ Y) [h : PseudocompactSpace X] :
+    PseudocompactSpace Y := by
+  refine ⟨fun f ↦ ?_⟩
+  have := h.bddAbove_and_bddBelow_range (f.comp e.toContinuousMap)
+  rwa [ContinuousMap.coe_comp, Homeomorph.coe_toContinuousMap, e.surjective.range_comp] at this
+
+/-- Pseudocompactness is invariant under homeomorphism. -/
+theorem pseudocompactSpace_iff (e : X ≃ₜ Y) : PseudocompactSpace X ↔ PseudocompactSpace Y :=
+  ⟨fun _ ↦ pseudocompactSpace_of e, fun _ ↦ pseudocompactSpace_of e.symm⟩
+
+private theorem locallyRelativelyCompactSpace_of (e : X ≃ₜ Y)
+    [h : LocallyRelativelyCompactSpace X] : LocallyRelativelyCompactSpace Y := by
+  refine ⟨fun y ↦ ?_⟩
+  obtain ⟨U, hU, hy, hc⟩ := h.exists_isOpen_isCompact_closure (e.symm y)
+  refine ⟨e '' U, e.isOpen_image.2 hU, ⟨e.symm y, hy, by simp⟩, ?_⟩
+  rw [← e.image_closure]
+  exact hc.image e.continuous
+
+/-- Local relative compactness is invariant under homeomorphism. -/
+theorem locallyRelativelyCompactSpace_iff (e : X ≃ₜ Y) :
+    LocallyRelativelyCompactSpace X ↔ LocallyRelativelyCompactSpace Y :=
+  ⟨fun _ ↦ locallyRelativelyCompactSpace_of e, fun _ ↦ locallyRelativelyCompactSpace_of e.symm⟩
+
+/-- σ-local compactness (σ-compact and weakly locally compact) is invariant under
+homeomorphism. -/
+theorem sigmaLocallyCompact_iff (e : X ≃ₜ Y) :
+    SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X ↔
+      SigmaCompactSpace Y ∧ WeaklyLocallyCompactSpace Y :=
+  and_congr (sigmaCompactSpace_iff e) (weaklyLocallyCompactSpace_iff e)
+
+/-- Paracompactness is invariant under homeomorphism. -/
+theorem paracompactSpace_iff (e : X ≃ₜ Y) : ParacompactSpace X ↔ ParacompactSpace Y :=
+  e.paracompactSpace_iff
+
+private theorem countablyParacompactSpace_of (e : X ≃ₜ Y) [h : CountablyParacompactSpace X] :
+    CountablyParacompactSpace Y := by
+  refine ⟨fun U hUc hUo hU ↦ ?_⟩
+  obtain ⟨V, hVo, hV, hVf, hVU⟩ := h.locallyFinite_refinement ((fun u ↦ e ⁻¹' u) '' U)
+    (hUc.image _) (by rintro _ ⟨u, hu, rfl⟩; exact (hUo u hu).preimage e.continuous)
+    (eq_univ_of_forall fun x ↦ by
+      obtain ⟨u, hu, hx⟩ := mem_sUnion.1 (hU ▸ mem_univ (e x) : e x ∈ ⋃₀ U)
+      exact mem_sUnion.2 ⟨e ⁻¹' u, mem_image_of_mem _ hu, hx⟩)
+  refine ⟨range fun v : V ↦ e.symm ⁻¹' (v : Set X), ?_, ?_,
+    (hVf.preimage_continuous e.symm.continuous).on_range, ?_⟩
+  · rintro _ ⟨v, rfl⟩
+    exact (hVo v v.property).preimage e.symm.continuous
+  · refine eq_univ_of_forall fun y ↦ ?_
+    obtain ⟨v, hv, hy⟩ := mem_sUnion.1 (hV ▸ mem_univ (e.symm y) : e.symm y ∈ ⋃₀ V)
+    exact mem_sUnion.2 ⟨_, ⟨⟨v, hv⟩, rfl⟩, hy⟩
+  · rintro _ ⟨v, rfl⟩
+    obtain ⟨_, ⟨u, hu, rfl⟩, hvu⟩ := hVU v v.property
+    exact ⟨u, hu, fun y hy ↦ by simpa using hvu hy⟩
+
+/-- Countable paracompactness is invariant under homeomorphism. -/
+theorem countablyParacompactSpace_iff (e : X ≃ₜ Y) :
+    CountablyParacompactSpace X ↔ CountablyParacompactSpace Y :=
+  ⟨fun _ ↦ countablyParacompactSpace_of e, fun _ ↦ countablyParacompactSpace_of e.symm⟩
+
+/-- Hyperconnectedness (Mathlib's `PreirreducibleSpace`) is invariant under homeomorphism. -/
+theorem preirreducibleSpace_iff (e : X ≃ₜ Y) : PreirreducibleSpace X ↔ PreirreducibleSpace Y :=
+  ⟨fun _ ↦ e.surjective.preirreducibleSpace e.continuous,
+    fun _ ↦ e.symm.surjective.preirreducibleSpace e.symm.continuous⟩
+
+private theorem ultraconnectedSpace_of (e : X ≃ₜ Y) [h : UltraconnectedSpace X] :
+    UltraconnectedSpace Y := by
+  refine ⟨fun y y' ↦ ?_⟩
+  obtain ⟨z, hz, hz'⟩ := h.closure_inter_closure_nonempty (e.symm y) (e.symm y')
+  rw [← specializes_iff_mem_closure] at hz hz'
+  refine ⟨e z, ?_, ?_⟩
+  · rw [← specializes_iff_mem_closure]
+    simpa using hz.map e.continuous
+  · rw [← specializes_iff_mem_closure]
+    simpa using hz'.map e.continuous
+
+/-- Ultraconnectedness is invariant under homeomorphism. -/
+theorem ultraconnectedSpace_iff (e : X ≃ₜ Y) : UltraconnectedSpace X ↔ UltraconnectedSpace Y :=
+  ⟨fun _ ↦ ultraconnectedSpace_of e, fun _ ↦ ultraconnectedSpace_of e.symm⟩
+
+private theorem stronglyConnectedSpace_of (e : X ≃ₜ Y) [h : StronglyConnectedSpace X] :
+    StronglyConnectedSpace Y := by
+  refine ⟨fun f y y' ↦ ?_⟩
+  have := h.apply_eq_apply (f.comp e.toContinuousMap) (e.symm y) (e.symm y')
+  simpa using this
+
+/-- Strong connectedness (every continuous real function is constant) is invariant under
+homeomorphism. -/
+theorem stronglyConnectedSpace_iff (e : X ≃ₜ Y) :
+    StronglyConnectedSpace X ↔ StronglyConnectedSpace Y :=
+  ⟨fun _ ↦ stronglyConnectedSpace_of e, fun _ ↦ stronglyConnectedSpace_of e.symm⟩
+
+private theorem totallyPathDisconnectedSpace_of (e : X ≃ₜ Y)
+    [h : TotallyPathDisconnectedSpace X] : TotallyPathDisconnectedSpace Y :=
+  ⟨fun _ _ hyy' ↦ e.symm.injective (h.eq_of_joined _ _ (hyy'.map e.symm.continuous))⟩
+
+/-- Total path disconnectedness is invariant under homeomorphism. -/
+theorem totallyPathDisconnectedSpace_iff (e : X ≃ₜ Y) :
+    TotallyPathDisconnectedSpace X ↔ TotallyPathDisconnectedSpace Y :=
+  ⟨fun _ ↦ totallyPathDisconnectedSpace_of e, fun _ ↦ totallyPathDisconnectedSpace_of e.symm⟩
+
+/-- Extremal disconnectedness is invariant under homeomorphism. -/
+theorem extremallyDisconnected_iff (e : X ≃ₜ Y) :
+    ExtremallyDisconnected X ↔ ExtremallyDisconnected Y :=
+  ⟨fun _ ↦ extremallyDisconnected_of_homeo e, fun _ ↦ extremallyDisconnected_of_homeo e.symm⟩
+
+/-- A point is an accumulation point of the preimage of a set under a homeomorphism if and only if
+its image is an accumulation point of the set. -/
+private theorem accPt_preimage_iff (e : X ≃ₜ Y) {x : X} {s : Set Y} :
+    AccPt x (𝓟 (e ⁻¹' s)) ↔ AccPt (e x) (𝓟 s) := by
+  rw [accPt_iff_frequently, accPt_iff_frequently, ← e.map_nhds_eq, Filter.frequently_map]
+  simp only [ne_eq, EmbeddingLike.apply_eq_iff_eq, mem_preimage]
+
+private theorem scatteredSpace_of (e : X ≃ₜ Y) [h : ScatteredSpace X] : ScatteredSpace Y := by
+  refine ⟨fun s hs ↦ e.surjective.preimage_injective ?_⟩
+  rw [preimage_empty]
+  exact h.eq_empty_of_preperfect _ fun x hx ↦ accPt_preimage_iff e |>.2 (hs _ hx)
+
+/-- Being scattered is invariant under homeomorphism. -/
+theorem scatteredSpace_iff (e : X ≃ₜ Y) : ScatteredSpace X ↔ ScatteredSpace Y :=
+  ⟨fun _ ↦ scatteredSpace_of e, fun _ ↦ scatteredSpace_of e.symm⟩
+
+/-- Complete metrizability is invariant under homeomorphism. -/
+theorem isCompletelyMetrizableSpace_iff (e : X ≃ₜ Y) :
+    IsCompletelyMetrizableSpace X ↔ IsCompletelyMetrizableSpace Y :=
+  ⟨fun _ ↦ e.symm.isClosedEmbedding.IsCompletelyMetrizableSpace,
+    fun _ ↦ e.isClosedEmbedding.IsCompletelyMetrizableSpace⟩
+
+/-- Being of second category in itself (not meagre in itself) is invariant under
+homeomorphism. -/
+theorem secondCategory_iff (e : X ≃ₜ Y) :
+    ¬IsMeagre (univ : Set X) ↔ ¬IsMeagre (univ : Set Y) := by
+  refine not_congr ⟨fun h ↦ ?_, fun h ↦ ?_⟩
+  · simpa using h.preimage_of_isOpenMap e.symm.continuous e.symm.isOpenMap
+  · simpa using h.preimage_of_isOpenMap e.continuous e.isOpenMap
+
+/-- Being a Baire space is invariant under homeomorphism. -/
+theorem baireSpace_iff (e : X ≃ₜ Y) : BaireSpace X ↔ BaireSpace Y :=
+  ⟨fun _ ↦ e.baireSpace, fun _ ↦ e.symm.baireSpace⟩
+
+/-- Local compactness (Mathlib's `LocallyCompactSpace`: a base of compact neighbourhoods at every
+point) is invariant under homeomorphism. -/
+theorem locallyCompactSpace_iff (e : X ≃ₜ Y) : LocallyCompactSpace X ↔ LocallyCompactSpace Y :=
+  ⟨fun _ ↦ e.symm.isOpenEmbedding.locallyCompactSpace,
+    fun _ ↦ e.isOpenEmbedding.locallyCompactSpace⟩
+
+private theorem hasIsolatedPoint_of (e : X ≃ₜ Y) [h : HasIsolatedPoint X] : HasIsolatedPoint Y :=
+  let ⟨x, hx⟩ := h.exists_isOpen_singleton
+  ⟨e x, by simpa using e.isOpen_image.2 hx⟩
+
+/-- Having an isolated point is invariant under homeomorphism. -/
+theorem hasIsolatedPoint_iff (e : X ≃ₜ Y) : HasIsolatedPoint X ↔ HasIsolatedPoint Y :=
+  ⟨fun _ ↦ hasIsolatedPoint_of e, fun _ ↦ hasIsolatedPoint_of e.symm⟩
+
+private theorem sequentiallyDiscreteSpace_of (e : X ≃ₜ Y) [h : SequentiallyDiscreteSpace X] :
+    SequentiallyDiscreteSpace Y := by
+  refine ⟨fun u y hu ↦ ?_⟩
+  have := h.eventually_eq_of_tendsto (e.symm ∘ u) (e.symm y)
+    ((e.symm.continuous.tendsto y).comp hu)
+  exact this.mono fun n hn ↦ e.symm.injective hn
+
+/-- Sequential discreteness is invariant under homeomorphism. -/
+theorem sequentiallyDiscreteSpace_iff (e : X ≃ₜ Y) :
+    SequentiallyDiscreteSpace X ↔ SequentiallyDiscreteSpace Y :=
+  ⟨fun _ ↦ sequentiallyDiscreteSpace_of e, fun _ ↦ sequentiallyDiscreteSpace_of e.symm⟩
+
+end Homeomorph
+
+end FurtherProperties
 
 end TopologyByExample

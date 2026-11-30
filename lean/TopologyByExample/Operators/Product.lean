@@ -50,6 +50,17 @@ from the product to `X`, and `X` embeds in the product as `X × {y}`, which carr
   `TopologyByExample.zeroDimensionalSpace_prod_iff`, `TopologyByExample.discreteTopology_prod_iff`:
   the connectedness properties, for nonempty factors, each (but the last) with its
   one-directional forms `_of_prod_left` and `_of_prod_right`.
+* The further properties: `TopologyByExample.functionallyHausdorffSpace_prod_iff`,
+  `TopologyByExample.locallyRelativelyCompactSpace_prod_iff`,
+  `TopologyByExample.pseudocompactSpace_of_prod_left`,
+  `TopologyByExample.isCompletelyMetrizableSpace_prod_iff`,
+  `TopologyByExample.not_isMeagre_univ_of_prod_left`,
+  `TopologyByExample.preirreducibleSpace_prod_iff`,
+  `TopologyByExample.ultraconnectedSpace_prod_iff`,
+  `TopologyByExample.stronglyConnectedSpace_prod_iff`, `TopologyByExample.scatteredSpace_prod_iff`,
+  `TopologyByExample.totallyPathDisconnectedSpace_prod_iff`,
+  `TopologyByExample.ccc_of_ccc_prod_left`, with instances for binary and arbitrary products where
+  the property is preserved.
 
 ## Tags
 
@@ -395,5 +406,417 @@ theorem discreteTopology_prod_iff [Nonempty X] [Nonempty Y] :
 end ConnectednessProd
 
 end Connectedness
+
+end TopologyByExample
+
+/-! ### Functional Hausdorffness and semiregularity -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A product of functionally Hausdorff spaces is functionally Hausdorff: two distinct points
+differ in some coordinate. -/
+instance {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, FunctionallyHausdorffSpace (Z i)] : FunctionallyHausdorffSpace (∀ i, Z i) :=
+  ⟨fun x y hxy ↦ by
+    obtain ⟨i, hi⟩ := Function.ne_iff.1 hxy
+    obtain ⟨f, hx, hy⟩ := FunctionallyHausdorffSpace.exists_continuousMap _ _ hi
+    exact ⟨f.comp ⟨fun z : ∀ j, Z j ↦ z i, continuous_apply i⟩, hx, hy⟩⟩
+
+/-- The product of two functionally Hausdorff spaces is functionally Hausdorff. -/
+instance [FunctionallyHausdorffSpace X] [FunctionallyHausdorffSpace Y] :
+    FunctionallyHausdorffSpace (X × Y) :=
+  ⟨fun x y hxy ↦ by
+    by_cases h : x.1 = y.1
+    · obtain ⟨f, hx, hy⟩ := FunctionallyHausdorffSpace.exists_continuousMap x.2 y.2
+        fun h' ↦ hxy (Prod.ext h h')
+      exact ⟨f.comp ⟨Prod.snd, continuous_snd⟩, hx, hy⟩
+    · obtain ⟨f, hx, hy⟩ := FunctionallyHausdorffSpace.exists_continuousMap _ _ h
+      exact ⟨f.comp ⟨Prod.fst, continuous_fst⟩, hx, hy⟩⟩
+
+/-- A product of nonempty spaces is functionally Hausdorff if and only if both factors are. -/
+theorem functionallyHausdorffSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    FunctionallyHausdorffSpace (X × Y) ↔
+      FunctionallyHausdorffSpace X ∧ FunctionallyHausdorffSpace Y :=
+  ⟨fun _ ↦ ⟨.of_injective_continuous (f := fun x ↦ (x, Classical.arbitrary Y))
+      (fun _ _ h ↦ congrArg Prod.fst h) (continuous_id.prodMk continuous_const),
+    .of_injective_continuous (f := fun y ↦ (Classical.arbitrary X, y))
+      (fun _ _ h ↦ congrArg Prod.snd h) (continuous_const.prodMk continuous_id)⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The product of two semiregular spaces is semiregular: products of regular open sets are regular
+open and form a base. -/
+instance [SemiregularSpace X] [SemiregularSpace Y] : SemiregularSpace (X × Y) := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine ((semiregularSpace_iff_isRegularOpen.1 ‹SemiregularSpace X›).prod
+    (semiregularSpace_iff_isRegularOpen.1 ‹SemiregularSpace Y›)).of_isOpen_of_subset
+    (fun _ hs ↦ IsRegularOpen.isOpen hs) ?_
+  rintro _ ⟨s, hs, t, ht, rfl⟩
+  exact IsRegularOpen.prod hs ht
+
+/-- A product of semiregular spaces is semiregular: the products of regular open sets over finitely
+many coordinates are regular open and form a base. -/
+instance {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, SemiregularSpace (Z i)] : SemiregularSpace (∀ i, Z i) := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine (isTopologicalBasis_pi (T := fun i ↦ {s : Set (Z i) | IsRegularOpen s})
+    fun i ↦ semiregularSpace_iff_isRegularOpen.1 inferInstance).of_isOpen_of_subset
+    (fun _ hs ↦ IsRegularOpen.isOpen hs) ?_
+  rintro _ ⟨U, F, hU, rfl⟩
+  exact IsRegularOpen.pi F.finite_toSet fun i hi ↦ hU i hi
+
+end TopologyByExample
+
+/-! ### Limit point compactness, pseudocompactness and local relative compactness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- If a product with a nonempty space is pseudocompact, so is the first factor. -/
+theorem pseudocompactSpace_of_prod_left [Nonempty Y] [PseudocompactSpace (X × Y)] :
+    PseudocompactSpace X :=
+  .of_surjective (X := X × Y) continuous_fst Prod.fst_surjective
+
+/-- If a product with a nonempty space is pseudocompact, so is the second factor. -/
+theorem pseudocompactSpace_of_prod_right [Nonempty X] [PseudocompactSpace (X × Y)] :
+    PseudocompactSpace Y :=
+  .of_surjective (X := X × Y) continuous_snd Prod.snd_surjective
+
+/-- A product of two locally relatively compact spaces is locally relatively compact. -/
+instance [LocallyRelativelyCompactSpace X] [LocallyRelativelyCompactSpace Y] :
+    LocallyRelativelyCompactSpace (X × Y) :=
+  ⟨fun ⟨x, y⟩ ↦
+    let ⟨U, hU, hx, hc⟩ := LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure x
+    let ⟨V, hV, hy, hd⟩ := LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure y
+    ⟨U ×ˢ V, hU.prod hV, ⟨hx, hy⟩, by rw [closure_prod_eq]; exact hc.prod hd⟩⟩
+
+/-- If a product with a nonempty space is locally relatively compact, so is the first factor: a
+basic open set inside an open set with compact closure has compact closure, and so does its first
+side. -/
+theorem locallyRelativelyCompactSpace_of_prod_left [Nonempty Y]
+    [LocallyRelativelyCompactSpace (X × Y)] : LocallyRelativelyCompactSpace X := by
+  refine ⟨fun x ↦ ?_⟩
+  obtain ⟨y⟩ := ‹Nonempty Y›
+  obtain ⟨W, hW, hxy, hc⟩ := LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure (x, y)
+  obtain ⟨U, V, hU, hV, hx, hy, hUV⟩ := isOpen_prod_iff.1 hW x y hxy
+  have : IsCompact (closure U ×ˢ closure V) := by
+    rw [← closure_prod_eq]
+    exact hc.of_isClosed_subset isClosed_closure (closure_mono hUV)
+  have := this.image continuous_fst
+  rw [fst_image_prod _ ⟨y, subset_closure hy⟩] at this
+  exact ⟨U, hU, hx, this⟩
+
+/-- If a product with a nonempty space is locally relatively compact, so is the second factor. -/
+theorem locallyRelativelyCompactSpace_of_prod_right [Nonempty X]
+    [LocallyRelativelyCompactSpace (X × Y)] : LocallyRelativelyCompactSpace Y := by
+  refine ⟨fun y ↦ ?_⟩
+  obtain ⟨x⟩ := ‹Nonempty X›
+  obtain ⟨W, hW, hxy, hc⟩ := LocallyRelativelyCompactSpace.exists_isOpen_isCompact_closure (x, y)
+  obtain ⟨U, V, hU, hV, hx, hy, hUV⟩ := isOpen_prod_iff.1 hW x y hxy
+  have : IsCompact (closure U ×ˢ closure V) := by
+    rw [← closure_prod_eq]
+    exact hc.of_isClosed_subset isClosed_closure (closure_mono hUV)
+  have := this.image continuous_snd
+  rw [snd_image_prod ⟨x, subset_closure hx⟩] at this
+  exact ⟨V, hV, hy, this⟩
+
+/-- A product of two nonempty spaces is locally relatively compact if and only if both factors
+are. -/
+theorem locallyRelativelyCompactSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    LocallyRelativelyCompactSpace (X × Y) ↔
+      LocallyRelativelyCompactSpace X ∧ LocallyRelativelyCompactSpace Y :=
+  ⟨fun _ ↦ ⟨locallyRelativelyCompactSpace_of_prod_left (Y := Y),
+    locallyRelativelyCompactSpace_of_prod_right (X := X)⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end TopologyByExample
+
+/-! ### Complete metrizability and second category -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A product of two nonempty spaces is completely metrizable if and only if both factors are. -/
+theorem isCompletelyMetrizableSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    IsCompletelyMetrizableSpace (X × Y) ↔
+      IsCompletelyMetrizableSpace X ∧ IsCompletelyMetrizableSpace Y := by
+  refine ⟨fun _ ↦ ?_, fun ⟨_, _⟩ ↦ inferInstance⟩
+  obtain ⟨x₀⟩ := ‹Nonempty X›
+  obtain ⟨y₀⟩ := ‹Nonempty Y›
+  have : MetrizableSpace X := (isEmbedding_prodMkLeft y₀).metrizableSpace
+  have : MetrizableSpace Y := (isEmbedding_prodMkRight x₀).metrizableSpace
+  refine ⟨IsClosedEmbedding.IsCompletelyMetrizableSpace ⟨isEmbedding_prodMkLeft y₀, ?_⟩,
+    IsClosedEmbedding.IsCompletelyMetrizableSpace ⟨isEmbedding_prodMkRight x₀, ?_⟩⟩
+  · have : range (fun x : X ↦ (x, y₀)) = Prod.snd ⁻¹' {y₀} := by
+      ext ⟨x, y⟩
+      simp [eq_comm]
+    rw [this]
+    exact isClosed_singleton.preimage continuous_snd
+  · have : range (Prod.mk x₀ : Y → X × Y) = Prod.fst ⁻¹' {x₀} := by
+      ext ⟨x, y⟩
+      simp [eq_comm]
+    rw [this]
+    exact isClosed_singleton.preimage continuous_fst
+
+/-- If a product is of second category in itself, so is its first factor. -/
+theorem not_isMeagre_univ_of_prod_left (h : ¬IsMeagre (univ : Set (X × Y))) :
+    ¬IsMeagre (univ : Set X) := fun hX ↦
+  h (by simpa using hX.preimage_of_isOpenMap continuous_fst isOpenMap_fst)
+
+/-- If a product is of second category in itself, so is its second factor. -/
+theorem not_isMeagre_univ_of_prod_right (h : ¬IsMeagre (univ : Set (X × Y))) :
+    ¬IsMeagre (univ : Set Y) := fun hY ↦
+  h (by simpa using hY.preimage_of_isOpenMap continuous_snd isOpenMap_snd)
+
+end TopologyByExample
+
+/-! ### Hyperconnectedness, ultraconnectedness and strong connectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Products -/
+
+section Product
+
+/-- A product of two hyperconnected spaces is hyperconnected: two nonempty open sets contain open
+boxes, whose sides meet in each factor. -/
+instance preirreducibleSpace_prod [PreirreducibleSpace X] [PreirreducibleSpace Y] :
+    PreirreducibleSpace (X × Y) := by
+  refine .of_forall_nonempty_inter fun U V hU hV ⟨a, ha⟩ ⟨b, hb⟩ ↦ ?_
+  obtain ⟨U₁, U₂, hU₁, hU₂, ha₁, ha₂, hU'⟩ := isOpen_prod_iff.1 hU a.1 a.2 ha
+  obtain ⟨V₁, V₂, hV₁, hV₂, hb₁, hb₂, hV'⟩ := isOpen_prod_iff.1 hV b.1 b.2 hb
+  obtain ⟨x, hxU, hxV⟩ := nonempty_preirreducible_inter hU₁ hV₁ ⟨_, ha₁⟩ ⟨_, hb₁⟩
+  obtain ⟨y, hyU, hyV⟩ := nonempty_preirreducible_inter hU₂ hV₂ ⟨_, ha₂⟩ ⟨_, hb₂⟩
+  exact ⟨(x, y), hU' ⟨hxU, hyU⟩, hV' ⟨hxV, hyV⟩⟩
+
+/-- A product of hyperconnected spaces is hyperconnected: two nonempty open sets contain basic
+open sets, which restrict finitely many coordinates, and these restrictions are compatible in each
+factor. -/
+instance preirreducibleSpace_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, PreirreducibleSpace (Z i)] : PreirreducibleSpace (∀ i, Z i) := by
+  refine .of_forall_nonempty_inter fun U V hU hV ⟨a, ha⟩ ⟨b, hb⟩ ↦ ?_
+  obtain ⟨I, u, hu, hIU⟩ := isOpen_pi_iff.1 hU a ha
+  obtain ⟨J, v, hv, hJV⟩ := isOpen_pi_iff.1 hV b hb
+  have key : ∀ i, ∃ c : Z i, (i ∈ I → c ∈ u i) ∧ (i ∈ J → c ∈ v i) := by
+    intro i
+    have hu' : IsOpen {x : Z i | i ∈ I → x ∈ u i} := by
+      by_cases h : i ∈ I
+      · simpa [h] using (hu i h).1
+      · simp [h]
+    have hv' : IsOpen {x : Z i | i ∈ J → x ∈ v i} := by
+      by_cases h : i ∈ J
+      · simpa [h] using (hv i h).1
+      · simp [h]
+    exact nonempty_preirreducible_inter hu' hv' ⟨a i, fun h ↦ (hu i h).2⟩
+      ⟨b i, fun h ↦ (hv i h).2⟩
+  choose c hc using key
+  exact ⟨c, hIU fun i hi ↦ (hc i).1 hi, hJV fun i hi ↦ (hc i).2 hi⟩
+
+/-- If a product with a nonempty right factor is hyperconnected, so is its left factor. -/
+theorem preirreducibleSpace_of_prod_left [Nonempty Y] [PreirreducibleSpace (X × Y)] :
+    PreirreducibleSpace X :=
+  (Prod.fst_surjective (α := X) (β := Y)).preirreducibleSpace continuous_fst
+
+/-- If a product with a nonempty left factor is hyperconnected, so is its right factor. -/
+theorem preirreducibleSpace_of_prod_right [Nonempty X] [PreirreducibleSpace (X × Y)] :
+    PreirreducibleSpace Y :=
+  (Prod.snd_surjective (α := X) (β := Y)).preirreducibleSpace continuous_snd
+
+/-- A product of nonempty spaces is hyperconnected if and only if both factors are. -/
+theorem preirreducibleSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    PreirreducibleSpace (X × Y) ↔ PreirreducibleSpace X ∧ PreirreducibleSpace Y :=
+  ⟨fun _ ↦ ⟨preirreducibleSpace_of_prod_left (Y := Y), preirreducibleSpace_of_prod_right (X := X)⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A product of two ultraconnected spaces is ultraconnected, coordinatewise. -/
+instance ultraconnectedSpace_prod [UltraconnectedSpace X] [UltraconnectedSpace Y] :
+    UltraconnectedSpace (X × Y) :=
+  ultraconnectedSpace_iff_exists_specializes.2 fun a b ↦ by
+    obtain ⟨z, hz, hz'⟩ := UltraconnectedSpace.exists_specializes a.1 b.1
+    obtain ⟨w, hw, hw'⟩ := UltraconnectedSpace.exists_specializes a.2 b.2
+    exact ⟨(z, w), specializes_prod.2 ⟨hz, hw⟩, specializes_prod.2 ⟨hz', hw'⟩⟩
+
+/-- A product of ultraconnected spaces is ultraconnected, coordinatewise. -/
+instance ultraconnectedSpace_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, UltraconnectedSpace (Z i)] : UltraconnectedSpace (∀ i, Z i) :=
+  ultraconnectedSpace_iff_exists_specializes.2 fun x y ↦ by
+    choose z hx hy using fun i ↦ UltraconnectedSpace.exists_specializes (x i) (y i)
+    exact ⟨z, specializes_pi.2 hx, specializes_pi.2 hy⟩
+
+/-- If a product with a nonempty right factor is ultraconnected, so is its left factor. -/
+theorem ultraconnectedSpace_of_prod_left [Nonempty Y] [UltraconnectedSpace (X × Y)] :
+    UltraconnectedSpace X :=
+  ultraconnectedSpace_of_surjective (Prod.fst_surjective (α := X) (β := Y))
+    continuous_fst
+
+/-- If a product with a nonempty left factor is ultraconnected, so is its right factor. -/
+theorem ultraconnectedSpace_of_prod_right [Nonempty X] [UltraconnectedSpace (X × Y)] :
+    UltraconnectedSpace Y :=
+  ultraconnectedSpace_of_surjective (Prod.snd_surjective (α := X) (β := Y))
+    continuous_snd
+
+/-- A product of nonempty spaces is ultraconnected if and only if both factors are. -/
+theorem ultraconnectedSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    UltraconnectedSpace (X × Y) ↔ UltraconnectedSpace X ∧ UltraconnectedSpace Y :=
+  ⟨fun _ ↦ ⟨ultraconnectedSpace_of_prod_left (Y := Y), ultraconnectedSpace_of_prod_right (X := X)⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A product of two strongly connected spaces is strongly connected: a continuous real function
+`f` satisfies `f (x, y) = f (x', y) = f (x', y')`. -/
+instance stronglyConnectedSpace_prod [StronglyConnectedSpace X] [StronglyConnectedSpace Y] :
+    StronglyConnectedSpace (X × Y) :=
+  ⟨fun f a b ↦ by
+    have h₁ := StronglyConnectedSpace.apply_eq_apply
+      (f.comp ⟨fun x ↦ (x, a.2), by fun_prop⟩) a.1 b.1
+    have h₂ := StronglyConnectedSpace.apply_eq_apply
+      (f.comp ⟨fun y ↦ (b.1, y), by fun_prop⟩) a.2 b.2
+    exact h₁.trans h₂⟩
+
+/-- A product of strongly connected spaces is strongly connected. A continuous real function `f`
+is unchanged when one coordinate of its argument is changed, so `f b = f a` whenever `b` differs
+from `a` in finitely many coordinates; these points are dense, so `f` is constant. -/
+instance stronglyConnectedSpace_pi {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, StronglyConnectedSpace (Z i)] : StronglyConnectedSpace (∀ i, Z i) := by
+  classical
+  refine ⟨fun f a b ↦ ?_⟩
+  have key : ∀ I : Finset ι, f (I.piecewise b a) = f a := by
+    intro I
+    induction I using Finset.induction_on with
+    | empty => simp
+    | insert i I hi ih =>
+      rw [Finset.piecewise_insert, ← ih]
+      have := StronglyConnectedSpace.apply_eq_apply
+        (f.comp ⟨fun t ↦ Function.update (I.piecewise b a) i t,
+          continuous_const.update i continuous_id⟩) (b i) (I.piecewise b a i)
+      simpa using this
+  have hb : b ∈ closure {z | f z = f a} := by
+    rw [mem_closure_iff]
+    intro U hU hbU
+    obtain ⟨I, u, hu, hIU⟩ := isOpen_pi_iff.1 hU b hbU
+    refine ⟨I.piecewise b a, hIU fun i hi ↦ ?_, key I⟩
+    rw [Finset.piecewise_eq_of_mem _ _ _ hi]
+    exact (hu i hi).2
+  exact ((isClosed_eq f.continuous continuous_const).closure_subset hb).symm
+
+/-- If a product with a nonempty right factor is strongly connected, so is its left factor. -/
+theorem stronglyConnectedSpace_of_prod_left [Nonempty Y] [StronglyConnectedSpace (X × Y)] :
+    StronglyConnectedSpace X :=
+  stronglyConnectedSpace_of_surjective (Prod.fst_surjective (α := X) (β := Y))
+    continuous_fst
+
+/-- If a product with a nonempty left factor is strongly connected, so is its right factor. -/
+theorem stronglyConnectedSpace_of_prod_right [Nonempty X] [StronglyConnectedSpace (X × Y)] :
+    StronglyConnectedSpace Y :=
+  stronglyConnectedSpace_of_surjective (Prod.snd_surjective (α := X) (β := Y))
+    continuous_snd
+
+/-- A product of nonempty spaces is strongly connected if and only if both factors are. -/
+theorem stronglyConnectedSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    StronglyConnectedSpace (X × Y) ↔ StronglyConnectedSpace X ∧ StronglyConnectedSpace Y :=
+  ⟨fun _ ↦ ⟨stronglyConnectedSpace_of_prod_left (Y := Y),
+    stronglyConnectedSpace_of_prod_right (X := X)⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end Product
+
+end TopologyByExample
+
+/-! ### Discreteness, scatteredness, extremal disconnectedness and total path disconnectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Products -/
+
+section Prod
+
+/-- The product of two scattered spaces is scattered. Given a nonempty set `s`, take a point `x`
+isolated in its first projection and then a point `y` isolated in the slice of `s` over `x`; the
+point `(x, y)` is isolated in `s`. -/
+instance [ScatteredSpace X] [ScatteredSpace Y] : ScatteredSpace (X × Y) := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  obtain ⟨_, ⟨⟨x, y'⟩, hs', rfl⟩, U, hU, hUs⟩ := ScatteredSpace.exists_isolated (hs.image Prod.fst)
+  obtain ⟨y, hy, V, hV, hVs⟩ := ScatteredSpace.exists_isolated (s := Prod.mk x ⁻¹' s) ⟨y', hs'⟩
+  refine ⟨(x, y), hy, U ×ˢ V, prod_mem_nhds hU hV, ?_⟩
+  rintro ⟨a, b⟩ ⟨⟨haU, hbV⟩, hab⟩
+  have ha : a = x := hUs ⟨haU, mem_image_of_mem Prod.fst hab⟩
+  subst ha
+  have hb : b = y := hVs ⟨hbV, hab⟩
+  subst hb
+  rfl
+
+/-- A product of nonempty spaces is scattered if and only if both factors are. -/
+theorem scatteredSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    ScatteredSpace (X × Y) ↔ ScatteredSpace X ∧ ScatteredSpace Y :=
+  ⟨fun _ ↦ ⟨ScatteredSpace.of_injective (f := fun x ↦ (x, Classical.arbitrary Y))
+      (fun _ _ h ↦ congrArg Prod.fst h) (by fun_prop),
+    ScatteredSpace.of_injective (f := fun y ↦ (Classical.arbitrary X, y))
+      (fun _ _ h ↦ congrArg Prod.snd h) (by fun_prop)⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The product of two totally path disconnected spaces is totally path disconnected. -/
+instance [TotallyPathDisconnectedSpace X] [TotallyPathDisconnectedSpace Y] :
+    TotallyPathDisconnectedSpace (X × Y) :=
+  ⟨fun _ _ h ↦ Prod.ext (TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map continuous_fst))
+    (TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map continuous_snd))⟩
+
+/-- A product of totally path disconnected spaces is totally path disconnected. -/
+instance {ι : Type*} {Z : ι → Type*} [∀ i, TopologicalSpace (Z i)]
+    [∀ i, TotallyPathDisconnectedSpace (Z i)] : TotallyPathDisconnectedSpace (∀ i, Z i) :=
+  ⟨fun _ _ h ↦ funext fun i ↦
+    TotallyPathDisconnectedSpace.eq_of_joined _ _ (h.map (continuous_apply i))⟩
+
+/-- A product of nonempty spaces is totally path disconnected if and only if both factors are. -/
+theorem totallyPathDisconnectedSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    TotallyPathDisconnectedSpace (X × Y) ↔
+      TotallyPathDisconnectedSpace X ∧ TotallyPathDisconnectedSpace Y :=
+  ⟨fun _ ↦ ⟨TotallyPathDisconnectedSpace.of_injective (f := fun x ↦ (x, Classical.arbitrary Y))
+      (fun _ _ h ↦ congrArg Prod.fst h) (by fun_prop),
+    TotallyPathDisconnectedSpace.of_injective (f := fun y ↦ (Classical.arbitrary X, y))
+      (fun _ _ h ↦ congrArg Prod.snd h) (by fun_prop)⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end Prod
+
+end TopologyByExample
+
+/-! ### Paracompactness, countable paracompactness and the countable chain condition -/
+
+namespace TopologyByExample
+
+open Set Function Topology
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- If a product with a nonempty second factor satisfies the countable chain condition, so does its
+first factor. -/
+theorem ccc_of_ccc_prod_left [Nonempty Y]
+    (h : ∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable :=
+  ccc_of_continuous_surjective continuous_fst Prod.fst_surjective h
+
+/-- If a product with a nonempty first factor satisfies the countable chain condition, so does its
+second factor. -/
+theorem ccc_of_ccc_prod_right [Nonempty X]
+    (h : ∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) :
+    ∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable :=
+  ccc_of_continuous_surjective continuous_snd Prod.snd_surjective h
 
 end TopologyByExample

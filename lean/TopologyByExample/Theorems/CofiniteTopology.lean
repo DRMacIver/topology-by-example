@@ -12,6 +12,7 @@ public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Sequences
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.WithTopology
 
@@ -69,6 +70,10 @@ Mathlib provides that it is T₁ and compact (indeed Noetherian). This file adds
   constant (Sierpiński's theorem), so the space is not path connected once it is infinite.
 * `TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen`: for a type of at least continuum
   cardinality, nonempty open sets are path connected.
+* `TopologyByExample.CofiniteTopology.preirreducibleSpace`,
+  `TopologyByExample.CofiniteTopology.not_hasIsolatedPoint`,
+  `TopologyByExample.CofiniteTopology.not_isMeagre_univ`: on an infinite type the cofinite topology
+  is hyperconnected with no isolated point; on an uncountable one it is of second category.
 
 ## Tags
 
@@ -315,6 +320,52 @@ theorem isPathConnected_of_isOpen (hX : 𝔠 ≤ #X) {U : Set (_root_.CofiniteTo
 /-- A type of at least the cardinality of the continuum is uncountable. -/
 theorem uncountable_of_continuum_le (hX : 𝔠 ≤ #X) : Uncountable X :=
   Cardinal.aleph0_lt_mk_iff.mp (Cardinal.aleph0_lt_continuum.trans_le hX)
+
+end CofiniteTopology
+
+/-! ### Hyperconnectedness, countability, isolated points and category
+
+Each holds for the cofinite topology on every type satisfying the stated condition. -/
+
+namespace CofiniteTopology
+
+variable {X : Type*}
+
+/-- The cofinite topology on an infinite type is hyperconnected: two nonempty open sets have
+finite complements, so they meet. -/
+theorem preirreducibleSpace [Infinite X] : PreirreducibleSpace (_root_.CofiniteTopology X) :=
+  inferInstance
+
+/-- The cofinite topology on a countable type is a countable space. -/
+theorem countable [Countable X] : Countable (_root_.CofiniteTopology X) :=
+  .of_equiv X _root_.CofiniteTopology.of
+
+/-- The cofinite topology on an infinite type has no isolated point: an open singleton would have
+a finite complement. -/
+theorem not_hasIsolatedPoint [Infinite X] : ¬HasIsolatedPoint (_root_.CofiniteTopology X) :=
+  fun ⟨x, hx⟩ ↦ by
+    have : Infinite (_root_.CofiniteTopology X) :=
+      .of_injective _ (_root_.CofiniteTopology.of (X := X)).injective
+    have hfin := _root_.CofiniteTopology.isOpen_iff.1 hx ⟨x, rfl⟩
+    exact infinite_univ (by rw [← compl_union_self {x}]; exact hfin.union (finite_singleton x))
+
+/-- The cofinite topology on an uncountable type is of second category: a nowhere dense set has a
+closure other than the whole space, so it is finite, and countably many finite sets do not cover
+an uncountable set. -/
+theorem not_isMeagre_univ [Uncountable X] :
+    ¬IsMeagre (univ : Set (_root_.CofiniteTopology X)) := by
+  intro h
+  have : Uncountable (_root_.CofiniteTopology X) :=
+    _root_.CofiniteTopology.of.injective.uncountable
+  obtain ⟨S, hSn, hSc, hS⟩ := isMeagre_iff_countable_union_isNowhereDense.1 h
+  have hfin (t : Set (_root_.CofiniteTopology X)) (ht : t ∈ S) : t.Finite := by
+    rcases _root_.CofiniteTopology.isClosed_iff.1 (isClosed_closure (s := t)) with h1 | h1
+    · have hnd := hSn t ht
+      rw [IsNowhereDense, h1, interior_univ] at hnd
+      obtain ⟨x⟩ : Nonempty (_root_.CofiniteTopology X) := inferInstance
+      exact absurd (hnd ▸ mem_univ x) (notMem_empty x)
+    · exact h1.subset subset_closure
+  exact not_countable_univ ((hSc.sUnion fun t ht ↦ (hfin t ht).countable).mono hS)
 
 end CofiniteTopology
 

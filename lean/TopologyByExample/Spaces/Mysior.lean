@@ -8,14 +8,22 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Basic.NNReal.Basic
 public import Mathlib.Order.Interval.Set.Infinite
-public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Algebra.Indicator
 public import Mathlib.Topology.Connected.TotallyDisconnected
+public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.GDelta
+public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Mysior's space
@@ -696,6 +704,190 @@ theorem not_weaklyLocallyCompactSpace : ¬WeaklyLocallyCompactSpace Mysior := by
   have := hfin.preimage mk_zero_injective.injOn
   rw [base, preimage_image_eq _ mk_zero_injective] at this
   exact Ioo_infinite (lt_add_one (n : ℝ)) this
+
+end Mysior
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+open scoped NNReal
+
+/-! ### Mysior's space -/
+
+namespace Mysior
+
+/-- Mysior's space does not satisfy the countable chain condition: the singletons `{(x, 1)}` are
+uncountably many disjoint nonempty open sets. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set Mysior), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable := by
+  intro h
+  have hc := h (range fun x : ℝ ↦ ({mk x 1} : Set Mysior))
+    (forall_mem_range.2 fun x ↦ ⟨isOpen_singleton_mk one_ne_zero, singleton_nonempty _⟩) (by
+      rintro _ ⟨x, rfl⟩ _ ⟨y, rfl⟩ hne
+      exact disjoint_singleton.2 fun h ↦ hne (by simp only [h]))
+  refine Cardinal.not_countable_real
+    (MapsTo.countable_of_injOn (f := fun x : ℝ ↦ ({mk x 1} : Set Mysior))
+      (fun x _ ↦ mem_range_self x) (fun a _ b _ hab ↦ ?_) hc)
+  simpa using hab
+
+/-- Mysior's space is scattered: a nonempty set has an isolated point off the base line, or a point
+of the base line, isolated in it by its wedge, or else it is `{infty}`. -/
+instance instScatteredSpace : ScatteredSpace Mysior := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases hup : ∃ x y, y ≠ 0 ∧ mk x y ∈ s
+  · obtain ⟨x, y, hy, hxy⟩ := hup
+    exact ⟨mk x y, hxy, {mk x y}, (isOpen_singleton_mk hy).mem_nhds rfl, inter_subset_left⟩
+  push Not at hup
+  by_cases hb : ∃ x, mk x 0 ∈ s
+  · obtain ⟨x, hx⟩ := hb
+    refine ⟨mk x 0, hx, wedge x, (isOpen_wedge x).mem_nhds (mk_mem_wedge_self x), ?_⟩
+    rintro p ⟨hpw, hps⟩
+    cases p with
+    | infty => exact absurd hpw (infty_notMem_wedge x)
+    | mk a t =>
+      by_cases ht : t = 0
+      · subst ht
+        rw [mk_zero_mem_wedge.1 hpw]
+        rfl
+      · exact absurd hps (hup a t ht)
+  push Not at hb
+  obtain ⟨p, hp⟩ := hs
+  cases p with
+  | infty => exact ⟨infty, hp, univ, univ_mem, fun q ⟨_, hq⟩ ↦ by
+      cases q with
+      | infty => rfl
+      | mk a t =>
+        by_cases ht : t = 0
+        · subst ht
+          exact absurd hq (hb a)
+        · exact absurd hq (hup a t ht)⟩
+  | mk a t =>
+    by_cases ht : t = 0
+    · subst ht
+      exact absurd hp (hb a)
+    · exact absurd hp (hup a t ht)
+
+/-- The points `(-n, 1)`, `n : ℕ`, form a closed set: a wedge contains at most two of them, and
+`tail 0` contains none. -/
+theorem isClosed_range_mk_neg_one : IsClosed (range fun n : ℕ ↦ mk (-n) 1) := by
+  refine isOpen_compl_iff.1 ⟨fun x _ ↦ ?_, fun _ ↦ ⟨0, ?_⟩⟩
+  · refine ((finite_singleton (mk (x + 1) 1)).insert (mk x 1)).subset ?_
+    rintro p ⟨hpw, hp⟩
+    rw [mem_compl_iff, not_not] at hp
+    obtain ⟨n, rfl⟩ := hp
+    obtain ⟨-, h | h⟩ := mk_mem_wedge.1 hpw
+    · exact .inl (by simp [h])
+    · exact .inr (by simp [h])
+  · rintro p hp ⟨n, rfl⟩
+    have := mk_mem_tail.1 hp
+    push_cast at this
+    linarith [(n.cast_nonneg : (0 : ℝ) ≤ n)]
+
+/-- Mysior's space is not pseudocompact: the points `(-n, 1)` form an infinite closed set of
+isolated points. -/
+theorem not_pseudocompactSpace : ¬PseudocompactSpace Mysior := by
+  refine not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
+    (infinite_range_of_injective fun m n h ↦ ?_) isClosed_range_mk_neg_one ?_
+  · simpa using h
+  · rintro _ ⟨n, rfl⟩
+    exact isOpen_singleton_mk one_ne_zero
+
+/-- The abscissae `1 / (k + 1)` used in the proof that Mysior's space is not countably
+paracompact. -/
+noncomputable def abscissa (k : ℕ) : ℝ := 1 / (k + 1)
+
+/-- The abscissae are positive. -/
+theorem abscissa_pos (k : ℕ) : 0 < abscissa k := by
+  unfold abscissa
+  positivity
+
+/-- The abscissae are at most `1`. -/
+theorem abscissa_le_one (k : ℕ) : abscissa k ≤ 1 := by
+  unfold abscissa
+  rw [div_le_one (by positivity)]
+  linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
+
+/-- The abscissae are distinct. -/
+theorem abscissa_injective : Injective abscissa := fun j k h ↦ by
+  unfold abscissa at h
+  rw [one_div, one_div, inv_inj, add_left_inj] at h
+  exact_mod_cast h
+
+/-- The point `(z, z - 1 / (k + 1))`, which for `1 < z < 2` lies on the vertical segment of the
+wedge at `z` and on the slanted segment of the wedge at `1 / (k + 1)`. -/
+noncomputable def crossing (k : ℕ) (z : ℝ) : Mysior := mk z (z - abscissa k).toNNReal
+
+/-- For `1 < z < 2`, the crossing point lies in the wedge at `z`. -/
+theorem crossing_mem_wedge {k : ℕ} {z : ℝ} (hz : z ∈ Ioo 1 2) : crossing k z ∈ wedge z := by
+  refine mk_mem_wedge.2 ⟨?_, Or.inl rfl⟩
+  rw [← NNReal.coe_lt_coe, Real.coe_toNNReal _ (by linarith [abscissa_le_one k, hz.1])]
+  push_cast
+  linarith [abscissa_pos k, hz.2]
+
+/-- For `1 < z < 2`, the crossing point lies in the wedge at `1 / (k + 1)`. -/
+theorem crossing_mem_wedge_abscissa {k : ℕ} {z : ℝ} (hz : z ∈ Ioo 1 2) :
+    crossing k z ∈ wedge (abscissa k) := by
+  have h0 : 0 ≤ z - abscissa k := by linarith [abscissa_le_one k, hz.1]
+  refine mk_mem_wedge.2 ⟨(crossing_mem_wedge (k := k) hz |> mk_mem_wedge.1).1, Or.inr ?_⟩
+  rw [Real.coe_toNNReal _ h0]
+  ring
+
+/-- For fixed `z` with `1 < z < 2`, the crossing points are distinct. -/
+theorem crossing_injective {z : ℝ} (hz : z ∈ Ioo 1 2) : Injective fun k ↦ crossing k z :=
+  fun j k h ↦ by
+    have h' := congrArg ((↑) : ℝ≥0 → ℝ) (mk.inj h).2
+    rw [Real.coe_toNNReal _ (by linarith [abscissa_le_one j, hz.1]),
+      Real.coe_toNNReal _ (by linarith [abscissa_le_one k, hz.1])] at h'
+    exact abscissa_injective (by linarith)
+
+/-- **Mysior's space is not countably paracompact.** The closed sets `Fₙ` of points of the base
+line at the abscissae `1 / (k + 1)`, `k ≥ n`, decrease to the empty set. If `Gₙ ⊇ Fₙ` are open,
+then for all but countably many `z` with `1 < z < 2`, every `Gₙ` contains the points
+`(z, z - 1 / (k + 1))`, `k ≥ n`, which converge to `(z, 0)`; so `(z, 0)` lies in the closure of
+every `Gₙ`. -/
+theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace Mysior := by
+  intro hX
+  set F : ℕ → Set Mysior := fun n ↦ base {y | ∃ k, n ≤ k ∧ y = abscissa k}
+  have hFc n : IsClosed (F n) := isClosed_base ⟨1, by
+    rintro _ ⟨k, -, rfl⟩
+    exact abscissa_le_one k⟩
+  have hFa : Antitone F := fun m n hmn ↦
+    image_mono fun y ⟨k, hk, hy⟩ ↦ ⟨k, hmn.trans hk, hy⟩
+  have hF : ⋂ n, F n = ∅ := by
+    refine eq_empty_of_forall_notMem fun p hp ↦ ?_
+    rw [mem_iInter] at hp
+    obtain ⟨_, ⟨k, -, rfl⟩, rfl⟩ := hp 0
+    obtain ⟨_, ⟨j, hj, rfl⟩, h⟩ := hp (k + 1)
+    have := abscissa_injective (mk_zero_injective h)
+    omega
+  obtain ⟨G, hGo, hFG, -, hG⟩ := hX.exists_open_iInter_closure_eq_empty hFc hFa hF
+  -- The bad values of `z`: those for which some crossing point is missing from some `Gₙ`.
+  set E : ℕ → ℕ → Set ℝ := fun n k ↦ {z | z ∈ Ioo 1 2 ∧ n ≤ k ∧ crossing k z ∉ G n}
+  have hE n k : (E n k).Countable := by
+    by_cases hnk : n ≤ k
+    · have hfin : (wedge (abscissa k) \ G n).Finite :=
+        (hGo n).1 _ (hFG n ⟨abscissa k, ⟨k, hnk, rfl⟩, rfl⟩)
+      refine MapsTo.countable_of_injOn (f := fun z ↦ crossing k z) (t := wedge (abscissa k) \ G n)
+        (fun z hz ↦ ⟨crossing_mem_wedge_abscissa hz.1, hz.2.2⟩) ?_ hfin.countable
+      exact fun a _ b _ h ↦ (mk.inj h).1
+    · exact countable_empty.mono fun z hz ↦ absurd hz.2.1 hnk
+  obtain ⟨z, hz, hzE⟩ : ∃ z ∈ Ioo (1 : ℝ) 2, z ∉ ⋃ n, ⋃ k, E n k := by
+    by_contra! h
+    exact (Cardinal.Real.Ioo_countable_iff.1
+      ((countable_iUnion fun n ↦ countable_iUnion fun k ↦ hE n k).mono h)).not_gt
+      (by norm_num)
+  refine (eq_empty_iff_forall_notMem.1 hG) (mk z 0) (mem_iInter.2 fun n ↦ ?_)
+  have hmem k : crossing (k + n) z ∈ G n := by
+    by_contra hk
+    exact hzE (mem_iUnion₂.2 ⟨n, k + n, hz, Nat.le_add_left n k, hk⟩)
+  have hinj : Injective fun k ↦ crossing (k + n) z :=
+    (crossing_injective hz).comp fun a b h ↦ by simpa using h
+  exact mem_closure_of_tendsto
+    (tendsto_cofinite_of_injective hinj fun k ↦ crossing_mem_wedge hz)
+    (Eventually.of_forall hmem)
 
 end Mysior
 

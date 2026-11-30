@@ -12,8 +12,16 @@ public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import Mathlib.Topology.Separation.PerfectlyNormal
-public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 
 /-!
 # Countability properties, metrizability, separation axioms and connectedness of a disjoint sum
@@ -50,6 +58,18 @@ and metrizability, and the equivalences for the other five properties.
   `TopologyByExample.totallySeparatedSpace_sum_iff`,
   `TopologyByExample.zeroDimensionalSpace_sum_iff`: the other connectedness properties hold of a
   sum if and only if they hold of both summands.
+* The further properties: `TopologyByExample.functionallyHausdorffSpace_sum_iff`,
+  `TopologyByExample.semiregularSpace_sum_iff`, `TopologyByExample.limitPointCompact_sum_iff`,
+  `TopologyByExample.pseudocompactSpace_sum_iff`,
+  `TopologyByExample.locallyRelativelyCompactSpace_sum_iff`,
+  `TopologyByExample.isCompletelyMetrizableSpace_sum_iff`,
+  `TopologyByExample.not_isMeagre_univ_sum_iff`, `TopologyByExample.not_preirreducibleSpace_sum`
+  (and its ultraconnected and strongly connected relatives),
+  `TopologyByExample.scatteredSpace_sum_iff`, `TopologyByExample.discreteTopology_sum_iff`,
+  `TopologyByExample.extremallyDisconnected_sum_iff`,
+  `TopologyByExample.totallyPathDisconnectedSpace_sum_iff`, `TopologyByExample.ccc_sum_iff`,
+  `TopologyByExample.paracompactSpace_sum_iff`,
+  `TopologyByExample.countablyParacompactSpace_sum_iff`.
 
 ## Separation axioms
 
@@ -456,5 +476,473 @@ theorem zeroDimensionalSpace_sum_iff :
     fun ⟨_, _⟩ ↦ inferInstance⟩
 
 end Connectedness
+
+end TopologyByExample
+
+/-! ### Functional Hausdorffness and semiregularity -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- The disjoint sum of two functionally Hausdorff spaces is functionally Hausdorff. -/
+instance [FunctionallyHausdorffSpace X] [FunctionallyHausdorffSpace Y] :
+    FunctionallyHausdorffSpace (X ⊕ Y) := by
+  refine functionallyHausdorffSpace_iff_real.2 ?_
+  rintro (x | y) (x' | y') h
+  · obtain ⟨f, hf⟩ := functionallyHausdorffSpace_iff_real.1 ‹_› x x' (ne_of_apply_ne _ h)
+    exact ⟨⟨Sum.elim f 0, f.continuous.sumElim continuous_const⟩,
+      show Sum.elim (⇑f) (0 : Y → ℝ) (Sum.inl x) ≠ Sum.elim (⇑f) (0 : Y → ℝ) (Sum.inl x') by
+        simpa using hf⟩
+  · exact ⟨⟨Sum.elim 0 1, continuous_const.sumElim continuous_const⟩,
+      show Sum.elim (0 : X → ℝ) (1 : Y → ℝ) (Sum.inl x) ≠
+        Sum.elim (0 : X → ℝ) (1 : Y → ℝ) (Sum.inr y') by simp⟩
+  · exact ⟨⟨Sum.elim 0 1, continuous_const.sumElim continuous_const⟩,
+      show Sum.elim (0 : X → ℝ) (1 : Y → ℝ) (Sum.inr y) ≠
+        Sum.elim (0 : X → ℝ) (1 : Y → ℝ) (Sum.inl x') by simp⟩
+  · obtain ⟨f, hf⟩ := functionallyHausdorffSpace_iff_real.1 ‹_› y y' (ne_of_apply_ne _ h)
+    exact ⟨⟨Sum.elim 0 f, continuous_const.sumElim f.continuous⟩,
+      show Sum.elim (0 : X → ℝ) (⇑f) (Sum.inr y) ≠ Sum.elim (0 : X → ℝ) (⇑f) (Sum.inr y') by
+        simpa using hf⟩
+
+/-- A disjoint sum is functionally Hausdorff if and only if both summands are. -/
+theorem functionallyHausdorffSpace_sum_iff :
+    FunctionallyHausdorffSpace (X ⊕ Y) ↔
+      FunctionallyHausdorffSpace X ∧ FunctionallyHausdorffSpace Y :=
+  ⟨fun _ ↦ ⟨.of_injective_continuous (f := (Sum.inl : X → X ⊕ Y)) Sum.inl_injective continuous_inl,
+    .of_injective_continuous (f := (Sum.inr : Y → X ⊕ Y)) Sum.inr_injective continuous_inr⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The disjoint sum of two semiregular spaces is semiregular. -/
+instance [SemiregularSpace X] [SemiregularSpace Y] : SemiregularSpace (X ⊕ Y) := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ IsRegularOpen.isOpen hs) ?_
+  rintro (x | y) U hx hU
+  · obtain ⟨V, hV, hxV, hVU⟩ :=
+      (semiregularSpace_iff_isRegularOpen.1 ‹SemiregularSpace X›).exists_subset_of_mem_open
+        (show x ∈ Sum.inl ⁻¹' U from hx) (hU.preimage continuous_inl)
+    refine ⟨Sum.inl '' V, isRegularOpen_sum_iff.2 ⟨?_, ?_⟩, mem_image_of_mem _ hxV,
+      image_subset_iff.2 hVU⟩
+    · rwa [preimage_image_eq _ Sum.inl_injective]
+    · rw [preimage_inr_image_inl]
+      exact isRegularOpen_empty
+  · obtain ⟨V, hV, hyV, hVU⟩ :=
+      (semiregularSpace_iff_isRegularOpen.1 ‹SemiregularSpace Y›).exists_subset_of_mem_open
+        (show y ∈ Sum.inr ⁻¹' U from hx) (hU.preimage continuous_inr)
+    refine ⟨Sum.inr '' V, isRegularOpen_sum_iff.2 ⟨?_, ?_⟩, mem_image_of_mem _ hyV,
+      image_subset_iff.2 hVU⟩
+    · rw [preimage_inl_image_inr]
+      exact isRegularOpen_empty
+    · rwa [preimage_image_eq _ Sum.inr_injective]
+
+/-- A disjoint sum is semiregular if and only if both summands are. -/
+theorem semiregularSpace_sum_iff :
+    SemiregularSpace (X ⊕ Y) ↔ SemiregularSpace X ∧ SemiregularSpace Y :=
+  ⟨fun _ ↦ ⟨.of_isOpenEmbedding (IsOpenEmbedding.inl (Y := Y)),
+    .of_isOpenEmbedding (IsOpenEmbedding.inr (X := X))⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end TopologyByExample
+
+/-! ### Limit point compactness, pseudocompactness and local relative compactness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- An accumulation point of a subset of a closed set lies in the closed set. -/
+private theorem AccPt.mem_of_subset_of_isClosed {Z : Type*} [TopologicalSpace Z] {z : Z}
+    {s t : Set Z} (h : AccPt z (𝓟 s)) (hst : s ⊆ t) (ht : IsClosed t) : z ∈ t :=
+  ht.closure_subset_iff.2 hst (mem_closure_iff_clusterPt.2 h.clusterPt)
+
+/-- A disjoint sum is limit point compact if and only if both summands are. -/
+theorem limitPointCompact_sum_iff :
+    (∀ s : Set (X ⊕ Y), s.Infinite → ∃ x, AccPt x (𝓟 s)) ↔
+      (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ∧
+        (∀ s : Set Y, s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+  refine ⟨fun h ↦ ⟨fun s hs ↦ ?_, fun s hs ↦ ?_⟩, fun ⟨hX, hY⟩ s hs ↦ ?_⟩
+  · obtain ⟨z, hz⟩ := h _ (hs.image Sum.inl_injective.injOn)
+    obtain ⟨x, rfl⟩ :=
+      AccPt.mem_of_subset_of_isClosed hz (image_subset_range _ _) isClosed_range_inl
+    exact ⟨x, IsOpenEmbedding.inl.accPt_image_iff.1 hz⟩
+  · obtain ⟨z, hz⟩ := h _ (hs.image Sum.inr_injective.injOn)
+    obtain ⟨y, rfl⟩ :=
+      AccPt.mem_of_subset_of_isClosed hz (image_subset_range _ _) isClosed_range_inr
+    exact ⟨y, IsOpenEmbedding.inr.accPt_image_iff.1 hz⟩
+  · have hsub : s ⊆ Sum.inl '' (Sum.inl ⁻¹' s) ∪ Sum.inr '' (Sum.inr ⁻¹' s) := by
+      rintro (x | y) h
+      · exact .inl ⟨x, h, rfl⟩
+      · exact .inr ⟨y, h, rfl⟩
+    by_cases hl : (Sum.inl ⁻¹' s : Set X).Infinite
+    · obtain ⟨x, hx⟩ := hX _ hl
+      exact ⟨_, (IsOpenEmbedding.inl.accPt_image_iff.2 hx).mono
+        (principal_mono.2 (image_preimage_subset _ _))⟩
+    by_cases hr : (Sum.inr ⁻¹' s : Set Y).Infinite
+    · obtain ⟨y, hy⟩ := hY _ hr
+      exact ⟨_, (IsOpenEmbedding.inr.accPt_image_iff.2 hy).mono
+        (principal_mono.2 (image_preimage_subset _ _))⟩
+    exact absurd (((not_infinite.1 hl).image _).union ((not_infinite.1 hr).image _)
+      |>.subset hsub) hs
+
+/-- A disjoint sum is pseudocompact if and only if both summands are. -/
+theorem pseudocompactSpace_sum_iff :
+    PseudocompactSpace (X ⊕ Y) ↔ PseudocompactSpace X ∧ PseudocompactSpace Y := by
+  refine ⟨fun h ↦ ⟨⟨fun f ↦ ?_⟩, ⟨fun f ↦ ?_⟩⟩, fun ⟨hX, hY⟩ ↦ ⟨fun f ↦ ?_⟩⟩
+  · have hsub : range f ⊆ range (Sum.elim f (0 : Y → ℝ)) :=
+      range_subset_iff.2 fun x ↦ ⟨.inl x, rfl⟩
+    have := h.bddAbove_and_bddBelow_range
+      ⟨Sum.elim f (0 : Y → ℝ), f.continuous.sumElim continuous_const⟩
+    exact ⟨this.1.mono hsub, this.2.mono hsub⟩
+  · have hsub : range f ⊆ range (Sum.elim (0 : X → ℝ) f) :=
+      range_subset_iff.2 fun y ↦ ⟨.inr y, rfl⟩
+    have := h.bddAbove_and_bddBelow_range
+      ⟨Sum.elim (0 : X → ℝ) f, continuous_const.sumElim f.continuous⟩
+    exact ⟨this.1.mono hsub, this.2.mono hsub⟩
+  · have hsub : range f ⊆ range (f ∘ Sum.inl) ∪ range (f ∘ Sum.inr) := by
+      rintro _ ⟨x | y, rfl⟩
+      · exact .inl ⟨x, rfl⟩
+      · exact .inr ⟨y, rfl⟩
+    have hl := hX.bddAbove_and_bddBelow_range (f.comp ⟨_, continuous_inl⟩)
+    have hr := hY.bddAbove_and_bddBelow_range (f.comp ⟨_, continuous_inr⟩)
+    exact ⟨(hl.1.union hr.1).mono hsub, (hl.2.union hr.2).mono hsub⟩
+
+/-- A disjoint sum of locally relatively compact spaces is locally relatively compact. -/
+instance [LocallyRelativelyCompactSpace X] [LocallyRelativelyCompactSpace Y] :
+    LocallyRelativelyCompactSpace (X ⊕ Y) :=
+  locallyRelativelyCompactSpace_iff_closed.2 <| by
+    rintro (x | y)
+    · obtain ⟨K, hK, hKc, hKk⟩ := locallyRelativelyCompactSpace_iff_closed.1 ‹_› x
+      exact ⟨Sum.inl '' K, IsOpenEmbedding.inl.image_mem_nhds.2 hK,
+        IsClosedEmbedding.inl.isClosedMap K hKc, hKk.image continuous_inl⟩
+    · obtain ⟨K, hK, hKc, hKk⟩ := locallyRelativelyCompactSpace_iff_closed.1 ‹_› y
+      exact ⟨Sum.inr '' K, IsOpenEmbedding.inr.image_mem_nhds.2 hK,
+        IsClosedEmbedding.inr.isClosedMap K hKc, hKk.image continuous_inr⟩
+
+/-- A disjoint sum is locally relatively compact if and only if both summands are. -/
+theorem locallyRelativelyCompactSpace_sum_iff :
+    LocallyRelativelyCompactSpace (X ⊕ Y) ↔
+      LocallyRelativelyCompactSpace X ∧ LocallyRelativelyCompactSpace Y :=
+  ⟨fun _ ↦ ⟨(IsClosedEmbedding.inl (Y := Y)).locallyRelativelyCompactSpace,
+    (IsClosedEmbedding.inr (X := X)).locallyRelativelyCompactSpace⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end TopologyByExample
+
+/-! ### Complete metrizability and second category -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A disjoint sum is completely metrizable if and only if both summands are. -/
+theorem isCompletelyMetrizableSpace_sum_iff :
+    IsCompletelyMetrizableSpace (X ⊕ Y) ↔
+      IsCompletelyMetrizableSpace X ∧ IsCompletelyMetrizableSpace Y :=
+  ⟨fun _ ↦ ⟨(IsClosedEmbedding.inl (Y := Y)).IsCompletelyMetrizableSpace,
+    (IsClosedEmbedding.inr (X := X)).IsCompletelyMetrizableSpace⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A disjoint sum is meagre in itself if and only if both summands are. -/
+theorem isMeagre_univ_sum_iff :
+    IsMeagre (univ : Set (X ⊕ Y)) ↔ IsMeagre (univ : Set X) ∧ IsMeagre (univ : Set Y) := by
+  refine ⟨fun h ↦ ⟨?_, ?_⟩, fun ⟨hX, hY⟩ ↦ ?_⟩
+  · simpa using h.preimage_of_isOpenMap continuous_inl isOpenMap_inl
+  · simpa using h.preimage_of_isOpenMap continuous_inr isOpenMap_inr
+  · rw [← range_inl_union_range_inr, ← image_univ, ← image_univ]
+    exact (IsEmbedding.inl.isInducing.isMeagre_image hX).union
+      (IsEmbedding.inr.isInducing.isMeagre_image hY)
+
+/-- A disjoint sum is of second category in itself if and only if one of the summands is. -/
+theorem not_isMeagre_univ_sum_iff :
+    ¬IsMeagre (univ : Set (X ⊕ Y)) ↔ ¬IsMeagre (univ : Set X) ∨ ¬IsMeagre (univ : Set Y) := by
+  rw [isMeagre_univ_sum_iff, not_and_or]
+
+end TopologyByExample
+
+/-! ### Hyperconnectedness, ultraconnectedness and strong connectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Sums -/
+
+section Sum
+
+/-- The retraction of `X ⊕ Y` onto `X` sending `Y` to a chosen point is a continuous surjection. -/
+private theorem sum_retract_left (x₀ : X) :
+    Function.Surjective (Sum.elim id fun _ : Y ↦ x₀) ∧
+      Continuous (Sum.elim id fun _ : Y ↦ x₀) :=
+  ⟨fun x ↦ ⟨.inl x, rfl⟩, continuous_id.sumElim continuous_const⟩
+
+/-- The retraction of `X ⊕ Y` onto `Y` sending `X` to a chosen point is a continuous surjection. -/
+private theorem sum_retract_right (y₀ : Y) :
+    Function.Surjective (Sum.elim (fun _ : X ↦ y₀) id) ∧
+      Continuous (Sum.elim (fun _ : X ↦ y₀) id) :=
+  ⟨fun y ↦ ⟨.inr y, rfl⟩, continuous_const.sumElim continuous_id⟩
+
+/-- If a sum is hyperconnected, so is its left summand. -/
+theorem preirreducibleSpace_of_sum_left [PreirreducibleSpace (X ⊕ Y)] : PreirreducibleSpace X :=
+  Topology.IsOpenEmbedding.preirreducibleSpace (f := (Sum.inl : X → X ⊕ Y)) .inl
+
+/-- If a sum is hyperconnected, so is its right summand. -/
+theorem preirreducibleSpace_of_sum_right [PreirreducibleSpace (X ⊕ Y)] : PreirreducibleSpace Y :=
+  Topology.IsOpenEmbedding.preirreducibleSpace (f := (Sum.inr : Y → X ⊕ Y)) .inr
+
+/-- If a sum is ultraconnected, so is its left summand. -/
+theorem ultraconnectedSpace_of_sum_left [UltraconnectedSpace (X ⊕ Y)] : UltraconnectedSpace X := by
+  rcases isEmpty_or_nonempty X with _ | ⟨⟨x₀⟩⟩
+  · infer_instance
+  · exact ultraconnectedSpace_of_surjective (sum_retract_left (Y := Y) x₀).1
+      (sum_retract_left x₀).2
+
+/-- If a sum is ultraconnected, so is its right summand. -/
+theorem ultraconnectedSpace_of_sum_right [UltraconnectedSpace (X ⊕ Y)] :
+    UltraconnectedSpace Y := by
+  rcases isEmpty_or_nonempty Y with _ | ⟨⟨y₀⟩⟩
+  · infer_instance
+  · exact ultraconnectedSpace_of_surjective (sum_retract_right (X := X) y₀).1
+      (sum_retract_right y₀).2
+
+/-- If a sum is strongly connected, so is its left summand. -/
+theorem stronglyConnectedSpace_of_sum_left [StronglyConnectedSpace (X ⊕ Y)] :
+    StronglyConnectedSpace X := by
+  rcases isEmpty_or_nonempty X with _ | ⟨⟨x₀⟩⟩
+  · infer_instance
+  · exact stronglyConnectedSpace_of_surjective (sum_retract_left (Y := Y) x₀).1
+      (sum_retract_left x₀).2
+
+/-- If a sum is strongly connected, so is its right summand. -/
+theorem stronglyConnectedSpace_of_sum_right [StronglyConnectedSpace (X ⊕ Y)] :
+    StronglyConnectedSpace Y := by
+  rcases isEmpty_or_nonempty Y with _ | ⟨⟨y₀⟩⟩
+  · infer_instance
+  · exact stronglyConnectedSpace_of_surjective (sum_retract_right (X := X) y₀).1
+      (sum_retract_right y₀).2
+
+/-- A sum of two nonempty spaces is not strongly connected, since it is not preconnected. -/
+theorem not_stronglyConnectedSpace_sum [Nonempty X] [Nonempty Y] :
+    ¬StronglyConnectedSpace (X ⊕ Y) := fun _ ↦
+  not_preconnectedSpace_sum (X := X) (Y := Y) inferInstance
+
+/-- A sum of two nonempty spaces is not hyperconnected. -/
+theorem not_preirreducibleSpace_sum [Nonempty X] [Nonempty Y] :
+    ¬PreirreducibleSpace (X ⊕ Y) := fun _ ↦
+  not_stronglyConnectedSpace_sum (X := X) (Y := Y) inferInstance
+
+/-- A sum of two nonempty spaces is not ultraconnected. -/
+theorem not_ultraconnectedSpace_sum [Nonempty X] [Nonempty Y] :
+    ¬UltraconnectedSpace (X ⊕ Y) := fun _ ↦
+  not_stronglyConnectedSpace_sum (X := X) (Y := Y) inferInstance
+
+end Sum
+
+end TopologyByExample
+
+/-! ### Discreteness, scatteredness, extremal disconnectedness and total path disconnectedness -/
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Function
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Disjoint sums -/
+
+section Sum
+
+/-- A disjoint sum is discrete if and only if both summands are. -/
+theorem discreteTopology_sum_iff :
+    DiscreteTopology (X ⊕ Y) ↔ DiscreteTopology X ∧ DiscreteTopology Y :=
+  ⟨fun _ ↦ ⟨(IsEmbedding.inl (Y := Y)).discreteTopology,
+    (IsEmbedding.inr (X := X)).discreteTopology⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The disjoint sum of two scattered spaces is scattered. -/
+instance [ScatteredSpace X] [ScatteredSpace Y] : ScatteredSpace (X ⊕ Y) := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s ⟨z, hz⟩ ↦ ?_
+  cases z with
+  | inl x => exact ScatteredSpace.exists_isolated_of_isOpenEmbedding .inl ⟨_, hz, x, rfl⟩
+  | inr y => exact ScatteredSpace.exists_isolated_of_isOpenEmbedding .inr ⟨_, hz, y, rfl⟩
+
+/-- A disjoint sum is scattered if and only if both summands are. -/
+theorem scatteredSpace_sum_iff :
+    ScatteredSpace (X ⊕ Y) ↔ ScatteredSpace X ∧ ScatteredSpace Y :=
+  ⟨fun _ ↦ ⟨ScatteredSpace.of_injective (f := (Sum.inl : X → X ⊕ Y)) Sum.inl_injective
+      continuous_inl,
+    ScatteredSpace.of_injective (f := (Sum.inr : Y → X ⊕ Y)) Sum.inr_injective continuous_inr⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The disjoint sum of two totally path disconnected spaces is totally path disconnected. -/
+instance [TotallyPathDisconnectedSpace X] [TotallyPathDisconnectedSpace Y] :
+    TotallyPathDisconnectedSpace (X ⊕ Y) := by
+  refine ⟨fun a b h ↦ ?_⟩
+  have side := TotallyPathDisconnectedSpace.eq_of_joined _ _
+    (h.map (f := Sum.elim (fun _ ↦ true) (fun _ ↦ false))
+      (continuous_const.sumElim continuous_const))
+  cases a with
+  | inl x =>
+    cases b with
+    | inl x' =>
+      exact congrArg Sum.inl (TotallyPathDisconnectedSpace.eq_of_joined _ _
+        (h.map (f := Sum.elim id fun _ ↦ x) (continuous_id.sumElim continuous_const)))
+    | inr y => simp at side
+  | inr y =>
+    cases b with
+    | inl x => simp at side
+    | inr y' =>
+      exact congrArg Sum.inr (TotallyPathDisconnectedSpace.eq_of_joined _ _
+        (h.map (f := Sum.elim (fun _ ↦ y) id) (continuous_const.sumElim continuous_id)))
+
+/-- A disjoint sum is totally path disconnected if and only if both summands are. -/
+theorem totallyPathDisconnectedSpace_sum_iff :
+    TotallyPathDisconnectedSpace (X ⊕ Y) ↔
+      TotallyPathDisconnectedSpace X ∧ TotallyPathDisconnectedSpace Y :=
+  ⟨fun _ ↦ ⟨TotallyPathDisconnectedSpace.of_injective (f := (Sum.inl : X → X ⊕ Y))
+      Sum.inl_injective continuous_inl,
+    TotallyPathDisconnectedSpace.of_injective (f := (Sum.inr : Y → X ⊕ Y))
+      Sum.inr_injective continuous_inr⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The disjoint sum of two extremally disconnected spaces is extremally disconnected. -/
+instance instExtremallyDisconnectedSum [ExtremallyDisconnected X] [ExtremallyDisconnected Y] :
+    ExtremallyDisconnected (X ⊕ Y) := by
+  refine ⟨fun U hU ↦ ?_⟩
+  rw [isOpen_sum_iff] at hU ⊢
+  rw [IsOpenEmbedding.inl.isOpenMap.preimage_closure_eq_closure_preimage continuous_inl,
+    IsOpenEmbedding.inr.isOpenMap.preimage_closure_eq_closure_preimage continuous_inr]
+  exact ⟨ExtremallyDisconnected.open_closure _ hU.1, ExtremallyDisconnected.open_closure _ hU.2⟩
+
+/-- A disjoint sum is extremally disconnected if and only if both summands are. -/
+theorem extremallyDisconnected_sum_iff :
+    ExtremallyDisconnected (X ⊕ Y) ↔ ExtremallyDisconnected X ∧ ExtremallyDisconnected Y :=
+  ⟨fun _ ↦ ⟨ExtremallyDisconnected.of_isOpenEmbedding (IsOpenEmbedding.inl (Y := Y)),
+    ExtremallyDisconnected.of_isOpenEmbedding (IsOpenEmbedding.inr (X := X))⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+end Sum
+
+end TopologyByExample
+
+/-! ### Paracompactness, countable paracompactness and the countable chain condition -/
+
+namespace TopologyByExample
+
+open Set Function Topology
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-- A disjoint sum satisfies the countable chain condition if and only if both summands do. -/
+theorem ccc_sum_iff :
+    (∀ S : Set (Set (X ⊕ Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) ↔
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) ∧
+    (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id →
+      S.Countable) := by
+  refine ⟨fun h ↦ ⟨ccc_of_isOpenEmbedding .inl h, ccc_of_isOpenEmbedding .inr h⟩,
+    fun ⟨hX, hY⟩ S hS hd ↦ ?_⟩
+  refine ((countable_setOf_preimage_nonempty_of_ccc continuous_inl hX (fun s hs ↦ (hS s hs).1)
+    hd).union (countable_setOf_preimage_nonempty_of_ccc continuous_inr hY
+      (fun s hs ↦ (hS s hs).1) hd)).mono fun s hs ↦ ?_
+  obtain ⟨x | y, hz⟩ := (hS s hs).2
+  · exact Or.inl ⟨hs, x, hz⟩
+  · exact Or.inr ⟨hs, y, hz⟩
+
+/-! ### Disjoint sums -/
+
+/-- Locally finite open refinements of the traces of a cover on the two summands give one of the
+cover of the disjoint sum. -/
+private theorem exists_refinement_sum {U : Set (Set (X ⊕ Y))}
+    {V₁ : Set (Set X)} (hV₁o : ∀ v ∈ V₁, IsOpen v) (hV₁ : ⋃₀ V₁ = univ)
+    (hV₁f : LocallyFinite (fun v : V₁ ↦ (v : Set X)))
+    (hV₁U : ∀ v ∈ V₁, ∃ u ∈ preimage Sum.inl '' U, v ⊆ u)
+    {V₂ : Set (Set Y)} (hV₂o : ∀ v ∈ V₂, IsOpen v) (hV₂ : ⋃₀ V₂ = univ)
+    (hV₂f : LocallyFinite (fun v : V₂ ↦ (v : Set Y)))
+    (hV₂U : ∀ v ∈ V₂, ∃ u ∈ preimage Sum.inr '' U, v ⊆ u) :
+    ∃ V : Set (Set (X ⊕ Y)), (∀ v ∈ V, IsOpen v) ∧ ⋃₀ V = univ ∧
+      LocallyFinite (fun v : V ↦ (v : Set (X ⊕ Y))) ∧ ∀ v ∈ V, ∃ u ∈ U, v ⊆ u := by
+  refine ⟨image Sum.inl '' V₁ ∪ image Sum.inr '' V₂, ?_, ?_, ?_, ?_⟩
+  · rintro _ (⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩)
+    · exact isOpenMap_inl v (hV₁o v hv)
+    · exact isOpenMap_inr v (hV₂o v hv)
+  · refine eq_univ_of_forall ?_
+    rintro (x | y)
+    · obtain ⟨v, hv, hxv⟩ := mem_sUnion.1 (hV₁.symm ▸ mem_univ x : x ∈ ⋃₀ V₁)
+      exact mem_sUnion.2 ⟨Sum.inl '' v, Or.inl ⟨v, hv, rfl⟩, mem_image_of_mem _ hxv⟩
+    · obtain ⟨v, hv, hyv⟩ := mem_sUnion.1 (hV₂.symm ▸ mem_univ y : y ∈ ⋃₀ V₂)
+      exact mem_sUnion.2 ⟨Sum.inr '' v, Or.inr ⟨v, hv, rfl⟩, mem_image_of_mem _ hyv⟩
+  · refine locallyFinite_subtype_iff.2 ?_
+    rintro (x | y)
+    · obtain ⟨t, ht, htf⟩ := locallyFinite_subtype_iff.1 hV₁f x
+      refine ⟨Sum.inl '' t, isOpenMap_inl.image_mem_nhds ht,
+        (htf.image (image Sum.inl)).subset ?_⟩
+      rintro _ ⟨⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩, z, ⟨a, ha, rfl⟩, ⟨b, hb, hba⟩⟩
+      · exact ⟨v, ⟨hv, a, ha, Sum.inl_injective hba ▸ hb⟩, rfl⟩
+      · exact absurd hba Sum.inl_ne_inr
+    · obtain ⟨t, ht, htf⟩ := locallyFinite_subtype_iff.1 hV₂f y
+      refine ⟨Sum.inr '' t, isOpenMap_inr.image_mem_nhds ht,
+        (htf.image (image Sum.inr)).subset ?_⟩
+      rintro _ ⟨⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩, z, ⟨a, ha, rfl⟩, ⟨b, hb, hba⟩⟩
+      · exact absurd hba Sum.inr_ne_inl
+      · exact ⟨v, ⟨hv, a, ha, Sum.inr_injective hba ▸ hb⟩, rfl⟩
+  · rintro _ (⟨v, hv, rfl⟩ | ⟨v, hv, rfl⟩)
+    · obtain ⟨_, ⟨u, hu, rfl⟩, hvu⟩ := hV₁U v hv
+      exact ⟨u, hu, image_subset_iff.2 hvu⟩
+    · obtain ⟨_, ⟨u, hu, rfl⟩, hvu⟩ := hV₂U v hv
+      exact ⟨u, hu, image_subset_iff.2 hvu⟩
+
+omit [TopologicalSpace X] [TopologicalSpace Y] in
+/-- The traces of an open cover of a disjoint sum on the first summand are an open cover of it. -/
+private theorem sUnion_preimage_inl {U : Set (Set (X ⊕ Y))} (hU : ⋃₀ U = univ) :
+    ⋃₀ (preimage (Sum.inl : X → X ⊕ Y) '' U) = univ := by
+  rw [sUnion_image, ← preimage_iUnion₂, ← sUnion_eq_biUnion, hU, preimage_univ]
+
+omit [TopologicalSpace X] [TopologicalSpace Y] in
+/-- The traces of an open cover of a disjoint sum on the second summand are an open cover of it. -/
+private theorem sUnion_preimage_inr {U : Set (Set (X ⊕ Y))} (hU : ⋃₀ U = univ) :
+    ⋃₀ (preimage (Sum.inr : Y → X ⊕ Y) '' U) = univ := by
+  rw [sUnion_image, ← preimage_iUnion₂, ← sUnion_eq_biUnion, hU, preimage_univ]
+
+/-- A disjoint sum of paracompact spaces is paracompact. -/
+instance [ParacompactSpace X] [ParacompactSpace Y] : ParacompactSpace (X ⊕ Y) := by
+  refine paracompactSpace_iff_sets.2 fun U hUo hU ↦ ?_
+  obtain ⟨V₁, hV₁o, hV₁, hV₁f, hV₁U⟩ := paracompactSpace_iff_sets.1 ‹ParacompactSpace X›
+    (preimage Sum.inl '' U) (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_inl)
+    (sUnion_preimage_inl hU)
+  obtain ⟨V₂, hV₂o, hV₂, hV₂f, hV₂U⟩ := paracompactSpace_iff_sets.1 ‹ParacompactSpace Y›
+    (preimage Sum.inr '' U) (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_inr)
+    (sUnion_preimage_inr hU)
+  exact exists_refinement_sum hV₁o hV₁ hV₁f hV₁U hV₂o hV₂ hV₂f hV₂U
+
+/-- A disjoint sum of countably paracompact spaces is countably paracompact. -/
+instance [CountablyParacompactSpace X] [CountablyParacompactSpace Y] :
+    CountablyParacompactSpace (X ⊕ Y) := by
+  refine ⟨fun U hUc hUo hU ↦ ?_⟩
+  obtain ⟨V₁, hV₁o, hV₁, hV₁f, hV₁U⟩ := CountablyParacompactSpace.locallyFinite_refinement
+    (preimage Sum.inl '' U) (hUc.image _)
+    (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_inl) (sUnion_preimage_inl hU)
+  obtain ⟨V₂, hV₂o, hV₂, hV₂f, hV₂U⟩ := CountablyParacompactSpace.locallyFinite_refinement
+    (preimage Sum.inr '' U) (hUc.image _)
+    (forall_mem_image.2 fun u hu ↦ (hUo u hu).preimage continuous_inr) (sUnion_preimage_inr hU)
+  exact exists_refinement_sum hV₁o hV₁ hV₁f hV₁U hV₂o hV₂ hV₂f hV₂U
+
+/-- A disjoint sum is paracompact if and only if both summands are. -/
+theorem paracompactSpace_sum_iff :
+    ParacompactSpace (X ⊕ Y) ↔ ParacompactSpace X ∧ ParacompactSpace Y :=
+  ⟨fun _ ↦ ⟨(IsClosedEmbedding.inl (Y := Y)).paracompactSpace,
+    (IsClosedEmbedding.inr (X := X)).paracompactSpace⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A disjoint sum is countably paracompact if and only if both summands are. -/
+theorem countablyParacompactSpace_sum_iff :
+    CountablyParacompactSpace (X ⊕ Y) ↔ CountablyParacompactSpace X ∧ CountablyParacompactSpace Y :=
+  ⟨fun _ ↦ ⟨(IsClosedEmbedding.inl (Y := Y)).countablyParacompactSpace,
+    (IsClosedEmbedding.inr (X := X)).countablyParacompactSpace⟩, fun ⟨_, _⟩ ↦ inferInstance⟩
 
 end TopologyByExample

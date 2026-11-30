@@ -14,7 +14,15 @@ public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.CompletelyRegular
 public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.WellOrder
 
 /-!
@@ -1072,6 +1080,42 @@ theorem exists_forall_le_of_isCompact {K : Set FranklinRajagopalan} (hK : IsComp
 countably compact Lindelöf space is compact. -/
 theorem not_sigmaCompactSpace : ¬SigmaCompactSpace FranklinRajagopalan := fun _ ↦
   not_compactSpace LindelofSpace.compactSpace
+
+end FranklinRajagopalan
+
+end TopologyByExample
+
+namespace TopologyByExample
+
+open Set Filter Topology TopologicalSpace Order
+open scoped TopologyByExample
+
+/-! ### The Franklin–Rajagopalan space -/
+
+namespace FranklinRajagopalan
+
+/-- **The Franklin–Rajagopalan space is scattered**: a set containing a natural number has it as
+an isolated point, and a set of indices has its least index `i` isolated in it, since `downSet i`
+contains no smaller index. -/
+instance instScatteredSpace : ScatteredSpace FranklinRajagopalan := by
+  refine scatteredSpace_iff_exists_isolated.2 fun s hs ↦ ?_
+  by_cases hn : ∃ n, nat n ∈ s
+  · obtain ⟨n, hn⟩ := hn
+    exact ⟨nat n, hn, {nat n}, (isOpen_singleton_nat n).mem_nhds rfl, inter_subset_left⟩
+  push Not at hn
+  have hne : (index ⁻¹' s).Nonempty := by
+    obtain ⟨x, hx⟩ := hs
+    cases x with
+    | nat n => exact absurd hx (hn n)
+    | index i => exact ⟨i, hx⟩
+  obtain ⟨i, his, hmin⟩ := wellFounded_lt.has_min _ hne
+  refine ⟨index i, his, downSet i, downSet_mem_nhds i, ?_⟩
+  rintro x ⟨hxd, hxs⟩
+  cases x with
+  | nat n => exact absurd hxs (hn n)
+  | index j =>
+    rw [le_antisymm (index_mem_downSet.1 hxd) (not_lt.1 (hmin j hxs))]
+    rfl
 
 end FranklinRajagopalan
 
