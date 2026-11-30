@@ -59,9 +59,9 @@ Governing decisions (details in `docs/agents/design.md`):
 ## 3. Next: smaller follow-ups, then batch 4
 
 The owner confirmed on 2026-11-30 that the smaller follow-ups in §4 take priority, to keep
-the project in good working order before batch 4. First: formalise the identification and
-minimality of the minimal Hausdorff topology (`notes/minimal-hausdorff/research.md`).
-Batch 4 remains the next grid-completion batch.
+the project in good working order before batch 4. The identification and minimality of the
+minimal Hausdorff topology have now been formalised (`notes/minimal-hausdorff/research.md`).
+The remaining follow-ups are listed in §4. Batch 4 remains the next grid-completion batch.
 
 ### 3.1 The 46 source spaces
 
@@ -124,11 +124,11 @@ Each was checked against the repository on 2026-11-30.
   `rationals-open-extension`, `single-ultrafilter`, `stone-cech-naturals` (found with `established_conditions`;
   `empty-space` rightly lacks it). The closed and open extensions are always nonempty (they add a point), but no
   transfer passes `nonempty` through them: a small general fix, then `lean: instance` or a witness for the rest.
-- **The alias "minimal Hausdorff topology"** on `non-urysohn-space` (with cross-ids book #100 and π-Base S000098)
-  rests on a homeomorphism with the book's Example 100 that is written out (the explicit map is in
-  `notes/grid-completion/batch-3/handbacks/summary.md`, "No new row") but **not formalised**, and the page does not
-  claim minimality. Either formalise the homeomorphism (and possibly minimality) or reconsider the alias. **The owner
-  has not decided.**
+- **Completed: the alias "minimal Hausdorff topology"** on `non-urysohn-space` (book #100,
+  π-Base S000098) is now backed by two formal results. `MinimalHausdorff.homeomorph`
+  identifies the independently defined ordered-column presentation with `NonUrysohn`;
+  `NonUrysohn.minimal_hausdorff` proves that every coarser Hausdorff topology equals its
+  topology. Both have result pages. The alias and cross-ids are retained.
 - **Candidate general theorem pages** the parcels suggested (optional; add those that cost little and that a page
   already uses): almost discrete spaces are paracompact; Fort spaces are Fréchet–Urysohn; the fortissimo space on an
   uncountable set is not weakly locally compact; `SubmetrizableSpace.of_continuous_injective`; a continuous open image
@@ -211,12 +211,14 @@ none is planned.
 - Contested definitions (routine ones are made by the agent and reported).
 - Any upstream contribution (Mathlib, π-Base), and when to talk to those communities.
 - When to invite contributions, and the contributions policy.
-- Public authorship wording was delegated to the contributing agent on 2026-11-30, with the
-  requirement to acknowledge both Claude's original work and Codex's contributions. The README,
-  `lean/README.md` and About page now do so; existing file disclosures remain intact.
-- The alias "minimal Hausdorff topology" on `non-urysohn-space` (§4).
 - Rows whose independence has no clean consistency result in the literature, when one arises.
 - Any change to the Mathlib pin, and any move to branches or pull requests.
+
+Public authorship wording was delegated to the contributing agent on 2026-11-30, with the
+requirement to acknowledge both Claude's original work and Codex's contributions. The README,
+`lean/README.md` and About page now do so; existing file disclosures remain intact.
+The owner also clarified that delegation to sub-agents is optional, rather than a required
+part of the earlier Claude workflow; the agent guides now reflect this.
 
 This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model),
 working under the direction of David R. MacIver, who reviews it and is responsible for it.

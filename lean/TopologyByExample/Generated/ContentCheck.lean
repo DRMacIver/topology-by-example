@@ -89,6 +89,7 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
@@ -97,6 +98,7 @@ public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.NonUrysohnMinimal
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -11336,6 +11338,12 @@ assert_standard_axioms TopologyByExample.NonUrysohn.eq_of_continuous
 -- Result non-urysohn-space/neighbourhoods-meet-finitely-many-c: Every point has a neighbourhood containing only finitely many points $c_n$
 noncomputable example := @TopologyByExample.NonUrysohn.exists_mem_nhds_eventually_mid_notMem
 assert_standard_axioms TopologyByExample.NonUrysohn.exists_mem_nhds_eventually_mid_notMem
+-- Result non-urysohn-space/ordered-presentation: An ordered-column presentation
+noncomputable example := @TopologyByExample.MinimalHausdorff.homeomorph
+assert_standard_axioms TopologyByExample.MinimalHausdorff.homeomorph
+-- Result non-urysohn-space/minimal-hausdorff: Minimality of the Hausdorff topology
+noncomputable example := @TopologyByExample.NonUrysohn.minimal_hausdorff
+assert_standard_axioms TopologyByExample.NonUrysohn.minimal_hausdorff
 -- Result odd-even/pairs: The partition topology of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_oddEvenTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_oddEvenTopology

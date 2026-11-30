@@ -102,6 +102,7 @@ public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
+public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
@@ -110,6 +111,7 @@ public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.NonUrysohnMinimal
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne

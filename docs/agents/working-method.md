@@ -7,9 +7,10 @@ and the batch-2 and batch-1 directories beside it.
 
 ## The pipeline
 
-The pattern that has worked is a **coordinating session** that plans and verifies, with the work itself delegated
-to **worker agents** where the tool provides them. An agent without sub-agents runs the same steps itself, one
-after another, keeping the same separation between writing and checking.
+Delegation is optional, as the owner clarified on 2026-11-30. Use sub-agents where helpful;
+their availability does not require using them. The pattern below records the approach used
+for the earlier Claude batches. It can also be followed serially, keeping writing and
+independent checking separate. Parcel briefs and worker hand-backs apply when work is delegated.
 
 1. **Research note** (`notes/<phase>/<batch>/research.md`): what the batch covers, each row or result with its
    expected values, the missing general theory, risks and decisions for the owner, and the parcels. Tag every

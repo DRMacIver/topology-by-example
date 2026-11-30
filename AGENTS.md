@@ -172,8 +172,10 @@ in `docs/agents/tools.md`.
 
 ## Working method
 
-The method that has worked is a coordinating session that plans and verifies, with the work delegated to worker
-agents where the tool has them; an agent without sub-agents does the same steps serially. In order: a **research
+Delegation is optional: use worker agents where helpful, or do the work serially. The owner clarified on
+2026-11-30 that the earlier delegation workflow reflected the approach taken with Claude, not a requirement
+for other agents. Keep writing and independent checking separate in either approach.
+The method that has worked for batches is a coordinating session that plans and verifies. In order: a **research
 note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** that write only under `staging/` and
 `lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned
 parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the

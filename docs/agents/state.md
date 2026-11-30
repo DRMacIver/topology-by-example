@@ -4,6 +4,12 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). A record of wh
 
 ## As of 2026-11-30
 
+- **Minimal Hausdorff follow-up:** the existing `non-urysohn-space` now has a formal
+  homeomorphism with the independently defined ordered-column presentation of book Example 100
+  (`Spaces/MinimalHausdorffIdentification.lean`) and a proof that its topology admits no strictly
+  coarser Hausdorff topology (`Spaces/NonUrysohnMinimal.lean`). Both results have prose proofs on
+  the space's page. The grid, properties and theorem counts are unchanged.
+
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
   split and merge. Six are published (all in `content/slices/`); the grid is 183 rows × 44 main
   properties (8052 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by

@@ -446,6 +446,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/NonUrysohn.lean`: a countable Hausdorff space
   `TopologyByExample.NonUrysohn` that is not Urysohn (T₂½) and not countably compact; totally
   disconnected.
+- `TopologyByExample/Spaces/NonUrysohnMinimal.lean`: every Hausdorff topology coarser than
+  the topology of `NonUrysohn` equals it, by separation from the poles and compactness of
+  finite unions of columns.
+- `TopologyByExample/Spaces/MinimalHausdorffIdentification.lean`: the independent presentation
+  by ordered columns of type `ω + 1 + ω*`, with two added poles, and its explicit homeomorphism
+  to `NonUrysohn`.
 - `TopologyByExample/Spaces/Mysior.lean`: Mysior's space `TopologyByExample.Mysior`: regular, not
   completely regular (every continuous real function is constant on co-countably many points of
   the base line and the point at infinity), totally separated; not first countable, separable,
