@@ -5,7 +5,7 @@ family: countable-ordinal-spaces
 hypothesis: [countable, above-omega, limit]
 hypothesis_phrase: '$\alpha$ is a countable limit ordinal greater than $\omega$'
 order: 1
-witness: {α: "Ordinal.omega0 * 2"}
+witness: {α: "(Ordinal.omega0 * 2 : Ordinal.{0})"}
 witness_proofs:
   countable: TopologyByExample.OrdinalSpace.countable_Iio_omega0_mul_two
   above-omega: TopologyByExample.OrdinalSpace.omega0_lt_omega0_mul_two
@@ -16,7 +16,7 @@ cross_ids:
   pi-base: S000033
 construction: base
 lean:
-  module: TopologyByExample.Wip.CountableOrdinalSpaces
+  module: TopologyByExample.Theorems.CountableOrdinalSpaces
 forms:
   subject: 'the ordinal space of a countable limit ordinal above $\omega$'
 ---

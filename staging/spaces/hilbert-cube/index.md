@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → unitInterval"
-  module: TopologyByExample.Wip.HilbertCube
+  module: TopologyByExample.Spaces.HilbertCube
 forms:
   subject: the Hilbert cube
 ---

@@ -12,7 +12,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: TopologyByExample.OpcRationals.nontrivial}
 lean:
   type: OnePoint ℚ
-  module: TopologyByExample.Wip.OpcRationals
+  module: TopologyByExample.Spaces.OpcRationals
 forms:
   subject: the one-point compactification of the rationals
 ---

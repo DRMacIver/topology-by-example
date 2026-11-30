@@ -406,7 +406,8 @@ parameter); `status`, `lean`, `lean_proof`, `sources`, `references` as for a val
 `lean` the declaration proves the value at the family's space for every parameter satisfying
 `when`: the generated check states `example <binders> <when> : P (space) := <proof>`, each
 condition bound by name, `[h_<id> : C]` if it is a class applied to parameters and `(h_<id> : C)`
-otherwise; a named declaration is applied to the explicit (non-class) conditions in order, as an
+otherwise (the generator takes a condition of the form `Name param ...` for a class; write a
+predicate of that form that is not a class in parentheses, as `(Order.IsSuccLimit α)`); a named declaration is applied to the explicit (non-class) conditions in order, as an
 implication is, and a `lean_proof` may use the names (`⟨CofiniteTopology.joined h_continuum⟩`).
 Body: the proof, in terms of the parameters.
 

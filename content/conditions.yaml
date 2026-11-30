@@ -27,8 +27,11 @@
                ~functionally-hausdorff, ~semiregular, ~pseudocompact, ~locally-relatively-compact,
                ~sigma-locally-compact, ~paracompact, ~countably-paracompact, ~hyperconnected,
                ~ultraconnected, ~strongly-connected, ~totally-path-disconnected,
-               ~extremally-disconnected, ~scattered, ~completely-metrizable, second-category]
-  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; subsingleton_space)"
+               ~extremally-disconnected, ~scattered, ~completely-metrizable, second-category,
+               ~alexandrov, ~hereditarily-connected, ~anticompact, almost-discrete]
+  # an almost discrete space has a non-isolated point; for the negative literals, the empty space
+  # has the property
+  implied_by_proof: "fun h ↦ by nonempty_of_literal h"
 - id: nontrivial
   forms:
     adjective: nontrivial
@@ -48,5 +51,7 @@
                ~functionally-hausdorff, ~semiregular, ~pseudocompact, ~locally-relatively-compact,
                ~sigma-locally-compact, ~paracompact, ~countably-paracompact, ~hyperconnected,
                ~ultraconnected, ~strongly-connected, ~totally-path-disconnected,
-               ~extremally-disconnected, ~scattered, ~completely-metrizable]
-  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; subsingleton_space)"
+               ~extremally-disconnected, ~scattered, ~completely-metrizable,
+               ~alexandrov, ~hereditarily-connected, ~anticompact, almost-discrete]
+  # an almost discrete space has an isolated point besides its non-isolated one
+  implied_by_proof: "fun h ↦ by nontrivial_of_literal h"

@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → Bool"
-  module: TopologyByExample.Wip.CantorSet
+  module: TopologyByExample.Spaces.CantorSet
 forms:
   subject: the Cantor set
 ---

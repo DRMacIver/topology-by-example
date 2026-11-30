@@ -10,7 +10,7 @@ example: "the real line $\\mathbb{R}$"
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 cross_ids:
-  steen-seebach: [3]
+  steen-seebach: [3, 44]
   pi-base: [S000003, S000219]
 construction: base
 lean:

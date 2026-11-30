@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → WithDiscreteTopology ℝ"
-  module: TopologyByExample.Wip.BaireMetricC
+  module: TopologyByExample.Spaces.BaireMetricC
 forms:
   subject: the countable power of an uncountable discrete space
 ---

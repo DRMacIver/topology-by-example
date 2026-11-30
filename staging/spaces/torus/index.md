@@ -8,7 +8,7 @@ construction:
   args: [circle, circle]
 lean:
   type: Circle × Circle
-  module: TopologyByExample.Wip.Torus
+  module: TopologyByExample.Spaces.Torus
 forms:
   subject: the torus
 ---

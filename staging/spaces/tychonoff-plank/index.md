@@ -6,13 +6,13 @@ cross_ids:
   pi-base: S000078
 construction:
   operator: product
-  args: [omega-one-plus-one, fort-countable]
+  args: [omega-one-plus-one, countable-successor-ordinal]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
-  type: "OnePoint TopologyByExample.OmegaOne × OnePoint ℕ"
-  module: TopologyByExample.Wip.TychonoffPlank
+  type: "OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})"
+  module: TopologyByExample.Spaces.TychonoffPlank
 references:
   - {source: engelking, locator: "Problem 3.12.20(a), p. 237", note: 'calls the deleted plank $T \setminus \{(\omega_1, \omega)\}$ the Tychonoff plank'}
 forms:
@@ -26,12 +26,12 @@ topology. Let $[0, \omega] = \mathbb{N} \cup \{\omega\}$ be the ordinals up to a
 including the first infinite ordinal $\omega$, with the order topology: every natural
 number is isolated, and the neighbourhoods of $\omega$ are the sets containing $\omega$
 and all but finitely many natural numbers. This is the
-[countable Fort space](../fort-countable/index.md), a convergent sequence together with
-its limit. The **Tychonoff plank** is the product
+[ordinal space $\omega + 1$](../countable-successor-ordinal/index.md), a convergent
+sequence together with its limit. The **Tychonoff plank** is the product
 $$T = [0, \omega_1] \times [0, \omega].$$
-[The plank is the product of the two ordinal spaces](results/ordinal-product.md) in
-either description of its factors, as one-point compactifications or as ordinals with
-the order topology.
+Taking $[0, \omega_1]$ to be the one-point compactification of $\omega_1$ or the ordinals
+at most $\omega_1$ with the order topology gives
+[the same space](results/ordinal-product.md).
 
 The point $(\omega_1, \omega)$ is the *corner* of $T$. The *right edge* is
 $\{\omega_1\} \times \mathbb{N}$ and the *top edge* is $\omega_1 \times \{\omega\}$,

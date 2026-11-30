@@ -15,7 +15,7 @@ conditions:
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
   space: TopologyByExample.OpenExtension X
-  module: TopologyByExample.Wip.ParticularPointTopologies
+  module: TopologyByExample.Theorems.ParticularPointTopologies
 references:
   - {source: steen-seebach-2e, locator: "Examples 8-10, pp. 44-46", note: "the finite, countable and uncountable particular point topologies"}
 forms:

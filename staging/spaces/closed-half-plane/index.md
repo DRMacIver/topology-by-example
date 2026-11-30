@@ -8,7 +8,7 @@ construction:
   args: [real-line, half-open-interval]
 lean:
   type: "ℝ × Set.Ico (0 : ℝ) 1"
-  module: TopologyByExample.Wip.ClosedHalfPlane
+  module: TopologyByExample.Spaces.ClosedHalfPlane
 forms:
   subject: the closed upper half-plane
 ---

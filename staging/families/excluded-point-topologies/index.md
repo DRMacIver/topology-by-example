@@ -21,7 +21,7 @@ conditions:
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
   space: TopologyByExample.ClosedExtension X
-  module: TopologyByExample.Wip.ExcludedPointTopologies
+  module: TopologyByExample.Theorems.ExcludedPointTopologies
 references:
   - {source: steen-seebach-2e, locator: "Examples 13-15, pp. 47-48", note: "the finite, countable and uncountable excluded point topologies"}
   - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the extension of a discrete space by a point whose only neighbourhood is the whole space"}

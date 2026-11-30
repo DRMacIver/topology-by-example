@@ -8,7 +8,7 @@ construction:
   args: [real-line, real-line]
 lean:
   type: "ℝ × ℝ"
-  module: TopologyByExample.Wip.Plane
+  module: TopologyByExample.Spaces.Plane
 forms:
   subject: the Euclidean plane
 ---

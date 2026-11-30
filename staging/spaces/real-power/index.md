@@ -11,7 +11,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "ℕ → ℝ"
-  module: TopologyByExample.Wip.RealPower
+  module: TopologyByExample.Spaces.RealPower
 references:
   - {source: encyclopedia-general-topology, locator: "Article k-11, p. 497", note: "Anderson's theorem and the Kadec–Anderson theorem"}
 forms:

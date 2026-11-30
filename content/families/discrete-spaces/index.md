@@ -10,6 +10,8 @@ conditions:
     lean: Uncountable X
     property: "~countable"
     implies: [infinite]
+  - {id: finite, statement: "$X$ is finite", lean: Finite X, property: finite}
+  - {id: nontrivial, statement: "$X$ has at least two points", lean: Nontrivial X, property: "~subsingleton"}
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
   space: X
@@ -31,8 +33,12 @@ A [discrete space](values/discrete.md) is
 whatever the size of $X$. Every bijection between two sets is a homeomorphism
 of their discrete topologies, so the cardinality of $X$ decides everything else.
 
-If $X$ is finite, the space is compact, since
-[finite spaces are compact](../../theorems/finite-implies-compact.md). If $X$ is
+If $X$ is [finite](values/finite.md), the space is compact, since
+[finite spaces are compact](../../theorems/finite-implies-compact.md). If $X$
+[has at least two points](values/nontrivial.md), the space is not connected, since
+[connected discrete spaces have at most one point](../../theorems/discrete-connected-implies-subsingleton.md).
+A finite discrete space with at least two points is therefore compact but not
+connected. If $X$ is
 infinite, the space is [not finite](values/infinite.md), and so it is not compact,
 since
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md).
