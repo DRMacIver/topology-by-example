@@ -1,0 +1,25 @@
+---
+name: Square of the one-point compactification of the rationals
+aliases: ['$\mathbb{Q}^* \times \mathbb{Q}^*$']
+cross_ids:
+  pi-base: S000031
+construction:
+  operator: product
+  args: [opc-rationals, opc-rationals]
+lean:
+  type: "OnePoint ℚ × OnePoint ℚ"
+  module: TopologyByExample.Wip.BatchTwoExtensions
+---
+## Definition
+
+The space is the product $\mathbb{Q}^* \times \mathbb{Q}^*$ of the
+[one-point compactification of the rationals](../opc-rationals/index.md) with itself.
+
+## Description
+
+The factor $\mathbb{Q}^*$ is compact and T₁ but not Hausdorff, and every neighbourhood of its
+point $\infty$ is dense. The square inherits compactness and the T₁ property, and every
+neighbourhood of the corner $(\infty, \infty)$ contains a product of two dense sets, so it is
+dense as well. Hence the only regular open set containing $(\infty, \infty)$ is the whole space,
+and the square is not semiregular. The square is countable but, like $\mathbb{Q}^*$, not first
+countable.
