@@ -1029,7 +1029,8 @@ class Site:
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
-        directly" (or "open question", "not determined")."""
+        directly" ("proved separately in each case" for an independent value; "open question",
+        "not determined")."""
         r = self.reason(cell)
         text = r if r is not None else Markup(self.how_word(cell)[:1].lower() + self.how_word(cell)[1:])
         return _cap_html(text) if initial else text
@@ -1115,6 +1116,10 @@ class Site:
         def subj(role: str) -> Markup:
             return result if role == "result" else _var(vars_[int(role[3:]) - 1])
 
+        if not conditions:
+            iff = self._transfer_iff_html(t, root, subj)
+            if iff is not None:
+                return iff
         for cl in t.clauses:
             neg = [(r, p) for r, p, v in cl if not v]
             pos = [(r, p) for r, p, v in cl if v]
@@ -1142,6 +1147,70 @@ class Site:
             else:
                 parts.append(Markup("It is never the case that {}.").format(hyp))
         return Markup(" ").join(parts)
+
+    def _transfer_iff_html(self, t: Theorem, root: str, subj) -> Markup | None:
+        """A transfer theorem whose clauses say "the result has P if and only if the arguments have
+        Q₁, ..., Qₖ", possibly with extra hypotheses on either direction, in one or two sentences;
+        None if the clauses do not have that shape. The shape: every clause has exactly one literal
+        about the result; one clause (the "if" direction, "if Q₁, ..., Qₖ and H', then the result
+        has P") has it positive in P's sense and every other clause (an "only if" direction, "if H
+        and the result has P, then Qᵢ") negative, the "only if" clauses having the same hypotheses
+        H about the arguments, each its own conclusion Qᵢ, and the Qᵢ being exactly the literals of
+        the "if" clause other than H'. With H and H' empty it reads "R has P if and only if Q₁ and
+        ... and Qₖ"; otherwise "If Q₁, ..., Qₖ and H', then R has P. Conversely, if H and R has P,
+        then Q₁ and ... and Qₖ." Either way it says exactly what the clauses say."""
+        cls = [frozenset(cl) for cl in t.clauses]
+        if len(cls) < 2 or len(set(cls)) != len(cls) or any(len(cl) != len(t.clauses[i]) for i, cl in enumerate(cls)):
+            return None
+        if any(sum(1 for r, _, _ in cl if r == "result") != 1 for cl in cls):
+            return None
+        res = [next(lit for lit in cl if lit[0] == "result") for cl in cls]
+        props = {(r, p) for r, p, _ in res}
+        if len(props) != 1:
+            return None
+        for sense in (True, False):
+            ifs = [i for i, lit in enumerate(res) if lit[2] == sense]
+            if len(ifs) != 1:
+                continue
+            back = cls[ifs[0]] - {res[ifs[0]]}
+            fwd = [cls[i] - {res[i]} for i in range(len(cls)) if i != ifs[0]]
+            if len(fwd) == 1:
+                # one "only if" clause: its conclusion is its one literal that the "if" clause negates
+                concls = [frozenset(lit for lit in fwd[0] if (lit[0], lit[1], not lit[2]) in back)]
+                common = fwd[0] - concls[0]
+            else:
+                common = frozenset.intersection(*fwd)
+                concls = [f - common for f in fwd]
+            if not all(len(x) == 1 for x in concls):
+                continue
+            qs = [next(iter(x)) for x in concls]
+            negs = {(r, p, not v) for r, p, v in qs}
+            if len(negs) != len(qs) or not negs <= back or (common & back) or (common & negs):
+                continue
+            extra = back - negs
+            # each "only if" clause's Qᵢ comes first in the "if" clause's order where it can
+            order = [lit for lit in t.clauses[ifs[0]] if lit in negs]
+            q_lits = [(r, p, not v) for r, p, v in order]
+
+            def groups(lits):
+                by: dict[str, list] = {}
+                for r, p, v in lits:
+                    by.setdefault(r, []).append(self._item("property", p, v))
+                return list(by.items())
+
+            _, pid = next(iter(props))
+            p_html = Markup("{} {}").format(subj("result"), self.predicates([self._item("property", pid, sense)],
+                                                                             root=root))
+            q_html = self.clauses_html(groups(q_lits), root, subj)
+            if not common and not extra:
+                return Markup("{} if and only if {}.").format(p_html, q_html)
+            fwd_order = [lit for lit in t.clauses[[i for i in range(len(cls)) if i != ifs[0]][0]] if lit in common]
+            extra_order = [lit for lit in t.clauses[ifs[0]] if lit in extra]
+            if_hyp = self.clauses_html(groups(q_lits + [(r, p, not v) for r, p, v in extra_order]), root, subj)
+            only_hyp = self.clauses_html(groups([(r, p, not v) for r, p, v in fwd_order]) +
+                                         [("result", [self._item("property", pid, sense)])], root, subj)
+            return Markup("If {}, then {}. Conversely, if {}, then {}.").format(if_hyp, p_html, only_hyp, q_html)
+        return None
 
     def operator_formula(self, oid: str, vars_: list[str]) -> Markup:
         """The construction applied to variables, as mathematics, from the operator's ``notation``:
@@ -1200,7 +1269,9 @@ class Site:
     def how_word(cell: Cell) -> str:
         """Reader-facing wording for how a cell is known (the data model's asserted/derived)."""
         d = cell.derivation
-        if cell.value == "independent" or (d is not None and d.asserted):
+        if cell.value == "independent":
+            return "Proved separately in each case"
+        if d is not None and d.asserted:
             return "Proved directly"
         if d is None:
             return "Open question" if cell.recorded_unknown else "Not determined"
@@ -1559,6 +1630,8 @@ class Site:
             out += Markup(", {}").format(tail)
         if e.get("isbn"):
             out += Markup(". ISBN {}").format(e["isbn"])
+        if e.get("doi"):
+            out += Markup(". DOI {}").format(e["doi"])
         return out + Markup(".")
 
     def pibase_url(self, kind: str, uid: str, prop: str | None = None) -> str:

@@ -43,6 +43,7 @@ slices/<id>.md
 problems/<id>.md
 conditions.yaml               side conditions theorems may carry ("X is nonempty")
 consistency.yaml              sets of axiom literals known to be jointly consistent
+property-order.yaml           the main properties, most basic first (breaks ties between reasons)
 ```
 
 ## Verification status
@@ -151,7 +152,15 @@ then depth, then premises: a value has the best status any of its derivations ha
 Lean-verified if one derivation is entirely Lean-verified), and among the derivations with that
 status the shallowest (fewest steps back to directly proved values, of main or secondary properties,
 and the values of a construction's arguments), then one whose last step has the fewest premises about secondary properties, then
-the fewest premises, then the theorem id. Subjects with the
+the fewest premises, then the one whose premises come earliest in the canonical order of the main
+properties, then the theorem id. The canonical order is `property-order.yaml`, a list of every main
+property exactly once, most basic first (the separation axioms from T₀ up, then the countability
+properties, then the compactness ones; within each group the weaker or more elementary property
+first, as Hausdorff before normal, first countable before second countable, compact before
+σ-compact): the premises' positions, sorted, are compared lexicographically, and secondary
+properties come after every main one. So a space that is neither Hausdorff nor perfectly normal is
+"not metrizable because it is not Hausdorff". A new main property is added to the list where it
+fits. Subjects with the
 same premises share a plural clause ("$X$ and $Y$ are compact"). Values proved directly or
 independent of ZFC read "proved directly".
 
@@ -387,6 +396,14 @@ countable").
   - `rule: all-implies`: if every argument has it, so does the result;
   - `clauses`: a list of disjunctions of literals `[~]result.<property id>` or
     `[~]argN.<property id>`; the shorthands expand to these.
+
+  The site states a transfer theorem from its clauses, one sentence per clause ("If $X^*$ is first
+  countable, then $X$ is first countable"), except that clauses amounting to an equivalence are
+  stated as one: one clause "if $Q_1, \dots, Q_k$ (and $H'$), then the result is $P$", and for each
+  $Q_i$ a clause "if $H$ and the result is $P$, then $Q_i$", with the same $H$ in each, read "the
+  result is $P$ if and only if $Q_1$ and ... and $Q_k$" when $H$ and $H'$ are empty and otherwise
+  "If $Q_1, \dots$ (and $H'$), then the result is $P$. Conversely, if $H$ and the result is $P$, then
+  $Q_1$ and ... and $Q_k$." Either way the sentence says exactly what the clauses say.
 
 ### Side conditions
 

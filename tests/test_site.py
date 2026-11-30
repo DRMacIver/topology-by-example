@@ -1,6 +1,7 @@
 """Unit tests for the site generator, on the synthetic fixture tests/fixtures/content (no sources)."""
 
 import base64
+import dataclasses
 import hashlib
 import json
 import re
@@ -1038,7 +1039,11 @@ def test_independent_value_on_the_space_page(tmp_path):
     res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
     html = (res.out / "spaces" / "s001.html").read_text(encoding="utf-8")
     sec = re.search(r'<section class="cell-detail" id="p-beta".*?</section>', html, re.S).group(0)
-    assert "independent of ZFC" in sec
+    assert '<p class="how">Independent of ZFC. Its value in each case:</p>' in sec
+    assert '<a href="#p-beta">Proved separately in each case</a>' in html
+    assert "Proved directly: independent" not in html
+    grid = (res.out / "grid.html").read_text(encoding="utf-8")
+    assert re.search(r'title="[^"]*: independent of ZFC"', grid)
     cases = re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1)
     items = re.findall(r"<li>(.*?)</li>", cases, re.S)
     assert len(items) == 2
@@ -1118,3 +1123,28 @@ def test_problem_list_groups_by_origin(tmp_path):
     page = (res.out / "problems" / "old-problem.html").read_text(encoding="utf-8")
     assert "From the literature" in page and "searched" not in page
     assert check_site(res.out) == []
+
+
+def test_transfer_clauses_of_an_equivalence_read_as_one(built):
+    """Transfer clauses that amount to "the result is P if and only if the arguments are Q..." read as
+    one sentence, or two when a direction has an extra hypothesis; other clause sets read clause by
+    clause."""
+    t = built.site.c.theorems["sum-alpha"]
+
+    def statement(*clauses):
+        th = dataclasses.replace(t, rule=None, rule_property=None, clauses=tuple(tuple(cl) for cl in clauses))
+        return re.sub(r"<[^>]+>", "", str(built.site.statement_html(th, ""))).replace("\\(", "").replace("\\)", "")
+
+    r, x, y = "result", "arg1", "arg2"
+    assert statement([(r, "alpha", False), (x, "beta", True)], [(r, "alpha", False), (y, "beta", True)],
+                     [(x, "beta", False), (y, "beta", False), (r, "alpha", True)]) == \
+        "X \\sqcup Y is alpha if and only if X and Y are beta."
+    assert statement([(x, "gamma", False), (r, "alpha", False), (x, "beta", True)],
+                     [(x, "beta", False), (r, "alpha", True)]) == \
+        "If X is beta, then X \\sqcup Y is alpha. Conversely, if X is gamma and X \\sqcup Y is alpha, then X is beta."
+    # not an equivalence: two "if" clauses
+    assert statement([(x, "beta", False), (r, "alpha", True)], [(y, "beta", False), (r, "alpha", True)]) == \
+        "If X is beta, then X \\sqcup Y is alpha. If Y is beta, then X \\sqcup Y is alpha."
+    # not an equivalence: the "if" clause does not need the conclusion of the "only if" one
+    assert statement([(r, "alpha", False), (x, "beta", True)], [(y, "gamma", False), (r, "alpha", True)]) == \
+        "If X \\sqcup Y is alpha, then X is beta. If Y is gamma, then X \\sqcup Y is alpha."

@@ -353,7 +353,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 - **Derivation preference:** where several derivations give a value, the one shown (and its short reason
   on the site) is chosen by status (a Lean-verified derivation if any), then depth (fewest steps back to
   directly proved values), then fewest premises about secondary properties in the last step, then fewest
-  premises, then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
+  premises, then premises earliest in `content/property-order.yaml` (every main property, most basic
+  first; a new main property must be added there), then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
   (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason.
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
   by `content grid`, derived from `data/` at check time and never copied into `content/`. Every

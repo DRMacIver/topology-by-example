@@ -145,6 +145,22 @@ def test_preferred_derivation_avoids_secondary_premises():
     assert propagate(facts2, clauses2)[0][("x", "p")].theorem == "z-m-p"
 
 
+def test_preferred_derivation_names_the_most_basic_premises():
+    facts = {("x", "basic"): _fact(False), ("x", "strong"): _fact(False)}
+    clauses = [
+        # both refute p at depth 1 with one premise; "a-..." through strong, "z-..." through basic
+        _imp("a-p-strong", "lean", ("p", False), ("strong", True)),
+        _imp("z-p-basic", "lean", ("p", False), ("basic", True)),
+    ]
+    # with no order the theorem id decides
+    assert propagate(facts, clauses)[0][("x", "p")].theorem == "a-p-strong"
+    # the premise earliest in the canonical order wins
+    assert propagate(facts, clauses, order=["basic", "strong"])[0][("x", "p")].theorem == "z-p-basic"
+    # a property the order does not list comes after every listed one
+    assert propagate(facts, clauses, order=["basic"])[0][("x", "p")].theorem == "z-p-basic"
+    assert propagate(facts, clauses, order=["strong"])[0][("x", "p")].theorem == "a-p-strong"
+
+
 def test_preferred_derivation_has_best_status():
     facts = {("x", "a"): _fact(True), ("x", "b"): _fact(True, "claimed")}
     clauses = [
@@ -256,6 +272,19 @@ def test_negated_axiom_needs_negation_reference(copy):
           "---\nname: g\nkind: implication\nhypotheses: [gamma]\nconclusion: beta\naxioms: [~toy-axiom]\nstatus: proved\n---\nx\n")
     probs = validate_content(load_content(copy))
     assert any("~toy-axiom is used" in p for p in probs)
+
+
+def test_property_order(copy):
+    c = load_content(copy)
+    assert c.property_order == []
+    main = list(c.main_properties)
+    write(copy / "property-order.yaml", "".join(f"- {p}\n" for p in reversed(main)))
+    c = load_content(copy)
+    assert validate_content(c) == [] and c.property_order == list(reversed(main))
+    for bad, msg in [(main[:-1], "missing"), (main + ["nope"], "not main properties"),
+                     (main + main[:1], "twice")]:
+        write(copy / "property-order.yaml", "".join(f"- {p}\n" for p in bad))
+        assert any(msg in p for p in validate_content(load_content(copy))), bad
 
 
 def test_joint_consistency(copy):

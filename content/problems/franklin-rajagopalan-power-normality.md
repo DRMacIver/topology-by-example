@@ -56,7 +56,7 @@ same question decides
 
 ## What we tried
 
-The following has been checked on paper only.
+The following is our own working, checked by hand but not formally verified.
 
 The countable power $\omega_1^{\mathbb{N}}$ of the first uncountable ordinal is
 [normal](../spaces/omega-one-power/normal.md). The proof embeds it in a compact

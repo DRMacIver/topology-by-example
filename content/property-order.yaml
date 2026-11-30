@@ -1,0 +1,26 @@
+# The main properties in a canonical order, most basic first. Where several derivations of a value are
+# otherwise equally good (same status, depth and number of premises), the one whose premises come earliest
+# in this order is shown, so that a reason names the more basic properties ("because it is not Hausdorff"
+# rather than "because it is not perfectly normal"). Must list every main property exactly once.
+# Separation axioms, weakest first
+- t0
+- t1
+- t2
+- urysohn
+- regular
+- completely-regular
+- normal
+- completely-normal
+- perfectly-normal
+# Countability
+- first-countable
+- second-countable
+- separable
+- lindelof
+- metrizable
+# Compactness
+- compact
+- sigma-compact
+- countably-compact
+- sequentially-compact
+- weakly-locally-compact

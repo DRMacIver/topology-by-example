@@ -53,7 +53,7 @@ therefore open only for models of ZFC in which $2^{\mathfrak{t}} = \mathfrak{c}$
 
 ## What we tried
 
-The following reduction has been checked on paper only. It is not proved here. A family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ is *almost
+The following reduction is our own working, checked by hand but not formally verified. A family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ is *almost
 disjoint* if any two of its members meet in a finite set; it gives a space
 $\Psi(\mathcal{A}) = \mathbb{N} \cup \mathcal{A}$ in which every natural number is
 isolated and the sets $\{A\} \cup (A \setminus F)$, $F$ finite, form a

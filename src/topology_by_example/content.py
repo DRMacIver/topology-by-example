@@ -541,6 +541,9 @@ class Content:
     open_problems: dict[str, Problem] = field(default_factory=dict)
     #: jointly consistent sets of axiom literals (``content/consistency.yaml``)
     consistency: list[ConsistencyRecord] = field(default_factory=list)
+    #: the canonical order of the main properties, most basic first (``content/property-order.yaml``;
+    #: empty if the file is absent), which breaks ties between derivations
+    property_order: list[str] = field(default_factory=list)
 
     @property
     def main_properties(self) -> dict[str, Property]:
@@ -973,6 +976,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_dir(root, "problems", c, prob)
     _load_conditions(c)
     _load_consistency(c)
+    _load_property_order(c)
 
     # expand rule shorthands once operators are known
     for t in c.theorems.values():
@@ -1033,6 +1037,37 @@ def _load_conditions(c: Content) -> None:
             c.problems.append(f"{CONDITIONS_FILE}: {e['id']}: {exc}")
             continue
         c.conditions[e["id"]] = Condition(e["id"], forms, e["lean"], implied_by, proof)
+
+
+PROPERTY_ORDER_FILE = "property-order.yaml"
+
+
+def _load_property_order(c: Content) -> None:
+    """``content/property-order.yaml``: the main properties in a canonical order, most basic first
+    (optional; if present it lists every main property exactly once, and nothing else)."""
+    path = c.root / PROPERTY_ORDER_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{PROPERTY_ORDER_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list) or not all(isinstance(x, str) for x in raw):
+        c.problems.append(f"{PROPERTY_ORDER_FILE}: must be a list of property ids")
+        return
+    if len(set(raw)) != len(raw):
+        c.problems.append(f"{PROPERTY_ORDER_FILE}: lists a property twice")
+        return
+    main = set(c.main_properties)
+    if set(raw) != main:
+        extra = sorted(set(raw) - main)
+        missing = sorted(main - set(raw))
+        c.problems.append(f"{PROPERTY_ORDER_FILE}: must list every main property exactly once, and nothing else"
+                          + (f"; not main properties: {', '.join(extra)}" if extra else "")
+                          + (f"; missing: {', '.join(missing)}" if missing else ""))
+        return
+    c.property_order = list(raw)
 
 
 CONSISTENCY_FILE = "consistency.yaml"
@@ -1261,22 +1296,25 @@ def chain_resolvent(c: Content, theorem_ids: Sequence[str]) -> frozenset[Literal
 
 
 def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
-              secondary: Iterable[str] = ()) -> tuple[dict, list[str]]:
+              secondary: Iterable[str] = (), order: Sequence[str] = ()) -> tuple[dict, list[str]]:
     """Unit propagation over ground clauses (disjunctions of (subject, property, value)).
 
     Which values are derived, and the contradictions, come from plain unit propagation
     (:func:`_unit_propagate`). Each derived value then gets its preferred derivation
     (:func:`_preferred_derivations`): the best status any derivation achieves, then the shallowest
     derivation with that status, then a last step with fewest premises about ``secondary``
-    properties, then fewest premises, then the theorem id. The facts are kept as given."""
+    properties, then fewest premises, then premises earliest in ``order`` (the canonical order of
+    properties, most basic first; properties it does not list come after, all alike), then the
+    theorem id. The facts are kept as given."""
     known, problems = _unit_propagate(facts, clauses)
-    best = _preferred_derivations(facts, clauses, known, frozenset(secondary))
+    best = _preferred_derivations(facts, clauses, known, frozenset(secondary), tuple(order))
     return {k: best.get(k, d) for k, d in known.items()}, problems
 
 
 def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
                            target: Mapping[tuple[str, str], Derivation],
-                           secondary: frozenset[str]) -> dict[tuple[str, str], Derivation]:
+                           secondary: frozenset[str],
+                           order: tuple[str, ...] = ()) -> dict[tuple[str, str], Derivation]:
     """A preferred derivation of each value of ``target`` (the result of unit propagation).
 
     The statuses are taken from best to worst. At each status, propagation uses only the facts and
@@ -1284,8 +1322,14 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     depth (a fact has depth 0, a derived value one more than its deepest premise), so a value is
     obtained first at the best status any of its derivations has, by a derivation of least depth
     among those with that status. Among the steps of that depth that can assign a value it takes
-    the least by (premises about secondary properties, premises, theorem id, premises). Only values
-    of ``target`` are assigned, so a contradictory set of clauses cannot lead elsewhere."""
+    the least by (premises about secondary properties, premises, the premises' properties ranked by
+    ``order`` and sorted, theorem id, premises). Only values of ``target`` are assigned, so a
+    contradictory set of clauses cannot lead elsewhere."""
+    position = {p: i for i, p in enumerate(order)}
+
+    def rank(p: str) -> int:
+        return position.get(p, len(position))  # unlisted properties come after, all alike
+
     known: dict[tuple[str, str], Derivation] = dict(facts)
     depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
     for level in sorted(STATUS_RANK, key=lambda s: -STATUS_RANK[s]):
@@ -1313,7 +1357,8 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                         continue
                     premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
                     dp = 1 + max((depth[(a, b)] for a, b, _ in premises), default=0)
-                    key = (dp, sum(b in secondary for _, b, _ in premises), len(premises), tid, premises)
+                    key = (dp, sum(b in secondary for _, b, _ in premises), len(premises),
+                           tuple(sorted(rank(b) for _, b, _ in premises)), tid, premises)
                     st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
                     if (s, p) not in candidates or key < candidates[(s, p)][0]:
                         candidates[(s, p)] = (key, Derivation(v, st, tid, premises))
@@ -1437,7 +1482,7 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     clauses = _implication_ground(c.implications(axioms), subject, c)
     if operator is not None:
         clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args], c)
-    known, problems = propagate(facts, clauses, c.secondary_properties)
+    known, problems = propagate(facts, clauses, c.secondary_properties, c.property_order)
     row = Row(subject)
     for (s, p), d in known.items():
         if s == subject:

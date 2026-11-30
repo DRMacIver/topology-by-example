@@ -70,7 +70,7 @@
   <section class="cell-detail" id="p-{{ p }}" aria-labelledby="p-{{ p }}-h">
     <h3 id="p-{{ p }}-h">{{ site.link("property", p, root) }}: {{ site.value_html(cell.value) }} {{ site.draft_html(cell.status) }}</h3>
     {% if cell.value == "independent" and v %}
-      <p class="how">{{ site.how_word(cell) }}: independent of ZFC.</p>
+      <p class="how">Independent of ZFC. Its value in each case:</p>
       <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
     {% elif d is none %}
       <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% elif cell.recorded_unknown %}An open question.{% else %}Not yet settled.{% endif %}</p>

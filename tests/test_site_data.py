@@ -482,13 +482,16 @@ def test_holding_directory_is_not_presented(built):
 
 def test_reasons_prefer_short_derivations_through_main_properties(built):
     """A value's reason is the last step of its preferred derivation (shallowest, then through main
-    properties), not of whichever theorem happens to come first."""
+    properties, then through the most basic properties), not of whichever theorem happens to come
+    first."""
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     assert '<a href="#p-second-countable">Because it is not separable</a>' in lex
     for sid in ("omega-one-open-extension", "omega-one-power-open-extension"):
         page = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-        # not Hausdorff and not perfectly normal are both proved directly; the theorem ids break the tie
-        assert '<a href="#p-metrizable">Because it is not perfectly normal</a>' in page, sid
+        # not Hausdorff and not perfectly normal are both proved directly; Hausdorff is more basic
+        assert '<a href="#p-metrizable">Because it is not Hausdorff</a>' in page, sid
+    one = (built.out / "spaces" / "one-point-space.html").read_text(encoding="utf-8")
+    assert '<a href="#p-first-countable">Because it is second countable</a>' in one
 
 
 def test_transfer_statements_state_the_conclusion_about_the_result(built):
@@ -504,6 +507,13 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
         "If X is not normal, then X^{*} is not completely normal."
     assert statement("product-normal-first-factor") == "If X \\times Y is normal and Y is nonempty, then X is normal."
     assert statement("open-extension-not-t2") == "If X is nonempty, then X^{+} is not Hausdorff."
+    # clauses that amount to an equivalence read as one, with a hypothesis that only one direction needs
+    assert statement("one-point-compactification-t2") == \
+        "X^{*} is Hausdorff if and only if X is Hausdorff and weakly locally compact."
+    assert statement("countable-power-sigma-compact") == "X^{\\mathbb{N}} is σ-compact if and only if X is compact."
+    assert statement("one-point-compactification-regular-iff") == (
+        "If X is Hausdorff and weakly locally compact, then X^{*} is regular. Conversely, if X is T₁ and X^{*} "
+        "is regular, then X is Hausdorff and weakly locally compact.")
 
 
 def test_grid_columns_are_grouped_by_study(built):
@@ -514,3 +524,16 @@ def test_grid_columns_are_grouped_by_study(built):
     assert groups[1][1][:3] == ["t0", "t1", "t2"] and len(groups[0][1]) == 10
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["10", "9"]
+
+
+def test_bibliography_states_each_year_once(built):
+    """Each entry of the About page's bibliography gives its year once (a DOI aside), after the publisher."""
+    about = (built.out / "about.html").read_text(encoding="utf-8")
+    entries = re.findall(r'<li id="bib-([^"]+)">(.*?)</li>', about, re.S)
+    assert entries
+    years = {e["id"]: str(e["year"]) for e in built.site.src.bibliography if e.get("year")}
+    for bid, text in entries:
+        plain = re.sub(r"\. DOI \S+\.$", ".", html_lib.unescape(re.sub(r"<[^>]+>", "", text)))
+        if bid in years:
+            assert plain.count(years[bid]) == 1 and f", {years[bid]}." in plain, (bid, plain)
+    assert "DOI 10.1090/S0002-9939-1981-0601748-4." in about

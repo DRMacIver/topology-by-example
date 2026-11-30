@@ -199,8 +199,9 @@
   title: "A regular space which is not completely regular"
   edition: null
   year: 1981
-  publisher: "Proceedings of the American Mathematical Society 81 (1981), no. 4, pp. 652-653; doi:10.1090/S0002-9939-1981-0601748-4"
+  publisher: "Proceedings of the American Mathematical Society 81, no. 4, pp. 652-653"
   isbn: null
+  doi: 10.1090/S0002-9939-1981-0601748-4
   notes: >-
     Not held in references/ and not read. Details from the AMS journal
     listing (URL path proc/1981-081-04/S0002-9939-1981-0601748-4) and from the

@@ -158,7 +158,7 @@
     <tr>
       <th scope="row">{{ site.link("space", sid, root) }}</th>
       {% for p in props %}{% set cell = site.cell[(sid, p)] %}
-      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ "open question" if cell.value == "unknown" else cell.value }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
+      <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "open question", "independent": "independent of ZFC"}.get(cell.value, cell.value) }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
       {% endfor %}
     </tr>
   {% endfor %}
