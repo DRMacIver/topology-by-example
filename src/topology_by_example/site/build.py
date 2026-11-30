@@ -424,6 +424,7 @@ class Site:
             elif x.status != "lean":
                 state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
                 ex.unverified_cells.append((x.space, x.property, state))
+        self.property_groups = self._property_groups()
         self.property_order = self._property_order()
         self.space_order = [s for s in order if s in c.spaces]
         self.rows: dict[str, list[RowView]] = {}
@@ -483,14 +484,31 @@ class Site:
             add(b)
         return out
 
-    def _property_order(self) -> list[str]:
-        """The main properties: the slices' in slice order, then the rest by id."""
+    def _property_groups(self) -> list[tuple[str | None, list[str]]]:
+        """The main properties in groups, for the grid's columns: each property joins the last study
+        (in :meth:`study_order`) that lists it, so a merged study's properties are not split among
+        the studies it merges; each group in its study's order, the groups in the order of their
+        studies, then the main properties of no study (group ``None``), by id."""
         main = self.c.main_properties
-        out: list[str] = []
-        for s in sorted(self.c.slices.values(), key=lambda s: s.id):
-            out += [p for p in s.properties if p not in out and p in main]
-        out += sorted(p for p in main if p not in out)
-        return out
+        order = self.study_order(list(self.c.slices))
+        owner: dict[str, str] = {}
+        for sid in order:
+            for p in self.c.slices[sid].properties:
+                if p in main:
+                    owner[p] = sid
+        groups: list[tuple[str | None, list[str]]] = []
+        for sid in order:
+            ps = [p for p in self.c.slices[sid].properties if owner.get(p) == sid]
+            if ps:
+                groups.append((sid, ps))
+        rest = sorted(p for p in main if p not in owner)
+        if rest:
+            groups.append((None, rest))
+        return groups
+
+    def _property_order(self) -> list[str]:
+        """The main properties, group by group (:meth:`_property_groups`)."""
+        return [p for _, ps in self.property_groups for p in ps]
 
     @staticmethod
     def fact_listed(cell: Cell) -> bool:
@@ -557,10 +575,11 @@ class Site:
                     local = Markup("the proof that {}").format(self.predicate(p, cell.value == "true", subject="it"))
                 elif cell.value == "independent":
                     what = Markup("{}: independent of ZFC").format(self.name("property", p))
-                    local = Markup("the proofs about {} (independent of ZFC)").format(self.name("property", p))
+                    local = Markup("the proofs of the cases of whether {} (independent of ZFC)").format(
+                        self.predicate(p, True, subject="it"))
                 else:
                     what = Markup("{}: an open question").format(self.name("property", p))
-                    local = Markup("the discussion of {}").format(self.name("property", p))
+                    local = Markup("the open question whether {}").format(self.predicate(p, True, subject="it"))
                 yield (Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
                                 sid, local),
                        v.body, v.path, None)
@@ -1042,7 +1061,8 @@ class Site:
     def statement_html(self, t: Theorem, root: str) -> Markup:
         """The theorem's statement generated from its structured fields and the recorded forms (a
         general theorem states itself in its body: here, its name). An implication's side
-        conditions join its hypotheses; a transfer theorem's are stated first."""
+        conditions join its hypotheses, and so do a single-clause transfer theorem's; another
+        transfer theorem's are stated first."""
         if t.kind == "general":
             return self.name("theorem", t.id)
         if t.kind == "implication":
@@ -1053,19 +1073,29 @@ class Site:
                 return Markup("No space {}.").format(self.predicates(hyps, root=root))
             return Markup("If {} {}, then it {}.").format(
                 x, self.predicates(hyps, root=root), self.predicates([self._item("property", *t.conclusion)], root=root))
-        body = self._transfer_html(t, root)
-        if not t.conditions:
-            return body
         vars_ = _variables(self.c.operators[t.operator].arity)
-        result = self.operator_formula(t.operator, vars_)
         by_role: dict[str, list] = {}
         for role, cid in t.conditions:
             by_role.setdefault(role, []).append(self._item("condition", cid, True))
+        if t.rule is None and len(t.clauses) == 1:
+            # a single clause: its side conditions join its hypotheses ("If $X$ is T₁ and has at
+            # least two points, then $X^+$ is not normal")
+            return self._transfer_html(t, root, by_role)
+        body = self._transfer_html(t, root)
+        if not t.conditions:
+            return body
+        result = self.operator_formula(t.operator, vars_)
         subj = lambda role: result if role == "result" else _var(vars_[int(role[3:]) - 1])  # noqa: E731
         conds = self.clauses_html(list(by_role.items()), subject_html=subj)
         return Markup("Assume that {}. {}").format(conds, body)
 
-    def _transfer_html(self, t: Theorem, root: str) -> Markup:
+    def _transfer_html(self, t: Theorem, root: str, conditions: dict[str, list] | None = None) -> Markup:
+        """A transfer theorem's clauses as sentences. A clause reads as "If <hypotheses>, then
+        <conclusion>": its negative literals are the hypotheses and its positive ones the
+        conclusions, except that a clause whose last literal is the only one about the result,
+        and negative, reads with that literal as the conclusion and the literals about the
+        arguments as hypotheses ("If $X$ is not normal, then $X^*$ is not completely normal").
+        ``conditions`` (side-condition items by role) join the hypotheses of every clause."""
         op = self.c.operators[t.operator]
         vars_ = _variables(op.arity)
         result = self.operator_formula(op.id, vars_)
@@ -1088,20 +1118,27 @@ class Site:
         for cl in t.clauses:
             neg = [(r, p) for r, p, v in cl if not v]
             pos = [(r, p) for r, p, v in cl if v]
-            by_subject: dict[str, list] = {}  # "If $X$ is Hausdorff and weakly locally compact"
-            for r, p in neg:
-                by_subject.setdefault(r, []).append(self._item("property", p, True))
-            hyp = self.clauses_html(list(by_subject.items()), root, subj)
-            con = Markup(" or ").join(Markup("{} {}").format(subj(r), self.predicates([self._item("property", p, True)],
-                                                                                    root=root)) for r, p in pos)
-            if neg and pos:
+            hyps: dict[str, list] = {}  # "If $X$ is Hausdorff and weakly locally compact"
+            n_result = sum(1 for r, _, _ in cl if r == "result")
+            if len(cl) > 1 and n_result == 1 and cl[-1][0] == "result" and not cl[-1][2]:
+                for r, p, v in cl[:-1]:
+                    hyps.setdefault(r, []).append(self._item("property", p, not v))
+                concl = [("result", cl[-1][1], False)]
+            elif not pos and len(neg) == 1:
+                concl = [(neg[0][0], neg[0][1], False)]
+            else:
+                for r, p in neg:
+                    hyps.setdefault(r, []).append(self._item("property", p, True))
+                concl = [(r, p, True) for r, p in pos]
+            for r, items in (conditions or {}).items():
+                hyps.setdefault(r, []).extend(items)
+            hyp = self.clauses_html(list(hyps.items()), root, subj)
+            con = Markup(" or ").join(Markup("{} {}").format(subj(r), self.predicates([self._item("property", p, v)],
+                                                                                    root=root)) for r, p, v in concl)
+            if hyps and concl:
                 parts.append(Markup("If {}, then {}.").format(hyp, con))
-            elif pos:
+            elif concl:
                 parts.append(Markup("{}.").format(_cap_html(con)))
-            elif len(neg) == 1:
-                r, p = neg[0]
-                parts.append(Markup("{} {}.").format(subj(r), self.predicates([self._item("property", p, False)],
-                                                                             root=root)))
             else:
                 parts.append(Markup("It is never the case that {}.").format(hyp))
         return Markup(" ").join(parts)

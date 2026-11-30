@@ -4,8 +4,8 @@
 {% block main %}
 <h1>The grid</h1>
 {% set totals = site.grid_totals %}
-<p>Every space × every property: {{ totals.cells }} cells, {{ totals.asserted }} proved directly on their space’s page and {{ totals.derived }} following from theorems{% if not site.drafts %}; all proved in Lean{% endif %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} open{% if totals.open_explained %} ({% if totals.open_explained == totals.by_value.unknown %}each{% else %}{{ totals.open_explained }} of them{% endif %} on the list of <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>){% endif %}{% endif %}.
+<p>Every space × every property: {{ totals.cells }} cells, {{ totals.asserted }} proved directly on their space’s page{% if totals.by_value.independent %}, {{ totals.derived }} following from theorems and {{ totals.by_value.independent }} independent of ZFC{% else %} and {{ totals.derived }} following from theorems{% endif %}{% if not site.drafts %}; all proved in Lean{% if totals.by_value.independent %} (for an independent cell, each case){% endif %}{% endif %}{% if totals.by_value.unknown %}; {{ totals.by_value.unknown }} open{% if totals.open_explained %} ({% if totals.open_explained == totals.by_value.unknown %}each{% else %}{{ totals.open_explained }} of them{% endif %} on the list of <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a>){% endif %}{% endif %}.
 Each cell links to its proof or derivation on the space’s page. Corrections to the sources are tracked on the <a href="{{ root }}errata.html">errata page</a>.</p>
 {{ m.legend() }}
-{{ m.matrix(site.space_order, site.property_order, "Every space × every property", "grid-cap") }}
+{{ m.matrix(site.space_order, site.property_order, "Every space × every property, the properties grouped by the study that settles them", "grid-cap", site.property_groups) }}
 {% endblock %}

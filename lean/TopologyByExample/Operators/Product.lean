@@ -12,18 +12,19 @@ public import TopologyByExample.Theorems.Separation
 # Separation axioms of binary products
 
 For the separation axioms T₀, R₀, T₁, T₂ (Hausdorff), T₂½ (Urysohn), regularity and complete
-regularity, the product `X × Y` of two nonempty spaces has the property if and only if both factors
-do. Mathlib has every instance except T₂½, added here (also for arbitrary products `∀ i, Z i`).
-Normality, complete normality and perfect normality pass from the product to a nonempty factor's
-companion (a factor is a retract and a subspace of the product), but not in general from the
-factors to the product.
+regularity, and for metrizability, the product `X × Y` of two nonempty spaces has the property if
+and only if both factors do. Mathlib has every instance except T₂½, added here (also for arbitrary
+products `∀ i, Z i`). Normality, complete normality and perfect normality pass from the product to
+a nonempty factor's companion (a factor is a retract and a subspace of the product), but not in
+general from the factors to the product.
 
 ## Main statements
 
 * `TopologyByExample.t0Space_prod_iff`, `TopologyByExample.r0Space_prod_iff`,
   `TopologyByExample.t1Space_prod_iff`, `TopologyByExample.t2Space_prod_iff`,
   `TopologyByExample.t25Space_prod_iff`, `TopologyByExample.regularSpace_prod_iff`,
-  `TopologyByExample.completelyRegularSpace_prod_iff`;
+  `TopologyByExample.completelyRegularSpace_prod_iff`,
+  `TopologyByExample.metrizableSpace_prod_iff`;
 * `TopologyByExample.normalSpace_of_normalSpace_prod_left`,
   `TopologyByExample.completelyNormalSpace_of_completelyNormalSpace_prod_left`,
   `TopologyByExample.perfectlyNormalSpace_of_perfectlyNormalSpace_prod_left` and their `_right`
@@ -126,6 +127,13 @@ theorem completelyRegularSpace_prod_iff [Nonempty X] [Nonempty Y] :
     CompletelyRegularSpace (X × Y) ↔ CompletelyRegularSpace X ∧ CompletelyRegularSpace Y :=
   ⟨fun _ ↦ ⟨(isEmbedding_prodMkLeft (Classical.arbitrary Y)).isInducing.completelyRegularSpace,
     (isEmbedding_prodMkRight (Classical.arbitrary X)).isInducing.completelyRegularSpace⟩,
+    fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- A product of nonempty spaces is metrizable if and only if both factors are. -/
+theorem metrizableSpace_prod_iff [Nonempty X] [Nonempty Y] :
+    MetrizableSpace (X × Y) ↔ MetrizableSpace X ∧ MetrizableSpace Y :=
+  ⟨fun _ ↦ ⟨(isEmbedding_prodMkLeft (Classical.arbitrary Y)).metrizableSpace,
+    (isEmbedding_prodMkRight (Classical.arbitrary X)).metrizableSpace⟩,
     fun ⟨_, _⟩ ↦ inferInstance⟩
 
 /-- If `X × Y` is normal and `Y` is nonempty, then `X` is normal: it is a retract of the

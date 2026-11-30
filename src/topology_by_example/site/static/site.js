@@ -154,8 +154,10 @@
     var out = "";
     if (dir === "refuted") {
       var e = m.impossible[d.imp];
+      var why = shown && e.why ? ", " + e.why : "";
+      // a chain ends with its list of theorems, which takes no full stop
       out = '<span class="res res-refuted">Impossible:</span> it is <a href="#x-' + m.study + '-' + e.key + '">' +
-        e.phrase + "</a>" + (shown && e.why ? ", " + e.why : "") + ".";
+        e.phrase + "</a>" + why + (/<\/ol>$/.test(why) ? "" : ".");
       if (d.kind === "expected") out = mark(m, "expected", "Expected impossible, not yet formalised") +
         awaitingHtml(m, d.awaiting) + "<br>" + out;
       return out;
@@ -260,7 +262,7 @@
       });
       var d = model.mode === "lookup" ? model.answers[code] : decideCombination(model, code);
       if (window.MathJax && MathJax.typesetClear) MathJax.typesetClear([out]);
-      out.innerHTML = d ? "<p>" + decisionHtml(model, d, code) + "</p>" : "<p>No answer for this combination.</p>";
+      out.innerHTML = d ? "<div>" + decisionHtml(model, d, code) + "</div>" : "<p>No answer for this combination.</p>";
       typeset(out);
     }
 

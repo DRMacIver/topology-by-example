@@ -332,7 +332,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   status it depends on. Assert the minimal set; prefer the strongest natural negative fact.
 - **Factoring:** a space's proof is a specific fact about the space plus general theorems; general
   arguments are theorems, never inlined in a value proof. **Secondary properties**
-  (`role: secondary`: e.g. compact, regular, countable chain condition, being the order topology
+  (`role: secondary`: e.g. R₀, hereditarily Lindelöf, countable chain condition, being the order topology
   of a complete linear order) carry these intermediate facts: they are not columns of the grid or
   of any slice, the grid rule does not apply to them, theorems may mention them anywhere, and a
   space's values of them are its *facts* (`content.facts`). A secondary property that a later
@@ -346,7 +346,15 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   problem lists the cell under `cells: [{space, property}]`; both sides are checked): such an *explained*
   cell is published (its space is listed, the cell shown as open and linked to the problem) and accepted by
   `--strict`; an unknown cell with no problem keeps its space out of a publishing build. The grid and status
-  roll-ups count explained and unexplained open cells separately.
+  roll-ups count explained and unexplained open cells separately. **Open-cell rule:** every grid cell is
+  filled where we can (Lean-verified, or independent with every case Lean-verified); every other cell, and
+  every open combination of a study, is asked by an open problem on the list. Nothing is `unknown` without a
+  problem, nothing is settled only by unformalised material, and no space is left out of a publishing build.
+- **Derivation preference:** where several derivations give a value, the one shown (and its short reason
+  on the site) is chosen by status (a Lean-verified derivation if any), then depth (fewest steps back to
+  directly proved values), then fewest premises about secondary properties in the last step, then fewest
+  premises, then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
+  (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason.
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
   by `content grid`, derived from `data/` at check time and never copied into `content/`. Every
   cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
@@ -370,7 +378,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   one-sentence statement (prose, linted), shown with "See it in Lean"; an axiom's optional `negation` is how
   its negation is written (`𝔱 > ℵ₁`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
-  out of publishing builds), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
+  out of publishing builds; no current study sets it), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
   on the front page (`order`).
 - `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
   which states every `lean`-status theorem and value from the content and proves it (general theorems and
@@ -530,6 +538,19 @@ cross-checks against the projection).
   shown as open on the site. Both occur if 𝔱 = ℵ₁ (in particular under CH), so the study is complete under
   either axiom, with exactly 88 combinations; the study record's `conditional` field names those Lean results
   (plan and hand-off notes in `notes/merged-study/`).
+- **Fourth study (separation axioms, published):** T₀, T₁, Hausdorff, Urysohn, regular, completely
+  regular, normal, completely normal, perfectly normal (Mathlib: `T0Space`, `T1Space`, `T2Space`,
+  `T25Space`, `RegularSpace`, `CompletelyRegularSpace`, `NormalSpace`, `CompletelyNormalSpace`,
+  `PerfectlyNormalSpace`; `content/slices/separation.md`, Lean name `S4`). Unbundled definitions: regular,
+  completely regular and the normality properties assume no T₁. Ten clauses (seven implications and three
+  chains through the secondary property R₀ and Urysohn's lemma), 19 of 512 combinations, ten basic examples
+  (among them Mysior's space, the two-point indiscrete space, the cofinite naturals and a countable Hausdorff
+  non-Urysohn space), all in ZFC. Promoting its eight new properties to main filled the grid (27 × 19); three
+  cells stay open, each asked by an open problem: whether the Franklin–Rajagopalan space is completely normal
+  (`franklin-rajagopalan-complete-normality`) and whether its countable power, and that power's sum with the
+  one-point compactification of the rational sequence topology, are normal
+  (`franklin-rajagopalan-power-normality`); both are questions of our own. They decide no combination of
+  the study. The open problems list has three: these two and Nyikos's Problem 1 (from the literature). Research and parcels in `notes/separation-study/`.
 - **First study (S1):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -612,7 +633,10 @@ study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library an
 results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
 `content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). The study of the
 separation axioms is `Slices/S4.lean` and `Slices/S4/Complete.lean` (`S4.solve_correct_library`,
-`S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), with no content record yet.
+`S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), named in
+`content/slices/separation.md`'s `lean` field; the separation axioms' general theorems are in
+`Theorems/Separation.lean`, products in `Operators/Product.lean`, and the new spaces in `Spaces/` (`Mysior`,
+`IndiscretePair`, `CofiniteNat`, `NonUrysohn`, ...).
 The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
 rows). A slice's `lean` field
 may also name its `count` theorem (the number of realised rows), checked like the others.

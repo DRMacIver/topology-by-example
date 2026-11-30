@@ -14,6 +14,51 @@ public import TopologyByExample.Slices.S3.Complete
 public import TopologyByExample.Slices.S3.Conditional
 public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S4.Complete
+public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Operators.CountablePower
+public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.Product
+public import TopologyByExample.Operators.Sum
+public import TopologyByExample.Spaces.ArensFort
+public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DoubleArrow
+public import TopologyByExample.Spaces.FranklinRajagopalan
+public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Spaces.OmegaOne
+public import TopologyByExample.Spaces.OmegaOnePower
+public import TopologyByExample.Spaces.RationalSequence
+public import TopologyByExample.Spaces.RationalSequenceCompactification
+public import TopologyByExample.Spaces.Rationals
+public import TopologyByExample.Spaces.Sierpinski
+public import TopologyByExample.Spaces.SorgenfreyLine
+public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.NyikosPower
+public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.OrdConnectedCofinal
+public import TopologyByExample.Theorems.OrderEndpoints
+public import TopologyByExample.Theorems.OrderJumps
+public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeqCompactProduct
+public import TopologyByExample.Theorems.Towers
+public import TopologyByExample.Theorems.WellOrder
+public import TopologyByExample.Theorems.WithTopology
 
 /-!
 # Machine check of the slices against the canonical content
@@ -3294,6 +3339,11 @@ noncomputable example := @TopologyByExample.FranklinRajagopalanPower.not_complet
 /-- info: 'TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+-- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
+noncomputable example := @TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
+/-- info: 'TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
 -- problem nyikos-problem-1: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 noncomputable example := @TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 /-- info: 'TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/

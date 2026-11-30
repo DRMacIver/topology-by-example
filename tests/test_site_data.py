@@ -48,9 +48,10 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # the three finished studies are published; the separation study is in progress
-    assert [sid for sid, s in content.slices.items() if s.in_progress] == ["separation"]
-    assert len(c.slices) == 3 and len(c.spaces) == len(content.spaces) == 27  # every space is listed
+    # all four studies are published
+    assert [sid for sid, s in content.slices.items() if s.in_progress] == []
+    assert len(c.slices) == 4 and len(c.spaces) == len(content.spaces) == 27  # every space is listed
+    assert len(c.main_properties) == 19
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
@@ -65,7 +66,8 @@ def test_front_page_lists(built, content):
     published = [sid for sid, s in content.slices.items() if not s.in_progress]
     assert built.site.front_studies == built.site.study_order(published)
     assert re.findall(r'<section class="front-study" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
-    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness"]  # by their order field
+    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness",
+                                        "separation"]  # by their order field
     for sid in built.site.front_studies:
         s = content.slices[sid]
         n = len(s.properties)
@@ -93,6 +95,10 @@ def test_front_page_lists(built, content):
             assert len(occ) == 86 and len(re.findall(r'<li id="x-', block)) == 17
             assert built.site.decide_mode(sid) == "computed"
             assert re.findall(rf'<li class="open-row" data-combo="([01]+)"', block) == ["10100100111", "10100100110"]
+        if sid == "separation":
+            assert len(occ) == 19 and len(re.findall(r'<li id="x-', block)) == 10
+            assert built.site.decide_mode(sid) == "computed"
+            assert len(re.findall(r'<ol class="chain">', block)) == 3  # three refutations are chains
 
 
 def _drafts_site():
@@ -481,4 +487,30 @@ def test_reasons_prefer_short_derivations_through_main_properties(built):
     assert '<a href="#p-second-countable">Because it is not separable</a>' in lex
     for sid in ("omega-one-open-extension", "omega-one-power-open-extension"):
         page = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
-        assert '<a href="#p-metrizable">Because it is not Hausdorff</a>' in page, sid
+        # not Hausdorff and not perfectly normal are both proved directly; the theorem ids break the tie
+        assert '<a href="#p-metrizable">Because it is not perfectly normal</a>' in page, sid
+
+
+def test_transfer_statements_state_the_conclusion_about_the_result(built):
+    """A clause whose hypotheses are about the argument and whose one negated literal about the
+    result comes last reads "If ..., then ... is not ...", with the side conditions among the
+    hypotheses."""
+    def statement(tid):
+        page = (built.out / "theorems" / f"{tid}.html").read_text(encoding="utf-8")
+        st = re.search(r'<p class="statement">(.*?)</p>', page).group(1)
+        return html_lib.unescape(re.sub(r"<[^>]+>", "", st)).replace("\\(", "").replace("\\)", "")
+    assert statement("open-extension-not-normal") == "If X is T₁ and has at least two points, then X^{+} is not normal."
+    assert statement("one-point-compactification-not-completely-normal") == \
+        "If X is not normal, then X^{*} is not completely normal."
+    assert statement("product-normal-first-factor") == "If X \\times Y is normal and Y is nonempty, then X is normal."
+    assert statement("open-extension-not-t2") == "If X is nonempty, then X^{+} is not Hausdorff."
+
+
+def test_grid_columns_are_grouped_by_study(built):
+    """The grid's columns come in groups, each property in the last study (in the front page's order)
+    that lists it: the merged study's ten without Hausdorff, then the separation axioms."""
+    groups = built.site.property_groups
+    assert [g for g, _ in groups] == ["countability-and-compactness", "separation"]
+    assert groups[1][1][:3] == ["t0", "t1", "t2"] and len(groups[0][1]) == 10
+    html = (built.out / "grid.html").read_text(encoding="utf-8")
+    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["10", "9"]

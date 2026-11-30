@@ -32,9 +32,9 @@ Working note (AI agent, 2026-11-30). State: done, nothing committed.
 
 ## Open / for the owner
 
-- `FranklinRajagopalanPower.normalSpace_sum_onePoint_iff` is not in the problem's `lean` list: its
-  module (`Spaces/FranklinRajagopalanSums`) is not imported by the generated `SliceCheck.lean`.
-  The page states the fact through the sum and compact-Hausdorff theorems instead.
-- In a drafts build the open cells are labelled "not yet formalised"; and a result cited by an
-  open cell's text reads "Used in: the discussion of Completely normal" (capitalised property
-  name). Both are template wording, not changed.
+- Resolved at publication (2026-11-30): `SliceCheck.lean` now imports every hand-written module when a
+  problem names Lean results, and the problem lists
+  `FranklinRajagopalanPower.normalSpace_sum_onePoint_iff`. A result cited by an open cell's text now
+  reads "Used in: the open question whether it is completely normal".
+- In a drafts build the open cells are still labelled "not yet formalised" (template wording).
+- The study is published (no `in_progress`).

@@ -309,6 +309,114 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (¬(WeaklyLocallyCompactSpace X)) → (Nonempty X) :=
     fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~t0
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T0Space X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~t1
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T1Space X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~urysohn
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T25Space X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~regular
+example (X : Type u) [TopologicalSpace X] :
+    (¬(RegularSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~completely-regular
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompletelyRegularSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(NormalSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~completely-normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompletelyNormalSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nonempty is implied by ~perfectly-normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(PerfectlyNormalSpace X)) → (Nonempty X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)
+-- nontrivial is implied by ~first-countable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(FirstCountableTopology X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~second-countable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SecondCountableTopology X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~separable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(TopologicalSpace.SeparableSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~lindelof
+example (X : Type u) [TopologicalSpace X] :
+    (¬(LindelofSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~metrizable
+example (X : Type u) [TopologicalSpace X] :
+    (¬(TopologicalSpace.MetrizableSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~t2
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T2Space X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompactSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~sigma-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SigmaCompactSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~countably-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CountablyCompactSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~sequentially-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(SeqCompactSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] :
+    (¬(WeaklyLocallyCompactSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~t0
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T0Space X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~t1
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T1Space X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~urysohn
+example (X : Type u) [TopologicalSpace X] :
+    (¬(T25Space X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~regular
+example (X : Type u) [TopologicalSpace X] :
+    (¬(RegularSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~completely-regular
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompletelyRegularSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(NormalSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~completely-normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(CompletelyNormalSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
+-- nontrivial is implied by ~perfectly-normal
+example (X : Type u) [TopologicalSpace X] :
+    (¬(PerfectlyNormalSpace X)) → (Nontrivial X) :=
+    fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)
 
 /-! ## Operators: each construction is a topological space -/
 
@@ -906,10 +1014,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] :
     FirstCountableTopology (X × Y) :=
     inferInstance
--- product-metrizable: A product of two metrizable spaces is metrizable
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.MetrizableSpace Y] :
-    TopologicalSpace.MetrizableSpace (X × Y) :=
-    inferInstance
+-- product-metrizable: A product of two nonempty spaces is metrizable iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    TopologicalSpace.MetrizableSpace (X × Y) ↔ TopologicalSpace.MetrizableSpace X ∧ TopologicalSpace.MetrizableSpace Y :=
+    TopologyByExample.metrizableSpace_prod_iff
 -- product-normal-first-factor: If a product is normal and its second factor is nonempty, its first factor is normal
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((NormalSpace (X × Y)) → (NormalSpace X)) :=
@@ -957,10 +1065,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     T1Space (X × Y) ↔ T1Space X ∧ T1Space Y :=
     TopologyByExample.t1Space_prod_iff
--- product-t2: A product of two Hausdorff spaces is Hausdorff
-example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] :
-    T2Space (X × Y) :=
-    inferInstance
+-- product-t2: A product of two nonempty spaces is Hausdorff iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    T2Space (X × Y) ↔ T2Space X ∧ T2Space Y :=
+    TopologyByExample.t2Space_prod_iff
 -- product-urysohn: A product of two nonempty spaces is Urysohn iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     T25Space (X × Y) ↔ T25Space X ∧ T25Space Y :=

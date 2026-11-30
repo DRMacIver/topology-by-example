@@ -1,20 +1,21 @@
 ---
-name: A product of two metrizable spaces is metrizable
+name: A product of two nonempty spaces is metrizable iff both factors are
 kind: transfer
 operator: product
-rule: all-implies
+rule: iff-all
 property: metrizable
+conditions: [arg1.nonempty, arg2.nonempty]
 axioms: []
 status: lean
-lean: instance
+lean: TopologyByExample.metrizableSpace_prod_iff
 ---
 ## Statement
 
-If $X$ and $Y$ are metrizable, then so is $X \times Y$.
+If $X$ and $Y$ are nonempty, then $X \times Y$ is [metrizable](../properties/metrizable.md) if and only if $X$ and $Y$ are both metrizable.
 
 ## Proof
 
-Let $d_X$ and $d_Y$ be metrics inducing the topologies of $X$ and $Y$, and define
+*If $X$ and $Y$ are metrizable.* Let $d_X$ and $d_Y$ be metrics inducing the topologies of $X$ and $Y$, and define
 $$d\bigl((x, y), (x', y')\bigr) = \max\bigl(d_X(x, x'),\, d_Y(y, y')\bigr).$$
 This is a metric on $X \times Y$. It is symmetric, and it vanishes exactly
 when $x = x'$ and $y = y'$. For the triangle inequality, let $p = (x, y)$,
@@ -32,4 +33,8 @@ the product topology.
   $B(x, r) \subseteq U$ and $B(y, r) \subseteq V$. So the ball of radius $r$
   about $(x, y)$ lies in $W$.
 
-Hence $d$ induces the product topology. $\blacksquare$
+Hence $d$ induces the product topology.
+
+*If $X \times Y$ is metrizable.* Since $Y$ is nonempty, we may choose $y_0 \in Y$. The map $x \mapsto (x, y_0)$ is an [embedding of $X$ in $X \times Y$](first-factor-embeds-in-product.md). So $X$ is metrizable, by the theorem that [subspaces of metrizable spaces are metrizable](subspace-metrizable.md). In the same way, a point $x_0$ of the nonempty space $X$ gives an [embedding $y \mapsto (x_0, y)$ of $Y$ in $X \times Y$](second-factor-embeds-in-product.md), so $Y$ is metrizable as well. $\blacksquare$
+
+The hypothesis that both spaces are nonempty is needed for the second direction only: if $Y$ is empty, then $X \times Y$ is empty, and so metrizable, whatever $X$ is.

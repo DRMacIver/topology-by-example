@@ -4,7 +4,6 @@ properties: [t0, t1, t2, urysohn, regular, completely-regular, normal, completel
 base_spaces: [one-point-space, omega-one, rational-sequence-compactification, rational-sequence-topology, mysior-space, k-topology, non-urysohn-space, cofinite-naturals, sierpinski-space, indiscrete-pair]
 top_space: one-point-space
 order: 4
-in_progress: true
 lean_name: S4
 chains:
   - [perfectly-normal-implies-completely-normal, completely-normal-implies-normal,

@@ -89,7 +89,7 @@ adding a space means settling it on every property, and adding a property means 
 every space (an unsettled cell is an explicit, documented open question). For each cell the tools
 show what π-Base and the book say, and every disagreement is pinned with a note.
 
-Three studies are published, each with its decision procedure proved correct and complete in
+Four studies are published, each with its decision procedure proved correct and complete in
 Lean: S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff; 20 of
 64 combinations occur), the compactness study (compact, σ-compact, Lindelöf, countably compact,
 sequentially compact, weakly locally compact, Hausdorff; 22 of 128) and their merger, the
@@ -98,7 +98,12 @@ combinations occur in ZFC, 17 minimal impossible combinations rule out all but 8
 remaining two are open: they are Nyikos's Problem 1 (a first countable, separable, countably
 compact, noncompact Hausdorff space in ZFC). Both occur if the tower number 𝔱 is ℵ₁, in
 particular under the continuum hypothesis, and that conditional completeness is proved in Lean
-too. For each study an algorithm answers every combination with either the smallest implication
+too. The fourth study, of the separation axioms (T₀, T₁, Hausdorff, Urysohn, regular,
+completely regular, normal, completely normal, perfectly normal, with no separation axiom built
+into another), is complete in ZFC: 19 of 512 combinations occur, from ten basic examples, and ten
+minimal impossible combinations rule out the rest. With it the grid has 27 spaces and 19
+properties; its three open cells (normality questions about the Franklin–Rajagopalan space and its
+countable power) are each asked by an open problem. For each study an algorithm answers every combination with either the smallest implication
 refuting it or a disjoint sum of basic examples realising it, and a slice check verifies every
 answer. `tools/gen_content_check.py` turns the `lean`-status content into Lean files that `lake
 build` checks.

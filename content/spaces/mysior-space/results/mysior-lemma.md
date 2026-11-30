@@ -3,8 +3,6 @@ name: Values on the base line propagate to $\infty$
 status: lean
 lean: TopologyByExample.Mysior.apply_infty_mem_of_infinite
 order: 1
-references:
-  - {source: mysior-1981, locator: "the whole paper", note: "the idea of the argument"}
 ---
 ## Statement
 

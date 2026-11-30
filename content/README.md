@@ -166,8 +166,9 @@ column of the grid and of slices, to be settled on every space (the grid rule). 
 property (`role: secondary`) carries intermediate facts: it is used by the proofs of values and
 theorems about main properties, but it is not (yet) a subject of the theory itself. Typical
 examples are properties whose negation is uninteresting (being the order topology of a complete
-linear order) and properties that will become main properties of a later slice (compact,
-regular), which are secondary until then and are promoted by changing `role`.
+linear order) and properties that may become main properties of a later slice (R₀, hereditarily
+Lindelöf), which are secondary until then and are promoted by changing `role` (as compact and
+regular were).
 
 A secondary property is a full property record (definition body, `lean` expression, cross-ids,
 references), with these differences:

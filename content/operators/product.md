@@ -15,12 +15,10 @@ $V$ open in $Y$.
 
 The product of two spaces has each of the following properties if both factors
 do: [first countable](../theorems/product-first-countable.md),
-[second countable](../theorems/product-second-countable.md),
-[separable](../theorems/product-separable.md),
-[metrizable](../theorems/product-metrizable.md) and
-[Hausdorff](../theorems/product-t2.md).
+[second countable](../theorems/product-second-countable.md) and
+[separable](../theorems/product-separable.md).
 The converse fails when one factor is empty: then the product is empty, and the
-empty space has all five properties whatever the other factor is.
+empty space has all three properties whatever the other factor is.
 
 A product of two nonempty spaces is
 [compact](../theorems/product-compact.md),
@@ -35,10 +33,11 @@ Lindelöf.
 
 A product of two nonempty spaces is [T₀](../theorems/product-t0.md),
 [R₀](../theorems/product-r0.md), [T₁](../theorems/product-t1.md),
-[Urysohn](../theorems/product-urysohn.md), [regular](../theorems/product-regular.md)
-or [completely regular](../theorems/product-completely-regular.md) exactly when both
-factors are. If $X \times Y$ is normal, completely normal or perfectly normal and
-$Y$ is nonempty, then $X$ has the same property
+[Hausdorff](../theorems/product-t2.md), [Urysohn](../theorems/product-urysohn.md),
+[regular](../theorems/product-regular.md),
+[completely regular](../theorems/product-completely-regular.md) or
+[metrizable](../theorems/product-metrizable.md) exactly when both factors are. If
+$X \times Y$ is normal, completely normal or perfectly normal and $Y$ is nonempty, then $X$ has the same property
 ([normal](../theorems/product-normal-first-factor.md),
 [completely normal](../theorems/product-completely-normal-first-factor.md),
 [perfectly normal](../theorems/product-perfectly-normal-first-factor.md)); likewise

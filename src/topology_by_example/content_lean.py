@@ -43,7 +43,8 @@ consistent rows, or for a study with open rows at least that number less the ope
 entry of the slice's ``conditional`` list (completeness, and the count, with the recorded axioms'
 statements as hypotheses in order). Finally, it confirms that the Lean declarations an open
 problem's ``lean`` list names exist and use only the standard axioms. The file imports each
-formalised slice's module and every module under ``Slices/<Id>/``.
+formalised slice's module and every module under ``Slices/<Id>/``, and, when a problem names Lean
+results, every hand-written module under ``Axioms/``, ``Operators/``, ``Spaces/`` and ``Theorems/``.
 
 So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.py [--check]``.
 """
@@ -669,6 +670,11 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
                 mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
                 if mod not in imports:
                     imports.append(mod)
+    if any(pr.lean for pr in c.open_problems.values()):
+        # a problem's Lean results may live in any hand-written module
+        for m in hand_written_modules(lean_dir):
+            if f"public import {m}" not in imports:
+                imports.append(f"public import {m}")
     if not imports:
         imports = ["public import TopologyByExample.Slices.Horn"]
     lines = _SLICE_HEADER.format(imports="\n".join(imports), generator=GENERATOR).splitlines()

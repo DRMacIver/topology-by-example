@@ -123,8 +123,8 @@ All of them depend only on `propext`, `Classical.choice` and `Quot.sound`; the s
 hypotheses are explicit arguments.
 
 The study of the separation axioms (T₀, T₁, T₂, T₂½, regular, completely regular, normal,
-completely normal, perfectly normal, all unbundled as in Mathlib; Lean name `S4`; its content record
-is not written yet) is settled in ZFC in `TopologyByExample/Slices/S4/Complete.lean`, from ten
+completely normal, perfectly normal, all unbundled as in Mathlib; Lean name `S4`; content record
+`content/slices/separation.md`, published) is settled in ZFC in `TopologyByExample/Slices/S4/Complete.lean`, from ten
 clauses and ten base spaces:
 
 ```lean
@@ -246,7 +246,8 @@ only on `propext`, `Classical.choice` and `Quot.sound`.
   Separation: `ℕ → X` is T₀, R₀, T₁, T₂½, regular or completely regular iff `X` is; normality,
   complete and perfect normality pass from `ℕ → X` to `X`.
 - `TopologyByExample/Operators/Product.lean`: separation axioms of binary products: T₀, R₀, T₁,
-  T₂, T₂½, regularity and complete regularity of `X × Y` (nonempty factors) iff of both factors
+  T₂, T₂½, regularity, complete regularity and metrizability of `X × Y` (nonempty factors) iff of
+  both factors
   (with the T₂½ instances for `X × Y` and `∀ i, Z i`, which Mathlib lacks); normality, complete
   and perfect normality pass from the product to the factors.
 - `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X` (`X` with

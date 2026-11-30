@@ -14,6 +14,8 @@ lean:
     statement: "The Franklin–Rajagopalan space is normal."
   - declaration: TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
     statement: "The countable power of the Franklin–Rajagopalan space is not completely normal."
+  - declaration: TopologyByExample.FranklinRajagopalanPower.normalSpace_sum_onePoint_iff
+    statement: "The disjoint sum of the countable power of the Franklin–Rajagopalan space with the one-point compactification of the rational sequence topology is normal if and only if the countable power is normal."
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 18 (Przymusiński), Theorem 6.1, p. 814", note: "Zenor and Nagami: a countable product of completely regular spaces all of whose finite subproducts are normal is normal if and only if it is countably paracompact"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, pp. 133–134", note: "the Franklin–Rajagopalan space, and its normality"}

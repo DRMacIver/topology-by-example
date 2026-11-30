@@ -6,7 +6,7 @@ lean:
   type: TopologyByExample.Mysior
   module: TopologyByExample.Spaces.Mysior
 references:
-  - {source: mysior-1981, locator: "the whole paper", note: "the example of a regular space that is not completely regular"}
+  - {source: mysior-1981, locator: "the whole paper", note: "where the space known as Mysior's space was constructed"}
 forms:
   subject: Mysior's space
 ---

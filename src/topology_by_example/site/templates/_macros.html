@@ -141,15 +141,18 @@
 </li>
 {% endmacro %}
 
-{% macro matrix(spaces, props, caption, cap_id) %}
+{# ``groups`` (optional): the columns in groups, (study id or none, properties), labelled above them. #}
+{% macro matrix(spaces, props, caption, cap_id, groups=none) %}
 {% set ns = namespace(open=false, expected=false) %}
 {% for sid in spaces %}{% for p in props %}{% set cell = site.cell[(sid, p)] %}{% if cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
 {% if ns.open %}<p class="legend nv-legend" role="note">{{ site.value_html("unknown") }}: an open question; its page says what is known{% if not site.drafts %}, and the <a href="{{ root }}{{ site.page_path('problem') }}">open problems</a> list it{% endif %}.</p>{% endif %}
 {{ nv_legend(false, ns.expected) }}
-<div class="table-scroll" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
+<div class="table-scroll{% if groups %} matrix-scroll{% endif %}" role="region" aria-labelledby="{{ cap_id }}" tabindex="0">
 <table class="matrix">
   <caption id="{{ cap_id }}">{{ caption }}</caption>
-  <thead><tr><th scope="col" class="corner">Space</th>{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
+  {% if groups %}<colgroup><col></colgroup>{% for g, ps in groups %}<colgroup span="{{ ps|length }}" class="col-group"></colgroup>{% endfor %}{% endif %}
+  <thead>{% if groups %}<tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group">{% if g %}<a href="{{ root }}{{ site.href('slice', g) }}">{{ site.name('slice', g) }}</a>{% else %}Other properties{% endif %}</th>{% endfor %}</tr>
+    <tr>{% else %}<tr><th scope="col" class="corner">Space</th>{% endif %}{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
   <tbody>
   {% for sid in spaces %}
     <tr>
@@ -189,7 +192,7 @@
 {# The same, as one line under a result on the page of the space ``sid`` (places on that page by
    their local labels). #}
 {% macro used_in(groups, sid) %}
-{% if groups %}<p class="how used-in">Used in: {% for g, xs in groups %}{% set outer = loop %}{% for x in xs %}<a href="{{ root }}{{ x.href }}">{{ x.local if x.space == sid else x.label }}</a>{% if not (loop.last and outer.last) %}; {% endif %}{% endfor %}{% endfor %}.</p>{% endif %}
+{% if groups %}{% set q = namespace(end=false) %}<p class="how used-in">Used in: {% for g, xs in groups %}{% set outer = loop %}{% for x in xs %}{% set text = x.local if x.space == sid else x.label %}{% set q.end = (text|striptags).endswith("?") %}<a href="{{ root }}{{ x.href }}">{{ text }}</a>{% if not (loop.last and outer.last) %}; {% endif %}{% endfor %}{% endfor %}{% if not q.end %}.{% endif %}</p>{% endif %}
 {% endmacro %}
 
 {% macro proof_references(rec) %}

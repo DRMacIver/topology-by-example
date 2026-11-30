@@ -17,7 +17,9 @@
   lean: Nonempty X
   # the empty space has every one of these properties, so a space without one is nonempty
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
-               ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact]
+               ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
+               ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
+               ~perfectly-normal]
   implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)"
 - id: nontrivial
   forms:
@@ -27,3 +29,10 @@
     plural: have at least two points
     plural_negation: have at most one point
   lean: Nontrivial X
+  # a space with at most one point has every one of these properties, so a space without one has
+  # at least two points
+  implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
+               ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
+               ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
+               ~perfectly-normal]
+  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)"

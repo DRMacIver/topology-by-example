@@ -29,10 +29,11 @@ Lindelöf, since
 Explicitly, each antidiagonal $\{(x, y) : x + y = c\}$ is an uncountable closed
 discrete set.
 
-The plane is first countable, separable and Hausdorff, because the line is and
+The plane is first countable, separable and Hausdorff, since the line has each
+of these properties and each passes to products:
 [a product of two first countable spaces is first countable](../../theorems/product-first-countable.md),
-[a product of two separable spaces is separable](../../theorems/product-separable.md)
-and [a product of two Hausdorff spaces is Hausdorff](../../theorems/product-t2.md).
+[a product of two separable spaces is separable](../../theorems/product-separable.md),
+and [a product of two nonempty Hausdorff spaces is Hausdorff](../../theorems/product-t2.md).
 (A countable dense set is $\mathbb{Q} \times \mathbb{Q}$.) Being not Lindelöf,
 the plane is not second countable, since
 [second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md).
