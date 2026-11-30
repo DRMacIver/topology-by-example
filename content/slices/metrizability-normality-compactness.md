@@ -4,7 +4,6 @@ properties: [t2, regular, normal, first-countable, second-countable, separable, 
 base_spaces: [one-point-space, indiscrete-pair, sierpinski-space, cofinite-naturals, double-arrow, rational-sequence-compactification, lexicographic-square, franklin-rajagopalan-plus-compactification, omega-one, baire-space, discrete-reals, stone-cech-naturals, k-topology, rational-sequence-topology, left-ray-omega-one, franklin-rajagopalan-initial-plus-naturals, franklin-rajagopalan-point, franklin-rajagopalan-plank, vaughan-space]
 top_space: one-point-space
 order: 5
-in_progress: true
 lean_name: S5
 chains:
   - [compact-implies-sigma-compact, sigma-compact-implies-lindelof]

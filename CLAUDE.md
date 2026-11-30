@@ -324,8 +324,9 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   checker that the prose says exactly what it says), `axioms/` (beyond ZFC), `slices/`,
   `problems/` (open problems: from the literature, or questions of our own, `origin: here`, with an honest
   `literature_search` sentence that never claims novelty), `conditions.yaml` (side conditions such as "$X$ is nonempty":
-  a theorem with conditions applies to a space only where the space records them as established,
-  and is never in a slice's basis) and `consistency.yaml` (jointly consistent sets of axiom
+  a theorem with conditions applies to a space only where the space records them as established or
+  its construction gives them, `nonempty` passing through products (every factor) and sums (some
+  summand), and is never in a slice's basis) and `consistency.yaml` (jointly consistent sets of axiom
   literals). Markdown with YAML front matter; prose in our own words, never copied from the books
   (pi-Base text only with attribution; prefer writing fresh).
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
@@ -377,22 +378,27 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   properties plus the **chains** its record lists (`chains:`, theorem ids in reading order, e.g.
   first countable ⇒ Fréchet–Urysohn ⇒ sequential, then sequential ∧ countably compact ⇒ sequentially
   compact; the resolvent is computed and validated by `content.chain_resolvent`; key = ids joined by
-  `--`). `decide` returns the smallest violated clause or a sum of base spaces (or the independence
-  pair), or `open` when an open problem listing the slice in `studies` asks about a combination the
+  `--`). `decide` returns the smallest violated clause or the combination of the base spaces above the
+  row (by the slice's `combine`: `sum`, the default, or `product` for properties that no disjoint sum of
+  nonempty spaces has but a product of nonempty spaces has exactly when both factors do, such as
+  connectedness; every base space of a product study must be established nonempty, and a product study
+  may not have open rows), or the independence pair, or `open` when an open problem listing the slice in `studies` asks about a combination the
   row contains; the slice check verifies all 2^n rows, the evaluation of every witness, that the
   rows other than the open ones are AND-closed with base rows exactly their meet-irreducibles, and
   that no open problem is in fact settled. Optional `conditional_spaces` are searched for examples
   of open rows under the problem's `axioms` (`slices.conditional_results`). A slice's optional `lean` field names the
   Lean module and its correctness, completeness and (optional) `count` theorems (shape and axioms checked by
-  the generated `SliceCheck.lean`); its optional `conditional` list (`{axioms, completeness, count?}`) names
+  the generated `SliceCheck.lean`); its optional `conditional` list (`{axioms, completeness, count?, except?}`) names
   results under axioms beyond ZFC (checked with the axiom statements as hypotheses; the slice check requires
-  every open row to occur under them) and the site states them on the study page. An open problem's optional
+  every open row to occur under them, except those an `except: {combinations, lean}` leaves out: exactly the
+  open rows with no witness under the axioms, the Lean list checked to be them, the completeness theorem
+  stated outside it and the count as a range) and the site states them on the study page. An open problem's optional
   `lean` list (`{declaration, statement}`) names the Lean results its page relies on, each with a
   one-sentence statement (prose, linted), shown with "See it in Lean"; an axiom's optional `negation` is how
   its negation is written (`𝔱 > ℵ₁`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
   out of publishing builds; no current study sets it), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
-  on the front page (`order`).
+  on the front page (`order`). A space's results may carry an `order` (their position on its page).
 - `uv run tools/gen_content_check.py` generates `lean/TopologyByExample/Generated/ContentCheck.lean`,
   which states every `lean`-status theorem and value from the content and proves it (general theorems and
   results about spaces: the declaration exists and uses only the standard axioms); `lake build`
@@ -415,7 +421,7 @@ whole row is not determined by Lean-verified material, apart from explained open
 (shown as plain text). A study is never shown as a table of all 2^n rows: its page (under `studies/`) lists its **minimal impossible combinations** (one per basis clause, as
 the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
 supplied through the hook `Site.impossible_entries`), the **combinations that occur** (basic examples
-first, then disjoint sums of them; filterable), and, in sections of their own, combinations that are *open* (linked to an
+first, then their disjoint sums, or their products in a study whose `combine` is `product`; filterable), and, in sections of their own, combinations that are *open* (linked to an
 open problem whose `combinations` contain them, with what is known under extra axioms) or independent. The "decide a
 combination" control embeds the package's answer for every combination up to `DECIDE_LOOKUP_MAX` (8) properties and
 otherwise computes it in the browser (`site.js` `decideCombination`, tested with Node against `decide` on every
@@ -474,8 +480,13 @@ property pages, arrows to theorem pages (a chain to its list entry); labels are 
 MathJax cannot typeset SVG text. Rows or columns are chosen per diagram (`direction="auto"`); a diagram keeps at least
 three quarters of its size and scrolls sideways in its own box on a phone. A collapsed `<details>` beneath lists the same
 implications with their "See it in Lean" links and carries their `#x-<study>-<key>` anchors (`site.js` opens it when a
-link lands inside). The other minimal impossible combinations (several hypotheses) are listed as results, each stated
-as its theorem (or chain) with the combination it rules out as the consequence. The properties index draws the same
+link lands inside). The other minimal impossible combinations (several hypotheses) are listed as results right after it, each
+stated as its theorem (or chain) with the combination it rules out as the consequence; then come the decide
+control, the combinations that occur, the open and independent ones and the results beyond ZFC. Copy that
+names how examples are combined (the summary, the occurring lists' headings, the About page) is computed from
+each study's `combine` and the operator's record (`Site.combine_words`, `Site.combine_groups`). The grid
+groups its columns by study (`Site.property_groups`): a study whose properties all belong to another study
+has no group, and each property joins the first remaining study (in `study_order`) that lists it. The properties index draws the same
 kind of diagram for every Lean-verified implication between single main properties.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
@@ -492,7 +503,7 @@ invalid content, a body link that does not resolve, broken math, an undefined te
 HTML or a broken internal link/anchor. Tests: `tests/test_site.py` (fixture), `tests/test_site_data.py`
 (real site).
 
-## Enumeration tooling (exploratory)
+## Enumeration and frontier tooling (exploratory)
 
 `python -m topology_by_example.enumerate` projects pi-Base's theory onto a property set with a
 SAT solver (dependency `python-sat`): which of the 2^n rows are consistent, a minimal clause set
@@ -503,6 +514,23 @@ counts, via `topology_by_example.modelcount`, a small #SAT counter), `--format j
 Outputs go under `work/enumerate/` (gitignored). Its sum/product preservation rules and its
 Mathlib-space tiers are **unverified heuristics**; only `content/` is canonical (the slice check
 cross-checks against the projection).
+
+`python -m topology_by_example.frontier` maps what `content/` leaves unsettled, to choose what to import or
+prove next. It enumerates, exactly up to `--max-size` literals (default 5), every **minimal unresolved
+combination** of property values: consistent with the content's implication theorems (a SAT check over all
+properties, main and secondary, side conditions as variables; status at least `--status`, default `lean`;
+axioms only those `--assume`d, so ZFC by default) but realised by no known space, while every smaller
+sub-combination is. Known spaces are the content's spaces and their closure under the recorded operators,
+evaluated by the content's own derivation and kept only when not dominated (`--max-depth`, default to the
+fixpoint; `--jobs N` worker processes). Each combination is annotated with the open problem or open cell that
+asks it, whether π-Base's theorems refute it, which π-Base spaces and book examples have it (marking ours),
+and whether it is witnessed under one more axiom through an independent value. The text report gives counts
+by size and category (problem, pibase-theorem, source-space, under-axiom, residue), the spaces and π-Base
+theorems to import ranked by how many combinations they settle (with a greedy cover), the residue (settled by
+no source and asked by no problem: candidates for new open problems) and every combination; `--format json|csv`
+gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
+`--no-sources`, `--top N`, `-o FILE`. Outputs go under `work/frontier/` (gitignored). Tests:
+`tests/test_frontier.py` (synthetic content, plus a small run on the real data).
 
 ## Design direction (decided by the project owner)
 
@@ -560,7 +588,9 @@ cross-checks against the projection).
   library of spaces and operators, and ultimately a Lean proof that the algorithm is correct.
 - **Horn structure:** for the S1 properties a disjoint sum has a property iff both summands do,
   so realisable rows are closed under AND, the theory is Horn, and every realisable row is the
-  AND of the meet-irreducible ("base") rows above it; witnesses are sums of base spaces.
+  AND of the meet-irreducible ("base") rows above it; witnesses are sums of base spaces. For
+  properties that hold of a product of nonempty spaces iff they hold of both factors (connectedness),
+  the same holds with products of nonempty base spaces as the witnesses.
 - **Axioms beyond ZFC are tracked as their own concept**, to keep independence results under control
   (we do no forcing of our own). Add one only when a specific result needs it, and only if its statement
   can be formalised in Lean (the consistency proof is not) and the literature proves its consistency
@@ -577,8 +607,8 @@ cross-checks against the projection).
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Four are published (all in `content/slices/`); the grid is 27 spaces × 19 main
-  properties.
+  split and merge. Six are published (all in `content/slices/`); the grid is 38 spaces × 26 main
+  properties (988 cells, five of them open, each asked by an open problem).
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -603,11 +633,39 @@ cross-checks against the projection).
   chains through the secondary property R₀ and Urysohn's lemma), 19 of 512 combinations, ten basic examples
   (among them Mysior's space, the two-point indiscrete space, the cofinite naturals and a countable Hausdorff
   non-Urysohn space), all in ZFC. Its eight new properties are main, so the grid settles them on every space;
-  three cells stay open, each asked by an open problem: whether the Franklin–Rajagopalan space is completely normal
-  (`franklin-rajagopalan-complete-normality`) and whether its countable power, and that power's sum with the
-  one-point compactification of the rational sequence topology, are normal
-  (`franklin-rajagopalan-power-normality`); both are questions of our own. They decide no combination of
-  the study. The open problems list has three: these two and Nyikos's Problem 1 (from the literature). Research and parcels in `notes/separation-study/`.
+  the cells it cannot settle are asked by open problems (below). Research and parcels in `notes/separation-study/`.
+- **Fifth study (metrizability, normality and compactness, published):** Hausdorff, regular, normal, first
+  countable, second countable, separable, Lindelöf, compact, countably compact, metrizable, sequentially
+  compact (Mathlib names as above; `content/slices/metrizability-normality-compactness.md`, Lean name `S5`).
+  Twenty clauses (four of them chains: through σ-compactness, through perfect and complete normality, through
+  Fréchet–Urysohn and sequential, and through T₁, R₀ and complete regularity), 118 of 2048 combinations occur in
+  ZFC from nineteen basic examples (among them Vaughan's space, the Franklin–Rajagopalan space with a point at
+  infinity, its product with its one-point compactification, and the left ray topology on ω₁), and
+  four are **open**: first countable, separable, countably compact and regular but not compact, split by
+  normality and Hausdorffness. The two normal ones are asked by Nyikos's Problem 1, the two non-normal ones by
+  Vaughan's question (`separable-countably-compact-non-normal`, from the literature: a separable, first
+  countable, countably compact, regular non-normal space in ZFC). Under 𝔱 = ℵ₁ (and so under CH) the two
+  normal ones occur (the Franklin–Rajagopalan space, and its sum with the two-point indiscrete space), so
+  between 120 and 122 combinations occur; the `conditional` entries name those Lean results, with the other
+  two as their `except`. Research and parcels in `notes/highlights-study/`.
+- **Sixth study (connectedness and disconnectedness, published):** connected, path connected, locally
+  connected, locally path connected, totally disconnected, totally separated, zero-dimensional, T₀, T₁,
+  Hausdorff (Mathlib: `PreconnectedSpace`, our `PathPreconnectedSpace` (Mathlib's `PathConnectedSpace` demands
+  nonemptiness), `LocallyConnectedSpace`, `LocallyPathConnectedSpace`, `TotallyDisconnectedSpace`,
+  `TotallySeparatedSpace`, `ZeroDimensionalSpace`, `T0Space`, `T1Space`, `T2Space`;
+  `content/slices/connectedness.md`, Lean name `S6`). It **combines examples by products** (`combine:
+  product`): no disjoint sum of two nonempty spaces is connected, and each property holds of a product of two
+  nonempty spaces exactly when it holds of both factors. Thirteen clauses (three of them chains through the
+  secondary properties discrete and indiscrete), 41 of 1024 combinations, thirteen nonempty basic examples
+  (among them the comb, the cone over the lexicographic square, the cofinite reals, the convergent sequence
+  with two limits and Mysior's space), all in ZFC. Research and parcels in `notes/connectedness-study/`.
+- **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
+  literature; they ask the open combinations of the third and fifth studies), and two questions of our own
+  asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's
+  sum with the countably infinite discrete space are completely normal
+  (`franklin-rajagopalan-complete-normality`), and whether the countable power of the Franklin–Rajagopalan
+  space, and that power's sum with the one-point compactification of the rational sequence topology, are
+  normal (`franklin-rajagopalan-power-normality`). These cells decide no combination of any study.
 - **The empty space counts as connected.**
 - **Grid rule:** a core set of validated properties and spaces, with the grid completed whenever
   one is added (see "The canonical layer").
@@ -638,6 +696,7 @@ uv run python -m topology_by_example.content space sorgenfrey-plane           # 
 uv run tools/gen_content_check.py [--check]            # regenerate (verify) the Lean checks of content/ and the slices
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
+uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html
@@ -678,11 +737,16 @@ hid header warnings that a clean one showed. `lake lint` runs the environment li
 
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
-priority order, base rows, top space), witness expressions `Expr` (base spaces and sums, meant to
-grow by further operators) and the algorithm `SliceData.solve`. Its theorems
-(`not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`,
-`exists_realises_iff_consistent`) assume valid clauses, sum-conjunctive properties, a base library
-and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1
+priority order, base rows, top space), witness expressions `Expr` (binary trees over the base spaces,
+`Expr.base` and `Expr.node`; the node carries no operation) and the algorithm `SliceData.solve`. A tree is
+evaluated by a `Combinator`, `.sum` or `.prod` (`Expr.evalBy`; `Expr.eval` reads every node as the disjoint
+sum), for properties conjunctive for it (`SpaceProperty.SumConjunctive`, or `ProdConjunctive`: a product of
+nonempty spaces has the property iff both factors do) and admissible base spaces (nonempty, for products).
+Its theorems (`not_realises_of_solve_eq_refuted`, `realises_of_solve_eq_witness`, `solve_correct`,
+`exists_realises_iff_consistent`; for any combinator `Outcome.CorrectBy`, `solve_correct_by`,
+`exists_realises_iff_consistent_by`, and for products `solve_correct_prod`,
+`exists_realises_iff_consistent_prod`, `ncard_setOf_realises_prod`) assume valid clauses, conjunctive
+properties, a base library and the decidable `SliceData.Covers` (proved by `decide`). `Slices/S1.lean` instantiates it for S1
 for any base library `S1.BaseSpaces`; `Slices/S1/Complete.lean` supplies the library from the space
 files and states the unconditional results, `S1.solve_correct_library` and
 `S1.exists_topCat_realises_iff_consistent` (named in `content/slices/s1.md`'s `lean` field). Name a
@@ -695,7 +759,15 @@ separation axioms is `Slices/S4.lean` and `Slices/S4/Complete.lean` (`S4.solve_c
 `S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), named in
 `content/slices/separation.md`'s `lean` field; the separation axioms' general theorems are in
 `Theorems/Separation.lean`, products in `Operators/Product.lean`, and the new spaces in `Spaces/` (`Mysior`,
-`IndiscretePair`, `CofiniteNat`, `NonUrysohn`, ...).
+`IndiscretePair`, `CofiniteNat`, `NonUrysohn`, ...). The connectedness study is `Slices/S6.lean` (with
+`S6.prodConjunctive`; `S6.solve_correct` reads witnesses as products) and `Slices/S6/Complete.lean`
+(`S6.solve_correct_library`, `S6.exists_topCat_realises_iff_consistent`, `S6.ncard_setOf_realisable`: 41 of
+1024), named in `content/slices/connectedness.md`'s `lean` field; its general theorems are in
+`Theorems/Connectedness.lean` (with `PathPreconnectedSpace`, path connectedness without nonemptiness),
+`Theorems/Indiscrete.lean` and `Theorems/SierpinskiContinuum.lean` (Sierpiński's theorem on countable
+partitions of continua, `IsPreconnected.subsingleton_setOf_inter_nonempty`), and its new spaces include
+`Spaces/CombSpace`, `Spaces/ConeLexicographicSquare`, `Spaces/CofiniteReal`, `Spaces/TwoLimitSequence`
+and `Spaces/UnitInterval`.
 The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
 rows). A slice's `lean` field
 may also name its `count` theorem (the number of realised rows), checked like the others.
@@ -709,7 +781,19 @@ unconditional results (`S3.solve_correct_library`, `S3.exists_topCat_realises_if
 open rows, `S3.ncard_setOf_realisable_mem_library`: between 86 and 88); `Slices/S3/Conditional.lean` proves
 completeness and the count of 88 under `𝔱 = ℵ₁` and under CH, each axiom an explicit hypothesis (named in
 the study record's `conditional` field and checked by `SliceCheck.lean` with the axiom statements as
-hypotheses).
+hypotheses). The study of metrizability, normality and compactness is `Slices/S5.lean` (four open rows,
+`S5.openRows`), `Slices/S5/Complete.lean` (nineteen base spaces, Vaughan's space among them;
+`S5.solve_correct_library`, `S5.exists_topCat_realises_iff_consistent` outside the open rows,
+`S5.ncard_setOf_realisable_mem_library`: between 118 and 122) and `Slices/S5/Conditional.lean` (under `𝔱 = ℵ₁`
+and under CH: completeness outside the two non-normal open rows `S5.nonNormalOpenRows`,
+`S5.exists_topCat_realises_iff_consistent_of_towerNumber` and `..._of_ch`, and
+`S5.ncard_setOf_realisable_mem_of_towerNumber`: between 120 and 122; the record's `conditional` entries name
+them, with `except`). Its new theorems include `Theorems/CountablyCompactRegular.lean` (first countable,
+countably compact Hausdorff spaces are regular), `Theorems/PlankNotNormal.lean` (the plank argument for
+non-normal products) and `Theorems/Katetov.lean`; its new spaces
+`Spaces/VaughanSpace` (first countable, countably compact, Hausdorff, not normal, in ZFC),
+`Spaces/LeftRay` and the Franklin–Rajagopalan variants (`FranklinRajagopalanInitial`, `...Point`,
+`...Plank`, `...Sums`).
 
 **`Wip/`, the holding directory.** When several agents write Lean for a study in parallel, put the
 new files under `lean/TopologyByExample/Wip/` (module `TopologyByExample.Wip.<Name>`): the library
@@ -717,7 +801,7 @@ root does not import it, so `lake build` does not build it (build a file with `l
 TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
 (`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
 `git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
-the directory once it is empty. It does not exist at present.
+the directory once it is empty.
 
 ## Git
 

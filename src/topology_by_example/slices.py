@@ -1139,11 +1139,17 @@ def main(argv: list[str] | None = None) -> int:
         if args.id not in c.spaces:
             ap.error(f"unknown space {args.id!r}")
         row = space_row(c, args.id)
+        recorded = c.spaces[args.id].values
 
         def show(pid: str) -> None:
             d = row.derivations.get(pid)
-            if d is None:
-                print(f"  {pid:28} unknown")
+            v = recorded.get(pid)
+            if v is not None and v.value == "independent":
+                # as in ``grid``: a value independent of ZFC is recorded, never derived
+                print(f"  {pid:28} {'independent':6} {v.status:8} asserted")
+            elif d is None:
+                problem = f" (problem {v.problem})" if v is not None and v.problem else ""
+                print(f"  {pid:28} unknown{problem}")
             elif d.asserted:
                 print(f"  {pid:28} {str(d.value).lower():6} {d.status:8} asserted")
             else:

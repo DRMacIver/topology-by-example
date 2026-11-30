@@ -120,7 +120,7 @@ adding a space means settling it on every property, and adding a property means 
 every space (an unsettled cell is an explicit, documented open question). For each cell the tools
 show what π-Base and the book say, and every disagreement is pinned with a note.
 
-Four studies are published, each with its decision procedure proved correct in Lean, and complete
+Six studies are published, each with its decision procedure proved correct in Lean, and complete
 apart from the combinations an open problem asks about: S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff; 20 of
 64 combinations occur), the compactness study (compact, σ-compact, Lindelöf, countably compact,
 sequentially compact, weakly locally compact, Hausdorff; 22 of 128) and their merger, the
@@ -132,20 +132,33 @@ particular under the continuum hypothesis, and that conditional completeness is 
 too. The fourth study, of the separation axioms (T₀, T₁, Hausdorff, Urysohn, regular,
 completely regular, normal, completely normal, perfectly normal, with no separation axiom built
 into another), is complete in ZFC: 19 of 512 combinations occur, from ten basic examples, and ten
-minimal impossible combinations rule out the rest. With it the grid has 27 spaces and 19
-properties; its three open cells (normality questions about the Franklin–Rajagopalan space and its
-countable power) are each asked by an open problem. For each study an algorithm answers every combination with either the smallest implication
-refuting it or a disjoint sum of basic examples realising it, and a slice check verifies every
+minimal impossible combinations rule out the rest. The fifth, of metrizability, normality and
+compactness (Hausdorff, regular, normal, the four countability properties, compact, countably
+compact, metrizable, sequentially compact), has 118 of 2048 combinations occurring in ZFC from
+nineteen basic examples (Vaughan's space among them), 20 minimal impossible combinations, and four
+open combinations: two asked by Nyikos's Problem 1 and two by Vaughan's question (a separable,
+first countable, countably compact, regular space that is not normal, in ZFC); under 𝔱 = ℵ₁ the
+first two occur. The sixth, of connectedness and disconnectedness (connected, path connected,
+locally connected, locally path connected, totally disconnected, totally separated,
+zero-dimensional, T₀, T₁, Hausdorff), is complete in ZFC: 41 of 1024 combinations occur, built
+from thirteen basic examples by products rather than disjoint sums (no disjoint sum of two
+nonempty spaces is connected), and 13 minimal impossible combinations rule out the rest. The grid
+has 38 spaces and 26 properties; its five open cells (complete normality of the
+Franklin–Rajagopalan space and its initial part, normality of its countable power) are each asked
+by an open problem, and four open problems are recorded in all. For each study an algorithm answers every combination with either the smallest implication
+refuting it or a disjoint sum (for the sixth, a product) of basic examples realising it, and a slice check verifies every
 answer. `tools/gen_content_check.py` turns the `lean`-status content into Lean files that `lake
 build` checks.
 
 ## The site
 
 The published site is generated from `content/` by `topology_by_example.site` (templates and
-static assets in `src/topology_by_example/site/`): a front page presenting each published study (its summary, its minimal
-impossible combinations, its open combinations and a "decide a combination" control), a page for
-every property, space, theorem, operator, axiom, open problem and study (the study's page lists the
-combinations that occur, each with an example, and what is known beyond ZFC),
+static assets in `src/topology_by_example/site/`): a front page introducing the site, with a few
+places to start and a one-line summary of each published study, a page for every property, space,
+theorem, operator, axiom, open problem and study (the study's page draws its properties by
+strength, lists its minimal impossible combinations, has a "decide a combination" control, and
+lists the combinations that occur, each with an example, the open ones, and what is known beyond
+ZFC),
 the full grid, an errata page tracking where the sources disagree with us or with each other, and an
 About page. Every page is computed from the content. **The site lists only what has been proved in
 Lean; unformalised content never appears in a publishing build** (the build prints what it left out;

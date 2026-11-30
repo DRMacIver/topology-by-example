@@ -197,3 +197,14 @@ def test_references_render(content):
     assert ("engelking", "Section 3.8, p. 192") in [(r.source, r.locator) for r in lind]
     assert lind[0].citation() == "Steen and Seebach, *Counterexamples in Topology*, 2nd ed. (1978), p. 19"
     assert any(r.url == "https://topology.pi-base.org/properties/P000018" for r in lind)
+
+
+def test_space_cli_shows_independent_and_open_cells(capsys):
+    """The ``space`` command prints a value independent of ZFC as independent, as the grid does,
+    and an open cell with the problem that asks it."""
+    from topology_by_example.slices import main
+
+    assert main(["space", "franklin-rajagopalan-space"]) == 0
+    lines = {ln.split()[0]: ln.split()[1:] for ln in capsys.readouterr().out.splitlines() if ln.startswith("  ")}
+    assert lines["first-countable"][0] == "independent"
+    assert lines["completely-normal"] == ["unknown", "(problem", "franklin-rajagopalan-complete-normality)"]

@@ -12,6 +12,8 @@ differ. Each note opens with a one-line status. Keep them for the record; do not
 | `slice-2/` | Scripts (`closure.py`, `base.py`) and data (`zfc_base_rows.csv`) for the closure and base rows of the merged eleven-property study; `lean-worklist.md`, the Lean work list for the compactness study. | Finished. |
 | `merged-study/` | Build plan (`plan.md`), analysis scripts and tables, and the hand-off files of each Lean parcel (`parcels/`) for the merged study of countability and compactness. | Finished: published as `content/slices/countability-and-compactness.md`. |
 | `separation-study/` | Research (`research.md`), analysis script and tables, and the parcels (`parcels/`) for the study of the separation axioms. | Finished: published as `content/slices/separation.md`. |
+| `highlights-study/` | Research (`research.md`, with the property-set variants it compared in the subdirectories and `variants.csv`), `vaughan-search.md` (Vaughan's paper and two side questions), analysis script, and the parcels (`parcels/`) for the study of metrizability, normality and compactness. | Finished: published as `content/slices/metrizability-normality-compactness.md`. |
+| `connectedness-study/` | Research and the design of product witnesses (`research.md`), analysis script and tables, and the parcels (`parcels/`) for the connectedness study. | Finished: published as `content/slices/connectedness.md`. |
 | `space-results-inventory.md` | Inventory of the Lean results about single spaces, for the pass that wrote `content/spaces/<id>/results/`. | Finished. |
 
 The scripts here are one-off analysis aids, not part of the tooling (`src/`, `tools/`), and are

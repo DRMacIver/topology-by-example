@@ -20,7 +20,7 @@ about the space directly; its other properties follow from those by general theo
 and theorems about constructions such as disjoint sums and products), and the page shows how.</p>
 <p><strong>Collections of properties.</strong> Properties are studied a few at a time. For each collection, a decision
 procedure takes any combination of their values and returns either the smallest theorem that rules it out or an
-example built as a disjoint sum of a few basic examples. A check run on every build verifies each answer: every
+example built from a few basic examples{% set cg = site.combine_groups() %}{% for g in cg %}{% if loop.first %} as their {{ g.words.name }}{% if loop.length > 1 %} ({% endif %}{% else %}as their {{ g.words.name }} in {% for sid in g.studies %}{{ site.link("slice", sid, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}{{ "; " if not loop.last else ")" }}{% endif %}{% endfor %}. A check run on every build verifies each answer: every
 refutation really violates its theorem, and every example really has exactly the given combination of values. The
 procedure itself is proved correct and complete in Lean, apart from any combinations whose status is open (an
 <a href="{{ root }}problems/index.html">open problem</a> asks about each of them): for those it answers that the status

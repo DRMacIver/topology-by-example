@@ -38,15 +38,15 @@ have it: [T₀](../theorems/sum-t0.md), [R₀](../theorems/sum-r0.md),
 [completely normal](../theorems/sum-completely-normal.md) and
 [perfectly normal](../theorems/sum-perfectly-normal.md).
 
-The same holds for the connectedness properties that are local or concern points
-and sets separately. A sum is
+The same holds for local connectedness, local path connectedness and the
+disconnectedness properties. A sum is
 [locally connected](../theorems/sum-locally-connected.md),
 [locally path connected](../theorems/sum-locally-path-connected.md),
 [totally disconnected](../theorems/sum-totally-disconnected.md),
 [totally separated](../theorems/sum-totally-separated.md) or
 [zero-dimensional](../theorems/sum-zero-dimensional.md) exactly when both summands are.
-A sum of two nonempty spaces is
+A sum of two nonempty spaces, on the other hand, is
 [never connected](../theorems/sum-not-connected.md) and
 [never path connected](../theorems/sum-not-path-connected.md), since each summand is a
-nonempty proper clopen subset. Examples that are connected or path connected are therefore combined by
-products rather than sums.
+nonempty proper clopen subset. So sums do not build connected spaces out of nonempty
+pieces; [products](product.md) do.

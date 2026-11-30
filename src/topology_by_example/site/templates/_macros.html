@@ -33,9 +33,9 @@
 </dl>
 {% endmacro %}
 
-{# A study's combinations: the decide control, the minimal impossible combinations, the
-   combinations that occur, and those whose status is open or independent of ZFC. ``h`` is the
-   heading level of its sections. #}
+{# A study's combinations: the minimal impossible combinations (after the diagram of
+   ``hierarchy``), the decide control, the combinations that occur, and those whose status is
+   open or independent of ZFC. ``h`` is the heading level of its sections. #}
 {% macro study(sid, h=2) %}
 {% set s = site.c.slices[sid] %}
 {% set st = site.studies[sid] %}
@@ -43,9 +43,13 @@
 {% set cw = site.combine_words(sid) %}
 {% set hx = "h" ~ h %}
 <div class="study" data-study="{{ sid }}">
+  {{ impossible_results(sid, h) }}
+
+  {{ nv_legend(ss.open, ss.occurring_expected or ss.impossible_expected) }}
+
   <section class="decide js-only" aria-labelledby="decide-{{ sid }}">
     <{{ hx }} id="decide-{{ sid }}">Decide a combination</{{ hx }}>
-    <p>Set each property to see whether some space has exactly these properties{% if site.decide_mode(sid) == "lookup" %} (the answers were worked out when this site was built){% else %} (worked out in your browser by the decision procedure, from the impossible combinations and basic examples below){% endif %}.</p>
+    <p>Set each property to see whether some space has exactly these properties{% if site.decide_mode(sid) == "lookup" %} (the answers were worked out when this site was built){% else %} (worked out in your browser by the decision procedure, from the impossible combinations above and the basic examples below){% endif %}.</p>
     <div class="toggles">
     {% for p in s.properties %}
       <label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">yes</span></label>
@@ -55,9 +59,6 @@
     <script type="application/json" class="decide-data">{{ site.decide_model(sid, root)|json_script }}</script>
   </section>
 
-  {{ nv_legend(ss.open, ss.occurring_expected or ss.impossible_expected) }}
-
-  {{ impossible_results(sid, h) }}
 
   <section class="occurring" aria-labelledby="occ-{{ sid }}">
     <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>

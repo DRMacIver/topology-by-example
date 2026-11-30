@@ -299,7 +299,8 @@ class ImpossibleView:
 @dataclass
 class OccurringView:
     """A combination that occurs, with the example shown for it: a basic example's own space for
-    its combination, otherwise the decision procedure's disjoint sum of basic examples."""
+    its combination, otherwise the decision procedure's combination of basic examples (their
+    disjoint sum, or their product in a study whose ``combine`` is ``product``)."""
 
     rv: RowView
     expression: Expr
@@ -515,17 +516,23 @@ class Site:
         return out
 
     def _property_groups(self) -> list[tuple[str | None, list[str]]]:
-        """The main properties in groups, for the grid's columns: each property joins the last study
-        (in :meth:`study_order`) that lists it, so a merged study's properties are not split among
-        the studies it merges; each group in its study's order, the groups in the order of their
-        studies, then the main properties of no study (group ``None``), by id."""
+        """The main properties in groups, for the grid's columns. A study whose properties are all
+        properties of another study (one that a merged study contains) has no group of its own, so a
+        merged study's properties are not split among the studies it merges; each property joins the
+        first of the other studies (in :meth:`study_order`) that lists it. Each group is in its
+        study's order, the groups in the order of their studies, then come the main properties of no
+        study (group ``None``), by id."""
         main = self.c.main_properties
         order = self.study_order(list(self.c.slices))
+        props = {sid: set(self.c.slices[sid].properties) for sid in order}
+        heads = [sid for sid in order
+                 if not any(o != sid and props[sid] <= props[o] and (props[sid] != props[o] or order.index(o) < order.index(sid))
+                            for o in order)]
         owner: dict[str, str] = {}
-        for sid in order:
+        for sid in heads:
             for p in self.c.slices[sid].properties:
                 if p in main:
-                    owner[p] = sid
+                    owner.setdefault(p, sid)
         groups: list[tuple[str | None, list[str]]] = []
         for sid in order:
             ps = [p for p in self.c.slices[sid].properties if owner.get(p) == sid]
@@ -919,6 +926,12 @@ class Site:
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
         label = self.name(kind, rid) if text is None else text
         return Markup('<a href="{}">{}</a>').format(root + self.href(kind, rid, fragment), label)
+
+    def study_link_lower(self, sid: str, root: str, fragment: str | None = None) -> Markup:
+        """A link to a study named inside a sentence, after "the study of": its name with a
+        lower-case initial ("the study of <a>compactness and its variants</a>")."""
+        name = self.name("slice", sid)
+        return self.link("slice", sid, root, fragment=fragment, text=Markup(name[:1].lower()) + Markup(name[1:]))
 
     # ----- grammatical forms (recorded on each property and side condition: Forms)
 
@@ -2172,6 +2185,16 @@ class Site:
         return {"id": op, "name": name, "names": name + "s", "noun": noun, "nouns": noun + "s",
                 "part": PART_NOUN.get(op, "argument"), "symbol": INFIX.get(op, op)}
 
+    def combine_groups(self) -> list[dict]:
+        """The operations that combine the shown studies' basic examples, with the studies that use
+        each (in study order): a list of ``{"words": combine_words(...), "studies": [...]}``, the
+        operation most studies use first."""
+        groups: dict[str, list[str]] = {}
+        for sid in self.study_order(self.c.slices):
+            groups.setdefault(self.c.slices[sid].combine, []).append(sid)
+        ordered = sorted(groups.items(), key=lambda kv: -len(kv[1]))
+        return [{"words": self.combine_words(sids[0]), "studies": sids} for _, sids in ordered]
+
     def slice_algorithm(self, sid: str) -> dict | None:
         """The Lean theorems about the slice's algorithm, when the slice record names them."""
         lean = getattr(self.c.slices[sid], "lean", None)
@@ -2185,7 +2208,7 @@ class Site:
     def study_summary(self, sid: str) -> dict:
         """The numbers a page shows about a study: how many combinations occur out of 2^n, how many
         minimal impossible combinations rule out the rest, how many basic examples generate the
-        others (by disjoint sums), and how many are open, independent or not yet formalised."""
+        others (by the study's ``combine``), and how many are open, independent or not yet formalised."""
         st = self.studies[sid]
         occurring = st.occurring
         return {

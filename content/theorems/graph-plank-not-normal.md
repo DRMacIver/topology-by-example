@@ -11,7 +11,7 @@ concerns:
 
 Let $X$ and $Y$ be spaces with $Y$ Hausdorff, let $e : X \to Y$ be continuous, and
 let $y \in Y$ be a point with $e(x) \ne y$ for every $x \in X$. Suppose that for
-every family $(N_x)_{x \in X}$ of neighbourhoods of $y$ there are a sequence
+every family $(N_x)_{x \in X}$ of neighbourhoods of $y$ there is a sequence
 $(u_n)$ in $X$ converging to a point $z \in X$ such that $e(u_{n+1}) \in N_{u_n}$
 for every $n$. Then $X \times Y$ is not [normal](../properties/normal.md).
 

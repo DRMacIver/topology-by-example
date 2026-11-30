@@ -52,17 +52,10 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # the connectedness study and the study of metrizability, normality and compactness are in
-    # progress; every other study is published
-    in_progress = sorted(sid for sid, s in content.slices.items() if s.in_progress)
-    assert in_progress == ["connectedness", "metrizability-normality-compactness"]
-    assert len(c.slices) == len(content.slices) - 2 and len(c.spaces) == len(content.spaces)  # every space is listed
-    # the properties that only the study in progress lists are not grid columns of the published site
-    published = {p for s in content.slices.values() if not s.in_progress for p in s.properties}
-    demoted = {p for sid in in_progress for p in content.slices[sid].properties} - published
-    assert demoted == {"connected", "path-connected", "locally-connected", "locally-path-connected",
-                       "totally-disconnected", "totally-separated", "zero-dimensional"}
-    assert set(c.main_properties) == set(content.main_properties) - demoted
+    # every study is published, and so every space and every main property is on the site
+    assert not any(s.in_progress for s in content.slices.values())
+    assert len(c.slices) == len(content.slices) and len(c.spaces) == len(content.spaces)
+    assert set(c.main_properties) == set(content.main_properties)
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
@@ -75,6 +68,8 @@ STUDY_DIAGRAMS = {
     "compactness": (7, 5, 0, 1, 0),
     "countability-and-compactness": (11, 10, 0, 0, 0),
     "separation": (9, 7, 1, 0, 0),
+    "metrizability-normality-compactness": (11, 10, 2, 0, 0),
+    "connectedness": (10, 7, 0, 1, 0),
 }
 
 
@@ -133,8 +128,8 @@ def test_front_page_lists(built, content):
     published = [sid for sid, s in content.slices.items() if not s.in_progress]
     assert built.site.front_studies == built.site.study_order(published)
     assert re.findall(r'<li class="study-card" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
-    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness",
-                                        "separation"]  # by their order field
+    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness", "separation",
+                                        "metrizability-normality-compactness", "connectedness"]  # by their order field
     assert "decide-data" not in html and 'id="x-' not in html and 'id="c-' not in html
     for sid in built.site.front_studies:
         s = content.slices[sid]
@@ -160,7 +155,7 @@ def test_front_page_lists(built, content):
         for code in occ:
             item = re.search(rf'<li id="c-{sid}-{code}".*?</li>', sec, re.S).group(0)
             linked = re.findall(r'href="\.\./spaces/([a-z0-9-]+)\.html"', item)
-            want = [basic[code]] if code in basic else pretty(report.results[parse_row(s, code)].expression).split(" + ")
+            want = [basic[code]] if code in basic else re.split(r" [+×] ", pretty(report.results[parse_row(s, code)].expression))
             assert linked == want, (sid, code)
         assert "<table" not in sec  # no wall of cells
         assert 'class="decide' in page and "decide-data" in page
@@ -594,13 +589,16 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
 
 
 def test_grid_columns_are_grouped_by_study(built):
-    """The grid's columns come in groups, each property in the last study (in the front page's order)
-    that lists it: the merged study's ten without Hausdorff, then the separation axioms."""
+    """The grid's columns come in groups, each property in the first study (in the front page's
+    order) that lists it, among the studies not contained in another: the merged study's eleven
+    (not split between the two studies it merges), the separation axioms other than Hausdorff, then
+    the seven connectedness properties; the study of metrizability, normality and compactness adds
+    no property of its own."""
     groups = built.site.property_groups
-    assert [g for g, _ in groups] == ["countability-and-compactness", "separation"]
-    assert groups[1][1][:3] == ["t0", "t1", "t2"] and len(groups[0][1]) == 10
+    assert [g for g, _ in groups] == ["countability-and-compactness", "separation", "connectedness"]
+    assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["10", "9"]
+    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7"]
 
 
 def test_bibliography_states_each_year_once(built):
@@ -641,3 +639,24 @@ def test_spaces_most_like_this_one(built):
     items = re.findall(r"<li>.*?</li>", sec, re.S)
     assert 1 <= len(items) <= site_build.SIMILAR_MAX
     assert all("the same" in x for x in items)
+
+
+def test_study_page_order(built, content):
+    """On every study page the results combining several properties come right after the diagram
+    (and its collapsed list), before the decide control and the combinations that occur."""
+    for sid in content.slices:
+        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
+        positions = [page.index(m) for m in ('id="props-h"', f'id="implications-{sid}"', f'id="imp-{sid}"',
+                                              f'id="decide-{sid}"', f'id="occ-{sid}"')]
+        assert positions == sorted(positions), sid
+
+
+def test_product_study_copy(built):
+    """Copy about how examples are combined follows each study's ``combine``: the connectedness
+    study speaks of products, the About page of sums and, for that study, of products."""
+    page = (built.out / "studies" / "connectedness.html").read_text(encoding="utf-8")
+    assert "binary products of them give the other" in page and "Products of 2 basic examples" in page
+    assert "Sums of" not in page and "disjoint sums of them" not in page
+    about = html_lib.unescape(re.sub(r"<[^>]+>", "", (built.out / "about.html").read_text(encoding="utf-8")))
+    assert ("built from a few basic examples as their disjoint sum (as their binary product in Connectedness and "
+            "disconnectedness)") in " ".join(about.split())

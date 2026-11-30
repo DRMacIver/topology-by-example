@@ -7,7 +7,7 @@
 <section aria-labelledby="problems-{{ origin }}-h">
 <h2 id="problems-{{ origin }}-h">{{ heading }}</h2>
 <p>{{ intro }}</p>
-<ul>{% for p in problems %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span>{% for sid, k in site.problem_open_combinations(p.id) %}{% if loop.first %}: whether {% endif %}the {{ k|words }} open combination{{ "s" if k != 1 }} of {{ site.link("slice", sid, root, fragment="open-" ~ sid) }} occur{{ "s" if k == 1 }}{% if not loop.last %}, and whether {% else %} depends on it.{% endif %}{% endfor %}{% set cells = site.problem_cells(p.id) %}{% if cells and p.status == "open" %} It asks {% for s, q in cells %}{{ site.cell_question(s, q, root) }}{% if not loop.last %}{{ "; and " if loop.revindex == 2 else "; " }}{% endif %}{% endfor %}.{% endif %}</li>{% endfor %}</ul>
+<ul>{% for p in problems %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span>{% for sid, k in site.problem_open_combinations(p.id) %}{% if loop.first %} It bears on whether {% endif %}the {{ k|words }} open combination{{ "s" if k != 1 }} in the study of {{ site.study_link_lower(sid, root, fragment="open-" ~ sid) }} occur{{ "s" if k == 1 }}{% if not loop.last %}, and whether {% else %}.{% endif %}{% endfor %}{% set cells = site.problem_cells(p.id) %}{% if cells and p.status == "open" %} It asks {% for s, q in cells %}{{ site.cell_question(s, q, root) }}{% if not loop.last %}{{ "; and " if loop.revindex == 2 else "; " }}{% endif %}{% endfor %}.{% endif %}</li>{% endfor %}</ul>
 </section>
 {% else %}
 <p>None yet.</p>

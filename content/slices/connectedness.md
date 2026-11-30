@@ -4,7 +4,6 @@ properties: [connected, path-connected, locally-connected, locally-path-connecte
 base_spaces: [one-point-space, discrete-naturals, rationals, mysior-space, non-urysohn-space, two-limit-sequence, lexicographic-square, comb-space, cone-lexicographic-square, sierpinski-space, cofinite-reals, unit-interval, indiscrete-pair]
 top_space: one-point-space
 order: 6
-in_progress: true
 combine: product
 chains:
   - [connected-totally-disconnected-implies-discrete, discrete-implies-locally-connected]
