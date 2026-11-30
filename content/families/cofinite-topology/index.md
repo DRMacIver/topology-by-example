@@ -33,24 +33,30 @@ the finite sets and $X$ itself.
 
 ## Description
 
-Every singleton is closed, so the space is [T₁](values/t1.md), and it is
-[compact](values/compact.md), indeed
-[every subset is compact](results/every-subset-compact.md). It is also
-[sequentially compact](values/sequentially-compact.md), whatever the size of $X$.
+If $X$ is finite, every subset is closed and the topology is discrete, so the
+interest lies in infinite sets.
 
-When $X$ is infinite, [any two nonempty open sets meet](results/open-sets-meet.md),
-so the space is [not Hausdorff](values/not-hausdorff.md), and it is
-[connected](values/connected.md) and [locally connected](values/locally-connected.md).
+Whatever the size of $X$, every singleton is closed, so the space is
+[T₁](values/t1.md). It is [compact](values/compact.md), indeed
+[every subset is compact](results/every-subset-compact.md), and
+[sequentially compact](values/sequentially-compact.md).
+
+When $X$ is infinite, [any two nonempty open sets meet](results/open-sets-meet.md).
+So the space is [not Hausdorff](values/not-hausdorff.md), it is
+[connected](values/connected.md) and [locally connected](values/locally-connected.md),
+and [every continuous map from it to a Hausdorff space is constant](results/maps-to-hausdorff-constant.md).
 [Every infinite subset is dense](results/infinite-sets-dense.md), so the space is
-[separable](values/separable.md), and
-[every continuous map to a Hausdorff space is constant](results/maps-to-hausdorff-constant.md).
+[separable](values/separable.md).
 
-The size of $X$ decides the rest. If $X$ is countable, the space is
-[second countable](values/second-countable.md), but
-[the only point joined to a point $x$ by a path is $x$ itself](results/path-components-points.md),
-so for infinite $X$ the space is [not path connected](values/not-path-connected.md).
-If $X$ is uncountable, the space is [not first countable](values/not-first-countable.md).
+The size of $X$ decides the countability properties and path connectedness. If
+$X$ is countable, the space is [second countable](values/second-countable.md),
+but [the only point joined to a point $x$ by a path is $x$ itself](results/path-components-points.md),
+so for infinite $X$ the space is [not path connected](values/not-path-connected.md). If
+$X$ is uncountable, the space is [not first countable](values/not-first-countable.md).
 Since [every injective map from a T₁ space is continuous](results/injective-maps-continuous.md),
-any injection of $[0, 1]$ is a path; so once $X$ has at least the cardinality of
-the continuum the space is [path connected](values/path-connected.md) and
-[locally path connected](values/locally-path-connected.md).
+any injection of $[0, 1]$ into $X$ is a path. So when $X$ has at least the
+cardinality of the continuum, the space is [path connected](values/path-connected.md)
+and [locally path connected](values/locally-path-connected.md). Thus a countably
+infinite set gives a second countable, connected, locally connected space with no
+nonconstant paths, and a set of the cardinality of the continuum gives a
+path connected, locally path connected space that is not first countable.

@@ -12,6 +12,7 @@ $f : X \to Y$ a continuous map. Then $f(x) = f(y)$ for all $x, y \in X$.
 
 ## Proof
 
-If $f(x) \ne f(y)$, choose disjoint open sets $V \ni f(x)$ and $W \ni f(y)$. Then
-$f^{-1}(V)$ and $f^{-1}(W)$ are disjoint nonempty open sets, which is impossible,
-since [any two nonempty open sets meet](open-sets-meet.md). $\blacksquare$
+Suppose $f(x) \ne f(y)$, and choose disjoint open sets $V \ni f(x)$ and
+$W \ni f(y)$. Then $f^{-1}(V)$ and $f^{-1}(W)$ are disjoint nonempty open sets,
+which is impossible, since [any two nonempty open sets meet](open-sets-meet.md).
+$\blacksquare$

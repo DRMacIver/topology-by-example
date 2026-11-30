@@ -24,19 +24,26 @@ $X$ is open. A space with this topology is a **discrete space**.
 
 ## Description
 
-Every [discrete](values/discrete.md) space is
+A [discrete space](values/discrete.md) is
 [metrizable](../../theorems/discrete-implies-metrizable.md) and
 [weakly locally compact](../../theorems/discrete-implies-weakly-locally-compact.md),
-so the separation axioms all hold. What distinguishes one discrete space from
-another is only the size of $X$. An infinite discrete space is
-[not finite](values/infinite.md), so it is not compact, since
+whatever the size of $X$. Only the cardinality of $X$ decides the global
+behaviour.
+
+If $X$ is infinite, the space is [not finite](values/infinite.md), and so it is
+not compact, since
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md).
-A countable discrete space is [countable](values/countable.md), so it is σ-compact
-and Lindelöf, since
+If $X$ is countable, the space is [countable](values/countable.md), and so it is
+σ-compact and Lindelöf, since
 [countable spaces are σ-compact](../../theorems/countable-implies-sigma-compact.md)
 and [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).
-An uncountable discrete space is [not countable](values/uncountable.md), so it
-does not have countable extent, since
+If $X$ is uncountable, the space is [not countable](values/uncountable.md). Then it
+does not have [countable extent](../../properties/countable-extent.md) (every
+closed discrete subset would be countable), since
 [discrete spaces with countable extent are countable](../../theorems/discrete-countable-extent-implies-countable.md),
 and so it is not Lindelöf, since
 [Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md).
+An uncountable discrete space is therefore a metrizable space that is not
+Lindelöf, and so, since
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md),
+not second countable.

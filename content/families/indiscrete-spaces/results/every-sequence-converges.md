@@ -12,5 +12,5 @@ in $X$ converges to every point of $X$.
 
 ## Proof
 
-The only neighbourhood of a point is $X$, and $f^{-1}(X) = I \in \mathcal{F}$.
+The only neighbourhood of any point is $X$, and $f^{-1}(X) = I \in \mathcal{F}$.
 $\blacksquare$

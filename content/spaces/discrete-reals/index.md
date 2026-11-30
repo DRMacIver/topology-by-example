@@ -19,14 +19,17 @@ forms:
 ---
 ## Definition
 
-An uncountable set with the discrete topology: every subset is open. The set
-$\mathbb{R}$ of real numbers with the discrete topology is an example.
+The space is the set $\mathbb{R}$ of real numbers with the discrete topology: every
+subset is open. Every uncountable discrete space has the properties listed here;
+the real line is the standard example.
 
 ## Description
 
-Being [discrete](../../families/discrete-spaces/values/discrete.md), it is metrizable, since
+Being [discrete](../../families/discrete-spaces/values/discrete.md), the space is
+metrizable, since
 [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).
-Being discrete and uncountable, it is [not Lindelöf](../../families/discrete-spaces/values/uncountable.md),
-and therefore, since
+Being discrete and uncountable, it is
+[not Lindelöf](../../families/discrete-spaces/values/uncountable.md), and
+therefore, since
 [second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md),
 not second countable. So a metrizable space need not be second countable.

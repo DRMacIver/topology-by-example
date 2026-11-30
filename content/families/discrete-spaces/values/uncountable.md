@@ -5,7 +5,7 @@ when: [uncountable]
 status: lean
 lean: not_countable
 ---
-The set $X$ is uncountable.
+The set $X$ is uncountable, that is, not countable.
 
 Being discrete and uncountable, the space does not have countable extent, since
 [discrete spaces with countable extent are countable](../../../theorems/discrete-countable-extent-implies-countable.md).

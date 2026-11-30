@@ -12,6 +12,7 @@ is $x$ itself.
 
 ## Proof
 
-The space is countable and [T₁](../values/t1.md), so this is the theorem that
+The space is countable and [T₁](../values/t1.md), so the claim is a case of the
+theorem that
 [in a countable T₁ space only equal points are joined by a path](../../../theorems/countable-t1-paths-constant.md).
 $\blacksquare$

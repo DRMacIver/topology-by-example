@@ -22,14 +22,18 @@ every subset is open. Every countably infinite discrete space is homeomorphic to
 
 ## Description
 
-The space is [discrete](../../families/discrete-spaces/values/discrete.md), so it is metrizable, since
+The space is [discrete](../../families/discrete-spaces/values/discrete.md), so it
+is metrizable, since
 [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md),
 and weakly locally compact, since
 [discrete spaces are weakly locally compact](../../theorems/discrete-implies-weakly-locally-compact.md).
-It is [countable](../../families/discrete-spaces/values/countable.md), so it is σ-compact and Lindelöf, since
+It is [countable](../../families/discrete-spaces/values/countable.md), so it is
+σ-compact and Lindelöf, since
 [countable spaces are σ-compact](../../theorems/countable-implies-sigma-compact.md)
 and [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).
-It is [infinite](../../families/discrete-spaces/values/infinite.md), so it is not compact, since
+It is [infinite](../../families/discrete-spaces/values/infinite.md), so it is not
+compact, since
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md),
 and therefore not countably compact, since
 [countably compact Lindelöf spaces are compact](../../theorems/lindelof-countably-compact-implies-compact.md).
+So a σ-compact, Lindelöf, metrizable space need not be compact.

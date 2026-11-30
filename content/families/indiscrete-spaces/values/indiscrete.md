@@ -4,7 +4,7 @@ value: true
 status: lean
 lean: instance
 ---
-By definition the only open sets are $\emptyset$ and $X$. $\blacksquare$
+The only open sets are $\emptyset$ and $X$, by definition. $\blacksquare$
 
 So the space is [path connected](../../../theorems/indiscrete-implies-path-connected.md),
 [locally path connected](../../../theorems/indiscrete-implies-locally-path-connected.md) and

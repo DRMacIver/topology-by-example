@@ -23,14 +23,18 @@ points has the same properties.
 
 ## Description
 
-The space is [finite](../../families/indiscrete-spaces/values/finite.md), so it is compact and second countable. It is
-[indiscrete](../../families/indiscrete-spaces/values/indiscrete.md) and [has two points](../../families/indiscrete-spaces/values/nontrivial.md), so it is not T₀,
-since [indiscrete T₀ spaces have at most one point](../../theorems/indiscrete-t0-implies-subsingleton.md):
+The space is [finite](../../families/indiscrete-spaces/values/finite.md), so it
+is compact and second countable. It is
+[indiscrete](../../families/indiscrete-spaces/values/indiscrete.md) and
+[has two points](../../families/indiscrete-spaces/values/nontrivial.md), so it is
+not T₀, since
+[indiscrete T₀ spaces have at most one point](../../theorems/indiscrete-t0-implies-subsingleton.md):
 no open set distinguishes its two points. Since
-[T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is not T₁, and so neither
+[T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is not T₁, and so it is neither
 [Hausdorff](../../theorems/t2-implies-t1.md) nor
 [Urysohn](../../theorems/urysohn-implies-t2.md), nor metrizable, since
 [metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md).
+
 Nevertheless it is
 [perfectly normal](../../theorems/indiscrete-perfectly-normal.md), being indiscrete, and so
 [completely normal](../../theorems/perfectly-normal-implies-completely-normal.md)
@@ -38,8 +42,10 @@ and [normal](../../theorems/completely-normal-implies-normal.md). It is also
 completely regular, since
 [perfectly normal spaces are R₀](../../theorems/perfectly-normal-implies-r0.md) and
 [normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md),
-and hence [regular](../../theorems/completely-regular-implies-regular.md). So none of the properties regular, completely regular,
-normal, completely normal and perfectly normal implies T₀.
+and hence [regular](../../theorems/completely-regular-implies-regular.md). So none
+of regularity, complete regularity, normality, complete normality and perfect
+normality implies T₀.
+
 Being indiscrete, it is
 [path connected](../../theorems/indiscrete-implies-path-connected.md),
 [locally path connected](../../theorems/indiscrete-implies-locally-path-connected.md)
@@ -47,5 +53,6 @@ and [zero-dimensional](../../theorems/indiscrete-implies-zero-dimensional.md), b
 is not totally disconnected, since
 [totally disconnected spaces are T₁](../../theorems/totally-disconnected-implies-t1.md).
 So zero-dimensionality does not imply total disconnectedness without T₀.
+
 [Every map into it is continuous](../../families/indiscrete-spaces/results/every-map-continuous.md), and
 [every sequence in it converges to both points](../../families/indiscrete-spaces/results/every-sequence-converges.md).

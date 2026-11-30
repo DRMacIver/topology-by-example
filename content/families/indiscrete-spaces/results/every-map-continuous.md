@@ -10,5 +10,5 @@ Let $Y$ be a topological space. Every map $f : Y \to X$ is continuous.
 
 ## Proof
 
-The preimages of the open sets $\emptyset$ and $X$ are $\emptyset$ and $Y$, which
-are open. $\blacksquare$
+The open sets of $X$ are $\emptyset$ and $X$, and their preimages are $\emptyset$
+and $Y$, which are open. $\blacksquare$

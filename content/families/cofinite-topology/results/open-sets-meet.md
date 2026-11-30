@@ -12,5 +12,6 @@ $U \cap V$ is nonempty.
 
 ## Proof
 
-The complements of $U$ and $V$ are finite, so the complement of $U \cap V$, their
-union, is finite. Since $X$ is infinite, $U \cap V$ is not empty. $\blacksquare$
+The complements of $U$ and $V$ are finite, so the complement of $U \cap V$, which
+is their union, is finite. Since $X$ is infinite, $U \cap V$ is not empty.
+$\blacksquare$
