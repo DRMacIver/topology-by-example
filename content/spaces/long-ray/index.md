@@ -54,7 +54,9 @@ separable. It is
 The [open long ray](../open-long-ray/index.md) is $L \setminus \{0\}$, and the
 [long line](../long-line/index.md) is two long rays joined at their least points. Neither is
 homeomorphic to $L$. The open long ray is [not countably compact](../open-long-ray/countably-compact.md),
-whereas $L$ is, being sequentially compact. Removing any point $p$ from the long line leaves the
-disjoint nonempty open sets $\{x : x < p\}$ and $\{x : x > p\}$, whereas removing $0$ from $L$ leaves
-the open long ray, which is [path connected](../open-long-ray/path-connected.md).
+whereas $L$ is, since [sequentially compact spaces are countably compact](../../theorems/sequentially-compact-implies-countably-compact.md).
+The long line has neither a least nor a greatest point, so removing any point $p$ from it leaves the
+union of the disjoint nonempty open sets $\{x : x < p\}$ and $\{x : x > p\}$, which is not connected
+and so [not path connected](../../theorems/path-connected-implies-connected.md). Removing $0$ from $L$
+leaves the open long ray, which is [path connected](../open-long-ray/path-connected.md).
 The [closed long ray](../closed-long-ray/index.md) is the one-point compactification of $L$.

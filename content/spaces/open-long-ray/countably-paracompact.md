@@ -9,10 +9,13 @@ to the sets
 $$C_\infty = \{x : x \ge r_1\}, \qquad C_n = [r_{n+3}, r_{n+1}] \quad (n \in \mathbb{N}),$$
 $$W_\infty = \{x : x > r_2\}, \qquad W_n = (r_{n+4}, r_n) \quad (n \in \mathbb{N}).$$
 
-*The sets $C_i$ are countably compact.* The ray $C_\infty$
-[is countably compact](results/rays-countably-compact.md). Each $C_n$ is a closed interval of the long
-ray lying in $M$, hence [homeomorphic to $[0, 1]$](../long-ray/results/closed-intervals-arcs.md) and
-compact.
+*The sets $C_i$ are countably compact.* Every sequence in the ray $C_\infty$
+[has a cluster point in it](results/rays-countably-compact.md), so the subspace $C_\infty$ is
+[countably compact](../../properties/countably-compact.md), in the sequence form. If countably many
+open sets of $M$ have a union containing $C_\infty$, their traces form a countable open cover of the
+subspace $C_\infty$, so finitely many of them cover $C_\infty$: this is the sense the theorem uses.
+Each $C_n$ is a closed interval of the long ray lying in $M$, hence
+[homeomorphic to $[0, 1]$](../long-ray/results/closed-intervals-arcs.md) and compact.
 
 *Each $W_i$ is open and contains $C_i$*, since $r_{n+4} < r_{n+3}$, $r_{n+1} < r_n$ and $r_2 < r_1$.
 

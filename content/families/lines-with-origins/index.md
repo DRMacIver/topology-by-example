@@ -34,9 +34,10 @@ forms:
 Let $I$ be a set. Take one copy $\mathbb{R} \times \{i\}$ of the real line for each $i \in I$, give
 their union $\mathbb{R} \times I$ the topology of the disjoint sum, and identify $(x, i)$ with
 $(x, j)$ whenever $x \ne 0$. The **line with origins indexed by $I$** is the quotient space. Write
-$[x, i]$ for the class of $(x, i)$. A point $x \ne 0$ of the line gives a single point
-$x = [x, i]$, whatever $i$; the point $0$ gives one point $0_i = [0, i]$ for each $i \in I$, the
-*origins*. So the space is the real line with $0$ replaced by the origins $0_i$, $i \in I$.
+$[x, i]$ for the class of $(x, i)$. If $I$ is empty, the space is empty. Otherwise a point $x \ne 0$
+of the line gives a single point $x = [x, i]$, whatever $i$, and the point $0$ gives one point
+$0_i = [0, i]$ for each $i \in I$, the *origins*. So the space is the real line with $0$ replaced by
+the origins $0_i$, $i \in I$.
 
 For $i \in I$ write $\varphi_i(x) = [x, i]$ for the copy of the line through the origin $0_i$. A
 set $U$ is open exactly when $\varphi_i^{-1}(U)$ is open in $\mathbb{R}$ for every $i$, since the

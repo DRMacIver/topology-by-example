@@ -25,7 +25,8 @@ example is $I = \mathbb{N}$.
 ## Description
 
 The space is still [second countable](../../families/lines-with-origins/values/second-countable.md).
-But all the origins lie in the closure of every neighbourhood of any one of them, while
+But [all the origins lie in the closure of every neighbourhood of any one of them](../../families/lines-with-origins/results/closure-contains-all-origins.md),
+while
 [a compact set contains only finitely many origins](../../families/lines-with-origins/results/compact-sets-contain-finitely-many-origins.md).
 So it is [not locally relatively compact](../../families/lines-with-origins/values/not-locally-relatively-compact.md)
 and [not countably paracompact](../../families/lines-with-origins/values/not-countably-paracompact.md),

@@ -18,14 +18,19 @@ every nonempty subset of $A \sqcup B$ with an upper bound has a least upper boun
 
 Let $S$ be nonempty with an upper bound $u$, and let $S_A = S \cap A$ and $S_B = S \cap B$.
 
-*Case $S_B \ne \emptyset$.* Then $u \in B$ (an element of $A$ lies below no element of $B$), so $S_B$
-is bounded above in $B$ and has a least upper bound $c$ in $B$. Every element of $S_A$ lies below $c$,
-so $c$ is an upper bound of $S$; any upper bound of $S$ lies in $B$ and bounds $S_B$, so it is at
-least $c$.
+*Case $S_B \ne \emptyset$.* Then $u \in B$, since every element of $A$ lies below every element of
+$B$ and so bounds no element of $S_B$. So $S_B$ is bounded above in $B$ and has a least upper bound
+$c$ in $B$. Every element of $S_A$ lies below $c$, so $c$ is an upper bound of $S$; any upper bound
+of $S$ lies in $B$ and bounds $S_B$, so it is at least $c$.
 
-*Case $S_B = \emptyset$ and $S_A$ bounded above in $A$.* Let $c$ be the least upper bound of $S_A$ in
-$A$. It bounds $S$; an upper bound in $B$ exceeds $c$, and an upper bound in $A$ bounds $S_A$, so it
-is at least $c$.
+*Case $S_B = \emptyset$ and $S_A$ bounded above in $A$.* Then $S_A = S$ is nonempty; let $c$ be its
+least upper bound in $A$. It bounds $S$; an upper bound in $B$ exceeds $c$, and an upper bound in $A$
+bounds $S_A$, so it is at least $c$.
 
 *Case $S_B = \emptyset$ and $S_A$ unbounded in $A$.* Then $0_B$ bounds $S$, and no element of $A$
 does, so every upper bound lies in $B$ and is at least $0_B$. $\blacksquare$
+
+The proof uses only the least upper bounds in $A$ and $B$ and the least element of $B$. The
+hypothesis on greatest lower bounds follows from the one on least upper bounds in any linear order:
+if $S$ is nonempty and has a lower bound, its set of lower bounds is nonempty and bounded above by
+any element of $S$, and its least upper bound is the greatest lower bound of $S$.

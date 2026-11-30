@@ -10,7 +10,8 @@ concerns:
 ## Statement
 
 Let $W$ be a linearly ordered set with a least element, in which every nonempty subset with an upper
-bound has a least upper bound, with its order topology. Let $W^\top = W \cup \{\top\}$ be $W$ with a new
+bound has a least upper bound and every nonempty subset has a greatest lower bound, with its order
+topology. Let $W^\top = W \cup \{\top\}$ be $W$ with a new
 greatest element $\top$ added, also with its order topology. Then there is a homeomorphism from the
 [one-point compactification](../operators/one-point-compactification.md) $W^*$ onto $W^\top$ that is the
 identity on $W$ and sends $\infty$ to $\top$.
