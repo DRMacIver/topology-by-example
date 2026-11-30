@@ -79,7 +79,7 @@ A first countable, countably compact space is sequentially compact, since
 [sequential countably compact spaces are sequentially compact](../theorems/sequential-countably-compact-implies-sequentially-compact.md).
 [Sequentially compact metrizable spaces are compact](../theorems/metrizable-sequentially-compact-implies-compact.md).
 
-Four relate the separation properties to the others or to each other.
+The remaining four relate the separation properties to the others or to each other.
 [Compact Hausdorff spaces are normal](../theorems/compact-t2-implies-normal.md),
 [regular Lindelöf spaces are normal](../theorems/regular-lindelof-implies-normal.md), and
 [first countable, countably compact Hausdorff spaces are regular](../theorems/first-countable-t2-countably-compact-implies-regular.md).
@@ -145,8 +145,8 @@ open problems do not touch.
 
 - Normality does not give regularity without Hausdorffness: the left ray topology is
   separable, first countable, countably compact and normal but not regular.
-- A separable, first countable, normal space need not be Lindelöf: the sum with the initial
-  part of the Franklin–Rajagopalan space is one.
+- A separable, first countable, normal space need not be Lindelöf: the sum of the initial
+  part of the Franklin–Rajagopalan space and the countably infinite discrete space is one.
 - Regularity can fail for a separable, countably compact Hausdorff space that is not first
   countable: the space with a point at infinity is one.
 - Normality can fail for a separable, countably compact, regular space that is not first

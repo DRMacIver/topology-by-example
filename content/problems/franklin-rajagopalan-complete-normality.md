@@ -85,7 +85,8 @@ normal under the [continuum hypothesis](../axioms/ch.md).
 
 *$\gamma\mathbb{N}$-spaces.* A $\gamma\mathbb{N}$-space is a locally compact Hausdorff space
 with a countable dense set of isolated points whose remaining points form a subspace
-homeomorphic to $\omega_1$. Every such space can be described by a sequence
+homeomorphic to $\omega_1$. It is reported in the literature, without proof, that every such
+space can be described by a sequence
 $(a_\alpha)_{\alpha < \omega_1}$ of infinite subsets of $\mathbb{N}$ with
 $a_\alpha \setminus a_\beta$ finite and $a_\beta \setminus a_\alpha$ infinite for
 $\alpha < \beta$, in the same way as $X$ is described by the sets $C_\alpha$. The initial
@@ -100,18 +101,21 @@ The *Open Colouring Axiom* states: for every separable metrizable space $S$ and 
 partition of the set of two-element subsets of $S$ into classes $K_0$ and $K_1$ such that the
 pairs $(x, y)$ with $\{x, y\} \in K_0$ form an open subset of $S \times S$, either some
 uncountable subset of $S$ has all its two-element subsets in $K_0$, or $S$ is the union of
-countably many sets each having all its two-element subsets in $K_1$. It follows from the
-Proper Forcing Axiom and is consistent with ZFC together with Martin's axiom and
-$\mathfrak{c} = \aleph_2$. Under it no $\gamma\mathbb{N}$-space is completely normal. So under
-the Open Colouring Axiom neither $X_1$ nor $X$ is completely normal.
+countably many sets each having all its two-element subsets in $K_1$. It is reported in the
+literature, and has not been checked here, that the axiom follows from the Proper Forcing
+Axiom, that it is consistent with ZFC together with Martin's axiom and
+$\mathfrak{c} = \aleph_2$, and that under it no $\gamma\mathbb{N}$-space is completely
+normal. So under the Open Colouring Axiom
+neither $X_1$ nor $X$ is completely normal.
 
-There is a model of Martin's axiom with $\mathfrak{c} \ge \aleph_2$ in which some
+The following are also reported in the literature and have not been checked here. There is
+a model of Martin's axiom with $\mathfrak{c} \ge \aleph_2$ in which some
 $\gamma\mathbb{N}$-space is completely normal. On the other hand there is, in ZFC, a sequence
 $(a_\alpha)$ whose $\gamma\mathbb{N}$-space has a subspace, the natural numbers together with
 the successor ordinals, that is not normal. And under Martin's axiom for $\aleph_1$ dense sets,
 whether the $\gamma\mathbb{N}$-space of a given sequence is completely normal is decided by a
 chain condition on partial orders built from that sequence. So whether a
-$\gamma\mathbb{N}$-space is completely normal depends on the sequence it is built from.
+$\gamma\mathbb{N}$-space is completely normal can depend on the sequence it is built from.
 
 ## The dependence on the tower
 
@@ -139,13 +143,14 @@ independent of ZFC, and the second has the answer no in that model, as under the
 Colouring Axiom and when $\mathfrak{c} < 2^{\aleph_1}$. Whether the answer to the second is
 no in ZFC is not known.
 
-*For $X$.* No model is known in which $X$ is completely normal for some tower. Write
+*For $X$.* No model is known to us in which $X$ is completely normal for some tower. Write
 $\mathfrak{p}$ for the least size of a family of infinite subsets of $\mathbb{N}$ whose
 finite subfamilies have infinite intersections but which has no infinite pseudo-intersection.
 A tower is such a family, so $\mathfrak{p} \le \mathfrak{t}$. Martin's axiom gives
 $\mathfrak{p} = \mathfrak{c}$, so in the model above $\mathfrak{t} = \mathfrak{c}$ and $X$ is
 not completely normal, by the bound $2^{\mathfrak{t}} \le \mathfrak{c}$. No model containing a
-completely normal $\gamma\mathbb{N}$-space is known in which $\mathfrak{p} = \aleph_1$. If
+completely normal $\gamma\mathbb{N}$-space is reported in the literature in which
+$\mathfrak{p} = \aleph_1$. If
 $\mathfrak{t} = \aleph_1$ then $\mathfrak{p} = \aleph_1$ and $X = X_1$ is a
 $\gamma\mathbb{N}$-space, so a model in which $X$ is completely normal and
 $\mathfrak{t} = \aleph_1$ would be such a model. A model in which $X$ is completely normal for

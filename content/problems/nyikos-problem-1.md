@@ -24,7 +24,7 @@ lean:
   - declaration: TopologyByExample.Slices.S3.exists_realises_open_of_ch
     statement: "Under the continuum hypothesis, some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact; and some space has the same properties except that it is not weakly locally compact."
   - declaration: TopologyByExample.Slices.S5.exists_realises_open_iff_nyikos_t2
-    statement: "Some space is first countable, separable, countably compact and regular but not compact if and only if some space is first countable, separable, countably compact and Hausdorff but not compact."
+    statement: "Some space has one of the four combinations of properties left open in the study of metrizability, normality and compactness (those that are first countable, separable, countably compact and regular but not compact) if and only if some space is first countable, separable, countably compact and Hausdorff but not compact."
   - declaration: TopologyByExample.Slices.S5.nyikos_separationQuotient
     statement: "If $X$ is first countable, separable, countably compact and regular but not compact, then the quotient of $X$ that identifies points with the same neighbourhoods is first countable, separable, countably compact and Hausdorff, and not compact."
   - declaration: TopologyByExample.Slices.S5.realises_sum_withTopology_bool_top_rowC
@@ -92,9 +92,9 @@ $\mathfrak{c} \le \aleph_2$: then
 $\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces
 $\mathfrak{t} = \aleph_1$ or $\mathfrak{b} = \mathfrak{c}$.
 
-*Not known.* The literature reports no model of ZFC without an example. Such a model
-would need $\mathfrak{t} > \aleph_1$ and $\mathfrak{b} < \mathfrak{c}$, and so
-$\mathfrak{c} \ge \aleph_3$. Whether an example exists in ZFC alone is open.
+*Not known.* Whether an example exists in ZFC alone is open; in particular no model of
+ZFC without an example is known. Such a model would need $\mathfrak{t} > \aleph_1$ and
+$\mathfrak{b} < \mathfrak{c}$, and so $\mathfrak{c} \ge \aleph_3$.
 
 *Normality.* The Franklin–Rajagopalan space is [normal](../spaces/franklin-rajagopalan-space/normal.md).
 Whether there is, in ZFC, an example that is not normal is a separate question from the

@@ -27,7 +27,7 @@ By the theorem that
 [in a regular space the union of a compact set and a clopen set can be separated from a disjoint closed set](../../theorems/compact-clopen-union-separated.md),
 there are disjoint open sets containing $A$ and $B$. $\blacksquare$
 
-Unlike in the Franklin–Rajagopalan space itself, the set $A$ need not be compact: if
+The set $A$ need not be compact: if
 $\mathfrak{t} \ne \aleph_1$, the set of natural numbers given by the result that
 [an infinite set of natural numbers meets each $C_\alpha$ in a finite set](results/pseudo-intersection.md)
 is closed, has no indices and is infinite and discrete.

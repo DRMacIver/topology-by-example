@@ -24,6 +24,9 @@ least element of the set of its upper bounds (which contains $\omega_1$), and a
 greatest lower bound, the least element of the set when it is nonempty, and $\omega_1$
 otherwise. So $\omega_1 + 1$ is compact, since
 [completely linearly orderable spaces are compact](../../../theorems/complete-linearly-orderable-implies-compact.md).
+The space $\omega_1$ is normal, being [linearly orderable](../linearly-orderable.md), since
+[linearly orderable spaces are completely normal](../../../theorems/linearly-orderable-implies-completely-normal.md)
+and [completely normal spaces are normal](../../../theorems/completely-normal-implies-normal.md).
 Thus a product of a normal space with a compact Hausdorff space need not be normal.
 
 This product is not the Tychonoff plank $(\omega_1 + 1) \times (\omega + 1)$. The same

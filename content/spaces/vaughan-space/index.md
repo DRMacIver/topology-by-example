@@ -9,15 +9,15 @@ lean:
   module: TopologyByExample.Spaces.VaughanSpace
 references:
   - {source: vaughan-1979, locator: "p. 339", note: "the space's properties, and earlier examples under additional axioms"}
-  - {source: vaughan-1979, locator: "pp. 340–341", note: "the construction by recursion on the countable ordinals, of which the space here is one instance"}
+  - {source: vaughan-1979, locator: "pp. 340–341", note: "the construction by recursion on the countable ordinals, which the definition here follows, making the choice of a clopen partition at each limit explicit"}
   - {source: vaughan-1979, locator: "pp. 341–342", note: "the proof that the space is not normal"}
-  - {source: vaughan-1979, locator: "p. 342, Remark", note: "a different space, obtained from this one by a construction of F. B. Jones, which is not completely regular"}
+  - {source: vaughan-1979, locator: "p. 342, Remark", note: "the remark, without proof, that a construction of F. B. Jones applied to the space gives a countably compact, first countable Hausdorff space that is not completely regular"}
 forms:
   subject: Vaughan's space
 ---
 ## Definition
 
-The space is one instance of Vaughan's construction, in which the topology is built by recursion on the countable ordinals and a partition into two clopen halves has to be chosen at each limit. Here a coherent sequence of finite-to-one functions makes all these choices at once, so that the topology can be written down directly.
+The definition follows Vaughan's construction, which builds the topology by recursion on the countable ordinals and chooses, at each limit, a partition of what has been built into two open and closed halves. Here a coherent sequence of finite-to-one functions makes all these choices at once, so that the topology can be written down directly.
 
 *Notation.* Every countable ordinal $\alpha$ is $0$, a successor or a limit; write
 $\alpha = \lambda + m$ with $\lambda$ zero or a limit and $m$ finite, and call $\alpha$
@@ -78,14 +78,10 @@ countably compact, since
 [ω-bounded spaces are countably compact](../../theorems/omega-bounded-implies-countably-compact.md).
 
 It is [not normal](normal.md): [the sets $H$ and $K$ are closed and disjoint](results/h-and-k-closed.md),
-but an open set containing either one contains, from some height on, uncountably many
-[columns](results/open-sets-contain-columns.md), and columns of the two kinds
-[interleave below a limit](../omega-one/results/interleaving-unbounded-sets.md). So
+but [an open set containing either one contains the part above a fixed height of uncountably many columns](results/open-sets-contain-columns.md),
+and [two unbounded sets of countable ordinals interleave below a limit](../omega-one/results/interleaving-unbounded-sets.md),
+so that the closures of any two such open sets meet at a point of a column over a limit. So
 countable compactness and first countability together do not give normality, even for a
 locally compact space. Since [compact Hausdorff spaces are normal](../../theorems/compact-t2-implies-normal.md),
 it is not compact, and then not separable, since
 [separable ω-bounded spaces are compact](../../theorems/separable-omega-bounded-implies-compact.md).
-
-It is not to be confused with a related space obtained from it by a construction of
-F. B. Jones, which is first countable, countably compact and regular but not completely
-regular.
