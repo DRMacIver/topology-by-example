@@ -1,7 +1,6 @@
 ---
 name: Discrete
 aliases: []
-role: secondary
 cross_ids:
   steen-seebach: discrete
   pi-base: P000052

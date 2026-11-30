@@ -1,7 +1,6 @@
 ---
 name: Limit point compact
 aliases: [weakly countably compact]
-role: secondary
 cross_ids:
   steen-seebach: weakly-countably-compact
   pi-base: P000021

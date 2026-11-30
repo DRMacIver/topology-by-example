@@ -1,0 +1,22 @@
+---
+name: Sequentially discrete
+aliases: []
+role: secondary
+cross_ids:
+  pi-base: P000167
+lean: TopologyByExample.SequentiallyDiscreteSpace X
+lean_invariant: TopologyByExample.Homeomorph.sequentiallyDiscreteSpace_iff
+definition_note:
+  note: >-
+    The prose definition is the single field of the class, so the two agree by unfolding.
+  lean: [TopologyByExample.sequentiallyDiscreteSpace_iff]
+forms:
+  adjective: sequentially discrete
+  predicate: is sequentially discrete
+  negation: is not sequentially discrete
+  plural: are sequentially discrete
+  plural_negation: are not sequentially discrete
+---
+## Definition
+
+TODO-BODY
