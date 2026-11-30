@@ -60,6 +60,7 @@ name: Huge member
 family: toy-family
 hypothesis: [huge]
 witness: {X: HugeToy}
+example: a huge toy set
 construction: base
 ---
 ## Definition
@@ -73,6 +74,7 @@ name: Plain member
 family: toy-family
 hypothesis: []
 witness: {X: PlainToy}
+example: a plain toy set
 construction: base
 ---
 ## Definition
@@ -208,11 +210,28 @@ def test_site_family_page(fam, tmp_path):
     assert 'href="../families/toy-family.html"' in spaces and 'href="../families/toy-family.html#m-mem-b"' in spaces
     index = json.loads((out / "static" / "search-index.js").read_text(encoding="utf-8")[len("window.TBX_SEARCH = "):-2])
     hrefs = {(x["k"], x["h"]) for x in index}
-    assert ("Space", "families/toy-family.html#m-mem-a") in hrefs
+    assert ("Space, in the family “Toy family”", "families/toy-family.html#m-mem-a") in hrefs
     assert ("Family of spaces", "families/toy-family.html") in hrefs
     # the result is cited from the member's description
     res = page[page.index('id="r-toy-result"'):]
     assert "Used in:" in res[:3000]
+    # the order: description, results, the members side by side, the family's values, the members
+    order = [page.index(f'id="{a}"') for a in ("results-h", "members-h", "values-h", "m-mem-a")]
+    assert order == sorted(order)
+    # each value headed by what it states, those for the whole family first
+    heads = re.findall(r'<h3 id="v-[a-z-]+-h">(.*?)</h3>', page, re.S)
+    assert [re.sub(r"<[^>]+>", "", h).strip() for h in heads] == ["Not gamma", "Alpha when \\(X\\) is big"]
+    # the members table: the condition beneath the name, set apart
+    assert re.search(r'Huge member</a> <span class="member-condition">.*?is huge</span></th>', table)
+    # a member's section leads with its condition, its example and how it differs from the others
+    sec = page[page.index('id="m-mem-a"'):page.index('id="m-mem-b"')]
+    assert "Stands for every space of the family such that" in sec and "a huge toy set" in sec
+    assert "Unlike Plain member, it is alpha and beta." in re.sub(r"<[^>]+>", "", sec)
+    assert sec.index("member-contrast") < sec.index('id="m-mem-a-row-h"') < sec.index('id="m-mem-a-details-h"')
+    # siblings are compared above, not among the spaces most like it
+    assert 'id="m-mem-a-similar-h"' not in sec or "#m-mem-b" not in sec[sec.index('id="m-mem-a-similar-h"'):]
+    # the description of the family, on the family's own page, is not listed as using a result
+    assert "the description of the family" not in page
 
 
 def test_publishing_build_leaves_out_unverified_family_values(fam, tmp_path):

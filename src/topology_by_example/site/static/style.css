@@ -556,6 +556,10 @@ table.matrix tr.family-row th { text-align: left; font-family: var(--sans); font
 table.matrix tr.member-row th[scope="row"] { padding-left: 1.25rem; }
 table.matrix tr.family-row th .family-label { position: sticky; left: 0.4rem; }
 ul.family-members { margin-top: 0.25rem; }
+/* a member's condition beneath its name (the members table's headers) or after it (the spaces list) */
+table.family-members thead .member-condition { display: block; margin-top: 0.2rem; font-weight: normal;
+  font-size: 0.85em; color: var(--muted); }
+.member-condition { color: var(--muted); }
 
 @media print {
   .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .grid-tools, .group-toggle, .prev-next { display: none !important; }

@@ -1,9 +1,10 @@
 ---
-name: Cofinite topology on the real line
-aliases: [finite complement topology on an uncountable set, cofinite topology on ℝ]
+name: Cofinite topology on a set of at least continuum size
+aliases: [cofinite topology on the real line, finite complement topology on an uncountable set, cofinite topology on ℝ]
 family: cofinite-topology
 hypothesis: [continuum]
 witness: {X: ℝ}
+example: "the real line $\\mathbb{R}$"
 witness_proofs:
   continuum: TopologyByExample.CofiniteReal.continuum_le
 cross_ids:
@@ -15,7 +16,7 @@ lean:
 references:
   - {source: steen-seebach-2e, locator: "Example 19", note: "as the finite complement topology on an uncountable set"}
 forms:
-  subject: the cofinite topology on the real line
+  subject: the cofinite topology on a set of at least continuum size
 ---
 ## Definition
 

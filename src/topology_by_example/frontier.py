@@ -1004,7 +1004,8 @@ def _annotate_sources(c: Content, an: Analysis, src: Sources) -> None:
                 mapped: dict[str, bool] = {}
                 clash = False
                 for p, v in lits:
-                    q = c.properties[p].cross_ids["pi-base"]
+                    q, positive = c.properties[p].pibase_literal  # a negated cross-id flips the value
+                    v = v == positive
                     clash |= mapped.get(q, v) != v
                     mapped[q] = v
                 if clash:
@@ -1116,7 +1117,7 @@ def _prioritise(c: Content, an: Analysis, src: Sources, pbi: _PiBaseIndex | None
     an.imported_pibase_theorems = imported
     if pbi is None:
         return
-    mapped_props = {pr.cross_ids.get("pi-base") for pr in c.properties.values()} - {None}
+    mapped_props = {pr.pibase_literal[0] for pr in c.properties.values() if pr.pibase_literal is not None}
     alone: Counter = Counter()
     used: Counter = Counter()
     sets: Counter = Counter()

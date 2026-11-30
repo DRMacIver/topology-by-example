@@ -17,24 +17,6 @@
 </div>
 
 {% set ms = site.members(rid) %}
-<section aria-labelledby="members-h">
-  <h2 id="members-h">The spaces of the family in the grid</h2>
-  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Rows where they differ are marked.</p>
-  {{ m.legend() }}
-  <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
-  <table class="detail family-members">
-    <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
-    <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col"><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a><br><span class="muted">{{ site.hypothesis_html(sid, root) }}</span></th>{% endfor %}</tr></thead>
-    <tbody>
-    {% for p, cells, differs in site.family_members_table(rid) %}
-      <tr{% if differs %} class="differs"{% endif %}><th scope="row">{{ site.link("property", p, root) }}{% if differs %} <span class="differs-mark">(differs)</span>{% endif %}</th>
-      {% for cell in cells %}<td><a href="#{{ site.anchor(cell.space, 'p-' ~ p) }}">{{ site.value_html(cell.value) }}</a>{{ site.witness_only_html(cell) }}</td>{% endfor %}</tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
-</section>
-
 {% if f.results %}
 <section aria-labelledby="results-h">
   <h2 id="results-h">Results</h2>
@@ -45,17 +27,36 @@
     {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
     {% if site.lean_href("result", r.key, root) %}<p class="how">{{ site.see_lean("result", r.key, root) }}</p>{% endif %}
     <div class="prose">{{ site.body(r.body, r.path, root, shift=2) }}</div>
-    {{ m.used_in(site.citations("result", r.key), rid) }}
+    {{ m.used_in(site.family_page_citations("result", r.key, rid), rid) }}
     {{ m.proof_references(r) }}
   </section>
   {% endfor %}
 </section>
 {% endif %}
 
+<section aria-labelledby="members-h">
+  <h2 id="members-h">The spaces of the family in the grid</h2>
+  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Rows where they differ are marked.</p>
+  {{ m.legend() }}
+  <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
+  <table class="detail family-members">
+    <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
+    <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col"><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a> <span class="member-condition">{{ site.hypothesis_html(sid, root) }}</span></th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for p, cells, differs in site.family_members_table(rid) %}
+      <tr{% if differs %} class="differs"{% endif %}><th scope="row">{{ site.link("property", p, root) }}{% if differs %} <span class="differs-mark">(differs)</span>{% endif %}</th>
+      {% for cell in cells %}<td><a href="#{{ site.anchor(cell.space, 'p-' ~ p) }}">{{ site.value_html(cell.value) }}</a>{{ site.witness_only_html(cell) }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
 {% if f.values %}
 <section aria-labelledby="values-h">
-  <h2 id="values-h">Properties of every space of the family</h2>
-  {% for v in f.values.values() %}{% set a = site.family_value_anchor(v.id) %}
+  <h2 id="values-h">Proved for the whole family</h2>
+  <p>Each of these holds for every space of the family, or for every one that satisfies the condition stated; the spaces above take their values from here.</p>
+  {% for v in site.family_values(rid) %}{% set a = site.family_value_anchor(v.id) %}
   <section class="cell-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
     <h3 id="{{ a }}-h">{{ site.family_value_heading(v, root) }} {{ site.draft_html(v.status) }}</h3>
     {% if site.lean_href("family-value", v.key, root) %}<p class="how">{{ site.see_lean("family-value", v.key, root) }}</p>{% endif %}

@@ -112,7 +112,7 @@ def make_big_content(root: Path, spaces: int = 230, properties: int = 44, theore
         if member >= 0:
             fid, m = f"toy-family-{member // members}", member % members
             _w(root / "spaces" / sid / "index.md",
-               f"---\nname: Toy member {s:03d}\nfamily: {fid}\nhypothesis: [c{m}]\nwitness: {{X: Kind{m}Toy}}\n"
+               f"---\nname: Toy member {s:03d}\nfamily: {fid}\nhypothesis: [c{m}]\nwitness: {{X: Kind{m}Toy}}\nexample: a toy set of kind {m}\n"
                f"construction: base\nforms: {{subject: the toy member {s:03d}}}\n---\nA synthetic member.\n")
             for p, v in vals.items():
                 if p == "p00":

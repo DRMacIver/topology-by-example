@@ -103,8 +103,9 @@ are not references.
 | `name` | display name |
 | `aliases` | list of other names |
 | `role` | `main` (the default) or `secondary`; see below |
-| `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
-| `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
+| `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`, or `"~P000000"` when the property is the *negation* of π-Base's (π-Base's value is then negated wherever it is compared, and the book--π-Base crosswalk must map the book id to that negated literal); `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
+| `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id (with `book_bundles`, that expression is the conjunction) |
+| `book_bundles` | optional: the properties the book builds into its notion, e.g. `[t2]` where the book defines the property for Hausdorff spaces only. The book's column is then this property *and* those: the grid compares the book's mark with the conjunction of our values (false if any is false, true if all are true, else unknown), so the book is not pinned as differing where it is right about its own notion; the Mathlib crosswalk's expression for the book id must be the conjunction of the Lean expressions (in any order), and the π-Base crosswalk's formula exactly this property's π-Base literal with the bundled properties'. Our own property stays unbundled (a terminology note in its body says what the book bundles) |
 | `forms` | required: the property's grammatical forms, which the site's generated sentences use (see "Grammatical forms") |
 | `lean_invariant` | optional: the Lean declaration proving the property invariant under homeomorphism, `∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y), P X ↔ P Y` with `e` its only explicit argument (the generated check states it at `X : Type u`, `Y : Type v`); the hand-written lemmas are in `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`. A characterisation induces clauses only for properties that have one (see "Characterisations") |
 | `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the generated check confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
@@ -422,10 +423,15 @@ links, cross-ids, problems' cells, the Lean check) with these extra fields:
 | `hypothesis` | required: a list of the family's conditions (`[]` for none) under which the **whole row** holds: the row is a claim about every parameter satisfying it |
 | `witness` | a Lean term for each parameter (`{X: ℕ}`); the member's Lean type is the family's `space` at the witness (so a member gives no `lean.type`; `lean` may only give `{module}`, where the witness's own Lean is) |
 | `witness_proofs` | optional: a Lean term proving that the witness satisfies a condition of the hypothesis (default `inferInstance`) |
+| `example` | required: the witness in words, a noun phrase for a reader that may carry TeX (`"the natural numbers $\\mathbb{N}$"`), shown as the member's example |
 
-`construction` must be `base`. Its name and body describe the member: a display name ("Cofinite
-topology on the real line"), a definition (which may say which spaces it stands for) and a
-description.
+`construction` must be `base`. Its name and body describe the member. **Names a member by what its
+row covers**, not by its example: "Cofinite topology on a countably infinite set", "Indiscrete space
+with at least two points", "Uncountable discrete space"; the familiar example's name goes in
+`aliases` (so that search finds it) and the example itself in `example`. `forms.subject` follows the
+name ("the cofinite topology on a countably infinite set"). Prose elsewhere may still link a specific
+space of the row by its own name ("the [two-point indiscrete space](…)"), which is one of the spaces the
+row stands for. The body: a definition (which spaces it stands for, and its example) and a description.
 
 **What a member's row means, and the two forms of a value.** The member *inherits* every family
 value whose `when` its hypothesis implies (through the conditions' `implies`, Lean-checked):
@@ -457,14 +463,20 @@ values are checked at its Lean type, as any space's.
 **Sources.** A member carries its own cross-ids (π-Base ids, book example numbers), and source
 comparison, the pinned differences and the book–π-Base crosswalk treat it as any space.
 
-**The site.** One page per family (`families/<id>.html`): the definition and description, the
-members' rows side by side (properties where they differ marked), the family's results (`r-<id>`)
-and values with their proofs (`v-<id>`), then a section per member (`m-<member>`), with what is
-specific to it: the hypothesis, its description, facts, results, its table of properties with
-reasons, and the proofs (every id prefixed: `m-<member>-p-<property>`). Members have no page of their
+**The site.** One page per family (`families/<id>.html`), in this order: the definition and
+description; the family's results (`r-<id>`; their "Used in" lines leave out the description just
+above); the members' rows side by side (each column headed by the member's name with its condition
+beneath; properties where they differ marked); the family's values with their proofs (`v-<id>`), those
+for every parameter first, each headed by what it states from the property's forms ("Not countable
+when $X$ is uncountable"); then a section per member (`m-<member>`), leading with what is specific to
+it: the condition it stands for, its example, and how it differs from each other member ("Unlike …,
+it is second countable and separable"), then its table of properties with reasons, its description,
+facts, results and proofs (every id prefixed: `m-<member>-p-<property>`). Its "Spaces most like this
+one" leaves out the other members, compared above. Members have no page of their
 own: every link to a member, or to one of its values or results, goes to its section of the family
 page. The grid shows a heading row for each family above its members, the spaces list lists the
-family once with its members beneath, and search finds both. A publishing build lists a family when
+family once with its members beneath (each with its example), and search finds both (a member as
+"Space, in the family …"). A publishing build lists a family when
 it lists one of its members, and shows only its Lean-verified values and results.
 
 ### Adding a family or a member
@@ -472,7 +484,7 @@ it lists one of its members, and shows only its Lean-verified values and results
 A new family and its members are prepared outside `content/` like any new space ("Adding a space"
 below): `uv run tools/new_space.py <family-id> --new-family --name "…" [--parameters "a set $X$"]`
 writes `staging/families/<family-id>/index.md` (to fill in) and a Lean stub for the family's theory in
-`Wip/`; `uv run tools/new_space.py <id> --family <family-id> --hypothesis c,d --witness X=ℕ [--pibase
+`Wip/`; `uv run tools/new_space.py <id> --family <family-id> --hypothesis c,d --witness X=ℕ --example "…" [--pibase
 S…] [--book N]` writes a member (of a family in `content/` or staged). `--check` on a member checks it
 together with its staged family, and `--promote` moves both into `content/` (a family never joins
 without a member). Before adding a member for a source space, check whether an existing member's
@@ -508,8 +520,12 @@ must be determined (asserted or derived) or recorded as an explicit `unknown`. E
 is only a claim, so this applies to every cell, not just those the sources leave open.
 
 `content grid` shows every cell: value, derivation, status, and what the sources say (π-Base's
-asserted or deduced value through the cross-ids; the book's merged chart value through the
-example numbers and property id). Those source values are derived from `data/` at check
+asserted or deduced value through the cross-ids, negated for a negated cross-id; the book's merged
+chart value through the example numbers and property id, compared with our value and those of the
+property's `book_bundles`). **A book dash** (the book marks the property inapplicable to the space)
+is read as false, by the rule that a property that only makes sense for a subclass of spaces is false
+outside it: it is flagged only where we say true. This is a rule of comparison only: the book layer
+keeps its dashes as printed. Those source values are derived from `data/` at check
 time, never copied here. A cell where a source disagrees with us, or has a value where we have
 `unknown`, is flagged; flagged cells, and the slice differences from π-Base, must equal the
 pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a note).

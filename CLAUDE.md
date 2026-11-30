@@ -116,7 +116,7 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
   `content/`, so the shared check passes meanwhile) with a Lean stub in `lean/TopologyByExample/Wip/`, check it
   on a copy of `content/`, and `git mv` it into `content/spaces/` when complete (`topology_by_example.staging`;
-  workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=…` scaffolds a
+  workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=… --example "…"` scaffolds a
   member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
   `content/families/` with its first member.
 
@@ -335,7 +335,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   conditions on them with Lean-checked implications, and the Lean `binders` and `space`;
   `values/<slug>.md`, a value for every parameter satisfying its `when` conditions; `results/`, as for a
   space). A **member** is a space with `family`, `hypothesis` (conditions under which its whole row
-  holds) and `witness` (Lean terms for the parameters; its Lean type is the family's space there); it
+  holds), `witness` (Lean terms for the parameters; its Lean type is the family's space there) and `example`
+  (the witness in words, for the reader); it
   inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
   its own value files hold for the witness only (`content.witness_only`, `Cell.witness_only`), and the
   generated check proves each inherited value for every parameter of the hypothesis and that the witness
@@ -400,7 +401,11 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   first; a new main property must be added there), then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
   (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason.
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
-  by `content grid`, derived from `data/` at check time and never copied into `content/`. Every
+  by `content grid`, derived from `data/` at check time and never copied into `content/`. Comparison rules: a
+  property's `pi-base: "~P…"` cross-id negates π-Base's value; `book_bundles: [t2]` makes the book's mark compare
+  with our value *and* the bundled properties' (the crosswalks then record the conjunction); a book dash reads as
+  false (a property of a subclass of spaces is false outside it), flagged only where we say true. The book layer
+  itself is never changed. Every
   cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
   pinned with a note in `data/crosswalks/content--sources/differences.yaml`; the check fails on
   any unpinned or stale entry.
@@ -460,10 +465,12 @@ impossible only if its example/theorems are Lean-verified; otherwise it is *expe
 not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
 or cell is expected or open, except a row that is open because a recorded open problem asks about it. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
-127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition, the
-members' rows side by side with the differing properties marked, the family's results `r-<id>` and values `v-<id>`
-with proofs, then a section per member `m-<member>` holding everything a space page has, every id prefixed
-`m-<member>-`); members have no page, and every link to a member (or its values and results) goes to its section
+127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition and
+description, the family's results `r-<id>`, the members' rows side by side with the differing properties marked,
+the family's values `v-<id>` with proofs, each headed by what it states, then a section per member `m-<member>`
+leading with its condition, its `example` and how it differs from the other members, then everything a space page
+has, every id prefixed `m-<member>-`). A member is named by what its row covers ("Indiscrete space with at least
+two points"), its familiar example's name an alias; members have no page, and every link to a member (or its values and results) goes to its section
 (`Site.href`, `Site.anchor`). The grid has a heading row per family above its members, the spaces list gives the
 family once with its members beneath, and search finds both. Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
@@ -717,7 +724,7 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   `PerfectlyNormalSpace`; `content/slices/separation.md`, Lean name `S4`). Unbundled definitions: regular,
   completely regular and the normality properties assume no T₁. Ten clauses (seven implications and three
   chains through the secondary property R₀ and Urysohn's lemma), 19 of 512 combinations, ten basic examples
-  (among them Mysior's space, the two-point indiscrete space, the cofinite naturals and a countable Hausdorff
+  (among them Mysior's space, the indiscrete space with at least two points, the cofinite naturals and a countable Hausdorff
   non-Urysohn space), all in ZFC. Its eight new properties are main, so the grid settles them on every space;
   the cells it cannot settle are asked by open problems (below). Research and parcels in `notes/separation-study/`.
 - **Fifth study (metrizability, normality and compactness, published):** Hausdorff, regular, normal, first
@@ -789,7 +796,7 @@ uv run python -m topology_by_example.remaining --all           # progress report
 uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
 uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
 uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
-uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ   # scaffold a member of a family
+uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ --example "the natural numbers"   # a member
 uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
 uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only

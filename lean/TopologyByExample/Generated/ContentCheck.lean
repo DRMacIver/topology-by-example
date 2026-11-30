@@ -932,9 +932,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
     not_countable
 -- indiscrete-spaces: Indiscrete spaces
 noncomputable example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] : TopologicalSpace (X) := inferInstance
--- Family value indiscrete-spaces/finite: finite = true when finite
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] :
-    Finite X :=
+-- Family value indiscrete-spaces/compact: compact = true
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    CompactSpace X :=
     inferInstance
 -- Family value indiscrete-spaces/indiscrete: indiscrete = true
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
@@ -948,6 +948,10 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) :=
     not_subsingleton X
+-- Family value indiscrete-spaces/second-countable: second-countable = true
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    SecondCountableTopology X :=
+    inferInstance
 -- Result indiscrete-spaces/open-sets: The open sets
 noncomputable example := @TopologyByExample.IndiscreteTopology.isOpen_iff
 assert_standard_axioms TopologyByExample.IndiscreteTopology.isOpen_iff
@@ -1109,29 +1113,31 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(Countable X) := by
   exact not_countable
--- member indiscrete-pair of indiscrete-spaces: hypothesis finite, nontrivial; witness X := WithTopology Bool ⊤
+-- member indiscrete-pair of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology Bool ⊤
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
 noncomputable example : IndiscreteTopology (WithTopology Bool ⊤) := inferInstance
-example : Finite (WithTopology Bool ⊤) :=
-    inferInstance
 example : Nontrivial (WithTopology Bool ⊤) :=
     inferInstance
--- indiscrete-pair: finite = true, from indiscrete-spaces/finite, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    Finite X := by
+-- indiscrete-pair: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
   exact inferInstance
 -- indiscrete-pair: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
     IndiscreteTopology X := by
   exact inferInstance
 -- indiscrete-pair: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
     Nonempty X := by
   exact inferInstance
 -- indiscrete-pair: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
+-- indiscrete-pair: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
 
 /-! ## Theorems with status `lean` -/
 

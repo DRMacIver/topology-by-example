@@ -6,15 +6,40 @@
 {% set h3 = "h4" if member else "h3" %}
 {% set shift = 3 if member else 2 %}
 {% macro A(x) %}{{ site.anchor(rid, x) }}{% endmacro %}
+{% macro row_table() %}
+<section aria-labelledby="{{ A('row-h') }}">
+  <{{ h2 }} id="{{ A('row-h') }}">Properties</{{ h2 }}>
+  {{ m.legend() }}
+  <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
+  <table class="detail">
+    <caption id="{{ A('row-cap') }}">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
+    <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
+    <tbody>
+    {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}
+      <tr><th scope="row"><a href="#{{ A('p-' ~ p) }}">{{ site.name("property", p) }}</a></th>
+      <td>{{ site.value_html(cell.value) }}</td>
+      <td>{{ m.how(cell, true) }}{{ site.witness_only_html(cell) }}</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+{% endmacro %}
 {% if sp.aliases %}<p class="aliases">Also: {% for a in sp.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% if sp.operator or sp.requires or member %}
 <dl class="facts">
-  {% if member %}<div><dt>Every space of the family with</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>{% endif %}
+  {% if member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>
+  {% if sp.example %}<div><dt>Example</dt><dd>{{ site.renderer.inline(sp.example, rid) }}</dd></div>{% endif %}{% endif %}
   {% if sp.operator %}<div><dt>Construction</dt><dd>{{ site.link("operator", sp.operator, root) }} of {% for a in sp.args %}{{ site.link("space", a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}: {{ site.expr_html((sp.operator, sp.args), root) }}</dd></div>{% endif %}
   {% if sp.requires %}<div><dt>Assumes</dt><dd>{% for a in sp.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 {% endif %}
 {% if site.lean_href("space", rid, root) %}<p class="see-lean-line">{{ site.see_lean("space", rid, root) }}</p>{% endif %}
+{% if member %}
+{% set contrast = site.member_contrast(rid, root) %}
+{% if contrast %}<p class="member-contrast">{% for o, pred in contrast %}Unlike {{ site.space_subject_link(o, root) }}, it {{ pred }}.{% if not loop.last %} {% endif %}{% endfor %}</p>{% endif %}
+{{ row_table() }}
+{% endif %}
 
 <div class="prose">
 {{ site.body(sp.body, sp.path, root, shift=(1 if member else 0)) }}
@@ -56,23 +81,7 @@
 </section>
 {% endif %}
 
-<section aria-labelledby="{{ A('row-h') }}">
-  <{{ h2 }} id="{{ A('row-h') }}">Properties</{{ h2 }}>
-  {{ m.legend() }}
-  <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
-  <table class="detail">
-    <caption id="{{ A('row-cap') }}">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
-    <thead><tr><th scope="col">Property</th><th scope="col">Value</th><th scope="col">How</th></tr></thead>
-    <tbody>
-    {% for p in site.property_order %}{% set cell = site.cell[(rid, p)] %}
-      <tr><th scope="row"><a href="#{{ A('p-' ~ p) }}">{{ site.name("property", p) }}</a></th>
-      <td>{{ site.value_html(cell.value) }}</td>
-      <td>{{ m.how(cell, true) }}{{ site.witness_only_html(cell) }}</td></tr>
-    {% endfor %}
-    </tbody>
-  </table>
-  </div>
-</section>
+{% if not member %}{{ row_table() }}{% endif %}
 
 <section aria-labelledby="{{ A('details-h') }}">
   <{{ h2 }} id="{{ A('details-h') }}">Proofs</{{ h2 }}>
@@ -126,7 +135,7 @@
 {% if sim %}
 <section aria-labelledby="{{ A('similar-h') }}">
   <{{ h2 }} id="{{ A('similar-h') }}">Spaces most like this one</{{ h2 }}>
-  <p>The spaces whose values in the table above differ from this space’s in the fewest properties.</p>
+  <p>The spaces whose values in the table above differ from this space’s in the fewest properties{% if member %} (the other spaces of its family are compared above){% endif %}.</p>
   <ul class="similar">{% for o, diff in sim %}<li>{{ site.link("space", o, root) }}: {{ site.difference_html(diff, root) }}.</li>{% endfor %}</ul>
 </section>
 {% endif %}

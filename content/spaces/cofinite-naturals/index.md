@@ -1,9 +1,10 @@
 ---
-name: Cofinite topology on the natural numbers
-aliases: [finite complement topology on a countable set, cofinite topology on ℕ]
+name: Cofinite topology on a countably infinite set
+aliases: [cofinite topology on the natural numbers, finite complement topology on a countable set, cofinite topology on ℕ]
 family: cofinite-topology
 hypothesis: [countable, infinite]
 witness: {X: ℕ}
+example: "the natural numbers $\\mathbb{N}$"
 cross_ids:
   steen-seebach: [18]
   pi-base: S000015
@@ -13,7 +14,7 @@ lean:
 references:
   - {source: steen-seebach-2e, locator: "Example 18", note: "as the finite complement topology on a countable space"}
 forms:
-  subject: the cofinite topology on the natural numbers
+  subject: the cofinite topology on a countably infinite set
 ---
 ## Definition
 

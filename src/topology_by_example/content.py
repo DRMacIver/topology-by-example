@@ -59,7 +59,7 @@ ROLES = ("main", "secondary")
 BOOKS = ("steen-seebach-2e",)
 
 PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
-                           "lean_invariant"})
+                           "lean_invariant", "book_bundles"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -78,7 +78,7 @@ SPACE_FORM_KEYS = frozenset({"subject"})
 DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references",
-                        "forms", "family", "hypothesis", "witness", "witness_proofs"})
+                        "forms", "family", "hypothesis", "witness", "witness_proofs", "example"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
 #: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), a
@@ -275,10 +275,28 @@ class Property:
     #: ``∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y], X ≃ₜ Y → (P X ↔ P Y)`` (checked by the
     #: generated file); a characterisation induces clauses only for properties that have one
     lean_invariant: str | None = None
+    #: properties the book builds into its notion (its column is this property *and* these, e.g.
+    #: ``[t2]`` for a property the book defines for Hausdorff spaces only): the book's mark is
+    #: compared with the conjunction, and the crosswalks' records for the book's property with it
+    book_bundles: tuple[str, ...] = ()
 
     @property
     def main(self) -> bool:
         return self.role == "main"
+
+    @property
+    def pibase_literal(self) -> tuple[str, bool] | None:
+        """The π-Base literal this property is: ``("P000056", True)`` for ``pi-base: P000056``,
+        ``("P000056", False)`` for a negated cross-id ``pi-base: "~P000056"`` (the property is the
+        negation of π-Base's); None without one."""
+        return pibase_literal(self.cross_ids.get("pi-base"))
+
+
+def pibase_literal(x: Any) -> tuple[str, bool] | None:
+    """A property's π-Base cross-id as a literal (see :attr:`Property.pibase_literal`)."""
+    if not isinstance(x, str):
+        return None
+    return (x[1:], False) if x.startswith("~") else (x, True)
 
 
 @dataclass
@@ -440,6 +458,9 @@ class Space:
     #: for a member: a Lean proof that the witness satisfies a condition of the hypothesis (condition
     #: id -> term; default ``inferInstance``)
     witness_proofs: dict[str, str] = field(default_factory=dict)
+    #: for a member: the example its row is checked at (the witness), in words for a reader, a noun
+    #: phrase that may carry TeX ("the natural numbers $\\mathbb{N}$")
+    example: str | None = None
 
 
 @dataclass(frozen=True)
@@ -997,6 +1018,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
             _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
+            tuple(_str_list(meta, "book_bundles")),
         )
 
     def op(oid, meta, body, path):
@@ -1685,7 +1707,7 @@ def _load_space(c: Content, d: Path) -> None:
                 raise _Bad("a member states its 'hypothesis' (a list of the family's conditions; [] for none)")
             hypothesis = _str_list(meta, "hypothesis")
         else:
-            for k in ("hypothesis", "witness", "witness_proofs"):
+            for k in ("hypothesis", "witness", "witness_proofs", "example"):
                 if k in meta:
                     raise _Bad(f"{k!r} is for a member of a family (give 'family')")
             witness, proofs, hypothesis = {}, {}, ()
@@ -1704,7 +1726,8 @@ def _load_space(c: Content, d: Path) -> None:
         sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
                    operator, args, _str_list(meta, "requires"), lean, body, index,
                    references=_references(meta), conditions=conds, subject=_space_subject(meta),
-                   family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs))
+                   family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs),
+                   example=_str(meta, "example", required=False))
     except _Bad as exc:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
@@ -2401,6 +2424,42 @@ def _status_problems(where: str, status: str | None, lean: str | None, proof: st
         problems.append(f"{where}: 'lean_proof' only goes with status lean")
 
 
+def _conjuncts(expr: str) -> list[str]:
+    """The top-level conjuncts of a Lean proposition ``A ∧ B ∧ C`` (outside brackets)."""
+    out, depth, cur = [], 0, ""
+    i = 0
+    while i < len(expr):
+        ch = expr[i]
+        if ch in "([{⟨":
+            depth += 1
+        elif ch in ")]}⟩":
+            depth -= 1
+        if depth == 0 and ch == "∧":
+            out.append(cur.strip())
+            cur = ""
+        else:
+            cur += ch
+        i += 1
+    out.append(cur.strip())
+    return out
+
+
+def book_expression_matches(c: Content, p: Property, expression: str | None) -> bool:
+    """Is the Mathlib crosswalk's ``expression`` for the book's notion of ``p`` our property's Lean
+    expression, or, for a property with ``book_bundles``, its conjunction with the bundled
+    properties' (in any order; our expression may itself be a conjunction)?"""
+    if expression is None or p.lean is None:
+        return expression == p.lean
+    if not p.book_bundles:
+        return expression == p.lean
+    want = _conjuncts(p.lean)
+    for q in p.book_bundles:
+        if q not in c.properties or c.properties[q].lean is None:
+            return False
+        want += _conjuncts(c.properties[q].lean)
+    return sorted(_conjuncts(expression)) == sorted(want)
+
+
 def validate_content(c: Content, refs: References | None = None) -> list[str]:
     """Every problem with the content (empty when valid). Cross-ids are checked against ``refs``
     where given."""
@@ -2433,24 +2492,42 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         if book is not None and refs.book_properties is not None:
             if not any(book in ids for ids in refs.book_properties.values()):
                 problems.append(f"{where}: steen-seebach property {book!r} is not in the book's properties.yaml")
+        for q in p.book_bundles:
+            if q == pid or q not in c.properties:
+                problems.append(f"{where}: book_bundles names {q!r}, which is not another property")
+        if p.book_bundles and book is None:
+            problems.append(f"{where}: book_bundles says what the book's column bundles, but there is no book cross-id")
         pb = x.get("pi-base")
+        lit = p.pibase_literal
         if pb is not None:
-            if not isinstance(pb, str) or not PIBASE_P_RE.match(pb):
-                problems.append(f"{where}: pi-base id {pb!r} is not of the form P000000")
-            elif refs.pibase is not None and pb not in refs.pibase.properties:
-                problems.append(f"{where}: pi-base property {pb} is not in the snapshot")
-            if book is not None and refs.pibase_crosswalk is not None:
+            if not isinstance(pb, str) or not PIBASE_P_RE.match(pb.removeprefix("~")):
+                problems.append(f"{where}: pi-base id {pb!r} is not of the form P000000 (or ~P000000, negated)")
+                lit = None
+            elif refs.pibase is not None and lit[0] not in refs.pibase.properties:
+                problems.append(f"{where}: pi-base property {lit[0]} is not in the snapshot")
+            if lit is not None and book is not None and refs.pibase_crosswalk is not None:
+                # the crosswalk records the book's notion: this property's literal and the bundled ones'
+                want = {lit}
+                for q in p.book_bundles:
+                    ql = c.properties[q].pibase_literal if q in c.properties else None
+                    if ql is None:
+                        problems.append(f"{where}: the bundled property {q!r} has no pi-base cross-id")
+                    else:
+                        want.add(ql)
                 m = refs.pibase_crosswalk.properties.get(book)
-                if m is None or [q for q, _ in m.pibase] != [pb] or not all(v for _, v in m.pibase):
-                    problems.append(f"{where}: the book--pi-Base crosswalk does not map {book!r} to exactly {pb}")
+                shown = " ∧ ".join(("" if v else "~") + u for u, v in sorted(want))
+                if m is None or len(m.pibase) != len(want) or set(m.pibase) != want:
+                    problems.append(f"{where}: the book--pi-Base crosswalk does not map {book!r} to exactly {shown}")
         ml = x.get("mathlib")
         if ml is not None and mdecls is not None:
             if ml not in mdecls:
                 problems.append(f"{where}: Mathlib declaration {ml!r} is not recorded in the Mathlib crosswalk")
             if book is not None:
                 m = refs.mathlib_crosswalk.properties.get(book)
-                if m is None or m.expression != p.lean:
-                    problems.append(f"{where}: lean {p.lean!r} differs from the Mathlib crosswalk's expression "
+                if m is None or not book_expression_matches(c, p, m.expression):
+                    want = " ∧ ".join([p.lean or "?"] + [c.properties[q].lean or "?" for q in p.book_bundles
+                                                         if q in c.properties])
+                    problems.append(f"{where}: lean {want!r} differs from the Mathlib crosswalk's expression "
                                     f"for {book!r} ({None if m is None else m.expression!r})")
         if p.lean is not None and not re.search(r"(?<![\w.'])X(?![\w'])", p.lean):
             problems.append(f"{where}: lean expression {p.lean!r} does not mention the space variable X")
@@ -2938,6 +3015,9 @@ def family_problems(c: Content, refs: References | None = None) -> list[str]:
             continue
         if sp.operator is not None:
             out.append(f"{where}: a member of a family is a base space (construction: base)")
+        if sp.example is None:
+            out.append(f"{where}: a member names its example ('example': the witness in words, e.g. "
+                       "\"the natural numbers $\\mathbb{N}$\")")
         for x in sp.hypothesis:
             if x not in f.conditions:
                 out.append(f"{where}: hypothesis names unknown condition {x!r} of {f.id}")
@@ -3167,16 +3247,17 @@ class Cell:
 
 def _pibase_value(refs: References, sp: Space, p: Property, deductions: dict) -> Any:
     pb = refs.pibase
-    s, q = sp.cross_ids.get("pi-base"), p.cross_ids.get("pi-base")
-    if pb is None or s is None or q is None or s not in pb.spaces:
+    s, lit = sp.cross_ids.get("pi-base"), p.pibase_literal
+    if pb is None or s is None or lit is None or s not in pb.spaces:
         return None
+    q, positive = lit
     if s not in deductions:
         deductions[s] = pb.deduce(s)
     d = deductions[s]
     v = d.values.get(q)
     if v is None:
         return {"value": "unknown"}
-    return {"value": "true" if v else "false", "asserted": q in pb.asserted(s)}
+    return {"value": "true" if v == positive else "false", "asserted": q in pb.asserted(s)}
 
 
 def book_claims() -> dict[str, dict[tuple[int, str], Any]]:
@@ -3228,7 +3309,7 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                             continue
                         bv = _BOOK_VALUE.get(str(m.status), str(m.status))
                         sources[f"{edition}#{n}"] = {"value": bv, "marks": dict(m.marks)}
-                        _flag(f"{edition}#{n}", bv, value, flags)
+                        _flag_book(f"{edition}#{n}", bv, book_notion(c, row, p, value), flags)
             if value == "unknown" and not recorded_unknown:
                 flags.append("unrecorded unknown")
             cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags,
@@ -3266,6 +3347,32 @@ def all_facts(c: Content) -> list[Cell]:
     """:func:`facts` of every space, in content order (for looking up the premises of derivations
     that pass through secondary properties, together with :func:`grid`)."""
     return [x for sid in c.spaces for x in facts(c, sid)]
+
+
+def book_notion(c: Content, row: Any, p: Property, value: str) -> str:
+    """Our value of the book's notion of ``p``: ``value`` itself, or, for a property with
+    ``book_bundles``, its conjunction with the bundled properties' values in ``row`` (false if any is
+    false, true if all are true, else unknown)."""
+    if not p.book_bundles:
+        return value
+    vals = [value]
+    for q in p.book_bundles:
+        d = row.derivations.get(q)
+        vals.append("unknown" if d is None else ("true" if d.value else "false"))
+    if "false" in vals:
+        return "false"
+    return "true" if all(v == "true" for v in vals) else "unknown"
+
+
+def _flag_book(source: str, theirs: str, ours: str, flags: list[str]) -> None:
+    """As :func:`_flag`, for the book, whose dash (the property is inapplicable to the space) is read
+    as false: a property that only makes sense for a subclass of spaces is false outside it. So a dash
+    is flagged only where we say true."""
+    if theirs == "inapplicable":
+        if ours == "true":
+            flags.append(f"{source} says inapplicable (so false), we say true")
+        return
+    _flag(source, theirs, ours, flags)
 
 
 def _flag(source: str, theirs: str, ours: str, flags: list[str]) -> None:

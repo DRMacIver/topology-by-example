@@ -127,8 +127,9 @@ def implied_references(record: Any, ctx: ReferenceContext) -> list[Reference]:
         book = x.get("steen-seebach")
         if book is not None and book in ctx.definition_pages:
             out.append(Reference(BOOK_2E, f"p. {ctx.definition_pages[book]}", "definition"))
-        if x.get("pi-base"):
-            out.append(Reference(PIBASE, x["pi-base"]))
+        if record.pibase_literal is not None:
+            # a negated cross-id (~P…) still cites π-Base's property
+            out.append(Reference(PIBASE, record.pibase_literal[0]))
     elif isinstance(record, Space):
         for n in x.get("steen-seebach") or []:
             out.append(Reference(BOOK_2E, f"Example {n}"))

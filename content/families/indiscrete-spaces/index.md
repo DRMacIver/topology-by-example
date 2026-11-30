@@ -3,7 +3,6 @@ name: Indiscrete spaces
 aliases: [indiscrete topology, trivial topology]
 parameters: a set $X$
 conditions:
-  - {id: finite, statement: "$X$ is finite", lean: Finite X}
   - {id: nontrivial, statement: "$X$ has at least two points", lean: Nontrivial X}
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [IndiscreteTopology X]"

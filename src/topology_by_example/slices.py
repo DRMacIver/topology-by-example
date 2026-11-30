@@ -863,11 +863,11 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
     def diff(kind: str, subject: str, ours: Any, theirs: Any) -> None:
         out.append({"slice": s.id, "source": "pi-base", "kind": kind, "subject": subject, "ours": ours, "theirs": theirs})
 
-    pids = [c.properties[p].cross_ids.get("pi-base") for p in s.properties]
-    if any(q is None for q in pids):
+    lits = [c.properties[p].pibase_literal for p in s.properties]
+    if any(x is None for x in lits):
         diff("columns", s.id, "all properties", "some property has no pi-base cross-id")
         return out
-    proj = project(pb.theorem_list(), [Atom(q, True) for q in pids])
+    proj = project(pb.theorem_list(), [Atom(q, v) for q, v in lits])
     ours = consistent_rows(c, s)
     if sorted(proj.consistent) != ours:
         only_ours = sorted(set(ours) - set(proj.consistent))
@@ -884,7 +884,7 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
         diff("clause", fmt(k), None, f"forbids {fmt(k)} by {', '.join(their_clauses[k])}")
     for t in study_clauses(c, s):
         cites = list(t.pibase)
-        lits = {c.properties[p].cross_ids["pi-base"]: v for p, v in t.forbidden()}
+        lits = {c.properties[p].pibase_literal[0]: v == c.properties[p].pibase_literal[1] for p, v in t.forbidden()}
         if not cites or refute([pb.theorems[i] for i in cites if i in pb.theorems], lits) is None:
             diff("citation", t.id, cites, "the cited theorems do not refute the forbidden assignment")
     return out

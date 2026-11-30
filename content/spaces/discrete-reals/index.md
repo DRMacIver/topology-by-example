@@ -1,9 +1,10 @@
 ---
-name: Uncountable discrete space (the real line, discrete)
-aliases: [discrete topology on ℝ, uncountable discrete topology]
+name: Uncountable discrete space
+aliases: [discrete topology on ℝ, uncountable discrete topology, the real line with the discrete topology]
 family: discrete-spaces
 hypothesis: [uncountable]
 witness: {X: WithDiscreteTopology ℝ}
+example: "the real line $\\mathbb{R}$"
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 cross_ids:

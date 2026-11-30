@@ -276,7 +276,7 @@ def test_staged_family_and_member(content, tmp_path):
     with pytest.raises(ValueError, match="no family"):
         S.scaffold("toy-mem", "Toy member", content=content, staging=staging, wip=None, family="nope")
     S.scaffold("toy-mem", "Toy member", "S000004", content=content, staging=staging, wip=None, family="toy-fam",
-               hypothesis=["big"], witness={"X": "BigToy"})
+               hypothesis=["big"], witness={"X": "BigToy"}, example="a big toy set")
     idx_text = (staging / "toy-mem" / "index.md").read_text()
     assert "family: toy-fam\nhypothesis: [big]\nwitness: {X: \"BigToy\"}" in idx_text
     # tools load the staged family and member on top of the content; the member's type is the family's

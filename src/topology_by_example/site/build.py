@@ -1051,10 +1051,10 @@ class Site:
         return sid in self.full.spaces and cid in inherited_conditions(self.full, sid)
 
     def family_value_heading(self, v, root: str) -> Markup:
-        """A family value as a heading: the property (linked) and its value, with its conditions."""
+        """A family value as a heading, saying what it states, from the property's forms (linked):
+        "Countable when $X$ is countable", "Not finite when $X$ is infinite", "Discrete"."""
         if v.property is not None:
-            head = Markup("{}: {}").format(self.link("property", v.property, root),
-                                           self.value_html("true" if v.value else "false"))
+            head = self.predicate(v.property, bool(v.value), root=root, initial=True)
         else:
             cond = self.full.conditions[v.condition]
             head = _cap_html(self.renderer.inline(cond.forms.adjective or cond.forms.noun or v.condition,
@@ -1062,6 +1062,44 @@ class Site:
         if v.when:
             head = Markup("{} when {}").format(head, self.when_html(v.family, v.when))
         return head
+
+    def family_values(self, fid: str) -> list:
+        """A family's values in reading order: those for every space of the family first, then those
+        under conditions, in the order of the conditions (then of the files)."""
+        f = self.c.families[fid]
+        order = {cid: i for i, cid in enumerate(f.conditions)}
+        vals = list(f.values.values())
+        return sorted(vals, key=lambda v: (bool(v.when), min((order.get(x, len(order)) for x in v.when), default=-1),
+                                           vals.index(v)))
+
+    def family_page_citations(self, kind: str, key: str, fid: str):
+        """:meth:`citations` as a family's own page lists them: without the family's description,
+        which is on the same page, just above."""
+        own = self.href("family", fid)
+        out = []
+        for g, xs in self.citations(kind, key):
+            xs = [x for x in xs if x.href != own]
+            if xs:
+                out.append((g, xs))
+        return out
+
+    def siblings(self, sid: str) -> list[str]:
+        """The other listed members of a member's family (empty for any other space)."""
+        fam = self.c.spaces[sid].family
+        return [] if fam is None else [m for m in self.members(fam) if m != sid]
+
+    def member_contrast(self, sid: str, root: str) -> list[tuple[str, Markup]]:
+        """For a member: each other member of its family with how this one differs from it, as a
+        predicate of this member ("is second countable and separable"), over the main properties where
+        both values are true or false."""
+        out = []
+        for o in self.siblings(sid):
+            items = [self._item("property", p, self.cell[(sid, p)].value == "true") for p in self.property_order
+                     if self.cell[(sid, p)].value != self.cell[(o, p)].value
+                     and {self.cell[(sid, p)].value, self.cell[(o, p)].value} <= {"true", "false"}]
+            if items:
+                out.append((o, self.predicates(items, root=root)))
+        return out
 
     def when_html(self, fid: str, when) -> Markup:
         f = self.full.families[fid]
@@ -2135,8 +2173,9 @@ class Site:
                 if not any(f.startswith(key + " ") for f in cell.flags):
                     continue
                 if key == "pi-base":
-                    s_uid, p_uid = sp.cross_ids.get("pi-base"), p.cross_ids.get("pi-base")
-                    claims.append({"source": "π-Base", "where": f"space {s_uid}, property {p_uid}",
+                    s_uid, (p_uid, positive) = sp.cross_ids.get("pi-base"), p.pibase_literal
+                    where = f"space {s_uid}, property {p_uid}" + ("" if positive else " (negated)")
+                    claims.append({"source": "π-Base", "where": where,
                                    "url": self.pibase_url("S", s_uid, p_uid), "value": v["value"],
                                    "detail": "asserted there" if v.get("asserted") else "deduced there"})
                 else:
@@ -2305,8 +2344,9 @@ class Site:
         props = self.property_order
         mine = [self.cell[(sid, p)].value for p in props]
         out = []
+        siblings = set(self.siblings(sid))  # compared on the family's page already
         for i, o in enumerate(self.space_order):
-            if o == sid:
+            if o == sid or o in siblings:
                 continue
             diff = [(p, self.cell[(o, p)].value) for p, m in zip(props, mine) if self.cell[(o, p)].value != m]
             if len(diff) <= SIMILAR_MAX_DIFF:
@@ -2360,7 +2400,9 @@ class Site:
                    else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
             for rid in ids:
                 rec = self.record(kind, rid)
-                out.append({"k": label, "n": self.plain(kind, rid), "h": self.href(kind, rid),
+                fam = getattr(rec, "family", None) if kind == "space" else None
+                out.append({"k": f"Space, in the family “{self.plain('family', fam)}”" if fam else label,
+                            "n": self.plain(kind, rid), "h": self.href(kind, rid),
                             "a": [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]})
         return out
 

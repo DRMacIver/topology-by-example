@@ -1,9 +1,10 @@
 ---
-name: Countably infinite discrete space (the natural numbers, discrete)
-aliases: [countable discrete space, discrete topology on ℕ]
+name: Countably infinite discrete space
+aliases: [countable discrete space, discrete topology on ℕ, the natural numbers with the discrete topology]
 family: discrete-spaces
 hypothesis: [countable, infinite]
 witness: {X: ℕ}
+example: "the natural numbers $\\mathbb{N}$"
 cross_ids:
   steen-seebach: [2]
   pi-base: S000002

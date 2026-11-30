@@ -72,6 +72,23 @@ DEFAULT_CONDITIONS = ("nonempty",)
 ASSUMED_STATUS = "claimed"
 
 BOOK_VALUES = {"has": True, "lacks": False}
+#: how the book's merged statuses predict our values (a dash: the property is inapplicable, so false)
+BOOK_VALUES_COMPARED = {**BOOK_VALUES, "inapplicable": False}
+
+
+def _signed(x: dict, positive: bool) -> dict:
+    """π-Base's value for a property whose cross-id is negated (``~P…``): the opposite."""
+    if positive or x.get("value") not in ("true", "false"):
+        return x
+    return {**x, "value": "false" if x["value"] == "true" else "true"}
+
+
+def _positive_pibase(c: Content) -> dict[str, str]:
+    """Our property ids by their π-Base ids, for the properties with a positive π-Base cross-id (a
+    negated one, ``~P…``, is left out of the theory-gap analyses, which translate π-Base's theorems
+    literal by literal)."""
+    return {pr.pibase_literal[0]: pid for pid, pr in c.properties.items()
+            if pr.pibase_literal is not None and pr.pibase_literal[1]}
 
 
 def _lit(p: str, v: bool) -> str:
@@ -423,9 +440,9 @@ def source_cells(c: Content, idx: SourceIndex, target: Target, props: Sequence[s
     for p in list(props) + list(extra_pibase):
         rec = c.properties.get(p)
         cell = Cell(p, rec.main if rec else True, "unknown")
-        q = rec.cross_ids.get("pi-base") if rec else p
-        if q and src.pibase is not None:
-            cell.pibase = [idx.pibase_value(s, q) for s in target.pibase if s in src.pibase.spaces]
+        lit = rec.pibase_literal if rec else (p, True)
+        if lit and src.pibase is not None:
+            cell.pibase = [_signed(idx.pibase_value(s, lit[0]), lit[1]) for s in target.pibase if s in src.pibase.spaces]
         bp = rec.cross_ids.get("steen-seebach") if rec else None
         if bp and src.book is not None:
             cell.book = []
@@ -433,7 +450,10 @@ def source_cells(c: Content, idx: SourceIndex, target: Target, props: Sequence[s
                 m = src.book.get((n, bp))
                 cell.book.append({"number": n, "value": str(m.status) if m is not None else "blank"})
         definite = [x["value"] == "true" for x in cell.pibase or [] if x["value"] in ("true", "false")]
-        definite += [BOOK_VALUES[x["value"]] for x in cell.book or [] if x["value"] in BOOK_VALUES]
+        # the book's dash reads as false (a property of a subclass of spaces is false outside it); where
+        # the book bundles other properties into its notion, only its "has" predicts our property
+        book_values = {"has": True} if rec is not None and rec.book_bundles else BOOK_VALUES_COMPARED
+        definite += [book_values[x["value"]] for x in cell.book or [] if x["value"] in book_values]
         if definite and len(set(definite)) == 1:
             cell.prediction = definite[0]
         elif definite:
@@ -601,7 +621,7 @@ def analyse(c: Content, idx: SourceIndex, target: Target, min_status: str = "lea
             target_lits.pop(p, None)
         if not core:
             break
-    vocabulary = {pr.cross_ids["pi-base"] for pr in c.properties.values() if pr.cross_ids.get("pi-base")}
+    vocabulary = {pr.pibase_literal[0] for pr in c.properties.values() if pr.pibase_literal is not None}
     vocabulary |= set(extra_pibase)
     rep.unpredicted = [x.property for x in rep.to_settle if x.prediction is None]
     prefer = {p: (0 if rep.cells[p].main else 1) * 1000 + order.get(p, len(order)) for p in cands}
@@ -659,7 +679,7 @@ def _pb_brief(c: Content, idx: SourceIndex, x: dict) -> str:
         return f"{x['space']}: unknown"
     if x.get("asserted"):
         return f"{x['space']}: {v} (asserted)"
-    back = {pr.cross_ids.get("pi-base"): pid for pid, pr in c.properties.items() if pr.cross_ids.get("pi-base")}
+    back = _positive_pibase(c)
     frm = ", ".join(back.get(q, q) for q in x.get("from", []))
     chain = " ".join(x.get("chain", []))
     return f"{x['space']}: {v} ({x.get('theorem')} from {frm}; chain {chain})"
@@ -884,7 +904,7 @@ def gap_report(c: Content, idx: SourceIndex, reports: Sequence[Report], properti
     deductions of those cells use; and the implications between single main properties (or the
     ``extra_pibase`` ones) that π-Base proves and our theorems do not give."""
     pb = idx.sources.pibase
-    to_ours = {pr.cross_ids["pi-base"]: pid for pid, pr in c.properties.items() if pr.cross_ids.get("pi-base")}
+    to_ours = _positive_pibase(c)
     to_ours.update({q: q for q in extra_pibase})
     focus = set(properties) if properties else None
 
@@ -971,8 +991,9 @@ def missing_implications(c: Content, idx: SourceIndex, extra_pibase: Sequence[st
     from .pibase import deduce
 
     pb = idx.sources.pibase
-    props = [p for p, pr in c.main_properties.items() if pr.cross_ids.get("pi-base")] + list(extra_pibase)
-    q_of = {p: (c.properties[p].cross_ids["pi-base"] if p in c.properties else p) for p in props}
+    ours_pb = {p: q for q, p in _positive_pibase(c).items()}
+    props = [p for p in c.main_properties if p in ours_pb] + list(extra_pibase)
+    q_of = {p: (ours_pb[p] if p in c.properties else p) for p in props}
     p_of = {q: p for p, q in q_of.items()}
     ours = SpaceTheory([(t.id, t.implication_clause()) for t in c.implications() if t.unconditional])
     theorems = pb.theorem_list()

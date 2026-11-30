@@ -64,7 +64,7 @@ def _yaml_str(s: str) -> str:
 
 def index_text(sid: str, name: str, pibase: str | None, book: list[int], lean_type: str | None,
                construction: str | None, family: str | None = None, hypothesis: list[str] | None = None,
-               witness: dict[str, str] | None = None) -> str:
+               witness: dict[str, str] | None = None, example: str | None = None) -> str:
     """The scaffold's ``index.md``: front matter with the cross-ids (from which the site derives the
     references: "Example N", the π-Base page), the construction and the Lean type, and a body to
     write. For a member of a family (``family``): the hypothesis and the witness instead of a Lean
@@ -75,6 +75,7 @@ def index_text(sid: str, name: str, pibase: str | None, book: list[int], lean_ty
             raise ValueError("a member of a family is a base space (no --construction)")
         lines += [f"family: {family}", f"hypothesis: [{', '.join(hypothesis or [])}]",
                   "witness: {" + ", ".join(f"{k}: {_yaml_str(v)}" for k, v in (witness or {}).items()) + "}",
+                  f"example: {_yaml_str(example or PLACEHOLDER + ': the witness in words, e.g. the natural numbers')}",
                   "# witness_proofs: {<condition>: <Lean term>}   (where instance search cannot prove one)"]
     xids = []
     if book:
@@ -221,7 +222,7 @@ end TopologyByExample
 def scaffold(sid: str, name: str, pibase: str | None = None, book: list[int] | None = None,
              lean_type: str | None = None, construction: str | None = None, *, family: str | None = None,
              hypothesis: list[str] | None = None, witness: dict[str, str] | None = None,
-             content: Path = CONTENT_DIR, staging: Path = STAGING_DIR, wip: Path | None = WIP_DIR) -> list[Path]:
+             example: str | None = None, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR, wip: Path | None = WIP_DIR) -> list[Path]:
     """Write the staged space (and the Lean stub unless ``wip`` is None); returns the files written.
     Refuses an id that is not a fresh kebab-case id."""
     if not ID_RE.match(sid):
@@ -248,7 +249,7 @@ def scaffold(sid: str, name: str, pibase: str | None = None, book: list[int] | N
     d.mkdir(parents=True)
     out = [d / "index.md"]
     out[0].write_text(index_text(sid, name, pibase, list(book or []), lean_type, construction,
-                                 family, hypothesis, witness), encoding="utf-8")
+                                 family, hypothesis, witness, example), encoding="utf-8")
     if wip is not None:
         f = Path(wip) / f"{lean_name(sid)}.lean"
         if not f.exists():
@@ -367,6 +368,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--hypothesis", default="", help="a member's hypothesis: the family's condition ids, comma-separated")
     ap.add_argument("--witness", action="append", default=[], metavar="PARAM=TERM",
                     help="a member's witness for a parameter, a Lean term (repeatable), e.g. 'X=ℕ'")
+    ap.add_argument("--example", help="a member's example in words (the witness), e.g. 'the natural numbers'")
     ap.add_argument("--new-family", action="store_true",
                     help="scaffold a new family (staging/families/<id>/) instead of a space")
     ap.add_argument("--parameters", default="a set $X$", help="a new family's parameters in words")
@@ -461,7 +463,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         files = scaffold(args.id, name, args.pibase, args.book, args.lean_type, args.construction,
                          family=args.family, hypothesis=[h.strip() for h in args.hypothesis.split(",") if h.strip()],
-                         witness=witness, content=args.content, staging=args.staging, wip=args.wip)
+                         witness=witness, example=args.example, content=args.content, staging=args.staging, wip=args.wip)
     except ValueError as exc:
         ap.error(str(exc))
     for f in files:

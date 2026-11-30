@@ -227,7 +227,7 @@ def display_strings(record: Any) -> list[str]:
     of its references."""
     out: list[str] = []
     for key in ("name", "abbreviation", "negation", "consistency", "subject", "literature_search",
-                "settled_by"):
+                "settled_by", "example"):
         x = getattr(record, key, None)
         if isinstance(x, str):
             out.append(x)

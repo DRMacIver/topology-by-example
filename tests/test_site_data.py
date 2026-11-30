@@ -656,7 +656,7 @@ def test_front_page_and_navigation(built, content):
     # the search index names every listed space
     text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")
     index = json.loads(text[len("window.TBX_SEARCH = "):-2])
-    assert {x["h"] for x in index if x["k"] == "Space"} == {built.site.href("space", s) for s in built.site.c.spaces}
+    assert {x["h"] for x in index if x["k"].startswith("Space")} == {built.site.href("space", s) for s in built.site.c.spaces}
     assert {x["h"] for x in index if x["k"] == "Family of spaces"} == {f"families/{f}.html" for f in built.site.c.families}
     assert "families/cofinite-topology.html#m-cofinite-reals" in {x["h"] for x in index}
 

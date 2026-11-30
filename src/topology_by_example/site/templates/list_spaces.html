@@ -8,14 +8,14 @@
   <li data-filter="{{ site.family_filter_text(fid) }}">{{ site.link("family", fid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
   <ul class="item-list family-members">
   {% for mid in site.members(fid) if mid in ids %}
-    <li>{{ site.link("space", mid, root) }} <span class="item-note member-condition">{{ site.hypothesis_html(mid, root) }}</span></li>
+    <li>{{ site.link("space", mid, root) }} {% set ex = site.c.spaces[mid].example %}{% if ex %}<span class="item-note">example: {{ site.renderer.inline(ex, mid) }}</span>{% endif %}</li>
   {% endfor %}
   </ul></li>
 {% endmacro %}
 {% macro entry(kind, rid, ids) %}{% if kind == "family" %}{{ family_item(rid, ids) }}{% else %}{{ space_item(rid) }}{% endif %}{% endmacro %}
 {% block main %}
 <h1>Spaces</h1>
-<p>Each space has a page with its definition, the value of every property in the <a href="{{ root }}grid.html">grid</a> with a proof of each, and the spaces most like it. A family of spaces, such as the discrete spaces, is listed once, with the spaces of the grid that stand for it beneath. Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.</p>
+<p>Each space has a page with its definition, the value of every property in the <a href="{{ root }}grid.html">grid</a> with a proof of each, and the spaces most like it. A family of spaces is listed once, with the spaces of the grid that stand for it beneath. Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.</p>
 {{ m.filter_box("space-list", "spaces") }}
 <div id="space-list">
 {% set direct = site.space_order|reject("in", site.spaces_built)|list %}

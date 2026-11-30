@@ -1,8 +1,9 @@
 ---
-name: Two-point indiscrete space
-aliases: [indiscrete topology on two points, trivial topology on two points]
+name: Indiscrete space with at least two points
+aliases: [two-point indiscrete space, indiscrete topology on two points, trivial topology on two points]
 family: indiscrete-spaces
-hypothesis: [finite, nontrivial]
+hypothesis: [nontrivial]
+example: "the two-point set $\\{0, 1\\}$"
 witness: {X: WithTopology Bool ⊤}
 cross_ids:
   steen-seebach: [4]
@@ -13,23 +14,23 @@ lean:
 references:
   - {source: steen-seebach-2e, locator: "Example 4", note: "the indiscrete topology on any set with at least two points, a family that includes this space"}
 forms:
-  subject: the two-point indiscrete space
+  subject: the indiscrete space with at least two points
 ---
 ## Definition
 
-The **two-point indiscrete space** is the set $\{0, 1\}$ whose only open sets
-are $\emptyset$ and $\{0, 1\}$. Every finite indiscrete space with at least two
-points has the same properties.
+An indiscrete space with at least two points: a set $X$ with two distinct points whose only open
+sets are $\emptyset$ and $X$. Its example is the two-point set $\{0, 1\}$; every indiscrete space
+with at least two points, finite or infinite, has the same properties.
 
 ## Description
 
-The space is [finite](../../families/indiscrete-spaces/values/finite.md), so it
-is compact and second countable. It is
+The space is [compact](../../families/indiscrete-spaces/values/compact.md) and
+[second countable](../../families/indiscrete-spaces/values/second-countable.md). It is
 [indiscrete](../../families/indiscrete-spaces/values/indiscrete.md) and
-[has two points](../../families/indiscrete-spaces/values/nontrivial.md), so it is
+[has at least two points](../../families/indiscrete-spaces/values/nontrivial.md), so it is
 not T₀, since
 [indiscrete T₀ spaces have at most one point](../../theorems/indiscrete-t0-implies-subsingleton.md):
-no open set distinguishes its two points. Since
+no open set distinguishes two of its points. Since
 [T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is not T₁, and so it is neither
 [Hausdorff](../../theorems/t2-implies-t1.md) nor
 [Urysohn](../../theorems/urysohn-implies-t2.md), nor metrizable, since
@@ -55,4 +56,4 @@ is not totally disconnected, since
 So zero-dimensionality does not imply total disconnectedness without T₀.
 
 [Every map into it is continuous](../../families/indiscrete-spaces/results/every-map-continuous.md), and
-[every sequence in it converges to both points](../../families/indiscrete-spaces/results/every-sequence-converges.md).
+[every sequence in it converges to every point](../../families/indiscrete-spaces/results/every-sequence-converges.md).
