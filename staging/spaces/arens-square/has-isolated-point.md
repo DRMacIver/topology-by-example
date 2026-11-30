@@ -1,0 +1,11 @@
+---
+value: false
+status: lean
+lean: TopologyByExample.ArensSquare.not_hasIsolatedPoint
+---
+Every open box $(a, b) \times (c, d)$ inside the unit square contains a point of $S$: choose
+rationals $a < c_1 < c_2 < b$, one of which is not $\tfrac12$, and a rational in $(c, d)$. Each
+$U_\varepsilon(p)$ contains such a box of points of $S$ different from $p$: for $p = L$ the box
+$(0, \tfrac14) \times (0, \varepsilon)$; for $p = R$ the box $(\tfrac34, 1) \times (0, \varepsilon)$;
+for $p \in M$ a box in the strip with $x < \tfrac12$; for $p \in S$ a box in the square around $p$
+to the right of $p$. So no singleton is open. $\blacksquare$
