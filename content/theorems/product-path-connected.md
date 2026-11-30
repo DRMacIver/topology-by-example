@@ -23,8 +23,7 @@ $X \times Y$, let $\gamma$ be a path in $X$ from $x$ to $x'$ and $\delta$ a path
 $Y$ from $y$ to $y'$. Then $t \mapsto (\gamma(t), \delta(t))$ is continuous, since
 both coordinates are, so it is a path from $(x, y)$ to $(x', y')$.
 
-*If $X \times Y$ is path connected.* Let $x, x' \in X$, and choose $y \in Y$, which
-is possible since $Y$ is nonempty. A path in $X \times Y$ from $(x, y)$ to
+*If $X \times Y$ is path connected.* Since $Y$ is nonempty, we may choose $y \in Y$. Let $x, x' \in X$. A path in $X \times Y$ from $(x, y)$ to
 $(x', y)$, followed by the continuous projection to $X$, is a path from $x$ to
 $x'$. Exchanging the roles of $X$ and $Y$ gives the same for $Y$. $\blacksquare$
 

@@ -38,8 +38,10 @@ so any injection of $[0, 1]$ is a path. As a consequence the space is
 indeed [every nonempty open set is path connected](results/open-sets-path-connected.md).
 The cofinite topology on the natural numbers is connected and locally connected
 but not path connected; here the larger cardinality supplies the paths. Being
-T₁, path connected and not Hausdorff, the space is not totally disconnected,
-since [connected, totally disconnected spaces are discrete](../../theorems/connected-totally-disconnected-implies-discrete.md)
-and [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).
-So a compact, path connected, locally path connected T₁ space need not be
+path connected and not Hausdorff, the space is not totally disconnected. Indeed
+it is [connected](../../theorems/path-connected-implies-connected.md), and a
+connected, totally disconnected space is
+[discrete](../../theorems/connected-totally-disconnected-implies-discrete.md),
+hence [metrizable](../../theorems/discrete-implies-metrizable.md) and so
+[Hausdorff](../../theorems/metrizable-implies-t2.md). So a compact, path connected, locally path connected T₁ space need not be
 Hausdorff.

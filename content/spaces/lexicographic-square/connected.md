@@ -8,7 +8,7 @@ references:
 ---
 The order is
 [complete](complete-linearly-orderable.md), so every subset has a least upper
-bound and a greatest lower bound. The order is dense: let $(a, b) < (c, d)$.
+bound and a greatest lower bound. The order is also dense: let $(a, b) < (c, d)$.
 
 - If $a = c$, then $b < d$, and $(a, (b + d)/2)$ lies strictly between them.
 - If $a < c$ and $b < 1$, then $(a, (b + 1)/2)$ lies strictly between them.

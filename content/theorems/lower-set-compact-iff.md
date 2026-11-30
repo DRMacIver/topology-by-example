@@ -10,8 +10,8 @@ concerns:
 
 Let $P$ be a set with a *preorder* $\le$ (a reflexive and transitive relation),
 with the topology whose open sets are exactly the *lower sets*: the sets $L$ such
-that $b \le a$ and $a \in L$ imply $b \in L$. Then $P$ is compact if and only if there is a finite set
-$S \subseteq P$ such that every $b \in P$ satisfies $b \le a$ for some $a \in S$.
+that $a \in L$ and $b \le a$ imply $b \in L$.
+Then $P$ is [compact](../properties/compact.md) if and only if there is a finite set $S \subseteq P$ such that every $b \in P$ satisfies $b \le a$ for some $a \in S$.
 
 ## Proof
 

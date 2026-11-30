@@ -30,6 +30,7 @@ $\alpha < \omega_1$. List $S$ without repetition as $s_0, s_1, s_2, \dots$. We s
 this sequence has no cluster point in $X_1$. A natural number $n$ has the neighbourhood
 $\{n\}$, which contains $s_k$ for at most one $k$. A countable index $\alpha$ has the
 neighbourhood $D_\alpha$, whose natural numbers are those of $C_\alpha$; it contains
-$s_k$ only for the finitely many $k$ with $s_k \in S \cap C_\alpha$. So $X_1$ is not
-[countably compact](../../properties/countably-compact.md), in its form with sequences
-and cluster points. $\blacksquare$
+$s_k$ only for the finitely many $k$ with $s_k \in S \cap C_\alpha$. So no point is a
+cluster point of the sequence, and $X_1$ is not
+[countably compact](../../properties/countably-compact.md), since in a countably compact
+space every sequence has a cluster point. $\blacksquare$

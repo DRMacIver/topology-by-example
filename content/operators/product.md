@@ -45,3 +45,14 @@ $Y$ has it when $X$ is nonempty
 ([normal](../theorems/product-normal-second-factor.md),
 [completely normal](../theorems/product-completely-normal-second-factor.md),
 [perfectly normal](../theorems/product-perfectly-normal-second-factor.md)).
+
+If both factors are [sequentially compact](../theorems/product-sequentially-compact.md), so is the product.
+
+A product of two nonempty spaces is
+[connected](../theorems/product-connected.md),
+[path connected](../theorems/product-path-connected.md),
+[locally connected](../theorems/product-locally-connected.md),
+[locally path connected](../theorems/product-locally-path-connected.md),
+[totally disconnected](../theorems/product-totally-disconnected.md),
+[totally separated](../theorems/product-totally-separated.md) or
+[zero-dimensional](../theorems/product-zero-dimensional.md) exactly when both factors are.

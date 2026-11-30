@@ -40,3 +40,12 @@ It is also [T₀](../theorems/countable-power-t0.md), [R₀](../theorems/countab
 is. If $X^{\mathbb{N}}$ is [normal](../theorems/countable-power-normal.md),
 [completely normal](../theorems/countable-power-completely-normal.md) or
 [perfectly normal](../theorems/countable-power-perfectly-normal.md), so is $X$.
+
+The space $X^{\mathbb{N}}$ is
+[connected](../theorems/countable-power-connected.md),
+[path connected](../theorems/countable-power-path-connected.md),
+[totally disconnected](../theorems/countable-power-totally-disconnected.md),
+[totally separated](../theorems/countable-power-totally-separated.md) or
+[zero-dimensional](../theorems/countable-power-zero-dimensional.md) exactly when $X$ is.
+It is [locally connected exactly when $X$ is locally connected and connected](../theorems/countable-power-locally-connected.md),
+and [locally path connected exactly when $X$ is locally path connected and path connected](../theorems/countable-power-locally-path-connected.md).

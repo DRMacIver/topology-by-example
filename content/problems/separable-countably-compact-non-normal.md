@@ -34,50 +34,61 @@ Is there, provably in ZFC, a [separable](../properties/separable.md),
 
 ## What is known
 
-The question was posed for Hausdorff spaces; it is the same question for regular spaces.
-A first countable, countably compact Hausdorff space is always
+*Proved.* The question was posed for Hausdorff spaces. A first countable, countably compact
+Hausdorff space is always
 [regular](../theorems/first-countable-t2-countably-compact-implies-regular.md), so a
-Hausdorff example is a regular one. Conversely, Hausdorffness can be added or dropped without
-changing the answer. If $X$ is an example, its disjoint sum with the
+Hausdorff example is a regular one. If $X$ is a Hausdorff example, its disjoint sum with the
 [two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is not
-Hausdorff. And identifying the points of $X$ that have the same neighbourhoods gives a first
-countable, separable, countably compact Hausdorff space that is not compact; it is still not
-normal, since every open set of $X$ is a union of classes of the identification, so that the
-open sets of $X$ and of the quotient correspond, and with them the closed sets (this last step
-is our own working, not formally verified).
+Hausdorff. If $X$ is any example, identifying the points of $X$ that have the same
+neighbourhoods gives a first countable, separable, countably compact Hausdorff space that is
+not compact.
 
-Without separability the answer is yes: [Vaughan's space](../spaces/vaughan-space/index.md)
+*Our own working, checked by hand but not formally verified.* This quotient of $X$ is still
+not normal. Every open set of $X$ is a union of classes of the identification, and so is
+every closed set. Taking images and preimages under the quotient map is therefore a
+bijection between the open sets of $X$ and those of the quotient, and between the closed
+sets, which preserves inclusion and disjointness. So the quotient is normal exactly when $X$
+is. With the facts proved above, this shows that the question for regular spaces is the same
+as the question for Hausdorff spaces.
+
+*Proved: without separability the answer is yes.* [Vaughan's space](../spaces/vaughan-space/index.md)
 is first countable, countably compact, regular and Hausdorff but
 [not normal](../spaces/vaughan-space/normal.md), in ZFC. It is not separable: it is
 [ω-bounded](../spaces/vaughan-space/omega-bounded.md), every countable set having compact
 closure, and not compact, and
 [separable ω-bounded spaces are compact](../theorems/separable-omega-bounded-implies-compact.md).
 
-Under additional axioms there are separable examples, constructed in the literature: one
-under the [continuum hypothesis](../axioms/ch.md) (due to M. E. Rudin), others under the
-diamond principle (Ostaszewski's and Wage's, both hereditarily separable), under Martin's
-axiom with the negation of the continuum hypothesis (Dahroug), and under further
-assumptions (Weiss). None of these constructions has been checked here, and no example
-under any axiom is formalised here.
+*Reported in the literature, not checked here.* Under additional axioms there are separable
+examples: one under the [continuum hypothesis](../axioms/ch.md) (due to M. E. Rudin), others
+under the diamond principle (Ostaszewski's and Wage's, both hereditarily separable), under
+Martin's axiom with the negation of the continuum hypothesis (Dahroug), and under further
+assumptions (Weiss). None of these constructions has been checked here, and none is
+treated on this site.
 
-The question is closely related to
+*Not known.* Whether any such space exists in ZFC alone.
+
+*Relation to Nyikos's problem.* The question is closely related to
 [Nyikos's Problem 1](nyikos-problem-1.md), which asks for a separable, first countable,
 countably compact Hausdorff space that is not compact. A regular space that is not normal is
 not compact, since [compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md)
 (being [σ-compact](../theorems/compact-implies-sigma-compact.md)) and
-[regular Lindelöf spaces are normal](../theorems/regular-lindelof-implies-normal.md); so an
-example for this question, passed through the Hausdorff quotient above, answers Nyikos's
-problem positively. The converse is not known: an example for Nyikos's problem need not be
-non-normal, and under the continuum hypothesis the known examples for it, such as the
-[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), are normal.
+[regular Lindelöf spaces are normal](../theorems/regular-lindelof-implies-normal.md). So an
+example for this question, passed through the quotient above, answers Nyikos's problem
+positively. The converse is not known: an example for Nyikos's problem need not be
+non-normal. For instance the
+[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), an example for
+Nyikos's problem when $\mathfrak{t} = \aleph_1$, is
+[normal](../spaces/franklin-rajagopalan-space/normal.md).
 
 ## Why it matters here
 
-The question decides the combination first countable, separable, countably compact and
-regular but neither normal nor compact. In terms of the eleven properties of the study of
-[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md),
-it consists of two combinations, with and without the Hausdorff property (both are then
-sequentially compact, and neither second countable, Lindelöf nor metrizable). A space with
-either combination is an example for the question, and every example has one of them; so the
-question is whether ZFC alone realises at least one of them, and by the remarks above an
-example of either gives one of the other.
+The question decides one combination of properties in the study of
+[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md):
+first countable, separable, countably compact and regular but neither normal nor compact.
+Among the eleven properties of that study this is two combinations, with and without the
+Hausdorff property; both are then sequentially compact, and neither second countable,
+Lindelöf nor metrizable. A space with either combination is an example for the question,
+and every example has one of them. By the remarks above, an example with one of them gives
+an example with the other (from the combination without the Hausdorff property to the one
+with it by the working checked by hand), so the question is whether ZFC alone realises at
+least one.

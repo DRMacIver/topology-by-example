@@ -19,3 +19,6 @@ The sum $X \sqcup Y$ is [not connected](sum-not-connected.md), so it is not path
 connected, by the theorem that
 [path connected spaces are connected](path-connected-implies-connected.md).
 $\blacksquare$
+
+The condition is needed: $X \sqcup \emptyset$ is homeomorphic to $X$, which may be
+path connected.

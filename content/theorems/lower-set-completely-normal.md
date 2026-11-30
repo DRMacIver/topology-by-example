@@ -9,7 +9,7 @@ concerns:
 ## Statement
 
 Let $P$ be a set with a linear order $\le$, with the topology whose open sets are
-exactly the lower sets: the sets $L$ such that $b \le a$ and $a \in L$ imply
+exactly the *lower sets*: the sets $L$ such that $a \in L$ and $b \le a$ imply
 $b \in L$. Then $P$ is [completely normal](../properties/completely-normal.md).
 
 ## Proof

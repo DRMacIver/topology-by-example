@@ -23,8 +23,7 @@ some set $U$, open and closed in $X$, contains $x$ but not $x'$; its preimage
 $U \times Y$ under the continuous projection is open and closed, and contains
 $(x, y)$ but not $(x', y')$. If $y \ne y'$, the same argument applies to $Y$.
 
-*If $X \times Y$ is totally separated.* Choose $y_0 \in Y$, which is possible since
-$Y$ is nonempty, and let $e(x) = (x, y_0)$. Let $x \ne x'$ in $X$. Some set $W$,
+*If $X \times Y$ is totally separated.* Since $Y$ is nonempty, we may choose $y_0 \in Y$; let $e(x) = (x, y_0)$. Let $x \ne x'$ in $X$. Some set $W$,
 open and closed in $X \times Y$, contains $(x, y_0)$ but not $(x', y_0)$. Its
 preimage $e^{-1}(W)$ under the continuous map $e$ is open and closed, and contains
 $x$ but not $x'$. Exchanging the roles of $X$ and $Y$ gives the same for $Y$.

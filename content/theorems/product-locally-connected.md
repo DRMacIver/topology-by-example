@@ -26,8 +26,7 @@ connected by the theorem that
 [a product of two nonempty spaces is connected iff both factors are](product-connected.md).
 
 *If $X \times Y$ is locally connected.* We use the form of local connectedness by
-neighbourhood bases of connected sets. Let $N$ be a neighbourhood of $x \in X$, and
-choose $y \in Y$, which is possible since $Y$ is nonempty. Then $N \times Y$ is a
+neighbourhood bases of connected sets. Since $Y$ is nonempty, we may choose $y \in Y$. Let $N$ be a neighbourhood of $x \in X$. Then $N \times Y$ is a
 neighbourhood of $(x, y)$, so it contains an open connected set $W \ni (x, y)$,
 and $W$ contains an open box $U \times V \ni (x, y)$. The image of $W$ under the
 continuous projection to $X$ is connected, contains $U$, so it is a neighbourhood

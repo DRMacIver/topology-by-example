@@ -23,14 +23,13 @@ $y \in V' \subseteq V$. Then $U' \times V'$ is open, and closed since its
 complement $((X \setminus U') \times Y) \cup (X \times (Y \setminus V'))$ is open;
 and $(x, y) \in U' \times V' \subseteq W$.
 
-*If $X \times Y$ is zero-dimensional.* Choose $y_0 \in Y$, which is possible since
-$Y$ is nonempty. The map $e(x) = (x, y_0)$ is an
+*If $X \times Y$ is zero-dimensional.* Since $Y$ is nonempty, we may choose $y_0 \in Y$. The map $e(x) = (x, y_0)$ is an
 [embedding of $X$ in $X \times Y$](first-factor-embeds-in-product.md). Let $W$ be
 open in $X$ and $x \in W$. Then $W = e^{-1}(W')$ for some open $W'$ of
 $X \times Y$, and some set $U$, open and closed in $X \times Y$, satisfies
 $e(x) \in U \subseteq W'$. Its preimage $e^{-1}(U)$ is open and closed in $X$, and
 $x \in e^{-1}(U) \subseteq W$. In the same way, a point $x_0$ of the nonempty space
-$X$ gives an [embedding $y \mapsto (x_0, y)$ of $Y$](second-factor-embeds-in-product.md),
+$X$ gives an [embedding $y \mapsto (x_0, y)$ of $Y$ in $X \times Y$](second-factor-embeds-in-product.md),
 and $Y$ is zero-dimensional. $\blacksquare$
 
 The hypothesis that both spaces are nonempty is needed for the second direction

@@ -41,3 +41,11 @@ it is [not R₀](../theorems/open-extension-not-r0.md),
 [not regular](../theorems/open-extension-not-regular.md) and
 [not perfectly normal](../theorems/open-extension-not-perfectly-normal.md), and when $X$
 is T₁ with at least two points it is [not normal](../theorems/open-extension-not-normal.md).
+
+The space $X^+$ is always
+[path connected](../theorems/open-extension-path-connected.md) and
+[locally path connected](../theorems/open-extension-locally-path-connected.md).
+When $X$ is nonempty it is
+[not totally disconnected](../theorems/open-extension-not-totally-disconnected.md),
+[not totally separated](../theorems/open-extension-not-totally-separated.md) and
+[not zero-dimensional](../theorems/open-extension-not-zero-dimensional.md).

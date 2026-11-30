@@ -2,7 +2,7 @@
 name: Basic neighbourhoods are open and closed
 status: lean
 lean: TopologyByExample.RationalSequence.isClopen_basicNhd
-order: 3
+order: 4
 ---
 ## Statement
 

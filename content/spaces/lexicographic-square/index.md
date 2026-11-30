@@ -39,6 +39,6 @@ it is not metrizable, so a compact Hausdorff space need not be metrizable.
 The square is [connected](connected.md) and
 [locally connected](locally-connected.md), but
 [not path connected](path-connected.md):
-[two points are joined by a path exactly when they lie on the same vertical segment](results/joined-iff-same-first-coordinate.md).
+[two points are joined by a path exactly when they have the same first coordinate](results/joined-iff-same-first-coordinate.md).
 So a compact, connected, locally connected Hausdorff space need not be path
 connected.

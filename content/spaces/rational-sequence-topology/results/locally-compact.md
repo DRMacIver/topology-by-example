@@ -2,7 +2,7 @@
 name: Locally compact
 status: lean
 lean: TopologyByExample.RationalSequence.instLocallyCompactSpace
-order: 2
+order: 3
 ---
 ## Statement
 

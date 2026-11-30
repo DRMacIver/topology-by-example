@@ -36,5 +36,4 @@ $U \cup V$. The set $D \cap U = D \setminus V$ is open, and closed as the
 intersection of $D$ with the closed set $X \setminus V$. It contains $x$, so
 $Q \subseteq D \cap U$, and $B \subseteq Q \cap V = \emptyset$. $\blacksquare$
 
-So a compact Hausdorff space is [totally separated](../properties/totally-separated.md)
-as soon as it is [totally disconnected](../properties/totally-disconnected.md).
+In a [totally disconnected](../properties/totally-disconnected.md) compact Hausdorff space the component of $x$ is $\{x\}$, so $Q = \{x\}$ for every $x$, and the space is [totally separated](../properties/totally-separated.md).

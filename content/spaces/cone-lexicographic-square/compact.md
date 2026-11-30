@@ -3,6 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.ConeLexicographicSquare.instCompactSpace
 ---
-Every one-point compactification is compact, by the theorem that
+The cone is a one-point compactification, and
 [a one-point compactification is compact](../../theorems/one-point-compactification-compact.md).
 $\blacksquare$

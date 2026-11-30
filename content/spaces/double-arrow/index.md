@@ -59,5 +59,5 @@ The space is moreover [hereditarily Lindelöf](hereditarily-lindelof.md) and
 It is neither connected nor locally connected, since
 [connected, totally disconnected spaces are discrete](../../theorems/connected-totally-disconnected-implies-discrete.md),
 [locally connected, totally disconnected spaces are discrete](../../theorems/locally-connected-totally-disconnected-implies-discrete.md)
-and it is not discrete, because
+and it is not discrete, since it is not metrizable and
 [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).

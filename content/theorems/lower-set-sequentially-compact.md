@@ -10,9 +10,8 @@ concerns:
 
 Let $P$ be a set with a *preorder* $\le$ (a reflexive and transitive relation),
 with the topology whose open sets are exactly the *lower sets*: the sets $L$ such
-that $b \le a$ and $a \in L$ imply $b \in L$. Suppose that for every sequence $(x_n)$ in $P$ there is an
-$a \in P$ with $x_n \le a$ for every $n$. Then $P$ is
-[sequentially compact](../properties/sequentially-compact.md).
+that $a \in L$ and $b \le a$ imply $b \in L$.
+Suppose that for every sequence $(x_n)$ in $P$ there is an $a \in P$ with $x_n \le a$ for every $n$. Then $P$ is [sequentially compact](../properties/sequentially-compact.md).
 
 ## Proof
 

@@ -85,7 +85,8 @@ normal under the [continuum hypothesis](../axioms/ch.md).
 
 *$\gamma\mathbb{N}$-spaces.* A $\gamma\mathbb{N}$-space is a locally compact Hausdorff space
 with a countable dense set of isolated points whose remaining points form a subspace
-homeomorphic to $\omega_1$. Every such space can be described by a sequence
+homeomorphic to $\omega_1$. It is reported in the literature, without proof, that every such
+space can be described by a sequence
 $(a_\alpha)_{\alpha < \omega_1}$ of infinite subsets of $\mathbb{N}$ with
 $a_\alpha \setminus a_\beta$ finite and $a_\beta \setminus a_\alpha$ infinite for
 $\alpha < \beta$, in the same way as $X$ is described by the sets $C_\alpha$. The initial
@@ -100,46 +101,56 @@ The *Open Colouring Axiom* states: for every separable metrizable space $S$ and 
 partition of the set of two-element subsets of $S$ into classes $K_0$ and $K_1$ such that the
 pairs $(x, y)$ with $\{x, y\} \in K_0$ form an open subset of $S \times S$, either some
 uncountable subset of $S$ has all its two-element subsets in $K_0$, or $S$ is the union of
-countably many sets each having all its two-element subsets in $K_1$. It follows from the
-Proper Forcing Axiom and is consistent with ZFC together with Martin's axiom and
-$\mathfrak{c} = \aleph_2$. Under it no $\gamma\mathbb{N}$-space is completely normal. So under
-the Open Colouring Axiom neither $X_1$ nor $X$ is completely normal.
+countably many sets each having all its two-element subsets in $K_1$. It is reported in the
+literature, and has not been checked here, that the axiom follows from the Proper Forcing
+Axiom, that it is consistent with ZFC together with Martin's axiom and
+$\mathfrak{c} = \aleph_2$, and that under it no $\gamma\mathbb{N}$-space is completely
+normal. So under the Open Colouring Axiom
+neither $X_1$ nor $X$ is completely normal.
 
-There is a model of Martin's axiom with $\mathfrak{c} \ge \aleph_2$ in which some
+The following are also reported in the literature and have not been checked here. There is
+a model of Martin's axiom with $\mathfrak{c} \ge \aleph_2$ in which some
 $\gamma\mathbb{N}$-space is completely normal. On the other hand there is, in ZFC, a sequence
 $(a_\alpha)$ whose $\gamma\mathbb{N}$-space has a subspace, the natural numbers together with
 the successor ordinals, that is not normal. And under Martin's axiom for $\aleph_1$ dense sets,
 whether the $\gamma\mathbb{N}$-space of a given sequence is completely normal is decided by a
 chain condition on partial orders built from that sequence. So whether a
-$\gamma\mathbb{N}$-space is completely normal depends on the sequence it is built from.
+$\gamma\mathbb{N}$-space is completely normal can depend on the sequence it is built from.
 
 ## The dependence on the tower
 
 The spaces $X$ and $X_1$ are built from one tower of least length, chosen arbitrarily, and
-$X_1$ depends only on its first $\omega_1$ members. Since complete normality of a
-$\gamma\mathbb{N}$-space can depend on the sequence, the questions are best stated in two
-forms for each space: is it completely normal *for some* tower of least length, and is it
-completely normal *for every* tower of least length? Each grid cell is settled only when the
-two forms have the same answer.
+$X_1$ depends only on its first $\omega_1$ members. Complete normality of a
+$\gamma\mathbb{N}$-space can depend on the sequence it is built from, so each of the two
+spaces gives two well-posed questions:
 
-*For $X_1$.* Both forms have the answer no when $\mathfrak{c} < 2^{\aleph_1}$ and under the
-Open Colouring Axiom, whatever the tower. In the model of Martin's axiom above, our own
-working, which is not formally verified, suggests that the two forms differ. There Martin's
-axiom gives $\mathfrak{t} = \mathfrak{c}$, and we expect that every sequence $(a_\alpha)$ as
-above can be extended to a tower of least length whose first $\omega_1$ members give back
-that sequence; then $X_1$ built from an extension of the sequence with a completely normal
-space would be completely normal, and $X_1$ built from an extension of the sequence with a
-non-normal subspace would not be. If so, "for some tower" is independent of ZFC, and "for
-every tower" fails in that model as well as under the Open Colouring Axiom and when
-$\mathfrak{c} < 2^{\aleph_1}$. Whether "for every tower" fails in ZFC is not known here.
+1. Is the space completely normal *for some* tower of least length?
+2. Is the space completely normal *for every* tower of least length?
 
-*For $X$.* No model is known in which $X$ is completely normal for any tower. Write
+A negative answer to the first gives a negative answer to the second, and a positive answer
+to the second a positive answer to the first. The question in the statement of this page, for
+a tower chosen arbitrarily, has a definite answer only when the two agree.
+
+*For $X_1$.* Both questions have the answer no when $\mathfrak{c} < 2^{\aleph_1}$, and
+under the Open Colouring Axiom, whatever the tower. Our own working, checked by hand but not
+formally verified, suggests that the two questions have different answers in the model of
+Martin's axiom above. There Martin's axiom gives $\mathfrak{t} = \mathfrak{c}$, and we expect
+that every sequence $(a_\alpha)$ as above can be extended to a tower of least length whose
+first $\omega_1$ members give back that sequence. Then $X_1$ built from an extension of a
+sequence with a completely normal space would be completely normal, and $X_1$ built from an
+extension of a sequence with a non-normal subspace would not be. If so, the first question is
+independent of ZFC, and the second has the answer no in that model, as under the Open
+Colouring Axiom and when $\mathfrak{c} < 2^{\aleph_1}$. Whether the answer to the second is
+no in ZFC is not known.
+
+*For $X$.* No model is known to us in which $X$ is completely normal for some tower. Write
 $\mathfrak{p}$ for the least size of a family of infinite subsets of $\mathbb{N}$ whose
 finite subfamilies have infinite intersections but which has no infinite pseudo-intersection.
 A tower is such a family, so $\mathfrak{p} \le \mathfrak{t}$. Martin's axiom gives
 $\mathfrak{p} = \mathfrak{c}$, so in the model above $\mathfrak{t} = \mathfrak{c}$ and $X$ is
 not completely normal, by the bound $2^{\mathfrak{t}} \le \mathfrak{c}$. No model containing a
-completely normal $\gamma\mathbb{N}$-space is known in which $\mathfrak{p} = \aleph_1$. If
+completely normal $\gamma\mathbb{N}$-space is reported in the literature in which
+$\mathfrak{p} = \aleph_1$. If
 $\mathfrak{t} = \aleph_1$ then $\mathfrak{p} = \aleph_1$ and $X = X_1$ is a
 $\gamma\mathbb{N}$-space, so a model in which $X$ is completely normal and
 $\mathfrak{t} = \aleph_1$ would be such a model. A model in which $X$ is completely normal for
@@ -162,12 +173,12 @@ $\Psi(\mathcal{A})$ is normal, and any two disjoint subfamilies of $\mathcal{A}$
 separated by a set of natural numbers: there is $N \subseteq \mathbb{N}$ almost containing
 every member of the first subfamily and almost disjoint from every member of the second.
 
-This gives no contradiction that we could find. Assuming $2^{\mathfrak{t}} = \mathfrak{c}$, we
-found neither a pair of subfamilies that cannot be separated nor any other subspace that fails
-to be normal. The index $\beta + 1$ has a neighbourhood base of sets $B(\beta, \beta + 1, F)$,
+This reduction gave no contradiction. Assuming $2^{\mathfrak{t}} = \mathfrak{c}$, no
+pair of subfamilies that cannot be separated and no other subspace that fails to be normal
+was found. The index $\beta + 1$ has a neighbourhood base of sets $B(\beta, \beta + 1, F)$,
 each consisting of $\beta + 1$ and all but finitely many points of $E_\beta$; these contain no
 smaller index, and the arguments by pressing down that work for ordinals do not apply.
-Conversely, we know of no construction of a model in which every such pair is separated while
+Conversely, no construction has been found of a model in which every such pair is separated while
 $2^{\mathfrak{t}} = \mathfrak{c}$.
 
 ## Why it matters here

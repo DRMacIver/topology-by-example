@@ -41,8 +41,8 @@ The space is [totally separated](totally-separated.md), so Urysohn, since
 [totally separated spaces are Urysohn](../../theorems/totally-separated-implies-urysohn.md),
 and Hausdorff. It is [separable](separable.md) and
 [sequentially compact](sequentially-compact.md), hence countably compact, but
-[not compact](compact.md). The Franklin–Rajagopalan space is
-[an open](results/open-subspace.md) [dense](results/dense-subspace.md) subspace.
+[not compact](compact.md). The Franklin–Rajagopalan space is a subspace that is
+[open](results/open-subspace.md) and [dense](results/dense-subspace.md).
 
 It is [not regular](regular.md): the
 [point $\infty$ and the closed set of indices cannot be separated](results/infinity-and-indices-not-separated.md),

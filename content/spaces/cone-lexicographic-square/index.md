@@ -40,9 +40,9 @@ The cone is [compact](compact.md), [Hausdorff](t2.md) and
 every point being joined to the apex along its ray, and
 [locally connected](locally-connected.md); indeed
 [the apex has a neighbourhood base of path connected sets](results/apex-path-connected-neighbourhoods.md).
-But it is [not locally path connected](locally-path-connected.md), since the
-square is not: away from the apex paths are scarce, and
-[a path that avoids the apex stays over one vertical segment of the square](results/paths-avoiding-apex.md).
+But it is [not locally path connected](locally-path-connected.md), because the
+square is not: away from the apex,
+[a path stays over one vertical segment of the square](results/paths-avoiding-apex.md).
 So a path connected, locally connected, compact Hausdorff space need not be locally
 path connected.
 
