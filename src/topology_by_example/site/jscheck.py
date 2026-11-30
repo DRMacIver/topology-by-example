@@ -30,6 +30,25 @@ process.stdout.write(JSON.stringify(out));
 """
 
 
+_GRID_HARNESS = r"""
+const { gridRowMatches } = require(process.argv[1]);
+const cases = JSON.parse(require("fs").readFileSync(0, "utf8"));
+process.stdout.write(JSON.stringify(cases.map(c => gridRowMatches(c.text, c.codes, c.query, c.conds))));
+"""
+
+
+def grid_rows_in_node(cases: list[dict]) -> list[bool]:
+    """The grid page's row filter (``gridRowMatches``) on each case ``{text, codes, query, conds}``."""
+    exe = node()
+    if exe is None:
+        raise RuntimeError("node is not available")
+    proc = subprocess.run([exe, "-e", _GRID_HARNESS, str(SITE_JS)], input=json.dumps(cases), capture_output=True,
+                          text=True, check=False, timeout=60)
+    if proc.returncode != 0:
+        raise RuntimeError(f"node failed: {proc.stderr}")
+    return json.loads(proc.stdout)
+
+
 def node() -> str | None:
     return shutil.which("node")
 

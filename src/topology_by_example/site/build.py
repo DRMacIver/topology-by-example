@@ -141,8 +141,34 @@ NAV_GROUPS = (
                ("lean/index.html", "The Lean library", None))),
 )
 
+@dataclass(frozen=True)
+class ColumnGroup:
+    """A group of the grid's columns (and of the properties index): the properties of a study
+    (``kind`` "study", ``id`` its slice id), a named group of ``content/property-groups.yaml`` for
+    main properties no study lists ("group"), or the rest ("other")."""
+
+    kind: str
+    id: str | None = None
+    name: str | None = None
+
+    def __bool__(self) -> bool:  # the "other" group is falsy, as ``None`` was
+        return self.kind != "other"
+
+    @property
+    def anchor(self) -> str:
+        return {"study": f"pg-{self.id}", "group": f"pg-group-{self.id}"}.get(self.kind, "pg-other")
+
+
+#: The cell classes of the grid page (one letter each, to keep a 10,000-cell page small) and the
+#: words screen readers get for them.
+GRID_CLASS = {"true": "t", "false": "f", "independent": "i", "unknown": "u"}
+GRID_WORD = {"true": "true", "false": "false", "independent": "independent of ZFC", "unknown": "open"}
+
 #: how many "spaces most like this one" a space page lists, and the most properties they may differ in
 SIMILAR_MAX, SIMILAR_MAX_DIFF = 6, 3
+#: a listing group longer than this is shown in sections: the spaces alphabetically, the
+#: implications by the property of their conclusion
+LIST_SECTIONS_MIN = 40
 #: how many example spaces a property page names for each value before "and N more"
 EXAMPLES_MAX = 6
 
@@ -404,7 +430,8 @@ class Site:
             trim_blocks=True,
             lstrip_blocks=True,
         )
-        self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK)
+        self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK,
+                                LIST_SECTIONS_MIN=LIST_SECTIONS_MIN)
         self.env.filters["json_script"] = json_script
         self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
         self.pages: dict[str, str] = {}
@@ -516,13 +543,14 @@ class Site:
             add(b)
         return out
 
-    def _property_groups(self) -> list[tuple[str | None, list[str]]]:
-        """The main properties in groups, for the grid's columns. A study whose properties are all
-        properties of another study (one that a merged study contains) has no group of its own, so a
-        merged study's properties are not split among the studies it merges; each property joins the
-        first of the other studies (in :meth:`study_order`) that lists it. Each group is in its
-        study's order, the groups in the order of their studies, then come the main properties of no
-        study (group ``None``), by id."""
+    def _property_groups(self) -> list[tuple[ColumnGroup, list[str]]]:
+        """The main properties in groups, for the grid's columns and the properties index. A study
+        whose properties are all properties of another study (one that a merged study contains) has
+        no group of its own, so a merged study's properties are not split among the studies it
+        merges; each property joins the first of the other studies (in :meth:`study_order`) that
+        lists it. Each group is in its study's order, the groups in the order of their studies; then
+        the main properties no study lists, by the named groups of ``content/property-groups.yaml``
+        (in its order, each group's properties in its order), then the rest ("other"), by id."""
         main = self.c.main_properties
         order = self.study_order(list(self.c.slices))
         props = {sid: set(self.c.slices[sid].properties) for sid in order}
@@ -534,15 +562,70 @@ class Site:
             for p in self.c.slices[sid].properties:
                 if p in main:
                     owner.setdefault(p, sid)
-        groups: list[tuple[str | None, list[str]]] = []
+        groups: list[tuple[ColumnGroup, list[str]]] = []
         for sid in order:
             ps = [p for p in self.c.slices[sid].properties if owner.get(p) == sid]
             if ps:
-                groups.append((sid, ps))
-        rest = sorted(p for p in main if p not in owner)
+                groups.append((ColumnGroup("study", sid), ps))
+        placed = set(owner)
+        for g in self.c.property_groups:
+            ps = [p for p in g.properties if p in main and p not in placed]
+            if ps:
+                groups.append((ColumnGroup("group", g.id, g.name), ps))
+                placed.update(ps)
+        rest = sorted(p for p in main if p not in placed)
         if rest:
-            groups.append((None, rest))
+            groups.append((ColumnGroup("other", name="Other properties"), rest))
         return groups
+
+    def group_label(self, g: ColumnGroup, root: str) -> Markup:
+        """A column group's heading: its study, linked; or the group's name."""
+        if g.kind == "study":
+            return self.link("slice", g.id, root)
+        return self.renderer.inline(g.name or "Other properties", f"property group {g.id or 'other'}")
+
+    def group_plain(self, g: ColumnGroup) -> str:
+        """A column group's heading as plain text."""
+        if g.kind == "study":
+            return self.plain("slice", g.id)
+        return plain_text(g.name or "Other properties", f"property group {g.id or 'other'}")
+
+    @functools.cached_property
+    def grid_marks(self) -> dict[str, bool]:
+        """Which non-verified states the grid shows: open cells, values not yet formalised."""
+        cells = [self.cell[(s, p)] for s in self.space_order for p in self.property_order]
+        return {"open": any(x.value == "unknown" for x in cells),
+                "expected": any(x.value != "unknown" and x.status != "lean" for x in cells)}
+
+    @functools.cached_property
+    def groups_beyond_studies(self) -> bool:
+        """Are some main properties in no study but in a named group (grouped by subject)?"""
+        return any(g.kind == "group" for g, _ in self.property_groups)
+
+    def grid_body(self, root: str) -> Markup:
+        """The grid's rows, written directly (a 230 × 44 grid is 10,000 cells: the template engine
+        would be slow, and each cell is kept small). A row is ``<tr data-filter="name | aliases">``
+        with the space as its header; a cell is ``<td class="t|f|i|u">`` (true, false, independent,
+        open) holding a link to the value on the space's page whose text is the value in words,
+        visually hidden: the mark is drawn by the stylesheet. A value not yet formalised (drafts)
+        carries the expected mark with its words."""
+        props = self.property_order
+        out = []
+        esc = escape
+        for sid in self.space_order:
+            href = f"{root}{self.href('space', sid)}#p-"
+            cells = []
+            for p in props:
+                cell = self.cell[(sid, p)]
+                v = cell.value
+                extra = ""
+                if v != "unknown" and cell.status != "lean":
+                    extra = (f'<span class="nv-mark" aria-hidden="true">{EXPECTED_MARK}</span>'
+                             '<i> (expected, not yet formalised)</i>')
+                cells.append(f'<td class="{GRID_CLASS[v]}"><a href="{href}{p}"><i>{GRID_WORD[v]}</i>{extra}</a></td>')
+            out.append(f'<tr data-filter="{esc(self.filter_text("space", sid))}"><th scope="row">'
+                       f'{self.link("space", sid, root)}</th>{"".join(cells)}</tr>')
+        return Markup("\n".join(out))
 
     def _property_order(self) -> list[str]:
         """The main properties, group by group (:meth:`_property_groups`)."""
@@ -581,9 +664,12 @@ class Site:
                     shown.add(key)
                     todo.append(self.cell[key])
         self.shown_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
+        by_space: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
+        for x in self.fact_cells:
+            by_space.setdefault(x.space, []).append(x)
         for sid in self.c.spaces:
             listed = self.listed_facts[sid]
-            rest = [x for x in self.fact_cells if x.space == sid and (sid, x.property) in shown and x not in listed]
+            rest = [x for x in by_space[sid] if (sid, x.property) in shown and x not in listed]
             self.shown_facts[sid] = listed + rest
 
     # ----- citations: which shown prose links to which record
@@ -1178,10 +1264,10 @@ class Site:
         xs.sort(key=lambda x: order.get(x.property, len(order)))
         value = {x.property: x.value for x in xs}
         groups: list[tuple[Markup, list[str]]] = []
-        for sid, ps in self.property_groups:
+        for g, ps in self.property_groups:
             got = [p for p in ps if p in value]
             if got:
-                groups.append((self.link("slice", sid, root) if sid is not None else Markup("Other properties"), got))
+                groups.append((self.group_label(g, root), got))
         placed = {p for _, ps in groups for p in ps}
         rest = [x.property for x in xs if x.property not in placed]
         if rest:
@@ -2140,6 +2226,32 @@ class Site:
 
     def sorted_theorems(self) -> list[Theorem]:
         return sorted(self.c.theorems.values(), key=lambda t: (t.kind != "implication", t.operator or "", t.id))
+
+    def implications_by_conclusion(self, ts: Iterable[Theorem]) -> list[tuple[str | None, list[Theorem]]]:
+        """Implications grouped by the property their conclusion is about (in the order of the
+        grid's columns, then the secondary properties by id), those concluding a contradiction (a
+        combination that never occurs) last as ``None``; each group in the given order."""
+        groups: dict[str | None, list[Theorem]] = {}
+        for t in ts:
+            if t.kind == "implication":
+                groups.setdefault(t.conclusion[0] if t.conclusion else None, []).append(t)
+        order = {p: i for i, p in enumerate(self.property_order + sorted(self.c.secondary_properties))}
+        return sorted(groups.items(), key=lambda kv: (kv[0] is None, order.get(kv[0], len(order)), kv[0] or ""))
+
+    def alpha_sections(self, kind: str, ids: Iterable[str]) -> list[tuple[str, list[str]]]:
+        """Items in alphabetical sections by the first letter of their plain name (accents and a
+        leading "the" ignored; anything else not a letter under "#"), for long listings."""
+        import unicodedata
+
+        def key(rid: str) -> str:
+            t = unicodedata.normalize("NFD", self.plain(kind, rid)).encode("ascii", "ignore").decode().strip().lower()
+            return t[4:] if t.startswith("the ") else t
+
+        out: dict[str, list[str]] = {}
+        for rid in sorted(ids, key=lambda r: (key(r), r)):
+            k = key(rid)[:1].upper()
+            out.setdefault(k if k.isalpha() else "#", []).append(rid)
+        return sorted(out.items(), key=lambda kv: (kv[0] == "#", kv[0]))
 
     def slice_transfers(self, sid: str) -> list[Theorem]:
         s = self.c.slices[sid]

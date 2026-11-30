@@ -595,7 +595,7 @@ def test_grid_columns_are_grouped_by_study(built):
     the seven connectedness properties; the study of metrizability, normality and compactness adds
     no property of its own."""
     groups = built.site.property_groups
-    assert [g for g, _ in groups] == ["countability-and-compactness", "separation", "connectedness"]
+    assert [g.id for g, _ in groups] == ["countability-and-compactness", "separation", "connectedness"]
     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7"]

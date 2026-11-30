@@ -126,7 +126,7 @@
 </li>
 {% endmacro %}
 
-{# ``groups`` (optional): the columns in groups, (study id or none, properties), labelled above them. #}
+{# ``groups`` (optional): the columns in groups, (``ColumnGroup``, properties), labelled above them. #}
 {% macro matrix(spaces, props, caption, cap_id, groups=none) %}
 {% set ns = namespace(open=false, expected=false) %}
 {% for sid in spaces %}{% for p in props %}{% set cell = site.cell[(sid, p)] %}{% if cell.value == "unknown" %}{% set ns.open = true %}{% elif cell.status != "lean" %}{% set ns.expected = true %}{% endif %}{% endfor %}{% endfor %}
@@ -136,7 +136,7 @@
 <table class="matrix">
   <caption id="{{ cap_id }}">{{ caption }}</caption>
   {% if groups %}<colgroup><col></colgroup>{% for g, ps in groups %}<colgroup span="{{ ps|length }}" class="col-group"></colgroup>{% endfor %}{% endif %}
-  <thead>{% if groups %}<tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group">{% if g %}<a href="{{ root }}{{ site.href('slice', g) }}">{{ site.name('slice', g) }}</a>{% else %}Other properties{% endif %}</th>{% endfor %}</tr>
+  <thead>{% if groups %}<tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group">{{ site.group_label(g, root) }}</th>{% endfor %}</tr>
     <tr>{% else %}<tr><th scope="col" class="corner">Space</th>{% endif %}{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
   <tbody>
   {% for sid in spaces %}
@@ -261,8 +261,20 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% if imps %}
 <section data-filter-group aria-labelledby="tg-imp-{{ h }}">
 <{{ hx }} id="tg-imp-{{ h }}">Implications <span class="group-count">{{ imps|length }}</span></{{ hx }}>
+{% if imps|length > LIST_SECTIONS_MIN %}
+{# a long list: in sections by the property the conclusion is about #}
+{% set hy = "h" ~ (h + 1) %}
+{% if intro %}<p>One property, or several together, implies another; here grouped by the property the conclusion is about.</p>{% endif %}
+{% for p, group in site.implications_by_conclusion(imps) %}
+<section data-filter-group aria-labelledby="tg-imp-{{ p or 'none' }}-{{ h }}">
+<{{ hy }} id="tg-imp-{{ p or 'none' }}-{{ h }}">{% if p %}{{ site.link("property", p, root) }}{% else %}Combinations that never occur{% endif %} <span class="group-count">{{ group|length }}</span></{{ hy }}>
+<ul class="theorems">{% for t in group %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endfor %}
+{% else %}
 {% if intro %}<p>One property, or several together, implies another.</p>{% endif %}
 <ul class="theorems">{% for t in imps %}{{ theorem_item(t) }}{% endfor %}</ul>
+{% endif %}
 </section>
 {% endif %}
 {% for oid in site.c.operators|sort %}

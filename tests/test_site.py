@@ -1191,7 +1191,7 @@ def test_independent_value_on_the_space_page(tmp_path):
     assert '<a href="#p-beta">Proved separately in each case</a>' in html
     assert "Proved directly: independent" not in html
     grid = (res.out / "grid.html").read_text(encoding="utf-8")
-    assert re.search(r'title="[^"]*: independent of ZFC"', grid)
+    assert '<td class="i"><a href="spaces/s001.html#p-beta"><i>independent of ZFC</i></a></td>' in grid
     cases = re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1)
     items = re.findall(r"<li>(.*?)</li>", cases, re.S)
     assert len(items) == 2
@@ -1236,7 +1236,7 @@ def test_explained_open_cell_is_published(tmp_path):
     # the grid: the cell is open, with a legend and the count, linked to the list of problems
     grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
     assert "1 open (each on the list of" in grid_html and 'href="problems/index.html"' in grid_html
-    assert f'href="spaces/{sid}.html#p-{pid}" title="s110 — Delta: open question"' in grid_html
+    assert f'<td class="u"><a href="spaces/{sid}.html#p-{pid}"><i>open</i></a></td>' in grid_html
     assert "an open question; its page says what is known" in grid_html
     # the problem: a question of our own, saying honestly what we know of the literature
     ppage = (res.out / "problems" / f"{prob}.html").read_text(encoding="utf-8")
@@ -1356,7 +1356,9 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     assert "<title>Γ₁-gamma · " in page("properties/gamma.html")
     grid = page("grid.html")
     assert '<span class="math">\\(\\Gamma_1\\)</span>-gamma' in grid
-    assert 'title="The space X^ℕ — Γ₁-gamma: ' in grid
+    # plain text where markup cannot carry mathematics: the row's filter text, the property chooser
+    assert '<tr data-filter="The space X^ℕ' in grid
+    assert re.search(r'<option value="\d+">Γ₁-gamma</option>', grid)
     # the space: its heading and title; a result's heading on the space page
     s011 = page("spaces/s011.html")
     assert '<h1>The space <span class="math">\\(X^{\\mathbb{N}}\\)</span></h1>' in s011
@@ -1516,3 +1518,80 @@ def test_characterisation_pages(tmp_path):
     top = (res.out / "spaces" / "top.html").read_text(encoding="utf-8")
     assert re.search(r"Every space that is <a [^>]*>delta</a> is homeomorphic to this space or to "
                      r"<a [^>]*>the toy space s110</a>\.", top)
+
+
+# ---------------------------------------------------------------------------
+# Main properties outside every study, and the grid page's controls
+
+
+def _further_property(content: Path, groups: str | None) -> None:
+    """A main property delta that no study lists, settled on every space directly, and (if given)
+    content/property-groups.yaml."""
+    (content / "properties" / "delta.md").write_text(
+        f"---\nname: Delta\n{forms('delta')}lean: ToyDelta X\n---\nA further toy property.\n")
+    for d in sorted((content / "spaces").iterdir()):
+        (d / "delta.md").write_text("---\nvalue: true\nstatus: lean\nlean: Toy.decl\n---\nToy.\n")
+    if groups is not None:
+        (content / "property-groups.yaml").write_text(groups)
+
+
+def test_property_groups_for_properties_outside_studies(tmp_path):
+    content = leanify(_copy_fixture(tmp_path))
+    _further_property(content, "- {id: further, name: Further toy properties, properties: [delta]}\n")
+    c = load_content(content)
+    assert [g.id for g in c.property_groups] == ["further"] and not c.problems
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    assert [(g.kind, g.id) for g, _ in res.site.property_groups] == [("study", "toy"), ("group", "further")]
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', grid_html) == ["3", "1"]
+    assert '<span class="group-name">Further toy properties</span>' in grid_html
+    assert "grouped by the study that settles them, then by subject" in grid_html
+    props = (res.out / "properties" / "index.html").read_text(encoding="utf-8")
+    assert '<h2 id="pg-group-further">Further toy properties' in props
+    assert "those that no study covers yet are grouped by subject" in props
+    # without a group the property is among "Other properties"
+    content2 = leanify(_copy_fixture(tmp_path, "content2"))
+    _further_property(content2, None)
+    res = build_site(tmp_path / "site2", content2, with_sources=False)
+    assert [(g.kind, g.name) for g, _ in res.site.property_groups][-1] == ("other", "Other properties")
+
+
+def test_property_groups_are_validated(tmp_path):
+    content = _copy_fixture(tmp_path)
+    _further_property(content, "- {id: further, name: Further, properties: [delta, nope]}\n"
+                               "- {id: again, name: Again, properties: [delta]}\n"
+                               "- {id: Bad, name: x, properties: [alpha]}\n")
+    problems = load_content(content).problems
+    assert any("'nope' is not a main property" in p for p in problems)
+    assert any("delta is in two groups" in p for p in problems)
+    assert any("'Bad' is not a fresh kebab-case id" in p for p in problems)
+
+
+def test_grid_page_controls(built):
+    html = (built.out / "grid.html").read_text(encoding="utf-8")
+    # script-only controls, and a full table without a script
+    assert '<div class="grid-tools js-only" data-grid="grid-table">' in html
+    assert html.count('class="cond-prop"') == 3 and '<option value="0">' in html
+    assert re.search(r'<th scope="colgroup" colspan="3" class="group" data-start="0" data-span="3">', html)
+    assert '<button type="button" class="group-toggle js-only" aria-expanded="true">' in html
+    # rows: a filter text and a header cell; cells: a class per value and the value in words
+    assert re.search(r'<tr data-filter="[^"]+"><th scope="row"><a href="spaces/', html)
+    assert re.search(r'<td class="[tfiu]"><a href="spaces/[a-z0-9-]+\.html#p-[a-z]+"><i>(true|false)</i></a></td>',
+                     html)
+    assert "title=" not in html.split("<tbody>")[1]  # hover text comes from the script
+
+
+@needs_node
+def test_grid_row_filter_in_node():
+    from topology_by_example.site.jscheck import grid_rows_in_node
+
+    cases = [
+        {"text": "Sorgenfrey line | lower limit topology", "codes": "tfu", "query": "", "conds": []},
+        {"text": "Sorgenfrey line | lower limit topology", "codes": "tfu", "query": "LIMIT", "conds": []},
+        {"text": "Sorgenfrey line", "codes": "tfu", "query": "plane", "conds": []},
+        {"text": "Lindelöf space", "codes": "tfu", "query": "lindelof", "conds": [[0, True], [1, False]]},
+        {"text": "x", "codes": "tfu", "query": "", "conds": [[1, True]]},
+        {"text": "x", "codes": "tfu", "query": "", "conds": [[2, False]]},  # open matches neither
+        {"text": "x", "codes": "tfi", "query": "", "conds": [[2, True]]},  # nor does independent
+    ]
+    assert grid_rows_in_node(cases) == [True, True, False, True, False, False, False]

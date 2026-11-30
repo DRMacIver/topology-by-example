@@ -1,5 +1,6 @@
-/* Topology by Example: the menu button, the listing filters and the "find a page" box, the filter
-   of the combinations that occur, and the "decide a combination" control. Pages are complete
+/* Topology by Example: the menu button, the listing filters and the "find a page" box, the grid
+   page's filters and folding column groups, the filter of the combinations that occur, and the
+   "decide a combination" control. Pages are complete
    without this script: every page and listing is reachable and shown in full without it, and
    the controls only a script can drive are not shown (the page's <html> gets the class "js" from
    an inline script in its head, before it is drawn, so nothing shifts when this one runs).
@@ -350,6 +351,94 @@
     apply();
   }
 
+  /* ----- the grid page: a filter on the spaces, properties a space must have or lack, folding a
+     group of columns. The table itself is the data: a row's text (name and other names) is its
+     data-filter, a cell's value the first letter of its class (t, f, i: independent, u: open). */
+
+  /* Is a row shown? ``codes`` is the row's values (one letter per column), ``conds`` the chosen
+     [column, wanted] pairs: a space "has" a property when its cell is true and "lacks" it when it is
+     false (an open or independent cell matches neither). Pure: the test suite runs it with Node. */
+  function gridRowMatches(text, codes, query, conds) {
+    if (query && !matches(text, query)) return false;
+    for (var i = 0; i < conds.length; i++) {
+      if (codes.charAt(conds[i][0]) !== (conds[i][1] ? "t" : "f")) return false;
+    }
+    return true;
+  }
+
+  function initGrid(tools) {
+    var table = document.getElementById(tools.getAttribute("data-grid"));
+    if (!table || !table.tBodies.length) return;
+    var rows = Array.prototype.slice.call(table.tBodies[0].rows);
+    var texts = rows.map(function (r) { return r.getAttribute("data-filter") || r.cells[0].textContent; });
+    var codes = rows.map(function (r) {
+      var s = "";
+      for (var j = 1; j < r.cells.length; j++) s += r.cells[j].className.charAt(0) || "-";
+      return s;
+    });
+    var input = tools.querySelector("#grid-filter");
+    var senses = Array.prototype.slice.call(tools.querySelectorAll(".cond-sense"));
+    var props = Array.prototype.slice.call(tools.querySelectorAll(".cond-prop"));
+    var count = tools.querySelector(".filter-count");
+    var head = table.tHead.rows[1];
+
+    function apply() {
+      var q = input ? input.value.trim() : "";
+      var conds = [];
+      props.forEach(function (p, i) { if (p.value !== "") conds.push([+p.value, senses[i].value === "1"]); });
+      var shown = 0;
+      rows.forEach(function (r, k) {
+        var ok = gridRowMatches(texts[k], codes[k], q, conds);
+        r.hidden = !ok;
+        if (ok) shown++;
+      });
+      count.textContent = (q || conds.length)
+        ? (shown ? shown + " of " + rows.length + " spaces shown." : "No space matches.") : "";
+    }
+    if (input) input.addEventListener("input", apply);
+    senses.concat(props).forEach(function (s) { s.addEventListener("change", apply); });
+
+    /* Folding a group: its first column stays as a narrow stub (so the other columns keep their
+       places), the others are hidden, and the heading shrinks to the button. */
+    Array.prototype.forEach.call(table.querySelectorAll("th.group"), function (th) {
+      var button = th.querySelector(".group-toggle");
+      if (!button) return;
+      var start = +th.getAttribute("data-start");
+      var span = +th.getAttribute("data-span");
+      var label = button.querySelector(".sr-only");
+      var mark = button.querySelector("[aria-hidden]");
+      var name = label ? label.textContent.replace(/^Hide the columns of /, "") : "";
+      button.addEventListener("click", function () {
+        var fold = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", fold ? "false" : "true");
+        if (label) label.textContent = (fold ? "Show" : "Hide") + " the columns of " + name;
+        if (mark) mark.textContent = fold ? "+" : "−";
+        th.classList.toggle("folded", fold);
+        th.colSpan = fold ? 1 : span;
+        [head].concat(rows).forEach(function (r) {
+          var off = r === head ? 0 : 1;
+          for (var j = 0; j < span; j++) {
+            var cell = r.cells[off + start + j];
+            if (!cell) continue;
+            if (j === 0) cell.classList.toggle("stub", fold);
+            else cell.hidden = fold;
+          }
+        });
+      });
+    });
+
+    /* Hovering a cell names it (kept out of the markup: 10,000 titles would double the page). */
+    table.addEventListener("mouseover", function (e) {
+      var a = e.target.closest ? e.target.closest("td a") : null;
+      if (!a || a.title) return;
+      var td = a.parentNode;
+      var th = head.cells[td.cellIndex - 1];
+      a.title = td.parentNode.cells[0].textContent.trim() + " — " + (th ? th.textContent.trim() : "") +
+        ": " + a.textContent.trim();
+    });
+    apply();
+  }
+
   /* The sidebar's "find a page" box: loads the site's index (a script, so that it works from
      file:// too) when first used, and lists the pages whose name or other names match. */
   var FIND_MAX = 12;
@@ -434,13 +523,14 @@
     initTargets();
     Array.prototype.forEach.call(document.querySelectorAll(".list-filter"), initListFilter);
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
+    Array.prototype.forEach.call(document.querySelectorAll(".grid-tools"), initGrid);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {
       initDecide(block, initFilter(block));
     });
   }
 
   if (typeof module !== "undefined" && module.exports) {
-    module.exports = { decideCombination: decideCombination, decisionHtml: decisionHtml };
+    module.exports = { decideCombination: decideCombination, decisionHtml: decisionHtml, gridRowMatches: gridRowMatches };
   }
   if (typeof document === "undefined") return;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);

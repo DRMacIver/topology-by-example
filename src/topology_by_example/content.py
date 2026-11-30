@@ -592,6 +592,17 @@ class Home:
     path: Path
 
 
+@dataclass(frozen=True)
+class PropertyGroup:
+    """A named group of main properties (``content/property-groups.yaml``), for presenting the main
+    properties that no study lists ("Further compactness properties"). A property that a study
+    lists is shown with its study instead; a group lists each property at most once."""
+
+    id: str
+    name: str
+    properties: tuple[str, ...]
+
+
 @dataclass
 class Content:
     root: Path
@@ -611,6 +622,9 @@ class Content:
     #: the canonical order of the main properties, most basic first (``content/property-order.yaml``;
     #: empty if the file is absent), which breaks ties between derivations
     property_order: list[str] = field(default_factory=list)
+    #: groups for the main properties that no study lists (``content/property-groups.yaml``; empty
+    #: if the file is absent): how the grid and the properties index group them
+    property_groups: list[PropertyGroup] = field(default_factory=list)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
     #: cache of :func:`induced_clauses`
@@ -1084,6 +1098,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_conditions(c)
     _load_consistency(c)
     _load_property_order(c)
+    _load_property_groups(c)
     _load_home(c)
 
     # expand rule shorthands once operators are known
@@ -1199,6 +1214,55 @@ def _load_property_order(c: Content) -> None:
                           + (f"; missing: {', '.join(missing)}" if missing else ""))
         return
     c.property_order = list(raw)
+
+
+PROPERTY_GROUPS_FILE = "property-groups.yaml"
+PROPERTY_GROUP_KEYS = frozenset({"id", "name", "properties"})
+
+
+def _load_property_groups(c: Content) -> None:
+    """``content/property-groups.yaml``: named groups of main properties, for the main properties no
+    study lists (optional). Each entry is ``{id, name, properties}``; ids are kebab-case and
+    distinct, names non-empty, and each property a main property listed in at most one group."""
+    path = c.root / PROPERTY_GROUPS_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{PROPERTY_GROUPS_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list):
+        c.problems.append(f"{PROPERTY_GROUPS_FILE}: must be a list of {{id, name, properties}}")
+        return
+    seen_ids: set[str] = set()
+    placed: dict[str, str] = {}
+    main = c.main_properties
+    for e in raw:
+        if (not isinstance(e, dict) or set(e) != PROPERTY_GROUP_KEYS or not isinstance(e.get("id"), str)
+                or not isinstance(e.get("name"), str) or not e["name"].strip()
+                or not isinstance(e.get("properties"), list) or not e["properties"]
+                or not all(isinstance(x, str) for x in e["properties"])):
+            c.problems.append(f"{PROPERTY_GROUPS_FILE}: entry {e!r} must be {{id, name, properties: [<property id>, "
+                              "...]}} with a non-empty name and list")
+            continue
+        gid = e["id"]
+        if not ID_RE.match(gid) or gid in seen_ids:
+            c.problems.append(f"{PROPERTY_GROUPS_FILE}: group id {gid!r} is not a fresh kebab-case id")
+            continue
+        seen_ids.add(gid)
+        ok = True
+        for p in e["properties"]:
+            if p not in main:
+                c.problems.append(f"{PROPERTY_GROUPS_FILE}: {gid}: {p!r} is not a main property")
+                ok = False
+            elif p in placed:
+                c.problems.append(f"{PROPERTY_GROUPS_FILE}: {p} is in two groups ({placed[p]} and {gid})")
+                ok = False
+            else:
+                placed[p] = gid
+        if ok:
+            c.property_groups.append(PropertyGroup(gid, e["name"].strip(), tuple(e["properties"])))
 
 
 CONSISTENCY_FILE = "consistency.yaml"
