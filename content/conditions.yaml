@@ -19,7 +19,9 @@
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
                ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
                ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
-               ~perfectly-normal]
+               ~perfectly-normal, ~connected, ~path-connected, ~locally-connected,
+               ~locally-path-connected, ~totally-disconnected, ~totally-separated,
+               ~zero-dimensional]
   implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)"
 - id: nontrivial
   forms:
@@ -34,5 +36,7 @@
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
                ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
                ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
-               ~perfectly-normal]
+               ~perfectly-normal, ~connected, ~path-connected, ~locally-connected,
+               ~locally-path-connected, ~totally-disconnected, ~totally-separated,
+               ~zero-dimensional]
   implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)"
