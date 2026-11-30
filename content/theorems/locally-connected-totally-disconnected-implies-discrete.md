@@ -3,6 +3,8 @@ name: Locally connected, totally disconnected spaces are discrete
 kind: implication
 hypotheses: [locally-connected, totally-disconnected]
 conclusion: discrete
+cross_ids:
+  pi-base: [T000108, T000863]
 status: lean
 lean: TopologyByExample.discreteTopology_of_locallyConnectedSpace
 references:

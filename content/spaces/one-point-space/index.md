@@ -4,6 +4,8 @@ aliases: [singleton, the point]
 cross_ids:
   pi-base: S000162
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: Unit
   module: Mathlib.Topology.Order

@@ -3,6 +3,8 @@ name: Connected, locally path connected spaces are path connected
 kind: implication
 hypotheses: [connected, locally-path-connected]
 conclusion: path-connected
+cross_ids:
+  pi-base: [T000095, T000861]
 status: lean
 lean: TopologyByExample.pathPreconnectedSpace_of_locallyPathConnectedSpace
 references:

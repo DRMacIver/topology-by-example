@@ -1,7 +1,6 @@
 ---
 name: Totally separated
 aliases: []
-role: secondary
 cross_ids:
   steen-seebach: totally-separated
   pi-base: P000048

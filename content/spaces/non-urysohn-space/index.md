@@ -2,6 +2,8 @@
 name: A countable Hausdorff space that is not Urysohn
 aliases: []
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.NonUrysohn.pole false⟩"}
 lean:
   type: TopologyByExample.NonUrysohn
   module: TopologyByExample.Spaces.NonUrysohn

@@ -52,10 +52,16 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # all four studies are published
-    assert [sid for sid, s in content.slices.items() if s.in_progress] == []
-    assert len(c.slices) == len(content.slices) and len(c.spaces) == len(content.spaces)  # every space is listed
-    assert set(c.main_properties) == set(content.main_properties)
+    # the connectedness study is in progress; every other study is published
+    in_progress = [sid for sid, s in content.slices.items() if s.in_progress]
+    assert in_progress == ["connectedness"]
+    assert len(c.slices) == len(content.slices) - 1 and len(c.spaces) == len(content.spaces)  # every space is listed
+    # the properties that only the study in progress lists are not grid columns of the published site
+    published = {p for s in content.slices.values() if not s.in_progress for p in s.properties}
+    demoted = {p for sid in in_progress for p in content.slices[sid].properties} - published
+    assert demoted == {"connected", "path-connected", "locally-connected", "locally-path-connected",
+                       "totally-disconnected", "totally-separated", "zero-dimensional"}
+    assert set(c.main_properties) == set(content.main_properties) - demoted
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
@@ -189,7 +195,8 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
             for r in range(2 ** len(s.properties)):
                 res, d = decide(site.full, s, r), lookup["answers"][row_str(r, len(s.properties))]
                 if isinstance(res, Witness):
-                    assert [lookup["bases"][i]["id"] for i in d["bases"]] == pretty(res.expression).split(" + ")
+                    # a sum reads "a + b", a product (a study combined by products) "a × b"
+                    assert [lookup["bases"][i]["id"] for i in d["bases"]] == re.split(r" [+×] ", pretty(res.expression))
                 elif res.kind == "refuted":
                     assert lookup["impossible"][d["imp"]]["key"] == res.theorem
                 else:

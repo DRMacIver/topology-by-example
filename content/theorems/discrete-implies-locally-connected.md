@@ -3,6 +3,8 @@ name: Discrete spaces are locally connected
 kind: implication
 hypotheses: [discrete]
 conclusion: locally-connected
+cross_ids:
+  pi-base: [T000064, T000857, T000868, T000871, T000884, T000889]
 status: lean
 lean: instance
 ---

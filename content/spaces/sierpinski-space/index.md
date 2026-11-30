@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [11]
   pi-base: S000010
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: Prop
   module: Mathlib.Topology.Order
@@ -36,3 +38,12 @@ but [not T₁](t1.md). It is not regular, since
 [regular T₀ spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
 [Urysohn spaces are Hausdorff](../../theorems/urysohn-implies-t2.md). So a normal
 T₀ space need not be regular.
+
+The point $1$ lies in every nonempty open set, so the space is
+[path connected](path-connected.md) and
+[locally path connected](locally-path-connected.md), hence connected and locally
+connected. It is not totally disconnected, since
+[totally disconnected spaces are T₁](../../theorems/totally-disconnected-implies-t1.md),
+and not zero-dimensional, since
+[zero-dimensional T₀ spaces are totally separated](../../theorems/zero-dimensional-t0-implies-totally-separated.md)
+and [totally separated spaces are totally disconnected](../../theorems/totally-separated-implies-totally-disconnected.md).

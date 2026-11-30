@@ -3,6 +3,8 @@ name: Totally separated spaces are totally disconnected
 kind: implication
 hypotheses: [totally-separated]
 conclusion: totally-disconnected
+cross_ids:
+  pi-base: [T000046]
 status: lean
 lean: instance
 ---

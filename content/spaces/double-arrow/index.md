@@ -53,6 +53,11 @@ and
 
 The projection $\pi$ is a
 [continuous surjection onto $[0, 1]$, two-to-one over $(0, 1)$](results/projection.md).
-The space is moreover [hereditarily Lindelöf](hereditarily-lindelof.md),
-[totally separated](results/totally-separated.md) and
-[zero-dimensional](results/zero-dimensional.md).
+The space is moreover [hereditarily Lindelöf](hereditarily-lindelof.md) and
+[totally separated](totally-separated.md), and so zero-dimensional, since
+[weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional](../../theorems/t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional.md).
+It is neither connected nor locally connected, since
+[connected, totally disconnected spaces are discrete](../../theorems/connected-totally-disconnected-implies-discrete.md),
+[locally connected, totally disconnected spaces are discrete](../../theorems/locally-connected-totally-disconnected-implies-discrete.md)
+and it is not discrete, because
+[discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).

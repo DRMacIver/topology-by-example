@@ -3,6 +3,8 @@ name: Indiscrete spaces are locally path connected
 kind: implication
 hypotheses: [indiscrete]
 conclusion: locally-path-connected
+cross_ids:
+  pi-base: [T000296, T000553, T000854, T000857, T000869]
 status: lean
 lean: instance
 ---

@@ -7,7 +7,7 @@ cross_ids:
 construction: base
 lean:
   type: WithDiscreteTopology ℝ
-  module: Mathlib.Topology.Order
+  module: TopologyByExample.Spaces.DiscreteReals
 references:
   - {source: steen-seebach-2e, locator: "Example 3", note: "the discrete topology on an arbitrary uncountable set"}
 forms:

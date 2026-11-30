@@ -1,7 +1,6 @@
 ---
 name: Connected
 aliases: []
-role: secondary
 cross_ids:
   steen-seebach: connected
   pi-base: P000036

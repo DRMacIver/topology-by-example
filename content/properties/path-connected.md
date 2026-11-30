@@ -1,7 +1,6 @@
 ---
 name: Path connected
 aliases: [pathwise connected]
-role: secondary
 cross_ids:
   steen-seebach: path-connected
   pi-base: P000037

@@ -3,6 +3,8 @@ name: Connected, totally disconnected spaces are discrete
 kind: implication
 hypotheses: [connected, totally-disconnected]
 conclusion: discrete
+cross_ids:
+  pi-base: [T000108, T000864]
 status: lean
 lean: TopologyByExample.discreteTopology_of_preconnectedSpace
 ---

@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [48]
   pi-base: S000041
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.LexicographicSquare
   module: TopologyByExample.Spaces.LexicographicSquare
@@ -33,3 +35,10 @@ together do not imply separability. Being compact, the space is Lindelöf, since
 Since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md),
 it is not metrizable, so a compact Hausdorff space need not be metrizable.
+
+The square is [connected](connected.md) and
+[locally connected](locally-connected.md), but
+[not path connected](path-connected.md):
+[two points are joined by a path exactly when they lie on the same vertical segment](results/joined-iff-same-first-coordinate.md).
+So a compact, connected, locally connected Hausdorff space need not be path
+connected.

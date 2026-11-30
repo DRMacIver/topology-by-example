@@ -52,3 +52,8 @@ and a Hausdorff second countable space need not be regular.
 
 The space is nevertheless [Urysohn](urysohn.md), so an Urysohn space need not be
 regular.
+
+The space is [connected](connected.md), like the Euclidean line, but
+[not path connected](path-connected.md): no path joins $0$ to $1$. It is also
+[not locally connected](locally-connected.md) at $0$. So a connected, second countable
+Hausdorff space need not be path connected.

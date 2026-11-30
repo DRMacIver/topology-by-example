@@ -3,6 +3,8 @@ name: Totally separated spaces are Hausdorff
 kind: implication
 hypotheses: [totally-separated]
 conclusion: t2
+cross_ids:
+  pi-base: [T000032, T000048, T000086]
 status: lean
 lean: instance
 ---

@@ -74,7 +74,7 @@ The space is [Hausdorff](t2.md) and [separable](separable.md):
 Its [basic open sets are compact](results/basic-sets-compact-clopen.md), so it is
 [weakly locally compact](weakly-locally-compact.md), indeed
 [locally compact](results/locally-compact.md) and
-[totally separated](results/totally-separated.md). It is
+[totally separated](totally-separated.md), and so zero-dimensional. It is
 [sequentially compact](sequentially-compact.md), hence countably compact, since
 [sequentially compact spaces are countably compact](../../theorems/sequentially-compact-implies-countably-compact.md),
 but [not compact](compact.md): the indices form a

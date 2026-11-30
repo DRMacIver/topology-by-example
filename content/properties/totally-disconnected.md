@@ -1,7 +1,6 @@
 ---
 name: Totally disconnected
 aliases: [hereditarily disconnected]
-role: secondary
 cross_ids:
   steen-seebach: totally-disconnected
   pi-base: P000047

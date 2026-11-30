@@ -24,3 +24,11 @@
 - countably-compact
 - sequentially-compact
 - weakly-locally-compact
+# Connectedness, then disconnectedness
+- connected
+- path-connected
+- locally-connected
+- locally-path-connected
+- totally-disconnected
+- totally-separated
+- zero-dimensional

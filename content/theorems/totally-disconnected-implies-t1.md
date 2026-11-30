@@ -3,6 +3,8 @@ name: Totally disconnected spaces are T₁
 kind: implication
 hypotheses: [totally-disconnected]
 conclusion: t1
+cross_ids:
+  pi-base: [T000047, T000049]
 status: lean
 lean: instance
 references:

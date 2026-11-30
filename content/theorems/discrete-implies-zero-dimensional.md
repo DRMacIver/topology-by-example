@@ -3,6 +3,8 @@ name: Discrete spaces are zero-dimensional
 kind: implication
 hypotheses: [discrete]
 conclusion: zero-dimensional
+cross_ids:
+  pi-base: [T000035, T000042, T000043, T000085, T000119, T000133, T000149, T000218, T000274, T000307, T000610, T000750, T000794]
 status: lean
 lean: instance
 ---

@@ -1,7 +1,6 @@
 ---
 name: Zero-dimensional
 aliases: [0-dimensional]
-role: secondary
 cross_ids:
   steen-seebach: zero-dimensional
   pi-base: P000050

@@ -5,9 +5,11 @@ cross_ids:
   steen-seebach: [2]
   pi-base: S000002
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: ℕ
-  module: Mathlib.Topology.Instances.Nat
+  module: TopologyByExample.Spaces.DiscreteNat
 references:
   - {source: steen-seebach-2e, locator: "Example 2", note: "the discrete topology on a countably infinite set"}
 forms:

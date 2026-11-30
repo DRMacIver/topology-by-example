@@ -36,3 +36,9 @@ regular, hence not completely regular. It is not normal either, since
 [normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md),
 and so it is neither completely normal nor perfectly normal.
 [An injective sequence converges to every point](results/injective-sequences-converge-everywhere.md).
+
+Since any two nonempty open sets meet, the space is [connected](connected.md) and
+[locally connected](locally-connected.md). Yet it is
+[not path connected](path-connected.md): indeed
+[the only point joined to a point $x$ by a path is $x$ itself](results/path-components-points.md). So a connected,
+locally connected, second countable T₁ space need not be path connected.

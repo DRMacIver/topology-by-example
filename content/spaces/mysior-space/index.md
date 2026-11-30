@@ -2,6 +2,8 @@
 name: Mysior's space
 aliases: [Mysior's regular space that is not completely regular]
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.Mysior.infty⟩"}
 lean:
   type: TopologyByExample.Mysior
   module: TopologyByExample.Spaces.Mysior
@@ -46,8 +48,9 @@ $(x, 0)$ with $x \le 0$. It is therefore Urysohn, since
 Hausdorff, but not normal, since
 [T₁ spaces are R₀](../../theorems/t1-implies-r0.md) and
 [normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md). It is even
-[totally separated](results/totally-separated.md), yet
-[not zero-dimensional](results/not-zero-dimensional.md).
+[totally separated](totally-separated.md), yet not zero-dimensional, since
+[zero-dimensional spaces are completely regular](../../theorems/zero-dimensional-implies-completely-regular.md).
+So total separation, even with regularity, does not imply zero-dimensionality.
 
 It is [not first countable](first-countable.md) at the points of the base line,
 [not separable](separable.md), and has an

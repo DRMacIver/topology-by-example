@@ -3,6 +3,8 @@ name: Locally path connected spaces are locally connected
 kind: implication
 hypotheses: [locally-path-connected]
 conclusion: locally-connected
+cross_ids:
+  pi-base: [T000064]
 status: lean
 lean: instance
 ---

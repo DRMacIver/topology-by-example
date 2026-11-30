@@ -1,7 +1,6 @@
 ---
 name: Locally path connected
 aliases: [locally pathwise connected]
-role: secondary
 cross_ids:
   steen-seebach: locally-path-connected
   pi-base: P000042

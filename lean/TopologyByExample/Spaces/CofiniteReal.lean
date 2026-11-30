@@ -34,6 +34,8 @@ numbers, which is connected but not path connected.
 * `TopologyByExample.CofiniteReal.continuous_of_injective`: every injective map from a T₁ space,
   such as an interval, is continuous.
 * `TopologyByExample.CofiniteReal.nonempty_inter`: two nonempty open sets meet.
+* `TopologyByExample.CofiniteReal.isPathConnected_of_isOpen`: every nonempty open set is path
+  connected.
 
 ## Tags
 
@@ -92,6 +94,12 @@ theorem continuous_of_injective {Y : Type*} [TopologicalSpace Y] [T1Space Y]
 /-- Any two points of the cofinite topology on `ℝ` are joined by a path. -/
 theorem joined (x y : _root_.CofiniteTopology ℝ) : Joined x y :=
   CofiniteTopology.joined continuum_le x y
+
+/-- In the cofinite topology on `ℝ`, every nonempty open set is path connected. -/
+theorem isPathConnected_of_isOpen {U : Set (_root_.CofiniteTopology ℝ)} (hU : IsOpen U)
+    (hne : U.Nonempty) : IsPathConnected U :=
+  CofiniteTopology.isPathConnected_of_finite_compl continuum_le
+    (_root_.CofiniteTopology.isOpen_iff.1 hU hne) hne
 
 /-- The cofinite topology on `ℝ` is locally path connected. -/
 theorem locallyPathConnectedSpace : LocallyPathConnectedSpace (_root_.CofiniteTopology ℝ) :=

@@ -3,6 +3,8 @@ name: Zero-dimensional T₀ spaces are totally separated
 kind: implication
 hypotheses: [zero-dimensional, t0]
 conclusion: totally-separated
+cross_ids:
+  pi-base: [T000073]
 status: lean
 lean: instance
 references:

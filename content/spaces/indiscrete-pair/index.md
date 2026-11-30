@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [4]
   pi-base: S000004
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: WithTopology Bool ⊤
   module: TopologyByExample.Spaces.IndiscretePair
@@ -34,5 +36,12 @@ completely regular, since
 [normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md),
 and hence [regular](../../theorems/completely-regular-implies-regular.md). So none of the properties regular, completely regular,
 normal, completely normal and perfectly normal implies T₀.
+Being [indiscrete](indiscrete.md), it is
+[path connected](../../theorems/indiscrete-implies-path-connected.md),
+[locally path connected](../../theorems/indiscrete-implies-locally-path-connected.md)
+and [zero-dimensional](../../theorems/indiscrete-implies-zero-dimensional.md), but it
+is not totally disconnected, since
+[totally disconnected spaces are T₁](../../theorems/totally-disconnected-implies-t1.md).
+So zero-dimensionality does not imply total disconnectedness without T₀.
 [Every map into it is continuous](results/every-map-continuous.md), and
 [every sequence in it converges to both points](results/every-sequence-converges.md).

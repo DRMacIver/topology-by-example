@@ -3,6 +3,8 @@ name: Path connected spaces are connected
 kind: implication
 hypotheses: [path-connected]
 conclusion: connected
+cross_ids:
+  pi-base: [T000040]
 status: lean
 lean: instance
 references:

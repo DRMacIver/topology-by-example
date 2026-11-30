@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [30]
   pi-base: S000027
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: ℚ
   module: Mathlib.Topology.Instances.Rat

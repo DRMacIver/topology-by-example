@@ -10,4 +10,43 @@
 # difference is reviewed and recorded here rather than silently accepted.
 #
 # Each entry: {slice, source, kind, subject, ours, theirs, note}.
-[]
+- slice: connectedness
+  source: pi-base
+  kind: citation
+  subject: connected-zero-dimensional-implies-indiscrete--indiscrete-implies-locally-path-connected
+  ours: ["T000296", "T000553", "T000854", "T000857", "T000869"]
+  theirs: "the cited theorems do not refute the forbidden assignment"
+  note: >-
+    The chain's second step (indiscrete implies locally path connected) is cited from π-Base, but its first step, connected and zero-dimensional implies indiscrete, has no π-Base counterpart. π-Base has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without them π-Base's projection allows five more combinations, all zero-dimensional and not T₀; an upstream report is the owner's decision.
+- slice: connectedness
+  source: pi-base
+  kind: citation
+  subject: locally-connected-zero-dimensional-implies-locally-path-connected
+  ours: []
+  theirs: "the cited theorems do not refute the forbidden assignment"
+  note: >-
+    No π-Base citation exists for this theorem. π-Base has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without them π-Base's projection allows five more combinations, all zero-dimensional and not T₀; an upstream report is the owner's decision.
+- slice: connectedness
+  source: pi-base
+  kind: clause
+  subject: connected-zero-dimensional-implies-indiscrete--indiscrete-implies-locally-path-connected
+  ours: "forbids connected, ~locally-path-connected, zero-dimensional"
+  theirs: null
+  note: >-
+    π-Base's projected theory does not entail this clause. π-Base has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without them π-Base's projection allows five more combinations, all zero-dimensional and not T₀; an upstream report is the owner's decision.
+- slice: connectedness
+  source: pi-base
+  kind: clause
+  subject: locally-connected-zero-dimensional-implies-locally-path-connected
+  ours: "forbids locally-connected, ~locally-path-connected, zero-dimensional"
+  theirs: null
+  note: >-
+    π-Base's projected theory does not entail this clause. π-Base has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without them π-Base's projection allows five more combinations, all zero-dimensional and not T₀; an upstream report is the owner's decision.
+- slice: connectedness
+  source: pi-base
+  kind: consistent-rows
+  subject: connectedness
+  ours: []
+  theirs: ["1000001000", "1100001000", "0010001000", "1010001000", "1110001000"]
+  note: >-
+    The five combinations π-Base's projection allows and the study refutes: connected or locally connected, zero-dimensional and not T₀, without the conclusion of the two theorems π-Base lacks. π-Base has no theorem that a connected zero-dimensional space is indiscrete, nor that a locally connected zero-dimensional space is locally path connected (its deduction engine refutes neither forbidden assignment). Both are elementary and verified in Lean here: in a connected space the only clopen sets are the empty set and the space, so a clopen base makes it indiscrete; in a locally connected zero-dimensional space every component is open and lies in every open set around its points, so the space is a disjoint sum of indiscrete spaces. Without them π-Base's projection allows five more combinations, all zero-dimensional and not T₀; an upstream report is the owner's decision.
