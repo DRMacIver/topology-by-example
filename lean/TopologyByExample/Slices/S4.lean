@@ -9,11 +9,10 @@ public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Metrizable.Basic
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Slices.Horn
-public import TopologyByExample.Wip.CofiniteNat
-public import TopologyByExample.Wip.IndiscretePair
-public import TopologyByExample.Wip.NonUrysohn
-public import TopologyByExample.Wip.SeparationSum
-public import TopologyByExample.Wip.SeparationTheorems
+public import TopologyByExample.Spaces.CofiniteNat
+public import TopologyByExample.Spaces.IndiscretePair
+public import TopologyByExample.Spaces.NonUrysohn
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # The separation study

@@ -1,0 +1,76 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Separation.GDelta
+
+/-!
+# Indiscrete spaces
+
+A space with the indiscrete topology (Mathlib's class `IndiscreteTopology`) has only `∅` and the
+whole space as open sets. All its points are inseparable, so it is not T₀ once it has two points.
+On the other hand it is perfectly normal, since its only closed sets are `∅` and the whole space,
+which are open (hence G_δ), and of any two disjoint closed sets one is empty. It is preconnected.
+
+## Main statements
+
+* `TopologyByExample.IndiscreteTopology.perfectlyNormalSpace`: an indiscrete space is perfectly
+  normal (an instance).
+* `TopologyByExample.IndiscreteTopology.not_t0Space`: an indiscrete space with two distinct
+  points is not T₀.
+* `TopologyByExample.IndiscreteTopology.preconnectedSpace`: an indiscrete space is preconnected
+  (an instance).
+
+## Tags
+
+indiscrete topology, trivial topology, T₀, perfectly normal
+
+This file was written by Claude (Anthropic's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+
+open Set
+
+namespace TopologyByExample
+
+namespace IndiscreteTopology
+
+variable {X : Type*} [TopologicalSpace X] [IndiscreteTopology X]
+
+/-- An indiscrete space is perfectly normal: its closed sets are `∅` and the whole space, which
+are open and so G_δ, and two disjoint closed sets cannot both be nonempty. -/
+instance (priority := 100) perfectlyNormalSpace : PerfectlyNormalSpace X where
+  normal s t hs ht hst := by
+    rcases (IndiscreteTopology.isClosed_iff s).1 hs with rfl | rfl
+    · exact ⟨∅, univ, isOpen_empty, isOpen_univ, subset_rfl, subset_univ _,
+        empty_disjoint _⟩
+    · rw [univ_disjoint] at hst
+      subst hst
+      exact ⟨univ, ∅, isOpen_univ, isOpen_empty, subset_univ _, subset_rfl,
+        disjoint_empty _⟩
+  closed_gdelta s hs := by
+    rcases (IndiscreteTopology.isClosed_iff s).1 hs with rfl | rfl
+    · exact isOpen_empty.isGδ
+    · exact isOpen_univ.isGδ
+
+/-- An indiscrete space with two distinct points is not T₀: all its points are inseparable. -/
+theorem not_t0Space [Nontrivial X] : ¬T0Space X := fun _ ↦
+  let ⟨x, y, hxy⟩ := exists_pair_ne X
+  hxy (Inseparable.all x y).eq
+
+/-- An indiscrete space is preconnected: a nonempty open set is the whole space. -/
+instance (priority := 100) preconnectedSpace : PreconnectedSpace X where
+  isPreconnected_univ u v hu _ _ hxu hyv := by
+    rcases (IndiscreteTopology.isOpen_iff u).1 hu with rfl | rfl
+    · simp at hxu
+    · simpa using hyv
+
+end IndiscreteTopology
+
+end TopologyByExample

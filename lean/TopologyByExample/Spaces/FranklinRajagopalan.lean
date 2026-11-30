@@ -5,14 +5,17 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.OrderIsoNat
+public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Connected.TotallyDisconnected
-public import Mathlib.Topology.Separation.Hausdorff
-public import Mathlib.Topology.Bases
-public import Mathlib.Order.OrderIsoNat
 public import Mathlib.Topology.Order.Basic
+public import Mathlib.Topology.Separation.CompletelyRegular
+public import Mathlib.Topology.Separation.Hausdorff
 public import TopologyByExample.Axioms.TowerNumber
+public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The Franklin–Rajagopalan space
@@ -72,6 +75,37 @@ neighbourhoods. If `𝔱 > ℵ₁` the index `ω₁` has no countable neighbourh
   `TopologyByExample.FranklinRajagopalan.isDiscrete_range_nat`,
   `TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat`: the natural numbers
   are open, dense and discrete.
+
+## Separation axioms
+
+The space is normal but not perfectly normal, and it is not completely normal whenever
+`𝔠 < 2 ^ 𝔱` (for instance under `𝔱 = 𝔠`, and so under the continuum hypothesis).
+
+*Normality.* Every strictly increasing sequence of indices converges to its supremum, which is an
+index since countable sets of indices are bounded. So of two disjoint closed sets at most one has
+unboundedly many indices: otherwise choose indices alternately from the two, increasing, and their
+common limit lies in both. A closed set `A` whose indices lie below `α` is compact: only finitely
+many of its natural numbers lie outside `cotower α`, since infinitely many would have a
+subsequence converging to an index of `A`, which has `downSet α` as a neighbourhood. So `A` lies in
+the compact set `downSet α` together with finitely many points. A compact set and a disjoint
+closed set in a regular space have disjoint neighbourhoods. (This is van Douwen's route, *The
+integers and topology*, in *Handbook of Set-Theoretic Topology*, Example 7.1.)
+
+*Perfect normality.* The indices form a closed copy of the well order `𝔱`, whose countable
+subsets are bounded; such a well order is not perfectly normal, and perfect normality passes to
+subspaces.
+
+*Complete normality.* The successor indices form a discrete subspace of cardinality `𝔱` of a
+separable space; in a separable completely normal space every discrete subspace `D` has
+`2 ^ #D ≤ 𝔠`.
+
+* `TopologyByExample.FranklinRajagopalan.instNormalSpace`: the space is normal.
+* `TopologyByExample.FranklinRajagopalan.not_perfectlyNormalSpace`: it is not perfectly normal.
+* `TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum`: if it is completely
+  normal then `2 ^ 𝔱 ≤ 𝔠`; consequently
+  `TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_lt`,
+  `TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_towerNumber_eq_continuum` and
+  `TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one`.
 
 ## Implementation notes
 
@@ -832,6 +866,192 @@ theorem isCompact_closure_image_index {s : Set Index} (hs : s.Countable) :
     (closure_minimal ?_ (isCompact_downSet i).isClosed)
   rintro _ ⟨j, hj, rfl⟩
   exact index_mem_downSet.2 (hi j hj).le
+
+open Cardinal
+
+/-! ### Increasing sequences of indices -/
+
+/-- If each `S n` is a cofinal set of indices, there is a strictly increasing sequence with
+`c n ∈ S n`. -/
+theorem exists_strictMono_forall_mem {S : ℕ → Set Index} (h : ∀ n α, ∃ j ∈ S n, α < j) :
+    ∃ c : ℕ → Index, StrictMono c ∧ ∀ n, c n ∈ S n := by
+  choose f hfS hf using h
+  obtain ⟨x₀⟩ := (inferInstance : Nonempty Index)
+  let c : ℕ → Index := fun n ↦ Nat.rec (f 0 x₀) (fun n d ↦ f (n + 1) d) n
+  refine ⟨c, strictMono_nat_of_lt_succ fun n ↦ hf (n + 1) (c n), fun n ↦ ?_⟩
+  cases n <;> exact hfS _ _
+
+/-- A strictly increasing sequence of indices converges to its supremum `s`, which is not a
+successor. -/
+theorem exists_tendsto_of_strictMono {c : ℕ → Index} (hc : StrictMono c) :
+    ∃ s, (∀ k, s ≠ succ k) ∧ Tendsto (fun n ↦ index (c n)) atTop (𝓝 (index s)) := by
+  obtain ⟨b, hb⟩ := exists_forall_lt_of_countable_towerLength (countable_range c)
+  have hne : (upperBounds (range c)).Nonempty := ⟨b, fun _ hj ↦ (hb _ hj).le⟩
+  set s := wellFounded_lt.min _ hne
+  have hs : s ∈ upperBounds (range c) := wellFounded_lt.min_mem _ hne
+  have hlt (n : ℕ) : c n < s := (hc n.lt_succ_self).trans_le (hs ⟨n + 1, rfl⟩)
+  have hgt {g : Index} (hg : g < s) : ∃ n, g < c n := by
+    have : g ∉ upperBounds (range c) := fun h ↦ wellFounded_lt.not_lt_min _ h hg
+    simp only [mem_upperBounds, mem_range, forall_exists_index, forall_apply_eq_imp_iff,
+      not_forall, not_le] at this
+    exact this
+  refine ⟨s, fun k hk ↦ ?_, (hasBasis_nhds_index s).tendsto_right_iff.2 fun p hp ↦ ?_⟩
+  · obtain ⟨n, hn⟩ := hgt (hk ▸ lt_succ k)
+    exact (hlt n).not_ge (hk ▸ succ_le_of_lt hn)
+  · have : ∃ n₀, p.1 < c n₀ := by
+      induction hq : p.1 with
+      | bot => exact ⟨0, WithBot.bot_lt_coe _⟩
+      | coe γ =>
+        rw [hq] at hp
+        obtain ⟨n, hn⟩ := hgt (WithBot.coe_lt_coe.1 hp)
+        exact ⟨n, WithBot.coe_lt_coe.2 hn⟩
+    obtain ⟨n₀, hn₀⟩ := this
+    filter_upwards [eventually_ge_atTop n₀] with n hn
+    exact index_mem_basic.2 ⟨hn₀.trans_le (WithBot.coe_le_coe.2 (hc.monotone hn)), (hlt n).le⟩
+
+/-- If each `S n` is a cofinal set of indices, there is a strictly increasing sequence with
+`c n ∈ S n`, converging to an index that is not a successor. -/
+theorem exists_tendsto_of_forall_exists_gt {S : ℕ → Set Index} (h : ∀ n α, ∃ j ∈ S n, α < j) :
+    ∃ c : ℕ → Index, (∀ n, c n ∈ S n) ∧ ∃ s, (∀ k, s ≠ succ k) ∧
+      Tendsto (fun n ↦ index (c n)) atTop (𝓝 (index s)) := by
+  obtain ⟨c, hc, hcS⟩ := exists_strictMono_forall_mem h
+  exact ⟨c, hcS, exists_tendsto_of_strictMono hc⟩
+
+/-- A basic neighbourhood of a successor index `succ k` contains no other index. -/
+theorem eq_succ_of_index_mem_basic {k j : Index} {F : Finset ℕ}
+    (h : index j ∈ basic k (succ k) F) : j = succ k := by
+  rw [index_mem_basic, WithBot.coe_lt_coe] at h
+  exact le_antisymm h.2 (succ_le_of_lt h.1)
+
+/-! ### Normality -/
+
+/-- A closed set whose indices are all at most `α` is compact: it lies in `downSet α` together
+with finitely many natural numbers. -/
+theorem isCompact_of_isClosed_of_forall_le {A : Set FranklinRajagopalan} (hA : IsClosed A)
+    {α : Index} (h : ∀ j, index j ∈ A → j ≤ α) : IsCompact A := by
+  set S := {n | nat n ∈ A ∧ n ∉ cotower α}
+  have hS : S.Finite := by
+    by_contra hS
+    let v : ℕ → ℕ := fun k ↦ (Set.Infinite.natEmbedding S hS k : ℕ)
+    have hvinj : Function.Injective v := fun a b hab ↦
+      (Set.Infinite.natEmbedding S hS).injective (Subtype.ext hab)
+    have hvS (k : ℕ) : v k ∈ S := (Set.Infinite.natEmbedding S hS k).property
+    obtain ⟨i, φ, -, ht⟩ := exists_tendsto_nat (v := v) fun m ↦
+      (finite_singleton m).preimage hvinj.injOn
+    have hi : index i ∈ A := hA.mem_of_tendsto ht (.of_forall fun k ↦ (hvS _).1)
+    obtain ⟨k, hk⟩ := (ht.eventually ((isOpen_downSet α).mem_nhds
+      (index_mem_downSet.2 (h i hi)))).exists
+    exact (hvS (φ k)).2 (nat_mem_downSet.1 hk)
+  refine (isCompact_downSet α).union (hS.image nat).isCompact |>.of_isClosed_subset hA
+    fun x hx ↦ ?_
+  cases x with
+  | nat n =>
+    by_cases hn : n ∈ cotower α
+    · exact Or.inl (nat_mem_downSet.2 hn)
+    · exact Or.inr ⟨n, ⟨hx, hn⟩, rfl⟩
+  | index j => exact Or.inl (index_mem_downSet.2 (h j hx))
+
+/-- Of two disjoint closed sets, at least one has its indices bounded: otherwise indices chosen
+alternately from the two, increasing, converge to an index lying in both. -/
+theorem exists_forall_le_of_disjoint {A B : Set FranklinRajagopalan} (hA : IsClosed A)
+    (hB : IsClosed B) (hAB : Disjoint A B) :
+    (∃ α, ∀ j, index j ∈ A → j ≤ α) ∨ ∃ α, ∀ j, index j ∈ B → j ≤ α := by
+  by_contra hcon
+  simp only [not_or, not_exists, not_forall, not_le, exists_prop] at hcon
+  obtain ⟨hA', hB'⟩ := hcon
+  obtain ⟨c, hcS, s, -, ht⟩ := exists_tendsto_of_forall_exists_gt
+    (S := fun n ↦ if Even n then index ⁻¹' A else index ⁻¹' B) fun n α ↦ by
+      split_ifs
+      · exact hA' α
+      · exact hB' α
+  have hmem (C : Set FranklinRajagopalan) (hC : IsClosed C) (f : ℕ → ℕ)
+      (hf : Tendsto f atTop atTop) (hfC : ∀ k, index (c (f k)) ∈ C) : index s ∈ C :=
+    hC.mem_of_tendsto (ht.comp hf) (.of_forall hfC)
+  refine disjoint_left.1 hAB
+    (hmem A hA (fun k ↦ 2 * k) (StrictMono.tendsto_atTop fun a b h ↦ by omega) fun k ↦ ?_)
+    (hmem B hB (fun k ↦ 2 * k + 1) (StrictMono.tendsto_atTop fun a b h ↦ by omega) fun k ↦ ?_)
+  · simpa [even_two_mul] using hcS (2 * k)
+  · simpa [Nat.not_even_two_mul_add_one] using hcS (2 * k + 1)
+
+/-- The Franklin–Rajagopalan space is regular, being locally compact and Hausdorff. -/
+instance instRegularSpace : RegularSpace FranklinRajagopalan := inferInstance
+
+/-- **The Franklin–Rajagopalan space is normal.** Of two disjoint closed sets one has bounded
+indices, so is compact, and a compact set and a disjoint closed set in a regular space have
+disjoint neighbourhoods. -/
+instance instNormalSpace : NormalSpace FranklinRajagopalan where
+  normal A B hA hB hAB := by
+    rcases exists_forall_le_of_disjoint hA hB hAB with ⟨α, h⟩ | ⟨α, h⟩
+    · exact SeparatedNhds.of_isCompact_isClosed (isCompact_of_isClosed_of_forall_le hA h) hB hAB
+    · exact (SeparatedNhds.of_isCompact_isClosed (isCompact_of_isClosed_of_forall_le hB h) hA
+        hAB.symm).symm
+
+/-- The Franklin–Rajagopalan space is T₀. -/
+example : T0Space FranklinRajagopalan := inferInstance
+
+/-- The Franklin–Rajagopalan space is T₁. -/
+example : T1Space FranklinRajagopalan := inferInstance
+
+/-- The Franklin–Rajagopalan space is Urysohn. -/
+instance instT25Space : T25Space FranklinRajagopalan := inferInstance
+
+/-- The Franklin–Rajagopalan space is completely regular. -/
+instance instCompletelyRegularSpace : CompletelyRegularSpace FranklinRajagopalan :=
+  inferInstance
+
+/-! ### Perfect normality -/
+
+/-- **The Franklin–Rajagopalan space is not perfectly normal**: its indices form a closed copy of
+the well order `𝔱`, in which countable sets are bounded, and such a well order is not perfectly
+normal. -/
+theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace FranklinRajagopalan := fun _ ↦ by
+  let := Preorder.topology Index
+  have : OrderTopology Index := ⟨rfl⟩
+  exact not_perfectlyNormalSpace_of_bddAbove_of_countable
+    (fun _ hs ↦ isTower_shiftedTower.bddAbove_of_countable hs)
+    isClosedEmbedding_index.isInducing.perfectlyNormalSpace
+
+/-! ### Complete normality -/
+
+/-- The successor indices form a discrete subspace. -/
+theorem discreteTopology_range_index_succ :
+    DiscreteTopology (range fun k : Index ↦ index (succ k)) := by
+  rw [← isDiscrete_iff_discreteTopology, isDiscrete_iff_forall_mem_exists_isOpen]
+  rintro _ ⟨k, rfl⟩
+  refine ⟨basic k (succ k) ∅, isOpen_basic _ _ _, subset_antisymm ?_ ?_⟩
+  · rintro _ ⟨hx, j, rfl⟩
+    simp only at hx ⊢
+    rw [mem_singleton_iff, eq_succ_of_index_mem_basic hx]
+  · rintro _ rfl
+    exact ⟨index_mem_basic_self (WithBot.coe_lt_coe.2 (lt_succ k)) _, k, rfl⟩
+
+/-- **If the Franklin–Rajagopalan space is completely normal, then `2 ^ 𝔱 ≤ 𝔠`.** The successor
+indices form a discrete subspace of cardinality `𝔱` of a separable space. -/
+theorem two_pow_towerNumber_le_continuum (h : CompletelyNormalSpace FranklinRajagopalan) :
+    2 ^ 𝔱 ≤ 𝔠 := by
+  have := discreteTopology_range_index_succ
+  have hmk : #(range fun k : Index ↦ index (succ k)) = 𝔱 := by
+    rw [mk_range_eq (fun k : Index ↦ index (succ k))
+        (index_injective.comp (succ_strictMono (α := Index)).injective),
+      mk_toType_towerLength]
+  exact hmk ▸ two_pow_mk_le_continuum_of_completelyNormalSpace
+
+/-- If `𝔠 < 2 ^ 𝔱`, the Franklin–Rajagopalan space is not completely normal. -/
+theorem not_completelyNormalSpace_of_continuum_lt (h : 𝔠 < 2 ^ 𝔱) :
+    ¬CompletelyNormalSpace FranklinRajagopalan := fun hcn ↦
+  h.not_ge (two_pow_towerNumber_le_continuum hcn)
+
+/-- If `𝔱 = 𝔠` (for instance under the continuum hypothesis, or Martin's axiom), the
+Franklin–Rajagopalan space is not completely normal. -/
+theorem not_completelyNormalSpace_of_towerNumber_eq_continuum (h : 𝔱 = 𝔠) :
+    ¬CompletelyNormalSpace FranklinRajagopalan :=
+  not_completelyNormalSpace_of_continuum_lt (h ▸ cantor 𝔱)
+
+/-- Under the continuum hypothesis the Franklin–Rajagopalan space is not completely normal. -/
+theorem not_completelyNormalSpace_of_continuum_eq_aleph_one (h : Cardinal.continuum.{0} = ℵ₁) :
+    ¬CompletelyNormalSpace FranklinRajagopalan :=
+  not_completelyNormalSpace_of_towerNumber_eq_continuum
+    (le_antisymm towerNumber_le_continuum (h.le.trans aleph_one_le_towerNumber))
 
 end FranklinRajagopalan
 

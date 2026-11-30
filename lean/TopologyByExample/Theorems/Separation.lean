@@ -52,7 +52,10 @@ the ones that have no name of their own in unbundled form:
   normal.
 * `TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace`: a
   regular weakly locally compact space is completely regular.
-* `TopologyByExample.normalSpace_of_leftInverse`: a retract of a normal space is normal.
+* `Continuous.normalSpace_of_disjoint_closure_image`: a space is normal if it maps continuously
+  into a normal space so that disjoint closed sets have images with disjoint closures; in
+  particular (`TopologyByExample.normalSpace_of_leftInverse`) a retract of a normal space is
+  normal.
 * `TopologyByExample.not_completelyNormalSpace_of_isInducing`: a space with a subspace that is not
   normal is not completely normal.
 * `TopologyByExample.two_pow_mk_le_two_pow_mk_dense_of_completelyNormalSpace`: Jones's lemma for
@@ -72,6 +75,20 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public section
 
 open Set Filter Topology Cardinal TopologicalSpace
+
+/-- A space `X` is normal if it maps continuously into a normal space `Y` so that the images of
+any two disjoint closed subsets of `X` have disjoint closures in `Y`: disjoint neighbourhoods of
+the two closures pull back to disjoint neighbourhoods of the two sets. -/
+theorem Continuous.normalSpace_of_disjoint_closure_image {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [NormalSpace Y] {f : X → Y} (hf : Continuous f)
+    (h : ∀ s t : Set X, IsClosed s → IsClosed t → Disjoint s t →
+      Disjoint (closure (f '' s)) (closure (f '' t))) : NormalSpace X where
+  normal s t hs ht hst := by
+    obtain ⟨U, V, hU, hV, hsU, htV, hUV⟩ :=
+      normal_separation isClosed_closure isClosed_closure (h s t hs ht hst)
+    exact ⟨f ⁻¹' U, f ⁻¹' V, hU.preimage hf, hV.preimage hf,
+      fun x hx ↦ hsU (subset_closure (mem_image_of_mem f hx)),
+      fun x hx ↦ htV (subset_closure (mem_image_of_mem f hx)), hUV.preimage f⟩
 
 namespace TopologyByExample
 
@@ -256,14 +273,11 @@ theorem firstCountableTopology_of_weaklyLocallyCompactSpace_of_perfectlyNormalSp
 `g : Y → X` and `Y` is normal, then so is `X`. -/
 theorem normalSpace_of_leftInverse {Y : Type*} [TopologicalSpace Y] [NormalSpace Y] {f : X → Y}
     {g : Y → X} (hf : Continuous f) (hg : Continuous g) (hgf : Function.LeftInverse g f) :
-    NormalSpace X where
-  normal s t hs ht hst := by
-    obtain ⟨U, V, hU, hV, hsU, htV, hUV⟩ :=
-      normal_separation (hs.preimage hg) (ht.preimage hg) (hst.preimage g)
-    refine ⟨f ⁻¹' U, f ⁻¹' V, hU.preimage hf, hV.preimage hf, fun x hx ↦ hsU ?_,
-      fun x hx ↦ htV ?_, hUV.preimage f⟩
-    · rwa [mem_preimage, hgf x]
-    · rwa [mem_preimage, hgf x]
+    NormalSpace X :=
+  hf.normalSpace_of_disjoint_closure_image fun s t hs ht hst ↦ by
+    have key {u : Set X} (hu : IsClosed u) : closure (f '' u) ⊆ g ⁻¹' u :=
+      closure_minimal (by rintro _ ⟨x, hx, rfl⟩; rwa [mem_preimage, hgf x]) (hu.preimage hg)
+    exact (hst.preimage g).mono (key hs) (key ht)
 
 /-- A space with a subspace that is not normal is not completely normal. -/
 theorem not_completelyNormalSpace_of_isInducing {Y : Type*} [TopologicalSpace Y] {e : Y → X}

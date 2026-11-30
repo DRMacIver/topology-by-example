@@ -111,3 +111,26 @@ def independent_study(root: Path) -> Path:
     conditional_study(root)
     (root / "theorems" / "delta-implies-not-beta.md").unlink()
     return root
+
+
+#: The open cell of :func:`open_cell`: (space, property, problem).
+OPEN_CELL = ("s110", "delta", "delta-question")
+
+
+def open_cell(root: Path, explained: bool = True) -> Path:
+    """A main property delta outside the toy study, settled on every space except the base space
+    s110, where it is an open cell; with ``explained`` an open problem of our own (origin: here)
+    asks that cell, and the value file names it."""
+    write(root / "properties" / "delta.md",
+          f"---\nname: Delta\nlean: ToyDelta X\n{forms('delta')}---\nA toy property outside the study.\n")
+    for sid, v in (("top", "true"), ("s011", "false"), ("s001", "true"), ("pair", "false")):
+        write(root / "spaces" / sid / "delta.md",
+              f"---\nvalue: {v}\nstatus: proved\nsources: [{{source: toy, locator: here}}]\n---\nToy value.\n")
+    problem_line = "problem: delta-question\n" if explained else ""
+    write(root / "spaces" / "s110" / "delta.md",
+          f"---\nvalue: unknown\n{problem_line}---\nNothing is known yet; a proof either way would settle it.\n")
+    if explained:
+        write(root / "problems" / "delta-question.md",
+              "---\nname: Is the toy space s110 delta?\norigin: here\nstatus: open\nproperties: [delta]\n"
+              "cells:\n  - {space: s110, property: delta}\n---\n## Statement\n\nIs the toy space s110 delta?\n")
+    return root

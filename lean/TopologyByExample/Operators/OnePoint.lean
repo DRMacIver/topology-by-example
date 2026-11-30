@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactification.OnePoint.Basic
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # Countability and separation properties of the one-point compactification
@@ -28,6 +29,16 @@ locally compact (through Mathlib's instance `NormalSpace (OnePoint X)`). This fi
 * `TopologyByExample.t2Space_onePoint_iff`: the converse as well.
 * `TopologyByExample.separableSpace_onePoint_iff`: `OnePoint X` is separable if and only if `X`
   is.
+
+## Separation axioms
+
+`OnePoint X` is T₀ (respectively T₁) if and only if `X` is, and T₂½ if and only if `X` is Hausdorff
+and weakly locally compact; for a T₁ space `X` the same holds for regularity, complete regularity
+and normality (`TopologyByExample.t0Space_onePoint_iff`, `TopologyByExample.t1Space_onePoint_iff`,
+`TopologyByExample.t25Space_onePoint_iff`, `TopologyByExample.normalSpace_onePoint_iff`, ...).
+Regularity, complete regularity, complete normality and perfect normality pass to `X`, an open
+subspace; and if `X` is not normal, `OnePoint X` is not completely normal
+(`TopologyByExample.not_completelyNormalSpace_onePoint`).
 
 ## Tags
 
@@ -92,5 +103,74 @@ theorem firstCountableTopology_of_onePoint [FirstCountableTopology (OnePoint X)]
 theorem secondCountableTopology_of_onePoint [SecondCountableTopology (OnePoint X)] :
     SecondCountableTopology X :=
   isOpenEmbedding_coe.isInducing.secondCountableTopology
+
+/-! ### The one-point compactification -/
+
+section OnePoint
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The one-point compactification of `X` is T₀ if and only if `X` is. -/
+theorem t0Space_onePoint_iff : T0Space (OnePoint X) ↔ T0Space X :=
+  ⟨fun _ ↦ isOpenEmbedding_coe.isEmbedding.t0Space, fun _ ↦ inferInstance⟩
+
+/-- The one-point compactification of `X` is T₁ if and only if `X` is. -/
+theorem t1Space_onePoint_iff : T1Space (OnePoint X) ↔ T1Space X :=
+  ⟨fun _ ↦ isOpenEmbedding_coe.isEmbedding.t1Space, fun _ ↦ inferInstance⟩
+
+/-- The one-point compactification of a Hausdorff, weakly locally compact space is normal and
+T₁, hence completely regular, regular and T₂½. -/
+theorem t25Space_onePoint [T2Space X] [WeaklyLocallyCompactSpace X] : T25Space (OnePoint X) :=
+  inferInstance
+
+/-- The one-point compactification of `X` is T₂½ if and only if `X` is Hausdorff and weakly
+locally compact. -/
+theorem t25Space_onePoint_iff :
+    T25Space (OnePoint X) ↔ T2Space X ∧ WeaklyLocallyCompactSpace X :=
+  ⟨fun _ ↦ t2Space_onePoint_iff.1 inferInstance, fun ⟨_, _⟩ ↦ t25Space_onePoint⟩
+
+/-- The one-point compactification of a T₁ space `X` is regular if and only if `X` is Hausdorff and
+weakly locally compact. -/
+theorem regularSpace_onePoint_iff [T1Space X] :
+    RegularSpace (OnePoint X) ↔ T2Space X ∧ WeaklyLocallyCompactSpace X :=
+  ⟨fun _ ↦ t2Space_onePoint_iff.1 inferInstance, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The one-point compactification of a T₁ space `X` is completely regular if and only if `X` is
+Hausdorff and weakly locally compact. -/
+theorem completelyRegularSpace_onePoint_iff [T1Space X] :
+    CompletelyRegularSpace (OnePoint X) ↔ T2Space X ∧ WeaklyLocallyCompactSpace X :=
+  ⟨fun _ ↦ t2Space_onePoint_iff.1 inferInstance, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- The one-point compactification of a T₁ space `X` is normal if and only if `X` is Hausdorff and
+weakly locally compact. -/
+theorem normalSpace_onePoint_iff [T1Space X] :
+    NormalSpace (OnePoint X) ↔ T2Space X ∧ WeaklyLocallyCompactSpace X :=
+  ⟨fun _ ↦ t2Space_onePoint_iff.1 inferInstance, fun ⟨_, _⟩ ↦ inferInstance⟩
+
+/-- If the one-point compactification of `X` is regular, then so is `X`. -/
+theorem regularSpace_of_onePoint [RegularSpace (OnePoint X)] : RegularSpace X :=
+  isOpenEmbedding_coe.isInducing.regularSpace
+
+/-- If the one-point compactification of `X` is completely regular, then so is `X`. -/
+theorem completelyRegularSpace_of_onePoint [CompletelyRegularSpace (OnePoint X)] :
+    CompletelyRegularSpace X :=
+  isOpenEmbedding_coe.isInducing.completelyRegularSpace
+
+/-- If the one-point compactification of `X` is completely normal, then so is `X`. -/
+theorem completelyNormalSpace_of_onePoint [CompletelyNormalSpace (OnePoint X)] :
+    CompletelyNormalSpace X :=
+  isOpenEmbedding_coe.isInducing.completelyNormalSpace
+
+/-- If the one-point compactification of `X` is perfectly normal, then so is `X`. -/
+theorem perfectlyNormalSpace_of_onePoint [PerfectlyNormalSpace (OnePoint X)] :
+    PerfectlyNormalSpace X :=
+  isOpenEmbedding_coe.isInducing.perfectlyNormalSpace
+
+/-- The one-point compactification of a space that is not normal is not completely normal. -/
+theorem not_completelyNormalSpace_onePoint (h : ¬NormalSpace X) :
+    ¬CompletelyNormalSpace (OnePoint X) :=
+  not_completelyNormalSpace_of_isInducing isOpenEmbedding_coe.isInducing h
+
+end OnePoint
 
 end TopologyByExample

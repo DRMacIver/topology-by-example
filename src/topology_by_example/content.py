@@ -85,7 +85,8 @@ CONDITION_OPTIONAL_KEYS = frozenset({"implied_by", "implied_by_proof"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
-VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources", "references"})
+#: ``problem`` is for an unknown value only: the open problem that asks it (the cell is then *explained*).
+VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources", "references", "problem"})
 #: A result about one space (``spaces/<id>/results/<slug>.md``): its short title, status and the
 #: Lean declaration proving it, axioms beyond ZFC it assumes, an optional position on the page.
 RESULT_KEYS = frozenset({"name", "status", "lean", "axioms", "order", "sources", "references"})
@@ -114,7 +115,13 @@ SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean"
 #: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
 CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
 PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
-                          "combinations", "notes", "lean", "references"})
+                          "combinations", "cells", "literature_search", "notes", "lean", "references"})
+#: An entry of a problem's ``cells`` list: a grid cell (space, main or secondary property) whose
+#: value the problem asks; the cell's value file is ``value: unknown`` with ``problem: <id>``.
+PROBLEM_CELL_KEYS = frozenset({"space", "property"})
+#: What an ``origin: here`` problem's page says about the literature when the record gives no
+#: ``literature_search`` of its own: the honest default, which never claims the question is new.
+DEFAULT_LITERATURE_SEARCH = "We have not found this question in the literature, but we have not searched thoroughly."
 #: An entry of a problem's ``lean`` list: a Lean declaration the problem's page relies on, and what
 #: it proves, in one sentence of reader-facing prose.
 PROBLEM_LEAN_KEYS = frozenset({"declaration", "statement"})
@@ -293,6 +300,8 @@ class Value:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
+    #: for an unknown value: the open problem that asks it (``None``: an unexplained open question)
+    problem: str | None = None
 
     @property
     def bool_value(self) -> bool | None:
@@ -509,6 +518,11 @@ class Problem:
     references: tuple[Reference, ...] = ()
     #: the Lean results the page relies on, each with a one-sentence statement
     lean: tuple[ProblemLean, ...] = ()
+    #: the grid cells the problem asks, as (space, property) pairs
+    cells: tuple[tuple[str, str], ...] = ()
+    #: for a problem of our own (``origin: here``): what we know of its status in the literature,
+    #: in a sentence (``DEFAULT_LITERATURE_SEARCH`` when the record gives none); ``None`` otherwise
+    literature_search: str | None = None
 
 
 @dataclass
@@ -930,12 +944,26 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         combos = meta.get("combinations") or []
         if not isinstance(combos, list) or not all(isinstance(x, list) and x for x in combos):
             raise _Bad("'combinations' must be a list of non-empty lists of property literals")
+        raw_cells = meta.get("cells") or []
+        if not isinstance(raw_cells, list) or not all(
+                isinstance(x, dict) and set(x) == PROBLEM_CELL_KEYS and all(isinstance(v, str) and v for v in x.values())
+                for x in raw_cells):
+            raise _Bad("'cells' must be a list of {space: <space id>, property: <property id>}")
+        cells = tuple((x["space"], x["property"]) for x in raw_cells)
+        if len(set(cells)) != len(cells):
+            raise _Bad("'cells' lists a cell twice")
+        search = _str(meta, "literature_search", required=False)
+        if origin == "here":
+            search = search.strip() if search else DEFAULT_LITERATURE_SEARCH
+        elif search is not None:
+            raise _Bad("'literature_search' is for a problem of our own (origin: here); a problem from the "
+                       "literature cites it in 'references'")
         c.open_problems[pid] = Problem(
             pid, _str(meta, "name"), origin, status, _str(meta, "settled_by", required=False),
             _str_list(meta, "axioms"), _str_list(meta, "studies"), _str_list(meta, "properties"),
             tuple(tuple(parse_literal(x) for x in cl) for cl in combos), _str_list(meta, "notes"),
             body, path, _references(meta),
-            tuple(ProblemLean(x["declaration"], x["statement"].strip()) for x in raw_lean))
+            tuple(ProblemLean(x["declaration"], x["statement"].strip()) for x in raw_lean), cells, search)
 
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
@@ -1102,13 +1130,17 @@ def _load_space(c: Content, d: Path) -> None:
                                    "status (and lean)")
             elif raw_cases is not None:
                 raise _Bad("'cases' only goes with value: independent")
+            problem = meta.get("problem")
+            if problem is not None and (value != "unknown" or not isinstance(problem, str) or not problem):
+                raise _Bad("'problem' goes only with value: unknown, and names the open problem (its id) "
+                           "that asks the cell")
             status, lean, proof = _status_fields(meta)
             if value == "independent":
                 # The value is as verified as its weakest case (None if some case has a bad status).
                 sts = [cs.status for cs in cases]
                 status = weakest(sts) if all(x in STATUS_RANK for x in sts) else None
             sp.values[path.stem] = Value(sid, path.stem, value, tuple(cases), status, lean, proof, _sources(meta),
-                                         vbody, path, _references(meta))
+                                         vbody, path, _references(meta), problem)
         except _Bad as exc:
             c.problems.append(f"{rel}: {exc}")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
@@ -1674,6 +1706,15 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                     problems.append(f"{vw}: an unknown (open) value has no status or lean")
                 if len(v.body.strip()) < 20:
                     problems.append(f"{vw}: an unknown value needs a note saying what is known and what would settle it")
+                if v.problem is not None:
+                    pr = c.open_problems.get(v.problem)
+                    if pr is None:
+                        problems.append(f"{vw}: unknown problem {v.problem!r}")
+                    elif pr.status != "open":
+                        problems.append(f"{vw}: problem {v.problem} is {pr.status}, so the cell is settled: record "
+                                        "its value")
+                    elif (sid, pid) not in pr.cells:
+                        problems.append(f"{vw}: problem {v.problem} does not list this cell under 'cells'")
                 continue
             if v.value == "independent":
                 for k, cs in enumerate(v.cases, start=1):
@@ -1885,6 +1926,22 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: note {n!r} is not a path under notes/ that exists")
         if "## Statement" not in pr.body:
             problems.append(f"{where}: a problem states itself in a '## Statement' section")
+        for sid, prop in pr.cells:
+            sp = c.spaces.get(sid)
+            if sp is None:
+                problems.append(f"{where}: cell of unknown space {sid!r}")
+                continue
+            if prop not in c.properties:
+                problems.append(f"{where}: cell of unknown property {prop!r}")
+                continue
+            v = sp.values.get(prop)
+            if pr.status == "open":
+                if v is None or v.value != "unknown" or v.problem != pid:
+                    problems.append(f"{where}: the cell ({sid}, {prop}) is asked here, so spaces/{sid}/{prop}.md "
+                                    f"must be value: unknown with problem: {pid}")
+            elif v is not None and v.value == "unknown":
+                problems.append(f"{where}: the problem is {pr.status}, but the cell ({sid}, {prop}) is still "
+                                "recorded as unknown")
         decls = [x.declaration for x in pr.lean]
         if len(set(decls)) != len(decls):
             problems.append(f"{where}: a declaration is listed twice under 'lean'")
@@ -2034,6 +2091,13 @@ class Cell:
     recorded_unknown: bool  # an explicit value: unknown file
     sources: dict[str, Any]  # source id -> what it says (None: no comparable record)
     flags: list[str]
+    #: for a recorded unknown: the open problem that asks it (the cell is *explained*), else None
+    problem: str | None = None
+
+    @property
+    def explained(self) -> bool:
+        """An open cell that a recorded open problem asks (publishable as an open question)."""
+        return self.value == "unknown" and self.recorded_unknown and self.problem is not None
 
 
 def _pibase_value(refs: References, sp: Space, p: Property, deductions: dict) -> Any:
@@ -2101,7 +2165,8 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                         _flag(f"{edition}#{n}", bv, value, flags)
             if value == "unknown" and not recorded_unknown:
                 flags.append("unrecorded unknown")
-            cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags))
+            cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags,
+                              v.problem if recorded_unknown else None))
     return cells
 
 
@@ -2122,7 +2187,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
         elif d is not None:
             out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, []))
         elif v is not None and v.value == "unknown":
-            out.append(Cell(sid, pid, "unknown", None, None, True, {}, []))
+            out.append(Cell(sid, pid, "unknown", None, None, True, {}, [], v.problem))
     order = {"true": 0, "false": 1, "independent": 2, "unknown": 3}
     return sorted(out, key=lambda x: order[x.value])  # stable: content order within each group
 
@@ -2156,6 +2221,8 @@ def cell_json(cell: Cell) -> dict:
         )
     if cell.recorded_unknown:
         out["recorded_unknown"] = True
+        if cell.problem is not None:
+            out["problem"] = cell.problem
     out["sources"] = cell.sources
     out["flags"] = cell.flags
     return out
@@ -2174,6 +2241,9 @@ def grid_totals(cells: Iterable[Cell]) -> dict:
         "asserted": sum(1 for c in cells if c.derivation is not None and c.derivation.asserted),
         "derived": sum(1 for c in cells if c.derivation is not None and not c.derivation.asserted),
         "flagged": sum(1 for c in cells if c.flags),
+        # open cells: those a recorded open problem asks, and the others
+        "open_explained": sum(1 for c in cells if c.explained),
+        "open_unexplained": sum(1 for c in cells if c.value == "unknown" and not c.explained),
     }
 
 

@@ -4,8 +4,9 @@ The owner's rule: results are proved in Lean before they are listed. :func:`lean
 the content to Lean-verified material (theorems and directly proved values with status ``lean``);
 rows are then re-derived from that material alone, so a derived value is listed only if
 everything it depends on is Lean-verified. A space is listed only if its whole row over the
-properties is determined that way (and the spaces it is built from are listed); otherwise it is
-left out entirely rather than shown with gaps.
+properties is determined that way, apart from *explained open cells* (a ``value: unknown`` file that
+names the open problem asking it, shown as an open question), and the spaces it is built from are
+listed; otherwise it is left out entirely rather than shown with gaps.
 
 A row of a slice is classified by :func:`classify_row` from the slice algorithm's answer on the
 full content:
@@ -46,11 +47,19 @@ def publishable(c: Content) -> Content:
     return out
 
 
+def explained_open(v) -> bool:
+    """Is the value file an open cell that a recorded open problem asks (``value: unknown`` with
+    ``problem``)? Such a cell is published as an open question; it contributes nothing to
+    derivations."""
+    return v.value == "unknown" and v.problem is not None
+
+
 def lean_only(c: Content) -> Content:
     """A copy of ``c`` with only Lean-verified theorems, directly proved values and results about
-    spaces."""
+    spaces (and the explained open cells, which assert nothing)."""
     spaces = {
-        sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items() if v.status == "lean"},
+        sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items()
+                                             if v.status == "lean" or explained_open(v)},
                                  results={r: x for r, x in sp.results.items() if x.status == "lean"})
         for sid, sp in c.spaces.items()
     }
@@ -72,6 +81,8 @@ class Exclusions:
     #: the open rows that a recorded open problem asks about: (slice, row, problem)
     rows_explained: list[tuple[str, str, str]] = field(default_factory=list)
     unverified_cells: list[tuple[str, str, str]] = field(default_factory=list)  # (space, property, state)
+    #: the open cells that a recorded open problem asks: (space, property, problem)
+    cells_explained: list[tuple[str, str, str]] = field(default_factory=list)
     links: list[tuple[str, str]] = field(default_factory=list)  # (where, target): body links left as text
     in_progress: list[str] = field(default_factory=list)  # slices in progress, left out of the build
 
@@ -101,6 +112,9 @@ class Exclusions:
         if self.unverified_cells:
             out.append(f"NOT VERIFIED: {len(self.unverified_cells)} grid cell(s)")
             out += [f"  {s}/{p}: {st}" for s, p, st in self.unverified_cells]
+        if self.cells_explained:
+            out.append(f"{len(self.cells_explained)} grid cell(s) open because an open problem asks them:")
+            out += [f"  open: {s}/{p} (problem {pid})" for s, p, pid in self.cells_explained]
         for label, items in (("theorem(s)", self.theorems), ("directly proved value(s)", self.values),
                              ("result(s) about spaces", self.results), ("space(s)", self.spaces)):
             if items:
@@ -115,9 +129,10 @@ class Exclusions:
 
 
 def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple[str, str]]]:
-    """Spaces whose whole row over the main properties is determined by Lean-verified material
-    (and whose arguments are listed), in ``order``; and (id, reason) for the others. Facts
-    (secondary properties) are not required: a page shows those that are Lean-verified."""
+    """Spaces whose whole row over the main properties is determined by Lean-verified material,
+    apart from explained open cells (and whose arguments are listed), in ``order``; and (id, reason)
+    for the others. Facts (secondary properties) are not required: a page shows those that are
+    Lean-verified."""
     listed: list[str] = []
     excluded: list[tuple[str, str]] = []
     for sid in order:
@@ -129,7 +144,7 @@ def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple
         row = space_row(pub, sid)
         missing = [p for p in pub.main_properties
                    if p not in row.derivations
-                   and not (p in sp.values and sp.values[p].value == "independent")]
+                   and not (p in sp.values and (sp.values[p].value == "independent" or explained_open(sp.values[p])))]
         if missing:
             excluded.append((sid, "not Lean-verified on " + ", ".join(missing)))
             continue

@@ -8,9 +8,11 @@ module
 public import Mathlib.SetTheory.Cardinal.Regular
 public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Order.Compact
+public import Mathlib.Topology.Order.MonotoneConvergence
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.WellOrder
 
 /-!
 # The first uncountable ordinal `ω₁`
@@ -73,6 +75,17 @@ The general lemmas used are `TopologyByExample.firstCountableTopology_of_countab
 `TopologyByExample.Theorems.OrderTopology`) and
 `TopologyByExample.omegaBounded_of_countable_bddAbove` (in
 `TopologyByExample.Theorems.OmegaBounded`).
+
+## Separation axioms
+
+`ω₁` is completely normal by Mathlib's instance for order topologies
+(`OrderTopology.completelyNormalSpace`), and:
+
+* `TopologyByExample.OmegaOne.not_perfectlyNormalSpace`: `ω₁` is not perfectly normal;
+* `TopologyByExample.OmegaOne.exists_tendsto_of_not_bddAbove`,
+  `TopologyByExample.OmegaOne.bddAbove_of_isClosed`: an unbounded closed set contains a limit of
+  smaller points of it, so a closed set of isolated points is bounded;
+* `TopologyByExample.OmegaOne.exists_gt_and_forall_gt`.
 
 ## References
 
@@ -251,6 +264,42 @@ theorem not_lindelofSpace : ¬LindelofSpace OmegaOne := fun _ ↦
 /-- `OmegaOne` is not separable: a separable ω-bounded space is compact. -/
 theorem not_separableSpace : ¬SeparableSpace OmegaOne := fun _ ↦
   not_compactSpace (compactSpace_of_separableSpace_of_omegaBounded omegaBounded)
+
+/-! ### Closed sets, isolated points and perfect normality -/
+
+/-- An unbounded closed subset `C` of `ω₁` contains the limit `l` of a sequence strictly below
+`l`: the supremum of a strictly increasing sequence in `C`. -/
+theorem exists_tendsto_of_not_bddAbove {C : Set OmegaOne} (hC : IsClosed C)
+    (hCb : ¬BddAbove C) : ∃ c : ℕ → OmegaOne, ∃ l ∈ C, Tendsto c atTop (𝓝 l) ∧ ∀ n, c n < l := by
+  rw [not_bddAbove_iff] at hCb
+  choose f hfC hf using hCb
+  let c : ℕ → OmegaOne := fun n ↦ Nat.rec (f ⊥) (fun _ d ↦ f d) n
+  have hc : StrictMono c := strictMono_nat_of_lt_succ fun n ↦ hf (c n)
+  have hbdd := bddAbove_of_countable (countable_range c)
+  have hlim := tendsto_atTop_ciSup hc.monotone hbdd
+  refine ⟨c, _, hC.mem_of_tendsto hlim (.of_forall fun n ↦ ?_), hlim,
+    fun n ↦ (hc (Nat.lt_succ_self n)).trans_le (le_ciSup hbdd (n + 1))⟩
+  cases n <;> exact hfC _
+
+/-- A closed subset of `ω₁` all of whose points are isolated is bounded. -/
+theorem bddAbove_of_isClosed {C : Set OmegaOne} (hC : IsClosed C) (h : ∀ x ∈ C, IsOpen {x}) :
+    BddAbove C := by
+  by_contra hb
+  obtain ⟨c, l, hl, hlim, hcl⟩ := exists_tendsto_of_not_bddAbove hC hb
+  obtain ⟨n, hn⟩ := (hlim.eventually ((h l hl).mem_nhds rfl)).exists
+  exact (hcl n).ne hn
+
+/-- Above any countable ordinal `δ` and any sequence `x` of countable ordinals there is a
+countable ordinal strictly greater than `δ` and than every term of `x`. -/
+theorem exists_gt_and_forall_gt (δ : OmegaOne) (x : ℕ → OmegaOne) : ∃ b, δ < b ∧ ∀ i, x i < b := by
+  obtain ⟨b, hb⟩ := bddAbove_of_countable ((countable_range x).insert δ)
+  exact ⟨Order.succ b, (hb (mem_insert _ _)).trans_lt (Order.lt_succ b),
+    fun i ↦ (hb (mem_insert_of_mem _ (mem_range_self i))).trans_lt (Order.lt_succ b)⟩
+
+/-- `ω₁` is not perfectly normal: its set of limit points is closed but not a Gδ set, since
+countable sets of countable ordinals are bounded. -/
+theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace OmegaOne :=
+  not_perfectlyNormalSpace_of_bddAbove_of_countable fun _ ↦ bddAbove_of_countable
 
 end OmegaOne
 

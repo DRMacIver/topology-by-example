@@ -17,6 +17,7 @@ public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # Alexandroff's double arrow space
@@ -73,6 +74,10 @@ is a closed interval of `[0, 1] ×ₗ Bool` instead of `ℝ ×ₗ Bool`; the den
 arbitrary countable dense subset of `[0, 1]` instead of the rationals; the case analysis goes
 through `TopologyByExample.DoubleArrow.induction`; and the countable set of points with an immediate
 predecessor is compared with `[0, 1]` by cardinality.
+
+## Separation axioms
+
+* `TopologyByExample.DoubleArrow.instPerfectlyNormalSpace`: the double arrow is perfectly normal.
 
 ## References
 
@@ -501,6 +506,13 @@ instance instTotallySeparatedSpace : TotallySeparatedSpace DoubleArrow :=
 
 /-- The double arrow is zero-dimensional: its clopen sets form a basis of its topology. -/
 instance instZeroDimensionalSpace : ZeroDimensionalSpace DoubleArrow := inferInstance
+
+/-! ### Perfect normality -/
+
+/-- The double arrow is perfectly normal: it is regular (a compact Hausdorff space) and hereditarily
+Lindelöf. -/
+instance instPerfectlyNormalSpace : PerfectlyNormalSpace DoubleArrow :=
+  perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
 
 end DoubleArrow
 

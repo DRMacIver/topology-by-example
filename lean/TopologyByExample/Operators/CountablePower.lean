@@ -10,6 +10,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Constructions
 public import Mathlib.Topology.MetricSpace.PiNat
+public import TopologyByExample.Operators.Product
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.SeqCompactProduct
 
@@ -57,6 +58,14 @@ and only if `X` is, and `X` is Lindelöf or countably compact if `ℕ → X` is.
 
 (The companion statement for compactness, `TopologyByExample.compactSpace_pi_nat_iff`, is in
 `TopologyByExample.Theorems.Compactness`.)
+
+## Separation axioms
+
+The countable power `ℕ → X` is T₀, R₀, T₁, T₂½, regular or completely regular if and only if `X`
+is (`TopologyByExample.t0Space_pi_nat_iff`, ...,
+`TopologyByExample.completelyRegularSpace_pi_nat_iff`);
+normality, complete normality and perfect normality pass from the power to `X`
+(`TopologyByExample.normalSpace_of_normalSpace_pi_nat`, ...), a retract and a subspace.
 
 ## Tags
 
@@ -205,5 +214,54 @@ theorem countablyCompactSpace_of_countablyCompactSpace_pi_nat [CountablyCompactS
     have : Function.eval 0 '' (univ : Set (ℕ → X)) = univ :=
       image_univ_of_surjective fun x ↦ ⟨fun _ ↦ x, rfl⟩
     exact this ▸ (isCountablyCompact_univ_iff.2 ‹_›).image (continuous_apply 0)
+
+/-! ### Countable powers -/
+
+section PiNatSeparation
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- The countable power `ℕ → X` is T₀ if and only if `X` is. -/
+theorem t0Space_pi_nat_iff : T0Space (ℕ → X) ↔ T0Space X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.t0Space, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is R₀ if and only if `X` is. -/
+theorem r0Space_pi_nat_iff : R0Space (ℕ → X) ↔ R0Space X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.isInducing.r0Space, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is T₁ if and only if `X` is. -/
+theorem t1Space_pi_nat_iff : T1Space (ℕ → X) ↔ T1Space X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.t1Space, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is T₂½ if and only if `X` is. -/
+theorem t25Space_pi_nat_iff : T25Space (ℕ → X) ↔ T25Space X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.t25Space, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is regular if and only if `X` is. -/
+theorem regularSpace_pi_nat_iff : RegularSpace (ℕ → X) ↔ RegularSpace X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.isInducing.regularSpace, fun _ ↦ inferInstance⟩
+
+/-- The countable power `ℕ → X` is completely regular if and only if `X` is. -/
+theorem completelyRegularSpace_pi_nat_iff :
+    CompletelyRegularSpace (ℕ → X) ↔ CompletelyRegularSpace X :=
+  ⟨fun _ ↦ isEmbedding_const_pi_nat.isInducing.completelyRegularSpace, fun _ ↦ inferInstance⟩
+
+/-- If the countable power `ℕ → X` is normal, then so is `X`: the constant sequences form a retract
+of the power. -/
+theorem normalSpace_of_normalSpace_pi_nat [NormalSpace (ℕ → X)] : NormalSpace X :=
+  normalSpace_of_leftInverse (f := fun x : X ↦ fun _ : ℕ ↦ x) (g := fun f ↦ f 0)
+    isEmbedding_const_pi_nat.continuous (continuous_apply 0) fun _ ↦ rfl
+
+/-- If the countable power `ℕ → X` is completely normal, then so is `X`. -/
+theorem completelyNormalSpace_of_completelyNormalSpace_pi_nat
+    [CompletelyNormalSpace (ℕ → X)] : CompletelyNormalSpace X :=
+  isEmbedding_const_pi_nat.isInducing.completelyNormalSpace
+
+/-- If the countable power `ℕ → X` is perfectly normal, then so is `X`. -/
+theorem perfectlyNormalSpace_of_perfectlyNormalSpace_pi_nat
+    [PerfectlyNormalSpace (ℕ → X)] : PerfectlyNormalSpace X :=
+  isEmbedding_const_pi_nat.isInducing.perfectlyNormalSpace
+
+end PiNatSeparation
 
 end TopologyByExample

@@ -405,6 +405,11 @@ def test_render_slices(toy):
     assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
     assert text.count("    (![") == 8
     assert "example : TopologyByExample.Slices.Toy.data.top = 0 := rfl" in text
+    # both checks of the full table go through the kernel (the elaborator's `decide` exceeds the
+    # recursion limit on a 512-row table)
+    assert "example : toyTable.map (·.1.toList) = (Row.all 3).map Row.toList := by\n  decide +kernel" in text
+    assert ("example : toyTable.all (fun e ↦ TopologyByExample.Slices.Toy.data.solve e.1 == e.2) = true := by\n"
+            "  decide +kernel") in text
 
 
 def test_render_lean(toy):
@@ -1159,3 +1164,109 @@ def test_conditional_and_count_in_the_slice_check(copy):
     assert "#print axioms Toy.complete" in text and "#print axioms Toy.count" in text
     # without axioms, a study with open rows bounds the count
     assert _render_count("Ns", 3, 5, 2, "Toy.n")[0].endswith(".ncard ∈ Set.Icc 3 5 :=")
+
+
+# ---------------------------------------------------------------------------
+# Open cells: a value: unknown file that names the open problem asking it
+
+
+def test_open_cell_explained(copy):
+    from topology_by_example.content import DEFAULT_LITERATURE_SEARCH, cell_json
+
+    sf.open_cell(copy)
+    c = load_content(copy)
+    assert validate_content(c) == []
+    sid, pid, prob = sf.OPEN_CELL
+    assert c.spaces[sid].values[pid].problem == prob
+    pr = c.open_problems[prob]
+    assert pr.cells == ((sid, pid),) and pr.origin == "here"
+    # a problem of our own says, by default, only what is true: not found, not searched thoroughly
+    assert pr.literature_search == DEFAULT_LITERATURE_SEARCH and "not searched thoroughly" in pr.literature_search
+    cells = grid(c)
+    cell = next(x for x in cells if (x.space, x.property) == (sid, pid))
+    assert cell.value == "unknown" and cell.explained and cell.problem == prob and cell.derivation is None
+    assert cell_json(cell)["problem"] == prob
+    assert grid_problems(cells) == []
+    totals = grid_totals(cells)
+    assert totals["by_value"]["unknown"] == 1 and totals["open_explained"] == 1 and totals["open_unexplained"] == 0
+    # the open cell contributes nothing to derivations, and the study (whose base space s110 has it,
+    # outside the study's properties) is unaffected
+    assert pid not in space_row(c, sid).derivations
+    rep = check_slice(c, c.slices["toy"])
+    assert rep.ok and rep.problems == []
+    r = status_rollup(c, c.slices["toy"], cells=cells)
+    assert r["open_cells"] == [] and r["grid_all"]["open_explained"] == 1
+
+
+def test_open_cell_unexplained_is_still_valid(copy):
+    sf.open_cell(copy, explained=False)
+    c = load_content(copy)
+    assert validate_content(c) == []
+    cells = grid(c)
+    assert grid_problems(cells) == []
+    totals = grid_totals(cells)
+    assert totals["open_explained"] == 0 and totals["open_unexplained"] == 1
+
+
+def test_open_cell_in_study_listed_in_rollup(copy):
+    sf.open_cell(copy)
+    sf.set_slice(copy, "properties: [alpha, beta, gamma]", "properties: [alpha, beta, gamma, delta]")
+    c = load_content(copy)
+    cells = grid(c)
+    r = status_rollup(c, c.slices["toy"], cells=cells)
+    assert r["open_cells"] == [{"space": "s110", "property": "delta", "problem": "delta-question"}]
+    assert r["grid"]["open_explained"] == 1
+
+
+def _problem_text(copy) -> Path:
+    return copy / "problems" / "delta-question.md"
+
+
+def test_open_cell_problem_validation(copy):
+    sf.open_cell(copy)
+    value = copy / "spaces" / "s110" / "delta.md"
+    # the value names a problem that does not exist
+    value.write_text(value.read_text().replace("problem: delta-question", "problem: no-such-problem"))
+    probs = validate_content(load_content(copy))
+    assert any("unknown problem 'no-such-problem'" in p for p in probs)
+    assert any("must be value: unknown with problem: delta-question" in p for p in probs)
+    sf.open_cell(copy)
+    # the problem does not list the cell
+    p = _problem_text(copy)
+    p.write_text(p.read_text().replace("cells:\n  - {space: s110, property: delta}\n", ""))
+    assert any("does not list this cell" in x for x in validate_content(load_content(copy)))
+    sf.open_cell(copy)
+    # a problem that is solved settles its cells
+    p.write_text(p.read_text().replace("status: open\n", "status: solved-here\nsettled_by: A toy proof.\n"))
+    probs = validate_content(load_content(copy))
+    assert any("so the cell is settled" in x for x in probs) and any("still recorded as unknown" in x for x in probs)
+    sf.open_cell(copy)
+    # cells of unknown spaces or properties
+    p.write_text(p.read_text().replace("  - {space: s110, property: delta}\n",
+                                       "  - {space: s110, property: delta}\n  - {space: nowhere, property: delta}\n"
+                                       "  - {space: top, property: omega}\n"))
+    probs = validate_content(load_content(copy))
+    assert any("unknown space 'nowhere'" in x for x in probs) and any("unknown property 'omega'" in x for x in probs)
+    sf.open_cell(copy)
+    # a cell the problem asks must be the open cell naming it
+    p.write_text(p.read_text().replace("  - {space: s110, property: delta}\n",
+                                       "  - {space: s110, property: delta}\n  - {space: top, property: delta}\n"))
+    assert any("(top, delta) is asked here" in x for x in validate_content(load_content(copy)))
+
+
+def test_open_cell_field_shapes(copy):
+    sf.open_cell(copy)
+    write(copy / "spaces" / "top" / "delta.md", "---\nvalue: true\nstatus: proved\nproblem: delta-question\n"
+          "sources: [{source: toy, locator: here}]\n---\nToy value.\n")
+    assert any("'problem' goes only with value: unknown" in p for p in load_content(copy).problems)
+    sf.open_cell(copy)
+    p = _problem_text(copy)
+    p.write_text(p.read_text().replace("cells:\n  - {space: s110, property: delta}\n",
+                                       "cells:\n  - {space: s110}\n"))
+    assert any("'cells' must be a list of {space" in x for x in load_content(copy).problems)
+    sf.open_cell(copy)
+    p.write_text(p.read_text().replace("cells:\n", "literature_search: Asked by nobody we know of.\ncells:\n"))
+    c = load_content(copy)
+    assert validate_content(c) == [] and c.open_problems["delta-question"].literature_search == "Asked by nobody we know of."
+    p.write_text(p.read_text().replace("origin: here\n", "origin: literature\n"))
+    assert any("'literature_search' is for a problem of our own" in x for x in load_content(copy).problems)

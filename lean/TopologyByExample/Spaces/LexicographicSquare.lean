@@ -13,6 +13,7 @@ public import Mathlib.Topology.Order.IntermediateValue
 public import Mathlib.Topology.Order.IsLUB
 public import Mathlib.Topology.UnitInterval
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # The lexicographically ordered unit square
@@ -53,6 +54,11 @@ general facts about lexicographic products used here, are in `TopologyByExample.
 * `TopologyByExample.LexicographicSquare.instConnectedSpace`
 * `TopologyByExample.LexicographicSquare.not_secondCountableTopology`
 * `TopologyByExample.LexicographicSquare.not_metrizableSpace`
+
+## Separation axioms
+
+* `TopologyByExample.LexicographicSquare.not_perfectlyNormalSpace`: the lexicographic square is not
+  perfectly normal.
 
 ## References
 
@@ -134,6 +140,16 @@ theorem not_secondCountableTopology : ¬SecondCountableTopology LexicographicSqu
 /-- The lexicographic square is not metrizable: a compact metrizable space is second countable. -/
 theorem not_metrizableSpace : ¬MetrizableSpace LexicographicSquare :=
   fun _ ↦ not_secondCountableTopology inferInstance
+
+/-! ### Perfect normality -/
+
+/-- The lexicographic square is not perfectly normal: a Lindelöf perfectly normal space is
+hereditarily Lindelöf, hence satisfies the countable chain condition, which the lexicographic
+square does not. -/
+theorem not_perfectlyNormalSpace : ¬PerfectlyNormalSpace LexicographicSquare := fun _ ↦
+  have := hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
+    (X := LexicographicSquare)
+  not_countableChainCondition countableChainCondition_of_hereditarilyLindelofSpace
 
 end LexicographicSquare
 

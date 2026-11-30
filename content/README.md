@@ -216,6 +216,7 @@ One file per value we **assert directly**, of a main property or (a fact) of a s
 | `value` | `true`, `false`, `independent` or `unknown` |
 | `cases` | for `independent` only: at least two `{axioms: [<axiom literal>, ...], value: true/false, status, lean?, lean_proof?}`, with both values (see "Independent values") |
 | `status`, `lean`, `lean_proof`, `sources` | as above (none of them for `unknown`; for `independent`, `status`, `lean` and `lean_proof` belong to the cases) |
+| `problem` | for `unknown` only, optional: the id of the open problem (`problems/<id>.md`) that asks this cell; the problem must be `open` and list the cell under `cells` |
 
 Body: the proof (complete when `proved`), or a sketch (where the claim comes from goes in
 `sources` and `references`, not the prose).
@@ -236,7 +237,23 @@ theorem, and do not store $P$: it is derived. A general argument is a theorem, n
 a value proof. A value whose proof is genuinely about the particular space stays direct.
 
 `value: unknown` records an **open question** deliberately: the body must say what is known and
-what would settle it. It is an error if the theorems already derive the value.
+what would settle it. It is an error if the theorems already derive the value. An unknown value
+asserts nothing: derivations never use it, so a study whose spaces have open cells outside its own
+properties is unaffected.
+
+**Open cells and the problems that ask them.** A cell we cannot settle becomes a recorded open
+question: its value file is `value: unknown` with `problem: <id>`, and the open problem
+`problems/<id>.md` lists it under `cells` (the check fails unless both sides agree, the problem is
+`open`, and each listed cell's file is such an unknown value). Such a cell is *explained*: a
+publishing build lists the space, shows the cell as an open question linking to the problem, and
+`site build --strict` accepts it; the grid and status roll-ups count explained and unexplained open
+cells separately (`open_explained`, `open_unexplained`; the status roll-up also lists the study's
+`open_cells`). An unknown value with no `problem` is valid content but blocks publishing: its space
+is left out of a publishing build and `--strict` fails. When the problem is solved, the cells get
+their values (a solved problem's cells must not be unknown). Several cells may share one problem,
+for instance when one value is equivalent to another: e.g. two problems asking, one the cell
+(`franklin-rajagopalan-space`, `completely-normal`), the other both (`franklin-rajagopalan-power`,
+`normal`) and (`franklin-rajagopalan-power-plus-compactification`, `normal`).
 
 ### Independent values
 
@@ -440,19 +457,25 @@ they are tackled where encountered, but solving them is not the aim.
 | field | |
 |---|---|
 | `name` | display name |
-| `origin` | `literature` (cited in `references`, required) or `here` |
+| `origin` | `literature` (a problem posed in the literature, cited in `references`, required) or `here` (a question of our own, met in this work, e.g. a grid cell we could not settle) |
+| `literature_search` | for `origin: here` only, optional: one sentence of reader-facing prose (linted) saying honestly what we know of the question in the literature; the default, shown when it is absent, is "We have not found this question in the literature, but we have not searched thoroughly." A page never claims that a question is new |
 | `status` | `open`, `solved-here` or `solved-elsewhere` |
 | `settled_by` | for a solved problem only (required then): what settles it, in a sentence |
 | `axioms` | axiom literals under which conditional results are known (each needs its axiom record) |
 | `studies` | the slices it affects (it may matter only when they are combined) |
 | `properties` | the properties it concerns |
 | `combinations` | the combinations it decides, each a list of property literals |
+| `cells` | the grid cells it asks, each `{space: <space id>, property: <property id>}`; each must be the space's `value: unknown` file with `problem: <this id>` while the problem is open (see "Open cells and the problems that ask them") |
 | `notes` | paths under `notes/` to working notes on attempts (they must exist) |
 | `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (linted like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the generated `SliceCheck.lean` checks that each declaration exists and uses only the standard axioms |
 | `references` | the literature |
 
 Body: `## Statement` (required), then what is known (conditional results, with the axioms they
 use) and why it matters here, in reader terms.
+
+The site's list of open problems groups them by origin: "From the literature", then "Questions of
+our own" (each of whose pages states its `literature_search` sentence). A problem page lists the
+cells it asks ("Whether the … space is …"), linked to each cell on its space's page.
 
 **Open combinations of a study.** An open problem with status `open` sets combinations aside in
 every slice that its `studies` lists: each of its `combinations` whose properties are all the

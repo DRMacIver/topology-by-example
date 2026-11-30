@@ -122,6 +122,29 @@ theorem TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
 All of them depend only on `propext`, `Classical.choice` and `Quot.sound`; the set-theoretic
 hypotheses are explicit arguments.
 
+The study of the separation axioms (T₀, T₁, T₂, T₂½, regular, completely regular, normal,
+completely normal, perfectly normal, all unbundled as in Mathlib; Lean name `S4`; its content record
+is not written yet) is settled in ZFC in `TopologyByExample/Slices/S4/Complete.lean`, from ten
+clauses and ten base spaces:
+
+```lean
+theorem TopologyByExample.Slices.S4.solve_correct_library (r : Row 9) :
+    (data.solve r).Correct data prop library.space r
+theorem TopologyByExample.Slices.S4.exists_topCat_realises_iff_consistent (r : Row 9) :
+    (∃ X : TopCat.{u}, Realises X r) ↔ data.Consistent r
+-- exactly 19 of the 512 rows are realised by a space
+theorem TopologyByExample.Slices.S4.ncard_setOf_realisable :
+    {r : Row 9 | ∃ X : TopCat.{u}, Realises X r}.ncard = 19
+```
+
+On the way it proves, among others, that `ω₁^ℕ` is normal but not completely normal
+(`OmegaOnePower.instNormalSpace`, `OmegaOnePower.not_completelyNormalSpace`), that the
+Franklin–Rajagopalan space is normal and not perfectly normal, and not completely normal when
+`𝔠 < 2 ^ 𝔱` (`FranklinRajagopalan.instNormalSpace`, `not_perfectlyNormalSpace`,
+`not_completelyNormalSpace_of_continuum_lt`), and that Mysior's space is regular but not completely
+regular (`Mysior.instRegularSpace`, `Mysior.not_completelyRegularSpace`). Again everything depends
+only on `propext`, `Classical.choice` and `Quot.sound`.
+
 ## Files
 
 - `TopologyByExample/Sanity.lean`: trivial instance-search facts that check the toolchain.
@@ -208,28 +231,58 @@ hypotheses are explicit arguments.
   and exactly 88 rows are realised (`S3.ncard_setOf_realisable_of_towerNumber`, `..._of_ch`).
   The study record's `conditional` field names the completeness and count theorems; the
   Nyikos problem record's `lean` list names the realisation lemmas.
+- `TopologyByExample/Slices/S4.lean`: the study of the separation axioms (Lean name `S4`), for any
+  base library `S4.BaseSpaces` (ten base spaces): `S4.data` (ten clauses), `S4.valid`,
+  `S4.sumConjunctive`, `S4.covers`, `S4.card_consistent` (19 consistent rows of 512),
+  `S4.solve_correct`, `S4.exists_realises_iff_consistent` and the row lemmas `S4.realises_*`.
+- `TopologyByExample/Slices/S4/Complete.lean`: the base library `S4.baseSpaces` and the
+  unconditional results `S4.solve_correct_library`, `S4.exists_topCat_realises_iff_consistent` and
+  `S4.ncard_setOf_realisable` (19), with a worked refuted row and two witnessed rows.
 - `TopologyByExample/Operators/CountablePower.lean`: countable powers `ℕ → X`: a weakly locally
   compact (or σ-compact) product of nonempty spaces has only finitely many non-compact factors,
   so `ℕ → X` is weakly locally compact (or σ-compact) iff `X` is compact; `ℕ → X` is first
   countable, second countable, metrizable or Hausdorff iff `X` is, separable or sequentially
   compact iff `X` is (for nonempty `X`), and `X` is Lindelöf or countably compact if `ℕ → X` is.
+  Separation: `ℕ → X` is T₀, R₀, T₁, T₂½, regular or completely regular iff `X` is; normality,
+  complete and perfect normality pass from `ℕ → X` to `X`.
+- `TopologyByExample/Operators/Product.lean`: separation axioms of binary products: T₀, R₀, T₁,
+  T₂, T₂½, regularity and complete regularity of `X × Y` (nonempty factors) iff of both factors
+  (with the T₂½ instances for `X × Y` and `∀ i, Z i`, which Mathlib lacks); normality, complete
+  and perfect normality pass from the product to the factors.
 - `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X` (`X` with
   one new point, contained in every nonempty open set): it is first or second countable,
   Lindelöf, compact, σ-compact, countably, sequentially or weakly locally compact exactly when `X`
-  is, always separable, and not Hausdorff when `X` is nonempty.
+  is, always separable, and not Hausdorff when `X` is nonempty. Separation: T₀ iff `X` is; not R₀
+  (so not T₁, regular or perfectly normal) when `X` is nonempty; normal iff `X` has no two disjoint
+  nonempty closed sets, so not normal when `X` is a T₁ space with two points.
 - `TopologyByExample/Operators/OnePoint.lean`: the one-point compactification `OnePoint X` is
   Hausdorff iff `X` is Hausdorff and weakly locally compact, separable iff `X` is, and first or
-  second countable only if `X` is.
+  second countable only if `X` is. Separation: T₀ and T₁ iff `X` is; T₂½ iff `X` is Hausdorff
+  and weakly locally compact (and, for T₁ `X`, the same for regularity, complete regularity and
+  normality); not completely normal when `X` is not normal.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
-  "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties.
-- `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is not Hausdorff.
+  "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties and for T₀, R₀, T₁, T₂½,
+  regularity, complete regularity, normality, complete and perfect normality.
+- `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is not Hausdorff, and
+  not T₁.
+- `TopologyByExample/Spaces/IndiscretePair.lean`: the two-point indiscrete space
+  `WithTopology Bool ⊤`: not T₀, perfectly normal, connected.
+- `TopologyByExample/Spaces/CofiniteNat.lean`: the cofinite topology on `ℕ`
+  (`CofiniteTopology ℕ`): countable, second countable, compact, T₁, not Hausdorff.
+- `TopologyByExample/Spaces/NonUrysohn.lean`: a countable Hausdorff space
+  `TopologyByExample.NonUrysohn` that is not Urysohn (T₂½) and not countably compact.
+- `TopologyByExample/Spaces/Mysior.lean`: Mysior's space `TopologyByExample.Mysior`: regular, not
+  completely regular (every continuous real function is constant on co-countably many points of
+  the base line and the point at infinity), totally separated; not first countable, separable,
+  Lindelöf, countably compact or weakly locally compact.
 - `TopologyByExample/Spaces/DiscreteReals.lean`: `WithDiscreteTopology ℝ` is not Lindelöf.
 - `TopologyByExample/Spaces/KTopology.lean`: the K-topology `TopologyByExample.KTopology` (ℝₖ):
-  second countable, σ-compact, Hausdorff, not regular, not metrizable, not normal.
+  second countable, σ-compact, Hausdorff, Urysohn (T₂½), not regular, not metrizable, not normal.
 - `TopologyByExample/Spaces/SorgenfreyLine.lean`: the Sorgenfrey line
   `TopologyByExample.SorgenfreyLine` (ℝₗ): first countable, separable, Lindelöf, completely
   normal, Hausdorff, not second countable, not metrizable, not σ-compact (its compact subsets are
-  countable, `SorgenfreyLine.countable_of_isCompact`). Adapted from Mathlib's
+  countable, `SorgenfreyLine.countable_of_isCompact`); hereditarily Lindelöf and perfectly
+  normal. Adapted from Mathlib's
   `Counterexamples/SorgenfreyLine.lean` (see `../LICENSING.md`).
 - `TopologyByExample/Spaces/SorgenfreyPlane.lean`: the Sorgenfrey plane, the product type
   `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
@@ -238,22 +291,24 @@ hypotheses are explicit arguments.
 - `TopologyByExample/Spaces/LexicographicSquare.lean`: the lexicographically ordered unit square
   `TopologyByExample.LexicographicSquare` (`unitInterval ×ₗ unitInterval` with the order
   topology): first countable, compact (so Lindelöf), connected, Hausdorff, not separable, not
-  second countable, not metrizable; the general facts come from `Theorems/ProdLex.lean`.
+  second countable, not metrizable, not perfectly normal; the general facts come from
+  `Theorems/ProdLex.lean`.
 - `TopologyByExample/Spaces/ArensFort.lean`: the Arens–Fort space `TopologyByExample.ArensFort`:
   countable (so separable and Lindelöf), Hausdorff, regular, normal, not weakly locally compact
-  (so not compact), not sequential, not first countable.
+  (so not compact), not sequential, not first countable; perfectly normal.
 - `TopologyByExample/Spaces/Rationals.lean`: the rationals `ℚ` are not weakly locally compact.
 - `TopologyByExample/Spaces/StoneCechNaturals.lean`: the Stone–Čech compactification of `ℕ`,
   `Ultrafilter ℕ`: separable, not sequentially compact (the principal ultrafilters have no
-  convergent subsequence).
+  convergent subsequence); a discrete subspace of cardinality `𝔠`, so not completely normal.
 - `TopologyByExample/Spaces/OmegaOne.lean`: the first uncountable ordinal
   `TopologyByExample.OmegaOne`, the type `(ω₁ : Ordinal.{0}).ToType` with its order topology:
   linearly orderable, first countable, ω-bounded (so countably and sequentially compact), weakly
-  locally compact, Hausdorff, not compact, not Lindelöf, not separable.
+  locally compact, Hausdorff, not compact, not Lindelöf, not separable, not perfectly normal.
 - `TopologyByExample/Spaces/DoubleArrow.lean`: Alexandroff's double arrow space
   `TopologyByExample.DoubleArrow` (a closed interval of `unitInterval ×ₗ Bool` with the order
   topology): a complete linear order, so compact and Hausdorff; first countable, separable,
-  hereditarily Lindelöf and totally separated; not second countable, not metrizable.
+  hereditarily Lindelöf and totally separated, perfectly normal; not second countable, not
+  metrizable.
 - `TopologyByExample/Spaces/RationalSequence.lean`: the rational sequence topology
   `TopologyByExample.RationalSequence` on `ℝ`: Hausdorff, first countable, separable, locally
   compact, with an uncountable closed discrete set of irrationals (so neither Lindelöf, compact,
@@ -262,23 +317,29 @@ hypotheses are explicit arguments.
   compactification `OnePoint RationalSequence`: sequentially compact, not first countable.
 - `TopologyByExample/Spaces/OmegaOnePower.lean`: its countable power `ℕ → OmegaOne`: ω-bounded,
   countably and sequentially compact, first countable, Hausdorff, not compact, not weakly
-  locally compact, not Lindelöf, not separable.
+  locally compact, not Lindelöf, not separable; normal but not completely normal.
 - `TopologyByExample/Spaces/BaireSpace.lean`: the Baire space `ℕ → ℕ`: second countable and
   metrizable (instances), not σ-compact, not weakly locally compact.
 - `TopologyByExample/Spaces/FranklinRajagopalan.lean`: the Franklin–Rajagopalan space
   `TopologyByExample.FranklinRajagopalan` (`ℕ ⊕ towerLength.ToType`, from a tower of length 𝔱):
   Hausdorff, separable, locally compact, totally separated, sequentially (so countably) compact,
   not compact; first countable if `𝔱 = ℵ₁` and not first countable otherwise
-  (`firstCountableTopology_of_towerNumber_eq`, `not_firstCountableTopology_of_towerNumber_ne`).
+  (`firstCountableTopology_of_towerNumber_eq`, `not_firstCountableTopology_of_towerNumber_ne`);
+  normal, not perfectly normal, not completely normal when `𝔠 < 2 ^ 𝔱` (whether it is completely
+  normal in ZFC is open here).
 - `TopologyByExample/Spaces/FranklinRajagopalanPower.lean`: its countable power
   `ℕ → FranklinRajagopalan`: Hausdorff, separable, sequentially compact (instances), not compact,
-  not weakly locally compact; first countable exactly when `𝔱 = ℵ₁` (both directions).
+  not weakly locally compact; first countable exactly when `𝔱 = ℵ₁` (both directions); completely
+  regular, not completely normal, not perfectly normal (whether it is normal is open here).
+- `TopologyByExample/Spaces/FranklinRajagopalanSums.lean`: the sums of the Franklin–Rajagopalan
+  space and of its countable power with `OnePoint RationalSequence`: the first is normal, neither
+  is completely or perfectly normal, and the second is normal iff the power is.
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
   spaces are limit point compact; separable ω-bounded spaces are compact; compactness,
   σ-compactness and weak local compactness of binary products of nonempty spaces, and
-  compactness of `ℕ → X`.
+  compactness of `ℕ → X`; a union of two sequentially compact sets is sequentially compact.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
   separable spaces satisfy it.
 - `TopologyByExample/Theorems/CountableExtent.lean`: countable extent (every uncountable set has
@@ -304,7 +365,20 @@ hypotheses are explicit arguments.
 - `TopologyByExample/Theorems/OrderEndpoints.lean`: in a separable densely ordered space only
   countably many points outside a set are one-sided endpoints of intervals inside it.
 - `TopologyByExample/Theorems/WellOrder.lean`: in a well order every nonempty bounded-above set
-  has a least upper bound and every nonempty set a greatest lower bound.
+  has a least upper bound and every nonempty set a greatest lower bound; successors are isolated;
+  a well order without maximum whose countable sets are bounded is not perfectly normal.
+- `TopologyByExample/Theorems/Separation.lean`: implications between the separation axioms that
+  Mathlib proves only anonymously or through chains (T₁, regular, perfectly normal ⇒ R₀; T₀ ∧
+  regular ⇒ T₂½; Urysohn's lemma in unbundled forms); regular hereditarily Lindelöf ⇒ perfectly
+  normal; Lindelöf perfectly normal ⇒ hereditarily Lindelöf ⇒ ccc; countable normal T₁ ⇒
+  perfectly normal; regular weakly locally compact ⇒ completely regular; perfectly normal with a
+  countably compact or weakly locally compact neighbourhood of each point ⇒ first countable;
+  normality from a continuous map into a normal space (so retracts of normal spaces are normal);
+  Jones's lemma for completely normal separable spaces.
+- `TopologyByExample/Theorems/Indiscrete.lean`: indiscrete spaces are perfectly normal and
+  preconnected, and not T₀ with two points.
+- `TopologyByExample/Theorems/WithTopology.lean`: `Countable` and `Nontrivial` instances for
+  Mathlib's `WithTopology X t`.
 - `TopologyByExample/Theorems/Towers.lean`: almost inclusion `s ⊆* t` and towers on `ℕ`
   (`IsTower`): the diagonal lemma (countable directed almost decreasing families have infinite
   pseudo-intersections), countable sets of indices of a tower are bounded, restriction along
@@ -319,10 +393,10 @@ hypotheses are explicit arguments.
   orderable spaces; first countability criteria for order topologies (including
   `firstCountableTopology_of_countable_Iio`, for orders with successors and countable initial
   segments, such as `ω₁`); countable covers by half-open intervals.
-- `TopologyByExample/Wip/`: a holding directory for files of a study still being written. They
-  are not imported by the library root, so `lake build` does not build them, and the site does
-  not present them among the library's pages. A file leaves `Wip/` (by `git mv`) when its study
-  is integrated.
+- `TopologyByExample/Wip/` (absent when no study is being written): a holding directory for files
+  of a study still being written. They are not imported by the library root, so `lake build` does
+  not build them, and the site does not present them among the library's pages. A file leaves
+  `Wip/` (by `git mv`) when its study is integrated, and the directory is removed when empty.
 
 ## Licence
 

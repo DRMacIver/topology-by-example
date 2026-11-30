@@ -12,6 +12,7 @@ public import Mathlib.Topology.Compactness.LocallyCompact
 public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Sequences
 public import TopologyByExample.Theorems.Compactness
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # The open extension of a space
@@ -48,6 +49,14 @@ and only if `X` is. It is always separable, whatever `X` is, since the new point
   `sigmaCompactSpace_iff`, `countablyCompactSpace_iff`, `seqCompactSpace_iff`,
   `weaklyLocallyCompactSpace_iff`: the properties that the open extension shares with `X`.
 
+## Separation axioms
+
+The open extension is T₀ if and only if `X` is (`TopologyByExample.OpenExtension.t0Space_iff`). If
+`X` is nonempty it is not R₀ (`TopologyByExample.OpenExtension.not_r0Space`), hence not T₁,
+regular, completely regular or perfectly normal; and it is normal if and only if no two disjoint
+closed sets of `X` are both nonempty (`TopologyByExample.OpenExtension.normalSpace_iff`), so not
+normal when `X` is a T₁ space with two points (`TopologyByExample.OpenExtension.not_normalSpace`).
+
 ## References
 
 The open extension topology is Example 16 of Steen and Seebach, *Counterexamples in Topology*.
@@ -63,25 +72,6 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public section
 
 open Set Filter Topology TopologicalSpace
-
-/-- A union of two sequentially compact sets is sequentially compact. -/
-theorem IsSeqCompact.union {X : Type*} [TopologicalSpace X] {s t : Set X} (hs : IsSeqCompact s)
-    (ht : IsSeqCompact t) : IsSeqCompact (s ∪ t) := by
-  intro x hx
-  by_cases h : ∃ᶠ n in atTop, x n ∈ s
-  · obtain ⟨φ, hφ, hφs⟩ := extraction_of_frequently_atTop h
-    obtain ⟨a, ha, ψ, hψ, hlim⟩ := hs hφs
-    exact ⟨a, .inl ha, φ ∘ ψ, hφ.comp hψ, hlim⟩
-  · have : ∃ᶠ n in atTop, x n ∈ t :=
-      (not_frequently.1 h).frequently.mono fun n hn ↦ (hx n).resolve_left hn
-    obtain ⟨φ, hφ, hφt⟩ := extraction_of_frequently_atTop this
-    obtain ⟨a, ha, ψ, hψ, hlim⟩ := ht hφt
-    exact ⟨a, .inr ha, φ ∘ ψ, hφ.comp hψ, hlim⟩
-
-/-- A singleton is sequentially compact. -/
-theorem isSeqCompact_singleton {X : Type*} [TopologicalSpace X] {a : X} :
-    IsSeqCompact ({a} : Set X) := fun _ hx ↦
-  ⟨a, rfl, id, strictMono_id, tendsto_const_nhds.congr fun n ↦ (hx n).symm⟩
 
 namespace TopologyByExample
 
@@ -360,6 +350,96 @@ instance [WeaklyLocallyCompactSpace X] : WeaklyLocallyCompactSpace (OpenExtensio
 theorem weaklyLocallyCompactSpace_iff :
     WeaklyLocallyCompactSpace (OpenExtension X) ↔ WeaklyLocallyCompactSpace X :=
   ⟨fun _ ↦ isClosedEmbedding_some.weaklyLocallyCompactSpace, fun _ ↦ inferInstance⟩
+
+end OpenExtension
+
+/-! ### Separation axioms -/
+
+namespace OpenExtension
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-- A point of `X` does not specialize to the new point of the open extension, which is open. -/
+theorem not_some_specializes_point (x : X) : ¬(x : OpenExtension X) ⤳ point := fun h ↦
+  some_ne_point x (h.mem_open isOpen_singleton_point rfl)
+
+/-- The open extension is T₀ if `X` is. -/
+instance [T0Space X] : T0Space (OpenExtension X) := by
+  refine (t0Space_iff_inseparable _).2 fun a b h ↦ ?_
+  cases a with
+  | point =>
+    cases b with
+    | point => rfl
+    | coe y => exact absurd h.specializes' (not_some_specializes_point y)
+  | coe x =>
+    cases b with
+    | point => exact absurd h.specializes (not_some_specializes_point x)
+    | coe y => exact congrArg some (isEmbedding_some.isInducing.inseparable_iff.1 h).eq
+
+/-- The open extension is T₀ if and only if `X` is. -/
+theorem t0Space_iff : T0Space (OpenExtension X) ↔ T0Space X :=
+  ⟨fun _ ↦ isEmbedding_some.t0Space, fun _ ↦ inferInstance⟩
+
+/-- The open extension of a nonempty space is not R₀: the new point specializes to every point,
+but no point of `X` specializes to the new point. -/
+theorem not_r0Space [Nonempty X] : ¬R0Space (OpenExtension X) := fun _ ↦
+  not_some_specializes_point (Classical.arbitrary X) (point_specializes _).symm
+
+/-- The open extension of a nonempty space is not regular. -/
+theorem not_regularSpace [Nonempty X] : ¬RegularSpace (OpenExtension X) := fun _ ↦
+  not_r0Space (X := X) inferInstance
+
+/-- The open extension of a nonempty space is not perfectly normal. -/
+theorem not_perfectlyNormalSpace [Nonempty X] : ¬PerfectlyNormalSpace (OpenExtension X) :=
+  fun _ ↦ not_r0Space (X := X) inferInstance
+
+/-- A closed set of the open extension that contains the new point is everything. -/
+theorem eq_univ_of_isClosed_of_point_mem {s : Set (OpenExtension X)} (hs : IsClosed s)
+    (h : point ∈ s) : s = univ := by
+  have : closure ({point} : Set (OpenExtension X)) ⊆ s :=
+    closure_minimal (singleton_subset_iff.2 h) hs
+  rwa [closure_singleton_point, univ_subset_iff] at this
+
+/-- The open extension of `X` is normal if and only if no two disjoint closed sets of `X` are
+both nonempty: two nonempty open sets of the open extension always meet at the new point. -/
+theorem normalSpace_iff : NormalSpace (OpenExtension X) ↔
+    ∀ s t : Set X, IsClosed s → IsClosed t → Disjoint s t → s = ∅ ∨ t = ∅ := by
+  constructor
+  · intro _ s t hs ht hst
+    by_contra! h
+    obtain ⟨U, V, hU, hV, hsU, htV, hUV⟩ :=
+      normal_separation (isClosedEmbedding_some.isClosedMap s hs)
+        (isClosedEmbedding_some.isClosedMap t ht)
+        ((disjoint_image_iff some_injective).2 hst)
+    have hpU := point_mem_of_isOpen hU ((h.1.image some).mono hsU)
+    have hpV := point_mem_of_isOpen hV ((h.2.image some).mono htV)
+    exact hUV.ne_of_mem hpU hpV rfl
+  · intro h
+    refine ⟨fun s t hs ht hst ↦ ?_⟩
+    by_cases hps : point ∈ s
+    · rw [eq_univ_of_isClosed_of_point_mem hs hps, univ_disjoint] at hst
+      rw [hst]
+      exact SeparatedNhds.empty_right _
+    by_cases hpt : point ∈ t
+    · rw [eq_univ_of_isClosed_of_point_mem ht hpt, disjoint_univ] at hst
+      rw [hst]
+      exact SeparatedNhds.empty_left _
+    have hsub {u : Set (OpenExtension X)} (hu : point ∉ u) : u = some '' (some ⁻¹' u) := by
+      rw [image_preimage_eq_inter_range, range_some, inter_eq_left.2]
+      exact fun z hz hzp ↦ hu (mem_singleton_iff.1 hzp ▸ hz)
+    rcases h _ _ (hs.preimage continuous_some) (ht.preimage continuous_some)
+      (hst.preimage some) with h' | h'
+    · rw [hsub hps, h', image_empty]
+      exact SeparatedNhds.empty_left _
+    · rw [hsub hpt, h', image_empty]
+      exact SeparatedNhds.empty_right _
+
+/-- The open extension of a T₁ space with two distinct points is not normal. -/
+theorem not_normalSpace [T1Space X] [Nontrivial X] : ¬NormalSpace (OpenExtension X) := by
+  obtain ⟨x, y, hxy⟩ := exists_pair_ne X
+  intro h
+  rcases normalSpace_iff.1 h {x} {y} isClosed_singleton isClosed_singleton
+    (disjoint_singleton.2 hxy) with h' | h' <;> exact (singleton_nonempty _).ne_empty h'
 
 end OpenExtension
 

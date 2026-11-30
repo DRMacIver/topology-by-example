@@ -555,7 +555,8 @@ def _render_slice(c: Content, s) -> list[str]:
 
 def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index) -> list[str]:
     """The Python result on every row as full outcomes, compared with `SliceData.solve` (a study
-    with no open rows)."""
+    with no open rows). Both checks use `decide +kernel`: the elaborator's `decide` exceeds the
+    recursion limit on a table of 512 rows, and the kernel is no slower on the smaller ones."""
     from .slices import Refuted, row_str
 
     table = f"{slice_lean_name(s).lower()}Table"
@@ -574,9 +575,11 @@ def _render_full_table(s, ns: str, n: int, m: int, results, clause_index, index)
     lines.append("    ]")
     lines.append("")
     lines.append("-- The table lists every row exactly once, in the order of `Row.all`.")
-    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by decide")
+    lines.append(f"example : {table}.map (·.1.toList) = (Row.all {n}).map Row.toList := by")
+    lines.append("  decide +kernel")
     lines.append("-- The Lean algorithm agrees with the Python one on every row.")
-    lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by decide")
+    lines.append(f"example : {table}.all (fun e ↦ {ns}.data.solve e.1 == e.2) = true := by")
+    lines.append("  decide +kernel")
     return lines
 
 

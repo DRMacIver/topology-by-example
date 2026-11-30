@@ -5,8 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.Separation.GDelta
 public import Mathlib.Topology.Connected.Basic
+public import Mathlib.Topology.Separation.GDelta
+public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.WithTopology
 
 /-!
 # The two-point indiscrete space
@@ -23,10 +25,8 @@ Being finite, it is compact and second countable.
 
 ## Main statements
 
-* `TopologyByExample.IndiscreteTopology.perfectlyNormalSpace`: an indiscrete space is perfectly
-  normal (an instance).
-* `TopologyByExample.IndiscreteTopology.not_t0Space`: an indiscrete space with two distinct
-  points is not T₀.
+* `TopologyByExample.IndiscretePair.perfectlyNormalSpace`: the space is perfectly normal, by the
+  general instance `TopologyByExample.IndiscreteTopology.perfectlyNormalSpace`.
 * `TopologyByExample.IndiscretePair.not_t0Space`: the two-point indiscrete space is not T₀.
 * `TopologyByExample.IndiscretePair.continuous`,
   `TopologyByExample.IndiscretePair.tendsto`: every map into the space is continuous, and every
@@ -47,46 +47,7 @@ open Set Filter Topology
 
 namespace TopologyByExample
 
-namespace IndiscreteTopology
-
-variable {X : Type*} [TopologicalSpace X] [IndiscreteTopology X]
-
-/-- An indiscrete space is perfectly normal: its closed sets are `∅` and the whole space, which
-are open and so G_δ, and two disjoint closed sets cannot both be nonempty. -/
-instance (priority := 100) perfectlyNormalSpace : PerfectlyNormalSpace X where
-  normal s t hs ht hst := by
-    rcases (IndiscreteTopology.isClosed_iff s).1 hs with rfl | rfl
-    · exact ⟨∅, univ, isOpen_empty, isOpen_univ, subset_rfl, subset_univ _,
-        empty_disjoint _⟩
-    · rw [univ_disjoint] at hst
-      subst hst
-      exact ⟨univ, ∅, isOpen_univ, isOpen_empty, subset_univ _, subset_rfl,
-        disjoint_empty _⟩
-  closed_gdelta s hs := by
-    rcases (IndiscreteTopology.isClosed_iff s).1 hs with rfl | rfl
-    · exact isOpen_empty.isGδ
-    · exact isOpen_univ.isGδ
-
-/-- An indiscrete space with two distinct points is not T₀: all its points are inseparable. -/
-theorem not_t0Space [Nontrivial X] : ¬T0Space X := fun _ ↦
-  let ⟨x, y, hxy⟩ := exists_pair_ne X
-  hxy (Inseparable.all x y).eq
-
-/-- An indiscrete space is preconnected: a nonempty open set is the whole space. -/
-instance (priority := 100) preconnectedSpace : PreconnectedSpace X where
-  isPreconnected_univ u v hu _ _ hxu hyv := by
-    rcases (IndiscreteTopology.isOpen_iff u).1 hu with rfl | rfl
-    · simp at hxu
-    · simpa using hyv
-
-end IndiscreteTopology
-
 namespace IndiscretePair
-
-/-- A copy of a nontrivial type with any topology is nontrivial. -/
-instance _root_.WithTopology.instNontrivial {X : Type*} [Nontrivial X] (t : TopologicalSpace X) :
-    Nontrivial (WithTopology X t) :=
-  (WithTopology.equiv X t).nontrivial
 
 /-- The two-point indiscrete space is not T₀. -/
 theorem not_t0Space : ¬T0Space (WithTopology Bool ⊤) :=

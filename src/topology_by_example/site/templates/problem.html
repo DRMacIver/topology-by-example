@@ -7,7 +7,9 @@
 <h1>{{ site.name("problem", rid) }}</h1>
 <dl class="facts">
   <div><dt>Status</dt><dd>{{ site.problem_status_text(p.status) }}{% if p.settled_by %}: {{ site.renderer.inline(p.settled_by, "problem " ~ rid) }}{% endif %}</dd></div>
-  <div><dt>Origin</dt><dd>{% if p.origin == "literature" %}From the literature (see the References){% else %}Arose here{% endif %}</dd></div>
+  <div><dt>Origin</dt><dd>{% if p.origin == "literature" %}From the literature (see the References){% else %}A question of our own, met in this work. {{ site.renderer.inline(p.literature_search, "problem " ~ rid) }}{% endif %}</dd></div>
+  {% set cells = site.problem_cells(rid) %}
+  {% if cells %}<div><dt>Asks</dt><dd>{% for s, q in cells %}{{ site.cell_question(s, q, root, initial=loop.first) }}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>{% endif %}
   {% if p.properties %}<div><dt>Properties</dt><dd>{% for q in p.properties %}{{ site.link("property", q, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
   {% if p.combinations %}<div><dt>Combinations</dt><dd>{% for cl in p.combinations %}{% for q, v in cl %}{{ site.literal_html(q, v, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>{% endif %}
   {% if p.axioms %}<div><dt>Axioms in known results</dt><dd>{% for a in p.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}

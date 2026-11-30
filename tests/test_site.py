@@ -1058,3 +1058,63 @@ def test_independent_value_on_the_space_page(tmp_path):
                     (drafts.out / "spaces" / "s001.html").read_text(encoding="utf-8"), re.S).group(0)
     items = re.findall(r"<li>(.*?)</li>", re.search(r'<ul class="cases">(.*?)</ul>', sec, re.S).group(1), re.S)
     assert "not yet formalised" not in items[0] and "not yet formalised" in items[1]
+
+
+# ---------------------------------------------------------------------------
+# Open cells: a cell that an open problem asks is published as an open question
+
+
+def test_explained_open_cell_is_published(tmp_path):
+    content = leanify(sf.open_cell(_copy_fixture(tmp_path, "cell")))
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    sid, pid, prob = sf.OPEN_CELL
+    ex = res.exclusions
+    assert not ex.unverified and ex.unverified_cells == [] and ex.spaces == []
+    assert ex.cells_explained == [(sid, pid, prob)]
+    assert any("open because an open problem asks them" in x for x in ex.lines())
+    assert not any(v.startswith(f"{sid}/{pid}") for v, _ in ex.values)
+    # the space page: the row shows the cell as open, and its section names the problem
+    page = (res.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+    sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', page, re.S).group(0)
+    assert "An open question, asked in" in sec and f'href="../problems/{prob}.html"' in sec
+    assert "Nothing is known yet" in sec
+    row = re.search(rf'<tr><th scope="row"><a href="#p-{pid}">.*?</tr>', page, re.S).group(0)
+    assert "val-unknown" in row and "Open question" in row and f'href="#p-{pid}"' in row
+    # the grid: the cell is open, with a legend and the count, linked to the list of problems
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    assert "1 open (each on the list of" in grid_html and 'href="problems/index.html"' in grid_html
+    assert f'href="spaces/{sid}.html#p-{pid}" title="s110 — Delta: open question"' in grid_html
+    assert "an open question; its page says what is known" in grid_html
+    # the problem: a question of our own, saying honestly what we know of the literature
+    ppage = (res.out / "problems" / f"{prob}.html").read_text(encoding="utf-8")
+    assert "A question of our own" in ppage and "we have not searched thoroughly" in ppage
+    assert f'Whether <a href="../spaces/{sid}.html#p-{pid}">the toy space s110</a> is delta' in ppage
+    plist = (res.out / "problems" / "index.html").read_text(encoding="utf-8")
+    assert "Questions of our own" in plist and "From the literature" not in plist
+    assert f'It asks whether <a href="../spaces/{sid}.html#p-{pid}">the toy space s110</a> is delta.' in plist
+    assert check_site(res.out) == []
+
+
+def test_unexplained_open_cell_is_not_published(tmp_path):
+    content = leanify(sf.open_cell(_copy_fixture(tmp_path, "cell"), explained=False))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    sid, pid, _ = sf.OPEN_CELL
+    ex = res.exclusions
+    assert ex.unverified and (sid, pid, "open") in ex.unverified_cells and ex.cells_explained == []
+    assert sid in dict(ex.spaces) and "pair" in dict(ex.spaces)  # pair is built from s110
+    with pytest.raises(SiteError, match="strict"):
+        build_site(tmp_path / "strict", content, SiteConfig(strict=True), with_sources=False)
+
+
+def test_problem_list_groups_by_origin(tmp_path):
+    content = leanify(sf.open_cell(_copy_fixture(tmp_path, "cell")))
+    (content / "problems" / "old-problem.md").write_text(
+        "---\nname: An old toy problem\norigin: literature\nstatus: open\nproperties: [alpha]\n"
+        "references:\n  - {source: toy, locator: 'p. 9'}\n---\n## Statement\n\nIs there a toy space?\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    plist = (res.out / "problems" / "index.html").read_text(encoding="utf-8")
+    lit, own = plist.index("From the literature"), plist.index("Questions of our own")
+    assert lit < plist.index("problems/old-problem.html") < own < plist.index("problems/delta-question.html")
+    page = (res.out / "problems" / "old-problem.html").read_text(encoding="utf-8")
+    assert "From the literature" in page and "searched" not in page
+    assert check_site(res.out) == []

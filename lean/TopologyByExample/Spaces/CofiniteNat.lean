@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.NoetherianSpace
 public import Mathlib.Topology.Separation.Hausdorff
+public import TopologyByExample.Theorems.WithTopology
 
 /-!
 # The cofinite topology on the natural numbers
@@ -21,6 +22,8 @@ first and second countable.
 
 ## Main statements
 
+* `TopologyByExample.CofiniteNat.countable`: the space is countable (by the instance
+  `WithTopology.instCountable`).
 * `TopologyByExample.CofiniteNat.not_t2Space`: the space is not Hausdorff.
 * `TopologyByExample.CofiniteNat.secondCountableTopology`: the space is second countable.
 * `TopologyByExample.CofiniteNat.nonempty_inter`: two nonempty open sets meet.
@@ -42,11 +45,6 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public section
 
 open Set Filter Topology TopologicalSpace
-
-/-- A copy of a countable type with any topology is countable. -/
-instance WithTopology.instCountable {X : Type*} [Countable X] (t : TopologicalSpace X) :
-    Countable (WithTopology X t) :=
-  (WithTopology.equiv X t).injective.countable
 
 namespace TopologyByExample.CofiniteNat
 

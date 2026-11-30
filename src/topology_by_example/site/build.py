@@ -48,7 +48,7 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresol
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
-from .publish import Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable
+from .publish import Exclusions, classify_row, explained_open, expr_leaves, lean_only, listed_spaces, publishable
 from .render import EXCLUDED, Renderer, SiteError, math_html
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
@@ -395,7 +395,8 @@ class Site:
         self.pub = pub
         ex.theorems = [(t.id, f"status {t.status}") for t in full.theorems.values() if t.status != "lean"]
         ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
-                     for sp in full.spaces.values() for v in sp.values.values() if v.status != "lean"]
+                     for sp in full.spaces.values() for v in sp.values.values()
+                     if v.status != "lean" and not explained_open(v)]
         ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
                       if r.status != "lean"]
         ex.spaces = excluded
@@ -418,7 +419,9 @@ class Site:
         for x in grid(full):
             if full.slices and x.space not in in_slices:
                 continue
-            if x.status != "lean":
+            if x.explained:
+                ex.cells_explained.append((x.space, x.property, x.problem))
+            elif x.status != "lean":
                 state = "open" if x.value == "unknown" else f"expected {x.value}, not yet formalised (status {x.status})"
                 ex.unverified_cells.append((x.space, x.property, state))
         self.property_order = self._property_order()
@@ -1722,6 +1725,38 @@ class Site:
     def problems_sorted(self) -> list:
         order = {"open": 0, "solved-here": 1, "solved-elsewhere": 2}
         return sorted(self.c.open_problems.values(), key=lambda p: (order[p.status], p.id))
+
+    #: The groups of the open problems list page, by origin, in order.
+    PROBLEM_GROUPS = (("literature", "From the literature",
+                       "Problems posed in the published literature, as cited on each page."),
+                      ("here", "Questions of our own",
+                       "Questions that arose here, in settling the values of the grid or the combinations of a study. "
+                       "Each page says what we know of the question in the literature."))
+
+    def problem_groups(self) -> list[tuple[str, str, str, list]]:
+        """The open problems list page's groups that have members: (origin, heading, introduction,
+        problems), problems in :meth:`problems_sorted` order."""
+        ps = self.problems_sorted()
+        out = []
+        for origin, heading, intro in self.PROBLEM_GROUPS:
+            members = [p for p in ps if p.origin == origin]
+            if members:
+                out.append((origin, heading, intro, members))
+        return out
+
+    def cell_question(self, sid: str, pid: str, root: str, initial: bool = False) -> Markup:
+        """A grid cell as a question, "whether the Sorgenfrey plane is normal", the space linked to
+        the cell on its page when the build lists the space (else named in plain text)."""
+        subject = self.space_subject(sid)
+        if sid in self.c.spaces:
+            subject = Markup('<a href="{}">{}</a>').format(root + self.href("space", sid, f"p-{pid}"), subject)
+        return Markup("{} {}").format("Whether" if initial else "whether", self.predicate(pid, True, subject=subject))
+
+    def problem_cells(self, pid: str) -> list[tuple[str, str]]:
+        """The grid cells an open problem asks, as (space, property), in the problem's order (only
+        those of the full content's spaces; a build may not list them all)."""
+        pr = self.c.open_problems[pid]
+        return [(s, q) for s, q in pr.cells if s in self.full.spaces]
 
     @staticmethod
     def problem_status_text(status: str) -> str:

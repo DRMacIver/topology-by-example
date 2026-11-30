@@ -7,14 +7,13 @@ module
 
 public import Mathlib.Topology.Order.T5
 public import Mathlib.Topology.Separation.LinearUpperLowerSetTopology
+public import TopologyByExample.Operators.OnePoint
+public import TopologyByExample.Slices.S4
 public import TopologyByExample.Spaces.KTopology
+public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.Sierpinski
-public import TopologyByExample.Wip.Mysior
-public import TopologyByExample.Wip.S4
-public import TopologyByExample.Wip.SeparationCells
-public import TopologyByExample.Wip.SeparationOperators
 
 /-!
 # The separation study, unconditionally

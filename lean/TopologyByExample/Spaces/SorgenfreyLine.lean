@@ -11,7 +11,9 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Metrizable.Uniformity
 public import Mathlib.Topology.Order.Basic
 public import Mathlib.Topology.Separation.Regular
+public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # The Sorgenfrey line
@@ -58,6 +60,12 @@ New here: `toReal_le_toReal`, `toReal_lt_toReal`, the Lindelöf instance (whose 
 `TopologyByExample.exists_countable_forall_mem_Ico`, is in
 `TopologyByExample.Theorems.OrderTopology`), the `T2Space` instance, the direct proofs above, the
 countability of compact sets and the failure of σ-compactness.
+
+## Separation axioms
+
+* `TopologyByExample.SorgenfreyLine.exists_countable_biUnion_eq`,
+  `TopologyByExample.SorgenfreyLine.instHereditarilyLindelofSpace`: the Sorgenfrey line is
+  hereditarily Lindelöf, and so (`instPerfectlyNormalSpace`) perfectly normal.
 
 ## References
 
@@ -333,6 +341,61 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace ℝₗ := by
   have : Countable ℝₗ := countable_univ_iff.1 <| iUnion_compactCovering ℝₗ ▸
     countable_iUnion fun n ↦ countable_of_isCompact (isCompact_compactCovering ℝₗ n)
   exact Cardinal.not_countable_real (countable_univ_iff.2 toReal.symm.injective.countable)
+
+/-! ### Hereditary Lindelöfness and perfect normality -/
+
+/-- Every family of open subsets of the Sorgenfrey line has a countable subfamily with the same
+union.
+
+Let `Ω ⊆ ℝ` be the union of the Euclidean interiors of the members. Countably many members cover
+the points of `Ω`, as `ℝ` is second countable. Any other point `x` of the union lies in some
+`[x, b)` inside a member, so `(x, b) ⊆ Ω` while `x ∉ Ω`; there are only countably many such `x`. -/
+theorem exists_countable_biUnion_eq {ι : Type*} (U : ι → Set ℝₗ) (hU : ∀ i, IsOpen (U i)) :
+    ∃ r : Set ι, r.Countable ∧ ⋃ i ∈ r, U i = ⋃ i, U i := by
+  set O : ι → Set ℝ := fun i ↦ {x | ∀ᶠ y in 𝓝 x, toReal.symm y ∈ U i}
+  have hO (i : ι) : IsOpen (O i) := isOpen_setOfPred_eventually_nhds
+  have hOU (i : ι) (p : ℝₗ) (hp : toReal p ∈ O i) : p ∈ U i := by
+    simpa using (show ∀ᶠ y in 𝓝 (toReal p), toReal.symm y ∈ U i from hp).self_of_nhds
+  obtain ⟨r₀, hr₀c, hr₀⟩ := isOpen_iUnion_countable O hO
+  set Ω := ⋃ i, O i
+  set R := (⋃ i, U i) \ toReal ⁻¹' Ω
+  have hR : (toReal '' R).Countable := by
+    refine (countable_setOf_notMem_Ioo_subset_right Ω).mono ?_
+    rintro _ ⟨p, ⟨hpU, hpΩ⟩, rfl⟩
+    obtain ⟨i, hpi⟩ := mem_iUnion.1 hpU
+    obtain ⟨b, hpb, hbU⟩ := isOpen_iff.1 (hU i) p hpi
+    refine ⟨hpΩ, toReal b, toReal_lt_toReal.2 hpb, fun z hz ↦ mem_iUnion.2 ⟨i, ?_⟩⟩
+    filter_upwards [isOpen_Ioo.mem_nhds hz] with w hw
+    refine hbU ⟨?_, ?_⟩
+    · rw [← toReal_le_toReal, RingEquiv.apply_symm_apply]
+      exact hw.1.le
+    · rw [← toReal_lt_toReal, RingEquiv.apply_symm_apply]
+      exact hw.2
+  have hRc : R.Countable := by
+    refine (hR.image toReal.symm).mono fun p hp ↦ ?_
+    exact ⟨toReal p, mem_image_of_mem _ hp, toReal.symm_apply_apply p⟩
+  have : ∀ p : R, ∃ i, (p : ℝₗ) ∈ U i := fun p ↦ mem_iUnion.1 p.property.1
+  choose j hj using this
+  have := hRc.to_subtype
+  refine ⟨r₀ ∪ range j, hr₀c.union (countable_range j),
+    (iUnion₂_subset fun i _ ↦ subset_iUnion U i).antisymm fun p hp ↦ ?_⟩
+  by_cases hpΩ : toReal p ∈ Ω
+  · rw [← hr₀, mem_iUnion₂] at hpΩ
+    obtain ⟨i, hi, hpi⟩ := hpΩ
+    exact mem_biUnion (.inl hi) (hOU i p hpi)
+  · exact mem_biUnion (.inr ⟨⟨p, hp, hpΩ⟩, rfl⟩) (hj ⟨p, hp, hpΩ⟩)
+
+/-- The Sorgenfrey line is hereditarily Lindelöf: every subspace is Lindelöf. -/
+instance instHereditarilyLindelofSpace : HereditarilyLindelofSpace ℝₗ where
+  isHereditarilyLindelof_univ _ _ := isLindelof_of_countable_subcover fun U hU htU ↦ by
+    obtain ⟨r, hr, h⟩ := exists_countable_biUnion_eq U hU
+    exact ⟨r, hr, h ▸ htU⟩
+
+/-- The Sorgenfrey line is perfectly normal: it is regular (a completely normal T₁ space) and
+hereditarily Lindelöf. -/
+instance instPerfectlyNormalSpace : PerfectlyNormalSpace ℝₗ :=
+  have : RegularSpace ℝₗ := regularSpace_of_t1Space_of_normalSpace
+  perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
 
 end SorgenfreyLine
 

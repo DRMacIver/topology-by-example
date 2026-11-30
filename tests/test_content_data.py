@@ -133,7 +133,8 @@ def test_s1_is_formalised(content):
     """S1 has a Lean module, so the slice check covers its data and all 64 rows."""
     assert slice_module_path("s1").is_file()
     text = render_slices(content)
-    assert "example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide" in text
+    assert ("example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by\n"
+            "  decide +kernel") in text
     s1 = text.split("section S1", 1)[1].split("end S1", 1)[0]
     assert s1.count("-- 0") >= 1 and s1.count(": refuted by ") == 44 and s1.count(": witness") == 20
 

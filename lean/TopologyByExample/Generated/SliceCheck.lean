@@ -241,9 +241,11 @@ def s2Table : List (Row 7 × Outcome 7 8) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList := by decide
+example : s2Table.map (·.1.toList) = (Row.all 7).map Row.toList := by
+  decide +kernel
 -- The Lean algorithm agrees with the Python one on every row.
-example : s2Table.all (fun e ↦ TopologyByExample.Slices.S2.data.solve e.1 == e.2) = true := by decide
+example : s2Table.all (fun e ↦ TopologyByExample.Slices.S2.data.solve e.1 == e.2) = true := by
+  decide +kernel
 
 /-! ### The algorithm's correctness and completeness theorems -/
 
@@ -2609,9 +2611,11 @@ def s1Table : List (Row 6 × Outcome 6 8) := [
     ]
 
 -- The table lists every row exactly once, in the order of `Row.all`.
-example : s1Table.map (·.1.toList) = (Row.all 6).map Row.toList := by decide
+example : s1Table.map (·.1.toList) = (Row.all 6).map Row.toList := by
+  decide +kernel
 -- The Lean algorithm agrees with the Python one on every row.
-example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by decide
+example : s1Table.all (fun e ↦ TopologyByExample.Slices.S1.data.solve e.1 == e.2) = true := by
+  decide +kernel
 
 /-! ### The algorithm's correctness and completeness theorems -/
 

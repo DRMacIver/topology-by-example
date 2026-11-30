@@ -310,7 +310,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   prose with the Lean declaration that proves it, cited by proofs but never used by the
   derivation; the generated check confirms the declaration and its standard axioms, the content
   checker that the prose says exactly what it says), `axioms/` (beyond ZFC), `slices/`,
-  `problems/` (open problems), `conditions.yaml` (side conditions such as "$X$ is nonempty":
+  `problems/` (open problems: from the literature, or questions of our own, `origin: here`, with an honest
+  `literature_search` sentence that never claims novelty), `conditions.yaml` (side conditions such as "$X$ is nonempty":
   a theorem with conditions applies to a space only where the space records them as established,
   and is never in a slice's basis) and `consistency.yaml` (jointly consistent sets of axiom
   literals). Markdown with YAML front matter; prose in our own words, never copied from the books
@@ -340,7 +341,12 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 - **Grid rule:** adding a space means settling it on every main property in `content/`; adding a
   main property means settling it on every space. A cell that cannot be settled yet is an explicit
   `value: unknown` file saying what is known and what would settle it. `content check` (and the
-  data-integrity tests) enforce it.
+  data-integrity tests) enforce it. An unknown cell contributes nothing to derivations. It becomes a
+  **recorded open question** when its file names the open problem that asks it (`problem: <id>`, and the
+  problem lists the cell under `cells: [{space, property}]`; both sides are checked): such an *explained*
+  cell is published (its space is listed, the cell shown as open and linked to the problem) and accepted by
+  `--strict`; an unknown cell with no problem keeps its space out of a publishing build. The grid and status
+  roll-ups count explained and unexplained open cells separately.
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
   by `content grid`, derived from `data/` at check time and never copied into `content/`. Every
   cell where a source disagrees, and every slice difference from pi-Base's projected theory, is
@@ -380,11 +386,12 @@ published slice lists are demoted to secondary there, so they are not grid colum
 "every *published* slice, with its spaces, is fully verified" (open rows that a recorded open problem
 explains are allowed and shown as open). The front page shows each study's summary, impossible combinations,
 open combinations and decide control; the list of combinations that occur is on the study's page. Open problems (`problems/`) are not Lean
-results and appear in every build, on an "Open problems" list and a page each; axioms have their own list and
+results and appear in every build, on an "Open problems" list (grouped: from the literature, then questions of
+our own) and a page each, which lists the grid cells it asks; axioms have their own list and
 pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
 what it excluded and why (`site/publish.py`): theorems and directly proved values not `lean`; spaces whose
-whole row is not determined by Lean-verified material (left out entirely); body links to excluded items
+whole row is not determined by Lean-verified material, apart from explained open cells (left out entirely); body links to excluded items
 (shown as plain text). A study is never shown as a table of all 2^n rows: the front page (every published study,
 in `Site.study_order`) and each study page list its **minimal impossible combinations** (one per basis clause, as
 the partial combination it forbids, with its theorem or, for a chain, its theorems in order; `slices.ImpossibleCombination`,
@@ -603,7 +610,11 @@ slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_nam
 `Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
 study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library and states the unconditional
 results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
-`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). A slice's `lean` field
+`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). The study of the
+separation axioms is `Slices/S4.lean` and `Slices/S4/Complete.lean` (`S4.solve_correct_library`,
+`S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), with no content record yet.
+The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
+rows). A slice's `lean` field
 may also name its `count` theorem (the number of realised rows), checked like the others.
 
 **Studies with open rows.** `Slices/Open.lean` extends the framework to a study whose rows include

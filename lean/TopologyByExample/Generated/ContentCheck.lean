@@ -10,15 +10,21 @@ public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.CountablePower
 public import TopologyByExample.Operators.OnePoint
 public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.Product
 public import TopologyByExample.Operators.Sum
 public import TopologyByExample.Spaces.ArensFort
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
+public import TopologyByExample.Spaces.FranklinRajagopalanSums
+public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.KTopology
 public import TopologyByExample.Spaces.LexicographicSquare
+public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePower
 public import TopologyByExample.Spaces.RationalSequence
@@ -31,6 +37,7 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OrdConnectedCofinal
@@ -39,9 +46,11 @@ public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.WellOrder
+public import TopologyByExample.Theorems.WithTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
 
 /-!

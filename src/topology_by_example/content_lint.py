@@ -207,6 +207,9 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
         texts = [record.body]
         # a problem's one-sentence statements of the Lean results it relies on are prose too
         texts += [x.statement for x in getattr(record, "lean", None) or () if isinstance(x, ProblemLean)]
+        # and so is what a problem of our own says of the literature
+        if isinstance(getattr(record, "literature_search", None), str):
+            texts.append(record.literature_search)
         for f in (f for t in texts for f in lint_body(t, rel)):
             hit = False
             for i, e in enumerate(exemptions):

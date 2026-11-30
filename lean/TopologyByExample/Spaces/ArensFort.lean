@@ -10,6 +10,7 @@ public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.DiscreteSubset
 public import Mathlib.Topology.Separation.Regular
 public import Mathlib.Topology.Sequences
+public import TopologyByExample.Theorems.Separation
 
 /-!
 # The Arens–Fort space
@@ -51,6 +52,11 @@ sequentially closed, but it is not closed.
 * `TopologyByExample.ArensFort.not_sequentialSpace`,
   `TopologyByExample.ArensFort.not_frechetUrysohnSpace`,
   `TopologyByExample.ArensFort.not_firstCountableTopology`.
+
+## Separation axioms
+
+* `TopologyByExample.ArensFort.instPerfectlyNormalSpace`: the Arens–Fort space is perfectly
+  normal.
 
 ## References
 
@@ -268,6 +274,12 @@ theorem not_frechetUrysohnSpace : ¬FrechetUrysohnSpace ArensFort := fun _ ↦
 /-- The Arens–Fort space is not first countable. -/
 theorem not_firstCountableTopology : ¬FirstCountableTopology ArensFort := fun _ ↦
   not_frechetUrysohnSpace inferInstance
+
+/-! ### Perfect normality -/
+
+/-- The Arens–Fort space is perfectly normal, being a countable normal T₁ space. -/
+instance instPerfectlyNormalSpace : PerfectlyNormalSpace ArensFort :=
+  perfectlyNormalSpace_of_countable
 
 end ArensFort
 

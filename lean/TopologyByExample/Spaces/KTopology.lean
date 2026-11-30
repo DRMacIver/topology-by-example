@@ -57,6 +57,11 @@ in the K-topology too. Together with `{0}` they show that `ℝₖ` is σ-compact
 
 * `ℝₖ`: the real line with the K-topology.
 
+## Separation axioms
+
+* `TopologyByExample.KTopology.instT25Space`: the K-topology is Urysohn (T₂½), being finer than
+  the Euclidean topology.
+
 ## References
 
 * [L. A. Steen and J. A. Seebach, *Counterexamples in Topology*][steen_seebach], Example 64.
@@ -297,6 +302,12 @@ instance instSigmaCompactSpace : SigmaCompactSpace ℝₖ := by
         toReal.symm_apply_apply x⟩
       rw [← one_div]
       exact hm.le
+
+/-! ### Separation axioms -/
+
+/-- The K-topology is Urysohn (T₂½): it is finer than the Euclidean topology of `ℝ`, which is. -/
+instance instT25Space : T25Space KTopology :=
+  T25Space.of_injective_continuous toReal.injective continuous_toReal
 
 end KTopology
 

@@ -73,7 +73,7 @@
       <p class="how">{{ site.how_word(cell) }}: independent of ZFC.</p>
       <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
     {% elif d is none %}
-      <p class="how">{% if cell.recorded_unknown %}An open question.{% else %}Not yet settled.{% endif %}</p>
+      <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% elif cell.recorded_unknown %}An open question.{% else %}Not yet settled.{% endif %}</p>
     {% elif d.asserted %}
       <p class="how">{{ site.how_word(cell) }} for this space.{% if site.lean_href("value", rid ~ "/" ~ p, root) %} {{ site.see_lean("value", rid ~ "/" ~ p, root) }}{% endif %}</p>
     {% else %}

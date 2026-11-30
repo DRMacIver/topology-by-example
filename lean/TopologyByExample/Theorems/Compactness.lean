@@ -5,13 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.CountablyCompact
-public import Mathlib.Topology.Compactness.SigmaCompact
+public import Mathlib.Topology.Compactness.Lindelof
 public import Mathlib.Topology.Compactness.LocallyCompact
+public import Mathlib.Topology.Compactness.SigmaCompact
 public import Mathlib.Topology.Constructions.SumProd
 public import Mathlib.Topology.Separation.Basic
-public import Mathlib.Topology.Bases
-public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.Sequences
 
 /-!
 # Compactness properties: disjoint sums, products and a few implications
@@ -32,7 +33,9 @@ second study of the project uses.
   every infinite set has an accumulation point;
 * `TopologyByExample.countableExtent_of_limitPointCompact`;
 * `TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded`;
-* `TopologyByExample.compactSpace_prod_iff`, `compactSpace_pi_nat_iff`.
+* `TopologyByExample.compactSpace_prod_iff`, `compactSpace_pi_nat_iff`;
+* `IsSeqCompact.union`, `isSeqCompact_singleton`: a union of two sequentially compact sets, and a
+  singleton, are sequentially compact.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -41,6 +44,25 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public section
 
 open Set Filter Topology TopologicalSpace
+
+/-- A union of two sequentially compact sets is sequentially compact. -/
+theorem IsSeqCompact.union {X : Type*} [TopologicalSpace X] {s t : Set X} (hs : IsSeqCompact s)
+    (ht : IsSeqCompact t) : IsSeqCompact (s ∪ t) := by
+  intro x hx
+  by_cases h : ∃ᶠ n in atTop, x n ∈ s
+  · obtain ⟨φ, hφ, hφs⟩ := extraction_of_frequently_atTop h
+    obtain ⟨a, ha, ψ, hψ, hlim⟩ := hs hφs
+    exact ⟨a, .inl ha, φ ∘ ψ, hφ.comp hψ, hlim⟩
+  · have : ∃ᶠ n in atTop, x n ∈ t :=
+      (not_frequently.1 h).frequently.mono fun n hn ↦ (hx n).resolve_left hn
+    obtain ⟨φ, hφ, hφt⟩ := extraction_of_frequently_atTop this
+    obtain ⟨a, ha, ψ, hψ, hlim⟩ := ht hφt
+    exact ⟨a, .inr ha, φ ∘ ψ, hφ.comp hψ, hlim⟩
+
+/-- A singleton is sequentially compact. -/
+theorem isSeqCompact_singleton {X : Type*} [TopologicalSpace X] {a : X} :
+    IsSeqCompact ({a} : Set X) := fun _ hx ↦
+  ⟨a, rfl, id, strictMono_id, tendsto_const_nhds.congr fun n ↦ (hx n).symm⟩
 
 namespace TopologyByExample
 
