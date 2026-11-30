@@ -5,4 +5,4 @@ when: [nontrivial]
 status: lean
 lean: instance
 ---
-A set with two points has a point.
+A set with at least two points has a point. $\blacksquare$

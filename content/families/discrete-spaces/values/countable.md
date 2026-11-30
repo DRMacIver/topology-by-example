@@ -5,4 +5,4 @@ when: [countable]
 status: lean
 lean: instance
 ---
-The set $X$ is countable, by assumption.
+The set $X$ is countable, by assumption. $\blacksquare$

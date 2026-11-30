@@ -20,7 +20,9 @@ $\emptyset$ and $X$. A space with this topology is an **indiscrete space**.
 
 ## Description
 
-An [indiscrete space](values/indiscrete.md) is
+An [indiscrete space](values/indiscrete.md), whatever the size of $X$, is
+[compact](values/compact.md) and [second countable](values/second-countable.md),
+since its only open sets are $\emptyset$ and $X$. It is
 [perfectly normal](../../theorems/indiscrete-perfectly-normal.md), and so
 [completely normal](../../theorems/perfectly-normal-implies-completely-normal.md) and
 [normal](../../theorems/completely-normal-implies-normal.md). It is also

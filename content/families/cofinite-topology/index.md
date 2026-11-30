@@ -45,15 +45,22 @@ When $X$ is infinite, [any two nonempty open sets meet](results/open-sets-meet.m
 So the space is [not Hausdorff](values/not-hausdorff.md), it is
 [connected](values/connected.md) and [locally connected](values/locally-connected.md),
 and [every continuous map from it to a Hausdorff space is constant](results/maps-to-hausdorff-constant.md).
+Being T₁ but not Hausdorff, it is not regular, since
+[T₀ regular spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
+[Urysohn spaces are Hausdorff](../../theorems/urysohn-implies-t2.md); so it is not
+[completely regular](../../theorems/completely-regular-implies-regular.md), and it is
+not normal, since [T₁ spaces are R₀](../../theorems/t1-implies-r0.md) and
+[normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md).
 [Every infinite subset is dense](results/infinite-sets-dense.md), so the space is
-[separable](values/separable.md).
+[separable](values/separable.md), and
+[an injective sequence converges to every point](results/injective-sequences-converge-everywhere.md).
 
 The size of $X$ decides the countability properties and path connectedness. If
 $X$ is countable, the space is [second countable](values/second-countable.md),
 but [the only point joined to a point $x$ by a path is $x$ itself](results/path-components-points.md),
 so for infinite $X$ the space is [not path connected](values/not-path-connected.md). If
 $X$ is uncountable, the space is [not first countable](values/not-first-countable.md).
-Since [every injective map from a T₁ space is continuous](results/injective-maps-continuous.md),
+Since [every injective map from a T₁ space into the space is continuous](results/injective-maps-continuous.md),
 any injection of $[0, 1]$ into $X$ is a path. So when $X$ has at least the
 cardinality of the continuum, the space is [path connected](values/path-connected.md)
 and [locally path connected](values/locally-path-connected.md). Thus a countably

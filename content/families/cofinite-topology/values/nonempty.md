@@ -5,4 +5,4 @@ when: [infinite]
 status: lean
 lean: instance
 ---
-An infinite set has a point.
+An infinite set has a point. $\blacksquare$

@@ -20,36 +20,22 @@ forms:
 ---
 ## Definition
 
-The **cofinite topology** on $\mathbb{R}$ has as open sets $\emptyset$ and the
-sets $U \subseteq \mathbb{R}$ with $\mathbb{R} \setminus U$ finite. The same holds
-for the cofinite topology on any set of at least the cardinality of the continuum.
+A set $X$ of cardinality at least $\mathfrak{c}$ with the cofinite topology, whose
+open sets are $\emptyset$ and the sets with finite complement; for instance the
+real line $\mathbb{R}$ with the cofinite topology.
 
 ## Description
 
-Every singleton is closed, so the space is
-[T₁](../../families/cofinite-topology/values/t1.md), but
-[any two nonempty open sets meet](../../families/cofinite-topology/results/open-sets-meet.md),
-so it is [not Hausdorff](../../families/cofinite-topology/values/not-hausdorff.md).
-It is [compact](../../families/cofinite-topology/values/compact.md),
-[separable](../../families/cofinite-topology/values/separable.md) and
-[sequentially compact](../../families/cofinite-topology/values/sequentially-compact.md),
-but, unlike the cofinite topology on the natural numbers,
-[not first countable](../../families/cofinite-topology/values/not-first-countable.md),
-since $\mathbb{R}$ is uncountable.
-
-[Every injective map from a T₁ space into it is continuous](../../families/cofinite-topology/results/injective-maps-continuous.md),
-so any injection of $[0, 1]$ is a path. As a consequence the space is
+Since $|X| \ge \mathfrak{c}$, any two distinct points of a nonempty open set $U$ are the
+endpoints of an injection of $[0, 1]$ into $U$, and such a map is continuous, since
+[every injective map from a T₁ space into the space is continuous](../../families/cofinite-topology/results/injective-maps-continuous.md).
+So [every nonempty open set is path connected](../../families/cofinite-topology/results/open-sets-path-connected.md),
+and the space is
 [path connected](../../families/cofinite-topology/values/path-connected.md) and
-[locally path connected](../../families/cofinite-topology/values/locally-path-connected.md):
-indeed [every nonempty open set is path connected](../../families/cofinite-topology/results/open-sets-path-connected.md).
-The cofinite topology on the natural numbers is connected and locally connected
-but not path connected; here the larger cardinality supplies the paths.
-
-The space is not totally disconnected. It is
-[connected](../../theorems/path-connected-implies-connected.md), and a
-connected, totally disconnected space is
-[discrete](../../theorems/connected-totally-disconnected-implies-discrete.md),
-hence [metrizable](../../theorems/discrete-implies-metrizable.md) and so
-[Hausdorff](../../theorems/metrizable-implies-t2.md); this space is not Hausdorff.
-So a compact, path connected, locally path connected T₁ space need not be
-Hausdorff.
+[locally path connected](../../families/cofinite-topology/values/locally-path-connected.md).
+It is [compact](../../families/cofinite-topology/values/compact.md) and
+[T₁](../../families/cofinite-topology/values/t1.md) but
+[not Hausdorff](../../families/cofinite-topology/values/not-hausdorff.md), and, $X$ being
+uncountable, [not first countable](../../families/cofinite-topology/values/not-first-countable.md).
+So a compact, path connected, locally path connected T₁ space need be neither
+Hausdorff nor first countable.
