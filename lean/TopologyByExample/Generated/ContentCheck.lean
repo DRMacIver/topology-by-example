@@ -244,6 +244,9 @@ example := @isLindelof_univ_iff
 example := @isLindelof_iff_countable_subcover
 -- r0
 example := @specializes_iff_mem_closure
+-- regular
+example := @separatedNhds_iff_disjoint
+example := @nhdsSet_singleton
 -- t0
 example := @t0Space_iff_exists_isOpen_xor_mem
 example := @inseparable_iff_forall_isOpen
@@ -625,6 +628,9 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cof
 -- first-countable-order-connected-subset: Order-connected subsets inherit the criterion for first countability
 noncomputable example := @TopologyByExample.OrdConnected.firstCountableTopology
 assert_standard_axioms TopologyByExample.OrdConnected.firstCountableTopology
+-- first-factor-embeds-in-product: A space embeds in its product with a space as a horizontal slice
+noncomputable example := @isEmbedding_prodMkLeft
+assert_standard_axioms isEmbedding_prodMkLeft
 -- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
@@ -1005,6 +1011,9 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
+noncomputable example := @isEmbedding_prodMkRight
+assert_standard_axioms isEmbedding_prodMkRight
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=

@@ -15,4 +15,6 @@ If $X \times Y$ is [completely normal](../properties/completely-normal.md) and $
 
 ## Proof
 
-Since $X$ is nonempty, we may choose $x_0 \in X$. The map $e : Y \to X \times Y$, $e(y) = (x_0, y)$, is an embedding: it is injective and continuous, and every open set $V \subseteq Y$ is the preimage of the open set $X \times V$, so the open sets of $Y$ are exactly the preimages of the open sets of $X \times Y$. So $Y$ is completely normal, by the theorem that [subspaces of completely normal spaces are completely normal](subspace-completely-normal.md). $\blacksquare$
+Since $X$ is nonempty, we may choose $x_0 \in X$. The map $e : Y \to X \times Y$, $e(y) = (x_0, y)$, is an [embedding](second-factor-embeds-in-product.md). So $Y$ is completely normal, by the theorem that [subspaces of completely normal spaces are completely normal](subspace-completely-normal.md). $\blacksquare$
+
+The converse fails: the [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) is [completely normal](../spaces/sorgenfrey-line/completely-normal.md), but its square, the [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md), is [not normal](../spaces/sorgenfrey-plane/normal.md), hence [not completely normal](completely-normal-implies-normal.md).

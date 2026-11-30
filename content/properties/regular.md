@@ -6,8 +6,16 @@ cross_ids:
   pi-base: P000011
   mathlib: RegularSpace
 lean: RegularSpace X
+definition_note:
+  note: >-
+    The prose speaks of disjoint open sets containing the point and the closed set; the formal
+    definition says that the neighbourhood filters 𝓝ˢ s and 𝓝 a are disjoint. They agree by
+    separatedNhds_iff_disjoint (disjoint open sets as disjoint 𝓝ˢ filters) and nhdsSet_singleton
+    (𝓝ˢ {a} = 𝓝 a).
+  lean: [separatedNhds_iff_disjoint, nhdsSet_singleton]
 references:
   - {source: willard, locator: "14.1", note: "regular unbundled, T₃ adds T₁"}
+  - {source: steen-seebach-2e, locator: "pp. 11–12", note: "calls this property T₃ and uses \"regular\" for regular T₀ spaces"}
 forms:
   adjective: regular
   predicate: is regular
@@ -31,5 +39,6 @@ $V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
 ## Conventions
 
-- Some authors call this property T₃ and use "regular" for regular T₁ spaces.
-  Others use "regular" for this property and T₃ for regular T₁ spaces.
+- Some authors call this property T₃ and use "regular" for regular T₀ spaces,
+  which are the same as regular T₁ spaces. Others use "regular" for this property
+  and T₃ for regular T₁ spaces.

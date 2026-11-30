@@ -65,9 +65,8 @@ that their preimages are open.
   $x \in U_r$ for some $r < a$. Conversely, $x \in U_r$ gives $f(x) \le r$ by
   observation 1.
 - $f^{-1}((b, 1]) = \bigcup \{X \setminus \overline{U_s} : s \in D, s > b\}$. If
-  $f(x) > b$, choose $s < s'$ in $D$ with $b < s < s' < f(x)$. By observation 1,
-  $x \notin U_{s'}$, and $\overline{U_s} \subseteq U_{s'}$, so
-  $x \notin \overline{U_s}$. Conversely, if $x \notin \overline{U_s}$ with
+  $f(x) > b$, choose $s \in D$ with $b < s < f(x)$; then
+  $x \notin \overline{U_s}$ by observation 1. Conversely, if $x \notin \overline{U_s}$ with
   $s > b$, then $x \notin U_s$, so $f(x) \ge s > b$ by observation 2.
 
 Both are unions of open sets. So $f$ is continuous, and by Step 2 it has the

@@ -7,7 +7,7 @@ cross_ids:
   mathlib: PerfectlyNormalSpace
 lean: PerfectlyNormalSpace X
 references:
-  - {source: willard, locator: "15C", note: "includes T₁ in the definition, by functions, and proves the equivalence with normality and closed sets G_δ"}
+  - {source: willard, locator: "15C", note: "defines perfectly normal T₁ spaces, by functions, and shows them to be the T₄ spaces whose closed sets are G_δ"}
   - {source: steen-seebach-2e, locator: "p. 16", note: "calls this property perfectly T₄ and uses \"perfectly normal\" for perfectly normal T₁ spaces"}
 forms:
   adjective: perfectly normal
