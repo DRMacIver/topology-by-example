@@ -274,6 +274,14 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 </section>
 {% endif %}
 {% endfor %}
+{% set cts = ts|selectattr("kind", "equalto", "characterisation")|list %}
+{% if cts %}
+<section data-filter-group aria-labelledby="tg-char-{{ h }}">
+<{{ hx }} id="tg-char-{{ h }}">Characterisations <span class="group-count">{{ cts|length }}</span></{{ hx }}>
+{% if intro %}<p>Properties that determine a space up to homeomorphism, or reduce it to one of a few spaces.</p>{% endif %}
+<ul class="theorems">{% for t in cts %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endif %}
 {% set gts = ts|selectattr("kind", "equalto", "general")|list %}
 {% if gts %}
 <section data-filter-group aria-labelledby="tg-gen-{{ h }}">

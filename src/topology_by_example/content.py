@@ -45,8 +45,10 @@ STATUS_RANK = {s: i for i, s in enumerate(STATUSES)}
 VALUES = ("true", "false", "independent", "unknown")
 #: ``implication`` and ``transfer`` theorems are statements about properties that the derivation of
 #: rows uses; a ``general`` theorem is any other result, stated in prose (with the Lean declaration
-#: that proves it), cited by proofs but never used by the derivation.
-THEOREM_KINDS = ("implication", "transfer", "general")
+#: that proves it), cited by proofs but never used by the derivation. A ``characterisation`` says
+#: that every space satisfying its hypotheses is homeomorphic to one of its listed ``spaces``; the
+#: derivation uses the clauses it induces (:func:`induced_clauses`).
+THEOREM_KINDS = ("implication", "transfer", "general", "characterisation")
 RULES = ("iff-all", "all-implies")
 #: A property's role: ``main`` properties are the columns of the grid and of slices (the grid rule
 #: applies to them); ``secondary`` properties carry intermediate facts and appear only in theorems
@@ -56,7 +58,8 @@ ROLES = ("main", "secondary")
 #: its ids are those of the second edition, the only edition used).
 BOOKS = ("steen-seebach-2e",)
 
-PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms"})
+PROPERTY_KEYS = frozenset({"name", "aliases", "role", "cross_ids", "lean", "references", "definition_note", "forms",
+                           "lean_invariant"})
 #: The grammatical forms of a property (or a side condition) for the site's generated sentences:
 #: ``predicate`` ("is separable", "satisfies the countable chain condition"), ``negation`` ("is not
 #: separable"), ``plural`` ("are separable") and ``plural_negation`` ("are not separable"), all
@@ -107,7 +110,7 @@ NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
      "conditions", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof", "cross_ids", "sources",
-     "references"}
+     "references", "spaces"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
@@ -247,6 +250,10 @@ class Property:
     definition_note: DefinitionNote | None = None
     #: the grammatical forms the site's generated sentences use (FORM_KEYS); required
     forms: Forms | None = None
+    #: the Lean declaration proving the property invariant under homeomorphism, of the shape
+    #: ``∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y], X ≃ₜ Y → (P X ↔ P Y)`` (checked by the
+    #: generated file); a characterisation induces clauses only for properties that have one
+    lean_invariant: str | None = None
 
     @property
     def main(self) -> bool:
@@ -437,6 +444,12 @@ class Theorem:
     #: for a ``general`` theorem relating axioms: (hypothesis literal, conclusion literal), e.g.
     #: ("ch", "b-equals-c"); used to infer joint consistency (see ``consistency_covered``)
     axiom_implication: tuple[str, str] | None = None
+    #: for a ``characterisation``: the spaces one of which every space satisfying the hypotheses
+    #: (and conditions) is homeomorphic to
+    spaces: tuple[str, ...] = ()
+    #: for an implication induced by a characterisation (:func:`induced_clauses`): its id (equal to
+    #: ``id``); None for a theorem of the content
+    induced_by: str | None = None
 
     @property
     def zfc(self) -> bool:
@@ -464,6 +477,8 @@ class Theorem:
     def properties(self) -> set[str]:
         if self.kind == "implication":
             return {p for p, _ in self.forbidden()}
+        if self.kind == "characterisation":
+            return {p for p, _ in self.hypotheses}
         if self.kind == "general":
             return set(self.concerns.get("properties", ()))
         return {p for c in self.clauses for _, p, _ in c}
@@ -598,6 +613,8 @@ class Content:
     property_order: list[str] = field(default_factory=list)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
+    #: cache of :func:`induced_clauses`
+    _induced: list | None = field(default=None, init=False, repr=False, compare=False)
 
     @property
     def main_properties(self) -> dict[str, Property]:
@@ -842,7 +859,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.properties[pid] = Property(
             pid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", PROPERTY_XIDS),
             _str(meta, "lean", required=False), body, path, _references(meta), role,
-            _definition_note(meta), _forms(meta.get("forms")),
+            _definition_note(meta), _forms(meta.get("forms")), _str(meta, "lean_invariant", required=False),
         )
 
     def op(oid, meta, body, path):
@@ -896,6 +913,27 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             raise _Bad("'axiom_implication' is a field of general theorems only")
         if "concerns" in meta:
             raise _Bad("'concerns' is a field of general theorems only")
+        if "spaces" in meta and kind != "characterisation":
+            raise _Bad("'spaces' is a field of characterisations only")
+        if kind == "characterisation":
+            for k in ("conclusion", "operator", "property", "rule", "clauses"):
+                if k in meta:
+                    raise _Bad(f"{k!r} is not a field of a characterisation")
+            conds = []
+            for x in raw_conds:
+                if not ID_RE.match(x):
+                    raise _Bad(f"condition {x!r} of a characterisation is a condition id")
+                conds.append((None, x))
+            t.conditions = tuple(conds)
+            hyps = meta.get("hypotheses")
+            if not isinstance(hyps, list) or not hyps:
+                raise _Bad("'hypotheses' must be a non-empty list of literals")
+            t.hypotheses = tuple(parse_literal(h) for h in hyps)
+            t.spaces = _str_list(meta, "spaces")
+            if not t.spaces:
+                raise _Bad("'spaces' must be a non-empty list of space ids")
+            c.theorems[tid] = t
+            return
         if kind == "implication":
             for k in ("operator", "property", "rule", "clauses"):
                 if k in meta:
@@ -1389,25 +1427,28 @@ def chain_resolvent(c: Content, theorem_ids: Sequence[str]) -> frozenset[Literal
 
 
 def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
-              secondary: Iterable[str] = (), order: Sequence[str] = ()) -> tuple[dict, list[str]]:
+              secondary: Iterable[str] = (), order: Sequence[str] = (),
+              deferred: Iterable[str] = ()) -> tuple[dict, list[str]]:
     """Unit propagation over ground clauses (disjunctions of (subject, property, value)).
 
     Which values are derived, and the contradictions, come from plain unit propagation
     (:func:`_unit_propagate`). Each derived value then gets its preferred derivation
     (:func:`_preferred_derivations`): the best status any derivation achieves, then the shallowest
-    derivation with that status, then a last step with fewest premises about ``secondary``
-    properties, then fewest premises, then premises earliest in ``order`` (the canonical order of
+    derivation with that status, then a last step by a theorem not in ``deferred`` (the clauses a
+    characterisation induces lose ties to the content's own implications), then a last step with
+    fewest premises about ``secondary`` properties, then fewest premises, then premises earliest in ``order`` (the canonical order of
     properties, most basic first; properties it does not list come after, all alike), then the
     theorem id. The facts are kept as given."""
     known, problems = _unit_propagate(facts, clauses)
-    best = _preferred_derivations(facts, clauses, known, frozenset(secondary), tuple(order))
+    best = _preferred_derivations(facts, clauses, known, frozenset(secondary), tuple(order), frozenset(deferred))
     return {k: best.get(k, d) for k, d in known.items()}, problems
 
 
 def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
                            target: Mapping[tuple[str, str], Derivation],
                            secondary: frozenset[str],
-                           order: tuple[str, ...] = ()) -> dict[tuple[str, str], Derivation]:
+                           order: tuple[str, ...] = (),
+                           deferred: frozenset[str] = frozenset()) -> dict[tuple[str, str], Derivation]:
     """A preferred derivation of each value of ``target`` (the result of unit propagation).
 
     The statuses are taken from best to worst. At each status, propagation uses only the facts and
@@ -1415,7 +1456,7 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     depth (a fact has depth 0, a derived value one more than its deepest premise), so a value is
     obtained first at the best status any of its derivations has, by a derivation of least depth
     among those with that status. Among the steps of that depth that can assign a value it takes
-    the least by (premises about secondary properties, premises, the premises' properties ranked by
+    the least by (whether the theorem is ``deferred``, premises about secondary properties, premises, the premises' properties ranked by
     ``order`` and sorted, theorem id, premises). Only values of ``target`` are assigned, so a
     contradictory set of clauses cannot lead elsewhere."""
     position = {p: i for i, p in enumerate(order)}
@@ -1450,7 +1491,7 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
                         continue
                     premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
                     dp = 1 + max((depth[(a, b)] for a, b, _ in premises), default=0)
-                    key = (dp, sum(b in secondary for _, b, _ in premises), len(premises),
+                    key = (dp, tid in deferred, sum(b in secondary for _, b, _ in premises), len(premises),
                            tuple(sorted(rank(b) for _, b, _ in premises)), tid, premises)
                     st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
                     if (s, p) not in candidates or key < candidates[(s, p)][0]:
@@ -1616,16 +1657,20 @@ def _asserted_facts(sp: Space, axioms: Iterable[str] = ()) -> dict[tuple[str, st
 
 
 def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | None, c: Content,
-             axioms: Iterable[str]) -> Row:
+             axioms: Iterable[str], induced: bool = True) -> Row:
     axioms = tuple(sorted(axiom_closure(c, axioms)))
     facts: dict[tuple[str, str], Derivation] = dict(own)
     for a in args:
         for p, d in a.derivations.items():
             facts.setdefault((a.subject, p), d)
-    clauses = _implication_ground(c.implications(axioms), subject, c)
+    theorems = c.implications(axioms)
+    if induced:
+        theorems += induced_implications(c, axioms, subject)
+    clauses = _implication_ground(theorems, subject, c)
     if operator is not None:
         clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args], c)
-    known, problems = propagate(facts, clauses, c.secondary_properties, c.property_order)
+    known, problems = propagate(facts, clauses, c.secondary_properties, c.property_order,
+                                {t.id for t in c.theorems.values() if t.kind == "characterisation"})
     row = Row(subject)
     for (s, p), d in known.items():
         if s == subject:
@@ -1634,23 +1679,103 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     return row
 
 
-def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = ()) -> Row:
+def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = (),
+              induced: bool = True) -> Row:
     """The full derived row of a space under the axiom literals ``axioms`` (and what Lean-verified
     axiom implications derive from them): theorems whose axioms are among them apply, and an
     independent value takes the value of a case whose axioms are among them. In ZFC (no axioms)
-    an independent value contributes nothing."""
+    an independent value contributes nothing.
+
+    With ``induced`` (the default) the clauses that characterisations induce apply too, except
+    those of a characterisation that lists the space itself; ``induced=False`` gives the row from
+    the content's own implications and transfer theorems only, from which the induced clauses are
+    computed (so there is no circularity)."""
     axioms = tuple(sorted(axiom_closure(c, axioms)))
     cache = c._rows
-    key = (sid, axioms)
+    key = (sid, axioms, induced)
     if key in cache:
         return cache[key]
     if sid in _stack:
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
     sp = c.spaces[sid]
-    args = [space_row(c, a, axioms, _stack + (sid,)) for a in sp.args if a in c.spaces]
-    row = _combine(sid, _asserted_facts(sp, axioms), args, sp.operator, c, axioms)
+    args = [space_row(c, a, axioms, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
+    row = _combine(sid, _asserted_facts(sp, axioms), args, sp.operator, c, axioms, induced)
     cache[key] = row
     return row
+
+
+# ---------------------------------------------------------------------------
+# Characterisations and the clauses they induce
+
+
+@dataclass
+class InducedClause:
+    """A clause a characterisation induces: every space satisfying the characterisation's
+    hypotheses (and conditions) is homeomorphic to one of its listed spaces, all of which have
+    ``property`` with ``value``; since the property is invariant under homeomorphism (its
+    ``lean_invariant``), every such space has it too. ``derivations`` are the listed spaces'
+    derivations of the value, computed without any characterisation; ``status`` is the weakest of
+    the characterisation's status and theirs. ``theorem`` is the clause as an implication whose id
+    is the characterisation's (so a derivation cites the characterisation)."""
+
+    characterisation: str
+    property: str
+    value: bool
+    status: str
+    derivations: tuple[tuple[str, Derivation], ...]
+    theorem: Theorem
+
+    @property
+    def spaces(self) -> tuple[str, ...]:
+        return tuple(s for s, _ in self.derivations)
+
+
+def characterisation_rows(c: Content, t: Theorem) -> list[Row]:
+    """The rows of a characterisation's listed spaces, derived without characterisations."""
+    return [space_row(c, s, induced=False) for s in t.spaces]
+
+
+def induced_clauses(c: Content) -> list[InducedClause]:
+    """Every clause the characterisations of the content induce, in content order: for each
+    characterisation (whose listed spaces all exist) and each property with an invariance lemma
+    that is not among its hypotheses, if every listed space has the same definite value of the
+    property (derived without characterisations), the clause "hypotheses ⇒ that value"."""
+    if c._induced is not None:
+        return c._induced
+    out: list[InducedClause] = []
+    for t in list(c.theorems.values()):
+        if t.kind != "characterisation" or t.status not in STATUS_RANK or not t.spaces \
+                or any(s not in c.spaces for s in t.spaces):
+            continue
+        try:
+            rows = characterisation_rows(c, t)
+        except ValueError:
+            continue
+        hyp = {p for p, _ in t.hypotheses}
+        for pid, p in c.properties.items():
+            if pid in hyp or p.lean_invariant is None or p.lean is None:
+                continue
+            ds = [r.derivations.get(pid) for r in rows]
+            if any(d is None for d in ds) or len({d.value for d in ds}) != 1:
+                continue
+            value = ds[0].value
+            status = weakest([t.status] + [d.status for d in ds])
+            th = Theorem(t.id, t.name, "implication", t.axioms, status, None, None, {}, (), "", t.path,
+                         hypotheses=t.hypotheses, conclusion=(pid, value), conditions=t.conditions,
+                         induced_by=t.id, spaces=t.spaces)
+            out.append(InducedClause(t.id, pid, value, status, tuple(zip(t.spaces, ds)), th))
+    c._induced = out
+    return out
+
+
+def induced_implications(c: Content, axioms: Iterable[str] = (), subject: str | None = None) -> list[Theorem]:
+    """The induced clauses as implications (see :func:`induced_clauses`) whose axioms are among
+    ``axioms``; for a ``subject`` (a space id), leaving out those of characterisations that list it
+    (whose clauses rest on its own values)."""
+    allowed = set(axioms)
+    base = None if subject is None else _COPY_SUFFIX_RE.sub("", subject)
+    return [x.theorem for x in induced_clauses(c)
+            if set(x.theorem.axioms) <= allowed and base not in x.spaces]
 
 
 # ---------------------------------------------------------------------------
@@ -1837,6 +1962,11 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                     f"for {book!r} ({None if m is None else m.expression!r})")
         if p.lean is not None and not re.search(r"(?<![\w.'])X(?![\w'])", p.lean):
             problems.append(f"{where}: lean expression {p.lean!r} does not mention the space variable X")
+        if p.lean_invariant is not None:
+            if p.lean is None:
+                problems.append(f"{where}: lean_invariant needs the property's lean expression")
+            if not re.fullmatch(r"[\w.'₀-₉]+", p.lean_invariant):
+                problems.append(f"{where}: lean_invariant {p.lean_invariant!r} is not a declaration name")
 
     # operators
     for oid, o in c.operators.items():
@@ -1888,6 +2018,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             props = [p for p, _ in t.hypotheses]
             if len(set(props)) != len(props) or (t.conclusion is not None and t.conclusion[0] in props):
                 problems.append(f"{where}: a property occurs twice")
+        elif t.kind == "characterisation":
+            problems += characterisation_problems(c, t, where)
         else:
             op = c.operators.get(t.operator)
             if op is None:
@@ -2243,6 +2375,52 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         for r in record.references:
             _reference_problems(r, where, refs, problems)
     return problems
+
+
+def characterisation_problems(c: Content, t: Theorem, where: str) -> list[str]:
+    """What is wrong with a characterisation: its declaration, its listed spaces (which exist, are
+    distinct, have Lean types when it is Lean-verified), its hypotheses, and its **sharpness**: every
+    listed space satisfies the hypotheses and conditions (from its row derived without
+    characterisations), and no two listed spaces have the same row on every recorded property and
+    the same established side conditions (a cheap guard against listing a space twice, not a proof that they are not homeomorphic)."""
+    out = []
+    if t.lean is not None and (t.lean == "instance" or t.lean_proof is not None
+                               or not re.fullmatch(r"[\w.'₀-₉]+", t.lean)):
+        out.append(f"{where}: a characterisation's lean names the declaration that proves it "
+                   "(no 'instance', no lean_proof)")
+    props = [p for p, _ in t.hypotheses]
+    if len(set(props)) != len(props):
+        out.append(f"{where}: a property occurs twice")
+    if len(set(t.spaces)) != len(t.spaces):
+        out.append(f"{where}: a space is listed twice")
+    missing = [s for s in t.spaces if s not in c.spaces]
+    for s in missing:
+        out.append(f"{where}: unknown space {s!r}")
+    if missing or any(p not in c.properties for p in props):
+        return out
+    for s in t.spaces:
+        if t.status == "lean" and c.spaces[s].lean is None:
+            out.append(f"{where}: status lean, but the listed space {s} has no Lean type")
+    try:
+        rows = characterisation_rows(c, t)
+    except ValueError:
+        return out
+    for s, row in zip(t.spaces, rows):
+        for p, v in t.hypotheses:
+            if row.get(p) != v:
+                out.append(f"{where}: the listed space {s} does not satisfy the hypothesis {literal_str((p, v))} "
+                           f"(its value is {'not determined' if row.get(p) is None else row.get(p)}), so the list "
+                           "is not sharp")
+        for _, cid in t.conditions:
+            if cid not in established_conditions(c, s):
+                out.append(f"{where}: the listed space {s} does not have the condition {cid} established, so the "
+                           "list is not sharp")
+    for i, (a, ra) in enumerate(zip(t.spaces, rows)):
+        for b, rb in zip(t.spaces[i + 1:], rows[i + 1:]):
+            if ra.values == rb.values and set(established_conditions(c, a)) == set(established_conditions(c, b)):
+                out.append(f"{where}: the listed spaces {a} and {b} have the same values on every property and the "
+                           "same established side conditions; list each space once")
+    return out
 
 
 def _negate(lit: str) -> str:

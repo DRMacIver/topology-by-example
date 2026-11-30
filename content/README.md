@@ -99,6 +99,7 @@ are not references.
 | `cross_ids` | `steen-seebach`: book property id (in `data/sources/steen-seebach-2e/properties.yaml`; the key names the book); `pi-base`: `P000000`; `mathlib`: the Mathlib declaration (must be recorded in the Mathlib crosswalk) |
 | `lean` | the property as a Lean `Prop` in a space variable `X`, e.g. `FirstCountableTopology X`. Mathlib's definition is canonical where one exists, and must equal the Mathlib crosswalk's expression for the book id |
 | `forms` | required: the property's grammatical forms, which the site's generated sentences use (see "Grammatical forms") |
+| `lean_invariant` | optional: the Lean declaration proving the property invariant under homeomorphism, `∀ {X Y} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y), P X ↔ P Y` with `e` its only explicit argument (the generated check states it at `X : Type u`, `Y : Type v`); the hand-written lemmas are in `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`. A characterisation induces clauses only for properties that have one (see "Characterisations") |
 | `definition_note` | optional, for the content checker and never shown to readers: when the prose definition is an equivalent form of the `lean` one (countable open covers for a definition through filters, say), `{note, lean}`: `note` says how they differ, `lean` lists the declarations that prove the equivalence (the generated check confirms that they exist). Record it wherever the equivalence is more than an unfolding of the definitions |
 
 ### Grammatical forms
@@ -156,7 +157,10 @@ properties that fail. Where several derivations give a value, the one shown is c
 then depth, then premises: a value has the best status any of its derivations has (it is
 Lean-verified if one derivation is entirely Lean-verified), and among the derivations with that
 status the shallowest (fewest steps back to directly proved values, of main or secondary properties,
-and the values of a construction's arguments), then one whose last step has the fewest premises about secondary properties, then
+and the values of a construction's arguments), then one whose last step is not a clause induced by a
+characterisation (see "Characterisations": an induced clause loses ties to the content's own theorems,
+since "because it is compact" says more than "because it has at most one point"; it counts as one step
+like any other), then one whose last step has the fewest premises about secondary properties, then
 the fewest premises, then the one whose premises come earliest in the canonical order of the main
 properties, then the theorem id. The canonical order is `property-order.yaml`, a list of every main
 property exactly once, most basic first (the separation axioms from T₀ up, then the countability
@@ -395,6 +399,15 @@ countable").
   rows; proofs on space and theorem pages cite them by link, and the theorem's page lists the places
   that do ("Where it is used"; omitted while nothing cites it). The pages of implications and
   transfer theorems list those citations too, after the uses the derivation makes of them.
+- `kind: characterisation`: `hypotheses` (non-empty list of literals, as for an implication), optional
+  `conditions` (condition ids) and `spaces` (one or more space ids). It states that **every space
+  satisfying the hypotheses (and conditions) is homeomorphic to one of the listed spaces**: "a space
+  with at most one point is the empty space or the one-point space". With status `lean`, `lean` names
+  a declaration (no `instance`, no `lean_proof`) whose statement the generated check confirms: for `X :
+  Type u` with the hypotheses as binders (classes by instance search, others explicit, in order, then the
+  conditions), `Nonempty (X ≃ₜ T₁) ∨ … ∨ Nonempty (X ≃ₜ Tₖ)` for the listed spaces' Lean types, the space
+  argument named `X` (it is passed as `(X := X)`, so it may be explicit or implicit); and that it uses only
+  the standard axioms. Every listed space needs a Lean type. See "Characterisations" below.
 - `kind: transfer`: how a property of an operator's result relates to its arguments' properties.
   `operator`, and either the shorthand `rule` + `property`, or explicit `clauses`:
   - `rule: iff-all`: the result has the property iff every argument has it;
@@ -409,6 +422,40 @@ countable").
   result is $P$ if and only if $Q_1$ and ... and $Q_k$" when $H$ and $H'$ are empty and otherwise
   "If $Q_1, \dots$ (and $H'$), then the result is $P$. Conversely, if $H$ and the result is $P$, then
   $Q_1$ and ... and $Q_k$." Either way the sentence says exactly what the clauses say.
+
+### Characterisations
+
+A characterisation is used by the derivation through the clauses it **induces**
+(`content.induced_clauses`): for each property with a `lean_invariant` that is not among its
+hypotheses, if every listed space has the same definite value of it, the clause "hypotheses (and
+conditions) ⇒ that value" holds of every space, since such a space is homeomorphic to a listed space
+and the property is invariant. The listed spaces' values are taken from their rows **derived without
+any characterisation** (`space_row(..., induced=False)`), and a characterisation's clauses are never
+applied to the spaces it lists, so there is no circularity. An induced clause is an implication whose
+id is the characterisation's (a derivation through it cites the characterisation, and the site's
+reason reads "because it has at most one point", or by contraposition "because it is not compact"); its
+status is the weakest of the characterisation's and of the listed spaces' values it rests on. It is
+used wherever the content's implications are: by `space_row` and `evaluate`, by the theory guard of the
+slice check (which projects them with the other ZFC implications; they are never part of a slice's
+basis, since a basis clause is a theorem of the content) and by `frontier`. A property without an
+invariance lemma yields no induced clause.
+
+The generated `ContentCheck.lean` proves each Lean-verified induced clause from the characterisation,
+the invariance lemma and the listed spaces' values, each proved by compiling its derivation (asserted
+values by their declarations, then each implication step stated at the space's type and applied
+directly or by contraposition; a value given by a transfer theorem is not supported, so a listed
+space should be a base space). So the composition itself is checked, not only its parts.
+
+The validator checks that the list is **sharp**: every listed space satisfies the hypotheses and has
+the conditions established (from its row derived without characterisations); otherwise the list names
+a space that the hypotheses exclude. As a cheap guard against listing a space twice, it also fails if
+two listed spaces have the same value of every property and the same established side conditions;
+this is a guard, not a proof that the listed spaces are pairwise non-homeomorphic (the empty space and
+the one-point space differ only in being nonempty).
+
+The site gives a characterisation a page in its own group of the theorems list ("Characterisations"),
+stating it with links to the listed spaces and listing what it gives ("Consequences": the induced
+clauses), and each listed space's page has a "Characterisations" section linking it.
 
 ### Side conditions
 

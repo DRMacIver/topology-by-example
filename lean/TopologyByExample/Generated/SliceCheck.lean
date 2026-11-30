@@ -64,6 +64,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LowerSetTopology

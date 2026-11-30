@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000014
   mathlib: CompletelyNormalSpace
 lean: CompletelyNormalSpace X
+lean_invariant: TopologyByExample.Homeomorph.completelyNormalSpace_iff
 definition_note:
   note: >-
     The prose speaks of disjoint open sets containing two separated sets; the formal definition

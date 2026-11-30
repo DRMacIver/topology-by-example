@@ -5,6 +5,7 @@ cross_ids:
   steen-seebach: path-connected
   pi-base: P000037
 lean: TopologyByExample.PathPreconnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.pathPreconnectedSpace_iff
 definition_note:
   note: >-
     The prose definition is the single field of the class, so the two agree by unfolding

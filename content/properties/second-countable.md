@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000027
   mathlib: SecondCountableTopology
 lean: SecondCountableTopology X
+lean_invariant: TopologyByExample.Homeomorph.secondCountableTopology_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition, and the names \"completely separable\" and \"perfectly separable\""}
   - {source: steen-seebach-2e, locator: "p. 162", note: "prefers the name \"perfectly separable\""}

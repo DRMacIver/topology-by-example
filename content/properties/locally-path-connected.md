@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000042
   mathlib: LocallyPathConnectedSpace
 lean: LocallyPathConnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff
 definition_note:
   note: >-
     The prose definition is the formal one: at every point the path connected neighbourhoods form

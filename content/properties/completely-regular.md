@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000012
   mathlib: CompletelyRegularSpace
 lean: CompletelyRegularSpace X
+lean_invariant: TopologyByExample.Homeomorph.completelyRegularSpace_iff
 references:
   - {source: willard, locator: "14.8", note: "completely regular unbundled; a Tychonoff space is a completely regular T₁ space"}
   - {source: steen-seebach-2e, locator: "p. 14", note: "calls this property T₃½ and uses \"completely regular\" for completely regular T₀ spaces"}

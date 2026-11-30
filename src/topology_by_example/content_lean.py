@@ -61,7 +61,8 @@ from pathlib import Path
 from typing import Any
 
 from . import REPO_ROOT
-from .content import CONTENT_DIR, Content, Theorem, load_content, mathlib_declarations, validate_content
+from .content import (CONTENT_DIR, Content, Theorem, induced_clauses, load_content, mathlib_declarations,
+                      validate_content)
 from .mathlib_crosswalk import CLASS_EXPR_RE, LEAN_DIR, _substitute_x, _wrap
 
 GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "ContentCheck.lean"
@@ -102,7 +103,7 @@ David R. MacIver, who reviews it and is responsible for it.
 -- Generated lines are not wrapped.
 set_option linter.style.longLine false
 
-universe u
+universe u v
 
 open Set Filter Topology Cardinal
 
@@ -205,6 +206,157 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
     return [f"example {' '.join(binders)} :", f"    {' ∧ '.join(parts)} :=", f"    {proof}"]
 
 
+def _characterisation_concl(c: Content, t: Theorem, term: str = "X") -> str:
+    """``Nonempty (X ≃ₜ T₁) ∨ … ∨ Nonempty (X ≃ₜ Tₖ)`` for the listed spaces' Lean types."""
+    return " ∨ ".join(f"Nonempty ({term} ≃ₜ {_wrap(c.spaces[s].lean['type'])})" for s in t.spaces)
+
+
+def _characterisation_binders(c: Content, t: Theorem) -> tuple[list[str], list[str]]:
+    """The binders of a characterisation's statement after the space ``X`` (hypotheses, then side
+    conditions) and the names of the explicit ones, in order."""
+    hyps = [_binder(c, p, v, "X", i) for i, (p, v) in enumerate(t.hypotheses, start=1)]
+    hyps += _condition_binders(c, t, {None: "X"})
+    return hyps, [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")]
+
+
+def _characterisation(c: Content, t: Theorem) -> list[str]:
+    """A characterisation: every space satisfying the hypotheses is homeomorphic to one of the listed
+    spaces. The declaration takes the space as an argument named ``X`` (passed by name, so it may be
+    explicit or implicit), its class hypotheses by instance search and the others explicitly, in
+    order."""
+    hyps, explicit = _characterisation_binders(c, t)
+    binders = _space_binders(["X"]) + hyps
+    proof = " ".join([f"{t.lean} (X := X)"] + explicit)
+    return [f"example {' '.join(binders)} :", f"    {_characterisation_concl(c, t)} :=", f"    {proof}"]
+
+
+def _invariance(c: Content, pid: str) -> list[str]:
+    """A property's invariance under homeomorphism: ``X ≃ₜ Y → (P X ↔ P Y)``."""
+    p = c.properties[pid]
+    return [f"example {{X : Type u}} {{Y : Type v}} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :",
+            f"    ({_expr(c, pid, 'X')}) ↔ ({_expr(c, pid, 'Y')}) :=",
+            f"    {p.lean_invariant} e"]
+
+
+def _ident(text: str) -> str:
+    return text.replace("-", "_")
+
+
+class _ValueProver:
+    """Lean proofs of the values of one space's row derived without characterisations, as ``have``
+    steps of a tactic block: an asserted value by its declaration (or instance search), a value an
+    implication gives by that implication, stated at the space's type as a local lemma (so that its
+    ``lean_proof`` sees the hypotheses under the names the content check gives them), applied to the
+    premises' proofs directly or by contraposition. Only asserted values and implications (with the
+    space's recorded side conditions) are supported: a value that a transfer theorem gives is not."""
+
+    def __init__(self, c: Content, sid: str):
+        from .content import space_row
+
+        self.c, self.sid = c, sid
+        self.sp = c.spaces[sid]
+        self.ty = self.sp.lean["type"]
+        self.row = space_row(c, sid, induced=False)
+        self.lines: list[str] = []
+        self.done: dict[str, str] = {}
+        self.lemmas = 0
+
+    def lit(self, prop: str, value: bool) -> str:
+        return _lit(self.c, prop, value, self.ty)
+
+    def condition(self, cid: str) -> str:
+        sc = self.sp.conditions.get(cid)
+        if sc is None or sc.status != "lean":
+            raise ValueError(f"{self.sid}: the side condition {cid} is not recorded with a Lean proof")
+        name = f"c_{_ident(cid)}"
+        if name not in self.done.values():
+            e = _substitute_x(self.c.conditions[cid].lean, self.ty)
+            self.lines.append(f"have {name} : {e} := {_proof(sc.lean, sc.lean_proof)}")
+            self.done["?" + cid] = name
+        return name
+
+    def prove(self, prop: str) -> str:
+        """The name of a local fact proving the space's value of ``prop``."""
+        if prop in self.done:
+            return self.done[prop]
+        d = self.row.derivations[prop]
+        name = f"v_{_ident(prop)}"
+        if d.asserted:
+            v = self.sp.values[prop]
+            if v.status != "lean":
+                raise ValueError(f"{self.sid}/{prop}: not Lean-verified")
+            self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {_proof(v.lean, v.lean_proof)}")
+            self.done[prop] = name
+            return name
+        t = self.c.theorems[d.theorem]
+        if t.kind != "implication":
+            raise ValueError(f"{self.sid}/{prop}: derived by the {t.kind} theorem {t.id}; only implications are "
+                             "supported in the proofs of a characterisation's induced clauses")
+        if t.status != "lean":
+            raise ValueError(f"{self.sid}/{prop}: derived by {t.id}, which is not Lean-verified")
+        premises = {p: self.prove(p) for _, p, _ in d.premises}
+        conds = [self.condition(cid) for _, cid in t.conditions]
+        self.lemmas += 1
+        lemma = f"i_{self.lemmas}"
+        hyps = [f"({self.lit(p, v)})" for p, v in t.hypotheses]
+        hyps += [f"({_substitute_x(self.c.conditions[cid].lean, self.ty)})" for _, cid in t.conditions]
+        concl = "False" if t.conclusion is None else self.lit(*t.conclusion)
+        names = [f"h{i}" for i in range(1, len(t.hypotheses) + 1)] + [f"c{i}" for i in range(1, len(t.conditions) + 1)]
+        proof = _proof(t.lean, t.lean_proof)
+        if t.lean_proof is None and t.lean != "instance":
+            explicit = [f"h{i}" for i, (p, v) in enumerate(t.hypotheses, start=1)
+                        if not (v and CLASS_EXPR_RE.match(self.c.properties[p].lean or ""))]
+            explicit += [f"c{i}" for i, (_, cid) in enumerate(t.conditions, start=1)
+                         if not CLASS_EXPR_RE.match(self.c.conditions[cid].lean)]
+            proof = " ".join([proof] + explicit)
+        self.lines.append(f"have {lemma} : {' → '.join(hyps + [concl])} := by")
+        self.lines.append(f"  intro {' '.join(names)}")
+        self.lines.append(f"  exact ({proof} : {concl})")
+
+        def apply(free: str | None) -> str:
+            args = [free if (free is not None and p == prop) else premises[p] for p, _ in t.hypotheses] + conds
+            return f"({lemma} {' '.join(args)})"
+
+        if t.conclusion is not None and t.conclusion[0] == prop:
+            term = apply(None)
+        else:
+            j = next(v for p, v in t.hypotheses if p == prop)
+            inner = apply("hj")
+            if t.conclusion is None:
+                false = inner
+            elif t.conclusion[1]:
+                false = f"{premises[t.conclusion[0]]} {inner}"
+            else:
+                false = f"{inner} {premises[t.conclusion[0]]}"
+            term = f"fun hj ↦ {false}" if j else f"Classical.byContradiction fun hj ↦ {false}"
+        self.lines.append(f"have {name} : {self.lit(prop, d.value)} := {term}")
+        self.done[prop] = name
+        return name
+
+
+def _induced(c: Content, x) -> list[str]:
+    """An induced clause: from the characterisation, the property's invariance lemma and the listed
+    spaces' values (proved from their derivations), every space satisfying the hypotheses has the
+    value."""
+    t = c.theorems[x.characterisation]
+    hyps, explicit = _characterisation_binders(c, t)
+    binders = _space_binders(["X"]) + hyps
+    inv = c.properties[x.property].lean_invariant
+    out = [f"example {' '.join(binders)} :", f"    {_lit(c, x.property, x.value, 'X')} := by"]
+    for k, sid in enumerate(t.spaces, start=1):
+        pr = _ValueProver(c, sid)
+        name = pr.prove(x.property)
+        out.append(f"  have s{k} : {pr.lit(x.property, x.value)} := by")
+        out += [f"    {line}" for line in pr.lines]
+        out.append(f"    exact {name}")
+    pattern = " | ".join("h" for _ in t.spaces)
+    out.append(f"  rcases {' '.join([f'{t.lean} (X := X)'] + explicit)} with {pattern}")
+    for k in range(1, len(t.spaces) + 1):
+        step = f"({inv} h.some).2 s{k}" if x.value else f"fun hx ↦ s{k} (({inv} h.some).1 hx)"
+        out.append(f"  · exact {step}")
+    return out
+
+
 def axiom_statement(c: Content, lit: str) -> str:
     """The Lean statement of an axiom literal (``~a``: the negation of ``a``'s statement)."""
     a = c.axioms[lit.lstrip("~")]
@@ -245,6 +397,13 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
         lines.append(f"-- {pid}")
         lines.append(f"example {' '.join(_space_binders(['X']))} : Prop :=")
         lines.append(f"    {p.lean}")
+
+    lines += ["", "/-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/", ""]
+    for pid, p in c.properties.items():
+        if p.lean_invariant is None or p.lean is None:
+            continue
+        lines.append(f"-- {pid}")
+        lines += _invariance(c, pid)
 
     lines += ["", "/-! ## Properties defined in prose by an equivalent form: the equivalence lemmas exist -/", ""]
     for pid, p in c.properties.items():
@@ -297,8 +456,21 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"-- {tid}: status {t.status}")
             continue
         lines.append(f"-- {tid}: {t.name}")
-        lines += {"implication": _implication, "transfer": _transfer}[t.kind](c, t) if t.kind != "general" \
-            else _general(t)
+        if t.kind == "general":
+            lines += _general(t)
+        elif t.kind == "characterisation":
+            lines += _characterisation(c, t)
+            lines.append(f"assert_standard_axioms {t.lean}")
+        else:
+            lines += {"implication": _implication, "transfer": _transfer}[t.kind](c, t)
+
+    lines += ["", "/-! ## Clauses induced by characterisations with status `lean`: each follows from the "
+              "characterisation, the property's invariance and the listed spaces' values -/", ""]
+    for x in induced_clauses(c):
+        if x.status != "lean":
+            continue
+        lines.append(f"-- {x.characterisation} ⇒ {'' if x.value else '~'}{x.property}")
+        lines += _induced(c, x)
 
     lines += ["", "/-! ## Asserted values with status `lean` -/", ""]
     for sid, sp in c.spaces.items():

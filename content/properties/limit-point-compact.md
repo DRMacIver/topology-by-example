@@ -6,6 +6,7 @@ cross_ids:
   steen-seebach: weakly-countably-compact
   pi-base: P000021
 lean: "∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)"
+lean_invariant: TopologyByExample.Homeomorph.limitPointCompact_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 19", note: "calls this property \"weakly countably compact\""}
 forms:

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000050
   mathlib: ZeroDimensionalSpace
 lean: ZeroDimensionalSpace X
+lean_invariant: TopologyByExample.Homeomorph.zeroDimensionalSpace_iff
 definition_note:
   note: >-
     The prose defines zero-dimensionality by a base of clopen sets; the formal definition is

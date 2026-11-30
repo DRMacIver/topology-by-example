@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000020
   mathlib: SeqCompactSpace
 lean: SeqCompactSpace X
+lean_invariant: TopologyByExample.Homeomorph.seqCompactSpace_iff
 forms:
   adjective: sequentially compact
   predicate: is sequentially compact

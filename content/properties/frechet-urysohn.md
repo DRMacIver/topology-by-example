@@ -5,6 +5,7 @@ role: secondary
 cross_ids:
   pi-base: P000080
 lean: FrechetUrysohnSpace X
+lean_invariant: TopologyByExample.Homeomorph.frechetUrysohnSpace_iff
 forms:
   adjective: Fréchet–Urysohn
   predicate: is Fréchet–Urysohn

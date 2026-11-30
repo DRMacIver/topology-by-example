@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000019
   mathlib: CountablyCompactSpace
 lean: CountablyCompactSpace X
+lean_invariant: TopologyByExample.Homeomorph.countablyCompactSpace_iff
 definition_note:
   note: >-
     The prose defines countable compactness by countable open covers; the formal definition says

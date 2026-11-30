@@ -5,6 +5,7 @@ role: secondary
 cross_ids:
   pi-base: P000079
 lean: SequentialSpace X
+lean_invariant: TopologyByExample.Homeomorph.sequentialSpace_iff
 forms:
   adjective: sequential
   predicate: is sequential

@@ -30,6 +30,14 @@
 </section>
 {% endif %}
 
+{% set chars = site.characterisations_of(rid, root) %}
+{% if chars %}
+<section aria-labelledby="characterisations-h">
+  <h2 id="characterisations-h">Characterisations</h2>
+  <ul>{% for tid, sentence in chars %}<li>{{ sentence }} ({{ site.link("theorem", tid, root, text="theorem") }}{% if site.lean_href("theorem", tid, root) %}; {{ site.see_lean("theorem", tid, root) }}{% endif %})</li>{% endfor %}</ul>
+</section>
+{% endif %}
+
 {% if sp.results %}
 <section aria-labelledby="results-h">
   <h2 id="results-h">Results</h2>

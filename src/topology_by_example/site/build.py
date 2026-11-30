@@ -41,6 +41,7 @@ from ..content import (
     evaluate,
     grid,
     grid_totals,
+    induced_clauses,
     load_content,
     space_row,
     validate_content,
@@ -1116,6 +1117,10 @@ class Site:
         transfer theorem's are stated first."""
         if t.kind == "general":
             return self.name("theorem", t.id)
+        if t.kind == "characterisation":
+            return Markup("If {} {}, then it is homeomorphic to {}.").format(
+                _var("X"), self.predicates(self._hypothesis_items(t), root=root),
+                _or_to_list([self.space_subject_link(s, root) for s in t.spaces]))
         if t.kind == "implication":
             hyps = [self._item("condition", cid, True) for _, cid in t.conditions]
             hyps += [self._item("property", p, v) for p, v in t.hypotheses]
@@ -1139,6 +1144,41 @@ class Site:
         subj = lambda role: result if role == "result" else _var(vars_[int(role[3:]) - 1])  # noqa: E731
         conds = self.clauses_html(list(by_role.items()), subject_html=subj)
         return Markup("Assume that {}. {}").format(conds, body)
+
+    def _hypothesis_items(self, t: Theorem) -> list:
+        """An implication's or characterisation's side conditions and hypotheses, as items for
+        :meth:`predicates`."""
+        return ([self._item("condition", cid, True) for _, cid in t.conditions]
+                + [self._item("property", p, v) for p, v in t.hypotheses])
+
+    def characterisations_of(self, sid: str, root: str) -> list[tuple[str, Markup]]:
+        """The characterisations this build shows that list the space, each as (theorem id, a
+        sentence: "Every space that has at most one point is homeomorphic to this space or to the
+        empty space")."""
+        out = []
+        for t in self.sorted_theorems():
+            if t.kind != "characterisation" or sid not in t.spaces:
+                continue
+            others = [Markup("this space")] + [self.space_subject_link(s, root) for s in t.spaces if s != sid]
+            out.append((t.id, Markup("Every space that {} is homeomorphic to {}.").format(
+                self.predicates(self._hypothesis_items(t), root=root), _or_to_list(others))))
+        return out
+
+    def characterisation_consequences(self, tid: str, root: str) -> Markup | None:
+        """What a characterisation gives (its induced clauses in this build): "So every space that
+        has at most one point is compact, ...", or None if it gives nothing."""
+        t = self.c.theorems[tid]
+        xs = [x for x in induced_clauses(self.c) if x.characterisation == tid]
+        if not xs:
+            return None
+        order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
+        xs.sort(key=lambda x: order.get(x.property, len(order)))
+        items = [self._item("property", x.property, x.value) for x in xs]
+        many = len(t.spaces) > 1
+        return Markup("{} {}. These properties are preserved by homeomorphisms, so every space that {} {}.").format(
+            _cap_html(_and_list([self.space_subject_link(s, root) for s in t.spaces])),
+            self.predicates(items, many, root), self.predicates(self._hypothesis_items(t), root=root),
+            self.predicates(items, root=root))
 
     def _transfer_html(self, t: Theorem, root: str, conditions: dict[str, list] | None = None) -> Markup:
         """A transfer theorem's clauses as sentences. A clause reads as "If <hypotheses>, then
@@ -2600,6 +2640,14 @@ def _and_list(items: list[Markup]) -> Markup:
     if len(items) == 2:
         return Markup("{} and {}").format(*items)
     return Markup(", ").join(items[:-1]) + Markup(" and {}").format(items[-1])
+
+
+def _or_to_list(items: list[Markup]) -> Markup:
+    """Spaces a space is homeomorphic to: "A", "A or to B", "A, to B or to C"."""
+    if len(items) <= 1:
+        return Markup("").join(items)
+    rest = [Markup("to {}").format(x) for x in items[1:]]
+    return Markup(", ").join([items[0]] + rest[:-1]) + Markup(" or {}").format(rest[-1])
 
 
 def _not_list(items: list[Markup]) -> Markup:

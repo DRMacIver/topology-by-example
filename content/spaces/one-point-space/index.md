@@ -21,6 +21,9 @@ $\{\emptyset, \{\ast\}\}$.
 
 ## Description
 
-The space is [finite](finite.md) and [discrete](discrete.md), and so
-metrizable, since
+The space [has at most one point](subsingleton.md), so it is
+[finite](../../theorems/subsingleton-implies-finite.md),
+[discrete](../../theorems/subsingleton-implies-discrete.md) and
+[indiscrete](../../theorems/subsingleton-implies-indiscrete.md). Being discrete,
+it is metrizable, since
 [discrete spaces are metrizable](../../theorems/discrete-implies-metrizable.md).

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000011
   mathlib: RegularSpace
 lean: RegularSpace X
+lean_invariant: TopologyByExample.Homeomorph.regularSpace_iff
 definition_note:
   note: >-
     The prose speaks of disjoint open sets containing the point and the closed set; the formal

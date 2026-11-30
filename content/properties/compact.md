@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000016
   mathlib: CompactSpace
 lean: CompactSpace X
+lean_invariant: TopologyByExample.Homeomorph.compactSpace_iff
 definition_note:
   note: >-
     The prose defines compactness by open covers; the formal definition says that every proper

@@ -1489,3 +1489,30 @@ def test_lead_on_links(built):
     assert "Spaces that are alpha" in ex and "Spaces that are not alpha" in ex
     # a study page: the others, previous and next (one study here: none)
     assert "prev-next" not in (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+
+
+def test_characterisation_pages(tmp_path):
+    """A characterisation has a page in its own group of the theorems list, stating it with links to
+    the listed spaces and listing what it gives; each listed space's page links it."""
+    content = leanify(_copy_fixture(tmp_path))
+    (content / "properties" / "delta.md").write_text(
+        f"---\nname: Delta\n{forms('delta')}role: secondary\nlean: ToyDelta X\nlean_invariant: Toy.delta_iff\n"
+        "---\nA secondary property.\n")
+    alpha = content / "properties" / "alpha.md"
+    alpha.write_text(alpha.read_text().replace("lean: ToyAlpha X\n", "lean: ToyAlpha X\nlean_invariant: Toy.alpha_iff\n"))
+    for s in ("top", "s110"):
+        (content / "spaces" / s / "delta.md").write_text("---\nvalue: true\nstatus: lean\nlean: Toy.decl\n---\nToy.\n")
+    (content / "theorems" / "delta-characterisation.md").write_text(
+        "---\nname: Delta spaces are top or s110\nkind: characterisation\nhypotheses: [delta]\n"
+        "spaces: [top, s110]\nstatus: lean\nlean: Toy.char\n---\n## Statement\n\nToy.\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    thm = (res.out / "theorems" / "delta-characterisation.html").read_text(encoding="utf-8")
+    assert re.search(r"If .*X.* is <a [^>]*>delta</a>, then it is homeomorphic to <a [^>]*>top</a> or to "
+                     r"<a [^>]*>the toy space s110</a>\.", thm)
+    assert 'id="consequences-h"' in thm and re.search(r"so every space that is <a [^>]*>delta</a> is "
+                                                      r"<a [^>]*>alpha</a>\.", thm)
+    listing = (res.out / "theorems" / "index.html").read_text(encoding="utf-8")
+    assert "Characterisations" in listing and "delta-characterisation.html" in listing
+    top = (res.out / "spaces" / "top.html").read_text(encoding="utf-8")
+    assert re.search(r"Every space that is <a [^>]*>delta</a> is homeomorphic to this space or to "
+                     r"<a [^>]*>the toy space s110</a>\.", top)

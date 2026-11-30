@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000013
   mathlib: NormalSpace
 lean: NormalSpace X
+lean_invariant: TopologyByExample.Homeomorph.normalSpace_iff
 references:
   - {source: willard, locator: "15.1", note: "normal unbundled; a T₄ space is a normal T₁ space"}
   - {source: steen-seebach-2e, locator: "p. 12", note: "calls this property T₄ and uses \"normal\" for normal T₁ spaces"}

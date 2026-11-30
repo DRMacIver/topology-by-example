@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000053
   mathlib: TopologicalSpace.MetrizableSpace
 lean: TopologicalSpace.MetrizableSpace X
+lean_invariant: TopologyByExample.Homeomorph.metrizableSpace_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 37", note: "definition"}
 forms:
