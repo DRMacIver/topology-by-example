@@ -92,6 +92,16 @@ arc connectedness for the three countable nontrivial witnesses, via the newly
 integrated convex-arcs and countability theory. The real line and unit interval
 also have direct verified arc-connectedness facts.
 
+## Further coverage
+
+Sigma-locally finite bases are integrated with second-countable/discrete sufficient
+conditions, first-countable necessity, subspace inheritance and invariance. Existing
+content derives 143/186 values. Five further countability values bring that column
+to 183/186 (the three unresolved representatives await their source splits).
+Arc connectedness is settled on 132/186 and local arc connectedness on 110/186.
+These counts are computed from `space_row`, not source predictions. Independent
+review and the generated Lean content build pass; all 22 content tests pass.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

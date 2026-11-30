@@ -874,6 +874,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ArcConnectedExamples.lean`: convex sets are arc
   connected, normed spaces are locally arc connected, and countability obstructs arcs.
 
+- `TopologyByExample/Theorems/SigmaLocallyFiniteBase.lean`: sigma-locally finite
+  bases, subspace inheritance, invariance and countability implications.
+
+- `TopologyByExample/Theorems/CardinalitySpaceCoverage.lean`: countability and
+  uncountability proofs for further source-space witnesses.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

@@ -234,3 +234,5 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.ArcConnectedExamples
+public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CardinalitySpaceCoverage

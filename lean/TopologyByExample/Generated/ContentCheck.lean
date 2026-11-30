@@ -154,6 +154,7 @@ public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -212,6 +213,7 @@ public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.Towers
@@ -489,6 +491,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sigma-locally-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X
+-- sigma-locally-finite-base
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.SigmaLocallyFiniteBase X
 -- strongly-connected
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.StronglyConnectedSpace X
@@ -771,6 +776,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) ↔ (SigmaCompactSpace Y ∧ WeaklyLocallyCompactSpace Y) :=
     TopologyByExample.Homeomorph.sigmaLocallyCompact_iff e
+-- sigma-locally-finite-base
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.SigmaLocallyFiniteBase X) ↔ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
+    TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff e
 -- strongly-connected
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.StronglyConnectedSpace X) ↔ (TopologyByExample.StronglyConnectedSpace Y) :=
@@ -4351,6 +4360,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
     inferInstance
+-- discrete-implies-sigma-locally-finite-base: Discrete spaces have a σ-locally finite base
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    inferInstance
 -- discrete-implies-weakly-locally-compact: Discrete spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     WeaklyLocallyCompactSpace X :=
@@ -5686,6 +5699,10 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- second-countable-implies-sigma-locally-finite-base: Second countable spaces have a σ-locally finite base
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    inferInstance
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
@@ -5746,6 +5763,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLo
 example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X) :
     WeaklyLocallyCompactSpace X :=
     TopologyByExample.weaklyLocallyCompactSpace_of_sigmaLocallyCompact h1
+-- sigma-locally-finite-base-implies-first-countable: A σ-locally finite base implies first countability
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    FirstCountableTopology X :=
+    inferInstance
 -- strictly-increasing-continuous-embedding: A continuous strictly increasing map between linearly ordered spaces is an embedding
 noncomputable example := @TopologyByExample.isInducing_of_strictMono_of_continuous
 assert_standard_axioms TopologyByExample.isInducing_of_strictMono_of_continuous
@@ -7993,6 +8014,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.sigmaLocallyCompact_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ sigma-locally-finite-base
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.SigmaLocallyFiniteBase X := by
+  have s1 : TopologyByExample.SigmaLocallyFiniteBase Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.SigmaLocallyFiniteBase Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Empty)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Empty := (i_2 v_discrete)
+    exact v_sigma_locally_finite_base
+  have s2 : TopologyByExample.SigmaLocallyFiniteBase Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.SigmaLocallyFiniteBase Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.SigmaLocallyFiniteBase Unit)
+    have v_sigma_locally_finite_base : TopologyByExample.SigmaLocallyFiniteBase Unit := (i_2 v_discrete)
+    exact v_sigma_locally_finite_base
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sigmaLocallyFiniteBase_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ strongly-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.StronglyConnectedSpace X := by
@@ -8695,6 +8744,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.Butterfly :=
 -- butterfly-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Butterfly) :=
     TopologyByExample.Butterfly.not_weaklyLocallyCompactSpace
+-- cantor-set: countable = false
+example : ¬(Countable (ℕ → Bool)) :=
+    TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
 -- circle: compact = true
 example : CompactSpace Circle :=
     TopologyByExample.Circle.compactSpace
@@ -9511,6 +9563,12 @@ example : Countable (WithTopology (ℕ) ⊤) :=
 -- indiscrete-pair: countable = true
 example : Countable (WithTopology Bool ⊤) :=
     inferInstance
+-- indiscrete-pair-closed-extension: countable = true
+example : Countable (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) :=
+    TopologyByExample.CardinalitySpaceCoverage.closedExtensionPair_countable
+-- indiscrete-pair-open-extension: countable = true
+example : Countable (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
+    TopologyByExample.CardinalitySpaceCoverage.openExtensionPair_countable
 -- indiscrete-rational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.preconnectedSpace
@@ -9619,6 +9677,9 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.IntegerBroom :
 -- interlocking-interval: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.instAlexandrovDiscrete
+-- interlocking-interval: countable = false
+example : ¬(Countable TopologyByExample.InterlockingInterval) :=
+    TopologyByExample.CardinalitySpaceCoverage.interlocking_not_countable
 -- interlocking-interval: countably-compact = false
 example : ¬(CountablyCompactSpace TopologyByExample.InterlockingInterval) :=
     TopologyByExample.InterlockingInterval.not_countablyCompactSpace
@@ -10429,6 +10490,9 @@ example : BaireSpace (PrimeSpectrum ℤ) :=
 -- prime-ideal-topology: compact = true
 example : CompactSpace (PrimeSpectrum ℤ) :=
     inferInstance
+-- prime-ideal-topology: countable = true
+example : Countable (PrimeSpectrum ℤ) :=
+    TopologyByExample.CardinalitySpaceCoverage.primeIdeal_countable
 -- prime-ideal-topology: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint (PrimeSpectrum ℤ)) :=
     TopologyByExample.PrimeIdealTopology.not_hasIsolatedPoint
