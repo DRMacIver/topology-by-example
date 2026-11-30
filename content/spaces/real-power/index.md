@@ -44,11 +44,9 @@ also [not σ-compact](../../theorems/countable-power-sigma-compact.md). So a
 completely metrizable, separable, path connected space need not be weakly
 locally compact.
 
-Two classical theorems of infinite-dimensional topology, cited here without
-proof, identify this space with familiar spaces of analysis. Anderson's theorem
-states that the Hilbert space $\ell^2$ of square-summable real sequences, with its
-norm topology, is homeomorphic to $\mathbb{R}^{\mathbb{N}}$. The Kadec–Anderson
-theorem extends this to every separable infinite-dimensional Fréchet space, in
-particular every separable infinite-dimensional Banach space, such as the space
-$C[0, 1]$ of continuous real functions on $[0, 1]$ with the supremum norm. So
-these spaces have exactly the topological properties of $\mathbb{R}^{\mathbb{N}}$.
+By a theorem of Anderson, the Hilbert space $\ell^2$ of square-summable real sequences,
+with its norm topology, is homeomorphic to $\mathbb{R}^{\mathbb{N}}$. By the Kadec–Anderson
+theorem, so is every separable infinite-dimensional Fréchet space, in particular every
+separable infinite-dimensional Banach space, such as the space $C[0, 1]$ of continuous real
+functions on $[0, 1]$ with the supremum norm. So these spaces have exactly the topological
+properties of $\mathbb{R}^{\mathbb{N}}$.

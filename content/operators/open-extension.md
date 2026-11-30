@@ -4,7 +4,7 @@ arity: 1
 lean: "TopologyByExample.OpenExtension {arg1}"
 notation: '{arg1}^{+}'
 references:
-  - {source: steen-seebach-2e, locator: "Example 16", note: "the open extension topology"}
+  - {source: steen-seebach-2e, locator: "Example 12, item 20, p. 46", note: "the same construction, called there the closed extension"}
 ---
 ## Definition
 
@@ -49,3 +49,12 @@ When $X$ is nonempty it is
 [not totally disconnected](../theorems/open-extension-not-totally-disconnected.md),
 [not totally separated](../theorems/open-extension-not-totally-separated.md) and
 [not zero-dimensional](../theorems/open-extension-not-zero-dimensional.md).
+
+It is [Alexandrov](../theorems/open-extension-alexandrov.md) when $X$ is.
+
+## Terminology
+
+The names of the two ways of adding a point are not settled: some authors call this
+construction the *closed extension* of $X$, since the closed sets of $X^+$ other than $X^+$
+itself are the closed sets of $X$, and keep the name *open extension* for the other one, in
+which the open sets are those of $X$ together with the whole space.

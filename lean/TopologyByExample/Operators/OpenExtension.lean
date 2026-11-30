@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.AlexandrovDiscrete
 public import Mathlib.Topology.Bases
 public import Mathlib.Topology.Compactness.CountablyCompact
 public import Mathlib.Topology.Compactness.Lindelof
@@ -62,6 +63,10 @@ and only if `X` is. It is always separable, whatever `X` is, since the new point
   `TopologyByExample.OpenExtension.scatteredSpace_iff`,
   `TopologyByExample.OpenExtension.not_isMeagre_univ`: the open extension is hyperconnected and of
   second category, and ultraconnected or scattered exactly when the space is.
+* `TopologyByExample.OpenExtension.instAlexandrovDiscrete`: the open extension of an Alexandrov
+  space is Alexandrov.
+* `TopologyByExample.OpenExtension.instFinite`, `instCountable`, `instInfinite`,
+  `instUncountable`: the open extension has one point more than `X`.
 
 ## Separation axioms
 
@@ -82,7 +87,9 @@ zero-dimensional (`TopologyByExample.OpenExtension.not_totallyDisconnectedSpace`
 
 ## References
 
-The open extension topology is Example 16 of Steen and Seebach, *Counterexamples in Topology*.
+Steen and Seebach, *Counterexamples in Topology*, Example 12, item 20, where this construction
+is called the *closed extension* of `X`; their *open extension* (Example 16, item 8) adjoins a
+point whose only open neighbourhood is the whole space (`TopologyByExample.ClosedExtension` here).
 
 ## Tags
 
@@ -595,6 +602,59 @@ instance [ScatteredSpace X] : ScatteredSpace (OpenExtension X) := by
 /-- The open extension of `X` is scattered if and only if `X` is. -/
 theorem scatteredSpace_iff : ScatteredSpace (OpenExtension X) ↔ ScatteredSpace X :=
   ⟨fun _ ↦ ScatteredSpace.of_injective some_injective continuous_some, fun _ ↦ inferInstance⟩
+
+end OpenExtension
+
+end TopologyByExample
+
+/-! ### Counting the points, and Alexandrov spaces -/
+
+namespace TopologyByExample
+
+open Set
+
+namespace OpenExtension
+
+/-! ### Counting the points -/
+
+section Counting
+
+variable {X : Type*}
+
+/-- The open extension of a finite set is finite. -/
+instance instFinite [Finite X] : Finite (OpenExtension X) :=
+  inferInstanceAs (Finite (Option X))
+
+/-- The open extension of a countable set is countable. -/
+instance instCountable [Countable X] : Countable (OpenExtension X) :=
+  inferInstanceAs (Countable (Option X))
+
+/-- The open extension of an infinite set is infinite. -/
+instance instInfinite [Infinite X] : Infinite (OpenExtension X) :=
+  inferInstanceAs (Infinite (Option X))
+
+/-- The open extension of an uncountable set is uncountable. -/
+instance instUncountable [Uncountable X] : Uncountable (OpenExtension X) :=
+  inferInstanceAs (Uncountable (Option X))
+
+end Counting
+
+section Alexandrov
+
+variable {X : Type*} [TopologicalSpace X]
+
+/-! ### Alexandrov spaces -/
+
+/-- The open extension of an Alexandrov space is Alexandrov: an intersection of open sets has an
+open trace on `X`, and if it is nonempty, each of the sets is nonempty and so contains the new
+point. -/
+instance instAlexandrovDiscrete [AlexandrovDiscrete X] : AlexandrovDiscrete (OpenExtension X) where
+  isOpen_sInter S hS := by
+    refine ⟨?_, fun ⟨z, hz⟩ s hs ↦ point_mem_of_isOpen (hS s hs) ⟨z, hz s hs⟩⟩
+    rw [preimage_sInter]
+    exact isOpen_iInter₂ fun s hs ↦ (hS s hs).1
+
+end Alexandrov
 
 end OpenExtension
 

@@ -108,5 +108,8 @@ and [scattered exactly when $X$ is conversely well-ordered](results/scattered-if
 So the finite chains, the natural numbers and their reversal, $\omega + 1$, the real line and
 $\omega_1$ give six different combinations of these properties. The
 [Sierpiński space](../../spaces/sierpinski-space/index.md) is the right order topology on a
-two-point chain, and the [left ray topology on $\omega_1$](../../spaces/left-ray-omega-one/index.md)
-is the right order topology on $\omega_1$ with its order reversed.
+two-point chain, the [one-point space](../../spaces/one-point-space/index.md) and the
+[empty space](../../spaces/empty-space/index.md) are those on a one-point and an empty chain, and the
+[left ray topology on $\omega_1$](../../spaces/left-ray-omega-one/index.md)
+is the right order topology on $\omega_1$ with its order reversed: it is the member of the family for
+that order, studied on a page of its own.

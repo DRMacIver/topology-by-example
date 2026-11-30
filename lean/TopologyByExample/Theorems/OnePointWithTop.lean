@@ -40,6 +40,8 @@ compactification of the discrete space `ℕ`.
   order `W`.
 * `TopologyByExample.compactSpace_withTop`: `WithTop W` is compact for a conditionally complete
   linear order `W` with a least element (an instance).
+* `TopologyByExample.exists_onePoint_homeomorph_withTop_of_wellFoundedLT`: the one-point
+  compactification of a well order `W` is `WithTop W`.
 * `TopologyByExample.onePointHomeomorphWithTop_coe`,
   `TopologyByExample.onePointHomeomorphWithTop_infty`: the homeomorphism is the identity on `W`
   and sends `∞` to `⊤`.
@@ -104,5 +106,13 @@ theorem onePointHomeomorphWithTop_coe [CompactSpace (WithTop W)] (x : W) :
 theorem onePointHomeomorphWithTop_infty [CompactSpace (WithTop W)] :
     onePointHomeomorphWithTop W ∞ = ⊤ :=
   OnePoint.equivOfIsEmbeddingOfRangeEq_apply_infty ..
+
+/-- **The one-point compactification of a well order** is the order with a greatest element added:
+for a well-ordered space `W` with its order topology there is a homeomorphism from `OnePoint W` to
+`WithTop W`, with its order topology, that is the identity on `W` and sends `∞` to `⊤`. -/
+theorem exists_onePoint_homeomorph_withTop_of_wellFoundedLT [WellFoundedLT W] :
+    ∃ e : OnePoint W ≃ₜ WithTop W, (∀ x : W, e x = x) ∧ e ∞ = ⊤ :=
+  have := compactSpace_withTop_of_wellFoundedLT (W := W)
+  ⟨onePointHomeomorphWithTop W, onePointHomeomorphWithTop_coe, onePointHomeomorphWithTop_infty⟩
 
 end TopologyByExample

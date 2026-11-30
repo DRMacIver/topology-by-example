@@ -27,9 +27,11 @@ otherwise. So $\omega_1 + 1$ is compact, since
 The space $\omega_1$ is normal, being [linearly orderable](../linearly-orderable.md), since
 [linearly orderable spaces are completely normal](../../../theorems/linearly-orderable-implies-completely-normal.md)
 and [completely normal spaces are normal](../../../theorems/completely-normal-implies-normal.md).
-Thus a product of a normal space with a compact Hausdorff space need not be normal.
+Thus a product of a normal space with a compact Hausdorff space need not be normal. The
+product is the space [$\omega_1 \times [0, \omega_1]$](../../omega-one-times-successor/index.md).
 
-This product is not the Tychonoff plank $(\omega_1 + 1) \times (\omega + 1)$. The same
+This product is not the [Tychonoff plank](../../tychonoff-plank/index.md)
+$(\omega_1 + 1) \times (\omega + 1)$. The same
 argument shows that $\omega + 1$ is compact, so the Tychonoff plank is compact, by
 [Tychonoff's theorem](../../../theorems/tychonoff.md), and hence normal, since
 [compact Hausdorff spaces are normal](../../../theorems/compact-t2-implies-normal.md).

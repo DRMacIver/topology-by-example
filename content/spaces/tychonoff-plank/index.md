@@ -8,8 +8,8 @@ construction:
   operator: product
   args: [omega-one-plus-one, countable-successor-ordinal]
 conditions:
-  - {condition: nonempty, status: lean, lean: instance}
-  - {condition: nontrivial, status: lean, lean: instance}
+  - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨(OnePoint.infty, ⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩)⟩"}
+  - {condition: nontrivial, status: lean, lean: instance, lean_proof: "by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance"}
 lean:
   type: "OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})"
   module: TopologyByExample.Spaces.TychonoffPlank

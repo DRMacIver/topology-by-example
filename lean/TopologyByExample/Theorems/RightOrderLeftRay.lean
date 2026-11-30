@@ -13,7 +13,8 @@ public import TopologyByExample.Theorems.RightOrderTopologies
 
 The left ray topology on `ω₁` (`TopologyByExample.LeftRay`, whose open sets are the lower sets of
 `ω₁`) is the right order topology of `ω₁` with its order reversed:
-`TopologyByExample.RightOrderTopologies.leftRayHomeomorph : LeftRay ≃ₜ WithUpper OmegaOneᵒᵈ`.
+`TopologyByExample.RightOrderTopologies.leftRayHomeomorph : LeftRay ≃ₜ WithUpper OmegaOneᵒᵈ`
+(`TopologyByExample.RightOrderTopologies.exists_leftRay_homeomorph`).
 In `ω₁` every countable ordinal `x` has a successor, so the closed ray `{y : y ≤ x}` is the open
 ray `{y : y < x + 1}`, and every lower set is a union of such rays.
 
@@ -58,6 +59,13 @@ noncomputable def leftRayHomeomorph : LeftRay ≃ₜ WithUpper OmegaOneᵒᵈ wh
     refine IsUpper.isOpen_of_isUpperSet (α := WithUpper OmegaOneᵒᵈ)
       omegaOne_dual_exists_Ioi_eq fun a b hab ha ↦ ?_
     exact ht hab ha
+
+/-- **The left ray topology on `ω₁` is the right order topology of `ω₁` reversed**: the map
+sending each countable ordinal to itself, in `ω₁` with the reversed order, is a homeomorphism. -/
+theorem exists_leftRay_homeomorph :
+    ∃ e : LeftRay ≃ₜ WithUpper OmegaOneᵒᵈ,
+      ∀ x : LeftRay, e x = WithUpper.toUpper (OrderDual.toDual (LeftRay.orderIsoOmegaOne x)) :=
+  ⟨leftRayHomeomorph, fun _ ↦ rfl⟩
 
 end RightOrderTopologies
 

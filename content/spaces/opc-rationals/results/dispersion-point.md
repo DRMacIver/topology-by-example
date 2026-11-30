@@ -16,10 +16,11 @@ totally disconnected space.
 
 ## Proof
 
-*$X^*$ is connected.* Let $X^* = C \cup D$ with $C$ and $D$ disjoint and open,
-and say $\infty \in C$. Then $C$ is a neighbourhood of $\infty$, so it is
-[dense](neighbourhoods-of-infinity-dense.md). It is also closed, as the
-complement of $D$, so $C = X^*$ and $D$ is empty.
+*$X^*$ is connected.* Since
+[every compact subset of $\mathbb{Q}$ has empty interior](../../rationals/results/compact-sets-have-empty-interior.md),
+the only compact open subset of $\mathbb{Q}$ is the empty set, so $X^*$ is connected by the
+theorem that
+[a one-point compactification is connected iff the space has no nonempty compact clopen subset](../../../theorems/one-point-compactification-connected-criterion.md).
 
 *Connected subsets of $\mathbb{Q}$ have at most one point.* The set
 $X^* \setminus \{\infty\}$ is $\mathbb{Q}$ with its usual topology. Let

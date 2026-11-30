@@ -58,3 +58,11 @@
   theirs: "steen-seebach-2e#24 says true, we say false"
   note: >-
     A book error. In the Fort space on an uncountable set every point other than $\infty$ is isolated, so the singletons of those points are uncountably many pairwise disjoint nonempty open sets and the countable chain condition fails; π-Base (S000154) agrees. Verified in Lean (FortSpaces.not_countableChainCondition).
+- slice: null
+  source: grid
+  kind: cell
+  subject: opc-rationals/second-countable
+  ours: "false"
+  theirs: "steen-seebach-2e#35 says conflict, we say false"
+  note: >-
+    The book's own charts disagree (the General Reference Chart marks it 0, the Metrizability chart 1; recorded in the book layer's known_inconsistencies.yaml). The space is not second countable, indeed not first countable at the point at infinity (verified in Lean, OpcRationals.not_firstCountableTopology); π-Base (S000029) agrees.

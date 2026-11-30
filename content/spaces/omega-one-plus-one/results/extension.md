@@ -21,7 +21,7 @@ take $U$ open. A compact Hausdorff space is completely regular, since
 [T₁ spaces are R₀](../../../theorems/t1-implies-r0.md) and
 [normal R₀ spaces are completely regular](../../../theorems/normal-r0-implies-completely-regular.md).
 So there is a continuous $h : Y \to [0, 1]$ with $h(y) = 0$ and $h = 1$ off $U$. By the
-result that [continuous functions on $\omega_1$ are eventually constant](eventually-constant.md),
+result that [continuous functions on $\omega_1$ are eventually constant](../../omega-one/results/eventually-constant.md),
 there are $a$ and $c$ with $h(f(b)) = c$ for every $b \ge a$. Since the claim fails,
 there is $b \ge a$ with $f(b) \notin U$, so $c = 1$. Since $y \in C_a$, the
 neighbourhood $\{z : h(z) < 1/2\}$ of $y$ meets $f([a, \omega_1))$, so $c < 1/2$, a

@@ -2,7 +2,7 @@
 name: 'Continuous functions on $\omega_1$ are eventually constant'
 status: lean
 lean: TopologyByExample.OmegaOnePlusOne.exists_forall_ge_apply_eq
-order: 2
+order: 11
 ---
 ## Statement
 
@@ -18,7 +18,7 @@ $\varepsilon > 0$. Then for every $t < \omega_1$ there are $b(t), c(t) \ge t$ wi
 $d(f(b(t)), f(c(t))) \ge \varepsilon$. Put $t_0 = 0$ and
 $t_{n+1} = \max(b(t_n), c(t_n)) + 1$, and write $b_n = b(t_n)$, $c_n = c(t_n)$, so
 that $t_n \le b_n < t_{n+1}$ and $t_n \le c_n < t_{n+1}$. The sequence $(t_n)$ is
-increasing, and [it has an upper bound](../../omega-one/results/countable-sets-bounded.md),
+increasing, and [it has an upper bound](countable-sets-bounded.md),
 so it has a least upper bound $l < \omega_1$. It converges to $l$: a neighbourhood of
 $l$ contains a set $\{s : \beta < s \le l\}$ with $\beta < l$, or the set
 $[0, l]$, and in the first case some $t_n$ exceeds $\beta$, as $l$ is the least upper
@@ -30,6 +30,6 @@ every $n$.
 
 *The function is eventually constant.* For each $n \ge 1$ choose $a_n$ as in the claim
 for $\varepsilon = 1/n$, and let $a$ be the least upper bound of the countable set
-$\{a_n\}$, which exists since [countable sets are bounded above](../../omega-one/results/countable-sets-bounded.md).
+$\{a_n\}$, which exists since [countable sets are bounded above](countable-sets-bounded.md).
 For $b \ge a$ and every $n$, both $b$ and $a$ are at least $a_n$, so
 $d(f(b), f(a)) < 1/n$. Hence $d(f(b), f(a)) = 0$ and $f(b) = f(a)$. $\blacksquare$

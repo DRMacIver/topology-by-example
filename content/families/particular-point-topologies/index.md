@@ -53,7 +53,7 @@ contains $p$ and any of its points otherwise, so the space is
 
 When $X$ is a single point the space is the
 [Sierpiński space](../../spaces/sierpinski-space/index.md), and when $X$ is
-empty it is a single point; the family's interest begins with two ordinary
+empty it is the [one-point space](../../spaces/one-point-space/index.md); the family's interest begins with two ordinary
 points. Then two ordinary points are disjoint closed sets, so the space is
 [not ultraconnected](values/not-ultraconnected.md), although it is connected and
 indeed hyperconnected.

@@ -5,7 +5,6 @@ Authors: David R. MacIver
 -/
 module
 
-public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Operators.OpenExtension
 public import TopologyByExample.Theorems.CountableExtent
 
@@ -20,10 +19,6 @@ open exactly when it is empty or contains `p`, since every trace on `X` is open.
 This file proves what the family of particular point topologies needs, for `X` discrete and under
 conditions on its size:
 
-* the counting instances `Finite`, `Countable`, `Infinite` and `Uncountable` of the open extension
-  (it has one point more than `X`);
-* the open extension of an Alexandrov space is Alexandrov
-  (`TopologyByExample.OpenExtension.instAlexandrovDiscrete`);
 * if `X` is discrete with two points, the open extension is not ultraconnected
   (`TopologyByExample.OpenExtension.not_ultraconnectedSpace_of_discreteTopology`);
 * if `X` is discrete and infinite, the open extension is not limit point compact
@@ -48,42 +43,7 @@ open Set Filter Topology
 
 namespace OpenExtension
 
-/-! ### Counting the points -/
-
-section Counting
-
-variable {X : Type*}
-
-/-- The open extension of a finite set is finite. -/
-instance instFinite [Finite X] : Finite (OpenExtension X) :=
-  inferInstanceAs (Finite (Option X))
-
-/-- The open extension of a countable set is countable. -/
-instance instCountable [Countable X] : Countable (OpenExtension X) :=
-  inferInstanceAs (Countable (Option X))
-
-/-- The open extension of an infinite set is infinite. -/
-instance instInfinite [Infinite X] : Infinite (OpenExtension X) :=
-  inferInstanceAs (Infinite (Option X))
-
-/-- The open extension of an uncountable set is uncountable. -/
-instance instUncountable [Uncountable X] : Uncountable (OpenExtension X) :=
-  inferInstanceAs (Uncountable (Option X))
-
-end Counting
-
 variable {X : Type*} [TopologicalSpace X]
-
-/-! ### Alexandrov spaces -/
-
-/-- The open extension of an Alexandrov space is Alexandrov: an intersection of open sets has an
-open trace on `X`, and if it is nonempty, each of the sets is nonempty and so contains the new
-point. -/
-instance instAlexandrovDiscrete [AlexandrovDiscrete X] : AlexandrovDiscrete (OpenExtension X) where
-  isOpen_sInter S hS := by
-    refine ⟨?_, fun ⟨z, hz⟩ s hs ↦ point_mem_of_isOpen (hS s hs) ⟨z, hz s hs⟩⟩
-    rw [preimage_sInter]
-    exact isOpen_iInter₂ fun s hs ↦ (hS s hs).1
 
 /-! ### Particular point topologies: the open extension of a discrete space -/
 

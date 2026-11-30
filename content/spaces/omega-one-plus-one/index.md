@@ -45,8 +45,9 @@ the space is [not sequential](sequential.md). The point $\omega_1$ lies in the c
 of the countable ordinals but is the limit of no sequence of them, and the space is not
 first countable.
 
-[Every continuous real function on $\omega_1$ is eventually constant](results/eventually-constant.md),
+[Every continuous real function on $\omega_1$ is eventually constant](../omega-one/results/eventually-constant.md),
 so it extends continuously to $[0, \omega_1]$; more generally
 [every continuous map from $\omega_1$ to a compact Hausdorff space extends](results/extension.md),
 and $[0, \omega_1]$ is [the Stone–Čech compactification of $\omega_1$](results/stone-cech.md).
-The space is a factor of the Tychonoff plank $[0, \omega_1] \times [0, \omega]$.
+The space is a factor of the [Tychonoff plank](../tychonoff-plank/index.md)
+$[0, \omega_1] \times [0, \omega]$ and of [$\omega_1 \times [0, \omega_1]$](../omega-one-times-successor/index.md).

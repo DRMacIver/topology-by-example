@@ -39,5 +39,5 @@ compact subset $K$ of $\omega_1$. Then
 $f^{-1}(V) = \{\omega_1\} \cup (\omega_1 \setminus K)$, which is open in
 $[0, \omega_1]$. $\blacksquare$
 
-The same argument shows that the one-point compactification of any well-ordered space
-is that order with a greatest element added, with its order topology.
+The same argument shows that
+[the one-point compactification of any well-ordered space is that order with a greatest element added](../../../theorems/one-point-compactification-well-order.md).

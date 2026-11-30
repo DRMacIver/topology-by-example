@@ -51,7 +51,8 @@ open set containing $\infty$ is the whole space, so $X^*$ is
 [not semiregular](semiregular.md).
 
 At $\infty$ the space is [not first countable](first-countable.md), yet it is
-[sequentially compact](sequentially-compact.md). It is
+sequentially compact, since
+[the one-point compactification of a first countable space is sequentially compact](../../theorems/one-point-compactification-first-countable-sequentially-compact.md). It is
 [countable](countable.md) with [no isolated point](has-isolated-point.md), so it
 is not of second category, by the theorem that
 [a countable T₁ space of second category has an isolated point](../../theorems/countable-t1-second-category-implies-isolated-point.md).

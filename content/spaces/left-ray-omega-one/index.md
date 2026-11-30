@@ -50,3 +50,9 @@ Lindelöf.
 [Any two nonempty open sets meet](results/open-sets-meet.md), and the closure of the
 point $0$ is the whole space, so the space is [path connected](path-connected.md)
 and [locally path connected](locally-path-connected.md).
+
+The space is [the right order topology on $\omega_1$ with its order reversed](results/right-order-topology.md),
+so it belongs to the family of
+[right order topologies](../../families/right-order-topologies/index.md), where it is the space of
+an order with a greatest element and no least element in which every nonempty subset has a
+greatest element.

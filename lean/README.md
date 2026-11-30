@@ -379,6 +379,16 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   zero-dimensional if `X` is zero-dimensional and weakly locally compact; locally connected if
   `X` is and `∞` has a base of preconnected neighbourhoods. Scattered, and satisfies the
   countable chain condition, iff `X` does.
+- `TopologyByExample/Operators/ClosedExtension.lean`: the closed extension `ClosedExtension X`
+  (`X` with a new point whose only neighbourhood is the whole space; the book's *open
+  extension*): its open and closed sets, closures, specialisation order and convergence; it is
+  compact and ultraconnected, T₀ or Alexandrov exactly when `X` is, and not T₁ when `X` is
+  nonempty.
+- `TopologyByExample/Operators/ProductTransfers.lean`: products with an indiscrete factor (their
+  open sets are the `U ×ˢ univ`; limit point compact when the factor has two points; Lindelöf,
+  extremally disconnected, countably paracompact or of second category iff the other factor is,
+  through invariance along surjective inducing maps) and the factors of a separable, first
+  countable, second countable or discrete product.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties and for T₀, R₀, T₁, T₂½,
   regularity, complete regularity, normality, complete and perfect normality. Connectedness: a sum
@@ -505,6 +515,37 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (Proc. AMS 1979), built in ZFC with an explicit coherent sequence: zero-dimensional, first
   countable, locally compact, ω-bounded (so countably compact and not separable), Hausdorff and
   not normal.
+- `TopologyByExample/Spaces/RealLine.lean`: the real line `ℝ`: connected subsets are intervals,
+  not a countable union of nowhere dense sets, contractible, and the other facts its page states.
+- `TopologyByExample/Spaces/HalfOpenInterval.lean`: the interval `[0, 1)`
+  (`Set.Ico (0 : ℝ) 1`): σ-compact, weakly locally compact, not compact, path connected and
+  locally path connected; homeomorphic to `[0, ∞)`, with one-point compactification `[0, 1]`.
+- `TopologyByExample/Spaces/Plane.lean`, `TopologyByExample/Spaces/ClosedHalfPlane.lean`: the
+  plane `ℝ × ℝ` (minus a point it is path connected, so it is not homeomorphic to `ℝ`) and the
+  closed half-plane `ℝ × [0, 1)`.
+- `TopologyByExample/Spaces/Circle.lean`, `TopologyByExample/Spaces/Sphere.lean`,
+  `TopologyByExample/Spaces/Torus.lean`: the circle `Circle` (locally path connected, the
+  one-point compactification of `ℝ`, fundamental group `ℤ`), the sphere `S²` (path connected,
+  locally path connected, the one-point compactification of the plane) and the torus
+  `Circle × Circle`.
+- `TopologyByExample/Spaces/CantorSet.lean`, `TopologyByExample/Spaces/HilbertCube.lean`,
+  `TopologyByExample/Spaces/RealPower.lean`, `TopologyByExample/Spaces/RationalsPower.lean`,
+  `TopologyByExample/Spaces/BaireMetricC.lean`: the countable powers `ℕ → Bool`,
+  `ℕ → unitInterval`, `ℕ → ℝ`, `ℕ → ℚ` and `ℕ → WithDiscreteTopology ℝ`, with their own results
+  (the Cantor set's universal properties, embeddings, the Baire metric).
+- `TopologyByExample/Spaces/CocountableReals.lean`: the cocountable topology on `ℝ`.
+- `TopologyByExample/Spaces/OddEven.lean`: the odd–even topology on `ℕ` is the product of the
+  discrete `ℕ` with the two-point indiscrete space.
+- `TopologyByExample/Spaces/OpcRationals.lean`: the one-point compactification `OnePoint ℚ`:
+  every neighbourhood of `∞` is dense, so it is strongly connected and not semiregular, and `∞`
+  is a dispersion point.
+- `TopologyByExample/Spaces/OmegaOnePlusOne.lean`: `[0, ω₁] = OnePoint OmegaOne`: the ordinal space
+  `ω₁ + 1`, linearly orderable, not first countable; continuous maps on `ω₁` are eventually
+  constant and extend to it, and it is the Stone–Čech compactification of `ω₁`.
+- `TopologyByExample/Spaces/TychonoffPlank.lean`: the Tychonoff plank
+  `OnePoint OmegaOne × Set.Iio (ω + 1)`: the deleted plank is an open subspace that is not
+  normal, so the plank is not completely normal.
+- `TopologyByExample/Spaces/OmegaOneTimesSuccessor.lean`: `ω₁ × [0, ω₁]` is not normal.
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
@@ -639,13 +680,35 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   a well order without maximum whose countable sets are bounded is not perfectly normal.
 - `TopologyByExample/Theorems/WithTopology.lean`: `Countable` and `Nontrivial` instances for
   Mathlib's `WithTopology X t`.
+- `TopologyByExample/Theorems/SmallClasses.lean`: almost discrete, hereditarily connected and
+  anticompact spaces (with Mathlib's Alexandrov spaces): their implications, invariance under
+  homeomorphism, and the tactics `nonempty_of_literal` and `nontrivial_of_literal` used by the
+  side conditions.
+- `TopologyByExample/Theorems/OnePointCompactification.lean`: points all of whose neighbourhoods
+  are dense (continuous maps to Hausdorff spaces are constant; not semiregular); when the
+  one-point compactification is connected; the one-point compactification of a first countable
+  space is sequentially compact.
+- `TopologyByExample/Theorems/OnePointWithTop.lean`: the one-point compactification of a well
+  order `W` is `WithTop W`.
+- `TopologyByExample/Theorems/CocountableTopology.lean`: the cocountable topology
+  `CocountableTopology X` on any type, and its theory on an uncountable set.
+- `TopologyByExample/Theorems/ParticularPointTopologies.lean`,
+  `TopologyByExample/Theorems/ExcludedPointTopologies.lean`,
+  `TopologyByExample/Theorems/FortSpaces.lean`,
+  `TopologyByExample/Theorems/CountableOrdinalSpaces.lean`,
+  `TopologyByExample/Theorems/RightOrderTopologies.lean`: the theory of the families of particular
+  point topologies (`OpenExtension X` for discrete `X`), excluded point topologies
+  (`ClosedExtension X`), Fort spaces (`OnePoint X`, with the countable one homeomorphic to
+  `ω + 1`), ordinal spaces `Set.Iio α` and right order topologies (`Topology.WithUpper X`).
+- `TopologyByExample/Theorems/RightOrderLeftRay.lean`: the left ray topology on `ω₁` is the right
+  order topology of `ω₁` reversed.
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
-- `TopologyByExample/Wip/` (absent when no study is being written): a holding directory for files
-  of a study still being written. They are not imported by the library root, so `lake build` does
-  not build them, and the site does not present them among the library's pages. A file leaves
-  `Wip/` (by `git mv`) when its study is integrated, and the directory is removed when empty.
+- `TopologyByExample/Wip/` (does not exist at present): a holding directory for files of a study
+  still being written. They are not imported by the library root, so `lake build` does not build
+  them, and the site does not present them among the library's pages. A file leaves `Wip/` (by
+  `git mv`) when its study is integrated, and the directory is removed when empty.
 
 ## Licence
 

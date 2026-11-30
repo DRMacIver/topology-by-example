@@ -24,7 +24,7 @@ lean:
   module: TopologyByExample.Theorems.ExcludedPointTopologies
 references:
   - {source: steen-seebach-2e, locator: "Examples 13-15, pp. 47-48", note: "the finite, countable and uncountable excluded point topologies"}
-  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the extension of a discrete space by a point whose only neighbourhood is the whole space"}
+  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the open extension, in the terminology there, of a discrete space"}
 forms:
   subject: an excluded point topology
 ---
@@ -57,7 +57,8 @@ so the space is [Alexandrov](values/alexandrov.md): each point has a smallest
 open neighbourhood, $\{x\}$ for an ordinary point $x$ and the whole space for
 $p$.
 
-When $X$ is empty the space is a single point, and when $X$ is a single point it
+When $X$ is empty the space is the
+[one-point space](../../spaces/one-point-space/index.md), and when $X$ is a single point it
 is the [Sierpiński space](../../spaces/sierpinski-space/index.md), whose open
 sets are $\emptyset$, the ordinary point and the whole space. Once $X$ is
 nonempty, $p$ is the only point that is not isolated, so the space is
@@ -76,3 +77,9 @@ countable base. If $X$ is [uncountable](values/uncountable.md), the ordinary
 points are uncountably many disjoint nonempty open sets, so the space does not
 satisfy the countable chain condition and is not separable, although it is
 compact and first countable.
+
+The names of the two ways of adding a point are not settled: some authors call this one,
+in which the open sets other than the whole space are those of the original space, the
+*open extension*, and the construction of the particular point topologies, in which the new
+point lies in every nonempty open set, the *closed extension*. The latter is called the
+[open extension](../../operators/open-extension.md) here.
