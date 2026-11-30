@@ -230,6 +230,27 @@
     every normal first countable countably compact separable space is compact,
     as reported there).
 
+- id: nyikos-soukup-velickovic-1995
+  kind: reference
+  authors:
+    - Peter Nyikos
+    - Lajos Soukup
+    - Boban Veličković
+  title: "Hereditary normality of γN-spaces"
+  edition: null
+  year: 1995
+  publisher: "Topology and its Applications 65, no. 1, pp. 9-19 (Elsevier)"
+  isbn: null
+  doi: 10.1016/0166-8641(94)00004-M
+  notes: >-
+    Held as references/1-s2.0-016686419400004M-main.pdf (11 PDF pages; the
+    publisher's scan, with a text layer); printed page = PDF page + 8 (PDF
+    page 1 is p. 9). Received 23 November 1992, revised 14 October 1993.
+    Defines γN-spaces (p. 11); under OCA no γN-space is hereditarily normal
+    (Theorem 1.1, p. 13); a consistent hereditarily normal γN-space with MA
+    (Theorem 0.6, p. 11, proved in section 2). Summary in
+    notes/separation-study/gamma-n-paper.md.
+
 - id: pi-base
   kind: pi-base
   authors:

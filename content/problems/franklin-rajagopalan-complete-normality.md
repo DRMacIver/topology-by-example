@@ -1,14 +1,14 @@
 ---
 name: Is the Franklin–Rajagopalan space completely normal?
 origin: here
-literature_search: "We have not found this question in the literature; we believe that work of Nyikos on hereditarily normal, locally compact, separable spaces may bear on it, but we have not checked."
+literature_search: "We have not found this question in the literature; the closest work we know concerns locally compact spaces with a countable dense set of isolated points and a copy of $\\omega_1$ as remainder, of which this space contains one, and it shows only that the space is not completely normal under the Open Colouring Axiom."
 status: open
 axioms: [ch]
 studies: [separation]
 properties: [completely-normal]
 cells:
   - {space: franklin-rajagopalan-space, property: completely-normal}
-notes: [notes/separation-study/parcels/franklin-rajagopalan.md]
+notes: [notes/separation-study/parcels/franklin-rajagopalan.md, notes/separation-study/gamma-n-paper.md]
 lean:
   - declaration: TopologyByExample.FranklinRajagopalan.instNormalSpace
     statement: "The Franklin–Rajagopalan space is normal."
@@ -22,6 +22,14 @@ lean:
     statement: "Under the continuum hypothesis the Franklin–Rajagopalan space is not completely normal."
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, pp. 133–134", note: "the space, and its normality"}
+  - {source: nyikos-soukup-velickovic-1995, locator: "p. 11", note: '$\gamma\mathbb{N}$-spaces, and their description by $\omega_1$-sequences; a sequence for which the subspace of the natural numbers and the successor ordinals is not normal'}
+  - {source: nyikos-soukup-velickovic-1995, locator: "pp. 12–13", note: "the Open Colouring Axiom, its consistency, and that it follows from the Proper Forcing Axiom"}
+  - {source: nyikos-soukup-velickovic-1995, locator: "Theorem 1.1, p. 13", note: 'under the Open Colouring Axiom no $\gamma\mathbb{N}$-space is completely normal'}
+  - {source: nyikos-soukup-velickovic-1995, locator: "Theorem 0.6, p. 11, and section 2, pp. 15–18", note: "a model of Martin's axiom with continuum at least $\\aleph_2$ in which some $\\gamma\\mathbb{N}$-space is completely normal"}
+  - {source: nyikos-soukup-velickovic-1995, locator: "Lemma 2.1, p. 15", note: "a criterion, under Martin's axiom for $\\aleph_1$ dense sets, for the complete normality of the space of a given sequence"}
+  - {source: nyikos-soukup-velickovic-1995, locator: "p. 16", note: 'no model known with a completely normal $\gamma\mathbb{N}$-space and $\mathfrak{p} = \aleph_1$'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1(a), p. 116", note: '$\mathfrak{p} \le \mathfrak{t}$'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), proof of Theorem 5.1, p. 127", note: "$\\mathfrak{p} = \\mathfrak{c}$ under Martin's axiom"}
 ---
 ## Statement
 
@@ -48,8 +56,63 @@ So the space is not completely normal whenever $\mathfrak{c} < 2^{\mathfrak{t}}$
 happens if $\mathfrak{t} = \mathfrak{c}$, by Cantor's theorem, and in particular
 under the [continuum hypothesis](../axioms/ch.md), since then
 $\aleph_1 = \mathfrak{t} = \mathfrak{c}$. It also happens whenever
-$\mathfrak{c} < 2^{\aleph_1}$, since $\aleph_1 \le \mathfrak{t}$. The question is
-therefore open only for models of ZFC in which $2^{\mathfrak{t}} = \mathfrak{c}$.
+$\mathfrak{c} < 2^{\aleph_1}$, since $\aleph_1 \le \mathfrak{t}$.
+
+A *$\gamma\mathbb{N}$-space* is a locally compact Hausdorff space with a countable
+dense set of isolated points whose remaining points form a subspace homeomorphic
+to $\omega_1$. Every such space can be described by a sequence
+$(a_\alpha)_{\alpha < \omega_1}$ of infinite subsets of $\mathbb{N}$ with
+$a_\alpha \setminus a_\beta$ finite and $a_\beta \setminus a_\alpha$ infinite for
+$\alpha < \beta$, in the same way as the space is described by the sets
+$C_\alpha$. The following is our own working, checked by hand but not formally
+verified. The natural numbers together with the indices below $\omega_1$ form an
+open subspace $X_1$ of the space $X$, since a basic set $B(\gamma, \alpha, F)$
+contains no index greater than $\alpha$. It is Hausdorff and
+[locally compact](../spaces/franklin-rajagopalan-space/results/locally-compact.md)
+as an open subspace of $X$, its isolated points are the
+[dense set of natural numbers](../spaces/franklin-rajagopalan-space/results/naturals-open-dense-discrete.md),
+and its indices form a copy of $\omega_1$, an initial segment of the
+[closed copy of $\tau$](../spaces/franklin-rajagopalan-space/results/indices-closed-copy-of-ordinal.md).
+So $X_1$ is a $\gamma\mathbb{N}$-space, and $X_1 = X$ when $\mathfrak{t} = \aleph_1$.
+
+The *Open Colouring Axiom* states: for every separable metrizable space $S$ and
+every partition of the set of two-element subsets of $S$ into classes $K_0$ and
+$K_1$ such that the pairs $(x, y)$ with $\{x, y\} \in K_0$ form an open subset of
+$S \times S$, either some uncountable subset of $S$ has all its two-element subsets
+in $K_0$, or $S$ is the union of countably many sets each having all its
+two-element subsets in $K_1$. It follows from the Proper Forcing Axiom and is
+consistent with ZFC together with Martin's axiom and $\mathfrak{c} = \aleph_2$.
+Under the Open Colouring Axiom no $\gamma\mathbb{N}$-space is completely normal.
+Since [subspaces of completely normal spaces are completely normal](../theorems/subspace-completely-normal.md),
+the space $X$ is then not completely normal either.
+
+There is a model of Martin's axiom with $\mathfrak{c} \ge \aleph_2$ (indeed with
+$\mathfrak{c}$ any regular cardinal at least $\aleph_2$, starting from a model of
+the generalised continuum hypothesis) in which some $\gamma\mathbb{N}$-space is
+completely normal. This does not bear on $X$. Write $\mathfrak{p}$ for the least
+size of a family of infinite subsets of $\mathbb{N}$ whose finite subfamilies
+have infinite intersections but which has no infinite pseudo-intersection. A
+tower is such a family, so $\mathfrak{p} \le \mathfrak{t}$. Martin's axiom gives
+$\mathfrak{p} = \mathfrak{c}$, so in that model $\mathfrak{t} = \mathfrak{c}$, and
+$X$ is [not completely normal](../spaces/franklin-rajagopalan-space/results/complete-normality-bound.md).
+No model containing a completely normal $\gamma\mathbb{N}$-space is known in which
+$\mathfrak{p} = \aleph_1$. If $\mathfrak{t} = \aleph_1$ then $\mathfrak{p} = \aleph_1$
+and $X$ is itself a $\gamma\mathbb{N}$-space, so a model in which $X$ is completely
+normal and $\mathfrak{t} = \aleph_1$ would be such a model.
+
+The question is therefore open only for models of ZFC in which
+$2^{\mathfrak{t}} = \mathfrak{c}$ and the Open Colouring Axiom fails, and in which
+the $\gamma\mathbb{N}$-space $X_1$ is completely normal.
+
+The definition of $X$ fixes one tower of least length. Under Martin's axiom for
+$\aleph_1$ dense sets, whether the $\gamma\mathbb{N}$-space of a given sequence
+$(a_\alpha)$ is completely normal is decided by a chain condition on partial
+orders built from that sequence. Different sequences can give different answers:
+in ZFC there is a sequence whose space has a subspace, the natural numbers
+together with the successor ordinals, that is not normal, while in the model
+above another sequence gives a completely normal space. So in a model in which
+$X$ is completely normal for some tower, the answer might depend on the tower.
+No such model is known.
 
 ## What we tried
 
