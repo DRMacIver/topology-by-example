@@ -15,6 +15,6 @@ If $X \times Y$ is [discrete](../properties/discrete.md) and $Y$ is nonempty, th
 
 ## Proof
 
-Choose $y_0 \in Y$. The map $x \mapsto (x, y_0)$ is [an embedding of $X$ into $X \times Y$](first-factor-embeds-in-product.md), so $X$ is homeomorphic to a subspace of $X \times Y$. A subspace of a discrete space is discrete: every subset $A$ of the subspace $S$ equals $A \cap S$, with $A$ open in the space. $\blacksquare$
+Since $Y$ is nonempty, we may choose $y_0 \in Y$. The map $x \mapsto (x, y_0)$ is [an embedding of $X$ into $X \times Y$](first-factor-embeds-in-product.md), so $X$ is homeomorphic to a subspace of $X \times Y$. A subspace of a discrete space is discrete: every subset $A$ of the subspace $S$ equals $A \cap S$, with $A$ open in the space. $\blacksquare$
 
 The hypothesis that $Y$ is nonempty is needed: $X \times \emptyset$ is empty, and so discrete, whatever $X$ is.

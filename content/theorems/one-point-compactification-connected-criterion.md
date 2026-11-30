@@ -15,7 +15,7 @@ compact, open and closed is the empty set.
 
 ## Proof
 
-Recall that the open sets of $X^*$ are the open sets of $X$ and the sets
+The open sets of $X^*$ are the open sets of $X$ and the sets
 $\{\infty\} \cup (X \setminus K)$ with $K$ a closed compact subset of $X$; so the closed
 subsets of $X^*$ that do not contain $\infty$ are exactly the closed compact subsets of $X$.
 The space $X^*$ is nonempty, so it is connected exactly when its only subsets that are both
