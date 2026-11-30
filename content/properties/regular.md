@@ -24,11 +24,12 @@ $U \cap V = \emptyset$.
 Equivalently, every neighbourhood $W$ of a point $x$ contains a closed
 neighbourhood of $x$. Given $W$, take disjoint open sets $U \ni x$ and
 $V \supseteq X \setminus \operatorname{int} W$; then $\overline{U}$ is a closed
-neighbourhood of $x$ and $\overline{U} \subseteq X \setminus V \subseteq W$. Conversely, given $x \notin F$
-with $F$ closed, take a closed neighbourhood $C \subseteq X \setminus F$ of $x$;
-then $U = \operatorname{int} C$ and $V = X \setminus C$ will do.
+neighbourhood of $x$, and $\overline{U} \subseteq X \setminus V \subseteq W$.
+Conversely, given a closed set $F$ and $x \notin F$, the open set $X \setminus F$
+contains a closed neighbourhood $C$ of $x$; then $U = \operatorname{int} C$ and
+$V = X \setminus C$ are disjoint open sets containing $x$ and $F$.
 
 ## Conventions
 
-- Some authors call this property T₃ and use "regular" for regular T₁ spaces;
-  others use "regular" for this property and T₃ for regular T₁ spaces.
+- Some authors call this property T₃ and use "regular" for regular T₁ spaces.
+  Others use "regular" for this property and T₃ for regular T₁ spaces.

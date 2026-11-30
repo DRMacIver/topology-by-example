@@ -21,7 +21,7 @@ Let $X$ be regular and hereditarily Lindelöf.
 *Normal.* [Hereditarily Lindelöf spaces are Lindelöf](hereditarily-lindelof-implies-lindelof.md),
 and [regular Lindelöf spaces are normal](regular-lindelof-implies-normal.md).
 
-*Closed sets are G_δ.* Let $F$ be closed. By regularity, each $x \notin F$ has an
+*Closed sets are G_δ.* Let $F$ be closed. By the [equivalent form of regularity](../properties/regular.md), each $x \notin F$ has an
 open neighbourhood $O_x$ with $\overline{O_x} \cap F = \emptyset$. The $O_x$ have
 union $X \setminus F$, so, by the
 [equivalent form of hereditary Lindelöfness](../properties/hereditarily-lindelof.md),

@@ -11,10 +11,12 @@ references:
 
 The **one-point compactification** (Alexandroff compactification) $X^*$ of a space
 $X$ is the set $X \cup \{\infty\}$, for a new point $\infty \notin X$, in which a set
-$W$ is open if $W \cap X$ is open in $X$ and, in case $\infty \in W$, the set
-$X \setminus W$ is compact. Equivalently, the open sets are the open sets of $X$
-and the sets $\{\infty\} \cup (X \setminus K)$ with $K \subseteq X$ closed and
-compact. These sets form a topology. The traces on $X$ of a union or a finite
+$W$ is open exactly when $W \cap X$ is open in $X$ and, in case $\infty \in W$,
+the set $X \setminus W$ is compact. That is, the open sets are the open sets of
+$X$ and the sets $\{\infty\} \cup (X \setminus K)$ with $K \subseteq X$ closed
+and compact.
+
+These sets form a topology. The traces on $X$ of a union or a finite
 intersection of such sets are open in $X$. If a union contains $\infty$, some
 member $W$ does, and the complement in $X$ of the union is a closed subset of the
 compact set $X \setminus W$, hence compact. If a finite intersection contains

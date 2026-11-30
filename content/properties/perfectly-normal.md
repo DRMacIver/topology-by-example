@@ -43,5 +43,5 @@ $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
 ## Conventions
 
 - Some authors call this property perfectly T₄ and use "perfectly normal" for
-  perfectly normal T₁ spaces; perfectly normal T₁ spaces are also called T₆
+  perfectly normal T₁ spaces. Perfectly normal T₁ spaces are also called T₆
   spaces.

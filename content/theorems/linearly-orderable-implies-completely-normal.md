@@ -54,8 +54,9 @@ $z$ and $c$, it contains $a$ or $b$. This contradicts $M \cap (A \cup B) = \empt
 
 *Claim 3: every $a \in A$ has an open neighbourhood contained in $U$.* Since
 $a \notin \overline{B}$, there is a basic open set $O \ni a$ (an open interval, an
-open ray or $X$, all convex) with $O \cap B = \emptyset$. We show that at most one
-point of $C \cap O$ lies above $a$. Suppose that $c' < c$ are two of them. Then
+open ray or $X$, all convex) with $O \cap B = \emptyset$. First we show that at
+most one point of $C \cap O$ lies above $a$. Suppose that $c' < c$ are two of
+them. Then
 $[a, c] \subseteq O$ misses $B$.
 
 - Since $c' \in M \subseteq L$, it lies in some $C_{X \setminus A}(b')$ with

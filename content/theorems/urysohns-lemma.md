@@ -17,11 +17,13 @@ for every $b \in B$.
 
 ## Proof
 
-We use normality in the form: for every closed set $C$ and open set $W \supseteq C$
-there is an open set $U$ with $C \subseteq U \subseteq \overline{U} \subseteq W$
-(an [equivalent form of normality](../properties/normal.md)).
+We first choose a family of open sets indexed by the dyadic rationals, then define $f$ from
+it and check continuity. We use normality in the
+[equivalent form](../properties/normal.md): for every closed set $C$ and open set
+$W \supseteq C$ there is an open set $U$ with
+$C \subseteq U \subseteq \overline{U} \subseteq W$.
 
-*Construction of open sets.* Let $D_n = \{k / 2^n : 0 \le k \le 2^n\}$ and let
+*Step 1: there are open sets $U_r$ satisfying $(*)$.* Let $D_n = \{k / 2^n : 0 \le k \le 2^n\}$ and let
 $D = \bigcup_n D_n$ be the set of dyadic rationals in $[0, 1]$. We choose open
 sets $U_r$, $r \in D$, such that
 $$A \subseteq U_0, \qquad U_1 = X \setminus B, \qquad \overline{U_r} \subseteq U_s \text{ whenever } r < s \text{ in } D. \tag{$*$}$$
@@ -39,7 +41,7 @@ $r = t_0 < t_1 < \dots < t_m = s$; then
 $\overline{U_{t_0}} \subseteq U_{t_1} \subseteq \overline{U_{t_1}} \subseteq \dots \subseteq U_{t_m}$,
 which is $(*)$ on $D_{n+1}$. By induction the sets $U_r$, $r \in D$, satisfy $(*)$.
 
-*The function.* For $x \in X$ let $f(x)$ be the infimum of
+*Step 2: the function $f$.* For $x \in X$ let $f(x)$ be the infimum of
 $\{r \in D : x \in U_r\}$, and $f(x) = 1$ if this set is empty. Then
 $f(x) \in [0, 1]$, $f = 0$ on $A \subseteq U_0$, and $f = 1$ on $B$, since $B$ is
 disjoint from $U_1$ and so, by $(*)$, from every $U_r$. Two observations, for
@@ -50,9 +52,11 @@ $r \in D$:
    when $r < 1$; when $r = 1$ there is nothing to prove.
 2. If $x \notin U_r$, then $f(x) \ge r$. Indeed, if $x \in U_s$ with $s \in D$,
    then $s > r$: $s = r$ is excluded, and $s < r$ would give
-   $U_s \subseteq \overline{U_s} \subseteq U_r$.
+   $x \in U_s \subseteq \overline{U_s} \subseteq U_r$. So every element of
+   $\{s \in D : x \in U_s\}$ exceeds $r$, and $f(x) \ge r$ also when this set is
+   empty, since then $f(x) = 1$.
 
-*Continuity.* The sets $[0, a)$ with $0 < a \le 1$ and $(b, 1]$ with
+*Step 3: $f$ is continuous.* The sets $[0, a)$ with $0 < a \le 1$ and $(b, 1]$ with
 $0 \le b < 1$ form a subbase of the topology of $[0, 1]$, so it suffices to show
 that their preimages are open.
 
@@ -66,5 +70,5 @@ that their preimages are open.
   $x \notin \overline{U_s}$. Conversely, if $x \notin \overline{U_s}$ with
   $s > b$, then $x \notin U_s$, so $f(x) \ge s > b$ by observation 2.
 
-Both are unions of open sets. So $f$ is continuous, and it has the required
-values. $\blacksquare$
+Both are unions of open sets. So $f$ is continuous, and by Step 2 it has the
+required values. $\blacksquare$

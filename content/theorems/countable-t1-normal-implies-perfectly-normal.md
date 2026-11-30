@@ -16,7 +16,7 @@ Every [countable](../properties/countable.md) [normal](../properties/normal.md)
 
 ## Proof
 
-Let $F$ be closed. Each $X \setminus \{y\}$ is open, and
+The space is normal by hypothesis. Let $F$ be closed. Each $X \setminus \{y\}$ is open, and
 $F = \bigcap_{y \notin F} (X \setminus \{y\})$ is an intersection of countably
 many of them (if $F = X$, the empty intersection is $X$). So $F$ is a G_δ set.
 $\blacksquare$

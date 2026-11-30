@@ -25,5 +25,6 @@ $f : X \to [0, 1]$ with $f(x) = 0$ and $f(y) = 1$ for every $y \in F$.
 ## Conventions
 
 - Some authors call this property T₃½ and use "completely regular" for
-  completely regular T₀ spaces; others use T₃½ for completely regular T₁ spaces.
+  completely regular T₀ spaces. Others use "completely regular" for this property
+  and T₃½ for completely regular T₁ spaces.
 - A completely regular T₁ space is also called a *Tychonoff space*.

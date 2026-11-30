@@ -33,7 +33,8 @@ $\overline{U} \cap \overline{V} = \emptyset$.
 
 ## Conventions
 
-- Some authors call this property *completely Hausdorff*, and use "Urysohn" for
+- Some authors call this property *completely Hausdorff* and use "Urysohn" for
   the stronger property that for any two distinct points there is a continuous
   function $f : X \to [0, 1]$ with value $0$ at one and $1$ at the other.
-  Others use "completely Hausdorff" for that stronger property.
+  Others use "Urysohn" for the property defined above and "completely
+  Hausdorff" for that stronger property.

@@ -32,5 +32,5 @@ sets containing $A$ and $B$.
 
 ## Conventions
 
-- Some authors call this property T₄ and use "normal" for normal T₁ spaces;
-  others use T₄ for normal T₁ spaces.
+- Some authors call this property T₄ and use "normal" for normal T₁ spaces.
+  Others use "normal" for this property and T₄ for normal T₁ spaces.

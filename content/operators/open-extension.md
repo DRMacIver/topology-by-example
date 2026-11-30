@@ -9,13 +9,15 @@ references:
 ## Definition
 
 The **open extension** $X^+$ of a space $X$ is the set $X \cup \{p\}$, for a new
-point $p \notin X$, in which a set is open if it is empty or of the form
-$U \cup \{p\}$ with $U$ open in $X$. These sets form a topology: the empty set
-and $X \cup \{p\}$ are among them, a union of such sets is empty or contains $p$
-and has open trace on $X$, and so does a finite intersection. Equivalently, a set
-$W \subseteq X^+$ is open exactly when $W \cap X$ is open in $X$ and $p \in W$
-whenever $W$ is nonempty. In particular $\{p\} = \emptyset \cup \{p\}$ is open,
-and every open neighbourhood of a point $x \in X$ contains $p$.
+point $p \notin X$, in which a set is open exactly when it is empty or of the form
+$U \cup \{p\}$ with $U$ open in $X$. Equivalently, a set $W \subseteq X^+$ is
+open exactly when $W \cap X$ is open in $X$ and $p \in W$ whenever $W$ is
+nonempty. In particular $\{p\} = \emptyset \cup \{p\}$ is open, and every open
+neighbourhood of a point $x \in X$ contains $p$.
+
+These sets form a topology: the empty set and $X \cup \{p\}$ are among them, and a
+union or finite intersection of such sets is empty or contains $p$, with open
+trace on $X$.
 
 ## Notes
 

@@ -21,8 +21,8 @@ $x$ and $y$ we may assume that an open set $W$ contains $x$ but not $y$. The
 closed set $X \setminus W$ contains $y$ and not $x$, so by regularity there are
 disjoint open sets $U \ni x$ and $V \supseteq X \setminus W$; in particular
 $y \in V$. Since $V$ is open and disjoint from $U$, its closure $\overline{V}$ is
-disjoint from $U$. By regularity, in the form that every neighbourhood of a
-point contains a closed neighbourhood of it, there is an open $U'$ with
+disjoint from $U$. By the [equivalent form of regularity](../properties/regular.md) (every neighbourhood of a
+point contains a closed neighbourhood of it), there is an open $U'$ with
 $x \in U' \subseteq \overline{U'} \subseteq U$. Then $U'$ and $V$ are open
 neighbourhoods of $x$ and $y$ with $\overline{U'} \cap \overline{V} \subseteq
 U \cap \overline{V} = \emptyset$. $\blacksquare$

@@ -15,7 +15,7 @@ Every [regular](../properties/regular.md)
 ## Proof
 
 Let $F$ be closed and $x \notin F$, and let $K$ be a compact neighbourhood of
-$x$. By regularity, the neighbourhood $\operatorname{int} K \setminus F$ of $x$
+$x$. By the [equivalent form of regularity](../properties/regular.md), the neighbourhood $\operatorname{int} K \setminus F$ of $x$
 contains a closed neighbourhood $D$ of $x$. Then $D$ is a closed subset of the
 compact set $K$, so it is compact, and $D \cap F = \emptyset$.
 

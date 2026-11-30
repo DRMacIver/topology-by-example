@@ -55,4 +55,5 @@ completely normal exactly when every open subspace of $X$ is normal.
 
 - Completely normal spaces are also called *hereditarily normal*.
 - Some authors call this property T₅ and use "completely normal" for completely
-  normal T₁ spaces; others use T₅ for completely normal T₁ spaces.
+  normal T₁ spaces. Others use "completely normal" for this property and T₅ for
+  completely normal T₁ spaces.

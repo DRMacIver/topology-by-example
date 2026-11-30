@@ -20,8 +20,8 @@ $x$ has a countably compact neighbourhood. Then $X$ is
 
 Fix $x \in X$. Write $\overline{\{x\}} = \bigcap_n U_n$ with each $U_n$ open, and
 let $K$ be a countably compact neighbourhood of $x$. Each $U_n$ is an open set
-containing $x$, so by regularity it contains a closed neighbourhood $V_n$ of
-$x$. Put $W_n = K \cap V_0 \cap \dots \cap V_n$, a neighbourhood of $x$. We show
+containing $x$, so by the [equivalent form of regularity](../properties/regular.md) it contains a
+closed neighbourhood $V_n$ of $x$. Put $W_n = K \cap V_0 \cap \dots \cap V_n$, a neighbourhood of $x$. We show
 that the $W_n$ form a neighbourhood base at $x$.
 
 Suppose not: some open set $O \ni x$ contains no $W_n$. Choose

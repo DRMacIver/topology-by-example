@@ -21,7 +21,7 @@ Let $A$ and $B$ be disjoint closed sets. If one of them is empty, $\emptyset$
 and $X$ separate them; otherwise we argue as follows.
 
 *Countable covers.* For each $a \in A$ the open set $X \setminus B$ contains $a$,
-so by regularity there is an open $U_a \ni a$ with
+so by the [equivalent form of regularity](../properties/regular.md) there is an open $U_a \ni a$ with
 $\overline{U_a} \cap B = \emptyset$. The closed set $A$ is Lindelöf, as a closed
 subset of a Lindelöf space, so countably many $U_a$ cover it; list them, with
 repetitions, as $U_0, U_1, \dots$. In the same way there are open sets
