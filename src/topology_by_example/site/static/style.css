@@ -512,6 +512,15 @@ ul.lean-modules li { margin: 0.5rem 0; }
   .toggle { padding: 0.2rem 0.55rem; }
 }
 
+/* families of spaces: the family page's members, and their rows in the grid */
+section.member { border-top: 2px solid var(--rule-strong); margin-top: 2.5rem; padding-top: 0.5rem; }
+.family-members tr.differs th, .family-members tr.differs td { background: var(--surface-2); }
+.differs-mark, .witness-only { font-family: var(--sans); font-size: 0.8em; color: var(--muted); }
+table.matrix tr.family-row th { text-align: left; font-family: var(--sans); font-size: 0.85rem;
+  background: var(--surface-2); padding-top: 0.35rem; }
+table.matrix tr.member-row th[scope="row"] { padding-left: 1.25rem; }
+ul.family-members { margin-top: 0.25rem; }
+
 @media print {
   .site-header, .site-nav, .filters, .decide, .skip, .list-filter, .prev-next { display: none !important; }
   .layout { display: block; }

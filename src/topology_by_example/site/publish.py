@@ -56,7 +56,8 @@ def explained_open(v) -> bool:
 
 def lean_only(c: Content) -> Content:
     """A copy of ``c`` with only Lean-verified theorems, directly proved values and results about
-    spaces (and the explained open cells, which assert nothing)."""
+    spaces (and the explained open cells, which assert nothing), and Lean-verified values and results
+    of families (so a member takes from its family only what is Lean-verified)."""
     spaces = {
         sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items()
                                              if v.status == "lean" or explained_open(v)},
@@ -64,8 +65,13 @@ def lean_only(c: Content) -> Content:
         for sid, sp in c.spaces.items()
     }
     theorems = {tid: t for tid, t in c.theorems.items() if t.status == "lean"}
+    families = {
+        fid: dataclasses.replace(f, values={k: v for k, v in f.values.items() if v.status == "lean"},
+                                 results={k: r for k, r in f.results.items() if r.status == "lean"})
+        for fid, f in c.families.items()
+    }
     return dataclasses.replace(c, spaces=spaces, theorems=theorems, properties=dict(c.properties),
-                               slices=dict(c.slices), problems=list(c.problems))
+                               slices=dict(c.slices), problems=list(c.problems), families=families)
 
 
 @dataclass

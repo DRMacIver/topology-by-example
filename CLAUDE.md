@@ -318,7 +318,15 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
   not any proof cites them: semantics as for a general theorem, shown in a Results section of the
   space's page with an anchor and no page of their own, cited by link from any proof, never used by
-  the derivation), `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
+  the derivation), `families/<id>/` (parameterised families: `index.md` with the parameters, named
+  conditions on them with Lean-checked implications, and the Lean `binders` and `space`;
+  `values/<slug>.md`, a value for every parameter satisfying its `when` conditions; `results/`, as for a
+  space). A **member** is a space with `family`, `hypothesis` (conditions under which its whole row
+  holds) and `witness` (Lean terms for the parameters; its Lean type is the family's space there); it
+  inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
+  its own value files hold for the witness only (`content.witness_only`, `Cell.witness_only`), and the
+  generated check proves each inherited value for every parameter of the hypothesis and that the witness
+  satisfies it. Members are used wherever space ids are (slices, links, cross-ids). `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
   prose with the Lean declaration that proves it, cited by proofs but never used by the
   derivation; the generated check confirms the declaration and its standard axioms, the content
   checker that the prose says exactly what it says; or `characterisation`: every space satisfying its
@@ -439,7 +447,12 @@ impossible only if its example/theorems are Lean-verified; otherwise it is *expe
 not yet in Lean; nothing unformalised is linked) or *open* (no answer). `--strict` (for publishing a finished slice) fails if any row
 or cell is expected or open, except a row that is open because a recorded open problem asks about it. `--drafts` (local review only, never published) includes unformalised material,
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
-127.0.0.1 (serving the checkout). Pages list a space's main values and, in a **Facts** section, its positive facts
+127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition, the
+members' rows side by side with the differing properties marked, the family's results `r-<id>` and values `v-<id>`
+with proofs, then a section per member `m-<member>` holding everything a space page has, every id prefixed
+`m-<member>-`); members have no page, and every link to a member (or its values and results) goes to its section
+(`Site.href`, `Site.anchor`). The grid has a heading row per family above its members, the spaces list gives the
+family once with its members beneath, and search finds both. Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
 cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
 in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs. **Backlinks**
@@ -555,8 +568,13 @@ gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: 
   model of set theory.
 - **Subclass properties:** a property that only makes sense for a subclass of
   spaces is false outside that class.
-- **Parameter-dependent families** in the sources are to be split into separate
-  spaces (mechanism undecided).
+- **Parameter-dependent families** are families (`content/families/<id>/`): one page per family,
+  one grid row per *member* (a space with `family`, a `hypothesis` on the parameters under which its
+  whole row holds, and a Lean `witness`). Members are chosen to give each distinct row; nothing is
+  claimed about parameters no member covers, and the full range of parameters giving a row need
+  not be established. Values proved for the whole family (under conditions) are inherited by every
+  member whose hypothesis implies the conditions; a member's own values hold for its witness only,
+  and are marked so.
 - **Definitions** will be modernised, and new spaces may be needed as a result.
   - For now, and in formalisation work, use the source's definitions but
     explicitly call out every place they differ from modern usage.

@@ -41,6 +41,9 @@ properties/<id>.md
 spaces/<id>/index.md          the space
 spaces/<id>/<property-id>.md  a value we assert directly about the space (or an open question)
 spaces/<id>/results/<id>.md   a result about the space (its own theory; shown on its page)
+families/<id>/index.md        a parameterised family of spaces (its members are spaces/<id>/)
+families/<id>/values/<id>.md  a value for every member whose parameters satisfy given conditions
+families/<id>/results/<id>.md a result about the family (its own theory; shown on its page)
 operators/<id>.md
 theorems/<id>.md
 axioms/<id>.md
@@ -348,6 +351,124 @@ on a link to a result that does not exist. A publishing build shows only `lean` 
 another one is shown as plain text, and `--drafts` shows it labelled. Under a result that other
 prose cites, the site adds a "Used in" line listing those places. A general argument still
 belongs in a general theorem (see "Factoring").
+
+## Families of spaces: `families/<id>/`
+
+Many examples come in families with a parameter: the discrete topology on a set $X$, the cofinite
+topology, particular-point topologies, ordinal spaces. A **family** is a record of its own; its
+**members** are spaces of the grid, each standing for every parameter that satisfies its
+**hypothesis**. Different members may have different rows, but all go to the family's one page.
+Only enough parameters to give each distinct row are recorded; nothing is claimed about the
+parameters no member covers.
+
+### The family: `families/<id>/index.md`
+
+| field | |
+|---|---|
+| `name`, `aliases` | as for a space |
+| `parameters` | the parameters in words, one line, may carry TeX (`a set $X$`) |
+| `conditions` | named conditions on the parameters: a list of `{id, statement, lean, implies?, implies_proof?}`. `statement` is reader-facing (`"$X$ is uncountable"`); `lean` a proposition in the parameters (`Uncountable X`, `𝔠 ≤ #X`); `implies` lists conditions this one implies, each checked in Lean by `implies_proof`, a term in a context where this condition is the hypothesis `h_<id>` (hyphens as underscores; default `inferInstance`) |
+| `lean` | `null`, or `{binders, space, module?}`: `binders` the parameters as Lean binders (`"(X : Type u)"`, or `"(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"` when the family is a class of spaces), `space` the space as a Lean type in them (`CofiniteTopology X`, or just `X`), `module` (optional) where the family's theory is, for "See it in Lean". The parameters are the names of the explicit binders |
+| `references`, `forms` | as for a space (`forms.subject`: "a cofinite topology") |
+
+Body: the definition, then a description of the family as a whole (what all its spaces share, and
+how the parameters decide the rest).
+
+### Family values: `families/<id>/values/<slug>.md`
+
+A value that holds for **every** parameter satisfying the conditions `when`. Fields: `property` (a
+property id) and `value` (`true`/`false`), or `condition` (a side condition of `conditions.yaml`,
+such as `nonempty`) with `value: true`; `when` (condition ids of the family; absent: every
+parameter); `status`, `lean`, `lean_proof`, `sources`, `references` as for a value. With status
+`lean` the declaration proves the value at the family's space for every parameter satisfying
+`when`: the generated check states `example <binders> <when> : P (space) := <proof>`, each
+condition bound by name, `[h_<id> : C]` if it is a class applied to parameters and `(h_<id> : C)`
+otherwise; a named declaration is applied to the explicit (non-class) conditions in order, as an
+implication is, and a `lean_proof` may use the names (`⟨CofiniteTopology.joined h_continuum⟩`).
+Body: the proof, in terms of the parameters.
+
+### Family results: `families/<id>/results/<slug>.md`
+
+As a result about a space (`name`, `status`, `lean`, `axioms`, `order`, `sources`, `references`;
+body with `## Statement` and `## Proof`), plus `when`: the conditions it assumes. The statement
+says them ("Let $X$ be infinite. …") and must say exactly what the Lean declaration says, which is
+quantified over the parameters. Shown in the family page's Results section (anchor `r-<id>`); never
+used by the derivation; cited from prose by a link to the file.
+
+### Members: `spaces/<id>/index.md` with `family`
+
+A member is a space (it is used everywhere a space id is: slices' base and conditional spaces,
+links, cross-ids, problems' cells, the Lean check) with these extra fields:
+
+| field | |
+|---|---|
+| `family` | the family's id |
+| `hypothesis` | required: a list of the family's conditions (`[]` for none) under which the **whole row** holds: the row is a claim about every parameter satisfying it |
+| `witness` | a Lean term for each parameter (`{X: ℕ}`); the member's Lean type is the family's `space` at the witness (so a member gives no `lean.type`; `lean` may only give `{module}`, where the witness's own Lean is) |
+| `witness_proofs` | optional: a Lean term proving that the witness satisfies a condition of the hypothesis (default `inferInstance`) |
+
+`construction` must be `base`. Its name and body describe the member: a display name ("Cofinite
+topology on the real line"), a definition (which may say which spaces it stands for) and a
+description.
+
+**What a member's row means, and the two forms of a value.** The member *inherits* every family
+value whose `when` its hypothesis implies (through the conditions' `implies`, Lean-checked):
+`content.inherited_values` (and `inherited_conditions` for side conditions). An inherited value is
+asserted for the member's row exactly as a value file is (its `Derivation` is asserted and records
+the family value, `family: <family>/<id>`); everything else in the row follows by the theorems,
+which hold of every space, so a value that rests only on inherited values and on side conditions the
+family establishes holds **for every parameter satisfying the hypothesis**. A member may also have
+value files of its own (`spaces/<id>/<property>.md`, and `conditions` and results of its own): those
+are proved **for the witness only**, and so is every value resting on one. `content.witness_only`
+computes which values of a member's row are shown for the witness only; the grid's cells carry it
+(`Cell.witness_only`; `witness_only: true` in `grid --format json`, counted in the totals), and the
+site marks them ("shown for this example only"). A member's own value file for a property its family
+already gives is an error, and so is a member to which two family values for the same property (or
+condition) apply: make their conditions exclusive.
+
+**The grid rule** applies to each member and to nothing else in the parameter space: a member's row
+must be settled like any space's, by inherited values, values of its own, or `value: unknown`.
+
+**The Lean check.** For each family: the space is a topological space in the parameters; each
+implication between conditions; each Lean-verified value under its conditions; each result's
+declaration exists and uses only the standard axioms. For each member: the witness satisfies the
+family's instance binders and each condition of its hypothesis (by `witness_proofs` or instance
+search); and **each inherited value holds for every parameter satisfying the member's hypothesis**,
+stated under the hypothesis and proved by deriving the value's conditions from it through the
+implications (`have h_<id> : C := <implies_proof>`) and applying the value's proof. A member's own
+values are checked at its Lean type, as any space's.
+
+**Sources.** A member carries its own cross-ids (π-Base ids, book example numbers), and source
+comparison, the pinned differences and the book–π-Base crosswalk treat it as any space.
+
+**The site.** One page per family (`families/<id>.html`): the definition and description, the
+members' rows side by side (properties where they differ marked), the family's results (`r-<id>`)
+and values with their proofs (`v-<id>`), then a section per member (`m-<member>`), with what is
+specific to it: the hypothesis, its description, facts, results, its table of properties with
+reasons, and the proofs (every id prefixed: `m-<member>-p-<property>`). Members have no page of their
+own: every link to a member, or to one of its values or results, goes to its section of the family
+page. The grid shows a heading row for each family above its members, the spaces list lists the
+family once with its members beneath, and search finds both. A publishing build lists a family when
+it lists one of its members, and shows only its Lean-verified values and results.
+
+### Adding a family or a member
+
+1. Write `families/<id>/index.md`: the parameters, the conditions on them that the members' rows
+   need (with `implies` where one implies another), the Lean `binders` and `space` (a type former
+   such as Mathlib's `CofiniteTopology X`, or a class of spaces as `[DiscreteTopology X]` binders
+   with `space: X`), the definition and description.
+2. State in Lean, quantified over the parameters, what holds for the whole family or under a
+   condition (under `lean/TopologyByExample/Theorems/` for a family's general theory). Record each
+   value the rows need as `values/<slug>.md` with its `when`, and each result of interest as
+   `results/<slug>.md`. Prefer the weakest conditions the proof needs, so that more members inherit.
+3. For each distinct row wanted, add a member `spaces/<id>/index.md` with `family`, the
+   `hypothesis` (the conditions under which its whole row holds; check that every value it needs is
+   given by a family value its hypothesis implies), the `witness` (and `witness_proofs` where
+   instance search cannot prove a condition at the witness), cross-ids and a description. Only what
+   is genuinely about the witness goes in the member's own value files (marked on the site as shown
+   for the example only).
+4. Settle the grid rule for each member (`content check`), regenerate the Lean check
+   (`tools/gen_content_check.py`) and `lake build`.
 
 ## The grid rule
 

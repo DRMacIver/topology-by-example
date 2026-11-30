@@ -70,12 +70,8 @@ theorem not_t2Space : ¬T2Space (CofiniteTopology ℕ) :=
 
 /-- The neighbourhood filter of a point in the cofinite topology on `ℕ` is countably
 generated. -/
-instance firstCountableTopology : FirstCountableTopology (CofiniteTopology ℕ) where
-  nhds_generated_countable x := by
-    rw [CofiniteTopology.nhds_eq]
-    have : (cofinite : Filter (CofiniteTopology ℕ)).IsCountablyGenerated :=
-      HasCountableBasis.isCountablyGenerated ⟨hasBasis_cofinite, Countable.ofPred_finite⟩
-    infer_instance
+instance firstCountableTopology : FirstCountableTopology (CofiniteTopology ℕ) :=
+  TopologyByExample.CofiniteTopology.firstCountableTopology
 
 /-- The cofinite topology on `ℕ` is second countable: it is countable and first countable. -/
 theorem secondCountableTopology : SecondCountableTopology (CofiniteTopology ℕ) := inferInstance
@@ -101,12 +97,8 @@ theorem tendsto_of_injective {u : ℕ → CofiniteTopology ℕ} (hu : Function.I
 
 /-- Every continuous map from the cofinite topology on `ℕ` to a Hausdorff space is constant. -/
 theorem eq_of_continuous {Y : Type*} [TopologicalSpace Y] [T2Space Y]
-    {f : CofiniteTopology ℕ → Y} (hf : Continuous f) (x y : CofiniteTopology ℕ) : f x = f y := by
-  by_contra hne
-  obtain ⟨U, V, hU, hV, hxU, hyV, hUV⟩ := t2_separation hne
-  obtain ⟨z, hzU, hzV⟩ :=
-    nonempty_inter (hU.preimage hf) (hV.preimage hf) ⟨x, hxU⟩ ⟨y, hyV⟩
-  exact hUV.le_bot ⟨hzU, hzV⟩
+    {f : CofiniteTopology ℕ → Y} (hf : Continuous f) (x y : CofiniteTopology ℕ) : f x = f y :=
+  TopologyByExample.CofiniteTopology.eq_of_continuous hf x y
 
 /-! ### Connectedness and paths -/
 
@@ -117,8 +109,8 @@ theorem locallyConnectedSpace : LocallyConnectedSpace (CofiniteTopology ℕ) :=
 
 /-- The cofinite topology on `ℕ` is not path connected: not every two points are joined by a
 path. -/
-theorem not_forall_joined : ¬∀ x y : CofiniteTopology ℕ, Joined x y := fun h ↦
-  absurd (h (CofiniteTopology.of 0) (CofiniteTopology.of 1)).eq_of_countable (by simp)
+theorem not_forall_joined : ¬∀ x y : CofiniteTopology ℕ, Joined x y :=
+  TopologyByExample.CofiniteTopology.not_forall_joined
 
 /-- The cofinite topology on `ℕ` is not a path-connected space. -/
 theorem not_pathConnectedSpace : ¬PathConnectedSpace (CofiniteTopology ℕ) := fun h ↦

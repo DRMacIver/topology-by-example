@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% import "_macros.html" as m with context %}
+{% set f = rec %}
+{% block title %}{{ site.plain("family", rid) }}{% endblock %}
+{% block main %}
+{{ m.crumb("spaces/index.html", "Spaces") }}
+<h1>{{ site.name("family", rid) }}</h1>
+{% if f.aliases %}<p class="aliases">Also: {% for a in f.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+<dl class="facts">
+  <div><dt>One space for each choice of</dt><dd>{{ site.renderer.inline(f.parameters, "family " ~ rid) }}</dd></div>
+  <div><dt>In the grid</dt><dd>{% for sid in site.members(rid) %}<a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>
+</dl>
+{% if site.lean_href("family", rid, root) %}<p class="see-lean-line">{{ site.see_lean("family", rid, root) }}</p>{% endif %}
+
+<div class="prose">
+{{ site.body(f.body, f.path, root) }}
+</div>
+
+{% set ms = site.members(rid) %}
+<section aria-labelledby="members-h">
+  <h2 id="members-h">The spaces of the family in the grid</h2>
+  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Rows where they differ are marked.</p>
+  {{ m.legend() }}
+  <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
+  <table class="detail family-members">
+    <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
+    <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col"><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a><br><span class="muted">{{ site.hypothesis_html(sid, root) }}</span></th>{% endfor %}</tr></thead>
+    <tbody>
+    {% for p, cells, differs in site.family_members_table(rid) %}
+      <tr{% if differs %} class="differs"{% endif %}><th scope="row">{{ site.link("property", p, root) }}{% if differs %} <span class="differs-mark">(differs)</span>{% endif %}</th>
+      {% for cell in cells %}<td><a href="#{{ site.anchor(cell.space, 'p-' ~ p) }}">{{ site.value_html(cell.value) }}</a>{{ site.witness_only_html(cell) }}</td>{% endfor %}</tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+</section>
+
+{% if f.results %}
+<section aria-labelledby="results-h">
+  <h2 id="results-h">Results</h2>
+  {% for r in f.results.values() %}{% set a = site.result_anchor(r.id) %}
+  <section class="result-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
+    <h3 id="{{ a }}-h">{{ site.result_name(r) }} {{ site.draft_html(r.status) }}</h3>
+    {% if r.when %}<p class="how">When {{ site.when_html(rid, r.when) }}.</p>{% endif %}
+    {% if r.axioms %}<p class="how">Assumes {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %} and {% endif %}{% endfor %}.</p>{% endif %}
+    {% if site.lean_href("result", r.key, root) %}<p class="how">{{ site.see_lean("result", r.key, root) }}</p>{% endif %}
+    <div class="prose">{{ site.body(r.body, r.path, root, shift=2) }}</div>
+    {{ m.used_in(site.citations("result", r.key), rid) }}
+    {{ m.proof_references(r) }}
+  </section>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% if f.values %}
+<section aria-labelledby="values-h">
+  <h2 id="values-h">Properties of every space of the family</h2>
+  {% for v in f.values.values() %}{% set a = site.family_value_anchor(v.id) %}
+  <section class="cell-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
+    <h3 id="{{ a }}-h">{{ site.family_value_heading(v, root) }} {{ site.draft_html(v.status) }}</h3>
+    {% if site.lean_href("family-value", v.key, root) %}<p class="how">{{ site.see_lean("family-value", v.key, root) }}</p>{% endif %}
+    <div class="prose">{{ site.body(v.body, v.path, root, shift=2) }}</div>
+    {{ m.proof_references(v) }}
+  </section>
+  {% endfor %}
+</section>
+{% endif %}
+
+{% for sid in ms %}
+<section class="member" id="{{ site.anchor(sid) }}" aria-labelledby="{{ site.anchor(sid) }}-h">
+  <h2 id="{{ site.anchor(sid) }}-h">{{ site.name("space", sid) }}</h2>
+  {% with rid=sid, sp=site.c.spaces[sid] %}{% include "_space_body.html" %}{% endwith %}
+</section>
+{% endfor %}
+{{ m.references(f) }}
+{% endblock %}

@@ -59,6 +59,7 @@ _IDENT_START = re.compile(r"[^\s:({\[⦃]")
 _LABEL = re.compile(r"^-- ([a-z0-9]+(?:-[a-z0-9]+)*)(?:: (.*))?$")
 _VALUE_LABEL = re.compile(r"^([a-z0-9]+(?:-[a-z0-9]+)*) = ")
 _CASE_LABEL = re.compile(r"^-- Case ([0-9]+) of ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
+_FAMILY_VALUE_LABEL = re.compile(r"^-- Family value ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 _RESULT_LABEL = re.compile(r"^-- Result ([a-z0-9]+(?:-[a-z0-9]+)*/[a-z0-9]+(?:-[a-z0-9]+)*)(?:: .*)?$")
 
 
@@ -371,7 +372,8 @@ def parse_module(text: str, name: str, path: str) -> Module:
             if full:
                 anchor = anchor_for(full, line)
             elif subject:
-                prefix = {"result": "check-result-", "case": "check-case-"}.get(subject[0], "check-")
+                prefix = {"result": "check-result-", "case": "check-case-",
+                  "family-value": "check-family-value-"}.get(subject[0], "check-")
                 anchor = anchor_for(prefix + subject[1].replace("/", "--"), line)
             else:
                 anchor = anchor_for(f"l{line}", line)
@@ -402,6 +404,9 @@ def _subject(label: str) -> tuple[str, str] | None:
     space or operator; ids are unique across kinds), "space: property = value", or "Result
     space/result: …" (a result about a space), or "Case k of space/property: …" (a case of an
     independent value, subject ``("case", "space/property/k")``)."""
+    fv = _FAMILY_VALUE_LABEL.match(label)
+    if fv:
+        return ("family-value", fv.group(1))
     k = _CASE_LABEL.match(label)
     if k:
         return ("case", f"{k.group(2)}/{k.group(1)}")

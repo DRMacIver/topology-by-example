@@ -1,14 +1,16 @@
 ---
 name: Cofinite topology on the real line
 aliases: [finite complement topology on an uncountable set, cofinite topology on ℝ]
+family: cofinite-topology
+hypothesis: [continuum]
+witness: {X: ℝ}
+witness_proofs:
+  continuum: TopologyByExample.CofiniteReal.continuum_le
 cross_ids:
   steen-seebach: [19]
   pi-base: S000016
 construction: base
-conditions:
-  - {condition: nonempty, status: lean, lean: instance}
 lean:
-  type: CofiniteTopology ℝ
   module: TopologyByExample.Spaces.CofiniteReal
 references:
   - {source: steen-seebach-2e, locator: "Example 19", note: "as the finite complement topology on an uncountable set"}
@@ -18,24 +20,26 @@ forms:
 ## Definition
 
 The **cofinite topology** on $\mathbb{R}$ has as open sets $\emptyset$ and the
-sets $U \subseteq \mathbb{R}$ with $\mathbb{R} \setminus U$ finite. These form a
-topology: a union of such sets is empty or contains one of them, and the
-complement of an intersection of two of them is the union of their two finite
-complements. The closed sets are the finite sets and $\mathbb{R}$ itself.
+sets $U \subseteq \mathbb{R}$ with $\mathbb{R} \setminus U$ finite. Everything
+said here holds equally for the cofinite topology on any set of at least the
+cardinality of the continuum.
 
 ## Description
 
-Every singleton is closed, so the space is [T₁](t1.md), but
-[any two nonempty open sets meet](results/open-sets-meet.md), so it is
-[not Hausdorff](t2.md). It is [compact](compact.md),
-[separable](separable.md) and [sequentially compact](sequentially-compact.md),
+Every singleton is closed, so the space is [T₁](../../families/cofinite-topology/values/t1.md), but
+[any two nonempty open sets meet](../../families/cofinite-topology/results/open-sets-meet.md), so it is
+[not Hausdorff](../../families/cofinite-topology/values/not-hausdorff.md). It is
+[compact](../../families/cofinite-topology/values/compact.md),
+[separable](../../families/cofinite-topology/values/separable.md) and
+[sequentially compact](../../families/cofinite-topology/values/sequentially-compact.md),
 but, unlike the cofinite topology on the natural numbers,
-[not first countable](first-countable.md), since $\mathbb{R}$ is uncountable.
+[not first countable](../../families/cofinite-topology/values/not-first-countable.md), since $\mathbb{R}$ is uncountable.
 
-[Every injective map from a T₁ space into it is continuous](results/injective-maps-continuous.md),
+[Every injective map from a T₁ space into it is continuous](../../families/cofinite-topology/results/injective-maps-continuous.md),
 so any injection of $[0, 1]$ is a path. As a consequence the space is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md):
-indeed [every nonempty open set is path connected](results/open-sets-path-connected.md).
+[path connected](../../families/cofinite-topology/values/path-connected.md) and
+[locally path connected](../../families/cofinite-topology/values/locally-path-connected.md):
+indeed [every nonempty open set is path connected](../../families/cofinite-topology/results/open-sets-path-connected.md).
 The cofinite topology on the natural numbers is connected and locally connected
 but not path connected; here the larger cardinality supplies the paths. Being
 path connected and not Hausdorff, the space is not totally disconnected. Indeed

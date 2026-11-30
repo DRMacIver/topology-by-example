@@ -56,13 +56,14 @@ So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.p
 
 from __future__ import annotations
 
+import re
 import sys
 from pathlib import Path
 from typing import Any
 
 from . import REPO_ROOT
 from .content import (CONTENT_DIR, Content, Theorem, induced_clauses, load_content, mathlib_declarations,
-                      validate_content)
+                      substitute, validate_content)
 from .mathlib_crosswalk import CLASS_EXPR_RE, LEAN_DIR, _substitute_x, _wrap
 
 GENERATED = LEAN_DIR / "TopologyByExample" / "Generated" / "ContentCheck.lean"
@@ -102,6 +103,9 @@ David R. MacIver, who reviews it and is responsible for it.
 
 -- Generated lines are not wrapped.
 set_option linter.style.longLine false
+-- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
+-- refer to them, whether or not a given proof does.
+set_option linter.unusedVariables false
 
 universe u v
 
@@ -282,6 +286,9 @@ class _ValueProver:
         d = self.row.derivations[prop]
         name = f"v_{_ident(prop)}"
         if d.asserted:
+            if d.family is not None:
+                raise ValueError(f"{self.sid}/{prop}: taken from the family value {d.family}; a characterisation "
+                                 "listing a member of a family is not supported yet")
             v = self.sp.values[prop]
             if v.status != "lean":
                 raise ValueError(f"{self.sid}/{prop}: not Lean-verified")
@@ -371,6 +378,114 @@ def _case(c: Content, cs, prop: str, ty: str) -> list[str]:
     return [f"example : {hyps} → ({_lit(c, prop, cs.value, ty)}) :=", f"    {_proof(cs.lean, cs.lean_proof)}"]
 
 
+#: A family condition that is a type class applied to parameters (``Countable X``): bound as an
+#: instance; anything else (``𝔠 ≤ #X``) as an explicit hypothesis.
+FAMILY_CLASS_RE = re.compile(r"^[A-Z][\w.]*( [\w.]+)+$")
+
+
+def _cond_name(cid: str) -> str:
+    return "h_" + _ident(cid)
+
+
+def _cond_binder(f, cid: str) -> str:
+    e = f.conditions[cid].lean
+    return f"[{_cond_name(cid)} : {e}]" if FAMILY_CLASS_RE.match(e) else f"({_cond_name(cid)} : {e})"
+
+
+def _family_value_stmt(c: Content, f, v) -> str:
+    """A family value's statement at the family's space (in the family's parameters)."""
+    space = f.lean["space"]
+    if v.property is not None:
+        return _lit(c, v.property, v.value, space)
+    return _substitute_x(c.conditions[v.condition].lean, space)
+
+
+def _family_value_proof(f, v) -> str:
+    """A family value's proof: its declaration applied to the explicit (non-class) conditions of
+    ``when``, in order, by name; or its ``lean_proof``; or instance search."""
+    proof = _proof(v.lean, v.lean_proof)
+    if v.lean_proof is None and v.lean != "instance":
+        explicit = [_cond_name(x) for x in v.when if not FAMILY_CLASS_RE.match(f.conditions[x].lean)]
+        proof = " ".join([proof] + explicit)
+    return proof
+
+
+def _family_lines(c: Content, f) -> list[str]:
+    """A family: its space is a topological space; each implication between its conditions holds;
+    each Lean-verified value holds for every parameter satisfying its conditions; each result's
+    declaration exists and uses only the standard axioms."""
+    b = f.lean["binders"]
+    out = [f"-- {f.id}: {f.name}",
+           f"noncomputable example {b} : TopologicalSpace ({f.lean['space']}) := inferInstance"]
+    for cid, fc in f.conditions.items():
+        for y in fc.implies:
+            out.append(f"-- Implication in {f.id}: {cid} implies {y}")
+            out.append(f"example {b} {_cond_binder(f, cid)} : {f.conditions[y].lean} :=")
+            out.append(f"    {fc.implies_proof or 'inferInstance'}")
+    for v in f.values.values():
+        if v.status != "lean":
+            out.append(f"-- {v.key}: status {v.status}")
+            continue
+        when = " ".join(_cond_binder(f, x) for x in v.when)
+        out.append(f"-- Family value {v.key}: {v.subject} = {str(v.value).lower()}"
+                   + (f" when {', '.join(v.when)}" if v.when else ""))
+        out.append(f"example {b}{' ' + when if when else ''} :")
+        out.append(f"    {_family_value_stmt(c, f, v)} :=")
+        out.append(f"    {_family_value_proof(f, v)}")
+    for r in f.results.values():
+        if r.status != "lean":
+            continue
+        out.append(f"-- Result {r.key}: {r.name}")
+        out += [f"noncomputable example := @{r.lean}", f"assert_standard_axioms {r.lean}"]
+    return out
+
+
+def _member_lines(c: Content, sid: str) -> list[str]:
+    """A member of a family: the witness satisfies the family's instance binders and each condition
+    of the hypothesis (by ``witness_proofs`` or instance search); and every value it takes from the
+    family holds for **every** parameter satisfying the member's hypothesis, by deriving the
+    value's conditions from the hypothesis through the family's implications and applying the
+    value's proof."""
+    from .content import applicable_family_values, condition_closure
+
+    sp = c.spaces[sid]
+    f = c.families[sp.family]
+    b = f.lean["binders"]
+    out = [f"-- member {sid} of {f.id}: hypothesis {', '.join(sp.hypothesis) or '(none)'}; witness "
+           + ", ".join(f"{k} := {v}" for k, v in sp.witness.items())]
+    for inst in re.findall(r"\[([^\]]+)\]", b):
+        e = inst.split(":", 1)[1] if re.match(r"^\s*\w+\s*:", inst) else inst
+        out.append(f"noncomputable example : {substitute(e.strip(), sp.witness)} := inferInstance")
+    for cid in sp.hypothesis:
+        out.append(f"example : {substitute(f.conditions[cid].lean, sp.witness)} :=")
+        out.append(f"    {sp.witness_proofs.get(cid, 'inferInstance')}")
+    closure = condition_closure(f, sp.hypothesis)
+    hyp = " ".join(_cond_binder(f, x) for x in sp.hypothesis)
+    for v in applicable_family_values(c, sid):
+        if v.status != "lean":
+            continue
+        # the conditions the value needs, with what they are derived from, parents first
+        need: list[str] = []
+
+        def add(x: str) -> None:
+            if x in need or closure.get(x) is None:
+                return
+            add(closure[x])
+            need.append(x)
+
+        for x in v.when:
+            add(x)
+        out.append(f"-- {sid}: {v.subject} = {str(v.value).lower()}, from {v.key}, for every parameter of the "
+                   "hypothesis")
+        out.append(f"example {b}{' ' + hyp if hyp else ''} :")
+        out.append(f"    {_family_value_stmt(c, f, v)} := by")
+        for x in need:
+            parent = f.conditions[closure[x]]
+            out.append(f"  have {_cond_name(x)} : {f.conditions[x].lean} := {parent.implies_proof or 'inferInstance'}")
+        out.append(f"  exact {_family_value_proof(f, v)}")
+    return out
+
+
 def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check file for (valid) content. Deterministic."""
     imports = ["public import Mathlib"]
@@ -449,6 +564,22 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
         lines.append(f"-- {sid}")
         # `noncomputable`: a space's topology may be defined noncomputably (e.g. from ℝ).
         lines.append(f"noncomputable example : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance")
+
+    lines += ["", "/-! ## Families: each space is a topological space in the parameters; the implications "
+              "between the conditions on the parameters; each value for every parameter satisfying its conditions; "
+              "the results' declarations -/", ""]
+    for fid, f in c.families.items():
+        if f.lean is None:
+            lines.append(f"-- family {fid}: no Lean form")
+            continue
+        lines += _family_lines(c, f)
+
+    lines += ["", "/-! ## Members of families: the witness satisfies the hypothesis, and each value taken from the "
+              "family holds for every parameter satisfying the hypothesis -/", ""]
+    for sid, sp in c.spaces.items():
+        if sp.family is None or sp.family not in c.families or c.families[sp.family].lean is None:
+            continue
+        lines += _member_lines(c, sid)
 
     lines += ["", "/-! ## Theorems with status `lean` -/", ""]
     for tid, t in c.theorems.items():
