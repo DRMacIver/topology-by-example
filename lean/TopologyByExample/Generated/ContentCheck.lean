@@ -92,6 +92,9 @@ David R. MacIver, who reviews it and is responsible for it.
 
 -- Generated lines are not wrapped.
 set_option linter.style.longLine false
+-- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
+-- refer to them, whether or not a given proof does.
+set_option linter.unusedVariables false
 
 universe u v
 
@@ -813,6 +816,323 @@ noncomputable example : TopologicalSpace unitInterval := inferInstance
 -- vaughan-space
 noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := inferInstance
 
+/-! ## Families: each space is a topological space in the parameters; the implications between the conditions on the parameters; each value for every parameter satisfying its conditions; the results' declarations -/
+
+-- cofinite-topology: Cofinite topologies
+noncomputable example (X : Type u) : TopologicalSpace (CofiniteTopology X) := inferInstance
+-- Implication in cofinite-topology: uncountable implies infinite
+example (X : Type u) [h_uncountable : Uncountable X] : Infinite X :=
+    inferInstance
+-- Implication in cofinite-topology: continuum implies uncountable
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) : Uncountable X :=
+    TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+-- Family value cofinite-topology/compact: compact = true
+example (X : Type u) :
+    CompactSpace (CofiniteTopology X) :=
+    inferInstance
+-- Family value cofinite-topology/connected: connected = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    PreconnectedSpace (CofiniteTopology X) :=
+    inferInstance
+-- Family value cofinite-topology/locally-connected: locally-connected = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    LocallyConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.CofiniteTopology.locallyConnectedSpace
+-- Family value cofinite-topology/locally-path-connected: locally-path-connected = true when continuum
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    LocallyPathConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.CofiniteTopology.locallyPathConnectedSpace h_continuum
+-- Family value cofinite-topology/nonempty: nonempty = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    Nonempty (CofiniteTopology X) :=
+    inferInstance
+-- Family value cofinite-topology/not-first-countable: first-countable = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(FirstCountableTopology (CofiniteTopology X)) :=
+    TopologyByExample.CofiniteTopology.not_firstCountableTopology
+-- Family value cofinite-topology/not-hausdorff: t2 = false when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    ¬(T2Space (CofiniteTopology X)) :=
+    TopologyByExample.CofiniteTopology.not_t2Space
+-- Family value cofinite-topology/not-path-connected: path-connected = false when countable, infinite
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology X)) :=
+    fun h ↦ TopologyByExample.CofiniteTopology.not_forall_joined h.joined
+-- Family value cofinite-topology/path-connected: path-connected = true when continuum
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.PathPreconnectedSpace (CofiniteTopology X) :=
+    ⟨TopologyByExample.CofiniteTopology.joined h_continuum⟩
+-- Family value cofinite-topology/second-countable: second-countable = true when countable
+example (X : Type u) [h_countable : Countable X] :
+    SecondCountableTopology (CofiniteTopology X) :=
+    TopologyByExample.CofiniteTopology.secondCountableTopology
+-- Family value cofinite-topology/separable: separable = true when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    TopologicalSpace.SeparableSpace (CofiniteTopology X) :=
+    TopologyByExample.CofiniteTopology.separableSpace
+-- Family value cofinite-topology/sequentially-compact: sequentially-compact = true
+example (X : Type u) :
+    SeqCompactSpace (CofiniteTopology X) :=
+    TopologyByExample.CofiniteTopology.seqCompactSpace
+-- Family value cofinite-topology/t1: t1 = true
+example (X : Type u) :
+    T1Space (CofiniteTopology X) :=
+    inferInstance
+-- Result cofinite-topology/open-sets-meet: Any two nonempty open sets meet
+noncomputable example := @TopologyByExample.CofiniteTopology.nonempty_inter
+assert_standard_axioms TopologyByExample.CofiniteTopology.nonempty_inter
+-- Result cofinite-topology/every-subset-compact: Every subset is compact
+noncomputable example := @TopologyByExample.CofiniteTopology.isCompact
+assert_standard_axioms TopologyByExample.CofiniteTopology.isCompact
+-- Result cofinite-topology/infinite-sets-dense: Every infinite subset is dense
+noncomputable example := @TopologyByExample.CofiniteTopology.dense_of_infinite
+assert_standard_axioms TopologyByExample.CofiniteTopology.dense_of_infinite
+-- Result cofinite-topology/injective-maps-continuous: Injective maps from T₁ spaces are continuous
+noncomputable example := @TopologyByExample.CofiniteTopology.continuous_of_injective
+assert_standard_axioms TopologyByExample.CofiniteTopology.continuous_of_injective
+-- Result cofinite-topology/finite-fibres-converge: A sequence taking each value finitely often converges to every point
+noncomputable example := @TopologyByExample.CofiniteTopology.tendsto_of_finite_preimage_singleton
+assert_standard_axioms TopologyByExample.CofiniteTopology.tendsto_of_finite_preimage_singleton
+-- Result cofinite-topology/injective-sequences-converge-everywhere: An injective sequence converges to every point
+noncomputable example := @TopologyByExample.CofiniteTopology.tendsto_of_injective
+assert_standard_axioms TopologyByExample.CofiniteTopology.tendsto_of_injective
+-- Result cofinite-topology/maps-to-hausdorff-constant: Continuous maps to Hausdorff spaces are constant
+noncomputable example := @TopologyByExample.CofiniteTopology.eq_of_continuous
+assert_standard_axioms TopologyByExample.CofiniteTopology.eq_of_continuous
+-- Result cofinite-topology/path-components-points: Path components are single points
+noncomputable example := @TopologyByExample.CofiniteTopology.pathComponent_eq_singleton
+assert_standard_axioms TopologyByExample.CofiniteTopology.pathComponent_eq_singleton
+-- Result cofinite-topology/open-sets-path-connected: Nonempty open sets are path connected
+noncomputable example := @TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
+assert_standard_axioms TopologyByExample.CofiniteTopology.isPathConnected_of_isOpen
+-- discrete-spaces: Discrete spaces
+noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (X) := inferInstance
+-- Implication in discrete-spaces: uncountable implies infinite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] : Infinite X :=
+    inferInstance
+-- Family value discrete-spaces/countable: countable = true when countable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
+    Countable X :=
+    inferInstance
+-- Family value discrete-spaces/discrete: discrete = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    DiscreteTopology X :=
+    inferInstance
+-- Family value discrete-spaces/infinite: finite = false when infinite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
+    ¬(Finite X) :=
+    Infinite.not_finite
+-- Family value discrete-spaces/nonempty: nonempty = true when infinite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
+    Nonempty X :=
+    inferInstance
+-- Family value discrete-spaces/uncountable: countable = false when uncountable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) :=
+    not_countable
+-- indiscrete-spaces: Indiscrete spaces
+noncomputable example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] : TopologicalSpace (X) := inferInstance
+-- Family value indiscrete-spaces/finite: finite = true when finite
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] :
+    Finite X :=
+    inferInstance
+-- Family value indiscrete-spaces/indiscrete: indiscrete = true
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    IndiscreteTopology X :=
+    inferInstance
+-- Family value indiscrete-spaces/nonempty: nonempty = true when nontrivial
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X :=
+    inferInstance
+-- Family value indiscrete-spaces/nontrivial: subsingleton = false when nontrivial
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) :=
+    not_subsingleton X
+-- Result indiscrete-spaces/open-sets: The open sets
+noncomputable example := @TopologyByExample.IndiscreteTopology.isOpen_iff
+assert_standard_axioms TopologyByExample.IndiscreteTopology.isOpen_iff
+-- Result indiscrete-spaces/every-map-continuous: Every map into the space is continuous
+noncomputable example := @TopologyByExample.IndiscreteTopology.continuous
+assert_standard_axioms TopologyByExample.IndiscreteTopology.continuous
+-- Result indiscrete-spaces/every-sequence-converges: Every sequence converges to every point
+noncomputable example := @TopologyByExample.IndiscreteTopology.tendsto
+assert_standard_axioms TopologyByExample.IndiscreteTopology.tendsto
+
+/-! ## Members of families: the witness satisfies the hypothesis, and each value taken from the family holds for every parameter satisfying the hypothesis -/
+
+-- member cofinite-naturals of cofinite-topology: hypothesis countable, infinite; witness X := ℕ
+example : Countable ℕ :=
+    inferInstance
+example : Infinite ℕ :=
+    inferInstance
+-- cofinite-naturals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    CompactSpace (CofiniteTopology X) := by
+  exact inferInstance
+-- cofinite-naturals: connected = true, from cofinite-topology/connected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    PreconnectedSpace (CofiniteTopology X) := by
+  exact inferInstance
+-- cofinite-naturals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    LocallyConnectedSpace (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.locallyConnectedSpace
+-- cofinite-naturals: nonempty = true, from cofinite-topology/nonempty, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    Nonempty (CofiniteTopology X) := by
+  exact inferInstance
+-- cofinite-naturals: t2 = false, from cofinite-topology/not-hausdorff, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(T2Space (CofiniteTopology X)) := by
+  exact TopologyByExample.CofiniteTopology.not_t2Space
+-- cofinite-naturals: path-connected = false, from cofinite-topology/not-path-connected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology X)) := by
+  exact fun h ↦ TopologyByExample.CofiniteTopology.not_forall_joined h.joined
+-- cofinite-naturals: second-countable = true, from cofinite-topology/second-countable, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    SecondCountableTopology (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.secondCountableTopology
+-- cofinite-naturals: separable = true, from cofinite-topology/separable, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologicalSpace.SeparableSpace (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.separableSpace
+-- cofinite-naturals: sequentially-compact = true, from cofinite-topology/sequentially-compact, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    SeqCompactSpace (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.seqCompactSpace
+-- cofinite-naturals: t1 = true, from cofinite-topology/t1, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    T1Space (CofiniteTopology X) := by
+  exact inferInstance
+-- member cofinite-reals of cofinite-topology: hypothesis continuum; witness X := ℝ
+example : 𝔠 ≤ #ℝ :=
+    TopologyByExample.CofiniteReal.continuum_le
+-- cofinite-reals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    CompactSpace (CofiniteTopology X) := by
+  exact inferInstance
+-- cofinite-reals: connected = true, from cofinite-topology/connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    PreconnectedSpace (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- cofinite-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    LocallyConnectedSpace (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.CofiniteTopology.locallyConnectedSpace
+-- cofinite-reals: locally-path-connected = true, from cofinite-topology/locally-path-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    LocallyPathConnectedSpace (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.locallyPathConnectedSpace h_continuum
+-- cofinite-reals: nonempty = true, from cofinite-topology/nonempty, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    Nonempty (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- cofinite-reals: first-countable = false, from cofinite-topology/not-first-countable, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ¬(FirstCountableTopology (CofiniteTopology X)) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  exact TopologyByExample.CofiniteTopology.not_firstCountableTopology
+-- cofinite-reals: t2 = false, from cofinite-topology/not-hausdorff, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ¬(T2Space (CofiniteTopology X)) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.CofiniteTopology.not_t2Space
+-- cofinite-reals: path-connected = true, from cofinite-topology/path-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.PathPreconnectedSpace (CofiniteTopology X) := by
+  exact ⟨TopologyByExample.CofiniteTopology.joined h_continuum⟩
+-- cofinite-reals: separable = true, from cofinite-topology/separable, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologicalSpace.SeparableSpace (CofiniteTopology X) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.CofiniteTopology.separableSpace
+-- cofinite-reals: sequentially-compact = true, from cofinite-topology/sequentially-compact, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    SeqCompactSpace (CofiniteTopology X) := by
+  exact TopologyByExample.CofiniteTopology.seqCompactSpace
+-- cofinite-reals: t1 = true, from cofinite-topology/t1, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    T1Space (CofiniteTopology X) := by
+  exact inferInstance
+-- member discrete-naturals of discrete-spaces: hypothesis countable, infinite; witness X := ℕ
+noncomputable example : TopologicalSpace ℕ := inferInstance
+noncomputable example : DiscreteTopology ℕ := inferInstance
+example : Countable ℕ :=
+    inferInstance
+example : Infinite ℕ :=
+    inferInstance
+-- discrete-naturals: countable = true, from discrete-spaces/countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    Countable X := by
+  exact inferInstance
+-- discrete-naturals: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-naturals: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(Finite X) := by
+  exact Infinite.not_finite
+-- discrete-naturals: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    Nonempty X := by
+  exact inferInstance
+-- member discrete-reals of discrete-spaces: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
+noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
+noncomputable example : DiscreteTopology (WithDiscreteTopology ℝ) := inferInstance
+example : Uncountable (WithDiscreteTopology ℝ) :=
+    ⟨TopologyByExample.DiscreteReals.not_countable⟩
+-- discrete-reals: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-reals: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Finite X) := by
+  have h_infinite : Infinite X := inferInstance
+  exact Infinite.not_finite
+-- discrete-reals: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    Nonempty X := by
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- discrete-reals: countable = false, from discrete-spaces/uncountable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) := by
+  exact not_countable
+-- member indiscrete-pair of indiscrete-spaces: hypothesis finite, nontrivial; witness X := WithTopology Bool ⊤
+noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology Bool ⊤) := inferInstance
+example : Finite (WithTopology Bool ⊤) :=
+    inferInstance
+example : Nontrivial (WithTopology Bool ⊤) :=
+    inferInstance
+-- indiscrete-pair: finite = true, from indiscrete-spaces/finite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Finite X := by
+  exact inferInstance
+-- indiscrete-pair: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-pair: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-pair: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+
 /-! ## Theorems with status `lean` -/
 
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
@@ -827,21 +1147,6 @@ assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 -- closed-subspace-normal: Closed subspaces of normal spaces are normal
 noncomputable example := @Topology.IsClosedEmbedding.normalSpace
 assert_standard_axioms Topology.IsClosedEmbedding.normalSpace
--- cofinite-finite-fibres-converge: In a cofinite topology a sequence taking each value finitely often converges to every point
-noncomputable example := @TopologyByExample.CofiniteTopology.tendsto_of_finite_preimage_singleton
-assert_standard_axioms TopologyByExample.CofiniteTopology.tendsto_of_finite_preimage_singleton
--- cofinite-injective-continuous: Every injective map from a T₁ space to a cofinite topology is continuous
-noncomputable example := @TopologyByExample.CofiniteTopology.continuous_of_injective
-assert_standard_axioms TopologyByExample.CofiniteTopology.continuous_of_injective
--- cofinite-locally-path-connected: A cofinite topology on a set of at least continuum cardinality is locally path connected
-noncomputable example := @TopologyByExample.CofiniteTopology.locallyPathConnectedSpace
-assert_standard_axioms TopologyByExample.CofiniteTopology.locallyPathConnectedSpace
--- cofinite-open-sets-meet: In a cofinite topology on an infinite set any two nonempty open sets meet
-noncomputable example := @TopologyByExample.CofiniteTopology.nonempty_inter
-assert_standard_axioms TopologyByExample.CofiniteTopology.nonempty_inter
--- cofinite-path-connected: A cofinite topology on a set of at least continuum cardinality is path connected
-noncomputable example := @TopologyByExample.CofiniteTopology.joined
-assert_standard_axioms TopologyByExample.CofiniteTopology.joined
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
@@ -3439,51 +3744,6 @@ example : T2Space TopologyByExample.ArensFort :=
 -- arens-fort-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.ArensFort) :=
     TopologyByExample.ArensFort.not_weaklyLocallyCompactSpace
--- cofinite-naturals: compact = true
-example : CompactSpace (CofiniteTopology ℕ) :=
-    TopologyByExample.CofiniteNat.compactSpace
--- cofinite-naturals: connected = true
-example : PreconnectedSpace (CofiniteTopology ℕ) :=
-    TopologyByExample.CofiniteNat.connectedSpace.toPreconnectedSpace
--- cofinite-naturals: locally-connected = true
-example : LocallyConnectedSpace (CofiniteTopology ℕ) :=
-    TopologyByExample.CofiniteNat.locallyConnectedSpace
--- cofinite-naturals: path-connected = false
-example : ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology ℕ)) :=
-    fun h ↦ TopologyByExample.CofiniteNat.not_forall_joined h.joined
--- cofinite-naturals: second-countable = true
-example : SecondCountableTopology (CofiniteTopology ℕ) :=
-    TopologyByExample.CofiniteNat.secondCountableTopology
--- cofinite-naturals: t1 = true
-example : T1Space (CofiniteTopology ℕ) :=
-    inferInstance
--- cofinite-naturals: t2 = false
-example : ¬(T2Space (CofiniteTopology ℕ)) :=
-    TopologyByExample.CofiniteNat.not_t2Space
--- cofinite-reals: compact = true
-example : CompactSpace (CofiniteTopology ℝ) :=
-    TopologyByExample.CofiniteReal.compactSpace
--- cofinite-reals: first-countable = false
-example : ¬(FirstCountableTopology (CofiniteTopology ℝ)) :=
-    TopologyByExample.CofiniteReal.not_firstCountableTopology
--- cofinite-reals: locally-path-connected = true
-example : LocallyPathConnectedSpace (CofiniteTopology ℝ) :=
-    TopologyByExample.CofiniteReal.locallyPathConnectedSpace
--- cofinite-reals: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace (CofiniteTopology ℝ) :=
-    ⟨TopologyByExample.CofiniteReal.joined⟩
--- cofinite-reals: separable = true
-example : TopologicalSpace.SeparableSpace (CofiniteTopology ℝ) :=
-    TopologyByExample.CofiniteReal.separableSpace
--- cofinite-reals: sequentially-compact = true
-example : SeqCompactSpace (CofiniteTopology ℝ) :=
-    TopologyByExample.CofiniteReal.seqCompactSpace
--- cofinite-reals: t1 = true
-example : T1Space (CofiniteTopology ℝ) :=
-    TopologyByExample.CofiniteReal.t1Space
--- cofinite-reals: t2 = false
-example : ¬(T2Space (CofiniteTopology ℝ)) :=
-    TopologyByExample.CofiniteReal.not_t2Space
 -- comb-space: compact = true
 example : CompactSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.instCompactSpace
@@ -3520,21 +3780,6 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ConeLexicographic
 -- cone-lexicographic-square: t2 = true
 example : T2Space TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instT2Space
--- discrete-naturals: countable = true
-example : Countable ℕ :=
-    inferInstance
--- discrete-naturals: discrete = true
-example : DiscreteTopology ℕ :=
-    inferInstance
--- discrete-naturals: finite = false
-example : ¬(Finite ℕ) :=
-    Infinite.not_finite
--- discrete-reals: countable = false
-example : ¬(Countable (WithDiscreteTopology ℝ)) :=
-    TopologyByExample.DiscreteReals.not_countable
--- discrete-reals: discrete = true
-example : DiscreteTopology (WithDiscreteTopology ℝ) :=
-    inferInstance
 -- double-arrow: complete-linearly-orderable = true
 example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow :=
     TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
@@ -3640,15 +3885,6 @@ example : TotallySeparatedSpace TopologyByExample.FranklinRajagopalan :=
 -- franklin-rajagopalan-space: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan :=
     TopologyByExample.FranklinRajagopalan.instWeaklyLocallyCompactSpace
--- indiscrete-pair: finite = true
-example : Finite (WithTopology Bool ⊤) :=
-    inferInstance
--- indiscrete-pair: indiscrete = true
-example : IndiscreteTopology (WithTopology Bool ⊤) :=
-    inferInstance
--- indiscrete-pair: subsingleton = false
-example : ¬(Subsingleton (WithTopology Bool ⊤)) :=
-    TopologyByExample.IndiscretePair.not_subsingleton
 -- k-topology: connected = true
 example : PreconnectedSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.preconnectedSpace
@@ -3985,33 +4221,6 @@ assert_standard_axioms TopologyByExample.ArensFort.not_tendsto_basePoint
 -- Result arens-fort-space/normal: The space is normal
 noncomputable example := @TopologyByExample.ArensFort.instNormalSpace
 assert_standard_axioms TopologyByExample.ArensFort.instNormalSpace
--- Result cofinite-naturals/open-sets-meet: Any two nonempty open sets meet
-noncomputable example := @TopologyByExample.CofiniteNat.nonempty_inter
-assert_standard_axioms TopologyByExample.CofiniteNat.nonempty_inter
--- Result cofinite-naturals/every-subset-compact: Every subset is compact
-noncomputable example := @TopologyByExample.CofiniteNat.isCompact
-assert_standard_axioms TopologyByExample.CofiniteNat.isCompact
--- Result cofinite-naturals/infinite-sets-dense: Every infinite subset is dense
-noncomputable example := @TopologyByExample.CofiniteNat.dense_of_infinite
-assert_standard_axioms TopologyByExample.CofiniteNat.dense_of_infinite
--- Result cofinite-naturals/injective-sequences-converge-everywhere: An injective sequence converges to every point
-noncomputable example := @TopologyByExample.CofiniteNat.tendsto_of_injective
-assert_standard_axioms TopologyByExample.CofiniteNat.tendsto_of_injective
--- Result cofinite-naturals/path-components-points: Path components are single points
-noncomputable example := @TopologyByExample.CofiniteNat.pathComponent_eq_singleton
-assert_standard_axioms TopologyByExample.CofiniteNat.pathComponent_eq_singleton
--- Result cofinite-naturals/maps-to-hausdorff-constant: Continuous maps to Hausdorff spaces are constant
-noncomputable example := @TopologyByExample.CofiniteNat.eq_of_continuous
-assert_standard_axioms TopologyByExample.CofiniteNat.eq_of_continuous
--- Result cofinite-reals/open-sets-meet: Any two nonempty open sets meet
-noncomputable example := @TopologyByExample.CofiniteReal.nonempty_inter
-assert_standard_axioms TopologyByExample.CofiniteReal.nonempty_inter
--- Result cofinite-reals/injective-maps-continuous: Injective maps from T₁ spaces are continuous
-noncomputable example := @TopologyByExample.CofiniteReal.continuous_of_injective
-assert_standard_axioms TopologyByExample.CofiniteReal.continuous_of_injective
--- Result cofinite-reals/open-sets-path-connected: Nonempty open sets are path connected
-noncomputable example := @TopologyByExample.CofiniteReal.isPathConnected_of_isOpen
-assert_standard_axioms TopologyByExample.CofiniteReal.isPathConnected_of_isOpen
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -4105,15 +4314,6 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber
 -- Result franklin-rajagopalan-space/compact-sets-bounded-indices: Compact sets have bounded indices
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
--- Result indiscrete-pair/open-sets: The open sets
-noncomputable example := @TopologyByExample.IndiscretePair.isOpen_iff
-assert_standard_axioms TopologyByExample.IndiscretePair.isOpen_iff
--- Result indiscrete-pair/every-map-continuous: Every map into the space is continuous
-noncomputable example := @TopologyByExample.IndiscretePair.continuous
-assert_standard_axioms TopologyByExample.IndiscretePair.continuous
--- Result indiscrete-pair/every-sequence-converges: Every sequence converges to both points
-noncomputable example := @TopologyByExample.IndiscretePair.tendsto
-assert_standard_axioms TopologyByExample.IndiscretePair.tendsto
 -- Result k-topology/zero-and-k-not-separated: The point $0$ and the set $K$ cannot be separated
 noncomputable example := @TopologyByExample.KTopology.not_disjoint_nhdsSet_kSet_nhds_zero
 assert_standard_axioms TopologyByExample.KTopology.not_disjoint_nhdsSet_kSet_nhds_zero
@@ -4291,17 +4491,11 @@ assert_standard_axioms TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isO
 
 /-! ## Side conditions established for spaces, with status `lean` -/
 
--- Condition nonempty of cofinite-reals
-example : Nonempty (CofiniteTopology ℝ) :=
-    inferInstance
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- Condition nonempty of cone-lexicographic-square
 example : Nonempty TopologyByExample.ConeLexicographicSquare :=
-    inferInstance
--- Condition nonempty of discrete-naturals
-example : Nonempty ℕ :=
     inferInstance
 -- Condition nonempty of franklin-rajagopalan-initial
 example : Nonempty TopologyByExample.FranklinRajagopalanInitial :=
@@ -4311,9 +4505,6 @@ example : Nonempty (TopologyByExample.FranklinRajagopalan × OnePoint TopologyBy
     inferInstance
 -- Condition nonempty of franklin-rajagopalan-point
 example : Nonempty TopologyByExample.FranklinRajagopalanPoint :=
-    inferInstance
--- Condition nonempty of indiscrete-pair
-example : Nonempty (WithTopology Bool ⊤) :=
     inferInstance
 -- Condition nonempty of left-ray-omega-one
 example : Nonempty TopologyByExample.LeftRay :=

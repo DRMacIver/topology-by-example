@@ -78,7 +78,7 @@ SPACE_FORM_KEYS = frozenset({"subject"})
 DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references",
-                        "forms"})
+                        "forms", "family", "hypothesis", "witness", "witness_proofs"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
 #: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), a
@@ -87,12 +87,33 @@ CONDITION_KEYS = frozenset({"id", "forms", "lean"})
 CONDITION_OPTIONAL_KEYS = frozenset({"implied_by", "implied_by_proof"})
 SPACE_XIDS = frozenset({"steen-seebach", "pi-base"})
 SPACE_LEAN_KEYS = frozenset({"type", "module"})
+#: The directory of the parameterised families (``families/<id>/index.md``, ``values/``, ``results/``).
+FAMILIES_DIR = "families"
+#: A family record: its name, the parameters in words, the named conditions on the parameters, its
+#: Lean form (``binders``: the parameters as Lean binders; ``space``: the space as a Lean type in
+#: them; ``module``: optional, where its theory is), references and its subject form.
+FAMILY_KEYS = frozenset({"name", "aliases", "parameters", "conditions", "lean", "references", "forms"})
+FAMILY_LEAN_KEYS = frozenset({"binders", "space", "module"})
+#: A named condition on a family's parameters: what it says (``statement``, prose with TeX), its Lean
+#: proposition in the parameters, and the conditions it implies (each checked in Lean by
+#: ``implies_proof``, a term in a context where the condition is the hypothesis ``h_<id>``; default
+#: ``inferInstance``).
+FAMILY_CONDITION_KEYS = frozenset({"id", "statement", "lean", "implies", "implies_proof"})
+#: A value of a property (or an established side condition) for every member of a family whose
+#: parameters satisfy the conditions ``when`` (``families/<id>/values/<slug>.md``).
+FAMILY_VALUE_KEYS = frozenset({"property", "condition", "value", "when", "status", "lean", "lean_proof", "sources",
+                               "references"})
+#: The directory of a family's values, inside the family's directory.
+VALUES_DIR = "values"
 CONSTRUCTION_KEYS = frozenset({"operator", "args"})
 #: ``problem`` is for an unknown value only: the open problem that asks it (the cell is then *explained*).
 VALUE_KEYS = frozenset({"value", "cases", "status", "lean", "lean_proof", "sources", "references", "problem"})
 #: A result about one space (``spaces/<id>/results/<slug>.md``): its short title, status and the
 #: Lean declaration proving it, axioms beyond ZFC it assumes, an optional position on the page.
 RESULT_KEYS = frozenset({"name", "status", "lean", "axioms", "order", "sources", "references"})
+#: A result about a family (``families/<id>/results/<slug>.md``): as a result about a space, plus the
+#: conditions on the parameters it assumes (``when``).
+FAMILY_RESULT_KEYS = RESULT_KEYS | {"when"}
 #: The directory of a space's results, inside the space's directory.
 RESULTS_DIR = "results"
 #: A case of an independent value: the axiom literals it assumes, the value under them, and its
@@ -410,6 +431,102 @@ class Space:
     results: dict[str, SpaceResult] = field(default_factory=dict)
     #: its name as the subject of a sentence ("the Sorgenfrey line"); see SPACE_FORM_KEYS
     subject: str | None = None
+    #: for a member of a parameterised family: the family's id (None for any other space)
+    family: str | None = None
+    #: for a member: the conditions on the family's parameters under which the whole row holds
+    hypothesis: tuple[str, ...] = ()
+    #: for a member: the witness, as a Lean term for each of the family's parameters
+    witness: dict[str, str] = field(default_factory=dict)
+    #: for a member: a Lean proof that the witness satisfies a condition of the hypothesis (condition
+    #: id -> term; default ``inferInstance``)
+    witness_proofs: dict[str, str] = field(default_factory=dict)
+
+
+@dataclass(frozen=True)
+class FamilyCondition:
+    """A named condition on a family's parameters ("$X$ is uncountable")."""
+
+    id: str
+    statement: str  # reader-facing, with TeX: "$X$ is uncountable"
+    lean: str  # a Lean proposition in the family's parameters
+    #: conditions this one implies (each checked in Lean by ``implies_proof``)
+    implies: tuple[str, ...] = ()
+    #: a Lean term proving each implied condition where this one is the hypothesis ``h_<id>``
+    implies_proof: str | None = None
+
+
+@dataclass
+class FamilyValue:
+    """A value for every member of a family whose parameters satisfy ``when``: of a property
+    (``property``) or, with ``condition``, a side condition established for the space."""
+
+    family: str
+    id: str
+    property: str | None
+    condition: str | None
+    value: bool
+    when: tuple[str, ...]
+    status: Any
+    lean: str | None
+    lean_proof: str | None
+    sources: tuple[dict, ...]
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
+
+    @property
+    def key(self) -> str:
+        """``<family>/<id>``: how the value is named across the content."""
+        return f"{self.family}/{self.id}"
+
+    @property
+    def subject(self) -> str:
+        return self.property or self.condition or ""
+
+
+@dataclass
+class FamilyResult:
+    """A result about a family, for all parameters satisfying ``when`` (like a result about a
+    space: stated in prose, proved by a Lean declaration quantified over the parameters, never used
+    by the derivation of rows)."""
+
+    family: str
+    id: str
+    name: str
+    status: Any
+    lean: str | None
+    axioms: tuple[str, ...]
+    order: int | None
+    when: tuple[str, ...]
+    sources: tuple[dict, ...]
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
+
+    @property
+    def key(self) -> str:
+        return f"{self.family}/{self.id}"
+
+
+@dataclass
+class Family:
+    """A parameterised family of spaces (``families/<id>/index.md``). Its members are spaces
+    (``spaces/<id>/``) with ``family: <this id>``, each a row of the grid with a hypothesis on the
+    parameters and a witness; the family's values feed the rows of the members whose hypothesis
+    implies their conditions (:func:`inherited_values`)."""
+
+    id: str
+    name: str
+    aliases: tuple[str, ...]
+    parameters: str  # the parameters in words
+    conditions: dict[str, FamilyCondition]
+    lean: dict[str, str] | None  # {binders, space, module?}
+    body: str
+    path: Path
+    references: tuple[Reference, ...] = ()
+    values: dict[str, FamilyValue] = field(default_factory=dict)
+    results: dict[str, FamilyResult] = field(default_factory=dict)
+    subject: str | None = None
 
 
 @dataclass
@@ -613,6 +730,8 @@ class Content:
     property_order: list[str] = field(default_factory=list)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
+    #: the parameterised families (``content/families/``); their members are in ``spaces``
+    families: dict[str, Family] = field(default_factory=dict)
     #: cache of :func:`induced_clauses`
     _induced: list | None = field(default=None, init=False, repr=False, compare=False)
 
@@ -625,6 +744,10 @@ class Content:
     def secondary_properties(self) -> dict[str, Property]:
         """The secondary properties (facts only), in content order."""
         return {pid: p for pid, p in self.properties.items() if not p.main}
+
+    def members(self, fid: str) -> list[str]:
+        """The members of a family, in content order."""
+        return [sid for sid, sp in self.spaces.items() if sp.family == fid]
 
     def published_slices(self) -> dict[str, Slice]:
         """The slices that are not in progress."""
@@ -1092,6 +1215,13 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             arity = c.operators[t.operator].arity if t.operator in c.operators else 2
             t.clauses = expand_rule(t.rule, t.rule_property, arity)
 
+    fdir = root / FAMILIES_DIR
+    if fdir.is_dir():
+        for d in sorted(p for p in fdir.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            _load_family(c, d)
+        for p in sorted(fdir.glob("*.md")):
+            if p.name != "README.md":
+                c.problems.append(f"{p.relative_to(root)}: a family is a directory {FAMILIES_DIR}/<id>/ with index.md")
     sdir = root / "spaces"
     if sdir.is_dir():
         for d in sorted(p for p in sdir.iterdir() if p.is_dir()):
@@ -1099,7 +1229,174 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         for p in sorted(sdir.glob("*.md")):
             if p.name != "README.md":
                 c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
+    # a member's Lean type is its family's space at the witness
+    for sp in c.spaces.values():
+        f = c.families.get(sp.family) if sp.family else None
+        if f is not None and f.lean is not None:
+            module = (sp.lean or {}).get("module") or f.lean.get("module")
+            sp.lean = {"type": member_type(f, sp.witness), **({"module": module} if module else {})}
     return c
+
+
+def family_parameters(f: Family) -> list[str]:
+    """The names of a family's parameters: those of the explicit binders ``(a b : T)`` of its Lean
+    ``binders``, in order."""
+    if f.lean is None:
+        return []
+    return [n for names in re.findall(r"\(([^():]+?)\s*:", f.lean["binders"]) for n in names.split()]
+
+
+def substitute(expr: str, mapping: Mapping[str, str]) -> str:
+    """``expr`` with each parameter name (a whole Lean identifier) replaced by its term (wrapped in
+    parentheses unless it is a single identifier)."""
+    if not mapping:
+        return expr
+    pat = re.compile(r"(?<![\w.'])(" + "|".join(re.escape(k) for k in sorted(mapping, key=len, reverse=True))
+                     + r")(?![\w'])")
+
+    def wrap(t: str) -> str:
+        return t if re.fullmatch(r"[\w.]+", t) else f"({t})"
+
+    return pat.sub(lambda m: wrap(mapping[m.group(1)]), expr)
+
+
+def member_type(f: Family, witness: Mapping[str, str]) -> str:
+    """A member's Lean type: the family's space at the witness."""
+    assert f.lean is not None
+    space = f.lean["space"].strip()
+    if space in witness:  # the space is a parameter itself: its term, unwrapped
+        return witness[space]
+    return substitute(space, witness)
+
+
+def condition_closure(f: Family, conds: Iterable[str]) -> dict[str, str | None]:
+    """The conditions that ``conds`` imply through the family's (Lean-checked) implications, each
+    with the condition it was first reached from (None for one of ``conds``), in breadth-first
+    order (so each one's parent comes before it)."""
+    out: dict[str, str | None] = {}
+    todo = []
+    for x in conds:
+        if x not in out:
+            out[x] = None
+            todo.append(x)
+    while todo:
+        x = todo.pop(0)
+        fc = f.conditions.get(x)
+        for y in (fc.implies if fc else ()):
+            if y not in out:
+                out[y] = x
+                todo.append(y)
+    return out
+
+
+def applicable_family_values(c: Content, sid: str) -> list[FamilyValue]:
+    """The values of a member's family whose conditions its hypothesis implies (in the family's
+    order); empty for a space that is not a member."""
+    sp = c.spaces.get(sid)
+    f = c.families.get(sp.family) if (sp is not None and sp.family) else None
+    if f is None:
+        return []
+    closure = condition_closure(f, sp.hypothesis)
+    return [v for v in f.values.values() if set(v.when) <= set(closure)]
+
+
+def inherited_values(c: Content, sid: str) -> dict[str, FamilyValue]:
+    """The property values a member takes from its family (property -> the family value; the first
+    one if several apply, which the validator reports)."""
+    out: dict[str, FamilyValue] = {}
+    for v in applicable_family_values(c, sid):
+        if v.property is not None:
+            out.setdefault(v.property, v)
+    return out
+
+
+def inherited_conditions(c: Content, sid: str) -> dict[str, FamilyValue]:
+    """The side conditions a member has from its family (condition -> the family value)."""
+    out: dict[str, FamilyValue] = {}
+    for v in applicable_family_values(c, sid):
+        if v.condition is not None and v.value:
+            out.setdefault(v.condition, v)
+    return out
+
+
+def _load_family(c: Content, d: Path) -> None:
+    root = c.root
+    index = d / "index.md"
+    fid = d.name
+    if not index.is_file():
+        c.problems.append(f"{d.relative_to(root)}: no index.md")
+        return
+    try:
+        meta, body = split_front_matter(index.read_text(encoding="utf-8"))
+        _check_keys(meta, FAMILY_KEYS)
+        lean = meta.get("lean")
+        if lean is not None and (not isinstance(lean, dict) or set(lean) - FAMILY_LEAN_KEYS
+                                 or not all(isinstance(lean.get(k), str) and lean[k].strip()
+                                            for k in ("binders", "space"))):
+            raise _Bad("'lean' must be null or {binders: <Lean binders>, space: <Lean type in them>, module?}")
+        raw = meta.get("conditions") or []
+        if not isinstance(raw, list):
+            raise _Bad("'conditions' must be a list of {id, statement, lean, implies?, implies_proof?}")
+        conds: dict[str, FamilyCondition] = {}
+        for e in raw:
+            if not isinstance(e, dict) or set(e) - FAMILY_CONDITION_KEYS \
+                    or not all(isinstance(e.get(k), str) and e[k].strip() for k in ("id", "statement", "lean")):
+                raise _Bad(f"condition {e!r} must be {{id, statement, lean, implies?, implies_proof?}}")
+            if not ID_RE.match(e["id"]) or e["id"] in conds:
+                raise _Bad(f"condition id {e['id']!r} is not a fresh kebab-case id")
+            conds[e["id"]] = FamilyCondition(e["id"], e["statement"].strip(), e["lean"], _str_list(e, "implies"),
+                                             _str(e, "implies_proof", required=False))
+        f = Family(fid, _str(meta, "name"), _str_list(meta, "aliases"), _str(meta, "parameters"), conds, lean, body,
+                   index, _references(meta), subject=_space_subject(meta))
+    except _Bad as exc:
+        c.problems.append(f"{index.relative_to(root)}: {exc}")
+        return
+    c.families[fid] = f
+    for path in sorted(d.glob("*.md")):
+        if path.name != "index.md":
+            c.problems.append(f"{path.relative_to(root)}: a family directory holds index.md, {VALUES_DIR}/ and "
+                              f"{RESULTS_DIR}/")
+    for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        if sub.name not in (VALUES_DIR, RESULTS_DIR):
+            c.problems.append(f"{sub.relative_to(root)}: a family directory holds index.md, {VALUES_DIR}/ and "
+                              f"{RESULTS_DIR}/")
+    vdir = d / VALUES_DIR
+    for path in sorted(vdir.glob("*.md")) if vdir.is_dir() else []:
+        try:
+            meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
+            _check_keys(meta, FAMILY_VALUE_KEYS)
+            prop, cond = meta.get("property"), meta.get("condition")
+            if (prop is None) == (cond is None) or not isinstance(prop or cond, str):
+                raise _Bad("a family value gives exactly one of 'property' (a property id) and 'condition' (a side "
+                           "condition id)")
+            value = meta.get("value")
+            if not isinstance(value, bool):
+                raise _Bad("'value' must be true or false")
+            if cond is not None and not value:
+                raise _Bad("a family value of a side condition establishes it: value true")
+            status, ln, proof = _status_fields(meta)
+            f.values[path.stem] = FamilyValue(fid, path.stem, prop, cond, value, _str_list(meta, "when"), status, ln,
+                                              proof, _sources(meta), vbody, path, _references(meta))
+        except _Bad as exc:
+            c.problems.append(f"{path.relative_to(root)}: {exc}")
+    rdir = d / RESULTS_DIR
+    found: list[FamilyResult] = []
+    for path in sorted(rdir.glob("*.md")) if rdir.is_dir() else []:
+        try:
+            meta, rbody = split_front_matter(path.read_text(encoding="utf-8"))
+            if "lean_proof" in meta:
+                raise _Bad("a result names the declaration that proves it in 'lean' (no lean_proof)")
+            _check_keys(meta, FAMILY_RESULT_KEYS)
+            status, ln, _ = _status_fields(meta)
+            order = meta.get("order")
+            if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
+                raise _Bad("'order' must be an integer")
+            found.append(FamilyResult(fid, path.stem, _str(meta, "name"), status, ln, _str_list(meta, "axioms"), order,
+                                      _str_list(meta, "when"), _sources(meta), rbody, path, _references(meta)))
+        except _Bad as exc:
+            c.problems.append(f"{path.relative_to(root)}: {exc}")
+    found.sort(key=lambda r: (r.order is None, r.order or 0, r.id))
+    f.results = {r.id: r for r in found}
 
 
 def _load_home(c: Content) -> None:
@@ -1247,10 +1544,31 @@ def _load_space(c: Content, d: Path) -> None:
             args = _str_list(cons, "args")
         else:
             raise _Bad("'construction' must be 'base' or {operator: <id>, args: [<space id>, ...]}")
+        family = _str(meta, "family", required=False)
         lean = meta.get("lean")
-        if lean is not None:
-            if not isinstance(lean, dict) or set(lean) - SPACE_LEAN_KEYS or not isinstance(lean.get("type"), str):
-                raise _Bad("'lean' must be null or {type: <Lean type>, module: <module>}")
+        if family is not None:
+            # a member: its Lean type is the family's space at the witness (set by load_content)
+            if lean is not None and (not isinstance(lean, dict) or set(lean) != {"module"}
+                                     or not isinstance(lean["module"], str)):
+                raise _Bad("a member's Lean type is the family's space at its witness: 'lean' may only give "
+                           "{module: <module>} (where the witness's own Lean is)")
+            witness = meta.get("witness") or {}
+            proofs = meta.get("witness_proofs") or {}
+            for k, v in (("witness", witness), ("witness_proofs", proofs)):
+                if not isinstance(v, dict) or not all(isinstance(a, str) and isinstance(b, str) and b.strip()
+                                                      for a, b in v.items()):
+                    raise _Bad(f"{k!r} must be a mapping of names to Lean terms")
+            if "hypothesis" not in meta:
+                raise _Bad("a member states its 'hypothesis' (a list of the family's conditions; [] for none)")
+            hypothesis = _str_list(meta, "hypothesis")
+        else:
+            for k in ("hypothesis", "witness", "witness_proofs"):
+                if k in meta:
+                    raise _Bad(f"{k!r} is for a member of a family (give 'family')")
+            witness, proofs, hypothesis = {}, {}, ()
+            if lean is not None:
+                if not isinstance(lean, dict) or set(lean) - SPACE_LEAN_KEYS or not isinstance(lean.get("type"), str):
+                    raise _Bad("'lean' must be null or {type: <Lean type>, module: <module>}")
         conds: dict[str, SpaceCondition] = {}
         raw_conds = meta.get("conditions") or []
         if not isinstance(raw_conds, list):
@@ -1262,7 +1580,8 @@ def _load_space(c: Content, d: Path) -> None:
             conds[e["condition"]] = SpaceCondition(e["condition"], st, ln, pf)
         sp = Space(sid, _str(meta, "name"), _str_list(meta, "aliases"), _mapping(meta, "cross_ids", SPACE_XIDS),
                    operator, args, _str_list(meta, "requires"), lean, body, index,
-                   references=_references(meta), conditions=conds, subject=_space_subject(meta))
+                   references=_references(meta), conditions=conds, subject=_space_subject(meta),
+                   family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs))
     except _Bad as exc:
         c.problems.append(f"{index.relative_to(root)}: {exc}")
         return
@@ -1357,6 +1676,8 @@ class Derivation:
     recorded: bool = False  # asserted in a value file of the subject
     #: for a case of an independent value that applies under the given axioms: the case's axioms
     case: tuple[str, ...] | None = None
+    #: for a member of a family: the family value (``<family>/<id>``) the value is taken from
+    family: str | None = None
 
     @property
     def asserted(self) -> bool:
@@ -1583,6 +1904,9 @@ def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = (
     sp = c.spaces.get(subject)
     if sp is not None:
         out = {cid: sc.status for cid, sc in sp.conditions.items() if sc.status in STATUS_RANK}
+        for cid, fv in inherited_conditions(c, subject).items():
+            if fv.status in STATUS_RANK and (cid not in out or STATUS_RANK[fv.status] > STATUS_RANK[out[cid]]):
+                out[cid] = fv.status
         op, args = sp.operator, [a for a in sp.args]
     else:
         try:
@@ -1645,12 +1969,17 @@ def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[st
     return out
 
 
-def _asserted_facts(sp: Space, axioms: Iterable[str] = ()) -> dict[tuple[str, str], Derivation]:
+def _asserted_facts(sp: Space, axioms: Iterable[str] = (), c: Content | None = None) -> dict[tuple[str, str], Derivation]:
     """The space's asserted values; an independent value counts under ``axioms`` (a set of axiom
     literals closed under the axiom implications) when one of its cases assumes only literals among
-    them, with that case's value and status."""
+    them, with that case's value and status. A member of a family also has the values it takes from
+    its family (:func:`inherited_values`), asserted like its own."""
     allowed = set(axioms)
     out = {}
+    if c is not None and sp.family is not None:
+        for p, fv in inherited_values(c, sp.id).items():
+            if fv.status in STATUS_RANK:
+                out[(sp.id, p)] = Derivation(fv.value, fv.status, family=fv.key)
     for p, v in sp.values.items():
         b = v.bool_value
         if b is not None and v.status in STATUS_RANK:
@@ -1706,9 +2035,42 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
     sp = c.spaces[sid]
     args = [space_row(c, a, axioms, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
-    row = _combine(sid, _asserted_facts(sp, axioms), args, sp.operator, c, axioms, induced)
+    row = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced)
     cache[key] = row
     return row
+
+
+def witness_only(c: Content, sid: str, axioms: Iterable[str] = ()) -> set[str]:
+    """For a member of a family: the properties whose value in its row is shown only for the witness,
+    not for every parameter satisfying its hypothesis. A value is *general* if it is taken from the
+    family, or follows by theorems (which hold of every space) from general values and from side
+    conditions the family establishes; a value of the member's own value files, or one resting on one
+    of them or on a side condition recorded for the member itself, is about the witness. Empty for a
+    space that is not a member (its row is about that space)."""
+    sp = c.spaces[sid]
+    if sp.family is None:
+        return set()
+    row = space_row(c, sid, axioms)
+    fam_conds = set(inherited_conditions(c, sid))
+    memo: dict[str, bool] = {}
+
+    def general(p: str) -> bool:
+        if p in memo:
+            return memo[p]
+        memo[p] = False  # no cycles in a derivation, but be safe
+        d = row.derivations.get(p)
+        if d is None:
+            ok = False
+        elif d.asserted:
+            ok = d.family is not None
+        else:
+            t = c.theorems.get(d.theorem)
+            conds = [cid for role, cid in (t.conditions if t is not None else ()) if role is None]
+            ok = all(cid in fam_conds for cid in conds) and all(general(q) for s, q, _ in d.premises if s == sid)
+        memo[p] = ok
+        return ok
+
+    return {p for p in row.derivations if not general(p)}
 
 
 # ---------------------------------------------------------------------------
@@ -1925,14 +2287,14 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),
-                        ("problem", c.open_problems)):
+                        ("problem", c.open_problems), ("family", c.families)):
         for i in table:
             if not ID_RE.match(i):
                 problems.append(f"{kind} id {i!r} is not a kebab-case slug")
     all_ids: dict[str, str] = {}
     for kind, table in (("property", c.properties), ("space", c.spaces), ("theorem", c.theorems),
                         ("operator", c.operators), ("axiom", c.axioms), ("slice", c.slices),
-                        ("problem", c.open_problems)):
+                        ("problem", c.open_problems), ("family", c.families)):
         for i in table:
             if i in all_ids:
                 problems.append(f"id {i!r} is used by both a {all_ids[i]} and a {kind}")
@@ -2163,6 +2525,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                 f"(record it in content/{CONSISTENCY_FILE})")
             _source_refs(r.sources, rw, refs, problems)
 
+    problems += family_problems(c, refs)
+
     # derivations: no contradictions, no cycles; redundant assertions
     for sid in c.spaces:
         try:
@@ -2384,6 +2748,103 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     return problems
 
 
+def family_problems(c: Content, refs: References | None = None) -> list[str]:
+    """What is wrong with the families and their members: the families' conditions, values and
+    results; each member's family, hypothesis, witness and values (no value of its own that its
+    family already gives, no two family values giving the same property)."""
+    refs = refs or References()
+    out: list[str] = []
+    rel = lambda p: str(p.relative_to(c.root))  # noqa: E731
+    for fid, f in c.families.items():
+        where = rel(f.path)
+        params = family_parameters(f)
+        if f.lean is not None and not params:
+            out.append(f"{where}: lean.binders names no explicit parameter ((name : Type ...))")
+        for cid, fc in f.conditions.items():
+            for x in fc.implies:
+                if x not in f.conditions:
+                    out.append(f"{where}: condition {cid} implies unknown condition {x!r}")
+                if x == cid:
+                    out.append(f"{where}: condition {cid} implies itself")
+            if fc.implies_proof is not None and not fc.implies:
+                out.append(f"{where}: condition {cid} has implies_proof but implies nothing")
+        if not c.members(fid):
+            out.append(f"{where}: the family has no member (a space with family: {fid})")
+        for vid, v in f.values.items():
+            vw = rel(v.path)
+            if not ID_RE.match(vid):
+                out.append(f"{vw}: value id {vid!r} is not a kebab-case slug")
+            if v.property is not None and v.property not in c.properties:
+                out.append(f"{vw}: unknown property {v.property!r}")
+            if v.condition is not None and v.condition not in c.conditions:
+                out.append(f"{vw}: condition {v.condition!r} is not in content/{CONDITIONS_FILE}")
+            for x in v.when:
+                if x not in f.conditions:
+                    out.append(f"{vw}: unknown condition {x!r} of the family")
+            _status_problems(vw, v.status, v.lean, v.lean_proof, out)
+            if v.status == "lean" and f.lean is None:
+                out.append(f"{vw}: status lean, but the family has no Lean form")
+            if v.status == "claimed" and not v.sources:
+                out.append(f"{vw}: a claimed value must cite its sources")
+            _source_refs(v.sources, vw, refs, out)
+        for r in f.results.values():
+            rw = rel(r.path)
+            if not ID_RE.match(r.id):
+                out.append(f"{rw}: result id {r.id!r} is not a kebab-case slug")
+            _status_problems(rw, r.status, r.lean, None, out)
+            if r.lean is not None and (r.lean == "instance" or not re.fullmatch(r"[\w.'₀-₉]+", r.lean)):
+                out.append(f"{rw}: a result's lean names the declaration that proves it (no 'instance')")
+            if r.status == "lean" and f.lean is None:
+                out.append(f"{rw}: status lean, but the family has no Lean form")
+            if r.status == "claimed" and not r.sources:
+                out.append(f"{rw}: a claimed result must cite its sources")
+            if "## Statement" not in r.body:
+                out.append(f"{rw}: a result states itself in a '## Statement' section")
+            for x in r.when:
+                if x not in f.conditions:
+                    out.append(f"{rw}: unknown condition {x!r} of the family")
+            _axiom_refs(c, r.axioms, rw, out)
+            _source_refs(r.sources, rw, refs, out)
+    for sid, sp in c.spaces.items():
+        if sp.family is None:
+            continue
+        where = rel(sp.path)
+        f = c.families.get(sp.family)
+        if f is None:
+            out.append(f"{where}: unknown family {sp.family!r}")
+            continue
+        if sp.operator is not None:
+            out.append(f"{where}: a member of a family is a base space (construction: base)")
+        for x in sp.hypothesis:
+            if x not in f.conditions:
+                out.append(f"{where}: hypothesis names unknown condition {x!r} of {f.id}")
+        if len(set(sp.hypothesis)) != len(sp.hypothesis):
+            out.append(f"{where}: the hypothesis repeats a condition")
+        for x in sp.witness_proofs:
+            if x not in sp.hypothesis:
+                out.append(f"{where}: witness_proofs names {x!r}, which is not in the hypothesis")
+        params = family_parameters(f)
+        if f.lean is not None and set(sp.witness) != set(params):
+            out.append(f"{where}: the witness must give exactly the family's parameters ({', '.join(params)})")
+        if f.lean is None and (sp.witness or sp.witness_proofs):
+            out.append(f"{where}: the family has no Lean form, so the member has no Lean witness")
+        given: dict[str, list[str]] = {}
+        for fv in applicable_family_values(c, sid):
+            given.setdefault(fv.subject, []).append(fv.key)
+        for subj, keys in given.items():
+            if len(keys) > 1:
+                out.append(f"{where}: several family values apply to {subj}: {', '.join(keys)} (make their "
+                           "conditions exclusive)")
+        for pid in sp.values:
+            if pid in given:
+                out.append(f"{rel(sp.values[pid].path)}: the family already gives this value ({given[pid][0]}); "
+                           "remove the file")
+        for cid in sp.conditions:
+            if cid in given:
+                out.append(f"{where}: condition {cid} is already established by the family ({given[cid][0]})")
+    return out
+
+
 def characterisation_problems(c: Content, t: Theorem, where: str) -> list[str]:
     """What is wrong with a characterisation: its declaration, its listed spaces (which exist, are
     distinct, have Lean types when it is Lean-verified), its hypotheses, and its **sharpness**: every
@@ -2533,6 +2994,10 @@ def iter_records(c: Content) -> Iterable[Any]:
         yield sp
         yield from sp.values.values()
         yield from sp.results.values()
+    for f in c.families.values():
+        yield f
+        yield from f.values.values()
+        yield from f.results.values()
 
 
 def _reference_problems(r: Reference, where: str, refs: References, problems: list[str]) -> None:
@@ -2566,6 +3031,9 @@ class Cell:
     flags: list[str]
     #: for a recorded unknown: the open problem that asks it (the cell is *explained*), else None
     problem: str | None = None
+    #: for a member of a family: the value is shown for the witness only, not for every parameter
+    #: satisfying the member's hypothesis (:func:`witness_only`)
+    witness_only: bool = False
 
     @property
     def explained(self) -> bool:
@@ -2609,6 +3077,7 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
     cells = []
     for sid, sp in c.spaces.items():
         row = space_row(c, sid)
+        only = witness_only(c, sid)
         for pid, p in c.main_properties.items():
             v = sp.values.get(pid)
             d = row.derivations.get(pid)
@@ -2639,7 +3108,8 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
             if value == "unknown" and not recorded_unknown:
                 flags.append("unrecorded unknown")
             cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags,
-                              v.problem if recorded_unknown else None))
+                              v.problem if recorded_unknown else None,
+                              sp.family is not None and value != "unknown" and (pid in only or d is None)))
     return cells
 
 
@@ -2651,14 +3121,17 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
     to secondary properties); an explicit ``value: unknown`` file is listed as ``unknown``."""
     sp = c.spaces[sid]
     row = space_row(c, sid, axioms)
+    only = witness_only(c, sid, axioms)
+    member = sp.family is not None
     out = []
     for pid in c.secondary_properties:
         v = sp.values.get(pid)
         d = row.derivations.get(pid)
         if v is not None and v.value == "independent":
-            out.append(Cell(sid, pid, "independent", v.status, d, False, {}, []))
+            out.append(Cell(sid, pid, "independent", v.status, d, False, {}, [], witness_only=member))
         elif d is not None:
-            out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, []))
+            out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, [],
+                            witness_only=pid in only))
         elif v is not None and v.value == "unknown":
             out.append(Cell(sid, pid, "unknown", None, None, True, {}, [], v.problem))
     order = {"true": 0, "false": 1, "independent": 2, "unknown": 3}
@@ -2688,10 +3161,12 @@ def cell_json(cell: Cell) -> dict:
     out: dict[str, Any] = {"space": cell.space, "property": cell.property, "value": cell.value, "status": cell.status}
     if d is not None:
         out["derivation"] = (
-            {"asserted": True}
+            ({"asserted": True, "family": d.family} if d.family else {"asserted": True})
             if d.asserted
             else {"theorem": d.theorem, "premises": [f"{s}:{literal_str((p, v))}" for s, p, v in d.premises]}
         )
+    if cell.witness_only:
+        out["witness_only"] = True
     if cell.recorded_unknown:
         out["recorded_unknown"] = True
         if cell.problem is not None:
@@ -2714,6 +3189,8 @@ def grid_totals(cells: Iterable[Cell]) -> dict:
         "asserted": sum(1 for c in cells if c.derivation is not None and c.derivation.asserted),
         "derived": sum(1 for c in cells if c.derivation is not None and not c.derivation.asserted),
         "flagged": sum(1 for c in cells if c.flags),
+        # cells of members of families shown for the witness only (not for every parameter of the hypothesis)
+        "witness_only": sum(1 for c in cells if c.witness_only),
         # open cells: those a recorded open problem asks, and the others
         "open_explained": sum(1 for c in cells if c.explained),
         "open_unexplained": sum(1 for c in cells if c.value == "unknown" and not c.explained),

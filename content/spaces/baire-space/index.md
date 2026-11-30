@@ -42,7 +42,7 @@ So $\mathbb{N}^{\mathbb{N}}$ has all five properties, and it is Lindelöf, since
 [second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md).
 
 The discrete space $\mathbb{N}$ is not compact, since it is
-[infinite](../discrete-naturals/finite.md) and
+[infinite](../../families/discrete-spaces/values/infinite.md) and
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md),
 so $\mathbb{N}^{\mathbb{N}}$ is not σ-compact and not weakly locally compact, since
 a countable power is [σ-compact](../../theorems/countable-power-sigma-compact.md)

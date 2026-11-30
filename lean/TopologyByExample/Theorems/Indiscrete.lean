@@ -25,6 +25,10 @@ preconnected.
   points is not T₀.
 * `TopologyByExample.IndiscreteTopology.preconnectedSpace`: an indiscrete space is preconnected
   (an instance).
+* `TopologyByExample.IndiscreteTopology.isOpen_iff`,
+  `TopologyByExample.IndiscreteTopology.continuous`,
+  `TopologyByExample.IndiscreteTopology.tendsto`: the open sets are `∅` and the whole space, every
+  map into the space is continuous, and every filter (so every sequence) converges to every point.
 
 ## Tags
 
@@ -36,7 +40,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 @[expose] public section
 
-open Set
+open Set Filter Topology
 
 namespace TopologyByExample
 
@@ -64,6 +68,20 @@ instance (priority := 100) perfectlyNormalSpace : PerfectlyNormalSpace X where
 theorem not_t0Space [Nontrivial X] : ¬T0Space X := fun _ ↦
   let ⟨x, y, hxy⟩ := exists_pair_ne X
   hxy (Inseparable.all x y).eq
+
+/-- The only open subsets of an indiscrete space are `∅` and the whole space. -/
+theorem isOpen_iff (U : Set X) : IsOpen U ↔ U = ∅ ∨ U = univ :=
+  _root_.IndiscreteTopology.isOpen_iff U
+
+/-- Every map from a topological space into an indiscrete space is continuous. -/
+theorem continuous {Y : Type*} [TopologicalSpace Y] (f : Y → X) : Continuous f :=
+  continuous_of_indiscreteTopology
+
+/-- Every map into an indiscrete space tends to every point, along any filter: in particular every
+sequence converges to every point. -/
+theorem tendsto {ι : Type*} (l : Filter ι) (f : ι → X) (x : X) : Tendsto f l (𝓝 x) := by
+  rw [_root_.IndiscreteTopology.nhds_eq]
+  exact tendsto_top
 
 /-- An indiscrete space is preconnected: a nonempty open set is the whole space. -/
 instance (priority := 100) preconnectedSpace : PreconnectedSpace X where
