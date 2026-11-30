@@ -32,3 +32,17 @@ The [Lindelöf](../properties/lindelof.md) property is not preserved: the
 [Sorgenfrey plane](../spaces/sorgenfrey-plane/index.md) is the square of the
 Lindelöf [Sorgenfrey line](../spaces/sorgenfrey-line/index.md) and is not
 Lindelöf.
+
+A product of two nonempty spaces is [T₀](../theorems/product-t0.md),
+[R₀](../theorems/product-r0.md), [T₁](../theorems/product-t1.md),
+[Urysohn](../theorems/product-urysohn.md), [regular](../theorems/product-regular.md)
+or [completely regular](../theorems/product-completely-regular.md) exactly when both
+factors are. If $X \times Y$ is normal, completely normal or perfectly normal and
+$Y$ is nonempty, then $X$ has the same property
+([normal](../theorems/product-normal-first-factor.md),
+[completely normal](../theorems/product-completely-normal-first-factor.md),
+[perfectly normal](../theorems/product-perfectly-normal-first-factor.md)); likewise
+$Y$ has it when $X$ is nonempty
+([normal](../theorems/product-normal-second-factor.md),
+[completely normal](../theorems/product-completely-normal-second-factor.md),
+[perfectly normal](../theorems/product-perfectly-normal-second-factor.md)).

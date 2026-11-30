@@ -33,3 +33,9 @@ The space $X^+$ has each of the following properties exactly when $X$ has it:
 [weakly locally compact](../theorems/open-extension-weakly-locally-compact.md).
 It is always [separable](../theorems/open-extension-separable.md), and it is
 [not Hausdorff](../theorems/open-extension-not-t2.md) when $X$ is nonempty.
+
+It is [T₀ exactly when $X$ is](../theorems/open-extension-t0.md). When $X$ is nonempty
+it is [not R₀](../theorems/open-extension-not-r0.md),
+[not regular](../theorems/open-extension-not-regular.md) and
+[not perfectly normal](../theorems/open-extension-not-perfectly-normal.md), and when $X$
+is T₁ with at least two points it is [not normal](../theorems/open-extension-not-normal.md).

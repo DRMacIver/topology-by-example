@@ -19,3 +19,11 @@
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
                ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact]
   implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)"
+- id: nontrivial
+  forms:
+    adjective: nontrivial
+    predicate: has at least two points
+    negation: has at most one point
+    plural: have at least two points
+    plural_negation: have at most one point
+  lean: Nontrivial X

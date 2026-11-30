@@ -1,0 +1,48 @@
+---
+name: Perfectly normal
+aliases: [perfectly T₄]
+role: secondary
+cross_ids:
+  steen-seebach: perfectly-t4
+  pi-base: P000015
+  mathlib: PerfectlyNormalSpace
+lean: PerfectlyNormalSpace X
+references:
+  - {source: willard, locator: "15C", note: "includes T₁ in the definition, by functions, and proves the equivalence with normality and closed sets G_δ"}
+  - {source: steen-seebach-2e, locator: "p. 16", note: "calls this property perfectly T₄ and uses \"perfectly normal\" for perfectly normal T₁ spaces"}
+forms:
+  adjective: perfectly normal
+  predicate: is perfectly normal
+  negation: is not perfectly normal
+  plural: are perfectly normal
+  plural_negation: are not perfectly normal
+---
+## Definition
+
+A set is a *G_δ set* if it is the intersection of countably many open sets. A
+space $X$ is **perfectly normal** if it is [normal](normal.md) and every closed
+subset of $X$ is a G_δ set.
+
+Equivalently, every closed set $F \subseteq X$ is the zero set
+$f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
+
+- Suppose that $X$ is perfectly normal, and write $F = \bigcap_n U_n$ with each
+  $U_n$ open. For each $n$ the sets $F$ and $X \setminus U_n$ are disjoint and
+  closed, so by [Urysohn's lemma](../theorems/urysohns-lemma.md) there is a
+  continuous $f_n : X \to [0, 1]$ that is $0$ on $F$ and $1$ on
+  $X \setminus U_n$. The series $f = \sum_n 2^{-n-1} f_n$ converges uniformly,
+  so $f$ is continuous, with values in $[0, 1]$. It vanishes on $F$, and if
+  $x \notin F$ then $x \notin U_n$ for some $n$, so
+  $f(x) \ge 2^{-n-1} f_n(x) > 0$.
+- Suppose that every closed set is a zero set. A zero set $f^{-1}(0)$ is the
+  intersection of the open sets $f^{-1}([0, 1/(n+1)))$, so it is a G_δ set. Let
+  $A$ and $B$ be disjoint closed sets, with $A = f^{-1}(0)$ and $B = g^{-1}(0)$.
+  The sets $U = \{x : f(x) < g(x)\}$ and $V = \{x : g(x) < f(x)\}$ are open and
+  disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so
+  $A \subseteq U$; likewise $B \subseteq V$. So $X$ is normal.
+
+## Conventions
+
+- Some authors call this property perfectly T₄ and use "perfectly normal" for
+  perfectly normal T₁ spaces; perfectly normal T₁ spaces are also called T₆
+  spaces.

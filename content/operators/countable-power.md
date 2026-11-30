@@ -32,3 +32,11 @@ If $X^{\mathbb{N}}$ is [Lindelöf](../theorems/countable-power-lindelof.md) or
 [countably compact](../theorems/countable-power-countably-compact.md), so is $X$.
 If $X$ is [ω-bounded](../theorems/countable-power-omega-bounded.md), so is
 $X^{\mathbb{N}}$.
+
+It is also [T₀](../theorems/countable-power-t0.md), [R₀](../theorems/countable-power-r0.md),
+[T₁](../theorems/countable-power-t1.md), [Urysohn](../theorems/countable-power-urysohn.md),
+[regular](../theorems/countable-power-regular.md) or
+[completely regular](../theorems/countable-power-completely-regular.md) exactly when $X$
+is. If $X^{\mathbb{N}}$ is [normal](../theorems/countable-power-normal.md),
+[completely normal](../theorems/countable-power-completely-normal.md) or
+[perfectly normal](../theorems/countable-power-perfectly-normal.md), so is $X$.

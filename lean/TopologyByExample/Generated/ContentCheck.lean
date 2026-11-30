@@ -82,18 +82,36 @@ namespace TopologyByExample.Generated.ContentCheck
 /-! ## Mathlib declarations cited by the content -/
 
 assert_decl CompactSpace "class" Mathlib.Topology.Defs.Filter
+assert_decl CompletelyNormalSpace "class" Mathlib.Topology.Separation.Regular
+assert_decl CompletelyNormalSpace.toNormalSpace "instance" Mathlib.Topology.Separation.Regular
+assert_decl CompletelyRegularSpace "class" Mathlib.Topology.Separation.CompletelyRegular
+assert_decl CompletelyRegularSpace.instRegularSpace "instance" Mathlib.Topology.Separation.CompletelyRegular
 assert_decl Countable "class" Mathlib.Basic.Countable.Defs
 assert_decl Countable.LindelofSpace "instance" Mathlib.Topology.Compactness.Lindelof
 assert_decl CountablyCompactSpace "class" Mathlib.Topology.Compactness.CountablyCompact
 assert_decl DiscreteTopology "class" Mathlib.Topology.Order
 assert_decl FirstCountableTopology "class" Mathlib.Topology.Bases
+assert_decl HereditarilyLindelofSpace "class" Mathlib.Topology.Compactness.Lindelof
 assert_decl LindelofSpace "class" Mathlib.Topology.Compactness.Lindelof
+assert_decl NormalSpace "class" Mathlib.Topology.Separation.Regular
+assert_decl NormalSpace.instCompletelyRegularSpace "instance" Mathlib.Topology.Separation.CompletelyRegular
+assert_decl NormalSpace.of_compactSpace_r1Space "instance" Mathlib.Topology.Separation.Regular
+assert_decl NormalSpace.of_regularSpace_lindelofSpace "instance" Mathlib.Topology.Separation.Regular
+assert_decl PerfectlyNormalSpace "class" Mathlib.Topology.Separation.GDelta
+assert_decl PerfectlyNormalSpace.toCompletelyNormalSpace "instance" Mathlib.Topology.Separation.GDelta
+assert_decl R0Space "class" Mathlib.Topology.Separation.Basic
 assert_decl RegularSpace "class" Mathlib.Topology.Separation.Regular
 assert_decl SecondCountableTopology "class" Mathlib.Topology.Bases
 assert_decl SecondCountableTopology.toHereditarilyLindelof "instance" Mathlib.Topology.Compactness.Lindelof
 assert_decl SeqCompactSpace "class" Mathlib.Topology.Defs.Sequences
 assert_decl SigmaCompactSpace "class" Mathlib.Topology.Compactness.SigmaCompact
+assert_decl T0Space "class" Mathlib.Topology.Separation.Basic
+assert_decl T1Space "class" Mathlib.Topology.Separation.Basic
+assert_decl T1Space.t0Space "instance" Mathlib.Topology.Separation.Basic
+assert_decl T25Space "class" Mathlib.Topology.Separation.Regular
+assert_decl T25Space.t2Space "instance" Mathlib.Topology.Separation.Regular
 assert_decl T2Space "class" Mathlib.Topology.Separation.Hausdorff
+assert_decl T2Space.t1Space "instance" Mathlib.Topology.Separation.Hausdorff
 assert_decl TopologicalSpace.Countable.to_separableSpace "instance" Mathlib.Topology.Bases
 assert_decl TopologicalSpace.DiscreteTopology.metrizableSpace "instance" Mathlib.Topology.Metrizable.Basic
 assert_decl TopologicalSpace.MetrizableSpace "class" Mathlib.Topology.Metrizable.Basic
@@ -114,6 +132,12 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- complete-linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X
+-- completely-normal
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    CompletelyNormalSpace X
+-- completely-regular
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    CompletelyRegularSpace X
 -- countable-chain-condition
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable
@@ -138,6 +162,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- frechet-urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FrechetUrysohnSpace X
+-- hereditarily-lindelof
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    HereditarilyLindelofSpace X
 -- limit-point-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)
@@ -150,9 +177,18 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.MetrizableSpace X
+-- normal
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    NormalSpace X
 -- omega-bounded
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Countable → IsCompact (closure s)
+-- perfectly-normal
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    PerfectlyNormalSpace X
+-- r0
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    R0Space X
 -- regular
 example (X : Type u) [TopologicalSpace X] : Prop :=
     RegularSpace X
@@ -171,9 +207,18 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sigma-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     SigmaCompactSpace X
+-- t0
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    T0Space X
+-- t1
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    T1Space X
 -- t2
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T2Space X
+-- urysohn
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    T25Space X
 -- weakly-locally-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     WeaklyLocallyCompactSpace X
@@ -183,13 +228,28 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- compact
 example := @isCompact_univ_iff
 example := @isCompact_iff_finite_subcover
+-- completely-normal
+example := @separatedNhds_iff_disjoint
+example := @completelyNormalSpace_iff_forall_normalSpace
 -- countably-compact
 example := @isCountablyCompact_univ_iff
 example := @isCountablyCompact_iff_countable_open_cover
 example := @isCountablyCompact_iff_seq_clusterPt
+-- hereditarily-lindelof
+example := @isLindelof_iff_lindelofSpace
+example := @HereditarilyLindelofSpace.of_forall_isOpen
+example := @eq_open_union_countable
 -- lindelof
 example := @isLindelof_univ_iff
 example := @isLindelof_iff_countable_subcover
+-- r0
+example := @specializes_iff_mem_closure
+-- t0
+example := @t0Space_iff_exists_isOpen_xor_mem
+example := @inseparable_iff_forall_isOpen
+-- urysohn
+example := @exists_nhds_disjoint_closure
+example := @TopologyByExample.t25Space_of_exists_nhds_disjoint_closure
 
 /-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/
 
@@ -327,6 +387,12 @@ assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- ch-implies-tower-number-aleph-one: The continuum hypothesis implies 𝔱 = ℵ₁
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
+-- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a G_δ set is not perfectly normal
+noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
+assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
+-- closed-subspace-normal: Closed subspaces of normal spaces are normal
+noncomputable example := @Topology.IsClosedEmbedding.normalSpace
+assert_standard_axioms Topology.IsClosedEmbedding.normalSpace
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -343,6 +409,10 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [Nonempty X] :
     ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
+-- compact-t2-implies-normal: Compact Hausdorff spaces are normal
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+    NormalSpace X :=
+    inferInstance
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     CompactSpace X :=
@@ -351,6 +421,14 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, l
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     ∃ o : LinearOrder X, letI := o; OrderTopology X :=
     TopologyByExample.exists_linearOrder_of_exists_completeLinearOrder h1
+-- completely-normal-implies-normal: Completely normal spaces are normal
+example (X : Type u) [TopologicalSpace X] [CompletelyNormalSpace X] :
+    NormalSpace X :=
+    inferInstance
+-- completely-regular-implies-regular: Completely regular spaces are regular
+example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
+    RegularSpace X :=
+    inferInstance
 -- conditionally-complete-order-compact-intervals: Closed intervals of a conditionally complete linear order are compact
 noncomputable example := @ConditionallyCompleteLinearOrder.toCompactIccSpace
 assert_standard_axioms ConditionallyCompleteLinearOrder.toCompactIccSpace
@@ -366,6 +444,9 @@ assert_standard_axioms LindelofSpace.of_continuous_surjective
 -- continuous-image-separable: Continuous images of separable spaces are separable
 noncomputable example := @DenseRange.separableSpace
 assert_standard_axioms DenseRange.separableSpace
+-- continuous-map-normal-criterion: A space mapping continuously into a normal space so that disjoint closed sets have images with disjoint closures is normal
+noncomputable example := @Continuous.normalSpace_of_disjoint_closure_image
+assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
 -- countable-cover-by-half-open-intervals: Countably many half-open intervals cover a second countable linear order
 noncomputable example := @TopologyByExample.exists_countable_forall_mem_Ico
 assert_standard_axioms TopologyByExample.exists_countable_forall_mem_Ico
@@ -388,6 +469,14 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
 example (X : Type u) [TopologicalSpace X] :
     CompactSpace (ℕ → X) ↔ CompactSpace X :=
     TopologyByExample.compactSpace_pi_nat_iff
+-- countable-power-completely-normal: If a countable power is completely normal, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((CompletelyNormalSpace (ℕ → X)) → (CompletelyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.completelyNormalSpace_of_completelyNormalSpace_pi_nat
+-- countable-power-completely-regular: A countable power is completely regular iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    CompletelyRegularSpace (ℕ → X) ↔ CompletelyRegularSpace X :=
+    TopologyByExample.completelyRegularSpace_pi_nat_iff
 -- countable-power-countably-compact: If a countable power is countably compact, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((CountablyCompactSpace (ℕ → X)) → (CountablyCompactSpace X)) :=
@@ -407,6 +496,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace.MetrizableSpace (ℕ → X) ↔ TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_pi_nat_iff
+-- countable-power-normal: If a countable power is normal, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((NormalSpace (ℕ → X)) → (NormalSpace X)) :=
+    fun _ ↦ TopologyByExample.normalSpace_of_normalSpace_pi_nat
 -- countable-power-nyikos-example: The countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact
 noncomputable example := @TopologyByExample.nyikos_pi_nat
 assert_standard_axioms TopologyByExample.nyikos_pi_nat
@@ -414,6 +507,18 @@ assert_standard_axioms TopologyByExample.nyikos_pi_nat
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     ∀ s : Set (ℕ → X), s.Countable → IsCompact (closure s) :=
     TopologyByExample.omegaBounded_pi_nat h1
+-- countable-power-perfectly-normal: If a countable power is perfectly normal, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((PerfectlyNormalSpace (ℕ → X)) → (PerfectlyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.perfectlyNormalSpace_of_perfectlyNormalSpace_pi_nat
+-- countable-power-r0: A countable power is R₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    R0Space (ℕ → X) ↔ R0Space X :=
+    TopologyByExample.r0Space_pi_nat_iff
+-- countable-power-regular: A countable power is regular iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    RegularSpace (ℕ → X) ↔ RegularSpace X :=
+    TopologyByExample.regularSpace_pi_nat_iff
 -- countable-power-second-countable: A countable power is second countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     SecondCountableTopology (ℕ → X) ↔ SecondCountableTopology X :=
@@ -430,10 +535,22 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((SigmaCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (SigmaCompactSpace (ℕ → X))) :=
     ⟨TopologyByExample.sigmaCompactSpace_pi_nat_iff.1, TopologyByExample.sigmaCompactSpace_pi_nat_iff.2⟩
+-- countable-power-t0: A countable power is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T0Space (ℕ → X) ↔ T0Space X :=
+    TopologyByExample.t0Space_pi_nat_iff
+-- countable-power-t1: A countable power is T₁ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T1Space (ℕ → X) ↔ T1Space X :=
+    TopologyByExample.t1Space_pi_nat_iff
 -- countable-power-t2: A countable power is Hausdorff iff the space is
 example (X : Type u) [TopologicalSpace X] :
     T2Space (ℕ → X) ↔ T2Space X :=
     TopologyByExample.t2Space_pi_nat_iff
+-- countable-power-urysohn: A countable power is Urysohn iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T25Space (ℕ → X) ↔ T25Space X :=
+    TopologyByExample.t25Space_pi_nat_iff
 -- countable-power-weakly-locally-compact: A countable power is weakly locally compact iff the space is compact
 example (X : Type u) [TopologicalSpace X] :
     ((WeaklyLocallyCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (WeaklyLocallyCompactSpace (ℕ → X))) :=
@@ -441,10 +558,18 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
+-- countable-t1-normal-implies-perfectly-normal: Countable normal T₁ spaces are perfectly normal
+example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] [NormalSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_countable
 -- countably-compact-implies-limit-point-compact: Countably compact spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.limitPointCompact_of_countablyCompactSpace
+-- countably-compact-perfectly-normal-implies-first-countable: Countably compact perfectly normal spaces are first countable
+example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
+    FirstCountableTopology X :=
+    TopologyByExample.firstCountableTopology_of_countablyCompactSpace_of_perfectlyNormalSpace
 -- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
 noncomputable example := @ordered_connected_space
 assert_standard_axioms ordered_connected_space
@@ -479,6 +604,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- first-countable-criterion-regular: A regular space whose point closures are G_δ sets and whose points have countably compact neighbourhoods is first countable
+noncomputable example := @TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
+assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
 -- first-countable-implies-frechet-urysohn: First countable spaces are Fréchet–Urysohn
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FrechetUrysohnSpace X :=
@@ -493,9 +621,32 @@ assert_standard_axioms TopologyByExample.OrdConnected.firstCountableTopology
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
+-- hereditarily-lindelof-implies-countable-chain-condition: Hereditarily Lindelöf spaces satisfy the countable chain condition
+example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.countableChainCondition_of_hereditarilyLindelofSpace
+-- hereditarily-lindelof-implies-lindelof: Hereditarily Lindelöf spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
+    LindelofSpace X :=
+    inferInstance
+-- indiscrete-connected: Indiscrete spaces are connected
+noncomputable example := @TopologyByExample.IndiscreteTopology.preconnectedSpace
+assert_standard_axioms TopologyByExample.IndiscreteTopology.preconnectedSpace
+-- indiscrete-not-t0: An indiscrete space with two points is not T₀
+noncomputable example := @TopologyByExample.IndiscreteTopology.not_t0Space
+assert_standard_axioms TopologyByExample.IndiscreteTopology.not_t0Space
+-- indiscrete-perfectly-normal: Indiscrete spaces are perfectly normal
+noncomputable example := @TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
+assert_standard_axioms TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
 -- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
 noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
 assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
+-- jones-lemma-completely-normal-separable: In a separable completely normal space every discrete subspace has at most continuum many subsets
+noncomputable example := @TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace
+assert_standard_axioms TopologyByExample.two_pow_mk_le_continuum_of_completelyNormalSpace
+-- jones-lemma-completely-normal: Jones's lemma for completely normal spaces
+noncomputable example := @TopologyByExample.two_pow_mk_le_two_pow_mk_dense_of_completelyNormalSpace
+assert_standard_axioms TopologyByExample.two_pow_mk_le_two_pow_mk_dense_of_completelyNormalSpace
 -- jones-lemma: A separable space with a closed discrete set of cardinality at least the continuum is not normal
 noncomputable example := @IsClosed.not_normal_of_continuum_le_mk
 assert_standard_axioms IsClosed.not_normal_of_continuum_le_mk
@@ -527,10 +678,18 @@ example (X : Type u) [TopologicalSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [LindelofSpace X] :
     TopologicalSpace.SeparableSpace X :=
     inferInstance
+-- lindelof-perfectly-normal-implies-hereditarily-lindelof: Lindelöf perfectly normal spaces are hereditarily Lindelöf
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [PerfectlyNormalSpace X] :
+    HereditarilyLindelofSpace X :=
+    TopologyByExample.hereditarilyLindelofSpace_of_lindelofSpace_of_perfectlyNormalSpace
 -- lindelof-weakly-locally-compact-implies-sigma-compact: Weakly locally compact Lindelöf spaces are σ-compact
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X :=
     TopologyByExample.sigmaCompactSpace_of_lindelofSpace_of_weaklyLocallyCompactSpace
+-- linearly-orderable-implies-completely-normal: Linearly orderable spaces are completely normal
+example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
+    CompletelyNormalSpace X :=
+    by obtain ⟨o, h⟩ := h1; have : OrderTopology X := h; exact OrderTopology.completelyNormalSpace
 -- linearly-orderable-implies-t2: Linearly orderable spaces are Hausdorff
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) :
     T2Space X :=
@@ -538,6 +697,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     FirstCountableTopology X :=
+    inferInstance
+-- metrizable-implies-perfectly-normal: Metrizable spaces are perfectly normal
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    PerfectlyNormalSpace X :=
     inferInstance
 -- metrizable-implies-regular: Metrizable spaces are regular
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
@@ -551,6 +714,13 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [SeqCompactSpace X] :
     CompactSpace X :=
     letI := TopologicalSpace.pseudoMetrizableSpaceUniformity X; haveI := TopologicalSpace.pseudoMetrizableSpaceUniformity_countably_generated X; compactSpace_iff_seqCompactSpace.mpr inferInstance
+-- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
+noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
+assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- normal-r0-implies-completely-regular: Normal R₀ spaces are completely regular
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [R0Space X] :
+    CompletelyRegularSpace X :=
+    inferInstance
 -- omega-bounded-implies-countably-compact: ω-bounded spaces are countably compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     CountablyCompactSpace X :=
@@ -559,10 +729,42 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → I
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (OnePoint X))) :=
     inferInstance
+-- one-point-compactification-completely-normal: If a one-point compactification is completely normal, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((CompletelyNormalSpace (OnePoint X)) → (CompletelyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.completelyNormalSpace_of_onePoint
+-- one-point-compactification-completely-regular-iff: The one-point compactification of a T₁ space is completely regular iff the space is Hausdorff and weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (CompletelyRegularSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (CompletelyRegularSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (CompletelyRegularSpace (OnePoint X))) :=
+    ⟨fun _ h ↦ (TopologyByExample.completelyRegularSpace_onePoint_iff.1 h).1, fun _ h ↦ (TopologyByExample.completelyRegularSpace_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.completelyRegularSpace_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- one-point-compactification-completely-regular: If a one-point compactification is completely regular, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((CompletelyRegularSpace (OnePoint X)) → (CompletelyRegularSpace X)) :=
+    fun _ ↦ TopologyByExample.completelyRegularSpace_of_onePoint
 -- one-point-compactification-first-countable: If a one-point compactification is first countable, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((FirstCountableTopology (OnePoint X)) → (FirstCountableTopology X)) :=
     fun _ ↦ TopologyByExample.firstCountableTopology_of_onePoint
+-- one-point-compactification-normal: The one-point compactification of a T₁ space is normal iff the space is Hausdorff and weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (NormalSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (NormalSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (NormalSpace (OnePoint X))) :=
+    ⟨fun _ h ↦ (TopologyByExample.normalSpace_onePoint_iff.1 h).1, fun _ h ↦ (TopologyByExample.normalSpace_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.normalSpace_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- one-point-compactification-not-completely-normal: The one-point compactification of a space that is not normal is not completely normal
+example (X : Type u) [TopologicalSpace X] :
+    ((CompletelyNormalSpace (OnePoint X)) → (NormalSpace X)) :=
+    fun h ↦ by_contra fun hn ↦ TopologyByExample.not_completelyNormalSpace_onePoint hn h
+-- one-point-compactification-perfectly-normal: If a one-point compactification is perfectly normal, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((PerfectlyNormalSpace (OnePoint X)) → (PerfectlyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.perfectlyNormalSpace_of_onePoint
+-- one-point-compactification-regular-iff: The one-point compactification of a T₁ space is regular iff the space is Hausdorff and weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((T1Space X) → (RegularSpace (OnePoint X)) → (T2Space X)) ∧ ((T1Space X) → (RegularSpace (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (RegularSpace (OnePoint X))) :=
+    ⟨fun _ h ↦ (TopologyByExample.regularSpace_onePoint_iff.1 h).1, fun _ h ↦ (TopologyByExample.regularSpace_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.regularSpace_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- one-point-compactification-regular: If a one-point compactification is regular, so is the space
+example (X : Type u) [TopologicalSpace X] :
+    ((RegularSpace (OnePoint X)) → (RegularSpace X)) :=
+    fun _ ↦ TopologyByExample.regularSpace_of_onePoint
 -- one-point-compactification-second-countable: If a one-point compactification is second countable, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((SecondCountableTopology (OnePoint X)) → (SecondCountableTopology X)) :=
@@ -571,10 +773,22 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace.SeparableSpace (OnePoint X) ↔ TopologicalSpace.SeparableSpace X :=
     TopologyByExample.separableSpace_onePoint_iff
+-- one-point-compactification-t0: A one-point compactification is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T0Space (OnePoint X) ↔ T0Space X :=
+    TopologyByExample.t0Space_onePoint_iff
+-- one-point-compactification-t1: A one-point compactification is T₁ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T1Space (OnePoint X) ↔ T1Space X :=
+    TopologyByExample.t1Space_onePoint_iff
 -- one-point-compactification-t2: A one-point compactification is Hausdorff iff the space is Hausdorff and weakly locally compact
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space (OnePoint X)) → (T2Space X)) ∧ ((T2Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T2Space (OnePoint X))) :=
     ⟨fun h ↦ (TopologyByExample.t2Space_onePoint_iff.1 h).1, fun h ↦ (TopologyByExample.t2Space_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.t2Space_onePoint_iff.2 ⟨h₁, h₂⟩⟩
+-- one-point-compactification-urysohn: A one-point compactification is Urysohn iff the space is Hausdorff and weakly locally compact
+example (X : Type u) [TopologicalSpace X] :
+    ((T25Space (OnePoint X)) → (T2Space X)) ∧ ((T25Space (OnePoint X)) → (WeaklyLocallyCompactSpace X)) ∧ ((T2Space X) → (WeaklyLocallyCompactSpace X) → (T25Space (OnePoint X))) :=
+    ⟨fun h ↦ (TopologyByExample.t25Space_onePoint_iff.1 h).1, fun h ↦ (TopologyByExample.t25Space_onePoint_iff.1 h).2, fun h₁ h₂ ↦ TopologyByExample.t25Space_onePoint_iff.2 ⟨h₁, h₂⟩⟩
 -- open-extension-closed-subspace: A space is a closed subspace of its open extension
 noncomputable example := @TopologyByExample.OpenExtension.isClosedEmbedding_some
 assert_standard_axioms TopologyByExample.OpenExtension.isClosedEmbedding_some
@@ -594,6 +808,22 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     LindelofSpace (TopologyByExample.OpenExtension X) ↔ LindelofSpace X :=
     TopologyByExample.OpenExtension.lindelofSpace_iff
+-- open-extension-not-normal: The open extension of a T₁ space with at least two points is not normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ((T1Space X) → (NormalSpace (TopologyByExample.OpenExtension X)) → False) :=
+    fun _ ↦ TopologyByExample.OpenExtension.not_normalSpace
+-- open-extension-not-perfectly-normal: The open extension of a nonempty space is not perfectly normal
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((PerfectlyNormalSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_perfectlyNormalSpace
+-- open-extension-not-r0: The open extension of a nonempty space is not R₀
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((R0Space (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_r0Space
+-- open-extension-not-regular: The open extension of a nonempty space is not regular
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((RegularSpace (TopologyByExample.OpenExtension X)) → False) :=
+    TopologyByExample.OpenExtension.not_regularSpace
 -- open-extension-not-t2: The open extension of a nonempty space is not Hausdorff
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
@@ -617,6 +847,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     SigmaCompactSpace (TopologyByExample.OpenExtension X) ↔ SigmaCompactSpace X :=
     TopologyByExample.OpenExtension.sigmaCompactSpace_iff
+-- open-extension-t0: The open extension is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    T0Space (TopologyByExample.OpenExtension X) ↔ T0Space X :=
+    TopologyByExample.OpenExtension.t0Space_iff
 -- open-extension-weakly-locally-compact: An open extension is weakly locally compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X) ↔ WeaklyLocallyCompactSpace X :=
@@ -624,6 +858,17 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- perfectly-normal-iff-normal-closed-g-delta: A space is perfectly normal iff it is normal and its closed sets are G_δ sets
+noncomputable example := @TopologyByExample.perfectlyNormalSpace_iff
+assert_standard_axioms TopologyByExample.perfectlyNormalSpace_iff
+-- perfectly-normal-implies-completely-normal: Perfectly normal spaces are completely normal
+example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+    CompletelyNormalSpace X :=
+    inferInstance
+-- perfectly-normal-implies-r0: Perfectly normal spaces are R₀
+example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
+    R0Space X :=
+    TopologyByExample.r0Space_of_perfectlyNormalSpace
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
@@ -631,6 +876,18 @@ assert_standard_axioms IsPreconnected.subset_isClopen
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     CompactSpace (X × Y) ↔ CompactSpace X ∧ CompactSpace Y :=
     TopologyByExample.compactSpace_prod_iff
+-- product-completely-normal-first-factor: If a product is completely normal and its second factor is nonempty, its first factor is completely normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.completelyNormalSpace_of_completelyNormalSpace_prod_left (Y := Y)
+-- product-completely-normal-second-factor: If a product is completely normal and its first factor is nonempty, its second factor is completely normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace Y)) :=
+    fun _ ↦ TopologyByExample.completelyNormalSpace_of_completelyNormalSpace_prod_right (X := X)
+-- product-completely-regular: A product of two nonempty spaces is completely regular iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    CompletelyRegularSpace (X × Y) ↔ CompletelyRegularSpace X ∧ CompletelyRegularSpace Y :=
+    TopologyByExample.completelyRegularSpace_prod_iff
 -- product-first-countable: A product of two first countable spaces is first countable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] :
     FirstCountableTopology (X × Y) :=
@@ -639,9 +896,33 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.MetrizableSpace Y] :
     TopologicalSpace.MetrizableSpace (X × Y) :=
     inferInstance
+-- product-normal-first-factor: If a product is normal and its second factor is nonempty, its first factor is normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((NormalSpace (X × Y)) → (NormalSpace X)) :=
+    fun _ ↦ TopologyByExample.normalSpace_of_normalSpace_prod_left (Y := Y)
+-- product-normal-second-factor: If a product is normal and its first factor is nonempty, its second factor is normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((NormalSpace (X × Y)) → (NormalSpace Y)) :=
+    fun _ ↦ TopologyByExample.normalSpace_of_normalSpace_prod_right (X := X)
 -- product-omega-bounded: Products of ω-bounded spaces are ω-bounded
 noncomputable example := @TopologyByExample.omegaBounded_pi
 assert_standard_axioms TopologyByExample.omegaBounded_pi
+-- product-perfectly-normal-first-factor: If a product is perfectly normal and its second factor is nonempty, its first factor is perfectly normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace X)) :=
+    fun _ ↦ TopologyByExample.perfectlyNormalSpace_of_perfectlyNormalSpace_prod_left (Y := Y)
+-- product-perfectly-normal-second-factor: If a product is perfectly normal and its first factor is nonempty, its second factor is perfectly normal
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace Y)) :=
+    fun _ ↦ TopologyByExample.perfectlyNormalSpace_of_perfectlyNormalSpace_prod_right (X := X)
+-- product-r0: A product of two nonempty spaces is R₀ iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    R0Space (X × Y) ↔ R0Space X ∧ R0Space Y :=
+    TopologyByExample.r0Space_prod_iff
+-- product-regular: A product of two nonempty spaces is regular iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    RegularSpace (X × Y) ↔ RegularSpace X ∧ RegularSpace Y :=
+    TopologyByExample.regularSpace_prod_iff
 -- product-second-countable: A product of two second countable spaces is second countable
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [SecondCountableTopology X] [SecondCountableTopology Y] :
     SecondCountableTopology (X × Y) :=
@@ -654,24 +935,59 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologicalSpa
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     SigmaCompactSpace (X × Y) ↔ SigmaCompactSpace X ∧ SigmaCompactSpace Y :=
     TopologyByExample.sigmaCompactSpace_prod_iff
+-- product-t0: A product of two nonempty spaces is T₀ iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    T0Space (X × Y) ↔ T0Space X ∧ T0Space Y :=
+    TopologyByExample.t0Space_prod_iff
+-- product-t1: A product of two nonempty spaces is T₁ iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    T1Space (X × Y) ↔ T1Space X ∧ T1Space Y :=
+    TopologyByExample.t1Space_prod_iff
 -- product-t2: A product of two Hausdorff spaces is Hausdorff
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [T2Space X] [T2Space Y] :
     T2Space (X × Y) :=
     inferInstance
+-- product-urysohn: A product of two nonempty spaces is Urysohn iff both factors are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    T25Space (X × Y) ↔ T25Space X ∧ T25Space Y :=
+    TopologyByExample.t25Space_prod_iff
 -- product-weakly-locally-compact: A product of two nonempty spaces is weakly locally compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     WeaklyLocallyCompactSpace (X × Y) ↔ WeaklyLocallyCompactSpace X ∧ WeaklyLocallyCompactSpace Y :=
     TopologyByExample.weaklyLocallyCompactSpace_prod_iff
+-- regular-hereditarily-lindelof-implies-perfectly-normal: Regular hereditarily Lindelöf spaces are perfectly normal
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_hereditarilyLindelofSpace
+-- regular-implies-r0: Regular spaces are R₀
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+    R0Space X :=
+    TopologyByExample.r0Space_of_regularSpace
+-- regular-lindelof-implies-normal: Regular Lindelöf spaces are normal
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
+    NormalSpace X :=
+    inferInstance
 -- regular-t2-second-countable-implies-metrizable: Regular Hausdorff second countable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
     TopologicalSpace.MetrizableSpace X :=
     inferInstance
+-- regular-weakly-locally-compact-implies-completely-regular: Regular weakly locally compact spaces are completely regular
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
+    CompletelyRegularSpace X :=
+    TopologyByExample.completelyRegularSpace_of_regularSpace_of_weaklyLocallyCompactSpace
+-- retract-normal: A retract of a normal space is normal
+noncomputable example := @TopologyByExample.normalSpace_of_leftInverse
+assert_standard_axioms TopologyByExample.normalSpace_of_leftInverse
 -- second-countable-generated-topology: The topology generated by two second countable topologies is second countable
 noncomputable example := @TopologyByExample.secondCountableTopology_inf
 assert_standard_axioms TopologyByExample.secondCountableTopology_inf
 -- second-countable-implies-first-countable: Second countable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     FirstCountableTopology X :=
+    inferInstance
+-- second-countable-implies-hereditarily-lindelof: Second countable spaces are hereditarily Lindelöf
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    HereditarilyLindelofSpace X :=
     inferInstance
 -- second-countable-implies-lindelof: Second countable spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
@@ -685,6 +1001,9 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.countableChainCondition_of_separableSpace
+-- separable-large-discrete-subspace-not-completely-normal: A separable space with a discrete subspace of cardinality at least the continuum is not completely normal
+noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_continuum_le_mk
+assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_continuum_le_mk
 -- separable-metrizable-implies-second-countable: Separable metrizable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
@@ -708,16 +1027,57 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
 -- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+-- subspace-completely-normal: Subspaces of completely normal spaces are completely normal
+noncomputable example := @Topology.IsInducing.completelyNormalSpace
+assert_standard_axioms Topology.IsInducing.completelyNormalSpace
+-- subspace-completely-regular: Subspaces of completely regular spaces are completely regular
+noncomputable example := @Topology.IsInducing.completelyRegularSpace
+assert_standard_axioms Topology.IsInducing.completelyRegularSpace
 -- subspace-first-countable: Subspaces of first countable spaces are first countable
 noncomputable example := @TopologicalSpace.Subtype.firstCountableTopology
 assert_standard_axioms TopologicalSpace.Subtype.firstCountableTopology
+-- subspace-metrizable: Subspaces of metrizable spaces are metrizable
+noncomputable example := @Topology.IsEmbedding.metrizableSpace
+assert_standard_axioms Topology.IsEmbedding.metrizableSpace
+-- subspace-perfectly-normal: Subspaces of perfectly normal spaces are perfectly normal
+noncomputable example := @Topology.IsInducing.perfectlyNormalSpace
+assert_standard_axioms Topology.IsInducing.perfectlyNormalSpace
+-- subspace-r0: Subspaces of R₀ spaces are R₀
+noncomputable example := @Topology.IsInducing.r0Space
+assert_standard_axioms Topology.IsInducing.r0Space
+-- subspace-regular: Subspaces of regular spaces are regular
+noncomputable example := @Topology.IsInducing.regularSpace
+assert_standard_axioms Topology.IsInducing.regularSpace
 -- subspace-second-countable: Subspaces of second countable spaces are second countable
 noncomputable example := @TopologicalSpace.Subtype.secondCountableTopology
 assert_standard_axioms TopologicalSpace.Subtype.secondCountableTopology
+-- subspace-t0: Subspaces of T₀ spaces are T₀
+noncomputable example := @Topology.IsEmbedding.t0Space
+assert_standard_axioms Topology.IsEmbedding.t0Space
+-- subspace-t1: Subspaces of T₁ spaces are T₁
+noncomputable example := @Topology.IsEmbedding.t1Space
+assert_standard_axioms Topology.IsEmbedding.t1Space
+-- subspace-t2: Subspaces of Hausdorff spaces are Hausdorff
+noncomputable example := @Topology.IsEmbedding.t2Space
+assert_standard_axioms Topology.IsEmbedding.t2Space
+-- subspace-urysohn: Subspaces of Urysohn spaces are Urysohn
+noncomputable example := @Topology.IsEmbedding.t25Space
+assert_standard_axioms Topology.IsEmbedding.t25Space
+-- successor-isolated: In a linear order without a greatest element, successors are isolated
+noncomputable example := @TopologyByExample.isOpen_singleton_succ
+assert_standard_axioms TopologyByExample.isOpen_singleton_succ
 -- sum-compact: A disjoint sum is compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     CompactSpace (X ⊕ Y) ↔ CompactSpace X ∧ CompactSpace Y :=
     TopologyByExample.compactSpace_sum_iff
+-- sum-completely-normal: A disjoint sum is completely normal iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    CompletelyNormalSpace (X ⊕ Y) ↔ CompletelyNormalSpace X ∧ CompletelyNormalSpace Y :=
+    TopologyByExample.completelyNormalSpace_sum_iff
+-- sum-completely-regular: A disjoint sum is completely regular iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    CompletelyRegularSpace (X ⊕ Y) ↔ CompletelyRegularSpace X ∧ CompletelyRegularSpace Y :=
+    TopologyByExample.completelyRegularSpace_sum_iff
 -- sum-countably-compact: A disjoint sum is countably compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     CountablyCompactSpace (X ⊕ Y) ↔ CountablyCompactSpace X ∧ CountablyCompactSpace Y :=
@@ -734,6 +1094,22 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace.MetrizableSpace (X ⊕ Y) ↔ TopologicalSpace.MetrizableSpace X ∧ TopologicalSpace.MetrizableSpace Y :=
     TopologyByExample.metrizableSpace_sum_iff
+-- sum-normal: A disjoint sum is normal iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    NormalSpace (X ⊕ Y) ↔ NormalSpace X ∧ NormalSpace Y :=
+    TopologyByExample.normalSpace_sum_iff
+-- sum-perfectly-normal: A disjoint sum is perfectly normal iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    PerfectlyNormalSpace (X ⊕ Y) ↔ PerfectlyNormalSpace X ∧ PerfectlyNormalSpace Y :=
+    TopologyByExample.perfectlyNormalSpace_sum_iff
+-- sum-r0: A disjoint sum is R₀ iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    R0Space (X ⊕ Y) ↔ R0Space X ∧ R0Space Y :=
+    TopologyByExample.r0Space_sum_iff
+-- sum-regular: A disjoint sum is regular iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    RegularSpace (X ⊕ Y) ↔ RegularSpace X ∧ RegularSpace Y :=
+    TopologyByExample.regularSpace_sum_iff
 -- sum-second-countable: A disjoint sum is second countable iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     SecondCountableTopology (X ⊕ Y) ↔ SecondCountableTopology X ∧ SecondCountableTopology Y :=
@@ -750,14 +1126,42 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     SigmaCompactSpace (X ⊕ Y) ↔ SigmaCompactSpace X ∧ SigmaCompactSpace Y :=
     TopologyByExample.sigmaCompactSpace_sum_iff
+-- sum-t0: A disjoint sum is T₀ iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    T0Space (X ⊕ Y) ↔ T0Space X ∧ T0Space Y :=
+    TopologyByExample.t0Space_sum_iff
+-- sum-t1: A disjoint sum is T₁ iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    T1Space (X ⊕ Y) ↔ T1Space X ∧ T1Space Y :=
+    TopologyByExample.t1Space_sum_iff
 -- sum-t2: A disjoint sum is Hausdorff iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     T2Space (X ⊕ Y) ↔ T2Space X ∧ T2Space Y :=
     TopologyByExample.t2Space_sum_iff
+-- sum-urysohn: A disjoint sum is Urysohn iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    T25Space (X ⊕ Y) ↔ T25Space X ∧ T25Space Y :=
+    TopologyByExample.t25Space_sum_iff
 -- sum-weakly-locally-compact: A disjoint sum is weakly locally compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     WeaklyLocallyCompactSpace (X ⊕ Y) ↔ WeaklyLocallyCompactSpace X ∧ WeaklyLocallyCompactSpace Y :=
     TopologyByExample.weaklyLocallyCompactSpace_sum_iff
+-- t0-regular-implies-urysohn: Regular T₀ spaces are Urysohn
+example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
+    T25Space X :=
+    TopologyByExample.t25Space_of_t0Space_of_regularSpace
+-- t1-implies-r0: T₁ spaces are R₀
+example (X : Type u) [TopologicalSpace X] [T1Space X] :
+    R0Space X :=
+    TopologyByExample.r0Space_of_t1Space
+-- t1-implies-t0: T₁ spaces are T₀
+example (X : Type u) [TopologicalSpace X] [T1Space X] :
+    T0Space X :=
+    inferInstance
+-- t2-implies-t1: Hausdorff spaces are T₁
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T1Space X :=
+    inferInstance
 -- t2-weakly-locally-compact-implies-regular: Weakly locally compact Hausdorff spaces are regular
 example (X : Type u) [TopologicalSpace X] [T2Space X] [WeaklyLocallyCompactSpace X] :
     RegularSpace X :=
@@ -786,12 +1190,26 @@ assert_standard_axioms isCompact_univ_pi
 -- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
 noncomputable example := @IsSeqCompact.union
 assert_standard_axioms IsSeqCompact.union
+-- urysohn-implies-t2: Urysohn spaces are Hausdorff
+example (X : Type u) [TopologicalSpace X] [T25Space X] :
+    T2Space X :=
+    inferInstance
+-- urysohns-lemma: Urysohn's lemma
+noncomputable example := @exists_continuous_zero_one_of_isClosed
+assert_standard_axioms exists_continuous_zero_one_of_isClosed
+-- weakly-locally-compact-perfectly-normal-implies-first-countable: Weakly locally compact perfectly normal spaces are first countable
+example (X : Type u) [TopologicalSpace X] [WeaklyLocallyCompactSpace X] [PerfectlyNormalSpace X] :
+    FirstCountableTopology X :=
+    TopologyByExample.firstCountableTopology_of_weaklyLocallyCompactSpace_of_perfectlyNormalSpace
 -- weakly-locally-compact-product-cofinitely-compact: A weakly locally compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_weaklyLocallyCompactSpace_pi
 -- well-order-conditionally-complete: Every bounded subset of a well-ordered set has a least upper bound
 noncomputable example := @TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
 assert_standard_axioms TopologyByExample.exists_isLUB_and_exists_isGLB_of_wellFoundedLT
+-- well-order-not-perfectly-normal: A well order in which countable sets are bounded is not perfectly normal
+noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
+assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_bddAbove_of_countable
 
 /-! ## Asserted values with status `lean` -/
 

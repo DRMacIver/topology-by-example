@@ -34,3 +34,18 @@ and [separable exactly when $X$ is](../theorems/one-point-compactification-separ
 If $X^*$ is [first countable](../theorems/one-point-compactification-first-countable.md)
 or [second countable](../theorems/one-point-compactification-second-countable.md), so
 is $X$.
+
+It is [T₀](../theorems/one-point-compactification-t0.md) or
+[T₁](../theorems/one-point-compactification-t1.md) exactly when $X$ is, and
+[Urysohn exactly when $X$ is Hausdorff and weakly locally compact](../theorems/one-point-compactification-urysohn.md).
+For a T₁ space $X$, the space $X^*$ is
+[regular](../theorems/one-point-compactification-regular-iff.md),
+[completely regular](../theorems/one-point-compactification-completely-regular-iff.md) or
+[normal](../theorems/one-point-compactification-normal.md) exactly when $X$ is Hausdorff
+and weakly locally compact. If $X^*$ is
+[regular](../theorems/one-point-compactification-regular.md),
+[completely regular](../theorems/one-point-compactification-completely-regular.md),
+[completely normal](../theorems/one-point-compactification-completely-normal.md) or
+[perfectly normal](../theorems/one-point-compactification-perfectly-normal.md), so is $X$,
+and if $X$ is not normal, then $X^*$ is
+[not completely normal](../theorems/one-point-compactification-not-completely-normal.md).

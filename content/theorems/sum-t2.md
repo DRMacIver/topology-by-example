@@ -20,6 +20,5 @@ these are open in $X \sqcup Y$. If $p \in X$ and $q \in Y$, the open sets $X$ an
 $Y$ separate them.
 
 *If $X \sqcup Y$ is Hausdorff.* Each of $X$ and $Y$ is a subspace of
-$X \sqcup Y$, and a subspace of a Hausdorff space is Hausdorff: intersect
-disjoint open neighbourhoods in the larger space with the subspace.
-$\blacksquare$
+$X \sqcup Y$, so it is Hausdorff by the theorem that
+[subspaces of Hausdorff spaces are Hausdorff](subspace-t2.md). $\blacksquare$

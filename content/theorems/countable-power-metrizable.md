@@ -47,6 +47,5 @@ $X^{\mathbb{N}}$ is metrizable.
 *If $X^{\mathbb{N}}$ is metrizable.* The space $X$ is homeomorphic to the
 subspace of constant sequences of $X^{\mathbb{N}}$, by the theorem that
 [a space embeds in its countable power as the constant sequences](countable-power-diagonal-embedding.md).
-A subspace of a metrizable space is metrizable, by the restriction of the metric,
-since the balls of the restricted metric are the traces of the balls of the
-whole space. So $X$ is metrizable. $\blacksquare$
+So $X$ is metrizable, by the theorem that
+[subspaces of metrizable spaces are metrizable](subspace-metrizable.md). $\blacksquare$

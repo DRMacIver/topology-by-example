@@ -21,6 +21,5 @@ $y$.
 *If $X^{\mathbb{N}}$ is Hausdorff.* The space $X$ is homeomorphic to the subspace
 of constant sequences of $X^{\mathbb{N}}$, by the theorem that
 [a space embeds in its countable power as the constant sequences](countable-power-diagonal-embedding.md).
-A subspace of a Hausdorff space is Hausdorff, since disjoint open neighbourhoods
-of two of its points meet it in disjoint open neighbourhoods. So $X$ is
-Hausdorff. $\blacksquare$
+So $X$ is Hausdorff, by the theorem that
+[subspaces of Hausdorff spaces are Hausdorff](subspace-t2.md). $\blacksquare$

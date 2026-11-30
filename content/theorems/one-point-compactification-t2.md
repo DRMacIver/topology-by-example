@@ -23,8 +23,8 @@ compact $K \subseteq X$ containing an open set $U$ of $X$ with $x \in U$. Since
 $X$ is Hausdorff, $K$ is closed in $X$, so $\{\infty\} \cup (X \setminus K)$ is an
 open neighbourhood of $\infty$, disjoint from $U$.
 
-*If $X^*$ is Hausdorff.* Then so is its subspace $X$, since disjoint open
-neighbourhoods of two points of $X$ meet $X$ in disjoint open neighbourhoods. Let
+*If $X^*$ is Hausdorff.* Then so is its subspace $X$, by the theorem that
+[subspaces of Hausdorff spaces are Hausdorff](subspace-t2.md). Let
 $x \in X$, and choose disjoint open sets $U \ni x$ and $V \ni \infty$ of $X^*$.
 Then $U \cap X$ is open in $X$, $K = X \setminus V$ is compact, and $K$ contains
 $U \cap X$, since $U$ and $V$ are disjoint. So $x$ has a compact neighbourhood in

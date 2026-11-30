@@ -28,3 +28,12 @@ A sum has each of the following properties exactly when both summands have it:
 [countably compact](../theorems/sum-countably-compact.md),
 [sequentially compact](../theorems/sum-sequentially-compact.md) and
 [weakly locally compact](../theorems/sum-weakly-locally-compact.md).
+
+It also has each of the following separation properties exactly when both summands
+have it: [T₀](../theorems/sum-t0.md), [R₀](../theorems/sum-r0.md),
+[T₁](../theorems/sum-t1.md), [Urysohn](../theorems/sum-urysohn.md),
+[regular](../theorems/sum-regular.md),
+[completely regular](../theorems/sum-completely-regular.md),
+[normal](../theorems/sum-normal.md),
+[completely normal](../theorems/sum-completely-normal.md) and
+[perfectly normal](../theorems/sum-perfectly-normal.md).
