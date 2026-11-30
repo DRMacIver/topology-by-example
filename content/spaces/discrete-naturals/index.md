@@ -3,6 +3,8 @@ name: Countably infinite discrete space
 aliases: [countable discrete space, discrete topology on ℕ, the natural numbers with the discrete topology]
 family: discrete-spaces
 hypothesis: [countable, infinite]
+hypothesis_phrase: "$X$ is countably infinite"
+order: 1
 witness: {X: ℕ}
 example: "the natural numbers $\\mathbb{N}$"
 cross_ids:

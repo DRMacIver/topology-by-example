@@ -9,7 +9,7 @@
 {% macro row_table() %}
 <section aria-labelledby="{{ A('row-h') }}">
   <{{ h2 }} id="{{ A('row-h') }}">Properties</{{ h2 }}>
-  {{ m.legend() }}
+  {{ m.legend(family=member) }}
   <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
   <table class="detail">
     <caption id="{{ A('row-cap') }}">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>

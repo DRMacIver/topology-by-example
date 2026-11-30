@@ -3,13 +3,15 @@ name: Uncountable discrete space
 aliases: [discrete topology on ℝ, uncountable discrete topology, the real line with the discrete topology]
 family: discrete-spaces
 hypothesis: [uncountable]
+hypothesis_phrase: "$X$ is uncountable"
+order: 2
 witness: {X: WithDiscreteTopology ℝ}
 example: "the real line $\\mathbb{R}$"
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 cross_ids:
   steen-seebach: [3]
-  pi-base: S000003
+  pi-base: [S000003, S000219]
 construction: base
 lean:
   module: TopologyByExample.Spaces.DiscreteReals

@@ -112,13 +112,13 @@ def test_negated_pibase_cross_id(copy):
     front(copy, "properties/beta.md", "cross_ids: {pi-base: P000001}\n")  # S1 wobbles: beta true
     c = load_content(copy)
     cells = {(x.space, x.property): x for x in grid(c, refs)}
-    assert cells[("s011", "beta")].sources["pi-base"]["value"] == "true" and not cells[("s011", "beta")].flags
+    assert cells[("s011", "beta")].sources["pi-base#S000001"]["value"] == "true" and not cells[("s011", "beta")].flags
     # as the negation of wobbly, π-Base's value is false, and disagrees with our true
     p = copy / "properties" / "beta.md"
     p.write_text(p.read_text().replace("pi-base: P000001", 'pi-base: "~P000001"'))
     c = load_content(copy)
     cell = {(x.space, x.property): x for x in grid(c, refs)}[("s011", "beta")]
-    assert cell.sources["pi-base"]["value"] == "false" and cell.flags == ["pi-base says false, we say true"]
+    assert cell.sources["pi-base#S000001"]["value"] == "false" and cell.flags == ["pi-base#S000001 says false, we say true"]
     assert [x for x in validate_content(c, refs) if "pi-base" in x] == []
     # the reference it implies is π-Base's property itself
     refs_ = implied_references(c.properties["beta"], ReferenceContext())
@@ -126,4 +126,44 @@ def test_negated_pibase_cross_id(copy):
     # a malformed id is reported
     p.write_text(p.read_text().replace('"~P000001"', '"~X1"'))
     assert any("is not of the form P000000 (or ~P000000, negated)" in x
+               for x in validate_content(load_content(copy), refs))
+
+
+def test_several_pibase_ids(copy):
+    """A row may cover several π-Base spaces: each is compared with it under its own key, cited, and
+    covered by that row alone; the crosswalk's instances of the row's book examples bound them."""
+    refs = References(pibase=load_pibase(FIXTURES / "pibase"))
+    front(copy, "properties/beta.md", "cross_ids: {pi-base: P000001}\n")  # S1 wobbles, S2 does not
+    front(copy, "spaces/s011/index.md", "cross_ids: {pi-base: [S000001, S000002]}\n")
+    c = load_content(copy)
+    assert c.spaces["s011"].pibase_ids == ("S000001", "S000002")
+    assert [x for x in validate_content(c, refs) if "pi-base" in x] == []
+    cell = {(x.space, x.property): x for x in grid(c, refs)}[("s011", "beta")]
+    assert cell.sources["pi-base#S000001"]["value"] == "true"
+    assert cell.sources["pi-base#S000002"]["value"] == "false"
+    assert cell.flags == ["pi-base#S000002 says false, we say true"]  # names the source space that disagrees
+    refs_ = implied_references(c.spaces["s011"], ReferenceContext())
+    assert [(r.source, r.locator) for r in refs_] == [("pi-base", "S000001"), ("pi-base", "S000002")]
+    # the single form is the same as a one-element list
+    front(copy, "spaces/top/index.md", "cross_ids: {pi-base: S000005}\n")
+    assert load_content(copy).spaces["top"].pibase_ids == ("S000005",)
+    # a π-Base space is covered by one row; an id must be in the snapshot; the list must be ids
+    front(copy, "spaces/s110/index.md", "cross_ids: {pi-base: [S000002, S000999]}\n")
+    problems = "\n".join(validate_content(load_content(copy), refs))
+    assert "pi-base space S000002 is already covered by the space s011" in problems
+    assert "pi-base space S000999 is not in the snapshot" in problems
+    p = copy / "spaces" / "s110" / "index.md"
+    p.write_text(p.read_text().replace("[S000002, S000999]", "[S1]"))
+    assert any("must be a π-Base space id S000000 or a non-empty list" in x
+               for x in validate_content(load_content(copy), refs))
+
+
+def test_several_pibase_ids_against_the_crosswalk(copy):
+    """Each π-Base id must be among the crosswalk's instances of the row's book examples."""
+    refs = References(pibase=load_pibase(FIXTURES / "pibase"), pibase_crosswalk=load_crosswalk(FIXTURES / "crosswalk"))
+    front(copy, "spaces/s011/index.md", "cross_ids: {steen-seebach: [3], pi-base: [S000003, S000005]}\n")
+    assert [x for x in validate_content(load_content(copy), refs) if "crosswalk" in x] == []
+    p = copy / "spaces" / "s011" / "index.md"
+    p.write_text(p.read_text().replace("[S000003, S000005]", "[S000003, S000002]"))
+    assert any("the book--pi-Base crosswalk maps #3 to S000003, S000005, not S000002" in x
                for x in validate_content(load_content(copy), refs))

@@ -3,6 +3,8 @@ name: Cofinite topology on a set of at least continuum size
 aliases: [cofinite topology on the real line, finite complement topology on an uncountable set, cofinite topology on ℝ]
 family: cofinite-topology
 hypothesis: [continuum]
+hypothesis_phrase: "$X$ has at least the cardinality of the continuum"
+order: 2
 witness: {X: ℝ}
 example: "the real line $\\mathbb{R}$"
 witness_proofs:

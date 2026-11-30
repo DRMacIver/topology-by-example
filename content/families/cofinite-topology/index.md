@@ -3,11 +3,12 @@ name: Cofinite topologies
 aliases: [finite complement topology]
 parameters: a set $X$
 conditions:
-  - {id: countable, statement: "$X$ is countable", lean: Countable X}
-  - {id: infinite, statement: "$X$ is infinite", lean: Infinite X}
+  - {id: countable, statement: "$X$ is countable", lean: Countable X, property: countable}
+  - {id: infinite, statement: "$X$ is infinite", lean: Infinite X, property: "~finite"}
   - id: uncountable
     statement: "$X$ is uncountable"
     lean: Uncountable X
+    property: "~countable"
     implies: [infinite]
   - id: continuum
     statement: "$X$ has at least the cardinality $\\mathfrak{c}$ of the continuum"
@@ -38,12 +39,13 @@ interest lies in infinite sets.
 
 Whatever the size of $X$, every singleton is closed, so the space is
 [T₁](values/t1.md). It is [compact](values/compact.md), indeed
-[every subset is compact](results/every-subset-compact.md), and
-[sequentially compact](values/sequentially-compact.md).
+[every subset is compact](results/every-subset-compact.md),
+[sequentially compact](values/sequentially-compact.md), [separable](values/separable.md) and
+[locally connected](values/locally-connected.md).
 
 When $X$ is infinite, [any two nonempty open sets meet](results/open-sets-meet.md).
 So the space is [not Hausdorff](values/not-hausdorff.md), it is
-[connected](values/connected.md) and [locally connected](values/locally-connected.md),
+[connected](values/connected.md),
 and [every continuous map from it to a Hausdorff space is constant](results/maps-to-hausdorff-constant.md).
 Being T₁ but not Hausdorff, it is not regular, since
 [T₀ regular spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
@@ -51,8 +53,7 @@ Being T₁ but not Hausdorff, it is not regular, since
 [completely regular](../../theorems/completely-regular-implies-regular.md), and it is
 not normal, since [T₁ spaces are R₀](../../theorems/t1-implies-r0.md) and
 [normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md).
-[Every infinite subset is dense](results/infinite-sets-dense.md), so the space is
-[separable](values/separable.md), and
+[Every infinite subset is dense](results/infinite-sets-dense.md), and
 [an injective sequence converges to every point](results/injective-sequences-converge-everywhere.md).
 
 The size of $X$ decides the countability properties and path connectedness. If

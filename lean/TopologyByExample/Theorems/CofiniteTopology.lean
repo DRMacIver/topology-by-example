@@ -31,8 +31,10 @@ Mathlib provides that it is T₁ and compact (indeed Noetherian). This file adds
 * A sequence each of whose values is taken only finitely often converges to every point. A sequence
   either takes some value infinitely often, and then has a constant subsequence, or is of that kind;
   so the space is sequentially compact.
-* If `X` is infinite, every infinite subset is dense, so the space is separable, and any two
-  nonempty open sets meet, so it is not Hausdorff. If `X` is uncountable, the space is not first
+* Every infinite subset is dense, so the space is separable (if `X` is finite, the space is
+  countable). If `X` is finite the space is discrete. If `X` is infinite, any two nonempty open
+  sets meet, so the space is not Hausdorff, and it is connected and locally connected (a discrete
+  space is locally connected too). If `X` is uncountable, the space is not first
   countable: the complements of countably many neighbourhoods of a point are countably many finite
   sets, which cannot cover the other points.
 
@@ -57,10 +59,11 @@ Mathlib provides that it is T₁ and compact (indeed Noetherian). This file adds
 * `TopologyByExample.CofiniteTopology.firstCountableTopology`,
   `TopologyByExample.CofiniteTopology.secondCountableTopology`: first and second countability, for a
   countable type.
+* `TopologyByExample.CofiniteTopology.discreteTopology_of_finite`: for a finite type, discreteness.
+* `TopologyByExample.CofiniteTopology.locallyConnectedSpace`: local connectedness, for any type.
 * `TopologyByExample.CofiniteTopology.connectedSpace`,
-  `TopologyByExample.CofiniteTopology.locallyConnectedSpace`,
-  `TopologyByExample.CofiniteTopology.eq_of_continuous`: for an infinite type, connectedness, local
-  connectedness, and constancy of continuous maps to Hausdorff spaces.
+  `TopologyByExample.CofiniteTopology.eq_of_continuous`: for an infinite type, connectedness and
+  constancy of continuous maps to Hausdorff spaces.
 * `TopologyByExample.CofiniteTopology.not_forall_joined`,
   `TopologyByExample.CofiniteTopology.pathComponent_eq_singleton`: for a countable type, paths are
   constant (Sierpiński's theorem), so the space is not path connected once it is infinite.
@@ -196,13 +199,18 @@ theorem dense_of_infinite {s : Set (_root_.CofiniteTopology X)} (hs : s.Infinite
   obtain ⟨x, hxs, hxU⟩ := (hs.sdiff hfin).nonempty
   exact ⟨x, by simpa using hxU, hxs⟩
 
-/-- The cofinite topology on an infinite type is separable. -/
-theorem separableSpace [Infinite X] : SeparableSpace (_root_.CofiniteTopology X) :=
-  have : Infinite (_root_.CofiniteTopology X) :=
-    .of_injective _ (_root_.CofiniteTopology.of (X := X)).injective
-  ⟨⟨range (Infinite.natEmbedding (_root_.CofiniteTopology X)), countable_range _,
-    dense_of_infinite (infinite_range_of_injective
-      (Infinite.natEmbedding (_root_.CofiniteTopology X)).injective)⟩⟩
+/-- A cofinite topology is separable: on a finite type the whole space is a countable dense set,
+and on an infinite type so is any countably infinite subset. -/
+theorem separableSpace : SeparableSpace (_root_.CofiniteTopology X) := by
+  rcases finite_or_infinite X with hX | hX
+  · have : Finite (_root_.CofiniteTopology X) :=
+      .of_injective _ _root_.CofiniteTopology.of.symm.injective
+    exact ⟨⟨univ, (toFinite _).countable, dense_univ⟩⟩
+  · have : Infinite (_root_.CofiniteTopology X) :=
+      .of_injective _ (_root_.CofiniteTopology.of (X := X)).injective
+    exact ⟨⟨range (Infinite.natEmbedding (_root_.CofiniteTopology X)), countable_range _,
+      dense_of_infinite (infinite_range_of_injective
+        (Infinite.natEmbedding (_root_.CofiniteTopology X)).injective)⟩⟩
 
 /-- In the cofinite topology on an infinite type, two nonempty open sets meet. -/
 theorem nonempty_inter [Infinite X] {U V : Set (_root_.CofiniteTopology X)} (hU : IsOpen U)
@@ -261,10 +269,17 @@ theorem secondCountableTopology [Countable X] :
 /-- The cofinite topology on an infinite type is connected (indeed irreducible). -/
 theorem connectedSpace [Infinite X] : ConnectedSpace (_root_.CofiniteTopology X) := inferInstance
 
-/-- The cofinite topology on an infinite type is locally connected: any two nonempty open sets
-meet, so every open set is connected. -/
-theorem locallyConnectedSpace [Infinite X] : LocallyConnectedSpace (_root_.CofiniteTopology X) :=
-  locallyConnectedSpace_of_preirreducibleSpace
+/-- The cofinite topology on a finite type is discrete: every set has finite complement. -/
+theorem discreteTopology_of_finite [Finite X] : DiscreteTopology (_root_.CofiniteTopology X) :=
+  ⟨eq_bot_of_singletons_open fun _ ↦ _root_.CofiniteTopology.isOpen_iff.2 fun _ ↦ toFinite _⟩
+
+/-- A cofinite topology is locally connected: on a finite type it is discrete, and on an infinite
+type any two nonempty open sets meet, so every open set is connected. -/
+theorem locallyConnectedSpace : LocallyConnectedSpace (_root_.CofiniteTopology X) := by
+  rcases finite_or_infinite X with hX | hX
+  · have := discreteTopology_of_finite (X := X)
+    infer_instance
+  · exact locallyConnectedSpace_of_preirreducibleSpace
 
 /-- Every continuous map from the cofinite topology on an infinite type to a Hausdorff space is
 constant. -/

@@ -1,9 +1,10 @@
 {# Shared fragments. Import with: {% import "_macros.html" as m with context %} #}
 
-{% macro legend() %}
+{#- family: on a family's page, where values are proved once for the family rather than for each space #}
+{% macro legend(family=false) %}
 <div class="legend" role="note" aria-label="Legend">
   <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }}.
-  Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.
+  {% if family %}Values are proved once for the whole family, each under the conditions it states, and each space of the family in the grid inherits those that its own condition gives; the rest of its row follows from those by the general theorems.{% else %}Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.{% endif %}
   {% if site.drafts %}Items labelled “not yet formalised” are not verified in Lean.{% else %}Everything listed is checked in Lean (<a href="{{ root }}about.html#lean">what that means</a>).{% endif %}</p>
 </div>
 {% endmacro %}

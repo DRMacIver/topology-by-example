@@ -336,11 +336,15 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   `values/<slug>.md`, a value for every parameter satisfying its `when` conditions; `results/`, as for a
   space). A **member** is a space with `family`, `hypothesis` (conditions under which its whole row
   holds), `witness` (Lean terms for the parameters; its Lean type is the family's space there) and `example`
-  (the witness in words, for the reader); it
+  (the witness in words, for the reader), optionally `hypothesis_phrase` (the hypothesis in words, "$X$ is
+  countably infinite", linted, shown wherever its condition is) and `order` (its position among the family's
+  members wherever they are listed, the grid included; smaller parameters first); it
   inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
   its own value files hold for the witness only (`content.witness_only`, `Cell.witness_only`), and the
   generated check proves each inherited value for every parameter of the hypothesis and that the witness
-  satisfies it. Members are used wherever space ids are (slices, links, cross-ids). `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
+  satisfies it. Members are used wherever space ids are (slices, links, cross-ids). A space's `cross_ids.pi-base`
+  is one id or a list: a member lists every π-Base space its row covers (each compared with the row; add one only
+  once the comparison agrees), and a π-Base id is on one space only; book example numbers may be on several. `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
   prose with the Lean declaration that proves it, cited by proofs but never used by the
   derivation; the generated check confirms the declaration and its standard axioms, the content
   checker that the prose says exactly what it says; or `characterisation`: every space satisfying its
@@ -401,7 +405,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   first; a new main property must be added there), then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
   (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason.
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
-  by `content grid`, derived from `data/` at check time and never copied into `content/`. Comparison rules: a
+  by `content grid`, derived from `data/` at check time and never copied into `content/`, one per source space the
+  row covers (`pi-base#S…`, `steen-seebach-2e#N`; a flag names the one that disagrees). Comparison rules: a
   property's `pi-base: "~P…"` cross-id negates π-Base's value; `book_bundles: [t2]` makes the book's mark compare
   with our value *and* the bundled properties' (the crosswalks then record the conjunction); a book dash reads as
   false (a property of a subclass of spaces is false outside it), flagged only where we say true. The book layer
@@ -467,7 +472,9 @@ or cell is expected or open, except a row that is open because a recorded open p
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition and
 description, the family's results `r-<id>`, the members' rows side by side with the differing properties marked,
-the family's values `v-<id>` with proofs, each headed by what it states, then a section per member `m-<member>`
+the family's values `v-<id>` with proofs, each headed by what it states (a value that restates its only condition,
+whose family condition names that `property`, is headed by the property alone and introduced as the condition;
+legends say values are proved once for the family), then a section per member `m-<member>`
 leading with its condition, its `example` and how it differs from the other members, then everything a space page
 has, every id prefixed `m-<member>-`). A member is named by what its row covers ("Indiscrete space with at least
 two points"), its familiar example's name an alias; members have no page, and every link to a member (or its values and results) goes to its section
@@ -615,8 +622,9 @@ the negation of (printed with a caution: π-Base may bundle differently). For a 
 hypothesis its row holds under and marks the values inherited from the family (`family value <family>/<id>`); staged
 members and staged families (`staging/families/`) are loaded too. A source space not yet ours that the crosswalk
 lists among the instances of a book example one of our members carries (`remaining.family_instance`) is flagged as
-an instance of that family, with the members' hypotheses: if it satisfies one, that member's row covers it (a space
-records one π-Base id, so it stays listed, marked as an instance), otherwise it needs a new member. Source values are predictions to verify;
+an instance of that family, with the members' hypotheses: if it satisfies one, that member's row covers it (once
+the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it then counts as imported and is no
+longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
 ## Design direction (decided by the project owner)

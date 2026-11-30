@@ -3,11 +3,12 @@ name: Discrete spaces
 aliases: [discrete topology]
 parameters: a set $X$
 conditions:
-  - {id: countable, statement: "$X$ is countable", lean: Countable X}
-  - {id: infinite, statement: "$X$ is infinite", lean: Infinite X}
+  - {id: countable, statement: "$X$ is countable", lean: Countable X, property: countable}
+  - {id: infinite, statement: "$X$ is infinite", lean: Infinite X, property: "~finite"}
   - id: uncountable
     statement: "$X$ is uncountable"
     lean: Uncountable X
+    property: "~countable"
     implies: [infinite]
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"

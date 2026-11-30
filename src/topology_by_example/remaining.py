@@ -254,10 +254,9 @@ def ours_by_source(c: Content, sources: Sources) -> tuple[dict[str, str], dict[i
     by_pb = {}
     by_book = {}
     for sid, sp in c.spaces.items():
-        x = sp.cross_ids.get("pi-base")
-        for s in ([x] if isinstance(x, str) else (x or [])):
+        for s in sp.pibase_ids:
             by_pb.setdefault(s, sid)
-        for n in sp.cross_ids.get("steen-seebach") or []:
+        for n in sp.book_numbers:
             by_book.setdefault(n, sid)
     for n, sid in by_book.items():
         mapped = tuple(sources.book_to_pibase.get(n, ()))
@@ -277,17 +276,14 @@ def family_instance(c: Content, sources: Sources, pibase: str) -> list[tuple[int
         if pibase not in mapped:
             continue
         fams = sorted({sp.family for sp in c.spaces.values()
-                       if sp.family is not None and n in (sp.cross_ids.get("steen-seebach") or [])})
+                       if sp.family is not None and n in sp.book_numbers})
         out += [(n, f, c.members(f)) for f in fams]
     return out
 
 
 def content_target(c: Content, sid: str, where: str, sources: Sources, assumed: Mapping[str, bool] = ()) -> Target:
     sp = c.spaces[sid]
-    x = sp.cross_ids.get("pi-base")
-    pibase = tuple([x] if isinstance(x, str) else (x or []))
-    book = tuple(sp.cross_ids.get("steen-seebach") or [])
-    return Target(sid, sp.name, where, pibase, book, assumed=dict(assumed or {}))
+    return Target(sid, sp.name, where, sp.pibase_ids, sp.book_numbers, assumed=dict(assumed or {}))
 
 
 def new_target(sources: Sources, pibase: str | None, book: int | None, construction: str | None = None,
@@ -686,11 +682,9 @@ def _pb_brief(c: Content, idx: SourceIndex, x: dict) -> str:
 
 
 def _hypothesis_text(c: Content, sid: str) -> str:
-    sp = c.spaces[sid]
-    f = c.families.get(sp.family)
-    if f is None or not sp.hypothesis:
-        return "no condition"
-    return " and ".join(f.conditions[x].statement if x in f.conditions else x for x in sp.hypothesis)
+    from .content import hypothesis_text
+
+    return hypothesis_text(c, sid)
 
 
 def family_instance_lines(c: Content, t: Target) -> list[str]:
@@ -701,9 +695,10 @@ def family_instance_lines(c: Content, t: Target) -> list[str]:
                    f"for which we have the family {fid}. Its members:")
         out += [f"  {m}: every parameter such that {_hypothesis_text(c, m)}" for m in members]
         out.append("  If the space satisfies a member's hypothesis, that member's row already covers it and no new "
-                   "space is needed (a space records one π-Base id, so this one stays listed among the source spaces "
-                   "not yet ours, marked as an instance); the predictions below then check that row. Otherwise it is "
-                   f"a new member: uv run tools/new_space.py <id> --family {fid} --hypothesis … --witness ….")
+                   "space is needed: once the predictions below agree with that row, add the id to the member's "
+                   "cross_ids.pi-base list (it then counts as imported, and the grid compares it with the row). "
+                   f"Otherwise it is a new member: uv run tools/new_space.py <id> --family {fid} --hypothesis … "
+                   "--witness ….")
     return out
 
 

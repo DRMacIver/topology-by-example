@@ -44,6 +44,7 @@ from ..content import (
     induced_clauses,
     inherited_values,
     load_content,
+    member_order_key,
     space_row,
     validate_content,
 )
@@ -808,7 +809,8 @@ class Site:
             if fam is None:
                 grouped.append(sid)
             elif sid not in grouped:
-                grouped += [m for m in out if c.spaces[m].family == fam]
+                grouped += sorted((m for m in out if c.spaces[m].family == fam),
+                                  key=lambda m: member_order_key(c.spaces[m]))
         return grouped
 
     # ----- the study views: minimal impossible combinations, the combinations that occur, open ones
@@ -1024,8 +1026,11 @@ class Site:
         return self.full.families[fid].values[vid]
 
     def hypothesis_html(self, sid: str, root: str) -> Markup:
-        """A member's hypothesis in words: "$X$ is countable and $X$ is infinite"."""
+        """A member's hypothesis in words: its ``hypothesis_phrase`` ("$X$ is countably infinite"), else
+        its conditions' statements joined ("$X$ is countable and $X$ is infinite")."""
         sp = self.c.spaces[sid]
+        if sp.hypothesis_phrase:
+            return self.renderer.inline(sp.hypothesis_phrase, sid)
         f = self.c.families[sp.family]
         parts = [self.renderer.inline(f.conditions[x].statement, f"family {f.id}") for x in sp.hypothesis]
         return _and_list(parts) if parts else Markup("no condition")
@@ -1050,16 +1055,27 @@ class Site:
 
         return sid in self.full.spaces and cid in inherited_conditions(self.full, sid)
 
+    def restated_condition(self, v):
+        """The family condition that a family value merely restates, if any: the value's only
+        condition says of the space what the value does (its ``property`` is the value's literal),
+        as "countable when $X$ is countable" or "not finite when $X$ is infinite"."""
+        if v.property is None or len(v.when) != 1:
+            return None
+        fc = self.full.families[v.family].conditions.get(v.when[0])
+        return fc if fc is not None and fc.property == (v.property, bool(v.value)) else None
+
     def family_value_heading(self, v, root: str) -> Markup:
         """A family value as a heading, saying what it states, from the property's forms (linked):
-        "Countable when $X$ is countable", "Not finite when $X$ is infinite", "Discrete"."""
+        "Not Hausdorff when $X$ is infinite", "Discrete". A value that restates its condition is
+        headed by what it states alone ("Countable"), and introduced as the condition (see
+        :meth:`restated_condition`)."""
         if v.property is not None:
             head = self.predicate(v.property, bool(v.value), root=root, initial=True)
         else:
             cond = self.full.conditions[v.condition]
             head = _cap_html(self.renderer.inline(cond.forms.adjective or cond.forms.noun or v.condition,
                                                   f"condition {v.condition}"))
-        if v.when:
+        if v.when and self.restated_condition(v) is None:
             head = Markup("{} when {}").format(head, self.when_html(v.family, v.when))
         return head
 
@@ -1102,7 +1118,13 @@ class Site:
         return out
 
     def when_html(self, fid: str, when) -> Markup:
+        """Conditions of a family in words: a member's ``hypothesis_phrase`` where its hypothesis is
+        exactly these conditions ("$X$ is countably infinite"), else their statements joined."""
         f = self.full.families[fid]
+        phrase = next((sp.hypothesis_phrase for sp in self.full.spaces.values()
+                       if sp.family == fid and sp.hypothesis_phrase and set(sp.hypothesis) == set(when)), None)
+        if phrase is not None and when:
+            return self.renderer.inline(phrase, f"family {fid}")
         return _and_list([self.renderer.inline(f.conditions[x].statement, f"family {fid}") for x in when])
 
     def family_members_table(self, fid: str) -> list[tuple[str, list[Cell], bool]]:
@@ -2013,7 +2035,9 @@ class Site:
         else:
             cond = self.full.conditions[v.condition]
             text = Markup("{} {}").format(subject, self.renderer.inline(cond.forms.predicate, f"condition {v.condition}"))
-        if v.when:
+        if self.restated_condition(v) is not None:
+            text = Markup("{}: the condition that {}").format(text, self.when_html(v.family, v.when))
+        elif v.when:
             text = Markup("{} when {}").format(text, self.when_html(v.family, v.when))
         return text
 
@@ -2166,14 +2190,13 @@ class Site:
         for cell in self.cells:
             if not cell.flags:
                 continue
-            sp = self.c.spaces[cell.space]
             p = self.c.properties[cell.property]
             claims = []
             for key, v in cell.sources.items():
                 if not any(f.startswith(key + " ") for f in cell.flags):
                     continue
-                if key == "pi-base":
-                    s_uid, (p_uid, positive) = sp.cross_ids.get("pi-base"), p.pibase_literal
+                if key.startswith("pi-base#"):
+                    s_uid, (p_uid, positive) = key.partition("#")[2], p.pibase_literal
                     where = f"space {s_uid}, property {p_uid}" + ("" if positive else " (negated)")
                     claims.append({"source": "π-Base", "where": where,
                                    "url": self.pibase_url("S", s_uid, p_uid), "value": v["value"],

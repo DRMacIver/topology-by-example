@@ -258,6 +258,16 @@ def test_member_report_and_family_instances(content):
     assert "[F: toy-family]" in R.progress_text(c, idx, reports)
     # not an instance: S000001 is book example 1's only space
     assert R.new_target(src, "S000001", None, c=c).family_instance == []
+    # once the member lists S000005 among the π-Base spaces its row covers, it is imported: no longer
+    # listed as a new source space, and a report on it is the member's
+    assert any(t.where == "new" and t.pibase == ("S000005",) for t in R.all_targets(c, src))
+    p.write_text(p.read_text().replace("cross_ids: {steen-seebach: [3]}",
+                                       "cross_ids: {steen-seebach: [3], pi-base: [S000003, S000005]}"))
+    c = load_content(content)
+    targets = R.all_targets(c, src)
+    assert not any(t.where == "new" and set(t.pibase) & {"S000003", "S000005"} for t in targets)
+    assert next(t for t in targets if t.sid == "mem-a").pibase == ("S000003", "S000005")
+    assert R.ours_by_source(c, src)[0]["S000005"] == "mem-a"
 
 
 def test_staged_family_and_member(content, tmp_path):

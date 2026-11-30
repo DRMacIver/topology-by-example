@@ -3,11 +3,13 @@ name: Indiscrete space with at least two points
 aliases: [two-point indiscrete space, indiscrete topology on two points, trivial topology on two points]
 family: indiscrete-spaces
 hypothesis: [nontrivial]
+hypothesis_phrase: "$X$ has at least two points"
+order: 1
 example: "the two-point set $\\{0, 1\\}$"
 witness: {X: WithTopology Bool ⊤}
 cross_ids:
   steen-seebach: [4]
-  pi-base: S000004
+  pi-base: [S000004, S000190, S000193, S000194]
 construction: base
 lean:
   module: TopologyByExample.Spaces.IndiscretePair

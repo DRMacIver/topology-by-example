@@ -131,10 +131,10 @@ def implied_references(record: Any, ctx: ReferenceContext) -> list[Reference]:
             # a negated cross-id (~P…) still cites π-Base's property
             out.append(Reference(PIBASE, record.pibase_literal[0]))
     elif isinstance(record, Space):
-        for n in x.get("steen-seebach") or []:
+        for n in record.book_numbers:
             out.append(Reference(BOOK_2E, f"Example {n}"))
-        if x.get("pi-base"):
-            out.append(Reference(PIBASE, x["pi-base"]))
+        for s in record.pibase_ids:  # every π-Base space the row covers
+            out.append(Reference(PIBASE, s))
     elif isinstance(record, Theorem):
         for t in x.get("pi-base") or []:
             out.append(Reference(PIBASE, t))

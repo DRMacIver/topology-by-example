@@ -968,8 +968,11 @@ def _annotate_sources(c: Content, an: Analysis, src: Sources) -> None:
     an.sources_loaded = True
     an.not_comparable_pibase = [p for p in an.properties if not c.properties[p].cross_ids.get("pi-base")]
     an.not_comparable_book = [p for p in an.properties if not c.properties[p].cross_ids.get("steen-seebach")]
-    ours_pibase = {sp.cross_ids["pi-base"]: sid for sid, sp in c.spaces.items() if sp.cross_ids.get("pi-base")}
-    ours_book = {n: sid for sid, sp in c.spaces.items() for n in (sp.cross_ids.get("steen-seebach") or [])}
+    ours_pibase = {s: sid for sid, sp in c.spaces.items() for s in sp.pibase_ids}
+    ours_book: dict[int, str] = {}
+    for sid, sp in c.spaces.items():
+        for n in sp.book_numbers:
+            ours_book.setdefault(n, sid)
     for n, sid in ours_book.items():
         mapped = src.book_to_pibase.get(n, ())
         if len(mapped) == 1:

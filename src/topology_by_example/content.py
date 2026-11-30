@@ -78,7 +78,8 @@ SPACE_FORM_KEYS = frozenset({"subject"})
 DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references",
-                        "forms", "family", "hypothesis", "witness", "witness_proofs", "example"})
+                        "forms", "family", "hypothesis", "witness", "witness_proofs", "example", "order",
+                        "hypothesis_phrase"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
 #: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), a
@@ -98,7 +99,10 @@ FAMILY_LEAN_KEYS = frozenset({"binders", "space", "module"})
 #: proposition in the parameters, and the conditions it implies (each checked in Lean by
 #: ``implies_proof``, a term in a context where the condition is the hypothesis ``h_<id>``; default
 #: ``inferInstance``).
-FAMILY_CONDITION_KEYS = frozenset({"id", "statement", "lean", "implies", "implies_proof"})
+#: ``property`` (optional): the property literal (``countable``, ``~finite``) that the condition says
+#: of the family's space, so that a family value under this condition alone giving that literal merely
+#: restates it (the site presents it so, see content/README.md "Family values").
+FAMILY_CONDITION_KEYS = frozenset({"id", "statement", "lean", "implies", "implies_proof", "property"})
 #: A value of a property (or an established side condition) for every member of a family whose
 #: parameters satisfy the conditions ``when`` (``families/<id>/values/<slug>.md``).
 FAMILY_VALUE_KEYS = frozenset({"property", "condition", "value", "when", "status", "lean", "lean_proof", "sources",
@@ -461,6 +465,50 @@ class Space:
     #: for a member: the example its row is checked at (the witness), in words for a reader, a noun
     #: phrase that may carry TeX ("the natural numbers $\\mathbb{N}$")
     example: str | None = None
+    #: for a member: its position among its family's members (smaller first; members without one
+    #: come after those with one, by name)
+    order: int | None = None
+    #: for a member: its hypothesis in words for a reader ("$X$ is countably infinite"), shown wherever
+    #: the member's condition is; None to join the conditions' statements
+    hypothesis_phrase: str | None = None
+
+    @property
+    def pibase_ids(self) -> tuple[str, ...]:
+        """The π-Base spaces this space's row covers: ``cross_ids.pi-base`` as a single id or a list."""
+        return pibase_ids(self.cross_ids.get("pi-base"))
+
+    @property
+    def book_numbers(self) -> tuple[int, ...]:
+        """The book examples this space's row covers (``cross_ids.steen-seebach``)."""
+        x = self.cross_ids.get("steen-seebach")
+        return tuple(x) if isinstance(x, list) else ()
+
+
+def pibase_ids(x: Any) -> tuple[str, ...]:
+    """A space's π-Base cross-id, ``S000003`` or ``[S000003, S000219]``, as a tuple of ids."""
+    if isinstance(x, str):
+        return (x,)
+    if isinstance(x, list):
+        return tuple(x)
+    return ()
+
+
+def hypothesis_text(c: "Content", sid: str) -> str:
+    """A member's hypothesis in words (TeX source): its ``hypothesis_phrase`` if it has one, else its
+    conditions' statements joined by "and" ("no condition" for none)."""
+    sp = c.spaces[sid]
+    if sp.hypothesis_phrase:
+        return sp.hypothesis_phrase
+    f = c.families.get(sp.family) if sp.family else None
+    if f is None or not sp.hypothesis:
+        return "no condition"
+    return " and ".join(f.conditions[x].statement if x in f.conditions else x for x in sp.hypothesis)
+
+
+def member_order_key(sp: "Space") -> tuple:
+    """How a family's members are ordered wherever they are listed together: those with an
+    ``order`` first, by it, then the others by name (then id)."""
+    return (sp.order is None, sp.order if sp.order is not None else 0, sp.name, sp.id)
 
 
 @dataclass(frozen=True)
@@ -474,6 +522,9 @@ class FamilyCondition:
     implies: tuple[str, ...] = ()
     #: a Lean term proving each implied condition where this one is the hypothesis ``h_<id>``
     implies_proof: str | None = None
+    #: the property literal the condition says of the family's space (``("finite", False)`` for
+    #: "$X$ is infinite"), if it is one; None otherwise
+    property: tuple[str, bool] | None = None
 
 
 @dataclass
@@ -781,8 +832,9 @@ class Content:
         return {pid: p for pid, p in self.properties.items() if not p.main}
 
     def members(self, fid: str) -> list[str]:
-        """The members of a family, in content order."""
-        return [sid for sid, sp in self.spaces.items() if sp.family == fid]
+        """The members of a family, in member order (:func:`member_order_key`)."""
+        return sorted((sid for sid, sp in self.spaces.items() if sp.family == fid),
+                      key=lambda sid: member_order_key(self.spaces[sid]))
 
     def published_slices(self) -> dict[str, Slice]:
         """The slices that are not in progress."""
@@ -844,6 +896,13 @@ def _str_list(meta: dict, key: str) -> tuple[str, ...]:
     if not isinstance(v, list) or not all(isinstance(x, str) and x for x in v):
         raise _Bad(f"{key!r} must be a list of strings")
     return tuple(v)
+
+
+def _member_order(meta: dict) -> int | None:
+    v = meta.get("order")
+    if v is not None and (not isinstance(v, int) or isinstance(v, bool)):
+        raise _Bad("'order' must be an integer (the member's position among its family's members)")
+    return v
 
 
 def _mapping(meta: dict, key: str, allowed: frozenset[str]) -> dict:
@@ -1386,8 +1445,12 @@ def _load_family(c: Content, d: Path) -> None:
                 raise _Bad(f"condition {e!r} must be {{id, statement, lean, implies?, implies_proof?}}")
             if not ID_RE.match(e["id"]) or e["id"] in conds:
                 raise _Bad(f"condition id {e['id']!r} is not a fresh kebab-case id")
+            lit = e.get("property")
+            if lit is not None and (not isinstance(lit, str) or not ID_RE.match(lit.removeprefix("~"))):
+                raise _Bad(f"condition {e['id']!r}: 'property' must be a property literal (<id> or ~<id>)")
             conds[e["id"]] = FamilyCondition(e["id"], e["statement"].strip(), e["lean"], _str_list(e, "implies"),
-                                             _str(e, "implies_proof", required=False))
+                                             _str(e, "implies_proof", required=False),
+                                             None if lit is None else (lit.removeprefix("~"), not lit.startswith("~")))
         f = Family(fid, _str(meta, "name"), _str_list(meta, "aliases"), _str(meta, "parameters"), conds, lean, body,
                    index, _references(meta), subject=_space_subject(meta))
     except _Bad as exc:
@@ -1707,7 +1770,7 @@ def _load_space(c: Content, d: Path) -> None:
                 raise _Bad("a member states its 'hypothesis' (a list of the family's conditions; [] for none)")
             hypothesis = _str_list(meta, "hypothesis")
         else:
-            for k in ("hypothesis", "witness", "witness_proofs", "example"):
+            for k in ("hypothesis", "witness", "witness_proofs", "example", "order", "hypothesis_phrase"):
                 if k in meta:
                     raise _Bad(f"{k!r} is for a member of a family (give 'family')")
             witness, proofs, hypothesis = {}, {}, ()
@@ -1727,7 +1790,8 @@ def _load_space(c: Content, d: Path) -> None:
                    operator, args, _str_list(meta, "requires"), lean, body, index,
                    references=_references(meta), conditions=conds, subject=_space_subject(meta),
                    family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs),
-                   example=_str(meta, "example", required=False))
+                   example=_str(meta, "example", required=False), order=_member_order(meta),
+                   hypothesis_phrase=_str(meta, "hypothesis_phrase", required=False))
     except _Bad as exc:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
@@ -2612,6 +2676,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         _source_refs(t.sources, where, refs, problems)
 
     # spaces
+    pibase_owner: dict[str, str] = {}  # π-Base space -> the space whose row covers it
     for sid, sp in c.spaces.items():
         where = rel(sp.path)
         _axiom_refs(c, sp.requires, where, problems)
@@ -2645,15 +2710,30 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                         problems.append(f"{where}: no book example #{n}")
         pb = x.get("pi-base")
         if pb is not None:
-            if not isinstance(pb, str) or not PIBASE_S_RE.match(pb):
-                problems.append(f"{where}: pi-base id {pb!r} is not of the form S000000")
-            elif refs.pibase is not None and pb not in refs.pibase.spaces:
-                problems.append(f"{where}: pi-base space {pb} is not in the snapshot")
+            ids = [pb] if isinstance(pb, str) else pb
+            if not isinstance(ids, list) or not ids or not all(isinstance(i, str) and PIBASE_S_RE.match(i) for i in ids):
+                problems.append(f"{where}: cross_ids.pi-base must be a π-Base space id S000000 or a non-empty list "
+                                f"of them, not {pb!r}")
+                ids = []
+            if len(set(ids)) != len(ids):
+                problems.append(f"{where}: cross_ids.pi-base repeats an id")
+            for i in ids:
+                if refs.pibase is not None and i not in refs.pibase.spaces:
+                    problems.append(f"{where}: pi-base space {i} is not in the snapshot")
+                elif i in pibase_owner and pibase_owner[i] != sid:
+                    problems.append(f"{where}: pi-base space {i} is already covered by the space {pibase_owner[i]} "
+                                    "(a π-Base space is covered by one row)")
+                pibase_owner.setdefault(i, sid)
             if refs.pibase_crosswalk is not None:
-                for n in nums or []:
-                    m = refs.pibase_crosswalk.spaces.get(n)
-                    if m is not None and m.pibase and pb not in m.pibase:
-                        problems.append(f"{where}: the book--pi-Base crosswalk maps #{n} to {', '.join(m.pibase)}, not {pb}")
+                # each π-Base id must be one of the crosswalk's counterparts of the book examples listed
+                mapped = [refs.pibase_crosswalk.spaces.get(n) for n in nums or []]
+                allowed = {s for m in mapped if m is not None for s in m.pibase}
+                if allowed:
+                    for i in ids:
+                        if i not in allowed:
+                            problems.append(f"{where}: the book--pi-Base crosswalk maps "
+                                            f"{', '.join(f'#{n}' for n in nums or [])} to {', '.join(sorted(allowed))}, "
+                                            f"not {i}")
         for pid, v in sp.values.items():
             vw = rel(v.path)
             if pid not in c.properties:
@@ -2968,8 +3048,13 @@ def family_problems(c: Content, refs: References | None = None) -> list[str]:
                     out.append(f"{where}: condition {cid} implies itself")
             if fc.implies_proof is not None and not fc.implies:
                 out.append(f"{where}: condition {cid} has implies_proof but implies nothing")
+            if fc.property is not None and fc.property[0] not in c.properties:
+                out.append(f"{where}: condition {cid} names unknown property {fc.property[0]!r}")
         if not c.members(fid):
             out.append(f"{where}: the family has no member (a space with family: {fid})")
+        orders = [c.spaces[m].order for m in c.members(fid) if c.spaces[m].order is not None]
+        if len(set(orders)) != len(orders):
+            out.append(f"{where}: two members of the family have the same 'order'")
         for vid, v in f.values.items():
             vw = rel(v.path)
             if not ID_RE.match(vid):
@@ -3245,10 +3330,11 @@ class Cell:
         return self.value == "unknown" and self.recorded_unknown and self.problem is not None
 
 
-def _pibase_value(refs: References, sp: Space, p: Property, deductions: dict) -> Any:
+def _pibase_value(refs: References, s: str, p: Property, deductions: dict) -> Any:
+    """π-Base's value of ``p`` for its space ``s`` (asserted or deduced), or None if not comparable."""
     pb = refs.pibase
-    s, lit = sp.cross_ids.get("pi-base"), p.pibase_literal
-    if pb is None or s is None or lit is None or s not in pb.spaces:
+    lit = p.pibase_literal
+    if pb is None or lit is None or s not in pb.spaces:
         return None
     q, positive = lit
     if s not in deductions:
@@ -3296,10 +3382,12 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
             sources: dict[str, Any] = {}
             flags: list[str] = []
             if refs.pibase is not None:
-                pv = _pibase_value(refs, sp, p, deductions)
-                if pv is not None:
-                    sources["pi-base"] = pv
-                    _flag("pi-base", pv["value"], value, flags)
+                # each π-Base space the row covers is compared with it, under its own key
+                for s in sp.pibase_ids:
+                    pv = _pibase_value(refs, s, p, deductions)
+                    if pv is not None:
+                        sources[f"pi-base#{s}"] = pv
+                        _flag(f"pi-base#{s}", pv["value"], value, flags)
             book_pid = p.cross_ids.get("steen-seebach")
             if books is not None and book_pid is not None:
                 for edition in BOOKS:

@@ -37,7 +37,7 @@
 <section aria-labelledby="members-h">
   <h2 id="members-h">The spaces of the family in the grid</h2>
   <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Rows where they differ are marked.</p>
-  {{ m.legend() }}
+  {{ m.legend(family=true) }}
   <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
   <table class="detail family-members">
     <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
@@ -59,6 +59,7 @@
   {% for v in site.family_values(rid) %}{% set a = site.family_value_anchor(v.id) %}
   <section class="cell-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
     <h3 id="{{ a }}-h">{{ site.family_value_heading(v, root) }} {{ site.draft_html(v.status) }}</h3>
+    {% if site.restated_condition(v) %}<p class="how">The condition that {{ site.when_html(rid, v.when) }}, restated as a property of the space.</p>{% endif %}
     {% if site.lean_href("family-value", v.key, root) %}<p class="how">{{ site.see_lean("family-value", v.key, root) }}</p>{% endif %}
     <div class="prose">{{ site.body(v.body, v.path, root, shift=2) }}</div>
     {{ m.proof_references(v) }}

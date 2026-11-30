@@ -243,7 +243,7 @@ in-progress studies list is secondary, so its group entry is ignored there.
 | field | |
 |---|---|
 | `name`, `aliases` | |
-| `cross_ids` | `steen-seebach`: list of book example numbers (second edition); `pi-base`: `S000000` (checked against the book--π-Base crosswalk) |
+| `cross_ids` | the source spaces the row covers: `steen-seebach`, a list of book example numbers (second edition); `pi-base`, a π-Base space id `S000000` or a list of them (`[S000003, S000219]`: a row covers several π-Base spaces when it holds for every parameter of a family's member, see "Members"). Each π-Base id must be in the snapshot, and on **one space only** (the row it is compared with); a book example number may be on several spaces (a book example that is a family can be split into several members). Where the book--π-Base crosswalk maps the listed book examples, each π-Base id must be among their counterparts |
 | `construction` | `base`, or `{operator: <operator id>, args: [<space id>, ...]}` |
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
 | `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
@@ -384,7 +384,7 @@ parameters no member covers.
 |---|---|
 | `name`, `aliases` | as for a space |
 | `parameters` | the parameters in words, one line, may carry TeX (`a set $X$`) |
-| `conditions` | named conditions on the parameters: a list of `{id, statement, lean, implies?, implies_proof?}`. `statement` is reader-facing (`"$X$ is uncountable"`); `lean` a proposition in the parameters (`Uncountable X`, `𝔠 ≤ #X`); `implies` lists conditions this one implies, each checked in Lean by `implies_proof`, a term in a context where this condition is the hypothesis `h_<id>` (hyphens as underscores; default `inferInstance`) |
+| `conditions` | named conditions on the parameters: a list of `{id, statement, lean, implies?, implies_proof?, property?}`. `statement` is reader-facing (`"$X$ is uncountable"`); `lean` a proposition in the parameters (`Uncountable X`, `𝔠 ≤ #X`); `implies` lists conditions this one implies, each checked in Lean by `implies_proof`, a term in a context where this condition is the hypothesis `h_<id>` (hyphens as underscores; default `inferInstance`); `property` (optional) the property literal the condition says of the family's space, when it is one (`countable`, `"~finite"` for "$X$ is infinite", `"~subsingleton"` for "$X$ has at least two points"): a family value under this condition alone that gives this literal merely restates the condition, and the site presents it so (see "The site" below) |
 | `lean` | `null`, or `{binders, space, module?}`: `binders` the parameters as Lean binders (`"(X : Type u)"`, or `"(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"` when the family is a class of spaces), `space` the space as a Lean type in them (`CofiniteTopology X`, or just `X`), `module` (optional) where the family's theory is, for "See it in Lean". The parameters are the names of the explicit binders |
 | `references`, `forms` | as for a space (`forms.subject`: "a cofinite topology") |
 
@@ -424,6 +424,8 @@ links, cross-ids, problems' cells, the Lean check) with these extra fields:
 | `witness` | a Lean term for each parameter (`{X: ℕ}`); the member's Lean type is the family's `space` at the witness (so a member gives no `lean.type`; `lean` may only give `{module}`, where the witness's own Lean is) |
 | `witness_proofs` | optional: a Lean term proving that the witness satisfies a condition of the hypothesis (default `inferInstance`) |
 | `example` | required: the witness in words, a noun phrase for a reader that may carry TeX (`"the natural numbers $\\mathbb{N}$"`), shown as the member's example |
+| `hypothesis_phrase` | optional: the hypothesis in words for a reader (`"$X$ is countably infinite"` for `[countable, infinite]`), shown wherever the member's condition is (its column and section on the family page, `remaining`) and for a family value whose `when` is exactly the member's hypothesis ("Not path connected when $X$ is countably infinite"); linted as prose. Without it the conditions' statements are joined with "and". The Lean-checked hypothesis is always the list `hypothesis` |
+| `order` | optional integer: the member's position among its family's members. Members are listed by it wherever they are listed together (the family page's columns and sections, the grid, the spaces list, `Content.members`), those without one after, by name; two members of a family may not share one. Set it so that smaller parameters come first |
 
 `construction` must be `base`. Its name and body describe the member. **Names a member by what its
 row covers**, not by its example: "Cofinite topology on a countably infinite set", "Indiscrete space
@@ -460,15 +462,25 @@ stated under the hypothesis and proved by deriving the value's conditions from i
 implications (`have h_<id> : C := <implies_proof>`) and applying the value's proof. A member's own
 values are checked at its Lean type, as any space's.
 
-**Sources.** A member carries its own cross-ids (π-Base ids, book example numbers), and source
-comparison, the pinned differences and the book–π-Base crosswalk treat it as any space.
+**Sources.** A member carries its own cross-ids, and source comparison, the pinned differences and the
+book–π-Base crosswalk treat it as any space. Since its row holds for every parameter satisfying its
+hypothesis, it lists **every** π-Base space that satisfies the hypothesis (the uncountable discrete space
+covers π-Base's discrete topologies on sets of size continuum and $2^{\mathfrak{c}}$), each compared with the
+row; add an id only after the comparison agrees on every main property (`remaining --pibase S…` shows it),
+or pin and explain the difference.
 
 **The site.** One page per family (`families/<id>.html`), in this order: the definition and
 description; the family's results (`r-<id>`; their "Used in" lines leave out the description just
 above); the members' rows side by side (each column headed by the member's name with its condition
 beneath; properties where they differ marked); the family's values with their proofs (`v-<id>`), those
-for every parameter first, each headed by what it states from the property's forms ("Not countable
-when $X$ is uncountable"); then a section per member (`m-<member>`), leading with what is specific to
+for every parameter first, each headed by what it states from the property's forms ("Not Hausdorff
+when $X$ is infinite"; the conditions in a member's `hypothesis_phrase` where the value's `when` is
+exactly that member's hypothesis). A value that **restates its condition** (its `when` is one condition
+whose `property` is the value's literal, as "countable when $X$ is countable") is headed by what it
+states alone ("Countable") and introduced as "The condition that $X$ is countable, restated as a property
+of the space", never as the circular "Countable when $X$ is countable". The page's legends say that values
+are proved once for the family, under the conditions stated, and inherited by each member its condition
+gives. Then a section per member (`m-<member>`), leading with what is specific to
 it: the condition it stands for, its example, and how it differs from each other member ("Unlike …,
 it is second countable and separable"), then its table of properties with reasons, its description,
 facts, results and proofs (every id prefixed: `m-<member>-p-<property>`). Its "Spaces most like this
@@ -489,9 +501,10 @@ S…] [--book N]` writes a member (of a family in `content/` or staged). `--chec
 together with its staged family, and `--promote` moves both into `content/` (a family never joins
 without a member). Before adding a member for a source space, check whether an existing member's
 hypothesis already covers it: `remaining --pibase S…` flags a source space that the crosswalk lists
-among the instances of a book example one of our members stands for; if the space satisfies that
-member's hypothesis, that member's row already covers it (a space records one π-Base id, so the source
-space stays listed by `remaining --all`, marked as an instance). The steps:
+among the instances of a book example one of our members stands for (and the hint stays for every such
+instance no row lists); if the space satisfies that member's hypothesis and the comparison agrees, add
+its id to the member's `cross_ids.pi-base` list: it is then imported (`remaining --all` no longer lists
+it) and compared with the row. The steps:
 
 1. Write `families/<id>/index.md`: the parameters, the conditions on them that the members' rows
    need (with `implies` where one implies another), the Lean `binders` and `space` (a type former
@@ -520,9 +533,10 @@ must be determined (asserted or derived) or recorded as an explicit `unknown`. E
 is only a claim, so this applies to every cell, not just those the sources leave open.
 
 `content grid` shows every cell: value, derivation, status, and what the sources say (π-Base's
-asserted or deduced value through the cross-ids, negated for a negated cross-id; the book's merged
-chart value through the example numbers and property id, compared with our value and those of the
-property's `book_bundles`). **A book dash** (the book marks the property inapplicable to the space)
+asserted or deduced value for each π-Base space the row covers, under the key `pi-base#S000003`, negated
+for a negated property cross-id; the book's merged chart value for each example number, under
+`steen-seebach-2e#3`, compared with our value and those of the property's `book_bundles`). A flag names
+the source space that disagrees ("pi-base#S000219 says false, we say true"). **A book dash** (the book marks the property inapplicable to the space)
 is read as false, by the rule that a property that only makes sense for a subclass of spaces is false
 outside it: it is flagged only where we say true. This is a rule of comparison only: the book layer
 keeps its dashes as printed. Those source values are derived from `data/` at check

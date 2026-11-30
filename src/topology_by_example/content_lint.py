@@ -254,6 +254,9 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
         # and so is what a problem of our own says of the literature
         if isinstance(getattr(record, "literature_search", None), str):
             texts.append(record.literature_search)
+        # and so is a member's hypothesis in words, shown wherever its condition is
+        if isinstance(getattr(record, "hypothesis_phrase", None), str):
+            texts.append(record.hypothesis_phrase)
         findings = [f for t in texts for f in lint_body(t, rel)]
         # front-matter strings the site shows (statements and literature notes are linted in full
         # above; the rest only for mathematics outside TeX)

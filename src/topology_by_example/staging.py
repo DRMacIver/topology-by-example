@@ -76,7 +76,9 @@ def index_text(sid: str, name: str, pibase: str | None, book: list[int], lean_ty
         lines += [f"family: {family}", f"hypothesis: [{', '.join(hypothesis or [])}]",
                   "witness: {" + ", ".join(f"{k}: {_yaml_str(v)}" for k, v in (witness or {}).items()) + "}",
                   f"example: {_yaml_str(example or PLACEHOLDER + ': the witness in words, e.g. the natural numbers')}",
-                  "# witness_proofs: {<condition>: <Lean term>}   (where instance search cannot prove one)"]
+                  "# witness_proofs: {<condition>: <Lean term>}   (where instance search cannot prove one)",
+                  "# hypothesis_phrase: \"$X$ is countably infinite\"   (optional: the hypothesis in words)",
+                  "# order: 1   (optional: its position among the family's members, smaller parameters first)"]
     xids = []
     if book:
         xids.append(f"  steen-seebach: [{', '.join(str(n) for n in book)}]")
@@ -451,15 +453,14 @@ def main(argv: list[str] | None = None) -> int:
             if len(mapped) == 1:
                 args.pibase = mapped[0]
     if args.pibase:
-        def pbs(sp) -> list:
-            x = sp.cross_ids.get("pi-base")
-            return [x] if isinstance(x, str) else list(x or [])
+        def pbs(sp) -> tuple:
+            return sp.pibase_ids
 
         clash = [s for s, sp in c.spaces.items() if args.pibase in pbs(sp)]
         load_staged = load_staged_spaces(c, staging=args.staging)
         clash += [s for s in load_staged if args.pibase in pbs(c.spaces[s])]
         if clash:
-            ap.error(f"{args.pibase} is already the π-Base id of {', '.join(clash)}")
+            ap.error(f"{args.pibase} is already covered by {', '.join(clash)} (listed among its π-Base ids)")
     try:
         files = scaffold(args.id, name, args.pibase, args.book, args.lean_type, args.construction,
                          family=args.family, hypothesis=[h.strip() for h in args.hypothesis.split(",") if h.strip()],

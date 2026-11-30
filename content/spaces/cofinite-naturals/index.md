@@ -3,6 +3,8 @@ name: Cofinite topology on a countably infinite set
 aliases: [cofinite topology on the natural numbers, finite complement topology on a countable set, cofinite topology on ℕ]
 family: cofinite-topology
 hypothesis: [countable, infinite]
+hypothesis_phrase: "$X$ is countably infinite"
+order: 1
 witness: {X: ℕ}
 example: "the natural numbers $\\mathbb{N}$"
 cross_ids:

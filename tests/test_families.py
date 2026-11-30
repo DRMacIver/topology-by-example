@@ -242,3 +242,66 @@ def test_publishing_build_leaves_out_unverified_family_values(fam, tmp_path):
     assert "mem-a" not in built.site.c.spaces and "mem-b" in built.site.c.spaces
     page = (built.out / "families" / "toy-family.html").read_text(encoding="utf-8")
     assert 'id="m-mem-b"' in page and 'id="m-mem-a"' not in page and 'id="v-alpha"' not in page
+
+
+def test_member_order(fam, tmp_path):
+    """Members are listed by their ``order`` (then by name) everywhere: the family's members, its
+    table's columns and sections, and the grid."""
+    c = load_content(fam)
+    assert c.members("toy-family") == ["mem-a", "mem-b"]  # no order: by name ("Huge" < "Plain")
+    for sid, n in (("mem-a", 2), ("mem-b", 1)):
+        p = fam / "spaces" / sid / "index.md"
+        p.write_text(p.read_text().replace("construction: base", f"construction: base\norder: {n}"))
+    c = load_content(fam)
+    assert validate_content(c) == []
+    assert c.members("toy-family") == ["mem-b", "mem-a"]
+    out = build_site(tmp_path / "site", leanify(fam), with_sources=False).out
+    page = (out / "families" / "toy-family.html").read_text(encoding="utf-8")
+    assert page.index('id="m-mem-b"') < page.index('id="m-mem-a"')
+    head = re.search(r'<table class="detail family-members">.*?</thead>', page, re.S).group(0)
+    assert head.index("Plain member") < head.index("Huge member")
+    grid_html = (out / "grid.html").read_text(encoding="utf-8")
+    assert grid_html.index("#m-mem-b") < grid_html.index("#m-mem-a")
+    # two members may not share a position
+    p = fam / "spaces" / "mem-a" / "index.md"
+    p.write_text(p.read_text().replace("order: 2", "order: 1"))
+    assert any("two members of the family have the same 'order'" in x for x in validate_content(load_content(fam)))
+    p.write_text(p.read_text().replace("order: 1", "order: first"))
+    assert any("'order' must be an integer" in x for x in validate_content(load_content(fam)))
+
+
+def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
+    """A member's ``hypothesis_phrase`` is shown wherever its condition is (and for family values under
+    exactly its hypothesis), and is linted; a family value that restates its condition is headed
+    without the circular "when"."""
+    from topology_by_example.content import hypothesis_text
+    from topology_by_example.content_lint import lint_content
+
+    a = fam / "spaces" / "mem-a" / "index.md"
+    a.write_text(a.read_text().replace("hypothesis: [huge]", 'hypothesis: [huge]\nhypothesis_phrase: "$X$ is enormous"'))
+    (fam / "families" / "toy-family" / "values" / "not-beta.md").write_text(
+        "---\nproperty: beta\nvalue: true\nwhen: [huge]\nstatus: proved\n---\nToy proof for huge sets.\n")
+    f = fam / "families" / "toy-family" / "index.md"
+    f.write_text(f.read_text().replace("lean: Big X}", "lean: Big X, property: alpha}"))
+    c = load_content(fam)
+    assert validate_content(c) == []
+    assert c.families["toy-family"].conditions["big"].property == ("alpha", True)
+    assert hypothesis_text(c, "mem-a") == "$X$ is enormous"
+    assert hypothesis_text(c, "mem-b") == "no condition"
+    out = build_site(tmp_path / "site", leanify(fam), with_sources=False).out
+    page = (out / "families" / "toy-family.html").read_text(encoding="utf-8")
+    table = re.search(r'<table class="detail family-members">.*?</table>', page, re.S).group(0)
+    assert re.search(r'Huge member</a> <span class="member-condition">.*?is enormous</span></th>', table)
+    heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r'<h3 id="v-[a-z-]+-h">(.*?)</h3>', page, re.S)]
+    # alpha restates the condition big (no "when"); beta is under exactly mem-a's hypothesis (its phrase)
+    assert heads == ["Not gamma", "Alpha", "Beta when \\(X\\) is enormous"]
+    sec = page[page.index('id="v-alpha"'):page.index('id="v-not-beta"')]
+    assert "The condition that" in sec and "is big" in sec and "restated as a property of the space" in sec
+    # the family page's legend says where values are proved
+    assert "Values are proved once for the whole family" in page and "Each space page proves" not in page
+    # the phrase is prose: linted
+    a.write_text(a.read_text().replace("$X$ is enormous", "$X$ is TopologyByExample.Enormous"))
+    assert any("lean" in x and "mem-a" in x for x in lint_content(load_content(fam)))
+    # a condition's property must exist
+    f.write_text(f.read_text().replace("property: alpha}", "property: \"~nosuch\"}"))
+    assert any("condition big names unknown property 'nosuch'" in x for x in validate_content(load_content(fam)))

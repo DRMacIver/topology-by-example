@@ -834,8 +834,8 @@ example (X : Type u) :
 example (X : Type u) [h_infinite : Infinite X] :
     PreconnectedSpace (CofiniteTopology X) :=
     inferInstance
--- Family value cofinite-topology/locally-connected: locally-connected = true when infinite
-example (X : Type u) [h_infinite : Infinite X] :
+-- Family value cofinite-topology/locally-connected: locally-connected = true
+example (X : Type u) :
     LocallyConnectedSpace (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.locallyConnectedSpace
 -- Family value cofinite-topology/locally-path-connected: locally-path-connected = true when continuum
@@ -866,8 +866,8 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 example (X : Type u) [h_countable : Countable X] :
     SecondCountableTopology (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.secondCountableTopology
--- Family value cofinite-topology/separable: separable = true when infinite
-example (X : Type u) [h_infinite : Infinite X] :
+-- Family value cofinite-topology/separable: separable = true
+example (X : Type u) :
     TopologicalSpace.SeparableSpace (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.separableSpace
 -- Family value cofinite-topology/sequentially-compact: sequentially-compact = true
@@ -1025,8 +1025,6 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 -- cofinite-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     LocallyConnectedSpace (CofiniteTopology X) := by
-  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
-  have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.locallyConnectedSpace
 -- cofinite-reals: locally-path-connected = true, from cofinite-topology/locally-path-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
@@ -1056,8 +1054,6 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
 -- cofinite-reals: separable = true, from cofinite-topology/separable, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     TopologicalSpace.SeparableSpace (CofiniteTopology X) := by
-  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
-  have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.separableSpace
 -- cofinite-reals: sequentially-compact = true, from cofinite-topology/sequentially-compact, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :

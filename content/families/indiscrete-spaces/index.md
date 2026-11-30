@@ -3,7 +3,7 @@ name: Indiscrete spaces
 aliases: [indiscrete topology, trivial topology]
 parameters: a set $X$
 conditions:
-  - {id: nontrivial, statement: "$X$ has at least two points", lean: Nontrivial X}
+  - {id: nontrivial, statement: "$X$ has at least two points", lean: Nontrivial X, property: "~subsingleton"}
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [IndiscreteTopology X]"
   space: X
