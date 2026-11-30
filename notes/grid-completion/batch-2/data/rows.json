@@ -1,0 +1,1361 @@
+{
+ "totals": {
+  "d": 1425,
+  "a": 203,
+  "c": 23,
+  "x": 769
+ },
+ "rows": {
+  "_cand_uses": [
+   [
+    "compact-complement",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "fortissimo-uncountable",
+    "first-countable",
+    "c-t643"
+   ],
+   [
+    "fortissimo-uncountable",
+    "semiregular",
+    "c-t671"
+   ],
+   [
+    "overlapping-interval",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "appert-space",
+    "semiregular",
+    "c-t671"
+   ],
+   [
+    "free-ultrafilter-topology",
+    "completely-normal",
+    "c-t548"
+   ],
+   [
+    "pseudocircle",
+    "sequentially-compact",
+    "c-t439"
+   ],
+   [
+    "poset-two-zeros",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "circle-two-origins",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "metric-fan",
+    "completely-metrizable",
+    "c-t643"
+   ],
+   [
+    "sequential-fan",
+    "semiregular",
+    "c-t671"
+   ],
+   [
+    "long-ray",
+    "locally-path-connected",
+    "c-t523"
+   ],
+   [
+    "open-long-ray",
+    "locally-path-connected",
+    "c-t523"
+   ],
+   [
+    "long-line",
+    "locally-path-connected",
+    "c-t523"
+   ],
+   [
+    "closed-topologists-sine-curve",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "extended-topologists-sine-curve",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "closed-infinite-broom",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "warsaw-circle",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "hawaiian-earring",
+    "sequentially-compact",
+    "c-t806"
+   ],
+   [
+    "opc-arens-fort",
+    "sequentially-compact",
+    "c-t439"
+   ],
+   [
+    "prime-ideal-topology",
+    "completely-normal",
+    "c-t548"
+   ],
+   [
+    "closed-long-ray",
+    "locally-connected",
+    "c-t522"
+   ],
+   [
+    "opc-sequential-fan",
+    "sequentially-compact",
+    "c-t439"
+   ]
+  ],
+  "compact-complement": {
+   "pibase": [
+    "S000019"
+   ],
+   "book": [
+    22
+   ],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "compact",
+    "hyperconnected",
+    "second-countable",
+    "locally-path-connected",
+    "~normal",
+    "~second-category"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": []
+  },
+  "fortissimo-uncountable": {
+   "pibase": [
+    "S000022",
+    "S000155",
+    "S000157"
+   ],
+   "book": [
+    25
+   ],
+   "construction": null,
+   "asserted": [
+    "almost-discrete",
+    "anticompact",
+    "lindelof",
+    "zero-dimensional",
+    "~countable-chain-condition",
+    "~extremally-disconnected",
+    "~countable"
+   ],
+   "secondary_facts": [
+    "almost-discrete",
+    "anticompact",
+    "~countable"
+   ],
+   "kinds": {
+    "d": 38,
+    "c": 2,
+    "a": 4
+   },
+   "problems": []
+  },
+  "modified-fort": {
+   "pibase": [
+    "S000024"
+   ],
+   "book": [
+    27
+   ],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "totally-disconnected",
+    "scattered",
+    "frechet-urysohn",
+    "~first-countable",
+    "~countable-chain-condition",
+    "~semiregular",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [
+    "frechet-urysohn"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "overlapping-interval": {
+   "pibase": [
+    "S000045"
+   ],
+   "book": [
+    53
+   ],
+   "construction": null,
+   "asserted": [
+    "t0",
+    "~r0",
+    "compact",
+    "hyperconnected",
+    "second-countable",
+    "locally-path-connected",
+    "~normal",
+    "~countable",
+    "baire"
+   ],
+   "secondary_facts": [
+    "~r0",
+    "~countable",
+    "baire"
+   ],
+   "kinds": {
+    "a": 6,
+    "d": 37,
+    "c": 1
+   },
+   "problems": []
+  },
+  "interlocking-interval": {
+   "pibase": [
+    "S000046"
+   ],
+   "book": [
+    54
+   ],
+   "construction": null,
+   "asserted": [
+    "hyperconnected",
+    "alexandrov",
+    "second-countable",
+    "~t0",
+    "~countably-compact",
+    "limit-point-compact",
+    "~normal",
+    "~second-category"
+   ],
+   "secondary_facts": [
+    "alexandrov"
+   ],
+   "kinds": {
+    "a": 7,
+    "d": 37
+   },
+   "problems": []
+  },
+  "divisor-topology": {
+   "pibase": [
+    "S000049"
+   ],
+   "book": [
+    57
+   ],
+   "construction": null,
+   "asserted": [
+    "alexandrov",
+    "ultraconnected",
+    "second-countable",
+    "scattered",
+    "~hyperconnected",
+    "~completely-normal",
+    "~semiregular",
+    "~paracompact",
+    "~locally-relatively-compact"
+   ],
+   "secondary_facts": [
+    "alexandrov"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "khalimsky-line": {
+   "pibase": [
+    "S000051"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "alexandrov",
+    "second-countable",
+    "strongly-connected",
+    "scattered",
+    "semiregular",
+    "paracompact",
+    "locally-relatively-compact",
+    "~limit-point-compact"
+   ],
+   "secondary_facts": [
+    "alexandrov"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "appert-space": {
+   "pibase": [
+    "S000096"
+   ],
+   "book": [
+    98
+   ],
+   "construction": null,
+   "asserted": [
+    "almost-discrete",
+    "anticompact",
+    "countable",
+    "totally-separated",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [
+    "almost-discrete",
+    "anticompact",
+    "countable"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 2,
+    "c": 1
+   },
+   "problems": []
+  },
+  "single-ultrafilter": {
+   "pibase": [
+    "S000111"
+   ],
+   "book": [
+    114
+   ],
+   "construction": null,
+   "asserted": [
+    "almost-discrete",
+    "countable",
+    "totally-separated",
+    "extremally-disconnected",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "almost-discrete",
+    "countable"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 3
+   },
+   "problems": []
+  },
+  "free-ultrafilter-topology": {
+   "pibase": [
+    "S000145"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "hyperconnected",
+    "sequentially-discrete",
+    "countable",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "sequentially-discrete",
+    "countable"
+   ],
+   "kinds": {
+    "d": 41,
+    "c": 1,
+    "a": 2
+   },
+   "problems": []
+  },
+  "pseudocircle": {
+   "pibase": [
+    "S000213"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "finite",
+    "alexandrov",
+    "t0",
+    "path-connected",
+    "~hyperconnected",
+    "~normal",
+    "~semiregular"
+   ],
+   "secondary_facts": [
+    "finite",
+    "alexandrov"
+   ],
+   "kinds": {
+    "a": 5,
+    "d": 38,
+    "c": 1
+   },
+   "problems": []
+  },
+  "poset-two-zeros": {
+   "pibase": [
+    "S000152"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "alexandrov",
+    "compact",
+    "hyperconnected",
+    "scattered",
+    "second-countable",
+    "normal",
+    "~completely-normal"
+   ],
+   "secondary_facts": [
+    "alexandrov"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 6,
+    "c": 1
+   },
+   "problems": []
+  },
+  "line-two-origins": {
+   "pibase": [
+    "S000083"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "paracompact",
+    "locally-relatively-compact",
+    "baire",
+    "~pseudocompact",
+    "~semiregular"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "line-countably-many-origins": {
+   "pibase": [
+    "S000084"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-locally-compact",
+    "baire",
+    "~pseudocompact",
+    "~semiregular",
+    "~locally-relatively-compact",
+    "~countably-paracompact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "line-uncountably-many-origins": {
+   "pibase": [
+    "S000085"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "locally-compact",
+    "baire",
+    "~pseudocompact",
+    "~semiregular",
+    "~locally-relatively-compact",
+    "~countably-paracompact",
+    "~countable-extent"
+   ],
+   "secondary_facts": [
+    "locally-compact",
+    "baire",
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "circle-two-origins": {
+   "pibase": [
+    "S000209"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "compact",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~semiregular",
+    "~strongly-connected"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": []
+  },
+  "metric-fan": {
+   "pibase": [
+    "S000202"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "metrizable",
+    "countable",
+    "almost-discrete",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "countable",
+    "almost-discrete"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 2,
+    "c": 1
+   },
+   "problems": []
+  },
+  "sequential-fan": {
+   "pibase": [
+    "S000131"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "countable",
+    "almost-discrete",
+    "totally-separated",
+    "frechet-urysohn",
+    "~first-countable"
+   ],
+   "secondary_facts": [
+    "countable",
+    "almost-discrete",
+    "frechet-urysohn"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 2,
+    "c": 1
+   },
+   "problems": []
+  },
+  "arens-space": {
+   "pibase": [
+    "S000156"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "countable",
+    "scattered",
+    "totally-separated",
+    "paracompact",
+    "~frechet-urysohn",
+    "~sequentially-discrete"
+   ],
+   "secondary_facts": [
+    "countable",
+    "~frechet-urysohn",
+    "~sequentially-discrete"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 3
+   },
+   "problems": []
+  },
+  "long-ray": {
+   "pibase": [
+    "S000038"
+   ],
+   "book": [
+    45
+   ],
+   "construction": null,
+   "asserted": [
+    "linearly-orderable",
+    "first-countable",
+    "path-connected",
+    "weakly-locally-compact",
+    "sequentially-compact",
+    "~paracompact",
+    "~countable-chain-condition",
+    "~perfectly-normal"
+   ],
+   "secondary_facts": [
+    "linearly-orderable"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": []
+  },
+  "open-long-ray": {
+   "pibase": [
+    "S000153"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "linearly-orderable",
+    "first-countable",
+    "path-connected",
+    "weakly-locally-compact",
+    "countably-paracompact",
+    "~countably-compact",
+    "~paracompact",
+    "~countable-chain-condition",
+    "~perfectly-normal"
+   ],
+   "secondary_facts": [
+    "linearly-orderable"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 8,
+    "c": 1
+   },
+   "problems": []
+  },
+  "long-line": {
+   "pibase": [
+    "S000149"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "linearly-orderable",
+    "first-countable",
+    "path-connected",
+    "weakly-locally-compact",
+    "sequentially-compact",
+    "~paracompact",
+    "~countable-chain-condition",
+    "~perfectly-normal"
+   ],
+   "secondary_facts": [
+    "linearly-orderable"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": []
+  },
+  "niemytzki-plane": {
+   "pibase": [
+    "S000074"
+   ],
+   "book": [
+    82
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-regular",
+    "functionally-hausdorff",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~normal",
+    "~weakly-locally-compact",
+    "~countably-paracompact",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 34,
+    "a": 10
+   },
+   "problems": []
+  },
+  "michael-line": {
+   "pibase": [
+    "S000063"
+   ],
+   "book": [
+    71
+   ],
+   "construction": null,
+   "asserted": [
+    "first-countable",
+    "paracompact",
+    "completely-normal",
+    "zero-dimensional",
+    "totally-separated",
+    "baire",
+    "~perfectly-normal",
+    "~weakly-locally-compact",
+    "~scattered",
+    "~countable-extent"
+   ],
+   "secondary_facts": [
+    "baire",
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "deleted-tychonoff-plank": {
+   "pibase": [
+    "S000079"
+   ],
+   "book": [
+    87
+   ],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "weakly-locally-compact",
+    "scattered",
+    "pseudocompact",
+    "~countably-paracompact",
+    "~countable-chain-condition",
+    "~sequential",
+    "~sequentially-discrete"
+   ],
+   "secondary_facts": [
+    "~sequential",
+    "~sequentially-discrete"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": []
+  },
+  "topologists-sine-curve": {
+   "pibase": [
+    "S000113"
+   ],
+   "book": [
+    116
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~path-connected",
+    "~locally-connected",
+    "~weakly-locally-compact",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "closed-topologists-sine-curve": {
+   "pibase": [
+    "S000114"
+   ],
+   "book": [
+    117
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "connected",
+    "~path-connected",
+    "~locally-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 37,
+    "a": 6,
+    "c": 1
+   },
+   "problems": []
+  },
+  "extended-topologists-sine-curve": {
+   "pibase": [
+    "S000115"
+   ],
+   "book": [
+    118
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "~locally-connected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 39,
+    "a": 4,
+    "c": 1
+   },
+   "problems": []
+  },
+  "infinite-broom": {
+   "pibase": [
+    "S000116"
+   ],
+   "book": [
+    119
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~path-connected",
+    "~locally-connected",
+    "~totally-path-disconnected",
+    "~locally-compact"
+   ],
+   "secondary_facts": [
+    "~locally-compact"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": [
+    "no prediction weakly-locally-compact (the sources disagree: S000116=false #119=has): ours False",
+    "no prediction locally-relatively-compact (the sources disagree: S000116=false #119=has): ours False",
+    "no prediction sigma-locally-compact (the sources disagree: S000116=false #119=has): ours False"
+   ]
+  },
+  "closed-infinite-broom": {
+   "pibase": [
+    "S000117"
+   ],
+   "book": [
+    120
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "~locally-connected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 39,
+    "a": 4,
+    "c": 1
+   },
+   "problems": []
+  },
+  "warsaw-circle": {
+   "pibase": [
+    "S000205"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "~locally-connected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 39,
+    "a": 4,
+    "c": 1
+   },
+   "problems": []
+  },
+  "hawaiian-earring": {
+   "pibase": [
+    "S000201"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "locally-path-connected",
+    "~finite"
+   ],
+   "secondary_facts": [
+    "~finite"
+   ],
+   "kinds": {
+    "d": 39,
+    "a": 4,
+    "c": 1
+   },
+   "problems": []
+  },
+  "either-or": {
+   "pibase": [
+    "S000014"
+   ],
+   "book": [
+    17
+   ],
+   "construction": "sum(excluded-point-uncountable, finite-discrete)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "d": 1
+   },
+   "problems": []
+  },
+  "nested-interval": {
+   "pibase": [
+    "S000044"
+   ],
+   "book": [
+    52
+   ],
+   "construction": "product(right-order-reverse-naturals, indiscrete-pair)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 36,
+    "d": 8
+   },
+   "problems": []
+  },
+  "deleted-integer": {
+   "pibase": [
+    "S000006"
+   ],
+   "book": [
+    7
+   ],
+   "construction": "product(discrete-naturals, indiscrete-pair)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 40,
+    "d": 4
+   },
+   "problems": []
+  },
+  "countable-sum-sierpinski": {
+   "pibase": [
+    "S000047"
+   ],
+   "book": [
+    55
+   ],
+   "construction": "product(discrete-naturals, sierpinski-space)",
+   "asserted": [
+    "~limit-point-compact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 37,
+    "d": 6,
+    "a": 1
+   },
+   "problems": []
+  },
+  "double-pointed-reals": {
+   "pibase": [
+    "S000054"
+   ],
+   "book": [
+    62
+   ],
+   "construction": "product(real-line, indiscrete-pair)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 38,
+    "d": 6
+   },
+   "problems": [
+    "no prediction second-category (the sources disagree: S000054=true #62=lacks): ours True"
+   ]
+  },
+  "opc-rationals-square": {
+   "pibase": [
+    "S000031"
+   ],
+   "book": [],
+   "construction": "product(opc-rationals, opc-rationals)",
+   "asserted": [
+    "~semiregular"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 35,
+    "d": 8,
+    "a": 1
+   },
+   "problems": []
+  },
+  "point-plus-indiscrete-pair": {
+   "pibase": [
+    "S000164"
+   ],
+   "book": [],
+   "construction": "sum(one-point-space, indiscrete-pair)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "d": 1
+   },
+   "problems": []
+  },
+  "two-indiscrete-pairs": {
+   "pibase": [
+    "S000184"
+   ],
+   "book": [],
+   "construction": "sum(indiscrete-pair, indiscrete-pair)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "d": 1
+   },
+   "problems": []
+  },
+  "point-plus-sierpinski": {
+   "pibase": [
+    "S000188"
+   ],
+   "book": [],
+   "construction": "sum(one-point-space, sierpinski-space)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "d": 1
+   },
+   "problems": []
+  },
+  "real-line-plus-point": {
+   "pibase": [
+    "S000198"
+   ],
+   "book": [],
+   "construction": "sum(real-line, one-point-space)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "d": 1
+   },
+   "problems": []
+  },
+  "real-line-times-naturals": {
+   "pibase": [
+    "S000227"
+   ],
+   "book": [],
+   "construction": "product(real-line, discrete-naturals)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 37,
+    "d": 7
+   },
+   "problems": [
+    "no prediction locally-connected (sources silent: S000227=unknown): ours True",
+    "no prediction locally-path-connected (sources silent: S000227=unknown): ours True",
+    "no prediction totally-path-disconnected (sources silent: S000227=unknown): ours False"
+   ]
+  },
+  "rationals-times-discrete-reals": {
+   "pibase": [
+    "S000182"
+   ],
+   "book": [],
+   "construction": "product(rationals, discrete-reals)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 39,
+    "d": 5
+   },
+   "problems": []
+  },
+  "right-order-reals-times-discrete-reals": {
+   "pibase": [
+    "S000082"
+   ],
+   "book": [],
+   "construction": "product(right-order-reals, discrete-reals)",
+   "asserted": [
+    "limit-point-compact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 39,
+    "d": 4,
+    "a": 1
+   },
+   "problems": []
+  },
+  "opc-arens-fort": {
+   "pibase": [
+    "S000165"
+   ],
+   "book": [],
+   "construction": "one-point-compactification(arens-fort-space)",
+   "asserted": [
+    "~semiregular",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 15,
+    "d": 26,
+    "c": 1,
+    "a": 2
+   },
+   "problems": []
+  },
+  "sierpinski-square": {
+   "pibase": [
+    "S000144"
+   ],
+   "book": [],
+   "construction": "product(sierpinski-space, sierpinski-space)",
+   "asserted": [
+    "~completely-normal"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 32,
+    "d": 11,
+    "a": 1
+   },
+   "problems": []
+  },
+  "prime-ideal-topology": {
+   "pibase": [
+    "S000048"
+   ],
+   "book": [
+    56
+   ],
+   "construction": "closed-extension(cofinite-naturals)",
+   "asserted": [],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 21,
+    "d": 22,
+    "c": 1
+   },
+   "problems": []
+  },
+  "indiscrete-pair-closed-extension": {
+   "pibase": [
+    "S000203"
+   ],
+   "book": [],
+   "construction": "closed-extension(indiscrete-pair)",
+   "asserted": [
+    "hereditarily-connected"
+   ],
+   "secondary_facts": [
+    "hereditarily-connected"
+   ],
+   "kinds": {
+    "x": 21,
+    "d": 23
+   },
+   "problems": []
+  },
+  "rationals-open-extension": {
+   "pibase": [
+    "S000050"
+   ],
+   "book": [],
+   "construction": "open-extension(rationals)",
+   "asserted": [
+    "semiregular"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "a": 1
+   },
+   "problems": []
+  },
+  "indiscrete-pair-open-extension": {
+   "pibase": [
+    "S000204"
+   ],
+   "book": [],
+   "construction": "open-extension(indiscrete-pair)",
+   "asserted": [
+    "~semiregular"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 43,
+    "a": 1
+   },
+   "problems": []
+  },
+  "michael-line-times-irrationals": {
+   "pibase": [
+    "S000077"
+   ],
+   "book": [
+    85
+   ],
+   "construction": "product(michael-line, baire-space)",
+   "asserted": [
+    "~normal",
+    "second-category",
+    "countably-paracompact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 32,
+    "a": 3,
+    "d": 9
+   },
+   "problems": [
+    "no prediction countably-paracompact (sources silent: S000077=unknown #85=unknown): ours True"
+   ]
+  },
+  "closed-long-ray": {
+   "pibase": [
+    "S000039"
+   ],
+   "book": [
+    46
+   ],
+   "construction": "one-point-compactification(long-ray)",
+   "asserted": [
+    "linearly-orderable",
+    "~first-countable",
+    "~path-connected"
+   ],
+   "secondary_facts": [
+    "linearly-orderable"
+   ],
+   "kinds": {
+    "x": 18,
+    "d": 23,
+    "a": 2,
+    "c": 1
+   },
+   "problems": []
+  },
+  "opc-metric-fan": {
+   "pibase": [
+    "S000185"
+   ],
+   "book": [],
+   "construction": "one-point-compactification(metric-fan)",
+   "asserted": [
+    "second-countable",
+    "semiregular",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 13,
+    "d": 28,
+    "a": 3
+   },
+   "problems": []
+  },
+  "opc-sequential-fan": {
+   "pibase": [
+    "S000097"
+   ],
+   "book": [
+    99
+   ],
+   "construction": "one-point-compactification(sequential-fan)",
+   "asserted": [
+    "semiregular",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 15,
+    "d": 26,
+    "c": 1,
+    "a": 2
+   },
+   "problems": []
+  }
+ }
+}
