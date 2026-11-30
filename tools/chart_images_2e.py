@@ -3,9 +3,10 @@
 # dependencies = ["pillow>=10.1", "numpy>=1.26", "scipy>=1.11"]
 # ///
 """Image preparation for the reference charts of the second edition of Steen &
-Seebach, *Counterexamples in Topology* (Springer 1978, Dover reprint 1995), as
-scanned in ``references/counterexamples-in-topology-2.pdf`` (single pages,
-printed page = PDF page - 15; charts on PDF pages 202-218).
+Seebach, *Counterexamples in Topology* (Springer 1978, Dover reprint 1995), read
+from the project's PDF scan of that reprint (source id ``steen-seebach-2e``; single
+pages, printed page = PDF page - 15; charts on PDF pages 202-218). The PDF's path
+is given by ``--pdf`` (default ``references/counterexamples-in-topology-2.pdf``).
 
 Produces, under ``work/steen-seebach-2e/charts/``:
 
@@ -22,6 +23,7 @@ where ``<key>`` is ``<chart>-pNNN`` and NNN is the PDF page number of copy 2.
 Usage::
 
     uv run tools/chart_images_2e.py prepare
+    uv run tools/chart_images_2e.py --pdf path/to/copy.pdf prepare
     uv run tools/chart_images_2e.py crop general 23 t2 --context 2
     uv run tools/chart_images_2e.py crop compactness 66 compact --pdf-page 204
     uv run tools/chart_images_2e.py classify   # shape-based cell reading (needs prepare)
@@ -57,8 +59,9 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parent.parent
-PDF = ROOT / "references" / "counterexamples-in-topology-2.pdf"
-PDF_REL = "references/counterexamples-in-topology-2.pdf"
+DEFAULT_PDF = ROOT / "references" / "counterexamples-in-topology-2.pdf"
+PDF = DEFAULT_PDF  # set from --pdf in main()
+PDF_REL = "references/counterexamples-in-topology-2.pdf"  # PDF as recorded in grid files
 OUT = ROOT / "work" / "steen-seebach-2e" / "charts"
 
 # --------------------------------------------------------------------------
@@ -1051,6 +1054,8 @@ def cmd_classify(args: argparse.Namespace) -> None:
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--pdf", type=Path, default=DEFAULT_PDF,
+                    help="the PDF of the second edition (default: %(default)s)")
     sub = ap.add_subparsers(dest="cmd", required=True)
     p = sub.add_parser("prepare", help="build deskewed pages, grids, overlays and strips")
     p.add_argument("--rows-per-strip", type=int, default=12)
@@ -1067,6 +1072,11 @@ def main() -> None:
     k = sub.add_parser("classify", help="classify every cell (1/0/-/blank/?)")
     k.set_defaults(func=cmd_classify)
     args = ap.parse_args()
+    global PDF, PDF_REL
+    PDF = args.pdf.resolve()
+    if args.cmd == "prepare" and not PDF.is_file():
+        sys.exit(f"PDF not found: {PDF} (give its path with --pdf)")
+    PDF_REL = PDF.relative_to(ROOT).as_posix() if PDF.is_relative_to(ROOT) else str(PDF)
     args.func(args)
 
 

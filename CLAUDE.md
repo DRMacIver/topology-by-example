@@ -54,10 +54,9 @@ working under the direction of David R. MacIver, who reviews it and is responsib
   (*Counterexamples in Topology*, Engelking, the *Encyclopedia of General Topology*, the
   *Handbook of Set-Theoretic Topology*, Willard and Mysior's paper).
 - **Only the second edition of *Counterexamples in Topology* is used**: the Dover
-  reprint of the 1978 Springer edition
-  (source id `steen-seebach-2e`). An earlier extraction of the 1970 first edition, from a much
-  poorer scan, was deliberately removed as superseded; do not recreate it (the
-  first-edition scan is not used). Consult the references as much as needed
+  reprint of the 1978 Springer edition (source id `steen-seebach-2e`). An earlier extraction of
+  the 1970 first edition, from a much poorer scan, was deliberately removed as superseded; do not
+  recreate it (the first-edition scan is not used). Consult the references as much as needed
   and cite them where appropriate (bibliography: `data/sources/index.yaml`).
 - **Never copy them verbatim into our output.** Definitions, descriptions and
   proofs are written in our own words. Bare facts (names, numbering, page
@@ -66,7 +65,8 @@ working under the direction of David R. MacIver, who reviews it and is responsib
 
 ### The reference copies
 
-Files in `references/` (never modify). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
+Files in `references/` (never modify). Tracked files name each copy only by its source id; the local file name for
+each id is listed in `work/refs/FILES.md` (untracked; never copy those file names into tracked files). "Text cache" lives under `work/refs/<id>/` (gitignored; regenerate with
 `pdftotext -layout -f N -l N` if absent); where a cache has a `README.md`, it has the full page map, contents map and a
 per-book note on conventions. Read those READMEs before quoting definitions: **the books bundle separation axioms
 differently, per book/article/chapter** (summaries below and in the READMEs).
@@ -78,7 +78,7 @@ differently, per book/article/chapter** (summaries below and in the READMEs).
 | `encyclopedia-general-topology` | *Encyclopedia of General Topology*, eds. Hart, Nagata, Vaughan (articles a-1..k-11, 2 columns); copy lacks title/copyright/contents pages | PDF, 506 pp. | yes (prose good, math partial, ligature "fi" = "Ý"); use `pages-raw/` to read | **varies by section**: PDF 5-29: -2; 30-78: +1; 79-147: +4; 148-225: +7; 226-287: +9; 288-331: +11; 332-343: +13; 344-399: +15; 400-428: +17; 429-506: +20 (index = printed 503-526) | `work/refs/encyclopedia-general-topology/` (`pages/`, `pages-raw/`, `README.md` = article table with codes/authors/pages) |
 | `handbook-set-theoretic-topology` | Kunen & Vaughan (eds.), *Handbook of Set-Theoretic Topology*, North-Holland 1984, single volume, 24 chapters, printed pp. 1-1273 | PDF, 1241 pp., no contents page; also a DjVu copy of the same book, which has the contents page (DjVu page = printed + 6) | yes, OCR (prose good, math poor: "≤" appears as ",,;;;"); check images | **varies by chapter** (body offsets): ch1 -2, ch2 0, ch3 +2, ch4 +4, ch5 +5, ch6 +7, ch7 +9, ch8 +10, ch9 +11, ch10 +12, ch11 +14, ch12 +16, ch13 +17, ch14 +18, ch15 +19, ch16 +20, ch17 +21, ch18 +22, ch19 +23, ch20 +24, ch21 +26, ch22 +28, ch23 +30, ch24 +31, index +32; chapter title pages are one less; chapter first PDF pages: 4, 64, 110, 166, 197, 229, 287, 318, 337, 412, 490, 554, 587, 616, 667, 714, 741, 760, 805, 864, 888, 934, 1016, 1113, index 1233 | `work/refs/handbook-set-theoretic-topology/` (`pages/`, `README.md` = chapter table) |
 | `willard` | Willard, *General Topology*, Dover 2004 reprint of Addison-Wesley 1970 | EPUB (Dover edition) | yes (XHTML; maths mostly Unicode, complex formulas are inline images) | none: EPUB has no page numbers; cite by section/item (e.g. 14.8) | `work/refs/willard/` (`text/chNN-sNN-*.txt` one file per section, `README.md`) |
-| `mysior-1981` | Mysior, "A regular space which is not completely regular", Proc. AMS 81 (1981), no. 4, 652–653 | `S0002-9939-1981-0601748-4.pdf` (2 pp.) | yes (prose good; ≤/≥ lost, check page images) | k = +651 (PDF 1 = p. 652) | `work/refs/mysior-1981/` (400 dpi page renders only) |
+| `mysior-1981` | Mysior, "A regular space which is not completely regular", Proc. AMS 81 (1981), no. 4, 652–653 | PDF, 2 pp. (publisher's file) | yes (prose good; ≤/≥ lost, check page images) | k = +651 (PDF 1 = p. 652) | `work/refs/mysior-1981/` (400 dpi page renders only) |
 
 Bundling of separation axioms (short; details in the READMEs):
 - Willard: regular, completely regular, normal, compact, locally compact, Lindelöf are all **unbundled** (no T1/Hausdorff);
@@ -95,7 +95,8 @@ Bundling of separation axioms (short; details in the READMEs):
 
 Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
 
-- `chart_images_2e.py`: `prepare` extracts and deskews the chart pages,
+- `chart_images_2e.py [--pdf PATH]`: reads the `steen-seebach-2e` PDF (default path in the
+  script; see `work/refs/FILES.md`). `prepare` extracts and deskews the chart pages,
   fits cell grids and cuts strips into `work/<source>/charts/` (needs
   poppler's `pdfimages`). `crop <chart> <space> <property>` crops one cell
   with context for re-examination. `classify` produces the template-matching
