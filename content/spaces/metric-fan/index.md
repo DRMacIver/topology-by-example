@@ -35,9 +35,9 @@ which [every point but the vertex is isolated](almost-discrete.md), and
 contains a whole spine, whose points converge in the plane to a point outside the
 fan. So the metric fan is a countable metrizable space that is not locally compact.
 
-In the [sequential fan](../sequential-fan/index.md), on the same set of points, a
-neighbourhood of the vertex must instead contain all but finitely many points of
-every spine. The metric fan is first countable, since
+The [sequential fan](../sequential-fan/index.md) has the same points, with $p_{m,n}$ matching
+the pair $(m - 1, n - 1)$, but a neighbourhood of the vertex must contain all but finitely many
+points of every spine. The metric fan is first countable, since
 [metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md),
 while the sequential fan is [not first countable](../sequential-fan/first-countable.md).
 [The compact subsets are the closed sets meeting each spine in a finite set](results/compact-sets.md),

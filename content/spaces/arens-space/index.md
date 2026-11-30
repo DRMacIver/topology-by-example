@@ -40,7 +40,7 @@ limit of the $y_m$.
 
 ## Description
 
-Arens space is a [countable](countable.md), [zero-dimensional](zero-dimensional.md),
+The Arens space is a [countable](countable.md), [zero-dimensional](zero-dimensional.md),
 [scattered](scattered.md) space. It is [sequential](sequential.md), but it is
 [not Fréchet–Urysohn](frechet-urysohn.md): the point $z$ lies in the closure of the
 set of isolated points, but no sequence of isolated points converges to $z$; one

@@ -23,8 +23,7 @@ point and all but finitely many points of $N$, and then so does the union; an in
 open sets either lies in $N$ or contains a new point, and then both sets contain a new point, so
 each misses only finitely many points of $N$, and so does the intersection.
 
-Here $N = \mathbb{R}$, the real line as a set. The same construction on any uncountable set gives
-the same properties as on $\mathbb{R}$.
+Here $N = \mathbb{R}$, the real line as a set.
 
 ## Description
 
@@ -35,8 +34,8 @@ is the [uncountable Fort space](../fort-uncountable/index.md), and
 
 The space is [compact](compact.md), [T₁](t1.md) and [scattered](scattered.md), but the two new
 points [have no disjoint neighbourhoods](results/no-disjoint-neighbourhoods.md), so it is not
-Hausdorff. Indeed [every injective sequence converges to both of them](results/injective-sequences-converge.md),
-and the space is [Fréchet–Urysohn](frechet-urysohn.md) without being first countable: the new
+Hausdorff. Indeed [every injective sequence converges to both of them](results/injective-sequences-converge.md).
+The space is [Fréchet–Urysohn](frechet-urysohn.md) without being first countable, since the new
 points have [no countable neighbourhood base](first-countable.md). Every regular open set
 containing one new point contains the other, so the space is
 [not semiregular](semiregular.md). It is

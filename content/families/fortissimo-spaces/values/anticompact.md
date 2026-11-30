@@ -12,6 +12,6 @@ $T$ is compact. The singletons $\{t\}$, $t \in T$, are open sets of the space co
 meeting $T$ in one point. By compactness finitely many of them cover $T$, so $T$ is finite. This
 contradicts the choice of $T$, so $K$ is finite. $\blacksquare$
 
-Since the space is also T₁ (its singletons are closed: a singleton of a point of $X$ is countable,
-and $\{p\}$ contains $p$), it is sequentially discrete, by the theorem that
+The space is also T₁: a singleton $\{x\}$ with $x \in X$ is countable, hence closed, and $\{p\}$
+contains $p$, hence is closed. So it is sequentially discrete, by the theorem that
 [anticompact T₁ spaces are sequentially discrete](../../../theorems/anticompact-t1-implies-sequentially-discrete.md).

@@ -31,6 +31,6 @@ removed. It contains $v$, lies in $U$, and is open in $X$, hence in $X^*$, since
 contains all but finitely many points of every spine. Let $C = X^* \setminus (X \setminus R)$,
 which is closed, since $X \setminus R$ does not contain $v$; it is $R \cup \{\infty\}$.
 Its interior does not contain $\infty$: an open set containing $\infty$ contains every
-point of the spines $S_m$ with $m$ beyond some $N$, by the first paragraph of the
+point of the spines $S_m$ with $m$ beyond some $N$, by the argument of the
 previous case, so it contains $(N, 0)$, which lies outside $C$. So the interior of $C$
 lies in $R$, and $R$ is regular open. $\blacksquare$

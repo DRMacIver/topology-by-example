@@ -22,10 +22,10 @@ then its complement lies in the countable complement of $U$; an intersection of 
 either lies in $X$ or contains $p$, and then its complement is the union of two countable sets.
 
 So the points of $X$ are isolated, and the open neighbourhoods of $p$ are the sets containing $p$
-with countable complement. The construction is that of the
-[Fort spaces](../fort-spaces/index.md), with "countable" in place of "finite": the Fort space
-adjoins to the discrete space $X$ a point whose neighbourhoods omit finitely many points, the
-fortissimo space one whose neighbourhoods omit countably many.
+with countable complement. This is the construction of the
+[Fort spaces](../fort-spaces/index.md) with "countable" in place of "finite": a Fort space adjoins
+to the discrete space $X$ a point whose neighbourhoods omit finitely many points, a fortissimo
+space one whose neighbourhoods omit countably many.
 
 ## Description
 
@@ -33,9 +33,9 @@ Every set containing $p$ is closed, since its complement lies in $X$ and is open
 containing $p$ is clopen, and with the singletons of points of $X$ these clopen sets form a base:
 the space is [zero-dimensional](values/zero-dimensional.md). A set not containing $p$ is closed
 exactly when it is countable. A member of an open cover containing $p$ leaves out only countably
-many points, so the space is [Lindelöf](values/lindelof.md). By contrast, an infinite set of
+many points, so the space is [Lindelöf](values/lindelof.md). Yet every infinite set of
 points of $X$ contains a countably infinite one, which is
-[closed and discrete](results/countable-closed-discrete.md); so the space is
+[closed and discrete](results/countable-closed-discrete.md), so the space is
 [anticompact](values/anticompact.md): its [compact sets are its finite sets](results/compact-iff-finite.md),
 and a [sequence converges only if it is eventually constant](results/convergent-sequences.md).
 
@@ -48,9 +48,9 @@ lies in the closure of $X$ without being the limit of a sequence in $X$. The spa
 [not extremally disconnected](values/not-extremally-disconnected.md): splitting $X$ into two
 uncountable sets, the closure of one of them is that set together with $p$, which is not open.
 
-The fortissimo space on an uncountable set and the [uncountable Fort space](../fort-spaces/index.md)
-are both almost discrete and zero-dimensional, with uncountably many isolated points. The Fort space
-is [compact](../fort-spaces/values/compact.md), and
-[every injective sequence converges to its point at infinity](../fort-spaces/results/injective-sequences-converge.md);
-the fortissimo space is only Lindelöf, and no sequence converges to $p$ unless it is eventually
-equal to $p$.
+For uncountable $X$, the fortissimo space and the [Fort space](../fort-spaces/index.md) are both
+almost discrete and zero-dimensional, with uncountably many isolated points. But the Fort space is
+[compact](../fort-spaces/values/compact.md), and
+[every injective sequence converges to its point at infinity](../fort-spaces/results/injective-sequences-converge.md),
+whereas the fortissimo space is only Lindelöf, and no sequence converges to $p$ unless it is
+eventually equal to $p$.

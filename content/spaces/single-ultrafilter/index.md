@@ -45,11 +45,11 @@ every free ultrafilter $F$.
 
 ## Description
 
-The space is the subspace of the
+The space is [countable](countable.md) and [almost discrete](almost-discrete.md): $p$ is its only
+non-isolated point. It is the subspace of the
 [Stone–Čech compactification of the natural numbers](../stone-cech-naturals/index.md)
 formed by the principal ultrafilters and the single free ultrafilter $F$
-([proof](results/subspace-of-beta-n.md)). It is [countable](countable.md) and
-[almost discrete](almost-discrete.md): $p$ is its only non-isolated point. It is
+([proof](results/subspace-of-beta-n.md)). It is
 [totally separated](totally-separated.md) and
 [extremally disconnected](extremally-disconnected.md), and
 [every compact subset is finite](anticompact.md), so it is

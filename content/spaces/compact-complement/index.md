@@ -38,7 +38,7 @@ $[-n, p] \cup [q, n]$ with $p, q$ rational form a countable base, so the space i
 
 Numbers of large absolute value lie in every nonempty open set, so
 [a sequence that eventually leaves every bounded set converges to every point](results/sequences-tending-to-infinity.md).
-A path may therefore pass through "infinity" in an instant, and
+A path can therefore run off to infinity in finite time, and
 [every nonempty open set is path connected](results/open-sets-path-connected.md):
 the space is [locally path connected](locally-path-connected.md).
 
