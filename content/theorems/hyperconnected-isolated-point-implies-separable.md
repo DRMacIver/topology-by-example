@@ -19,4 +19,5 @@ Every [hyperconnected](../properties/hyperconnected.md) space that
 Let $X$ be hyperconnected and let $p$ be an isolated point of $X$, so that
 $\{p\}$ is open. Every point $x \in X$ lies in $\overline{\{p\}}$: an open set
 containing $x$ is nonempty, so it meets the nonempty open set $\{p\}$, that is, it
-contains $p$. So $\overline{\{p\}} = X$. So $\{p\}$ is a countable dense subset of $X$. $\blacksquare$
+contains $p$. So $\overline{\{p\}} = X$, and $\{p\}$ is a countable dense subset of
+$X$. $\blacksquare$

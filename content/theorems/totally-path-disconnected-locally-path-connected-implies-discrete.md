@@ -16,9 +16,9 @@ Every [totally path disconnected](../properties/totally-path-disconnected.md),
 
 ## Proof
 
-Let $X$ be such a space and $x \in X$. Since $X$ is locally path connected, $x$
-has a [path connected](../properties/path-connected.md) neighbourhood $M$ (take the
-neighbourhood $X$ itself in the definition). Every $z \in M$ is joined to $x$ by a
-path in $M$, so $z = x$, because $X$ is totally path disconnected. So
-$M = \{x\}$, and $\{x\}$ is a neighbourhood of its only point, that is, open. Every
-singleton being open, $X$ is discrete. $\blacksquare$
+Let $X$ be such a space and $x \in X$. Applying local path connectedness to the
+neighbourhood $X$ of $x$ gives a [path connected](../properties/path-connected.md)
+neighbourhood $M$ of $x$. Every $z \in M$ is joined to $x$ by a path in $M$, so
+$z = x$, because $X$ is totally path disconnected. So $M = \{x\}$, and $\{x\}$ is
+a neighbourhood of its only point, that is, open. Every singleton is open, so $X$
+is discrete. $\blacksquare$

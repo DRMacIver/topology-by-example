@@ -19,10 +19,10 @@ Let $X$ be paracompact and Hausdorff. We show that $X$ is
 [regular](../properties/regular.md); then $X$ is normal because
 [paracompact regular spaces are normal](paracompact-regular-implies-normal.md).
 
-The proof of that theorem establishes, for any paracompact space, the following
-lemma: if $A$ and $B$ are closed sets such that every $b \in B$ has an open
-neighbourhood $O_b$ with $\overline{O_b} \cap A = \emptyset$, then there are
-disjoint open sets $U \supseteq A$ and $V \supseteq B$. We recall its proof. The
+That proof establishes, for any paracompact space, the following lemma: if $A$
+and $B$ are closed sets such that every $b \in B$ has an open neighbourhood $O_b$
+with $\overline{O_b} \cap A = \emptyset$, then there are disjoint open sets
+$U \supseteq A$ and $V \supseteq B$. Its proof, in brief: the
 sets $O_b$, $b \in B$, and $X \setminus B$ form an open cover of $X$; let
 $\mathcal{W}$ be a locally finite open refinement of it covering $X$, and let $V$
 be the union of the members of $\mathcal{W}$ meeting $B$. Each such member lies
@@ -30,7 +30,7 @@ in some $O_b$, so its closure misses $A$. A point $x$ outside all these closures
 has an open neighbourhood $N$ meeting only finitely many members
 $W_1, \dots, W_k$ of $\mathcal{W}$, and
 $N \setminus (\overline{W_1} \cup \dots \cup \overline{W_k})$ is then a
-neighbourhood of $x$ missing $V$; so $\overline{V}$ is the union of these
+neighbourhood of $x$ missing $V$. So $\overline{V}$ is the union of these
 closures and misses $A$. Then $V \supseteq B$ and $U = X \setminus \overline{V}$
 are the required open sets.
 

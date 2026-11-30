@@ -16,5 +16,4 @@ Every [σ-locally compact](../properties/sigma-locally-compact.md) space is
 ## Proof
 
 A σ-locally compact space is, by definition, σ-compact and
-[weakly locally compact](../properties/weakly-locally-compact.md); in particular
-it is σ-compact. $\blacksquare$
+[weakly locally compact](../properties/weakly-locally-compact.md). $\blacksquare$

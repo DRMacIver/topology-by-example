@@ -16,7 +16,7 @@ Every [countably compact](../properties/countably-compact.md) space is
 ## Proof
 
 Let $\mathcal{U}$ be a countable open cover of a countably compact space $X$. It
-has a finite subcover $\mathcal{V}$. Then $\mathcal{V}$ is an open cover of $X$
-refining $\mathcal{U}$, and it is locally finite, since $X$ is a neighbourhood of
-every point and meets only the finitely many members of $\mathcal{V}$.
+has a finite subcover $\mathcal{V}$. It is an open cover of $X$ refining
+$\mathcal{U}$, and it is locally finite, since $X$ is a neighbourhood of every
+point and meets only the finitely many members of $\mathcal{V}$.
 $\blacksquare$
