@@ -84,7 +84,9 @@ def test_families_and_their_members(content):
         for sid in ms:
             expected = {"countable"} if sid == "indiscrete-pair" else set()
             assert set(content.spaces[sid].values) == expected, sid
-            assert witness_only(content, sid) == expected, sid
+            witness_properties = (expected | {"cardinality-less-than-c", "cardinality-c",
+                                              "cardinality-at-most-2-to-c"}) if expected else set()
+            assert witness_only(content, sid) == witness_properties, sid
 
 
 def test_content_valid(content, refs):
