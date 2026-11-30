@@ -139,13 +139,17 @@
   <thead>{% if groups %}<tr class="groups"><th scope="col" class="corner" rowspan="2">Space</th>{% for g, ps in groups %}<th scope="colgroup" colspan="{{ ps|length }}" class="group">{% if g %}<a href="{{ root }}{{ site.href('slice', g) }}">{{ site.name('slice', g) }}</a>{% else %}Other properties{% endif %}</th>{% endfor %}</tr>
     <tr>{% else %}<tr><th scope="col" class="corner">Space</th>{% endif %}{% for p in props %}{{ vhead("property", p) }}{% endfor %}</tr></thead>
   <tbody>
-  {% for sid in spaces %}
-    <tr>
+  {% for kind, sid in site.grouped_rows(spaces) %}
+    {% if kind == "family" %}
+    <tr class="family-row"><th scope="rowgroup" colspan="{{ props|length + 1 }}">{{ site.link("family", sid, root) }}</th></tr>
+    {% else %}
+    <tr{% if site.is_member(sid) %} class="member-row"{% endif %}>
       <th scope="row">{{ site.link("space", sid, root) }}</th>
       {% for p in props %}{% set cell = site.cell[(sid, p)] %}
       <td class="cell v-{{ cell.value }}"><a href="{{ root }}{{ site.href('space', sid, 'p-' ~ p) }}" title="{{ site.plain("space", sid) }} — {{ site.plain("property", p) }}: {{ {"unknown": "open question", "independent": "independent of ZFC"}.get(cell.value, cell.value) }}{% if cell.value != 'unknown' and cell.status != 'lean' %} (expected, not yet formalised){% endif %}">{{ site.value_html(cell.value, compact=True) }}{% if cell.value != "unknown" and cell.status != "lean" %}<span class="nv-mark" aria-hidden="true">{{ EXPECTED_MARK }}</span><span class="sr-only"> (expected, not yet formalised)</span>{% endif %}</a></td>
       {% endfor %}
     </tr>
+    {% endif %}
   {% endfor %}
   </tbody>
 </table>
@@ -195,7 +199,7 @@
 {# How a cell is known, linked to its proof or derivation (section id p-<property> on the space page). #}
 {% macro how(cell, here) %}
 {% set d = cell.derivation %}
-{% set target = ("#p-" ~ cell.property) if here else (root ~ site.href('space', cell.space, 'p-' ~ cell.property)) %}
+{% set target = ("#" ~ site.anchor(cell.space, "p-" ~ cell.property)) if here else (root ~ site.href('space', cell.space, 'p-' ~ cell.property)) %}
 {% if cell.explained %}<a href="{{ target }}">{{ site.how_text(cell, true) }}</a>
 {% elif d is none and cell.value != "independent" %}{{ site.how_text(cell, true) }}
 {% else %}<a href="{{ target }}">{{ site.how_text(cell, true) }}</a>{{ site.draft_html(cell.status) }}

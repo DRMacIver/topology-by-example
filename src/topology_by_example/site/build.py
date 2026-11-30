@@ -42,6 +42,7 @@ from ..content import (
     grid,
     grid_totals,
     induced_clauses,
+    inherited_values,
     load_content,
     space_row,
     validate_content,
@@ -125,7 +126,8 @@ OPEN_MARK, EXPECTED_MARK = "?", "◌"
 DECIDE_LOOKUP_MAX = 8
 
 KIND_DIRS = {"property": "properties", "space": "spaces", "theorem": "theorems",
-             "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems"}
+             "operator": "operators", "axiom": "axioms", "slice": "slices", "problem": "problems",
+             "family": "families"}
 #: where each kind's pages are in the built site (named as the reader meets them: a slice is a
 #: "study", an operator a "construction"); ``KIND_DIRS`` are the directories of content/
 OUT_DIRS = {**KIND_DIRS, "operator": "constructions", "slice": "studies"}
@@ -429,14 +431,21 @@ class Site:
         ex.values = [(f"{v.space}/{v.property}", f"status {v.status or v.value}")
                      for sp in full.spaces.values() for v in sp.values.values()
                      if v.status != "lean" and not explained_open(v)]
+        ex.values += [(v.key, f"status {v.status}") for f in full.families.values() for v in f.values.values()
+                      if v.status != "lean"]
         ex.results = [(r.key, f"status {r.status}") for sp in full.spaces.values() for r in sp.results.values()
                       if r.status != "lean"]
+        ex.results += [(r.key, f"status {r.status}") for f in full.families.values() for r in f.results.values()
+                       if r.status != "lean"]
         ex.spaces = excluded
         ex.in_progress = sorted(sid for sid, sl in self.all.slices.items() if sl.in_progress and not self.drafts)
         if self.drafts:
             self.c = full
         else:
-            self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed})
+            # a family is listed when one of its members is
+            self.c = dataclasses.replace(pub, spaces={sid: pub.spaces[sid] for sid in listed},
+                                         families={fid: f for fid, f in pub.families.items()
+                                                   if any(pub.spaces[s].family == fid for s in listed)})
             self.c._rows.update(pub._rows)  # rows already derived from the Lean-verified material
         c = self.c
         self.cells: list[Cell] = grid(c, self.src.refs, self.src.books)
@@ -459,6 +468,7 @@ class Site:
         self.property_groups = self._property_groups()
         self.property_order = self._property_order()
         self.space_order = [s for s in order if s in c.spaces]
+        self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
         self._results: dict[str, dict[int, Any]] = {}
@@ -621,6 +631,21 @@ class Site:
                 yield (Citation("space", self.href("space", sid, f"p-{p}"), Markup("{} — {}").format(sname, what),
                                 sid, local),
                        v.body, v.path, None)
+        for fid in self.family_order:
+            f = c.families[fid]
+            fname = self.name("family", fid)
+            yield (Citation("space", self.href("family", fid), fname, fid, Markup("the description of the family")),
+                   f.body, f.path, None)
+            for r in f.results.values():
+                rname = self.result_name(r)
+                yield (Citation("space", self.href("family", fid, self.result_anchor(r.id)),
+                                Markup("{} — {}").format(fname, rname), fid, Markup("“{}”").format(rname)),
+                       r.body, r.path, ("result", r.key))
+            for v in f.values.values():
+                what = self.family_value_phrase(v)
+                yield (Citation("space", self.href("family", fid, self.family_value_anchor(v.id)),
+                                Markup("{} — {}").format(fname, what), fid, Markup("the proof that {}").format(what)),
+                       v.body, v.path, None)
         for t in self.sorted_theorems():
             yield Citation("theorem", self.href("theorem", t.id), self.name("theorem", t.id)), t.body, t.path, ("theorem", t.id)
         others = ([("slice", "Study", s, c.slices[s]) for s in self.study_order(c.slices)]
@@ -643,7 +668,7 @@ class Site:
                 parts = rel.removesuffix(".md").split("/")
                 if len(parts) == 2 and parts[0] in dirs and parts[0] != "spaces":
                     key = (dirs[parts[0]], parts[1])
-                elif len(parts) == 4 and parts[0] == "spaces" and parts[2] == RESULTS_DIR:
+                elif len(parts) == 4 and parts[0] in ("spaces", "families") and parts[2] == RESULTS_DIR:
                     key = ("result", f"{parts[1]}/{parts[3]}")
                 else:
                     continue
@@ -683,7 +708,15 @@ class Site:
                 add(b)
         for sid in sorted(c.spaces):
             add(sid)
-        return out
+        # the members of a family together, where the first of them comes
+        grouped: list[str] = []
+        for sid in out:
+            fam = c.spaces[sid].family
+            if fam is None:
+                grouped.append(sid)
+            elif sid not in grouped:
+                grouped += [m for m in out if c.spaces[m].family == fam]
+        return grouped
 
     # ----- the study views: minimal impossible combinations, the combinations that occur, open ones
 
@@ -847,17 +880,131 @@ class Site:
     def record(self, kind: str, rid: str):
         table = {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
                  "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                 "problem": self.c.open_problems}[kind]
+                 "problem": self.c.open_problems, "family": self.c.families}[kind]
         if rid not in table:
             raise SiteError(f"reference to unknown {kind} {rid!r}")
         return table[rid]
 
     def href(self, kind: str, rid: str, fragment: str | None = None) -> str:
-        self.record(kind, rid)
+        rec = self.record(kind, rid)
+        if kind == "space" and rec.family is not None:
+            # a member of a family has no page: its section of the family's page
+            return self.page_path("family", rec.family) + "#" + self.anchor(rid, fragment)
         return self.page_path(kind, rid) + (f"#{fragment}" if fragment else "")
+
+    def is_member(self, sid: str) -> bool:
+        sp = self.c.spaces.get(sid) or self.full.spaces.get(sid)
+        return sp is not None and sp.family is not None
+
+    def anchor(self, sid: str, fragment: str | None = None) -> str:
+        """The id of a section of a space's own page (``p-<property>``, ``r-<result>``, ``facts-h``,
+        ...): itself for a space with a page; for a member of a family, whose sections are on the
+        family's page, prefixed with the member's anchor ``m-<id>`` (which alone is the member's
+        section)."""
+        if not self.is_member(sid):
+            return fragment or ""
+        return f"m-{sid}" + (f"-{fragment}" if fragment else "")
+
+    def members(self, fid: str) -> list[str]:
+        """The listed members of a family, in the order of the spaces list."""
+        return [s for s in self.space_order if self.c.spaces[s].family == fid]
+
+    def grouped_rows(self, spaces: Iterable[str]) -> list[tuple[str, str]]:
+        """Rows of a table of spaces, with a heading row (``("family", id)``) before the first
+        member of each family (``("space", id)`` rows otherwise)."""
+        out: list[tuple[str, str]] = []
+        seen: set[str] = set()
+        for sid in spaces:
+            fam = self.c.spaces[sid].family
+            if fam is not None and fam not in seen:
+                seen.add(fam)
+                out.append(("family", fam))
+            out.append(("space", sid))
+        return out
+
+    def family_value_anchor(self, vid: str) -> str:
+        return f"v-{vid}"
+
+    def family_of_value(self, key: str):
+        """The family value named ``<family>/<id>`` (from the full content)."""
+        fid, vid = key.split("/", 1)
+        return self.full.families[fid].values[vid]
+
+    def hypothesis_html(self, sid: str, root: str) -> Markup:
+        """A member's hypothesis in words: "$X$ is countable and $X$ is infinite"."""
+        sp = self.c.spaces[sid]
+        f = self.c.families[sp.family]
+        parts = [self.renderer.inline(f.conditions[x].statement, f"family {f.id}") for x in sp.hypothesis]
+        return _and_list(parts) if parts else Markup("no condition")
+
+    @staticmethod
+    def witness_only_html(cell: Cell) -> Markup:
+        """A mark on a member's value shown for its example only, not for every space of the
+        family its condition covers."""
+        if not cell.witness_only:
+            return Markup("")
+        return Markup(' <span class="witness-only">(shown for this example only)</span>')
+
+    def witness_only_count(self, sid: str) -> int:
+        return sum(1 for p in self.property_order if self.cell[(sid, p)].witness_only)
+
+    def family_witness_only(self, fid: str) -> bool:
+        return any(self.witness_only_count(s) for s in self.members(fid))
+
+    def condition_from_family(self, sid: str, cid: str) -> bool:
+        """Is the side condition established for the member ``sid`` by its family?"""
+        from ..content import inherited_conditions
+
+        return sid in self.full.spaces and cid in inherited_conditions(self.full, sid)
+
+    def family_value_heading(self, v, root: str) -> Markup:
+        """A family value as a heading: the property (linked) and its value, with its conditions."""
+        if v.property is not None:
+            head = Markup("{}: {}").format(self.link("property", v.property, root),
+                                           self.value_html("true" if v.value else "false"))
+        else:
+            cond = self.full.conditions[v.condition]
+            head = _cap_html(self.renderer.inline(cond.forms.adjective or cond.forms.noun or v.condition,
+                                                  f"condition {v.condition}"))
+        if v.when:
+            head = Markup("{} when {}").format(head, self.when_html(v.family, v.when))
+        return head
+
+    def when_html(self, fid: str, when) -> Markup:
+        f = self.full.families[fid]
+        return _and_list([self.renderer.inline(f.conditions[x].statement, f"family {fid}") for x in when])
+
+    def family_members_table(self, fid: str) -> list[tuple[str, list[Cell], bool]]:
+        """The members' rows over the main properties, each as (property, cells, whether the members
+        differ in it), members in list order."""
+        ms = self.members(fid)
+        out = []
+        for p in self.property_order:
+            cells = [self.cell[(m, p)] for m in ms]
+            out.append((p, cells, len({x.value for x in cells}) > 1))
+        return out
 
     def content_url(self, rel: str) -> str | None:
         parts = rel.split("/")
+        if parts[0] == "families" and len(parts) >= 3 and parts[-1].endswith(".md"):
+            # a family's page, one of its values (``v-<id>``) or one of its results (``r-<id>``)
+            fid = parts[1]
+            if fid not in self.all.families:
+                return None
+            if len(parts) == 3 and parts[2] == "index.md":
+                return self.href("family", fid) if fid in self.c.families else self._excluded_link(rel, "family", fid)
+            if len(parts) == 4 and parts[2] in ("values", RESULTS_DIR):
+                stem = parts[3][:-3]
+                f = self.c.families.get(fid)
+                table = "values" if parts[2] == "values" else "results"
+                if f is not None and stem in getattr(f, table):
+                    return self.href("family", fid, (self.family_value_anchor(stem) if table == "values"
+                                                     else self.result_anchor(stem)))
+                if stem in getattr(self.all.families[fid], table):
+                    if (self._current_body, rel) not in self.exclusions.links:
+                        self.exclusions.links.append((self._current_body, rel))
+                    return EXCLUDED
+            return None
         if len(parts) == 2 and parts[1].endswith(".md"):
             kind = {v: k for k, v in KIND_DIRS.items()}.get(parts[0])
             rid = parts[1][:-3]
@@ -894,7 +1041,7 @@ class Site:
         """A body link to an item the full content has but this build does not list."""
         table = {"property": self.all.properties, "space": self.all.spaces, "theorem": self.all.theorems,
                  "operator": self.all.operators, "axiom": self.all.axioms, "slice": self.all.slices,
-                 "problem": self.all.open_problems}[kind]
+                 "problem": self.all.open_problems, "family": self.all.families}[kind]
         if rid not in table:
             return None
         if (self._current_body, rel) not in self.exclusions.links:
@@ -1380,7 +1527,7 @@ class Site:
         if cell.value == "independent":
             return "Proved separately in each case"
         if d is not None and d.asserted:
-            return "Proved directly"
+            return "Proved for the family" if d.family else "Proved directly"
         if d is None:
             return "Open question" if cell.recorded_unknown else "Not determined"
         return "Follows from theorems"
@@ -1469,6 +1616,32 @@ class Site:
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
                         Markup("{}: {}").format(self.name("space", sid), self.result_name(r)),
                         self.href("space", sid, self.result_anchor(r.id)))
+        for fid, f in c.families.items():
+            if f.lean is None:
+                continue
+            mod = f.lean.get("module")
+            target = ((self.lean_module[mod].page, "") if mod in self.lean_module
+                      else self._lean_target(None, ("item", fid), f"family {fid}"))
+            add(("family", fid), target, Markup("Family: {}").format(self.name("family", fid)), self.href("family", fid))
+            for v in f.values.values():
+                if v.status == "lean":
+                    add(("family-value", v.key), self._lean_target(v.lean, ("family-value", v.key), f"families/{v.key}"),
+                        Markup("{}: {}").format(self.name("family", fid), self.family_value_phrase(v)),
+                        self.href("family", fid, self.family_value_anchor(v.id)))
+            for r in f.results.values():
+                if r.status == "lean":
+                    add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"families/{r.key}"),
+                        Markup("{}: {}").format(self.name("family", fid), self.result_name(r)),
+                        self.href("family", fid, self.result_anchor(r.id)))
+        for sid, sp in c.spaces.items():
+            if sp.family is None:
+                continue
+            # a value taken from the family: its check for every parameter of the member's hypothesis
+            for p, fv in inherited_values(c, sid).items():
+                if fv.status == "lean" and ("value", f"{sid}/{p}") in self.check_anchor:
+                    add(("value", f"{sid}/{p}"), self._lean_target(None, ("value", f"{sid}/{p}"), f"spaces/{sid}/{p}"),
+                        self.predicate(p, fv.value, subject=self.space_subject(sid, initial=True)),
+                        self.href("space", sid, f"p-{p}"))
         for pid, p in c.properties.items():
             if p.lean and ("item", pid) in self.check_anchor:
                 add(("property", pid), self._lean_target(None, ("item", pid), f"property {pid}"),
@@ -1658,9 +1831,29 @@ class Site:
 
     def subject_html(self, kind: str, rid: str, root: str) -> Markup:
         """The content item a generated check states, named and linked if this build lists it."""
+        if kind == "family-value":
+            fid, vid = rid.split("/", 1)
+            f = self.full.families.get(fid)
+            v = f.values.get(vid) if f is not None else None
+            if v is None:
+                return Markup("{}").format(rid)
+            if fid in self.c.families and vid in self.c.families[fid].values:
+                return Markup('<a href="{}">{}</a>').format(
+                    root + self.href("family", fid, self.family_value_anchor(vid)),
+                    Markup("{}: {}").format(self.name("family", fid), self.family_value_phrase(v)))
+            return Markup("{}: {}").format(self.renderer.inline(f.name, fid), self.family_value_phrase(v))
         if kind == "value":
             sid, pid = rid.split("/")
             v = self.full.spaces[sid].values.get(pid) if sid in self.full.spaces else None
+            if v is None and sid in self.full.spaces:
+                fv = inherited_values(self.full, sid).get(pid)
+                if fv is None:
+                    return Markup("{}").format(rid)
+                subject = self.space_subject(sid, initial=True)
+                if sid in self.c.spaces:
+                    subject = Markup('<a href="{}">{}</a>').format(root + self.href("space", sid, f"p-{pid}"), subject)
+                return Markup("{}, for every space of its family that the hypothesis covers").format(
+                    self.predicate(pid, fv.value, subject=subject))
             if v is None:
                 return Markup("{}").format(rid)
             value = v.bool_value is not False
@@ -1679,6 +1872,19 @@ class Site:
                     return Markup("{} {}").format(word, self.link(k, rid, root))
                 return Markup("{} {}").format(word, self.renderer.inline(table[rid].name, rid))
         return Markup("{}").format(rid)
+
+    def family_value_phrase(self, v) -> Markup:
+        """What a family value says, of "the space" ("the space is not Hausdorff"), with the
+        conditions it assumes ("when $X$ is infinite")."""
+        subject = Markup("the space")
+        if v.property is not None:
+            text = self.predicate(v.property, v.value, subject=subject)
+        else:
+            cond = self.full.conditions[v.condition]
+            text = Markup("{} {}").format(subject, self.renderer.inline(cond.forms.predicate, f"condition {v.condition}"))
+        if v.when:
+            text = Markup("{} when {}").format(text, self.when_html(v.family, v.when))
+        return text
 
     @property
     def mathlib_repo(self) -> str:
@@ -1936,7 +2142,7 @@ class Site:
     def _table(self, kind: str) -> dict:
         return {"property": self.c.properties, "space": self.c.spaces, "theorem": self.c.theorems,
                 "operator": self.c.operators, "axiom": self.c.axioms, "slice": self.c.slices,
-                "problem": self.c.open_problems}[kind]
+                "problem": self.c.open_problems, "family": self.c.families}[kind]
 
     @functools.cached_property
     def nav_groups(self) -> list[tuple[str, list[dict]]]:
@@ -2046,13 +2252,19 @@ class Site:
         names = [self.plain(kind, rid)] + [plain_text(a, f"{kind} {rid}") for a in getattr(rec, "aliases", ()) or ()]
         return " | ".join(names)
 
+    def family_filter_text(self, fid: str) -> str:
+        """A family's entry in the spaces list is matched by its names and its members'."""
+        return " | ".join([self.filter_text("family", fid)] + [self.filter_text("space", s) for s in self.members(fid)])
+
     def search_index(self) -> list[dict]:
         """The pages the sidebar's "find a page" box looks through: kind, name, aliases, href (from
         the site root)."""
         out = []
-        for kind, label in (("space", "Space"), ("property", "Property"), ("slice", "Study"), ("theorem", "Theorem"),
-                            ("operator", "Construction"), ("problem", "Open problem"), ("axiom", "Axiom")):
-            ids = self.space_order if kind == "space" else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower())
+        for kind, label in (("space", "Space"), ("family", "Family of spaces"), ("property", "Property"),
+                            ("slice", "Study"), ("theorem", "Theorem"), ("operator", "Construction"),
+                            ("problem", "Open problem"), ("axiom", "Axiom")):
+            ids = (self.space_order if kind == "space" else self.family_order if kind == "family"
+                   else sorted(self._table(kind), key=lambda r: self.plain(kind, r).lower()))
             for rid in ids:
                 rec = self.record(kind, rid)
                 out.append({"k": label, "n": self.plain(kind, rid), "h": self.href(kind, rid),
@@ -2593,12 +2805,16 @@ class Site:
         self.render("about.html", "about.html")
         self.render("grid.html", "grid.html")
         self.render("errata.html", "errata.html")
+        for fid, f in c.families.items():
+            self.render(self.page_path("family", fid), "family.html", rid=fid, rec=f)
         for kind, table, tmpl in (("property", c.properties, "property.html"), ("space", c.spaces, "space.html"),
                                   ("theorem", c.theorems, "theorem.html"), ("operator", c.operators, "operator.html"),
                                   ("axiom", c.axioms, "axiom.html"), ("slice", c.slices, "slice.html"),
                                   ("problem", c.open_problems, "problem.html")):
             self.render(self.page_path(kind), f"list_{KIND_DIRS[kind]}.html")
             for rid in table:
+                if kind == "space" and table[rid].family is not None:
+                    continue  # a member of a family is a section of the family's page
                 self.render(self.page_path(kind, rid), tmpl, rid=rid, rec=table[rid])
         if self.lean_modules:
             self.render("lean/index.html", "lean_index.html")

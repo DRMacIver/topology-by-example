@@ -941,11 +941,20 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
         t for t in clause_theorems(c, s) if t.zfc and not t.properties() <= props] + [
         t for t in c.theorems.values() if t.kind == "transfer" and t.operator in ops and t.properties() <= props
     ]
-    values = [v for x in _slice_spaces(c, s) for p, v in c.spaces[x].values.items() if p in props]
+    from .content import inherited_values
+
+    def asserted(x: str) -> dict:
+        """A space's asserted values: its value files, and for a member those it takes from its family."""
+        return {**inherited_values(c, x), **c.spaces[x].values}
+
+    def label(x: str, p: str) -> str:
+        return f"{x}/{p}"
+
+    values = [(label(x, p), v) for x in _slice_spaces(c, s) for p, v in asserted(x).items() if p in props]
     # Theorems and facts through secondary properties that the slice's spaces depend on.
     used = _supporting(c, s)
     supporting = [c.theorems[t] for t in sorted(used["theorems"])]
-    fact_values = [c.spaces[x].values[p] for x, p in sorted(used["facts"])]
+    fact_values = [(label(x, p), asserted(x)[p]) for x, p in sorted(used["facts"])]
 
     def by_status(items) -> dict:
         return {st: sum(1 for i in items if i.status == st) for st in STATUSES}
@@ -982,12 +991,12 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
             "transfer": by_status([t for t in theorems if t.kind == "transfer"]),
             "by_status": by_status(theorems),
         },
-        "asserted_values": {"total": len(values), "by_status": by_status(values)},
+        "asserted_values": {"total": len(values), "by_status": by_status([v for _, v in values])},
         "supporting_theorems": {"total": len(supporting), "by_status": by_status(supporting)},
-        "facts": {"total": len(fact_values), "by_status": by_status(fact_values)},
+        "facts": {"total": len(fact_values), "by_status": by_status([v for _, v in fact_values])},
         "remaining_for_lean": {
             "theorems": sorted(t.id for t in theorems + supporting if t.status != "lean"),
-            "values": sorted(f"{v.space}/{v.property}" for v in values + fact_values if v.status != "lean"),
+            "values": sorted(k for k, v in values + fact_values if v.status != "lean"),
             "algorithm_correctness": "not formalised" if s.lean is None else "formalised",
         },
         "algorithm": {

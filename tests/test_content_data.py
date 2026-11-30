@@ -55,6 +55,23 @@ def cells(content, refs):
     return grid(content, refs, book_claims())
 
 
+def test_families_and_their_members(content):
+    """The three migrated families, their members (the spaces they were), and that every member's row
+    holds for every parameter of its hypothesis: none of its values is shown for the witness only."""
+    from topology_by_example.content import witness_only
+
+    members = {fid: content.members(fid) for fid in content.families}
+    assert members == {"cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
+                       "discrete-spaces": ["discrete-naturals", "discrete-reals"],
+                       "indiscrete-spaces": ["indiscrete-pair"]}
+    assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
+    assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
+    for ms in members.values():
+        for sid in ms:
+            assert not content.spaces[sid].values, sid  # every value comes from the family
+            assert witness_only(content, sid) == set(), sid
+
+
 def test_content_valid(content, refs):
     problems = validate_content(content, refs)
     assert problems == [], "\n".join(problems)

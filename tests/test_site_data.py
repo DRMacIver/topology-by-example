@@ -32,6 +32,21 @@ def built(tmp_path_factory):
     return build_site(tmp_path_factory.mktemp("site") / "site")
 
 
+def space_html(built, sid: str) -> str:
+    """A space's page; for a member of a family, its section of the family's page, with the
+    member's anchor prefix (``m-<id>-``) taken off its ids and local links, so that it reads like a
+    space page."""
+    sp = built.site.c.spaces[sid]
+    if sp.family is None:
+        return (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+    html = (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
+    start = html.index(f'<section class="member" id="m-{sid}"')
+    ends = [i for i in (html.find('<section class="member"', start + 1),
+                        html.find('<section class="references" aria-labelledby="refs-h">', start),
+                        html.find("</main>", start)) if i >= 0]
+    return html[start:min(ends)].replace(f"m-{sid}-", "")
+
+
 def test_links_resolve(built):
     assert check_site(built.out) == []
 
@@ -45,11 +60,18 @@ def test_every_record_has_a_page(built, content):
     """Every listed record has a page; properties, constructions, axioms and problems are always
     listed; a study in progress and anything not Lean-verified is left out of a publishing build."""
     c = built.site.c
-    for d, table in (("properties", content.properties), ("spaces", c.spaces),
+    spaces = {sid: sp for sid, sp in c.spaces.items() if sp.family is None}
+    for d, table in (("properties", content.properties), ("spaces", spaces),
                      ("theorems", c.theorems), ("constructions", content.operators),
-                     ("axioms", content.axioms), ("studies", c.slices), ("problems", content.open_problems)):
+                     ("axioms", content.axioms), ("studies", c.slices), ("problems", content.open_problems),
+                     ("families", c.families)):
         for rid in table:
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
+    # a member of a family has no page of its own: a section of its family's page
+    for sid, sp in c.spaces.items():
+        if sp.family is not None:
+            assert not (built.out / "spaces" / f"{sid}.html").exists(), sid
+            assert f'id="m-{sid}"' in (built.out / "families" / f"{sp.family}.html").read_text(encoding="utf-8")
     for sid, s in content.slices.items():
         assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
     # every study is published, and so every space and every main property is on the site
@@ -154,7 +176,8 @@ def test_front_page_lists(built, content):
         sec = re.search(r'<section class="occurring".*?</section>', page, re.S).group(0)
         for code in occ:
             item = re.search(rf'<li id="c-{sid}-{code}".*?</li>', sec, re.S).group(0)
-            linked = re.findall(r'href="\.\./spaces/([a-z0-9-]+)\.html"', item)
+            linked = [a or b for a, b in re.findall(
+                r'href="\.\./(?:spaces/([a-z0-9-]+)\.html|families/[a-z0-9-]+\.html#m-([a-z0-9-]+))"', item)]
             want = [basic[code]] if code in basic else re.split(r" [+×] ", pretty(report.results[parse_row(s, code)].expression))
             assert linked == want, (sid, code)
         assert "<table" not in sec  # no wall of cells
@@ -203,7 +226,7 @@ def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() for p in st.properties} <= set(c.main_properties)
     for sid in c.spaces:
-        html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        html = space_html(built, sid)
         for pid in c.main_properties:
             assert f'id="p-{pid}"' in html
         for cell in built.site.shown_facts[sid]:
@@ -222,7 +245,7 @@ def test_facts_section_follows_the_scope_rule(built):
     c = built.site.c
     seen_negative_derived = False
     for sid in c.spaces:
-        html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        html = space_html(built, sid)
         want = []
         for cell in facts(c, sid):
             direct = cell.derivation is not None and cell.derivation.asserted
@@ -319,15 +342,18 @@ def _ref_items(html: str) -> list[str] | None:
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
-             "Axiom": "axioms", "Slice": "studies", "Problem": "problems"}
+             "Axiom": "axioms", "Slice": "studies", "Problem": "problems", "Family": "families"}
     checked = 0
     content = built.site.c
     for rec in iter_records(content):
         kind = type(rec).__name__
         refs = record_references(rec, ctx)
-        if kind in ("Value", "SpaceResult"):
+        if kind in ("Value", "SpaceResult", "FamilyValue", "FamilyResult"):
             continue  # shown with the proof or the result (below)
-        html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
+        if kind == "Space":
+            html = space_html(built, rec.id)
+        else:
+            html = (built.out / kinds[kind] / f"{rec.id}.html").read_text(encoding="utf-8")
         items = _ref_items(html)
         if not refs:
             assert items is None, rec.id
@@ -341,7 +367,7 @@ def test_references_sections_match_record_references(built, content):
     assert checked > 10
     # a value's references are shown with its proof
     for sid, sp in content.spaces.items():
-        html = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        html = space_html(built, sid)
         for pid, v in sp.values.items():
             refs = record_references(v, ctx)
             sec = re.search(rf'<section class="cell-detail" id="p-{pid}".*?</section>', html, re.S).group(0)
@@ -630,7 +656,9 @@ def test_front_page_and_navigation(built, content):
     # the search index names every listed space
     text = (built.out / "static" / "search-index.js").read_text(encoding="utf-8")
     index = json.loads(text[len("window.TBX_SEARCH = "):-2])
-    assert {x["h"] for x in index if x["k"] == "Space"} == {f"spaces/{s}.html" for s in built.site.c.spaces}
+    assert {x["h"] for x in index if x["k"] == "Space"} == {built.site.href("space", s) for s in built.site.c.spaces}
+    assert {x["h"] for x in index if x["k"] == "Family of spaces"} == {f"families/{f}.html" for f in built.site.c.families}
+    assert "families/cofinite-topology.html#m-cofinite-reals" in {x["h"] for x in index}
 
 
 def test_spaces_most_like_this_one(built):

@@ -2964,6 +2964,7 @@ def axiom_negations_used(c: Content) -> set[str]:
     lits += [a for sp in c.spaces.values() for v in sp.values.values() for cs in v.cases for a in cs.axioms]
     lits += [a for pr in c.open_problems.values() for a in pr.axioms]
     lits += [a for sp in c.spaces.values() for r in sp.results.values() for a in r.axioms]
+    lits += [a for f in c.families.values() for r in f.results.values() for a in r.axioms]
     lits += [a for s in c.slices.values() for cr in s.conditional for a in cr.axioms]
     return {a[1:] for a in lits if a.startswith("~")}
 

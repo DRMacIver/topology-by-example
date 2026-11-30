@@ -11,8 +11,17 @@
 <section data-filter-group aria-labelledby="sl-{{ gid }}">
 <h2 id="sl-{{ gid }}">{{ heading }} <span class="group-count">{{ ids|length }}</span></h2>
 <ul class="item-list">
-{% for sid in ids %}{% set sp = site.c.spaces[sid] %}
+{% for kind, sid in site.grouped_rows(ids) %}
+{% if kind == "family" %}
+  <li data-filter="{{ site.family_filter_text(sid) }}">{{ site.link("family", sid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
+  <ul class="item-list family-members">
+  {% for mid in site.members(sid) if mid in ids %}
+    <li>{{ site.link("space", mid, root) }}</li>
+  {% endfor %}
+  </ul></li>
+{% elif not site.is_member(sid) %}{% set sp = site.c.spaces[sid] %}
   <li data-filter="{{ site.filter_text('space', sid) }}">{{ site.link("space", sid, root) }}{% if sp.operator %} <span class="item-note">{{ site.expr_html((sp.operator, sp.args), root) }}</span>{% elif sp.aliases %} <span class="item-note">also {% for a in sp.aliases %}{{ site.renderer.inline(a, sid) }}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}</li>
+{% endif %}
 {% endfor %}
 </ul>
 </section>
