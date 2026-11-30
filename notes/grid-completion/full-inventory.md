@@ -76,8 +76,11 @@ secondary properties/theorems in `Theorems/ChartCardinality.lean`; independent
 mathematical review found no discrepancy. `content check` passes with 44 main,
 25 secondary properties and 633 theorems. Promotion remains pending all-space
 coverage. Five elementary countability records are integrated; the family member's
-countability is witness-only. Further countability values and arc/covering theory
-are staged pending integration.
+countability is witness-only. Further countability values and covering theory remain staged. Arc connectedness,
+local arc connectedness, biconnectedness and dispersion points are now integrated
+as secondary properties with six implications; independent mathematical reviews
+passed. Arc-connected and locally arc-connected values each derive on 109 of the
+183 existing rows. Full-space coverage still remains before promotion.
 
 ## Active parcels
 

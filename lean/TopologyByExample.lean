@@ -230,3 +230,5 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.DispersionPoint

@@ -862,6 +862,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ChartCardinality.lean`: the three additional book-chart
   cardinality predicates, basic implications and homeomorphism invariance.
 
+- `TopologyByExample/Theorems/ArcConnectedness.lean`: arc connectedness and local arc
+  connectedness without separation assumptions, invariance and basic implications.
+
+- `TopologyByExample/Theorems/DispersionPoint.lean`: biconnectedness, dispersion
+  points, homeomorphism invariance and elementary implications.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

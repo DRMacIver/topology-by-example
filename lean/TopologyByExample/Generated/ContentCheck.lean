@@ -152,6 +152,7 @@ public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -171,6 +172,7 @@ public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
@@ -314,9 +316,15 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- anticompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.AnticompactSpace X
+-- arc-connected
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.ArcConnectedSpace X
 -- baire
 example (X : Type u) [TopologicalSpace X] : Prop :=
     BaireSpace X
+-- biconnected
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.BiconnectedSpace X
 -- cardinality-at-most-2-to-c
 example (X : Type u) [TopologicalSpace X] : Prop :=
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum
@@ -380,6 +388,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- functionally-hausdorff
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FunctionallyHausdorffSpace X
+-- has-dispersion-point
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.HasDispersionPoint X
 -- has-isolated-point
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.HasIsolatedPoint X
@@ -404,6 +415,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- linearly-orderable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∃ o : LinearOrder X, letI := o; OrderTopology X
+-- locally-arc-connected
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.LocallyArcConnectedSpace X
 -- locally-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     LocallyCompactSpace X
@@ -527,10 +541,18 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.AnticompactSpace X) ↔ (TopologyByExample.AnticompactSpace Y) :=
     TopologyByExample.Homeomorph.anticompactSpace_iff e
+-- arc-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.ArcConnectedSpace X) ↔ (TopologyByExample.ArcConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.arcConnectedSpace_iff e
 -- baire
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (BaireSpace X) ↔ (BaireSpace Y) :=
     TopologyByExample.Homeomorph.baireSpace_iff e
+-- biconnected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.BiconnectedSpace X) ↔ (TopologyByExample.BiconnectedSpace Y) :=
+    TopologyByExample.Homeomorph.biconnectedSpace_iff e
 -- cardinality-at-most-2-to-c
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (Cardinal.mk X ≤ 2 ^ Cardinal.continuum) ↔ (Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :=
@@ -615,6 +637,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FunctionallyHausdorffSpace X) ↔ (TopologyByExample.FunctionallyHausdorffSpace Y) :=
     TopologyByExample.Homeomorph.functionallyHausdorffSpace_iff e
+-- has-dispersion-point
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.HasDispersionPoint X) ↔ (TopologyByExample.HasDispersionPoint Y) :=
+    TopologyByExample.Homeomorph.hasDispersionPoint_iff e
 -- has-isolated-point
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.HasIsolatedPoint X) ↔ (TopologyByExample.HasIsolatedPoint Y) :=
@@ -647,6 +673,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∃ o : LinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : LinearOrder Y, letI := o; OrderTopology Y) :=
     TopologyByExample.Homeomorph.linearlyOrderable_iff e
+-- locally-arc-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.LocallyArcConnectedSpace X) ↔ (TopologyByExample.LocallyArcConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff e
 -- locally-compact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (LocallyCompactSpace X) ↔ (LocallyCompactSpace Y) :=
@@ -3589,6 +3619,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.AnticompactSpace.sequentiallyDiscreteSpace
+-- arc-connected-implies-path-connected: Arc connected spaces are path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
+    TopologyByExample.PathPreconnectedSpace X :=
+    inferInstance
 -- baire-continuous-surjection: A space mapping onto a Baire space so that nonempty open sets contain preimages of nonempty open sets is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_of_surjective
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
@@ -3609,6 +3643,10 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (Set.univ : Set X))) :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_baireSpace_of_isMeagre_univ (not_not.mp h2)
+-- biconnected-implies-connected: Biconnected spaces are connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
+    PreconnectedSpace X :=
+    inferInstance
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
@@ -4210,6 +4248,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
     inferInstance
+-- discrete-implies-locally-arc-connected: Discrete spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    inferInstance
 -- discrete-implies-locally-connected: Discrete spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     LocallyConnectedSpace X :=
@@ -4234,6 +4276,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
     subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
+-- dispersion-point-implies-biconnected: A dispersion point implies biconnectedness
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.BiconnectedSpace X :=
+    inferInstance
 -- dispersion-point-totally-path-disconnected: A T₁ space that is totally disconnected after removing one point is totally path disconnected
 noncomputable example := @TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
 assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
@@ -4527,6 +4573,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [TopologyByExample.PathPreconnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder h1
+-- locally-arc-connected-implies-locally-path-connected: Locally arc connected spaces are locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+    inferInstance
 -- locally-compact-implies-weakly-locally-compact: Locally compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -5637,6 +5687,10 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Nonempty (X ≃ₜ Empty) ∨ Nonempty (X ≃ₜ Unit) :=
     TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X)
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton
+-- subsingleton-implies-arc-connected: Spaces with at most one point are arc connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    inferInstance
 -- subsingleton-implies-discrete: Spaces with at most one point are discrete
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     DiscreteTopology X :=
@@ -6044,6 +6098,26 @@ example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
 
 /-! ## Clauses induced by characterisations with status `lean`: each follows from the characterisation, the property's invariance and the listed spaces' values -/
 
+-- subsingleton-characterisation ⇒ arc-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.ArcConnectedSpace X := by
+  have s1 : TopologyByExample.ArcConnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    exact v_arc_connected
+  have s2 : TopologyByExample.ArcConnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+    exact v_arc_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.arcConnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ baire
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     BaireSpace X := by
@@ -7024,6 +7098,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ locally-arc-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.LocallyArcConnectedSpace X := by
+  have s1 : TopologyByExample.LocallyArcConnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.LocallyArcConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Empty)
+    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Empty := (i_2 v_discrete)
+    exact v_locally_arc_connected
+  have s2 : TopologyByExample.LocallyArcConnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.LocallyArcConnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.LocallyArcConnectedSpace Unit)
+    have v_locally_arc_connected : TopologyByExample.LocallyArcConnectedSpace Unit := (i_2 v_discrete)
+    exact v_locally_arc_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyArcConnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ locally-compact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyCompactSpace X := by
@@ -7273,25 +7375,25 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.PathPreconnectedSpace X := by
   have s1 : TopologyByExample.PathPreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.ArcConnectedSpace Empty := by
       intro h1
-      exact (inferInstance : IndiscreteTopology Empty)
-    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (IndiscreteTopology Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Empty)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.ArcConnectedSpace Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
-    have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_indiscrete)
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_arc_connected)
     exact v_path_connected
   have s2 : TopologyByExample.PathPreconnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.ArcConnectedSpace Unit := by
       intro h1
-      exact (inferInstance : IndiscreteTopology Unit)
-    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (IndiscreteTopology Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
+      exact (inferInstance : TopologyByExample.ArcConnectedSpace Unit)
+    have v_arc_connected : TopologyByExample.ArcConnectedSpace Unit := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.ArcConnectedSpace Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
       intro h1
       exact (inferInstance : TopologyByExample.PathPreconnectedSpace Unit)
-    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_2 v_indiscrete)
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_2 v_arc_connected)
     exact v_path_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.pathPreconnectedSpace_iff h.some).2 s1
