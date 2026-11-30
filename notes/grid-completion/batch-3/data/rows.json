@@ -1,0 +1,2296 @@
+{
+ "totals": {
+  "d": 2112,
+  "a": 400,
+  "c": 28,
+  "x": 56
+ },
+ "rows": {
+  "deleted-dieudonne-plank": {
+   "pibase": [
+    "S000087"
+   ],
+   "book": [
+    89
+   ],
+   "construction": null,
+   "asserted": [
+    "zero-dimensional",
+    "scattered",
+    "~weakly-locally-compact",
+    "~countable-chain-condition",
+    "~sequential",
+    "~sequentially-discrete",
+    "~normal",
+    "~countably-paracompact",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "zero-dimensional",
+    "scattered",
+    "~weakly-locally-compact",
+    "~countable-chain-condition",
+    "~normal",
+    "~countably-paracompact",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "~sequential",
+    "~sequentially-discrete"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "thomas-plank": {
+   "pibase": [
+    "S000091"
+   ],
+   "book": [
+    93
+   ],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "weakly-locally-compact",
+    "scattered",
+    "frechet-urysohn",
+    "~first-countable",
+    "~countable-chain-condition",
+    "~normal",
+    "~countably-paracompact",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "totally-separated",
+    "weakly-locally-compact",
+    "scattered",
+    "~first-countable",
+    "~countable-chain-condition",
+    "~normal",
+    "~countably-paracompact",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "frechet-urysohn"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "alexandroff-plank": {
+   "pibase": [
+    "S000081"
+   ],
+   "book": [
+    88
+   ],
+   "construction": null,
+   "asserted": [
+    "functionally-hausdorff",
+    "semiregular",
+    "second-category",
+    "~regular",
+    "~lindelof",
+    "~countably-compact",
+    "~connected",
+    "~locally-connected",
+    "~totally-path-disconnected",
+    "~countable-chain-condition",
+    "~first-countable",
+    "~countably-paracompact",
+    "pseudocompact"
+   ],
+   "asserted_main": [
+    "functionally-hausdorff",
+    "semiregular",
+    "second-category",
+    "~regular",
+    "~lindelof",
+    "~countably-compact",
+    "~connected",
+    "~locally-connected",
+    "~totally-path-disconnected",
+    "~countable-chain-condition",
+    "~first-countable",
+    "~countably-paracompact",
+    "pseudocompact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 31,
+    "a": 13
+   },
+   "problems": [
+    "no prediction countably-paracompact (sources silent: S000081=unknown #88=unknown): ours False",
+    "no prediction pseudocompact (sources silent: S000081=unknown #88=unknown): ours True"
+   ]
+  },
+  "countable-complement-extension": {
+   "pibase": [
+    "S000055"
+   ],
+   "book": [
+    63
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "lindelof",
+    "connected",
+    "locally-connected",
+    "anticompact",
+    "countable-chain-condition",
+    "~separable",
+    "~semiregular",
+    "~pseudocompact",
+    "baire"
+   ],
+   "asserted_main": [
+    "lindelof",
+    "connected",
+    "locally-connected",
+    "countable-chain-condition",
+    "~separable",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "anticompact",
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000055=unknown #63=unknown): ours True"
+   ]
+  },
+  "indiscrete-rational-extension": {
+   "pibase": [
+    "S000058"
+   ],
+   "book": [
+    66
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "~second-category",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "~second-category",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 8,
+    "c": 1
+   },
+   "problems": []
+  },
+  "indiscrete-irrational-extension": {
+   "pibase": [
+    "S000059"
+   ],
+   "book": [
+    67
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "baire",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000059=unknown #67=unknown): ours True"
+   ]
+  },
+  "pointed-rational-extension": {
+   "pibase": [
+    "S000060"
+   ],
+   "book": [
+    68
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "first-countable",
+    "separable",
+    "connected",
+    "totally-path-disconnected",
+    "~second-category",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "first-countable",
+    "separable",
+    "connected",
+    "totally-path-disconnected",
+    "~second-category",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "closed-discrete-continuum"
+   ],
+   "kinds": {
+    "d": 33,
+    "c": 3,
+    "a": 8
+   },
+   "problems": []
+  },
+  "pointed-irrational-extension": {
+   "pibase": [
+    "S000061"
+   ],
+   "book": [
+    69
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "baire",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "~sigma-compact",
+    "~locally-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 7,
+    "c": 1
+   },
+   "problems": []
+  },
+  "discrete-rational-extension": {
+   "pibase": [
+    "S000062"
+   ],
+   "book": [
+    70
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "zero-dimensional",
+    "second-countable",
+    "~sigma-compact"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "zero-dimensional",
+    "second-countable",
+    "~sigma-compact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 40,
+    "a": 4
+   },
+   "problems": []
+  },
+  "deleted-sequence-of-intervals": {
+   "pibase": [
+    "S000206"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "second-countable",
+    "connected",
+    "baire",
+    "sigma-compact",
+    "semiregular",
+    "~path-connected",
+    "~locally-connected",
+    "~countably-paracompact",
+    "~pseudocompact",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "second-countable",
+    "connected",
+    "sigma-compact",
+    "semiregular",
+    "~path-connected",
+    "~locally-connected",
+    "~countably-paracompact",
+    "~pseudocompact",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "baire"
+   ],
+   "kinds": {
+    "d": 34,
+    "a": 9,
+    "c": 1
+   },
+   "problems": []
+  },
+  "reals-cocountable-point": {
+   "pibase": [
+    "S000140"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "~t2",
+    "strongly-connected",
+    "separable",
+    "sigma-compact",
+    "locally-connected",
+    "baire",
+    "~path-connected",
+    "~hyperconnected",
+    "~totally-path-disconnected",
+    "~semiregular",
+    "~weakly-locally-compact",
+    "~sequential",
+    "~countably-paracompact"
+   ],
+   "asserted_main": [
+    "t1",
+    "~t2",
+    "strongly-connected",
+    "separable",
+    "sigma-compact",
+    "locally-connected",
+    "~path-connected",
+    "~hyperconnected",
+    "~totally-path-disconnected",
+    "~semiregular",
+    "~weakly-locally-compact",
+    "~countably-paracompact"
+   ],
+   "secondary_facts": [
+    "baire",
+    "~sequential"
+   ],
+   "kinds": {
+    "d": 32,
+    "a": 12
+   },
+   "problems": []
+  },
+  "telophase": {
+   "pibase": [
+    "S000065"
+   ],
+   "book": [
+    73
+   ],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "compact",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~semiregular",
+    "~strongly-connected"
+   ],
+   "asserted_main": [
+    "t1",
+    "compact",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "~semiregular",
+    "~strongly-connected"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "modified-telophase": {
+   "pibase": [
+    "S000192"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "compact",
+    "second-countable",
+    "connected",
+    "baire",
+    "~path-connected",
+    "~locally-connected",
+    "~semiregular",
+    "~strongly-connected",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "t1",
+    "compact",
+    "second-countable",
+    "connected",
+    "~path-connected",
+    "~locally-connected",
+    "~semiregular",
+    "~strongly-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "omega-one-plus-one-doubled-endpoint": {
+   "pibase": [
+    "S000037"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "totally-disconnected",
+    "scattered",
+    "sequentially-compact",
+    "~sequential",
+    "~countable-chain-condition",
+    "~semiregular",
+    "~extremally-disconnected"
+   ],
+   "asserted_main": [
+    "compact",
+    "totally-disconnected",
+    "scattered",
+    "sequentially-compact",
+    "~countable-chain-condition",
+    "~semiregular",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [
+    "~sequential"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "everywhere-doubled-line": {
+   "pibase": [
+    "S000086"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t1",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "locally-compact",
+    "baire",
+    "closed-discrete-continuum",
+    "~pseudocompact",
+    "~semiregular",
+    "~locally-relatively-compact"
+   ],
+   "asserted_main": [
+    "t1",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "~pseudocompact",
+    "~semiregular",
+    "~locally-relatively-compact"
+   ],
+   "secondary_facts": [
+    "locally-compact",
+    "baire",
+    "closed-discrete-continuum"
+   ],
+   "kinds": {
+    "d": 34,
+    "a": 8,
+    "c": 2
+   },
+   "problems": []
+  },
+  "double-origin-plane": {
+   "pibase": [
+    "S000066"
+   ],
+   "book": [
+    74
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "baire",
+    "semiregular",
+    "~urysohn",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "t2",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "semiregular",
+    "~urysohn",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "deleted-diameter": {
+   "pibase": [
+    "S000068"
+   ],
+   "book": [
+    76
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "c": 3,
+    "a": 6
+   },
+   "problems": []
+  },
+  "deleted-radius": {
+   "pibase": [
+    "S000069"
+   ],
+   "book": [
+    77
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "hereditarily-lindelof",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~second-countable",
+    "~sigma-compact",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "~second-countable",
+    "~sigma-compact",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "hereditarily-lindelof",
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 8,
+    "c": 1
+   },
+   "problems": []
+  },
+  "half-disc": {
+   "pibase": [
+    "S000070"
+   ],
+   "book": [
+    78
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "separable",
+    "first-countable",
+    "path-connected",
+    "locally-path-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "c": 3,
+    "a": 6
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000070=unknown #78=unknown): ours True"
+   ]
+  },
+  "rational-tangent-disc": {
+   "pibase": [
+    "S000075"
+   ],
+   "book": [
+    83
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "path-connected",
+    "locally-path-connected",
+    "~weakly-locally-compact"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "sigma-compact",
+    "path-connected",
+    "locally-path-connected",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 39,
+    "a": 5
+   },
+   "problems": []
+  },
+  "butterfly-space": {
+   "pibase": [
+    "S000143"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "perfectly-normal",
+    "functionally-hausdorff",
+    "separable",
+    "first-countable",
+    "sigma-compact",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~metrizable",
+    "~weakly-locally-compact"
+   ],
+   "asserted_main": [
+    "perfectly-normal",
+    "functionally-hausdorff",
+    "separable",
+    "first-countable",
+    "sigma-compact",
+    "path-connected",
+    "locally-path-connected",
+    "~metrizable",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "radial-plane": {
+   "pibase": [
+    "S000175"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "separable",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~frechet-urysohn",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "separable",
+    "path-connected",
+    "locally-path-connected",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "baire",
+    "~frechet-urysohn"
+   ],
+   "kinds": {
+    "d": 36,
+    "c": 3,
+    "a": 5
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000175=unknown): ours True"
+   ]
+  },
+  "rational-extension-plane": {
+   "pibase": [
+    "S000064"
+   ],
+   "book": [
+    72
+   ],
+   "construction": null,
+   "asserted": [
+    "submetrizable",
+    "closed-discrete-continuum",
+    "separable",
+    "first-countable",
+    "scattered",
+    "~totally-separated",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "separable",
+    "first-countable",
+    "scattered",
+    "~totally-separated",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "submetrizable",
+    "closed-discrete-continuum"
+   ],
+   "kinds": {
+    "d": 35,
+    "c": 3,
+    "a": 6
+   },
+   "problems": []
+  },
+  "irregular-lattice": {
+   "pibase": [
+    "S000071"
+   ],
+   "book": [
+    79
+   ],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "second-countable",
+    "scattered",
+    "countable",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "totally-separated",
+    "second-countable",
+    "scattered",
+    "~semiregular",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 39,
+    "a": 5
+   },
+   "problems": []
+  },
+  "arens-square": {
+   "pibase": [
+    "S000072"
+   ],
+   "book": [
+    80
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "totally-disconnected",
+    "second-countable",
+    "countable",
+    "semiregular",
+    "~second-category",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "totally-disconnected",
+    "second-countable",
+    "semiregular",
+    "~second-category",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": [
+    "no prediction urysohn (the sources disagree: S000072=false #80=has): ours False"
+   ]
+  },
+  "simplified-arens-square": {
+   "pibase": [
+    "S000073"
+   ],
+   "book": [
+    81
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "semiregular",
+    "second-category",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "semiregular",
+    "second-category",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "scott-arens-square": {
+   "pibase": [
+    "S000080"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "urysohn",
+    "~functionally-hausdorff",
+    "totally-disconnected",
+    "second-countable",
+    "countable",
+    "semiregular",
+    "~second-category",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "urysohn",
+    "~functionally-hausdorff",
+    "totally-disconnected",
+    "second-countable",
+    "semiregular",
+    "~second-category",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "minimal-hausdorff": {
+   "pibase": [
+    "S000098"
+   ],
+   "book": [
+    100
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "countable",
+    "scattered",
+    "~connected",
+    "second-category",
+    "semiregular",
+    "pseudocompact"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "scattered",
+    "~connected",
+    "second-category",
+    "semiregular",
+    "pseudocompact"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": [
+    "no prediction totally-disconnected (sources silent: S000098=unknown #100=unknown): ours True",
+    "no prediction scattered (sources silent: S000098=unknown #100=unknown): ours True"
+   ]
+  },
+  "post-office-metric": {
+   "pibase": [
+    "S000133"
+   ],
+   "book": [
+    139
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "zero-dimensional",
+    "almost-discrete",
+    "~countable-extent",
+    "~weakly-locally-compact"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "zero-dimensional",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "almost-discrete",
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 41,
+    "a": 3
+   },
+   "problems": []
+  },
+  "radial-metric": {
+   "pibase": [
+    "S000134"
+   ],
+   "book": [
+    140
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "path-connected",
+    "locally-path-connected",
+    "~countable-extent",
+    "~weakly-locally-compact"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "path-connected",
+    "locally-path-connected",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 40,
+    "a": 4
+   },
+   "problems": []
+  },
+  "radial-interval": {
+   "pibase": [
+    "S000135"
+   ],
+   "book": [
+    141
+   ],
+   "construction": null,
+   "asserted": [
+    "functionally-hausdorff",
+    "perfectly-normal",
+    "paracompact",
+    "path-connected",
+    "locally-path-connected",
+    "baire",
+    "~first-countable",
+    "~countable-extent"
+   ],
+   "asserted_main": [
+    "functionally-hausdorff",
+    "perfectly-normal",
+    "paracompact",
+    "path-connected",
+    "locally-path-connected",
+    "~first-countable"
+   ],
+   "secondary_facts": [
+    "baire",
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": []
+  },
+  "wheel-without-hub": {
+   "pibase": [
+    "S000129"
+   ],
+   "book": [
+    132
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "path-connected",
+    "locally-path-connected",
+    "~countable-extent",
+    "~weakly-locally-compact"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "path-connected",
+    "locally-path-connected",
+    "~weakly-locally-compact"
+   ],
+   "secondary_facts": [
+    "~countable-extent"
+   ],
+   "kinds": {
+    "d": 40,
+    "a": 4
+   },
+   "problems": []
+  },
+  "countable-bouquet-of-circles": {
+   "pibase": [
+    "S000139"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "functionally-hausdorff",
+    "perfectly-normal",
+    "paracompact",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "separable",
+    "baire",
+    "~first-countable",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "functionally-hausdorff",
+    "perfectly-normal",
+    "paracompact",
+    "path-connected",
+    "locally-path-connected",
+    "sigma-compact",
+    "separable",
+    "~first-countable",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": []
+  },
+  "nested-rectangles": {
+   "pibase": [
+    "S000112"
+   ],
+   "book": [
+    115
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "weakly-locally-compact",
+    "~compact",
+    "~connected",
+    "~locally-connected",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "sigma-compact",
+    "weakly-locally-compact",
+    "~compact",
+    "~connected",
+    "~locally-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": [
+    "no prediction weakly-locally-compact (the sources disagree: S000112=true #115=lacks): ours True",
+    "no prediction locally-relatively-compact (the sources disagree: S000112=true #115=lacks): ours True",
+    "no prediction sigma-locally-compact (the sources disagree: S000112=true #115=lacks): ours True"
+   ]
+  },
+  "nested-angles": {
+   "pibase": [
+    "S000119"
+   ],
+   "book": [
+    122
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-compact",
+    "~locally-connected",
+    "~path-connected",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-connected",
+    "~path-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [
+    "~locally-compact"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": [
+    "no prediction weakly-locally-compact (the sources disagree: S000119=false #122=has): ours False",
+    "no prediction locally-relatively-compact (the sources disagree: S000119=false #122=has): ours False",
+    "no prediction sigma-locally-compact (the sources disagree: S000119=false #122=has): ours False"
+   ]
+  },
+  "infinite-cage": {
+   "pibase": [
+    "S000120"
+   ],
+   "book": [
+    123
+   ],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-compact",
+    "~locally-connected",
+    "~path-connected",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-connected",
+    "~path-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [
+    "~locally-compact"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": [
+    "no prediction weakly-locally-compact (the sources disagree: S000120=false #123=has): ours False",
+    "no prediction locally-relatively-compact (the sources disagree: S000120=false #123=has): ours False",
+    "no prediction sigma-locally-compact (the sources disagree: S000120=false #123=has): ours False"
+   ]
+  },
+  "wheel-detached-spokes": {
+   "pibase": [
+    "S000228"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-connected",
+    "~path-connected",
+    "~second-category",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "metrizable",
+    "sigma-compact",
+    "connected",
+    "~locally-connected",
+    "~path-connected",
+    "~second-category",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "knaster-kuratowski-fan": {
+   "pibase": [
+    "S000125"
+   ],
+   "book": [
+    128
+   ],
+   "construction": null,
+   "asserted": [
+    "metrizable",
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "baire",
+    "~completely-metrizable",
+    "~locally-connected",
+    "~sigma-compact"
+   ],
+   "asserted_main": [
+    "metrizable",
+    "second-countable",
+    "connected",
+    "totally-path-disconnected",
+    "~completely-metrizable",
+    "~locally-connected",
+    "~sigma-compact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000125=unknown #128=unknown): ours True"
+   ]
+  },
+  "punctured-knaster-kuratowski-fan": {
+   "pibase": [
+    "S000126"
+   ],
+   "book": [
+    129
+   ],
+   "construction": null,
+   "asserted": [
+    "metrizable",
+    "second-countable",
+    "totally-disconnected",
+    "baire",
+    "~totally-separated",
+    "~completely-metrizable",
+    "~sigma-compact"
+   ],
+   "asserted_main": [
+    "metrizable",
+    "second-countable",
+    "totally-disconnected",
+    "~totally-separated",
+    "~completely-metrizable",
+    "~sigma-compact"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": [
+    "no prediction completely-metrizable (sources silent: S000126=unknown #129=unknown): ours False",
+    "no prediction second-category (sources silent: S000126=unknown #129=unknown): ours True"
+   ]
+  },
+  "real-projective-plane": {
+   "pibase": [
+    "S000168"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "locally-path-connected",
+    "~finite"
+   ],
+   "asserted_main": [
+    "completely-metrizable",
+    "compact",
+    "path-connected",
+    "locally-path-connected"
+   ],
+   "secondary_facts": [
+    "~finite"
+   ],
+   "kinds": {
+    "d": 40,
+    "a": 4
+   },
+   "problems": []
+  },
+  "altered-long-ray": {
+   "pibase": [
+    "S000040"
+   ],
+   "book": [
+    47
+   ],
+   "construction": null,
+   "asserted": [
+    "functionally-hausdorff",
+    "sequentially-compact",
+    "connected",
+    "second-category",
+    "~regular",
+    "~semiregular",
+    "~path-connected",
+    "~countable-chain-condition",
+    "~locally-connected",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "functionally-hausdorff",
+    "sequentially-compact",
+    "connected",
+    "second-category",
+    "~regular",
+    "~semiregular",
+    "~path-connected",
+    "~countable-chain-condition",
+    "~locally-connected",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 34,
+    "a": 10
+   },
+   "problems": [
+    "no prediction semiregular (sources silent: S000040=unknown #47=lacks): ours False"
+   ]
+  },
+  "alexandroff-square": {
+   "pibase": [
+    "S000099"
+   ],
+   "book": [
+    101
+   ],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "t2",
+    "path-connected",
+    "sequentially-compact",
+    "~countable-chain-condition",
+    "~locally-connected",
+    "~completely-normal",
+    "~first-countable"
+   ],
+   "asserted_main": [
+    "compact",
+    "t2",
+    "path-connected",
+    "sequentially-compact",
+    "~countable-chain-condition",
+    "~locally-connected",
+    "~completely-normal",
+    "~first-countable"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "concentric-circles": {
+   "pibase": [
+    "S000095"
+   ],
+   "book": [
+    97
+   ],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "t2",
+    "first-countable",
+    "completely-normal",
+    "~connected",
+    "~locally-connected",
+    "~countable-chain-condition",
+    "~totally-path-disconnected"
+   ],
+   "asserted_main": [
+    "compact",
+    "t2",
+    "first-countable",
+    "completely-normal",
+    "~connected",
+    "~locally-connected",
+    "~countable-chain-condition",
+    "~totally-path-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 36,
+    "a": 8
+   },
+   "problems": []
+  },
+  "strong-parallel-line": {
+   "pibase": [
+    "S000094"
+   ],
+   "book": [
+    96
+   ],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "lindelof",
+    "first-countable",
+    "separable",
+    "pseudocompact",
+    "~second-countable",
+    "~sigma-compact",
+    "~semiregular",
+    "~scattered",
+    "baire"
+   ],
+   "asserted_main": [
+    "totally-separated",
+    "lindelof",
+    "first-countable",
+    "separable",
+    "pseudocompact",
+    "~second-countable",
+    "~sigma-compact",
+    "~semiregular",
+    "~scattered"
+   ],
+   "secondary_facts": [
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "a": 9
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000094=unknown #96=unknown): ours True",
+    "no prediction pseudocompact (sources silent: S000094=unknown #96=unknown): ours True"
+   ]
+  },
+  "omega-one-plus-one-plus-reverse-omega": {
+   "pibase": [
+    "S000141"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "linearly-orderable",
+    "compact",
+    "scattered",
+    "~countable-chain-condition",
+    "~sequential"
+   ],
+   "asserted_main": [
+    "compact",
+    "scattered",
+    "~countable-chain-condition"
+   ],
+   "secondary_facts": [
+    "linearly-orderable",
+    "~sequential"
+   ],
+   "kinds": {
+    "d": 40,
+    "a": 3,
+    "c": 1
+   },
+   "problems": []
+  },
+  "closed-ray-bounded-rationals": {
+   "pibase": [
+    "S000150"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t0",
+    "hereditarily-connected",
+    "compact",
+    "second-countable",
+    "baire",
+    "~scattered"
+   ],
+   "asserted_main": [
+    "t0",
+    "compact",
+    "second-countable",
+    "~scattered"
+   ],
+   "secondary_facts": [
+    "hereditarily-connected",
+    "baire"
+   ],
+   "kinds": {
+    "a": 4,
+    "d": 40
+   },
+   "problems": []
+  },
+  "closed-ray-omega-one": {
+   "pibase": [
+    "S000220"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "t0",
+    "alexandrov",
+    "hereditarily-connected",
+    "compact",
+    "baire",
+    "~separable"
+   ],
+   "asserted_main": [
+    "t0",
+    "compact",
+    "~separable"
+   ],
+   "secondary_facts": [
+    "alexandrov",
+    "hereditarily-connected",
+    "baire"
+   ],
+   "kinds": {
+    "a": 3,
+    "d": 41
+   },
+   "problems": []
+  },
+  "cofinite-left-ray-omega-one": {
+   "pibase": [
+    "S000195"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "totally-disconnected",
+    "~t2",
+    "sequentially-compact",
+    "separable",
+    "scattered",
+    "first-countable",
+    "weakly-locally-compact",
+    "~semiregular",
+    "~locally-relatively-compact",
+    "~extremally-disconnected"
+   ],
+   "asserted_main": [
+    "totally-disconnected",
+    "~t2",
+    "sequentially-compact",
+    "separable",
+    "scattered",
+    "first-countable",
+    "weakly-locally-compact",
+    "~semiregular",
+    "~locally-relatively-compact",
+    "~extremally-disconnected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 34,
+    "a": 10
+   },
+   "problems": [
+    "no prediction weakly-locally-compact (sources silent: S000195=unknown): ours True",
+    "no prediction semiregular (sources silent: S000195=unknown): ours False"
+   ]
+  },
+  "golomb-space": {
+   "pibase": [
+    "S000052"
+   ],
+   "book": [
+    60
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "countable",
+    "~second-category",
+    "~locally-connected",
+    "semiregular"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "~second-category",
+    "~locally-connected",
+    "semiregular"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "kirch-space": {
+   "pibase": [
+    "S000053"
+   ],
+   "book": [
+    61
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "countable",
+    "~second-category",
+    "locally-connected",
+    "~semiregular"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "~second-category",
+    "locally-connected",
+    "~semiregular"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "irrational-slope": {
+   "pibase": [
+    "S000067"
+   ],
+   "book": [
+    75
+   ],
+   "construction": null,
+   "asserted": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "countable",
+    "~second-category",
+    "~locally-connected",
+    "~semiregular"
+   ],
+   "asserted_main": [
+    "t2",
+    "~urysohn",
+    "second-countable",
+    "strongly-connected",
+    "~second-category",
+    "~locally-connected",
+    "~semiregular"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "strong-ultrafilter": {
+   "pibase": [
+    "S000110"
+   ],
+   "book": [
+    113
+   ],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "extremally-disconnected",
+    "scattered",
+    "separable",
+    "closed-discrete-continuum",
+    "pseudocompact",
+    "~semiregular"
+   ],
+   "asserted_main": [
+    "totally-separated",
+    "extremally-disconnected",
+    "scattered",
+    "separable",
+    "pseudocompact",
+    "~semiregular"
+   ],
+   "secondary_facts": [
+    "closed-discrete-continuum"
+   ],
+   "kinds": {
+    "d": 36,
+    "c": 2,
+    "a": 6
+   },
+   "problems": []
+  },
+  "katetov-subspace": {
+   "pibase": [
+    "S000216"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "totally-separated",
+    "zero-dimensional",
+    "extremally-disconnected",
+    "separable",
+    "closed-discrete-continuum",
+    "baire",
+    "scattered",
+    "~weakly-locally-compact",
+    "~pseudocompact"
+   ],
+   "asserted_main": [
+    "totally-separated",
+    "zero-dimensional",
+    "extremally-disconnected",
+    "separable",
+    "scattered",
+    "~weakly-locally-compact",
+    "~pseudocompact"
+   ],
+   "secondary_facts": [
+    "closed-discrete-continuum",
+    "baire"
+   ],
+   "kinds": {
+    "d": 35,
+    "c": 2,
+    "a": 7
+   },
+   "problems": [
+    "no prediction second-category (sources silent: S000216=unknown): ours True",
+    "no prediction scattered (sources silent: S000216=unknown): ours True"
+   ]
+  },
+  "two-limit-lattice": {
+   "pibase": [
+    "S000185"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "~normal",
+    "totally-disconnected",
+    "second-countable",
+    "scattered",
+    "semiregular"
+   ],
+   "asserted_main": [
+    "compact",
+    "~normal",
+    "totally-disconnected",
+    "second-countable",
+    "scattered",
+    "semiregular"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "d": 38,
+    "a": 6
+   },
+   "problems": []
+  },
+  "fortissimo-sierpinski": {
+   "pibase": [
+    "S000226"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "~r0",
+    "almost-discrete",
+    "lindelof",
+    "semiregular",
+    "paracompact",
+    "~sigma-compact",
+    "~connected",
+    "~locally-connected",
+    "~sequential",
+    "~limit-point-compact"
+   ],
+   "asserted_main": [
+    "lindelof",
+    "semiregular",
+    "paracompact",
+    "~sigma-compact",
+    "~connected",
+    "~locally-connected",
+    "~limit-point-compact"
+   ],
+   "secondary_facts": [
+    "~r0",
+    "almost-discrete",
+    "~sequential"
+   ],
+   "kinds": {
+    "d": 37,
+    "a": 7
+   },
+   "problems": []
+  },
+  "integer-broom": {
+   "pibase": [
+    "S000118"
+   ],
+   "book": [
+    121
+   ],
+   "construction": null,
+   "asserted": [
+    "t0",
+    "compact",
+    "ultraconnected",
+    "countable",
+    "first-countable",
+    "completely-normal",
+    "~semiregular",
+    "~locally-connected",
+    "~second-category"
+   ],
+   "asserted_main": [
+    "t0",
+    "compact",
+    "ultraconnected",
+    "first-countable",
+    "completely-normal",
+    "~semiregular",
+    "~locally-connected",
+    "~second-category"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "a": 8,
+    "d": 36
+   },
+   "problems": [
+    "no prediction first-countable (sources silent: S000118=unknown #121=unknown): ours True",
+    "no prediction second-countable (sources silent: S000118=unknown #121=unknown): ours True",
+    "no prediction semiregular (sources silent: S000118=unknown #121=lacks): ours False"
+   ]
+  },
+  "converging-sequence-non-hausdorff": {
+   "pibase": [
+    "S000186"
+   ],
+   "book": [],
+   "construction": null,
+   "asserted": [
+    "compact",
+    "totally-disconnected",
+    "countable",
+    "scattered",
+    "semiregular",
+    "~first-countable"
+   ],
+   "asserted_main": [
+    "compact",
+    "totally-disconnected",
+    "scattered",
+    "semiregular",
+    "~first-countable"
+   ],
+   "secondary_facts": [
+    "countable"
+   ],
+   "kinds": {
+    "d": 39,
+    "a": 5
+   },
+   "problems": []
+  },
+  "dieudonne-plank": {
+   "pibase": [
+    "S000191"
+   ],
+   "book": [],
+   "construction": "product(fortissimo-uncountable, countable-successor-ordinal)",
+   "asserted": [
+    "~completely-normal"
+   ],
+   "asserted_main": [
+    "~completely-normal"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 36,
+    "d": 7,
+    "a": 1
+   },
+   "problems": [
+    "no prediction sigma-compact (sources silent: S000191=unknown): ours False"
+   ]
+  },
+  "long-circle": {
+   "pibase": [
+    "S000196"
+   ],
+   "book": [],
+   "construction": "one-point-compactification(open-long-ray)",
+   "asserted": [
+    "completely-normal",
+    "~locally-path-connected",
+    "~first-countable",
+    "path-connected",
+    "locally-connected"
+   ],
+   "asserted_main": [
+    "completely-normal",
+    "~locally-path-connected",
+    "~first-countable",
+    "path-connected",
+    "locally-connected"
+   ],
+   "secondary_facts": [],
+   "kinds": {
+    "x": 20,
+    "a": 5,
+    "d": 19
+   },
+   "problems": [
+    "no prediction sequentially-compact (sources silent: S000196=unknown): ours True"
+   ]
+  }
+ },
+ "candidate_uses": [
+  [
+   "countable-complement-extension",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "indiscrete-rational-extension",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "indiscrete-irrational-extension",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "pointed-rational-extension",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "pointed-rational-extension",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "pointed-rational-extension",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "pointed-irrational-extension",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "deleted-sequence-of-intervals",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "everywhere-doubled-line",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "everywhere-doubled-line",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "deleted-diameter",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "deleted-diameter",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "deleted-diameter",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "deleted-radius",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "half-disc",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "half-disc",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "half-disc",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "radial-plane",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "radial-plane",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "radial-plane",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "rational-extension-plane",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "rational-extension-plane",
+   "functionally-hausdorff",
+   "c-submetrizable-fh"
+  ],
+  [
+   "rational-extension-plane",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "omega-one-plus-one-plus-reverse-omega",
+   "sequentially-compact",
+   "c-lots-cc-sk"
+  ],
+  [
+   "strong-ultrafilter",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "strong-ultrafilter",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ],
+  [
+   "katetov-subspace",
+   "normal",
+   "c-jones-normal"
+  ],
+  [
+   "katetov-subspace",
+   "countably-paracompact",
+   "c-jones-cpa"
+  ]
+ ]
+}
