@@ -111,7 +111,15 @@ THEOREM_KEYS = frozenset(
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
-                        "order", "references", "chains", "conditional_spaces", "conditional"})
+                        "order", "references", "chains", "conditional_spaces", "conditional", "combine"})
+#: How a study's witnesses combine its basic examples (a slice's ``combine``, default ``sum``): the
+#: operator id of the nodes of its witness expressions. Every property of a ``sum`` study holds of a
+#: disjoint sum exactly when it holds of both summands; every property of a ``product`` study holds
+#: of a product of two nonempty spaces exactly when it holds of both factors (so the basic examples
+#: of a product study must be nonempty: :data:`NONEMPTY`).
+SLICE_COMBINES = ("sum", "product")
+#: The side condition every factor of a product witness must satisfy (``content/conditions.yaml``).
+NONEMPTY = "nonempty"
 #: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
 CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
 PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
@@ -146,7 +154,11 @@ SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
 SLICE_LEAN_OPTIONAL_KEYS = frozenset({"count"})
 #: An entry of a slice's ``conditional`` list: completeness (and optionally the count) of the
 #: slice assuming axiom literals, each statement taking the axioms' Lean statements as hypotheses.
-SLICE_CONDITIONAL_KEYS = frozenset({"axioms", "completeness", "count"})
+SLICE_CONDITIONAL_KEYS = frozenset({"axioms", "completeness", "count", "except"})
+#: The ``except`` field of a ``conditional`` entry: the open combinations the result leaves out
+#: (each a list of property literals; it covers every open row containing it) and the Lean list of
+#: those rows that the completeness theorem excludes.
+SLICE_CONDITIONAL_EXCEPT_KEYS = frozenset({"combinations", "lean"})
 LEAN_NAME_RE = re.compile(r"^[\w'₀-₉]+(\.[\w'₀-₉]+)*$")
 
 Literal = tuple[str, bool]  # (property id, value)
@@ -463,11 +475,20 @@ class ConditionalResult:
     ``completeness`` theorem states that, under the axioms' statements (as hypotheses, in order),
     a row is realised by a space iff it satisfies the slice's clauses (so every open row occurs);
     ``count``, if given, that the number of realised rows is then exactly the number of
-    consistent rows."""
+    consistent rows.
+
+    With ``except_combinations`` (the record's ``except``), the result leaves out the open rows that
+    contain one of these combinations: completeness holds for every row outside the Lean list
+    ``except_lean`` (which must be exactly those rows), and the count lies between the number of
+    consistent rows less the excepted ones and the number of consistent rows."""
 
     axioms: tuple[str, ...]
     completeness: str
     count: str | None = None
+    #: the open combinations the result does not settle (partial assignments, as literals)
+    except_combinations: tuple[tuple[Literal, ...], ...] = ()
+    #: the Lean list (``List (Row n)``) of the excepted rows, named in the completeness theorem
+    except_lean: str | None = None
 
 
 @dataclass
@@ -498,6 +519,8 @@ class Slice:
     conditional_spaces: tuple[str, ...] = ()
     #: results assuming axioms beyond ZFC (completeness, and the count, under them)
     conditional: tuple[ConditionalResult, ...] = ()
+    #: how witnesses combine the basic examples: ``sum`` or ``product`` (SLICE_COMBINES)
+    combine: str = "sum"
 
 
 @dataclass(frozen=True)
@@ -943,8 +966,20 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                     or not all(isinstance(x[k], str) and LEAN_NAME_RE.match(x[k]) for k in ("completeness", "count")
                                if k in x)):
                 raise _Bad("each entry of 'conditional' is {axioms: [<axiom literal>, ...] (at least one), "
-                           "completeness: <declaration>, count?: <declaration>}")
-            conditional.append(ConditionalResult(tuple(x["axioms"]), x["completeness"], x.get("count")))
+                           "completeness: <declaration>, count?: <declaration>, except?: {combinations, lean}}")
+            exc, exc_lean = (), None
+            if "except" in x:
+                raw_exc = x["except"]
+                if (not isinstance(raw_exc, dict) or set(raw_exc) != SLICE_CONDITIONAL_EXCEPT_KEYS
+                        or not isinstance(raw_exc["combinations"], list) or not raw_exc["combinations"]
+                        or not all(isinstance(cl, list) and cl for cl in raw_exc["combinations"])
+                        or not isinstance(raw_exc["lean"], str) or not LEAN_NAME_RE.match(raw_exc["lean"])):
+                    raise _Bad("'except' of a conditional result is {combinations: [[<property literal>, ...], ...] "
+                               "(at least one), lean: <the Lean list of the excepted rows>}")
+                exc = tuple(tuple(parse_literal(t) for t in cl) for cl in raw_exc["combinations"])
+                exc_lean = raw_exc["lean"]
+            conditional.append(ConditionalResult(tuple(x["axioms"]), x["completeness"], x.get("count"), exc,
+                                                 exc_lean))
         in_progress = meta.get("in_progress", False)
         if not isinstance(in_progress, bool):
             raise _Bad("'in_progress' must be true or false")
@@ -954,6 +989,9 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         order = meta.get("order")
         if order is not None and (not isinstance(order, int) or isinstance(order, bool)):
             raise _Bad("'order' must be an integer")
+        combine = meta.get("combine", "sum")
+        if combine not in SLICE_COMBINES:
+            raise _Bad(f"'combine' must be one of {', '.join(SLICE_COMBINES)}")
         raw_chains = meta.get("chains") or []
         if not isinstance(raw_chains, list) or not all(
                 isinstance(ch, list) and ch and all(isinstance(x, str) and x for x in ch) for ch in raw_chains):
@@ -961,7 +999,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
                               _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress,
                               order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"),
-                              tuple(conditional))
+                              tuple(conditional), combine)
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -1467,12 +1505,62 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
     statuses = []
     for role, cid in t.conditions:
         subj = subjects.get(role)
-        sp = c.spaces.get(subj) if (c is not None and subj is not None) else None
-        sc = sp.conditions.get(cid) if sp is not None else None
-        if sc is None or sc.status not in STATUS_RANK:
+        st = established_conditions(c, subj).get(cid) if (c is not None and subj is not None) else None
+        if st is None:
             return None
-        statuses.append(sc.status)
+        statuses.append(st)
     return weakest(statuses)
+
+
+#: How a side condition passes through a construction, for (condition id, operator id): ``all``
+#: (the constructed space has it when every argument has it: a product of nonempty spaces is
+#: nonempty) or ``any`` (when some argument has it: a disjoint sum is nonempty if a summand is).
+#: Both are Lean instances (``Nonempty (X × Y)`` from ``Nonempty X`` and ``Nonempty Y``;
+#: ``Nonempty (X ⊕ Y)`` from either). Nothing else is derived: a space built by another operator
+#: (countable power, one-point compactification, open extension, ...) records its conditions.
+CONDITION_TRANSFERS: dict[tuple[str, str], str] = {(NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any"}
+
+#: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).
+_COPY_SUFFIX_RE = re.compile(r"#\d+$")
+
+
+def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = ()) -> dict[str, str]:
+    """The side conditions established for a subject, each with its status: a space's recorded
+    conditions (``conditions``), and for a space built by an operator, or a witness expression
+    (``product(a, b)``, as :func:`expr_str` writes it), those that :data:`CONDITION_TRANSFERS`
+    derives from its arguments' (recursively). A derived condition's status is the weakest of the
+    statuses it is derived from (for ``any``, the best such argument's); a recorded condition is
+    kept unless a derived one has a better status. Unknown subjects have none."""
+    subject = _COPY_SUFFIX_RE.sub("", subject)
+    sp = c.spaces.get(subject)
+    if sp is not None:
+        out = {cid: sc.status for cid, sc in sp.conditions.items() if sc.status in STATUS_RANK}
+        op, args = sp.operator, [a for a in sp.args]
+    else:
+        try:
+            e = parse_expr(subject)
+        except (ValueError, IndexError):
+            return {}
+        if isinstance(e, str):
+            return {}
+        out = {}
+        op, args = e[0], [expr_str(a) for a in e[1]]
+    if op is None or not args or subject in _stack:
+        return out
+    arg_conds = [established_conditions(c, a, _stack + (subject,)) for a in args]
+    for (cid, o), rule in CONDITION_TRANSFERS.items():
+        if o != op:
+            continue
+        sts = [ac.get(cid) for ac in arg_conds]
+        if rule == "all" and all(x is not None for x in sts):
+            derived = weakest(x for x in sts if x is not None)
+        elif rule == "any" and any(x is not None for x in sts):
+            derived = max((x for x in sts if x is not None), key=lambda x: STATUS_RANK[x])
+        else:
+            continue
+        if cid not in out or STATUS_RANK[derived] > STATUS_RANK[out[cid]]:
+            out[cid] = derived
+    return out
 
 
 def _implication_ground(theorems: Iterable[Theorem], subject: str, c: Content | None = None) -> list[GroundClause]:
@@ -2004,8 +2092,29 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             if axioms and not consistency_covered(c, axioms):
                 problems.append(f"{where}: chain {label}: the axioms {', '.join(axioms)} are not known to be jointly "
                                 f"consistent (record it in content/{CONSISTENCY_FILE})")
-        if "sum" not in c.operators:
-            problems.append(f"{where}: the slice algorithm needs the operator 'sum'")
+        if s.combine not in c.operators:
+            problems.append(f"{where}: the slice algorithm needs the operator {s.combine!r}")
+        elif c.operators[s.combine].arity != 2:
+            problems.append(f"{where}: the operator {s.combine!r} that combines the witnesses must be binary")
+        if s.combine == "product":
+            # the product transfer theorems need nonempty factors; the check_slice of a product
+            # study requires every basic example to be nonempty
+            if NONEMPTY not in c.conditions:
+                problems.append(f"{where}: a product study needs the side condition {NONEMPTY!r} "
+                                f"(content/{CONDITIONS_FILE})")
+            if s.conditional or s.conditional_spaces:
+                problems.append(f"{where}: a product study with open combinations (and so 'conditional' or "
+                                "'conditional_spaces') is not supported")
+        idx_props = set(s.properties)
+        for k, cr in enumerate(s.conditional, start=1):
+            for cl in cr.except_combinations:
+                bad = sorted({p for p, _ in cl} - idx_props)
+                if bad:
+                    problems.append(f"{where}: conditional result {k}: 'except' combination "
+                                    f"{', '.join(literal_str(x) for x in cl)} mentions {', '.join(bad)}, which are "
+                                    "not properties of the slice")
+                if len({p for p, _ in cl}) != len(cl):
+                    problems.append(f"{where}: conditional result {k}: an 'except' combination repeats a property")
         if s.conditional and s.lean is None:
             problems.append(f"{where}: 'conditional' results are checked with the slice's Lean module: give 'lean' too")
         seen_cond: set[tuple[str, ...]] = set()

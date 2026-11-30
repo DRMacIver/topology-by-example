@@ -37,6 +37,7 @@ from ..content import (
     RESULTS_DIR,
     Theorem,
     all_facts,
+    established_conditions,
     evaluate,
     grid,
     grid_totals,
@@ -45,7 +46,8 @@ from ..content import (
     validate_content,
 )
 from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresolved, Witness, check_slice,
-                      clause_theorems, conditional_results, impossible_combinations, row_str, study_clause)
+                      clause_theorems, conditional_results, except_rows, impossible_combinations, row_str,
+                      study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
@@ -101,6 +103,11 @@ _HAS_MATH = re.compile(r'class=\\?"math[ \\"]')
 #: ``Name(arg, ...)``.
 INFIX = {"sum": "⊔", "product": "×"}
 TEX_INFIX = {"sum": r"\sqcup", "product": r"\times"}
+#: Operators whose nested applications are written without brackets ($X \sqcup Y \sqcup Z$).
+ASSOCIATIVE = frozenset({"sum", "product"})
+#: What one argument of an operator that combines a study's basic examples is called ("a summand
+#: of the example for ..."), by operator id.
+PART_NOUN = {"sum": "summand", "product": "factor"}
 
 #: The two non-verified states a reader can meet (rare; work in progress only).
 OPEN_MARK, EXPECTED_MARK = "?", "◌"
@@ -1075,8 +1082,14 @@ class Site:
                                                                    f"condition {cid}"))
 
     def condition_status(self, sid: str, cid: str) -> str | None:
-        sc = self.full.spaces[sid].conditions.get(cid)
-        return sc.status if sc is not None else None
+        """The status of a side condition established for a space: recorded, or derived from its
+        construction (a product of nonempty spaces is nonempty)."""
+        return established_conditions(self.full, sid).get(cid)
+
+    def condition_recorded(self, sid: str, cid: str) -> bool:
+        """The space records the side condition (it is proved directly), rather than its
+        construction giving it."""
+        return cid in self.full.spaces[sid].conditions
 
     # ----- theorem statements
 
@@ -1252,8 +1265,8 @@ class Site:
         if op in INFIX:
             parts = []
             for a in args:
-                if not isinstance(a, str) and a[0] == op and op == "sum":
-                    parts.append(self.expr_html(a, root, top=True))  # sums are associative
+                if not isinstance(a, str) and a[0] == op and op in ASSOCIATIVE:
+                    parts.append(self.expr_html(a, root, top=True))  # sums and products are associative
                 else:
                     parts.append(self.expr_html(a, root, top=False))
             inner = Markup(f" {INFIX[op]} ").join(parts)
@@ -2058,7 +2071,7 @@ class Site:
     def slice_transfers(self, sid: str) -> list[Theorem]:
         s = self.c.slices[sid]
         props = set(s.properties)
-        ops = {self.c.spaces[x].operator for x in self.slice_spaces(sid) if self.c.spaces[x].operator} | {"sum"}
+        ops = {self.c.spaces[x].operator for x in self.slice_spaces(sid) if self.c.spaces[x].operator} | {s.combine}
         return [t for t in self.sorted_theorems()
                 if t.kind == "transfer" and t.operator in ops and t.properties() <= props]
 
@@ -2088,11 +2101,73 @@ class Site:
         ss = self.study_summary(sid)
         assuming = _and_list([self.axiom_literal_html(a, root) for a in cr.axioms])
         n_open = ss["open"]
-        which = ("the open combination occurs" if n_open == 1 else
-                 "both open combinations occur" if n_open == 2 else f"all {n_open} open combinations occur")
         allowed = ss["occurring_all"] + n_open + ss["independent"]
-        return Markup("Assuming {}, {}, so exactly the {} combinations that contain none of the impossible "
-                      "combinations occur.").format(assuming, which, allowed)
+        if not cr.except_combinations:
+            which = ("the open combination occurs" if n_open == 1 else
+                     "both open combinations occur" if n_open == 2 else f"all {n_open} open combinations occur")
+            return Markup("Assuming {}, {}, so exactly the {} combinations that contain none of the impossible "
+                          "combinations occur.").format(assuming, which, allowed)
+        # "Assuming 𝔱 = ℵ₁, the two normal open combinations occur; the other two remain open, so
+        # between 120 and 122 combinations occur."
+        opened = sorted({sum(1 << i for i, b in enumerate(v.values) if b) for g in self.studies[sid].open
+                         for v in g.rows})
+        excepted = except_rows(s, cr, opened)
+        settled = [r for r in opened if r not in excepted]
+        occur, rest = self._exception_phrases(s, settled, excepted, cr, root)
+        return Markup("Assuming {}, {}; {}, so between {} and {} combinations occur.").format(
+            assuming, occur, rest, allowed - len(excepted), allowed)
+
+    def _exception_phrases(self, s, settled: list[int], excepted: list[int], cr, root: str) -> tuple[Markup, Markup]:
+        """The two halves of a conditional result with exceptions: which open combinations occur
+        and which remain open. When one property separates them (every settled row has one value
+        and every excepted row the other; preferring the properties of the ``except`` combinations,
+        in their order), they are named by it ("the two normal open combinations occur; the other
+        two remain open", or "the open combination that is not normal occurs; the one that is
+        normal remains open"); otherwise by number ("two of the four open combinations occur; the
+        other two remain open")."""
+        words = lambda k: _NUMBER_WORDS.get(k, str(k))  # noqa: E731
+        k_occ, k_exc = len(settled), len(excepted)
+        order = [p for cl in cr.except_combinations for p, _ in cl] + list(s.properties)
+        idx = {p: i for i, p in enumerate(s.properties)}
+        sep = None
+        for p in dict.fromkeys(order):
+            vals_occ = {bool(r >> idx[p] & 1) for r in settled}
+            vals_exc = {bool(r >> idx[p] & 1) for r in excepted}
+            if len(vals_occ) == 1 and len(vals_exc) == 1 and vals_occ != vals_exc:
+                sep = (p, vals_occ.pop())
+                break
+        other = Markup("the other remains open") if k_exc == 1 else Markup("the other {} remain open").format(words(k_exc))
+        if sep is None:
+            occur = Markup("{} of the {} open combinations {}").format(
+                words(k_occ), words(k_occ + k_exc), "occurs" if k_occ == 1 else "occur")
+            return occur, other
+        p, v = sep
+        f = self.forms(p)
+        if v and f.copular_for(True) and f.adjective:
+            adj = self._form_html(self._item("property", p, True), f.adjective, root)
+            occur = (Markup("the {} open combination occurs").format(adj) if k_occ == 1 else
+                     Markup("the {} {} open combinations occur").format(words(k_occ), adj))
+            return occur, other
+        has = lambda value, plural: self.predicates([self._item("property", p, value)], plural=plural, root=root)  # noqa: E731
+        occur = (Markup("the open combination that {} occurs").format(has(v, False)) if k_occ == 1 else
+                 Markup("the {} open combinations that {} occur").format(words(k_occ), has(v, True)))
+        rest = (Markup("the one that {} remains open").format(has(not v, False)) if k_exc == 1 else
+                Markup("the {} that {} remain open").format(words(k_exc), has(not v, True)))
+        return occur, rest
+
+    def combine_words(self, sid: str) -> dict:
+        """How a study's pages name the operation that combines its basic examples into the other
+        examples (the study's ``combine``), from the operator's record: ``name`` its name with a
+        lower-case initial ("disjoint sum", "binary product") and ``names`` its plural; ``noun`` the
+        last word of the name ("sum", "product") and ``nouns`` its plural; ``part`` what an argument
+        is called ("summand", "factor"); ``symbol`` the infix symbol of the formulas."""
+        op = self.full.slices[sid].combine
+        rec = self.all.operators.get(op)
+        name = rec.name if rec is not None else op
+        name = name[:1].lower() + name[1:]
+        noun = name.split()[-1]
+        return {"id": op, "name": name, "names": name + "s", "noun": noun, "nouns": noun + "s",
+                "part": PART_NOUN.get(op, "argument"), "symbol": INFIX.get(op, op)}
 
     def slice_algorithm(self, sid: str) -> dict | None:
         """The Lean theorems about the slice's algorithm, when the slice record names them."""
@@ -2314,6 +2389,10 @@ class Site:
         }
         if cond_witnesses:
             model["conditionalWitnesses"] = cond_witnesses
+        if s.combine != "sum":
+            # how the browser writes a witness combining several basic examples (default: the
+            # disjoint sum, ⊔; the model of a sum study is left as it was)
+            model["combine"] = {"operator": s.combine, "symbol": INFIX.get(s.combine, s.combine)}
         if mode == "lookup":
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model

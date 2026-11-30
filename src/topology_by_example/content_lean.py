@@ -41,7 +41,9 @@ with open rows, those of ``solveExcept`` and of completeness outside the open ro
 Lean's standard axioms; likewise its ``count`` theorem (the number of realised rows: the number of
 consistent rows, or for a study with open rows at least that number less the open rows), and each
 entry of the slice's ``conditional`` list (completeness, and the count, with the recorded axioms'
-statements as hypotheses in order). Witness expressions are emitted with the shared tree
+statements as hypotheses in order; for an entry with ``except`` combinations, completeness outside
+the Lean list of excepted rows it names, checked to be exactly the content's open rows with those
+combinations, and the count as a range). Witness expressions are emitted with the shared tree
 constructor ``Expr.node``; a study whose witnesses are products (slice attribute ``combine:
 product``; the default is ``sum``) reads them through the product combinator, so its correctness
 theorem must have the shape ``(data.solve r).CorrectBy .prod data prop B r``. Finally, it confirms that the Lean declarations an open
@@ -506,20 +508,47 @@ def _render_count(ns: str, n: int, total: int, n_open: int, decl: str, hyps: str
             f"  {lam}"]
 
 
-def _render_conditional(c: Content, s, ns: str, n: int, total: int) -> list[str]:
+def _render_conditional(c: Content, s, ns: str, n: int, total: int, opened=None) -> list[str]:
     """Each conditional result: under the axioms' statements, completeness on every row (and the
-    count of realised rows, if named)."""
+    count of realised rows, if named). A result with ``except`` combinations is stated outside the
+    Lean list it names (``except_lean``), which is first checked to hold exactly the open rows those
+    combinations leave out (in any order); its count lies between ``total`` less those rows and
+    ``total``. ``opened``: the slice's open rows (computed if not given)."""
+    from .slices import Open, decide, except_rows, row_str
+
+    if opened is None:
+        opened = [r for r in range(1 << n) if isinstance(decide(c, s, r), Open)]
     lines = ["", "/-! ### Results assuming axioms beyond ZFC -/", ""]
     for cr in s.conditional:
         hyps, names = _hyps(c, cr.axioms)
-        lines.append(f"-- completeness assuming {', '.join(cr.axioms)}: {cr.completeness}")
-        lines.append(f"example : {hyps}∀ r : Row {n},")
-        lines.append(f"    ((∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r) :=")
-        lines.append(f"  fun {names} r ↦ {cr.completeness} {names} (r := r)")
-        lines += _guard_axioms(cr.completeness)
+        if not cr.except_combinations:
+            lines.append(f"-- completeness assuming {', '.join(cr.axioms)}: {cr.completeness}")
+            lines.append(f"example : {hyps}∀ r : Row {n},")
+            lines.append(f"    ((∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r) :=")
+            lines.append(f"  fun {names} r ↦ {cr.completeness} {names} (r := r)")
+            lines += _guard_axioms(cr.completeness)
+            excepted: list[int] = []
+        else:
+            excepted = except_rows(s, cr, opened)
+            lst = cr.except_lean
+            lines.append(f"-- completeness assuming {', '.join(cr.axioms)}, except on the open rows {lst}: "
+                         f"{cr.completeness}")
+            lines.append("-- The rows it leaves out are the content's open rows with one of its 'except' combinations "
+                         "(in any order):")
+            for r in excepted:
+                lines.append(f"-- {row_str(r, n)}")
+            lines.append(f"example : List.Perm ({lst}.map Row.toList) [")
+            for k, r in enumerate(excepted):
+                sep = "," if k < len(excepted) - 1 else ""
+                lines.append(f"    {_lean_bools(r >> i & 1 for i in range(n))}{sep}")
+            lines.append("    ] := by decide +kernel")
+            lines.append(f"example : {hyps}∀ r : Row {n}, r ∉ {lst} →")
+            lines.append(f"    ((∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r) :=")
+            lines.append(f"  fun {names} r hr ↦ {cr.completeness} {names} (r := r) hr")
+            lines += _guard_axioms(cr.completeness)
         if cr.count is not None:
             lines.append(f"-- the count assuming {', '.join(cr.axioms)}: {cr.count}")
-            lines += _render_count(ns, n, total, 0, cr.count, hyps, names)
+            lines += _render_count(ns, n, total, len(excepted), cr.count, hyps, names)
             lines += _guard_axioms(cr.count)
     return lines
 
@@ -575,7 +604,7 @@ def _render_slice(c: Content, s) -> list[str]:
             lines += _render_count(ns, n, total, len(opened), s.lean["count"])
             lines += _guard_axioms(s.lean["count"])
     if s.conditional:
-        lines += _render_conditional(c, s, ns, n, total)
+        lines += _render_conditional(c, s, ns, n, total, opened)
     lines += ["", f"end {slice_lean_name(s)}", ""]
     return lines
 

@@ -134,3 +134,72 @@ def open_cell(root: Path, explained: bool = True) -> Path:
               "---\nname: Is the toy space s110 delta?\norigin: here\nstatus: open\nproperties: [delta]\n"
               "cells:\n  - {space: s110, property: delta}\n---\n## Statement\n\nIs the toy space s110 delta?\n")
     return root
+
+
+# ---------------------------------------------------------------------------
+# A study whose witnesses are products, and a conditional result with exceptions
+
+PRODUCT_OPERATOR = """---
+name: Binary product
+arity: 2
+lean: "{arg1} × {arg2}"
+notation: '{arg1} \\times {arg2}'
+---
+Toy product.
+"""
+
+NONEMPTY_CONDITION = (
+    "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, negation: is empty, "
+    "plural: are nonempty, plural_negation: are empty}}\n")
+
+#: The basic examples of the toy study, each of which the product study records as nonempty.
+TOY_BASES = ("top", "s011", "s110", "s001")
+
+
+def record_nonempty(root: Path, sid: str) -> None:
+    p = root / "spaces" / sid / "index.md"
+    text = p.read_text()
+    assert "construction: base\n" in text, sid
+    p.write_text(text.replace("construction: base\n",
+                              "construction: base\nconditions:\n  - {condition: nonempty, status: proved}\n"))
+
+
+def product_study(root: Path) -> Path:
+    """The toy study with its witnesses combined by products (``combine: product``): a binary
+    product operator (with notation), the side condition nonempty, product transfer theorems
+    (iff-all, for nonempty factors) for alpha, beta and gamma, and every basic example recorded as
+    nonempty. The row algebra is the sum study's: 010 is s011 × s110, 000 is s011 × s110 × s001
+    (whose inner product is nonempty by its construction). The sum transfers stay (pair is still
+    s110 + s001)."""
+    write(root / "operators" / "product.md", PRODUCT_OPERATOR)
+    write(root / "conditions.yaml", NONEMPTY_CONDITION)
+    for pid in ("alpha", "beta", "gamma"):
+        write(root / "theorems" / f"product-{pid}.md",
+              f"---\nname: Product {pid}\nkind: transfer\noperator: product\nrule: iff-all\nproperty: {pid}\n"
+              "conditions: [arg1.nonempty, arg2.nonempty]\nstatus: proved\n---\nToy.\n")
+    for sid in TOY_BASES:
+        record_nonempty(root, sid)
+    set_slice(root, "top_space: top\n", "top_space: top\ncombine: product\n")
+    return root
+
+
+#: The excepted open combination of :func:`exception_study`.
+EXCEPT_COMBINATION = "[~alpha, ~beta, gamma]"
+
+
+def exception_study(root: Path, except_line: str | None = None) -> Path:
+    """The conditional study with s001 not gamma: under the toy axiom s001 has the row 000, so the
+    open combination 000 occurs under it, and nothing realises the open combination 001. The study
+    records completeness under the toy axiom except on 001 (``except``), with a count. Its ``lean``
+    names the real S5 modules only so that the record validates (nothing here is checked in Lean)."""
+    conditional_study(root)
+    write(root / "spaces" / "s001" / "gamma.md", "---\nvalue: false\nstatus: proved\n---\nToy value.\n")
+    exc = except_line if except_line is not None else (
+        f"    except: {{combinations: [{EXCEPT_COMBINATION}], lean: Toy.exceptRows}}\n")
+    set_slice(root, "conditional_spaces: [s001]\n",
+              "conditional_spaces: [s001]\nlean_name: S5\n"
+              "lean: {module: TopologyByExample.Slices.S5.Conditional, correctness: Toy.correct, "
+              "completeness: Toy.complete}\n"
+              "conditional:\n  - axioms: [toy-axiom]\n    completeness: Toy.completeExcept\n"
+              "    count: Toy.countExcept\n" + exc)
+    return root

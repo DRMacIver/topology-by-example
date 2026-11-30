@@ -23,10 +23,11 @@
 {# The numbers that summarise a study. #}
 {% macro study_summary(sid) %}
 {% set ss = site.study_summary(sid) %}
+{% set cw = site.combine_words(sid) %}
 <dl class="summary">
   <div><dt>Combinations that occur</dt><dd><strong>{{ ss.occurring }}</strong> <span class="of">of {{ ss.total }}</span>{% if ss.occurring_expected %} <span class="of">(and {{ ss.occurring_expected }} expected, not yet formalised)</span>{% endif %}</dd></div>
   <div><dt>Ruling out the rest</dt><dd><strong>{{ ss.impossible }}</strong> impossible combination{{ "s" if ss.impossible != 1 }}{% if ss.impossible_expected %} <span class="of">(and {{ ss.impossible_expected }} expected, not yet formalised)</span>{% endif %}</dd></div>
-  <div><dt>Basic examples</dt><dd><strong>{{ ss.basic }}</strong>; disjoint sums of them give the other {{ ss.sums }}</dd></div>
+  <div><dt>Basic examples</dt><dd><strong>{{ ss.basic }}</strong>; {{ cw.names }} of them give the other {{ ss.sums }}</dd></div>
   {% if ss.open %}<div><dt>Open</dt><dd><strong>{{ ss.open }}</strong> combination{{ "s" if ss.open != 1 }}</dd></div>{% endif %}
   {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd><strong>{{ ss.independent }}</strong> combination{{ "s" if ss.independent != 1 }}</dd></div>{% endif %}
 </dl>
@@ -39,6 +40,7 @@
 {% set s = site.c.slices[sid] %}
 {% set st = site.studies[sid] %}
 {% set ss = site.study_summary(sid) %}
+{% set cw = site.combine_words(sid) %}
 {% set hx = "h" ~ h %}
 <div class="study" data-study="{{ sid }}">
   <section class="decide js-only" aria-labelledby="decide-{{ sid }}">
@@ -70,7 +72,7 @@
   <section class="occurring" aria-labelledby="occ-{{ sid }}">
     <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>
     <p>Each with a space that has exactly that combination of properties. The basic examples come first, each with its
-    own combination; every other combination is realised by the {% if site.listed("operator", "sum") %}{{ site.link("operator", "sum", root, text="disjoint sum") }}{% else %}disjoint sum{% endif %} of the basic examples{% if s.top_space in site.c.spaces %} other than {{ site.link("space", s.top_space, root) }} (which has every property){% endif %}
+    own combination; every other combination is realised by the {% if site.listed("operator", cw.id) %}{{ site.link("operator", cw.id, root, text=cw.name) }}{% else %}{{ cw.name }}{% endif %} of the basic examples{% if s.top_space in site.c.spaces %} other than {{ site.link("space", s.top_space, root) }} (which has every property){% endif %}
     that have all its properties.</p>
     <form class="filters js-only" aria-label="Filter the combinations that occur">
       <fieldset class="f-props"><legend>Fix properties</legend>
@@ -84,7 +86,7 @@
     <{{ "h" ~ (h + 1) }} class="occ-group">Basic examples</{{ "h" ~ (h + 1) }}>
     <ul class="occ-list">{% for o in st.basic %}{{ occurrence(sid, o) }}{% endfor %}</ul>
     {% for k, group in st.sum_groups() %}
-    <{{ "h" ~ (h + 1) }} class="occ-group">Sums of {{ k }} basic examples</{{ "h" ~ (h + 1) }}>
+    <{{ "h" ~ (h + 1) }} class="occ-group">{{ cw.nouns|capitalize }} of {{ k }} basic examples</{{ "h" ~ (h + 1) }}>
     <ul class="occ-list">{% for o in group %}{{ occurrence(sid, o) }}{% endfor %}</ul>
     {% endfor %}
   </section>

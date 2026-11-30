@@ -12,7 +12,10 @@ one character per property in slice order (``1`` true, ``0`` false), e.g. ``1011
    key: the theorem id, or the chain's ids joined by ``--``);
 2. otherwise, if the row is all true, return the designated top space;
 3. otherwise return the disjoint ``sum`` of the (ZFC) base spaces, other than the top space,
-   whose rows lie above the given row, when their AND is exactly the row (the canonical form);
+   whose rows lie above the given row, when their AND is exactly the row (the canonical form); a
+   study with ``combine: product`` returns their ``product`` instead (its properties hold of a
+   product of nonempty spaces exactly when they hold of both factors, so the row algebra is the
+   same, and every base space must be nonempty);
 4. otherwise, if a clause needing extra axioms refutes the row and base spaces needing
    axioms witness it, return the ``independent`` pair (schema only: no S1 row needs it);
 5. otherwise, if an open problem (``content/problems/``, status ``open``) that lists the slice
@@ -24,7 +27,11 @@ one character per property in slice order (``1`` true, ``0`` false), e.g. ``1011
 refutation really violates the cited clause; a witness expression evaluates, through the
 recorded transfer theorems and base rows, to exactly the row; the consistent rows other than the
 open ones are closed under AND, and the base rows are exactly their meet-irreducibles plus the
-top row; and no space of the content realises an open row in ZFC. It also guards the slice's theory
+top row; and no space of the content realises an open row in ZFC. For a product study every base
+space must be established as nonempty (a product of nonempty spaces is then nonempty, which the
+derivation of side conditions knows), and open rows are not supported. Each conditional result
+must be backed: under its axioms the base and conditional spaces realise every open row except
+exactly those its ``except`` combinations leave out. It also guards the slice's theory
 (:func:`theory_projection_problems`): all the content's implications, including those through
 secondary properties, projected onto the slice's properties, must entail nothing that the
 slice's own implications do not. :func:`pibase_crosscheck` compares the slice
@@ -54,7 +61,9 @@ import yaml
 from . import REPO_ROOT
 from .content import (
     CONTENT_DIR,
+    NONEMPTY,
     STATUSES,
+    ConditionalResult,
     Content,
     Expr,
     References,
@@ -66,6 +75,7 @@ from .content import (
     cell_json,
     chain_resolvent,
     consistency_covered,
+    established_conditions,
     evaluate,
     expr_json,
     expr_spaces,
@@ -283,11 +293,22 @@ def _minimal(ts: Iterable[Theorem]) -> Theorem | None:
     return min(ts, key=lambda t: (len(t.forbidden()), t.id), default=None)
 
 
-def sum_of(spaces: Sequence[str]) -> Expr:
+def combination_of(spaces: Sequence[str], operator: str = "sum") -> Expr:
+    """The spaces combined from the left by a binary operator: ``op(op(a, b), c)``."""
     e: Expr = spaces[0]
     for b in spaces[1:]:
-        e = ("sum", (e, b))
+        e = (operator, (e, b))
     return e
+
+
+def sum_of(spaces: Sequence[str]) -> Expr:
+    return combination_of(spaces, "sum")
+
+
+def witness_of(s: Slice, spaces: Sequence[str]) -> Expr:
+    """The witness built from the spaces as the slice combines them (its ``combine``: the disjoint
+    sum, or for a product study the product)."""
+    return combination_of(spaces, s.combine)
 
 
 def decide(c: Content, s: Slice, row: int) -> Result:
@@ -308,7 +329,7 @@ def decide(c: Content, s: Slice, row: int) -> Result:
         if not above or meet != row:
             return None
         req = tuple(sorted({a for b in above for a in c.spaces[b].requires}))
-        return Witness(sum_of(above), req)
+        return Witness(witness_of(s, above), req)
 
     w = witness(b for b in s.base_spaces if not c.spaces[b].requires)
     if w is not None:
@@ -416,8 +437,8 @@ def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str], axioms: I
     if not above or meet != row:
         return None
     if axioms is None:
-        return Witness(sum_of(above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
-    return Witness(sum_of(above), tuple(axioms))
+        return Witness(witness_of(s, above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
+    return Witness(witness_of(s, above), tuple(axioms))
 
 
 def conditional_results(c: Content, s: Slice, row: int) -> tuple[Witness | None, Refuted | None]:
@@ -463,10 +484,15 @@ def _problem_witness(c: Content, s: Slice, row: int) -> Witness | None:
     return next((w for w, _ in found.values()), None)
 
 
+#: How :func:`pretty` writes a witness combining spaces by each operator (associative ones).
+PRETTY_INFIX = {"sum": " + ", "product": " × "}
+
+
 def pretty(e: Expr) -> str:
-    """A sum of spaces as ``a + b + c``; anything else as :func:`expr_str`."""
-    if isinstance(e, tuple) and e[0] == "sum" and all(isinstance(a, str) or a[0] == "sum" for a in e[1]):
-        return " + ".join(pretty(a) for a in e[1])
+    """A sum of spaces as ``a + b + c``, a product as ``a × b × c``; anything else as
+    :func:`expr_str`."""
+    if isinstance(e, tuple) and e[0] in PRETTY_INFIX and all(isinstance(a, str) or a[0] == e[0] for a in e[1]):
+        return PRETTY_INFIX[e[0]].join(pretty(a) for a in e[1])
     return expr_str(e)
 
 
@@ -555,7 +581,8 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
             rep.problems.append(f"base space {b}: undetermined on {', '.join(missing)}")
     if rows.get(s.top_space) != top:
         rep.problems.append(f"top space {s.top_space} does not have the all-true row")
-    clauses = {x.id: x for zfc in (True, False) for x in study_clauses(c, s, zfc)}
+    rep.problems += _combine_problems(c, s)
+    clauses ={x.id: x for zfc in (True, False) for x in study_clauses(c, s, zfc)}
     for r in range(1 << n):
         res = decide(c, s, r)
         rep.results[r] = res
@@ -583,6 +610,9 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
     cons = consistent_rows(c, s)
     opened = set(open_rows(rep))
     rest = [r for r in cons if r not in opened]
+    if opened and s.combine != "sum":
+        rep.problems.append(f"a study combining its witnesses by {s.combine!r} with open combinations is not supported "
+                            f"(open: {', '.join(row_str(r, n) for r in sorted(opened))})")
     rep.problems += _open_problems(c, s, rep, opened)
     rep.problems += _conditional_problems(c, s, sorted(opened))
     pair = _and_failure(rest)
@@ -611,6 +641,20 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
             what = "chain" if t.chain else "implication"
             rep.notes.append(f"{what} {t.id} is implied by the others over the slice")
     return rep
+
+
+def _combine_problems(c: Content, s: Slice) -> list[str]:
+    """A product study's witnesses are products of its basic examples, and the product transfer
+    theorems give the properties of a product only for nonempty factors: every base space (the top
+    space included) must be established as nonempty, recorded on the space or derived from its
+    construction (:func:`~topology_by_example.content.established_conditions`). Nested products are
+    then nonempty too, by the same derivation."""
+    if s.combine != "product":
+        return []
+    return [f"base space {b}: the witnesses of a product study are products of its basic examples, whose properties "
+            f"the product theorems give only for nonempty factors; record that {b} is nonempty (conditions: "
+            f"[{{condition: {NONEMPTY}, status: ...}}] on the space)"
+            for b in s.base_spaces if b in c.spaces and NONEMPTY not in established_conditions(c, b)]
 
 
 def _and_failure(rows: Sequence[int]) -> tuple[int, int] | None:
@@ -668,20 +712,51 @@ def conditional_witness(c: Content, s: Slice, row: int, axioms: Iterable[str]) -
     return None if w is None else Witness(w.expression, tuple(axioms))
 
 
+def except_rows(s: Slice, cr: ConditionalResult, rows: Iterable[int]) -> list[int]:
+    """The rows (of those given: the slice's open rows) that a conditional result leaves out: those
+    containing one of its ``except`` combinations."""
+    idx = {p: i for i, p in enumerate(s.properties)}
+    return [r for r in rows
+            if any(all(bool(r >> idx[p] & 1) == v for p, v in cl) for cl in cr.except_combinations)]
+
+
+def conditional_unsettled(c: Content, s: Slice, cr: ConditionalResult, opened: Iterable[int]) -> list[int]:
+    """The open rows that no base or conditional space (nor a sum of them) realises under the
+    conditional result's axioms (:func:`conditional_witness`): what its ``except`` must leave out."""
+    return [r for r in opened if conditional_witness(c, s, r, cr.axioms) is None]
+
+
 def _conditional_problems(c: Content, s: Slice, opened: Sequence[int]) -> list[str]:
     """Each conditional result of the slice (completeness under axioms) must be backed by the
     content: the slice has open rows (otherwise completeness holds outright), and each open row is
-    realised, under those axioms, by the base and conditional spaces."""
+    realised, under those axioms, by the base and conditional spaces, except exactly the open rows
+    its ``except`` combinations leave out (each of which must contain some open row, and which must
+    not be all of them)."""
     n = len(s.properties)
     out = []
     for cr in s.conditional:
         what = f"conditional result under {', '.join(cr.axioms)}"
         if not opened:
             out.append(f"{what}: the slice has no open rows, so its completeness needs no axioms")
-        for r in opened:
-            if conditional_witness(c, s, r, cr.axioms) is None:
+            continue
+        missing = conditional_unsettled(c, s, cr, opened)
+        stated = except_rows(s, cr, opened)
+        for cl in cr.except_combinations:
+            if not except_rows(s, ConditionalResult(cr.axioms, cr.completeness, None, (cl,)), opened):
+                out.append(f"{what}: the 'except' combination {', '.join(literal_str(x) for x in cl)} is contained "
+                           "in none of the open rows")
+        if cr.except_combinations and set(stated) == set(opened):
+            out.append(f"{what}: 'except' leaves out every open row, so the result says nothing beyond ZFC")
+        for r in missing:
+            if r not in stated:
                 out.append(f"{what}: no base or conditional space shows that the open row {row_str(r, n)} occurs "
-                           "under these axioms")
+                           "under these axioms" + (", and 'except' does not leave it out" if cr.except_combinations
+                                                   else ""))
+        for r in stated:
+            if r not in missing:
+                w = conditional_witness(c, s, r, cr.axioms)
+                out.append(f"{what}: 'except' leaves out the open row {row_str(r, n)}, but {pretty(w.expression)} has "
+                           "it under these axioms: the exception is exactly the open rows not shown to occur")
     return out
 
 
@@ -857,7 +932,7 @@ def _slice_spaces(c: Content, s: Slice) -> list[str]:
 def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells: Sequence | None = None) -> dict:
     report = report or check_slice(c, s)
     props = set(s.properties)
-    ops = {c.spaces[x].operator for x in _slice_spaces(c, s) if c.spaces[x].operator} | {"sum"}
+    ops = {c.spaces[x].operator for x in _slice_spaces(c, s) if c.spaces[x].operator} | {s.combine}
     theorems = [t for t in slice_theorems(c, s)] + [
         t for t in clause_theorems(c, s) if t.zfc and not t.properties() <= props] + [
         t for t in c.theorems.values() if t.kind == "transfer" and t.operator in ops and t.properties() <= props
@@ -874,10 +949,23 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
     kinds = {}
     for k in ("refuted", "witness", "independent", "open", "unresolved"):
         kinds[k] = sum(1 for r in report.results.values() if r.kind == k)
+    n = len(s.properties)
+    opened = sorted(open_rows(report))
+    consistent = sum(1 for x in report.results.values() if not isinstance(x, Refuted))
+    conditional = []
+    for cr in s.conditional:
+        excepted = except_rows(s, cr, opened)
+        conditional.append({
+            "axioms": list(cr.axioms), "completeness": cr.completeness, "count": cr.count,
+            "except_rows": [row_str(r, n) for r in excepted], "except_lean": cr.except_lean,
+            # the number of realised rows under the axioms: exactly, or bounds when rows are excepted
+            "realised": {"min": consistent - len(excepted), "max": consistent},
+        })
     out = {
         "slice": s.id,
         "name": s.name,
         "in_progress": s.in_progress,
+        "combine": s.combine,
         "properties": list(s.properties),
         "base_spaces": list(s.base_spaces),
         "spaces": _slice_spaces(c, s),
@@ -904,6 +992,7 @@ def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells
             "correctness": None if s.lean is None else s.lean["correctness"],
             "completeness": None if s.lean is None else s.lean["completeness"],
         },
+        "conditional": conditional,
     }
     if cells is not None:
         sl_cells = [x for x in cells if x.property in props and x.space in set(out["spaces"])]
@@ -1086,11 +1175,13 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "table":
         rep = check_slice(c, s)
         if args.format == "json":
-            print(json.dumps({"slice": s.id, "properties": list(s.properties),
+            print(json.dumps({"slice": s.id, "properties": list(s.properties), "combine": s.combine,
                               "rows": [{"row": row_str(r, n), **result_json(x)} for r, x in rep.results.items()]},
                              indent=2, ensure_ascii=False))
         else:
             print("  ".join(f"{chr(97 + i)}={p}" for i, p in enumerate(s.properties)))
+            if s.combine != "sum":
+                print(f"witnesses combine the basic examples by {s.combine}")
             for r, x in rep.results.items():
                 print(f"{row_str(r, n)}  {result_text(c, x)}")
             print(f"slice check: {'passed' if rep.ok else 'FAILED'}")

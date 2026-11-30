@@ -81,7 +81,7 @@
       <p class="how">Follows from the theorem “{{ site.link("theorem", t.id, root) }}”{{ site.draft_html(t.status) }}, applied to:</p>
       <ul class="premises">
       {% for subj, cid in site.step_conditions(cell) %}
-        <li>{{ site.condition_html(subj, cid, "this space" if subj == rid else site.space_subject_link(subj, root)) }} {{ site.draft_html(site.condition_status(subj, cid)) }} <span class="muted">(proved directly)</span></li>
+        <li>{{ site.condition_html(subj, cid, "this space" if subj == rid else site.space_subject_link(subj, root)) }} {{ site.draft_html(site.condition_status(subj, cid)) }} <span class="muted">({% if site.condition_recorded(subj, cid) %}proved directly{% else %}by its construction{% endif %})</span></li>
       {% endfor %}
       {% for subj, q, val in d.premises|unique %}{% set pc = site.cell[(subj, q)] %}
         <li>{% if subj == rid %}<a href="#p-{{ q }}">{{ site.predicate(q, val, subject="this space") }}</a>{% else %}{{ site.space_subject_link(subj, root) }} <a href="{{ root }}{{ site.href('space', subj, 'p-' ~ q) }}">{{ site.predicate(q, val, subject="") }}</a>{% endif %} {{ site.draft_html(pc.status) }} <span class="muted">({{ site.how_text(pc) }})</span></li>
@@ -103,7 +103,7 @@
   {% if uses.slices %}<p>One of the basic examples of {% for s in uses.slices %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
   {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   {% for sid, os in uses.examples %}
-  <p>A summand of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
+  <p>A {{ site.combine_words(sid).part }} of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
   <details class="uses-list"><summary>The {{ os|length }} example{{ "s" if os|length != 1 }}</summary>
   <ul>{% for o in os %}<li><a href="{{ root }}{{ site.href('slice', sid, 'c-' ~ sid ~ '-' ~ o.rv.row) }}">{{ site.expr_text(o.expression) }}</a></li>{% endfor %}</ul>
   </details>
