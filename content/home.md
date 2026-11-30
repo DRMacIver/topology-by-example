@@ -12,6 +12,9 @@ featured:
   - link: spaces/vaughan-space/index.md
     title: A first countable, countably compact space that is not normal
     blurb: Vaughan's space is first countable, countably compact, regular and Hausdorff but not normal, with no axioms beyond ZFC; whether such a space can also be separable is open.
+  - link: spaces/tychonoff-plank/results/deleted-plank-not-normal.md
+    title: A normal space with a subspace that is not normal
+    blurb: The Tychonoff plank $[0, \omega_1] \times [0, \omega]$ is compact and Hausdorff, hence normal, but removing its corner leaves an open subspace that is not normal.
   - link: theorems/sierpinski-theorem.md
     title: Sierpiński's theorem on continua
     blurb: A compact connected set in a Hausdorff space that is covered by countably many pairwise disjoint closed sets meets only one of them.

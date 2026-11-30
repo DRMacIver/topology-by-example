@@ -433,6 +433,9 @@ witnesses). The pinned differences file grows by the ≈24 first-pass disagreeme
 
 ### 5.1 First batch (28 pages), with the property phase alongside
 
+**Status (2026-11-30): integrated.** 34 grid rows (the countable Fort space merged into the countable
+successor ordinal row), every cell Lean-verified; see `notes/grid-completion/batch-1/`.
+
 All class A except three easy B; each row on all 44 columns. Sources: book example numbers / π-Base ids.
 
 | page | class | sources | own theory beyond the row (Lean-provable candidates) |

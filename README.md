@@ -143,7 +143,7 @@ locally connected, locally path connected, totally disconnected, totally separat
 zero-dimensional, T₀, T₁, Hausdorff), is complete in ZFC: 41 of 1024 combinations occur, built
 from thirteen basic examples by products rather than disjoint sums (no disjoint sum of two
 nonempty spaces is connected), and 13 minimal impossible combinations rule out the rest. The grid
-has 39 spaces (the empty space among them) and 26 properties; its five open cells (complete normality of the
+has 73 spaces (the empty space among them) and 44 main properties; its five open cells (complete normality of the
 Franklin–Rajagopalan space and its initial part, normality of its countable power) are each asked
 by an open problem, and four open problems are recorded in all. For each study an algorithm answers every combination with either the smallest implication
 refuting it or a disjoint sum (for the sixth, a product) of basic examples realising it, and a slice check verifies every

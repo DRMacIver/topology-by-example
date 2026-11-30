@@ -710,8 +710,8 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Six are published (all in `content/slices/`); the grid is 39 spaces × 44 main
-  properties (1716 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
+  split and merge. Six are published (all in `content/slices/`); the grid is 73 spaces × 44 main
+  properties (3212 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
   an open problem, every other one Lean-verified; the empty space is among the spaces: it is not nonempty,
   so nothing may assume spaces are).
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
@@ -775,6 +775,24 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   properties in `content/property-order.yaml`, as less basic, so that ties keep the older reasons. No study
   lists them; every study's theory guard still passes. Research, parcels and hand-back notes in
   `notes/grid-completion/properties/`.
+- **Batch 1 of grid completion (integrated):** 34 rows on the grid, giving 73. Base rows of Mathlib types:
+  the real line, `[0, 1)`, the circle and the sphere. Constructed rows: the plane, the closed half-plane and
+  the torus (products), the Cantor set, the Hilbert cube and the countable powers of ℝ, ℚ and the uncountable
+  discrete space (countable powers), the double pointed cocountable and odd–even topologies (products with the
+  indiscrete pair), the one-point compactifications of ℚ and of ω₁ (`[0, ω₁]`), the Tychonoff plank and
+  `ω₁ × [0, ω₁]`. Six new families (`content/families/`): particular point topologies (`OpenExtension X`, X
+  discrete; 3 members), excluded point topologies (`ClosedExtension X`; 2), cocountable topologies (1), Fort
+  spaces (`OnePoint X`; 1: the countably infinite Fort space is the ordinal space ω + 1 and shares that row),
+  countable ordinal spaces (`Set.Iio α`, `α : Ordinal.{0}`; 2) and right order topologies
+  (`Topology.WithUpper X`; 6); the discrete family gained a finite member. New secondary properties:
+  Alexandrov (Mathlib's `AlexandrovDiscrete`), almost discrete, hereditarily connected and anticompact
+  (`Theorems/SmallClasses.lean`), with their implications; new transfer theorems for products with an
+  indiscrete factor and for the factors of a product (`Operators/ProductTransfers.lean`). Homeomorphic spaces
+  share a row; notable special cases (the one-point space, the empty space, the Sierpiński space, the left
+  ray topology on ω₁) keep their own pages, linked from the families. **Naming:** the book's *closed
+  extension* (Example 12, item 20) is our `open-extension` operator, and its *open extension* (Example 16,
+  item 8) our Lean `ClosedExtension`, which has no operator record yet; both pages say so, and a renaming is
+  the owner's decision. Research and parcels in `notes/grid-completion/batch-1/`.
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's

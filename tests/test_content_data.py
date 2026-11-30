@@ -56,14 +56,24 @@ def cells(content, refs):
 
 
 def test_families_and_their_members(content):
-    """The three migrated families, their members (the spaces they were), and that every member's row
-    holds for every parameter of its hypothesis: none of its values is shown for the witness only."""
+    """The families and their members (the three migrated families first, then those of the first batch
+    of grid completion), and that every member's row holds for every parameter of its hypothesis: none
+    of its values is shown for the witness only."""
     from topology_by_example.content import witness_only
 
     members = {fid: content.members(fid) for fid in content.families}
     assert members == {"cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
-                       "discrete-spaces": ["discrete-naturals", "discrete-reals"],
-                       "indiscrete-spaces": ["indiscrete-pair"]}
+                       "discrete-spaces": ["finite-discrete", "discrete-naturals", "discrete-reals"],
+                       "indiscrete-spaces": ["indiscrete-pair"],
+                       "cocountable-topology": ["cocountable-reals"],
+                       "countable-ordinal-spaces": ["countable-limit-ordinal", "countable-successor-ordinal"],
+                       "excluded-point-topologies": ["excluded-point-countable", "excluded-point-uncountable"],
+                       "fort-spaces": ["fort-uncountable"],
+                       "particular-point-topologies": ["particular-point-finite", "particular-point-countable",
+                                                       "particular-point-uncountable"],
+                       "right-order-topologies": ["right-order-reverse-well-ordered", "right-order-naturals",
+                                                  "right-order-reverse-naturals", "right-order-bounded-real",
+                                                  "right-order-reals", "right-order-omega-one"]}
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     for ms in members.values():
