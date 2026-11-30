@@ -25,7 +25,9 @@ point of $C_n$ satisfies $0 \le x \le 2 r_n$.
 
 ## Description
 
-The Hawaiian earring is [compact](compact.md), [metrizable](metrizable.md) and
+The Hawaiian earring is a union of countably many circles with the point $o$ in common, and the
+circles shrink to $o$: [every neighbourhood of $o$ contains all but finitely many of
+them](results/circles-converge.md). It is [compact](compact.md), [metrizable](metrizable.md) and
 [infinite](finite.md). It is [path connected](path-connected.md), since every circle passes
 through $o$, and, unlike the [closed infinite broom](../closed-infinite-broom/index.md), it is
 [locally path connected](locally-path-connected.md). At $o$ the small path connected
@@ -33,7 +35,3 @@ neighbourhoods are the parts of the earring to the left of a vertical line $x = 
 union of whole small circles and arcs of the large ones; away from $o$, since
 [inversion carries each circle onto a straight line](results/inversion.md), small neighbourhoods
 are arcs of a single circle.
-
-Although it is a union of countably many circles with one common point, the earring is not built
-from them by gluing alone: [the circles converge to the origin](results/circles-converge.md), so
-every neighbourhood of $o$ contains all but finitely many of them.

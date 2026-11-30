@@ -36,5 +36,6 @@ So path connectedness does not imply local connectedness, even for compact metri
 it is not locally path connected either.
 
 The closed infinite broom is the [closure](../infinite-broom/results/closure.md) of the
-[infinite broom](../infinite-broom/index.md), which lacks the part of the handle between $o$ and
-$(1/2, 0)$ and loses both path connectedness and weak local compactness with it.
+[infinite broom](../infinite-broom/index.md), which lacks the points $(x, 0)$ with $0 < x \le 1/2$ of the handle; the infinite broom is
+[not path connected](../infinite-broom/path-connected.md) and
+[not weakly locally compact](../infinite-broom/weakly-locally-compact.md).

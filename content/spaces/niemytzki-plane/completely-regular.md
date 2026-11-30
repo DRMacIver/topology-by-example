@@ -37,5 +37,4 @@ show that $f$ is continuous at every point.
 
 So $f$ is continuous, and $N$ is completely regular. $\blacksquare$
 
-The function $f$ is the classical one: its level sets in $D_r(x)$ are the circles tangent to the
-axis at $p$.
+The level sets of $f$ in $D_r(x)$ are the circles tangent to the axis at $p$.

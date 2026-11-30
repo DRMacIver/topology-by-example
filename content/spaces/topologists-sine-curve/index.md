@@ -26,12 +26,12 @@ of the plane, with the subspace topology. Write $p = (0, 0)$ for the origin.
 ## Description
 
 The topologist's sine curve is the standard example of a
-[connected](connected.md) space that is [not path connected](path-connected.md):
-the origin is a limit of points of the graph, but
-[no path reaches it from the graph](results/path-components.md). It is
+[connected](connected.md) space that is [not path connected](path-connected.md). The origin is a
+limit of points of the graph, but
+[no path reaches it from the graph](results/path-components.md). The space is
 [completely metrizable](completely-metrizable.md) and [σ-compact](sigma-compact.md), but
 [not weakly locally compact](weakly-locally-compact.md): near the origin the graph
-accumulates on the points $(0, y)$, $y \ne 0$, which are missing. It is
+accumulates on the points $(0, y)$ with $y \ne 0$, which do not belong to $S$. It is also
 [not locally connected](locally-connected.md) and
 [not totally path disconnected](totally-path-disconnected.md).
 

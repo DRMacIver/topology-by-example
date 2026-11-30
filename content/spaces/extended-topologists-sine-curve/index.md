@@ -28,8 +28,11 @@ $(1/(\pi/2 + 2n\pi), 1)$, and meets $L$ at $(0, 1)$.
 
 ## Description
 
-The segment $H$ provides the paths that the closed sine curve lacks, so $T$ is
+The segment $H$ supplies the paths that the closed sine curve lacks, so $T$ is
 [path connected](path-connected.md). It is still
 [not locally connected](locally-connected.md): near the origin it looks exactly like the
 closed sine curve. So path connectedness does not imply local connectedness, even for
 [compact](compact.md) [completely metrizable](completely-metrizable.md) spaces.
+
+The [Warsaw circle](../warsaw-circle/index.md) is a different space with the same four
+properties: it closes the closed sine curve up with an arc instead of the segment $H$.
