@@ -25,18 +25,21 @@ forms:
 ---
 ## Definition
 
-A linearly ordered set $X$ that is order-isomorphic to a subset of the real line, has a least
-and a greatest element, and has a nonempty subset with no greatest element, with its right order
-topology, whose open sets are $\emptyset$, $X$ and the unions of open rays
-$(a, \to) = \{x : x > a\}$. The example is the ordinal $\omega + 1 = \{0, 1, 2, \dots, \omega\}$,
-in which $\{0, 1, 2, \dots\}$ has no greatest element. The closed interval $[0, 1]$ and its
-rational points are other examples.
+The [right order topology](../../families/right-order-topologies/index.md) on a linearly ordered
+set $X$ that is order-isomorphic to a subset of the real line, has a least and a greatest element,
+and has a nonempty subset with no greatest element. The example is the ordinal
+$\omega + 1 = \{0, 1, 2, \dots, \omega\}$, in which $\{0, 1, 2, \dots\}$ has no greatest element.
+The closed interval $[0, 1]$ and its rational points are other examples.
 
 ## Description
 
-The space is [compact](../../families/right-order-topologies/values/compact.md), since $X$ has a least element, and
-[second countable](../../families/right-order-topologies/values/second-countable.md), since $X$ embeds in the real line. Its greatest
-element lies in every nonempty open set, so no nowhere dense set contains it, and the space is
+The space is [compact](../../families/right-order-topologies/values/compact.md), since $X$ has a
+least element, and
+[second countable](../../families/right-order-topologies/values/second-countable.md), since $X$
+embeds in the real line. Its greatest element lies in every nonempty open set, so no nowhere dense
+set contains it, and the space is
 [of second category](../../families/right-order-topologies/values/second-category.md). Yet it is
-[not scattered](../../families/right-order-topologies/values/not-scattered.md). So, unlike the right order topology on the natural
-numbers, it is of second category, and unlike the finite chains it is not scattered.
+[not scattered](../../families/right-order-topologies/values/not-scattered.md). So, unlike the
+[right order topology on the natural numbers](../right-order-naturals/index.md), it is of second
+category, and unlike the [finite chains](../right-order-reverse-well-ordered/index.md) it is not
+scattered.

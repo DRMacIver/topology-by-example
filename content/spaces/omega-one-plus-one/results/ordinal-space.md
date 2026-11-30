@@ -18,7 +18,7 @@ $T$ is a well order with the greatest element $\omega_1$, so every nonempty subs
 $T$ has a least upper bound and a greatest lower bound in $T$. Hence $T$ is compact, by
 the theorem that
 [closed intervals of a conditionally complete linear order are compact](../../../theorems/conditionally-complete-order-compact-intervals.md),
-applied to $T = [0, \omega_1]$. It is Hausdorff, since
+applied to $T$ as the closed interval $[0, \omega_1]$ of its own order. It is Hausdorff, since
 [linearly orderable spaces are Hausdorff](../../../theorems/linearly-orderable-implies-t2.md).
 
 The subspace topology that $T$ induces on $\omega_1$ is the order topology of

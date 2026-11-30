@@ -27,26 +27,25 @@ forms:
 ---
 ## Definition
 
-Let $\alpha$ be an ordinal. The **ordinal space** $[0, \alpha)$ is the set of
-ordinals $s < \alpha$ with the order topology of the well order $<$, with subbase the
-rays $\{s : s < \beta\}$ and $\{s : s > \beta\}$. An ordinal is a *limit ordinal* if it
-is neither $0$ nor of the form $\beta + 1$. When $\alpha = \beta + 1$ is not a limit,
-$[0, \alpha)$ is the set $[0, \beta]$ of ordinals at most $\beta$, so the spaces
-$[0, \alpha)$ include the closed ordinal spaces $[0, \beta]$.
+Let $\alpha$ be an ordinal. The **ordinal space** $[0, \alpha)$ is the set of ordinals $s < \alpha$
+with the order topology of the well order $<$, with subbase the rays $\{s : s < \beta\}$ and
+$\{s : s > \beta\}$. An ordinal is a *limit ordinal* if it is neither $0$ nor of the form
+$\beta + 1$. When $\alpha = \beta + 1$ is not a limit, $[0, \alpha)$ is the set $[0, \beta]$ of
+ordinals at most $\beta$, so the spaces $[0, \alpha)$ include the closed ordinal spaces
+$[0, \beta]$.
 
-For $s < \alpha$ the set $[0, s] = \{t : t \le s\}$ is open, being the ray
-$\{t : t < s + 1\}$ when $s + 1 < \alpha$ and the whole space otherwise.
+For $s < \alpha$ the set $[0, s] = \{t : t \le s\}$ is open: it is the ray $\{t : t < s + 1\}$ when
+$s + 1 < \alpha$, and the whole space otherwise.
 
 ## Description
 
 Every ordinal space is [linearly orderable](values/linearly-orderable.md),
-[scattered](values/scattered.md) and
-[weakly locally compact](values/weakly-locally-compact.md). It is
+[scattered](values/scattered.md) and [weakly locally compact](values/weakly-locally-compact.md).
+Whether $\alpha$ is a limit ordinal decides compactness: the space is
 [compact](values/compact.md) when $\alpha$ is not a limit ordinal and
-[not compact](values/not-compact.md) when it is. When $\alpha > \omega$, the
-point $\omega$ is not isolated, so the space is [not discrete](values/not-discrete.md).
+[not compact](values/not-compact.md) when it is. When $\alpha > \omega$ the point $\omega$ is not
+isolated, so the space is [not discrete](values/not-discrete.md).
 
-The members recorded here are the countable ordinals $\alpha > \omega$, divided by
-whether $\alpha$ is a limit ordinal; their examples are $[0, \omega \cdot 2)$ and
-$[0, \omega]$. The space $[0, \omega]$ is
-[the countable Fort space](../fort-spaces/results/omega-plus-one.md).
+The two spaces recorded here are the countable ordinals $\alpha > \omega$ that are limits, with
+the example $[0, \omega \cdot 2)$, and those that are not, with the example $[0, \omega]$. The
+space $[0, \omega]$ is [the countable Fort space](../fort-spaces/results/omega-plus-one.md).

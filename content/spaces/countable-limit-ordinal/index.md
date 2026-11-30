@@ -22,11 +22,14 @@ forms:
 ---
 ## Definition
 
-The ordinal space $[0, \alpha)$ for a countable limit ordinal $\alpha > \omega$: the
-ordinals below $\alpha$ with the order topology. The example is $\alpha = \omega \cdot 2$,
-the space $[0, \omega \cdot 2) = \{0, 1, 2, \dots, \omega, \omega + 1, \omega + 2, \dots\}$.
+The ordinal space $[0, \alpha)$ for a countable limit ordinal $\alpha > \omega$: the ordinals below
+$\alpha$ with the order topology. The example is $\alpha = \omega \cdot 2$, the space
+$[0, \omega \cdot 2) = \{0, 1, 2, \dots, \omega, \omega + 1, \omega + 2, \dots\}$.
 
 ## Description
 
-It is countable and not compact, since $\alpha$ is a limit ordinal, and it is not
-discrete, since the point $\omega$ is not isolated.
+The space is countable and, since $\alpha$ is a limit ordinal,
+[not compact](../../families/countable-ordinal-spaces/values/not-compact.md). It differs in this
+from the [successor case](../countable-successor-ordinal/index.md). The point $\omega$ is not
+isolated, so the space is
+[not discrete](../../families/countable-ordinal-spaces/values/not-discrete.md).

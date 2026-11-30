@@ -22,16 +22,16 @@ forms:
 ---
 ## Definition
 
-The ordinal space $[0, \alpha)$ for a countable ordinal $\alpha > \omega$ that is not a
-limit ordinal, so that $\alpha = \beta + 1$ and the space is the closed ordinal space
-$[0, \beta]$ of ordinals at most $\beta$, with the order topology. The example is
-$\alpha = \omega + 1$, the space $[0, \omega] = \{0, 1, 2, \dots, \omega\}$: a sequence
-converging to $\omega$, together with its limit. Another is
-$[0, \omega \cdot 2] = \{0, 1, 2, \dots, \omega, \omega + 1, \omega + 2, \dots, \omega \cdot 2\}$.
+The ordinal space $[0, \alpha)$ for a countable ordinal $\alpha > \omega$ that is not a limit
+ordinal. Then $\alpha = \beta + 1$, and the space is the closed ordinal space $[0, \beta]$ of
+ordinals at most $\beta$, with the order topology. The example is $\alpha = \omega + 1$, the space
+$[0, \omega] = \{0, 1, 2, \dots, \omega\}$: a sequence converging to $\omega$, together with its
+limit. Another is $[0, \omega \cdot 2] = \{0, 1, 2, \dots, \omega, \omega + 1, \omega + 2, \dots, \omega \cdot 2\}$.
 
 ## Description
 
-It is countable and compact, and it is not discrete, since the point $\omega$ is not
-isolated. The space $[0, \omega]$ is
+The space is countable and [compact](../../families/countable-ordinal-spaces/values/compact.md), and
+it is [not discrete](../../families/countable-ordinal-spaces/values/not-discrete.md), since the point
+$\omega$ is not isolated. The space $[0, \omega]$ is
 [the Fort space on a countably infinite set](../../families/fort-spaces/results/omega-plus-one.md),
 the one-point compactification of the discrete space $\mathbb{N}$.

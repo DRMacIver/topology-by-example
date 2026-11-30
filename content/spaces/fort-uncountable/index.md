@@ -20,14 +20,14 @@ forms:
 ---
 ## Definition
 
-The Fort space on $X \cup \{\infty\}$ for an uncountable set $X$: every subset of $X$
-is open, and a set containing $\infty$ is open when its complement is finite. The
-example is $X = \mathbb{R}$.
+The Fort space on $X \cup \{\infty\}$ for an uncountable set $X$: every subset of $X$ is open, and
+a set containing $\infty$ is open when its complement is finite. The example is $X = \mathbb{R}$.
 
 ## Description
 
-It is compact and Hausdorff but
-[not first countable](../../families/fort-spaces/values/not-first-countable.md), and
-its uncountably many isolated points show that it does not satisfy the countable chain
-condition. It is nevertheless
-[sequentially compact](../../families/fort-spaces/values/sequentially-compact.md).
+The space is [compact](../../families/fort-spaces/values/compact.md) and
+[Hausdorff](../../families/fort-spaces/values/t2.md) but
+[not first countable](../../families/fort-spaces/values/not-first-countable.md). Its uncountably many
+isolated points show that it does not satisfy the countable chain condition, since
+[an almost discrete space satisfying the countable chain condition is countable](../../theorems/almost-discrete-countable-chain-condition-implies-countable.md).
+It is nevertheless [sequentially compact](../../families/fort-spaces/values/sequentially-compact.md).

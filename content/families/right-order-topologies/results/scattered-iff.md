@@ -16,7 +16,7 @@ Every neighbourhood of a point $x$ contains every $y \ge x$, since it contains a
 containing $x$ and [every open set is an upper set](open-sets-chain.md).
 
 *If every nonempty subset has a greatest element.* Let $S \subseteq X$ be nonempty, with greatest
-element $m$. If no point of $S$ lies below $m$, then $X \cap S = \{m\}$, so $m$ is isolated in $S$.
+element $m$. If no point of $S$ lies below $m$, then $S = \{m\}$, so $m$ is isolated in $S$.
 Otherwise the set of points of $S$ below $m$ has a greatest element $m'$, and
 $(m', \to) \cap S = \{m\}$: a point of $S$ above $m'$ is at most $m$, and is not below $m$ by the
 choice of $m'$. Since $(m', \to)$ is open, $m$ is isolated in $S$.

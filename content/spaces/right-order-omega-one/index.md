@@ -24,18 +24,22 @@ forms:
 ---
 ## Definition
 
-A linearly ordered set $X$ with a least element and no greatest element, in which every
-countable subset has an upper bound and, for every $x \in X$, the set of points below $x$ has a
-countable cofinal subset, with its right order topology, whose open sets are $\emptyset$, $X$
-and the unions of open rays $(a, \to) = \{x : x > a\}$. The example is the first uncountable
-ordinal $\omega_1$, the set of countable ordinals: below each countable ordinal there are only
-countably many, and every countable set of countable ordinals has a countable supremum.
+The [right order topology](../../families/right-order-topologies/index.md) on a linearly ordered set
+$X$ with a least element and no greatest element, in which every countable subset has an upper
+bound and, for every $x \in X$, the set of points below $x$ has a countable cofinal subset. The
+example is the first uncountable ordinal $\omega_1$, the set of countable ordinals: below each
+countable ordinal there are only countably many, and every countable set of countable ordinals has
+a countable supremum.
 
 ## Description
 
-The space is [compact](../../families/right-order-topologies/values/compact.md), since $X$ has a least element, and
-[first countable](../../families/right-order-topologies/values/first-countable.md). It is [not separable](../../families/right-order-topologies/values/not-separable.md): a countable
-set has an upper bound $b$, and the nonempty open ray $(b, \to)$ misses it. For the same reason
-no countable family of nowhere dense sets covers $X$, so the space is
-[of second category](../../families/right-order-topologies/values/second-category.md). So it is a compact, first countable,
-hyperconnected space that is not separable.
+The space is [compact](../../families/right-order-topologies/values/compact.md), since $X$ has a
+least element, and
+[first countable](../../families/right-order-topologies/values/first-countable.md). It is
+[not separable](../../families/right-order-topologies/values/not-separable.md): a countable set has
+an upper bound $b$, and the nonempty open ray $(b, \to)$ misses it. For the same reason no countable
+family of nowhere dense sets covers $X$, so the space is
+[of second category](../../families/right-order-topologies/values/second-category.md). So it is a
+compact, first countable,
+[hyperconnected](../../theorems/hereditarily-connected-implies-hyperconnected.md) space that is not
+separable.
