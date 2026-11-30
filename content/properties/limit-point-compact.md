@@ -22,8 +22,8 @@ accumulation point: a point $x$ every neighbourhood of which contains a point
 of the subset other than $x$.
 
 Equivalently, every closed discrete subset of $X$ is finite, since a subset has
-no accumulation point exactly when it is closed and discrete (this is shown on
-the page for [countable extent](countable-extent.md)).
+no accumulation point exactly when it is closed and discrete (see
+[countable extent](countable-extent.md)).
 
 ## Conventions
 

@@ -29,4 +29,5 @@ completely metrizable space is [metrizable](metrizable.md).
 ## Conventions
 
 - Some authors call this property *topologically complete*. Others use that
-  phrase for a different property.
+  phrase for Tychonoff spaces that are $G_\delta$ sets in their Stone–Čech
+  compactification.

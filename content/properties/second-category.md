@@ -45,4 +45,8 @@ $\blacksquare$
 ## Conventions
 
 - This property is also called being *of second category in itself*, or
-  *nonmeagre*.
+  *nonmeagre*. The qualification matters for a subset $A$ of a space $X$,
+  which is of second category in $X$ if it is not meagre as a subset of $X$;
+  this can differ from $A$, as a subspace, being of second category (a point of
+  $\mathbb{R}$ is meagre in $\mathbb{R}$, but the one-point space is of second
+  category).

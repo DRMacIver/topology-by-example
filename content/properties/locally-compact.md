@@ -24,16 +24,15 @@ neighbourhood base of compact sets.
 
 ## Conventions
 
-- The phrase "locally compact" is used for three different properties: every
-  point has a compact neighbourhood, which is
+- The phrase "locally compact" has three common meanings: every point has a
+  compact neighbourhood, which is
   [weakly locally compact](weakly-locally-compact.md) here; every point lies in
   an open set with compact closure, which is
   [locally relatively compact](locally-relatively-compact.md) here; and the
-  property defined above. Since
-  [locally compact spaces are weakly locally compact](../theorems/locally-compact-implies-weakly-locally-compact.md),
-  [weakly locally compact Hausdorff spaces are regular](../theorems/t2-weakly-locally-compact-implies-regular.md)
-  and
-  [weakly locally compact regular spaces are locally compact](../theorems/regular-weakly-locally-compact-implies-locally-compact.md),
-  the property defined above agrees with weak local compactness for Hausdorff
-  spaces.
+  property defined above. They agree for Hausdorff spaces: a
+  [weakly locally compact Hausdorff space is regular](../theorems/t2-weakly-locally-compact-implies-regular.md),
+  and a
+  [weakly locally compact regular space is locally compact](../theorems/regular-weakly-locally-compact-implies-locally-compact.md),
+  while
+  [locally compact spaces are weakly locally compact](../theorems/locally-compact-implies-weakly-locally-compact.md).
 - Some authors also require locally compact spaces to be Hausdorff.

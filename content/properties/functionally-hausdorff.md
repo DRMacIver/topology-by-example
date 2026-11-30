@@ -38,6 +38,6 @@ $g$.
 ## Conventions
 
 - Some authors call this property *completely Hausdorff*.
-- Some authors call this property *Urysohn*, while others use "Urysohn" for the
-  weaker property that distinct points have open neighbourhoods with disjoint
-  closures, which is [Urysohn](urysohn.md) here.
+- Some authors call this property *Urysohn*; others use "Urysohn" for the weaker
+  property that distinct points have open neighbourhoods with disjoint closures,
+  which is [Urysohn](urysohn.md) here.

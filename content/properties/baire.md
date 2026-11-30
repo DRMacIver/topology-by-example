@@ -42,4 +42,10 @@ nowhere dense. The complement of $\bigcap_{n \in N} G_n$ is
 $\bigcup_{n \in N} (X \setminus G_n)$, which is meagre and so has empty
 interior; hence $\bigcap_{n \in N} G_n$ is dense. $\blacksquare$
 
-So [a nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
+[A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
+
+## Conventions
+
+- The name *Baire space* also denotes the space $\mathbb{N}^{\mathbb{N}}$ of
+  sequences of natural numbers, which is unrelated to the property defined
+  above.

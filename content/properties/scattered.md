@@ -28,6 +28,8 @@ nonempty subset of $X$ has a point isolated in it.
 
 A point $x$ is an *accumulation point* of a set $A$ if every neighbourhood of
 $x$ meets $A \setminus \{x\}$, and $A$ is *dense-in-itself* if every point of
-$A$ is an accumulation point of $A$. Equivalently, then, $X$ is scattered if
-and only if the empty set is its only dense-in-itself subset, since a point of
-$A$ is isolated in $A$ exactly when it is not an accumulation point of $A$.
+$A$ is an accumulation point of $A$.
+
+Equivalently, $X$ is scattered if and only if the empty set is its only
+dense-in-itself subset, since a point of $A$ is isolated in $A$ exactly when it
+is not an accumulation point of $A$.

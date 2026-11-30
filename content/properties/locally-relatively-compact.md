@@ -45,10 +45,10 @@ compact.
 
 ## Conventions
 
-- This property is also called *strongly locally compact*.
-- Some authors call Hausdorff spaces with this property *locally compact*.
-- The phrase "locally compact" is used for three different properties: every
-  point has a compact neighbourhood, which is
+- This property is also called *strongly locally compact*, and some authors
+  call Hausdorff spaces with this property *locally compact*.
+- The phrase "locally compact" has three common meanings: every point has a
+  compact neighbourhood, which is
   [weakly locally compact](weakly-locally-compact.md) here; every point lies in
   an open set with compact closure, the property defined above; and every point
   has a neighbourhood base of compact sets, which is
