@@ -1,0 +1,40 @@
+# space: literals   (D:=direct fact, X:=from construction transfer)
+arens-fort-space: D:~extremally-disconnected D:scattered
+baire-space: X:completely-metrizable
+cofinite-naturals: D:hyperconnected D:~has-isolated-point D:countable
+cofinite-reals: D:hyperconnected D:second-category
+comb-space:
+cone-lexicographic-square: D:~countable-chain-condition
+discrete-naturals:
+discrete-reals:
+double-arrow: D:~countable
+empty-space: D:~second-category
+franklin-rajagopalan-initial: D:scattered D:countably-paracompact
+franklin-rajagopalan-initial-plus-naturals: X:scattered X:countably-paracompact X:~pseudocompact
+franklin-rajagopalan-plank: D:scattered
+franklin-rajagopalan-plus-compactification: X:scattered
+franklin-rajagopalan-point: D:scattered D:~semiregular
+franklin-rajagopalan-power: X:~scattered
+franklin-rajagopalan-power-plus-compactification: X:~scattered
+franklin-rajagopalan-space: D:scattered
+indiscrete-pair:
+k-topology: D:functionally-hausdorff D:~semiregular D:~pseudocompact D:~totally-path-disconnected D:second-category
+left-ray-omega-one: D:hyperconnected D:ultraconnected D:scattered
+lexicographic-square: D:~totally-path-disconnected
+mysior-space: D:~countable-chain-condition D:scattered D:~pseudocompact
+non-urysohn-space: D:semiregular D:scattered D:pseudocompact
+omega-one: D:scattered D:~countable-chain-condition
+omega-one-open-extension: X:hyperconnected X:scattered
+omega-one-power: X:~countable-chain-condition X:~scattered
+omega-one-power-open-extension: X:hyperconnected X:~scattered X:has-isolated-point
+one-point-space: D:second-category
+rational-sequence-compactification: X:scattered
+rational-sequence-topology: D:scattered D:~pseudocompact D:~countably-paracompact
+rationals: D:~has-isolated-point
+sierpinski-space: D:hyperconnected
+sorgenfrey-line: D:second-category
+sorgenfrey-plane: X:~pseudocompact X:~scattered D:second-category D:~countably-paracompact
+stone-cech-naturals: D:extremally-disconnected D:~scattered
+two-limit-sequence: D:~semiregular D:~extremally-disconnected D:scattered
+unit-interval:
+vaughan-space: D:~countable-chain-condition D:scattered
