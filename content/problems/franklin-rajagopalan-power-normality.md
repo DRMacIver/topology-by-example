@@ -15,7 +15,7 @@ lean:
   - declaration: TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
     statement: "The countable power of the Franklin–Rajagopalan space is not completely normal."
 references:
-  - {source: handbook-set-theoretic-topology, locator: "ch. 18 (Przymusiński), Theorem 6.1, p. 814", note: "Zenor and Nagami: a countable product of completely regular spaces with at least two points, all of whose finite subproducts are normal, is normal if and only if it is countably paracompact"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 18 (Przymusiński), Theorem 6.1, p. 814", note: "Zenor and Nagami: a countable product of completely regular spaces all of whose finite subproducts are normal is normal if and only if it is countably paracompact"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, pp. 133–134", note: "the Franklin–Rajagopalan space, and its normality"}
 ---
 ## Statement
@@ -37,7 +37,7 @@ are open sets $U_n \supseteq F_n$ whose closures have empty intersection. A
 countably compact space is countably paracompact: such a sequence has some
 $F_m = \emptyset$, so $U_n = X$ for $n < m$ and $U_n = \emptyset$ for $n \ge m$ will
 do. By a theorem of Zenor and Nagami, a countable product of completely regular
-spaces, each with at least two points, all of whose finite subproducts are normal,
+spaces all of whose finite subproducts are normal
 is normal if and only if it is countably paracompact. Each finite power $X^n$ is
 homeomorphic to a closed subspace of $X^{\mathbb{N}}$ (fix a point in the other
 coordinates), and [closed subspaces of normal spaces are normal](../theorems/closed-subspace-normal.md).

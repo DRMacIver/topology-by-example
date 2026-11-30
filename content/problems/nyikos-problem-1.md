@@ -21,7 +21,7 @@ lean:
   - declaration: TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB
     statement: "If some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact, then some space has the same properties except that it is not weakly locally compact."
   - declaration: TopologyByExample.Slices.S3.exists_realises_open_of_ch
-    statement: "Under the continuum hypothesis, some space has each of the two combinations the problem concerns."
+    statement: "Under the continuum hypothesis, some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact; and some space has the same properties except that it is not weakly locally compact."
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}

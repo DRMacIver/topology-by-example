@@ -25,11 +25,13 @@ We show that $R$ is countable. Let $x \in R$, with $x \in U_i$. Since $U_i$ is o
 in $\mathbb{S}$, there is $b > x$ with $[x, b) \subseteq U_i$. The interval
 $(x, b)$ is open in the Euclidean topology and lies in $U_i$, so
 $(x, b) \subseteq O_i \subseteq \Omega$. So $x$ is a point outside $\Omega$ for
-which some $b > x$ has $(x, b) \subseteq \Omega$. The usual order of $\mathbb{R}$
-is dense, its order topology is the Euclidean topology, and $\mathbb{R}$ is
-separable. By the theorem that
+which some $b > x$ has $(x, b) \subseteq \Omega$. The reverse of the usual order
+of $\mathbb{R}$ is dense, it has the same open intervals as the usual order, so its
+order topology is the Euclidean topology, and $\mathbb{R}$ is separable. In the
+reverse order, $x$ is a point outside $\Omega$ that is the upper end of an interval
+inside $\Omega$. By the theorem that
 [only countably many points outside a set end an interval inside it](../../../theorems/interval-endpoints-countable.md),
-applied to $\Omega$ for the reverse of the usual order, $R$ is countable.
+applied to $\Omega$ for the reverse order, $R$ is countable.
 
 For each $x \in R$ choose $i_x \in J$ with $x \in U_{i_x}$, and let
 $J_0 = J_1 \cup \{i_x : x \in R\}$, a countable set. Every point

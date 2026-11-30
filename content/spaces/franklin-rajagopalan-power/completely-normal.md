@@ -53,5 +53,7 @@ of indices $\beta$ with $P(\beta, u_m) \in U$ for all $m \ge n$.
 
 Let $b_n$ be an upper bound of $W_n$. By the theorem that
 [every countable set of indices of a tower is bounded](../../theorems/tower-countable-sets-bounded.md)
-there is an index $b$ with $b_n < b$ for every $n$. The successor $b + 1$ lies in
-some $W_n$, so $b + 1 \le b_n < b$, a contradiction. $\blacksquare$
+there is an index $b$ with $b_n \le b$ for every $n$. Since $\tau$ has no greatest
+element (see the definition of $X$), $b + 1$ is an index, and it is a successor.
+So it lies in some $W_n$, and $b + 1 \le b_n \le b$, a contradiction.
+$\blacksquare$

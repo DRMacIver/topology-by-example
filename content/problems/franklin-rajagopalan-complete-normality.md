@@ -68,12 +68,13 @@ is normal, and any two disjoint subfamilies of $\mathcal{A}$ can be separated by
 a set of natural numbers: there is $N \subseteq \mathbb{N}$ almost containing every
 member of the first subfamily and almost disjoint from every member of the second.
 
-This gives no contradiction that we could find. In a model with
-$2^{\mathfrak{t}} = \mathfrak{c}$ we found no pair of subfamilies that cannot be
-separated, and no other subspace that fails to be normal. A basic neighbourhood of
-the index $\beta + 1$ consists of $\beta + 1$ and all but finitely many points of
-$E_\beta$, so it contains no smaller index, and the arguments by pressing down that
-work for ordinals do not apply. Conversely, we know of no construction of a model
+This gives no contradiction that we could find. Assuming
+$2^{\mathfrak{t}} = \mathfrak{c}$, we found neither a pair of subfamilies that
+cannot be separated nor any other subspace that fails to be normal. The index
+$\beta + 1$ has a neighbourhood base of sets $B(\beta, \beta + 1, F)$, each
+consisting of $\beta + 1$ and all but finitely many points of $E_\beta$; these
+contain no smaller index, and the arguments by pressing down that work for
+ordinals do not apply. Conversely, we know of no construction of a model
 in which every such pair is separated while $2^{\mathfrak{t}} = \mathfrak{c}$.
 
 ## Why it matters here
