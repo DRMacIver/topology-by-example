@@ -446,3 +446,50 @@ def test_staged_theory_is_checked_with_a_staged_space(content, tmp_path, capsys)
                    "--staging", str(staging), "--wip", str(tmp_path / "wip")]) == 0
     out = capsys.readouterr().out
     assert "WARNING" in out and "delta-implies-not-gamma" in out and (content / "spaces" / "toy-th").is_dir()
+
+
+def test_staged_operator_with_staged_transfers(content, tmp_path, capsys):
+    """A staged operator (staging/theory/<parcel>/operators/) with staged transfer theorems: a staged
+    space constructed with it is checked, its cells settled by the transfers, `remaining` derives its
+    row, and promotion warns that the operator must reach content/ first."""
+    staging = tmp_path / "staging" / "spaces"
+    S.scaffold("toy-coned", "Toy coned", construction="toy-cone(s110)", content=content, staging=staging, wip=None)
+    _write_description(staging / "toy-coned")
+    res = S.check("toy-coned", content=content, staging=staging, with_sources=False)
+    assert not res.promotable  # the operator is unknown so far
+    parcel = tmp_path / "staging" / "theory" / "T1"
+    write(parcel / "operators" / "toy-cone.md",
+          "---\nname: Toy cone\narity: 1\nlean: \"ToyCone {arg1}\"\n---\nSynthetic toy operator.\n")
+    for pid in ("alpha", "beta"):
+        write(parcel / "theorems" / f"toy-cone-{pid}.md",
+              f"---\nname: Toy cone {pid}\nkind: transfer\noperator: toy-cone\nrule: iff-all\nproperty: {pid}\n"
+              "status: proved\n---\nToy.\n")
+    write(parcel / "theorems" / "toy-cone-gamma.md",
+          "---\nname: Toy cone gamma\nkind: transfer\noperator: toy-cone\nclauses:\n  - [result.gamma]\n"
+          "status: proved\n---\nToy.\n")
+    assert "toy-cone" in S.staged_theory(staging, content).operators
+    res = S.check("toy-coned", content=content, staging=staging, with_sources=False)
+    assert res.promotable, (res.blocking, res.open_cells, res.placeholders, res.elsewhere)
+    assert not any("toy-cone" in x for x in res.elsewhere), res.elsewhere
+    assert res.staged_operators == ["toy-cone"]
+    assert set(res.staged_theorems) <= {"toy-cone-alpha", "toy-cone-beta", "toy-cone-gamma"}
+    assert "toy-cone-gamma" in res.staged_theorems
+    # `remaining` derives the row through the staged transfers
+    c = R._load_with_staged_theory(content, staging, tmp_path / "overlay")
+    assert "toy-cone" in c.operators
+    load_staged_spaces(c, staging=staging)
+    (rep,) = R.build_reports(c, R.SourceIndex.build(c, toy_sources()),
+                             [R.content_target(c, "toy-coned", "staged", toy_sources())],
+                             "claimed", R.DEFAULT_CONDITIONS)
+    assert rep.construction == "toy-cone(s110)" and rep.settled == 3
+    assert space_row(c, "toy-coned").values["gamma"] is True
+    # an unexpected entry in a parcel names operators/ among the kinds it may hold
+    write(parcel / "stray.md", "Toy.\n")
+    assert any("operators/" in p for p in S.staged_theory(staging, content).problems)
+    (parcel / "stray.md").unlink()
+    # promotion is not refused, but warns that the operator is staged
+    assert S.main(["toy-coned", "--promote", "--no-sources", "--content", str(content),
+                   "--staging", str(staging), "--wip", str(tmp_path / "wip")]) == 0
+    out = capsys.readouterr().out
+    assert "WARNING" in out and "staged operator(s) toy-cone" in out
+    assert (content / "spaces" / "toy-coned").is_dir()

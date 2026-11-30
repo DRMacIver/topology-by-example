@@ -11,7 +11,7 @@ half-written, and a parcel can commit its progress at any point. Three steps:
     uv run tools/new_space.py <id> --check
         runs the full content check on a copy of content/ with the staged space added (with the
         staged spaces it is built from, recursively, whose problems are listed as not about it, and
-        the staged general theory of staging/theory/<parcel>/{properties,theorems}/*.md and
+        the staged general theory of staging/theory/<parcel>/{properties,theorems,operators}/*.md and
         conditions.yaml additions, likewise)
     uv run tools/new_space.py <id> --promote
         refuses while a space it is built from is still staged (promote that first); otherwise
@@ -221,12 +221,13 @@ def staged_arguments(sid: str, staging: Path = STAGING_DIR, content: Path = CONT
 
 
 #: The kinds of record a theory parcel stages (``staging/theory/<parcel>/<kind>/<id>.md``).
-THEORY_KINDS = ("properties", "theorems")
+THEORY_KINDS = ("properties", "theorems", "operators")
 
 
 def staging_theory_dir(staging: Path = STAGING_DIR) -> Path:
     """Where general theory is prepared: ``staging/theory/<parcel>/``, beside the staged spaces, with
-    ``properties/<id>.md`` and ``theorems/<id>.md`` laid out as in ``content/``, and optionally a
+    ``properties/<id>.md``, ``theorems/<id>.md`` and ``operators/<id>.md`` laid out as in ``content/``,
+    and optionally a
     ``conditions.yaml`` holding only the entries to add to ``content/conditions.yaml``."""
     return Path(staging).parent / "theory"
 
@@ -243,6 +244,10 @@ class StagedTheory:
     @property
     def theorems(self) -> set[str]:
         return {Path(r).stem for r in self.records if r.startswith("theorems/")}
+
+    @property
+    def operators(self) -> set[str]:
+        return {Path(r).stem for r in self.records if r.startswith("operators/")}
 
     def label(self, rel: str) -> str:
         """The staged file's path from the repository root (for messages)."""
@@ -348,6 +353,26 @@ def staged_theorems_used(c, sid: str, staged: set[str]) -> list[str]:
     return sorted(used)
 
 
+def staged_operators_used(c, sid: str, staged: set[str]) -> list[str]:
+    """The staged operators ``sid`` is constructed with, directly or through the (staged) spaces it
+    is built from."""
+    used: set[str] = set()
+    seen: set[str] = set()
+
+    def visit(s: str) -> None:
+        if s in seen or s not in c.spaces:
+            return
+        seen.add(s)
+        sp = c.spaces[s]
+        if sp.operator in staged:
+            used.add(sp.operator)
+        for a in sp.args:
+            visit(a)
+
+    visit(sid)
+    return sorted(used)
+
+
 def lean_stub(sid: str, name: str, lean_type: str | None, family: bool = False) -> str:
     n = lean_name(sid)
     plain = re.sub(r"\$([^$]*)\$", r"`\1`", name)
@@ -438,6 +463,8 @@ class CheckResult:
     info: list[str] = field(default_factory=list)
     #: staged theorems (staging/theory/) the space's derived row uses: it needs them in content/
     staged_theorems: list[str] = field(default_factory=list)
+    #: staged operators (staging/theory/) its construction uses: they must reach content/ first
+    staged_operators: list[str] = field(default_factory=list)
 
     @property
     def promotable(self) -> bool:
@@ -519,6 +546,7 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
             res.blocking = [x for x in res.blocking if x not in unsettled]
             if theory.records:
                 res.staged_theorems = staged_theorems_used(c, sid, theory.theorems)
+                res.staged_operators = staged_operators_used(c, sid, theory.operators)
     return res
 
 
@@ -638,6 +666,10 @@ def main(argv: list[str] | None = None) -> int:
         if res.staged_theorems:
             print(f"WARNING: the row of {args.id} uses staged theorem(s) {', '.join(res.staged_theorems)} "
                   "(staging/theory/): in content/ its cells need them promoted too (the integrator's job)")
+        if res.staged_operators:
+            print(f"WARNING: {args.id} is constructed with staged operator(s) {', '.join(res.staged_operators)} "
+                  "(staging/theory/): promote the operator(s) into content/operators/ first, with their "
+                  "transfer theorems (the integrator's job)")
         if not res.promotable:
             print(f"{args.id}: not ready to promote" if args.promote else f"{args.id}: in progress")
             return 1 if args.promote else 0
