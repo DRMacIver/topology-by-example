@@ -14,6 +14,7 @@ from study_fixtures import forms
 
 from topology_by_example.content import (
     ConditionalResult,
+    Derivation,
     ProblemLean,
     all_facts,
     evaluate,
@@ -25,6 +26,7 @@ from topology_by_example.content import (
     iter_records,
     load_content,
     parse_expr,
+    propagate,
     space_row,
     validate_content,
 )
@@ -97,6 +99,80 @@ def test_status_is_weakest_dependency(toy):
     row = evaluate(toy, parse_expr("sum(top, s011)"))
     assert row.derivations["gamma"].status == "claimed"
     assert row.derivations["beta"].status == "proved"
+
+
+def _fact(value: bool, status: str = "lean") -> Derivation:
+    return Derivation(value, status, recorded=True)
+
+
+def _imp(tid: str, status: str, *lits: tuple[str, bool]) -> tuple:
+    """A ground clause about the subject x: the disjunction of the literals."""
+    return (tid, status, tuple(("x", p, v) for p, v in lits))
+
+
+def test_preferred_derivation_is_shallowest():
+    facts = {("x", "a"): _fact(True)}
+    clauses = [
+        _imp("a-b", "lean", ("a", False), ("b", True)),
+        _imp("a-c", "lean", ("a", False), ("c", True)),
+        # "aa-..." sorts first, but its route a -> b -> d is deeper than a -> d
+        _imp("aa-b-d", "lean", ("b", False), ("d", True)),
+        _imp("z-a-d", "lean", ("a", False), ("d", True)),
+        _imp("c-e", "lean", ("c", False), ("e", True)),
+    ]
+    known, problems = propagate(facts, clauses)
+    assert problems == []
+    assert known[("x", "d")].theorem == "z-a-d" and known[("x", "d")].premises == (("x", "a", True),)
+    # the result is independent of the order of the clauses
+    assert propagate(facts, list(reversed(clauses)))[0] == known
+
+
+def test_preferred_derivation_avoids_secondary_premises():
+    facts = {("x", "m"): _fact(False), ("x", "s"): _fact(False)}
+    clauses = [
+        # both refute p by contraposition at depth 1: "a-..." through the secondary s, "z-..." through m
+        _imp("a-p-s", "lean", ("p", False), ("s", True)),
+        _imp("z-p-m", "lean", ("p", False), ("m", True)),
+    ]
+    known, _ = propagate(facts, clauses, secondary={"s"})
+    assert known[("x", "p")].theorem == "z-p-m"
+    # with no secondary properties the theorem id decides
+    assert propagate(facts, clauses)[0][("x", "p")].theorem == "a-p-s"
+    # then fewer premises
+    facts2 = {("x", "m"): _fact(True), ("x", "n"): _fact(True)}
+    clauses2 = [_imp("a-mn-p", "lean", ("m", False), ("n", False), ("p", True)),
+                _imp("z-m-p", "lean", ("m", False), ("p", True))]
+    assert propagate(facts2, clauses2)[0][("x", "p")].theorem == "z-m-p"
+
+
+def test_preferred_derivation_has_best_status():
+    facts = {("x", "a"): _fact(True), ("x", "b"): _fact(True, "claimed")}
+    clauses = [
+        # shallow but claimed: b is claimed
+        _imp("b-d", "lean", ("b", False), ("d", True)),
+        # deeper, but Lean-verified throughout: a -> c -> d
+        _imp("a-c", "lean", ("a", False), ("c", True)),
+        _imp("c-d", "lean", ("c", False), ("d", True)),
+        # a proved theorem from a Lean-verified fact: proved
+        _imp("a-e", "proved", ("a", False), ("e", True)),
+        _imp("e-f", "lean", ("e", False), ("f", True)),
+        _imp("b-f", "lean", ("b", False), ("f", True)),
+    ]
+    known, _ = propagate(facts, clauses)
+    assert known[("x", "d")].theorem == "c-d" and known[("x", "d")].status == "lean"
+    # where no route is Lean-verified, the best status wins (proved beats claimed, though deeper)
+    assert known[("x", "f")].theorem == "e-f" and known[("x", "f")].status == "proved"
+    # facts are kept as given, even where a theorem would give a better status
+    assert propagate({**facts, ("x", "d"): _fact(True, "claimed")}, clauses)[0][("x", "d")].asserted
+
+
+def test_preferred_derivation_keeps_values_and_contradictions():
+    facts = {("x", "a"): _fact(True), ("x", "b"): _fact(True)}
+    clauses = [_imp("a-c", "lean", ("a", False), ("c", True)),
+               _imp("b-not-c", "lean", ("b", False), ("c", False))]
+    known, problems = propagate(facts, clauses)
+    assert known[("x", "c")].value is True and known[("x", "c")].theorem == "a-c"
+    assert problems == ["b-not-c is violated by x:b, x:c"]
 
 
 def test_evaluate_unknown(toy, copy):

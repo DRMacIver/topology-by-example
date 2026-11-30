@@ -470,3 +470,13 @@ def test_holding_directory_is_not_presented(built):
     assert not any(p.startswith("lean/Wip/") for p in pages)
     assert not any(m.name.startswith("TopologyByExample.Wip.") for m in built.site.lean_modules)
     assert "Wip" not in pages["lean/index.html"]
+
+
+def test_reasons_prefer_short_derivations_through_main_properties(built):
+    """A value's reason is the last step of its preferred derivation (shallowest, then through main
+    properties), not of whichever theorem happens to come first."""
+    lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
+    assert '<a href="#p-second-countable">Because it is not separable</a>' in lex
+    for sid in ("omega-one-open-extension", "omega-one-power-open-extension"):
+        page = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
+        assert '<a href="#p-metrizable">Because it is not Hausdorff</a>' in page, sid

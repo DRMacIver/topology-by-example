@@ -146,7 +146,12 @@ theorem: the argument spaces, with the side conditions the step uses). A side co
 premise about the same space implies (its `implied_by`, see "Side conditions") is left out of this short
 reason, though the full derivation still lists it; one that is not implied joins with "and" ("is
 nonempty and separable"), "but" being kept for the contrast between properties that hold and
-properties that fail. Subjects with the
+properties that fail. Where several derivations give a value, the one shown is chosen by status,
+then depth, then premises: a value has the best status any of its derivations has (it is
+Lean-verified if one derivation is entirely Lean-verified), and among the derivations with that
+status the shallowest (fewest steps back to directly proved values, of main or secondary properties,
+and the values of a construction's arguments), then one whose last step has the fewest premises about secondary properties, then
+the fewest premises, then the theorem id. Subjects with the
 same premises share a plural clause ("$X$ and $Y$ are compact"). Values proved directly or
 independent of ZFC read "proved directly".
 
