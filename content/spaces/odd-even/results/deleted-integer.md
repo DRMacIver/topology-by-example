@@ -17,8 +17,8 @@ the interval $(0, 1)$ with the indiscrete topology.
 These sets form a topology: they are the sets $q^{-1}(W)$ with $W \subseteq \mathbb{Z}$, where
 $q(x) = \lfloor x \rfloor$, and preimages commute with unions and intersections.
 
-Write $\{x\} = x - \lfloor x \rfloor$ for the fractional part. For $x \notin \mathbb{Z}$ we have
-$0 < \{x\} < 1$, so $h(x) = (\lfloor x \rfloor, \{x\})$ maps $\mathbb{R} \setminus \mathbb{Z}$ to
+Write $f(x) = x - \lfloor x \rfloor$ for the fractional part. For $x \notin \mathbb{Z}$ we have
+$0 < f(x) < 1$, so $h(x) = (\lfloor x \rfloor, f(x))$ maps $\mathbb{R} \setminus \mathbb{Z}$ to
 $\mathbb{Z} \times I$. It is a bijection, with inverse $(n, t) \mapsto n + t$: the number $n + t$
 with $0 < t < 1$ is not an integer, its integer part is $n$ and its fractional part is $t$.
 

@@ -34,12 +34,15 @@ ideals carries the cofinite topology on a countably infinite set, and $(0)$ is a
 its closure is the whole space.
 
 Everything about the space comes from the generic point and the closed points $(p)$. Every
-nonempty open set contains $(0)$, so the space is hyperconnected, locally path connected and a
-Baire space. It is compact, since every nonempty open set has finite complement, and second
-countable, since the countably many sets $D(n)$ form a base. It is T₀, but not T₁: the point $(0)$
-is not closed. Two closed points $(2)$ and $(3)$ have no disjoint neighbourhoods, since every
-neighbourhood of either contains $(0)$, so the space is not normal. No point is isolated.
+nonempty open set contains $(0)$, so the space is [hyperconnected](hyperconnected.md),
+[locally path connected](locally-path-connected.md) and a [Baire space](baire.md). It is
+[compact](compact.md), since every nonempty open set has finite complement, and
+[second countable](second-countable.md), since the countably many sets $D(n)$ form a base. It is
+[T₀](t0.md), but not T₁: the point $(0)$ is not closed. Two closed points $(2)$ and $(3)$ have no
+disjoint neighbourhoods, since every neighbourhood of either contains $(0)$, so the space is
+[not normal](normal.md). It has [no isolated point](has-isolated-point.md).
 
-Adding the generic point to the cofinite topology on a countably infinite set is not the
-[closed extension](../../operators/closed-extension.md) of that space: in a closed extension the
-added point is open, while here $\{(0)\}$ is not open, its complement being infinite.
+The generic point lies in every nonempty open set, as the added point of a
+[closed extension](../../operators/closed-extension.md) does, but the space is not the closed
+extension of the cofinite topology on a countably infinite set: the added point of a closed
+extension is open, while $\{(0)\}$ is not open, its complement being infinite.

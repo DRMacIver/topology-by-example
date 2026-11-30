@@ -34,8 +34,7 @@ It is [compact](compact.md), since the only open set containing $-1$ is the whol
 
 Yet it is [not completely normal](completely-normal.md): the two zeros are separated but cannot be
 separated by open sets, since every open set containing either contains $1$. So a compact
-hyperconnected normal space
-need not be completely normal.
+hyperconnected normal space need not be completely normal.
 
 Being [Alexandrov](alexandrov.md) and [countable](countable.md), it is second countable, since
 [Alexandrov spaces are first countable](../../theorems/alexandrov-implies-first-countable.md) and

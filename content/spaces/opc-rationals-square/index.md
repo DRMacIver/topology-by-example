@@ -17,9 +17,11 @@ The space is the product $\mathbb{Q}^* \times \mathbb{Q}^*$ of the
 
 ## Description
 
-The factor $\mathbb{Q}^*$ is compact and T₁ but not Hausdorff, and every neighbourhood of its
-point $\infty$ is dense. The square inherits compactness and the T₁ property, and every
-neighbourhood of the corner $(\infty, \infty)$ contains a product of two dense sets, so it is
-dense as well. Hence the only regular open set containing $(\infty, \infty)$ is the whole space,
-and the square is not semiregular. The square is countable but, like $\mathbb{Q}^*$, not first
+The factor $\mathbb{Q}^*$ is compact and T₁ but not Hausdorff, and
+[every neighbourhood of its point $\infty$ is dense](../opc-rationals/results/neighbourhoods-of-infinity-dense.md).
+The square is [compact](../../theorems/product-compact.md) and
+[T₁](../../theorems/product-t1.md), as a product of compact T₁ spaces. Every neighbourhood of the
+corner $(\infty, \infty)$ contains a product of two dense sets, so it is dense as well. Hence the
+only regular open set containing $(\infty, \infty)$ is the whole space, and the square is
+[not semiregular](semiregular.md). The square is countable but, like $\mathbb{Q}^*$, not first
 countable.

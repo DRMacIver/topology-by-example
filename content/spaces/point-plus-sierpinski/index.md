@@ -32,6 +32,6 @@ open sets, and not discrete, since $\{0\}$ is not open. So a finite T₀ space c
 disconnected without being connected or discrete. It is
 [scattered](../../theorems/sum-scattered.md) and
 [normal](../../theorems/sum-normal.md), but
-[not semiregular](../../theorems/sum-semiregular.md): the only open set of the Sierpiński space
-whose closure has interior equal to itself, other than $\emptyset$, is $\{0, 1\}$, so no such set
-lies inside the neighbourhood $\{1\}$ of $1$.
+[not semiregular](../../theorems/sum-semiregular.md). A set is *regular open* if it is the
+interior of its closure. The only nonempty regular open set meeting the Sierpiński summand is
+$\{0, 1\}$, so no regular open set containing $1$ lies inside the neighbourhood $\{1\}$ of $1$.

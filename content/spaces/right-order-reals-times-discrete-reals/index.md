@@ -18,8 +18,8 @@ Let $R$ be the real line with the
 [right order topology](../right-order-reals/index.md), whose open sets are $\emptyset$,
 $\mathbb{R}$ and the rays $(a, \infty)$, and let $D$ be an
 [uncountable discrete space](../discrete-reals/index.md), for instance the real line with the
-discrete topology. The space is the product $R \times D$. Each layer $R \times \{d\}$ is open and
-closed and is a copy of $R$, so the space is the disjoint sum of uncountably many copies of $R$.
+discrete topology. The space is the product $R \times D$. Each layer $R \times \{d\}$ is open and closed and is a
+copy of $R$, so the space is the disjoint sum of uncountably many copies of $R$.
 
 ## Description
 

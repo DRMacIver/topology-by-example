@@ -21,15 +21,21 @@ with its usual topology, and the only neighbourhood of the *focal point* $p$ is 
 ## Description
 
 Everything happens at the focal point. Every sequence converges to $p$, since its only
-neighbourhood is the whole space, and every open cover contains the whole space; so the space is
-compact and sequentially compact. The point $p$ is closed and lies in the closure of every
-nonempty set, so any two nonempty closed sets meet at $p$: the space is ultraconnected, and
-normal for that reason, but not regular, since $p$ and a rational $q$ have no disjoint
-neighbourhoods. It keeps the countability of $\mathbb{Q}$: it is second countable.
+neighbourhood is the whole space, and every open cover contains the whole space. So the space is
+[compact](../../theorems/open-extension-compact.md) and
+[sequentially compact](../../theorems/open-extension-sequentially-compact.md). The point $p$ is
+closed and lies in the closure of every nonempty set, so any two nonempty closed sets meet at $p$:
+the space is [ultraconnected](../../theorems/open-extension-ultraconnected.md), and
+[normal](../../theorems/open-extension-normal.md) for that reason, but
+[not regular](../../theorems/open-extension-not-regular.md), since $p$ and a rational $q$ have no
+disjoint neighbourhoods. It keeps the countability of $\mathbb{Q}$: it is
+[second countable](../../theorems/open-extension-second-countable.md).
 
-Away from $p$ the space is the totally disconnected $\mathbb{Q}$, yet the whole space is path
-connected through $p$. It is semiregular: a regular open subset of $\mathbb{Q}$ that is not dense
-stays regular open in $\mathbb{Q}^{\triangledown}$, and these sets, together with the whole
-space, form a base. The two-point indiscrete space shows that the open extension of a
-semiregular space need not be semiregular; for $\mathbb{Q}$, which is regular and not
-hyperconnected, it is.
+Away from $p$ the space is the totally disconnected $\mathbb{Q}$, yet the whole space is
+[path connected](../../theorems/open-extension-path-connected.md) through $p$. It is
+[semiregular](../../theorems/open-extension-semiregular.md): a regular open subset of $\mathbb{Q}$
+that is not dense stays regular open in $\mathbb{Q}^{\triangledown}$, and these sets, together
+with the whole space, form a base. The open extension of the
+[two-point indiscrete space](../indiscrete-pair-open-extension/index.md) is not semiregular, so
+the open extension of a semiregular space need not be semiregular; for $\mathbb{Q}$, which is
+regular and not hyperconnected, it is.

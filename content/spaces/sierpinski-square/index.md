@@ -14,7 +14,7 @@ forms:
 ---
 ## Definition
 
-The product $S \times S$ of [Sierpiński space](../sierpinski-space/index.md)
+The space is the product $S \times S$ of [Sierpiński space](../sierpinski-space/index.md)
 $S = \{0, 1\}$, whose open sets are $\emptyset$, $\{1\}$ and $S$, with itself. It has four
 points, $(0, 0)$, $(0, 1)$, $(1, 0)$ and $(1, 1)$, and its open sets are $\emptyset$,
 $\{(1, 1)\}$, $\{(1, 1), (0, 1)\}$, $\{(1, 1), (1, 0)\}$, $\{(1, 1), (0, 1), (1, 0)\}$ and the

@@ -35,11 +35,11 @@ compact, since
 So a σ-compact metrizable space need not be weakly locally compact.
 
 By a theorem of Sierpiński, every countable metrizable space without isolated points
-is homeomorphic to $\mathbb{Q}$. Two such spaces are the integers with the topology
-whose base is the arithmetic progressions $a + k\mathbb{Z}$, $k \neq 0$, and the
-integers with the $p$-adic metric $d(m, n) = p^{-v}$, where $p$ is a prime and $p^v$
-is the largest power of $p$ dividing $m - n \neq 0$. In both, every nonempty open set
-is infinite. The first is metrizable since
+is homeomorphic to $\mathbb{Q}$. Two examples are the integers with the topology whose
+base is the arithmetic progressions $a + k\mathbb{Z}$ with $k \neq 0$, and the integers
+with the $p$-adic metric $d(m, n) = p^{-v}$, where $p$ is a prime and $p^v$ is the
+largest power of $p$ dividing $m - n \neq 0$. In both, every nonempty open set is
+infinite. The first is metrizable since
 [regular second countable Hausdorff spaces are metrizable](../../theorems/regular-t2-second-countable-implies-metrizable.md):
 there are countably many progressions; two progressions $a + k\mathbb{Z}$ and
 $b + k\mathbb{Z}$ with $k$ not dividing $b - a$ are disjoint; and each progression is

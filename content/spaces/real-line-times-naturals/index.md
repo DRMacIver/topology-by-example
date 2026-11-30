@@ -14,7 +14,7 @@ forms:
 ---
 ## Definition
 
-The product $\mathbb{R} \times \mathbb{N}$ of the [real line](../real-line/index.md) with the
+The space is the product $\mathbb{R} \times \mathbb{N}$ of the [real line](../real-line/index.md) with the
 [countably infinite discrete space](../discrete-naturals/index.md) $\mathbb{N}$. Each layer
 $\mathbb{R} \times \{n\}$ is open and closed and is a copy of the real line, and a set is open
 exactly when it meets every layer in an open set. So the space is the disjoint sum of countably

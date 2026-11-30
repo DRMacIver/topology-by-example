@@ -5,7 +5,8 @@ lean: TopologyByExample.SierpinskiSquare.not_completelyNormalSpace
 ---
 Let $A = \{(1, 0)\}$ and $B = \{(0, 1)\}$. A point lies in the closure of $\{p\}$ exactly when every
 open set containing it contains $p$. The open sets are
-[the upper sets for the coordinatewise order](results/diamond-poset.md), so the closure of $\{p\}$ is the set of points below $p$. Hence
+[the upper sets for the coordinatewise order](results/diamond-poset.md), so the closure of
+$\{p\}$ is the set of points below $p$. Hence
 $\overline{A} = \{(1, 0), (0, 0)\}$ and $\overline{B} = \{(0, 1), (0, 0)\}$, so
 $\overline{A} \cap B = \emptyset$ and $A \cap \overline{B} = \emptyset$: the sets $A$ and $B$ are
 [separated](../../properties/completely-normal.md).

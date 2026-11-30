@@ -25,12 +25,12 @@ $\{0, 1\}$. The **nested interval topology** is the product $N \times Y$: its no
 are the whole space and the sets $\{0, 1, \dots, n\} \times Y$, an increasing sequence of nested
 open sets. Everything below holds for every such $Y$.
 
-Classically the space is the interval $(0, 1)$ whose open sets are $\emptyset$, $(0, 1)$ and the
-intervals $U_n = (0, 1 - 1/n)$ for $n \ge 2$. The intervals $[1 - 1/n, 1 - 1/(n + 1))$ for
+The topology is classically described on the interval $(0, 1)$: its open sets are $\emptyset$,
+$(0, 1)$ and the intervals $U_n = (0, 1 - 1/n)$ for $n \ge 2$. The intervals $[1 - 1/n, 1 - 1/(n + 1))$ for
 $n \ge 2$, together with $(0, 1/2)$, cut $(0, 1)$ into countably many blocks, each with the
 cardinality of the continuum, and $U_{n+2}$ is the union of the first $n + 1$ of them. So the
 classical space is $N \times Y$ with $Y$ the interval $(0, 1)$ with the indiscrete topology:
-[the two are homeomorphic](results/interval-description.md).
+[the two spaces are homeomorphic](results/interval-description.md).
 
 ## Description
 

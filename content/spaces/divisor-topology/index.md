@@ -26,7 +26,8 @@ smallest open set containing $n$; so an open set $U$ is the union of the sets $U
 and the sets $U_n$ form a base.
 
 In the order of $X$ by divisibility, the open sets are exactly the lower sets: the sets that
-contain everything below each of their elements.
+contain everything below each of their elements. So the topology is the Alexandrov topology of
+the divisibility order, with the lower sets as the open sets.
 
 ## Description
 
@@ -43,7 +44,8 @@ Every intersection of open sets is open, so the space is [Alexandrov](alexandrov
 [countable](countable.md) it is second countable, since
 [countable first countable spaces are second countable](../../theorems/countable-first-countable-implies-second-countable.md)
 and [Alexandrov spaces are first countable](../../theorems/alexandrov-implies-first-countable.md).
-It is [scattered](scattered.md). It is normal but [not completely normal](completely-normal.md), since $4$ and $6$ share the divisor $2$, and
+It is [scattered](scattered.md). It is normal but
+[not completely normal](completely-normal.md), since $4$ and $6$ share the divisor $2$, and it is
 [not semiregular](semiregular.md).
 
 Being Alexandrov, the space is weakly locally compact, since
@@ -54,5 +56,5 @@ contains all even numbers, so the space is
 [not locally relatively compact](locally-relatively-compact.md). It is
 [not countably paracompact](countably-paracompact.md): the countable cover by the sets $U_n$ has
 no locally finite open refinement, since every open set containing an even number contains $2$.
-So it is neither paracompact nor countably compact, though
-[countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).
+So it is neither paracompact nor countably compact, although it is
+Lindelöf, since [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).
