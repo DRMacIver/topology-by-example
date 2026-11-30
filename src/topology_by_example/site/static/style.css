@@ -338,6 +338,36 @@ ul.open-list p { margin: 0.2rem 0; }
 ul.open-list li.open-row { font-family: var(--sans); font-size: 0.9rem; }
 li:target, ul.occ-list > li:target { background: var(--target); }
 details.uses-list summary { cursor: pointer; font-family: var(--sans); font-size: 0.92rem; color: var(--accent); }
+ul.imp-list.results p { margin: 0.1rem 0; }
+ul.imp-list ol.chain li { border: none; padding: 0; margin: 0.1rem 0; }
+ul.imp-list.results .result-so { color: var(--muted); font-size: 0.95rem; }
+
+/* ----- a study's properties by strength: the diagram of implications (inline SVG; dag.py) */
+
+section.hierarchy > p { max-width: var(--measure); }
+figure.dag { margin: 0.8rem 0 0.6rem; }
+/* the diagram keeps at least three quarters of its size (its text stays legible); narrower
+   screens scroll it sideways inside its own box */
+.dag-scroll { overflow-x: auto; max-width: 100%; }
+svg.dag-svg { display: block; width: 100%; height: auto; max-width: var(--dag-w); min-width: calc(var(--dag-w) * 0.75);
+  font-family: var(--sans); font-size: 14px; }
+.dag-node rect { fill: var(--surface); stroke: var(--rule-strong); stroke-width: 1; }
+.dag-node text { fill: var(--fg); }
+.dag-node.dag-isolated rect { stroke-dasharray: 4 3; }
+a.dag-node:hover rect, a.dag-node:focus-visible rect { fill: var(--surface-2); stroke: var(--accent); stroke-width: 2; }
+a.dag-node:hover text { fill: var(--accent); }
+.dag-edge .dag-line { fill: none; stroke: var(--muted); stroke-width: 1.4; }
+.dag-edge .dag-head { fill: var(--muted); }
+.dag-edge .dag-hit { fill: none; stroke: transparent; stroke-width: 14; pointer-events: stroke; }
+.dag-edge.dag-chain .dag-line { stroke-dasharray: 5 4; }
+.dag-edge.dag-pending { opacity: 0.55; }
+a.dag-edge:hover .dag-line, a.dag-edge:focus-visible .dag-line { stroke: var(--accent); stroke-width: 2.6; }
+a.dag-edge:hover .dag-head, a.dag-edge:focus-visible .dag-head { fill: var(--accent); }
+a.dag-edge:focus-visible .dag-hit { stroke: var(--focus); stroke-opacity: 0.35; }
+svg.dag-svg a:focus-visible { outline: none; }
+.dag-note { font-size: 0.95rem; }
+details.dag-list summary { cursor: pointer; font-family: var(--sans); font-size: 0.92rem; color: var(--accent); }
+details.dag-list ul.imp-list { margin-top: 0.4rem; }
 
 /* ----- the front page */
 

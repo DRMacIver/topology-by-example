@@ -55,17 +55,7 @@
 
   {{ nv_legend(ss.open, ss.occurring_expected or ss.impossible_expected) }}
 
-  <section class="impossible" aria-labelledby="imp-{{ sid }}">
-    <{{ hx }} id="imp-{{ sid }}">Impossible combinations</{{ hx }}>
-    <p>No space has {% if st.impossible|length == 1 %}this combination{% else %}any of these {{ st.impossible|length }} combinations{% endif %} of properties. <strong>Every combination of all
-    {{ st.n }} properties other than the {{ ss.occurring_all }} that occur{% if ss.open %}{{ "," if ss.independent else " and" }} the {{ ss.open|words }} open one{{ "s" if ss.open != 1 }}{% endif %}{% if ss.independent %} and the {{ ss.independent|words }} independent of ZFC{% endif %}
-    contains {{ "it" if st.impossible|length == 1 else "one of them" }}</strong>: together they rule out the other {{ ss.ruled_out }} of the {{ ss.total }}.</p>
-    <ul class="imp-list">
-    {% for x in st.impossible %}
-      <li id="x-{{ sid }}-{{ x.key }}"><span class="combo">{{ site.combination_phrase(x.literals) }}</span>{% if x.verified or site.drafts %}: {{ site.justification_html(x, root) }}{% if not x.verified %} {{ site.mark_html("expected") }}{% endif %}{% else %}: {{ site.mark_html("expected") }}{{ site.awaiting_html(x.awaiting) }}{% endif %}</li>
-    {% endfor %}
-    </ul>
-  </section>
+  {{ impossible_results(sid, h) }}
 
   <section class="occurring" aria-labelledby="occ-{{ sid }}">
     <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations that occur</{{ hx }}>
@@ -304,4 +294,77 @@ Each answer is checked individually; the decision procedure as a whole is not ye
   {% if next %}<a class="next" href="{{ root }}{{ site.href(kind, next) }}" rel="next"><span class="pn-label">Next {{ what }}</span> {{ site.name(kind, next) }}</a>{% endif %}
 </nav>
 {% endif %}
+{% endmacro %}
+
+{# One implication between single properties, or a minimal impossible combination with several
+   hypotheses, as the result that rules it out: a theorem by its name, or the statement proved by a
+   chain of theorems (whose theorems ``result_chain`` lists in order). #}
+{% macro result_statement(x) %}
+{%- if x.verified or site.drafts -%}
+{%- if x.theorems|length == 1 -%}{{ site.theorem_ref(x.theorems[0], root) }}{%- else -%}{{ site.clause_statement_html(x.literals) }}, by {{ x.theorems|length|words }} theorems together:{%- endif -%}
+{%- if not x.verified %} {{ site.mark_html("expected") }}{% endif -%}
+{%- else -%}{{ site.clause_statement_html(x.literals) }}. {{ site.mark_html("expected") }}{{ site.awaiting_html(x.awaiting) }}{%- endif -%}
+{% endmacro %}
+{% macro result_chain(x) %}{% if x.theorems|length > 1 and (x.verified or site.drafts) %}<ol class="chain">{% for t in x.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ol>{% endif %}{% endmacro %}
+
+{# A study's properties by strength: the implications between single properties as a diagram
+   (an inline SVG computed at build time), with the same implications as a list beneath. #}
+{% macro hierarchy(sid, h=2) %}
+{% set s = site.c.slices[sid] %}
+{% set hy = site.hierarchy(sid, root) %}
+{% set hx = "h" ~ h %}
+<section class="hierarchy" aria-labelledby="props-h">
+  <{{ hx }} id="props-h">{% if hy.drawn %}The properties by strength{% else %}Properties{% endif %}</{{ hx }}>
+  {% if hy.drawn %}
+  <p>An arrow from one property to another means that every space with the first has the second{% if hy.drawn|selectattr("chain")|list %}; a dashed arrow is proved by way of other properties{% endif %}.</p>
+  <figure class="dag"><div class="dag-scroll">{{ hy.svg }}</div></figure>
+  {% if hy.isolated %}<p class="dag-note">{% for p in hy.isolated %}{{ site.link("property", p, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %} {{ "neither implies nor follows" if hy.isolated|length == 1 else "neither imply nor follow" }} from any single one of the others.</p>{% endif %}
+  {% if hy.redundant %}<p class="dag-note">Also proved directly, though {{ "it follows" if hy.redundant|length == 1 else "they follow" }} from the arrows: {% for x in hy.redundant %}<a href="#x-{{ sid }}-{{ x.key }}">{{ site.clause_statement_html(x.view.literals) }}</a>{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+  <details class="dag-list" id="implications-{{ sid }}">
+    <summary>Show these implications as a list</summary>
+    <ul class="imp-list">
+    {% for x in hy.implications %}
+      <li id="x-{{ sid }}-{{ x.key }}">{{ result_statement(x.view) }}{% if x.redundant %} (this also follows from the others){% endif %}{{ result_chain(x.view) }}</li>
+    {% endfor %}
+    </ul>
+  </details>
+  {% else %}
+  <ol>{% for p in s.properties %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ol>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{# A study's minimal impossible combinations other than the implications between single
+   properties (which ``hierarchy`` draws): each a result in its own right. #}
+{% macro impossible_results(sid, h=2) %}
+{% set st = site.studies[sid] %}
+{% set ss = site.study_summary(sid) %}
+{% set hy = site.hierarchy(sid, root) %}
+{% set hx = "h" ~ h %}
+{% set others %}{{ st.n }} properties other than the {{ ss.occurring_all }} that occur{% if ss.open %}{{ "," if ss.independent else " and" }} the {{ ss.open|words }} open one{{ "s" if ss.open != 1 }}{% endif %}{% if ss.independent %} and the {{ ss.independent|words }} independent of ZFC{% endif %}{% endset %}
+<section class="impossible" aria-labelledby="imp-{{ sid }}">
+  {% if hy.implications %}
+  <{{ hx }} id="imp-{{ sid }}">{% if hy.results %}Results combining several properties{% else %}Impossible combinations{% endif %}</{{ hx }}>
+  {% if hy.results %}
+  <p>Beyond the implications between single properties in <a href="#props-h">the diagram above</a>, {{ "this result rules" if hy.results|length == 1 else "each of these " ~ (hy.results|length|words) ~ " results rules" }} out a combination of several properties.
+  <strong>Every combination of all {{ others }} either has a property but lacks one that an arrow of the diagram says it implies, or is ruled out by one of these results</strong>: together they rule out the other {{ ss.ruled_out }} of the {{ ss.total }}.</p>
+  <ul class="imp-list results">
+  {% for x in hy.results %}
+    <li id="x-{{ sid }}-{{ x.key }}"><p class="result-statement">{{ result_statement(x) }}</p>{{ result_chain(x) }}<p class="result-so">So {{ site.consequence_html(x.literals) }}.</p></li>
+  {% endfor %}
+  </ul>
+  {% else %}
+  <p><strong>Every combination of all {{ others }} has a property but lacks one that an arrow of <a href="#props-h">the diagram above</a> says it implies</strong>: the implications rule out the other {{ ss.ruled_out }} of the {{ ss.total }}.</p>
+  {% endif %}
+  {% else %}
+  <{{ hx }} id="imp-{{ sid }}">Impossible combinations</{{ hx }}>
+  <p>No space has {% if st.impossible|length == 1 %}this combination{% else %}any of these {{ st.impossible|length }} combinations{% endif %} of properties. <strong>Every combination of all
+  {{ others }} contains {{ "it" if st.impossible|length == 1 else "one of them" }}</strong>: together they rule out the other {{ ss.ruled_out }} of the {{ ss.total }}.</p>
+  <ul class="imp-list">
+  {% for x in st.impossible %}
+    <li id="x-{{ sid }}-{{ x.key }}"><span class="combo">{{ site.combination_phrase(x.literals) }}</span>{% if x.verified or site.drafts %}: {{ site.justification_html(x, root) }}{% if not x.verified %} {{ site.mark_html("expected") }}{% endif %}{% else %}: {{ site.mark_html("expected") }}{{ site.awaiting_html(x.awaiting) }}{% endif %}</li>
+  {% endfor %}
+  </ul>
+  {% endif %}
+</section>
 {% endmacro %}

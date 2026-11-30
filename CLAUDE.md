@@ -464,6 +464,19 @@ table, and its theorems grouped by kind; previous/next between studies. **Listin
 built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
 filter box (`.list-filter`, items `data-filter`, groups `data-filter-group`) that shows everything without a script.
 
+**The properties by strength.** A study's minimal impossible combinations of the form "A but not B" are the
+implications between single properties: the study page draws them, right after the introduction, as a diagram
+(`site/hierarchy.py` picks them; `site/dag.py` lays them out at build time, Sugiyama-style, and emits inline SVG: no
+script, no external library, colours from the CSS variables). It draws the transitive reduction (an implication that
+follows from others is named beneath as "also proved directly"); a chain of theorems is a dashed arrow; boxes link to
+property pages, arrows to theorem pages (a chain to its list entry); labels are plain text (`Site.plain`), since
+MathJax cannot typeset SVG text. Rows or columns are chosen per diagram (`direction="auto"`); a diagram keeps at least
+three quarters of its size and scrolls sideways in its own box on a phone. A collapsed `<details>` beneath lists the same
+implications with their "See it in Lean" links and carries their `#x-<study>-<key>` anchors (`site.js` opens it when a
+link lands inside). The other minimal impossible combinations (several hypotheses) are listed as results, each stated
+as its theorem (or chain) with the combination it rules out as the consequence. The properties index draws the same
+kind of diagram for every Lean-verified implication between single main properties.
+
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
 time, `lean_pages.py` the textual Lean parser and highlighter, `check.py` HTML/link/anchor checker); Jinja2 templates in

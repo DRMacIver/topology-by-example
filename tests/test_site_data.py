@@ -16,6 +16,7 @@ from topology_by_example.content_references import load_reference_context, recor
 from topology_by_example.site import SiteConfig, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.check import check_site, external_resources
+from topology_by_example.site.hierarchy import implication_of
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import (Witness, base_rows, check_slice, decide, impossible_combinations, parse_row,
                                         pretty, row_str)
@@ -60,6 +61,61 @@ def test_every_record_has_a_page(built, content):
     assert (built.out / "problems" / "index.html").is_file()
 
 
+#: each published study's diagram: (boxes, arrows, dashed arrows, properties in no implication,
+#: implications also proved directly)
+STUDY_DIAGRAMS = {
+    "s1": (6, 5, 0, 0, 0),
+    "compactness": (7, 5, 0, 1, 0),
+    "countability-and-compactness": (11, 10, 0, 0, 0),
+    "separation": (9, 7, 1, 0, 0),
+}
+
+
+def test_study_diagrams(built, content):
+    """Each published study draws its implications between single properties: one box per
+    property, one arrow per implication of its transitive reduction (dashed for a chain), each
+    linking to a page or to its entry in the list beneath, which names every implication with its
+    "See it in Lean" link."""
+    published = [sid for sid, s in content.slices.items() if not s.in_progress]
+    assert set(STUDY_DIAGRAMS) <= set(published)
+    for sid in published:
+        s = content.slices[sid]
+        page = (built.out / "studies" / f"{sid}.html").read_text(encoding="utf-8")
+        hier = re.search(r'<section class="hierarchy".*?</section>', page, re.S).group(0)
+        svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
+        nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
+        assert sorted(nodes) == sorted(s.properties), sid
+        edges = re.findall(r'<a class="dag-edge([^"]*)" href="([^"]*)" aria-label="([^"]*)"', svg)
+        h = built.site.hierarchy(sid, "../")
+        shape = (len(nodes), len(edges), sum("dag-chain" in c for c, _, _ in edges), len(h.isolated), len(h.redundant))
+        if sid in STUDY_DIAGRAMS:
+            assert shape == STUDY_DIAGRAMS[sid], sid
+        assert len(edges) == len(h.drawn)
+        for cls, href, label in edges:
+            assert href.startswith("../theorems/") or href.startswith(f"#x-{sid}-"), (sid, href)
+            assert label and "$" not in label and "\\" not in label
+        details = re.search(r'<details class="dag-list".*?</details>', hier, re.S).group(0)
+        assert len(re.findall(rf'<li id="x-{sid}-', details)) == len(h.implications)
+        assert details.count("See it in Lean") >= len(h.implications)
+        # the labels are plain text: no TeX survives into the picture
+        assert "$" not in svg and "\\(" not in svg
+
+
+def test_properties_index_diagram(built, content):
+    """The properties index draws the implications between single main properties."""
+    page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
+    svg = re.search(r'<svg class="dag-svg" id="dag-properties".*?</svg>', page, re.S).group(0)
+    main = [p for _, ps in built.site.property_groups for p in ps]
+    nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
+    assert sorted(nodes) == sorted(main)
+    ov = built.site.property_overview("../")
+    edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
+    assert edges == ov.theorems and len(edges) >= 10
+    for t in edges:
+        th = content.theorems[t]
+        assert th.status == "lean" and len(th.hypotheses) == 1 and th.conclusion[1]
+
+
 def test_front_page_lists(built, content):
     """The front page introduces the site (from content/home.md), features its chosen items, and
     lists every published study, in order, with its one-line summary and a link to its page; it
@@ -84,8 +140,14 @@ def test_front_page_lists(built, content):
         occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
         assert sorted(occ) == sorted(witnesses), sid
+        # the implications between single properties are listed beneath the diagram, the other
+        # minimal impossible combinations in the impossible section, each in decide's order
         imp = re.search(r'<section class="impossible".*?</section>', page, re.S).group(0)
-        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', imp) == [e.key for e in impossible_combinations(content, s)]
+        hier = re.search(r'<section class="hierarchy".*?</section>', page, re.S).group(0)
+        keys = [e.key for e in impossible_combinations(content, s)]
+        single = [e.key for e in impossible_combinations(content, s) if implication_of(e.literals)]
+        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', hier) == single
+        assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', imp) == [k for k in keys if k not in single]
         basic = {row_str(r, n): b for b, r in base_rows(content, s).items()}
         sec = re.search(r'<section class="occurring".*?</section>', page, re.S).group(0)
         for code in occ:
@@ -96,15 +158,15 @@ def test_front_page_lists(built, content):
         assert "<table" not in sec  # no wall of cells
         assert 'class="decide' in page and "decide-data" in page
         if sid == "s1":
-            assert len(occ) == 20 and len(re.findall(r'<li id="x-', imp)) == 7
+            assert len(occ) == 20 and len(re.findall(r'<li id="x-', imp + hier)) == 7
         if sid == "countability-and-compactness":
-            assert len(occ) == 86 and len(re.findall(r'<li id="x-', imp)) == 17
+            assert len(occ) == 86 and len(re.findall(r'<li id="x-', imp + hier)) == 17
             assert built.site.decide_mode(sid) == "computed"
             assert re.findall(r'<li class="open-row" data-combo="([01]+)"', page) == ["10100100111", "10100100110"]
         if sid == "separation":
-            assert len(occ) == 19 and len(re.findall(r'<li id="x-', imp)) == 10
+            assert len(occ) == 19 and len(re.findall(r'<li id="x-', imp + hier)) == 10
             assert built.site.decide_mode(sid) == "computed"
-            assert len(re.findall(r'<ol class="chain">', imp)) == 3  # three refutations are chains
+            assert len(re.findall(r'<ol class="chain">', imp + hier)) == 3  # three refutations are chains
 
 
 def _drafts_site():
