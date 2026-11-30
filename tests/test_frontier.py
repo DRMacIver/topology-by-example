@@ -250,6 +250,94 @@ def test_parallel_closure_matches_sequential(tmp_path, monkeypatch):
     assert [(n.bits, n.text) for n in seq.nodes] == [(n.bits, n.text) for n in par.nodes]
 
 
+
+
+def test_worker_contradiction_disagreement_is_reported(tmp_path, monkeypatch):
+    """A worker's None is a contradiction report, not an abstention from fast evaluation."""
+    import multiprocessing
+    from types import SimpleNamespace
+
+    two_property_content(tmp_path)
+    operator(tmp_path, "sum")
+    for p in ("a", "b"):
+        transfer(tmp_path, "sum", p)
+
+    class ContradictoryPool:
+        def map(self, _fn, exprs, chunksize):
+            return [None for _ in exprs]
+
+        def terminate(self):
+            pass
+
+    monkeypatch.setattr(F, "PARALLEL_THRESHOLD", 1)
+    monkeypatch.setattr(multiprocessing, "get_context",
+                        lambda _: SimpleNamespace(Pool=lambda *args, **kwargs: ContradictoryPool()))
+    with pytest.raises(RuntimeError, match="worker and main process disagree"):
+        F.closure(load_content(tmp_path), "proved", max_depth=1, jobs=2)
+
+@pytest.mark.parametrize("min_status", ["proved", "lean"])
+def test_candidate_evaluation_preserves_full_closure(tmp_path, monkeypatch, min_status):
+    """Screening must preserve witnesses, diagnostics and counters, including fallback cases."""
+    two_property_content(tmp_path)
+    prop(tmp_path, "c")
+    space(tmp_path, "z", {"a": True, "b": True, "c": False})
+    write(tmp_path / "conditions.yaml", NONEMPTY)
+    space(tmp_path, "x", {"a": True, "b": False},
+          "conditions:\n  - {condition: nonempty, status: proved}\n")
+    for op in ("sum", "product"):
+        operator(tmp_path, op)
+        for p in ("a", "b", "c"):
+            transfer(tmp_path, op, p, "conditions: [arg1.nonempty, arg2.nonempty]\n"
+                     if op == "product" else "")
+    # This affects construction results without contradicting the initial rows.
+    implication(tmp_path, "negative-pair-implies-c", "~a, ~b", "c")
+    opts = F.Options(max_size=3, max_depth=3, min_status=min_status)
+
+    def snapshot():
+        c = load_content(tmp_path)
+        an = F.analyse(c, opts)
+        obj = F.to_json_obj(c, an)
+        del obj["summary"]["timings"]
+        levels = obj["summary"]["closure"]["levels_evaluated_added_seconds"]
+        obj["summary"]["closure"]["levels_evaluated_added_seconds"] = [x[:2] for x in levels]
+        return obj, [(n.expr, n.row) for n in an.closure.witnesses]
+
+    fast = snapshot()
+    monkeypatch.setattr(F._CandidateEvaluator, "apply", lambda *_: None)
+    assert snapshot() == fast
+
+
+def test_candidate_evaluation_conditions_and_conflicts(tmp_path, monkeypatch):
+    """The compiled transfer direction may be unconditional even when its converse is not."""
+    two_property_content(tmp_path)
+    operator(tmp_path, "product")
+    write(tmp_path / "conditions.yaml", NONEMPTY)
+    transfer(tmp_path, "product", "a", "conditions: [arg1.nonempty, arg2.nonempty]\n")
+    c = load_content(tmp_path)
+    c.theorems["product-a"].forward_lean = "instance"
+    bits = F._Bits(c)
+    candidate = F._CandidateEvaluator(c, (), "proved", bits)
+    nodes = {sid: F.Node(sid, evaluate(c, sid), 0, 1, 0) for sid in c.spaces}
+    for args in ([nodes["x"], nodes["x"]], [nodes["x"], nodes["y"]]):
+        row = F._apply(c, "product", args, ())
+        assert candidate.apply("product", args) == bits.of(c, row.subject, row, "proved")
+    assert F._apply(c, "product", [nodes["x"], nodes["x"]], ()).get("a") is True
+    assert F._apply(c, "product", [nodes["x"], nodes["y"]], ()).get("a") is None
+
+    with monkeypatch.context() as patch:
+        patch.setitem(F.CONDITION_TRANSFERS, ("nonempty", "product"), "unsupported")
+        assert candidate.apply("product", [nodes["x"], nodes["x"]]) is None
+
+    # A contradictory pair of result clauses must retain the original diagnostic text.
+    from dataclasses import replace
+
+    c.theorems["product-not-a"] = replace(c.theorems["product-a"], id="product-not-a",
+                                         conditions=(), clauses=((("result", "a", False),),))
+    candidate = F._CandidateEvaluator(c, (), "proved", bits)
+    args = [nodes["x"], nodes["x"]]
+    assert candidate.apply("product", args) is None
+    assert F._apply(c, "product", args, ()).contradictions
+
 def test_wording(tmp_path):
     two_property_content(tmp_path)
     c = load_content(tmp_path)

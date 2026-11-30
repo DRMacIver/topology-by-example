@@ -6,6 +6,7 @@ import hashlib
 import json
 import re
 import shutil
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -17,7 +18,7 @@ from topology_by_example.site import SiteConfig, SiteError, build_site
 from topology_by_example.site import build as site_build
 from topology_by_example.site.build import MARKER, MATHJAX_CDN, MATHJAX_CDN_INTEGRITY
 from topology_by_example.site.check import check_site, external_resources, internal_links, parse_page
-from topology_by_example.site.lean_pages import parse_module
+from topology_by_example.site.lean_pages import highlight, parse_module
 from topology_by_example.site.render import extract_math, lint_tex, math_html
 from topology_by_example.site.jscheck import decide_in_node, node
 from topology_by_example.slices import ImpossibleCombination, base_rows, decide, impossible_combinations, pretty, row_str
@@ -729,6 +730,40 @@ def test_lean_parser():
     assert ex.label == "-- a label" and ex.namespace == "Foo.Bar"
     assert [i.text for i in m.items if i.kind == "doc"][1] == "### Later section"
     assert any(i.kind == "context" and "variable" in i.text for i in m.items)
+
+
+def test_lean_highlight_escapes_tokens_and_links():
+    """Highlighted code preserves its text, safely escapes URLs, and links qualified prefixes."""
+    class Parsed(HTMLParser):
+        def __init__(self):
+            super().__init__()
+            self.text = []
+            self.links = []
+
+        def handle_data(self, data):
+            self.text.append(data)
+
+        def handle_starttag(self, tag, attrs):
+            assert tag in ("a", "span")
+            if tag == "a":
+                assert len(attrs) == 1 and attrs[0][0] == "href"
+                self.links.append(attrs[0][1])
+
+    code = 'Known.value.eq < other & "<script> & \\"quoted\\"" -- <tag>\n'
+    href = 'target.html?a="quoted"&b=\'single\''
+
+    def resolve(ident, namespace, opens):
+        return href if ident == "Known.value" else None
+
+    rendered = highlight(code, resolve, "", ())
+    parsed = Parsed()
+    parsed.feed(rendered)
+    assert "".join(parsed.text) == code.rstrip("\n")
+    assert parsed.links == [href]
+    assert '</a>.eq' in rendered and "<script>" not in rendered
+    own = Parsed()
+    own.feed(highlight(code, resolve, "", (), self_href=href))
+    assert own.links == [] and "".join(own.text) == code.rstrip("\n")
 
 
 def _toy_lean(root: Path, content: Path, drop: str | None = None) -> Path:

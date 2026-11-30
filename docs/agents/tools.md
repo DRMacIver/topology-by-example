@@ -88,6 +88,14 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
 ## Tests
 
+Use `uv run pytest --durations=20` when investigating iteration speed. The full suite
+includes real-data frontier enumeration and complete published and draft site builds;
+keep these checks when optimising it. Constructed-expression rows share the per-content
+cache with named spaces, under distinct keys and axiom hypotheses. Frontier candidates
+are screened by compiled unit propagation, with full derivations and a cross-check for
+every retained candidate. The real-site tests share one drafts build. Measurements and
+correctness checks for the 2026-11-30 performance pass are in `notes/python-performance.md`.
+
 `tests/test_data_integrity.py` runs over every `charts` layer in
 `data/sources/` (and checks the index of layers). For each it checks validation,
 that only known disagreements occur, and that

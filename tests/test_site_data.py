@@ -32,6 +32,12 @@ def built(tmp_path_factory):
     return build_site(tmp_path_factory.mktemp("site") / "site")
 
 
+@pytest.fixture(scope="module")
+def drafts_built(tmp_path_factory):
+    """One complete drafts build shared by the rendering and browser-parity checks."""
+    return build_site(tmp_path_factory.mktemp("drafts") / "site", config=SiteConfig(drafts=True))
+
+
 def space_html(built, sid: str) -> str:
     """A space's page; for a member of a family, its section of the family's page, with the
     member's anchor prefix (``m-<id>-``) taken off its ids and local links, so that it reads like a
@@ -206,18 +212,12 @@ def test_front_page_lists(built, content):
             assert len(re.findall(r'<ol class="chain">', imp + hier)) == 3  # three refutations are chains
 
 
-def _drafts_site():
-    import tempfile
-
-    return build_site(Path(tempfile.mkdtemp()) / "site", config=SiteConfig(drafts=True)).site
-
-
 @pytest.mark.skipif(node() is None, reason="node is not installed")
-def test_browser_decision_procedure_matches_decide_on_every_real_study(built):
+def test_browser_decision_procedure_matches_decide_on_every_real_study(built, drafts_built):
     """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
     answer on every combination of every real study, in the publishing build and (for studies in
     progress) the drafts build; and the embedded answers are decide's."""
-    for site in (built.site, _drafts_site()):
+    for site in (built.site, drafts_built.site):
         for sid in site.studies:
             s = site.full.slices[sid]
             lookup = site.decide_model(sid, "", "lookup")
@@ -413,6 +413,52 @@ def _reader_text(html: str) -> str:
     return html_lib.unescape(re.sub(r"<[^>]+>", " ", main))
 
 
+def _substring_pattern(words):
+    """Match any exact substring, factoring shared prefixes instead of rescanning per name."""
+    words = sorted(words)
+    trie = {}
+    for word in words:
+        node = trie
+        for char in word:
+            node = node.setdefault(char, {})
+        node[None] = {}
+
+    def pattern(node):
+        alternatives = [re.escape(char) + pattern(child) for char, child in node.items() if char is not None]
+        if None in node:
+            alternatives.append("")
+        if not alternatives:
+            return r"(?!)"
+        return alternatives[0] if len(alternatives) == 1 else "(?:" + "|".join(alternatives) + ")"
+
+    try:
+        return re.compile(pattern(trie))
+    except RecursionError:
+        # An unusually long literal can exceed the recursive trie's depth. Flat
+        # alternatives retain exact substring semantics without recursive encoding.
+        return re.compile("|".join(map(re.escape, words)))
+
+
+@pytest.mark.parametrize("names", [set(), {""}, {"Foo", "Foo.bar", "foo?", "(ℕ → X)", "α.β", "x+y"}])
+def test_substring_pattern_preserves_literal_substrings(names):
+    pattern = _substring_pattern(names)
+    texts = ["", "plain prose", "prefixFoo.barsuffix", "foo!", "foo?", "xxyzz", "xx+yzz",
+             "before (ℕ → X) after", "αxβ", "before α.β after",
+             _reader_text('<main id="main" tabindex="-1">prefix(&#8469; &rarr; X)suffix &#945;.&#946;</main>')]
+    for text in texts:
+        match = pattern.search(text)
+        assert (match is not None) == any(name in text for name in names)
+        if match is not None:
+            assert match.group(0) in names
+
+
+def test_substring_pattern_preserves_long_literals():
+    name = "Foo." + "a" * 1100
+    pattern = _substring_pattern({name})
+    assert pattern.search("prefix" + name + "suffix").group(0) == name
+    assert pattern.search(name[:-1]) is None
+
+
 def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content):
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
@@ -421,6 +467,7 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
     names |= {sp.lean["type"] for sp in content.spaces.values() if sp.lean}
     # identifiers, not English words ("Countable", "Finite"): qualified or camel-case names
     names = {n for n in names if "." in n or re.search(r"[a-z][A-Z]|[A-Z][0-9]", n)}
+    identifier_pattern = _substring_pattern(names)
     rules = [r for r in RULES if r.category in ("lean", "internal") and r.id not in _UI_RULES and r.scope is None]
     pages = [p for p in built.out.rglob("*.html")
              if p.relative_to(built.out).parts[0] != "lean" and p.name not in _EXEMPT]
@@ -433,8 +480,8 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
         for r in rules:
             m = r.pattern.search(text)
             assert m is None, (p.name, r.id, m and text[max(0, m.start() - 60):m.end() + 60])
-        for n in names:
-            assert n not in text, (p.name, n)
+        identifier = identifier_pattern.search(text)
+        assert identifier is None, (p.name, identifier and identifier.group(0))
         for word in ("asserted", "derived", "base space", "top space"):
             assert word not in text.lower(), (p.name, word)
 
@@ -520,11 +567,11 @@ def test_general_theorems_and_conditions_on_pages(built):
     assert "Open" in nyikos and 'href="../axioms/ch.html"' in nyikos
 
 
-def test_drafts_build(tmp_path):
+def test_drafts_build(drafts_built, content):
     """A drafts build of the real content has every study and its banner. (Studies in progress are
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
-    res = build_site(tmp_path / "drafts", config=SiteConfig(drafts=True))
-    for sid in load_content(CONTENT_DIR).slices:
+    res = drafts_built
+    for sid in content.slices:
         assert (res.out / "studies" / f"{sid}.html").is_file()
     assert (res.out / "spaces" / "omega-one.html").is_file()
     assert "drafts-banner" in (res.out / "index.html").read_text(encoding="utf-8")

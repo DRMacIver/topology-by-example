@@ -44,8 +44,10 @@ the derivation is unit propagation and so monotone (whatever a construction from
 witnesses, the same construction from the other witnesses too). Candidates are tried cheapest first,
 so each state keeps a smallest expression, used for display. A binary operator whose transfer
 theorems are symmetric in its two arguments is applied to unordered pairs. With ``--jobs N`` large
-levels are evaluated by N worker processes (each with a copy of the loaded content); every space
-kept is re-evaluated in the main process and checked against the worker's answer, so the result is
+levels are evaluated by N worker processes (each with a copy of the loaded content). Candidate
+states are computed by compiled unit propagation before full derivations are built; mixed-status
+inputs and contradictory candidates use the ordinary evaluator. Every space kept is evaluated
+with full derivations and checked against its candidate state, so the result is
 the same as with one job. A row with a contradiction is reported and not used. A value is
 **definite** when it is derived with status at least ``--status``; ``unknown`` cells, and
 ``independent`` ones (which contribute nothing in ZFC), are not: a witness of a combination must
@@ -102,8 +104,9 @@ source says one of our own spaces has, the spaces and π-Base theorems to import
 the residue, and every combination with its annotations; ``--format json`` and ``csv`` give the
 full lists.
 
-This file was written by Claude (Anthropic's AI model) working under the direction of David R.
-MacIver, who reviews it and is responsible for it.
+This file was written by Claude (Anthropic's AI model), with candidate-evaluation optimisations
+by Codex (OpenAI's AI model), working under the direction of David R. MacIver, who reviews it
+and is responsible for it.
 """
 
 from __future__ import annotations
@@ -124,6 +127,7 @@ from pysat.solvers import Solver
 
 from .content import (
     CONTENT_DIR,
+    CONDITION_TRANSFERS,
     STATUS_RANK,
     STATUSES,
     Content,
@@ -132,6 +136,7 @@ from .content import (
     _combine,
     axiom_closure,
     established_conditions,
+    induced_implications,
     expr_str,
     load_content,
     space_row,
@@ -320,6 +325,112 @@ def _apply(c: Content, op: str, args: Sequence[Node], axioms: tuple[str, ...]) -
     return _combine(expr_str(e), {}, renamed, op, c, axioms)
 
 
+class _CandidateEvaluator:
+    """Cheap exact candidate states before building their display derivations.
+
+    Most candidates are dominated, so their preferred proof trees are never used. Compile
+    the same implication and transfer clauses into bitsets once per operator/condition
+    pattern, and run unit propagation on those. Mixed verification statuses and conflicts
+    use the ordinary evaluator; retained candidates are always evaluated normally too.
+    """
+
+    def __init__(self, c: Content, axioms: tuple[str, ...], min_status: str, bits: _Bits):
+        self.c, self.axioms, self.min_status, self.bits = c, axioms, min_status, bits
+        self.width = 2 * len(bits.prop)
+        self.mask = (1 << self.width) - 1
+        self.implications = c.implications(axioms) + induced_implications(c, axioms)
+        self.inputs: dict[Expr, tuple[int, frozenset[str]] | None] = {}
+        self.programs: dict[tuple, tuple[list[int], list[list[int]]] | None] = {}
+
+    def _input(self, node: Node) -> tuple[int, frozenset[str]] | None:
+        if node.expr not in self.inputs:
+            conditions = established_conditions(self.c, node.row.subject)
+            supported = all(_good(d.status, self.min_status) for d in node.row.derivations.values())
+            supported &= all(_good(st, self.min_status) for st in conditions.values())
+            state = sum(1 << (2 * self.bits.prop[p] + (not d.value))
+                        for p, d in node.row.derivations.items() if p in self.bits.prop)
+            self.inputs[node.expr] = (state, frozenset(conditions)) if supported else None
+        return self.inputs[node.expr]
+
+    def _program(self, op: str, conditions: tuple[frozenset[str], ...]) -> (
+            tuple[list[int], list[list[int]]] | None):
+        key = (op, conditions)
+        if key in self.programs:
+            return self.programs[key]
+        roles = {None: 0, "result": 0, **{f"arg{i}": i for i in range(1, len(conditions))}}
+        clauses = []
+        for t in self.implications + self.c.transfers(op, self.axioms):
+            applicable = all(role in roles and cid in conditions[roles[role]]
+                             for role, cid in t.conditions)
+            source = ([tuple((None, p, v) for p, v in t.implication_clause())]
+                      if t.kind == "implication" else t.clauses)
+            for clause in source:
+                if (t.kind == "implication" or t.clause_conditions(clause)) and not applicable:
+                    continue
+                if not _good(t.status, self.min_status):
+                    self.programs[key] = None
+                    return None
+                if any(role not in roles or p not in self.bits.prop for role, p, _ in clause):
+                    self.programs[key] = None
+                    return None
+                indices = [roles[role] * self.width + 2 * self.bits.prop[p] + (not v)
+                           for role, p, v in clause]
+                if len(set(indices)) != len(indices):
+                    # The reference evaluator counts repeated unknown literals separately.
+                    self.programs[key] = None
+                    return None
+                clauses.append(sum(1 << i for i in indices))
+        watchers: list[list[int]] = [[] for _ in range(len(conditions) * self.width)]
+        for j, clause in enumerate(clauses):
+            todo = clause
+            while todo:
+                bit = todo & -todo
+                watchers[bit.bit_length() - 1].append(j)
+                todo ^= bit
+        self.programs[key] = clauses, watchers
+        return clauses, watchers
+
+    def apply(self, op: str, args: Sequence[Node]) -> int | None:
+        inputs = [self._input(a) for a in args]
+        if any(x is None for x in inputs):
+            return None
+        arg_conditions = tuple(x[1] for x in inputs)
+        if any(operator == op and rule not in {"all", "any"}
+               for (_cid, operator), rule in CONDITION_TRANSFERS.items()):
+            return None
+        conditions = frozenset(cid for (cid, operator), rule in CONDITION_TRANSFERS.items()
+                               if operator == op and
+                               (all(cid in cs for cs in arg_conditions) if rule == "all"
+                                else any(cid in cs for cs in arg_conditions)))
+        program = self._program(op, (conditions,) + arg_conditions)
+        if program is None:
+            return None
+        clauses, watchers = program
+        known = sum(x[0] << (i * self.width) for i, x in enumerate(inputs, start=1))
+        # Each even bit is a positive literal, and the adjacent odd bit its negation.
+        positives = ((1 << ((len(args) + 1) * self.width)) - 1) // 3
+        falsified = ((known & positives) << 1) | ((known & (positives << 1)) >> 1)
+        pending = list(range(len(clauses)))
+        while pending:
+            clause = clauses[pending.pop()]
+            if clause & known:
+                continue
+            missing = clause & ~falsified
+            if not missing:
+                return None  # preserve the reference evaluator's contradiction diagnostics
+            if missing & (missing - 1):
+                continue
+            known |= missing
+            opposite = (missing.bit_length() - 1) ^ 1
+            falsified |= 1 << opposite
+            pending.extend(watchers[opposite])
+        out = known & self.mask
+        for cid in conditions:
+            if cid in self.bits.cond:
+                out |= 1 << self.bits.cond[cid]
+        return out
+
+
 def symmetric_operator(c: Content, op: str, axioms: Iterable[str] = ()) -> bool:
     """Whether the binary operator's transfer theorems are invariant under swapping its two
     arguments (clauses and side conditions together), so that ``op(a, b)`` and ``op(b, a)`` get the
@@ -366,7 +477,9 @@ _WORKER: dict[str, Any] = {}
 
 
 def _worker_init(c: Content, axioms: tuple[str, ...], min_status: str) -> None:
-    _WORKER.update(c=c, axioms=axioms, min_status=min_status, bits=_Bits(c), rows={})
+    bits = _Bits(c)
+    _WORKER.update(c=c, axioms=axioms, min_status=min_status, bits=bits, rows={},
+                   candidates=_CandidateEvaluator(c, axioms, min_status, bits))
 
 
 def _worker_row(e: Expr) -> Row:
@@ -386,7 +499,11 @@ def _worker_bits(e: Expr) -> int | None:
     if isinstance(e, str):
         row = _worker_row(e)
     else:  # arguments are cached, candidates are not (most are discarded)
-        row = _apply(_WORKER["c"], e[0], [Node(a, _worker_row(a), 0, 0, 0) for a in e[1]], _WORKER["axioms"])
+        args = [Node(a, _worker_row(a), 0, 0, 0) for a in e[1]]
+        candidate_bits = _WORKER["candidates"].apply(e[0], args)
+        if candidate_bits is not None:
+            return candidate_bits
+        row = _apply(_WORKER["c"], e[0], args, _WORKER["axioms"])
     if row.contradictions:
         return None
     return _WORKER["bits"].of(_WORKER["c"], row.subject, row, _WORKER["min_status"])
@@ -420,6 +537,7 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     t0 = time.perf_counter()
     axioms = tuple(sorted(axiom_closure(c, assume)))
     bits = _Bits(c)
+    candidates = _CandidateEvaluator(c, axioms, min_status, bits)
     kept: dict[int, Node] = {}  # bits -> node (undominated)
     retired: list[Node] = []  # kept for a while, then dominated by a later (larger) construction
     contradictions: list[str] = []
@@ -508,7 +626,8 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
                         continue
                     e = (op, tuple(a.expr for a in args))
                     evaluations += 1
-                    if pre is not None and pre[i] is not None and not admissible(pre[i]):
+                    candidate_bits = pre[i] if pre is not None else candidates.apply(op, args)
+                    if candidate_bits is not None and not admissible(candidate_bits):
                         continue
                     row = _apply(c, op, args, axioms)
                     if row.contradictions:
@@ -518,6 +637,9 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
                     if pre is not None:
                         if n.bits != pre[i]:
                             raise RuntimeError(f"worker and main process disagree on {row.subject}")
+                    elif candidate_bits is not None:
+                        if n.bits != candidate_bits:
+                            raise RuntimeError(f"candidate and full evaluation disagree on {row.subject}")
                     elif not admissible(n.bits):
                         continue
                     add(n)

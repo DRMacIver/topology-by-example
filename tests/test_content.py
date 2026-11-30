@@ -94,6 +94,41 @@ def test_constructed_space_row(toy):
     assert r.derivations["gamma"].theorem == "sum-gamma"
 
 
+def test_expression_cache_reuses_subtrees_and_is_invalidated(toy, monkeypatch):
+    from topology_by_example import content as module
+
+    space_row(toy, "s110")
+    combine = module._combine
+    calls = []
+
+    def counted(subject, *args, **kwargs):
+        calls.append(subject)
+        return combine(subject, *args, **kwargs)
+
+    monkeypatch.setattr(module, "_combine", counted)
+    inner = parse_expr("sum(s110, s110)")
+    outer = ("sum", (inner, inner))
+    row = evaluate(toy, outer)
+    assert row.values == {"alpha": True, "beta": True, "gamma": False}
+    assert len(calls) == 2  # the repeated subtree is evaluated once
+    assert evaluate(toy, outer) is row
+    assert len(calls) == 2
+    # An expression cache entry cannot make an unknown named-space lookup succeed.
+    with pytest.raises(KeyError):
+        space_row(toy, "sum(s110, s110)")
+
+    # Clearing the existing row cache also clears expressions, including their subtrees.
+    toy._rows.clear()
+    fresh = evaluate(toy, outer)
+    assert fresh is not row and fresh.derivations == row.derivations
+    assert len(calls) == 5  # one leaf and two constructed rows
+
+    # Filtered/replaced content must not reuse answers proved by an excluded theorem.
+    filtered = dataclasses.replace(toy, theorems={k: t for k, t in toy.theorems.items() if k != "sum-alpha"})
+    assert evaluate(filtered, outer).get("alpha") is None
+    assert evaluate(toy, outer).get("alpha") is True
+
+
 def test_status_is_weakest_dependency(toy):
     # top's gamma is claimed; anything derived from it is at most claimed
     assert space_row(toy, "top").derivations["gamma"].status == "claimed"
@@ -1137,6 +1172,10 @@ def test_independent_value_resolves_under_its_case_axioms(copy):
     assert d.value is False and d.asserted and d.case == ("toy-axiom",) and d.status == "proved"
     assert space_row(c, "s001", ["~toy-axiom"]).get("beta") is True
     assert evaluate(c, ("sum", ("s011", "s001")), ["toy-axiom"]).get("beta") is False
+    expression = ("sum", ("s011", "s001"))
+    assert evaluate(c, expression, ["~toy-axiom"]).get("beta") is True
+    assert evaluate(c, expression).get("beta") is None
+    assert evaluate(c, expression, iter(["toy-axiom"])).get("beta") is False
     s = c.slices["toy"]
     assert check_slice(c, s).problems == []
     w, _ = conditional_results(c, s, parse_row(s, "001"))

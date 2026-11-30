@@ -39,7 +39,7 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import quote
 
-from markupsafe import Markup
+from markupsafe import Markup, escape as escape_markup
 from pygments.lexers import get_lexer_by_name
 from pygments.token import Comment, Keyword, Literal, Name, Number, Operator, String
 
@@ -527,15 +527,17 @@ def highlight(code: str, resolve: Resolver, namespace: str, opens: tuple[str, ..
                     break
             if href and href != self_href:
                 rest = v[len(head):]
-                out.append(Markup('<a href="{}">{}</a>{}').format(href, head, rest))
+                out.append(f'<a href="{escape_markup(href)}">{escape_markup(head)}</a>{escape_markup(rest)}')
             else:
-                out.append(Markup("{}").format(v))
+                out.append(str(escape_markup(v)))
             continue
         cls = _token_class(t)
-        out.append(Markup('<span class="{}">{}</span>').format(cls, v) if cls else Markup("{}").format(v))
+        value = str(escape_markup(v))
+        out.append(f'<span class="{cls}">{value}</span>' if cls else value)
     # Pygments ends with a newline it added; keep the code's own
-    html_ = Markup("").join(out)
-    return Markup(str(html_).rstrip("\n"))
+    # Every token and URL above is escaped; avoid a Markup formatter and an additional
+    # escaping join for each of the library's hundreds of thousands of tokens.
+    return Markup("".join(out).rstrip("\n"))
 
 
 def fragment(anchor: str) -> str:

@@ -2135,11 +2135,19 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     known: dict[tuple[str, str], Derivation] = dict(facts)
     depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
     for level, phase in [(lv, ph) for lv in sorted(STATUS_RANK, key=lambda s: -STATUS_RANK[s]) for ph in (0, 1)]:
+        # Values are assigned once, in preference order. Later phases cannot improve a
+        # chosen derivation, so there is nothing left to scan when all targets are known.
+        if len(known) == len(target):
+            return known
+        if phase and not deferred:
+            continue
         # phase 0 uses only the content's own theorems; phase 1 adds the deferred clauses, so a
         # value is derived by a deferred clause only where nothing else derives it at this status
         usable = [cl for cl in clauses if cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= STATUS_RANK[level]
                   and (phase or cl[0] not in deferred)]
         while True:
+            if len(known) == len(target):
+                return known
             candidates: dict[tuple[str, str], tuple] = {}
             for tid, status, lits in usable:
                 open_lits = []
@@ -2549,9 +2557,18 @@ def parse_expr(text: str) -> Expr:
 
 def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
     """The row of an expression: leaves are space rows; operator nodes use the operator's transfer
-    theorems and the implications. Properties the rules do not determine are absent (unknown)."""
+    theorems and the implications. Properties the rules do not determine are absent (unknown).
+
+    Constructed rows share the per-content cache with named spaces, using a tagged key
+    distinct from named-space lookups. Clearing ``c._rows`` invalidates both kinds of row;
+    a new or replaced Content starts with a fresh cache."""
     if isinstance(e, str):
         return space_row(c, e, axioms)
+    axioms = tuple(sorted(axiom_closure(c, axioms)))
+    subject = expr_str(e)
+    key = (subject, axioms, "expression")
+    if key in c._rows:
+        return c._rows[key]
     op, args = e
     rows = [evaluate(c, a, axioms) for a in args]
     # Give each argument occurrence its own subject, so that sum(x, x) has two arguments.
@@ -2560,7 +2577,9 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
         rr = Row(f"{r.subject}#{i}" if any(r.subject == o.subject for o in rows[: i - 1]) else r.subject)
         rr.derivations = dict(r.derivations)
         renamed.append(rr)
-    return _combine(expr_str(e), {}, renamed, op, c, axioms)
+    row = _combine(subject, {}, renamed, op, c, axioms)
+    c._rows[key] = row
+    return row
 
 
 # ---------------------------------------------------------------------------

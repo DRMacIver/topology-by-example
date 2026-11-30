@@ -115,6 +115,14 @@ The deferral was a matter of time (the topology-equivalence proof is the heavy p
 
 Each was checked against the repository on 2026-11-30.
 
+- **Completed: Python performance maintenance.** After the minimal-Hausdorff follow-up,
+  the owner requested faster development checks. Constructed-expression caching, early
+  completion of derivation selection, compiled frontier candidate screening, shared draft
+  builds, cheaper Lean highlighting and batched identifier matching reduced the observed
+  full-suite runtime from 529.51 to 170.65 seconds. All 639 tests pass, with ten added
+  regression cases and no removed coverage. Benchmark conditions and remaining costs are
+  recorded in `notes/python-performance.md`.
+
 - **`nonempty` conditions.** 18 older rows (none from batch 3) have no established `nonempty` condition, so theorems
   that need it do not apply to them or to constructions over them: `appert-space`, `double-arrow`, the four
   Franklin–Rajagopalan rows (`franklin-rajagopalan-space`, `-plus-compactification`, `-power`,
