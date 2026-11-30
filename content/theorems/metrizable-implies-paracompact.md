@@ -7,6 +7,8 @@ status: lean
 lean: TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace
 cross_ids:
   pi-base: [T000012, T000056, T000264]
+references:
+  - {source: willard, locator: "20.9", note: "attributed there to A. H. Stone"}
 ---
 ## Statement
 

@@ -13,5 +13,7 @@ cross_ids:
 Every [paracompact](../properties/paracompact.md) space is
 [countably paracompact](../properties/countably-paracompact.md).
 
+## Proof
+
 A countable open cover is in particular an open cover, so it has a locally
 finite open refinement. $\blacksquare$

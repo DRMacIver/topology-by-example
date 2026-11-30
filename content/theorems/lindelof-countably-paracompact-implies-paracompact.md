@@ -7,6 +7,8 @@ status: lean
 lean: TopologyByExample.paracompactSpace_of_lindelofSpace_of_countablyParacompactSpace
 cross_ids:
   pi-base: [T000123]
+references:
+  - {source: steen-seebach-2e, locator: "p. 24", note: "statement"}
 ---
 ## Statement
 

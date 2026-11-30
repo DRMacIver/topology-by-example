@@ -11,7 +11,7 @@ lean_proof: TopologyByExample.subsingleton_of_baireSpace_of_isMeagre_univ (not_n
 
 Every [Baire space](../properties/baire.md) that is not
 [of second category](../properties/second-category.md) has
-[at most one point](../properties/subsingleton.md).
+[at most one point](../properties/subsingleton.md). In fact such a space is empty.
 
 ## Proof
 

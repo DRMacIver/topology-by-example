@@ -60,9 +60,12 @@ the value $f(a_n) = n + 1$ for every $n$, so it is unbounded. $\blacksquare$
 Step 2 is the argument of the Tietze extension theorem. The conclusion cannot
 be strengthened to countable compactness. On $\mathbb{N}$, let the open sets be
 $\emptyset$, $\mathbb{N}$ and the initial segments $\{0, 1, \dots, n\}$. Any two
-nonempty closed sets meet, since they are final segments or $\mathbb{N}$, so two
-disjoint closed sets include $\emptyset$, and $\emptyset$ and $\mathbb{N}$ separate
+nonempty closed sets meet, since they are final segments or $\mathbb{N}$, so of two
+disjoint closed sets one is empty, and $\emptyset$ and $\mathbb{N}$ separate
 them: the space is normal. Every open set containing a point $n$ contains $0$, so for a
 continuous $f : \mathbb{N} \to \mathbb{R}$ every neighbourhood of $f(n)$ contains
-$f(0)$, whence $f(n) = f(0)$: the space is pseudocompact. But the open cover by
-the initial segments has no finite subcover, so it is not countably compact.
+$f(0)$, whence $f(n) = f(0)$: the space is pseudocompact. It is limit point compact, as
+the theorem says: if $A$ is infinite and $n$ is greater than some $a \in A$, every
+open set containing $n$ contains $a$, so $n$ is an accumulation point of $A$. But the
+open cover by the initial segments has no finite subcover, so it is not countably
+compact.
