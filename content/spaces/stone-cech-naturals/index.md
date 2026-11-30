@@ -47,3 +47,8 @@ and
 [sequential countably compact spaces are sequentially compact](../../theorems/sequential-countably-compact-implies-sequentially-compact.md).
 So it is not first countable, and a compact Hausdorff space need not be
 sequentially compact.
+
+Being compact and Hausdorff, it is normal, since
+[compact Hausdorff spaces are normal](../../theorems/compact-t2-implies-normal.md),
+but it is [not completely normal](completely-normal.md): it is separable and has
+[a discrete subspace of cardinality $\mathfrak{c}$](results/discrete-subspace-continuum.md).

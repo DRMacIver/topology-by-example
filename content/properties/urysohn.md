@@ -1,7 +1,6 @@
 ---
 name: Urysohn
 aliases: [T₂½, T2½]
-role: secondary
 cross_ids:
   steen-seebach: t2-half
   pi-base: P000004

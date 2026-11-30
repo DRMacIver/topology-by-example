@@ -6,6 +6,7 @@ construction:
   args: [omega-one]
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: "ℕ → TopologyByExample.OmegaOne"
   module: TopologyByExample.Spaces.OmegaOnePower
@@ -43,3 +44,6 @@ It is not weakly locally compact, since
 So, of the properties named here, it differs from $\omega_1$ only in weak local
 compactness: it is a sequentially compact, first countable Hausdorff space that
 is neither compact nor weakly locally compact.
+
+It is [normal](normal.md) but [not completely normal](completely-normal.md), while
+$\omega_1$ itself is completely normal.

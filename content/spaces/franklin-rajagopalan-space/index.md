@@ -94,3 +94,10 @@ Whether it is first countable is
 $\mathfrak{t} = \aleph_1$, and not otherwise. So if $\mathfrak{t} = \aleph_1$, in
 particular under the [continuum hypothesis](../../axioms/ch.md), it is a
 separable, first countable, countably compact Hausdorff space that is not compact.
+
+The space is [normal](normal.md): of any two disjoint closed sets,
+[one has bounded indices](results/disjoint-closed-sets-one-bounded.md) and is
+therefore [compact](results/closed-sets-bounded-indices-compact.md). It is
+[not perfectly normal](perfectly-normal.md). Whether it is completely normal is
+[an open question](completely-normal.md): it is not when
+$\mathfrak{c} < 2^{\mathfrak{t}}$, in particular under the continuum hypothesis.

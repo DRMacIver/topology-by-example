@@ -1,7 +1,6 @@
 ---
 name: Normal
 aliases: [T₄]
-role: secondary
 cross_ids:
   steen-seebach: t4
   pi-base: P000013

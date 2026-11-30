@@ -53,6 +53,6 @@ and
 
 The projection $\pi$ is a
 [continuous surjection onto $[0, 1]$, two-to-one over $(0, 1)$](results/projection.md).
-The space is moreover [hereditarily Lindelöf](results/hereditarily-lindelof.md),
+The space is moreover [hereditarily Lindelöf](hereditarily-lindelof.md),
 [totally separated](results/totally-separated.md) and
 [zero-dimensional](results/zero-dimensional.md).

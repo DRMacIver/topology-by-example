@@ -28,3 +28,11 @@ first countable, separable and Lindelöf, since
 [Hausdorff](t2.md), and therefore, since
 [metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md), not
 metrizable. So a finite space need not be Hausdorff.
+
+Among the separation properties, it is [T₀](t0.md) and
+[completely normal](completely-normal.md), hence normal, since
+[completely normal spaces are normal](../../theorems/completely-normal-implies-normal.md),
+but [not T₁](t1.md). It is not regular, since
+[regular T₀ spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
+[Urysohn spaces are Hausdorff](../../theorems/urysohn-implies-t2.md). So a normal
+T₀ space need not be regular.

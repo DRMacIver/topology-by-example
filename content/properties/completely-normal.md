@@ -1,7 +1,6 @@
 ---
 name: Completely normal
 aliases: [hereditarily normal, T₅]
-role: secondary
 cross_ids:
   steen-seebach: t5
   pi-base: P000014

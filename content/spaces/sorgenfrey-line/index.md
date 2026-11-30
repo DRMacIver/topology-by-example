@@ -34,3 +34,9 @@ need not be second countable or metrizable.
 
 Its square is the [Sorgenfrey plane](../sorgenfrey-plane/index.md), which is not
 Lindelöf; thus a product of two Lindelöf spaces need not be Lindelöf.
+
+The line is [completely normal](completely-normal.md) and
+[hereditarily Lindelöf](hereditarily-lindelof.md); being regular, it is
+therefore perfectly normal, since
+[regular hereditarily Lindelöf spaces are perfectly normal](../../theorems/regular-hereditarily-lindelof-implies-perfectly-normal.md).
+Its square, the Sorgenfrey plane, is [not normal](../sorgenfrey-plane/normal.md).

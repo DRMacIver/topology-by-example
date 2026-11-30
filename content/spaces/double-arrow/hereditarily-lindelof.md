@@ -1,14 +1,9 @@
 ---
-name: Hereditarily Lindelöf
+value: true
 status: lean
 lean: TopologyByExample.DoubleArrow.instHereditarilyLindelofSpace
-order: 2
 ---
-## Statement
-
-Every subspace of $D$ is [Lindelöf](../../../properties/lindelof.md).
-
-## Proof
+We show that every subspace of $D$ is [Lindelöf](../../properties/lindelof.md).
 
 Let $T \subseteq D$. Every cover of $T$ by open sets of the subspace $T$ consists
 of traces $U \cap T$ of open sets $U$ of $D$, so it suffices to show: every family
@@ -18,9 +13,9 @@ For $U \in \mathcal{U}$ let $O_U$ be the set of $x \in [0, 1]$ that have a
 neighbourhood $N$ in $[0, 1]$ with $\pi^{-1}(N) \subseteq U$. It is open in
 $[0, 1]$, and $\pi^{-1}(O_U) \subseteq U$. Let $\Omega = \bigcup_U O_U$. The
 subspace $\Omega$ of $[0, 1]$ is second countable, since
-[subspaces of second countable spaces are second countable](../../../theorems/subspace-second-countable.md),
+[subspaces of second countable spaces are second countable](../../theorems/subspace-second-countable.md),
 so it is Lindelöf, since
-[second countable spaces are Lindelöf](../../../theorems/second-countable-implies-lindelof.md).
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md).
 So there is a countable $\mathcal{V}_0 \subseteq \mathcal{U}$ with
 $\Omega = \bigcup_{U \in \mathcal{V}_0} O_U$.
 
@@ -42,7 +37,7 @@ $p \in U \in \mathcal{U}$.
   $(x, b) \subseteq O_U \subseteq \Omega$.
 
 The order of $[0, 1]$ is dense and $[0, 1]$ is separable, so by the theorem that
-[only countably many points outside a set end an interval inside it](../../../theorems/interval-endpoints-countable.md),
+[only countably many points outside a set end an interval inside it](../../theorems/interval-endpoints-countable.md),
 applied to $\Omega$ for the order of $[0, 1]$ and for its reverse, only countably many $x \notin \Omega$
 occur in either case. So $\pi(R)$ is countable, and $R$, which lies in the union
 of the fibres over $\pi(R)$, each with at most two points, is countable. For each

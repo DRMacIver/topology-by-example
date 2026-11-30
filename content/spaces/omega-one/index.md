@@ -7,6 +7,7 @@ cross_ids:
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance}
+  - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.OmegaOne
   module: TopologyByExample.Spaces.OmegaOne
@@ -52,3 +53,7 @@ It is therefore not metrizable, since
 [sequentially compact metrizable spaces are compact](../../theorems/metrizable-sequentially-compact-implies-compact.md).
 So a sequentially compact, first countable, weakly locally compact Hausdorff
 space need not be compact.
+
+Being linearly orderable, it is completely normal, since
+[linearly orderable spaces are completely normal](../../theorems/linearly-orderable-implies-completely-normal.md),
+but it is [not perfectly normal](perfectly-normal.md).

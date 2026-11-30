@@ -1,7 +1,6 @@
 ---
 name: Perfectly normal
 aliases: [perfectly T₄]
-role: secondary
 cross_ids:
   steen-seebach: perfectly-t4
   pi-base: P000015

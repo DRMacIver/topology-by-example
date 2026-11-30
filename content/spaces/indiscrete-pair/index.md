@@ -1,0 +1,38 @@
+---
+name: Two-point indiscrete space
+aliases: [indiscrete topology on two points, trivial topology on two points]
+cross_ids:
+  steen-seebach: [4]
+  pi-base: S000004
+construction: base
+lean:
+  type: WithTopology Bool ⊤
+  module: TopologyByExample.Spaces.IndiscretePair
+references:
+  - {source: steen-seebach-2e, locator: "Example 4", note: "the indiscrete topology on any set with at least two points, a family that includes this space"}
+forms:
+  subject: the two-point indiscrete space
+---
+## Definition
+
+The **two-point indiscrete space** is the set $\{0, 1\}$ whose only open sets
+are $\emptyset$ and $\{0, 1\}$.
+
+## Description
+
+The space is [finite](finite.md), so it is compact and second countable. It is
+[not T₀](t0.md): no open set distinguishes its two points. Since
+[T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is not T₁, and so neither
+[Hausdorff](../../theorems/t2-implies-t1.md) nor
+[Urysohn](../../theorems/urysohn-implies-t2.md), nor metrizable, since
+[metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md).
+Nevertheless it is [perfectly normal](perfectly-normal.md), and so
+[completely normal](../../theorems/perfectly-normal-implies-completely-normal.md)
+and [normal](../../theorems/completely-normal-implies-normal.md). It is also
+completely regular, since
+[perfectly normal spaces are R₀](../../theorems/perfectly-normal-implies-r0.md) and
+[normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md),
+and hence [regular](../../theorems/completely-regular-implies-regular.md). So none of the properties regular, completely regular,
+normal, completely normal and perfectly normal implies T₀.
+[Every map into it is continuous](results/every-map-continuous.md), and
+[every sequence in it converges to both points](results/every-sequence-converges.md).

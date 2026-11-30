@@ -499,6 +499,9 @@ class Site:
         negative fact that merely follows from theorems, such as "not finite", is not listed)."""
         if cell.value == "true":
             return True
+        if cell.value == "unknown":
+            # an open question that a recorded problem asks (its page links here)
+            return cell.explained
         d = cell.derivation
         return cell.value in ("false", "independent") and (cell.value == "independent" or (d is not None and d.asserted))
 
@@ -507,7 +510,7 @@ class Site:
         plus every fact a shown derivation uses as a premise (so that every premise link resolves)."""
         self.listed_facts: dict[str, list[Cell]] = {sid: [] for sid in self.c.spaces}
         for x in self.fact_cells:
-            if x.value != "unknown" and self.fact_listed(x):
+            if self.fact_listed(x):
                 self.listed_facts[x.space].append(x)
         shown = {(x.space, x.property) for xs in self.listed_facts.values() for x in xs}
         todo = [x for x in self.cells] + [x for xs in self.listed_facts.values() for x in xs]
@@ -1749,7 +1752,12 @@ class Site:
         the cell on its page when the build lists the space (else named in plain text)."""
         subject = self.space_subject(sid)
         if sid in self.c.spaces:
-            subject = Markup('<a href="{}">{}</a>').format(root + self.href("space", sid, f"p-{pid}"), subject)
+            # the cell's own anchor exists only where the page shows the cell: a main property, or a
+            # fact the page lists (a publishing build may demote a work-in-progress study's
+            # properties to secondary, and an open fact is not listed); otherwise link the page
+            shown = self.c.properties[pid].main or any(x.property == pid for x in self.shown_facts.get(sid, []))
+            href = self.href("space", sid, f"p-{pid}") if shown else self.href("space", sid)
+            subject = Markup('<a href="{}">{}</a>').format(root + href, subject)
         return Markup("{} {}").format("Whether" if initial else "whether", self.predicate(pid, True, subject=subject))
 
     def problem_cells(self, pid: str) -> list[tuple[str, str]]:

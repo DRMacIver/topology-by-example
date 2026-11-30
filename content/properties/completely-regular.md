@@ -1,7 +1,6 @@
 ---
 name: Completely regular
 aliases: [T₃½]
-role: secondary
 cross_ids:
   steen-seebach: t3-half
   pi-base: P000012

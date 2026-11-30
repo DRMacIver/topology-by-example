@@ -49,3 +49,6 @@ point $0$ have no disjoint open neighbourhoods, so the space is not
 [regular](regular.md). Hence it is not metrizable, since
 [metrizable spaces are regular](../../theorems/metrizable-implies-regular.md),
 and a Hausdorff second countable space need not be regular.
+
+The space is nevertheless [Urysohn](urysohn.md), so an Urysohn space need not be
+regular.

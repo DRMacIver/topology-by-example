@@ -1,18 +1,13 @@
 ---
-name: The line is completely normal
+value: true
 status: lean
 lean: TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace
-order: 6
 references:
   - {source: steen-seebach-2e, locator: "Example 51"}
 ---
-## Statement
-
 Let $A, B \subseteq \mathbb{S}$ satisfy $\overline{A} \cap B = \emptyset$ and
-$A \cap \overline{B} = \emptyset$. Then $A$ and $B$ have disjoint
-neighbourhoods: there are disjoint open sets $U \supseteq A$ and $V \supseteq B$.
-
-## Proof
+$A \cap \overline{B} = \emptyset$. We find disjoint open sets $U \supseteq A$ and
+$V \supseteq B$.
 
 Let $x \in A$. Then $x \notin \overline{B}$, and $\mathbb{S} \setminus \overline{B}$
 is open, so it contains a basic interval containing $x$, and hence an interval

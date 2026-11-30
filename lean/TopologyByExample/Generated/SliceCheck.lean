@@ -8,10 +8,12 @@ module
 public import TopologyByExample.Slices.S2
 public import TopologyByExample.Slices.S3
 public import TopologyByExample.Slices.S1
+public import TopologyByExample.Slices.S4
 public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Slices.S3.Complete
 public import TopologyByExample.Slices.S3.Conditional
 public import TopologyByExample.Slices.S1.Complete
+public import TopologyByExample.Slices.S4.Complete
 
 /-!
 # Machine check of the slices against the canonical content
@@ -2641,8 +2643,657 @@ example : {r : Row 6 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S1.
 
 end S1
 
+/-! ## Slice `separation`: Separation axioms -/
+
+section S4
+
+/-! ### Properties, in slice order -/
+
+-- 0: t0
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 0).Holds X ↔ T0Space X := Iff.rfl
+-- 1: t1
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 1).Holds X ↔ T1Space X := Iff.rfl
+-- 2: t2
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 2).Holds X ↔ T2Space X := Iff.rfl
+-- 3: urysohn
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 3).Holds X ↔ T25Space X := Iff.rfl
+-- 4: regular
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 4).Holds X ↔ RegularSpace X := Iff.rfl
+-- 5: completely-regular
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 5).Holds X ↔ CompletelyRegularSpace X := Iff.rfl
+-- 6: normal
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 6).Holds X ↔ NormalSpace X := Iff.rfl
+-- 7: completely-normal
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 7).Holds X ↔ CompletelyNormalSpace X := Iff.rfl
+-- 8: perfectly-normal
+example (X : Type u) [TopologicalSpace X] : (TopologyByExample.Slices.S4.prop 8).Holds X ↔ PerfectlyNormalSpace X := Iff.rfl
+
+/-! ### Clauses, in priority order -/
+
+example : TopologyByExample.Slices.S4.data.clauses = [
+    ⟨[7], some 6⟩, -- 0: completely-normal-implies-normal
+    ⟨[5], some 4⟩, -- 1: completely-regular-implies-regular
+    ⟨[8], some 7⟩, -- 2: perfectly-normal-implies-completely-normal
+    ⟨[8], some 5⟩, -- 3: perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    ⟨[1], some 0⟩, -- 4: t1-implies-t0
+    ⟨[2], some 1⟩, -- 5: t2-implies-t1
+    ⟨[3], some 2⟩, -- 6: urysohn-implies-t2
+    ⟨[4, 6], some 5⟩, -- 7: regular-implies-r0--normal-r0-implies-completely-regular
+    ⟨[0, 4], some 3⟩, -- 8: t0-regular-implies-urysohn
+    ⟨[1, 6], some 4⟩ -- 9: t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    ] := by decide
+
+/-! ### Base rows, in the order of `base_spaces` -/
+
+-- 0: one-point-space (111111111)
+example : (TopologyByExample.Slices.S4.data.baseRow 0).toList = [true, true, true, true, true, true, true, true, true] := by decide
+-- 1: omega-one (111111110)
+example : (TopologyByExample.Slices.S4.data.baseRow 1).toList = [true, true, true, true, true, true, true, true, false] := by decide
+-- 2: rational-sequence-compactification (111111100)
+example : (TopologyByExample.Slices.S4.data.baseRow 2).toList = [true, true, true, true, true, true, true, false, false] := by decide
+-- 3: rational-sequence-topology (111111000)
+example : (TopologyByExample.Slices.S4.data.baseRow 3).toList = [true, true, true, true, true, true, false, false, false] := by decide
+-- 4: mysior-space (111110000)
+example : (TopologyByExample.Slices.S4.data.baseRow 4).toList = [true, true, true, true, true, false, false, false, false] := by decide
+-- 5: k-topology (111100000)
+example : (TopologyByExample.Slices.S4.data.baseRow 5).toList = [true, true, true, true, false, false, false, false, false] := by decide
+-- 6: non-urysohn-space (111000000)
+example : (TopologyByExample.Slices.S4.data.baseRow 6).toList = [true, true, true, false, false, false, false, false, false] := by decide
+-- 7: cofinite-naturals (110000000)
+example : (TopologyByExample.Slices.S4.data.baseRow 7).toList = [true, true, false, false, false, false, false, false, false] := by decide
+-- 8: sierpinski-space (100000110)
+example : (TopologyByExample.Slices.S4.data.baseRow 8).toList = [true, false, false, false, false, false, true, true, false] := by decide
+-- 9: indiscrete-pair (000011111)
+example : (TopologyByExample.Slices.S4.data.baseRow 9).toList = [false, false, false, false, true, true, true, true, true] := by decide
+-- top space: one-point-space
+example : TopologyByExample.Slices.S4.data.top = 0 := rfl
+
+/-! ### The Python algorithm's result on every row -/
+
+/-- The result of the Python `decide` on every row of `separation`, in Python's row order. -/
+def s4Table : List (Row 9 × Outcome 9 10) := [
+    (![false, false, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8)) (.base 9))), -- 000000000: witness
+    (![true, false, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7)) (.base 8))), -- 100000000: witness
+    (![false, true, false, false, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010000000: refuted by t1-implies-t0
+    (![true, true, false, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6)) (.base 7))), -- 110000000: witness
+    (![false, false, true, false, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001000000: refuted by t2-implies-t1
+    (![true, false, true, false, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101000000: refuted by t2-implies-t1
+    (![false, true, true, false, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011000000: refuted by t1-implies-t0
+    (![true, true, true, false, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5)) (.base 6))), -- 111000000: witness
+    (![false, false, false, true, false, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 000100000: refuted by urysohn-implies-t2
+    (![true, false, false, true, false, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 100100000: refuted by urysohn-implies-t2
+    (![false, true, false, true, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010100000: refuted by t1-implies-t0
+    (![true, true, false, true, false, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 110100000: refuted by urysohn-implies-t2
+    (![false, false, true, true, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001100000: refuted by t2-implies-t1
+    (![true, false, true, true, false, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101100000: refuted by t2-implies-t1
+    (![false, true, true, true, false, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011100000: refuted by t1-implies-t0
+    (![true, true, true, true, false, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 5))), -- 111100000: witness
+    (![false, false, false, false, true, false, false, false, false], .witness (.sum (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4)) (.base 9))), -- 000010000: witness
+    (![true, false, false, false, true, false, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100010000: refuted by t0-regular-implies-urysohn
+    (![false, true, false, false, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010010000: refuted by t1-implies-t0
+    (![true, true, false, false, true, false, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110010000: refuted by t0-regular-implies-urysohn
+    (![false, false, true, false, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001010000: refuted by t2-implies-t1
+    (![true, false, true, false, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101010000: refuted by t2-implies-t1
+    (![false, true, true, false, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011010000: refuted by t1-implies-t0
+    (![true, true, true, false, true, false, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 111010000: refuted by t0-regular-implies-urysohn
+    (![false, false, false, true, true, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 000110000: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 100110000: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 010110000: refuted by t1-implies-t0
+    (![true, true, false, true, true, false, false, false, false], .refuted ⟨[3], some 2⟩), -- 110110000: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 001110000: refuted by t2-implies-t1
+    (![true, false, true, true, true, false, false, false, false], .refuted ⟨[2], some 1⟩), -- 101110000: refuted by t2-implies-t1
+    (![false, true, true, true, true, false, false, false, false], .refuted ⟨[1], some 0⟩), -- 011110000: refuted by t1-implies-t0
+    (![true, true, true, true, true, false, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 4))), -- 111110000: witness
+    (![false, false, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 000001000: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 100001000: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 010001000: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 110001000: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 001001000: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 101001000: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 011001000: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 111001000: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 000101000: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 100101000: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 010101000: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 110101000: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 001101000: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 101101000: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 011101000: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, false, false, false], .refuted ⟨[5], some 4⟩), -- 111101000: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, false, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 3)) (.base 9))), -- 000011000: witness
+    (![true, false, false, false, true, true, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100011000: refuted by t0-regular-implies-urysohn
+    (![false, true, false, false, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 010011000: refuted by t1-implies-t0
+    (![true, true, false, false, true, true, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110011000: refuted by t0-regular-implies-urysohn
+    (![false, false, true, false, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 001011000: refuted by t2-implies-t1
+    (![true, false, true, false, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 101011000: refuted by t2-implies-t1
+    (![false, true, true, false, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 011011000: refuted by t1-implies-t0
+    (![true, true, true, false, true, true, false, false, false], .refuted ⟨[0, 4], some 3⟩), -- 111011000: refuted by t0-regular-implies-urysohn
+    (![false, false, false, true, true, true, false, false, false], .refuted ⟨[3], some 2⟩), -- 000111000: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, true, false, false, false], .refuted ⟨[3], some 2⟩), -- 100111000: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 010111000: refuted by t1-implies-t0
+    (![true, true, false, true, true, true, false, false, false], .refuted ⟨[3], some 2⟩), -- 110111000: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 001111000: refuted by t2-implies-t1
+    (![true, false, true, true, true, true, false, false, false], .refuted ⟨[2], some 1⟩), -- 101111000: refuted by t2-implies-t1
+    (![false, true, true, true, true, true, false, false, false], .refuted ⟨[1], some 0⟩), -- 011111000: refuted by t1-implies-t0
+    (![true, true, true, true, true, true, false, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 3))), -- 111111000: witness
+    (![false, false, false, false, false, false, true, false, false], .witness (.sum (.sum (.sum (.base 1) (.base 2)) (.base 8)) (.base 9))), -- 000000100: witness
+    (![true, false, false, false, false, false, true, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 8))), -- 100000100: witness
+    (![false, true, false, false, false, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010000100: refuted by t1-implies-t0
+    (![true, true, false, false, false, false, true, false, false], .refuted ⟨[1, 6], some 4⟩), -- 110000100: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, true, false, false, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 001000100: refuted by t2-implies-t1
+    (![true, false, true, false, false, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 101000100: refuted by t2-implies-t1
+    (![false, true, true, false, false, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 011000100: refuted by t1-implies-t0
+    (![true, true, true, false, false, false, true, false, false], .refuted ⟨[1, 6], some 4⟩), -- 111000100: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, false, true, false, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 000100100: refuted by urysohn-implies-t2
+    (![true, false, false, true, false, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 100100100: refuted by urysohn-implies-t2
+    (![false, true, false, true, false, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010100100: refuted by t1-implies-t0
+    (![true, true, false, true, false, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 110100100: refuted by urysohn-implies-t2
+    (![false, false, true, true, false, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 001100100: refuted by t2-implies-t1
+    (![true, false, true, true, false, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 101100100: refuted by t2-implies-t1
+    (![false, true, true, true, false, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 011100100: refuted by t1-implies-t0
+    (![true, true, true, true, false, false, true, false, false], .refuted ⟨[1, 6], some 4⟩), -- 111100100: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, false, false, true, false, true, false, false], .refuted ⟨[4, 6], some 5⟩), -- 000010100: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![true, false, false, false, true, false, true, false, false], .refuted ⟨[4, 6], some 5⟩), -- 100010100: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, true, false, false, true, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010010100: refuted by t1-implies-t0
+    (![true, true, false, false, true, false, true, false, false], .refuted ⟨[4, 6], some 5⟩), -- 110010100: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, true, false, true, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 001010100: refuted by t2-implies-t1
+    (![true, false, true, false, true, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 101010100: refuted by t2-implies-t1
+    (![false, true, true, false, true, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 011010100: refuted by t1-implies-t0
+    (![true, true, true, false, true, false, true, false, false], .refuted ⟨[4, 6], some 5⟩), -- 111010100: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, false, true, true, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 000110100: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 100110100: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 010110100: refuted by t1-implies-t0
+    (![true, true, false, true, true, false, true, false, false], .refuted ⟨[3], some 2⟩), -- 110110100: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 001110100: refuted by t2-implies-t1
+    (![true, false, true, true, true, false, true, false, false], .refuted ⟨[2], some 1⟩), -- 101110100: refuted by t2-implies-t1
+    (![false, true, true, true, true, false, true, false, false], .refuted ⟨[1], some 0⟩), -- 011110100: refuted by t1-implies-t0
+    (![true, true, true, true, true, false, true, false, false], .refuted ⟨[4, 6], some 5⟩), -- 111110100: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, false, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 000001100: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 100001100: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 010001100: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 110001100: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 001001100: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 101001100: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 011001100: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 111001100: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 000101100: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 100101100: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 010101100: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 110101100: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 001101100: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 101101100: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 011101100: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, true, false, false], .refuted ⟨[5], some 4⟩), -- 111101100: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, true, false, false], .witness (.sum (.sum (.base 1) (.base 2)) (.base 9))), -- 000011100: witness
+    (![true, false, false, false, true, true, true, false, false], .refuted ⟨[0, 4], some 3⟩), -- 100011100: refuted by t0-regular-implies-urysohn
+    (![false, true, false, false, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 010011100: refuted by t1-implies-t0
+    (![true, true, false, false, true, true, true, false, false], .refuted ⟨[0, 4], some 3⟩), -- 110011100: refuted by t0-regular-implies-urysohn
+    (![false, false, true, false, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 001011100: refuted by t2-implies-t1
+    (![true, false, true, false, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 101011100: refuted by t2-implies-t1
+    (![false, true, true, false, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 011011100: refuted by t1-implies-t0
+    (![true, true, true, false, true, true, true, false, false], .refuted ⟨[0, 4], some 3⟩), -- 111011100: refuted by t0-regular-implies-urysohn
+    (![false, false, false, true, true, true, true, false, false], .refuted ⟨[3], some 2⟩), -- 000111100: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, true, true, false, false], .refuted ⟨[3], some 2⟩), -- 100111100: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 010111100: refuted by t1-implies-t0
+    (![true, true, false, true, true, true, true, false, false], .refuted ⟨[3], some 2⟩), -- 110111100: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 001111100: refuted by t2-implies-t1
+    (![true, false, true, true, true, true, true, false, false], .refuted ⟨[2], some 1⟩), -- 101111100: refuted by t2-implies-t1
+    (![false, true, true, true, true, true, true, false, false], .refuted ⟨[1], some 0⟩), -- 011111100: refuted by t1-implies-t0
+    (![true, true, true, true, true, true, true, false, false], .witness (.sum (.base 1) (.base 2))), -- 111111100: witness
+    (![false, false, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 000000010: refuted by completely-normal-implies-normal
+    (![true, false, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 100000010: refuted by completely-normal-implies-normal
+    (![false, true, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 010000010: refuted by completely-normal-implies-normal
+    (![true, true, false, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 110000010: refuted by completely-normal-implies-normal
+    (![false, false, true, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 001000010: refuted by completely-normal-implies-normal
+    (![true, false, true, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 101000010: refuted by completely-normal-implies-normal
+    (![false, true, true, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 011000010: refuted by completely-normal-implies-normal
+    (![true, true, true, false, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 111000010: refuted by completely-normal-implies-normal
+    (![false, false, false, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 000100010: refuted by completely-normal-implies-normal
+    (![true, false, false, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 100100010: refuted by completely-normal-implies-normal
+    (![false, true, false, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 010100010: refuted by completely-normal-implies-normal
+    (![true, true, false, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 110100010: refuted by completely-normal-implies-normal
+    (![false, false, true, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 001100010: refuted by completely-normal-implies-normal
+    (![true, false, true, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 101100010: refuted by completely-normal-implies-normal
+    (![false, true, true, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 011100010: refuted by completely-normal-implies-normal
+    (![true, true, true, true, false, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 111100010: refuted by completely-normal-implies-normal
+    (![false, false, false, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 000010010: refuted by completely-normal-implies-normal
+    (![true, false, false, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 100010010: refuted by completely-normal-implies-normal
+    (![false, true, false, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 010010010: refuted by completely-normal-implies-normal
+    (![true, true, false, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 110010010: refuted by completely-normal-implies-normal
+    (![false, false, true, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 001010010: refuted by completely-normal-implies-normal
+    (![true, false, true, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 101010010: refuted by completely-normal-implies-normal
+    (![false, true, true, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 011010010: refuted by completely-normal-implies-normal
+    (![true, true, true, false, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 111010010: refuted by completely-normal-implies-normal
+    (![false, false, false, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 000110010: refuted by completely-normal-implies-normal
+    (![true, false, false, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 100110010: refuted by completely-normal-implies-normal
+    (![false, true, false, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 010110010: refuted by completely-normal-implies-normal
+    (![true, true, false, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 110110010: refuted by completely-normal-implies-normal
+    (![false, false, true, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 001110010: refuted by completely-normal-implies-normal
+    (![true, false, true, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 101110010: refuted by completely-normal-implies-normal
+    (![false, true, true, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 011110010: refuted by completely-normal-implies-normal
+    (![true, true, true, true, true, false, false, true, false], .refuted ⟨[7], some 6⟩), -- 111110010: refuted by completely-normal-implies-normal
+    (![false, false, false, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 000001010: refuted by completely-normal-implies-normal
+    (![true, false, false, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 100001010: refuted by completely-normal-implies-normal
+    (![false, true, false, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 010001010: refuted by completely-normal-implies-normal
+    (![true, true, false, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 110001010: refuted by completely-normal-implies-normal
+    (![false, false, true, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 001001010: refuted by completely-normal-implies-normal
+    (![true, false, true, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 101001010: refuted by completely-normal-implies-normal
+    (![false, true, true, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 011001010: refuted by completely-normal-implies-normal
+    (![true, true, true, false, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 111001010: refuted by completely-normal-implies-normal
+    (![false, false, false, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 000101010: refuted by completely-normal-implies-normal
+    (![true, false, false, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 100101010: refuted by completely-normal-implies-normal
+    (![false, true, false, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 010101010: refuted by completely-normal-implies-normal
+    (![true, true, false, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 110101010: refuted by completely-normal-implies-normal
+    (![false, false, true, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 001101010: refuted by completely-normal-implies-normal
+    (![true, false, true, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 101101010: refuted by completely-normal-implies-normal
+    (![false, true, true, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 011101010: refuted by completely-normal-implies-normal
+    (![true, true, true, true, false, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 111101010: refuted by completely-normal-implies-normal
+    (![false, false, false, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 000011010: refuted by completely-normal-implies-normal
+    (![true, false, false, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 100011010: refuted by completely-normal-implies-normal
+    (![false, true, false, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 010011010: refuted by completely-normal-implies-normal
+    (![true, true, false, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 110011010: refuted by completely-normal-implies-normal
+    (![false, false, true, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 001011010: refuted by completely-normal-implies-normal
+    (![true, false, true, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 101011010: refuted by completely-normal-implies-normal
+    (![false, true, true, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 011011010: refuted by completely-normal-implies-normal
+    (![true, true, true, false, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 111011010: refuted by completely-normal-implies-normal
+    (![false, false, false, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 000111010: refuted by completely-normal-implies-normal
+    (![true, false, false, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 100111010: refuted by completely-normal-implies-normal
+    (![false, true, false, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 010111010: refuted by completely-normal-implies-normal
+    (![true, true, false, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 110111010: refuted by completely-normal-implies-normal
+    (![false, false, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 001111010: refuted by completely-normal-implies-normal
+    (![true, false, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 101111010: refuted by completely-normal-implies-normal
+    (![false, true, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 011111010: refuted by completely-normal-implies-normal
+    (![true, true, true, true, true, true, false, true, false], .refuted ⟨[7], some 6⟩), -- 111111010: refuted by completely-normal-implies-normal
+    (![false, false, false, false, false, false, true, true, false], .witness (.sum (.sum (.base 1) (.base 8)) (.base 9))), -- 000000110: witness
+    (![true, false, false, false, false, false, true, true, false], .witness (.sum (.base 1) (.base 8))), -- 100000110: witness
+    (![false, true, false, false, false, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 010000110: refuted by t1-implies-t0
+    (![true, true, false, false, false, false, true, true, false], .refuted ⟨[1, 6], some 4⟩), -- 110000110: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, true, false, false, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 001000110: refuted by t2-implies-t1
+    (![true, false, true, false, false, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 101000110: refuted by t2-implies-t1
+    (![false, true, true, false, false, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 011000110: refuted by t1-implies-t0
+    (![true, true, true, false, false, false, true, true, false], .refuted ⟨[1, 6], some 4⟩), -- 111000110: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, false, true, false, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 000100110: refuted by urysohn-implies-t2
+    (![true, false, false, true, false, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 100100110: refuted by urysohn-implies-t2
+    (![false, true, false, true, false, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 010100110: refuted by t1-implies-t0
+    (![true, true, false, true, false, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 110100110: refuted by urysohn-implies-t2
+    (![false, false, true, true, false, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 001100110: refuted by t2-implies-t1
+    (![true, false, true, true, false, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 101100110: refuted by t2-implies-t1
+    (![false, true, true, true, false, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 011100110: refuted by t1-implies-t0
+    (![true, true, true, true, false, false, true, true, false], .refuted ⟨[1, 6], some 4⟩), -- 111100110: refuted by t1-implies-r0--normal-r0-implies-completely-regular--completely-regular-implies-regular
+    (![false, false, false, false, true, false, true, true, false], .refuted ⟨[4, 6], some 5⟩), -- 000010110: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![true, false, false, false, true, false, true, true, false], .refuted ⟨[4, 6], some 5⟩), -- 100010110: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, true, false, false, true, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 010010110: refuted by t1-implies-t0
+    (![true, true, false, false, true, false, true, true, false], .refuted ⟨[4, 6], some 5⟩), -- 110010110: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, true, false, true, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 001010110: refuted by t2-implies-t1
+    (![true, false, true, false, true, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 101010110: refuted by t2-implies-t1
+    (![false, true, true, false, true, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 011010110: refuted by t1-implies-t0
+    (![true, true, true, false, true, false, true, true, false], .refuted ⟨[4, 6], some 5⟩), -- 111010110: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, false, true, true, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 000110110: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 100110110: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 010110110: refuted by t1-implies-t0
+    (![true, true, false, true, true, false, true, true, false], .refuted ⟨[3], some 2⟩), -- 110110110: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 001110110: refuted by t2-implies-t1
+    (![true, false, true, true, true, false, true, true, false], .refuted ⟨[2], some 1⟩), -- 101110110: refuted by t2-implies-t1
+    (![false, true, true, true, true, false, true, true, false], .refuted ⟨[1], some 0⟩), -- 011110110: refuted by t1-implies-t0
+    (![true, true, true, true, true, false, true, true, false], .refuted ⟨[4, 6], some 5⟩), -- 111110110: refuted by regular-implies-r0--normal-r0-implies-completely-regular
+    (![false, false, false, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 000001110: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 100001110: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 010001110: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 110001110: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 001001110: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 101001110: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 011001110: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 111001110: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 000101110: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 100101110: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 010101110: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 110101110: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 001101110: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 101101110: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 011101110: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, true, true, false], .refuted ⟨[5], some 4⟩), -- 111101110: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, true, true, false], .witness (.sum (.base 1) (.base 9))), -- 000011110: witness
+    (![true, false, false, false, true, true, true, true, false], .refuted ⟨[0, 4], some 3⟩), -- 100011110: refuted by t0-regular-implies-urysohn
+    (![false, true, false, false, true, true, true, true, false], .refuted ⟨[1], some 0⟩), -- 010011110: refuted by t1-implies-t0
+    (![true, true, false, false, true, true, true, true, false], .refuted ⟨[0, 4], some 3⟩), -- 110011110: refuted by t0-regular-implies-urysohn
+    (![false, false, true, false, true, true, true, true, false], .refuted ⟨[2], some 1⟩), -- 001011110: refuted by t2-implies-t1
+    (![true, false, true, false, true, true, true, true, false], .refuted ⟨[2], some 1⟩), -- 101011110: refuted by t2-implies-t1
+    (![false, true, true, false, true, true, true, true, false], .refuted ⟨[1], some 0⟩), -- 011011110: refuted by t1-implies-t0
+    (![true, true, true, false, true, true, true, true, false], .refuted ⟨[0, 4], some 3⟩), -- 111011110: refuted by t0-regular-implies-urysohn
+    (![false, false, false, true, true, true, true, true, false], .refuted ⟨[3], some 2⟩), -- 000111110: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, true, true, true, false], .refuted ⟨[3], some 2⟩), -- 100111110: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, true, true, true, false], .refuted ⟨[1], some 0⟩), -- 010111110: refuted by t1-implies-t0
+    (![true, true, false, true, true, true, true, true, false], .refuted ⟨[3], some 2⟩), -- 110111110: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, true, true, true, false], .refuted ⟨[2], some 1⟩), -- 001111110: refuted by t2-implies-t1
+    (![true, false, true, true, true, true, true, true, false], .refuted ⟨[2], some 1⟩), -- 101111110: refuted by t2-implies-t1
+    (![false, true, true, true, true, true, true, true, false], .refuted ⟨[1], some 0⟩), -- 011111110: refuted by t1-implies-t0
+    (![true, true, true, true, true, true, true, true, false], .witness (.base 1)), -- 111111110: witness
+    (![false, false, false, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 000000001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 100000001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 010000001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 110000001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 001000001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 101000001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 011000001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 111000001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 000100001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 100100001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 010100001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 110100001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 001100001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 101100001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 011100001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, false, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 111100001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 000010001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 100010001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 010010001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 110010001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 001010001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 101010001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 011010001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 111010001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 000110001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 100110001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 010110001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 110110001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 001110001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 101110001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 011110001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, true, false, false, false, true], .refuted ⟨[8], some 7⟩), -- 111110001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 000001001: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 100001001: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 010001001: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 110001001: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 001001001: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 101001001: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 011001001: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 111001001: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 000101001: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 100101001: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 010101001: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 110101001: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 001101001: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 101101001: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 011101001: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, false, false, true], .refuted ⟨[5], some 4⟩), -- 111101001: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 000011001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 100011001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 010011001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 110011001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 001011001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 101011001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 011011001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 111011001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 000111001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 100111001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 010111001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 110111001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 001111001: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 101111001: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 011111001: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, true, true, false, false, true], .refuted ⟨[8], some 7⟩), -- 111111001: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 000000101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 100000101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 010000101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 110000101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 001000101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 101000101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 011000101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 111000101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 000100101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 100100101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 010100101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 110100101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 001100101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 101100101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 011100101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, false, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 111100101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 000010101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 100010101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 010010101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 110010101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 001010101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 101010101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 011010101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 111010101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 000110101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 100110101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 010110101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 110110101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 001110101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 101110101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 011110101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, true, false, true, false, true], .refuted ⟨[8], some 7⟩), -- 111110101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 000001101: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 100001101: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 010001101: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 110001101: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 001001101: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 101001101: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 011001101: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 111001101: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 000101101: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 100101101: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 010101101: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 110101101: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 001101101: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 101101101: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 011101101: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, true, false, true], .refuted ⟨[5], some 4⟩), -- 111101101: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 000011101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 100011101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 010011101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 110011101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 001011101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 101011101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 011011101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, false, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 111011101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 000111101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, false, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 100111101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, false, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 010111101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, false, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 110111101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, true, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 001111101: refuted by perfectly-normal-implies-completely-normal
+    (![true, false, true, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 101111101: refuted by perfectly-normal-implies-completely-normal
+    (![false, true, true, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 011111101: refuted by perfectly-normal-implies-completely-normal
+    (![true, true, true, true, true, true, true, false, true], .refuted ⟨[8], some 7⟩), -- 111111101: refuted by perfectly-normal-implies-completely-normal
+    (![false, false, false, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 000000011: refuted by completely-normal-implies-normal
+    (![true, false, false, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 100000011: refuted by completely-normal-implies-normal
+    (![false, true, false, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 010000011: refuted by completely-normal-implies-normal
+    (![true, true, false, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 110000011: refuted by completely-normal-implies-normal
+    (![false, false, true, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 001000011: refuted by completely-normal-implies-normal
+    (![true, false, true, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 101000011: refuted by completely-normal-implies-normal
+    (![false, true, true, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 011000011: refuted by completely-normal-implies-normal
+    (![true, true, true, false, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 111000011: refuted by completely-normal-implies-normal
+    (![false, false, false, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 000100011: refuted by completely-normal-implies-normal
+    (![true, false, false, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 100100011: refuted by completely-normal-implies-normal
+    (![false, true, false, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 010100011: refuted by completely-normal-implies-normal
+    (![true, true, false, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 110100011: refuted by completely-normal-implies-normal
+    (![false, false, true, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 001100011: refuted by completely-normal-implies-normal
+    (![true, false, true, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 101100011: refuted by completely-normal-implies-normal
+    (![false, true, true, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 011100011: refuted by completely-normal-implies-normal
+    (![true, true, true, true, false, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 111100011: refuted by completely-normal-implies-normal
+    (![false, false, false, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 000010011: refuted by completely-normal-implies-normal
+    (![true, false, false, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 100010011: refuted by completely-normal-implies-normal
+    (![false, true, false, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 010010011: refuted by completely-normal-implies-normal
+    (![true, true, false, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 110010011: refuted by completely-normal-implies-normal
+    (![false, false, true, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 001010011: refuted by completely-normal-implies-normal
+    (![true, false, true, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 101010011: refuted by completely-normal-implies-normal
+    (![false, true, true, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 011010011: refuted by completely-normal-implies-normal
+    (![true, true, true, false, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 111010011: refuted by completely-normal-implies-normal
+    (![false, false, false, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 000110011: refuted by completely-normal-implies-normal
+    (![true, false, false, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 100110011: refuted by completely-normal-implies-normal
+    (![false, true, false, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 010110011: refuted by completely-normal-implies-normal
+    (![true, true, false, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 110110011: refuted by completely-normal-implies-normal
+    (![false, false, true, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 001110011: refuted by completely-normal-implies-normal
+    (![true, false, true, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 101110011: refuted by completely-normal-implies-normal
+    (![false, true, true, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 011110011: refuted by completely-normal-implies-normal
+    (![true, true, true, true, true, false, false, true, true], .refuted ⟨[7], some 6⟩), -- 111110011: refuted by completely-normal-implies-normal
+    (![false, false, false, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 000001011: refuted by completely-normal-implies-normal
+    (![true, false, false, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 100001011: refuted by completely-normal-implies-normal
+    (![false, true, false, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 010001011: refuted by completely-normal-implies-normal
+    (![true, true, false, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 110001011: refuted by completely-normal-implies-normal
+    (![false, false, true, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 001001011: refuted by completely-normal-implies-normal
+    (![true, false, true, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 101001011: refuted by completely-normal-implies-normal
+    (![false, true, true, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 011001011: refuted by completely-normal-implies-normal
+    (![true, true, true, false, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 111001011: refuted by completely-normal-implies-normal
+    (![false, false, false, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 000101011: refuted by completely-normal-implies-normal
+    (![true, false, false, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 100101011: refuted by completely-normal-implies-normal
+    (![false, true, false, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 010101011: refuted by completely-normal-implies-normal
+    (![true, true, false, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 110101011: refuted by completely-normal-implies-normal
+    (![false, false, true, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 001101011: refuted by completely-normal-implies-normal
+    (![true, false, true, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 101101011: refuted by completely-normal-implies-normal
+    (![false, true, true, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 011101011: refuted by completely-normal-implies-normal
+    (![true, true, true, true, false, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 111101011: refuted by completely-normal-implies-normal
+    (![false, false, false, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 000011011: refuted by completely-normal-implies-normal
+    (![true, false, false, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 100011011: refuted by completely-normal-implies-normal
+    (![false, true, false, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 010011011: refuted by completely-normal-implies-normal
+    (![true, true, false, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 110011011: refuted by completely-normal-implies-normal
+    (![false, false, true, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 001011011: refuted by completely-normal-implies-normal
+    (![true, false, true, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 101011011: refuted by completely-normal-implies-normal
+    (![false, true, true, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 011011011: refuted by completely-normal-implies-normal
+    (![true, true, true, false, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 111011011: refuted by completely-normal-implies-normal
+    (![false, false, false, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 000111011: refuted by completely-normal-implies-normal
+    (![true, false, false, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 100111011: refuted by completely-normal-implies-normal
+    (![false, true, false, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 010111011: refuted by completely-normal-implies-normal
+    (![true, true, false, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 110111011: refuted by completely-normal-implies-normal
+    (![false, false, true, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 001111011: refuted by completely-normal-implies-normal
+    (![true, false, true, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 101111011: refuted by completely-normal-implies-normal
+    (![false, true, true, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 011111011: refuted by completely-normal-implies-normal
+    (![true, true, true, true, true, true, false, true, true], .refuted ⟨[7], some 6⟩), -- 111111011: refuted by completely-normal-implies-normal
+    (![false, false, false, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 000000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, false, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 100000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, false, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 010000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, false, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 110000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, true, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 001000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, true, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 101000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, true, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 011000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, true, false, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 111000111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, false, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 000100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, false, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 100100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, false, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 010100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, false, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 110100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, true, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 001100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, true, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 101100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, true, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 011100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, true, true, false, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 111100111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, false, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 000010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, false, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 100010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, false, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 010010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, false, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 110010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, true, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 001010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, true, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 101010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, true, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 011010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, true, false, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 111010111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, false, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 000110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, false, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 100110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, false, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 010110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, false, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 110110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, true, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 001110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, false, true, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 101110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, true, true, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 011110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![true, true, true, true, true, false, true, true, true], .refuted ⟨[8], some 5⟩), -- 111110111: refuted by perfectly-normal-implies-completely-normal--completely-normal-implies-normal--normal-r0-implies-completely-regular--perfectly-normal-implies-r0
+    (![false, false, false, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 000001111: refuted by completely-regular-implies-regular
+    (![true, false, false, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 100001111: refuted by completely-regular-implies-regular
+    (![false, true, false, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 010001111: refuted by completely-regular-implies-regular
+    (![true, true, false, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 110001111: refuted by completely-regular-implies-regular
+    (![false, false, true, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 001001111: refuted by completely-regular-implies-regular
+    (![true, false, true, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 101001111: refuted by completely-regular-implies-regular
+    (![false, true, true, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 011001111: refuted by completely-regular-implies-regular
+    (![true, true, true, false, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 111001111: refuted by completely-regular-implies-regular
+    (![false, false, false, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 000101111: refuted by completely-regular-implies-regular
+    (![true, false, false, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 100101111: refuted by completely-regular-implies-regular
+    (![false, true, false, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 010101111: refuted by completely-regular-implies-regular
+    (![true, true, false, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 110101111: refuted by completely-regular-implies-regular
+    (![false, false, true, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 001101111: refuted by completely-regular-implies-regular
+    (![true, false, true, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 101101111: refuted by completely-regular-implies-regular
+    (![false, true, true, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 011101111: refuted by completely-regular-implies-regular
+    (![true, true, true, true, false, true, true, true, true], .refuted ⟨[5], some 4⟩), -- 111101111: refuted by completely-regular-implies-regular
+    (![false, false, false, false, true, true, true, true, true], .witness (.base 9)), -- 000011111: witness
+    (![true, false, false, false, true, true, true, true, true], .refuted ⟨[0, 4], some 3⟩), -- 100011111: refuted by t0-regular-implies-urysohn
+    (![false, true, false, false, true, true, true, true, true], .refuted ⟨[1], some 0⟩), -- 010011111: refuted by t1-implies-t0
+    (![true, true, false, false, true, true, true, true, true], .refuted ⟨[0, 4], some 3⟩), -- 110011111: refuted by t0-regular-implies-urysohn
+    (![false, false, true, false, true, true, true, true, true], .refuted ⟨[2], some 1⟩), -- 001011111: refuted by t2-implies-t1
+    (![true, false, true, false, true, true, true, true, true], .refuted ⟨[2], some 1⟩), -- 101011111: refuted by t2-implies-t1
+    (![false, true, true, false, true, true, true, true, true], .refuted ⟨[1], some 0⟩), -- 011011111: refuted by t1-implies-t0
+    (![true, true, true, false, true, true, true, true, true], .refuted ⟨[0, 4], some 3⟩), -- 111011111: refuted by t0-regular-implies-urysohn
+    (![false, false, false, true, true, true, true, true, true], .refuted ⟨[3], some 2⟩), -- 000111111: refuted by urysohn-implies-t2
+    (![true, false, false, true, true, true, true, true, true], .refuted ⟨[3], some 2⟩), -- 100111111: refuted by urysohn-implies-t2
+    (![false, true, false, true, true, true, true, true, true], .refuted ⟨[1], some 0⟩), -- 010111111: refuted by t1-implies-t0
+    (![true, true, false, true, true, true, true, true, true], .refuted ⟨[3], some 2⟩), -- 110111111: refuted by urysohn-implies-t2
+    (![false, false, true, true, true, true, true, true, true], .refuted ⟨[2], some 1⟩), -- 001111111: refuted by t2-implies-t1
+    (![true, false, true, true, true, true, true, true, true], .refuted ⟨[2], some 1⟩), -- 101111111: refuted by t2-implies-t1
+    (![false, true, true, true, true, true, true, true, true], .refuted ⟨[1], some 0⟩), -- 011111111: refuted by t1-implies-t0
+    (![true, true, true, true, true, true, true, true, true], .witness (.base 0)) -- 111111111: witness
+    ]
+
+-- The table lists every row exactly once, in the order of `Row.all`.
+example : s4Table.map (·.1.toList) = (Row.all 9).map Row.toList := by
+  decide +kernel
+-- The Lean algorithm agrees with the Python one on every row.
+example : s4Table.all (fun e ↦ TopologyByExample.Slices.S4.data.solve e.1 == e.2) = true := by
+  decide +kernel
+
+/-! ### The algorithm's correctness and completeness theorems -/
+
+-- correctness: TopologyByExample.Slices.S4.solve_correct_library
+example : ∃ B : Fin 10 → TopCat.{0}, ∀ r : Row 9,
+    (TopologyByExample.Slices.S4.data.solve r).Correct TopologyByExample.Slices.S4.data TopologyByExample.Slices.S4.prop B r :=
+  ⟨_, fun r ↦ TopologyByExample.Slices.S4.solve_correct_library r⟩
+-- completeness, in every universe: TopologyByExample.Slices.S4.exists_topCat_realises_iff_consistent
+example : ∀ r : Row 9, (∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S4.prop X r) ↔ TopologyByExample.Slices.S4.data.Consistent r :=
+  fun r ↦ TopologyByExample.Slices.S4.exists_topCat_realises_iff_consistent r
+/-- info: 'TopologyByExample.Slices.S4.solve_correct_library' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S4.solve_correct_library
+/-- info: 'TopologyByExample.Slices.S4.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S4.exists_topCat_realises_iff_consistent
+-- the number of realised rows: TopologyByExample.Slices.S4.ncard_setOf_realisable
+example : {r : Row 9 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S4.prop X r}.ncard = 19 :=
+  TopologyByExample.Slices.S4.ncard_setOf_realisable
+/-- info: 'TopologyByExample.Slices.S4.ncard_setOf_realisable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S4.ncard_setOf_realisable
+
+end S4
+
 /-! ## Open problems: the Lean results each problem's page relies on exist and use only the standard axioms -/
 
+-- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
+noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
+/-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.instNormalSpace
+-- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
+noncomputable example := @TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
+/-- info: 'TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
+-- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_lt
+noncomputable example := @TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_lt
+/-- info: 'TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_lt' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_lt
+-- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_towerNumber_eq_continuum
+noncomputable example := @TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_towerNumber_eq_continuum
+/-- info: 'TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_towerNumber_eq_continuum' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_towerNumber_eq_continuum
+-- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one
+noncomputable example := @TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one
+/-- info: 'TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.not_completelyNormalSpace_of_continuum_eq_aleph_one
+-- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
+noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
+/-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.instNormalSpace
+-- problem franklin-rajagopalan-power-normality: TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+noncomputable example := @TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
+/-- info: 'TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
 -- problem nyikos-problem-1: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 noncomputable example := @TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
 /-- info: 'TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/

@@ -57,5 +57,5 @@ and so not metrizable, since
 [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 So a separable, first countable, weakly locally compact Hausdorff space need not be
 Lindelöf or countably compact. The space is also
-[not normal](results/not-normal.md), and
+[not normal](normal.md), and
 [every compact subset contains only finitely many irrationals](results/compact-sets-finitely-many-irrationals.md).
