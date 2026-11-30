@@ -15,7 +15,7 @@ Let $D$ be the [double arrow space](../double-arrow/index.md): the set
 $$\big((0, 1] \times \{0\}\big) \cup \big([0, 1) \times \{1\}\big)$$
 with the lexicographic order, $(x, i) < (y, j)$ iff $x < y$, or $x = y$ and $i < j$, and its
 order topology. Call $A = (0, 1] \times \{0\}$ the *lower line* and $B = [0, 1) \times \{1\}$ the
-*upper line*. The *strong parallel line topology* $X$ is the same set with the topology generated
+*upper line*. The **strong parallel line topology** $X$ is the same set with the topology generated
 by the open sets of $D$ together with the set $B$. Write $\pi(x, i) = x$ for the first
 coordinate.
 

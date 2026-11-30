@@ -17,7 +17,7 @@ forms:
 Write $\omega^*$ for the natural numbers in reverse order, $\cdots < 2 < 1 < 0$. The linear order
 $\omega_1 + 1 + \omega^*$ consists of the ordinals up to and including the first uncountable ordinal
 $\omega_1$, followed by a copy of $\omega^*$: every ordinal $\alpha \le \omega_1$ lies below every
-point $n^*$ of the copy, and the copies are ordered by $m^* < n^*$ when $n < m$. The space carries
+point $n^*$ of the copy, and the points of the copy are ordered by $m^* < n^*$ when $n < m$. The space carries
 the order topology of this order.
 
 So the points of $\omega^*$ decrease towards $\omega_1$ from above: $\omega_1$ has no immediate

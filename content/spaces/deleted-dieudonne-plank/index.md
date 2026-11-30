@@ -22,8 +22,9 @@ of countable ordinals: the set $\omega_1 \cup \{p\}$, where $p$ is a new point, 
 countable ordinal is isolated and the neighbourhoods of $p$ are the sets containing $p$ whose
 complement is countable. Let $[0, \omega] = \mathbb{N} \cup \{\omega\}$, in which every natural
 number is isolated and the neighbourhoods of $\omega$ are the sets containing $\omega$ and all but
-finitely many natural numbers. The [Dieudonné plank](../dieudonne-plank/index.md) is the product
-$T = F \times [0, \omega]$, and its *corner* is the point $(p, \omega)$. The
+finitely many natural numbers. The product $T = F \times [0, \omega]$ is the
+[Dieudonné plank](../dieudonne-plank/index.md) on $\omega_1$, and its *corner* is the point
+$(p, \omega)$. The
 **deleted Dieudonné plank** is the subspace
 $$D = T \setminus \{(p, \omega)\}.$$
 
@@ -45,8 +46,8 @@ the product.
 ## Description
 
 The plank $T$ is a product of two zero-dimensional spaces, and $D$ is
-[zero-dimensional](zero-dimensional.md) and [scattered](scattered.md). Its rows
-$F \times \{n\}$ are copies of the fortissimo space, so $D$ is
+[zero-dimensional](zero-dimensional.md) and [scattered](scattered.md). Its row $F \times \{0\}$
+is a closed copy of $F$, which is not weakly locally compact, so $D$ is
 [not weakly locally compact](weakly-locally-compact.md), and it maps onto $F$, so it does
 [not satisfy the countable chain condition](countable-chain-condition.md).
 
@@ -56,8 +57,8 @@ The right edge and the top edge are disjoint closed sets without disjoint neighb
 [products with one point removed](../../theorems/deleted-product-not-normal.md). The
 [deleted Tychonoff plank](../deleted-tychonoff-plank/index.md) is
 [pseudocompact](../deleted-tychonoff-plank/pseudocompact.md), but $D$ is
-[not pseudocompact](pseudocompact.md): the neighbourhoods of $p$ omit countably many points, so a
-function equal to $m$ on the column of the $m$-th of countably many countable ordinals, and to $0$
-elsewhere, is continuous and unbounded. It is
-[not sequential](sequential.md), since no sequence of countable ordinals in the row of $0$
-converges to $(p, 0)$, though that point lies in the closure of the row.
+[not pseudocompact](pseudocompact.md): the neighbourhoods of $p$ omit only countably many points, so
+for distinct countable ordinals $x_0, x_1, x_2, \dots$ the function equal to $m$ on the column of
+$x_m$, and to $0$ elsewhere, is continuous and unbounded. It is
+[not sequential](sequential.md): no sequence of points of $\omega_1 \times \{0\}$ converges to
+$(p, 0)$, though that point lies in the closure of $\omega_1 \times \{0\}$.

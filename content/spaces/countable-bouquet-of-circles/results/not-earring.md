@@ -11,6 +11,6 @@ The countable bouquet of circles is not homeomorphic to the
 
 ## Proof
 
-The Hawaiian earring is [metrizable](../../hawaiian-earring/metrizable.md), hence first countable,
+The Hawaiian earring is [metrizable](../../hawaiian-earring/metrizable.md), hence [first countable](../../../theorems/metrizable-implies-first-countable.md),
 while the countable bouquet of circles is [not first countable](../first-countable.md). First
 countability is preserved by homeomorphisms. $\blacksquare$

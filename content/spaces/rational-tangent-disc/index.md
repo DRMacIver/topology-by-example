@@ -32,9 +32,10 @@ neighbourhood base at $(q, 0)$ in the Niemytzki plane.
 
 ## Description
 
-Only countably many points of $X$ have tangent discs as neighbourhoods, and this is enough to make
-$X$ [completely metrizable](completely-metrizable.md), although it is
-[a dense subspace](results/dense-subspace.md) of the Niemytzki plane, which is [not normal](../niemytzki-plane/index.md). It is
+Of the points of the axis, $X$ keeps only the countably many rational ones, and it is
+[completely metrizable](completely-metrizable.md), although it is
+[a dense subspace](results/dense-subspace.md) of the Niemytzki plane, which is
+[not normal](../niemytzki-plane/index.md). It is
 [σ-compact](sigma-compact.md), [path connected](path-connected.md) and
 [locally path connected](locally-path-connected.md), but
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

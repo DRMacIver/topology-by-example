@@ -36,10 +36,18 @@ $X$, since it contains $\{x\} \cup (D \cap V)$ for each of its points $x$.
 ## Description
 
 The topology is finer than the Euclidean one, so the space is
-[submetrizable](submetrizable.md) and hence Hausdorff. It is
+[submetrizable](submetrizable.md), hence
+[functionally Hausdorff](../../theorems/submetrizable-implies-functionally-hausdorff.md), so
+[Urysohn](../../theorems/functionally-hausdorff-implies-urysohn.md) and
+[Hausdorff](../../theorems/urysohn-implies-t2.md). It is
 [first countable](first-countable.md) and [separable](separable.md), and the points outside $D$
-form [a closed discrete set of cardinality $\mathfrak{c}$](closed-discrete-continuum.md), so it is
-neither normal nor countably paracompact, and not Lindelöf.
+form [a closed discrete set of cardinality $\mathfrak{c}$](closed-discrete-continuum.md). So it is
+[not normal](../../theorems/jones-lemma-implies-not-normal.md) and
+[not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md),
+as no separable space with such a set is either; and it
+[does not have countable extent](../../theorems/closed-discrete-continuum-implies-not-countable-extent.md),
+so it is not Lindelöf, since
+[Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md).
 
 The space is [scattered](scattered.md), but it is
 [not totally separated](totally-separated.md): no set that is both open and closed contains

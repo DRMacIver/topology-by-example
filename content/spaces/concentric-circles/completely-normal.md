@@ -3,14 +3,14 @@ value: true
 status: lean
 lean: TopologyByExample.ConcentricCircles.completelyNormalSpace
 ---
-## Proof
-
 Let $S$ and $T$ be separated subsets of $X$: $\overline{S} \cap T = \varnothing = S \cap \overline{T}$.
 We find disjoint neighbourhoods of $S$ and $T$. Let $S_1 = S \cap C_1$ and $T_1 = T \cap C_1$.
 
 Since [the inclusion of $C_1$ is continuous](results/inner-circle.md), the closure of $S_1$ in $C_1$
 lies in $\overline{S}$, so it misses $T_1$; likewise the closure of $T_1$ in $C_1$ misses $S_1$. The
-circle is metrizable, hence completely normal, so $S_1$ and $T_1$ have disjoint neighbourhoods
+circle is [metrizable](../circle/metrizable.md), hence
+[perfectly normal](../../theorems/metrizable-implies-perfectly-normal.md) and so
+[completely normal](../../theorems/perfectly-normal-implies-completely-normal.md); so $S_1$ and $T_1$ have disjoint neighbourhoods
 $U_0$ and $V_0$ in $C_1$.
 
 For $y \in S_1$, the point $y$ is not in $\overline{T}$, so by the

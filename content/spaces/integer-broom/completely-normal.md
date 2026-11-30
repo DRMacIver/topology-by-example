@@ -17,6 +17,6 @@ misses $C$.
 *No disjoint neighbourhoods.* Let $U \supseteq A$ and $V \supseteq C$ be open. Then
 $o \notin U$, since otherwise $U = B$ and $U$ meets $V$; so $U$ is open in $Y$ and contains a basic
 set $\{n : n \ge m\} \times \{\theta \in T : |\theta| < \varepsilon\}$ with $m \le 2$. Choose $k$
-with $1/k < \varepsilon$; then $(2, 1/k) \in U$. Likewise $V$ is open in $Y$ and contains a basic set
+with $1/k < \varepsilon$; then $(2, 1/k) \in U$. Likewise $o \notin V$, so $V$ is open in $Y$ and contains a basic set
 $\{n : n \ge m'\} \times V'$ containing $(1, 1/k)$; so $m' = 1$ and $(2, 1/k) \in V$. So $U$ and $V$
 meet. $\blacksquare$

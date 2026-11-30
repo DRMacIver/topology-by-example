@@ -30,17 +30,21 @@ $$\{\omega_1\} \cup \{s : \beta < s < \omega_1\}, \qquad \{\omega_1'\} \cup \{s 
 form neighbourhood bases at the two top points, since the tails $\{s : \beta < s \le \omega_1\}$ form
 a neighbourhood base at $\omega_1$ in $[0, \omega_1]$.
 
+Each map $\varphi_k$ is a homeomorphism of $[0, \omega_1]$ onto the open set obtained from $X$ by
+removing the other top point. It is injective, with that set as its image, and continuous, being the
+composite of the inclusion of a copy in the disjoint sum and the quotient map. It maps open sets to
+open sets: for $V$ open in $[0, \omega_1]$, the preimage of $\varphi_k(V)$ under $\varphi_k$ is $V$,
+and under the other map it is $V \setminus \{\omega_1\}$, open since points of $[0, \omega_1]$ are
+closed. In particular its image $\varphi_k([0, \omega_1])$ is open.
+
 ## Description
 
-Each map $\varphi_k$ is a homeomorphism of $[0, \omega_1]$ onto the open set $X$ minus the other top
-point: it is continuous, injective, and maps an open set $V$ to a set whose preimages are $V$ and
-$V \setminus \{\omega_1\}$. So $X$ is two copies of $[0, \omega_1]$ glued along the countable
-ordinals. It is [compact](compact.md), [T₁](t1.md), [scattered](scattered.md) and
+The space $X$ is two copies of $[0, \omega_1]$ glued along the countable ordinals. It is [compact](compact.md), [T₁](t1.md), [scattered](scattered.md) and
 [sequentially compact](sequentially-compact.md). The two top points have the same punctured
 neighbourhoods, so by the theorem on
 [points with the same punctured neighbourhoods](../../theorems/twin-points.md) and
 [its consequences](../../theorems/closure-neighbourhood-regular-open.md) they have no disjoint
-neighbourhoods, and the space is [not semiregular](semiregular.md). Like $[0, \omega_1]$ it is
+neighbourhoods, and the space is [not semiregular](semiregular.md). Like [$[0, \omega_1]$](../omega-one-plus-one/index.md) it is
 [not sequential](sequential.md), it does
 [not satisfy the countable chain condition](countable-chain-condition.md), and it is
 [not extremally disconnected](extremally-disconnected.md).

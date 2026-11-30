@@ -32,4 +32,4 @@ $y \in U \setminus W$. Then $y \in U_i$ for some $i \in J$, and $y \notin W_i = 
 so $y \in C_i$. Hence $U \setminus W \subseteq \bigcup_{i \in J} C_i$, which is countable.
 $\blacksquare$
 
-In particular a countable set $C$ is closed, its complement being $\mathbb{R} \setminus C$.
+In particular a countable set $C$ is closed, since its complement $\mathbb{R} \setminus C$ is cocountable and so open.

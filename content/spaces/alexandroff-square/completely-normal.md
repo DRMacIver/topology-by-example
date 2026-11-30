@@ -3,8 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.AlexandroffSquare.not_completelyNormalSpace
 ---
-## Proof
-
 Let $S = \{(t, t) : t > 0\}$ and $T = \{(x, 0) : x > 0\}$. The diagonal is closed, since its
 complement is the union of the punctured vertical lines, and the bottom edge $[0, 1] \times \{0\}$
 is closed, since its complement is a strip. So $\overline{S}$ lies in the diagonal, which misses

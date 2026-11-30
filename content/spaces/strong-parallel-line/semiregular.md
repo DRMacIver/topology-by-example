@@ -3,8 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.StrongParallelLine.not_semiregularSpace
 ---
-## Proof
-
 A set $R$ is *regular open* if it is the interior of its closure. We show that no regular open set
 $R$ with $(0, 1) \in R \subseteq B$ exists; since $B$ is open and contains $(0, 1)$, the regular open
 sets do not form a base.

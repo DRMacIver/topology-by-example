@@ -30,15 +30,16 @@ for some $\varepsilon > 0$.
 ## Description
 
 The topology is finer than the Euclidean one, so the space is
-[submetrizable](submetrizable.md); the Euclidean open intervals with rational endpoints and these
-intervals minus $A$ form a countable base, so it is [second countable](second-countable.md). It
+[submetrizable](submetrizable.md); the Euclidean open intervals with rational endpoints and the sets
+$(p, q) \setminus A$ with $p < q$ rational form a countable base, so it is [second countable](second-countable.md). It
 is [σ-compact](sigma-compact.md) and a [Baire space](baire.md).
 
-The sets $(-\delta, \delta) \setminus A$ are
-[regular open](results/regular-open-neighbourhoods-of-zero.md), so the space is
-[semiregular](semiregular.md). It is nevertheless
-[not countably paracompact](countably-paracompact.md). Since
-[regular Lindelöf spaces are paracompact](../../theorems/regular-lindelof-implies-paracompact.md)
+The sets $(-\delta, \delta) \setminus A$, which form a neighbourhood base at $0$, are
+[regular open](results/regular-open-neighbourhoods-of-zero.md), and so are the small open
+intervals away from $0$, so the space is [semiregular](semiregular.md). It is nevertheless
+[not countably paracompact](countably-paracompact.md). It is
+[Lindelöf](../../theorems/second-countable-implies-lindelof.md), being second countable, so,
+since [regular Lindelöf spaces are paracompact](../../theorems/regular-lindelof-implies-paracompact.md)
 and [paracompact spaces are countably paracompact](../../theorems/paracompact-implies-countably-paracompact.md),
 it is not regular: a semiregular, second countable, submetrizable space need not be regular.
 

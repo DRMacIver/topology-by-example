@@ -31,14 +31,14 @@ $[0, \infty)$ is therefore a homeomorphism onto an open subset of $X$.
 
 ## Description
 
-The space is obtained from $[0, \infty)$ with two points at infinity by making the even numbers
-invisible from $\infty_E$ and the odd ones from $\infty_D$. It is [T₁](t1.md),
+The space is $[0, \infty)$ with two points at infinity, whose basic neighbourhoods omit the even
+numbers and the odd numbers respectively. It is [T₁](t1.md),
 [compact](compact.md), [second countable](second-countable.md) and [connected](connected.md):
-$[0, \infty)$ is a dense connected subset. But no path leaves a point at infinity, so it is
-[not path connected](path-connected.md), and the gaps at the natural numbers make it
-[not locally connected](locally-connected.md) at the points at infinity.
+$[0, \infty)$ is a dense connected subset. But there is no path from $\infty_E$ to $0$, so it is
+[not path connected](path-connected.md), and no connected neighbourhood of $\infty_E$ lies in
+$U_E(0)$, so it is [not locally connected](locally-connected.md).
 [The closure of every neighbourhood of $\infty_E$ is a neighbourhood of $\infty_D$](results/closures-of-neighbourhoods.md),
-although the two points do not have the same punctured neighbourhoods; so they have no disjoint
-neighbourhoods, and the space is [not semiregular](semiregular.md). It is
+so [the two points have no disjoint neighbourhoods](../../theorems/closure-neighbourhood-regular-open.md),
+and the space is [not semiregular](semiregular.md). It is
 [not strongly connected](strongly-connected.md) and
 [not totally path disconnected](totally-path-disconnected.md).

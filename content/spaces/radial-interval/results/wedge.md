@@ -9,8 +9,7 @@ order: 1
 Let $D$ be the set of lines through the origin (the line of slope $s$ for each real $s$, and the
 vertical line), with the discrete topology, and let $W$ be the space obtained from
 $\mathbb{R} \times D$ by identifying the points of $\{0\} \times D$ with each other. Then $X$ is
-homeomorphic to $W$. In particular $D$ has cardinality $\mathfrak{c}$, so $X$ is a wedge of
-$\mathfrak{c}$ copies of the real line.
+homeomorphic to $W$.
 
 ## Proof
 
@@ -21,7 +20,8 @@ origin, and is onto; so it induces a bijection $h : W \to X$. Its inverse sends 
 with $a \ne 0$ to the class of $(a, \ell)$, $\ell$ the line of slope $b/a$, and a point $(0, b)$
 to the class of $(b, \text{vertical})$.
 
-$h$ is continuous: as $D$ is discrete, it is enough that each map $t \mapsto t v_\ell$ is
+$h$ is continuous: by the definition of the quotient topology it is enough that the map
+$(t, \ell) \mapsto t v_\ell$ is continuous, and as $D$ is discrete, it is enough that each map $t \mapsto t v_\ell$ is
 continuous into $X$, which holds because the preimage of an open set of $X$ under it is the
 (open) trace of that set on $\ell$, read in the coordinate $t$. The inverse is continuous: by the
 definition of the topology of $X$, it is enough that its composite with each map $t \mapsto tu$,

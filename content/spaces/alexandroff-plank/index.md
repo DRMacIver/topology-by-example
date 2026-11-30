@@ -45,8 +45,9 @@ countable $s$. So $X$ is [not regular](regular.md). It is nevertheless
 The plank is a [Baire space](baire.md), and it is [pseudocompact](pseudocompact.md): a continuous
 real function is bounded on the dense set $\omega_1 \times J$, since any countably many of its
 points lie in a compact set $[0, \alpha] \times J$. Yet it is
-[not countably paracompact](countably-paracompact.md): the points $(\omega_1, -1/n)$ below the
-corner have no neighbourhoods that stay away from the bottom edge. So it is
+[not countably paracompact](countably-paracompact.md): the decreasing closed sets
+$\{(\omega_1, -1/(m + 2)) : m \ge n\}$ below the corner have no open neighbourhoods whose closures have
+empty intersection. Since countably compact spaces are countably paracompact, it is
 [pseudocompact but not countably compact](results/pseudocompact-not-countably-compact.md).
 
 The bottom edge is closed and projects onto $\omega_1$, so $X$ is [not Lindelöf](lindelof.md). It

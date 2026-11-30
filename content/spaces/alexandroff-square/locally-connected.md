@@ -3,8 +3,6 @@ value: false
 status: lean
 lean: TopologyByExample.AlexandroffSquare.not_locallyConnectedSpace
 ---
-## Proof
-
 The strip $[0, 1] \times [0, 1/4)$ is an open neighbourhood of $(0, 0)$. Suppose it contains a
 connected open set $V \ni (0, 0)$. Since [horizontal lines converge to the diagonal](results/horizontal-convergence.md),
 $V$ contains $(x, 0)$ for all but finitely many $x$, so for some $x \in (1/2, 1)$. Let $O_1$ be the

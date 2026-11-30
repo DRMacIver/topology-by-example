@@ -18,17 +18,23 @@ by the following sets:
 - the complements of the vertical lines $\{x\} \times [0, 1]$;
 - the vertical lines with their diagonal point removed, $(\{x\} \times [0, 1]) \setminus \{(x, x)\}$.
 
-Write $\Delta = \{(t, t) : t \in [0, 1]\}$ for the diagonal. A finite intersection of generating
-sets containing a point $(x, y)$ off the diagonal contains a vertical segment
-$\{x\} \times (y - \varepsilon, y + \varepsilon)$ with $(x, x)$ removed, which is itself such an
-intersection; one containing a point $(s, s)$ of $\Delta$ uses no punctured vertical line, so it is
-a horizontal strip around height $s$ with finitely many vertical lines $\{x\} \times [0, 1]$,
-$x \ne s$, removed.
+The finite intersections of generating sets containing a point form a base of its
+neighbourhoods. At a point $(x, y)$ off the diagonal, the vertical segments
+$\{x\} \times ((y - \varepsilon, y + \varepsilon) \cap [0, 1])$ with $(x, x)$ removed, for
+$\varepsilon > 0$, form a base of neighbourhoods. Each of them is the intersection of the punctured
+vertical line through $x$ with a strip. And every finite intersection of generating sets containing
+$(x, y)$ contains one of them: a strip $[0, 1] \times U$ with $y \in U$ contains such a segment, and
+the only other generating sets containing $(x, y)$, the complements of vertical lines through
+$x' \ne x$ and the punctured vertical line through $x$, contain all of $\{x\} \times [0, 1]$ except
+$(x, x)$. A point $(s, s)$ of the diagonal lies in no punctured vertical line, so the finite
+intersections of generating sets containing it are the sets $[0, 1] \times U$ with finitely many
+vertical lines $\{x\} \times [0, 1]$, $x \ne s$, removed, for $U$ an open neighbourhood of $s$ in
+$[0, 1]$.
 
 ## Description
 
 The space is [Hausdorff](t2.md), [compact](compact.md) and [sequentially compact](sequentially-compact.md).
-The [vertical lines and the diagonal are arcs](results/arcs.md), so it is
+The [vertical lines](results/arcs.md) and [the diagonal](results/diagonal-arc.md) are arcs, so it is
 [path connected](path-connected.md). Along each horizontal line, the points
 [converge to the diagonal point of the line](results/horizontal-convergence.md); so the space is
 [not first countable](first-countable.md). It is [not locally connected](locally-connected.md),

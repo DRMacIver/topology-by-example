@@ -29,14 +29,14 @@ $B_r(p)$, $r > 0$, form a neighbourhood base at $p$.
 
 The topology is [finer than the Euclidean one](results/finer-than-euclidean.md), so the space is
 [submetrizable](submetrizable.md). It is [separable](separable.md),
-[first countable](first-countable.md) and a [Baire space](baire.md). Every line that is not
-horizontal [carries a topology at least as coarse as its Euclidean one](results/non-horizontal-lines.md),
-and the basic neighbourhoods are star-shaped about their centres along such lines, so the space is
+[first countable](first-countable.md) and a [Baire space](baire.md). Every
+parametrised line that is not horizontal [is continuous](results/non-horizontal-lines.md), and every point of a
+basic neighbourhood other than its centre is joined to the centre by a non-horizontal segment inside it, so the space is
 [path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
 
 Horizontal lines behave quite differently: [each is closed and discrete, of cardinality
 $\mathfrak{c}$](results/horizontal-lines-closed-discrete.md), so the space
-[has such a set](closed-discrete-continuum.md), and, being separable, is neither normal nor
-countably paracompact. The closure of a basic neighbourhood contains the whole disc, so the space is
+[has such a set](closed-discrete-continuum.md), and, being separable, is [not normal](../../theorems/jones-lemma-implies-not-normal.md) and
+[not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md). The closure of a basic neighbourhood contains the whole disc, so the space is
 [not semiregular](semiregular.md), and the first coordinate shows that it is
 [not pseudocompact](pseudocompact.md).

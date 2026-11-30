@@ -41,7 +41,9 @@ These sets are [clopen](results/clopen-sets.md).
 The natural numbers are dense, so the space is [separable](separable.md). The free
 ultrafilters form a
 [closed discrete subset of cardinality at least $\mathfrak{c}$](closed-discrete-continuum.md),
-so the space is not normal, since
+so the space
+[has a closed discrete subset of cardinality $\mathfrak{c}$](../../properties/closed-discrete-continuum.md)
+and is not normal, since
 [a separable space with a closed discrete subset of cardinality $\mathfrak{c}$ is not normal](../../theorems/jones-lemma-implies-not-normal.md).
 It is [totally separated](totally-separated.md),
 [extremally disconnected](extremally-disconnected.md) and [scattered](scattered.md), and

@@ -28,9 +28,10 @@ neighbourhood $U_\delta(w)$ contains points of $S$ with $x > \tfrac12$, which ar
 closure; so $w_x < \tfrac12$ and $w \in U_\varepsilon(L)$.
 
 *Case $p = R$.* In the same way the closure lies in the closed set of points with
-$x \ge \tfrac12$ and $y \le \varepsilon/2$; so $w \ne L$, and $w = R$, or $w \in S$ with
-$\tfrac12 < w_x$ (a point $w$ with $w_x = \tfrac12$ has points of $S$ with $x < \tfrac12$ in each
-neighbourhood) and $w_y < \varepsilon$, so $w \in U_\varepsilon(R)$.
+$x \ge \tfrac12$ and $y \le \varepsilon/2$; so $w \ne L$, and if $w = R$ we are done. Otherwise
+$w \in S$, with $w_x \ge \tfrac12$ and $w_y \le \varepsilon/2 < \varepsilon$. If $w_x = \tfrac12$, then $U_\delta(w)$
+contains points of $S$ with $x < \tfrac12$, which are not in the closure; so $w_x > \tfrac12$ and
+$w \in U_\varepsilon(R)$.
 
 *Case $p \in S$.* The closure lies in the closed set $C$ for $r = \varepsilon/2 < p_y$. So $w$ is
 within $\varepsilon/2$ of $p$ in both coordinates; in particular $w_y > 0$, so $w \in S$, and

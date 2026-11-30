@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.AlexandroffSquare.seqCompactSpace
 ---
-## Proof
-
 Let $(p_n)$ be a sequence in $X$, $p_n = (x_n, y_n)$.
 
 *Case 1: infinitely many terms lie on one vertical line $\{x\} \times [0, 1]$.* Pass to the

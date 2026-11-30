@@ -34,10 +34,10 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 [are continuous](results/non-horizontal-lines.md), which makes the space
 [path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
 
-On a horizontal line the neighbourhoods of a point reach only to its left. This makes the space
-[hereditarily Lindelöf](hereditarily-lindelof.md) but
+A basic neighbourhood of a point meets the horizontal line through it only in the point and points
+to its left. The space is [hereditarily Lindelöf](hereditarily-lindelof.md) but
 [not second countable](second-countable.md), and
-[no compact set has interior](results/compact-empty-interior.md), so the space is
-[not $\sigma$-compact](sigma-compact.md). The closure of a basic neighbourhood contains the whole
+[every compact set has empty interior](results/compact-empty-interior.md), so the space is
+[not σ-compact](sigma-compact.md). The closure of a basic neighbourhood contains the whole
 disc, so it is [not semiregular](semiregular.md), and the first coordinate shows that it is
 [not pseudocompact](pseudocompact.md).

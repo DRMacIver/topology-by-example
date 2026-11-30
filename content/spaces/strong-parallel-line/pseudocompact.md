@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.StrongParallelLine.pseudocompactSpace
 ---
-## Proof
-
 Let $f : X \to \mathbb{R}$ be continuous, and suppose $|f|$ unbounded. For each $n$ the set
 $\{p : |f(p)| > n\}$ is open and nonempty, so it meets the dense set $B$
 ([the upper line is dense](results/finer-than-double-arrow.md)): choose $q_n \in B$ with

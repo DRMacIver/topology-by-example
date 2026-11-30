@@ -6,8 +6,9 @@ order: 4
 ---
 ## Statement
 
-For every $x \in \mathbb{R}$ and $\varepsilon \in \mathbb{R}$, the set
-$\{(x, 0)\} \cup W_\varepsilon(x)$ is path connected in $X$.
+For all real numbers $x$ and $\varepsilon$, the set $\{(x, 0)\} \cup W_\varepsilon(x)$ is path
+connected in $X$. Here $W_\varepsilon(x)$ is given by the same formula as for $\varepsilon > 0$; it
+is empty when $\varepsilon \le 0$.
 
 ## Proof
 
@@ -29,5 +30,6 @@ $d = |a - x| > 0$. If $0 < t < \min(\delta/d, \delta d/b)$, then $|t(a - x)| = t
 $t^2 b < t \delta d = \delta |t(a - x)|$, so $\gamma(t) \in W_\delta(x)$. So $\gamma$ maps a
 neighbourhood of $0$ in $[0, 1]$ into the bow-tie $B_\delta(x)$. $\blacksquare$
 
-The parabola is needed: a straight segment leaving $(x, 0)$ upwards at a positive angle is outside
-every bow-tie $B_\delta(x)$ whose sides have slope less than that of the segment.
+A straight segment would not do: the segment $t \mapsto (x + t(a - x), tb)$ with $a \ne x$ and $b > 0$ is
+not continuous at $0$, since its points other than $(x, 0)$ lie outside $B_\delta(x)$ when
+$\delta \le b/|a - x|$, as $tb < \delta t |a - x|$ then fails.

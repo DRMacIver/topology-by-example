@@ -44,6 +44,7 @@ cover it, so every compact set is bounded, as the proof that it is
 The closure of a neighbourhood of an infinite ordinal $\beta$ contains every ordinal above $\beta$.
 Hence no neighbourhood of $\beta$ has compact closure, since compact sets are bounded, and the space is
 [not locally relatively compact](locally-relatively-compact.md); every regular open set containing
-$\beta$ contains $\beta + 1$, so the space is [not semiregular](semiregular.md); and the even and
-the odd finite ordinals are disjoint open sets whose closures meet, so the space is
+$\beta$ contains $\beta + 1$, so the space is [not semiregular](semiregular.md). The set of even
+finite ordinals is open, and its closure contains every infinite ordinal but no odd finite ordinal,
+so that closure is not open and the space is
 [not extremally disconnected](extremally-disconnected.md).

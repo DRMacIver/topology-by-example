@@ -3,8 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.WheelDetachedSpokes.preconnectedSpace
 ---
-We use that $W$ is connected if, whenever it is covered by two closed subsets $F, G$ of the plane
-with $W \cap F \cap G = \emptyset$, it lies in one of them. Let $F$ and $G$ be such sets, and say
+We show that if $F$ and $G$ are closed subsets of the plane with $W \subseteq F \cup G$ and
+$W \cap F \cap G = \emptyset$, then $W$ lies in one of them; this says that $W$ is connected. Say
 $o \in F$ (otherwise exchange the roles of $F$ and $G$). Then $o \notin G$, and since $G$ is closed,
 some disc $D$ of radius $\delta > 0$ about $o$ misses $G$.
 

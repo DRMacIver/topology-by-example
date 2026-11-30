@@ -15,7 +15,7 @@ under $g$ only if they are $p_F$ and $0$.
 
 ## Proof
 
-Clearly $g$ is onto, and the only distinct points with the same image are $p_F$ and $0$. We show
+The map $g$ is onto, and the only distinct points with the same image are $p_F$ and $0$. We show
 that a set $U \subseteq X$ is open exactly when $g^{-1}(U)$ is open in $F \sqcup S$, that is, when
 $g^{-1}(U) \cap F$ is open in $F$ and $g^{-1}(U) \cap S$ is open in $S$.
 

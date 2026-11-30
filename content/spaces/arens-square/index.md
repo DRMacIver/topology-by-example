@@ -31,13 +31,13 @@ $U_\varepsilon(p)$ has some $U_\delta(q) \subseteq U_\varepsilon(p)$ (for a poin
 $\delta$ at most the distance from $q$ to the edges of $U_\varepsilon(p)$, and for a point $q$ of
 $M$ in a strip $U_\varepsilon(m)$ take $\delta = \varepsilon - |q_y - m_y|$). So the sets
 $U_\varepsilon(p)$, $\varepsilon > 0$, form a neighbourhood base at $p$. The points of $S$ thus
-carry their Euclidean neighbourhoods, the corners are approached from the lower left and lower
-right quarters of the square, and the points of $M$ have neighbourhoods reaching across the middle
-half of the square.
+carry their Euclidean neighbourhoods, $L$ is approached through the points of $S$ with $x < \tfrac14$
+near the bottom edge and $R$ through those with $x > \tfrac34$, and the points of $M$ have
+neighbourhoods reaching across the middle half of the square.
 
 ## Description
 
-The space is countable and [second countable](second-countable.md), and it is
+The space is [countable](countable.md) and [second countable](second-countable.md), and it is
 [Hausdorff](t2.md). But it is [not Urysohn](urysohn.md): the two rational points
 $(\tfrac13, \tfrac12)$ and $(\tfrac23, \tfrac12)$
 [have no neighbourhoods with disjoint closures](results/closures-meet.md), since every horizontal
@@ -45,8 +45,9 @@ strip around a point of $M$ near height $\tfrac12$ crosses both of their neighbo
 [every continuous real function takes the same value at the two corners](results/corners-identified.md).
 Since [T₀ regular spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
 [functionally Hausdorff spaces are Urysohn](../../theorems/functionally-hausdorff-implies-urysohn.md),
-it is neither regular nor functionally Hausdorff; but it is [semiregular](semiregular.md). It is [totally disconnected](totally-disconnected.md), but not
-totally separated, since [totally separated spaces are Urysohn](../../theorems/totally-separated-implies-urysohn.md).
-It [has no isolated point](has-isolated-point.md), so, being countable and $T_1$, it is
+it is neither regular nor functionally Hausdorff; but it is [semiregular](semiregular.md). It is
+[totally disconnected](totally-disconnected.md), but not totally separated, since
+[totally separated spaces are Urysohn](../../theorems/totally-separated-implies-urysohn.md).
+It [has no isolated point](has-isolated-point.md), so, being countable and T₁, it is
 [not of second category](../../theorems/countable-t1-second-category-implies-isolated-point.md).
 It is [not pseudocompact](pseudocompact.md).

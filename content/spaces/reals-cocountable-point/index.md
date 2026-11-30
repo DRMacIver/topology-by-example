@@ -32,7 +32,7 @@ disjoint neighbourhoods, and the space is [T₁](t1.md) but [not Hausdorff](t2.m
 continuous real function is constant: the space is [strongly connected](strongly-connected.md).
 Yet it is [not path connected](path-connected.md):
 [no sequence of reals converges to $\infty$](results/no-sequence-converges-to-infinity.md), so
-$\mathbb{R}$ is open and closed under limits of sequences, and no path can leave it. For the same
+$\mathbb{R}$ is open and contains the limit of each of its convergent sequences, and no path can leave it. For the same
 reason the space is [not sequential](sequential.md).
 
 The real line is a dense open subspace with its Euclidean topology. The space is

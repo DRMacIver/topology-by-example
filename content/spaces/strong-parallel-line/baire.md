@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.StrongParallelLine.baireSpace
 ---
-## Proof
-
 The upper line $B$ is [open and dense](results/finer-than-double-arrow.md), so by the theorem that
 [a space with a dense open Baire subspace is a Baire space](../../theorems/baire-dense-open-subspace.md)
 it suffices to show that $B$, with the subspace topology, is a Baire space.

@@ -24,12 +24,13 @@ the angles together with the horizontal axis, with the subspace topology of the 
 
 ## Description
 
-All the angles share the vertex $a$, so their union is path connected, and the horizontal axis
-lies in its closure; so $X$ is [connected](connected.md). It is
-[not path connected](path-connected.md): no path joins a point of the axis to $a$. It is
+All the angles share the vertex $a$, so their union is connected, and the horizontal axis lies in
+its closure; so $X$ is [connected](connected.md). It is
+[not path connected](path-connected.md): no path joins the origin to $a$. It is
 [not locally connected](locally-connected.md) at the origin, where the half-lines accumulate on the
-axis. As $n$ grows the segments $S_n$ approach the ray $\{(x, 1) : x > 0\}$, which is not part of
-$X$, and [no compact set is a neighbourhood of $a$](results/apex-no-compact-neighbourhood.md); so $X$
+axis. For each $x > 0$ the points $(x, 1 - x/(n + 1))$ of the segments $S_n$, $n \ge x$, converge to $(x, 1)$,
+which is not in $X$, and so
+[no compact set is a neighbourhood of $a$](results/apex-no-compact-neighbourhood.md); so $X$
 is [not weakly locally compact](weakly-locally-compact.md). Nevertheless $X$ is
 [σ-compact](sigma-compact.md), and it is [completely metrizable](completely-metrizable.md), being a
 [$G_\delta$ subset of the plane](results/g-delta.md). It is

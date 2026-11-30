@@ -31,7 +31,7 @@ $\gcd(a, x) = 1$ form a neighbourhood base at $x$.
 
 ## Description
 
-The Golomb space is countable and [first countable](first-countable.md), hence
+The Golomb space is [countable](countable.md) and [first countable](first-countable.md), hence
 [second countable](../../theorems/countable-first-countable-implies-second-countable.md), and it is
 [Hausdorff](t2.md): two distinct points lie in disjoint progressions modulo a prime larger than
 both. It is nevertheless [connected](connected.md), because

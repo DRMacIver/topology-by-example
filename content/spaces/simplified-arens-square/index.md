@@ -25,7 +25,7 @@ A set $U \subseteq X$ is open if it contains some $U_\varepsilon(p)$ for each of
 These sets form a topology, and each $U_\varepsilon(p)$ is open, since each of its points $q \in S$
 has a small square $U_\delta(q)$ inside it. So the sets $U_\varepsilon(p)$, $\varepsilon > 0$,
 form a neighbourhood base at $p$: the points of $S$ have their Euclidean neighbourhoods, and the
-corners are approached from the lower left and lower right halves of the square.
+corner $L$ is approached through the points of $S$ with $x < \tfrac12$ near the bottom edge, and $R$ through those with $x > \tfrac12$.
 
 The topology is coarser than the Euclidean topology on the set $X \subseteq \mathbb{R}^2$: each
 $U_\varepsilon(p)$ contains all points of $X$ within Euclidean distance $\min(\varepsilon, \tfrac12)$
@@ -39,5 +39,5 @@ small, and so [every continuous map from it to a Urysohn space takes the same va
 corners](results/maps-to-urysohn-identify-corners.md). It is nevertheless
 [semiregular](semiregular.md), [second countable](second-countable.md) and
 [σ-compact](sigma-compact.md). Since its topology is coarser than the Euclidean one, it is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md), and
-it is [of second category](second-category.md). It is [not pseudocompact](pseudocompact.md).
+[path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is
+[of second category](second-category.md). It is [not pseudocompact](pseudocompact.md).

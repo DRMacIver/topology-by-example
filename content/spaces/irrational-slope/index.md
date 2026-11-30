@@ -32,12 +32,9 @@ with $|r - \pi_i(p)| < \varepsilon$ has $N_\delta(q) = \{(s, 0) \in X : |s - r| 
 lies in $N_\varepsilon(p)$ for $\delta = \varepsilon - |r - \pi_i(p)|$, by the triangle inequality.
 So the sets $N_\varepsilon(p)$, $\varepsilon > 0$, form a neighbourhood base at $p$.
 
-The definition makes sense for any positive irrational slope $\theta$; the proofs on this page
-use only that $\theta$ is positive and irrational.
-
 ## Description
 
-The space is countable and [first countable](first-countable.md), hence
+The space is [countable](countable.md) and [first countable](first-countable.md), hence
 [second countable](../../theorems/countable-first-countable-implies-second-countable.md). It is
 [Hausdorff](t2.md), because distinct points have distinct projections, $\theta$ being irrational.
 It is [connected](connected.md), because

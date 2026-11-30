@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.ConcentricCircles.compactSpace
 ---
-## Proof
-
 We show that every ultrafilter $\mathcal{F}$ on $X$ converges. If $\mathcal{F}$ contains a
 singleton it is the principal ultrafilter of a point, and converges to it. Otherwise
 $X \setminus \{q\} \in \mathcal{F}$ for every point $q$. Let $\pi : X \to C_1$ send both $y$ and

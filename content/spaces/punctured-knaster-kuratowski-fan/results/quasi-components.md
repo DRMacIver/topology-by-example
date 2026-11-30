@@ -24,7 +24,9 @@ $P$, and so is its complement $\{(d, y) \in P : d > t\}$, since no point of $P$ 
 $t$. One of the two contains $a$ and not $b$.
 
 *If $c = c'$.* Suppose, for a contradiction, that $A \subseteq P$ is open and closed in $P$ with
-$a \in A$ and $b \notin A$, and let $B = P \setminus A$. Write $\overline{A}$ and $\overline{B}$ for
+$a \in A$ and $b \notin A$, and let $B = P \setminus A$. Then $a \ne b$, so $y_1 \ne y_2$; write
+$I = [\min(y_1, y_2), \max(y_1, y_2)]$, an interval with more than one point contained in
+$[0, \tfrac12)$. Write $\overline{A}$ and $\overline{B}$ for
 the closures in the plane and $Z = \overline{A} \cap \overline{B}$. Let $U$ and $W$ be open sets of
 the plane with $U \cap P = A$ and $W \cap P = B$. Let $T = C \times [0, \tfrac12)$.
 
@@ -42,16 +44,16 @@ neighbourhoods inside $U$, each of which meets $P$ in a point of $U \cap P = A$;
 $\overline{A}$. Likewise $W \cap T \subseteq \overline{B}$.
 
 *Claim 3: there is $\varepsilon > 0$ such that for every $d \in C$ with $|d - c| < \varepsilon$
-there is $y$ between $y_1$ and $y_2$ with $(d, y) \in Z$, and $y$ is rational if $d \in F$.* Choose
+there is $y \in I$ with $(d, y) \in Z$, and $y$ is rational if $d \in F$.* Choose
 $\varepsilon > 0$ with the discs of radius $\varepsilon$ about $a$ and $b$ contained in $U$ and $W$
 respectively. For such $d$ the points $(d, y_1)$ and $(d, y_2)$ lie in $T$ and in these discs, so
 $(d, y_1) \in \overline{A}$ and $(d, y_2) \in \overline{B}$ by Claim 2. The vertical segment
-$S = \{d\} \times [\min(y_1, y_2), \max(y_1, y_2)]$ lies in $T$, hence in the union of the closed
+$S = \{d\} \times I$ lies in $T$, hence in the union of the closed
 sets $\overline{A}$ and $\overline{B}$, and meets both. Since $S$ is connected, it meets
 $\overline{A} \cap \overline{B} = Z$ in a point $(d, y)$. If $d \in F$ and $y$ were irrational, then
 $(d, y)$ would be a point of $P$ in $Z$, against Claim 1.
 
-*Claim 4: a contradiction.* For each rational $r$ between $y_1$ and $y_2$ let
+*Claim 4: a contradiction.* For each rational $r \in I$ let
 $Z_r = \{d \in C : (d, r) \in Z\}$, a closed subset of $C$, and let
 $V = \{d \in C : |d - c| < \varepsilon\}$, a nonempty open subset of $C$ (it contains $c$). By
 Claim 3, $C$ is the union of the countably many closed sets $C \setminus V$, the sets $Z_r$ and the
@@ -63,5 +65,5 @@ meet $V$. A singleton $\{e\}$ has empty interior in $C$, since
 [no point of $C$ is isolated](../../knaster-kuratowski-fan/results/endpoints.md). So for some $r$
 the interior of $Z_r$ meets $V$, in a nonempty open subset of $C$, which contains a point $e \in E$
 since [every point of $C$ is a limit of points of $E$](../../knaster-kuratowski-fan/results/endpoints.md).
-Then $(e, r) \in Z$; but $e \in E$, $r$ is rational and $0 \le r < \tfrac12$, so $(e, r) \in P$,
+Then $(e, r) \in Z$; but $e \in E$, $r$ is rational and $r \in I \subseteq [0, \tfrac12)$, so $(e, r) \in P$,
 against Claim 1. $\blacksquare$

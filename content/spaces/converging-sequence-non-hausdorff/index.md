@@ -20,9 +20,9 @@ exactly when $W \cap (Y \times \mathbb{N})$ is open in $Y \times \mathbb{N}$ and
 $\infty \in W$, the set $(Y \times \mathbb{N}) \setminus W$ is compact.
 
 So $X$ consists of the copies $Y \times \{k\}$ of $Y$, each open in $X$, and the point $\infty$.
-Equivalently, [the sets
+Equivalently, the sets
 $$T_n = \{\infty\} \cup \bigcup_{k \ge n} Y \times \{k\}, \qquad n \in \mathbb{N},$$
-form a neighbourhood base at $\infty$](results/neighbourhoods-of-infinity.md): the copies of $Y$
+form a [neighbourhood base at $\infty$](results/neighbourhoods-of-infinity.md): the copies of $Y$
 converge to $\infty$, as the points of a convergent sequence converge to its limit.
 
 ## Description
@@ -36,6 +36,6 @@ It is [semiregular](semiregular.md), and [not first countable](first-countable.m
 fan inside each copy of $Y$ is not.
 
 The vertices $(v, k)$,
-$k \in \mathbb{N}$, are infinitely many points that are not isolated, while in $Y$ only $v$ and the
-point at infinity are not isolated. So
+$k \in \mathbb{N}$, are infinitely many points that are not isolated, while in $Y$ every point other
+than $v$ and the point at infinity is isolated. So
 [$X$ is not homeomorphic to $Y$](results/not-homeomorphic-to-opc-sequential-fan.md).

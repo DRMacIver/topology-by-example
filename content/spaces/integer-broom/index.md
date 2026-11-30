@@ -16,7 +16,7 @@ lean:
 Let $T = \{0\} \cup \{1/k : k \ge 1\}$, with the subspace topology of $\mathbb{R}$: a sequence
 converging to $0$, together with its limit. Let $Y = \mathbb{Z}_{>0} \times T$, where the positive
 integers carry the right order topology (whose nonempty open sets are the sets
-$\{n : n \ge m\}$) and $Y$ the product topology. The point $(n, \theta)$ of $Y$ is to be thought of
+$\{n : n \ge m\}$) and $Y$ carries the product topology. The point $(n, \theta)$ of $Y$ is to be thought of
 as the point of the plane with polar coordinates $(n, \theta)$.
 
 The **integer broom** is $B = Y \cup \{o\}$, where $o$ is a new point, the origin, and the open sets

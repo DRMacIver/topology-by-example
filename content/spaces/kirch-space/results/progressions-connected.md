@@ -12,8 +12,10 @@ connected.
 
 ## Proof
 
-Write $P = U_a(b)$. Suppose that $u$ and $v$ are open sets of $X$ with $P \subseteq u \cup v$,
-and that $t \in P \cap u$ and $s \in P \cap v$. We show that $P \cap u \cap v$ is nonempty.
+Write $P = U_a(b)$. Suppose that $P$ is the union of two disjoint nonempty sets open in $P$.
+They have the form $P \cap u$ and $P \cap v$ with $u$ and $v$ open in $X$; pick $t \in P \cap u$
+and $s \in P \cap v$. We show that $P \cap u \cap v$ is nonempty, which contradicts the
+disjointness.
 
 Choose basic progressions $U_m(t) \subseteq u$ and $U_n(s) \subseteq v$, with $m$ and $n$
 squarefree. Let $c = m / \gcd(m, a)$ and $d = n / \gcd(n, a)$. Then $c$ is coprime to $a$: a
@@ -34,7 +36,8 @@ $z \in U_n(s) \subseteq v$, and $z \in U_k(r) \subseteq u$.
 $m$, and of $d$ and $c$ exchanged gives a point of $P \cap u \cap v$; it uses that $c$ divides
 $r$. $\blacksquare$
 
-The condition that $a$ be squarefree is used only to make $c$ and $d$ coprime to $a$. In the
-[Golomb space](../../golomb-space/index.md), whose topology also has the progressions with non-squarefree moduli as open sets,
-the corresponding statement fails: there the progression of odd numbers splits into the two
-disjoint open progressions $U_4(1)$ and $U_4(3)$.
+The squarefreeness of the moduli $m$ and $n$ of the basic progressions inside $u$ and $v$ is used
+only to make $c$ and $d$ coprime to $a$. In the
+[Golomb space](../../golomb-space/index.md), whose topology also has the progressions with
+non-squarefree moduli as open sets, the corresponding statement fails: there the progression
+$U_2(1)$ of odd numbers is the union of the two disjoint open progressions $U_4(1)$ and $U_4(3)$.

@@ -22,8 +22,8 @@ $$W_\varepsilon(x) = \{(a, b) \in H \cup L : |a - x| < \varepsilon,\ b < \vareps
 and $B_\varepsilon(x) = \{(x, 0)\} \cup W_\varepsilon(x)$. The set $W_\varepsilon(x)$ consists of
 two open triangles meeting at $(x, 0)$, one on each side of the vertical line through $(x, 0)$,
 together with the points $(a, 0)$, $0 < |a - x| < \varepsilon$, of their sides on the axis; the
-vertex $(x, 0)$ is not in $W_\varepsilon(x)$, since $b < \varepsilon \cdot 0$ fails. We call
-$B_\varepsilon(x)$ the *bow-tie* of size $\varepsilon$ at $(x, 0)$. For fixed $x$ the bow-ties
+vertex $(x, 0)$ is not in $W_\varepsilon(x)$, since $b < \varepsilon \cdot 0$ fails. The set
+$B_\varepsilon(x)$ is the *bow-tie* of size $\varepsilon$ at $(x, 0)$. For fixed $x$ the bow-ties
 increase with $\varepsilon$.
 
 The **butterfly space** is the closed upper half-plane $X = H \cup L$ with the topology in which a
@@ -67,8 +67,8 @@ The space is glued from two Euclidean pieces: the open half-plane is
 [an open subspace with its Euclidean topology](results/open-half-plane-euclidean.md), and the axis
 [a closed subspace homeomorphic to the real line](results/axis-real-line.md). The whole topology
 [is finer than the Euclidean one](results/finer-than-euclidean.md), so the space is
-[submetrizable](submetrizable.md). It is [σ-compact](sigma-compact.md), a
-[Baire space](baire.md), [path connected](path-connected.md) and
-[locally path connected](locally-path-connected.md), since
-[the bow-ties are path connected](results/bow-ties-path-connected.md), but
+[submetrizable](submetrizable.md). It is [σ-compact](sigma-compact.md) and a
+[Baire space](baire.md). Since [the bow-ties are path connected](results/bow-ties-path-connected.md),
+it is [path connected](path-connected.md) and
+[locally path connected](locally-path-connected.md). But
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

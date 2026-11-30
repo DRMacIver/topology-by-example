@@ -17,7 +17,7 @@ forms:
 
 Let $L = \omega_1 \times [0, 1)$ be the [long ray](../long-ray/index.md), with the lexicographic order
 $(\alpha, s) < (\beta, t)$ iff $\alpha < \beta$, or $\alpha = \beta$ and $s < t$, and its order
-topology. The altered long ray is the set $X = L \cup \{\infty\}$ for a new point $\infty$. For
+topology. The **altered long ray** is the set $X = L \cup \{\infty\}$ for a new point $\infty$. For
 $\alpha < \omega_1$ let
 $$U_\alpha = \{\infty\} \cup \{(\beta, t) \in L : \beta \ge \alpha,\ t > 0\}.$$
 A set $W \subseteq X$ is open if $W \cap L$ is open in $L$ and, in case $\infty \in W$, $W$ contains
@@ -35,7 +35,9 @@ $\{\beta\} \times (0, 1)$, never through the points $(\beta, 0)$.
 
 The altered long ray is [functionally Hausdorff](functionally-hausdorff.md),
 [sequentially compact](sequentially-compact.md), [connected](connected.md) and a
-[Baire space](baire.md), but it is [not semiregular](semiregular.md), and in particular
-[not regular at $\infty$](results/not-regular-at-infinity.md). It is
+[Baire space](baire.md), but it is [not semiregular](semiregular.md), and so, since
+[regular spaces are semiregular](../../theorems/regular-implies-semiregular.md), not regular.
+Indeed, [the point $\infty$ and the closed set of the points $(\beta, 0)$ have no
+disjoint neighbourhoods](results/not-regular-at-infinity.md). It is
 [not path connected](path-connected.md), [not locally connected](locally-connected.md) and
 [does not satisfy the countable chain condition](countable-chain-condition.md).

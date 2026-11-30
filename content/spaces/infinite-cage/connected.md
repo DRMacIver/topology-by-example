@@ -3,8 +3,8 @@ value: true
 status: lean
 lean: TopologyByExample.InfiniteCage.preconnectedSpace
 ---
-We use that a set is connected if, whenever it is covered by two closed subsets $F, G$ of
-$\mathbb{R}^3$ with $X \cap F \cap G = \emptyset$, it lies in one of them.
+We show that if $F$ and $G$ are closed subsets of $\mathbb{R}^3$ with $X \subseteq F \cup G$ and
+$X \cap F \cap G = \emptyset$, then $X$ lies in one of them; this says that $X$ is connected.
 
 *Claim: if a closed set $F$ contains infinitely many of the segments $A_k$, it contains every
 $B_n$.* Let $(0, y, 0) \in B_n$, so $y > 0$. For every $k \ge y/3$ in the infinite set $J$ of indices

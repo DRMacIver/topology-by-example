@@ -3,13 +3,16 @@ value: true
 status: lean
 lean: TopologyByExample.SimplifiedArensSquare.not_isMeagre_univ
 ---
-Let $j : S \to X$ be the inclusion, where $S$ carries the Euclidean topology. It is continuous,
-since the topology of $X$ is coarser than the Euclidean one (see the definition), and open: if
-$V \subseteq S$ is open in the Euclidean topology and $v \in V$, a Euclidean square around $v$
-inside $V$ is a basic neighbourhood $U_\varepsilon(v)$ of $v$ in $X$. A preimage of a nowhere dense
-set under a continuous open map is nowhere dense: if $N \subseteq X$ is nowhere dense and $W$ is a
-nonempty open subset of the closure of $j^{-1}(N)$, then $j(W)$ is a nonempty open subset of the
-closure of $N$. So if $X$ were a countable union of nowhere dense sets, $S = j^{-1}(X)$ would be
-one too. But $S$ is an open subset of the plane, hence locally compact Hausdorff, and so a Baire
-space by the Baire category theorem: it is not a countable union of nowhere dense sets. So $X$ is
-of second category. $\blacksquare$
+The set $S$ is open in $X$, since each of its points $s$ has $U_\varepsilon(s) \subseteq S$, and
+dense, since every $U_\varepsilon(L)$ and $U_\varepsilon(R)$ meets $S$. As a subspace of $X$ it
+carries the Euclidean topology, since the sets $U_\varepsilon(s)$, $s \in S$, are the
+intersections of $S$ with open squares. With that topology $S$ is a metric space, so regular, and
+weakly locally compact, since each $s \in S$ has the compact square
+$[s_x - \delta, s_x + \delta] \times [s_y - \delta, s_y + \delta] \subseteq S$ as a neighbourhood
+for small $\delta > 0$. So $S$ is a Baire space, since
+[weakly locally compact regular spaces are Baire spaces](../../theorems/regular-weakly-locally-compact-implies-baire.md),
+and so is $X$, since
+[a space with a dense open Baire subspace is a Baire space](../../theorems/baire-dense-open-subspace.md).
+As $X$ is nonempty, it is of second category, since
+[a nonempty Baire space is of second category](../../theorems/baire-nonempty-implies-second-category.md).
+$\blacksquare$

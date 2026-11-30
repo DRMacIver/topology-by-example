@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.OmegaOnePlusOneDoubledEndpoint.not_extremallyDisconnected
 ---
 A space is extremally disconnected if the closure of every open set is open. Every countable ordinal
-has a parity: it is $\lambda + n$ for a unique limit ordinal or zero $\lambda$ and natural number
+has a parity: it is $\lambda + n$ for a unique $\lambda$ that is zero or a limit ordinal and a unique natural number
 $n$, and its parity is that of $n$. Let $A$ be the set of successors $\alpha + 1$ of the even
 countable ordinals $\alpha$, and $B$ that of the successors of the odd ones. A successor $\alpha + 1$
 is isolated in $[0, \omega_1]$, as $\{\alpha + 1\} = \{s : \alpha < s < \alpha + 2\}$, so $A$ and $B$

@@ -3,7 +3,7 @@ value: true
 status: lean
 lean: instance
 ---
-We show that every ball $B(c, r)$ is path connected; the balls form a base. On a line through the
+We show that every ball $B(c, r)$ with $r > 0$ is path connected; these balls form a base. On a line through the
 origin the metric is the Euclidean one, so for radially aligned points $a, b$ the segment
 $t \mapsto a + t(b - a)$, $0 \le t \le 1$, is a path, along which $d$ is the Euclidean distance.
 

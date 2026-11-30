@@ -24,8 +24,9 @@ $\mathbb{N}$. For a real number $r$ and $n \in \mathbb{N}$ let
 $s_n(r) = \lfloor 2^n r \rfloor / 2^n$, a rational number with
 $r - 2^{-n} < s_n(r) \le r$, so that $s_n(r) \to r$. Let $c_r(n) = \varphi^{-1}(s_n(r))$ be its
 index, let $E_r = \{c_r(n) : n \in \mathbb{N}\}$, and let
-$$p_r = \{A \subseteq \mathbb{N} : \{n : c_r(n) \in A\} \in v\},$$
-an ultrafilter on $\mathbb{N}$ that contains $E_r$.
+$$p_r = \{A \subseteq \mathbb{N} : \{n : c_r(n) \in A\} \in v\}.$$
+It is an ultrafilter on $\mathbb{N}$, since taking preimages under $c_r$ respects inclusions,
+intersections and complements, and it contains $E_r$, since $\{n : c_r(n) \in E_r\} = \mathbb{N}$.
 
 **Katětov's subspace of $\beta\mathbb{N}$** is the subspace
 $$X = \{\hat{k} : k \in \mathbb{N}\} \cup \{p_r : r \in \mathbb{R} \setminus \mathbb{Q}\}$$

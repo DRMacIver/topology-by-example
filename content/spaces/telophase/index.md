@@ -31,8 +31,7 @@ to be open.
 
 ## Description
 
-Away from the endpoints the space is the unit interval, and
-[removing either endpoint leaves a copy of $I$](results/removing-an-endpoint.md). The space is
+[Removing either endpoint leaves a copy of $I$](results/removing-an-endpoint.md). The space is
 [T₁](t1.md), [compact](compact.md), [second countable](second-countable.md),
 [path connected](path-connected.md) and [locally path connected](locally-path-connected.md). Its
 two endpoints have the same punctured neighbourhoods, so by the theorem on
@@ -41,4 +40,5 @@ two endpoints have the same punctured neighbourhoods, so by the theorem on
 meets every neighbourhood of $1^*$: the space is not Hausdorff, and it is
 [not semiregular](semiregular.md). The two copies of $I$ are
 [compact sets whose intersection is not compact](results/compact-sets-noncompact-intersection.md).
-The coordinate shows that it is [not strongly connected](strongly-connected.md).
+The map $[t, k] \mapsto t$ is a nonconstant continuous real function, so the space is
+[not strongly connected](strongly-connected.md).

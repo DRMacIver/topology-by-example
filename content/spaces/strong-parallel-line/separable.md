@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.StrongParallelLine.separableSpace
 ---
-## Proof
-
 Let $Q$ be a countable dense subset of $[0, 1]$, and let $S$ be the countable set of points
 $(d, 1) \in B$ with $d \in Q$. We show that $S$ meets every nonempty open set $U$ of $X$. Let
 $r \in U$; we use the [description of the neighbourhoods](results/neighbourhoods.md).

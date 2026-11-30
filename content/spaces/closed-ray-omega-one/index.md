@@ -21,12 +21,16 @@ forms:
 ---
 ## Definition
 
-The [closed-ray topology](../../families/closed-ray-topologies/index.md) on a linearly ordered set
-$X$ with a least element and no greatest element, in which every countable subset has an upper
-bound. The open sets are the upper sets. The example is the first uncountable ordinal $\omega_1$,
-the set of countable ordinals: a countable set of countable ordinals has a countable supremum. Its
-open sets are $\emptyset$ and the tails $[\alpha, \omega_1)$, $\alpha < \omega_1$, since every
-nonempty set of ordinals has a least element.
+The space is the [closed-ray topology](../../families/closed-ray-topologies/index.md) on the first
+uncountable ordinal $\omega_1$, the set of countable ordinals, with its usual order: the open sets
+are the upper sets. The order has a least element $0$ and no greatest element, and every countable
+subset has an upper bound, since a countable set of countable ordinals has a countable supremum.
+Since every nonempty set of ordinals has a least element, the open sets are $\emptyset$ and the
+tails $[\alpha, \omega_1)$, $\alpha < \omega_1$.
+
+Every property of this space recorded here follows from three facts about the order alone (a least
+element, no greatest element, and an upper bound for every countable subset), so the same holds of
+the closed-ray topology on any linearly ordered set with these three properties.
 
 ## Description
 

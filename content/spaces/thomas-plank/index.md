@@ -55,6 +55,6 @@ The right edge and the top edge are disjoint closed sets without disjoint neighb
 [not normal](normal.md), and the tails of the right edge show that it is
 [not countably paracompact](countably-paracompact.md); both follow from the theorem on
 [products with one point removed](../../theorems/deleted-product-not-normal.md), since countably many
-cofinite subsets of $\mathbb{R}$ have a common point. The function equal to $m$ at one point of the
-row of $m$, for each $m$, and to $0$ elsewhere, is continuous and unbounded, so $D$ is
-[not pseudocompact](pseudocompact.md).
+neighbourhoods of $\infty$ in $S$ have a common real point. For distinct real numbers
+$x_0, x_1, x_2, \dots$, the function equal to $m$ at $(x_m, m)$ for each $m$, and to $0$ elsewhere,
+is continuous and unbounded, so $D$ is [not pseudocompact](pseudocompact.md).

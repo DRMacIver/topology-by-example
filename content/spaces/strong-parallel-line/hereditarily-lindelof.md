@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.StrongParallelLine.hereditarilyLindelofSpace
 ---
-## Proof
-
 Every cover of a subspace $T \subseteq X$ by open sets of $T$ consists of traces of open sets of
 $X$, so it suffices to show that every family $\mathcal{U}$ of open sets of $X$ has a countable
 subfamily with the same union.

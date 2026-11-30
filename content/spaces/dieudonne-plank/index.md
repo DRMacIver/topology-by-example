@@ -26,8 +26,12 @@ $k \le \omega$.
 
 ## Description
 
-The plank is [Lindelöf](../../theorems/product-lindelof-compact-factor.md), as the product of the
-Lindelöf space $F$ with the compact space $[0, \omega]$. Removing the corner leaves an open
-subspace that is [not normal](results/deleted-plank-not-normal.md); for $X = \omega_1$ it is the
-[deleted Dieudonné plank](../deleted-dieudonne-plank/index.md). So the plank is
+The space $F$ is [Lindelöf](../../families/fortissimo-spaces/values/lindelof.md) and
+$[0, \omega]$ is [compact](../../families/countable-ordinal-spaces/values/compact.md), so the plank
+is Lindelöf, by the theorem that
+[the product of a Lindelöf space and a compact space is Lindelöf](../../theorems/product-lindelof-compact-factor.md).
+Removing the corner leaves an open subspace. For $X = \mathbb{R}$ it is
+[not normal](results/deleted-plank-not-normal.md), and for $X = \omega_1$ it is the
+[deleted Dieudonné plank](../deleted-dieudonne-plank/index.md), which is
+[not normal](../deleted-dieudonne-plank/normal.md) either. So the plank is
 [not completely normal](completely-normal.md).

@@ -41,17 +41,21 @@ $U_\varepsilon(p)$, $\varepsilon > 0$, form a neighbourhood base at $p$.
 
 ## Description
 
-The space is built like the [Arens square](../arens-square/index.md), with the points of $S$ and
-$M$ spread out so that no two of them have the same height. It is countable and
-[second countable](second-countable.md). It is [Urysohn](urysohn.md): points at different heights
-are separated by neighbourhoods inside disjoint closed horizontal bands. But
+The space is defined like the [Arens square](../arens-square/index.md), with the same kinds of
+neighbourhoods, but its points off the axis are chosen so that no two of them have the same
+height. It is [countable](countable.md) and [second countable](second-countable.md). It is
+[Urysohn](urysohn.md): points at different heights are separated by neighbourhoods inside
+disjoint closed horizontal bands. Since
+[Urysohn spaces are Hausdorff](../../theorems/urysohn-implies-t2.md),
+[Hausdorff spaces are T₁](../../theorems/t2-implies-t1.md) and
+[T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is also Hausdorff, T₁ and T₀. But
 [every continuous real function takes the same value at the two corners](results/corners-identified.md),
 so it is [not functionally Hausdorff](functionally-hausdorff.md). So a countable second countable
-Urysohn space need not be functionally Hausdorff. It is not completely regular, since
+Urysohn space need not be functionally Hausdorff. Being T₀, it is not completely regular, since
 [completely regular T₀ spaces are functionally Hausdorff](../../theorems/completely-regular-t0-implies-functionally-hausdorff.md),
 but it is [semiregular](semiregular.md). It is [totally disconnected](totally-disconnected.md) but not
 totally separated, since
 [totally separated spaces are functionally Hausdorff](../../theorems/totally-separated-implies-functionally-hausdorff.md).
-It [has no isolated point](has-isolated-point.md), so, being countable and $T_1$, it is
+It [has no isolated point](has-isolated-point.md), so, being countable and T₁, it is
 [not of second category](../../theorems/countable-t1-second-category-implies-isolated-point.md).
 It is [not pseudocompact](pseudocompact.md).

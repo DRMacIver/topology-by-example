@@ -12,7 +12,7 @@ lean:
 ---
 ## Definition
 
-Let $\omega_1$ be the set of countable ordinals; all that matters is that it is uncountable. The
+Let $\omega_1$ be the set of countable ordinals, an uncountable set. The
 points of the space $X$ are the elements of $\omega_1$ and two further points $p$ and $q$. A set
 $U \subseteq X$ is open if, whenever $p \in U$, also $q \in U$ and $U$ contains all but countably
 many elements of $\omega_1$.
@@ -23,9 +23,12 @@ countable. Every point other than $p$ is isolated, and the open sets containing 
 containing $p$ and $q$ whose complement is countable.
 
 The subspace $X \setminus \{q\}$ is the [fortissimo space](../../families/fortissimo-spaces/index.md)
-on $\omega_1$, with $p$ as its new point, and the subspace $\{p, q\}$ is the
-[Sierpiński space](../sierpinski-space/index.md), with $q$ as its open point. In fact
-[$X$ is obtained by gluing these two spaces at $p$](results/gluing.md).
+on $\omega_1$, with $p$ as its new point: a set $V \subseteq X \setminus \{q\}$ containing $p$ is
+open in the subspace exactly when its complement in $X \setminus \{q\}$ is countable, for then
+$V \cup \{q\}$ is open in $X$. The subspace $\{p, q\}$ is the
+[Sierpiński space](../sierpinski-space/index.md), with $q$ as its open point, since its open sets are
+$\emptyset$, $\{q\}$ and $\{p, q\}$.
+[The space $X$ is obtained by gluing these two spaces at $p$](results/gluing.md).
 
 ## Description
 
@@ -35,7 +38,7 @@ But it is [not R₀](r0.md): $p$ lies in the closure of the isolated point $q$, 
 So it is not T₁, since [T₁ spaces are R₀](../../theorems/t1-implies-r0.md), and normality and
 complete normality hold here without points being closed.
 
-The point $p$ behaves as in the fortissimo space. The space is [Lindelöf](lindelof.md) and
+The space is [Lindelöf](lindelof.md) and
 [paracompact](paracompact.md), yet [anticompact](anticompact.md): its compact sets are finite, and
 since it is [uncountable](countable.md) it is not σ-compact, as
 [anticompact σ-compact spaces are countable](../../theorems/anticompact-sigma-compact-implies-countable.md).

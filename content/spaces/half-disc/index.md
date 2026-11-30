@@ -28,12 +28,13 @@ $r > 0$, form a neighbourhood base at $(x, 0)$.
 The topology is [finer than the Euclidean one](results/finer-than-euclidean.md), so the space is
 [submetrizable](submetrizable.md). The open half-plane
 [is an open subspace carrying its Euclidean topology](results/open-half-plane-euclidean.md), and it
-is dense, which makes the space [separable](separable.md) and a [Baire space](baire.md); it is
-[first countable](first-countable.md), and vertical segments from the axis make it
+is dense, which makes the space [separable](separable.md) and a [Baire space](baire.md). It is
+[first countable](first-countable.md). Each point $(x, 0)$ of the axis is joined to a point above it
+by a vertical segment, which is a path, and the half-discs $H_r(x)$ are convex, so the space is
 [path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
 
 The $x$-axis [is a closed discrete set of cardinality $\mathfrak{c}$](results/axis-closed-discrete.md),
-so the space [has such a set](closed-discrete-continuum.md), and, being separable, is neither normal
-nor countably paracompact. The closure of a basic neighbourhood of a point of the axis contains the
-whole diameter of its half-disc, so the space is [not semiregular](semiregular.md); the first
+so the space [has such a set](closed-discrete-continuum.md), and, being separable, is [not normal](../../theorems/jones-lemma-implies-not-normal.md)
+and [not countably paracompact](../../theorems/jones-lemma-implies-not-countably-paracompact.md). The closure of a basic neighbourhood of a point of the axis contains
+other points of the axis, so the space is [not semiregular](semiregular.md); the first
 coordinate shows that it is [not pseudocompact](pseudocompact.md).

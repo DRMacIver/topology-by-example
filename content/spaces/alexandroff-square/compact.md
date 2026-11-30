@@ -3,8 +3,6 @@ value: true
 status: lean
 lean: TopologyByExample.AlexandroffSquare.compactSpace
 ---
-## Proof
-
 We show that every ultrafilter $\mathcal{F}$ on $X$ converges. Its image under $(x, y) \mapsto y$
 converges, by compactness of $[0, 1]$, to some $y$.
 
