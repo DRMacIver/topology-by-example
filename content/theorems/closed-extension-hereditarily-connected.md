@@ -14,7 +14,7 @@ is hereditarily connected.
 
 ## Proof
 
-A space is hereditarily connected exactly when its open sets form a chain: of any two open
+A space is hereditarily connected exactly when [its open sets form a chain](../properties/hereditarily-connected.md): of any two open
 sets, one contains the other.
 
 *If $X$ is hereditarily connected.* The open sets of $X^+$ are $\emptyset$ and the sets

@@ -14,4 +14,4 @@ If $X$ is nonempty, then $X^{\triangledown}$ is not [totally separated](../prope
 
 ## Proof
 
-Choose $x \in X$. A clopen set containing $p$ is open, so it is $X^{\triangledown}$ and contains $x$. So no clopen set separates $p$ from $x$. $\blacksquare$
+Choose $x \in X$. A clopen set containing $p$ is open, so it is $X^{\triangledown}$ and contains $x$. A clopen set containing $x$ but not $p$ would have a clopen complement containing $p$ but not $x$. So no clopen set separates $p$ from $x$. $\blacksquare$

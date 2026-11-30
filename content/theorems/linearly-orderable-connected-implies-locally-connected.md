@@ -40,6 +40,6 @@ contains a basic open set $B \ni x$, which is an open interval, an open ray or $
 and for $y \in B$ the interval between $x$ and $y$ lies in $B$, so
 $B \subseteq C$. By Claim 1, $C$ is connected.
 
-Every neighbourhood of each point containing a connected neighbourhood of the
-point is an equivalent form of
-[local connectedness](../properties/locally-connected.md). $\blacksquare$
+So every neighbourhood of a point contains a connected neighbourhood of it, which is an
+equivalent form of [local connectedness](../properties/locally-connected.md).
+$\blacksquare$
