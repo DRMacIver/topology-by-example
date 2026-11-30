@@ -466,6 +466,15 @@ def test_attribution_and_authorship(built):
     assert "primarily AI-authored" in about
     assert "CC BY 4.0" in about and "π-Base" in about
     assert "does not endorse" in about
+    # π-Base is credited near the top of the About page, with counts computed from the content,
+    # and on the front page, both linking to its site
+    credit = about.split('id="pi-base-credit"', 1)[1].split('id="method"', 1)[0]
+    pb = built.site.pibase_counts
+    assert f"{pb['rows_pibase']} of the {pb['rows']} rows" in credit
+    assert 'href="https://topology.pi-base.org"' in credit
+    index = (built.out / "index.html").read_text(encoding="utf-8")
+    hero = re.search(r'<section class="hero".*?</section>', index, re.S).group(0)
+    assert 'href="https://topology.pi-base.org"' in hero and "about.html#pi-base-credit" in hero
 
 
 def test_errata_page(built):

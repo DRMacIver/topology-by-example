@@ -6,6 +6,10 @@
 <section class="hero" aria-labelledby="hero-h">
   <h1 id="hero-h">{{ site.config.title }}</h1>
   <div class="lede">{{ site.home_body(root) }}</div>
+  <p class="credit">This site builds on two earlier works: Steen and Seebach’s <cite>Counterexamples in Topology</cite>,
+  and <a href="{{ site.pibase_site }}">π-Base</a>, a community database of topological spaces, properties and
+  theorems, which covers far more of them than this site does.
+  <a href="{{ root }}about.html#pi-base-credit">What this site owes π-Base</a>.</p>
   <ul class="stats" aria-label="What is here">
     {% if n.families %}<li><a href="{{ root }}grid.html"><strong>{{ n.spaces }}</strong> row{{ "s" if n.spaces != 1 }} of the grid</a></li>
     <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.space_pages }}</strong> page{{ "s" if n.space_pages != 1 }} of spaces</a></li>
@@ -28,7 +32,7 @@
     <li><p class="pillar-title">Clear about the limits</p>
       <p>Where the answer depends on axioms beyond ZFC, both sides are given, each under its axiom; questions that are still open are listed as open problems.</p></li>
   </ul>
-  <p class="lineage">The site grew out of Steen and Seebach’s <cite>Counterexamples in Topology</cite>, with modern definitions and corrections to the sources recorded on the <a href="{{ root }}errata.html">errata page</a>. <a href="{{ root }}about.html">More about the site</a>.</p>
+  <p class="lineage">The site grew out of <cite>Counterexamples in Topology</cite>, with modern definitions; where a value proved here differs from the book’s or from π-Base’s, the <a href="{{ root }}errata.html">errata page</a> records it. <a href="{{ root }}about.html">More about the site</a>.</p>
 </section>
 
 <section class="ways-in" aria-labelledby="ways-h">

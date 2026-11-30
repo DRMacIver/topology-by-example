@@ -7,7 +7,39 @@
 <p><strong>{{ site.config.title }}</strong> is a formalised, modernised and expanded successor to Lynn Arthur Steen and
 J. Arthur Seebach, Jr.’s <cite>Counterexamples in Topology</cite>. Its aim is a complete theory of topology over a
 chosen set of properties: for every true/false assignment to them, either an example space that realises it or a
-proof that none exists.</p>
+proof that none exists. It also builds on <a href="#pi-base-credit">π-Base</a>, as the next section explains.</p>
+
+<h2 id="pi-base-credit">What this project owes π-Base</h2>
+{% set pb = site.pibase_counts %}
+<p><a href="{{ site.pibase_site }}">π-Base</a> is a community database of topological spaces, properties and
+theorems, maintained by the pi-Base Community, Steven Clontz and James Dabbs. It records which spaces have which
+properties and deduces further values from its theorems{% if pb.snapshot_spaces %}; the version used here has
+{{ pb.snapshot_spaces }} spaces, {{ pb.snapshot_properties }} properties and {{ pb.snapshot_theorems }} theorems{% endif %}.
+It covers far more than this site does, and is the place to look for a space or property not found here.</p>
+<p>This project depends on it throughout:</p>
+<ul>
+  <li><strong>The model.</strong> The shape of this site, a table of spaces against properties filled in by deduction
+  from theorems, follows π-Base.</li>
+  <li><strong>What is covered.</strong> Many of the spaces and properties here were chosen from it, and much of what
+  is here corresponds to its entries: {{ pb.rows_pibase }} of the {{ pb.rows }} rows of the
+  <a href="{{ root }}grid.html">grid</a> correspond to π-Base spaces{% if pb.pibase_spaces > pb.rows_pibase %} ({{ pb.pibase_spaces }} π-Base spaces in
+  all, since a row may stand for several){% endif %};
+  {% if pb.main_pibase == pb.main %}each of the {{ pb.main }} main properties corresponds{% else %}{{ pb.main_pibase }} of the
+  {{ pb.main }} main properties correspond{% endif %} to a π-Base property; and {{ pb.theorems_pibase }} of the
+  {{ pb.theorems }} theorems correspond to π-Base theorems.</li>
+  <li><strong>Predictions to check.</strong> When a space is added here, π-Base’s values for it, together with those of
+  <cite>Counterexamples in Topology</cite>, are the predictions its proofs set out to confirm or correct; where a value
+  proved here differs from π-Base’s, the <a href="{{ root }}errata.html">errata page</a> records it.</li>
+  <li><strong>A guide to the literature.</strong> Its descriptions of spaces and properties, and the references they
+  cite, have often pointed the way to the right definition or argument.</li>
+  <li><strong>Links back.</strong> Each page here that corresponds to a π-Base entry links to that entry in its
+  References.</li>
+</ul>
+<p>The two differ in emphasis. Here every value and theorem is proved in the Lean proof assistant before it is listed;
+definitions follow Lean’s library Mathlib wherever it has one, and, as in π-Base, compactness, regularity and normality
+include no separation axiom; and the site covers far fewer spaces and properties, aiming instead to
+settle every combination of a few properties at a time. π-Base does not endorse this project; its material is used
+under its licence, as set out <a href="#pi-base">below</a>.</p>
 
 <h2 id="method">Method</h2>
 <p><strong>Sources are evidence, not truth.</strong> The second edition of <cite>Counterexamples in Topology</cite> and the

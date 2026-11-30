@@ -2373,8 +2373,28 @@ class Site:
             parts.append(Markup("DOI {}").format(e["doi"]))
         return Markup("; ").join(parts)
 
+    @property
+    def pibase_site(self) -> str:
+        """π-Base's live site, as the pinned snapshot records it."""
+        return self.src.pibase_snapshot.get("live_site", PIBASE_SITE)
+
+    @functools.cached_property
+    def pibase_counts(self) -> dict[str, int]:
+        """How much of what this build shows corresponds to π-Base entries (through the records'
+        cross-ids), and the size of the pinned snapshot (zero where no snapshot was loaded)."""
+        spaces = self.c.spaces.values()
+        snap = self.src.pibase_snapshot.get("counts") or {}
+        return {"rows": len(self.c.spaces), "rows_pibase": sum(1 for sp in spaces if sp.pibase_ids),
+                "pibase_spaces": len({i for sp in spaces for i in sp.pibase_ids}),
+                "main": len(self.c.main_properties),
+                "main_pibase": sum(1 for p in self.c.main_properties if self.c.properties[p].cross_ids.get("pi-base")),
+                "theorems": len(self.c.theorems),
+                "theorems_pibase": sum(1 for t in self.c.theorems.values() if t.cross_ids.get("pi-base")),
+                "snapshot_spaces": int(snap.get("spaces", 0)), "snapshot_properties": int(snap.get("properties", 0)),
+                "snapshot_theorems": int(snap.get("theorems", 0))}
+
     def pibase_url(self, kind: str, uid: str, prop: str | None = None) -> str:
-        base = self.src.pibase_snapshot.get("live_site", PIBASE_SITE).rstrip("/")
+        base = self.pibase_site.rstrip("/")
         path = {"P": "properties", "S": "spaces", "T": "theorems"}[kind]
         return f"{base}/{path}/{uid}" + (f"/properties/{prop}" if prop else "")
 

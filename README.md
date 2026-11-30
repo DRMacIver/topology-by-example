@@ -9,6 +9,14 @@ published result proved in [Lean](https://lean-lang.org) on top of
 time: for each way of choosing which of them a space should have, the project gives either a
 space with exactly that combination or a theorem showing that no space has it.
 
+It builds on two earlier works: Steen & Seebach's book, and [π-Base](https://topology.pi-base.org),
+the community database of topological spaces, properties and theorems by the pi-Base Community,
+Steven Clontz and James Dabbs (CC BY 4.0), which is far larger than this project. π-Base is the
+model for a table of spaces against properties filled in by deduction; many of our spaces and
+properties were chosen from it, its values are the predictions our proofs confirm or correct, and
+each of our pages that corresponds to a π-Base entry links to it. π-Base does not endorse this
+project.
+
 **Read it at the [published site][site].**
 
 This is a work in progress: a few groups of properties have been worked through (described
