@@ -20,14 +20,14 @@ forms:
 ---
 ## Definition
 
-The excluded point topology on $X \cup \{p\}$ with $X$ uncountable: the open
-sets are the whole space and the sets not containing $p$. The example takes the
-real numbers as the ordinary points.
+The excluded point topology on $X \cup \{p\}$ with $X$ uncountable: the open sets are
+the whole space and the sets not containing $p$. The example takes the real numbers as
+the ordinary points.
 
 ## Description
 
-The space is compact, and every point has a smallest open neighbourhood, so it
-is first countable. But the ordinary points are uncountably many pairwise
-disjoint open sets, so the space does not satisfy the countable chain condition;
-in particular it is neither separable nor second countable. A compact space can
-thus contain an uncountable open discrete subspace.
+The space is [compact](../../families/excluded-point-topologies/values/compact.md), and
+every point has a smallest open neighbourhood, so it is first countable. The ordinary
+points are uncountably many pairwise disjoint open sets, so the space does not satisfy
+the countable chain condition, and is neither separable nor second countable. A compact
+space can thus contain an uncountable open discrete subspace.

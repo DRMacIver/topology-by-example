@@ -18,15 +18,16 @@ forms:
 ---
 ## Definition
 
-The particular point topology on $X \cup \{p\}$ with $X$ countably infinite: the
-open sets are $\emptyset$ and the sets containing $p$. Any bijection between two
-countably infinite sets, extended by fixing $p$, is a homeomorphism, so every
-such space is homeomorphic to the example, with $\mathbb{N}$ as the set of
-ordinary points.
+The particular point topology on $X \cup \{p\}$ with $X$ countably infinite: the open
+sets are $\emptyset$ and the sets containing $p$. A bijection between two countably
+infinite sets, extended by fixing $p$, is a homeomorphism, so every such space is
+homeomorphic to the one with $\mathbb{N}$ as its set of ordinary points.
 
 ## Description
 
-The space is countable and second countable, but not compact, although it is
-hyperconnected, so that every continuous real function on it is constant. The
-infinite set $X$ has no accumulation point, so the space is not limit point
-compact, while the single point $p$ is dense.
+The space is countable and second countable, but not compact, since $X$ is infinite.
+The infinite set $X$ has no accumulation point, so the space is
+[not limit point compact](../../families/particular-point-topologies/values/not-limit-point-compact.md),
+while the single point $p$ is dense. It is
+[hyperconnected](../../families/particular-point-topologies/values/hyperconnected.md),
+so every continuous real function on it is constant.

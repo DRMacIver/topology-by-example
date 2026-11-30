@@ -54,7 +54,11 @@ It is [Alexandrov](../theorems/open-extension-alexandrov.md) when $X$ is.
 
 ## Terminology
 
-The names of the two ways of adding a point are not settled: some authors call this
-construction the *closed extension* of $X$, since the closed sets of $X^+$ other than $X^+$
-itself are the closed sets of $X$, and keep the name *open extension* for the other one, in
-which the open sets are those of $X$ together with the whole space.
+Other authors name the two one-point extensions the opposite way round. They call
+this construction, which adds a point lying in every nonempty open set, the *closed
+extension* of $X$, since the closed sets of $X^+$ other than $X^+$ itself are the
+closed sets of $X$. They keep the name *open extension* for the construction that
+adds a point whose only neighbourhood is the whole space, in which the open sets are
+those of $X$ together with the whole space. Here the name *open extension* always
+means the construction defined above; when $X$ is discrete, the other construction
+gives an [excluded point topology](../families/excluded-point-topologies/index.md).

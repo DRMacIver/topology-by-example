@@ -16,17 +16,16 @@ forms:
 ---
 ## Definition
 
-The excluded point topology on $X \cup \{p\}$ with $X$ countable, finite or
-infinite, and with at least two points: the open sets are the whole space and
-the sets not containing $p$. The smallest example has two ordinary points, $0$
-and $1$, and its open sets are $\emptyset$, $\{0\}$, $\{1\}$, $\{0, 1\}$ and
-$\{0, 1, p\}$. The natural numbers with $0$ as the excluded point give a
-countably infinite example.
+The excluded point topology on $X \cup \{p\}$ with $X$ countable, finite or infinite,
+and with at least two points: the open sets are the whole space and the sets not
+containing $p$. The smallest example has two ordinary points, $0$ and $1$, and its open
+sets are $\emptyset$, $\{0\}$, $\{1\}$, $\{0, 1\}$ and $\{0, 1, p\}$. The natural
+numbers with $0$ as the excluded point give a countably infinite example.
 
 ## Description
 
-Whether $X$ is finite or countably infinite makes no difference to the
-properties studied here. The space is countable and each point has a smallest
-open neighbourhood, so it is second countable. It is compact, being an excluded
-point topology, yet in the infinite case it has an infinite subspace, $X$
-itself, that is open and discrete.
+Whether $X$ is finite or countably infinite makes no difference to the properties
+studied here. The space is countable and each point has a smallest open neighbourhood,
+so it is second countable. It is [compact](../../families/excluded-point-topologies/values/compact.md),
+yet in the infinite case it has an infinite subspace, $X$ itself, that is open and
+discrete.

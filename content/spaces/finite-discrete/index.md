@@ -16,21 +16,19 @@ forms:
 ---
 ## Definition
 
-A finite set $X$ with at least two points, with the discrete topology, in which
-every subset is open; for instance the two-point set $\{0, 1\}$. Two such spaces
-are homeomorphic exactly when they have the same number of points.
+A finite set $X$ with at least two points, with the discrete topology, in which every
+subset is open; for instance the two-point set $\{0, 1\}$. Two such spaces are
+homeomorphic exactly when they have the same number of points.
 
 ## Description
 
 The space is [finite](../../families/discrete-spaces/values/finite.md), so it is
 compact, since [finite spaces are compact](../../theorems/finite-implies-compact.md),
-and it is [metrizable](../../theorems/discrete-implies-metrizable.md). It is about as
-well behaved as a space can be while failing to be connected: since it
+and it is [metrizable](../../theorems/discrete-implies-metrizable.md). Since it
 [has at least two points](../../families/discrete-spaces/values/nontrivial.md), it is
 not connected, because
 [connected discrete spaces have at most one point](../../theorems/discrete-connected-implies-subsingleton.md).
 
-The two-point discrete space $\{0, 1\}$ is the space of truth values, and its
-continuous maps from a space $Y$ are exactly the indicator functions of the sets that
-are both open and closed in $Y$. Its countable power is the
-[Cantor set](../cantor-set/index.md).
+The two-point discrete space $\{0, 1\}$ is the space of truth values: its continuous
+maps from a space $Y$ are exactly the indicator functions of the sets that are both open
+and closed in $Y$. Its countable power is the [Cantor set](../cantor-set/index.md).

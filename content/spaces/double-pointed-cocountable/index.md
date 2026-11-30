@@ -28,12 +28,13 @@ $X \setminus U$ countable. Everything below holds for every uncountable $X$.
 ## Description
 
 No open set separates the two points $(x, 0)$ and $(x, 1)$ of a pair, so the space is
-not T₀. Doubling the points changes little else: the open sets are those of the
-cocountable topology, each taken twice, so the space is still hyperconnected, Lindelöf,
-not separable and of second category. One property changes. The cocountable topology
-is not limit point compact, since a countably infinite set is closed and has no limit
-point. In the doubled space, a set containing a point $(x, 0)$ has $(x, 1)$ as a limit
-point, and the other way round, so every nonempty set has a limit point: the space is
-limit point compact. It is not countably compact, since the cocountable topology on
-$X$ is not. So limit point compactness and countable compactness, which agree for T₁
-spaces, differ here.
+not T₀. Apart from this, doubling the points changes little: the open sets are those of
+the cocountable topology, each taken twice, so the space is still hyperconnected,
+Lindelöf, not separable and of second category.
+
+One property does change. The cocountable topology is not limit point compact, since a
+countably infinite set is closed and has no limit point. In the doubled space, a set
+containing a point $(x, 0)$ has $(x, 1)$ as a limit point, and the other way round, so
+every nonempty set has a limit point and the space is limit point compact. It is not
+countably compact, since the cocountable topology on $X$ is not. So limit point
+compactness and countable compactness, which agree for T₁ spaces, differ here.
