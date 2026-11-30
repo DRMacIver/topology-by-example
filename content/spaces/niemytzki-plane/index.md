@@ -50,8 +50,8 @@ and [a separable space with such a set is not normal](../../theorems/jones-lemma
 plane is [not normal](normal.md), and for the same reason
 [not countably paracompact](countably-paracompact.md). Being regular but not normal, it is not
 Lindelöf, since [regular Lindelöf spaces are normal](../../theorems/regular-lindelof-implies-normal.md).
-Since the axis is discrete and
-uncountable, it is not separable: a subspace of a separable space need not be separable.
+The axis itself, being discrete and
+uncountable, is not separable, so a subspace of a separable space need not be separable.
 
 Away from the axis nothing unusual happens: the open half-plane $H$
 [is an open subspace carrying its Euclidean topology](results/open-half-plane-euclidean.md), and

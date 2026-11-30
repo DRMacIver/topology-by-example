@@ -56,7 +56,7 @@ def cells(content, refs):
 
 
 def test_families_and_their_members(content):
-    """The families and their members (the three migrated families first, then those of the first batch
+    """The families and their members (the three migrated families first, then those of the first two batches
     of grid completion), and that every member's row holds for every parameter of its hypothesis: none
     of its values is shown for the witness only."""
     from topology_by_example.content import witness_only
@@ -69,6 +69,9 @@ def test_families_and_their_members(content):
                        "countable-ordinal-spaces": ["countable-limit-ordinal", "countable-successor-ordinal"],
                        "excluded-point-topologies": ["excluded-point-countable", "excluded-point-uncountable"],
                        "fort-spaces": ["fort-uncountable"],
+                       "fortissimo-spaces": ["fortissimo-uncountable"],
+                       "lines-with-origins": ["line-two-origins", "line-countably-many-origins",
+                                              "line-uncountably-many-origins"],
                        "particular-point-topologies": ["particular-point-finite", "particular-point-countable",
                                                        "particular-point-uncountable"],
                        "right-order-topologies": ["right-order-reverse-well-ordered", "right-order-naturals",

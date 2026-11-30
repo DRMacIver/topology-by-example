@@ -50,4 +50,5 @@ So the disjoint closed sets $A$ and $B$ have no disjoint neighbourhoods in $D$, 
 is not normal. $\blacksquare$
 
 The plank itself is compact and Hausdorff, hence normal. So an open subspace of a
-compact Hausdorff space need not be normal.
+compact Hausdorff space need not be normal. The
+[deleted Tychonoff plank](../../deleted-tychonoff-plank/index.md) has a page of its own.

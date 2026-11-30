@@ -474,6 +474,10 @@ existing spaces settled on them (parallel, ≈6–8 parcels), while batch 1 writ
 
 ### 5.2 The batches after it [est]
 
+**Status (2026-11-30): batch 2 integrated.** 53 grid rows (126 in all) on 51 new pages and two families,
+every cell Lean-verified, drawn from plan batches 2–4 as `notes/grid-completion/batch-2/research.md` chose them
+(the long lines, Niemytzki, the Michael line, sine curves, brooms and the earring were pulled forward).
+
 | batch | pages | dominated by | parcels [est] |
 |---|---|---|---|
 | 2 | 51 | the remaining constructed and finite pages (17, nearly free: deleted integer, Hjalmar Ekdal, double pointed reals, ℚ with a focal point, sums, posets, R × ω…) and elementary non-Hausdorff or ℕ/ℝ topologies (either-or, compact complement, modified Fort, fortissimo, interval topologies, divisor, Khalimsky, ultrafilter topologies, Arens space, lines with many origins, bouquet of circles, ℝP²) | ≈17 |

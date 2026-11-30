@@ -722,8 +722,8 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Six are published (all in `content/slices/`); the grid is 73 spaces × 44 main
-  properties (3212 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
+  split and merge. Six are published (all in `content/slices/`); the grid is 126 spaces × 44 main
+  properties (5544 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
   an open problem, every other one Lean-verified; the empty space is among the spaces: it is not nonempty,
   so nothing may assume spaces are).
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
@@ -805,8 +805,28 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   *closed extension* (Example 12, item 20; `X` is a closed subspace, the new point lies in every nonempty
   open set) is the `closed-extension` operator, Lean `ClosedExtension`; the *open extension* (Example 16,
   item 8; `X` is an open subspace, the new point's only neighbourhood is the whole space) is Lean
-  `OpenExtension`, which has no operator record yet. (Until 2026-11-30 the two names were swapped; notes
+  `OpenExtension`. (Until 2026-11-30 the two names were swapped; notes
   written before then use the old names.) Research and parcels in `notes/grid-completion/batch-1/`.
+- **Batch 2 of grid completion (integrated):** 53 rows, giving 126. A new operator, the **open extension**
+  (`content/operators/open-extension.md`, Lean `OpenExtension`, `Operators/OpenExtension.lean`), with 52
+  transfer theorems; transfers for products with a discrete factor (`product-with-discrete-{first,second}-factor-*`)
+  or an indiscrete one, and for one-point compactifications (`Operators/ProductTransfers.lean`,
+  `Operators/OnePoint.lean`); seven implications and general results on ordered spaces, lexicographic sums and
+  Alexandrov spaces (`Theorems/OrderIntervals.lean`, `LexicographicSum.lean`, `AlexandrovSpaces.lean`). Two new
+  families: fortissimo spaces (`Theorems/FortissimoSpaces.lean`; 1 member) and lines with several origins
+  (`Theorems/LinesWithOrigins.lean`, a general `WithOrigins X p I`; 3 members). Base rows: plane continua
+  (three sine curves, the Warsaw circle, two infinite brooms, the Hawaiian earring), the long ray, open long ray
+  and long line, the Niemytzki plane, the Michael line, the deleted Tychonoff plank, the fans (metric,
+  sequential, Arens), coarse topologies on ℝ (compact complement, overlapping and interlocking interval),
+  topologies on the integers (Khalimsky, divisor, prime ideal, Appert, single and free ultrafilter), the
+  modified Fort space, the pseudocircle, a poset with two zeros and the circle with two origins. Constructed rows:
+  five sums (among them the either-or topology), eight products (among them the double pointed reals, the nested
+  interval topology and the Michael line times the irrationals, which is neither normal nor countably
+  paracompact), two closed and two open extensions, and the one-point compactifications of the long ray, the
+  sequential fan (the book's maximal compact topology; that of the metric fan is homeomorphic to it) and the
+  Arens–Fort space. A constructed row over a family member stands for the construction over every space the
+  member stands for (the deleted integer topology is a cross-id of the odd–even row). Research and parcels in
+  `notes/grid-completion/batch-2/`.
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's

@@ -1,5 +1,5 @@
 ---
-name: Line with finitely many origins
+name: Line with finitely many (at least two) origins
 aliases: [line with two origins, 'real line with a doubled origin']
 family: lines-with-origins
 hypothesis: [finite, nontrivial]
@@ -14,7 +14,7 @@ construction: base
 lean:
   module: TopologyByExample.Theorems.LinesWithOrigins
 forms:
-  subject: the line with finitely many origins
+  subject: the line with finitely many (at least two) origins
 ---
 ## Definition
 

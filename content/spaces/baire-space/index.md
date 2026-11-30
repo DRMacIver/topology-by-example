@@ -16,7 +16,7 @@ references:
   - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
   - {source: willard, locator: "24K", note: "the irrationals as a countable power of the discrete natural numbers"}
 forms:
-  subject: the Baire space
+  subject: 'the Baire space $\mathbb{N}^{\mathbb{N}}$'
 ---
 ## Definition
 

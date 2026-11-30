@@ -43,7 +43,7 @@ The points above $0$ form [an open subspace homeomorphic to the open long ray](r
 so the long line [does not satisfy the countable chain condition](countable-chain-condition.md) and is
 [not perfectly normal](perfectly-normal.md); it is
 [completely normal](../../theorems/linearly-orderable-implies-completely-normal.md). It has the same
-properties as the long ray among those listed here, but it is not homeomorphic to it: removing any point
+values as the long ray for every property in the table below, but it is not homeomorphic to it: removing any point
 $z$ from $\Lambda$ leaves the two disjoint nonempty open sets $\{x : x < z\}$ and $\{x : x > z\}$,
 while removing the point $0$ from the long ray leaves the open long ray, which is
 [path connected](../open-long-ray/path-connected.md).

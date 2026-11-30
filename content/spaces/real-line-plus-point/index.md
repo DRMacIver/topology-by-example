@@ -1,5 +1,5 @@
 ---
-name: "The real line with an isolated point"
+name: "Real line with an isolated point"
 aliases: [disjoint union of the reals and a point, sum of the real line and a point]
 cross_ids:
   pi-base: S000198

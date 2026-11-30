@@ -15,6 +15,9 @@ featured:
   - link: spaces/tychonoff-plank/results/deleted-plank-not-normal.md
     title: A normal space with a subspace that is not normal
     blurb: The Tychonoff plank $[0, \omega_1] \times [0, \omega]$ is compact and Hausdorff, hence normal, but removing its corner leaves an open subspace that is not normal.
+  - link: spaces/michael-line-times-irrationals/normal.md
+    title: A product of a paracompact space and a metrizable one that is not normal
+    blurb: The Michael line is paracompact and Hausdorff and the irrationals are metrizable, yet their product is not normal, nor even countably paracompact.
   - link: theorems/sierpinski-theorem.md
     title: Sierpiński's theorem on continua
     blurb: A compact connected set in a Hausdorff space that is covered by countably many pairwise disjoint closed sets meets only one of them.

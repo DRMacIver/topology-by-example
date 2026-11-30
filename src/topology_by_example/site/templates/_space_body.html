@@ -25,7 +25,7 @@
   </div>
 </section>
 {% endmacro %}
-{% if sp.aliases %}<p class="aliases">Also: {% for a in sp.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+{% set shown = site.shown_aliases(sp.name, sp.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% if sp.operator or sp.requires or member %}
 <dl class="facts">
   {% if member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>

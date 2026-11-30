@@ -5,7 +5,7 @@
 {% block main %}
 {{ m.crumb("properties/index.html", "Properties") }}
 <h1>{{ site.name("property", rid) }}</h1>
-{% if p.aliases %}<p class="aliases">Also: {% for a in p.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+{% set shown = site.shown_aliases(p.name, p.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 {% if site.lean_href("property", rid, root) %}<p class="see-lean-line">{{ site.see_lean("property", rid, root) }}</p>{% endif %}
 
 <div class="prose">

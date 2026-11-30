@@ -1,5 +1,5 @@
 ---
-name: The rationals with a focal point
+name: Rationals with a focal point
 aliases: [open extension of the rationals, rationals extended by a focal point]
 cross_ids:
   pi-base: S000050

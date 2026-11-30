@@ -16,6 +16,7 @@ import json
 import os
 import re
 import shutil
+import unicodedata
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Iterable
@@ -1467,8 +1468,11 @@ class Site:
         neg_parts += full([x for x in neg if not x[0].copular_for(False)], False)
         if pos_parts and neg_parts:
             # "but" contrasts properties that hold with properties that fail; side conditions join
-            # with "and" ("is nonempty and not compact")
-            joiner = "but" if any(x[2] != "condition" for x in pos) else "and"
+            # with "and" ("is nonempty and not compact"), and so does a failing property whose negation
+            # reads positively ("is scattered and has at least two points")
+            reads_negative = bool(cn) or any(
+                " not " in f" {x[0].verb(False, plural)} " for x in neg if not x[0].copular_for(False))
+            joiner = "but" if reads_negative and any(x[2] != "condition" for x in pos) else "and"
             return Markup("{} {} {}").format(_and_list(pos_parts), joiner, _and_list(neg_parts))
         return _and_list(pos_parts or neg_parts)
 
@@ -1539,7 +1543,12 @@ class Site:
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
         subject = lambda s: Markup("it") if s == cell.space else self.arg_subject(s)  # noqa: E731
-        return Markup("because {}").format(self.clauses_html(groups, subject_html=subject))
+        clauses = self.clauses_html(groups, subject_html=subject)
+        if all(x[2] == "condition" for _, items in groups for x in items):
+            # only side conditions ("the summands are nonempty"): name the theorem, or the reason
+            # would read as if being nonempty were the cause
+            return Markup("by the theorem “{}”, since {}").format(self.full_name("theorem", d.theorem), clauses)
+        return Markup("because {}").format(clauses)
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
         """How a value is known, for a reader: the reason of a derived value, else "proved
@@ -1798,6 +1807,21 @@ class Site:
         if oid in TEX_INFIX:
             return Markup(math_html(f" {TEX_INFIX[oid]} ".join(vars_), False, f"operator {oid}"))
         return Markup("{}({})").format(op.name, Markup(", ").join(_var(x) for x in vars_))
+
+    def shown_aliases(self, name: str, aliases) -> list[str]:
+        """The aliases worth showing beside a name: those that are not merely the name spelled
+        without its accents or dashes, or in another case ("Arens-Fort space" beside "Arens–Fort
+        space"). The others still serve search, through the filter text and the search index."""
+        def key(t: str) -> str:
+            t = unicodedata.normalize("NFKD", t.lower())
+            return re.sub(r"[^a-z0-9]", "", "".join(ch for ch in t if not unicodedata.combining(ch)))
+        seen = {key(name)}
+        out = []
+        for a in aliases:
+            if key(a) not in seen:
+                seen.add(key(a))
+                out.append(a)
+        return out
 
     def construction_restates_name(self, sid: str) -> bool:
         """Does a built space's name merely say its construction ("Countable power of the real line")?

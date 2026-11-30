@@ -42,7 +42,7 @@
   name: Coarser topologies on the real line
   spaces: [compact-complement, overlapping-interval, interlocking-interval]
 - id: integers
-  name: Topologies on the integers
+  name: Topologies on $\mathbb{N}$ and $\mathbb{Z}$
   spaces: [khalimsky-line, divisor-topology, prime-ideal-topology, appert-space, single-ultrafilter,
            free-ultrafilter-topology]
 - id: compactifications

@@ -1,5 +1,5 @@
 ---
-name: Square of Sierpiński space
+name: Square of the Sierpiński space
 aliases: [diamond poset, diamond poset with its Alexandrov topology, four-element Boolean algebra with its Alexandrov topology]
 cross_ids:
   pi-base: S000144
@@ -10,7 +10,7 @@ lean:
   type: Prop × Prop
   module: TopologyByExample.Spaces.SimpleProducts
 forms:
-  subject: the square of Sierpiński space
+  subject: the square of the Sierpiński space
 ---
 ## Definition
 

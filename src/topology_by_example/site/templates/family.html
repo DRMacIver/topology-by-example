@@ -5,7 +5,7 @@
 {% block main %}
 {{ m.crumb("spaces/index.html", "Spaces") }}
 <h1>{{ site.name("family", rid) }}</h1>
-{% if f.aliases %}<p class="aliases">Also: {% for a in f.aliases %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
+{% set shown = site.shown_aliases(f.name, f.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
 <dl class="facts">
   <div><dt>One space for each choice of</dt><dd>{{ site.renderer.inline(f.parameters, "family " ~ rid) }}</dd></div>
   <div><dt>In the grid</dt><dd>{% for sid in site.members(rid) %}<a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a>{% if not loop.last %}; {% endif %}{% endfor %}</dd></div>

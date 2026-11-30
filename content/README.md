@@ -487,7 +487,10 @@ book–π-Base crosswalk treat it as any space. Since its row holds for every pa
 hypothesis, it lists **every** π-Base space that satisfies the hypothesis (the uncountable discrete space
 covers π-Base's discrete topologies on sets of size continuum and $2^{\mathfrak{c}}$), each compared with the
 row; add an id only after the comparison agrees on every main property (`remaining --pibase S…` shows it),
-or pin and explain the difference.
+or pin and explain the difference. The same holds for a space **built from** a member: its row rests
+only on the member's row, so it stands for the construction over every space the member stands for, and its
+cross-ids may name any of them (the odd–even row, ℕ times the two-point indiscrete space, also carries the
+deleted integer topology, ℤ times an indiscrete interval).
 
 **The site.** One page per family (`families/<id>.html`), in this order: the definition and
 description; the family's results (`r-<id>`; their "Used in" lines leave out the description just
