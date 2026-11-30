@@ -6,6 +6,8 @@ lean: TopologyByExample.isGδ_of_completelyNormalSpace_prod
 concerns:
   properties: [completely-normal, perfectly-normal, t1]
   operators: [product]
+references:
+  - {source: encyclopedia-general-topology, locator: "Article d-2, pp. 160–161", note: 'Katětov''s theorem: if $X \times Y$ is hereditarily normal, then $X$ is perfectly normal or every countable subset of $Y$ is closed and discrete'}
 ---
 ## Statement
 
@@ -15,7 +17,7 @@ Let $X$ and $Y$ be spaces such that $X \times Y$ is
 with $y_n \ne y_0$ for every $n$. Then every closed subset of $X$ is the
 intersection of countably many open sets.
 
-This is one half of a theorem of Katětov.
+This is a special case of a theorem of Katětov on completely normal products.
 
 ## Proof
 
