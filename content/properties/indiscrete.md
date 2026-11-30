@@ -5,6 +5,7 @@ role: secondary
 cross_ids:
   pi-base: P000129
 lean: IndiscreteTopology X
+lean_invariant: TopologyByExample.Homeomorph.indiscreteTopology_iff
 definition_note:
   note: >-
     The formal definition says that the topology of X is the top element of the lattice of

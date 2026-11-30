@@ -20,6 +20,13 @@
 {{ site.body(t.body, t.path, root) }}
 </div>
 
+{% if t.kind == "characterisation" %}{% set cons = site.characterisation_consequences(rid, root) %}{% if cons %}
+<section aria-labelledby="consequences-h">
+  <h2 id="consequences-h">Consequences</h2>
+  <p>{{ cons }}</p>
+</section>
+{% endif %}{% endif %}
+
 {% set uses = site.theorem_uses(rid) %}
 {% set cited = site.citations("theorem", rid, skip=uses.derived_hrefs) %}
 {% if t.kind != "general" or cited %}

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000041
   mathlib: LocallyConnectedSpace
 lean: LocallyConnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.locallyConnectedSpace_iff
 definition_note:
   note: >-
     The prose definition (every neighbourhood of a point contains an open connected set containing

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000028
   mathlib: FirstCountableTopology
 lean: FirstCountableTopology X
+lean_invariant: TopologyByExample.Homeomorph.firstCountableTopology_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition, with a local base of open sets"}
 forms:

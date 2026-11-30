@@ -51,6 +51,7 @@ public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -91,7 +92,7 @@ David R. MacIver, who reviews it and is responsible for it.
 -- Generated lines are not wrapped.
 set_option linter.style.longLine false
 
-universe u
+universe u v
 
 open Set Filter Topology Cardinal
 
@@ -246,6 +247,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- sigma-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     SigmaCompactSpace X
+-- subsingleton
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    Subsingleton X
 -- t0
 example (X : Type u) [TopologicalSpace X] : Prop :=
     T0Space X
@@ -270,6 +274,173 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- zero-dimensional
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ZeroDimensionalSpace X
+
+/-! ## Properties invariant under homeomorphism: `X ≃ₜ Y → (P X ↔ P Y)` -/
+
+-- compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (CompactSpace X) ↔ (CompactSpace Y) :=
+    TopologyByExample.Homeomorph.compactSpace_iff e
+-- complete-linearly-orderable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : CompleteLinearOrder Y, letI := o; OrderTopology Y) :=
+    TopologyByExample.Homeomorph.completeLinearlyOrderable_iff e
+-- completely-normal
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (CompletelyNormalSpace X) ↔ (CompletelyNormalSpace Y) :=
+    TopologyByExample.Homeomorph.completelyNormalSpace_iff e
+-- completely-regular
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (CompletelyRegularSpace X) ↔ (CompletelyRegularSpace Y) :=
+    TopologyByExample.Homeomorph.completelyRegularSpace_iff e
+-- connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (PreconnectedSpace X) ↔ (PreconnectedSpace Y) :=
+    TopologyByExample.Homeomorph.preconnectedSpace_iff e
+-- countable-chain-condition
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Homeomorph.countableChainCondition_iff e
+-- countable-extent
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.Homeomorph.countableExtent_iff e
+-- countable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (Countable X) ↔ (Countable Y) :=
+    TopologyByExample.Homeomorph.countable_iff e
+-- countably-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (CountablyCompactSpace X) ↔ (CountablyCompactSpace Y) :=
+    TopologyByExample.Homeomorph.countablyCompactSpace_iff e
+-- discrete
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (DiscreteTopology X) ↔ (DiscreteTopology Y) :=
+    TopologyByExample.Homeomorph.discreteTopology_iff e
+-- finite
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (Finite X) ↔ (Finite Y) :=
+    TopologyByExample.Homeomorph.finite_iff e
+-- first-countable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (FirstCountableTopology X) ↔ (FirstCountableTopology Y) :=
+    TopologyByExample.Homeomorph.firstCountableTopology_iff e
+-- frechet-urysohn
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (FrechetUrysohnSpace X) ↔ (FrechetUrysohnSpace Y) :=
+    TopologyByExample.Homeomorph.frechetUrysohnSpace_iff e
+-- hereditarily-lindelof
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (HereditarilyLindelofSpace X) ↔ (HereditarilyLindelofSpace Y) :=
+    TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff e
+-- indiscrete
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (IndiscreteTopology X) ↔ (IndiscreteTopology Y) :=
+    TopologyByExample.Homeomorph.indiscreteTopology_iff e
+-- limit-point-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set Y, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.Homeomorph.limitPointCompact_iff e
+-- lindelof
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (LindelofSpace X) ↔ (LindelofSpace Y) :=
+    TopologyByExample.Homeomorph.lindelofSpace_iff e
+-- linearly-orderable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∃ o : LinearOrder X, letI := o; OrderTopology X) ↔ (∃ o : LinearOrder Y, letI := o; OrderTopology Y) :=
+    TopologyByExample.Homeomorph.linearlyOrderable_iff e
+-- locally-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (LocallyConnectedSpace X) ↔ (LocallyConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.locallyConnectedSpace_iff e
+-- locally-path-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (LocallyPathConnectedSpace X) ↔ (LocallyPathConnectedSpace Y) :=
+    TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff e
+-- metrizable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologicalSpace.MetrizableSpace X) ↔ (TopologicalSpace.MetrizableSpace Y) :=
+    TopologyByExample.Homeomorph.metrizableSpace_iff e
+-- normal
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (NormalSpace X) ↔ (NormalSpace Y) :=
+    TopologyByExample.Homeomorph.normalSpace_iff e
+-- omega-bounded
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (∀ s : Set X, s.Countable → IsCompact (closure s)) ↔ (∀ s : Set Y, s.Countable → IsCompact (closure s)) :=
+    TopologyByExample.Homeomorph.omegaBounded_iff e
+-- path-connected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.PathPreconnectedSpace X) ↔ (TopologyByExample.PathPreconnectedSpace Y) :=
+    TopologyByExample.Homeomorph.pathPreconnectedSpace_iff e
+-- perfectly-normal
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (PerfectlyNormalSpace X) ↔ (PerfectlyNormalSpace Y) :=
+    TopologyByExample.Homeomorph.perfectlyNormalSpace_iff e
+-- r0
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (R0Space X) ↔ (R0Space Y) :=
+    TopologyByExample.Homeomorph.r0Space_iff e
+-- regular
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (RegularSpace X) ↔ (RegularSpace Y) :=
+    TopologyByExample.Homeomorph.regularSpace_iff e
+-- second-countable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (SecondCountableTopology X) ↔ (SecondCountableTopology Y) :=
+    TopologyByExample.Homeomorph.secondCountableTopology_iff e
+-- separable
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologicalSpace.SeparableSpace X) ↔ (TopologicalSpace.SeparableSpace Y) :=
+    TopologyByExample.Homeomorph.separableSpace_iff e
+-- sequential
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (SequentialSpace X) ↔ (SequentialSpace Y) :=
+    TopologyByExample.Homeomorph.sequentialSpace_iff e
+-- sequentially-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (SeqCompactSpace X) ↔ (SeqCompactSpace Y) :=
+    TopologyByExample.Homeomorph.seqCompactSpace_iff e
+-- sigma-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (SigmaCompactSpace X) ↔ (SigmaCompactSpace Y) :=
+    TopologyByExample.Homeomorph.sigmaCompactSpace_iff e
+-- subsingleton
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (Subsingleton X) ↔ (Subsingleton Y) :=
+    TopologyByExample.Homeomorph.subsingleton_iff e
+-- t0
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (T0Space X) ↔ (T0Space Y) :=
+    TopologyByExample.Homeomorph.t0Space_iff e
+-- t1
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (T1Space X) ↔ (T1Space Y) :=
+    TopologyByExample.Homeomorph.t1Space_iff e
+-- t2
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (T2Space X) ↔ (T2Space Y) :=
+    TopologyByExample.Homeomorph.t2Space_iff e
+-- totally-disconnected
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TotallyDisconnectedSpace X) ↔ (TotallyDisconnectedSpace Y) :=
+    TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff e
+-- totally-separated
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TotallySeparatedSpace X) ↔ (TotallySeparatedSpace Y) :=
+    TopologyByExample.Homeomorph.totallySeparatedSpace_iff e
+-- urysohn
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (T25Space X) ↔ (T25Space Y) :=
+    TopologyByExample.Homeomorph.t25Space_iff e
+-- weakly-locally-compact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (WeaklyLocallyCompactSpace X) ↔ (WeaklyLocallyCompactSpace Y) :=
+    TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff e
+-- zero-dimensional
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (ZeroDimensionalSpace X) ↔ (ZeroDimensionalSpace Y) :=
+    TopologyByExample.Homeomorph.zeroDimensionalSpace_iff e
 
 /-! ## Properties defined in prose by an equivalent form: the equivalence lemmas exist -/
 
@@ -580,6 +751,8 @@ noncomputable example : TopologicalSpace ℕ := inferInstance
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
 -- double-arrow
 noncomputable example : TopologicalSpace TopologyByExample.DoubleArrow := inferInstance
+-- empty-space
+noncomputable example : TopologicalSpace Empty := inferInstance
 -- franklin-rajagopalan-initial
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanInitial := inferInstance
 -- franklin-rajagopalan-initial-plus-naturals
@@ -724,6 +897,10 @@ example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [LocallyPathConn
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_preconnectedSpace
+-- connected-totally-disconnected-implies-subsingleton: Connected, totally disconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [TotallyDisconnectedSpace X] :
+    Subsingleton X :=
+    subsingleton_of_preconnected_totallyDisconnected
 -- connected-zero-dimensional-implies-indiscrete: Connected, zero-dimensional spaces are indiscrete
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [ZeroDimensionalSpace X] :
     IndiscreteTopology X :=
@@ -926,6 +1103,10 @@ assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
     finite_of_compact_of_discrete
+-- discrete-connected-implies-subsingleton: Discrete connected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [PreconnectedSpace X] :
+    Subsingleton X :=
+    subsingleton_of_preconnected_totallyDisconnected
 -- discrete-countable-extent-implies-countable: Discrete spaces with countable extent are countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
@@ -946,6 +1127,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- discrete-indiscrete-implies-subsingleton: Spaces that are both discrete and indiscrete have at most one point
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
+    Subsingleton X :=
+    subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -994,8 +1179,9 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
     LindelofSpace X :=
     inferInstance
 -- indiscrete-connected: Indiscrete spaces are connected
-noncomputable example := @TopologyByExample.IndiscreteTopology.preconnectedSpace
-assert_standard_axioms TopologyByExample.IndiscreteTopology.preconnectedSpace
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    PreconnectedSpace X :=
+    TopologyByExample.IndiscreteTopology.preconnectedSpace
 -- indiscrete-implies-locally-path-connected: Indiscrete spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     LocallyPathConnectedSpace X :=
@@ -1012,8 +1198,13 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 noncomputable example := @TopologyByExample.IndiscreteTopology.not_t0Space
 assert_standard_axioms TopologyByExample.IndiscreteTopology.not_t0Space
 -- indiscrete-perfectly-normal: Indiscrete spaces are perfectly normal
-noncomputable example := @TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
-assert_standard_axioms TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.IndiscreteTopology.perfectlyNormalSpace
+-- indiscrete-t0-implies-subsingleton: Indiscrete T₀ spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
+    Subsingleton X :=
+    subsingleton_iff_indiscreteTopology.2 inferInstance
 -- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
 noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
 assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
@@ -1538,6 +1729,23 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
 -- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+-- subsingleton-characterisation: A space with at most one point is the empty space or the one-point space
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    Nonempty (X ≃ₜ Empty) ∨ Nonempty (X ≃ₜ Unit) :=
+    TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X)
+assert_standard_axioms TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton
+-- subsingleton-implies-discrete: Spaces with at most one point are discrete
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    DiscreteTopology X :=
+    inferInstance
+-- subsingleton-implies-finite: Spaces with at most one point are finite
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    Finite X :=
+    inferInstance
+-- subsingleton-implies-indiscrete: Spaces with at most one point are indiscrete
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    IndiscreteTopology X :=
+    inferInstance
 -- subspace-completely-normal: Subspaces of completely normal spaces are completely normal
 noncomputable example := @Topology.IsInducing.completelyNormalSpace
 assert_standard_axioms Topology.IsInducing.completelyNormalSpace
@@ -1784,6 +1992,1429 @@ example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
     TotallySeparatedSpace X :=
     inferInstance
 
+/-! ## Clauses induced by characterisations with status `lean`: each follows from the characterisation, the property's invariance and the listed spaces' values -/
+
+-- subsingleton-characterisation ⇒ compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    CompactSpace X := by
+  have s1 : CompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    exact v_compact
+  have s2 : CompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_2 v_finite)
+    exact v_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.compactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ completely-normal
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    CompletelyNormalSpace X := by
+  have s1 : CompletelyNormalSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_3 v_perfectly_normal)
+    exact v_completely_normal
+  have s2 : CompletelyNormalSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Unit) → CompletelyNormalSpace Unit := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Unit)
+    have v_completely_normal : CompletelyNormalSpace Unit := (i_3 v_perfectly_normal)
+    exact v_completely_normal
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.completelyNormalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ completely-regular
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    CompletelyRegularSpace X := by
+  have s1 : CompletelyRegularSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → ZeroDimensionalSpace Empty := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_discrete)
+    have i_3 : (ZeroDimensionalSpace Empty) → CompletelyRegularSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyRegularSpace Empty)
+    have v_completely_regular : CompletelyRegularSpace Empty := (i_3 v_zero_dimensional)
+    exact v_completely_regular
+  have s2 : CompletelyRegularSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Unit)
+    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
+    have i_3 : (ZeroDimensionalSpace Unit) → CompletelyRegularSpace Unit := by
+      intro h1
+      exact (inferInstance : CompletelyRegularSpace Unit)
+    have v_completely_regular : CompletelyRegularSpace Unit := (i_3 v_zero_dimensional)
+    exact v_completely_regular
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.completelyRegularSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.completelyRegularSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    PreconnectedSpace X := by
+  have s1 : PreconnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PreconnectedSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.preconnectedSpace : PreconnectedSpace Empty)
+    have v_connected : PreconnectedSpace Empty := (i_2 v_indiscrete)
+    exact v_connected
+  have s2 : PreconnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PreconnectedSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.preconnectedSpace : PreconnectedSpace Unit)
+    have v_connected : PreconnectedSpace Unit := (i_2 v_indiscrete)
+    exact v_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.preconnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.preconnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ countable-chain-condition
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  have s1 : ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → TopologicalSpace.SeparableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Empty)
+    have v_separable : TopologicalSpace.SeparableSpace Empty := (i_3 v_second_countable)
+    have i_4 : (TopologicalSpace.SeparableSpace Empty) → ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_separableSpace : ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Empty), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_4 v_separable)
+    exact v_countable_chain_condition
+  have s2 : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → TopologicalSpace.SeparableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Unit)
+    have v_separable : TopologicalSpace.SeparableSpace Unit := (i_3 v_second_countable)
+    have i_4 : (TopologicalSpace.SeparableSpace Unit) → ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+      intro h1
+      exact (TopologyByExample.countableChainCondition_of_separableSpace : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)
+    have v_countable_chain_condition : ∀ S : Set (Set Unit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := (i_4 v_separable)
+    exact v_countable_chain_condition
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableChainCondition_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ countable-extent
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+  have s1 : ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → LindelofSpace Empty := by
+      intro h1
+      exact (inferInstance : LindelofSpace Empty)
+    have v_lindelof : LindelofSpace Empty := (i_3 v_second_countable)
+    have i_4 : (LindelofSpace Empty) → ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.countableExtent_of_lindelofSpace : ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Empty, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_4 v_lindelof)
+    exact v_countable_extent
+  have s2 : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → LindelofSpace Unit := by
+      intro h1
+      exact (inferInstance : LindelofSpace Unit)
+    have v_lindelof : LindelofSpace Unit := (i_3 v_second_countable)
+    have i_4 : (LindelofSpace Unit) → ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.countableExtent_of_lindelofSpace : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s))
+    have v_countable_extent : ∀ s : Set Unit, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) := (i_4 v_lindelof)
+    exact v_countable_extent
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countableExtent_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ countable
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    Countable X := by
+  have s1 : Countable Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_2 v_finite)
+    exact v_countable
+  have s2 : Countable Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → Countable Unit := by
+      intro h1
+      exact (inferInstance : Countable Unit)
+    have v_countable : Countable Unit := (i_2 v_finite)
+    exact v_countable
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countable_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ countably-compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    CountablyCompactSpace X := by
+  have s1 : CountablyCompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → CountablyCompactSpace Empty := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Empty)
+    have v_countably_compact : CountablyCompactSpace Empty := (i_3 v_compact)
+    exact v_countably_compact
+  have s2 : CountablyCompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_2 v_finite)
+    have i_3 : (CompactSpace Unit) → CountablyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Unit)
+    have v_countably_compact : CountablyCompactSpace Unit := (i_3 v_compact)
+    exact v_countably_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ discrete
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    DiscreteTopology X := by
+  have s1 : DiscreteTopology Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    exact v_discrete
+  have s2 : DiscreteTopology Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    exact v_discrete
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.discreteTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.discreteTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ finite
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    Finite X := by
+  have s1 : Finite Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    exact v_finite
+  have s2 : Finite Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    exact v_finite
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.finite_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ first-countable
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    FirstCountableTopology X := by
+  have s1 : FirstCountableTopology Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Empty)
+    have v_first_countable : FirstCountableTopology Empty := (i_3 v_second_countable)
+    exact v_first_countable
+  have s2 : FirstCountableTopology Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Unit)
+    have v_first_countable : FirstCountableTopology Unit := (i_3 v_second_countable)
+    exact v_first_countable
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.firstCountableTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ frechet-urysohn
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    FrechetUrysohnSpace X := by
+  have s1 : FrechetUrysohnSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Empty)
+    have v_first_countable : FirstCountableTopology Empty := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Empty) → FrechetUrysohnSpace Empty := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Empty)
+    have v_frechet_urysohn : FrechetUrysohnSpace Empty := (i_4 v_first_countable)
+    exact v_frechet_urysohn
+  have s2 : FrechetUrysohnSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Unit)
+    have v_first_countable : FirstCountableTopology Unit := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Unit) → FrechetUrysohnSpace Unit := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Unit)
+    have v_frechet_urysohn : FrechetUrysohnSpace Unit := (i_4 v_first_countable)
+    exact v_frechet_urysohn
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ hereditarily-lindelof
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    HereditarilyLindelofSpace X := by
+  have s1 : HereditarilyLindelofSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → HereditarilyLindelofSpace Empty := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace Empty)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace Empty := (i_3 v_second_countable)
+    exact v_hereditarily_lindelof
+  have s2 : HereditarilyLindelofSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → HereditarilyLindelofSpace Unit := by
+      intro h1
+      exact (inferInstance : HereditarilyLindelofSpace Unit)
+    have v_hereditarily_lindelof : HereditarilyLindelofSpace Unit := (i_3 v_second_countable)
+    exact v_hereditarily_lindelof
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ indiscrete
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    IndiscreteTopology X := by
+  have s1 : IndiscreteTopology Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    exact v_indiscrete
+  have s2 : IndiscreteTopology Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    exact v_indiscrete
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.indiscreteTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ limit-point-compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+  have s1 : ∀ s : Set Empty, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → CountablyCompactSpace Empty := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Empty)
+    have v_countably_compact : CountablyCompactSpace Empty := (i_3 v_compact)
+    have i_4 : (CountablyCompactSpace Empty) → ∀ s : Set Empty, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.limitPointCompact_of_countablyCompactSpace : ∀ s : Set Empty, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    have v_limit_point_compact : ∀ s : Set Empty, s.Infinite → ∃ x, AccPt x (𝓟 s) := (i_4 v_countably_compact)
+    exact v_limit_point_compact
+  have s2 : ∀ s : Set Unit, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_2 v_finite)
+    have i_3 : (CompactSpace Unit) → CountablyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Unit)
+    have v_countably_compact : CountablyCompactSpace Unit := (i_3 v_compact)
+    have i_4 : (CountablyCompactSpace Unit) → ∀ s : Set Unit, s.Infinite → ∃ x, AccPt x (𝓟 s) := by
+      intro h1
+      exact (TopologyByExample.limitPointCompact_of_countablyCompactSpace : ∀ s : Set Unit, s.Infinite → ∃ x, AccPt x (𝓟 s))
+    have v_limit_point_compact : ∀ s : Set Unit, s.Infinite → ∃ x, AccPt x (𝓟 s) := (i_4 v_countably_compact)
+    exact v_limit_point_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.limitPointCompact_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ lindelof
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    LindelofSpace X := by
+  have s1 : LindelofSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → LindelofSpace Empty := by
+      intro h1
+      exact (inferInstance : LindelofSpace Empty)
+    have v_lindelof : LindelofSpace Empty := (i_3 v_second_countable)
+    exact v_lindelof
+  have s2 : LindelofSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → LindelofSpace Unit := by
+      intro h1
+      exact (inferInstance : LindelofSpace Unit)
+    have v_lindelof : LindelofSpace Unit := (i_3 v_second_countable)
+    exact v_lindelof
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.lindelofSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ locally-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    LocallyConnectedSpace X := by
+  have s1 : LocallyConnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → LocallyConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Empty)
+    have v_locally_connected : LocallyConnectedSpace Empty := (i_2 v_discrete)
+    exact v_locally_connected
+  have s2 : LocallyConnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → LocallyConnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : LocallyConnectedSpace Unit)
+    have v_locally_connected : LocallyConnectedSpace Unit := (i_2 v_discrete)
+    exact v_locally_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyConnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ locally-path-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    LocallyPathConnectedSpace X := by
+  have s1 : LocallyPathConnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → LocallyPathConnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace Empty)
+    have v_locally_path_connected : LocallyPathConnectedSpace Empty := (i_2 v_indiscrete)
+    exact v_locally_path_connected
+  have s2 : LocallyPathConnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → LocallyPathConnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : LocallyPathConnectedSpace Unit)
+    have v_locally_path_connected : LocallyPathConnectedSpace Unit := (i_2 v_indiscrete)
+    exact v_locally_path_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.locallyPathConnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ metrizable
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologicalSpace.MetrizableSpace X := by
+  have s1 : TopologicalSpace.MetrizableSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    exact v_metrizable
+  have s2 : TopologicalSpace.MetrizableSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    exact v_metrizable
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.metrizableSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.metrizableSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ normal
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    NormalSpace X := by
+  have s1 : NormalSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Empty) → CompletelyNormalSpace Empty := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Empty)
+    have v_completely_normal : CompletelyNormalSpace Empty := (i_3 v_perfectly_normal)
+    have i_4 : (CompletelyNormalSpace Empty) → NormalSpace Empty := by
+      intro h1
+      exact (inferInstance : NormalSpace Empty)
+    have v_normal : NormalSpace Empty := (i_4 v_completely_normal)
+    exact v_normal
+  have s2 : NormalSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Unit) → CompletelyNormalSpace Unit := by
+      intro h1
+      exact (inferInstance : CompletelyNormalSpace Unit)
+    have v_completely_normal : CompletelyNormalSpace Unit := (i_3 v_perfectly_normal)
+    have i_4 : (CompletelyNormalSpace Unit) → NormalSpace Unit := by
+      intro h1
+      exact (inferInstance : NormalSpace Unit)
+    have v_normal : NormalSpace Unit := (i_4 v_completely_normal)
+    exact v_normal
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ path-connected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.PathPreconnectedSpace X := by
+  have s1 : TopologyByExample.PathPreconnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → TopologyByExample.PathPreconnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.PathPreconnectedSpace Empty)
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Empty := (i_2 v_indiscrete)
+    exact v_path_connected
+  have s2 : TopologyByExample.PathPreconnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → TopologyByExample.PathPreconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.PathPreconnectedSpace Unit)
+    have v_path_connected : TopologyByExample.PathPreconnectedSpace Unit := (i_2 v_indiscrete)
+    exact v_path_connected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.pathPreconnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.pathPreconnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ perfectly-normal
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    PerfectlyNormalSpace X := by
+  have s1 : PerfectlyNormalSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_2 v_indiscrete)
+    exact v_perfectly_normal
+  have s2 : PerfectlyNormalSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_2 v_indiscrete)
+    exact v_perfectly_normal
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.perfectlyNormalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.perfectlyNormalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ r0
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    R0Space X := by
+  have s1 : R0Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Empty) → R0Space Empty := by
+      intro h1
+      exact (TopologyByExample.r0Space_of_perfectlyNormalSpace : R0Space Empty)
+    have v_r0 : R0Space Empty := (i_3 v_perfectly_normal)
+    exact v_r0
+  have s2 : R0Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Unit) → R0Space Unit := by
+      intro h1
+      exact (TopologyByExample.r0Space_of_perfectlyNormalSpace : R0Space Unit)
+    have v_r0 : R0Space Unit := (i_3 v_perfectly_normal)
+    exact v_r0
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ regular
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    RegularSpace X := by
+  have s1 : RegularSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → RegularSpace Empty := by
+      intro h1
+      exact (inferInstance : RegularSpace Empty)
+    have v_regular : RegularSpace Empty := (i_3 v_metrizable)
+    exact v_regular
+  have s2 : RegularSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → RegularSpace Unit := by
+      intro h1
+      exact (inferInstance : RegularSpace Unit)
+    have v_regular : RegularSpace Unit := (i_3 v_metrizable)
+    exact v_regular
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.regularSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.regularSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ second-countable
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    SecondCountableTopology X := by
+  have s1 : SecondCountableTopology Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    exact v_second_countable
+  have s2 : SecondCountableTopology Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    exact v_second_countable
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.secondCountableTopology_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ separable
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologicalSpace.SeparableSpace X := by
+  have s1 : TopologicalSpace.SeparableSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → TopologicalSpace.SeparableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Empty)
+    have v_separable : TopologicalSpace.SeparableSpace Empty := (i_3 v_second_countable)
+    exact v_separable
+  have s2 : TopologicalSpace.SeparableSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → TopologicalSpace.SeparableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.SeparableSpace Unit)
+    have v_separable : TopologicalSpace.SeparableSpace Unit := (i_3 v_second_countable)
+    exact v_separable
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.separableSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ sequential
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    SequentialSpace X := by
+  have s1 : SequentialSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Empty)
+    have v_first_countable : FirstCountableTopology Empty := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Empty) → FrechetUrysohnSpace Empty := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Empty)
+    have v_frechet_urysohn : FrechetUrysohnSpace Empty := (i_4 v_first_countable)
+    have i_5 : (FrechetUrysohnSpace Empty) → SequentialSpace Empty := by
+      intro h1
+      exact (inferInstance : SequentialSpace Empty)
+    have v_sequential : SequentialSpace Empty := (i_5 v_frechet_urysohn)
+    exact v_sequential
+  have s2 : SequentialSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Unit)
+    have v_first_countable : FirstCountableTopology Unit := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Unit) → FrechetUrysohnSpace Unit := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Unit)
+    have v_frechet_urysohn : FrechetUrysohnSpace Unit := (i_4 v_first_countable)
+    have i_5 : (FrechetUrysohnSpace Unit) → SequentialSpace Unit := by
+      intro h1
+      exact (inferInstance : SequentialSpace Unit)
+    have v_sequential : SequentialSpace Unit := (i_5 v_frechet_urysohn)
+    exact v_sequential
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sequentialSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ sequentially-compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    SeqCompactSpace X := by
+  have s1 : SeqCompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Empty) → FirstCountableTopology Empty := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Empty)
+    have v_first_countable : FirstCountableTopology Empty := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Empty) → FrechetUrysohnSpace Empty := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Empty)
+    have v_frechet_urysohn : FrechetUrysohnSpace Empty := (i_4 v_first_countable)
+    have i_5 : (FrechetUrysohnSpace Empty) → SequentialSpace Empty := by
+      intro h1
+      exact (inferInstance : SequentialSpace Empty)
+    have v_sequential : SequentialSpace Empty := (i_5 v_frechet_urysohn)
+    have i_6 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_6 v_finite)
+    have i_7 : (CompactSpace Empty) → CountablyCompactSpace Empty := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Empty)
+    have v_countably_compact : CountablyCompactSpace Empty := (i_7 v_compact)
+    have i_8 : (SequentialSpace Empty) → (CountablyCompactSpace Empty) → SeqCompactSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : SeqCompactSpace Empty)
+    have v_sequentially_compact : SeqCompactSpace Empty := (i_8 v_sequential v_countably_compact)
+    exact v_sequentially_compact
+  have s2 : SeqCompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (SecondCountableTopology Unit) → FirstCountableTopology Unit := by
+      intro h1
+      exact (inferInstance : FirstCountableTopology Unit)
+    have v_first_countable : FirstCountableTopology Unit := (i_3 v_second_countable)
+    have i_4 : (FirstCountableTopology Unit) → FrechetUrysohnSpace Unit := by
+      intro h1
+      exact (inferInstance : FrechetUrysohnSpace Unit)
+    have v_frechet_urysohn : FrechetUrysohnSpace Unit := (i_4 v_first_countable)
+    have i_5 : (FrechetUrysohnSpace Unit) → SequentialSpace Unit := by
+      intro h1
+      exact (inferInstance : SequentialSpace Unit)
+    have v_sequential : SequentialSpace Unit := (i_5 v_frechet_urysohn)
+    have i_6 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_6 v_finite)
+    have i_7 : (CompactSpace Unit) → CountablyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : CountablyCompactSpace Unit)
+    have v_countably_compact : CountablyCompactSpace Unit := (i_7 v_compact)
+    have i_8 : (SequentialSpace Unit) → (CountablyCompactSpace Unit) → SeqCompactSpace Unit := by
+      intro h1 h2
+      exact (inferInstance : SeqCompactSpace Unit)
+    have v_sequentially_compact : SeqCompactSpace Unit := (i_8 v_sequential v_countably_compact)
+    exact v_sequentially_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.seqCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ sigma-compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    SigmaCompactSpace X := by
+  have s1 : SigmaCompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (CompactSpace Empty) → SigmaCompactSpace Empty := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Empty)
+    have v_sigma_compact : SigmaCompactSpace Empty := (i_3 v_compact)
+    exact v_sigma_compact
+  have s2 : SigmaCompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_2 v_finite)
+    have i_3 : (CompactSpace Unit) → SigmaCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : SigmaCompactSpace Unit)
+    have v_sigma_compact : SigmaCompactSpace Unit := (i_3 v_compact)
+    exact v_sigma_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.sigmaCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ t0
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    T0Space X := by
+  have s1 : T0Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    have i_4 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_4 v_t2)
+    have i_5 : (T1Space Empty) → T0Space Empty := by
+      intro h1
+      exact (inferInstance : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_5 v_t1)
+    exact v_t0
+  have s2 : T0Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    have i_4 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_4 v_t2)
+    have i_5 : (T1Space Unit) → T0Space Unit := by
+      intro h1
+      exact (inferInstance : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_5 v_t1)
+    exact v_t0
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.t0Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.t0Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ t1
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    T1Space X := by
+  have s1 : T1Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    have i_4 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_4 v_t2)
+    exact v_t1
+  have s2 : T1Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    have i_4 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_4 v_t2)
+    exact v_t1
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.t1Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.t1Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ t2
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    T2Space X := by
+  have s1 : T2Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    exact v_t2
+  have s2 : T2Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    exact v_t2
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.t2Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.t2Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ totally-disconnected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TotallyDisconnectedSpace X := by
+  have s1 : TotallyDisconnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → ZeroDimensionalSpace Empty := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_4 v_metrizable)
+    have i_5 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_5 v_t2)
+    have i_6 : (T1Space Empty) → T0Space Empty := by
+      intro h1
+      exact (inferInstance : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_6 v_t1)
+    have i_7 : (ZeroDimensionalSpace Empty) → (T0Space Empty) → TotallySeparatedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Empty)
+    have v_totally_separated : TotallySeparatedSpace Empty := (i_7 v_zero_dimensional v_t0)
+    have i_8 : (TotallySeparatedSpace Empty) → TotallyDisconnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TotallyDisconnectedSpace Empty)
+    have v_totally_disconnected : TotallyDisconnectedSpace Empty := (i_8 v_totally_separated)
+    exact v_totally_disconnected
+  have s2 : TotallyDisconnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Unit)
+    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_4 v_metrizable)
+    have i_5 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_5 v_t2)
+    have i_6 : (T1Space Unit) → T0Space Unit := by
+      intro h1
+      exact (inferInstance : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_6 v_t1)
+    have i_7 : (ZeroDimensionalSpace Unit) → (T0Space Unit) → TotallySeparatedSpace Unit := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Unit)
+    have v_totally_separated : TotallySeparatedSpace Unit := (i_7 v_zero_dimensional v_t0)
+    have i_8 : (TotallySeparatedSpace Unit) → TotallyDisconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TotallyDisconnectedSpace Unit)
+    have v_totally_disconnected : TotallyDisconnectedSpace Unit := (i_8 v_totally_separated)
+    exact v_totally_disconnected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ totally-separated
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TotallySeparatedSpace X := by
+  have s1 : TotallySeparatedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → ZeroDimensionalSpace Empty := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_4 v_metrizable)
+    have i_5 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_5 v_t2)
+    have i_6 : (T1Space Empty) → T0Space Empty := by
+      intro h1
+      exact (inferInstance : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_6 v_t1)
+    have i_7 : (ZeroDimensionalSpace Empty) → (T0Space Empty) → TotallySeparatedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Empty)
+    have v_totally_separated : TotallySeparatedSpace Empty := (i_7 v_zero_dimensional v_t0)
+    exact v_totally_separated
+  have s2 : TotallySeparatedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Unit)
+    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_4 v_metrizable)
+    have i_5 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_5 v_t2)
+    have i_6 : (T1Space Unit) → T0Space Unit := by
+      intro h1
+      exact (inferInstance : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_6 v_t1)
+    have i_7 : (ZeroDimensionalSpace Unit) → (T0Space Unit) → TotallySeparatedSpace Unit := by
+      intro h1 h2
+      exact (inferInstance : TotallySeparatedSpace Unit)
+    have v_totally_separated : TotallySeparatedSpace Unit := (i_7 v_zero_dimensional v_t0)
+    exact v_totally_separated
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.totallySeparatedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.totallySeparatedSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ urysohn
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    T25Space X := by
+  have s1 : T25Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_3 v_metrizable)
+    have i_4 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_4 v_t2)
+    have i_5 : (T1Space Empty) → T0Space Empty := by
+      intro h1
+      exact (inferInstance : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_5 v_t1)
+    have i_6 : (TopologicalSpace.MetrizableSpace Empty) → RegularSpace Empty := by
+      intro h1
+      exact (inferInstance : RegularSpace Empty)
+    have v_regular : RegularSpace Empty := (i_6 v_metrizable)
+    have i_7 : (T0Space Empty) → (RegularSpace Empty) → T25Space Empty := by
+      intro h1 h2
+      exact (TopologyByExample.t25Space_of_t0Space_of_regularSpace : T25Space Empty)
+    have v_urysohn : T25Space Empty := (i_7 v_t0 v_regular)
+    exact v_urysohn
+  have s2 : T25Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_3 v_metrizable)
+    have i_4 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_4 v_t2)
+    have i_5 : (T1Space Unit) → T0Space Unit := by
+      intro h1
+      exact (inferInstance : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_5 v_t1)
+    have i_6 : (TopologicalSpace.MetrizableSpace Unit) → RegularSpace Unit := by
+      intro h1
+      exact (inferInstance : RegularSpace Unit)
+    have v_regular : RegularSpace Unit := (i_6 v_metrizable)
+    have i_7 : (T0Space Unit) → (RegularSpace Unit) → T25Space Unit := by
+      intro h1 h2
+      exact (TopologyByExample.t25Space_of_t0Space_of_regularSpace : T25Space Unit)
+    have v_urysohn : T25Space Unit := (i_7 v_t0 v_regular)
+    exact v_urysohn
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.t25Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.t25Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ weakly-locally-compact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    WeaklyLocallyCompactSpace X := by
+  have s1 : WeaklyLocallyCompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → WeaklyLocallyCompactSpace Empty := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Empty)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Empty := (i_2 v_discrete)
+    exact v_weakly_locally_compact
+  have s2 : WeaklyLocallyCompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → WeaklyLocallyCompactSpace Unit := by
+      intro h1
+      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
+    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_2 v_discrete)
+    exact v_weakly_locally_compact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ zero-dimensional
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    ZeroDimensionalSpace X := by
+  have s1 : ZeroDimensionalSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → ZeroDimensionalSpace Empty := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Empty)
+    have v_zero_dimensional : ZeroDimensionalSpace Empty := (i_2 v_discrete)
+    exact v_zero_dimensional
+  have s2 : ZeroDimensionalSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → ZeroDimensionalSpace Unit := by
+      intro h1
+      exact (inferInstance : ZeroDimensionalSpace Unit)
+    have v_zero_dimensional : ZeroDimensionalSpace Unit := (i_2 v_discrete)
+    exact v_zero_dimensional
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.zeroDimensionalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.zeroDimensionalSpace_iff h.some).2 s2
+
 /-! ## Asserted values with status `lean` -/
 
 -- arens-fort-space: countable = true
@@ -1924,6 +3555,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.DoubleArrow :=
 -- double-arrow: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.DoubleArrow :=
     TopologyByExample.DoubleArrow.instTotallySeparatedSpace
+-- empty-space: subsingleton = true
+example : Subsingleton Empty :=
+    inferInstance
 -- franklin-rajagopalan-initial: first-countable = true
 example : FirstCountableTopology TopologyByExample.FranklinRajagopalanInitial :=
     TopologyByExample.FranklinRajagopalanInitial.instFirstCountableTopology
@@ -2017,9 +3651,6 @@ example : Finite (WithTopology Bool ⊤) :=
 -- indiscrete-pair: indiscrete = true
 example : IndiscreteTopology (WithTopology Bool ⊤) :=
     inferInstance
--- indiscrete-pair: perfectly-normal = true
-example : PerfectlyNormalSpace (WithTopology Bool ⊤) :=
-    TopologyByExample.IndiscretePair.perfectlyNormalSpace
 -- indiscrete-pair: t0 = false
 example : ¬(T0Space (WithTopology Bool ⊤)) :=
     TopologyByExample.IndiscretePair.not_t0Space
@@ -2164,14 +3795,8 @@ example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.OmegaOne)) :=
 -- omega-one-power: normal = true
 example : NormalSpace (ℕ → TopologyByExample.OmegaOne) :=
     TopologyByExample.OmegaOnePower.instNormalSpace
--- one-point-space: discrete = true
-example : DiscreteTopology Unit :=
-    inferInstance
--- one-point-space: finite = true
-example : Finite Unit :=
-    inferInstance
--- one-point-space: indiscrete = true
-example : IndiscreteTopology Unit :=
+-- one-point-space: subsingleton = true
+example : Subsingleton Unit :=
     inferInstance
 -- rational-sequence-compactification: first-countable = false
 example : ¬(FirstCountableTopology (OnePoint TopologyByExample.RationalSequence)) :=

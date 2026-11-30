@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000047
   mathlib: TotallyDisconnectedSpace
 lean: TotallyDisconnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.totallyDisconnectedSpace_iff
 references:
   - {source: willard, locator: "29.1", note: "definition: the components are the points"}
   - {source: engelking, locator: "Section 6.2, p. 360", note: "calls these spaces hereditarily disconnected"}

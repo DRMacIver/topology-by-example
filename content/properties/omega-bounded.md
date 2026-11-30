@@ -3,6 +3,7 @@ name: ω-bounded
 aliases: [omega-bounded]
 role: secondary
 lean: "∀ s : Set X, s.Countable → IsCompact (closure s)"
+lean_invariant: TopologyByExample.Homeomorph.omegaBounded_iff
 forms:
   adjective: ω-bounded
   predicate: is ω-bounded

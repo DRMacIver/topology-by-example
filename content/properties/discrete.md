@@ -7,6 +7,7 @@ cross_ids:
   pi-base: P000052
   mathlib: DiscreteTopology
 lean: DiscreteTopology X
+lean_invariant: TopologyByExample.Homeomorph.discreteTopology_iff
 forms:
   adjective: discrete
   predicate: is discrete

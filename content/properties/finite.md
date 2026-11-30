@@ -5,6 +5,7 @@ role: secondary
 cross_ids:
   pi-base: P000078
 lean: Finite X
+lean_invariant: TopologyByExample.Homeomorph.finite_iff
 forms:
   adjective: finite
   predicate: is finite

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000023
   mathlib: WeaklyLocallyCompactSpace
 lean: WeaklyLocallyCompactSpace X
+lean_invariant: TopologyByExample.Homeomorph.weaklyLocallyCompactSpace_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 20", note: "calls this property \"locally compact\""}
 forms:

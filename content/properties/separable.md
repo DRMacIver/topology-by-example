@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000026
   mathlib: TopologicalSpace.SeparableSpace
 lean: TopologicalSpace.SeparableSpace X
+lean_invariant: TopologyByExample.Homeomorph.separableSpace_iff
 references:
   - {source: steen-seebach-2e, locator: "p. 7", note: "definition; \"countable\" includes finite"}
 forms:

@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000018
   mathlib: LindelofSpace
 lean: LindelofSpace X
+lean_invariant: TopologyByExample.Homeomorph.lindelofSpace_iff
 definition_note:
   note: >-
     The prose defines the Lindelöf property by open covers; the formal definition says that every

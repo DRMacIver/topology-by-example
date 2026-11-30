@@ -3,6 +3,7 @@ name: Completely linearly orderable
 aliases: [order topology of a complete linear order]
 role: secondary
 lean: "∃ o : CompleteLinearOrder X, letI := o; OrderTopology X"
+lean_invariant: TopologyByExample.Homeomorph.completeLinearlyOrderable_iff
 forms:
   adjective: completely linearly orderable
   predicate: is the order topology of a complete linear order

@@ -773,8 +773,12 @@ def theory_projection_problems(c: Content, s: Slice) -> list[str]:
 
     n = len(s.properties)
     # Theorems with side conditions are left out: they constrain only the spaces satisfying the
-    # conditions, which are not properties, so they add no constraint among properties alone.
+    # conditions, which are not properties, so they add no constraint among properties alone. The
+    # clauses characterisations induce are theorems about every space and are included.
+    from .content import induced_implications
+
     implications = [t for t in c.theorems.values() if t.kind == "implication" and t.zfc and t.unconditional]
+    implications += [t for t in induced_implications(c) if t.zfc and t.unconditional]
     if all(t.properties() <= set(s.properties) for t in implications):
         return []
 

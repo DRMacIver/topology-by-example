@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000017
   mathlib: SigmaCompactSpace
 lean: SigmaCompactSpace X
+lean_invariant: TopologyByExample.Homeomorph.sigmaCompactSpace_iff
 forms:
   adjective: σ-compact
   predicate: is σ-compact

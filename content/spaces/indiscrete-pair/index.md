@@ -28,7 +28,8 @@ The space is [finite](finite.md), so it is compact and second countable. It is
 [Hausdorff](../../theorems/t2-implies-t1.md) nor
 [Urysohn](../../theorems/urysohn-implies-t2.md), nor metrizable, since
 [metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md).
-Nevertheless it is [perfectly normal](perfectly-normal.md), and so
+Nevertheless it is
+[perfectly normal](../../theorems/indiscrete-perfectly-normal.md), being indiscrete, and so
 [completely normal](../../theorems/perfectly-normal-implies-completely-normal.md)
 and [normal](../../theorems/completely-normal-implies-normal.md). It is also
 completely regular, since

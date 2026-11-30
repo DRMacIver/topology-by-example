@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000036
   mathlib: PreconnectedSpace
 lean: PreconnectedSpace X
+lean_invariant: TopologyByExample.Homeomorph.preconnectedSpace_iff
 references:
   - {source: willard, locator: "26.1", note: "definition"}
   - {source: engelking, locator: "Section 6.1, p. 352", note: "defines connectedness by decompositions into two nonempty subspaces, and notes that the empty space is connected"}

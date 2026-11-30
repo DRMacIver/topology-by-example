@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000015
   mathlib: PerfectlyNormalSpace
 lean: PerfectlyNormalSpace X
+lean_invariant: TopologyByExample.Homeomorph.perfectlyNormalSpace_iff
 references:
   - {source: willard, locator: "15C", note: "defines perfectly normal T₁ spaces, by functions, and shows them to be the T₄ spaces whose closed sets are $G_\\delta$"}
   - {source: steen-seebach-2e, locator: "p. 16", note: "calls this property perfectly T₄ and uses \"perfectly normal\" for perfectly normal T₁ spaces"}

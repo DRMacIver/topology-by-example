@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000048
   mathlib: TotallySeparatedSpace
 lean: TotallySeparatedSpace X
+lean_invariant: TopologyByExample.Homeomorph.totallySeparatedSpace_iff
 definition_note:
   note: >-
     The prose definition unfolds the formal one (the whole space is totally separated: distinct

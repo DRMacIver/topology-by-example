@@ -6,6 +6,7 @@ cross_ids:
   steen-seebach: countable-chain-condition
   pi-base: P000029
 lean: "∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable"
+lean_invariant: TopologyByExample.Homeomorph.countableChainCondition_iff
 forms:
   noun: countable chain condition
   predicate: satisfies the countable chain condition

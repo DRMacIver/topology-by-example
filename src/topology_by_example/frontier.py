@@ -212,7 +212,10 @@ class Theory:
             self._v(p)
         self.theorems: list[str] = []
         self.solver = Solver(name="g4")
-        for t in c.theorems.values():
+        from .content import induced_implications
+
+        # the content's implications, and the clauses its characterisations induce
+        for t in list(c.theorems.values()) + induced_implications(c, axioms):
             if t.kind != "implication" or not _good(t.status, min_status) or not set(t.axioms) <= axioms:
                 continue
             lits = [self._lit(p, v) for p, v in t.implication_clause()]

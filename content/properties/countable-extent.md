@@ -6,6 +6,7 @@ cross_ids:
   steen-seebach: aleph-1-compact
   pi-base: P000198
 lean: "∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)"
+lean_invariant: TopologyByExample.Homeomorph.countableExtent_iff
 forms:
   noun: countable extent
   predicate: has countable extent

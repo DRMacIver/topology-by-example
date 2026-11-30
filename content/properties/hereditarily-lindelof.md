@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000131
   mathlib: HereditarilyLindelofSpace
 lean: HereditarilyLindelofSpace X
+lean_invariant: TopologyByExample.Homeomorph.hereditarilyLindelofSpace_iff
 definition_note:
   note: >-
     The prose says that every subspace is Lindelöf; the formal definition says that every subset

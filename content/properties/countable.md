@@ -7,6 +7,7 @@ cross_ids:
   pi-base: P000057
   mathlib: Countable
 lean: Countable X
+lean_invariant: TopologyByExample.Homeomorph.countable_iff
 forms:
   adjective: countable
   predicate: is countable

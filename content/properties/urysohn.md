@@ -6,6 +6,7 @@ cross_ids:
   pi-base: P000004
   mathlib: T25Space
 lean: T25Space X
+lean_invariant: TopologyByExample.Homeomorph.t25Space_iff
 definition_note:
   note: >-
     The prose defines T₂½ by open neighbourhoods with disjoint closures; the formal definition says
