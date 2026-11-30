@@ -859,6 +859,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   `git mv`) when its study is integrated, and the directory is removed when empty. At present it
   holds only `WheelWithoutHub.lean`, the stub of a row deferred from batch 3.
 
+- `TopologyByExample/Theorems/ChartCardinality.lean`: the three additional book-chart
+  cardinality predicates, basic implications and homeomorphism invariance.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

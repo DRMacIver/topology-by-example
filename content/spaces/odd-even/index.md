@@ -27,7 +27,7 @@ unions of pairs $\{2k, 2k + 1\}$. Numbering from $1$ instead, the shift $n \maps
 carries these pairs to the pairs $\{2k - 1, 2k\}$ of positive integers, an odd number
 and the even number after it.
 
-Apart from the description by pairs, everything said about the space below follows from
+Apart from countability and the description by pairs, the properties discussed below follow from
 properties shared by all countably infinite discrete spaces and properties shared by all
 indiscrete spaces with at least two points. So it holds equally for the product of any
 countably infinite discrete space with any indiscrete space of at least two points. One such

@@ -54,6 +54,31 @@ json`, including existing, staged and missing source records. Counts in its last
 two columns refer only to the old 44-property vocabulary and must not be read as
 completion of the expanded goal. Generic book examples remain visible for review.
 
+## Representative-size audit
+
+The expanded vocabulary distinguishes previously adequate representatives.
+`nested-interval` currently uses `WithUpper Natᵒᵈ × WithTopology Bool top`;
+the book's interval presentation instead has continuum-sized indiscrete blocks.
+Its existing equivalence result concerns the continuum-block version. Preserve
+the existing countable space and add an explicit continuum-block row (or family
+members), with the book cross-id on the latter. Do not assert that the Bool model
+covers the book's cardinality columns. Audit other parameterised representatives,
+especially `right-order-bounded-real`, before promoting cardinality properties.
+The indiscrete-pair family member also carries source ids S000193 and S000194;
+its new countability fact is witness-only and those source cardinalities require
+separate members. The odd-even/deleted-integer presentations likewise differ
+in cardinality.
+
+## Integrated theory progress
+
+The three new cardinality predicates and four basic implications are now canonical
+secondary properties/theorems in `Theorems/ChartCardinality.lean`; independent
+mathematical review found no discrepancy. `content check` passes with 44 main,
+25 secondary properties and 633 theorems. Promotion remains pending all-space
+coverage. Five elementary countability records are integrated; the family member's
+countability is witness-only. Further countability values and arc/covering theory
+are staged pending integration.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

@@ -82,8 +82,9 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     for ms in members.values():
         for sid in ms:
-            assert not content.spaces[sid].values, sid  # every value comes from the family
-            assert witness_only(content, sid) == set(), sid
+            expected = {"countable"} if sid == "indiscrete-pair" else set()
+            assert set(content.spaces[sid].values) == expected, sid
+            assert witness_only(content, sid) == expected, sid
 
 
 def test_content_valid(content, refs):
