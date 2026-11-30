@@ -31,12 +31,12 @@ be open.
 
 ## Description
 
-Away from the origins the space is the circle, and each origin has the neighbourhoods that $1$ has
-in the circle. Yet [every neighbourhood of $a$ meets every neighbourhood of $b$](results/neighbourhoods-of-origins-meet.md),
+Away from the origins the space is the circle, and each origin has the neighbourhoods that $1$ has in
+the circle. Yet [every neighbourhood of $a$ meets every neighbourhood of $b$](results/neighbourhoods-of-origins-meet.md),
 so the space is [T₁](t1.md) but not Hausdorff. It is the
-[one-point compactification of the line with two origins](results/one-point-compactification.md). It is [compact](compact.md),
-[second countable](second-countable.md), [path connected](path-connected.md) and
-[locally path connected](locally-path-connected.md), and it is
-[not semiregular](semiregular.md). It is
-[not strongly connected](strongly-connected.md): the real part of the coordinate is a
-nonconstant continuous real function.
+[one-point compactification of the line with two origins](results/one-point-compactification.md),
+and it is [compact](compact.md), [second countable](second-countable.md),
+[path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is
+[not semiregular](semiregular.md), and
+[not strongly connected](strongly-connected.md): the real part of the coordinate is a nonconstant
+continuous real function.

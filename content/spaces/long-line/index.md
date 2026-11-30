@@ -18,7 +18,7 @@ forms:
 Let $L = \omega_1 \times [0, 1)$ be the [long ray](../long-ray/index.md), with the lexicographic order
 $(\alpha, s) < (\beta, t)$ iff $\alpha < \beta$, or $\alpha = \beta$ and $s < t$, and least point
 $0 = (0, 0)$, and let $M = L \setminus \{0\}$ be the [open long ray](../open-long-ray/index.md). Take a
-second copy of $M$, whose points we write $-p$ for $p \in M$, ordered in reverse: $-p < -q$ iff
+second copy of $M$, whose points are written $-p$ for $p \in M$, ordered in reverse: $-p < -q$ iff
 $q < p$. The long line $\Lambda$ is the set $(-M) \cup L$, ordered by these two orders and by putting
 every point $-p$ below every point of $L$; it carries the order topology.
 
@@ -42,8 +42,10 @@ Every closed interval $[x, y]$ with $x < y$ is
 The points above $0$ form [an open subspace homeomorphic to the open long ray](results/open-long-ray-open.md),
 so the long line [does not satisfy the countable chain condition](countable-chain-condition.md) and is
 [not perfectly normal](perfectly-normal.md); it is
-[completely normal](../../theorems/linearly-orderable-implies-completely-normal.md). It has the same
-values as the long ray for every property in the table below, but it is not homeomorphic to it: removing any point
-$z$ from $\Lambda$ leaves the two disjoint nonempty open sets $\{x : x < z\}$ and $\{x : x > z\}$,
-while removing the point $0$ from the long ray leaves the open long ray, which is
-[path connected](../open-long-ray/path-connected.md).
+[completely normal](../../theorems/linearly-orderable-implies-completely-normal.md). In these
+respects it agrees with the long ray, but it is not homeomorphic to it: removing any point $z$ from
+$\Lambda$ leaves the disjoint nonempty open sets $\{x : x < z\}$ and $\{x : x > z\}$, since $\Lambda$ has
+neither a least nor a greatest point, while removing $0$ from the long ray leaves the open long ray, which
+is [path connected](../open-long-ray/path-connected.md). It is not homeomorphic to the open long ray
+either: that is [not countably compact](../open-long-ray/countably-compact.md), whereas $\Lambda$,
+being sequentially compact, is.

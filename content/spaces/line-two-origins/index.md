@@ -24,11 +24,11 @@ least two. The example is the line with two origins, for $I = \{0, 1\}$.
 
 ## Description
 
-The line with two origins is the simplest space that is locally homeomorphic to the real line
+The line with two origins is a space that is
+[locally homeomorphic to the real line](../../families/lines-with-origins/results/locally-homeomorphic-to-the-line.md)
 but not Hausdorff: [its two origins have no disjoint neighbourhoods](../../families/lines-with-origins/results/neighbourhoods-of-origins-meet.md).
-With finitely many origins the space keeps the good global properties of the line: it is
+With finitely many origins it keeps several good properties of the line: it is
 [second countable](../../families/lines-with-origins/values/second-countable.md),
 [locally relatively compact](../../families/lines-with-origins/values/locally-relatively-compact.md)
-and [paracompact](../../families/lines-with-origins/values/paracompact.md). So paracompactness
-and local relative compactness, even with second countability, do not give the Hausdorff
-property.
+and [paracompact](../../families/lines-with-origins/values/paracompact.md). So second countability,
+paracompactness and local relative compactness together do not give the Hausdorff property.

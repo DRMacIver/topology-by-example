@@ -30,29 +30,31 @@ least point $(0, 0)$ is written $0$. For $p \le q$ in $L$ write $[p, q] = \{x : 
 
 ## Description
 
-The long ray is [linearly orderable](linearly-orderable.md), and its order has no gaps:
+The long ray is [linearly orderable](linearly-orderable.md) and its order has no gaps:
 [every nonempty set with an upper bound has a least upper bound](results/conditionally-complete.md).
 Every closed interval $[p, q]$ with $p < q$ is
-[homeomorphic to $[0, 1]$](results/closed-intervals-arcs.md), so near each of its points the long ray
-looks like the real line. It is [path connected](path-connected.md),
+[homeomorphic to $[0, 1]$](results/closed-intervals-arcs.md), so the long ray is a chain of
+uncountably many arcs laid end to end. It is [path connected](path-connected.md),
 [first countable](first-countable.md) and [weakly locally compact](weakly-locally-compact.md).
 
-The long ray is too long to be compact or separable. A sequence is
-[bounded above](results/countable-sets-bounded.md), so it lies in a compact interval $[0, q]$, and the
-long ray is [sequentially compact](sequentially-compact.md); but it is
-[not compact](compact.md), since it has no greatest point. It is
-[not paracompact](../../theorems/paracompact-countably-compact-implies-compact.md), and
-[not metrizable](../../theorems/metrizable-sequentially-compact-implies-compact.md). The open
-intervals $((\alpha, \tfrac14), (\alpha, \tfrac12))$ are uncountably many disjoint open sets, so it
-[does not satisfy the countable chain condition](countable-chain-condition.md). It is
+It is too long to be compact or separable. [Every countable set is bounded above](results/countable-sets-bounded.md),
+so every sequence lies in a compact interval $[0, q]$, and the long ray is
+[sequentially compact](sequentially-compact.md); but it is [not compact](compact.md), having no
+greatest point. It is [not paracompact](../../theorems/paracompact-countably-compact-implies-compact.md)
+and [not metrizable](../../theorems/metrizable-sequentially-compact-implies-compact.md). The open
+intervals $((\alpha, \tfrac14), (\alpha, \tfrac12))$, $\alpha \in \omega_1$, are uncountably many
+pairwise disjoint nonempty open sets, so it
+[does not satisfy the countable chain condition](countable-chain-condition.md) and, since
+[separable spaces satisfy it](../../theorems/separable-implies-countable-chain-condition.md), is not
+separable. It is
 [completely normal](../../theorems/linearly-orderable-implies-completely-normal.md) but
 [not perfectly normal](perfectly-normal.md), since it contains
 [a copy of $\omega_1$](results/omega-one-embeds.md).
 
 The [open long ray](../open-long-ray/index.md) is $L \setminus \{0\}$, and the
 [long line](../long-line/index.md) is two long rays joined at their least points. Neither is
-homeomorphic to $L$. Removing the point $0$ from $L$ leaves the open long ray, which is
-[path connected](../open-long-ray/path-connected.md), while removing any point $p$ from the long line
-leaves the two disjoint nonempty open sets $\{x : x < p\}$ and $\{x : x > p\}$; and the open long ray is
-[not countably compact](../open-long-ray/countably-compact.md), while $L$ is, being sequentially
-compact. The [closed long ray](../closed-long-ray/index.md) is the one-point compactification of $L$.
+homeomorphic to $L$. The open long ray is [not countably compact](../open-long-ray/countably-compact.md),
+whereas $L$ is, being sequentially compact. Removing any point $p$ from the long line leaves the
+disjoint nonempty open sets $\{x : x < p\}$ and $\{x : x > p\}$, whereas removing $0$ from $L$ leaves
+the open long ray, which is [path connected](../open-long-ray/path-connected.md).
+The [closed long ray](../closed-long-ray/index.md) is the one-point compactification of $L$.

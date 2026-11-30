@@ -51,33 +51,38 @@ neighbourhoods.
 
 ## Description
 
-[Removing every origin but one leaves an open subspace homeomorphic to the real line](results/removing-all-but-one-origin.md),
-so with a single origin the space is the real line itself; with no origins it is empty. From the copies of the line the space inherits its local properties: every line with
-origins is [T₁](values/t1.md), [first countable](values/first-countable.md),
-[locally compact](values/locally-compact.md) and
-[locally path connected](values/locally-path-connected.md), and it is also
+[Removing every origin but one leaves an open subspace homeomorphic to the real line](results/removing-all-but-one-origin.md).
+With a single origin the space is therefore the real line itself, and with no origin it is empty.
+In general it inherits the local properties of the line: it is [T₁](values/t1.md),
+[first countable](values/first-countable.md), [locally compact](values/locally-compact.md) and
+[locally path connected](values/locally-path-connected.md), and also
 [path connected](values/path-connected.md), [separable](values/separable.md) and a
 [Baire space](values/baire.md). With at least one origin it is
 [not pseudocompact](values/not-pseudocompact.md).
 
-What sets the space apart from the line is that the origins cannot be told apart by their
-neighbourhoods: [any neighbourhood of one origin meets any neighbourhood of another](results/neighbourhoods-of-origins-meet.md),
+The origins cannot be told apart by their neighbourhoods:
+[any neighbourhood of one origin meets any neighbourhood of another](results/neighbourhoods-of-origins-meet.md),
 and [the closure of a neighbourhood of one origin contains every origin](results/closure-contains-all-origins.md).
-So with two origins or more the space is T₁ but not Hausdorff, although it is
-[locally homeomorphic to the real line](results/locally-homeomorphic-to-the-line.md):
-it is the standard example of a space locally homeomorphic to the real line that is not
-Hausdorff.
+So with two origins or more the space is T₁ but not Hausdorff, although
+[every point has a neighbourhood homeomorphic to the real line](results/locally-homeomorphic-to-the-line.md).
 [A regular open set containing one origin contains all of them](results/regular-open-sets-contain-every-origin.md),
 so the space is [not semiregular](values/not-semiregular.md).
 
-The number of origins decides the rest. With countably many origins the space is
+The number of origins decides the remaining properties. With countably many origins the space is
 [second countable](values/second-countable.md). With finitely many it is moreover
 [locally relatively compact](values/locally-relatively-compact.md) and
-[paracompact](values/paracompact.md). [The origins form a closed set without accumulation points](results/origins-closed-discrete.md),
-and
-[a compact set contains only finitely many origins](results/compact-sets-contain-finitely-many-origins.md);
-so with infinitely many origins, since the closure of every neighbourhood of an origin
-contains them all, the space is [not locally relatively compact](values/not-locally-relatively-compact.md), and it is
-[not countably paracompact](values/not-countably-paracompact.md). With uncountably many origins
-the origins form an uncountable set
-[without accumulation points](values/not-countable-extent.md).
+[paracompact](values/paracompact.md).
+
+With infinitely many origins it is not locally relatively compact: the closure of every neighbourhood
+of an origin contains all the origins, while
+[a compact set contains only finitely many origins](results/compact-sets-contain-finitely-many-origins.md),
+so [no such closure is compact](values/not-locally-relatively-compact.md). It is not even
+[countably paracompact](values/not-countably-paracompact.md), and so not paracompact, since
+[paracompact spaces are countably paracompact](../../theorems/paracompact-implies-countably-paracompact.md).
+
+[The origins form a closed set without accumulation points](results/origins-closed-discrete.md).
+With uncountably many of them this set is an uncountable closed set with no accumulation point, so the
+space has [uncountable extent](values/not-countable-extent.md). Since
+[Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md) and
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md), it is
+neither Lindelöf nor second countable.

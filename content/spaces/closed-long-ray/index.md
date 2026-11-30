@@ -35,11 +35,12 @@ of the tails $\{x : x > p\} \cup \{\infty\}$, $p \in L$.
 The closed long ray is [compact](../../theorems/one-point-compactification-compact.md),
 [Hausdorff](../../theorems/one-point-compactification-t2.md),
 [connected](../../theorems/one-point-compactification-connected.md) and
-[linearly orderable](linearly-orderable.md). It is
-[not path connected](path-connected.md): no path reaches the point $\infty$ from the long ray, since a
-sequence of points of $L$ is bounded in $L$ and cannot converge to $\infty$. For the same reason the
-long ray is a sequentially closed subset that is not closed, and $L^*$ is
-[not sequential](sequential.md), so not first countable. Being compact, it is
-[sequentially compact](../../theorems/one-point-compactification-first-countable-sequentially-compact.md)
-nonetheless, like the long ray. It is a compact connected linearly ordered space that is not
-path connected, as is the [lexicographically ordered square](../lexicographic-square/index.md).
+[linearly orderable](linearly-orderable.md), but it is [not path connected](path-connected.md): no path
+leads from a point of the long ray to the top point $\infty$. The reason is that a sequence in $L$ has an
+upper bound in $L$ and so cannot converge to $\infty$; thus $L$ is sequentially closed in $L^*$, but
+not closed, and the space is [not sequential](sequential.md), hence not first countable. It is
+nevertheless [sequentially compact](../../theorems/one-point-compactification-first-countable-sequentially-compact.md),
+as the one-point compactification of the first countable long ray.
+
+It is a compact connected linearly ordered space that is not path connected, like the
+[lexicographically ordered square](../lexicographic-square/index.md).

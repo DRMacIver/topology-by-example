@@ -34,8 +34,7 @@ $\omega_1$ with the order topology gives [the same space](results/ordinal-produc
 The point $(\omega_1, \omega)$ is the *corner* of $T$. The *right edge* is
 $\{\omega_1\} \times \mathbb{N}$ and the *top edge* is $\omega_1 \times \{\omega\}$, where $\omega_1$
 also stands for the set of countable ordinals. The subspace $T \setminus \{(\omega_1, \omega)\}$ is
-the *deleted Tychonoff plank*, which has
-[a page of its own](../deleted-tychonoff-plank/index.md).
+the [*deleted Tychonoff plank*](../deleted-tychonoff-plank/index.md).
 
 ## Description
 

@@ -25,7 +25,11 @@ $I = \mathbb{R}$, the line with continuum many origins.
 ## Description
 
 The space is [first countable](../../families/lines-with-origins/values/first-countable.md) and
-[separable](../../families/lines-with-origins/values/separable.md), since every copy of the line
-through one origin is dense, but its uncountably many origins form a set
-[without accumulation points](../../families/lines-with-origins/values/not-countable-extent.md),
-so it is neither Lindelöf nor second countable.
+[separable](../../families/lines-with-origins/values/separable.md): the nonzero rationals are dense.
+Its uncountably many origins form a closed set
+[without accumulation points](../../families/lines-with-origins/values/not-countable-extent.md), so, since
+[Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md), it is
+not Lindelöf, and, since
+[second countable spaces are Lindelöf](../../theorems/second-countable-implies-lindelof.md), it is
+not second countable. A separable first countable space need not be second countable, even when it is
+locally homeomorphic to the real line.

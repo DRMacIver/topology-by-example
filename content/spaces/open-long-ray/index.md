@@ -31,14 +31,17 @@ missing point $0$.
 The open long ray is [linearly orderable](linearly-orderable.md),
 [path connected](path-connected.md), [first countable](first-countable.md) and
 [weakly locally compact](weakly-locally-compact.md), like the long ray. Unlike the long ray it is
-[not countably compact](countably-compact.md): the sequence $(r_n)$ has no cluster point in $M$, since
-its only candidate, $0$, has been removed. Every ray $\{x : x \ge p\}$
-[is countably compact](results/rays-countably-compact.md), so all the failure of compactness sits at
-the two ends: the left end is like the open interval $(0, 1)$, the right end like the long ray. This
-makes the open long ray [countably paracompact](countably-paracompact.md) but
+[not countably compact](countably-compact.md): the sequence $(r_n)$ has no cluster point in $M$,
+since the only candidate, $0$, has been removed. Every ray $\{x : x \ge p\}$
+[is countably compact](results/rays-countably-compact.md), so the failure of compactness is
+confined to the two ends: the left end is like the open interval $(0, 1)$, the right end like the
+long ray. The open long ray is therefore [countably paracompact](countably-paracompact.md) but
 [not paracompact](paracompact.md).
 
 It [does not satisfy the countable chain condition](countable-chain-condition.md), and it is
 [completely normal](../../theorems/linearly-orderable-implies-completely-normal.md) but
-[not perfectly normal](perfectly-normal.md). It is an open subspace of the
-[long line](../long-line/index.md).
+[not perfectly normal](perfectly-normal.md). It is
+[an open subspace of the long line](../long-line/results/open-long-ray-open.md), namely the set of
+points above $0$. It is not homeomorphic to the [long ray](../long-ray/index.md), which is countably
+compact, being sequentially compact, nor to the [long line](../long-line/index.md), which is
+[sequentially compact](../long-line/sequentially-compact.md) and so countably compact.

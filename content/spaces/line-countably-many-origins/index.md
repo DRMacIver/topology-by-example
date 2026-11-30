@@ -24,10 +24,11 @@ example is $I = \mathbb{N}$.
 
 ## Description
 
-The space is still [second countable](../../families/lines-with-origins/values/second-countable.md),
-but the infinitely
-many origins all lie in the closure of every neighbourhood of any one of them, while
-[a compact set contains only finitely many of them](../../families/lines-with-origins/results/compact-sets-contain-finitely-many-origins.md).
-So the space is [not locally relatively compact](../../families/lines-with-origins/values/not-locally-relatively-compact.md)
+The space is still [second countable](../../families/lines-with-origins/values/second-countable.md).
+But all the origins lie in the closure of every neighbourhood of any one of them, while
+[a compact set contains only finitely many origins](../../families/lines-with-origins/results/compact-sets-contain-finitely-many-origins.md).
+So it is [not locally relatively compact](../../families/lines-with-origins/values/not-locally-relatively-compact.md)
 and [not countably paracompact](../../families/lines-with-origins/values/not-countably-paracompact.md),
-although it is [locally compact](../../families/lines-with-origins/values/locally-compact.md).
+although it is [locally compact](../../families/lines-with-origins/values/locally-compact.md). Local
+compactness, in the sense that every point has a base of compact neighbourhoods, therefore does not
+give local relative compactness, even together with second countability.
