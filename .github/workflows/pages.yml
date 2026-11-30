@@ -1,0 +1,67 @@
+# Build the static site from content/ and deploy it to GitHub Pages.
+#
+# The repository's Pages source must be set to "GitHub Actions" (Settings > Pages).
+#
+# The site build needs no Lean toolchain: it reads the Lean files under lean/ as text
+# (src/topology_by_example/site/lean_pages.py) and runs no external program. Node is used only by
+# the test suite (the decide-control parity check in site/jscheck.py), never by the build.
+#
+# The output uses relative links only and loads nothing from another host (MathJax is vendored),
+# so it works when served from the project-site path https://<owner>.github.io/<repository>/.
+# Deploying through actions/deploy-pages does not run Jekyll, so no .nojekyll file is needed (and
+# the output has no paths beginning with "_" anyway).
+
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push waits for the running one rather than cancelling it.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # setup-uv publishes no floating major tag, so it is pinned to a release commit (v10.4.0),
+      # as its README recommends. uv takes the Python version from .python-version.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - uses: actions/configure-pages@v6
+
+      - name: Install dependencies
+        run: uv sync
+
+      # "Source" links point at the repository's files on main; the slug comes from the workflow
+      # context, so renaming the repository needs no change here.
+      - name: Build the site
+        env:
+          SOURCE_BASE_URL: ${{ github.server_url }}/${{ github.repository }}/blob/main
+        run: uv run python -m topology_by_example.site build --strict --out _site --source-base-url "$SOURCE_BASE_URL"
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

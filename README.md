@@ -1,9 +1,34 @@
 # Topology by Example
 
-A formalized, modernized and expanded version of Steen & Seebach's
-*Counterexamples in Topology*, intended for eventual online publication.
+[![Checks][checks-badge]][checks] [![Pages][pages-badge]][pages]
 
-The long-term aim is a "complete theory" of topology over a set of binary
+A catalogue of topological spaces, their properties and the theorems connecting those
+properties, in the tradition of Steen & Seebach's *Counterexamples in Topology*, with every
+published result proved in [Lean](https://lean-lang.org) on top of
+[Mathlib](https://github.com/leanprover-community/mathlib4). Properties are studied a few at a
+time: for each way of choosing which of them a space should have, the project gives either a
+space with exactly that combination or a theorem showing that no space has it.
+
+**Read it at the [published site][site].**
+
+This is a work in progress: a few groups of properties have been worked through (described
+below), and the project as a whole is far from finished. Its contributions policy has not yet
+been decided.
+
+<!--
+  Repository-name placeholder. The links below are the only place the repository name appears in
+  this file: replace every topology-by-example in this block with the repository's name.
+-->
+[site]: https://drmaciver.github.io/topology-by-example/
+[checks]: https://github.com/DRMacIver/topology-by-example/actions/workflows/checks.yml
+[checks-badge]: https://github.com/DRMacIver/topology-by-example/actions/workflows/checks.yml/badge.svg
+[pages]: https://github.com/DRMacIver/topology-by-example/actions/workflows/pages.yml
+[pages-badge]: https://github.com/DRMacIver/topology-by-example/actions/workflows/pages.yml/badge.svg
+
+## Aims
+
+The project began as a formalized, modernized and expanded version of *Counterexamples in
+Topology*. The long-term aim is a "complete theory" of topology over a set of binary
 properties: for any partial assignment of true/false to those properties, the
 project should contain either an example space realising it or a proof that no
 such space exists. Later, the same for cardinal invariants.
@@ -16,6 +41,8 @@ The real product is two bodies of knowledge:
 
 The familiar space × property table (true / false / independent) is an index
 derived from these, not the end product.
+
+## Authorship
 
 This project is primarily AI-authored: it is written by Claude, Anthropic's AI model,
 working under the direction of David R. MacIver, who reviews it and is responsible for it.
@@ -55,6 +82,8 @@ tools/                     standalone scripts (PEP 723; `uv run tools/<script>.p
                            a pi-Base snapshot from a local clone), gen_content_check.py
                            and gen_mathlib_crosswalk_check.py (generate the Lean checks)
 tests/                     pytest suite (synthetic fixtures + data-integrity checks)
+.github/workflows/         CI: checks.yml (Python tests and checks; Lean build and lint) and
+                           pages.yml (builds the site and deploys it to GitHub Pages from main)
 _site/                     the generated static site (gitignored; built by topology_by_example.site)
 ```
 
@@ -122,10 +151,33 @@ About page. Every page is computed from the content. **The site lists only what 
 Lean; unformalised content never appears in a publishing build** (the build prints what it left out;
 `--drafts` shows it, labelled, for local review only). Mathematics is typeset by MathJax, vendored with
 the site, so the built site is self-contained: it makes no requests to other hosts and works offline.
+Every push to `main` rebuilds it with `--strict` and deploys it to GitHub Pages.
 
-## Development
+## Building and checking it locally
 
-Requires [uv](https://docs.astral.sh/uv/).
+The Python tooling and the site need [uv](https://docs.astral.sh/uv/) (it installs the Python
+version in `.python-version`). The Lean project needs [elan](https://github.com/leanprover/elan);
+`lean/lean-toolchain` selects the toolchain, and Mathlib comes from its prebuilt cache (about
+7.5 GB under `lean/.lake/`; never build Mathlib from source; see [`lean/README.md`](lean/README.md)).
+A few tests skip unless [Node.js](https://nodejs.org) is installed (the site's in-browser decision
+procedure is checked against the Python one), a pi-Base clone is at `work/pi-base/data` (see
+[`data/sources/pi-base/README.md`](data/sources/pi-base/README.md)), or Mathlib has been fetched
+into `lean/.lake/`.
+
+The essentials, as continuous integration runs them (`.github/workflows/`):
+
+```sh
+uv sync
+uv run pytest                                          # unit and data-integrity tests
+uv run python -m topology_by_example.content check     # content/, the grid, the slices, source differences
+uv run tools/gen_content_check.py --check              # the generated Lean checks are up to date
+uv run tools/gen_mathlib_crosswalk_check.py --check
+(cd lean && lake exe cache get && lake build --wfail && lake lint)   # Lean: no errors, no warnings
+uv run python -m topology_by_example.site build --strict   # the site, as published, into _site/
+uv run python -m topology_by_example.site serve            # preview it at http://127.0.0.1:8000/_site/index.html
+```
+
+All commands:
 
 ```sh
 uv sync
@@ -153,6 +205,24 @@ uv run python -m topology_by_example.site serve   # preview it locally
 (cd lean && lake lint)               # the environment linters
 ```
 
+## Contributing
+
+The project's contributions policy has not been decided yet.
+
 ## Licence
 
-Code is Apache-2.0, prose is CC BY 4.0, our data is dual-licensed, and the pi-Base snapshot is CC BY 4.0. See [LICENSING.md](LICENSING.md).
+Copyright (c) 2026 David R. MacIver. Different parts of the repository are under different
+licences; [LICENSING.md](LICENSING.md) is authoritative and gives the details:
+
+- **Code** (`lean/`, `src/`, `tests/`, `tools/`, except vendored third-party code): Apache-2.0.
+- **Prose** (documentation, working notes, and the Markdown bodies in `content/`): CC BY 4.0.
+- **Our own data** (the front matter in `content/`, the chart transcriptions and the crosswalks):
+  Apache-2.0 or CC BY 4.0, at your option.
+- **pi-Base**: the snapshot in `data/sources/pi-base/` and anything derived from pi-Base content
+  are CC BY 4.0, attributed to pi-Base ([`data/sources/pi-base/NOTICE.md`](data/sources/pi-base/NOTICE.md)).
+  pi-Base does not endorse this project.
+
+The books the project cites are not part of the repository and are not redistributed; facts taken
+from them are recorded and cited, and their text is not reproduced. Third-party material
+(MathJax, code adapted from Mathlib) is listed in LICENSING.md. Licence texts are in
+[`LICENSES/`](LICENSES/).

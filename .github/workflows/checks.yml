@@ -1,0 +1,98 @@
+# Checks on every push and pull request. The two jobs are independent, so the Python job reports
+# quickly while the Lean job builds.
+
+name: Checks
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: Python (tests, content, generated Lean up to date)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      # setup-uv publishes no floating major tag, so it is pinned to a release commit (v10.4.0),
+      # as its README recommends. uv takes the Python version from .python-version.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      # Node runs the site's decide control in tests (parity with the Python decide); without it
+      # those tests skip.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+
+      - name: Install dependencies
+        run: uv sync --locked
+
+      # The importer test reproduces the committed pi-Base snapshot from a clone at the snapshot's
+      # commit (it skips without one). Only that commit is fetched; nothing in it is executed.
+      - name: Fetch pi-Base at the snapshot's commit
+        run: |
+          commit=$(sed -n 's/^commit: //p' data/sources/pi-base/snapshot.yaml)
+          git init -q work/pi-base/data
+          git -C work/pi-base/data fetch -q --depth 1 https://github.com/pi-base/data "$commit"
+          git -C work/pi-base/data checkout -q FETCH_HEAD
+
+      # Skips only the Mathlib Counterexamples check, which needs lean/.lake (run in the Lean job).
+      - name: Tests
+        run: uv run pytest
+
+      - name: Content check
+        run: uv run python -m topology_by_example.content check
+
+      - name: Generated Lean check of content/ is up to date
+        run: uv run tools/gen_content_check.py --check
+
+      - name: Generated Lean check of the Mathlib crosswalk is up to date
+        run: uv run tools/gen_mathlib_crosswalk_check.py --check
+
+  lean:
+    name: Lean (lake build --wfail, lake lint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+
+      # Caches the toolchain and the dependencies with their prebuilt oleans (Mathlib's from its
+      # cache), keyed on the toolchain and the manifest. Our own build output (lean/.lake/build) is
+      # deliberately not cached: the library is rebuilt from scratch every time, because an
+      # incremental build can hide warnings (lean/README.md).
+      - uses: actions/cache@v6
+        with:
+          path: |
+            ~/.elan
+            lean/.lake/packages
+          key: lean-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean/lean-toolchain') }}-${{ hashFiles('lean/lake-manifest.json') }}
+
+      # Installs elan (the toolchain comes from lean/lean-toolchain), fetches the prebuilt Mathlib
+      # cache with `lake exe cache get` (never builds Mathlib from source), then runs
+      # `lake build --wfail` (warnings, including Mathlib's standard linter set, are errors) and
+      # `lake lint` (the environment linters).
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: lean
+          use-mathlib-cache: true
+          use-github-cache: false
+          build: true
+          build-args: --wfail
+          lint: true
+          test: false
+
+      # With the Mathlib sources now in lean/.lake, run the one test the Python job skips: the
+      # declarations the crosswalk takes from Mathlib's Counterexamples (which has no prebuilt
+      # cache) are checked against those sources.
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Mathlib Counterexamples declarations
+        run: uv run pytest tests/test_mathlib_crosswalk_data.py
