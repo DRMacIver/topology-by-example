@@ -10,8 +10,8 @@ concerns:
 
 Let $P$ be a set with a *preorder* $\le$ (a reflexive and transitive relation),
 with the topology whose open sets are exactly the *lower sets*: the sets $L$ such
-that $b \le a$ and $a \in L$ imply $b \in L$. Suppose that any two elements of $P$ have a common upper bound.
-Then $P$ is [normal](../properties/normal.md).
+that $a \in L$ and $b \le a$ imply $b \in L$.
+Suppose that any two elements of $P$ have a common upper bound. Then $P$ is [normal](../properties/normal.md).
 
 ## Proof
 

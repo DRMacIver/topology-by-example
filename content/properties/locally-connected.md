@@ -53,7 +53,8 @@ $W$ in $W$ are open.
 Equivalently, every point has a neighbourhood base of connected sets: every
 neighbourhood of a point $x$ contains a connected neighbourhood of $x$. An open
 connected set containing $x$ is such a neighbourhood. Conversely, suppose
-that every point has such a base, let $W$ be open and let $C$ be the component of a point in $W$. For
-$y \in C$, some connected neighbourhood $M$ of $y$ lies in $W$; then $C \cup M$
+that every point has such a base. Let $W$ be open and let $C$ be the component
+in $W$ of some point of $W$. For $y \in C$, some connected neighbourhood $M$ of $y$
+lies in $W$; then $C \cup M$
 is connected, so $M \subseteq C$. So $C$ is a neighbourhood of each of its
 points, hence open, and the previous characterisation applies.

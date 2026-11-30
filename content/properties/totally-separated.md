@@ -39,6 +39,6 @@ every $y \ne x$ lies outside some open and closed set containing $x$.
 ## Conventions
 
 - Some authors call these spaces *totally disconnected*, and call the spaces in
-  which every connected subset has at most one point, our
-  [totally disconnected](totally-disconnected.md) spaces, *hereditarily
-  disconnected*.
+  which every connected subset has at most one point, the
+  [totally disconnected](totally-disconnected.md) spaces defined here,
+  *hereditarily disconnected*.

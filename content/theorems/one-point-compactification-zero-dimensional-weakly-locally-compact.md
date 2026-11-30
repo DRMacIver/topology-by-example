@@ -31,7 +31,7 @@ $x \in U \subseteq W$.
 *At $\infty$.* Let $W$ be open in $X^*$ with $\infty \in W$. Then $L = X \setminus W$
 is compact. By the first part (with $W = X$), every $y \in L$ lies in a compact set
 $U_y$ open and closed in $X$. Finitely many of them cover $L$; their union $V$ ($V = \emptyset$ if $L$ is
-empty) is a
-compact set open and closed in $X$, so open and closed in $X^*$ by the first part.
+empty) is a compact set open and closed in $X$, so open and closed in $X^*$ by the
+first part.
 Then $X^* \setminus V$ is open and closed in $X^*$, contains $\infty$, and lies in
 $W$, since $V \supseteq L$. $\blacksquare$
