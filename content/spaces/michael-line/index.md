@@ -11,7 +11,7 @@ lean:
   type: "TopologyByExample.MichaelLine"
   module: TopologyByExample.Spaces.MichaelLine
 references:
-  - {source: engelking, locator: "Example 5.1.32, pp. 309–310", note: "the Michael line and its product with the irrationals"}
+  - {source: engelking, locator: "Example 5.1.32, p. 309", note: "the Michael line and its product with the irrationals"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 9 (Burke), §6, p. 390 and Example 6.4, p. 391"}
   - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
 forms:
@@ -51,7 +51,8 @@ It is [not weakly locally compact](weakly-locally-compact.md) and
 [not scattered](scattered.md), and it contains an
 [uncountable closed discrete set](countable-extent.md).
 
-The space is the classical example of a paracompact Hausdorff space whose
+The space is the classical example of a paracompact
+[Hausdorff](../../theorems/totally-separated-implies-t2.md) space whose
 product with a metrizable space is not normal: its product with the
 [Baire space](../baire-space/index.md) $\mathbb{N}^{\mathbb{N}}$, which is homeomorphic to
 the space of irrational numbers, is

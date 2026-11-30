@@ -10,6 +10,3 @@ The plane is [separable](separable.md), and the $x$-axis $L$ is
 So the plane is not normal, by the theorem that
 [a separable space with a closed discrete set of cardinality at least the continuum is not normal](../../theorems/jones-lemma.md).
 $\blacksquare$
-
-Explicitly, the points of the axis with rational first coordinate and those with irrational first
-coordinate form two disjoint closed sets without disjoint open neighbourhoods.

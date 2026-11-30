@@ -8,7 +8,7 @@ construction:
   operator: product
   args: [michael-line, baire-space]
 references:
-  - {source: engelking, locator: "Example 5.1.32, pp. 309–310", note: "with the space of irrational numbers as the second factor"}
+  - {source: engelking, locator: "Example 5.1.32, p. 309", note: "with the space of irrational numbers as the second factor"}
   - {source: handbook-set-theoretic-topology, locator: "ch. 9 (Burke), Example 6.4(i), p. 391"}
   - {source: engelking, locator: "Exercise 4.3.G, p. 279", note: "the space of irrational numbers is homeomorphic to the Baire space"}
 lean:

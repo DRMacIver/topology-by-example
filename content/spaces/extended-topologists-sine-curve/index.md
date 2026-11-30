@@ -30,9 +30,10 @@ $(1/(\pi/2 + 2n\pi), 1)$, and meets $L$ at $(0, 1)$.
 
 The segment $H$ supplies the paths that the closed sine curve lacks, so $T$ is
 [path connected](path-connected.md). It is still
-[not locally connected](locally-connected.md): near the origin it looks exactly like the
-closed sine curve. So path connectedness does not imply local connectedness, even for
-[compact](compact.md) [completely metrizable](completely-metrizable.md) spaces.
+[not locally connected](locally-connected.md): every point of $H$ is at height $1$, so $T$ and
+the closed sine curve have the same points at distance less than $1$ from the origin. So path
+connectedness does not imply local connectedness, even for [compact](compact.md)
+[completely metrizable](completely-metrizable.md) spaces.
 
-The [Warsaw circle](../warsaw-circle/index.md) is a different space with the same four
-properties: it closes the closed sine curve up with an arc instead of the segment $H$.
+The [Warsaw circle](../warsaw-circle/index.md) has the same four properties; it closes the
+closed sine curve up with an arc instead of the segment $H$.

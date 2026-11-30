@@ -30,7 +30,7 @@ the end $(1, \sin 1)$ of the graph.
 
 The Warsaw circle is [compact](compact.md),
 [completely metrizable](completely-metrizable.md) and [path connected](path-connected.md),
-but [not locally connected](locally-connected.md): near the origin it looks exactly like the
-closed sine curve. The [extended topologist's sine curve](../extended-topologists-sine-curve/index.md)
-is a different space with the same four properties: it adds a single segment to the closed
-sine curve instead of an arc.
+but [not locally connected](locally-connected.md): the only points of $A$ at distance less than
+$1$ from the origin lie on $L$, so $W$ and the closed sine curve have the same points there. The
+[extended topologist's sine curve](../extended-topologists-sine-curve/index.md) has the same
+four properties; it adds a single segment to the closed sine curve instead of an arc.

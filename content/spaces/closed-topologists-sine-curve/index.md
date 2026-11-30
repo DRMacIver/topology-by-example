@@ -39,7 +39,9 @@ even for compact metrizable spaces. It is also
 [not locally connected](locally-connected.md), at the origin for instance, and it is
 [not totally path disconnected](totally-path-disconnected.md).
 
-Adding to $\overline{S}$ an arc that joins $L$ to the far end of the graph gives the
-[extended topologist's sine curve](../extended-topologists-sine-curve/index.md) and the
-[Warsaw circle](../warsaw-circle/index.md), which are path connected; removing all of $L$
+Adding to $\overline{S}$ the segment $[0, 1] \times \{1\}$, which joins the top of $L$ to the
+peaks of the graph, gives the
+[extended topologist's sine curve](../extended-topologists-sine-curve/index.md); adding an arc
+from the bottom of $L$ to the far end $(1, \sin 1)$ of the graph gives the
+[Warsaw circle](../warsaw-circle/index.md). Both are path connected. Removing all of $L$
 except the origin gives the [topologist's sine curve](../topologists-sine-curve/index.md).

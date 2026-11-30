@@ -3,7 +3,7 @@ value: false
 status: lean
 lean: TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace
 references:
-  - {source: engelking, locator: "Example 5.1.32, pp. 309–310"}
+  - {source: engelking, locator: "Example 5.1.32, p. 309"}
 ---
 Let $e$ be the map of [the Engel series result](results/engel-series.md), and
 consider the sets

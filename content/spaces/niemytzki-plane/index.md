@@ -48,7 +48,9 @@ is [Hausdorff](t2.md), [completely regular](completely-regular.md),
 [a closed set, discrete as a subspace, of cardinality $\mathfrak{c}$](results/axis-closed-discrete.md),
 and [a separable space with such a set is not normal](../../theorems/jones-lemma.md), so the
 plane is [not normal](normal.md), and for the same reason
-[not countably paracompact](countably-paracompact.md). Being regular but not normal, it is not
+[not countably paracompact](countably-paracompact.md). Being regular, since
+[completely regular spaces are regular](../../theorems/completely-regular-implies-regular.md),
+but not normal, it is not
 Lindelöf, since [regular Lindelöf spaces are normal](../../theorems/regular-lindelof-implies-normal.md).
 The axis itself, being discrete and
 uncountable, is not separable, so a subspace of a separable space need not be separable.

@@ -4,7 +4,7 @@ status: lean
 lean: TopologyByExample.MichaelLineTimesIrrationals.isMeagre_not_mem_closure
 order: 2
 references:
-  - {source: engelking, locator: "Example 5.1.32, pp. 309–310", note: "Michael's category argument, with the irrationals as the second factor"}
+  - {source: engelking, locator: "Example 5.1.32, p. 309", note: "Michael's category argument, with the irrationals as the second factor"}
 ---
 ## Statement
 
