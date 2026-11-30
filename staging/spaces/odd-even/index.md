@@ -1,0 +1,39 @@
+---
+name: Odd–even topology
+aliases: [odd-even topology]
+cross_ids:
+  steen-seebach: [6]
+  pi-base: S000005
+construction:
+  operator: product
+  args: [discrete-naturals, indiscrete-pair]
+lean:
+  type: ℕ × WithTopology Bool ⊤
+  module: TopologyByExample.Wip.OddEven
+references:
+  - {source: steen-seebach-2e, locator: "Example 6, p. 43", note: "as the partition topology on the positive integers whose parts are the pairs $\\{2k - 1, 2k\\}$"}
+forms:
+  subject: the odd–even topology
+---
+## Definition
+
+The **odd–even topology** is the product $\mathbb{N} \times \{0, 1\}$ of the
+[countably infinite discrete space](../discrete-naturals/index.md) $\mathbb{N}$ with the
+[two-point indiscrete space](../indiscrete-pair/index.md). Its open sets are the sets
+$U \times \{0, 1\}$ with $U \subseteq \mathbb{N}$. Under the bijection
+$(k, b) \mapsto 2k + b$ it becomes the topology on $\mathbb{N}$ whose open sets are the
+unions of pairs $\{2k, 2k + 1\}$, which gives the space its name: the space is
+[homeomorphic to it](results/pairs.md).
+
+## Description
+
+The space is a partition topology: the parts $\{2k, 2k + 1\}$ are open and closed,
+and every open set is a union of them. So every open set is closed, and the space is
+regular, normal and zero-dimensional, while it is not T₀, since the two points of a
+pair have the same neighbourhoods. It inherits the countability properties of
+$\mathbb{N}$: it is second countable, separable and Lindelöf.
+
+Every nonempty set has a limit point, the other member of the pair of any of its
+points, so the space is limit point compact. It is not countably compact: the pairs
+form a countable open cover with no finite subcover. So without the T₁ axiom,
+limit point compactness does not imply countable compactness.

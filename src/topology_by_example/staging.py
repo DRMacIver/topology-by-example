@@ -10,7 +10,9 @@ half-written, and a parcel can commit its progress at any point. Three steps:
         Lean stub lean/TopologyByExample/Wip/<Name>.lean (text only: nothing builds it)
     uv run tools/new_space.py <id> --check
         runs the full content check on a copy of content/ with the staged space added (with the
-        staged spaces it is built from, recursively, whose problems are listed as not about it)
+        staged spaces it is built from, recursively, whose problems are listed as not about it, and
+        the staged general theory of staging/theory/<parcel>/{properties,theorems}/*.md and
+        conditions.yaml additions, likewise)
     uv run tools/new_space.py <id> --promote
         refuses while a space it is built from is still staged (promote that first); otherwise
         moves the space into content/spaces/<id>/ (``git mv``) once the check passes apart from the
@@ -216,6 +218,134 @@ def staged_arguments(sid: str, staging: Path = STAGING_DIR, content: Path = CONT
     return out
 
 
+#: The kinds of record a theory parcel stages (``staging/theory/<parcel>/<kind>/<id>.md``).
+THEORY_KINDS = ("properties", "theorems")
+
+
+def staging_theory_dir(staging: Path = STAGING_DIR) -> Path:
+    """Where general theory is prepared: ``staging/theory/<parcel>/``, beside the staged spaces, with
+    ``properties/<id>.md`` and ``theorems/<id>.md`` laid out as in ``content/``, and optionally a
+    ``conditions.yaml`` holding only the entries to add to ``content/conditions.yaml``."""
+    return Path(staging).parent / "theory"
+
+
+@dataclass
+class StagedTheory:
+    """The staged theory records, every parcel together."""
+
+    records: dict[str, Path] = field(default_factory=dict)  # "theorems/<id>.md" -> the staged file
+    conditions: list[Path] = field(default_factory=list)  # parcels' conditions.yaml files
+    problems: list[str] = field(default_factory=list)
+    parcels: list[str] = field(default_factory=list)
+
+    @property
+    def theorems(self) -> set[str]:
+        return {Path(r).stem for r in self.records if r.startswith("theorems/")}
+
+    def label(self, rel: str) -> str:
+        """The staged file's path from the repository root (for messages)."""
+        f = self.records[rel]
+        try:
+            return str(f.relative_to(REPO_ROOT))
+        except ValueError:
+            return str(f)
+
+
+def staged_theory(staging: Path = STAGING_DIR, content: Path = CONTENT_DIR) -> StagedTheory:
+    """Every record under ``staging/theory/*/`` (a record whose id is already in ``content/``, or
+    staged twice, is a problem and left out)."""
+    out = StagedTheory()
+    d = staging_theory_dir(staging)
+    if not d.is_dir():
+        return out
+    for parcel in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
+        out.parcels.append(parcel.name)
+        for x in sorted(parcel.iterdir()):
+            if x.name.startswith(".") or (x.is_dir() and x.name in THEORY_KINDS) or x.name == "conditions.yaml":
+                continue
+            out.problems.append(f"staging/theory/{parcel.name}/{x.name}: not read (a parcel holds "
+                                f"{', '.join(k + '/' for k in THEORY_KINDS)} and conditions.yaml)")
+        for kind in THEORY_KINDS:
+            kd = parcel / kind
+            if not kd.is_dir():
+                continue
+            for f in sorted(kd.glob("*.md")):
+                rel = f"{kind}/{f.name}"
+                here = f"staging/theory/{parcel.name}/{rel}"
+                if (Path(content) / rel).exists():
+                    out.problems.append(f"{here}: {rel} is in content/ already (left out; delete the staged copy "
+                                        "once it is promoted)")
+                elif rel in out.records:
+                    out.problems.append(f"{here}: also staged as {out.label(rel)} (left out)")
+                else:
+                    out.records[rel] = f
+        cf = parcel / "conditions.yaml"
+        if cf.is_file():
+            out.conditions.append(cf)
+    return out
+
+
+def add_staged_theory(root: Path, theory: StagedTheory) -> list[str]:
+    """Copy the staged theory into the content directory ``root`` (a temporary copy); returns the
+    problems met (a ``conditions.yaml`` that is not a YAML list is left out)."""
+    import yaml
+
+    problems = []
+    for rel, f in theory.records.items():
+        dest = Path(root) / rel
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(f, dest)
+    for cf in theory.conditions:
+        text = cf.read_text(encoding="utf-8")
+        try:
+            data = yaml.safe_load(text)
+        except yaml.YAMLError as exc:
+            problems.append(f"{cf.parent.name}/conditions.yaml (staged): not valid YAML: {exc}")
+            continue
+        if not data:
+            continue
+        if not isinstance(data, list):
+            problems.append(f"{cf.parent.name}/conditions.yaml (staged): must be a list of the entries to add")
+            continue
+        target = Path(root) / "conditions.yaml"
+        old = target.read_text(encoding="utf-8") if target.is_file() else ""
+        if old and not old.endswith("\n"):
+            old += "\n"
+        target.write_text(old + text, encoding="utf-8")
+    return problems
+
+
+def staged_theorems_used(c, sid: str, staged: set[str]) -> list[str]:
+    """The staged theorems the derivations of ``sid``'s main cells use (following their premises,
+    through the rows of the spaces it is built from too)."""
+    from .content import space_row
+
+    used: set[str] = set()
+    seen: set[tuple[str, str]] = set()
+    rows: dict = {}
+
+    def visit(s: str, p: str) -> None:
+        if (s, p) in seen or s not in c.spaces:
+            return
+        seen.add((s, p))
+        if s not in rows:
+            try:
+                rows[s] = space_row(c, s)
+            except ValueError:
+                rows[s] = None
+        d = rows[s].derivations.get(p) if rows[s] is not None else None
+        if d is None:
+            return
+        if d.theorem in staged:
+            used.add(d.theorem)
+        for subj, prop, _ in d.premises:
+            visit(subj, prop)
+
+    for p in c.main_properties:
+        visit(sid, p)
+    return sorted(used)
+
+
 def lean_stub(sid: str, name: str, lean_type: str | None, family: bool = False) -> str:
     n = lean_name(sid)
     plain = re.sub(r"\$([^$]*)\$", r"`\1`", name)
@@ -304,6 +434,8 @@ class CheckResult:
     open_cells: list[str] = field(default_factory=list)  # main cells neither settled nor recorded open
     placeholders: list[str] = field(default_factory=list)
     info: list[str] = field(default_factory=list)
+    #: staged theorems (staging/theory/) the space's derived row uses: it needs them in content/
+    staged_theorems: list[str] = field(default_factory=list)
 
     @property
     def promotable(self) -> bool:
@@ -343,6 +475,14 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
         if deps:
             res.info.append(f"{sid} is built from staged space(s) {', '.join(deps)}: checked together "
                             "(their problems are listed as not about this space; promote them first)")
+        # the staged general theory (staging/theory/*/): its problems are not about this space
+        theory = staged_theory(staging, content)
+        res.elsewhere += theory.problems + add_staged_theory(root, theory)
+        if theory.records or theory.conditions:
+            res.info.append(f"staged theory added from staging/theory/ ({', '.join(theory.parcels)}): "
+                            f"{len(theory.records)} record(s)"
+                            + (f" and {len(theory.conditions)} conditions.yaml addition(s)" if theory.conditions else "")
+                            + " (their problems are listed as not about this space)")
         c = load_content(root)
         refs = load_references() if with_sources else None
         problems, info = run_check(c, refs, with_sources)
@@ -352,9 +492,13 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
         dep_paths = tuple(f"spaces/{a}/" for a in deps) + tuple(
             f"{FAMILIES_DIR}/{f.name}/" for a in deps if (f := staged_family(a, staging, content)) is not None
             and f != fam)
+        theory_rels = tuple(theory.records)
         for x in problems:
             if x.startswith(dep_paths):
                 res.elsewhere.append(x)
+            elif theory_rels and x.startswith(theory_rels):
+                rel = next(r for r in theory_rels if x.startswith(r))
+                res.elsewhere.append(theory.label(rel) + x[len(rel):])
             elif x.startswith("unpinned difference") and mine.search(x):
                 res.to_pin.append(x)
             elif mine.search(x):
@@ -371,6 +515,8 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
             res.open_cells = [p.split(": ", 1)[1] for p in unsettled]
             # run_check reports them too (once the rest validates); keep them in open_cells only
             res.blocking = [x for x in res.blocking if x not in unsettled]
+            if theory.records:
+                res.staged_theorems = staged_theorems_used(c, sid, theory.theorems)
     return res
 
 
@@ -487,6 +633,9 @@ def main(argv: list[str] | None = None) -> int:
             print("\n".join(f"  {x}" for x in res.to_pin))
         elif res.to_pin:
             print(f"{len(res.to_pin)} source difference(s) not yet pinned (listed once the space is complete)")
+        if res.staged_theorems:
+            print(f"WARNING: the row of {args.id} uses staged theorem(s) {', '.join(res.staged_theorems)} "
+                  "(staging/theory/): in content/ its cells need them promoted too (the integrator's job)")
         if not res.promotable:
             print(f"{args.id}: not ready to promote" if args.promote else f"{args.id}: in progress")
             return 1 if args.promote else 0

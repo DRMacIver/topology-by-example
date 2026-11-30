@@ -1,0 +1,32 @@
+---
+name: "Excluded point topology on a countable set"
+aliases: [finite excluded point topology, countable excluded point topology, excluded point topology on a three-point set]
+family: excluded-point-topologies
+hypothesis: [countable, nontrivial]
+hypothesis_phrase: "$X$ is countable and has at least two points"
+order: 1
+witness: {X: "Bool"}
+example: "the two-point set $\\{0, 1\\}$ as ordinary points, giving a three-point space"
+cross_ids:
+  steen-seebach: [13, 14]
+  pi-base: [S000011, S000012]
+construction: base
+forms:
+  subject: the excluded point topology on a countable set
+---
+## Definition
+
+The excluded point topology on $X \cup \{p\}$ with $X$ countable, finite or
+infinite, and with at least two points: the open sets are the whole space and
+the sets not containing $p$. The smallest example has two ordinary points, $0$
+and $1$, and its open sets are $\emptyset$, $\{0\}$, $\{1\}$, $\{0, 1\}$ and
+$\{0, 1, p\}$. The natural numbers with $0$ as the excluded point give a
+countably infinite example.
+
+## Description
+
+Whether $X$ is finite or countably infinite makes no difference to the
+properties studied here. The space is countable and each point has a smallest
+open neighbourhood, so it is second countable. It is compact, being an excluded
+point topology, yet in the infinite case it has an infinite subspace, $X$
+itself, that is open and discrete.

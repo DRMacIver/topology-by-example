@@ -34,7 +34,9 @@ from __future__ import annotations
 import argparse
 import dataclasses
 import json
+import shutil
 import sys
+import tempfile
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -1084,7 +1086,28 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--content", type=Path, default=CONTENT_DIR, help=argparse.SUPPRESS)
     ap.add_argument("--staging", type=Path, default=STAGING_DIR, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
-    c = load_content(args.content)
+    with tempfile.TemporaryDirectory() as tmp:
+        c = _load_with_staged_theory(args.content, args.staging, Path(tmp))
+        return _main(ap, args, c)
+
+
+def _load_with_staged_theory(content: Path, staging: Path, tmp: Path) -> Content:
+    """The content with the staged general theory (``staging/theory/*/``) added, as the staging check
+    sees it: a copy in ``tmp`` when there is any, else the content itself."""
+    from .staging import add_staged_theory, staged_theory
+
+    theory = staged_theory(staging, content)
+    if not (theory.records or theory.conditions):
+        return load_content(content)
+    root = tmp / "content"
+    shutil.copytree(content, root)
+    add_staged_theory(root, theory)
+    print(f"note: staged theory from staging/theory/ ({', '.join(theory.parcels)}) loaded on top of the content",
+          file=sys.stderr)
+    return load_content(root)
+
+
+def _main(ap: argparse.ArgumentParser, args: argparse.Namespace, c: Content) -> int:
     staged = load_staged_spaces(c, staging=args.staging)
     sources = load_sources()
     idx = SourceIndex.build(c, sources)

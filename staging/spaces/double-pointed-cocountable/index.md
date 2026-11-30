@@ -1,0 +1,39 @@
+---
+name: Double pointed cocountable topology
+aliases: [double pointed countable complement topology, doubled cocountable topology]
+cross_ids:
+  steen-seebach: [21]
+  pi-base: S000018
+construction:
+  operator: product
+  args: [cocountable-reals, indiscrete-pair]
+lean:
+  type: TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤
+  module: TopologyByExample.Wip.CocountableReals
+references:
+  - {source: steen-seebach-2e, locator: "Example 21, pp. 50–51", note: "defined as the product of the countable complement topology on an uncountable set with the two-point indiscrete space"}
+forms:
+  subject: the double pointed cocountable topology
+---
+## Definition
+
+The **double pointed cocountable topology** is the product $X \times \{0, 1\}$ of an
+uncountable set $X$ with the
+[cocountable topology](../../families/cocountable-topology/index.md) and the
+[two-point indiscrete space](../indiscrete-pair/index.md); for instance
+$X = \mathbb{R}$. Each point $x$ of $X$ is doubled into the two points $(x, 0)$ and
+$(x, 1)$, and the open sets are $\emptyset$ and the sets $U \times \{0, 1\}$ with
+$X \setminus U$ countable. Everything below holds for every uncountable $X$.
+
+## Description
+
+No open set separates the two points $(x, 0)$ and $(x, 1)$ of a pair, so the space is
+not T₀. Doubling the points changes little else: the open sets are those of the
+cocountable topology, each taken twice, so the space is still hyperconnected, Lindelöf,
+not separable and of second category. One property changes. The cocountable topology
+is not limit point compact, since a countably infinite set is closed and has no limit
+point. In the doubled space, a set containing a point $(x, 0)$ has $(x, 1)$ as a limit
+point, and the other way round, so every nonempty set has a limit point: the space is
+limit point compact. It is not countably compact, since the cocountable topology on
+$X$ is not. So limit point compactness and countable compactness, which agree for T₁
+spaces, differ here.

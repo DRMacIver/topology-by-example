@@ -406,3 +406,43 @@ def test_staged_family_in_a_higher_universe(content, tmp_path):
     c = load_content(content)
     load_staged_spaces(c, staging=staging)
     assert c.spaces["toy-omega"].lean["type"] == "Set.Iio (Ordinal.omega0.{1})"
+
+
+def test_staged_theory_is_checked_with_a_staged_space(content, tmp_path, capsys):
+    """General theory staged in staging/theory/<parcel>/ is added to the check of a staged space: a
+    staged theorem settles a cell, and a staged record may link to a staged theorem's page."""
+    staging = tmp_path / "staging" / "spaces"
+    S.scaffold("toy-th", "Toy th", content=content, staging=staging, wip=None)
+    d = staging / "toy-th"
+    head = (d / "index.md").read_text().split("## Definition")[0]
+    (d / "index.md").write_text(head + "## Definition\n\nToy, not gamma by [the toy theorem]"
+                                "(../../theorems/delta-implies-not-gamma.md).\n")
+    write(d / "alpha.md", "---\nvalue: true\nstatus: proved\n---\nToy value.\n")
+    write(d / "delta.md", "---\nvalue: true\nstatus: proved\n---\nToy fact.\n")
+    res = S.check("toy-th", content=content, staging=staging, with_sources=False)
+    assert not res.promotable
+    parcel = tmp_path / "staging" / "theory" / "P1"
+    write(parcel / "properties" / "delta.md",
+          "---\nname: Delta\nrole: secondary\nlean: ToyDelta X\nforms: {adjective: delta, predicate: is delta, "
+          "negation: is not delta, plural: are delta, plural_negation: are not delta}\n---\nSynthetic toy "
+          "property delta; see [the toy theorem](../theorems/delta-implies-not-gamma.md).\n")
+    write(parcel / "theorems" / "delta-implies-not-gamma.md",
+          "---\nname: Delta implies not gamma\nkind: implication\nhypotheses: [delta]\nconclusion: ~gamma\n"
+          "status: proved\n---\nToy.\n")
+    res = S.check("toy-th", content=content, staging=staging, with_sources=False)
+    assert res.promotable, (res.blocking, res.open_cells, res.elsewhere)
+    assert res.staged_theorems == ["delta-implies-not-gamma"]
+    assert not any("delta" in x for x in res.elsewhere), res.elsewhere
+    assert any("staged theory" in x for x in res.info)
+    # a problem in a staged theory record is not about the space
+    write(parcel / "theorems" / "broken.md", "---\nname: Broken\nkind: nonsense\n---\nToy.\n")
+    res = S.check("toy-th", content=content, staging=staging, with_sources=False)
+    assert res.promotable and any("theory/P1/theorems/broken.md" in x for x in res.elsewhere), res.elsewhere
+    (parcel / "theorems" / "broken.md").unlink()
+    # `remaining` sees the staged theory too
+    assert R._load_with_staged_theory(content, staging, tmp_path / "overlay").theorems["delta-implies-not-gamma"]
+    # promotion is not refused, but warns that the row needs the staged theorem
+    assert S.main(["toy-th", "--promote", "--no-sources", "--content", str(content),
+                   "--staging", str(staging), "--wip", str(tmp_path / "wip")]) == 0
+    out = capsys.readouterr().out
+    assert "WARNING" in out and "delta-implies-not-gamma" in out and (content / "spaces" / "toy-th").is_dir()

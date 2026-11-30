@@ -585,6 +585,11 @@ its progress at any time. From start to finish:
    value, or a `value: unknown` file naming an open problem), any placeholder left, and (once the row
    is complete) the source differences to pin. A space built from staged spaces is checked with them
    (recursively) added too, their own problems listed as not about this space; promote them first.
+   General theory written for the same batch is staged in `staging/theory/<parcel>/` (`properties/<id>.md`
+   and `theorems/<id>.md` laid out as here, and optionally a `conditions.yaml` holding only the entries to
+   add to `conditions.yaml`): `--check` and `remaining` add every parcel to the copy too (problems in those
+   records are listed as not about this space), and `--promote` warns when the space's main cells use a
+   staged theorem, which the integrator must then promote with it.
 5. **Promote.** `uv run tools/new_space.py <id> --promote` repeats the check and, if the space is
    complete apart from the differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
    Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`
