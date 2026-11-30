@@ -17,7 +17,7 @@ $\mathbb{R} \setminus \{h(0)\}$. The interval $(0, 1)$ is not the union of two
 disjoint nonempty sets open in it, since it contains $[a, b]$ whenever it
 contains $a$ and $b$, by the theorem that
 [the connected subsets of the real line are its intervals](../../real-line/results/connected-subsets.md).
-A continuous image of such a set is again such a set. But
+So its continuous image is not such a union either. But
 $\mathbb{R} \setminus \{h(0)\}$ contains $h(0) - 1$ and $h(0) + 1$ and not
 $h(0)$, so by the same theorem it is the union of two disjoint nonempty sets
 open in it. This is a contradiction.

@@ -29,21 +29,23 @@ $\min(x - a, b - x)$.
 
 ## Description
 
-The real line is the example against which most of the properties are first
-understood. It is [completely metrizable](completely-metrizable.md), since its
-metric is complete, and [σ-locally compact](sigma-locally-compact.md): the
-closed bounded intervals are compact, so every point has a compact
-neighbourhood and the line is the union of the countably many compact sets
-$[-n, n]$. It is [not compact](compact.md). It is
-[path connected](path-connected.md) and
+The real line is the benchmark among examples: it has most of the familiar good
+properties, and compactness is the notable one it lacks. It is
+[completely metrizable](completely-metrizable.md), since its metric is complete,
+and [σ-locally compact](sigma-locally-compact.md): the closed bounded intervals
+are compact, so every point has a compact neighbourhood and the line is the union
+of the countably many compact sets $[-n, n]$. It is [not compact](compact.md). It
+is [path connected](path-connected.md) and
 [locally path connected](locally-path-connected.md), and its
 [connected subsets are exactly its intervals](results/connected-subsets.md).
 
-Being metrizable and σ-compact, hence Lindelöf, it is second countable, since
+Being metrizable and σ-compact, hence
+[Lindelöf](../../theorems/sigma-compact-implies-lindelof.md), it is second
+countable, since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
 and
 [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 It is a Baire space, since
 [completely metrizable spaces are Baire spaces](../../theorems/completely-metrizable-implies-baire.md),
 and from this it follows that [the line is uncountable](results/uncountable.md).
-It is [contractible](results/contractible.md).
+It is also [contractible](results/contractible.md).

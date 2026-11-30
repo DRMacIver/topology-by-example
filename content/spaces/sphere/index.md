@@ -41,7 +41,7 @@ The sphere is [compact](compact.md) and [metrizable](metrizable.md),
 [infinite](finite.md): the same properties as the
 [circle](../circle/index.md). It is the
 [one-point compactification of the plane](results/one-point-compactification.md).
-The two spaces are told apart by counting points: removing any two points
-[leaves the sphere connected](results/two-points-connected.md), while
+Cutting out two points tells the sphere and the circle apart: removing any two
+points [leaves the sphere connected](results/two-points-connected.md), while
 [removing two points disconnects the circle](../circle/results/two-points-disconnect.md),
 so [the sphere is not homeomorphic to the circle](results/not-homeomorphic-to-circle.md).

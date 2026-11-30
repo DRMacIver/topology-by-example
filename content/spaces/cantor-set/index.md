@@ -32,12 +32,6 @@ for the other sequences $t$ of the same length.
 
 ## Description
 
-The name comes from Cantor's middle-thirds set: remove the open middle third
-from $[0, 1]$, then the open middle thirds of the two intervals that remain, and
-so on. What is left is a closed subset of the line that is
-[homeomorphic to $C$](results/middle-thirds.md), the sequence $x$ corresponding
-to the real number $\sum_n 2 x_n / 3^{n+1}$.
-
 The space is [compact](../../theorems/countable-power-compact.md) and
 [metrizable](../../theorems/countable-power-metrizable.md), because the two-point
 discrete space is, and it is
@@ -55,3 +49,9 @@ Among compact metrizable spaces the Cantor set comes first:
 The proof uses two more of its features:
 [every nonempty closed subset of $C$ is a retract of $C$](results/closed-subsets-are-retracts.md),
 and $C$ is [homeomorphic to its own countable power](results/homeomorphic-to-countable-power.md).
+
+The name comes from Cantor's middle-thirds set: remove the open middle third
+from $[0, 1]$, then the open middle thirds of the two intervals that remain, and
+so on. What is left is a closed subset of the line that is
+[homeomorphic to $C$](results/middle-thirds.md), the sequence $x$ corresponding
+to the real number $\sum_n 2 x_n / 3^{n+1}$.

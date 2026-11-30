@@ -37,6 +37,5 @@ compact metrizable spaces are exactly its closed subspaces, since $Q$ is
 It is the infinite-dimensional analogue of the cube $I^n$ and shares its
 connectedness: it is [path connected](../../theorems/countable-power-path-connected.md)
 and [locally path connected](../../theorems/countable-power-locally-path-connected.md),
-because $I$ is both. In the other direction from the
-[Cantor set](../cantor-set/index.md), which has none of these properties,
+because $I$ is both. The [Cantor set](../cantor-set/index.md) is neither, and yet
 [the Hilbert cube is a continuous image of the Cantor set](results/image-of-cantor-set.md).

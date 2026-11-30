@@ -23,10 +23,10 @@ $\max(|z - z'|, |w - w'|)$.
 
 ## Description
 
-The torus is the product of two circles, and its properties come from the circle's.
-It is [compact](../../theorems/product-compact.md),
+The torus is the product of two circles, and its properties come from the
+circle's. It is [compact](../../theorems/product-compact.md),
 [metrizable](../../theorems/product-metrizable.md),
 [path connected](../../theorems/product-path-connected.md) and
 [locally path connected](../../theorems/product-locally-path-connected.md), since a
-product of two spaces with any of these properties has it. Multiplying coordinates
-makes it a [compact commutative topological group](results/compact-group.md).
+product of two spaces with any of these properties has it. Multiplying
+coordinates makes it a [compact commutative topological group](results/compact-group.md).

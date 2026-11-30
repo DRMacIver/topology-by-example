@@ -25,15 +25,15 @@ the [Euclidean plane](../plane/index.md):
 
 ## Description
 
-The half-plane is the local model of a surface with boundary: a point $(x, 0)$
-of the boundary line has neighbourhoods that are half-discs.
-Its factors are completely metrizable, σ-compact, weakly locally compact, path
-connected and locally path connected, and the line is not compact; each of these
-passes to the product, since
+The half-plane is the local model of a surface with boundary: a point $(x, 0)$ of
+the boundary line has neighbourhoods that are half-discs. Its factors are
+completely metrizable, σ-compact, weakly locally compact, path connected and
+locally path connected, and each of these passes to the product, since
 [a product of two nonempty spaces is completely metrizable iff both factors are](../../theorems/product-completely-metrizable.md),
 and likewise for
 [σ-compactness](../../theorems/product-sigma-compact.md),
 [weak local compactness](../../theorems/product-weakly-locally-compact.md),
-[path connectedness](../../theorems/product-path-connected.md),
-[local path connectedness](../../theorems/product-locally-path-connected.md) and
-[compactness](../../theorems/product-compact.md).
+[path connectedness](../../theorems/product-path-connected.md) and
+[local path connectedness](../../theorems/product-locally-path-connected.md).
+It is not compact, since the line is not and
+[a product of two nonempty spaces is compact iff both factors are](../../theorems/product-compact.md).

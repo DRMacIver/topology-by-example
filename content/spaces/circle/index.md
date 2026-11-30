@@ -33,18 +33,19 @@ of neighbourhoods at it.
 The circle is [compact](compact.md) and [metrizable](metrizable.md),
 [path connected](path-connected.md) and
 [locally path connected](locally-path-connected.md), like the
-[unit interval](../unit-interval/index.md), and it has the same separation,
-countability and compactness properties. What separates the two is finer
-structure. A loop
-in the circle can wind around it, and the number of turns classifies loops up to
-homotopy: [the fundamental group of the circle is the group of
-integers](results/fundamental-group.md). The circle is the [one-point compactification of the real line](results/one-point-compactification.md),
-yet it is homeomorphic to no subspace of the line: every continuous real function on
-it [agrees at some pair of antipodal points](results/antipodal-points.md), so
+[unit interval](../unit-interval/index.md). What separates the two is finer
+structure. A loop in the circle can wind around it, and the number of turns
+classifies loops up to homotopy:
+[the fundamental group of the circle is the group of integers](results/fundamental-group.md).
+The circle is the
+[one-point compactification of the real line](results/one-point-compactification.md),
+yet it is homeomorphic to no subspace of the line: every continuous real function
+on it [agrees at some pair of antipodal points](results/antipodal-points.md), so
 [no continuous map from it to the line is injective](results/no-injection-into-line.md).
 [Removing two points disconnects it](results/two-points-disconnect.md), which
-distinguishes it from the [sphere](../sphere/index.md). Being
-[infinite](finite.md) and connected, it is not totally disconnected: a connected,
-totally disconnected space is
+distinguishes it from the [sphere](../sphere/index.md).
+
+Being [infinite](finite.md) and connected, the circle is not totally disconnected:
+a connected, totally disconnected space is
 [discrete](../../theorems/connected-totally-disconnected-implies-discrete.md), and
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md).

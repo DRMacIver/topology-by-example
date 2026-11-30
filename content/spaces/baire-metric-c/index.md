@@ -38,7 +38,7 @@ is [an ultrametric](results/ultrametric.md). The space is
 [zero-dimensional](../../theorems/countable-power-zero-dimensional.md), like
 $\mathbb{N}^{\mathbb{N}}$, but, since $D$ is uncountable, it is
 [not separable](../../theorems/countable-power-separable.md) and
-[not Lindelöf](../../theorems/countable-power-lindelof.md); it does not even have
+[not Lindelöf](../../theorems/countable-power-lindelof.md). It does not even have
 the [countable chain condition](../../theorems/countable-power-countable-chain-condition.md),
 the sets $N_{(a)}$, $a \in D$, being uncountably many disjoint nonempty open sets.
 So a completely metrizable space need not be separable.

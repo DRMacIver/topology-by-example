@@ -28,8 +28,8 @@ sequences with every term rational.
 The space is [separable](../../theorems/countable-power-separable.md),
 [metrizable](../../theorems/countable-power-metrizable.md) and
 [zero-dimensional](../../theorems/countable-power-zero-dimensional.md), like
-$\mathbb{Q}$, but it is uncountable. It inherits the failures of $\mathbb{Q}$
-too: it is [not of second category](../../theorems/countable-power-second-category.md),
+$\mathbb{Q}$, but it is uncountable. It shares the failures of $\mathbb{Q}$ too:
+it is [not of second category](../../theorems/countable-power-second-category.md),
 and so [not completely metrizable](../../theorems/countable-power-completely-metrizable.md),
 and it is [not weakly locally compact](../../theorems/countable-power-weakly-locally-compact.md).
 
