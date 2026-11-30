@@ -2779,8 +2779,21 @@ class Site:
         return cache[(sid, root)]
 
     def property_overview(self, root: str):
-        """The implications between single main properties, for the properties index."""
-        return property_overview(self, [p for _, ps in self.property_groups for p in ps], root)
+        """The implications between single main properties, for the properties index: one diagram
+        per group of columns, a named group drawn with the study or group its ``diagram`` names."""
+        joins = {g.id: g.diagram for g in self.c.property_groups if g.diagram}
+        themes: dict[str, tuple[list, list[str]]] = {}
+        for g, ps in self.property_groups:
+            key = g.id or "other"
+            target = joins.get(key) if g.kind == "group" else None
+            while target in joins and target not in themes:
+                target = joins[target]
+            if target in themes:
+                key = target
+            gs, tps = themes.setdefault(key, ([], []))
+            gs.append(g)
+            tps.extend(ps)
+        return property_overview(self, [(k, gs, ps) for k, (gs, ps) in themes.items()], root)
 
     def clause_statement_html(self, literals, root: str | None = None) -> Markup:
         """A minimal impossible combination as the statement ruling it out ("Every space that is A

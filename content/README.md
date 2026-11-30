@@ -238,6 +238,12 @@ one group (`content check` fails otherwise). A grouped property that a study lat
 with the study; remove it from its group then. In a publishing build a property that only
 in-progress studies list is secondary, so its group entry is ignored there.
 
+The properties index draws the implications between single main properties as one diagram per
+study's group of columns. A named group may carry `diagram: <id>`, a study id or the id of an earlier
+group: its properties are then drawn in that study's (or group's) diagram rather than in one of
+their own (`content check` fails on an id that is neither). The implications from a property of one
+diagram to a property of another are listed after the diagrams.
+
 ## Spaces: `spaces/<id>/index.md`
 
 | field | |

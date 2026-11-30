@@ -1,22 +1,29 @@
 # Named groups of main properties, for the grid's columns and the properties index. A main property
 # that a study lists is shown with its study; the others are shown in these groups (in this order,
 # each group's properties in its order), and any left over under "Other properties". Each entry is
-# {id: <kebab-case id>, name: <heading, may carry inline TeX>, properties: [<main property id>, ...]};
-# a property is in at most one group. See content/README.md, "Property groups".
+# {id: <kebab-case id>, name: <heading, may carry inline TeX>, properties: [<main property id>, ...],
+# diagram?: <study id or earlier group id>}; a property is in at most one group. `diagram` draws the
+# group's properties in that study's (or group's) diagram of implications on the properties index.
+# See content/README.md, "Property groups".
 - id: further-separation
+  diagram: separation
   name: Further separation properties
   properties: [functionally-hausdorff, semiregular]
 - id: further-countability
+  diagram: countability-and-compactness
   name: Further countability properties
   properties: [countable-chain-condition]
 - id: further-compactness
+  diagram: countability-and-compactness
   name: Further compactness and covering properties
   properties: [limit-point-compact, pseudocompact, locally-relatively-compact, sigma-locally-compact,
                paracompact, countably-paracompact]
 - id: category-and-completeness
+  diagram: countability-and-compactness
   name: Category and completeness
   properties: [completely-metrizable, second-category]
 - id: extreme-connectedness
+  diagram: connectedness
   name: Extreme connectedness and disconnectedness
   properties: [hyperconnected, ultraconnected, strongly-connected, totally-path-disconnected, scattered,
                extremally-disconnected, discrete]

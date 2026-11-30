@@ -126,18 +126,30 @@ def test_study_diagrams(built, content):
 
 
 def test_properties_index_diagram(built, content):
-    """The properties index draws the implications between single main properties."""
+    """The properties index draws the implications between single main properties, one diagram per
+    study's group of columns, the named groups joining the diagram their ``diagram`` field names, and
+    lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
-    svg = re.search(r'<svg class="dag-svg" id="dag-properties".*?</svg>', page, re.S).group(0)
-    main = [p for _, ps in built.site.property_groups for p in ps]
-    nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
-    assert sorted(nodes) == sorted(main)
+    svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
+    assert svgs == ["countability-and-compactness", "separation", "connectedness"]
     ov = built.site.property_overview("../")
-    edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
-    assert edges == ov.theorems and len(edges) >= 10
-    for t in edges:
+    main = [p for _, ps in built.site.property_groups for p in ps]
+    assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
+    for d in ov.diagrams:
+        svg = re.search(rf'<svg class="dag-svg" id="dag-properties-{d.key}".*?</svg>', page, re.S).group(0)
+        nodes = re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z0-9-]+)\.html"', svg)
+        assert sorted(nodes) == sorted(d.properties)
+        edges = re.findall(r'<a class="dag-edge[^"]*" href="\.\./theorems/([a-z0-9-]+)\.html"', svg)
+        assert edges == d.theorems
+    assert len(ov.theorems) >= 10 and ov.between
+    theme = {p: d.key for d in ov.diagrams for p in d.properties}
+    for t in ov.theorems:
         th = content.theorems[t]
         assert th.status == "lean" and len(th.hypotheses) == 1 and th.conclusion[1]
+    for t in ov.between:
+        th = content.theorems[t]
+        assert theme[th.hypotheses[0][0]] != theme[th.conclusion[0]]
+        assert f'href="../theorems/{t}.html"' in page
 
 
 def test_front_page_lists(built, content):
@@ -256,9 +268,10 @@ def test_facts_section_follows_the_scope_rule(built):
         assert _facts_listed(html) == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
-    assert _facts_listed(lex)[0] == "complete-linearly-orderable"
+    assert "complete-linearly-orderable" in _facts_listed(lex)
     assert "compact" not in _facts_listed(lex)  # a main property (of a published study), not a fact
-    assert "countable-chain-condition" in _facts_listed(lex) and "finite" not in _facts_listed(lex)
+    assert "countable-chain-condition" not in _facts_listed(lex)  # a main property of the grid
+    assert "countable-extent" in _facts_listed(lex) and "finite" not in _facts_listed(lex)
 
 
 def _lean_pages(built):
@@ -487,7 +500,7 @@ def test_general_theorems_and_conditions_on_pages(built):
     plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
     assert '<a href="#p-compact">Because the Sorgenfrey line is not compact</a>' in plane
     line = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
-    assert '<a href="#p-countable-chain-condition">because it is separable</a>' in line
+    assert '<a href="#p-countable-chain-condition">Because it is separable</a>' in line
     for p in [*built.out.glob("spaces/*.html"), *built.out.glob("properties/*.html"), built.out / "errata.html"]:
         assert "ollows from theorems" not in p.read_text(encoding="utf-8"), p.name
     nyikos = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
@@ -619,12 +632,16 @@ def test_grid_columns_are_grouped_by_study(built):
     order) that lists it, among the studies not contained in another: the merged study's eleven
     (not split between the two studies it merges), the separation axioms other than Hausdorff, then
     the seven connectedness properties; the study of metrizability, normality and compactness adds
-    no property of its own."""
+    no property of its own. The main properties no study lists follow, in the named groups of
+    content/property-groups.yaml."""
     groups = built.site.property_groups
-    assert [g.id for g, _ in groups] == ["countability-and-compactness", "separation", "connectedness"]
+    assert [g.id for g, _ in groups] == [
+        "countability-and-compactness", "separation", "connectedness", "further-separation",
+        "further-countability", "further-compactness", "category-and-completeness",
+        "extreme-connectedness"]
     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7"]
+    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7", "2", "1", "6", "2", "7"]
 
 
 def test_bibliography_states_each_year_once(built):

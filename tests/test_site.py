@@ -1565,6 +1565,21 @@ def test_property_groups_are_validated(tmp_path):
     assert any("'nope' is not a main property" in p for p in problems)
     assert any("delta is in two groups" in p for p in problems)
     assert any("'Bad' is not a fresh kebab-case id" in p for p in problems)
+    _further_property(content, "- {id: further, name: Further, properties: [delta], diagram: nowhere}\n")
+    assert any("diagram 'nowhere' is neither a study nor an earlier group" in p
+               for p in load_content(content).problems)
+
+
+def test_property_group_joins_a_study_diagram(tmp_path):
+    """A named group with ``diagram: <study>`` is drawn in that study's diagram on the properties
+    index; without it, the group's properties have a diagram of their own."""
+    content = leanify(_copy_fixture(tmp_path))
+    _further_property(content, "- {id: further, name: Further toy properties, properties: [delta], diagram: toy}\n")
+    c = load_content(content)
+    assert not c.problems and c.property_groups[0].diagram == "toy"
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    ov = res.site.property_overview("../")
+    assert [d.key for d in ov.diagrams] == ["toy"] and "delta" in ov.diagrams[0].properties
 
 
 def test_grid_page_controls(built):

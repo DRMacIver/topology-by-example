@@ -150,39 +150,84 @@ def draw(site: Site, props: list[str], edges: list[EdgeInfo], root: str, svg_id:
 
 
 @dataclass
-class Overview:
-    """The implications between single main properties that the build lists (theorems with one
-    hypothesis, no side conditions and no axioms), for the properties index."""
+class OverviewDiagram:
+    """One diagram of the properties index: the implications among the properties of a group of
+    columns, together with the groups that join it (``content/property-groups.yaml``, ``diagram``)."""
 
+    key: str
+    groups: list  # the column groups drawn together (ColumnGroup)
     properties: list[str]
-    theorems: list[str]  # drawn, one per pair
-    redundant: list[str]  # theorems that follow from the drawn ones (or repeat a pair)
+    theorems: list[str]  # drawn, one per arrow
     isolated: list[str]
     svg: Markup = Markup("")
     layout: Layout | None = None
 
 
-def property_overview(site: Site, props: list[str], root: str) -> Overview:
+@dataclass
+class Overview:
+    """The implications between single main properties that the build lists (theorems with one
+    hypothesis, no side conditions and no axioms), for the properties index: one diagram per group
+    of columns (groups may join another's diagram), the implications between properties of
+    different diagrams as a list, and the implications that follow from those shown."""
+
+    properties: list[str]
+    diagrams: list[OverviewDiagram]
+    between: list[str]  # implications from a property of one diagram to one of another
+    redundant: list[str]  # theorems that follow from those shown (or repeat a pair)
+
+    @property
+    def theorems(self) -> list[str]:
+        """Every implication shown: the arrows of each diagram, then those between diagrams."""
+        return [t for d in self.diagrams for t in d.theorems] + self.between
+
+    @property
+    def isolated(self) -> list[str]:
+        """Properties no implication shown involves."""
+        used = {p for t in self.theorems for p in self._ends[t]}
+        return [p for p in self.properties if p not in used]
+
+    _ends: dict = field(default_factory=dict)
+
+
+def property_overview(site: Site, themes: list[tuple[str, list, list[str]]], root: str) -> Overview:
+    """``themes``: ``(key, column groups, properties)`` for each diagram, in order."""
+    props = [p for _, _, ps in themes for p in ps]
     pset = set(props)
+    theme_of = {p: key for key, _, ps in themes for p in ps}
     found: list[tuple[str, tuple[str, str]]] = []
     for t in sorted(site.c.theorems.values(), key=lambda t: t.id):
         if (t.kind == "implication" and len(t.hypotheses) == 1 and t.hypotheses[0][1] and t.conclusion
                 and t.conclusion[1] and not t.conditions and not t.axioms
                 and t.hypotheses[0][0] in pset and t.conclusion[0] in pset and (t.status == "lean" or site.drafts)):
             found.append((t.id, (t.hypotheses[0][0], t.conclusion[0])))
-    kept, _ = transitive_reduction(props, [e for _, e in found])
-    remaining = list(kept)
-    drawn, redundant = [], []
+    ends = dict(found)
+    shown: set[str] = set()
+    diagrams = []
+    for key, groups, ps in themes:
+        inner = [(tid, e) for tid, e in found if theme_of[e[0]] == key and theme_of[e[1]] == key]
+        kept, _ = transitive_reduction(ps, [e for _, e in inner])
+        remaining = list(kept)
+        drawn = []
+        for tid, e in inner:
+            if e in remaining:
+                remaining.remove(e)
+                drawn.append((tid, e))
+        used = {p for _, e in drawn for p in e}
+        d = OverviewDiagram(key, groups, ps, [t for t, _ in drawn], [p for p in ps if p not in used])
+        if drawn:
+            edges = [EdgeInfo(a, b, root + site.href("theorem", t), site.plain("theorem", t)) for t, (a, b) in drawn]
+            label = " and ".join(site.group_plain(g) for g in groups)
+            d.layout, d.svg = draw(site, ps, edges, root, f"dag-properties-{key}",
+                                   f"{label}: the implications between single properties")
+        shown.update(d.theorems)
+        diagrams.append(d)
+    kept_all, _ = transitive_reduction(props, [e for _, e in found])
+    remaining = [e for e in kept_all if theme_of[e[0]] != theme_of[e[1]]]
+    between = []
     for tid, e in found:
         if e in remaining:
             remaining.remove(e)
-            drawn.append((tid, e))
-        else:
-            redundant.append(tid)
-    used = {p for _, e in drawn for p in e}
-    ov = Overview(props, [t for t, _ in drawn], redundant, [p for p in props if p not in used])
-    if drawn:
-        edges = [EdgeInfo(a, b, root + site.href("theorem", t), site.plain("theorem", t)) for t, (a, b) in drawn]
-        ov.layout, ov.svg = draw(site, props, edges, root, "dag-properties",
-                                 "The implications between single properties")
-    return ov
+            between.append(tid)
+    shown.update(between)
+    redundant = [tid for tid, _ in found if tid not in shown]
+    return Overview(props, diagrams, between, redundant, ends)

@@ -20,13 +20,19 @@
 {% if ov.theorems %}
 <section class="hierarchy" aria-labelledby="by-strength">
 <h2 id="by-strength">The properties by strength</h2>
-<p>The implications between single properties of the grid: an arrow from one property to another means that every space with the first has the second.</p>
-<figure class="dag"><div class="dag-scroll">{{ ov.svg }}</div></figure>
+<p>The implications between single properties of the grid, one diagram for each kind of property: an arrow from one property to another means that every space with the first has the second. The implications from a property of one diagram to a property of another are listed after the diagrams.</p>
+{% for d in ov.diagrams %}{% if d.theorems %}
+<h3 id="by-strength-{{ d.key }}">{{ site.group_label(d.groups[0], root) }}</h3>
+{% if d.groups|length > 1 %}<p class="dag-note">With the {% for g in d.groups[1:] %}{{ site.group_plain(g)|lower }}{% if not loop.last %}{{ " and the " if loop.revindex == 2 else ", the " }}{% endif %}{% endfor %}.</p>{% endif %}
+<figure class="dag"><div class="dag-scroll">{{ d.svg }}</div></figure>
+{% endif %}{% endfor %}
+{% if ov.between %}<h3 id="by-strength-between">Between these kinds</h3>
+<ul class="theorems">{% for t in ov.between %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>{% endif %}
 {% if ov.isolated %}<p class="dag-note">{% for p in ov.isolated %}{{ site.link("property", p, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %} {{ "neither implies nor follows" if ov.isolated|length == 1 else "neither imply nor follow" }} from any single one of the others.</p>{% endif %}
-{% if ov.redundant %}<p class="dag-note">Also proved directly, though {{ "it follows" if ov.redundant|length == 1 else "they follow" }} from the arrows: {% for t in ov.redundant %}{{ site.theorem_ref(t, root) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+{% if ov.redundant %}<p class="dag-note">Also proved directly, though {{ "it follows" if ov.redundant|length == 1 else "they follow" }} from the implications shown: {% for t in ov.redundant %}{{ site.theorem_ref(t, root) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
 <details class="dag-list">
-  <summary>Show these implications as a list</summary>
-  <ul class="theorems">{% for t in ov.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>
+  <summary>Show the arrows of the diagrams as a list</summary>
+  <ul class="theorems">{% for d in ov.diagrams %}{% for t in d.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}{% endfor %}</ul>
 </details>
 </section>
 {% endif %}

@@ -790,6 +790,9 @@ class PropertyGroup:
     id: str
     name: str
     properties: tuple[str, ...]
+    #: the study or earlier group whose diagram of implications on the properties index this
+    #: group's properties join (``None``: a diagram of their own)
+    diagram: str | None = None
 
 
 @dataclass
@@ -1605,12 +1608,15 @@ def _load_property_order(c: Content) -> None:
 
 PROPERTY_GROUPS_FILE = "property-groups.yaml"
 PROPERTY_GROUP_KEYS = frozenset({"id", "name", "properties"})
+PROPERTY_GROUP_OPTIONAL_KEYS = frozenset({"diagram"})
 
 
 def _load_property_groups(c: Content) -> None:
     """``content/property-groups.yaml``: named groups of main properties, for the main properties no
-    study lists (optional). Each entry is ``{id, name, properties}``; ids are kebab-case and
-    distinct, names non-empty, and each property a main property listed in at most one group."""
+    study lists (optional). Each entry is ``{id, name, properties, diagram?}``; ids are kebab-case
+    and distinct, names non-empty, each property a main property listed in at most one group, and
+    ``diagram`` (the diagram of implications on the properties index that the group joins) a study
+    id or the id of an earlier group."""
     path = c.root / PROPERTY_GROUPS_FILE
     if not path.is_file():
         return
@@ -1626,7 +1632,9 @@ def _load_property_groups(c: Content) -> None:
     placed: dict[str, str] = {}
     main = c.main_properties
     for e in raw:
-        if (not isinstance(e, dict) or set(e) != PROPERTY_GROUP_KEYS or not isinstance(e.get("id"), str)
+        if (not isinstance(e, dict) or not PROPERTY_GROUP_KEYS <= set(e)
+                or not set(e) <= PROPERTY_GROUP_KEYS | PROPERTY_GROUP_OPTIONAL_KEYS
+                or not isinstance(e.get("id"), str)
                 or not isinstance(e.get("name"), str) or not e["name"].strip()
                 or not isinstance(e.get("properties"), list) or not e["properties"]
                 or not all(isinstance(x, str) for x in e["properties"])):
@@ -1637,6 +1645,12 @@ def _load_property_groups(c: Content) -> None:
         if not ID_RE.match(gid) or gid in seen_ids:
             c.problems.append(f"{PROPERTY_GROUPS_FILE}: group id {gid!r} is not a fresh kebab-case id")
             continue
+        diagram = e.get("diagram")
+        if diagram is not None and (not isinstance(diagram, str)
+                                    or (diagram not in c.slices and diagram not in seen_ids)):
+            c.problems.append(f"{PROPERTY_GROUPS_FILE}: {gid}: diagram {diagram!r} is neither a study nor an "
+                              "earlier group")
+            diagram = None
         seen_ids.add(gid)
         ok = True
         for p in e["properties"]:
@@ -1649,7 +1663,7 @@ def _load_property_groups(c: Content) -> None:
             else:
                 placed[p] = gid
         if ok:
-            c.property_groups.append(PropertyGroup(gid, e["name"].strip(), tuple(e["properties"])))
+            c.property_groups.append(PropertyGroup(gid, e["name"].strip(), tuple(e["properties"]), diagram))
 
 
 CONSISTENCY_FILE = "consistency.yaml"
