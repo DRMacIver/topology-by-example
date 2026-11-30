@@ -23,13 +23,12 @@ connected. Its images under the two continuous projections are connected, so eac
 has at most one point. Since $A$ lies in the product of these two images, it has
 at most one point.
 
-*If $X \times Y$ is totally disconnected.* Choose $y_0 \in Y$, which is possible
-since $Y$ is nonempty. The map $e(x) = (x, y_0)$ is an
+*If $X \times Y$ is totally disconnected.* Since $Y$ is nonempty, we may choose $y_0 \in Y$. The map $e(x) = (x, y_0)$ is an
 [embedding of $X$ in $X \times Y$](first-factor-embeds-in-product.md). If
 $A \subseteq X$ is connected, then $e(A)$ is connected, being a continuous image,
 so it has at most one point, and so does $A$, since $e$ is injective. In the same
 way, a point $x_0$ of the nonempty space $X$ gives an
-[embedding $y \mapsto (x_0, y)$ of $Y$](second-factor-embeds-in-product.md), and
+[embedding $y \mapsto (x_0, y)$ of $Y$ in $X \times Y$](second-factor-embeds-in-product.md), and
 $Y$ is totally disconnected. $\blacksquare$
 
 The hypothesis that both spaces are nonempty is needed for the second direction

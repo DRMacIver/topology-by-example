@@ -23,8 +23,7 @@ of $y$. Then $M \times M'$ is a neighbourhood of $(x, y)$ lying in $N$, and it i
 path connected: paths in $M$ and in $M'$, taken as the two coordinates, give a
 path in $M \times M'$ between any two of its points.
 
-*If $X \times Y$ is locally path connected.* Let $N$ be a neighbourhood of
-$x \in X$, and choose $y \in Y$, which is possible since $Y$ is nonempty. Then
+*If $X \times Y$ is locally path connected.* Since $Y$ is nonempty, we may choose $y \in Y$. Let $N$ be a neighbourhood of $x \in X$. Then
 $N \times Y$ is a neighbourhood of $(x, y)$, so it contains a path connected
 neighbourhood $M$ of $(x, y)$, and $M$ contains an open box $U \times V \ni (x, y)$.
 The image of $M$ under the continuous projection to $X$ is path connected, since
