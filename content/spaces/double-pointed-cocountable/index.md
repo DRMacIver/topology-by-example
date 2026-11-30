@@ -36,5 +36,8 @@ One property does change. The cocountable topology is not limit point compact, s
 countably infinite set is closed and has no limit point. In the doubled space, a set
 containing a point $(x, 0)$ has $(x, 1)$ as a limit point, and the other way round, so
 every nonempty set has a limit point and the space is limit point compact. It is not
-countably compact, since the cocountable topology on $X$ is not. So limit point
-compactness and countable compactness, which agree for T₁ spaces, differ here.
+countably compact: for distinct points $a_0, a_1, \dots$ of $X$, the open sets
+$U_n = (X \setminus \{a_m : m \ge n\}) \times \{0, 1\}$ increase with $n$ and cover
+the space, but $U_n$ misses $(a_n, 0)$, so no finitely many of them cover it. Since
+[limit point compact T₁ spaces are countably compact](../../theorems/t1-limit-point-compact-implies-countably-compact.md),
+this can only happen in a space that is not T₁.

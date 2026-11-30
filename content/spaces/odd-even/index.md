@@ -23,7 +23,9 @@ The **odd–even topology** is the product $\mathbb{N} \times \{0, 1\}$ of the
 $U \times \{0, 1\}$ with $U \subseteq \mathbb{N}$. The bijection $(k, b) \mapsto 2k + b$
 gives the space its name: it is
 [homeomorphic to the topology on $\mathbb{N}$](results/pairs.md) whose open sets are the
-unions of pairs $\{2k, 2k + 1\}$.
+unions of pairs $\{2k, 2k + 1\}$. Numbering from $1$ instead, the shift $n \mapsto n + 1$
+carries these pairs to the pairs $\{2k - 1, 2k\}$ of positive integers, an odd number
+and the even number after it.
 
 ## Description
 

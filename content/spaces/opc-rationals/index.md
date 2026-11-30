@@ -45,8 +45,10 @@ no rational can be separated from $\infty$ by disjoint open sets. In fact
 so the space is [strongly connected](strongly-connected.md), although it has disjoint
 nonempty open sets and so is not hyperconnected. Removing the single point $\infty$
 leaves the totally disconnected space $\mathbb{Q}$:
-[$\infty$ is a dispersion point](results/dispersion-point.md). The only regular open set
-containing $\infty$ is the whole space, so $X^*$ is [not semiregular](semiregular.md).
+[$\infty$ is a dispersion point](results/dispersion-point.md). An open set containing
+$\infty$ is dense, so the interior of its closure is the whole space: the only regular
+open set containing $\infty$ is the whole space, and $X^*$ is
+[not semiregular](semiregular.md).
 
 At $\infty$ the space is [not first countable](first-countable.md), yet it is sequentially
 compact, since

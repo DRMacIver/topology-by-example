@@ -62,24 +62,29 @@ point it is the [Sierpiński space](../../spaces/sierpinski-space/index.md), who
 open sets are $\emptyset$, the ordinary point and the whole space. Once $X$ is
 nonempty, $p$ is the only point that is not isolated, so the space is
 [almost discrete](values/almost-discrete.md): every ordinary point is open, and
-$\{p\}$ is closed but not open. It is therefore T₀ but not T₁. Once $X$ has two
-points, two ordinary points are disjoint open sets, so the space is not
-hyperconnected, though it is connected, indeed ultraconnected. The open sets
-missing $p$ are then regular open, and the space is
-[semiregular](values/semiregular.md) without being regular: the closed set
+$\{p\}$ is closed but not open. The space is T₀, since of two distinct points at
+least one is an ordinary point $x$, and the open set $\{x\}$ contains it and not the
+other; it is not T₁, since [the closure of $\{x\}$ is $\{x, p\}$](results/closure.md).
+Once $X$ has two points, two ordinary points are disjoint open sets, so the space is
+not hyperconnected, though it is connected, indeed ultraconnected. The singletons of
+ordinary points are then regular open, and together with the whole space they form a
+base, so the space is [semiregular](values/semiregular.md). It is not regular: the closed set
 $\{p\}$ and an ordinary point outside it have no disjoint neighbourhoods, since the
 only neighbourhood of $p$ is the whole space.
 
 The size of $X$ decides the rest. If $X$ is countable, the space is
-[countable](values/countable.md), and the smallest open neighbourhoods form a
-countable base. If $X$ is [uncountable](values/uncountable.md), the ordinary points
+[countable](values/countable.md), and the smallest open neighbourhoods of its
+points form a countable base, since every open set is the union of the smallest
+open neighbourhoods of its points. If $X$ is [uncountable](values/uncountable.md), the ordinary points
 are uncountably many disjoint nonempty open sets, so the space does not satisfy
 the countable chain condition and is not separable, although it is compact and
 first countable.
 
-Other authors name the two one-point extensions the opposite way round. They call
-the excluded point topology, which adds a point whose only neighbourhood is the
-whole space, the *open extension*, and they call the particular point topology,
-which adds a point lying in every nonempty open set, the *closed extension*. Here
-the particular point topology is the
-[open extension](../../operators/open-extension.md).
+Other authors name the two one-point extensions of a space the opposite way round.
+They call the construction that adds a point whose only neighbourhood is the whole
+space the *open extension*, so that an excluded point topology is the open extension
+of a discrete space, and the construction that adds a point lying in every nonempty
+open set the *closed extension*, so that a particular point topology is the closed
+extension of a discrete space. Here the name
+[open extension](../../operators/open-extension.md) is given to the second
+construction, the one that yields the particular point topologies.

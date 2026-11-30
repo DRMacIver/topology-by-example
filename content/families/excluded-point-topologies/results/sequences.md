@@ -20,4 +20,5 @@ but finitely many of its terms lie in every neighbourhood of $x$, that is, in
 $\{x\}$: exactly when $z_n = x$ for all but finitely many $n$. $\blacksquare$
 
 So a sequence of ordinary points that is not eventually constant converges to
-$p$ alone, and limits of sequences are not unique.
+$p$ alone, while the constant sequence at an ordinary point $x$ converges to both
+$x$ and $p$: limits of sequences are not unique once $X$ is nonempty.

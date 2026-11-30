@@ -29,6 +29,7 @@ $\{p, a, b\}$.
 
 Being finite, the space is compact and second countable. It is connected, indeed path
 connected and hyperconnected, but not ultraconnected: $\{a\}$ and $\{b\}$ are disjoint
-closed sets. With a single ordinary point the space is the
-[Sierpiński space](../sierpinski-space/index.md), which is ultraconnected, so three
-points is the smallest size at which this failure occurs.
+closed sets. With fewer ordinary points the space is the
+[one-point space](../one-point-space/index.md) or the
+[Sierpiński space](../sierpinski-space/index.md), both of which are ultraconnected, so
+three points is the smallest size at which this failure occurs.

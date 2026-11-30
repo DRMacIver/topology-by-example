@@ -60,10 +60,13 @@ space, which is therefore [compact](../../theorems/finite-implies-compact.md). I
 $X$ is infinite, then $X$ has
 [no accumulation point](values/not-limit-point-compact.md), so the space is not
 limit point compact, and
-[it is compact exactly when $X$ is finite](results/compact-iff-finite.md). Still,
-[every continuous real function on it is constant](../../theorems/hyperconnected-implies-strongly-connected.md).
-If $X$ is [countable](values/countable.md), the sets $\{x, p\}$ and $\{p\}$ form a
-countable base. If $X$ is [uncountable](values/uncountable.md), the open cover by
+[it is compact exactly when $X$ is finite](results/compact-iff-finite.md). Whatever
+the size of $X$,
+[every continuous real function on the space is constant](../../theorems/hyperconnected-implies-strongly-connected.md).
+If $X$ is [countable](values/countable.md), the sets $\{x, p\}$ for $x \in X$ and
+$\{p\}$ form a countable base: a nonempty open set $U$ contains $p$, so it is the
+union of $\{p\}$ and the sets $\{x, p\}$ for $x \in U \cap X$. If $X$ is
+[uncountable](values/uncountable.md), the open cover by
 the sets $\{x, p\}$ has no countable subcover, so the space is
 [not Lindelöf](values/not-lindelof.md), although $p$ is dense and the space is
 separable.

@@ -29,6 +29,7 @@ and it is [metrizable](../../theorems/discrete-implies-metrizable.md). Since it
 not connected, because
 [connected discrete spaces have at most one point](../../theorems/discrete-connected-implies-subsingleton.md).
 
-The two-point discrete space $\{0, 1\}$ is the space of truth values: its continuous
-maps from a space $Y$ are exactly the indicator functions of the sets that are both open
-and closed in $Y$. Its countable power is the [Cantor set](../cantor-set/index.md).
+The two-point discrete space $\{0, 1\}$ is the space of truth values: the continuous
+maps from a space $Y$ to it are exactly the indicator functions of the sets that are both
+open and closed in $Y$, since a map $f \colon Y \to \{0, 1\}$ is continuous exactly when
+$f^{-1}(1)$ and its complement $f^{-1}(0)$ are open. Its countable power is the [Cantor set](../cantor-set/index.md).
