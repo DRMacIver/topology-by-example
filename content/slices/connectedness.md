@@ -30,11 +30,12 @@ disconnectedness properties,
 [Hausdorff](../properties/t2.md). It determines which of the $2^{10} = 1024$
 combinations of these properties occur in a topological space.
 
-Unlike the other studies, here the examples are combined by
+Here, unlike in the other studies, examples are combined by
 [products](../operators/product.md) rather than by disjoint sums. A disjoint sum
 of two nonempty spaces is [never connected](../theorems/sum-not-connected.md),
-so sums cannot produce connected examples. But each of the ten properties holds
-of a product of two nonempty spaces exactly when it holds of both factors.
+so sums cannot produce connected examples. A product of two nonempty spaces has
+each of the ten properties exactly when both factors do, so products serve in
+their place.
 
 ## The implications
 
@@ -76,7 +77,7 @@ needed.
 ## The examples
 
 Each of the ten properties holds of the product of two nonempty spaces exactly
-when it holds of both factors: see the theorems for
+when it holds of both factors; see the theorems for
 [connected](../theorems/product-connected.md),
 [path connected](../theorems/product-path-connected.md),
 [locally connected](../theorems/product-locally-connected.md),
@@ -127,7 +128,6 @@ the combinations of the following thirteen spaces, all nonempty:
   connectedness properties and zero-dimensional, but not totally disconnected,
   not totally separated, not T₀, not T₁ and not Hausdorff.
 
-Each space page proves the values stated for it. None of the thirteen can be
-omitted: the one-point space is the only one with all ten properties, and none
-of the other twelve is obtained from the combinations of the remaining spaces in
-this way.
+None of the thirteen can be omitted: the one-point space is the only one with
+all ten properties, and the combination of properties of each of the other
+twelve is not obtained, in the way just described, from the remaining spaces.

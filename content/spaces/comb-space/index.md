@@ -17,8 +17,9 @@ forms:
 Let $T = \{0\} \cup \{1/n : n = 1, 2, 3, \dots\}$. The **comb space** is the subset
 $$C = \bigl([0, 1] \times \{0\}\bigr) \cup \bigl(T \times [0, 1]\bigr)$$
 of the plane, with the subspace topology. The segment $[0, 1] \times \{0\}$ is the
-*base*, and the segments $\{t\} \times [0, 1]$, $t \in T$, are the *teeth*; the
-tooth $\{0\} \times [0, 1]$ is the limit of the teeth $\{1/n\} \times [0, 1]$.
+*base*, and the vertical segments $\{t\} \times [0, 1]$, $t \in T$, are the
+*teeth*. The teeth $\{1/n\} \times [0, 1]$ accumulate at the tooth
+$\{0\} \times [0, 1]$.
 
 ## Description
 
@@ -31,14 +32,14 @@ and [separable metrizable spaces are second countable](../../theorems/separable-
 It is
 [path connected](path-connected.md): every point is joined to the origin by going
 down its tooth and along the base. But it is
-[not locally connected](locally-connected.md) at the points of the limit tooth
-above the base, since
+[not locally connected](locally-connected.md), at the point $(0, 1)$ for example,
+since
 [a connected set above the base lies in a single tooth](results/connected-sets-in-one-tooth.md).
 So path connectedness does not imply local connectedness, even for compact
-metrizable spaces. The comb is moreover
+metrizable spaces. The comb is also
 [contractible](results/contractible.md).
 
 Removing from the comb the points $(0, y)$ with $0 < y < 1$ leaves the *deleted
-comb* $D = C \setminus \{(0, y) : 0 < y < 1\}$, which keeps the point $(0, 1)$. It
-is [connected](results/deleted-comb-connected.md) but
+comb* $D = C \setminus \{(0, y) : 0 < y < 1\}$, in which the point $(0, 1)$ and
+the origin remain. It is [connected](results/deleted-comb-connected.md) but
 [not path connected](results/deleted-comb-not-path-connected.md).

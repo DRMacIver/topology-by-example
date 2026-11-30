@@ -4,16 +4,16 @@ status: lean
 lean: TopologyByExample.NonUrysohn.instTotallyDisconnectedSpace
 ---
 We show that every connected subset $C \subseteq X$ has at most one point. Let
-$I$ be the set of isolated points $x_{n,m}$, $y_{n,m}$. A set containing every
-point of $I$ is open, since each condition in the definition of the topology
-asks only for points of $I$ to belong to the set.
+$J$ be the set of isolated points $x_{n,m}$, $y_{n,m}$. A set containing every
+point of $J$ is open, since each condition in the definition of the topology
+asks only for points of $J$ to belong to the set.
 
 *If $C$ contains an isolated point $p$.* The set $\{p\}$ is open, and closed since
 the space is [Hausdorff](t2.md). So $C$ lies in $\{p\}$, by the theorem that
 [a preconnected set meeting a clopen set lies in it](../../theorems/preconnected-subset-clopen.md).
 
 *If $C$ contains no isolated point.* Suppose that $C$ contains two points
-$p \ne q$. The sets $U = \{p\} \cup I$ and $V = X \setminus \{p\}$ contain $I$, so
+$p \ne q$. The sets $U = \{p\} \cup I$ and $V = X \setminus \{p\}$ contain $J$, so
 they are open. Every point of $C$ is $p$ or lies in $V$, so $C \subseteq U \cup V$.
 The sets $C \cap U = \{p\}$ and $C \cap V$ are nonempty, the second containing $q$,
 and they are disjoint, since $U \cap V = I$ misses $C$. So $C$ is the union of two

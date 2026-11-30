@@ -15,10 +15,8 @@ forms:
 ## Definition
 
 The points of the space $X$ are the natural numbers $n \in \mathbb{N}$ and two
-further points $a$ and $b$, the *limits*. A set $U \subseteq X$ is open if
-
-- whenever $a \in U$, there is $N$ with $n \in U$ for all $n \ge N$;
-- whenever $b \in U$, there is $N$ with $n \in U$ for all $n \ge N$.
+further points $a$ and $b$, the *limits*. A set $U \subseteq X$ is open if, for each limit $c \in \{a, b\}$ that lies in $U$,
+there is $N$ with $n \in U$ for all $n \ge N$.
 
 These sets form a topology: the conditions are preserved by unions, and by
 intersections of two sets, taking the larger of the two values of $N$. Every
