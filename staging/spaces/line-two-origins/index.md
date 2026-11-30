@@ -1,0 +1,34 @@
+---
+name: Line with finitely many origins
+aliases: [line with two origins, 'real line with a doubled origin']
+family: lines-with-origins
+hypothesis: [finite, nontrivial]
+hypothesis_phrase: "$I$ is finite and has at least two elements"
+order: 1
+witness: {I: "Bool"}
+example: 'a two-element set $I$, the line with two origins'
+example_name: the line with two origins
+cross_ids:
+  pi-base: S000083
+construction: base
+lean:
+  module: TopologyByExample.Wip.LinesWithOrigins
+forms:
+  subject: the line with finitely many origins
+---
+## Definition
+
+The [line with origins](../../families/lines-with-origins/index.md) indexed by a finite set $I$
+with at least two elements: the real line with $0$ replaced by finitely many origins $0_i$, at
+least two. The example is the line with two origins, for $I = \{0, 1\}$.
+
+## Description
+
+The line with two origins is the simplest space that is locally homeomorphic to the real line
+but not Hausdorff: [its two origins have no disjoint neighbourhoods](../../families/lines-with-origins/results/neighbourhoods-of-origins-meet.md).
+With finitely many origins the space keeps the good global properties of the line: it is
+[second countable](../../families/lines-with-origins/values/second-countable.md),
+[locally relatively compact](../../families/lines-with-origins/values/locally-relatively-compact.md)
+and [paracompact](../../families/lines-with-origins/values/paracompact.md). So paracompactness
+and local relative compactness, even with second countability, do not give the Hausdorff
+property.
