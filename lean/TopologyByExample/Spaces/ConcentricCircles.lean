@@ -333,6 +333,9 @@ end AlexandroffDuplicate
 circle and `(y, false) ↦ (y, true)` the radial projection onto the outer circle. -/
 abbrev ConcentricCircles : Type := AlexandroffDuplicate Circle
 
+/-- The space is nonempty. -/
+instance : Nonempty ConcentricCircles := ⟨AlexandroffDuplicate.inner 1⟩
+
 namespace ConcentricCircles
 
 open AlexandroffDuplicate

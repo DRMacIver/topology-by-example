@@ -56,6 +56,9 @@ abbrev Free : Type := {F : Ultrafilter ℕ // (F : Filter ℕ) ≤ cofinite}
 /-- A natural number, as a point of the space. -/
 def nat (n : ℕ) : StrongUltrafilter := Sum.inl n
 
+/-- The space is nonempty. -/
+instance : Nonempty StrongUltrafilter := ⟨nat 0⟩
+
 /-- A free ultrafilter, as a point of the space. -/
 def free (F : Free) : StrongUltrafilter := Sum.inr F
 

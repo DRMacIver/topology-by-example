@@ -61,6 +61,9 @@ namespace AlexandroffSquare
 /-- The point `(x, y)`. -/
 def mk (x y : unitInterval) : AlexandroffSquare := (x, y)
 
+/-- The Alexandroff square is nonempty. -/
+instance : Nonempty AlexandroffSquare := ⟨mk 0 0⟩
+
 /-- The first coordinate. -/
 def fst (p : AlexandroffSquare) : unitInterval := Prod.fst (α := unitInterval) p
 

@@ -36,7 +36,7 @@ disagreements.</p>
   {% set other = site.other_differences() %}
   {% if other %}
   <h3>Differences in the theory of a slice</h3>
-  <ul>{% for d in other %}<li>{{ d.slice }} — {{ d.source }}, {{ d.kind }} {{ d.subject }}: ours {{ d.ours }}; theirs {{ d.theirs }}{% if d.note %}. {{ d.note }}{% endif %}</li>{% endfor %}</ul>
+  <ul>{% for d in other %}<li>{{ d.slice }} — {{ d.source }}, {{ d.kind }} {{ d.subject }}: ours {{ d.ours }}{% if d.theirs is not none %}; theirs {{ d.theirs }}{% endif %}{% if d.note %}. {{ d.note }}{% endif %}</li>{% endfor %}</ul>
   {% endif %}
 </section>
 

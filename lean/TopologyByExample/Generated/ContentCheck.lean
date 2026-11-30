@@ -11471,7 +11471,7 @@ assert_standard_axioms TopologyByExample.RadialPlane.continuous_toPlane
 -- Result radial-plane/finite-on-lines-closed-discrete: A set meeting every line in finitely many points is closed and discrete
 noncomputable example := @TopologyByExample.RadialPlane.isClosed_isDiscrete_of_finite_line
 assert_standard_axioms TopologyByExample.RadialPlane.isClosed_isDiscrete_of_finite_line
--- Result radial-plane/circle-closed-discrete: The unit circle is closed, discrete, of cardinality continuum
+-- Result radial-plane/circle-closed-discrete: The unit circle is closed, discrete, of cardinality at least continuum
 noncomputable example := @TopologyByExample.RadialPlane.isClosed_isDiscrete_mk_circle
 assert_standard_axioms TopologyByExample.RadialPlane.isClosed_isDiscrete_mk_circle
 -- Result rational-extension-plane/closure-of-rational-points: The closure of the rational points of a set
@@ -11681,6 +11681,9 @@ assert_standard_axioms TopologyByExample.WheelDetachedSpokes.isNowhereDense_spok
 -- Condition nonempty of alexandroff-plank
 example : Nonempty TopologyByExample.AlexandroffPlank :=
     inferInstance
+-- Condition nonempty of alexandroff-square
+example : Nonempty TopologyByExample.AlexandroffSquare :=
+    inferInstance
 -- Condition nonempty of altered-long-ray
 example : Nonempty TopologyByExample.AlteredLongRay :=
     inferInstance
@@ -11735,6 +11738,9 @@ example : Nonempty TopologyByExample.CombSpace :=
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
     inferInstance
+-- Condition nonempty of concentric-circles
+example : Nonempty TopologyByExample.ConcentricCircles :=
+    inferInstance
 -- Condition nonempty of cone-lexicographic-square
 example : Nonempty TopologyByExample.ConeLexicographicSquare :=
     inferInstance
@@ -11744,6 +11750,9 @@ example : Nonempty (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) 
 -- Condition nonempty of countable-bouquet-of-circles
 example : Nonempty TopologyByExample.CountableBouquet :=
     inferInstance
+-- Condition nonempty of countable-complement-extension
+example : Nonempty TopologyByExample.CountableComplementExtension :=
+    inferInstance
 -- Condition nonempty of deleted-diameter
 example : Nonempty TopologyByExample.DeletedDiameter :=
     inferInstance
@@ -11752,6 +11761,9 @@ example : Nonempty TopologyByExample.DeletedDieudonnePlank :=
     inferInstance
 -- Condition nonempty of deleted-radius
 example : Nonempty TopologyByExample.DeletedRadius :=
+    inferInstance
+-- Condition nonempty of deleted-sequence-of-intervals
+example : Nonempty TopologyByExample.DeletedSequenceOfIntervals :=
     inferInstance
 -- Condition nonempty of deleted-tychonoff-plank
 example : Nonempty TopologyByExample.DeletedTychonoffPlank :=
@@ -11825,6 +11837,9 @@ example : Nonempty TopologyByExample.IrrationalSlope :=
 -- Condition nonempty of irregular-lattice
 example : Nonempty TopologyByExample.IrregularLattice :=
     ⟨TopologyByExample.IrregularLattice.corner⟩
+-- Condition nonempty of katetov-subspace
+example : Nonempty (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
+    inferInstance
 -- Condition nonempty of khalimsky-line
 example : Nonempty TopologyByExample.KhalimskyLine :=
     inferInstance
@@ -11990,6 +12005,9 @@ example : Nonempty TopologyByExample.RealProjectivePlane :=
 -- Condition nontrivial of real-projective-plane
 example : Nontrivial TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.nontrivial
+-- Condition nonempty of reals-cocountable-point
+example : Nonempty TopologyByExample.RealsCocountablePoint :=
+    inferInstance
 -- Condition nonempty of scott-arens-square
 example : Nonempty TopologyByExample.ScottArensSquare :=
     ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ScottArensSquare.isArensSet.left_mem⟩⟩
@@ -12011,6 +12029,12 @@ example : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- Condition nontrivial of sphere
 example : Nontrivial (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nontrivial
+-- Condition nonempty of strong-parallel-line
+example : Nonempty TopologyByExample.StrongParallelLine :=
+    inferInstance
+-- Condition nonempty of strong-ultrafilter
+example : Nonempty TopologyByExample.StrongUltrafilter :=
+    inferInstance
 -- Condition nonempty of telophase
 example : Nonempty TopologyByExample.Telophase :=
     inferInstance

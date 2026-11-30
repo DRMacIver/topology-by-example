@@ -473,7 +473,7 @@ class CheckResult:
 
 def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR, with_sources: bool = True) -> CheckResult:
     """The full content check on a copy of the content with the staged space added."""
-    from .content import grid, grid_problems, load_references
+    from .content import WIP_MODULE_PROBLEM, grid, grid_problems, load_references
     from .slices import run_check
 
     src = Path(staging) / sid
@@ -530,6 +530,9 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
                 res.elsewhere.append(theory.label(rel) + x[len(rel):])
             elif x.startswith("unpinned difference") and mine.search(x):
                 res.to_pin.append(x)
+            elif WIP_MODULE_PROBLEM in x and mine.search(x):
+                # expected while staged: the integrator moves the Lean file and renames the module
+                res.info.append(f"at integration, name the module's final place: {x}")
             elif mine.search(x):
                 res.blocking.append(x)
             else:

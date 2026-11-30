@@ -2614,6 +2614,28 @@ def _axiom_refs(c: Content, refs: Iterable[str], where: str, problems: list[str]
             problems.append(f"{where}: axiom {a!r} is not in content/axioms/")
 
 
+#: the end of the problem :func:`lean_module_problems` reports for a module under ``Wip/`` (a staged
+#: space's module until it is integrated: the staging check reports it as a step for the integrator)
+WIP_MODULE_PROBLEM = "is in the holding directory Wip/, which the library does not build"
+
+
+def lean_module_problems(where: str, module: object, lean_dir: Path | None = None) -> list[str]:
+    """A ``lean.module`` of our own library (``TopologyByExample.…``) must name an existing file
+    under ``lean/TopologyByExample/``, outside the holding directory ``Wip/`` (which ``lake build``
+    does not build). Other modules (Mathlib's, a fixture's) are not checked here."""
+    if not isinstance(module, str) or not module.startswith("TopologyByExample."):
+        return []
+    if lean_dir is None:
+        from .mathlib_crosswalk import LEAN_DIR as lean_dir
+    parts = module.split(".")
+    if "Wip" in parts[1:]:
+        return [f"{where}: Lean module {module} {WIP_MODULE_PROBLEM}"]
+    path = lean_dir.joinpath(*parts).with_suffix(".lean")
+    if not path.is_file():
+        return [f"{where}: Lean module {module} not found (no file {'/'.join(parts)}.lean under lean/)"]
+    return []
+
+
 def _status_problems(where: str, status: str | None, lean: str | None, proof: str | None, problems: list[str]) -> None:
     if status not in STATUSES:
         problems.append(f"{where}: status {status!r} is not one of {', '.join(STATUSES)}")
@@ -2817,6 +2839,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     for sid, sp in c.spaces.items():
         where = rel(sp.path)
         _axiom_refs(c, sp.requires, where, problems)
+        if sp.lean:
+            problems += lean_module_problems(where, sp.lean.get("module"))
         for cid, sc in sp.conditions.items():
             if cid not in c.conditions:
                 problems.append(f"{where}: condition {cid!r} is not in content/{CONDITIONS_FILE}")
@@ -3176,6 +3200,8 @@ def family_problems(c: Content, refs: References | None = None) -> list[str]:
     for fid, f in c.families.items():
         where = rel(f.path)
         params = family_parameters(f)
+        if f.lean is not None:
+            out += lean_module_problems(where, f.lean.get("module"))
         if f.lean is not None and not params:
             out.append(f"{where}: lean.binders names no explicit parameter ((name : Type ...))")
         for cid, fc in f.conditions.items():

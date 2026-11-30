@@ -4,6 +4,8 @@ aliases: [Katětov's non-normal subspace of βℕ]
 cross_ids:
   pi-base: S000216
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)"
   module: TopologyByExample.Spaces.KatetovSubspace

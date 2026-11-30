@@ -1,5 +1,5 @@
 ---
-name: The unit circle is closed, discrete, of cardinality continuum
+name: The unit circle is closed, discrete, of cardinality at least continuum
 status: lean
 lean: TopologyByExample.RadialPlane.isClosed_isDiscrete_mk_circle
 order: 4

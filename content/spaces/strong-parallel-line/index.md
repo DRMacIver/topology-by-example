@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [96]
   pi-base: S000094
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.StrongParallelLine"
   module: TopologyByExample.Spaces.StrongParallelLine

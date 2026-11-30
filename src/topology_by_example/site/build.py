@@ -2486,8 +2486,11 @@ class Site:
                                    "value": v["value"],
                                    "detail": "; ".join(f"{self.chart_label(edition, k, int(num), p.cross_ids.get('steen-seebach'))}: {m or 'blank'}"
                                                        for k, m in sorted(marks.items()))})
+            note = self.src.pinned_notes.get(f"{cell.space}/{cell.property}")
+            # the notes are one paragraph each, with TeX between dollars: typeset like a name
             out.append({"cell": cell, "claims": claims,
-                        "note": self.src.pinned_notes.get(f"{cell.space}/{cell.property}")})
+                        "note": self.renderer.inline(note, f"pinned note {cell.space}/{cell.property}")
+                        if note else note})
         return out
 
     def other_differences(self) -> list[dict]:

@@ -63,5 +63,8 @@ below $\omega_1$. In a [fortissimo space](../families/fortissimo-spaces/index.md
 set, with $p$ the added point: each neighbourhood of $p$ omits countably many points, so countably
 many omit countably many in all. In a [Fort space](../families/fort-spaces/index.md) on an
 uncountable set, with $p$ the added point: each neighbourhood of $p$ omits finitely many points.
-With $Y = [0, \omega]$ and $q = \omega$ these give the deleted Tychonoff, Dieudonné and Thomas
-planks.
+With $Y = [0, \omega]$ and $q = \omega$ they give, in turn, the
+[deleted Tychonoff plank](../spaces/deleted-tychonoff-plank/index.md), the
+[deleted Dieudonné plank](../spaces/deleted-dieudonne-plank/index.md) (from the fortissimo space on
+$\omega_1$) and the [Thomas plank](../spaces/thomas-plank/index.md) (from the Fort space on
+$\mathbb{R}$), each the product with its corner removed.

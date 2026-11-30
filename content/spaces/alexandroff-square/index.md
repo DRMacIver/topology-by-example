@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [101]
   pi-base: S000099
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.AlexandroffSquare"
   module: TopologyByExample.Spaces.AlexandroffSquare

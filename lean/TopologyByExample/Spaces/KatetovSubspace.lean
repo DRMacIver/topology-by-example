@@ -169,6 +169,9 @@ abbrev _root_.TopologyByExample.KatetovSubspace (v : Ultrafilter ℕ) : Type := 
 /-- The principal ultrafilter of `k`, as a point of the space. -/
 def nat (v : Ultrafilter ℕ) (k : ℕ) : KatetovSubspace v := ⟨pure k, Or.inl ⟨k, rfl⟩⟩
 
+/-- The space is nonempty. -/
+instance (v : Ultrafilter ℕ) : Nonempty (KatetovSubspace v) := ⟨nat v 0⟩
+
 /-- A point of the space is principal or of the form `point v r` with `r` irrational. -/
 theorem mem_katetovSet {u : Ultrafilter ℕ} :
     u ∈ katetovSet v ↔ (∃ k, u = pure k) ∨ ∃ r, Irrational r ∧ point v r = u := by

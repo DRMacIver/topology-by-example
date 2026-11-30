@@ -71,6 +71,9 @@ def ofReal : ℝ → RealsCocountablePoint := Option.some
 /-- The extra point `∞` of the space. -/
 def infty : RealsCocountablePoint := Option.none
 
+/-- The space is nonempty. -/
+instance : Nonempty RealsCocountablePoint := ⟨infty⟩
+
 theorem ofReal_injective : Function.Injective ofReal := Option.some_injective ℝ
 
 theorem ofReal_ne_infty (x : ℝ) : ofReal x ≠ infty := Option.some_ne_none x

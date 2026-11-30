@@ -203,6 +203,9 @@ def lower (x : unitInterval) (hx : 0 < x) : StrongParallelLine :=
 def upper (x : unitInterval) (hx : x < 1) : StrongParallelLine :=
   toDoubleArrow.symm (DoubleArrow.upper x hx)
 
+/-- The strong parallel line is nonempty. -/
+instance : Nonempty StrongParallelLine := ⟨upper 0 zero_lt_one⟩
+
 /-- Every point is a point `(x, 0)` of the lower line or a point `(x, 1)` of the upper line. -/
 @[elab_as_elim]
 theorem induction {motive : StrongParallelLine → Prop} (lower : ∀ x hx, motive (lower x hx))

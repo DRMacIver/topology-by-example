@@ -74,6 +74,9 @@ namespace CountableComplementExtension
 /-- The identity map from the space to `ℝ`. -/
 def toReal : CountableComplementExtension ≃ ℝ := Equiv.refl ℝ
 
+/-- The space is nonempty. -/
+instance : Nonempty CountableComplementExtension := ⟨toReal.symm 0⟩
+
 /-- The countable complement extension topology: the join of the usual and the cocountable
 topologies (their infimum in Mathlib's order on topologies). -/
 instance : TopologicalSpace CountableComplementExtension :=

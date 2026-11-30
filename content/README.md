@@ -614,7 +614,8 @@ its progress at any time. From start to finish:
 5. **Promote.** `uv run tools/new_space.py <id> --promote` repeats the check and, if the space is
    complete apart from the differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
    Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`
-   and names its module in the space's `lean.module`, `lean/TopologyByExample.lean` and
+   and names its module in the space's `lean.module` (`content check` reports a `lean.module` of ours that is
+   under `Wip/` or names no file; `--check` lists it as a step for the integrator), `lean/TopologyByExample.lean` and
    `lean/README.md`; runs `uv run tools/gen_content_check.py` and `lake build`; pins the space's
    source differences in `data/crosswalks/content--sources/differences.yaml` with notes; runs
    `content check`.

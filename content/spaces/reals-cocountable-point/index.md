@@ -4,6 +4,8 @@ aliases: [real line extended by a point with cocountable neighbourhoods]
 cross_ids:
   pi-base: S000140
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.RealsCocountablePoint"
   module: TopologyByExample.Spaces.RealsCocountablePoint

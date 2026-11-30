@@ -9,7 +9,7 @@ import pytest
 
 from topology_by_example import remaining as R
 from topology_by_example import staging as S
-from topology_by_example.content import evaluate, load_content, load_staged_spaces, space_row
+from topology_by_example.content import evaluate, load_content, load_staged_spaces, space_row, validate_content
 from topology_by_example.frontier import Sources
 from topology_by_example.merged import merged_view
 from topology_by_example.pibase import load_pibase
@@ -199,9 +199,15 @@ def test_scaffold_check_promote(content, tmp_path):
         write(d / f"{pid}.md", f"---\nvalue: {v}\nstatus: proved\n---\nToy value.\n")
     res = S.check("toy-new", content=content, staging=staging, with_sources=False)
     assert res.promotable, (res.blocking, res.open_cells)
+    # the module under Wip/ is a step for the integrator, not a problem with the staged space ...
+    assert any("TopologyByExample.Wip.ToyNew" in x and x.startswith("at integration") for x in res.info)
     dest = S.promote("toy-new", staging=staging, content=content, use_git=False)
     assert dest == content / "spaces" / "toy-new" and not d.exists()
-    assert "toy-new" in load_content(content).spaces
+    c = load_content(content)
+    assert "toy-new" in c.spaces
+    # ... but once promoted, the content check reports it until the module is renamed
+    assert any("Lean module TopologyByExample.Wip.ToyNew is in the holding directory Wip/" in x
+               for x in validate_content(c))
 
 
 def test_new_space_cli_refuses_bad_ids(content, tmp_path):

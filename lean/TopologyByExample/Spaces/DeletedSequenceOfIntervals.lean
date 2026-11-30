@@ -156,6 +156,9 @@ theorem isClosed_insert_zero_aSet : IsClosed (insert 0 aSet) := by
 /-- The identity map from the space to `ℝ`. -/
 def toReal : DeletedSequenceOfIntervals ≃ ℝ := Equiv.refl ℝ
 
+/-- The space is nonempty. -/
+instance : Nonempty DeletedSequenceOfIntervals := ⟨toReal.symm 0⟩
+
 /-- The deleted sequence of intervals topology: the coarsest topology finer than the usual one in
 which `ℝ \ A` is open. -/
 instance : TopologicalSpace DeletedSequenceOfIntervals :=

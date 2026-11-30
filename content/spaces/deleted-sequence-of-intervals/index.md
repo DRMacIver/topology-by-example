@@ -4,6 +4,8 @@ aliases: [deleted sequence of intervals]
 cross_ids:
   pi-base: S000206
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.DeletedSequenceOfIntervals"
   module: TopologyByExample.Spaces.DeletedSequenceOfIntervals

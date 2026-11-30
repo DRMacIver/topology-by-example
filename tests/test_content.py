@@ -24,6 +24,7 @@ from topology_by_example.content import (
     grid_problems,
     grid_totals,
     iter_records,
+    lean_module_problems,
     load_content,
     parse_expr,
     propagate,
@@ -494,6 +495,23 @@ def test_slice_lean_field_needs_lean_modules(copy):
     r = status_rollup(c, c.slices["toy"])
     assert r["algorithm"] == {"status": "lean", "module": "TopologyByExample.Slices.NoSuch",
                               "correctness": "A.c", "completeness": "A.d"}
+
+
+def test_space_lean_module_must_exist_outside_wip(copy, tmp_path):
+    idx = copy / "spaces" / "s110" / "index.md"
+    text = idx.read_text()
+    idx.write_text(text.replace("lean: null", "lean: {type: Toy, module: TopologyByExample.Wip.NoSuch}"))
+    probs = "\n".join(validate_content(load_content(copy)))
+    assert "Lean module TopologyByExample.Wip.NoSuch is in the holding directory Wip/" in probs
+    idx.write_text(text.replace("lean: null", "lean: {type: Toy, module: TopologyByExample.Spaces.NoSuch}"))
+    probs = "\n".join(validate_content(load_content(copy)))
+    assert "Lean module TopologyByExample.Spaces.NoSuch not found" in probs
+    # an existing module of our library passes; other libraries' modules are not checked here
+    (tmp_path / "TopologyByExample" / "Spaces").mkdir(parents=True)
+    (tmp_path / "TopologyByExample" / "Spaces" / "Here.lean").write_text("")
+    assert lean_module_problems("x", "TopologyByExample.Spaces.Here", tmp_path) == []
+    assert lean_module_problems("x", "Mathlib.Topology.NoSuch", tmp_path) == []
+    assert lean_module_problems("x", "Toy", tmp_path) == []
 
 
 def test_compare_pinned():

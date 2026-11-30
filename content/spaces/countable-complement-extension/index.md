@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [63]
   pi-base: S000055
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.CountableComplementExtension"
   module: TopologyByExample.Spaces.CountableComplementExtension

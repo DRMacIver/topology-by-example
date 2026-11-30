@@ -5,6 +5,8 @@ cross_ids:
   steen-seebach: [113]
   pi-base: S000110
 construction: base
+conditions:
+  - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: "TopologyByExample.StrongUltrafilter"
   module: TopologyByExample.Spaces.StrongUltrafilter

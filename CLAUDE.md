@@ -328,7 +328,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   main properties that no study lists, for the grid and the properties index. `space-groups.yaml` names
   groups of spaces (`{id, name, spaces}`, in reading order, basics first; an entry is a space or a family, which
   stands for its members in `order`; a member is never listed alone, an entry at most once): they order and head the
-  grid's rows and the spaces index, and spaces in no group follow under "Other spaces". Fifteen groups at present.
+  grid's rows and the spaces index, and spaces in no group follow under "Other spaces". Twenty-two groups at present.
 
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
   directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
