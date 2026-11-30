@@ -1229,12 +1229,53 @@ def _load_consistency(c: Content) -> None:
             c.problems.append(f"{CONSISTENCY_FILE}: {exc}")
 
 
+def _rel(path: Path, root: Path) -> Path:
+    """``path`` relative to the content root, or, for a staged space (outside it), to the
+    repository root (``staging/spaces/<id>/...``)."""
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        try:
+            return path.resolve().relative_to(REPO_ROOT)
+        except ValueError:
+            return path
+
+
+#: Where spaces are prepared before they join ``content/`` (``tools/new_space.py``): one directory
+#: per space, laid out exactly like ``content/spaces/<id>/``. The loader never reads it; tools that
+#: report on a staged space load it on top of the content with :func:`load_staged_spaces`.
+STAGING_DIR = REPO_ROOT / "staging" / "spaces"
+
+
+def load_staged_spaces(c: Content, ids: Iterable[str] | None = None, staging: Path | str = STAGING_DIR) -> list[str]:
+    """Load staged spaces (``staging/spaces/<id>/``, laid out like ``content/spaces/<id>/``) into
+    ``c`` in place, as if they were in ``content/``: all of them, or those in ``ids``. Returns the
+    ids loaded; problems go to ``c.problems`` as usual (a staged id that is already a content space
+    is a problem). Derived rows are recomputed afterwards."""
+    staging = Path(staging)
+    wanted = None if ids is None else set(ids)
+    loaded = []
+    if staging.is_dir():
+        for d in sorted(p for p in staging.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            if wanted is not None and d.name not in wanted:
+                continue
+            if d.name in c.spaces:
+                c.problems.append(f"{_rel(d, c.root)}: a staged space has the id of a space in content/")
+                continue
+            _load_space(c, d)
+            if d.name in c.spaces:
+                loaded.append(d.name)
+    c._rows.clear()
+    c._induced = None
+    return loaded
+
+
 def _load_space(c: Content, d: Path) -> None:
     root = c.root
     index = d / "index.md"
     sid = d.name
     if not index.is_file():
-        c.problems.append(f"{d.relative_to(root)}: no index.md")
+        c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     try:
         meta, body = split_front_matter(index.read_text(encoding="utf-8"))
@@ -1264,13 +1305,13 @@ def _load_space(c: Content, d: Path) -> None:
                    operator, args, _str_list(meta, "requires"), lean, body, index,
                    references=_references(meta), conditions=conds, subject=_space_subject(meta))
     except _Bad as exc:
-        c.problems.append(f"{index.relative_to(root)}: {exc}")
+        c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.spaces[sid] = sp
     for path in sorted(d.glob("*.md")):
         if path.name == "index.md":
             continue
-        rel = path.relative_to(root)
+        rel = _rel(path, root)
         try:
             meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
             _check_keys(meta, VALUE_KEYS)
@@ -1311,7 +1352,7 @@ def _load_space(c: Content, d: Path) -> None:
             c.problems.append(f"{rel}: {exc}")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
         if sub.name != RESULTS_DIR:
-            c.problems.append(f"{sub.relative_to(root)}: a space directory holds only value files and {RESULTS_DIR}/")
+            c.problems.append(f"{_rel(sub, root)}: a space directory holds only value files and {RESULTS_DIR}/")
     _load_results(c, sp, d / RESULTS_DIR)
 
 
@@ -1321,7 +1362,7 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
         return
     found: list[SpaceResult] = []
     for path in sorted(p for p in d.iterdir() if not p.name.startswith(".")):
-        rel = path.relative_to(c.root)
+        rel = _rel(path, c.root)
         if path.is_dir() or path.suffix != ".md":
             c.problems.append(f"{rel}: {RESULTS_DIR}/ holds only result files <id>.md")
             continue
@@ -1921,7 +1962,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     where given."""
     refs = refs or References()
     problems = list(c.problems)
-    rel = lambda p: str(p.relative_to(c.root))  # noqa: E731
+    rel = lambda p: str(_rel(p, c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),

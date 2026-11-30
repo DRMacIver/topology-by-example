@@ -1,0 +1,229 @@
+"""The "what remains" report, the theory-gap report and the staging workflow, on the synthetic
+fixtures (tests/fixtures/content, tests/fixtures/pibase, tests/fixtures/toy); and a smoke test of
+the reports on the real data that pins nothing volatile."""
+
+import shutil
+from pathlib import Path
+
+import pytest
+
+from topology_by_example import remaining as R
+from topology_by_example import staging as S
+from topology_by_example.content import evaluate, load_content, load_staged_spaces, space_row
+from topology_by_example.frontier import Sources
+from topology_by_example.merged import merged_view
+from topology_by_example.pibase import load_pibase
+from topology_by_example.sources import load_source
+
+FIXTURES = Path(__file__).parent / "fixtures"
+
+
+def write(path: Path, text: str) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def cross(root: Path, pid: str, xids: str) -> None:
+    p = root / "properties" / f"{pid}.md"
+    p.write_text(p.read_text().replace("---\nname:", f"---\ncross_ids: {xids}\nname:", 1))
+
+
+@pytest.fixture
+def content(tmp_path) -> Path:
+    """The toy content with alpha, beta, gamma mapped to the toy π-Base's P4 (smooth), P1 (wobbly)
+    and P2 (sticky), and beta, gamma to the toy book's wobbly and sticky. The toy π-Base has
+    T1 (very sticky => sticky), T2 (wobbly and sticky => smooth: beta and gamma => alpha, which we
+    lack) and T3 (smooth => wobbly: our alpha => beta)."""
+    root = tmp_path / "content"
+    shutil.copytree(FIXTURES / "content", root)
+    cross(root, "alpha", "{pi-base: P000004}")
+    cross(root, "beta", "{pi-base: P000001, steen-seebach: wobbly}")
+    cross(root, "gamma", "{pi-base: P000002, steen-seebach: sticky}")
+    return root
+
+
+def toy_sources() -> Sources:
+    book = load_source(FIXTURES / "toy")
+    return Sources(
+        pibase=load_pibase(FIXTURES / "pibase"),
+        book={(m.space, m.property): m for m in merged_view(book)},
+        book_names={s.number: s.name for s in book.spaces},
+        book_to_pibase={1: ("S000001",), 2: ("S000002",), 3: ("S000003", "S000005")},
+    )
+
+
+def report(root: Path, target, status: str = "claimed"):
+    c = load_content(root)
+    idx = R.SourceIndex.build(c, toy_sources())
+    (rep,) = R.build_reports(c, idx, [target], status, R.DEFAULT_CONDITIONS)
+    return c, idx, rep
+
+
+# ---------------------------------------------------------------------------
+# Propagation
+
+
+def test_space_theory_propagates_and_detects_conflicts():
+    th = R.SpaceTheory([("t1", [("a", False), ("b", True)]),   # a => b
+                        ("t2", [("b", False), ("c", False), ("d", True)]),  # b, c => d
+                        ("t3", [("e", False)])])  # not e
+    vals, bad = th.closure({"a": True, "c": True})
+    assert bad is None and vals == {"a": True, "b": True, "c": True, "d": True, "e": False}
+    vals, bad = th.closure({"d": False, "c": True})  # contrapositive through t2 then t1
+    assert bad is None and vals["b"] is False and vals["a"] is False
+    _, bad = th.closure({"a": True, "c": True, "d": False})
+    assert bad in ("t1", "t2")
+    # extra clauses join the propagation
+    vals, bad = th.closure({"x": True}, [("t4", [("x", False), ("a", True)])])
+    assert bad is None and "d" not in vals and vals["b"] is True
+
+
+# ---------------------------------------------------------------------------
+# One space
+
+
+def test_new_space_from_pibase(content):
+    target = R.new_target(toy_sources(), "S000001", None)
+    assert target.where == "new" and target.book == (1,)
+    c, idx, rep = report(content, target)
+    cells = rep.cells
+    assert [cells[p].prediction for p in ("alpha", "beta", "gamma")] == [True, True, True]
+    pb = cells["alpha"].pibase[0]
+    assert pb["asserted"] is False and pb["theorem"] == "T000002" and pb["chain"] == ["T000001", "T000002"]
+    assert cells["beta"].pibase[0]["asserted"] is True
+    assert cells["alpha"].book is None  # alpha has no book id
+    assert cells["beta"].book == [{"number": 1, "value": "has"}]
+    assert rep.settled == 0 and len(rep.to_settle) == 3
+    # alpha gives beta (alpha => beta); gamma is needed too
+    assert sorted(rep.suggestion) == [("alpha", True), ("gamma", True)]
+    nec = {n.property: n for n in rep.necessary}
+    assert set(nec) == {"alpha", "gamma"}
+    assert nec["alpha"].gap and nec["alpha"].outside == ["P000003"]
+    assert nec["alpha"].missing == ["T000001", "T000002"]
+    text = R.report_text(c, idx, rep)
+    assert "suggested values to assert (greedy, 2)" in text
+    js = R.report_json(c, rep)
+    assert js["suggestion"]["greedy"] is True and js["settled"] == 0
+
+
+def test_assumed_values_settle_cells(content):
+    target = R.new_target(toy_sources(), "S000001", None, assumed={"alpha": True})
+    _, _, rep = report(content, target)
+    assert rep.cells["alpha"].how == "assumed" and rep.cells["beta"].ours == "true"
+    assert rep.suggestion == [("gamma", True)]
+
+
+def test_refuted_predictions_are_reported(content):
+    write(content / "theorems" / "gamma-implies-alpha.md",
+          "---\nname: Gamma implies alpha\nkind: implication\nhypotheses: [gamma]\nconclusion: alpha\n"
+          "status: proved\n---\nToy.\n")
+    _, _, rep = report(content, R.new_target(toy_sources(), "S000002", None))
+    # pi-Base: S2 is sticky (gamma), not wobbly (beta), so not smooth (alpha): our gamma => alpha refutes it
+    (x,) = rep.contradictions
+    assert "gamma" in x["values"] and len(x["values"]) == 2
+    assert x["theorem"] in ("gamma-implies-alpha", "alpha-implies-beta")
+    assert rep.cells["gamma"].book == [{"number": 2, "value": "conflict"}]
+
+
+def test_content_space_disagreement(content):
+    idx_path = content / "spaces" / "s011" / "index.md"
+    idx_path.write_text(idx_path.read_text().replace("construction: base", "cross_ids: {pi-base: S000003}\n"
+                                                                            "construction: base"))
+    c = load_content(content)
+    target = R.content_target(c, "s011", "content", toy_sources())
+    _, _, rep = report(content, target)
+    assert rep.settled == 3 and not rep.to_settle
+    assert rep.disagreements == ["gamma"]  # S3 is not sticky; we say s011 is gamma
+    assert "we say true" in rep.cells["gamma"].note
+
+
+def test_construction_transfers(content):
+    c = load_content(content)
+    _, _, rep = report(content, R.content_target(c, "pair", "content", toy_sources()))
+    assert rep.construction == "sum(s110, s001)"
+    assert rep.construction_gives == space_row(c, "pair").values
+    assert rep.settled == 3
+    # a new space built by an operator, given on the command line
+    t = R.new_target(toy_sources(), None, None, "sum(top, s011)")
+    _, _, rep = report(content, t)
+    assert rep.construction == "sum(top, s011)"
+    assert rep.construction_gives == evaluate(c, ("sum", ("top", "s011"))).values
+
+
+def test_progress_and_gaps(content):
+    c = load_content(content)
+    src = toy_sources()
+    idx = R.SourceIndex.build(c, src)
+    targets = R.all_targets(c, src)
+    assert [t.sid for t in targets if t.where == "new"] == ["new-s000001", "new-s000002", "new-s000003",
+                                                            "new-s000004", "new-s000005", "new-book-4"]
+    reports = R.build_reports(c, idx, targets, "claimed", R.DEFAULT_CONDITIONS)
+    text = R.progress_text(c, idx, reports)
+    assert "not yet imported: 6 source spaces" in text
+    g = R.gap_report(c, idx, reports)
+    top = g["theorems"][0]
+    assert top["theorem"] == "T000002" and top["settles"] >= 1
+    assert top["statement"] == "(beta & gamma) => alpha"
+    assert any(x["theorem"] == "T000001" and x["needs"] == ["P000003 (Very sticky)"] for x in g["outside_vocabulary"])
+    assert g["missing_implications"] == []
+    # a property we do not have yet, named by its pi-Base id: very sticky => sticky is missing
+    g = R.gap_report(c, idx, R.build_reports(c, idx, targets, "claimed", R.DEFAULT_CONDITIONS, ["P000003"]),
+                     ["P000003"], ["P000003"])
+    assert {"implication": "P000003 => gamma"} in g["missing_implications"]
+    assert "Caution" in R.gaps_text(g)
+
+
+# ---------------------------------------------------------------------------
+# Staging
+
+
+def test_scaffold_check_promote(content, tmp_path):
+    staging, wip = tmp_path / "staging", tmp_path / "wip"
+    files = S.scaffold("toy-new", "Toy new", "S000004", [4], "ToyNew", content=content, staging=staging, wip=wip)
+    assert [f.name for f in files] == ["index.md", "ToyNew.lean"]
+    lean = files[1].read_text()
+    assert "Authors: David R. MacIver" in lean and "Claude" not in lean.split("-/")[0]
+    assert "This file was written by Claude (Anthropic's AI model)" in lean
+    with pytest.raises(ValueError):
+        S.scaffold("toy-new", "again", content=content, staging=staging, wip=None)
+    # the content loader ignores the staging directory; tools load it on top
+    c = load_content(content)
+    assert "toy-new" not in c.spaces
+    assert load_staged_spaces(c, staging=staging) == ["toy-new"]
+    assert c.spaces["toy-new"].cross_ids == {"steen-seebach": [4], "pi-base": "S000004"}
+    res = S.check("toy-new", content=content, staging=staging, with_sources=False)
+    assert not res.promotable and res.placeholders == ["index.md"] and len(res.open_cells) == 3
+    d = staging / "toy-new"
+    (d / "index.md").write_text((d / "index.md").read_text().split("## Definition")[0] + "## Definition\n\nToy.\n")
+    for pid, v in (("alpha", "true"), ("gamma", "false")):
+        write(d / f"{pid}.md", f"---\nvalue: {v}\nstatus: proved\n---\nToy value.\n")
+    res = S.check("toy-new", content=content, staging=staging, with_sources=False)
+    assert res.promotable, (res.blocking, res.open_cells)
+    dest = S.promote("toy-new", staging=staging, content=content, use_git=False)
+    assert dest == content / "spaces" / "toy-new" and not d.exists()
+    assert "toy-new" in load_content(content).spaces
+
+
+def test_new_space_cli_refuses_bad_ids(content, tmp_path):
+    with pytest.raises(ValueError):
+        S.scaffold("Not An Id", "x", content=content, staging=tmp_path / "s", wip=None)
+    with pytest.raises(ValueError):
+        S.scaffold("s011", "x", content=content, staging=tmp_path / "s", wip=None)
+
+
+# ---------------------------------------------------------------------------
+# Real data (smoke: shapes only)
+
+
+def test_remaining_on_real_data(capsys):
+    assert R.main(["--pibase", "S000025", "--format", "json"]) == 0
+    import json
+
+    out = json.loads(capsys.readouterr().out)
+    assert out["pibase"] == ["S000025"] and out["suggestion"]["greedy"] is True
+    assert {"cells", "necessary", "contradictions", "unpredicted"} <= set(out)
+    assert R.main(["--all", "--format", "json"]) == 0
+    out = json.loads(capsys.readouterr().out)
+    assert out["totals"]["content_spaces"] > 0 and out["totals"]["new_spaces"] > 0
+    assert R.main(["--gaps", "--top", "3"]) == 0
+    assert "Caution" in capsys.readouterr().out
