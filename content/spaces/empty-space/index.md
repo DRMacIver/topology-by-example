@@ -22,5 +22,5 @@ The space [has at most one point](subsingleton.md), so it is
 [indiscrete](../../theorems/subsingleton-implies-indiscrete.md) and
 [finite](../../theorems/subsingleton-implies-finite.md). Since the empty set
 counts as connected, it is
-[connected](../../theorems/indiscrete-connected.md). It is the only
-space with no points.
+[connected](../../theorems/indiscrete-connected.md). It is the only space
+with no points.

@@ -40,8 +40,9 @@ $\infty$, and $X$ is [an open subspace of $Z$](results/open-subspace.md).
 The space is [totally separated](totally-separated.md), so Urysohn, since
 [totally separated spaces are Urysohn](../../theorems/totally-separated-implies-urysohn.md),
 and Hausdorff. It is [separable](separable.md) and
-[sequentially compact](sequentially-compact.md), hence countably compact, but not compact (see below). The Franklin–Rajagopalan space is a subspace that is
-[open](results/open-subspace.md) and [dense](results/dense-subspace.md).
+[sequentially compact](sequentially-compact.md), hence countably compact, but not compact (see below). The Franklin–Rajagopalan
+space is a subspace that is [open](results/open-subspace.md) and
+[dense](results/dense-subspace.md).
 
 It is [not regular](regular.md): the
 [point $\infty$ and the closed set of indices cannot be separated](results/infinity-and-indices-not-separated.md),

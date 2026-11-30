@@ -33,12 +33,13 @@ $N$.
 
 ## Description
 
-The space is a [countable](countable.md) [Hausdorff](t2.md) space that is
-not first countable: every point other than $p$ is isolated, but
+The space is a [countable](countable.md) [Hausdorff](t2.md) space in which
+every point other than $p$ is isolated, but
 [no sequence of points other than $p$ converges to $p$](results/no-sequence-converges-to-p.md),
-so the space is [not sequential](sequential.md), whereas
+so the space is [not sequential](sequential.md). Since
 [first countable spaces are Fréchet–Urysohn](../../theorems/first-countable-implies-frechet-urysohn.md)
-and [Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md). Since
+and [Fréchet–Urysohn spaces are sequential](../../theorems/frechet-urysohn-implies-sequential.md),
+it is not first countable. Since
 [second countable spaces are first countable](../../theorems/second-countable-implies-first-countable.md)
 and [metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md),
 it is neither second countable nor metrizable.
