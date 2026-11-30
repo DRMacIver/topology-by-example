@@ -51,3 +51,12 @@ and weakly locally compact. If $X^*$ is
 [perfectly normal](../theorems/one-point-compactification-perfectly-normal.md), so is $X$,
 and if $X$ is not normal, then $X^*$ is
 [not completely normal](../theorems/one-point-compactification-not-completely-normal.md).
+
+If $X^*$ is
+[locally connected](../theorems/one-point-compactification-locally-connected.md),
+[locally path connected](../theorems/one-point-compactification-locally-path-connected.md),
+[totally disconnected](../theorems/one-point-compactification-totally-disconnected.md),
+[totally separated](../theorems/one-point-compactification-totally-separated.md) or
+[zero-dimensional](../theorems/one-point-compactification-zero-dimensional.md), so is $X$.
+Conversely, if $X$ is zero-dimensional and weakly locally compact, then
+[$X^*$ is zero-dimensional](../theorems/one-point-compactification-zero-dimensional-weakly-locally-compact.md).
