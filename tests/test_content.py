@@ -4,6 +4,7 @@ The fixture has properties alpha, beta, gamma; one implication alpha => beta; su
 theorems (iff-all) for all three; base spaces top (111), s011, s110, s001; and pair = s110 + s001.
 """
 
+import dataclasses
 import re
 import shutil
 from pathlib import Path
@@ -12,6 +13,8 @@ import pytest
 from study_fixtures import forms
 
 from topology_by_example.content import (
+    ConditionalResult,
+    ProblemLean,
     all_facts,
     evaluate,
     facts,
@@ -1082,3 +1085,77 @@ def test_render_slice_with_open_rows(copy):
     assert "  fun r hr ↦ Toy.complete (r := r) hr" in text
     assert "#print axioms Toy.complete" in text
     assert "Outcome 3" not in text
+
+
+def test_conditional_results_of_a_study(copy):
+    """A study's ``conditional`` list records completeness under axioms: validated, and backed by the
+    content (every open row occurs under the axioms, from the base and conditional spaces)."""
+    sf.conditional_study(copy)
+    sf.set_slice(copy, "conditional_spaces: [s001]",
+                 "conditional_spaces: [s001]\nconditional:\n  - axioms: [toy-axiom]\n    completeness: Toy.complete\n"
+                 "    count: Toy.count\n")
+    c = load_content(copy)
+    s = c.slices["toy"]
+    assert s.conditional == (ConditionalResult(("toy-axiom",), "Toy.complete", "Toy.count"),)
+    assert check_slice(c, s).problems == []
+    # checked with the slice's Lean module, so it needs the slice's lean field
+    assert any("'conditional' results are checked with the slice's Lean module" in p for p in validate_content(c))
+    # the axioms must be known; an axiom under which an open row is not shown to occur is a problem
+    sf.write(copy / "axioms" / "other-axiom.md", sf.TOY_AXIOM.replace("Toy axiom", "Other axiom"))
+    sf.set_slice(copy, "  - axioms: [toy-axiom]\n", "  - axioms: [other-axiom]\n")
+    c = load_content(copy)
+    assert check_slice(c, c.slices["toy"]).problems == [
+        "conditional result under other-axiom: no base or conditional space shows that the open row 000 occurs "
+        "under these axioms",
+        "conditional result under other-axiom: no base or conditional space shows that the open row 001 occurs "
+        "under these axioms"]
+    sf.set_slice(copy, "  - axioms: [other-axiom]\n", "  - axioms: [nope]\n")
+    assert any("nope" in p for p in validate_content(load_content(copy)))
+    sf.set_slice(copy, "  - axioms: [nope]\n", "  - axioms: []\n")
+    assert any("each entry of 'conditional'" in p for p in load_content(copy).problems)
+    # a study with no open rows needs no axioms for completeness
+    c = load_content(FIXTURE)
+    s = dataclasses.replace(c.slices["toy"], conditional=(ConditionalResult(("toy-axiom",), "Toy.complete"),))
+    assert check_slice(c, s).problems == [
+        "conditional result under toy-axiom: the slice has no open rows, so its completeness needs no axioms"]
+
+
+def test_problem_lean_list_and_axiom_negation(copy):
+    sf.conditional_study(copy)
+    p = copy / "problems" / "toy-problem.md"
+    p.write_text(p.read_text().replace(
+        "---\n## Statement", "lean:\n  - {declaration: Toy.result, statement: \"If the toy axiom holds, so does $x$.\"}\n"
+        "---\n## Statement"))
+    a = copy / "axioms" / "toy-axiom.md"
+    a.write_text(a.read_text().replace("name: Toy axiom\n", "name: Toy axiom\nnegation: the toy axiom fails\n"))
+    c = load_content(copy)
+    assert validate_content(c) == []
+    assert c.open_problems["toy-problem"].lean == (ProblemLean("Toy.result", "If the toy axiom holds, so does $x$."),)
+    assert c.axioms["toy-axiom"].negation == "the toy axiom fails"
+    # the statements are prose, linted like a body
+    from topology_by_example.content_lint import lint_content
+
+    p.write_text(p.read_text().replace("so does $x$.", "so does `Toy.result`."))
+    assert any("lean-code" in x for x in lint_content(load_content(copy), []))
+    p.write_text(p.read_text().replace("{declaration: Toy.result, statement:", "{declaration: Toy.result, what:"))
+    assert any("'lean' must be a list of {declaration" in x for x in load_content(copy).problems)
+
+
+def test_conditional_and_count_in_the_slice_check(copy):
+    """The generated slice check states each conditional result with the axioms' statements as
+    hypotheses, the count under them, and checks the axioms they use."""
+    from topology_by_example.content_lean import _render_conditional, _render_count
+
+    sf.conditional_study(copy)
+    sf.set_slice(copy, "conditional_spaces: [s001]",
+                 "conditional_spaces: [s001]\nconditional:\n  - axioms: [toy-axiom]\n    completeness: Toy.complete\n"
+                 "    count: Toy.count\n")
+    c = load_content(copy)
+    text = "\n".join(_render_conditional(c, c.slices["toy"], "Ns", 3, 5))
+    assert "example : (True) → ∀ r : Row 3,\n    ((∃ X : TopCat.{u}, Realises Ns.prop X r) ↔ Ns.data.Consistent r) :=\n" \
+           "  fun h₁ r ↦ Toy.complete h₁ (r := r)" in text
+    assert "example : (True) → {r : Row 3 | ∃ X : TopCat.{u}, Realises Ns.prop X r}.ncard = 5 :=\n" \
+           "  fun h₁ ↦ Toy.count h₁" in text
+    assert "#print axioms Toy.complete" in text and "#print axioms Toy.count" in text
+    # without axioms, a study with open rows bounds the count
+    assert _render_count("Ns", 3, 5, 2, "Toy.n")[0].endswith(".ncard ∈ Set.Icc 3 5 :=")

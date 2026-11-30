@@ -89,17 +89,27 @@ adding a space means settling it on every property, and adding a property means 
 every space (an unsettled cell is an explicit, documented open question). For each cell the tools
 show what π-Base and the book say, and every disagreement is pinned with a note.
 
-The first slice, S1 (first countable, second countable, separable, Lindelöf, metrizable,
-Hausdorff), is complete: an algorithm answers each of the 64 rows with either the smallest
-implication refuting it or a disjoint sum of eight base spaces realising it, and a slice check
-verifies every answer. `tools/gen_content_check.py` turns the `lean`-status content into a Lean
-file that `lake build` checks.
+Three studies are published, each with its decision procedure proved correct and complete in
+Lean: S1 (first countable, second countable, separable, Lindelöf, metrizable, Hausdorff; 20 of
+64 combinations occur), the compactness study (compact, σ-compact, Lindelöf, countably compact,
+sequentially compact, weakly locally compact, Hausdorff; 22 of 128) and their merger, the
+eleven-property study of countability, metrizability and compactness. In the merged study 86
+combinations occur in ZFC, 17 minimal impossible combinations rule out all but 88, and the
+remaining two are open: they are Nyikos's Problem 1 (a first countable, separable, countably
+compact, noncompact Hausdorff space in ZFC). Both occur if the tower number 𝔱 is ℵ₁, in
+particular under the continuum hypothesis, and that conditional completeness is proved in Lean
+too. For each study an algorithm answers every combination with either the smallest implication
+refuting it or a disjoint sum of basic examples realising it, and a slice check verifies every
+answer. `tools/gen_content_check.py` turns the `lean`-status content into Lean files that `lake
+build` checks.
 
 ## The site
 
 The published site is generated from `content/` by `topology_by_example.site` (templates and
-static assets in `src/topology_by_example/site/`): a front page presenting each published study (its minimal
-impossible combinations, the combinations that occur with an example each, and a "decide a combination" control), a page for every property, space, theorem, operator, axiom and slice,
+static assets in `src/topology_by_example/site/`): a front page presenting each published study (its summary, its minimal
+impossible combinations, its open combinations and a "decide a combination" control), a page for
+every property, space, theorem, operator, axiom, open problem and study (the study's page lists the
+combinations that occur, each with an example, and what is known beyond ZFC),
 the full grid, an errata page tracking where the sources disagree with us or with each other, and an
 About page. Every page is computed from the content. **The site lists only what has been proved in
 Lean; unformalised content never appears in a publishing build** (the build prints what it left out;

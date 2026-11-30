@@ -401,10 +401,13 @@ hold:
 - the literature proves its consistency relative to ZFC: `references` must include one with a
   `note` starting "consistency" citing a bibliography entry of kind `reference`, and, if the
   negation `~<id>` is used anywhere (a theorem's `axioms`, a space's `requires`, a value's
-  `cases`, a problem's `axioms`), another with a note starting "consistency of the negation".
+  `cases`, a problem's `axioms`, a slice's `conditional`), another with a note starting "consistency of the negation".
   So an independence claim always rests on two citations.
 
-Fields: `name`, `abbreviation`, `consistency` (one line, in words), `lean`, `references`. Body:
+Fields: `name`, `abbreviation`, `negation` (optional: how the site writes the negation `~<id>`,
+e.g. `𝔱 > ℵ₁` for `tower-number-aleph-one`, where ℵ₁ ≤ 𝔱 is a theorem on the site, or `CH fails`;
+without it the site writes ¬ and the abbreviation; the body says where the wording comes from),
+`consistency` (one line, in words), `lean`, `references`. Body:
 the statement (style guide, "Axiom"). Results that depend on an axiom state it as a hypothesis in
 Lean (`axiom statement → …`) and list it in `axioms`/`requires`/`cases` by id (`~<id>` is the
 negation). Relations between axioms (one implies another) are general theorems with
@@ -445,6 +448,7 @@ they are tackled where encountered, but solving them is not the aim.
 | `properties` | the properties it concerns |
 | `combinations` | the combinations it decides, each a list of property literals |
 | `notes` | paths under `notes/` to working notes on attempts (they must exist) |
+| `lean` | optional: the Lean results the page relies on, a list of `{declaration: <Lean name>, statement: <one sentence>}`; the statement is reader-facing prose (linted like a body) saying exactly what the declaration proves; the site lists them under "Proved results" with "See it in Lean", and the generated `SliceCheck.lean` checks that each declaration exists and uses only the standard axioms |
 | `references` | the literature |
 
 Body: `## Statement` (required), then what is known (conditional results, with the axioms they
@@ -468,7 +472,7 @@ The problem's `axioms` are where examples of its combinations are sought under e
 `base_spaces` (the base library); `top_space` (one of them, with the all-true row);
 `order` (optional integer): the study's position on the site's front page and in the list of
 studies (studies without one follow, by Lean module name, then id);
-`in_progress` (optional, default false): the slice is work in progress, checked like any other
+`in_progress` (optional, default false; no current study sets it): the slice is work in progress, checked like any other
 but **left out of publishing builds** of the site (its properties that no published slice lists
 are then not columns of the published grid; its Lean-verified spaces and theorems may still
 appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
@@ -490,8 +494,31 @@ open rows, the module must also define `openRows : List (Row n)` (the content's 
 row order), and the statements are those of the algorithm with the open rows set aside
 (`SliceData.solveExcept`): `correctness` that `(data.solveExcept openRows r).Correct data openRows
 prop B r` for every row, and `completeness` that every row `r ∉ openRows` is realised iff it is
-consistent (both checked with `r` passed by name, so it may be explicit or implicit). The status
-roll-up reports it under `algorithm`. Body:
+consistent (both checked with `r` passed by name, so it may be explicit or implicit). The `lean`
+field may also name `count`, the theorem that `{r : Row n | ∃ X : TopCat.{u}, Realises prop X r}.ncard`
+is the number of consistent rows (for a study with open rows: lies in `Set.Icc (N - k) N`, `N`
+consistent rows of which `k` are open); the site links it. The status roll-up reports the field
+under `algorithm`.
+
+`conditional` (optional): results of a study with open rows under axioms beyond ZFC, a list of
+`{axioms: [<axiom literal>, ...], completeness: <declaration>, count?: <declaration>}`:
+
+```yaml
+conditional:
+  - axioms: [tower-number-aleph-one]
+    completeness: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber
+    count: TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
+```
+
+`completeness` states that, given the axioms' Lean statements as hypotheses (in order), every row
+is realised (in every universe) iff it is consistent; `count`, that exactly the consistent rows are
+realised. The generated `SliceCheck.lean` checks both shapes and that they use only the standard
+axioms. Validation: the axioms exist with Lean statements and are jointly consistent (see
+"Joint consistency"), the slice gives `lean`; the slice check: the slice has open rows, and each
+of them is realised under the axioms (and what Lean-verified axiom implications derive from them) by
+a base or conditional space or a sum of them (`slices.conditional_witness`). The site states each
+on the study page ("Assuming 𝔱 = ℵ₁, both open combinations occur, so exactly the 88 combinations
+…") and lists the study on the axiom's page. Body:
 what the slice shows. Tables are derived, not stored.
 
 ### The basis: implications and chains

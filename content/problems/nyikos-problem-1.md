@@ -9,6 +9,19 @@ combinations:
   - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
   - [first-countable, separable, countably-compact, t2, ~compact, ~weakly-locally-compact]
 notes: [notes/merged-study/plan.md]
+lean:
+  - declaration: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
+    statement: "If $\\mathfrak{t} = \\aleph_1$, the Franklin–Rajagopalan space is first countable."
+  - declaration: TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+    statement: "If $\\mathfrak{t} \\ne \\aleph_1$, the Franklin–Rajagopalan space is not first countable."
+  - declaration: TopologyByExample.Slices.S3.realises_franklinRajagopalan_rowB_of_towerNumber
+    statement: "If $\\mathfrak{t} = \\aleph_1$, the Franklin–Rajagopalan space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and it is not second countable, Lindelöf, metrizable, compact or σ-compact."
+  - declaration: TopologyByExample.Slices.S3.realises_pi_nat_franklinRajagopalan_rowA_of_towerNumber
+    statement: "If $\\mathfrak{t} = \\aleph_1$, the countable power of the Franklin–Rajagopalan space is first countable, separable, Hausdorff, countably compact and sequentially compact, and it is not second countable, Lindelöf, metrizable, compact, σ-compact or weakly locally compact."
+  - declaration: TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB
+    statement: "If some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact, then some space has the same properties except that it is not weakly locally compact."
+  - declaration: TopologyByExample.Slices.S3.exists_realises_open_of_ch
+    statement: "Under the continuum hypothesis, some space has each of the two combinations the problem concerns."
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}

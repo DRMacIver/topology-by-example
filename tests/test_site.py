@@ -106,16 +106,19 @@ def test_study_lists_match_decide(built, lean_content):
     s = c.slices["toy"]
     n = len(s.properties)
     html = (built.out / "index.html").read_text(encoding="utf-8")
+    page = (built.out / "slices" / "toy.html").read_text(encoding="utf-8")
     results = {row_str(r, n): decide(c, s, r) for r in range(2 ** n)}
-    # every combination that occurs is listed once; the basic examples first, each with its own combination
-    occ = _occurring(html)
+    # the front page links the list of the combinations that occur on the study's page, where every
+    # one is listed once; the basic examples first, each with its own combination
+    assert not _occurring(html) and 'href="slices/toy.html#occ-toy"' in _section(html, "occurring-link")
+    occ = _occurring(page)
     assert sorted(occ) == sorted(code for code, res in results.items() if res.kind == "witness")
     basic = [row_str(base_rows(c, s)[b], n) for b in s.base_spaces]
     assert occ[:len(basic)] == basic
-    occ_html = _section(html, "occurring")
+    occ_html = _section(page, "occurring")
     for code in occ:
         item = re.search(rf'<li id="c-toy-{code}".*?</li>', occ_html, re.S).group(0)
-        linked = re.findall(r'href="spaces/([a-z0-9-]+)\.html"', item)
+        linked = re.findall(r'href="\.\./spaces/([a-z0-9-]+)\.html"', item)
         expected = [s.base_spaces[basic.index(code)]] if code in basic else pretty(results[code].expression).split(" + ")
         assert linked == expected, code
     # one minimal impossible combination per implication, in the decision procedure's order
@@ -125,6 +128,7 @@ def test_study_lists_match_decide(built, lean_content):
     # the decide control: every answer embedded (a small study), and the package's answer
     m = _model(html)
     assert m["mode"] == "lookup" and set(m["answers"]) == set(results)
+    assert m["listPage"] == "slices/toy.html" and "listPage" not in _model(page)  # answers link to the list
     for code, d in m["answers"].items():
         res = results[code]
         assert d["kind"] == res.kind, code
@@ -288,8 +292,9 @@ def test_raw_fixture_excludes_unformalised(built_raw):
     # combination that occurs is expected (no space is Lean-verified), and links no space
     assert _impossible(html) == ["alpha-implies-beta"]
     assert "expected" not in _section(html, "impossible")
-    occ = _section(html, "occurring")
-    assert len(_occurring(html)) == 6 and occ.count("expected, not yet formalised") == 6
+    page = (out / "slices" / "toy.html").read_text(encoding="utf-8")
+    occ = _section(page, "occurring")
+    assert len(_occurring(page)) == 6 and occ.count("expected, not yet formalised") == 6
     assert "spaces/" not in occ and "nv-legend" in html
     assert {d for _, _, d, _ in ex.rows_expected} == {"witness"}
     assert {r for _, r, _, _ in ex.rows_expected} == {"000", "001", "010", "011", "110", "111"}
@@ -371,8 +376,8 @@ def test_drafts_build(tmp_path):
     html = (out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
     assert "not yet formalised" in html
     # expected combinations still carry their mark, alongside the unformalised example
-    occ = _section((out / "index.html").read_text(encoding="utf-8"), "occurring")
-    assert "expected, not yet formalised" in occ and 'href="spaces/' in occ
+    occ = _section((out / "slices" / "toy.html").read_text(encoding="utf-8"), "occurring")
+    assert "expected, not yet formalised" in occ and 'href="../spaces/' in occ
     assert check_site(out) == []
 
 

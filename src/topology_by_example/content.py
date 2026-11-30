@@ -98,7 +98,7 @@ CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
 OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "stub", "references"})
-AXIOM_KEYS = frozenset({"name", "abbreviation", "consistency", "lean", "references"})
+AXIOM_KEYS = frozenset({"name", "abbreviation", "negation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
 #: and of its negation: a note starting with these words (case-insensitive).
 CONSISTENCY_NOTE = "consistency"
@@ -110,17 +110,27 @@ THEOREM_KEYS = frozenset(
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
-                        "order", "references", "chains", "conditional_spaces"})
+                        "order", "references", "chains", "conditional_spaces", "conditional"})
 #: What a ``general`` theorem concerns (``concerns``): property, operator and space ids.
 CONCERNS_KEYS = frozenset({"properties", "operators", "spaces"})
 PROBLEM_KEYS = frozenset({"name", "origin", "status", "settled_by", "axioms", "studies", "properties",
-                          "combinations", "notes", "references"})
+                          "combinations", "notes", "lean", "references"})
+#: An entry of a problem's ``lean`` list: a Lean declaration the problem's page relies on, and what
+#: it proves, in one sentence of reader-facing prose.
+PROBLEM_LEAN_KEYS = frozenset({"declaration", "statement"})
 #: Where an open problem comes from: the literature (cited in ``references``) or this project.
 PROBLEM_ORIGINS = ("literature", "here")
 PROBLEM_STATUSES = ("open", "solved-here", "solved-elsewhere")
 #: The Lean theorems about a slice's algorithm: the module that states them, the correctness
 #: theorem and the completeness theorem (checked for shape by the generated ``SliceCheck.lean``).
 SLICE_LEAN_KEYS = frozenset({"module", "correctness", "completeness"})
+#: Optional keys of a slice's ``lean`` field: ``count``, the theorem that counts the realised rows
+#: (exactly the consistent rows; for a study with open rows, between that number less the open
+#: rows and that number).
+SLICE_LEAN_OPTIONAL_KEYS = frozenset({"count"})
+#: An entry of a slice's ``conditional`` list: completeness (and optionally the count) of the
+#: slice assuming axiom literals, each statement taking the axioms' Lean statements as hypotheses.
+SLICE_CONDITIONAL_KEYS = frozenset({"axioms", "completeness", "count"})
 LEAN_NAME_RE = re.compile(r"^[\w'₀-₉]+(\.[\w'₀-₉]+)*$")
 
 Literal = tuple[str, bool]  # (property id, value)
@@ -240,6 +250,8 @@ class Axiom:
     references: tuple[Reference, ...] = ()
     #: the statement as a Lean proposition (checked to elaborate; consistency is not formalised)
     lean: str | None = None
+    #: how the site writes the negation (``~<id>``), e.g. "𝔱 > ℵ₁"; default: "¬" and the abbreviation
+    negation: str | None = None
 
 
 @dataclass
@@ -427,6 +439,19 @@ class Theorem:
         return {p for c in self.clauses for _, p, _ in c}
 
 
+@dataclass(frozen=True)
+class ConditionalResult:
+    """A result about a slice assuming axiom literals (``conditional`` of a slice record): Lean's
+    ``completeness`` theorem states that, under the axioms' statements (as hypotheses, in order),
+    a row is realised by a space iff it satisfies the slice's clauses (so every open row occurs);
+    ``count``, if given, that the number of realised rows is then exactly the number of
+    consistent rows."""
+
+    axioms: tuple[str, ...]
+    completeness: str
+    count: str | None = None
+
+
 @dataclass
 class Slice:
     id: str
@@ -453,6 +478,16 @@ class Slice:
     #: spaces outside the base library searched for examples of open combinations under the
     #: axioms of the open problem that asks about them (``slices.conditional_results``)
     conditional_spaces: tuple[str, ...] = ()
+    #: results assuming axioms beyond ZFC (completeness, and the count, under them)
+    conditional: tuple[ConditionalResult, ...] = ()
+
+
+@dataclass(frozen=True)
+class ProblemLean:
+    """A Lean declaration a problem's page relies on, with what it proves in words."""
+
+    declaration: str
+    statement: str
 
 
 @dataclass
@@ -472,6 +507,8 @@ class Problem:
     body: str
     path: Path
     references: tuple[Reference, ...] = ()
+    #: the Lean results the page relies on, each with a one-sentence statement
+    lean: tuple[ProblemLean, ...] = ()
 
 
 @dataclass
@@ -752,7 +789,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         _check_keys(meta, AXIOM_KEYS)
         c.axioms[aid] = Axiom(aid, _str(meta, "name"), _str(meta, "abbreviation", required=False),
                               _str(meta, "consistency"), body, path, _references(meta),
-                              _str(meta, "lean", required=False))
+                              _str(meta, "lean", required=False), _str(meta, "negation", required=False))
 
     def thm(tid, meta, body, path):
         _check_keys(meta, THEOREM_KEYS)
@@ -841,10 +878,25 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         _check_keys(meta, SLICE_KEYS)
         lean = meta.get("lean")
         if lean is not None:
-            if (not isinstance(lean, dict) or set(lean) != SLICE_LEAN_KEYS
+            if (not isinstance(lean, dict) or not SLICE_LEAN_KEYS <= set(lean)
+                    or set(lean) - SLICE_LEAN_KEYS - SLICE_LEAN_OPTIONAL_KEYS
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
                 raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
-                           "completeness: <declaration>}, each a Lean name")
+                           "completeness: <declaration>, count?: <declaration>}, each a Lean name")
+        conditional = []
+        raw_cond = meta.get("conditional") or []
+        if not isinstance(raw_cond, list):
+            raise _Bad("'conditional' must be a list of {axioms: [<axiom literal>, ...], completeness: <declaration>, "
+                       "count?: <declaration>}")
+        for x in raw_cond:
+            if (not isinstance(x, dict) or not {"axioms", "completeness"} <= set(x) or set(x) - SLICE_CONDITIONAL_KEYS
+                    or not isinstance(x["axioms"], list) or not x["axioms"]
+                    or not all(isinstance(a, str) and a for a in x["axioms"])
+                    or not all(isinstance(x[k], str) and LEAN_NAME_RE.match(x[k]) for k in ("completeness", "count")
+                               if k in x)):
+                raise _Bad("each entry of 'conditional' is {axioms: [<axiom literal>, ...] (at least one), "
+                           "completeness: <declaration>, count?: <declaration>}")
+            conditional.append(ConditionalResult(tuple(x["axioms"]), x["completeness"], x.get("count")))
         in_progress = meta.get("in_progress", False)
         if not isinstance(in_progress, bool):
             raise _Bad("'in_progress' must be true or false")
@@ -860,7 +912,8 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             raise _Bad("'chains' must be a list of chains, each a non-empty list of theorem ids")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
                               _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress,
-                              order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"))
+                              order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"),
+                              tuple(conditional))
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -869,6 +922,11 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             raise _Bad(f"'origin' must be one of {', '.join(PROBLEM_ORIGINS)}")
         if status not in PROBLEM_STATUSES:
             raise _Bad(f"'status' must be one of {', '.join(PROBLEM_STATUSES)}")
+        raw_lean = meta.get("lean") or []
+        if not isinstance(raw_lean, list) or not all(
+                isinstance(x, dict) and set(x) == PROBLEM_LEAN_KEYS and all(isinstance(v, str) and v.strip() for v in x.values())
+                and LEAN_NAME_RE.match(x["declaration"]) for x in raw_lean):
+            raise _Bad("'lean' must be a list of {declaration: <Lean name>, statement: <one sentence>}")
         combos = meta.get("combinations") or []
         if not isinstance(combos, list) or not all(isinstance(x, list) and x for x in combos):
             raise _Bad("'combinations' must be a list of non-empty lists of property literals")
@@ -876,7 +934,8 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
             pid, _str(meta, "name"), origin, status, _str(meta, "settled_by", required=False),
             _str_list(meta, "axioms"), _str_list(meta, "studies"), _str_list(meta, "properties"),
             tuple(tuple(parse_literal(x) for x in cl) for cl in combos), _str_list(meta, "notes"),
-            body, path, _references(meta))
+            body, path, _references(meta),
+            tuple(ProblemLean(x["declaration"], x["statement"].strip()) for x in raw_lean))
 
     _load_dir(root, "properties", c, prop)
     _load_dir(root, "operators", c, op)
@@ -1738,6 +1797,22 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                                 f"consistent (record it in content/{CONSISTENCY_FILE})")
         if "sum" not in c.operators:
             problems.append(f"{where}: the slice algorithm needs the operator 'sum'")
+        if s.conditional and s.lean is None:
+            problems.append(f"{where}: 'conditional' results are checked with the slice's Lean module: give 'lean' too")
+        seen_cond: set[tuple[str, ...]] = set()
+        for k, cr in enumerate(s.conditional, start=1):
+            cw = f"{where}: conditional result {k}"
+            _axiom_refs(c, cr.axioms, cw, problems)
+            if cr.axioms in seen_cond:
+                problems.append(f"{cw}: the axioms {', '.join(cr.axioms)} are listed twice")
+            seen_cond.add(cr.axioms)
+            for a in cr.axioms:
+                ax = c.axioms.get(a.lstrip("~"))
+                if ax is not None and ax.lean is None:
+                    problems.append(f"{cw}: the axiom {a.lstrip('~')!r} has no Lean statement")
+            if not consistency_covered(c, cr.axioms):
+                problems.append(f"{cw}: the axioms {', '.join(cr.axioms)} are not known to be jointly consistent "
+                                f"(record it in content/{CONSISTENCY_FILE})")
         if s.lean is not None:
             from .content_lean import slice_lean_name, slice_module_path
             from .mathlib_crosswalk import LEAN_DIR
@@ -1756,6 +1831,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
         where = rel(a.path)
         if a.lean is None:
             problems.append(f"{where}: an axiom states itself in Lean ('lean': a proposition)")
+        if a.negation is not None and (not a.negation.strip() or "\n" in a.negation):
+            problems.append(f"{where}: 'negation' is a short wording of the negation on one line")
         notes = [(r, (r.note or "").strip().lower()) for r in a.references]
         lit = lambda r: refs.bibliography_kinds is None or refs.bibliography_kinds.get(r.source) == "reference"  # noqa: E731
         if not any(n.startswith(CONSISTENCY_NOTE) and not n.startswith(NEGATION_CONSISTENCY_NOTE) and lit(r)
@@ -1808,6 +1885,12 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: note {n!r} is not a path under notes/ that exists")
         if "## Statement" not in pr.body:
             problems.append(f"{where}: a problem states itself in a '## Statement' section")
+        decls = [x.declaration for x in pr.lean]
+        if len(set(decls)) != len(decls):
+            problems.append(f"{where}: a declaration is listed twice under 'lean'")
+        for x in pr.lean:
+            if "\n" in x.statement:
+                problems.append(f"{where}: the statement of {x.declaration} is one sentence on one line")
 
     # references
     for record in iter_records(c):
@@ -1890,6 +1973,7 @@ def axiom_negations_used(c: Content) -> set[str]:
     lits += [a for sp in c.spaces.values() for v in sp.values.values() for cs in v.cases for a in cs.axioms]
     lits += [a for pr in c.open_problems.values() for a in pr.axioms]
     lits += [a for sp in c.spaces.values() for r in sp.results.values() for a in r.axioms]
+    lits += [a for s in c.slices.values() for cr in s.conditional for a in cr.axioms]
     return {a[1:] for a in lits if a.startswith("~")}
 
 
@@ -1906,6 +1990,7 @@ def axiom_uses(c: Content, aid: str) -> dict[str, list]:
                          if any(mentions(cs.axioms) for cs in v.cases)),
         "results": sorted((s, r) for s, sp in c.spaces.items() for r, x in sp.results.items() if mentions(x.axioms)),
         "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
+        "slices": sorted(x for x, s in c.slices.items() if any(mentions(cr.axioms) for cr in s.conditional)),
     }
 
 

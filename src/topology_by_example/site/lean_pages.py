@@ -442,15 +442,21 @@ def _doc_text(s: str, opener: str) -> str:
     return "\n".join([lines[0].strip()] + [x[indent:] for x in lines[1:]]).strip() if lines else ""
 
 
+#: Directories of ``TopologyByExample/`` that hold work not yet part of the library (files for a
+#: study still being written, not imported by the library's root file): never presented.
+HOLDING_DIRS = ("Wip",)
+
+
 def load_library(lean_dir: Path, repo_root: Path) -> list[Module]:
-    """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name."""
+    """Every module of the library under ``lean_dir/TopologyByExample/``, sorted by name, except
+    those in a holding directory (:data:`HOLDING_DIRS`)."""
     out = []
     root = lean_dir / LIBRARY
     if not root.is_dir():
         return out
     for path in sorted(root.rglob("*.lean")):
         rel = path.relative_to(lean_dir)
-        if ".lake" in rel.parts:
+        if ".lake" in rel.parts or (len(rel.parts) > 2 and rel.parts[1] in HOLDING_DIRS):
             continue
         name = ".".join(rel.with_suffix("").parts)
         try:

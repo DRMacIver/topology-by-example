@@ -17,5 +17,15 @@
 <div class="prose">
 {{ site.body(p.body, p.path, root) }}
 </div>
+{% if p.lean %}
+<section id="proved" aria-labelledby="proved-h">
+  <h2 id="proved-h">Proved results</h2>
+  <p>The results this page relies on that are proved here.</p>
+  <ul class="proved">
+  {% for x in p.lean %}<li>{{ site.renderer.inline(x.statement, "problem " ~ rid) }} {{ site.see_lean("problem-lean", rid ~ "/" ~ loop.index, root) }}</li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
 {{ m.references(p) }}
 {% endblock %}

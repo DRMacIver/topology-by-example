@@ -3,5 +3,5 @@
 {% block main %}
 <h1>Open problems</h1>
 <p>Questions met in working out which combinations of properties occur: open problems from the literature, problems that arose here, and problems that have since been solved.</p>
-<ul>{% for p in site.problems_sorted() %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span></li>{% else %}<li>None yet.</li>{% endfor %}</ul>
+<ul>{% for p in site.problems_sorted() %}<li>{{ site.link("problem", p.id, root) }} <span class="muted">({{ site.problem_status_text(p.status) }})</span>{% for sid, k in site.problem_open_combinations(p.id) %}{% if loop.first %}: whether {% endif %}the {{ k|words }} open combination{{ "s" if k != 1 }} of {{ site.link("slice", sid, root, fragment="open-" ~ sid) }} occur{{ "s" if k == 1 }}{% if not loop.last %}, and whether {% else %} depends on it.{% endif %}{% endfor %}</li>{% else %}<li>None yet.</li>{% endfor %}</ul>
 {% endblock %}

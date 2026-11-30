@@ -1,6 +1,7 @@
 ---
 name: Continuum hypothesis
 abbreviation: CH
+negation: CH fails
 consistency: "CH is consistent with ZFC (Gödel, 1938, via the constructible universe); so is its negation (Cohen, 1963, by forcing). Both relative to the consistency of ZFC."
 lean: "Cardinal.continuum.{0} = Cardinal.aleph 1"
 references:

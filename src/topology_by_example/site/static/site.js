@@ -132,7 +132,10 @@
     }).join(", ") + ")</span>";
   }
 
+  /* an example in a sentence: one space by its name as a subject ("the Sorgenfrey line"), a sum by
+     its summands' names */
   function sumHtml(m, bases) {
+    if (bases.length === 1 && m.bases[bases[0]].subject) return m.bases[bases[0]].subject;
     return bases.map(function (i) { return m.bases[i].html; }).join(" ⊔ ");
   }
 
@@ -159,7 +162,7 @@
     }
     if (dir === "witness") {
       out = '<span class="res res-witness">Occurs:</span> ' + (shown ? "for example " + sumHtml(m, d.bases) + "; " : "") +
-        '<a href="#c-' + m.study + '-' + code + '">in the list</a>.';
+        '<a href="' + (m.listPage || "") + '#c-' + m.study + '-' + code + '">in the list</a>.';
       if (d.kind === "expected") out = mark(m, "expected", "Expected to occur, not yet formalised") +
         awaitingHtml(m, d.awaiting) + "<br>" + out;
       return out;

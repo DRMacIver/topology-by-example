@@ -154,7 +154,7 @@ def _key(r: Reference) -> tuple[str, str]:
 
 def record_references(record: Any, ctx: ReferenceContext | None = None) -> list[RenderedReference]:
     """A record's References section: explicit ``references``, then cross-id references, then
-    ``sources``; de-duplicated by (source, locator)."""
+    ``sources``; de-duplicated by (source, locator), joining their distinct notes."""
     ctx = ctx or ReferenceContext()
     entries: list[tuple[Reference, str]] = [(r, "references") for r in getattr(record, "references", ())]
     entries += [(r, "cross-id") for r in implied_references(record, ctx)]
@@ -167,8 +167,10 @@ def record_references(record: Any, ctx: ReferenceContext | None = None) -> list[
         k = _key(r)
         if k in merged:
             old, o = merged[k]
-            if old.note is None and r.note is not None:
-                merged[k] = (Reference(old.source, old.locator, r.note), o)
+            if r.note is not None and r.note != old.note:
+                # two notes on the same place (e.g. the consistency of an axiom and of its negation)
+                note = r.note if old.note is None else f"{old.note}; {r.note}"
+                merged[k] = (Reference(old.source, old.locator, note), o)
             continue
         merged[k] = (r, origin)
     out = []

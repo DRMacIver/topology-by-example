@@ -35,7 +35,7 @@ from typing import Any, Iterable
 
 import yaml
 
-from .content import Content, iter_records
+from .content import Content, ProblemLean, iter_records
 
 EXEMPTIONS_FILE = "lint-exemptions.yaml"
 EXEMPTION_KEYS = frozenset({"file", "rule", "match", "reason"})
@@ -204,7 +204,10 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
     used = [False] * len(exemptions)
     for record in iter_records(c):
         rel = str(record.path.relative_to(c.root))
-        for f in lint_body(record.body, rel):
+        texts = [record.body]
+        # a problem's one-sentence statements of the Lean results it relies on are prose too
+        texts += [x.statement for x in getattr(record, "lean", None) or () if isinstance(x, ProblemLean)]
+        for f in (f for t in texts for f in lint_body(t, rel)):
             hit = False
             for i, e in enumerate(exemptions):
                 if e["file"] == rel and e["rule"] == f.rule and e.get("match") in (None, f.text):

@@ -38,7 +38,12 @@ open rows and compares ``SliceData.solveExcept`` with Python on every row throug
 ``List OutcomeCode`` (by ``decide +kernel``). If the slice's ``lean`` field names its correctness
 and completeness theorems, it checks that they exist, have the expected statements (for a study
 with open rows, those of ``solveExcept`` and of completeness outside the open rows) and use only
-Lean's standard axioms.
+Lean's standard axioms; likewise its ``count`` theorem (the number of realised rows: the number of
+consistent rows, or for a study with open rows at least that number less the open rows), and each
+entry of the slice's ``conditional`` list (completeness, and the count, with the recorded axioms'
+statements as hypotheses in order). Finally, it confirms that the Lean declarations an open
+problem's ``lean`` list names exist and use only the standard axioms. The file imports each
+formalised slice's module and every module under ``Slices/<Id>/``.
 
 So the content and the Lean cannot drift. Run ``uv run tools/gen_content_check.py [--check]``.
 """
@@ -453,6 +458,46 @@ def _expr_leaves(e, index: dict[str, int]) -> list[int]:
     return [k for a in args for k in _expr_leaves(a, index)]
 
 
+def _hyps(c: Content, axioms) -> tuple[str, str]:
+    """The axiom literals' statements as a chain of hypotheses (``(A) → (B) → ``) and the binder
+    names (``h₁ h₂``)."""
+    stmts = "".join(f"({axiom_statement(c, a)}) → " for a in axioms)
+    names = " ".join(f"h{chr(0x2080 + i)}" for i in range(1, len(axioms) + 1))
+    return stmts, names
+
+
+def _guard_axioms(d: str) -> list[str]:
+    return [f"/-- info: '{d}' depends on axioms: [{', '.join(STANDARD_AXIOMS)}] -/",
+            "#guard_msgs (whitespace := lax) in", f"#print axioms {d}"]
+
+
+def _render_count(ns: str, n: int, total: int, n_open: int, decl: str, hyps: str = "", names: str = "") -> list[str]:
+    """The count theorem's statement: exactly ``total`` rows are realised (``n_open`` = 0, or under
+    axioms), or between ``total - n_open`` and ``total``."""
+    target = f"= {total}" if not n_open else f"∈ Set.Icc {total - n_open} {total}"
+    lam = f"fun {names} ↦ {decl} {names}" if names else decl
+    return [f"example : {hyps}{{r : Row {n} | ∃ X : TopCat.{{u}}, Realises {ns}.prop X r}}.ncard {target} :=",
+            f"  {lam}"]
+
+
+def _render_conditional(c: Content, s, ns: str, n: int, total: int) -> list[str]:
+    """Each conditional result: under the axioms' statements, completeness on every row (and the
+    count of realised rows, if named)."""
+    lines = ["", "/-! ### Results assuming axioms beyond ZFC -/", ""]
+    for cr in s.conditional:
+        hyps, names = _hyps(c, cr.axioms)
+        lines.append(f"-- completeness assuming {', '.join(cr.axioms)}: {cr.completeness}")
+        lines.append(f"example : {hyps}∀ r : Row {n},")
+        lines.append(f"    ((∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r) :=")
+        lines.append(f"  fun {names} r ↦ {cr.completeness} {names} (r := r)")
+        lines += _guard_axioms(cr.completeness)
+        if cr.count is not None:
+            lines.append(f"-- the count assuming {', '.join(cr.axioms)}: {cr.count}")
+            lines += _render_count(ns, n, total, 0, cr.count, hyps, names)
+            lines += _guard_axioms(cr.count)
+    return lines
+
+
 def _render_slice(c: Content, s) -> list[str]:
     from .slices import Open, Refuted, Witness, base_rows, decide, row_str
 
@@ -495,8 +540,15 @@ def _render_slice(c: Content, s) -> list[str]:
         lines += _render_open_table(s, ns, n, results, opened, clause_index, index)
     else:
         lines += _render_full_table(s, ns, n, m, results, clause_index, index)
+    total = sum(1 for res in results if not isinstance(res, Refuted))
     if s.lean is not None:
         lines += _render_slice_theorems(s, ns, n, m, open_rows=bool(opened))
+        if s.lean.get("count"):
+            lines.append(f"-- the number of realised rows: {s.lean['count']}")
+            lines += _render_count(ns, n, total, len(opened), s.lean["count"])
+            lines += _guard_axioms(s.lean["count"])
+    if s.conditional:
+        lines += _render_conditional(c, s, ns, n, total)
     lines += ["", f"end {slice_lean_name(s)}", ""]
     return lines
 
@@ -597,9 +649,7 @@ def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False) 
         lines.append(f"example : ∀ r : Row {n}, (∃ X : TopCat.{{u}}, Realises {ns}.prop X r) ↔ {ns}.data.Consistent r :=")
         lines.append(f"  fun r ↦ {comp} r")
     for d in (corr, comp):
-        lines.append(f"/-- info: '{d}' depends on axioms: [{', '.join(STANDARD_AXIOMS)}] -/")
-        lines.append("#guard_msgs (whitespace := lax) in")
-        lines.append(f"#print axioms {d}")
+        lines += _guard_axioms(d)
     return lines
 
 
@@ -610,6 +660,12 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
     for s in formalised:
         if s.lean is not None and f"public import {s.lean['module']}" not in imports:
             imports.append(f"public import {s.lean['module']}")
+        sub = slice_module_path(s, lean_dir).with_suffix("")
+        if sub.is_dir():
+            for f in sorted(sub.rglob("*.lean")):
+                mod = f"public import {'.'.join(f.relative_to(lean_dir).with_suffix('').parts)}"
+                if mod not in imports:
+                    imports.append(mod)
     if not imports:
         imports = ["public import TopologyByExample.Slices.Horn"]
     lines = _SLICE_HEADER.format(imports="\n".join(imports), generator=GENERATOR).splitlines()
@@ -619,6 +675,15 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
             lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
             continue
         lines += _render_slice(c, s)
+    problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
+    if problem_decls:
+        lines += ["/-! ## Open problems: the Lean results each problem's page relies on exist and use only the "
+                  "standard axioms -/", ""]
+        for pid, x in problem_decls:
+            lines.append(f"-- problem {pid}: {x.declaration}")
+            lines.append(f"noncomputable example := @{x.declaration}")
+            lines += _guard_axioms(x.declaration)
+        lines.append("")
     lines += ["end TopologyByExample.Generated.SliceCheck", ""]
     return "\n".join(lines)
 

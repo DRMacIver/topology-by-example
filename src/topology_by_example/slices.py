@@ -60,6 +60,7 @@ from .content import (
     References,
     Slice,
     Theorem,
+    axiom_closure,
     axiom_consequences,
     book_claims,
     cell_json,
@@ -583,6 +584,7 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
     opened = set(open_rows(rep))
     rest = [r for r in cons if r not in opened]
     rep.problems += _open_problems(c, s, rep, opened)
+    rep.problems += _conditional_problems(c, s, sorted(opened))
     pair = _and_failure(rest)
     if pair is not None:
         a, b = pair
@@ -651,6 +653,35 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
         if w is not None and expr_str(w.expression) not in zfc_rows:
             out.append(f"{row_str(r, n)}: open, but {pretty(w.expression)} has it: the problem is settled; update "
                        "its record")
+    return out
+
+
+def conditional_witness(c: Content, s: Slice, row: int, axioms: Iterable[str]) -> Witness | None:
+    """A witness for ``row`` under the axiom literals (and what Lean-verified axiom implications
+    derive from them), from the base and conditional spaces: a single space with exactly the row if
+    there is one (conditional spaces first), else the canonical sum."""
+    ctx = sorted(axiom_closure(c, axioms))
+    spaces = list(s.conditional_spaces) + list(s.base_spaces)
+    w = next((x for b in spaces if (x := sum_witness(c, s, row, [b], ctx)) is not None), None)
+    if w is None:
+        w = sum_witness(c, s, row, list(s.base_spaces) + list(s.conditional_spaces), ctx)
+    return None if w is None else Witness(w.expression, tuple(axioms))
+
+
+def _conditional_problems(c: Content, s: Slice, opened: Sequence[int]) -> list[str]:
+    """Each conditional result of the slice (completeness under axioms) must be backed by the
+    content: the slice has open rows (otherwise completeness holds outright), and each open row is
+    realised, under those axioms, by the base and conditional spaces."""
+    n = len(s.properties)
+    out = []
+    for cr in s.conditional:
+        what = f"conditional result under {', '.join(cr.axioms)}"
+        if not opened:
+            out.append(f"{what}: the slice has no open rows, so its completeness needs no axioms")
+        for r in opened:
+            if conditional_witness(c, s, r, cr.axioms) is None:
+                out.append(f"{what}: no base or conditional space shows that the open row {row_str(r, n)} occurs "
+                           "under these axioms")
     return out
 
 

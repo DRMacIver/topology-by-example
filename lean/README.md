@@ -141,7 +141,11 @@ hypotheses are explicit arguments.
   exactly the Python `decide` result on every row. For a study with open rows it checks the
   module's `openRows` against the content's and compares `SliceData.solveExcept` with Python on
   every row through a compact table of outcome codes (by `decide +kernel`). If the slice's `lean` field names correctness and completeness theorems, it imports
-  their module and checks their statements and axioms. Do not edit it by hand.
+  their module and checks their statements and axioms; likewise the `count` theorem (the number
+  of realised rows), and each entry of the slice's `conditional` list (completeness and the count
+  with the recorded axioms' statements as hypotheses). It imports every module under
+  `Slices/<Id>/`, and also checks that the Lean declarations each open problem's page names
+  (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -163,7 +167,7 @@ hypotheses are explicit arguments.
 - `TopologyByExample/Slices/S1/Complete.lean`: the base library `S1.baseSpaces` (noncomputable)
   built from the space files, and the unconditional results above: `S1.solve_correct_library`,
   `S1.exists_topCat_realises_iff_consistent`, `S1.ncard_setOf_realisable`, and a worked refuted
-  row and witnessed row. `content/slices/s1.md` names the first two in its `lean` field.
+  row and witnessed row. `content/slices/s1.md` names all three in its `lean` field.
 - `TopologyByExample/Slices/S2.lean`: the second study (compactness). `S2.valid`,
   `S2.sumConjunctive`, `S2.covers`; `S2.solve_correct` and `S2.exists_realises_iff_consistent`
   for any `S2.BaseSpaces`, whose one-point, Sierpiński, rationals, discrete-ℕ and Stone–Čech
@@ -172,7 +176,7 @@ hypotheses are explicit arguments.
 - `TopologyByExample/Slices/S2/Complete.lean`: the base library `S2.baseSpaces` and the
   unconditional results above: `S2.solve_correct_library`,
   `S2.exists_topCat_realises_iff_consistent`, `S2.ncard_setOf_realisable`, and a worked refuted
-  row and witnessed row. `content/slices/compactness.md` names the first two in its `lean` field.
+  row and witnessed row. `content/slices/compactness.md` names all three in its `lean` field.
 - `TopologyByExample/Slices/Open.lean`: the framework for a study with *open* rows (rows an open
   problem asks about, set aside): `SliceData.solveExcept` (the algorithm, answering `open` on the
   set-aside rows), `OpenOutcome.Correct`, the decidable `SliceData.CoversExcept`,
@@ -194,7 +198,7 @@ hypotheses are explicit arguments.
   universe), `S3.ncard_setOf_realisable_mem_library` (between 86 and 88 rows), and
   `S3.realises_pi_nat_rowA` / `S3.exists_realises_rowA_of_rowB` (the countable power of a space
   with the open row `rowB` has the open row `rowA`), with a worked refuted row and witnessed row.
-  `content/slices/countability-and-compactness.md` names the first two in its `lean` field.
+  `content/slices/countability-and-compactness.md` names the first three in its `lean` field.
 - `TopologyByExample/Slices/S3/Conditional.lean`: the merged study under `𝔱 = ℵ₁`
   (`towerNumber = Cardinal.aleph 1`) and under the continuum hypothesis
   (`Cardinal.continuum.{0} = Cardinal.aleph 1`), each an explicit hypothesis: the
@@ -202,6 +206,8 @@ hypotheses are explicit arguments.
   (`S3.exists_realises_open_of_towerNumber`, `S3.exists_realises_open_of_ch`), the study is
   complete on every row (`S3.exists_topCat_realises_iff_consistent_of_towerNumber`, `..._of_ch`)
   and exactly 88 rows are realised (`S3.ncard_setOf_realisable_of_towerNumber`, `..._of_ch`).
+  The study record's `conditional` field names the completeness and count theorems; the
+  Nyikos problem record's `lean` list names the realisation lemmas.
 - `TopologyByExample/Operators/CountablePower.lean`: countable powers `ℕ → X`: a weakly locally
   compact (or σ-compact) product of nonempty spaces has only finitely many non-compact factors,
   so `ℕ → X` is weakly locally compact (or σ-compact) iff `X` is compact; `ℕ → X` is first
@@ -313,6 +319,10 @@ hypotheses are explicit arguments.
   orderable spaces; first countability criteria for order topologies (including
   `firstCountableTopology_of_countable_Iio`, for orders with successors and countable initial
   segments, such as `ω₁`); countable covers by half-open intervals.
+- `TopologyByExample/Wip/`: a holding directory for files of a study still being written. They
+  are not imported by the library root, so `lake build` does not build them, and the site does
+  not present them among the library's pages. A file leaves `Wip/` (by `git mv`) when its study
+  is integrated.
 
 ## Licence
 

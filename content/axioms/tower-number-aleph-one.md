@@ -1,6 +1,7 @@
 ---
 name: The tower number is ℵ₁
 abbreviation: 𝔱 = ℵ₁
+negation: 𝔱 > ℵ₁
 consistency: "𝔱 = ℵ₁ is consistent with ZFC, for instance because it follows from CH; so is 𝔱 > ℵ₁, which holds in models with 𝔱 = 𝔠 = ℵ₂. Both relative to the consistency of ZFC."
 lean: "TopologyByExample.towerNumber = Cardinal.aleph 1"
 references:
@@ -48,6 +49,7 @@ the same least cardinality $\mathfrak{t}$.
 The axiom **𝔱 = ℵ₁** states that $\mathfrak{t} = \aleph_1$. Since
 [the tower number is uncountable](../theorems/tower-number-uncountable.md), it
 says exactly that some tower is indexed by a well-ordered set of cardinality
-$\aleph_1$. It follows from the [continuum hypothesis](ch.md), by the theorem that
+$\aleph_1$. By the same theorem its negation says that $\mathfrak{t} > \aleph_1$,
+and it is written **𝔱 > ℵ₁**. It follows from the [continuum hypothesis](ch.md), by the theorem that
 [the continuum hypothesis implies 𝔱 = ℵ₁](../theorems/ch-implies-tower-number-aleph-one.md).
 

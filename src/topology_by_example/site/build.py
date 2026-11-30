@@ -374,6 +374,7 @@ class Site:
         )
         self.env.globals.update(site=self, Markup=Markup, OPEN_MARK=OPEN_MARK, EXPECTED_MARK=EXPECTED_MARK)
         self.env.filters["json_script"] = json_script
+        self.env.filters["words"] = lambda k: _NUMBER_WORDS.get(k, str(k))
         self.pages: dict[str, str] = {}
         self.exclusions = Exclusions()
         self._load_lean()
@@ -1265,14 +1266,39 @@ class Site:
             lean = s.lean if isinstance(s.lean, dict) else None
             if not lean:
                 continue
-            for role in ("correctness", "completeness"):
+            labels = {"correctness": "The correctness of the decision procedure for {}",
+                      "completeness": "The completeness of the decision procedure for {}",
+                      "count": "The number of combinations of {} that occur"}
+            for role in ("correctness", "completeness", "count"):
                 name = lean.get(role)
+                if role == "count" and name is None:
+                    continue
                 if name not in self.lean_decl:
                     raise SiteError(f"slice {sid}: Lean declaration {name!r} ({role}) is not in the Lean library")
                 m, d = self.lean_decl[name]
                 add(("slice-" + role, sid), (m.page, d.anchor),
-                    Markup("The {} of the decision procedure for {}").format(role, self.name("slice", sid)),
-                    self.href("slice", sid))
+                    Markup(labels[role]).format(self.name("slice", sid)), self.href("slice", sid))
+            for k, cr in enumerate(s.conditional, start=1):
+                assuming = ", ".join(self.axiom_literal_text(a) for a in cr.axioms)
+                for role, name in (("completeness", cr.completeness), ("count", cr.count)):
+                    if name is None:
+                        continue
+                    if name not in self.lean_decl:
+                        raise SiteError(f"slice {sid}: Lean declaration {name!r} (conditional {role}) is not in the "
+                                        "Lean library")
+                    m, d = self.lean_decl[name]
+                    what = "Which combinations of {} occur" if role == "completeness" else \
+                        "The number of combinations of {} that occur"
+                    add((f"slice-conditional-{role}", f"{sid}/{k}"), (m.page, d.anchor),
+                        Markup(what + " (assuming {})").format(self.name("slice", sid), assuming),
+                        self.href("slice", sid, f"conditional-{sid}"))
+        for pid, pr in c.open_problems.items():
+            for k, x in enumerate(pr.lean, start=1):
+                if x.declaration not in self.lean_decl:
+                    raise SiteError(f"problem {pid}: Lean declaration {x.declaration!r} is not in the Lean library")
+                m, d = self.lean_decl[x.declaration]
+                add(("problem-lean", f"{pid}/{k}"), (m.page, d.anchor),
+                    Markup("Problem: {}").format(self.name("problem", pid)), self.href("problem", pid, "proved"))
 
     def lean_href(self, kind: str, rid: str, root: str) -> str | None:
         """Where "See it in Lean" goes for a content item (``kind`` theorem, space, value
@@ -1677,12 +1703,15 @@ class Site:
             "results": [self.c.spaces[s].results[r] for s in self.space_order for r, x in self.c.spaces[s].results.items()
                         if mentions(x.axioms)],
             "problems": sorted(p for p, pr in self.c.open_problems.items() if mentions(pr.axioms)),
+            "slices": self.study_order([x for x, sl in self.c.slices.items()
+                                        if any(mentions(cr.axioms) for cr in sl.conditional)]),
             "relations": sorted(t.id for t in self.c.theorems.values()
                                 if t.axiom_implication and mentions(t.axiom_implication)),
             "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
         }
         # the places listed above, so that the prose citations of the axiom do not repeat them
         listed = ([self.href("problem", p) for p in out["problems"]] + [self.href("theorem", t) for t in out["theorems"]]
+                  + [self.href("slice", x) for x in out["slices"]]
                   + [self.href("theorem", t) for t in out["relations"]]
                   + [self.href("space", s) for s in out["spaces"]]
                   + [self.href("space", s, f"p-{p}") for s, p in out["values"]]
@@ -1731,6 +1760,20 @@ class Site:
 
     def slice_theorem_count(self, sid: str) -> int:
         return len(self.slice_implications(sid)) + len(self.slice_transfers(sid))
+
+    def conditional_sentence(self, sid: str, k: int, root: str) -> Markup:
+        """One conditional result in words: "Assuming 𝔱 = ℵ₁, both open combinations occur, so
+        exactly the 88 combinations that contain none of the impossible combinations occur." """
+        s = self.c.slices[sid]
+        cr = s.conditional[k - 1]
+        ss = self.study_summary(sid)
+        assuming = _and_list([self.axiom_literal_html(a, root) for a in cr.axioms])
+        n_open = ss["open"]
+        which = ("the open combination occurs" if n_open == 1 else
+                 "both open combinations occur" if n_open == 2 else f"all {n_open} open combinations occur")
+        allowed = ss["occurring_all"] + n_open + ss["independent"]
+        return Markup("Assuming {}, {}, so exactly the {} combinations that contain none of the impossible "
+                      "combinations occur.").format(assuming, which, allowed)
 
     def slice_algorithm(self, sid: str) -> dict | None:
         """The Lean theorems about the slice's algorithm, when the slice record names them."""
@@ -1853,8 +1896,10 @@ class Site:
         if cd.witness is not None:
             axioms = Markup(" and ").join(self.axiom_literal_html(a, root) for a in cd.witness_requires)
             if cd.witness_kind == "witness" or self.drafts:
+                example = (self.space_subject_link(cd.witness, root) if isinstance(cd.witness, str)
+                           else self.expr_html(cd.witness, root))
                 out.append(Markup("It occurs assuming {}: for example {}.{}").format(
-                    axioms, self.expr_html(cd.witness, root),
+                    axioms, example,
                     Markup(" ") + self.mark_html("expected") if cd.witness_kind != "witness" else Markup("")))
             else:
                 out.append(Markup("It is expected to occur assuming {}. {}").format(axioms, self.mark_html("expected")))
@@ -1865,6 +1910,15 @@ class Site:
                 Markup(" ") + self.mark_html("expected") if cd.refutation_kind != "refuted" else Markup("")))
         return Markup(" ").join(out)
 
+    def problem_open_combinations(self, pid: str) -> list[tuple[str, int]]:
+        """The listed studies whose combinations are open because of the problem, with how many."""
+        out = []
+        for sid in self.study_order(self.c.slices):
+            k = len({v.row for g in self.studies[sid].open if g.problem == pid for v in g.rows})
+            if k:
+                out.append((sid, k))
+        return out
+
     def problem_names(self, sid: str) -> list[str]:
         return sorted({g.problem for g in self.studies[sid].open if g.problem})
 
@@ -1873,12 +1927,13 @@ class Site:
     def decide_mode(self, sid: str) -> str:
         return "lookup" if self.studies[sid].n <= self.config.decide_lookup_max else "computed"
 
-    def decide_model(self, sid: str, root: str, mode: str | None = None) -> dict:
+    def decide_model(self, sid: str, root: str, mode: str | None = None, list_page: str = "") -> dict:
         """The data the decide control needs. Both modes embed the study's minimal impossible
         combinations, basic examples and open problems (with their names and links, rendered here);
         ``lookup`` adds the package's answer for every combination, ``computed`` leaves the browser
         to work it out (``decideCombination`` in ``static/site.js``, which must agree with
-        :meth:`decision` on every combination; tested)."""
+        :meth:`decision` on every combination; tested). ``list_page``: the page whose list of the
+        combinations that occur an answer links to (empty: the same page)."""
         s = self.full.slices[sid]
         st = self.studies[sid]
         mode = mode or self.decide_mode(sid)
@@ -1906,7 +1961,8 @@ class Site:
                        "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
                        "requires": list(self.full.spaces[b].requires),
                        "verified": b in self.lean_listed,
-                       "html": str(self.expr_html(b, root))}
+                       "html": str(self.expr_html(b, root)),
+                       "subject": str(self.space_subject_link(b, root))}
             if b in s.conditional_spaces:
                 entry_b["conditional"] = True  # used only by conditional witnesses (never in a ZFC sum)
             bases.append(entry_b)
@@ -1942,6 +1998,8 @@ class Site:
         }
         if cond_witnesses:
             model["conditionalWitnesses"] = cond_witnesses
+        if list_page:
+            model["listPage"] = list_page
         if mode == "lookup":
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
@@ -1981,16 +2039,17 @@ class Site:
         return re.sub(r"<[^>]+>", "", str(self.statement_html(t, ""))).replace("&#39;", "'")
 
     def axiom_literal_text(self, lit: str) -> str:
-        """An axiom literal in plain text: its abbreviation (or name), negated with ¬."""
+        """An axiom literal in plain text: its abbreviation (or name); a negation in the axiom's
+        recorded wording of it (``negation``), else with ¬."""
         a = self.record("axiom", lit.lstrip("~"))
-        return ("¬" if lit.startswith("~") else "") + (a.abbreviation or a.name)
+        label = a.abbreviation or a.name
+        if not lit.startswith("~"):
+            return label
+        return a.negation or "¬" + label
 
     def axiom_literal_html(self, lit: str, root: str) -> Markup:
-        neg = lit.startswith("~")
-        aid = lit[1:] if neg else lit
-        a = self.record("axiom", aid)
-        label = a.abbreviation or a.name
-        return Markup("{}{}").format("¬" if neg else "", self.link("axiom", aid, root, text=label))
+        """An axiom literal as :meth:`axiom_literal_text`, linked to the axiom's page."""
+        return self.link("axiom", lit.lstrip("~"), root, text=self.axiom_literal_text(lit))
 
     # ----- rendering
 
@@ -2069,7 +2128,7 @@ class Site:
         return written
 
 
-_NUMBER_WORDS = {2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
+_NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine"}
 
 _KIND_WORD = {"theorem": "theorem", "lemma": "lemma", "def": "definition", "abbrev": "definition",
               "instance": "instance", "structure": "structure", "class": "class", "inductive": "inductive type",

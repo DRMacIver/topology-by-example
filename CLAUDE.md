@@ -356,8 +356,13 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   rows other than the open ones are AND-closed with base rows exactly their meet-irreducibles, and
   that no open problem is in fact settled. Optional `conditional_spaces` are searched for examples
   of open rows under the problem's `axioms` (`slices.conditional_results`). A slice's optional `lean` field names the
-  Lean module and its correctness and completeness theorems (shape and axioms checked by the
-  generated `SliceCheck.lean`). `status` emits the JSON roll-up for the site's front page,
+  Lean module and its correctness, completeness and (optional) `count` theorems (shape and axioms checked by
+  the generated `SliceCheck.lean`); its optional `conditional` list (`{axioms, completeness, count?}`) names
+  results under axioms beyond ZFC (checked with the axiom statements as hypotheses; the slice check requires
+  every open row to occur under them) and the site states them on the study page. An open problem's optional
+  `lean` list (`{declaration, statement}`) names the Lean results its page relies on, each with a
+  one-sentence statement (prose, linted), shown with "See it in Lean"; an axiom's optional `negation` is how
+  its negation is written (`𝔱 > ℵ₁`). `status` emits the JSON roll-up for the site's front page,
   including that field under `algorithm`. A slice may be `in_progress` (checked like any other, left
   out of publishing builds), may give its Lean module name (`lean_name`, e.g. `S2`) and its position
   on the front page (`order`).
@@ -372,7 +377,9 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
 **The site lists only what has been proved in Lean; unformalised content never appears in a publishing
 build.** A slice marked `in_progress` is left out of publishing builds entirely (its properties that no
 published slice lists are demoted to secondary there, so they are not grid columns), and `--strict` means
-"every *published* slice, with its spaces, is fully verified". Open problems (`problems/`) are not Lean
+"every *published* slice, with its spaces, is fully verified" (open rows that a recorded open problem
+explains are allowed and shown as open). The front page shows each study's summary, impossible combinations,
+open combinations and decide control; the list of combinations that occur is on the study's page. Open problems (`problems/`) are not Lean
 results and appear in every build, on an "Open problems" list and a page each; axioms have their own list and
 pages (statement, "See it in Lean", consistency references, what uses them). `uv run python -m topology_by_example.site build [--out DIR] [--source-base-url URL] [--slice ID]
 [--strict] [--drafts]` generates a static site (default `_site/`, gitignored) from `content/` and prints
@@ -400,7 +407,7 @@ in Lean"; only `lean` ones in a publishing build), before the table of propertie
 other theorems; anything else), after the uses its derivations make of it and without repeating them, and is omitted
 for a general theorem nothing cites; a result cited elsewhere gets a "Used in" line; constructions and axioms list
 their citations too. A **References** section at the bottom of each page is exactly `record_references` (a value's own
-references sit with its proof). The Lean library `lean/TopologyByExample/**` is presented as reading pages under
+references sit with its proof). The Lean library `lean/TopologyByExample/**` (except the holding directory `Wip/`) is presented as reading pages under
 `lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
 with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it
 in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
@@ -509,7 +516,14 @@ cross-checks against the projection).
   `LindelofSpace`, `CountablyCompactSpace`, `SeqCompactSpace`, `WeaklyLocallyCompactSpace`, `T2Space`).
   Seven implications, 22 of 128 combinations, eight examples (`content/slices/compactness.md`; research in
   `notes/slice-2-compactness-research.md`).
-- **First slice (S1):** first countable, second countable, separable, Lindelöf, metrizable,
+- **Third study (the merger of the first two, published):** the eleven properties of S1 and the
+  compactness study together (`content/slices/countability-and-compactness.md`, Lean name `S3`). Seventeen
+  implications (two of them chains through secondary properties), 86 of 2048 combinations occur in ZFC from
+  eighteen examples, and two are **open**: they are Nyikos's Problem 1 (`content/problems/nyikos-problem-1.md`),
+  shown as open on the site. Both occur if 𝔱 = ℵ₁ (in particular under CH), so the study is complete under
+  either axiom, with exactly 88 combinations; the study record's `conditional` field names those Lean results
+  (plan and hand-off notes in `notes/merged-study/`).
+- **First study (S1):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
   `T2Space`). Start small and do the full theory; slices are combined by split and merge.
@@ -589,7 +603,20 @@ slice's module `Slices/<Id>.lean` (`s1` → `S1`), or give the slice a `lean_nam
 `Slices/S2.lean`), so the generator checks it. `Slices/S2.lean` instantiates the framework for the second
 study for any `S2.BaseSpaces`; `Slices/S2/Complete.lean` supplies the library and states the unconditional
 results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consistent` (named in
-`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22).
+`content/slices/compactness.md`'s `lean` field), and `S2.ncard_setOf_realisable` (22). A slice's `lean` field
+may also name its `count` theorem (the number of realised rows), checked like the others.
+
+**Studies with open rows.** `Slices/Open.lean` extends the framework to a study whose rows include
+some an open problem asks about: `SliceData.solveExcept` sets them aside (answering `open`), with
+`solveExcept_correct`, completeness outside them, completeness given spaces for them, and bounds on the
+number of realised rows. `Slices/S3.lean` instantiates it for the merged study (`S3.openRows`, the two rows
+of Nyikos's question); `Slices/S3/Complete.lean` supplies the eighteen base spaces and states the
+unconditional results (`S3.solve_correct_library`, `S3.exists_topCat_realises_iff_consistent` outside the
+open rows, `S3.ncard_setOf_realisable_mem_library`: between 86 and 88); `Slices/S3/Conditional.lean` proves
+completeness and the count of 88 under `𝔱 = ℵ₁` and under CH, each axiom an explicit hypothesis (named in
+the study record's `conditional` field and checked by `SliceCheck.lean` with the axiom statements as
+hypotheses). `lean/TopologyByExample/Wip/` is a holding directory for files of a study still being
+written: not imported by the library root, not built, and not presented on the site's Lean pages.
 
 ## Git
 

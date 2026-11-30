@@ -28,11 +28,11 @@
   <h2 id="study-{{ sid }}-h">{{ site.link("slice", sid, root) }}</h2>
   <p>The properties:
   {% for p in s.properties %}{{ site.link("property", p, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.
-  Of the {{ site.studies[sid].total }} ways of choosing which of them a space has, these are the ones that occur, and the
-  theorems that rule out the others.</p>
+  Of the {{ site.studies[sid].total }} ways of choosing which of them a space has, below are the theorems that rule
+  out those that do not occur; the page for the study lists those that occur, each with an example.</p>
   {{ m.study_summary(sid) }}
   <p class="algorithm-line">{{ m.algorithm(sid) }}</p>
-  {{ m.study(sid, h=3) }}
+  {{ m.study(sid, h=3, occurring=false) }}
   <p>The theorems about the constructions and a table of the basic examples are on the page for <a href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>.</p>
 </section>
 {% endfor %}

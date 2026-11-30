@@ -48,7 +48,8 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "slices" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # Lean-verified, so published even though its study is in progress
+    assert not any(s.in_progress for s in content.slices.values())  # the three studies are published
+    assert len(c.slices) == 3 and len(c.spaces) == len(content.spaces) == 23  # every space is listed
     assert (built.out / "spaces" / "omega-one.html").is_file()
     assert (built.out / "spaces" / "rationals.html").is_file()  # Lean-verified on the published grid
     assert (built.out / "problems" / "index.html").is_file()
@@ -56,33 +57,41 @@ def test_every_record_has_a_page(built, content):
 
 def test_front_page_lists(built, content):
     """The front page presents every published study, in order; for each, its minimal impossible
-    combinations (one per implication) and exactly the combinations that occur, each example linking
-    the spaces of the package's answer (a basic example: the space itself)."""
+    combinations (one per implication) and a link to the study's page, which lists exactly the
+    combinations that occur, each example linking the spaces of the package's answer (a basic
+    example: the space itself)."""
     html = (built.out / "index.html").read_text(encoding="utf-8")
     published = [sid for sid, s in content.slices.items() if not s.in_progress]
     assert built.site.front_studies == built.site.study_order(published)
     assert re.findall(r'<section class="front-study" id="study-([a-z0-9-]+)"', html) == built.site.front_studies
-    assert built.site.front_studies[:2] == ["s1", "compactness"]  # by their order field
+    assert built.site.front_studies == ["s1", "compactness", "countability-and-compactness"]  # by their order field
     for sid in built.site.front_studies:
         s = content.slices[sid]
         n = len(s.properties)
         block = re.search(rf'<section class="front-study" id="study-{sid}".*?(?=<section class="front-study"|</main>)',
                           html, re.S).group(0)
         report = check_slice(content, s)
-        occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', block)
+        assert not re.findall(r'<li id="c-', block)  # the combinations that occur are on the study's page
+        assert f'href="slices/{sid}.html#occ-{sid}"' in block
+        page = (built.out / "slices" / f"{sid}.html").read_text(encoding="utf-8")
+        occ = re.findall(rf'<li id="c-{sid}-([01]+)" data-combo="\1"', page)
         witnesses = {row_str(r, n) for r, res in report.results.items() if isinstance(res, Witness)}
         assert sorted(occ) == sorted(witnesses), sid
         assert re.findall(rf'<li id="x-{sid}-([a-z0-9-]+)"', block) == [e.key for e in impossible_combinations(content, s)]
         basic = {row_str(r, n): b for b, r in base_rows(content, s).items()}
-        sec = re.search(r'<section class="occurring".*?</section>', block, re.S).group(0)
+        sec = re.search(r'<section class="occurring".*?</section>', page, re.S).group(0)
         for code in occ:
             item = re.search(rf'<li id="c-{sid}-{code}".*?</li>', sec, re.S).group(0)
-            linked = re.findall(r'href="spaces/([a-z0-9-]+)\.html"', item)
+            linked = re.findall(r'href="\.\./spaces/([a-z0-9-]+)\.html"', item)
             want = [basic[code]] if code in basic else pretty(report.results[parse_row(s, code)].expression).split(" + ")
             assert linked == want, (sid, code)
         assert "<table" not in sec  # no wall of cells
         if sid == "s1":
             assert len(occ) == 20 and len(re.findall(r'<li id="x-', block)) == 7
+        if sid == "countability-and-compactness":
+            assert len(occ) == 86 and len(re.findall(r'<li id="x-', block)) == 17
+            assert built.site.decide_mode(sid) == "computed"
+            assert re.findall(rf'<li class="open-row" data-combo="([01]+)"', block) == ["10100100111", "10100100110"]
 
 
 def _drafts_site():
@@ -418,3 +427,46 @@ def test_general_theorem_lists_where_it_is_cited(built):
     sec = re.search(r'<section class="result-detail" id="r-compact-subsets-countable".*?</section>', line, re.S).group(0)
     assert re.search(r'<p class="how used-in">Used in: <a href="\.\./spaces/sorgenfrey-line\.html#p-sigma-compact">'
                      r'the proof that it is not σ-compact</a>', sec)
+
+
+def test_merged_study_beyond_zfc(built, content):
+    """The merged study's page states its results under 𝔱 = ℵ₁ and under CH, each linked to its Lean
+    theorems; the problem page lists the Lean results it relies on; a negated axiom reads in its
+    recorded wording."""
+    site = built.site
+    sid = "countability-and-compactness"
+    page = (built.out / "slices" / f"{sid}.html").read_text(encoding="utf-8")
+    sec = re.search(rf'<section class="conditional" id="conditional-{sid}".*?</section>', page, re.S).group(0)
+    text = re.sub(r"\s+([,.])", r"\1", " ".join(_reader_text(f'<main id="main">{sec}</main>').split()))
+    assert "Assuming 𝔱 = ℵ₁, both open combinations occur, so exactly the 88 combinations that contain none of the " \
+           "impossible combinations occur." in text
+    assert "Assuming CH, both open combinations occur" in text
+    for k, cr in enumerate(content.slices[sid].conditional, start=1):
+        for role, name in (("completeness", cr.completeness), ("count", cr.count)):
+            assert site.lean_links[(f"slice-conditional-{role}", f"{sid}/{k}")][1] == name
+    assert site.lean_links[("slice-count", sid)][1] == content.slices[sid].lean["count"]
+    assert "So between 86 and 88 combinations occur." in " ".join(_reader_text(page).split())
+    # the problem page
+    nyikos = content.open_problems["nyikos-problem-1"]
+    html = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
+    proved = re.search(r'<section id="proved".*?</section>', html, re.S).group(0)
+    assert proved.count('class="see-lean"') == len(nyikos.lean) >= 5
+    for k, x in enumerate(nyikos.lean, start=1):
+        assert site.lean_links[("problem-lean", f"nyikos-problem-1/{k}")][1] == x.declaration
+    # negations of axioms in their recorded wording, never with ¬
+    fr = (built.out / "spaces" / "franklin-rajagopalan-space.html").read_text(encoding="utf-8")
+    assert " false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">𝔱 &gt; ℵ₁</a>" in fr
+    for p in built.out.rglob("*.html"):
+        if p.relative_to(built.out).parts[0] != "lean":
+            assert "¬𝔱" not in p.read_text(encoding="utf-8"), p
+    # the axiom page lists the study that uses it
+    ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
+    assert f'href="../slices/{sid}.html#conditional-{sid}"' in ax and "𝔱 &gt; ℵ₁" in ax
+
+
+def test_holding_directory_is_not_presented(built):
+    """Lean files in the holding directory (work for a later study) are not part of the library's pages."""
+    pages = _lean_pages(built)
+    assert not any(p.startswith("lean/Wip/") for p in pages)
+    assert not any(m.name.startswith("TopologyByExample.Wip.") for m in built.site.lean_modules)
+    assert "Wip" not in pages["lean/index.html"]

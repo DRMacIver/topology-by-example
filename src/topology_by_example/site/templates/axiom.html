@@ -7,6 +7,7 @@
 <h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ a.abbreviation }}){% endif %}</h1>
 {% if site.lean_href("axiom", rid, root) %}<p class="see-lean-line">{{ site.see_lean("axiom", rid, root, "See its statement in Lean") }}</p>{% endif %}
 <dl class="facts">
+  {% if a.negation %}<div><dt>Its negation</dt><dd>{{ a.negation }}</dd></div>{% endif %}
   <div><dt>Consistency</dt><dd>{{ a.consistency }} The References below give the sources.</dd></div>
 </dl>
 <div class="prose">
@@ -15,8 +16,9 @@
 {% set uses = site.axiom_uses(rid) %}
 <section aria-labelledby="uses-h">
   <h2 id="uses-h">Where it is used</h2>
-  {% if uses.theorems or uses.spaces or uses["values"] or uses.results or uses.problems %}
+  {% if uses.theorems or uses.spaces or uses["values"] or uses.results or uses.problems or uses.slices %}
   <ul>
+  {% for x in uses.slices %}<li>{{ site.link("slice", x, root, fragment="conditional-" ~ x, text=site.name("slice", x) ~ Markup(": which combinations occur assuming it")) }}</li>{% endfor %}
   {% for p in uses.problems %}<li>Problem {{ site.link("problem", p, root) }}</li>{% endfor %}
   {% for t in uses.theorems %}<li>Theorem {{ site.link("theorem", t, root) }}</li>{% endfor %}
   {% for s in uses.spaces %}<li>Space {{ site.link("space", s, root) }}</li>{% endfor %}

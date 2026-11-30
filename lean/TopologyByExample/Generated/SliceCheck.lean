@@ -10,6 +10,7 @@ public import TopologyByExample.Slices.S3
 public import TopologyByExample.Slices.S1
 public import TopologyByExample.Slices.S2.Complete
 public import TopologyByExample.Slices.S3.Complete
+public import TopologyByExample.Slices.S3.Conditional
 public import TopologyByExample.Slices.S1.Complete
 
 /-!
@@ -259,6 +260,12 @@ example : ∀ r : Row 7, (∃ X : TopCat.{u}, Realises TopologyByExample.Slices.
 /-- info: 'TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.Slices.S2.exists_topCat_realises_iff_consistent
+-- the number of realised rows: TopologyByExample.Slices.S2.ncard_setOf_realisable
+example : {r : Row 7 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S2.prop X r}.ncard = 22 :=
+  TopologyByExample.Slices.S2.ncard_setOf_realisable
+/-- info: 'TopologyByExample.Slices.S2.ncard_setOf_realisable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S2.ncard_setOf_realisable
 
 end S2
 
@@ -2441,6 +2448,41 @@ example : ∀ r : Row 11, r ∉ TopologyByExample.Slices.S3.openRows →
 /-- info: 'TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent
+-- the number of realised rows: TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library
+example : {r : Row 11 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S3.prop X r}.ncard ∈ Set.Icc 86 88 :=
+  TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library
+/-- info: 'TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library
+
+/-! ### Results assuming axioms beyond ZFC -/
+
+-- completeness assuming tower-number-aleph-one: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber
+example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → ∀ r : Row 11,
+    ((∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S3.prop X r) ↔ TopologyByExample.Slices.S3.data.Consistent r) :=
+  fun h₁ r ↦ TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber h₁ (r := r)
+/-- info: 'TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber
+-- the count assuming tower-number-aleph-one: TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
+example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → {r : Row 11 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S3.prop X r}.ncard = 88 :=
+  fun h₁ ↦ TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber h₁
+/-- info: 'TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
+-- completeness assuming ch: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_ch
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → ∀ r : Row 11,
+    ((∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S3.prop X r) ↔ TopologyByExample.Slices.S3.data.Consistent r) :=
+  fun h₁ r ↦ TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_ch h₁ (r := r)
+/-- info: 'TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_ch
+-- the count assuming ch: TopologyByExample.Slices.S3.ncard_setOf_realisable_of_ch
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → {r : Row 11 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S3.prop X r}.ncard = 88 :=
+  fun h₁ ↦ TopologyByExample.Slices.S3.ncard_setOf_realisable_of_ch h₁
+/-- info: 'TopologyByExample.Slices.S3.ncard_setOf_realisable_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.ncard_setOf_realisable_of_ch
 
 end S3
 
@@ -2586,7 +2628,46 @@ example : ∀ r : Row 6, (∃ X : TopCat.{u}, Realises TopologyByExample.Slices.
 /-- info: 'TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.Slices.S1.exists_topCat_realises_iff_consistent
+-- the number of realised rows: TopologyByExample.Slices.S1.ncard_setOf_realisable
+example : {r : Row 6 | ∃ X : TopCat.{u}, Realises TopologyByExample.Slices.S1.prop X r}.ncard = 20 :=
+  TopologyByExample.Slices.S1.ncard_setOf_realisable
+/-- info: 'TopologyByExample.Slices.S1.ncard_setOf_realisable' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S1.ncard_setOf_realisable
 
 end S1
+
+/-! ## Open problems: the Lean results each problem's page relies on exist and use only the standard axioms -/
+
+-- problem nyikos-problem-1: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
+noncomputable example := @TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
+/-- info: 'TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
+-- problem nyikos-problem-1: TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+noncomputable example := @TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+/-- info: 'TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+-- problem nyikos-problem-1: TopologyByExample.Slices.S3.realises_franklinRajagopalan_rowB_of_towerNumber
+noncomputable example := @TopologyByExample.Slices.S3.realises_franklinRajagopalan_rowB_of_towerNumber
+/-- info: 'TopologyByExample.Slices.S3.realises_franklinRajagopalan_rowB_of_towerNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.realises_franklinRajagopalan_rowB_of_towerNumber
+-- problem nyikos-problem-1: TopologyByExample.Slices.S3.realises_pi_nat_franklinRajagopalan_rowA_of_towerNumber
+noncomputable example := @TopologyByExample.Slices.S3.realises_pi_nat_franklinRajagopalan_rowA_of_towerNumber
+/-- info: 'TopologyByExample.Slices.S3.realises_pi_nat_franklinRajagopalan_rowA_of_towerNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.realises_pi_nat_franklinRajagopalan_rowA_of_towerNumber
+-- problem nyikos-problem-1: TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB
+noncomputable example := @TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB
+/-- info: 'TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.exists_realises_rowA_of_rowB
+-- problem nyikos-problem-1: TopologyByExample.Slices.S3.exists_realises_open_of_ch
+noncomputable example := @TopologyByExample.Slices.S3.exists_realises_open_of_ch
+/-- info: 'TopologyByExample.Slices.S3.exists_realises_open_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S3.exists_realises_open_of_ch
 
 end TopologyByExample.Generated.SliceCheck

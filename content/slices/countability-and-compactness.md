@@ -4,7 +4,6 @@ properties: [first-countable, second-countable, separable, lindelof, metrizable,
 base_spaces: [one-point-space, sierpinski-space, discrete-reals, k-topology, lexicographic-square, rationals, omega-one-power, discrete-naturals, stone-cech-naturals, omega-one, baire-space, double-arrow, rational-sequence-topology, rational-sequence-compactification, omega-one-open-extension, omega-one-power-open-extension, franklin-rajagopalan-plus-compactification, franklin-rajagopalan-power-plus-compactification]
 top_space: one-point-space
 order: 3
-in_progress: true
 lean_name: S3
 chains:
   - [first-countable-implies-frechet-urysohn, frechet-urysohn-implies-sequential, sequential-countably-compact-implies-sequentially-compact]
@@ -14,6 +13,14 @@ lean:
   module: TopologyByExample.Slices.S3.Complete
   correctness: TopologyByExample.Slices.S3.solve_correct_library
   completeness: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent
+  count: TopologyByExample.Slices.S3.ncard_setOf_realisable_mem_library
+conditional:
+  - axioms: [tower-number-aleph-one]
+    completeness: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_towerNumber
+    count: TopologyByExample.Slices.S3.ncard_setOf_realisable_of_towerNumber
+  - axioms: [ch]
+    completeness: TopologyByExample.Slices.S3.exists_topCat_realises_iff_consistent_of_ch
+    count: TopologyByExample.Slices.S3.ncard_setOf_realisable_of_ch
 ---
 This study considers eleven properties together: [first countable](../properties/first-countable.md),
 [second countable](../properties/second-countable.md), [separable](../properties/separable.md),
