@@ -1107,7 +1107,7 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] 
 -- discrete-connected-implies-subsingleton: Discrete connected spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [PreconnectedSpace X] :
     Subsingleton X :=
-    subsingleton_of_preconnected_totallyDisconnected
+    TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace
 -- discrete-countable-extent-implies-countable: Discrete spaces with countable extent are countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] (h2 : ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :
     Countable X :=
@@ -3646,9 +3646,9 @@ example : Finite (WithTopology Bool ⊤) :=
 -- indiscrete-pair: indiscrete = true
 example : IndiscreteTopology (WithTopology Bool ⊤) :=
     inferInstance
--- indiscrete-pair: t0 = false
-example : ¬(T0Space (WithTopology Bool ⊤)) :=
-    TopologyByExample.IndiscretePair.not_t0Space
+-- indiscrete-pair: subsingleton = false
+example : ¬(Subsingleton (WithTopology Bool ⊤)) :=
+    TopologyByExample.IndiscretePair.not_subsingleton
 -- k-topology: connected = true
 example : PreconnectedSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.preconnectedSpace

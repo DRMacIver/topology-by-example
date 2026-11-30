@@ -4,7 +4,7 @@ kind: implication
 hypotheses: [discrete, connected]
 conclusion: subsingleton
 status: lean
-lean: subsingleton_of_preconnected_totallyDisconnected
+lean: TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace
 ---
 ## Statement
 

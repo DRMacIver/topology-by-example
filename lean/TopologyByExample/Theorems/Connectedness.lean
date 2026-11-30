@@ -52,6 +52,8 @@ and connected.
   space is not preconnected.
 * `TopologyByExample.discreteTopology_of_preconnectedSpace`: a preconnected totally disconnected
   space is discrete (it has at most one point).
+* `TopologyByExample.subsingleton_of_discreteTopology_of_preconnectedSpace`: a discrete
+  preconnected space has at most one point.
 * `TopologyByExample.discreteTopology_of_locallyConnectedSpace`: a locally connected totally
   disconnected space is discrete.
 * `TopologyByExample.indiscreteTopology_of_preconnectedSpace`: a preconnected zero-dimensional
@@ -317,6 +319,12 @@ end Maps
 theorem not_preconnectedSpace_of_nontrivial [TotallyDisconnectedSpace X] [Nontrivial X] :
     ¬PreconnectedSpace X := fun _ ↦
   not_subsingleton X subsingleton_of_preconnected_totallyDisconnected
+
+/-- A discrete preconnected space has at most one point: a discrete space is totally
+disconnected. -/
+theorem subsingleton_of_discreteTopology_of_preconnectedSpace [DiscreteTopology X]
+    [PreconnectedSpace X] : Subsingleton X :=
+  subsingleton_of_preconnected_totallyDisconnected
 
 /-- A space in which any two nonempty open sets meet is locally connected: every open set is
 preirreducible, hence preconnected. -/

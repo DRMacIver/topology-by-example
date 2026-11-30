@@ -34,7 +34,8 @@ $N$.
 ## Description
 
 The space is a [countable](countable.md) [Hausdorff](t2.md) space in which
-every point other than $p$ is isolated, but
+every point other than $p$ is isolated. The point $p$ is not isolated, so it lies
+in the closure of the other points, but
 [no sequence of points other than $p$ converges to $p$](results/no-sequence-converges-to-p.md),
 so the space is [not sequential](sequential.md). Since
 [first countable spaces are Fréchet–Urysohn](../../theorems/first-countable-implies-frechet-urysohn.md)

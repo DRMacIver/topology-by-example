@@ -50,13 +50,15 @@ because [the closure of every neighbourhood of $\infty$ contains a final segment
 So, being Hausdorff and countably compact, it is not first countable, by the theorem
 that [first countable, countably compact Hausdorff spaces are regular](../../theorems/first-countable-t2-countably-compact-implies-regular.md).
 This holds in ZFC, whereas whether the Franklin–Rajagopalan space itself is first
-countable depends on the tower number. For the same reason it is not weakly locally
+countable depends on the tower number. So first countability cannot be left out of
+the theorem that first countable, countably compact Hausdorff spaces are regular, even
+for separable spaces.
+
+Being Hausdorff but not regular, it is also not weakly locally
 compact, since [weakly locally compact Hausdorff spaces are regular](../../theorems/t2-weakly-locally-compact-implies-regular.md):
 indeed [the point $\infty$ has no compact neighbourhood](results/no-compact-neighbourhood.md).
 In particular it is not compact, since
 [compact spaces are weakly locally compact](../../theorems/compact-implies-weakly-locally-compact.md).
-So first countability cannot be left out of the theorem that first countable,
-countably compact Hausdorff spaces are regular, even for separable spaces.
 
 Being totally separated, it is totally disconnected, but it is not zero-dimensional,
 since [zero-dimensional spaces are completely regular](../../theorems/zero-dimensional-implies-completely-regular.md).

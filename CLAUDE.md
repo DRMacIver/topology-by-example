@@ -326,7 +326,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   invariance lemma (`lean_invariant` on the property record, lemmas in
   `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`) on which the listed spaces agree, derived
   without characterisations, it induces the clause "hypotheses ⇒ that value", which the derivation, the
-  slice theory guard and `frontier` use; an induced clause gives a shown derivation only where the content's own theorems give none; the
+  slice theory guard and `frontier` use; an induced clause gives a shown derivation only where the content's own theorems give none at the same status; the
   validator checks the list is sharp (each listed space satisfies the hypotheses) and the generated check
   proves each induced clause from the characterisation, the invariance lemma and the listed spaces'
   derivations; content/README.md, "Characterisations"), `axioms/` (beyond ZFC), `slices/`,

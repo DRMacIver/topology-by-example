@@ -23,7 +23,9 @@ are $\emptyset$ and $\{0, 1\}$.
 ## Description
 
 The space is [finite](finite.md), so it is compact and second countable. It is
-[not T₀](t0.md): no open set distinguishes its two points. Since
+[indiscrete](indiscrete.md) and [has two points](subsingleton.md), so it is not T₀,
+since [indiscrete T₀ spaces have at most one point](../../theorems/indiscrete-t0-implies-subsingleton.md):
+no open set distinguishes its two points. Since
 [T₁ spaces are T₀](../../theorems/t1-implies-t0.md), it is not T₁, and so neither
 [Hausdorff](../../theorems/t2-implies-t1.md) nor
 [Urysohn](../../theorems/urysohn-implies-t2.md), nor metrizable, since

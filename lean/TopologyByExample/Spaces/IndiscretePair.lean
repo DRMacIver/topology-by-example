@@ -27,6 +27,7 @@ instances. Being finite, it is compact and second countable.
 
 * `TopologyByExample.IndiscretePair.perfectlyNormalSpace`: the space is perfectly normal, by the
   general instance `TopologyByExample.IndiscreteTopology.perfectlyNormalSpace`.
+* `TopologyByExample.IndiscretePair.not_subsingleton`: the space has two distinct points.
 * `TopologyByExample.IndiscretePair.not_t0Space`: the two-point indiscrete space is not T₀.
 * `TopologyByExample.IndiscretePair.continuous`,
   `TopologyByExample.IndiscretePair.tendsto`: every map into the space is continuous, and every
@@ -48,6 +49,10 @@ open Set Filter Topology
 namespace TopologyByExample
 
 namespace IndiscretePair
+
+/-- The two-point indiscrete space has two distinct points. -/
+theorem not_subsingleton : ¬Subsingleton (WithTopology Bool ⊤) :=
+  _root_.not_subsingleton _
 
 /-- The two-point indiscrete space is not T₀. -/
 theorem not_t0Space : ¬T0Space (WithTopology Bool ⊤) :=
