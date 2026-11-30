@@ -1,0 +1,141 @@
+row (T2 reg CR nor FC SC sep Lin cpt cc met PN),values,result,witness (canonical sum of base spaces),pi-Base witness
+111111111111,T2 reg CR nor FC SC sep Lin cpt cc met PN,witness,one-point-space,S000162
+111111110011,T2 reg CR nor FC SC sep Lin ¬cpt ¬cc met PN,witness,baire-space,S000027
+111110000011,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met PN,witness,baire-space + discrete-reals,S000003
+011111111101,¬T2 reg CR nor FC SC sep Lin cpt cc ¬met PN,witness,indiscrete-pair,S000004
+111110111101,T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met PN,witness,double-arrow,S000093
+011110111101,¬T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met PN,witness,indiscrete-pair + double-arrow,
+111110011101,T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met PN,UNWITNESSED,double-arrow + ?,
+011110011101,¬T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met PN,UNWITNESSED,indiscrete-pair + double-arrow + ?,
+111110100101,T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met PN,open (Nyikos),,
+011110100101,¬T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met PN,open (Nyikos),,
+111110000101,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met PN,UNWITNESSED,double-arrow + ? + ?,
+011110000101,¬T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ?,
+011111110001,¬T2 reg CR nor FC SC sep Lin ¬cpt ¬cc ¬met PN,witness,baire-space + indiscrete-pair,S000005
+111110110001,T2 reg CR nor FC ¬SC sep Lin ¬cpt ¬cc ¬met PN,witness,baire-space + double-arrow,S000043
+011110110001,¬T2 reg CR nor FC ¬SC sep Lin ¬cpt ¬cc ¬met PN,witness,baire-space + indiscrete-pair + double-arrow,
+111100110001,T2 reg CR nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met PN,witness,baire-space + double-arrow + arens-fort-space,S000096
+011100110001,¬T2 reg CR nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met PN,witness,baire-space + indiscrete-pair + double-arrow + arens-fort-space,
+111110010001,T2 reg CR nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + double-arrow + ?,
+011110010001,¬T2 reg CR nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ?,
+111100010001,T2 reg CR nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + double-arrow + ? + arens-fort-space,S000179
+011100010001,¬T2 reg CR nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + arens-fort-space,
+111110100001,T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + double-arrow + ?,
+011110100001,¬T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ?,
+111100100001,T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ?,
+011100100001,¬T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ?,
+111110000001,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + ?,S000174
+011110000001,¬T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ?,
+111100000001,T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + arens-fort-space + ?,S000135
+011100000001,¬T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ?,
+000111111100,¬T2 ¬reg ¬CR nor FC SC sep Lin cpt cc ¬met ¬PN,witness,indiscrete-pair + sierpinski-space,S000010
+000011111100,¬T2 ¬reg ¬CR ¬nor FC SC sep Lin cpt cc ¬met ¬PN,witness,indiscrete-pair + sierpinski-space + cofinite-naturals,S000015
+111110111100,T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ?,S000105
+011110111100,¬T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ?,
+000110111100,¬T2 ¬reg ¬CR nor FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + ?,
+000010111100,¬T2 ¬reg ¬CR ¬nor FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + cofinite-naturals + ?,
+111100111100,T2 reg CR nor ¬FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + rational-sequence-compactification,S000108
+011100111100,¬T2 reg CR nor ¬FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + rational-sequence-compactification,
+000100111100,¬T2 ¬reg ¬CR nor ¬FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + ? + rational-sequence-compactification,
+000000111100,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification,S000029
+111110011100,T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ?,S000041
+011110011100,¬T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ?,
+000110011100,¬T2 ¬reg ¬CR nor FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + sierpinski-space + ?,S000014
+000010011100,¬T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + sierpinski-space + cofinite-naturals + ?,
+111100011100,T2 reg CR nor ¬FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + rational-sequence-compactification,S000036
+011100011100,¬T2 reg CR nor ¬FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + rational-sequence-compactification,
+000100011100,¬T2 ¬reg ¬CR nor ¬FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + sierpinski-space + ? + rational-sequence-compactification,
+000000011100,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep Lin cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification,S000024
+111110100100,T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+011110100100,¬T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+000110100100,¬T2 ¬reg ¬CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + ? + left-ray-omega-one,
+111010100100,T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+011010100100,¬T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+110010100100,T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+010010100100,¬T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,open (Nyikos),,
+000010100100,¬T2 ¬reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + cofinite-naturals + ? + left-ray-omega-one,S000195
+111100100100,T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+011100100100,¬T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+000100100100,¬T2 ¬reg ¬CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification,
+111000100100,T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification,
+011000100100,¬T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification,
+110000100100,T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product,
+010000100100,¬T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product,
+100000100100,T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point,
+000000100100,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point,
+111110000100,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ?,S000035
+011110000100,¬T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ?,
+000110000100,¬T2 ¬reg ¬CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + sierpinski-space + ? + left-ray-omega-one,
+111010000100,T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + ?,
+011010000100,¬T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ? + ?,
+110010000100,T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + ? + jones-vaughan,
+010010000100,¬T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ? + ? + jones-vaughan,
+000010000100,¬T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + sierpinski-space + cofinite-naturals + ? + left-ray-omega-one + ? + jones-vaughan,
+111100000100,T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+011100000100,¬T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+000100000100,¬T2 ¬reg ¬CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + sierpinski-space + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification,
+111000000100,T2 reg CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + ?,S000218
+011000000100,¬T2 reg CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + ?,
+110000000100,T2 reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + ? + jones-vaughan,
+010000000100,¬T2 reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + ? + jones-vaughan,
+100000000100,T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,double-arrow + ? + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + ? + jones-vaughan,S000040
+000000000100,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,UNWITNESSED,indiscrete-pair + double-arrow + ? + ? + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + ? + jones-vaughan,
+000111110000,¬T2 ¬reg ¬CR nor FC SC sep Lin ¬cpt ¬cc ¬met ¬PN,witness,baire-space + indiscrete-pair + sierpinski-space,S000049
+100011110000,T2 ¬reg ¬CR ¬nor FC SC sep Lin ¬cpt ¬cc ¬met ¬PN,witness,baire-space + k-topology,S000072
+000011110000,¬T2 ¬reg ¬CR ¬nor FC SC sep Lin ¬cpt ¬cc ¬met ¬PN,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + k-topology,S000008
+111110110000,T2 reg CR nor FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ?,
+011110110000,¬T2 reg CR nor FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ?,
+000110110000,¬T2 ¬reg ¬CR nor FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + sierpinski-space + ?,
+100010110000,T2 ¬reg ¬CR ¬nor FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + k-topology,S000069
+000010110000,¬T2 ¬reg ¬CR ¬nor FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + sierpinski-space + cofinite-naturals + ? + k-topology,
+111100110000,T2 reg CR nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + rational-sequence-compactification,
+011100110000,¬T2 reg CR nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + rational-sequence-compactification,
+000100110000,¬T2 ¬reg ¬CR nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + sierpinski-space + ? + rational-sequence-compactification,
+100000110000,T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + rational-sequence-compactification + k-topology,
+000000110000,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + k-topology,S000145
+111110010000,T2 reg CR nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ?,
+011110010000,¬T2 reg CR nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + ?,
+000110010000,¬T2 ¬reg ¬CR nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + sierpinski-space + ?,
+100010010000,T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ? + k-topology,
+000010010000,¬T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + sierpinski-space + cofinite-naturals + ? + k-topology,
+111100010000,T2 reg CR nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + arens-fort-space + ? + rational-sequence-compactification,S000022
+011100010000,¬T2 reg CR nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + arens-fort-space + ? + rational-sequence-compactification,
+000100010000,¬T2 ¬reg ¬CR nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + arens-fort-space + sierpinski-space + ? + rational-sequence-compactification,S000226
+100000010000,T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + arens-fort-space + ? + rational-sequence-compactification + k-topology,S000055
+000000010000,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + arens-fort-space + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + k-topology,S000017
+111110100000,T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ?,
+011110100000,¬T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + ?,
+000110100000,¬T2 ¬reg ¬CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + sierpinski-space + ? + left-ray-omega-one,
+111010100000,T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ? + rational-sequence-topology,S000076
+011010100000,¬T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + ? + rational-sequence-topology,
+110010100000,T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ? + rational-sequence-topology + jones-niemytzki,
+010010100000,¬T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + ? + rational-sequence-topology + jones-niemytzki,
+100010100000,T2 ¬reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + ? + ? + k-topology + rational-sequence-topology + jones-niemytzki,S000070
+000010100000,¬T2 ¬reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + ? + sierpinski-space + cofinite-naturals + ? + left-ray-omega-one + k-topology + rational-sequence-topology + jones-niemytzki,S000009
+111100100000,T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+011100100000,¬T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+000100100000,¬T2 ¬reg ¬CR nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + sierpinski-space + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification,
+111000100000,T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + rational-sequence-topology,S000101
+011000100000,¬T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + rational-sequence-topology,
+110000100000,T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + rational-sequence-topology + jones-niemytzki,
+010000100000,¬T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + rational-sequence-topology + jones-niemytzki,
+100000100000,T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + double-arrow + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + k-topology + rational-sequence-topology + jones-niemytzki,S000110
+000000100000,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + indiscrete-pair + double-arrow + arens-fort-space + ? + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + k-topology + rational-sequence-topology + jones-niemytzki,
+111110000000,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + ? + ?,S000063
+011110000000,¬T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ? + ?,
+000110000000,¬T2 ¬reg ¬CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ? + sierpinski-space + ? + left-ray-omega-one,S000082
+111010000000,T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + ? + ? + ? + rational-sequence-topology,S000077
+011010000000,¬T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ? + ? + ? + rational-sequence-topology,
+110010000000,T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + ? + ? + ? + jones-vaughan + rational-sequence-topology + jones-niemytzki,
+010010000000,¬T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ? + ? + ? + jones-vaughan + rational-sequence-topology + jones-niemytzki,
+100010000000,T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + ? + ? + ? + jones-vaughan + k-topology + rational-sequence-topology + jones-niemytzki,
+000010000000,¬T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + ? + sierpinski-space + cofinite-naturals + ? + left-ray-omega-one + ? + jones-vaughan + k-topology + rational-sequence-topology + jones-niemytzki,
+111100000000,T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,S000136
+011100000000,¬T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+000100000000,¬T2 ¬reg ¬CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ? + sierpinski-space + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification,
+111000000000,T2 reg CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + ? + rational-sequence-topology,S000222
+011000000000,¬T2 reg CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + ? + rational-sequence-topology,
+110000000000,T2 reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + ? + jones-vaughan + rational-sequence-topology + jones-niemytzki,S000088
+010000000000,¬T2 reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + ? + jones-vaughan + rational-sequence-topology + jones-niemytzki,
+100000000000,T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + double-arrow + ? + ? + arens-fort-space + ? + ? + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + ? + jones-vaughan + k-topology + rational-sequence-topology + jones-niemytzki,S000081
+000000000000,¬T2 ¬reg ¬CR ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met ¬PN,UNWITNESSED,baire-space + discrete-reals + indiscrete-pair + double-arrow + ? + ? + arens-fort-space + ? + sierpinski-space + cofinite-naturals + ? + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + jones-fr-product + franklin-rajagopalan-plus-point + ? + jones-vaughan + k-topology + rational-sequence-topology + jones-niemytzki,

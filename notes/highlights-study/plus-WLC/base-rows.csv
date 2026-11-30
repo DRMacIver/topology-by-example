@@ -1,0 +1,26 @@
+row (T2 reg CR nor FC SC sep Lin cpt cc met WLC),values,space,tier,other spaces with this row
+111111111111,T2 reg CR nor FC SC sep Lin cpt cc met WLC,one-point-space,existing,
+111111110011,T2 reg CR nor FC SC sep Lin ¬cpt ¬cc met WLC,discrete-naturals,existing,
+111110000011,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met WLC,discrete-reals,existing,
+011111111101,¬T2 reg CR nor FC SC sep Lin cpt cc ¬met WLC,indiscrete-pair,existing,
+000111111101,¬T2 ¬reg ¬CR nor FC SC sep Lin cpt cc ¬met WLC,sierpinski-space,existing,
+000011111101,¬T2 ¬reg ¬CR ¬nor FC SC sep Lin cpt cc ¬met WLC,cofinite-naturals,existing,
+111110111101,T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met WLC,double-arrow,existing,
+111100111101,T2 reg CR nor ¬FC ¬SC sep Lin cpt cc ¬met WLC,rational-sequence-compactification,existing,stone-cech-naturals franklin-rajagopalan-compactification
+111110011101,T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met WLC,lexicographic-square,existing,
+000110100101,¬T2 ¬reg ¬CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met WLC,left-ray-omega-one,E,
+111100100101,T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met WLC,franklin-rajagopalan-plus-compactification,existing,
+111000100101,T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met WLC,franklin-rajagopalan-times-compactification,H,
+111110000101,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met WLC,omega-one,existing,
+111010000101,T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met WLC,NONE,,
+111110100001,T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met WLC,franklin-rajagopalan-omega-one-plus-naturals,M,
+111010100001,T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met WLC,rational-sequence-topology,existing,
+111111110010,T2 reg CR nor FC SC sep Lin ¬cpt ¬cc met ¬WLC,baire-space,existing,rationals
+000110100100,¬T2 ¬reg ¬CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬WLC,NONE,,
+111100100100,T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬WLC,NONE,,
+110000100100,T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬WLC,jones-fr-product,H,
+100000100100,T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬WLC,franklin-rajagopalan-plus-point,M,
+111110000100,T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬WLC,omega-one-power,existing,
+110010000100,T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬WLC,jones-vaughan,H,
+100011110000,T2 ¬reg ¬CR ¬nor FC SC sep Lin ¬cpt ¬cc ¬met ¬WLC,k-topology,existing,non-urysohn-space
+110010100000,T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬WLC,jones-niemytzki,H,

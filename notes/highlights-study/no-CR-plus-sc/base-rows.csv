@@ -1,0 +1,20 @@
+row (T2 reg nor FC SC sep Lin cpt cc met sc),values,space,tier,other spaces with this row
+11111111111,T2 reg nor FC SC sep Lin cpt cc met sc,one-point-space,existing,
+01111111101,¬T2 reg nor FC SC sep Lin cpt cc ¬met sc,indiscrete-pair,existing,
+00111111101,¬T2 ¬reg nor FC SC sep Lin cpt cc ¬met sc,sierpinski-space,existing,
+00011111101,¬T2 ¬reg ¬nor FC SC sep Lin cpt cc ¬met sc,cofinite-naturals,existing,
+11110111101,T2 reg nor FC ¬SC sep Lin cpt cc ¬met sc,double-arrow,existing,
+11100111101,T2 reg nor ¬FC ¬SC sep Lin cpt cc ¬met sc,rational-sequence-compactification,existing,franklin-rajagopalan-compactification
+11110011101,T2 reg nor FC ¬SC ¬sep Lin cpt cc ¬met sc,lexicographic-square,existing,
+00110100101,¬T2 ¬reg nor FC ¬SC sep ¬Lin ¬cpt cc ¬met sc,left-ray-omega-one,E,
+11100100101,T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met sc,franklin-rajagopalan-plus-compactification,existing,
+11000100101,T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met sc,franklin-rajagopalan-times-compactification,H,jones-fr-product
+10000100101,T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met sc,franklin-rajagopalan-plus-point,M,
+11110000101,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met sc,omega-one,existing,omega-one-power
+11010000101,T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met sc,vaughan-space,R,jones-vaughan
+11111110010,T2 reg nor FC SC sep Lin ¬cpt ¬cc met ¬sc,baire-space,existing,discrete-naturals rationals
+11110000010,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met ¬sc,discrete-reals,existing,
+11100111100,T2 reg nor ¬FC ¬SC sep Lin cpt cc ¬met ¬sc,stone-cech-naturals,existing,
+10011110000,T2 ¬reg ¬nor FC SC sep Lin ¬cpt ¬cc ¬met ¬sc,k-topology,existing,non-urysohn-space
+11110100000,T2 reg nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬sc,franklin-rajagopalan-omega-one-plus-naturals,M,
+11010100000,T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬sc,rational-sequence-topology,existing,sorgenfrey-plane niemytzki-plane jones-niemytzki

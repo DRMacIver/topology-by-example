@@ -1,0 +1,23 @@
+row (T1 T2 reg CR nor FC SC sep Lin cpt cc met),values,space,tier,other spaces with this row
+111111111111,T1 T2 reg CR nor FC SC sep Lin cpt cc met,one-point-space,existing,
+111111111001,T1 T2 reg CR nor FC SC sep Lin ¬cpt ¬cc met,baire-space,existing,discrete-naturals rationals
+111111000001,T1 T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met,discrete-reals,existing,
+001111111110,¬T1 ¬T2 reg CR nor FC SC sep Lin cpt cc ¬met,indiscrete-pair,existing,
+000011111110,¬T1 ¬T2 ¬reg ¬CR nor FC SC sep Lin cpt cc ¬met,sierpinski-space,existing,
+100001111110,T1 ¬T2 ¬reg ¬CR ¬nor FC SC sep Lin cpt cc ¬met,cofinite-naturals,existing,
+111111011110,T1 T2 reg CR nor FC ¬SC sep Lin cpt cc ¬met,double-arrow,existing,
+111110011110,T1 T2 reg CR nor ¬FC ¬SC sep Lin cpt cc ¬met,rational-sequence-compactification,existing,stone-cech-naturals franklin-rajagopalan-compactification
+111111001110,T1 T2 reg CR nor FC ¬SC ¬sep Lin cpt cc ¬met,lexicographic-square,existing,
+000011010010,¬T1 ¬T2 ¬reg ¬CR nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,left-ray-omega-one,E,
+100001010010,T1 ¬T2 ¬reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,NONE,,
+111110010010,T1 T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,franklin-rajagopalan-plus-compactification,existing,
+111100010010,T1 T2 reg CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,franklin-rajagopalan-times-compactification,H,
+111000010010,T1 T2 reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,jones-fr-product,H,
+110000010010,T1 T2 ¬reg ¬CR ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,franklin-rajagopalan-plus-point,M,
+111111000010,T1 T2 reg CR nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,omega-one,existing,omega-one-power
+111101000010,T1 T2 reg CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,NONE,,
+111001000010,T1 T2 reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,jones-vaughan,H,
+110001111000,T1 T2 ¬reg ¬CR ¬nor FC SC sep Lin ¬cpt ¬cc ¬met,k-topology,existing,non-urysohn-space
+111111010000,T1 T2 reg CR nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,franklin-rajagopalan-omega-one-plus-naturals,M,
+111101010000,T1 T2 reg CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,rational-sequence-topology,existing,sorgenfrey-plane niemytzki-plane
+111001010000,T1 T2 reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,jones-niemytzki,H,

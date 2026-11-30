@@ -1,0 +1,101 @@
+row (T2 reg nor FC SC sep Lin cpt cc met),values,result,witness (canonical sum of base spaces),pi-Base witness
+1111111111,T2 reg nor FC SC sep Lin cpt cc met,witness,one-point-space,S000162
+1111111001,T2 reg nor FC SC sep Lin ¬cpt ¬cc met,witness,baire-space,S000027
+1111000001,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met,witness,baire-space + discrete-reals,S000003
+0111111110,¬T2 reg nor FC SC sep Lin cpt cc ¬met,witness,indiscrete-pair,S000004
+0011111110,¬T2 ¬reg nor FC SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space,S000010
+0001111110,¬T2 ¬reg ¬nor FC SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals,S000015
+1111011110,T2 reg nor FC ¬SC sep Lin cpt cc ¬met,witness,double-arrow,S000105
+0111011110,¬T2 reg nor FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + double-arrow,
+0011011110,¬T2 ¬reg nor FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow,
+0001011110,¬T2 ¬reg ¬nor FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow,
+1110011110,T2 reg nor ¬FC ¬SC sep Lin cpt cc ¬met,witness,double-arrow + rational-sequence-compactification,S000108
+0110011110,¬T2 reg nor ¬FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification,
+0010011110,¬T2 ¬reg nor ¬FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification,
+0000011110,¬T2 ¬reg ¬nor ¬FC ¬SC sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification,S000029
+1111001110,T2 reg nor FC ¬SC ¬sep Lin cpt cc ¬met,witness,double-arrow + lexicographic-square,S000041
+0111001110,¬T2 reg nor FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + double-arrow + lexicographic-square,
+0011001110,¬T2 ¬reg nor FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + lexicographic-square,S000014
+0001001110,¬T2 ¬reg ¬nor FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + lexicographic-square,
+1110001110,T2 reg nor ¬FC ¬SC ¬sep Lin cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + lexicographic-square,S000036
+0110001110,¬T2 reg nor ¬FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square,
+0010001110,¬T2 ¬reg nor ¬FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + lexicographic-square,
+0000001110,¬T2 ¬reg ¬nor ¬FC ¬SC ¬sep Lin cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + lexicographic-square,S000024
+1111010010,T2 reg nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,open (Nyikos),,
+0111010010,¬T2 reg nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,open (Nyikos),,
+0011010010,¬T2 ¬reg nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + left-ray-omega-one,
+1101010010,T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,open (Nyikos),,
+0101010010,¬T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,open (Nyikos),,
+0001010010,¬T2 ¬reg ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + left-ray-omega-one,S000195
+1110010010,T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+0110010010,¬T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification,
+0010010010,¬T2 ¬reg nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification,
+1100010010,T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification,
+0100010010,¬T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification,
+1000010010,T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point,
+0000010010,¬T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point,
+1111000010,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + lexicographic-square + omega-one,S000035
+0111000010,¬T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + lexicographic-square + omega-one,
+0011000010,¬T2 ¬reg nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + lexicographic-square + left-ray-omega-one + omega-one,
+1101000010,T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + lexicographic-square + omega-one + vaughan-space,
+0101000010,¬T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + lexicographic-square + omega-one + vaughan-space,
+0001000010,¬T2 ¬reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + lexicographic-square + left-ray-omega-one + omega-one + vaughan-space,
+1110000010,T2 reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + omega-one,
+0110000010,¬T2 reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + omega-one,
+0010000010,¬T2 ¬reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + lexicographic-square + left-ray-omega-one + franklin-rajagopalan-plus-compactification + omega-one,
+1100000010,T2 reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + omega-one + vaughan-space,S000218
+0100000010,¬T2 reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + omega-one + vaughan-space,
+1000000010,T2 ¬reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + omega-one + vaughan-space,S000040
+0000000010,¬T2 ¬reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met,witness,indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + lexicographic-square + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + omega-one + vaughan-space,
+0111111000,¬T2 reg nor FC SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair,S000005
+0011111000,¬T2 ¬reg nor FC SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space,S000049
+1001111000,T2 ¬reg ¬nor FC SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + k-topology,S000072
+0001111000,¬T2 ¬reg ¬nor FC SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + k-topology,S000008
+1111011000,T2 reg nor FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow,S000043
+0111011000,¬T2 reg nor FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow,
+0011011000,¬T2 ¬reg nor FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow,
+1001011000,T2 ¬reg ¬nor FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + k-topology,S000069
+0001011000,¬T2 ¬reg ¬nor FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + k-topology,
+1110011000,T2 reg nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification,S000096
+0110011000,¬T2 reg nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + rational-sequence-compactification,
+0010011000,¬T2 ¬reg nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification,
+1000011000,T2 ¬reg ¬nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + k-topology,
+0000011000,¬T2 ¬reg ¬nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + k-topology,S000145
+1111001000,T2 reg nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + lexicographic-square,
+0111001000,¬T2 reg nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + lexicographic-square,
+0011001000,¬T2 ¬reg nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow + lexicographic-square,
+1001001000,T2 ¬reg ¬nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + lexicographic-square + k-topology,
+0001001000,¬T2 ¬reg ¬nor FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + lexicographic-square + k-topology,
+1110001000,T2 reg nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + lexicographic-square,S000022
+0110001000,¬T2 reg nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square,
+0010001000,¬T2 ¬reg nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + lexicographic-square,S000226
+1000001000,T2 ¬reg ¬nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + lexicographic-square + k-topology,S000055
+0000001000,¬T2 ¬reg ¬nor ¬FC ¬SC ¬sep Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + lexicographic-square + k-topology,S000017
+1111010000,T2 reg nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + franklin-rajagopalan-omega-one-plus-naturals,
+0111010000,¬T2 reg nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + franklin-rajagopalan-omega-one-plus-naturals,
+0011010000,¬T2 ¬reg nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow + left-ray-omega-one + franklin-rajagopalan-omega-one-plus-naturals,
+1101010000,T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000076
+0101010000,¬T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1001010000,T2 ¬reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000070
+0001010000,¬T2 ¬reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + left-ray-omega-one + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000009
+1110010000,T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-omega-one-plus-naturals,
+0110010000,¬T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-omega-one-plus-naturals,
+0010010000,¬T2 ¬reg nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-omega-one-plus-naturals,
+1100010000,T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000101
+0100010000,¬T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1000010000,T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + double-arrow + rational-sequence-compactification + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000110
+0000010000,¬T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1111000000,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + lexicographic-square + omega-one + franklin-rajagopalan-omega-one-plus-naturals,S000063
+0111000000,¬T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + double-arrow + lexicographic-square + omega-one + franklin-rajagopalan-omega-one-plus-naturals,
+0011000000,¬T2 ¬reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + sierpinski-space + double-arrow + lexicographic-square + left-ray-omega-one + omega-one + franklin-rajagopalan-omega-one-plus-naturals,S000082
+1101000000,T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + lexicographic-square + omega-one + vaughan-space + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000077
+0101000000,¬T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + double-arrow + lexicographic-square + omega-one + vaughan-space + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1001000000,T2 ¬reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + lexicographic-square + omega-one + vaughan-space + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+0001000000,¬T2 ¬reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + lexicographic-square + left-ray-omega-one + omega-one + vaughan-space + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1110000000,T2 reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + omega-one + franklin-rajagopalan-omega-one-plus-naturals,S000136
+0110000000,¬T2 reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + omega-one + franklin-rajagopalan-omega-one-plus-naturals,
+0010000000,¬T2 ¬reg nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + sierpinski-space + double-arrow + rational-sequence-compactification + lexicographic-square + left-ray-omega-one + franklin-rajagopalan-plus-compactification + omega-one + franklin-rajagopalan-omega-one-plus-naturals,
+1100000000,T2 reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + omega-one + vaughan-space + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000222
+0100000000,¬T2 reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + omega-one + vaughan-space + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,
+1000000000,T2 ¬reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + double-arrow + rational-sequence-compactification + lexicographic-square + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + omega-one + vaughan-space + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,S000081
+0000000000,¬T2 ¬reg ¬nor ¬FC ¬SC ¬sep ¬Lin ¬cpt ¬cc ¬met,witness,baire-space + discrete-reals + indiscrete-pair + sierpinski-space + cofinite-naturals + double-arrow + rational-sequence-compactification + lexicographic-square + left-ray-omega-one + franklin-rajagopalan-plus-compactification + franklin-rajagopalan-times-compactification + franklin-rajagopalan-plus-point + omega-one + vaughan-space + k-topology + franklin-rajagopalan-omega-one-plus-naturals + rational-sequence-topology,

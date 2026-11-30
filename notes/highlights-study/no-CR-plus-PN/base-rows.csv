@@ -1,0 +1,21 @@
+row (T2 reg nor FC SC sep Lin cpt cc met PN),values,space,tier,other spaces with this row
+11111111111,T2 reg nor FC SC sep Lin cpt cc met PN,one-point-space,existing,
+11111110011,T2 reg nor FC SC sep Lin ¬cpt ¬cc met PN,baire-space,existing,discrete-naturals rationals
+11110000011,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt ¬cc met PN,discrete-reals,existing,
+01111111101,¬T2 reg nor FC SC sep Lin cpt cc ¬met PN,indiscrete-pair,existing,
+11110111101,T2 reg nor FC ¬SC sep Lin cpt cc ¬met PN,double-arrow,existing,
+11110011101,T2 reg nor FC ¬SC ¬sep Lin cpt cc ¬met PN,NONE,,
+11110000101,T2 reg nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met PN,NONE,,
+11100110001,T2 reg nor ¬FC ¬SC sep Lin ¬cpt ¬cc ¬met PN,arens-fort-space,existing,
+11110100001,T2 reg nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met PN,NONE,,
+00111111100,¬T2 ¬reg nor FC SC sep Lin cpt cc ¬met ¬PN,sierpinski-space,existing,
+00011111100,¬T2 ¬reg ¬nor FC SC sep Lin cpt cc ¬met ¬PN,cofinite-naturals,existing,
+11110111100,T2 reg nor FC ¬SC sep Lin cpt cc ¬met ¬PN,NONE,,
+11100111100,T2 reg nor ¬FC ¬SC sep Lin cpt cc ¬met ¬PN,rational-sequence-compactification,existing,stone-cech-naturals franklin-rajagopalan-compactification
+00110100100,¬T2 ¬reg nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,left-ray-omega-one,E,
+11100100100,T2 reg nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,franklin-rajagopalan-plus-compactification,existing,
+11000100100,T2 reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,franklin-rajagopalan-times-compactification,H,jones-fr-product
+10000100100,T2 ¬reg ¬nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN,franklin-rajagopalan-plus-point,M,
+11010000100,T2 reg ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN,vaughan-space,R,jones-vaughan
+10011110000,T2 ¬reg ¬nor FC SC sep Lin ¬cpt ¬cc ¬met ¬PN,k-topology,existing,non-urysohn-space
+11010100000,T2 reg ¬nor FC ¬SC sep ¬Lin ¬cpt ¬cc ¬met ¬PN,rational-sequence-topology,existing,sorgenfrey-plane niemytzki-plane jones-niemytzki

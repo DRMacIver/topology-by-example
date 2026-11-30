@@ -1,0 +1,45 @@
+space,row (FC SC sep Lin met T2 cpt σc cc sc WLC T0 T1 T2½ reg CR nor CN PN),source
+arens-fort-space,0011010100011111111,content (ZFC derivation)
+baire-space,1111110000011111111,content (ZFC derivation)
+cofinite-naturals,1111001111111000000,content (ZFC derivation)
+discrete-naturals,1111110100111111111,content (ZFC derivation)
+discrete-reals,1000110000111111111,content (ZFC derivation)
+double-arrow,1011011111111111111,content (ZFC derivation)
+franklin-rajagopalan-plus-compactification,0010010011111111100,content (ZFC derivation)
+franklin-rajagopalan-power,?010010011011111?00,content (ZFC derivation)
+franklin-rajagopalan-power-plus-compactification,0010010011011111?00,content (ZFC derivation)
+franklin-rajagopalan-space,?0100100111111111?0,content (ZFC derivation)
+indiscrete-pair,1111001111100011111,content (ZFC derivation)
+k-topology,1111010100011100000,content (ZFC derivation)
+lexicographic-square,1001011111111111110,content (ZFC derivation)
+mysior-space,0000010000011110000,content (ZFC derivation)
+non-urysohn-space,1111010100011000000,content (ZFC derivation)
+omega-one,1000010011111111110,content (ZFC derivation)
+omega-one-open-extension,1010000011110000000,content (ZFC derivation)
+omega-one-power,1000010011011111100,content (ZFC derivation)
+omega-one-power-open-extension,1010000011010000000,content (ZFC derivation)
+one-point-space,1111111111111111111,content (ZFC derivation)
+rational-sequence-compactification,0011011111111111100,content (ZFC derivation)
+rational-sequence-topology,1010010000111111000,content (ZFC derivation)
+rationals,1111110100011111111,content (ZFC derivation)
+sierpinski-space,1111001111110000110,content (ZFC derivation)
+sorgenfrey-line,1011010000011111111,content (ZFC derivation)
+sorgenfrey-plane,1010010000011111000,content (ZFC derivation)
+stone-cech-naturals,0011011110111111100,content (ZFC derivation)
+left-ray-omega-one,1010000011110000110,"planned, tier E (research.md claims)"
+omega-one-plus-one,0001011111111111110,"planned, tier E (research.md claims)"
+one-point-compactification-discrete-reals,0001011111111111110,"planned, tier E (research.md claims)"
+niemytzki-plane,1010010000011111000,"planned, tier M (research.md claims)"
+tychonoff-plank,0001011111111111100,"planned, tier M (research.md claims)"
+deleted-tychonoff-plank,0000010000111111000,"planned, tier M (research.md claims)"
+michael-line,1000010000011111110,"planned, tier M (research.md claims)"
+omega-one-times-omega-one-plus-one,0000010011111111000,"planned, tier M (research.md claims)"
+franklin-rajagopalan-omega-one,10100100??1111111?0,"planned, tier M (research.md claims)"
+franklin-rajagopalan-compactification,00110111111111111?0,"planned, tier E (research.md claims)"
+franklin-rajagopalan-omega-one-plus-naturals,10100100001111111?0,"planned, tier M (research.md claims)"
+franklin-rajagopalan-plus-point,0010010011011100000,"planned, tier M (research.md claims)"
+franklin-rajagopalan-times-compactification,0010010011111111000,"planned, tier H (research.md claims)"
+vaughan-space,1000010011?1111?000,"planned, tier R (research.md claims)"
+jones-niemytzki,1010010000011110000,"planned, tier H (research.md claims)"
+jones-fr-product,0010010011011110000,"planned, tier H (research.md claims)"
+jones-vaughan,1000010011011110000,"planned, tier H (research.md claims)"

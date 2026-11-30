@@ -1,0 +1,60 @@
+# irredundant clauses of content's projection (with EXTRA)
+forbid ~t2, metrizable   [metrizable-implies-t2]
+forbid ~regular, completely-regular   [completely-regular-implies-regular]
+forbid metrizable, ~perfectly-normal   [metrizable-implies-perfectly-normal]
+forbid ~completely-regular, perfectly-normal   [completely-normal-implies-normal, normal-r0-implies-completely-regular, perfectly-normal-implies-completely-normal, perfectly-normal-implies-r0]
+forbid ~normal, perfectly-normal   [completely-normal-implies-normal, perfectly-normal-implies-completely-normal]
+forbid ~first-countable, metrizable   [metrizable-implies-first-countable]
+forbid ~first-countable, second-countable   [second-countable-implies-first-countable]
+forbid second-countable, ~separable   [second-countable-implies-separable]
+forbid second-countable, ~lindelof   [hereditarily-lindelof-implies-lindelof, second-countable-implies-hereditarily-lindelof]
+forbid ~lindelof, compact   [compact-implies-sigma-compact, sigma-compact-implies-lindelof]
+forbid compact, ~countably-compact   [compact-implies-countably-compact]
+forbid t2, ~completely-regular, normal   [normal-r0-implies-completely-regular, t1-implies-r0, t2-implies-t1]
+forbid t2, ~normal, compact   [compact-t2-implies-normal]
+forbid regular, ~completely-regular, normal   [normal-r0-implies-completely-regular, regular-implies-r0]
+forbid regular, ~normal, lindelof   [regular-lindelof-implies-normal]
+forbid regular, second-countable, ~perfectly-normal   [regular-hereditarily-lindelof-implies-perfectly-normal, second-countable-implies-hereditarily-lindelof]
+forbid ~first-countable, countably-compact, perfectly-normal   [countably-compact-perfectly-normal-implies-first-countable]
+forbid ~second-countable, separable, metrizable   [separable-metrizable-implies-second-countable]
+forbid ~separable, lindelof, metrizable   [lindelof-metrizable-implies-separable]
+forbid lindelof, ~compact, countably-compact   [lindelof-countably-compact-implies-compact]
+forbid ~compact, countably-compact, metrizable   [first-countable-implies-frechet-urysohn, frechet-urysohn-implies-sequential, metrizable-implies-first-countable, metrizable-sequentially-compact-implies-compact, sequential-countably-compact-implies-sequentially-compact]
+forbid t2, ~regular, first-countable, countably-compact   [first-countable-t2-countably-compact-implies-regular]
+forbid t2, regular, second-countable, ~metrizable   [regular-t2-second-countable-implies-metrizable]
+
+# pi-Base clauses
+P3 | ~P53   [T000032, T000086, T000407, T000408]
+P11 | ~P12   [T000035]
+P12 | ~P15   [T000036, T000037, T000156, T000256, T000289]
+P13 | ~P15   [T000036, T000156]
+P28 | ~P27   [T000270]
+P28 | ~P53   [T000020, T000130, T000264]
+~P27 | P26   [T000011, T000093, T000271, T000440]
+~P27 | P18   [T000272, T000360, T000364]
+P18 | ~P16   [T000121, T000122]
+~P16 | P19   [T000001]
+~P53 | P15   [T000264, T000268]
+~P3 | P11 | ~P13   [T000118, T000401, T000402]
+~P3 | P11 | ~P16   [T000009, T000026, T000113, T000115, T000146]
+~P11 | P12 | ~P13   [T000037, T000282, T000286]
+~P11 | P13 | ~P18   [T000030, T000170, T000213, T000214, T000282, T000343, T000648]
+~P11 | ~P27 | P15   [T000023, T000090, T000268]
+P28 | ~P16 | ~P15   [T000006, T000007, T000035, T000036, T000037, T000156, T000256, T000282, T000289, T000517]
+P27 | ~P18 | ~P53   [T000264, T000712, T000714]
+~P26 | P18 | ~P53   [T000020, T000021, T000062, T000129, T000264, T000272, T000360, T000364]
+~P18 | P16 | ~P19   [T000106]
+P16 | ~P19 | ~P53   [T000407, T000520, T000738]
+~P3 | P11 | ~P28 | ~P19   [T000028, T000146]
+~P3 | ~P11 | ~P27 | P53   [T000118, T000119, T000148, T000516]
+~P3 | P28 | ~P19 | ~P15   [T000112, T000113, T000115, T000118, T000153, T000154, T000256, T000502, T000791]
+
+# rows consistent for content (with EXTRA) but not pi-Base
+
+# rows consistent for pi-Base but not content (with EXTRA)
+011100100101  ¬T2 reg CR nor ¬FC ¬SC sep ¬Lin ¬cpt cc ¬met PN
+011100000101  ¬T2 reg CR nor ¬FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met PN
+
+# rows consistent for content without EXTRA but not with it
+100010100100  T2 ¬reg ¬CR ¬nor FC ¬SC sep ¬Lin ¬cpt cc ¬met ¬PN
+100010000100  T2 ¬reg ¬CR ¬nor FC ¬SC ¬sep ¬Lin ¬cpt cc ¬met ¬PN
