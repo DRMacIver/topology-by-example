@@ -9,4 +9,8 @@ lean: TopologyByExample.OpenExtension.instPreirreducibleSpace
 ---
 ## Statement
 
-TODO-BODY
+$X^+$ is [hyperconnected](../properties/hyperconnected.md).
+
+## Proof
+
+Every nonempty open subset of $X^+$ contains $p$, so any two of them meet. $\blacksquare$

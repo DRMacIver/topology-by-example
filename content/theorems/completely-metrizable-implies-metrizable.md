@@ -10,4 +10,8 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [completely metrizable](../properties/completely-metrizable.md) space is
+[metrizable](../properties/metrizable.md).
+
+A complete metric inducing the topology is in particular a metric inducing the
+topology. $\blacksquare$

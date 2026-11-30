@@ -19,4 +19,11 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **ultraconnected** if for any two points $x, y \in X$ the
+closures $\overline{\{x\}}$ and $\overline{\{y\}}$ meet. In particular the empty
+space is ultraconnected.
+
+Equivalently, any two nonempty closed subsets of $X$ meet. If $F$ and $G$ are
+nonempty closed sets, choose $x \in F$ and $y \in G$; then
+$\overline{\{x\}} \subseteq F$ and $\overline{\{y\}} \subseteq G$, so $F$ and
+$G$ meet. Conversely, the closures of two points are nonempty closed sets.

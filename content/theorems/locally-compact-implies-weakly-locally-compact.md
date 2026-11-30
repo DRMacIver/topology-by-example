@@ -10,4 +10,12 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [locally compact](../properties/locally-compact.md) space (every point has
+a neighbourhood base of compact sets) is
+[weakly locally compact](../properties/weakly-locally-compact.md).
+
+## Proof
+
+Let $x$ be a point of a locally compact space $X$. The set $X$ is a
+neighbourhood of $x$, so it contains a compact neighbourhood of $x$.
+$\blacksquare$

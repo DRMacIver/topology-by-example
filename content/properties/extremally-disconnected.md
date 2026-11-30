@@ -22,4 +22,23 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **extremally disconnected** if the closure of every open subset
+of $X$ is open.
+
+Equivalently, disjoint open sets have disjoint closures.
+
+*If closures of open sets are open.* Let $U$ and $V$ be disjoint open sets.
+Since $V$ is open and misses $U$, it misses $\overline{U}$; since
+$\overline{U}$ is open and misses $V$, it misses $\overline{V}$.
+
+*If disjoint open sets have disjoint closures.* Let $U$ be open and put
+$V = X \setminus \overline{U}$, an open set disjoint from $U$. Then
+$\overline{V}$ misses $\overline{U}$, so
+$V \subseteq \overline{V} \subseteq X \setminus \overline{U} = V$. Hence
+$V = \overline{V}$ is closed and $\overline{U} = X \setminus V$ is open.
+$\blacksquare$
+
+## Conventions
+
+- Some authors also require extremally disconnected spaces to be Hausdorff,
+  and others require them to be regular.

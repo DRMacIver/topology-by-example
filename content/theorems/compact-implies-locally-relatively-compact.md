@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every compact space is
+[locally relatively compact](../properties/locally-relatively-compact.md): every
+point lies in an open set with compact closure.
+
+## Proof
+
+Let $X$ be compact and $x \in X$. The set $X$ is open, contains $x$, and its
+closure $X$ is compact. $\blacksquare$

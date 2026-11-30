@@ -10,4 +10,12 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [discrete](../properties/discrete.md) space is
+[scattered](../properties/scattered.md): every nonempty subset $S$ has a point $x$
+isolated in $S$, that is, some open set meets $S$ in $\{x\}$ alone.
+
+## Proof
+
+Let $S$ be a nonempty subset of a discrete space $X$, and let $x \in S$. The set
+$\{x\}$ is open and meets $S$ in $\{x\}$ alone, so $x$ is isolated in $S$.
+$\blacksquare$

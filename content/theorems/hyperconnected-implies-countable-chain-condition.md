@@ -10,4 +10,12 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [hyperconnected](../properties/hyperconnected.md) space satisfies the
+[countable chain condition](../properties/countable-chain-condition.md).
+
+## Proof
+
+Let $X$ be hyperconnected and let $\mathcal{S}$ be a family of pairwise disjoint
+nonempty open subsets of $X$. Any two nonempty open sets of $X$ meet, so any two
+members of $\mathcal{S}$ are equal. So $\mathcal{S}$ has at most one member and is
+countable. $\blacksquare$

@@ -22,4 +22,11 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $(X, \tau)$ is **completely metrizable** if there is a complete metric
+$d$ on $X$ whose open balls form a base for $\tau$. In particular every
+completely metrizable space is [metrizable](metrizable.md).
+
+## Conventions
+
+- Some authors call this property *topologically complete*. Others use that
+  phrase for a different property.

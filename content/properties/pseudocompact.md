@@ -23,4 +23,10 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **pseudocompact** if every continuous function
+$f : X \to \mathbb{R}$ is bounded.
+
+## Conventions
+
+- Some authors also require pseudocompact spaces to be
+  [completely regular](completely-regular.md) and T₁.

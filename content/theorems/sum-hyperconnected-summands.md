@@ -11,4 +11,8 @@ lean_proof: '⟨fun _ ↦ TopologyByExample.preirreducibleSpace_of_sum_left (Y :
 ---
 ## Statement
 
-TODO-BODY
+If $X \sqcup Y$ is [hyperconnected](../properties/hyperconnected.md), then $X$ and $Y$ are both hyperconnected.
+
+## Proof
+
+If $X$ and $Y$ were both nonempty, $X \sqcup Y$ would be [not hyperconnected](sum-not-hyperconnected.md). So one of them is empty; say $Y$ is empty, and exchange the roles of $X$ and $Y$ otherwise. The empty space $Y$ is hyperconnected, since it has no nonempty open sets. The space $X$ is homeomorphic to $X \sqcup Y$, so it is hyperconnected. $\blacksquare$

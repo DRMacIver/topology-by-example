@@ -10,4 +10,13 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [discrete](../properties/discrete.md) space satisfying the
+[countable chain condition](../properties/countable-chain-condition.md) is
+[countable](../properties/countable.md).
+
+## Proof
+
+In a discrete space $X$ the singletons $\{x\}$, $x \in X$, are nonempty open
+sets, and distinct singletons are disjoint. By the countable chain condition the
+family $\{\{x\} : x \in X\}$ is countable. The map $x \mapsto \{x\}$ is an
+injection of $X$ into this family, so $X$ is countable. $\blacksquare$

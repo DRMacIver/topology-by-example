@@ -10,4 +10,14 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [extremally disconnected](../properties/extremally-disconnected.md)
+[semiregular](../properties/semiregular.md) space is
+[zero-dimensional](../properties/zero-dimensional.md).
+
+## Proof
+
+Let $X$ be extremally disconnected and semiregular. We show that every regular
+open set $V$ is closed. Since $X$ is extremally disconnected, $\overline{V}$ is
+open, so $V = \operatorname{int} \overline{V} = \overline{V}$, which is closed. So
+the regular open sets, which form a base since $X$ is semiregular, are open and
+closed, and the open and closed sets form a base. $\blacksquare$

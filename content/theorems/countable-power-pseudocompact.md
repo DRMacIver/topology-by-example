@@ -10,4 +10,8 @@ lean_proof: fun _ ↦ TopologyByExample.pseudocompactSpace_of_pseudocompactSpace
 ---
 ## Statement
 
-TODO-BODY
+If $X^{\mathbb{N}}$ is [pseudocompact](../properties/pseudocompact.md), then $X$ is pseudocompact.
+
+## Proof
+
+Let $f$ be a continuous real function on $X$, and let $\pi_0 : X^{\mathbb{N}} \to X$ be the first projection. Then $f \circ \pi_0$ is continuous, so it is bounded. The map $\pi_0$ is surjective, since each $x \in X$ is the image of the constant sequence $(x, x, \dots)$, so $f$ has the same values as $f \circ \pi_0$ and is bounded. $\blacksquare$

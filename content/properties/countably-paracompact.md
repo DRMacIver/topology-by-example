@@ -22,4 +22,14 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A family $\mathcal{V}$ of subsets of a space $X$ is *locally finite* if every
+point of $X$ has a neighbourhood that meets only finitely many members of
+$\mathcal{V}$. A family $\mathcal{V}$ *refines* a family $\mathcal{U}$ if every
+member of $\mathcal{V}$ is contained in some member of $\mathcal{U}$.
+
+A space $X$ is **countably paracompact** if every countable open cover of $X$
+is refined by a locally finite open cover of $X$.
+
+## Conventions
+
+- Some authors also require countably paracompact spaces to be Hausdorff.

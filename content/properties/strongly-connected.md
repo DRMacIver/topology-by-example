@@ -19,4 +19,11 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **strongly connected** if every continuous function
+$f : X \to \mathbb{R}$ is constant.
+
+## Conventions
+
+- Strongly connected spaces are also called *ultrapseudocompact*.
+- The phrase "strongly connected" has unrelated meanings elsewhere, such as
+  the one for directed graphs.

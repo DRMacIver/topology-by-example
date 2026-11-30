@@ -20,4 +20,26 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is a **Baire space** if the intersection of every countable family
+of dense open subsets of $X$ is dense in $X$. In particular the empty space is
+a Baire space.
+
+A set $A \subseteq X$ is *nowhere dense* if its closure has empty interior, and
+*meagre* if it is the union of countably many nowhere dense sets.
+Equivalently, $X$ is a Baire space if and only if every meagre subset of $X$
+has empty interior, that is, no nonempty open subset of $X$ is meagre.
+
+*If $X$ is a Baire space.* Let $M = \bigcup_{n \in N} A_n$ with $N$ countable
+and each $A_n$ nowhere dense. The sets $G_n = X \setminus \overline{A_n}$ are
+open and dense, since a nonempty open set missing $G_n$ would lie in
+$\overline{A_n}$. Their intersection is dense and disjoint from $M$, so the
+open set $\operatorname{int} M$, which misses a dense set, is empty.
+
+*If every meagre set has empty interior.* Let $G_n$, $n \in N$ with $N$
+countable, be dense open sets. Each closed set $X \setminus G_n$ has empty
+interior, since an open set inside it misses the dense set $G_n$, so it is
+nowhere dense. The complement of $\bigcap_{n \in N} G_n$ is
+$\bigcup_{n \in N} (X \setminus G_n)$, which is meagre and so has empty
+interior; hence $\bigcap_{n \in N} G_n$ is dense. $\blacksquare$
+
+So [a nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).

@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [countable](../properties/countable.md) [T₁](../properties/t1.md) space is
+[totally path disconnected](../properties/totally-path-disconnected.md).
+
+## Proof
+
+This is the theorem that
+[in a countable T₁ space only equal points are joined by a path](countable-t1-paths-constant.md).
+$\blacksquare$

@@ -5,4 +5,5 @@ when: [infinite]
 status: lean
 lean: TopologyByExample.CofiniteTopology.preirreducibleSpace
 ---
-TODO-BODY
+Since $X$ is infinite, [any two nonempty open sets meet](../results/open-sets-meet.md).
+$\blacksquare$

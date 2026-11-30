@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [indiscrete](../properties/indiscrete.md) space is
+[second countable](../properties/second-countable.md).
+
+## Proof
+
+The only open sets of an indiscrete space $X$ are $\emptyset$ and $X$. Each is a
+union of members of the family $\{X\}$, the empty set being the union of the
+empty subfamily. So $\{X\}$ is a countable base. $\blacksquare$

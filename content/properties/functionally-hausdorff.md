@@ -24,4 +24,20 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **functionally Hausdorff** if for any two distinct points
+$x \ne y$ of $X$ there is a continuous map $f : X \to [0, 1]$ with $f(x) = 0$
+and $f(y) = 1$.
+
+Equivalently, any two distinct points $x \ne y$ are separated by a continuous
+function $g : X \to \mathbb{R}$, in the sense that $g(x) \ne g(y)$. Given such
+a $g$, let $r : \mathbb{R} \to [0, 1]$ send $t$ to $\min(\max(t, 0), 1)$; then
+$f(z) = r\bigl((g(z) - g(x)) / (g(y) - g(x))\bigr)$ is continuous, with
+$f(x) = 0$ and $f(y) = 1$. Conversely a map $f$ as in the definition is such a
+$g$.
+
+## Conventions
+
+- Some authors call this property *completely Hausdorff*.
+- Some authors call this property *Urysohn*, while others use "Urysohn" for the
+  weaker property that distinct points have open neighbourhoods with disjoint
+  closures, which is [Urysohn](urysohn.md) here.

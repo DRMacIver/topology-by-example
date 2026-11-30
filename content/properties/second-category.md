@@ -18,4 +18,31 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A set $A \subseteq X$ is *nowhere dense* if its closure has empty interior. A
+set is *meagre*, or *of first category*, if it is the union of countably many
+nowhere dense sets. A space $X$ is **of second category** if $X$ is not meagre
+as a subset of itself.
+
+The empty space is not of second category: it is the union of the empty family
+of nowhere dense sets.
+
+Equivalently, the intersection of every countable family of dense open subsets
+of $X$ is nonempty.
+
+*If $X$ is meagre.* Write $X = \bigcup_{n \in N} A_n$ with $N$ countable and
+each $A_n$ nowhere dense. Each set $G_n = X \setminus \overline{A_n}$ is open,
+and it is dense, since a nonempty open set missing $G_n$ would lie in
+$\overline{A_n}$. Their intersection is empty.
+
+*If dense open sets $G_n$, $n \in N$ with $N$ countable, have empty
+intersection.* Each closed set $X \setminus G_n$ has empty interior, since an
+open set inside it misses the dense set $G_n$. So each $X \setminus G_n$ is
+nowhere dense, and $X = \bigcup_{n \in N} (X \setminus G_n)$ is meagre.
+$\blacksquare$
+
+[A nonempty Baire space is of second category](../theorems/baire-nonempty-implies-second-category.md).
+
+## Conventions
+
+- This property is also called being *of second category in itself*, or
+  *nonmeagre*.

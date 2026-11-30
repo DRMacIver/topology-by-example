@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [σ-compact](../properties/sigma-compact.md)
+[weakly locally compact](../properties/weakly-locally-compact.md) space is
+[σ-locally compact](../properties/sigma-locally-compact.md).
+
+## Proof
+
+By definition, a space is σ-locally compact exactly when it is σ-compact and
+weakly locally compact. $\blacksquare$

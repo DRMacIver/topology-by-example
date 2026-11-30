@@ -15,4 +15,6 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A point $x$ of a space $X$ is *isolated* if the set $\{x\}$ is open. A space
+**has an isolated point** if some point of it is isolated. In particular the
+empty space has no isolated point.

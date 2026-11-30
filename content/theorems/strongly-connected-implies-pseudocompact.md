@@ -10,4 +10,12 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [strongly connected](../properties/strongly-connected.md) space is
+[pseudocompact](../properties/pseudocompact.md): every continuous function from it to
+$\mathbb{R}$ is bounded.
+
+## Proof
+
+Every continuous function $f : X \to \mathbb{R}$ on a strongly connected space $X$
+is constant, so its range has at most one point and is bounded (it is empty when
+$X$ is). $\blacksquare$

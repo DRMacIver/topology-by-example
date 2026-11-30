@@ -19,4 +19,17 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A *path* in a space $X$ from $x$ to $y$ is a continuous map
+$\gamma : [0, 1] \to X$ with $\gamma(0) = x$ and $\gamma(1) = y$; the points $x$
+and $y$ are then *joined* by $\gamma$. A space $X$ is
+**totally path disconnected** if any two points of $X$ joined by a path are
+equal.
+
+Equivalently, every path in $X$ is constant. If $\gamma$ is a path and
+$t \in [0, 1]$, the map $s \mapsto \gamma(st)$ is a path from $\gamma(0)$ to
+$\gamma(t)$, so $\gamma(t) = \gamma(0)$. Conversely, a constant path from $x$ to
+$y$ has $x = \gamma(0) = \gamma(1) = y$.
+
+## Conventions
+
+- This property is also called *totally pathwise disconnected*.

@@ -10,4 +10,13 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [hyperconnected](../properties/hyperconnected.md) space that
+[has an isolated point](../properties/has-isolated-point.md) is
+[separable](../properties/separable.md).
+
+## Proof
+
+Let $X$ be hyperconnected and let $p$ be an isolated point of $X$, so that
+$\{p\}$ is open. Every point $x \in X$ lies in $\overline{\{p\}}$: an open set
+containing $x$ is nonempty, so it meets the nonempty open set $\{p\}$, that is, it
+contains $p$. So $\overline{\{p\}} = X$. So $\{p\}$ is a countable dense subset of $X$. $\blacksquare$

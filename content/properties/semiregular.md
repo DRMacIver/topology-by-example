@@ -25,4 +25,20 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A set $U \subseteq X$ is *regular open* if it is the interior of its closure:
+$U = \operatorname{int} \overline{U}$. A regular open set is open. A space $X$
+is **semiregular** if its regular open sets form a base for its topology.
+
+Equivalently, for every point $x$ and every open set $W \ni x$ there is an open
+set $V \ni x$ with $\operatorname{int} \overline{V} \subseteq W$. This follows
+from the fact that for any set $A$ the set $U = \operatorname{int} \overline{A}$
+is regular open: $U \subseteq \overline{A}$ gives
+$\operatorname{int} \overline{U} \subseteq \operatorname{int} \overline{A} = U$,
+and $U \subseteq \operatorname{int} \overline{U}$ because $U$ is open. So given
+such a $V$, the regular open set $\operatorname{int} \overline{V}$ contains the
+open set $V$, hence $x$, and lies in $W$; conversely a regular open $V$ with $x \in V \subseteq W$
+satisfies $\operatorname{int} \overline{V} = V \subseteq W$.
+
+## Conventions
+
+- Some authors also require semiregular spaces to be Hausdorff.

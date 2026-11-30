@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [discrete](../properties/discrete.md) space is
+[extremally disconnected](../properties/extremally-disconnected.md): the closure of
+every open set is open.
+
+## Proof
+
+In a discrete space every subset is open, in particular the closure of every open
+set. $\blacksquare$

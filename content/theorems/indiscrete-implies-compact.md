@@ -10,4 +10,11 @@ cross_ids:
 ---
 ## Statement
 
-TODO-BODY
+Every [indiscrete](../properties/indiscrete.md) space is compact.
+
+## Proof
+
+Let $X$ be indiscrete and let $\mathcal{U}$ be an open cover of $X$. If $X$ is
+empty, the empty subfamily covers it. Otherwise some member of $\mathcal{U}$ is
+nonempty; the only nonempty open set of $X$ is $X$, so that member alone covers
+$X$. $\blacksquare$

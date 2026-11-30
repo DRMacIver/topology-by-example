@@ -19,4 +19,6 @@ forms:
 ---
 ## Definition
 
-TODO-BODY
+A space $X$ is **sequentially discrete** if every convergent sequence is
+eventually equal to its limit: whenever a sequence $(x_n)$ converges to a point
+$x$, there is an $N$ with $x_n = x$ for all $n \ge N$.
