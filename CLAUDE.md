@@ -321,7 +321,15 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   the derivation), `operators/`, `theorems/` (`implication`, `transfer`, or `general`: a result stated in
   prose with the Lean declaration that proves it, cited by proofs but never used by the
   derivation; the generated check confirms the declaration and its standard axioms, the content
-  checker that the prose says exactly what it says), `axioms/` (beyond ZFC), `slices/`,
+  checker that the prose says exactly what it says; or `characterisation`: every space satisfying its
+  `hypotheses` is homeomorphic to one of its listed `spaces`; for each property with a homeomorphism-
+  invariance lemma (`lean_invariant` on the property record, lemmas in
+  `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`) on which the listed spaces agree, derived
+  without characterisations, it induces the clause "hypotheses ⇒ that value", which the derivation, the
+  slice theory guard and `frontier` use; an induced clause loses ties to the content's own theorems; the
+  validator checks the list is sharp (each listed space satisfies the hypotheses) and the generated check
+  proves each induced clause from the characterisation, the invariance lemma and the listed spaces'
+  derivations; content/README.md, "Characterisations"), `axioms/` (beyond ZFC), `slices/`,
   `problems/` (open problems: from the literature, or questions of our own, `origin: here`, with an honest
   `literature_search` sentence that never claims novelty), `conditions.yaml` (side conditions such as "$X$ is nonempty":
   a theorem with conditions applies to a space only where the space records them as established,
@@ -577,8 +585,8 @@ cross-checks against the projection).
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Four are published (all in `content/slices/`); the grid is 27 spaces × 19 main
-  properties.
+  split and merge. Four are published (all in `content/slices/`); the grid is 39 spaces × 26 main
+  properties (the empty space among them: it is not nonempty, so nothing may assume spaces are).
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -694,7 +702,9 @@ results, `S2.solve_correct_library` and `S2.exists_topCat_realises_iff_consisten
 separation axioms is `Slices/S4.lean` and `Slices/S4/Complete.lean` (`S4.solve_correct_library`,
 `S4.exists_topCat_realises_iff_consistent`, `S4.ncard_setOf_realisable`: 19 of 512), named in
 `content/slices/separation.md`'s `lean` field; the separation axioms' general theorems are in
-`Theorems/Separation.lean`, products in `Operators/Product.lean`, and the new spaces in `Spaces/` (`Mysior`,
+`Theorems/Separation.lean`, products in `Operators/Product.lean`, the invariance of every property under
+homeomorphism and the characterisation of spaces with at most one point in
+`Theorems/HomeomorphInvariance.lean`, and the new spaces in `Spaces/` (`Mysior`,
 `IndiscretePair`, `CofiniteNat`, `NonUrysohn`, ...).
 The generated per-row table checks use `decide +kernel` (plain `decide` exceeds the recursion limit at 512
 rows). A slice's `lean` field
