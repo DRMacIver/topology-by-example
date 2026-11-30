@@ -54,8 +54,8 @@ content's `base_spaces` (FR is the Franklin–Rajagopalan space built from a tow
 | 11 | `10110111111` | double arrow space | `doubleArrow` |
 | 12 | `10100100001` | rational sequence topology | `rationalSequenceTopology` |
 | 13 | `00110111111` | one-point compactification of 12 | `rationalSequenceCompactification` |
-| 14 | `10100000111` | open extension of `ω₁` | `omegaOneOpenExtension` |
-| 15 | `10100000110` | open extension of `ω₁^ℕ` | `omegaOnePowerOpenExtension` |
+| 14 | `10100000111` | closed extension of `ω₁` | `omegaOneClosedExtension` |
+| 15 | `10100000110` | closed extension of `ω₁^ℕ` | `omegaOnePowerClosedExtension` |
 | 16 | `00100100111` | sum of FR and 13 | `franklinRajagopalanPlusCompactification` |
 | 17 | `00100100110` | sum of FR^ℕ and 13 | `franklinRajagopalanPowerPlusCompactification` |
 
@@ -399,13 +399,13 @@ structure BaseSpaces : Type 1 where
   rationalSequenceCompactification : TopCat.{0}
   rationalSequenceCompactification_realises :
     Realises rationalSequenceCompactification (data.baseRow 13)
-  /-- The open extension of the first uncountable ordinal (row `10100000111`). -/
-  omegaOneOpenExtension : TopCat.{0}
-  omegaOneOpenExtension_realises : Realises omegaOneOpenExtension (data.baseRow 14)
-  /-- The open extension of the countable power of the first uncountable ordinal (row
+  /-- The closed extension of the first uncountable ordinal (row `10100000111`). -/
+  omegaOneClosedExtension : TopCat.{0}
+  omegaOneClosedExtension_realises : Realises omegaOneClosedExtension (data.baseRow 14)
+  /-- The closed extension of the countable power of the first uncountable ordinal (row
   `10100000110`). -/
-  omegaOnePowerOpenExtension : TopCat.{0}
-  omegaOnePowerOpenExtension_realises : Realises omegaOnePowerOpenExtension (data.baseRow 15)
+  omegaOnePowerClosedExtension : TopCat.{0}
+  omegaOnePowerClosedExtension_realises : Realises omegaOnePowerClosedExtension (data.baseRow 15)
   /-- The sum of the Franklin–Rajagopalan space and the one-point compactification of the rational
   sequence topology (row `00100100111`). -/
   franklinRajagopalanPlusCompactification : TopCat.{0}
@@ -422,7 +422,7 @@ def BaseSpaces.library (B : BaseSpaces) : data.Library prop.{0} where
   space := ![B.onePointSpace, B.sierpinskiSpace, B.discreteReals, B.kTopology,
     B.lexicographicSquare, B.rationals, B.omegaOnePower, B.discreteNaturals,
     B.stoneCechNaturals, B.omegaOne, B.baireSpace, B.doubleArrow, B.rationalSequenceTopology,
-    B.rationalSequenceCompactification, B.omegaOneOpenExtension, B.omegaOnePowerOpenExtension,
+    B.rationalSequenceCompactification, B.omegaOneClosedExtension, B.omegaOnePowerClosedExtension,
     B.franklinRajagopalanPlusCompactification, B.franklinRajagopalanPowerPlusCompactification]
   realises b := by
     fin_cases b
@@ -431,7 +431,7 @@ def BaseSpaces.library (B : BaseSpaces) : data.Library prop.{0} where
       B.omegaOnePower_realises, B.discreteNaturals_realises, B.stoneCechNaturals_realises,
       B.omegaOne_realises, B.baireSpace_realises, B.doubleArrow_realises,
       B.rationalSequenceTopology_realises, B.rationalSequenceCompactification_realises,
-      B.omegaOneOpenExtension_realises, B.omegaOnePowerOpenExtension_realises,
+      B.omegaOneClosedExtension_realises, B.omegaOnePowerClosedExtension_realises,
       B.franklinRajagopalanPlusCompactification_realises,
       B.franklinRajagopalanPowerPlusCompactification_realises]
 

@@ -7,7 +7,7 @@ module
 
 public import Mathlib.Topology.AlexandrovDiscrete
 public import TopologyByExample.Operators.OnePoint
-public import TopologyByExample.Operators.OpenExtension
+public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Slices.S3
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.DiscreteReals
@@ -37,8 +37,8 @@ say which values, for an arbitrary space. The spaces are, in the order of `S3.da
 `TopologyByExample.LexicographicSquare`, `ℚ`, `ℕ → TopologyByExample.OmegaOne`, `ℕ`,
 `Ultrafilter ℕ`, `TopologyByExample.OmegaOne`, the Baire space `ℕ → ℕ`,
 `TopologyByExample.DoubleArrow`, `TopologyByExample.RationalSequence`,
-`OnePoint TopologyByExample.RationalSequence`, `OpenExtension OmegaOne`,
-`OpenExtension (ℕ → OmegaOne)`, and the disjoint sums of `TopologyByExample.FranklinRajagopalan`
+`OnePoint TopologyByExample.RationalSequence`, `ClosedExtension OmegaOne`,
+`ClosedExtension (ℕ → OmegaOne)`, and the disjoint sums of `TopologyByExample.FranklinRajagopalan`
 and of `ℕ → TopologyByExample.FranklinRajagopalan` with `OnePoint RationalSequence`. The last two
 are base spaces in ZFC although the first countability of the Franklin–Rajagopalan space is
 independent: the compactification summand is not first countable, so neither sum is.
@@ -217,7 +217,7 @@ theorem realises_rationalSequenceCompactification [SeparableSpace X] [CompactSpa
 
 /-- A first countable, separable, sequentially compact, weakly locally compact space that is
 neither Hausdorff nor Lindelöf has the row `10100000111`. -/
-theorem realises_omegaOneOpenExtension [FirstCountableTopology X] [SeparableSpace X]
+theorem realises_omegaOneClosedExtension [FirstCountableTopology X] [SeparableSpace X]
     [SeqCompactSpace X] [WeaklyLocallyCompactSpace X] (ht : ¬T2Space X)
     (hl : ¬LindelofSpace X) : Realises X (data.baseRow 14) :=
   data.realises_of_determines valid
@@ -229,7 +229,7 @@ theorem realises_omegaOneOpenExtension [FirstCountableTopology X] [SeparableSpac
 
 /-- A first countable, separable, sequentially compact space that is neither Hausdorff nor
 weakly locally compact has the row `10100000110`. -/
-theorem realises_omegaOnePowerOpenExtension [FirstCountableTopology X] [SeparableSpace X]
+theorem realises_omegaOnePowerClosedExtension [FirstCountableTopology X] [SeparableSpace X]
     [SeqCompactSpace X] (ht : ¬T2Space X) (hw : ¬WeaklyLocallyCompactSpace X) :
     Realises X (data.baseRow 15) :=
   data.realises_of_determines valid
@@ -362,18 +362,19 @@ theorem realises_onePoint_rationalSequence :
   realises_rationalSequenceCompactification (X := OnePoint RationalSequence)
     RationalSequence.not_firstCountableTopology_onePoint
 
-/-- The open extension of the first uncountable ordinal realises the row `10100000111`. -/
-theorem realises_openExtension_omegaOne :
-    Realises (TopCat.of (OpenExtension OmegaOne)) (data.baseRow 14) :=
-  realises_omegaOneOpenExtension (X := OpenExtension OmegaOne) OpenExtension.not_t2Space
-    (OpenExtension.lindelofSpace_iff.not.2 OmegaOne.not_lindelofSpace)
+/-- The closed extension of the first uncountable ordinal realises the row `10100000111`. -/
+theorem realises_closedExtension_omegaOne :
+    Realises (TopCat.of (ClosedExtension OmegaOne)) (data.baseRow 14) :=
+  realises_omegaOneClosedExtension (X := ClosedExtension OmegaOne) ClosedExtension.not_t2Space
+    (ClosedExtension.lindelofSpace_iff.not.2 OmegaOne.not_lindelofSpace)
 
-/-- The open extension of `ℕ → OmegaOne` realises the row `10100000110`. -/
-theorem realises_openExtension_pi_nat_omegaOne :
-    Realises (TopCat.of (OpenExtension (ℕ → OmegaOne))) (data.baseRow 15) :=
-  realises_omegaOnePowerOpenExtension (X := OpenExtension (ℕ → OmegaOne))
-    OpenExtension.not_t2Space
-    (OpenExtension.weaklyLocallyCompactSpace_iff.not.2 OmegaOnePower.not_weaklyLocallyCompactSpace)
+/-- The closed extension of `ℕ → OmegaOne` realises the row `10100000110`. -/
+theorem realises_closedExtension_pi_nat_omegaOne :
+    Realises (TopCat.of (ClosedExtension (ℕ → OmegaOne))) (data.baseRow 15) :=
+  realises_omegaOnePowerClosedExtension (X := ClosedExtension (ℕ → OmegaOne))
+    ClosedExtension.not_t2Space
+    (ClosedExtension.weaklyLocallyCompactSpace_iff.not.2
+      OmegaOnePower.not_weaklyLocallyCompactSpace)
 
 /-- The one-point compactification of the rational sequence topology is not first countable, so
 neither is its disjoint sum with any space. -/
@@ -445,10 +446,10 @@ def baseSpaces : BaseSpaces where
   rationalSequenceTopology_realises := realises_rationalSequence
   rationalSequenceCompactification := TopCat.of (OnePoint RationalSequence)
   rationalSequenceCompactification_realises := realises_onePoint_rationalSequence
-  omegaOneOpenExtension := TopCat.of (OpenExtension OmegaOne)
-  omegaOneOpenExtension_realises := realises_openExtension_omegaOne
-  omegaOnePowerOpenExtension := TopCat.of (OpenExtension (ℕ → OmegaOne))
-  omegaOnePowerOpenExtension_realises := realises_openExtension_pi_nat_omegaOne
+  omegaOneClosedExtension := TopCat.of (ClosedExtension OmegaOne)
+  omegaOneClosedExtension_realises := realises_closedExtension_omegaOne
+  omegaOnePowerClosedExtension := TopCat.of (ClosedExtension (ℕ → OmegaOne))
+  omegaOnePowerClosedExtension_realises := realises_closedExtension_pi_nat_omegaOne
   franklinRajagopalanPlusCompactification :=
     TopCat.of (FranklinRajagopalan ⊕ OnePoint RationalSequence)
   franklinRajagopalanPlusCompactification_realises :=

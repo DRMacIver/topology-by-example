@@ -16,7 +16,11 @@ forms:
 ## Definition
 
 Sierpiński space is the two-point set $\{0, 1\}$ whose open sets are
-$\emptyset$, $\{1\}$ and $\{0, 1\}$.
+$\emptyset$, $\{1\}$ and $\{0, 1\}$. It is the
+[closed extension](../../operators/closed-extension.md) of the one-point space
+$\{0\}$, the new point being $1$, and so the
+[particular point topology](../../families/particular-point-topologies/index.md)
+with one ordinary point.
 
 ## Description
 

@@ -746,7 +746,7 @@ when every factor is (status: the weakest of the factors'), a `sum` when some su
 best summand's status); both are Lean instances (`Nonempty (X × Y)`, `Nonempty (X ⊕ Y)`). This
 applies to spaces built by those operators and to witness expressions, nested ones included (a
 product of products of nonempty spaces is nonempty). A space built by another operator (countable
-power, one-point compactification, open extension) records its conditions. Conditions are not
+power, one-point compactification, closed extension) records its conditions. Conditions are not
 derived from property values (`implied_by` only words reasons). The derived value's status is the
 weakest of the theorem's and the conditions'. Such a theorem is not a clause about every space, so it is never
 part of a slice's implication basis and is left out of the projected theory that the slice check

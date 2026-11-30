@@ -1,7 +1,7 @@
 ---
 name: Every closed set other than the whole space is discrete
 status: lean
-lean: TopologyByExample.OpenExtension.discreteTopology_of_isClosed
+lean: TopologyByExample.ClosedExtension.discreteTopology_of_isClosed
 order: 1
 references:
   - {source: steen-seebach-2e, locator: "Examples 8-10, item 2, p. 44"}

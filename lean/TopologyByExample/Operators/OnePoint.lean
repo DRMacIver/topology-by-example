@@ -354,7 +354,7 @@ open Set Filter Topology TopologicalSpace Function
 
 variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
 
-/-! ### The one-point compactification and the open extension -/
+/-! ### The one-point compactification and the closed extension -/
 
 /-- The one-point compactification of a scattered space is scattered: a set meeting the space
 has an isolated point there, and otherwise it is the point at infinity alone. -/

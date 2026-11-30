@@ -56,10 +56,10 @@ None of them assumes the space nonempty, and none assumes a separation axiom.
 * `TopologyByExample.preirreducibleSpace_of_forall_specializes`: a space with a point whose
   closure is everything is hyperconnected.
 
-How the three properties behave under disjoint sums, products, countable powers and the open
+How the three properties behave under disjoint sums, products, countable powers and the closed
 extension is proved with the other transfers, in `TopologyByExample.Operators.Sum`,
 `TopologyByExample.Operators.Product`, `TopologyByExample.Operators.CountablePower` and
-`TopologyByExample.Operators.OpenExtension`.
+`TopologyByExample.Operators.ClosedExtension`.
 
 ## Tags
 

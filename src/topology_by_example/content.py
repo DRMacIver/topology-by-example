@@ -2204,7 +2204,7 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: nonempty) or ``any`` (when some argument has it: a disjoint sum is nonempty if a summand is).
 #: Both are Lean instances (``Nonempty (X × Y)`` from ``Nonempty X`` and ``Nonempty Y``;
 #: ``Nonempty (X ⊕ Y)`` from either). Nothing else is derived: a space built by another operator
-#: (countable power, one-point compactification, open extension, ...) records its conditions.
+#: (countable power, one-point compactification, closed extension, ...) records its conditions.
 CONDITION_TRANSFERS: dict[tuple[str, str], str] = {(NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any"}
 
 #: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).

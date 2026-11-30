@@ -1,7 +1,7 @@
 ---
 name: The closure of a nonempty set is the set with the excluded point added
 status: lean
-lean: TopologyByExample.ClosedExtension.closure_eq_insert_point
+lean: TopologyByExample.OpenExtension.closure_eq_insert_point
 order: 2
 ---
 ## Statement

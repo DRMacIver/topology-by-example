@@ -16,9 +16,9 @@ public import TopologyByExample.Theorems.GridProperties
 
 This file relates complete metrizability, Baire spaces, being of second category in oneself (not
 meagre in oneself) and having an isolated point. How complete metrizability and second category
-behave under disjoint sums, binary products, countable powers and the open extension is proved
+behave under disjoint sums, binary products, countable powers and the closed extension is proved
 with the other transfers, in the files `TopologyByExample.Operators.Sum`, `.Product`,
-`.CountablePower` and `.OpenExtension`.
+`.CountablePower` and `.ClosedExtension`.
 
 A space of second category is nonempty, so the classical statements "every Baire space (every
 completely metrizable space, every locally compact Hausdorff space) is of second category" need

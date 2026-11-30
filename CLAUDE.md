@@ -792,8 +792,8 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   the torus (products), the Cantor set, the Hilbert cube and the countable powers of ℝ, ℚ and the uncountable
   discrete space (countable powers), the double pointed cocountable and odd–even topologies (products with the
   indiscrete pair), the one-point compactifications of ℚ and of ω₁ (`[0, ω₁]`), the Tychonoff plank and
-  `ω₁ × [0, ω₁]`. Six new families (`content/families/`): particular point topologies (`OpenExtension X`, X
-  discrete; 3 members), excluded point topologies (`ClosedExtension X`; 2), cocountable topologies (1), Fort
+  `ω₁ × [0, ω₁]`. Six new families (`content/families/`): particular point topologies (`ClosedExtension X`, X
+  discrete; 3 members), excluded point topologies (`OpenExtension X`; 2), cocountable topologies (1), Fort
   spaces (`OnePoint X`; 1: the countably infinite Fort space is the ordinal space ω + 1 and shares that row),
   countable ordinal spaces (`Set.Iio α`, `α : Ordinal.{0}`; 2) and right order topologies
   (`Topology.WithUpper X`; 6); the discrete family gained a finite member. New secondary properties:
@@ -801,10 +801,12 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   (`Theorems/SmallClasses.lean`), with their implications; new transfer theorems for products with an
   indiscrete factor and for the factors of a product (`Operators/ProductTransfers.lean`). Homeomorphic spaces
   share a row; notable special cases (the one-point space, the empty space, the Sierpiński space, the left
-  ray topology on ω₁) keep their own pages, linked from the families. **Naming:** the book's *closed
-  extension* (Example 12, item 20) is our `open-extension` operator, and its *open extension* (Example 16,
-  item 8) our Lean `ClosedExtension`, which has no operator record yet; both pages say so, and a renaming is
-  the owner's decision. Research and parcels in `notes/grid-completion/batch-1/`.
+  ray topology on ω₁) keep their own pages, linked from the families. **Naming** follows the book: the
+  *closed extension* (Example 12, item 20; `X` is a closed subspace, the new point lies in every nonempty
+  open set) is the `closed-extension` operator, Lean `ClosedExtension`; the *open extension* (Example 16,
+  item 8; `X` is an open subspace, the new point's only neighbourhood is the whole space) is Lean
+  `OpenExtension`, which has no operator record yet. (Until 2026-11-30 the two names were swapped; notes
+  written before then use the old names.) Research and parcels in `notes/grid-completion/batch-1/`.
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's
@@ -965,7 +967,7 @@ paracompactness and one direction of Ishikawa's characterisation), `Theorems/Cat
 second category, complete metrizability), `Theorems/ConnectednessExtremes.lean`,
 `Theorems/Disconnectedness.lean`, and the countable chain condition along maps in
 `Theorems/CountableChainCondition.lean`. Their transfers are with the other transfers in
-`Operators/{Sum,Product,CountablePower,OnePoint,OpenExtension}.lean`, and each space's values in its file
+`Operators/{Sum,Product,CountablePower,OnePoint,ClosedExtension}.lean`, and each space's values in its file
 under `Spaces/` (the cofinite family's in `Theorems/CofiniteTopology.lean`; the empty and one-point spaces'
 in `Theorems/Category.lean`). The instances of `Theorems/CompactnessVariants.lean` make local relative compactness and weak local
 compactness imply each other under R₁, a cycle that instance search handles, as Mathlib's for

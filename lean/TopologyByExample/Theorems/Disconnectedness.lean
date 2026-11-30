@@ -16,9 +16,9 @@ public import TopologyByExample.Theorems.SierpinskiContinuum
 
 This file proves the implications between the extreme forms of disconnectedness and the other
 properties of spaces. How these properties behave under disjoint sums, products, countable powers,
-the one-point compactification and the open extension is proved with the other transfers, in the
+the one-point compactification and the closed extension is proved with the other transfers, in the
 files `TopologyByExample.Operators.Sum`, `.Product`, `.CountablePower`, `.OnePoint` and
-`.OpenExtension`. No separation axiom is assumed anywhere unless it is stated.
+`.ClosedExtension`. No separation axiom is assumed anywhere unless it is stated.
 
 A subset `s` has an *isolated point* `x ∈ s` if some neighbourhood of `x` meets `s` in `x` alone;
 a space is scattered exactly when every nonempty subset has one

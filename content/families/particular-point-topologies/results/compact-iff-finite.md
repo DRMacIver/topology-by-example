@@ -1,7 +1,7 @@
 ---
 name: Compact exactly when there are finitely many ordinary points
 status: lean
-lean: TopologyByExample.OpenExtension.compactSpace_iff_finite
+lean: TopologyByExample.ClosedExtension.compactSpace_iff_finite
 order: 2
 references:
   - {source: steen-seebach-2e, locator: "Examples 8-10, item 5, p. 45"}

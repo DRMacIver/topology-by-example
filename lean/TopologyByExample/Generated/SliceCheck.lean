@@ -1598,9 +1598,9 @@ example : (TopologyByExample.Slices.S3.data.baseRow 11).toList = [true, false, t
 example : (TopologyByExample.Slices.S3.data.baseRow 12).toList = [true, false, true, false, false, true, false, false, false, false, true] := by decide
 -- 13: rational-sequence-compactification (00110111111)
 example : (TopologyByExample.Slices.S3.data.baseRow 13).toList = [false, false, true, true, false, true, true, true, true, true, true] := by decide
--- 14: omega-one-open-extension (10100000111)
+-- 14: omega-one-closed-extension (10100000111)
 example : (TopologyByExample.Slices.S3.data.baseRow 14).toList = [true, false, true, false, false, false, false, false, true, true, true] := by decide
--- 15: omega-one-power-open-extension (10100000110)
+-- 15: omega-one-power-closed-extension (10100000110)
 example : (TopologyByExample.Slices.S3.data.baseRow 15).toList = [true, false, true, false, false, false, false, false, true, true, false] := by decide
 -- 16: franklin-rajagopalan-plus-compactification (00100100111)
 example : (TopologyByExample.Slices.S3.data.baseRow 16).toList = [false, false, true, false, false, true, false, false, true, true, true] := by decide

@@ -1125,6 +1125,10 @@ example (X : Type u) [TopologicalSpace X] :
 
 /-! ## Operators: each construction is a topological space -/
 
+-- closed-extension
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.ClosedExtension X) :=
+    inferInstance
 -- countable-power
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (ℕ → X) :=
@@ -1132,10 +1136,6 @@ example (X : Type u) [TopologicalSpace X] :
 -- one-point-compactification
 example (X : Type u) [TopologicalSpace X] :
     TopologicalSpace (OnePoint X) :=
-    inferInstance
--- open-extension
-example (X : Type u) [TopologicalSpace X] :
-    TopologicalSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- product
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
@@ -1185,9 +1185,9 @@ noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology 
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
 -- excluded-point-countable
-noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension Bool) := inferInstance
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Bool) := inferInstance
 -- excluded-point-uncountable
-noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) := inferInstance
+noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- finite-discrete
 noncomputable example : TopologicalSpace Bool := inferInstance
 -- fort-uncountable
@@ -1228,14 +1228,14 @@ noncomputable example : TopologicalSpace TopologyByExample.NonUrysohn := inferIn
 noncomputable example : TopologicalSpace (ℕ × WithTopology Bool ⊤) := inferInstance
 -- omega-one
 noncomputable example : TopologicalSpace TopologyByExample.OmegaOne := inferInstance
--- omega-one-open-extension
-noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension TopologyByExample.OmegaOne) := inferInstance
+-- omega-one-closed-extension
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) := inferInstance
 -- omega-one-plus-one
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne) := inferInstance
 -- omega-one-power
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OmegaOne) := inferInstance
--- omega-one-power-open-extension
-noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (ℕ → TopologyByExample.OmegaOne)) := inferInstance
+-- omega-one-power-closed-extension
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (ℕ → TopologyByExample.OmegaOne)) := inferInstance
 -- omega-one-times-successor
 noncomputable example : TopologicalSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) := inferInstance
 -- one-point-space
@@ -1243,11 +1243,11 @@ noncomputable example : TopologicalSpace Unit := inferInstance
 -- opc-rationals
 noncomputable example : TopologicalSpace (OnePoint ℚ) := inferInstance
 -- particular-point-countable
-noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension ℕ) := inferInstance
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension ℕ) := inferInstance
 -- particular-point-finite
-noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension Bool) := inferInstance
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension Bool) := inferInstance
 -- particular-point-uncountable
-noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) := inferInstance
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) := inferInstance
 -- plane
 noncomputable example : TopologicalSpace (ℝ × ℝ) := inferInstance
 -- rational-sequence-compactification
@@ -1507,7 +1507,7 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
     ¬(Countable X) :=
     not_countable
 -- excluded-point-topologies: Excluded point topologies
-noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (TopologyByExample.ClosedExtension X) := inferInstance
+noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (TopologyByExample.OpenExtension X) := inferInstance
 -- Implication in excluded-point-topologies: nontrivial implies nonempty
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] : Nonempty X :=
     inferInstance
@@ -1516,49 +1516,49 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
     TopologyByExample.nontrivial_of_uncountable X
 -- Family value excluded-point-topologies/alexandrov: alexandrov = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
+    AlexandrovDiscrete (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/almost-discrete: almost-discrete = true when nonempty
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nonempty : Nonempty X] :
-    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/at-least-two-points: subsingleton = false when nonempty
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nonempty : Nonempty X] :
-    ¬(Subsingleton (TopologyByExample.ClosedExtension X)) :=
+    ¬(Subsingleton (TopologyByExample.OpenExtension X)) :=
     not_subsingleton _
 -- Family value excluded-point-topologies/compact: compact = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    CompactSpace (TopologyByExample.ClosedExtension X) :=
+    CompactSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/countable: countable = true when countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
-    Countable (TopologyByExample.ClosedExtension X) :=
+    Countable (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/nonempty: nonempty = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    Nonempty (TopologyByExample.ClosedExtension X) :=
+    Nonempty (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/semiregular: semiregular = true when nontrivial
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] :
-    TopologyByExample.SemiregularSpace (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/ultraconnected: ultraconnected = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) :=
     inferInstance
 -- Family value excluded-point-topologies/uncountable: countable = false when uncountable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Countable (TopologyByExample.ClosedExtension X)) :=
+    ¬(Countable (TopologyByExample.OpenExtension X)) :=
     not_countable
 -- Result excluded-point-topologies/closed-sets: The closed sets are the empty set and the sets containing the excluded point
-noncomputable example := @TopologyByExample.ClosedExtension.isClosed_iff_of_discrete
-assert_standard_axioms TopologyByExample.ClosedExtension.isClosed_iff_of_discrete
+noncomputable example := @TopologyByExample.OpenExtension.isClosed_iff_of_discrete
+assert_standard_axioms TopologyByExample.OpenExtension.isClosed_iff_of_discrete
 -- Result excluded-point-topologies/closure: The closure of a nonempty set is the set with the excluded point added
-noncomputable example := @TopologyByExample.ClosedExtension.closure_eq_insert_point
-assert_standard_axioms TopologyByExample.ClosedExtension.closure_eq_insert_point
+noncomputable example := @TopologyByExample.OpenExtension.closure_eq_insert_point
+assert_standard_axioms TopologyByExample.OpenExtension.closure_eq_insert_point
 -- Result excluded-point-topologies/sequences: Every sequence converges to the excluded point
-noncomputable example := @TopologyByExample.ClosedExtension.tendsto_atTop_nhds_iff
-assert_standard_axioms TopologyByExample.ClosedExtension.tendsto_atTop_nhds_iff
+noncomputable example := @TopologyByExample.OpenExtension.tendsto_atTop_nhds_iff
+assert_standard_axioms TopologyByExample.OpenExtension.tendsto_atTop_nhds_iff
 -- fort-spaces: Fort spaces
 noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (OnePoint X) := inferInstance
 -- Implication in fort-spaces: uncountable implies infinite
@@ -1645,60 +1645,60 @@ assert_standard_axioms TopologyByExample.IndiscreteTopology.continuous
 noncomputable example := @TopologyByExample.IndiscreteTopology.tendsto
 assert_standard_axioms TopologyByExample.IndiscreteTopology.tendsto
 -- particular-point-topologies: Particular point topologies
-noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (TopologyByExample.OpenExtension X) := inferInstance
+noncomputable example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] : TopologicalSpace (TopologyByExample.ClosedExtension X) := inferInstance
 -- Implication in particular-point-topologies: uncountable implies infinite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] : Infinite X :=
     inferInstance
 -- Family value particular-point-topologies/alexandrov: alexandrov = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    AlexandrovDiscrete (TopologyByExample.OpenExtension X) :=
+    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/countable: countable = true when countable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
-    Countable (TopologyByExample.OpenExtension X) :=
+    Countable (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/finite: finite = true when finite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] :
-    Finite (TopologyByExample.OpenExtension X) :=
+    Finite (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/hyperconnected: hyperconnected = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    PreirreducibleSpace (TopologyByExample.OpenExtension X) :=
+    PreirreducibleSpace (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/infinite: finite = false when infinite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
-    ¬(Finite (TopologyByExample.OpenExtension X)) :=
+    ¬(Finite (TopologyByExample.ClosedExtension X)) :=
     Infinite.not_finite
 -- Family value particular-point-topologies/nonempty: nonempty = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    Nonempty (TopologyByExample.OpenExtension X) :=
+    Nonempty (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/not-limit-point-compact: limit-point-compact = false when infinite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
-    ¬(∀ s : Set (TopologyByExample.OpenExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
-    TopologyByExample.OpenExtension.not_limitPointCompact_of_discreteTopology
+    ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.ClosedExtension.not_limitPointCompact_of_discreteTopology
 -- Family value particular-point-topologies/not-lindelof: lindelof = false when uncountable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(LindelofSpace (TopologyByExample.OpenExtension X)) :=
-    TopologyByExample.OpenExtension.not_lindelofSpace_of_discreteTopology
+    ¬(LindelofSpace (TopologyByExample.ClosedExtension X)) :=
+    TopologyByExample.ClosedExtension.not_lindelofSpace_of_discreteTopology
 -- Family value particular-point-topologies/not-ultraconnected: ultraconnected = false when nontrivial
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] :
-    ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X)) :=
-    TopologyByExample.OpenExtension.not_ultraconnectedSpace_of_discreteTopology
+    ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X)) :=
+    TopologyByExample.ClosedExtension.not_ultraconnectedSpace_of_discreteTopology
 -- Family value particular-point-topologies/scattered: scattered = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
-    TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) :=
     inferInstance
 -- Family value particular-point-topologies/uncountable: countable = false when uncountable
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Countable (TopologyByExample.OpenExtension X)) :=
+    ¬(Countable (TopologyByExample.ClosedExtension X)) :=
     not_countable
 -- Result particular-point-topologies/proper-closed-sets-discrete: Every closed set other than the whole space is discrete
-noncomputable example := @TopologyByExample.OpenExtension.discreteTopology_of_isClosed
-assert_standard_axioms TopologyByExample.OpenExtension.discreteTopology_of_isClosed
+noncomputable example := @TopologyByExample.ClosedExtension.discreteTopology_of_isClosed
+assert_standard_axioms TopologyByExample.ClosedExtension.discreteTopology_of_isClosed
 -- Result particular-point-topologies/compact-iff-finite: Compact exactly when there are finitely many ordinary points
-noncomputable example := @TopologyByExample.OpenExtension.compactSpace_iff_finite
-assert_standard_axioms TopologyByExample.OpenExtension.compactSpace_iff_finite
+noncomputable example := @TopologyByExample.ClosedExtension.compactSpace_iff_finite
+assert_standard_axioms TopologyByExample.ClosedExtension.compactSpace_iff_finite
 -- right-order-topologies: Right order topologies
 noncomputable example (X : Type u) [LinearOrder X] : TopologicalSpace (Topology.WithUpper X) := inferInstance
 -- Implication in right-order-topologies: nontrivial implies nonempty
@@ -2120,37 +2120,37 @@ example : Nontrivial Bool :=
     inferInstance
 -- excluded-point-countable: alexandrov = true, from excluded-point-topologies/alexandrov, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
+    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-countable: almost-discrete = true, from excluded-point-topologies/almost-discrete, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) := by
   have h_nonempty : Nonempty X := inferInstance
   exact inferInstance
 -- excluded-point-countable: subsingleton = false, from excluded-point-topologies/at-least-two-points, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    ¬(Subsingleton (TopologyByExample.ClosedExtension X)) := by
+    ¬(Subsingleton (TopologyByExample.OpenExtension X)) := by
   have h_nonempty : Nonempty X := inferInstance
   exact not_subsingleton _
 -- excluded-point-countable: compact = true, from excluded-point-topologies/compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    CompactSpace (TopologyByExample.ClosedExtension X) := by
+    CompactSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-countable: countable = true, from excluded-point-topologies/countable, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    Countable (TopologyByExample.ClosedExtension X) := by
+    Countable (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-countable: nonempty = true, from excluded-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    Nonempty (TopologyByExample.ClosedExtension X) := by
+    Nonempty (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-countable: semiregular = true, from excluded-point-topologies/semiregular, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    TopologyByExample.SemiregularSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-countable: ultraconnected = true, from excluded-point-topologies/ultraconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
-    TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- member excluded-point-uncountable of excluded-point-topologies: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
@@ -2159,40 +2159,40 @@ example : Uncountable (WithDiscreteTopology ℝ) :=
     ⟨TopologyByExample.DiscreteReals.not_countable⟩
 -- excluded-point-uncountable: alexandrov = true, from excluded-point-topologies/alexandrov, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
+    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-uncountable: almost-discrete = true, from excluded-point-topologies/almost-discrete, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.OpenExtension X) := by
   have h_nontrivial : Nontrivial X := TopologyByExample.nontrivial_of_uncountable X
   have h_nonempty : Nonempty X := inferInstance
   exact inferInstance
 -- excluded-point-uncountable: subsingleton = false, from excluded-point-topologies/at-least-two-points, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Subsingleton (TopologyByExample.ClosedExtension X)) := by
+    ¬(Subsingleton (TopologyByExample.OpenExtension X)) := by
   have h_nontrivial : Nontrivial X := TopologyByExample.nontrivial_of_uncountable X
   have h_nonempty : Nonempty X := inferInstance
   exact not_subsingleton _
 -- excluded-point-uncountable: compact = true, from excluded-point-topologies/compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    CompactSpace (TopologyByExample.ClosedExtension X) := by
+    CompactSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-uncountable: nonempty = true, from excluded-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    Nonempty (TopologyByExample.ClosedExtension X) := by
+    Nonempty (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-uncountable: semiregular = true, from excluded-point-topologies/semiregular, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    TopologyByExample.SemiregularSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.SemiregularSpace (TopologyByExample.OpenExtension X) := by
   have h_nontrivial : Nontrivial X := TopologyByExample.nontrivial_of_uncountable X
   exact inferInstance
 -- excluded-point-uncountable: ultraconnected = true, from excluded-point-topologies/ultraconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X) := by
+    TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
 -- excluded-point-uncountable: countable = false, from excluded-point-topologies/uncountable, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Countable (TopologyByExample.ClosedExtension X)) := by
+    ¬(Countable (TopologyByExample.OpenExtension X)) := by
   exact not_countable
 -- member finite-discrete of discrete-spaces: hypothesis finite, nontrivial; witness X := Bool
 noncomputable example : TopologicalSpace Bool := inferInstance
@@ -2286,31 +2286,31 @@ example : Infinite ℕ :=
     inferInstance
 -- particular-point-countable: alexandrov = true, from particular-point-topologies/alexandrov, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
+    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-countable: countable = true, from particular-point-topologies/countable, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    Countable (TopologyByExample.OpenExtension X) := by
+    Countable (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-countable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    PreirreducibleSpace (TopologyByExample.OpenExtension X) := by
+    PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-countable: finite = false, from particular-point-topologies/infinite, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    ¬(Finite (TopologyByExample.OpenExtension X)) := by
+    ¬(Finite (TopologyByExample.ClosedExtension X)) := by
   exact Infinite.not_finite
 -- particular-point-countable: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    Nonempty (TopologyByExample.OpenExtension X) := by
+    Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-countable: limit-point-compact = false, from particular-point-topologies/not-limit-point-compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    ¬(∀ s : Set (TopologyByExample.OpenExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
-  exact TopologyByExample.OpenExtension.not_limitPointCompact_of_discreteTopology
+    ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+  exact TopologyByExample.ClosedExtension.not_limitPointCompact_of_discreteTopology
 -- particular-point-countable: scattered = true, from particular-point-topologies/scattered, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X) := by
+    TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- member particular-point-finite of particular-point-topologies: hypothesis finite, nontrivial; witness X := Bool
 noncomputable example : TopologicalSpace Bool := inferInstance
@@ -2321,27 +2321,27 @@ example : Nontrivial Bool :=
     inferInstance
 -- particular-point-finite: alexandrov = true, from particular-point-topologies/alexandrov, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
+    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-finite: finite = true, from particular-point-topologies/finite, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    Finite (TopologyByExample.OpenExtension X) := by
+    Finite (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-finite: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    PreirreducibleSpace (TopologyByExample.OpenExtension X) := by
+    PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-finite: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    Nonempty (TopologyByExample.OpenExtension X) := by
+    Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-finite: ultraconnected = false, from particular-point-topologies/not-ultraconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X)) := by
-  exact TopologyByExample.OpenExtension.not_ultraconnectedSpace_of_discreteTopology
+    ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X)) := by
+  exact TopologyByExample.ClosedExtension.not_ultraconnectedSpace_of_discreteTopology
 -- particular-point-finite: scattered = true, from particular-point-topologies/scattered, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
-    TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X) := by
+    TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- member particular-point-uncountable of particular-point-topologies: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
@@ -2350,37 +2350,37 @@ example : Uncountable (WithDiscreteTopology ℝ) :=
     ⟨TopologyByExample.DiscreteReals.not_countable⟩
 -- particular-point-uncountable: alexandrov = true, from particular-point-topologies/alexandrov, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    AlexandrovDiscrete (TopologyByExample.OpenExtension X) := by
+    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-uncountable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    PreirreducibleSpace (TopologyByExample.OpenExtension X) := by
+    PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-uncountable: finite = false, from particular-point-topologies/infinite, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Finite (TopologyByExample.OpenExtension X)) := by
+    ¬(Finite (TopologyByExample.ClosedExtension X)) := by
   have h_infinite : Infinite X := inferInstance
   exact Infinite.not_finite
 -- particular-point-uncountable: nonempty = true, from particular-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    Nonempty (TopologyByExample.OpenExtension X) := by
+    Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-uncountable: limit-point-compact = false, from particular-point-topologies/not-limit-point-compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(∀ s : Set (TopologyByExample.OpenExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
+    ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   have h_infinite : Infinite X := inferInstance
-  exact TopologyByExample.OpenExtension.not_limitPointCompact_of_discreteTopology
+  exact TopologyByExample.ClosedExtension.not_limitPointCompact_of_discreteTopology
 -- particular-point-uncountable: lindelof = false, from particular-point-topologies/not-lindelof, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(LindelofSpace (TopologyByExample.OpenExtension X)) := by
-  exact TopologyByExample.OpenExtension.not_lindelofSpace_of_discreteTopology
+    ¬(LindelofSpace (TopologyByExample.ClosedExtension X)) := by
+  exact TopologyByExample.ClosedExtension.not_lindelofSpace_of_discreteTopology
 -- particular-point-uncountable: scattered = true, from particular-point-topologies/scattered, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X) := by
+    TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
 -- particular-point-uncountable: countable = false, from particular-point-topologies/uncountable, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(Countable (TopologyByExample.OpenExtension X)) := by
+    ¬(Countable (TopologyByExample.ClosedExtension X)) := by
   exact not_countable
 -- member right-order-bounded-real of right-order-topologies: hypothesis has-bot, has-top, not-reverse-well-ordered, embeds-in-reals; witness X := WithTop ℕ
 noncomputable example : LinearOrder (WithTop ℕ) := inferInstance
@@ -2728,6 +2728,112 @@ assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_e
 -- closed-discrete-isolated-not-pseudocompact: A space with an infinite closed set of isolated points is not pseudocompact
 noncomputable example := @TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
 assert_standard_axioms TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
+-- closed-extension-alexandrov: The closed extension of an Alexandrov space is Alexandrov
+example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
+    AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.ClosedExtension.instAlexandrovDiscrete
+-- closed-extension-closed-subspace: A space is a closed subspace of its closed extension
+noncomputable example := @TopologyByExample.ClosedExtension.isClosedEmbedding_some
+assert_standard_axioms TopologyByExample.ClosedExtension.isClosedEmbedding_some
+-- closed-extension-compact: A closed extension is compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (CompactSpace (TopologyByExample.ClosedExtension X)) ↔ (CompactSpace X) :=
+    TopologyByExample.ClosedExtension.compactSpace_iff
+-- closed-extension-countably-compact: A closed extension is countably compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (CountablyCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (CountablyCompactSpace X) :=
+    TopologyByExample.ClosedExtension.countablyCompactSpace_iff
+-- closed-extension-first-countable: A closed extension is first countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (FirstCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (FirstCountableTopology X) :=
+    TopologyByExample.ClosedExtension.firstCountableTopology_iff
+-- closed-extension-hyperconnected: A closed extension is hyperconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((PreirreducibleSpace (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.ClosedExtension.instPreirreducibleSpace
+-- closed-extension-isolated-point: A closed extension has an isolated point
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasIsolatedPoint (TopologyByExample.ClosedExtension X))) :=
+    TopologyByExample.ClosedExtension.hasIsolatedPoint
+-- closed-extension-lindelof: A closed extension is Lindelöf iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (LindelofSpace (TopologyByExample.ClosedExtension X)) ↔ (LindelofSpace X) :=
+    TopologyByExample.ClosedExtension.lindelofSpace_iff
+-- closed-extension-locally-path-connected: A closed extension is locally path connected
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyPathConnectedSpace (TopologyByExample.ClosedExtension X))) :=
+    inferInstance
+-- closed-extension-not-normal: The closed extension of a T₁ space with at least two points is not normal
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ((T1Space X) → (NormalSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    fun _ ↦ TopologyByExample.ClosedExtension.not_normalSpace
+-- closed-extension-not-perfectly-normal: The closed extension of a nonempty space is not perfectly normal
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((PerfectlyNormalSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_perfectlyNormalSpace
+-- closed-extension-not-r0: The closed extension of a nonempty space is not R₀
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((R0Space (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_r0Space
+-- closed-extension-not-regular: The closed extension of a nonempty space is not regular
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((RegularSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_regularSpace
+-- closed-extension-not-t2: The closed extension of a nonempty space is not Hausdorff
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((T2Space (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_t2Space
+-- closed-extension-not-totally-disconnected: The closed extension of a nonempty space is not totally disconnected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TotallyDisconnectedSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_totallyDisconnectedSpace
+-- closed-extension-not-totally-separated: The closed extension of a nonempty space is not totally separated
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TotallySeparatedSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_totallySeparatedSpace
+-- closed-extension-not-zero-dimensional: The closed extension of a nonempty space is not zero-dimensional
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((ZeroDimensionalSpace (TopologyByExample.ClosedExtension X)) → False) :=
+    TopologyByExample.ClosedExtension.not_zeroDimensionalSpace
+-- closed-extension-path-connected: A closed extension is path connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.ClosedExtension X))) :=
+    inferInstance
+-- closed-extension-point-dense: The new point of a closed extension is dense
+noncomputable example := @TopologyByExample.ClosedExtension.dense_singleton_point
+assert_standard_axioms TopologyByExample.ClosedExtension.dense_singleton_point
+-- closed-extension-scattered: A closed extension is scattered iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.ScatteredSpace X) :=
+    TopologyByExample.ClosedExtension.scatteredSpace_iff
+-- closed-extension-second-countable: A closed extension is second countable iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (SecondCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (SecondCountableTopology X) :=
+    TopologyByExample.ClosedExtension.secondCountableTopology_iff
+-- closed-extension-separable: A closed extension is separable
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.SeparableSpace (TopologyByExample.ClosedExtension X))) :=
+    inferInstance
+-- closed-extension-sequentially-compact: A closed extension is sequentially compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (SeqCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (SeqCompactSpace X) :=
+    TopologyByExample.ClosedExtension.seqCompactSpace_iff
+-- closed-extension-sigma-compact: A closed extension is σ-compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (SigmaCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (SigmaCompactSpace X) :=
+    TopologyByExample.ClosedExtension.sigmaCompactSpace_iff
+-- closed-extension-t0: The closed extension is T₀ iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (T0Space (TopologyByExample.ClosedExtension X)) ↔ (T0Space X) :=
+    TopologyByExample.ClosedExtension.t0Space_iff
+-- closed-extension-ultraconnected: A closed extension is ultraconnected iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X)) ↔ (TopologyByExample.UltraconnectedSpace X) :=
+    TopologyByExample.ClosedExtension.ultraconnectedSpace_iff
+-- closed-extension-weakly-locally-compact: A closed extension is weakly locally compact iff the space is
+example (X : Type u) [TopologicalSpace X] :
+    (WeaklyLocallyCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (WeaklyLocallyCompactSpace X) :=
+    TopologyByExample.ClosedExtension.weaklyLocallyCompactSpace_iff
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
@@ -3623,112 +3729,6 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
--- open-extension-alexandrov: The open extension of an Alexandrov space is Alexandrov
-example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
-    AlexandrovDiscrete (TopologyByExample.OpenExtension X) :=
-    TopologyByExample.OpenExtension.instAlexandrovDiscrete
--- open-extension-closed-subspace: A space is a closed subspace of its open extension
-noncomputable example := @TopologyByExample.OpenExtension.isClosedEmbedding_some
-assert_standard_axioms TopologyByExample.OpenExtension.isClosedEmbedding_some
--- open-extension-compact: An open extension is compact iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (CompactSpace (TopologyByExample.OpenExtension X)) ↔ (CompactSpace X) :=
-    TopologyByExample.OpenExtension.compactSpace_iff
--- open-extension-countably-compact: An open extension is countably compact iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (CountablyCompactSpace (TopologyByExample.OpenExtension X)) ↔ (CountablyCompactSpace X) :=
-    TopologyByExample.OpenExtension.countablyCompactSpace_iff
--- open-extension-first-countable: An open extension is first countable iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (FirstCountableTopology (TopologyByExample.OpenExtension X)) ↔ (FirstCountableTopology X) :=
-    TopologyByExample.OpenExtension.firstCountableTopology_iff
--- open-extension-hyperconnected: An open extension is hyperconnected
-example (X : Type u) [TopologicalSpace X] :
-    ((PreirreducibleSpace (TopologyByExample.OpenExtension X))) :=
-    TopologyByExample.OpenExtension.instPreirreducibleSpace
--- open-extension-isolated-point: An open extension has an isolated point
-example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.HasIsolatedPoint (TopologyByExample.OpenExtension X))) :=
-    TopologyByExample.OpenExtension.hasIsolatedPoint
--- open-extension-lindelof: An open extension is Lindelöf iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (LindelofSpace (TopologyByExample.OpenExtension X)) ↔ (LindelofSpace X) :=
-    TopologyByExample.OpenExtension.lindelofSpace_iff
--- open-extension-locally-path-connected: An open extension is locally path connected
-example (X : Type u) [TopologicalSpace X] :
-    ((LocallyPathConnectedSpace (TopologyByExample.OpenExtension X))) :=
-    inferInstance
--- open-extension-not-normal: The open extension of a T₁ space with at least two points is not normal
-example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
-    ((T1Space X) → (NormalSpace (TopologyByExample.OpenExtension X)) → False) :=
-    fun _ ↦ TopologyByExample.OpenExtension.not_normalSpace
--- open-extension-not-perfectly-normal: The open extension of a nonempty space is not perfectly normal
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((PerfectlyNormalSpace (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_perfectlyNormalSpace
--- open-extension-not-r0: The open extension of a nonempty space is not R₀
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((R0Space (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_r0Space
--- open-extension-not-regular: The open extension of a nonempty space is not regular
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((RegularSpace (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_regularSpace
--- open-extension-not-t2: The open extension of a nonempty space is not Hausdorff
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((T2Space (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_t2Space
--- open-extension-not-totally-disconnected: The open extension of a nonempty space is not totally disconnected
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((TotallyDisconnectedSpace (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_totallyDisconnectedSpace
--- open-extension-not-totally-separated: The open extension of a nonempty space is not totally separated
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((TotallySeparatedSpace (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_totallySeparatedSpace
--- open-extension-not-zero-dimensional: The open extension of a nonempty space is not zero-dimensional
-example (X : Type u) [TopologicalSpace X] [Nonempty X] :
-    ((ZeroDimensionalSpace (TopologyByExample.OpenExtension X)) → False) :=
-    TopologyByExample.OpenExtension.not_zeroDimensionalSpace
--- open-extension-path-connected: An open extension is path connected
-example (X : Type u) [TopologicalSpace X] :
-    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.OpenExtension X))) :=
-    inferInstance
--- open-extension-point-dense: The new point of an open extension is dense
-noncomputable example := @TopologyByExample.OpenExtension.dense_singleton_point
-assert_standard_axioms TopologyByExample.OpenExtension.dense_singleton_point
--- open-extension-scattered: An open extension is scattered iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.ScatteredSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.ScatteredSpace X) :=
-    TopologyByExample.OpenExtension.scatteredSpace_iff
--- open-extension-second-countable: An open extension is second countable iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (SecondCountableTopology (TopologyByExample.OpenExtension X)) ↔ (SecondCountableTopology X) :=
-    TopologyByExample.OpenExtension.secondCountableTopology_iff
--- open-extension-separable: An open extension is separable
-example (X : Type u) [TopologicalSpace X] :
-    ((TopologicalSpace.SeparableSpace (TopologyByExample.OpenExtension X))) :=
-    inferInstance
--- open-extension-sequentially-compact: An open extension is sequentially compact iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (SeqCompactSpace (TopologyByExample.OpenExtension X)) ↔ (SeqCompactSpace X) :=
-    TopologyByExample.OpenExtension.seqCompactSpace_iff
--- open-extension-sigma-compact: An open extension is σ-compact iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (SigmaCompactSpace (TopologyByExample.OpenExtension X)) ↔ (SigmaCompactSpace X) :=
-    TopologyByExample.OpenExtension.sigmaCompactSpace_iff
--- open-extension-t0: The open extension is T₀ iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (T0Space (TopologyByExample.OpenExtension X)) ↔ (T0Space X) :=
-    TopologyByExample.OpenExtension.t0Space_iff
--- open-extension-ultraconnected: An open extension is ultraconnected iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (TopologyByExample.UltraconnectedSpace (TopologyByExample.OpenExtension X)) ↔ (TopologyByExample.UltraconnectedSpace X) :=
-    TopologyByExample.OpenExtension.ultraconnectedSpace_iff
--- open-extension-weakly-locally-compact: An open extension is weakly locally compact iff the space is
-example (X : Type u) [TopologicalSpace X] :
-    (WeaklyLocallyCompactSpace (TopologyByExample.OpenExtension X)) ↔ (WeaklyLocallyCompactSpace X) :=
-    TopologyByExample.OpenExtension.weaklyLocallyCompactSpace_iff
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace

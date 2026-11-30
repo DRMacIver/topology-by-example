@@ -1,7 +1,7 @@
 ---
 name: Every sequence converges to the excluded point
 status: lean
-lean: TopologyByExample.ClosedExtension.tendsto_atTop_nhds_iff
+lean: TopologyByExample.OpenExtension.tendsto_atTop_nhds_iff
 order: 3
 ---
 ## Statement

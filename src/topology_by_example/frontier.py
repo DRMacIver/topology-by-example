@@ -29,7 +29,7 @@ theory: transfer theorems speak about constructions and are used for the witness
 
 **The witnesses.** Every space of the content whose ``requires`` are assumed, with its row as
 :func:`topology_by_example.content.space_row` derives it, then the **closure under the recorded
-operators** (sums, products, countable powers, open extensions, one-point compactifications, or
+operators** (sums, products, countable powers, closed extensions, one-point compactifications, or
 whatever ``content/operators/`` holds): each constructed space is an expression whose row is
 exactly what :func:`topology_by_example.content.evaluate` gives (the same grounding of transfer
 theorems and implications and the same propagation, ``content._combine``, applied to the cached

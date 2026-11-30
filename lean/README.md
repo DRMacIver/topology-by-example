@@ -360,7 +360,7 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   scattered or totally path disconnected iff both factors are (with instances for `X × Y` and,
   where they hold, `∀ i, Z i`); pseudocompactness, second category and the countable chain
   condition pass from the product to the factors.
-- `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X` (`X` with
+- `TopologyByExample/Operators/ClosedExtension.lean`: the closed extension `ClosedExtension X` (`X` with
   one new point, contained in every nonempty open set): it is first or second countable,
   Lindelöf, compact, σ-compact, countably, sequentially or weakly locally compact exactly when `X`
   is, always separable, and not Hausdorff when `X` is nonempty. Separation: T₀ iff `X` is; not R₀
@@ -379,7 +379,7 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   zero-dimensional if `X` is zero-dimensional and weakly locally compact; locally connected if
   `X` is and `∞` has a base of preconnected neighbourhoods. Scattered, and satisfies the
   countable chain condition, iff `X` does.
-- `TopologyByExample/Operators/ClosedExtension.lean`: the closed extension `ClosedExtension X`
+- `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X`
   (`X` with a new point whose only neighbourhood is the whole space; the book's *open
   extension*): its open and closed sets, closures, specialisation order and convergence; it is
   compact and ultraconnected, T₀ or Alexandrov exactly when `X` is, and not T₁ when `X` is
@@ -697,8 +697,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   `TopologyByExample/Theorems/FortSpaces.lean`,
   `TopologyByExample/Theorems/CountableOrdinalSpaces.lean`,
   `TopologyByExample/Theorems/RightOrderTopologies.lean`: the theory of the families of particular
-  point topologies (`OpenExtension X` for discrete `X`), excluded point topologies
-  (`ClosedExtension X`), Fort spaces (`OnePoint X`, with the countable one homeomorphic to
+  point topologies (`ClosedExtension X` for discrete `X`), excluded point topologies
+  (`OpenExtension X`), Fort spaces (`OnePoint X`, with the countable one homeomorphic to
   `ω + 1`), ordinal spaces `Set.Iio α` and right order topologies (`Topology.WithUpper X`).
 - `TopologyByExample/Theorems/RightOrderLeftRay.lean`: the left ray topology on `ω₁` is the right
   order topology of `ω₁` reversed.

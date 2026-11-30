@@ -1,7 +1,7 @@
 ---
 name: The closed sets are the empty set and the sets containing the excluded point
 status: lean
-lean: TopologyByExample.ClosedExtension.isClosed_iff_of_discrete
+lean: TopologyByExample.OpenExtension.isClosed_iff_of_discrete
 order: 1
 references:
   - {source: steen-seebach-2e, locator: "Examples 13-15, items 2-3, p. 47"}

@@ -20,11 +20,11 @@ conditions:
     implies_proof: "TopologyByExample.nontrivial_of_uncountable X"
 lean:
   binders: "(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"
-  space: TopologyByExample.ClosedExtension X
+  space: TopologyByExample.OpenExtension X
   module: TopologyByExample.Theorems.ExcludedPointTopologies
 references:
   - {source: steen-seebach-2e, locator: "Examples 13-15, pp. 47-48", note: "the finite, countable and uncountable excluded point topologies"}
-  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the open extension, in the terminology there, of a discrete space"}
+  - {source: steen-seebach-2e, locator: "Example 16, item 8, p. 48", note: "the excluded point topology as the open extension of a discrete space"}
 forms:
   subject: an excluded point topology
 ---
@@ -80,11 +80,10 @@ are uncountably many disjoint nonempty open sets, so the space does not satisfy
 the countable chain condition and is not separable, although it is compact and
 first countable.
 
-Other authors name the two one-point extensions of a space the opposite way round.
-They call the construction that adds a point whose only neighbourhood is the whole
-space the *open extension*, so that an excluded point topology is the open extension
-of a discrete space, and the construction that adds a point lying in every nonempty
-open set the *closed extension*, so that a particular point topology is the closed
-extension of a discrete space. Here the name
-[open extension](../../operators/open-extension.md) is given to the second
-construction, the one that yields the particular point topologies.
+The space is the *open extension* of the discrete space $X$: the construction that
+adjoins to a space $X$ a point whose only neighbourhood is the whole space, so that
+the open sets are those of $X$ together with the whole space. The name records that
+$X$ is an open subspace of its open extension. The
+[closed extension](../../operators/closed-extension.md), in which the new point lies
+in every nonempty open set and $X$ is a closed subspace, gives the particular point
+topologies instead.

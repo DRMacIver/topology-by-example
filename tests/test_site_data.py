@@ -597,7 +597,7 @@ def test_reasons_prefer_short_derivations_through_main_properties(built):
     first."""
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     assert '<a href="#p-second-countable">Because it is not separable</a>' in lex
-    for sid in ("omega-one-open-extension", "omega-one-power-open-extension"):
+    for sid in ("omega-one-closed-extension", "omega-one-power-closed-extension"):
         page = (built.out / "spaces" / f"{sid}.html").read_text(encoding="utf-8")
         # not Hausdorff and not perfectly normal are both proved directly; Hausdorff is more basic
         assert '<a href="#p-metrizable">Because it is not Hausdorff</a>' in page, sid
@@ -613,11 +613,11 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
         page = (built.out / "theorems" / f"{tid}.html").read_text(encoding="utf-8")
         st = re.search(r'<p class="statement">(.*?)</p>', page).group(1)
         return html_lib.unescape(re.sub(r"<[^>]+>", "", st)).replace("\\(", "").replace("\\)", "")
-    assert statement("open-extension-not-normal") == "If X is T₁ and has at least two points, then X^{+} is not normal."
+    assert statement("closed-extension-not-normal") == "If X is T₁ and has at least two points, then X^{+} is not normal."
     assert statement("one-point-compactification-not-completely-normal") == \
         "If X is not normal, then X^{*} is not completely normal."
     assert statement("product-normal-first-factor") == "If X \\times Y is normal and Y is nonempty, then X is normal."
-    assert statement("open-extension-not-t2") == "If X is nonempty, then X^{+} is not Hausdorff."
+    assert statement("closed-extension-not-t2") == "If X is nonempty, then X^{+} is not Hausdorff."
     # clauses that amount to an equivalence read as one, with a hypothesis that only one direction needs
     assert statement("one-point-compactification-t2") == \
         "X^{*} is Hausdorff if and only if X is Hausdorff and weakly locally compact."

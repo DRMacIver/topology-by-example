@@ -1,5 +1,13 @@
 # Working notes
 
+**2026-11-30: the two one-point extensions were renamed to the book's names.** The construction
+whose new point lies in every nonempty open set (`X` a closed subspace; Steen and Seebach,
+Example 12) is now the *closed extension* (`closed-extension`, Lean `ClosedExtension`), and the one
+whose new point has only the whole space as a neighbourhood (`X` an open subspace; Example 16) is
+now the *open extension* (Lean `OpenExtension`). Notes written before that date use the old,
+reversed names (`open-extension`, `omega-one-open-extension`, `OpenExtension` for the first;
+`ClosedExtension` for the second).
+
 Research notes, build plans and hand-off files written by agents while the studies were built.
 They are **working notes**: not reader-facing, not part of the canonical layer, and not maintained.
 They may be stale relative to `content/` and `lean/`, which are authoritative wherever the two
