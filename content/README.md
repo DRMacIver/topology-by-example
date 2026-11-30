@@ -572,7 +572,8 @@ its progress at any time. From start to finish:
 2. **Scaffold.** `uv run tools/new_space.py <id> --name "…" --pibase S… [--book N] [--lean-type "…"]
    [--construction "op(a, b)"]` writes `staging/spaces/<id>/index.md` (name, cross-ids, the book
    number filled in from the π-Base id or the other way through the crosswalk, construction, Lean
-   type and module, a description marked `TODO-NEW-SPACE` to write) and a Lean stub
+   type and module, a description marked `TODO-NEW-SPACE` to write; the tool prints what it filled in
+   and why: check each is the same space, and give `--book N`, or `--book ''` for none, to override) and a Lean stub
    `lean/TopologyByExample/Wip/<Name>.lean` with the project header and disclosure. The references the
    cross-ids imply are added on the site; add only others.
 3. **Write.** The definition and description (to `STYLE.md`), one value file per value to assert
@@ -582,7 +583,8 @@ its progress at any time. From start to finish:
 4. **Check.** `uv run tools/new_space.py <id> --check` runs the full `content check` on a copy of
    `content/` with the space added and lists the space's problems, its unsettled cells (each needs a
    value, or a `value: unknown` file naming an open problem), any placeholder left, and (once the row
-   is complete) the source differences to pin.
+   is complete) the source differences to pin. A space built from staged spaces is checked with them
+   (recursively) added too, their own problems listed as not about this space; promote them first.
 5. **Promote.** `uv run tools/new_space.py <id> --promote` repeats the check and, if the space is
    complete apart from the differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
    Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`

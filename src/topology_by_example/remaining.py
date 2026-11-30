@@ -596,8 +596,10 @@ def analyse(c: Content, idx: SourceIndex, target: Target, min_status: str = "lea
     if sp.operator is not None:
         e = (sp.operator, tuple(sp.args))
         rep.construction = expr_str(e)
-        er = evaluate(c, e)
-        rep.construction_gives = {p: d.value for p, d in er.derivations.items() if p in c.properties}
+        # an argument that did not load (e.g. a staged space with a malformed index) gives nothing
+        if all(a in c.spaces for a in sp.args):
+            er = evaluate(c, e)
+            rep.construction_gives = {p: d.value for p, d in er.derivations.items() if p in c.properties}
     # the suggestion
     th, _ = theory_for(c, sid, min_status)
     given = {p: d.value for p, d in row.derivations.items()

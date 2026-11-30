@@ -306,3 +306,103 @@ def test_staged_family_and_member(content, tmp_path):
     c = load_content(content)
     assert c.members("toy-fam") == ["toy-mem"]
     assert space_row(c, "toy-mem").derivations["alpha"].family == "toy-fam/alpha"
+
+
+def _write_description(d: Path) -> None:
+    """Replace the scaffold's placeholder description, and give the space a subject (it is an argument)."""
+    head = (d / "index.md").read_text().split("## Definition")[0]
+    head = head.replace("\n---\n", f"\nforms: {{subject: the {d.name}}}\n---\n", 1)
+    (d / "index.md").write_text(head + "## Definition\n\nToy.\n")
+
+
+def _staged_base(staging: Path, content: Path, sid: str = "toy-base") -> None:
+    """A complete staged base space (alpha true, gamma false; beta follows from alpha)."""
+    S.scaffold(sid, "Toy base", content=content, staging=staging, wip=None)
+    d = staging / sid
+    _write_description(d)
+    for pid, v in (("alpha", "true"), ("gamma", "false")):
+        write(d / f"{pid}.md", f"---\nvalue: {v}\nstatus: proved\n---\nToy value.\n")
+
+
+def test_staged_construction_over_staged_arguments(content, tmp_path, capsys):
+    staging = tmp_path / "staging" / "spaces"
+    _staged_base(staging, content)
+    # a construction over the staged base and over a staged construction over it (recursively)
+    for sid, cons in (("toy-sum", "sum(toy-base, s001)"), ("toy-sum2", "sum(toy-sum, toy-base)")):
+        S.scaffold(sid, "Toy sum", construction=cons, content=content, staging=staging, wip=None)
+        _write_description(staging / sid)
+    assert S.staged_arguments("toy-sum2", staging, content) == ["toy-base", "toy-sum"]
+    assert S.staged_arguments("toy-sum", staging, content) == ["toy-base"]
+    for sid in ("toy-sum", "toy-sum2"):
+        res = S.check(sid, content=content, staging=staging, with_sources=False)
+        assert res.promotable, (sid, res.blocking, res.open_cells, res.placeholders)
+        assert not any("toy-" in x for x in res.elsewhere) and any("toy-base" in x for x in res.info)
+    # a problem of the argument is the argument's business, not the construction's
+    (staging / "toy-base" / "gamma.md").write_text("---\nvalue: maybe\nstatus: proved\n---\nToy value.\n")
+    res = S.check("toy-sum", content=content, staging=staging, with_sources=False)
+    assert any("toy-base" in x for x in res.elsewhere)
+    assert not any("spaces/toy-base/" in x for x in res.blocking)
+    (staging / "toy-base" / "gamma.md").write_text("---\nvalue: false\nstatus: proved\n---\nToy value.\n")
+    # `remaining` (all of staging/ on top of the content) derives the construction's row
+    c = load_content(content)
+    assert set(load_staged_spaces(c, staging=staging)) == {"toy-base", "toy-sum", "toy-sum2"}
+    _, _, rep = (None, None, R.build_reports(c, R.SourceIndex.build(c, toy_sources()),
+                                             [R.content_target(c, "toy-sum2", "staged", toy_sources())],
+                                             "claimed", R.DEFAULT_CONDITIONS)[0])
+    assert rep.construction == "sum(toy-sum, toy-base)" and rep.settled == 3
+    # promotion refuses a construction whose argument is still staged, naming the one to promote first
+    with pytest.raises(ValueError, match="promote toy-base first"):
+        S.promote("toy-sum2", staging=staging, content=content, use_git=False)
+    assert S.main(["toy-sum", "--promote", "--no-sources", "--content", str(content),
+                   "--staging", str(staging), "--wip", str(tmp_path / "wip")]) == 1
+    assert "REFUSED" in capsys.readouterr().out and (staging / "toy-sum").is_dir()
+    S.promote("toy-base", staging=staging, content=content, use_git=False)
+    with pytest.raises(ValueError, match="promote toy-sum first"):
+        S.promote("toy-sum2", staging=staging, content=content, use_git=False)
+    S.promote("toy-sum", staging=staging, content=content, use_git=False)
+    S.promote("toy-sum2", staging=staging, content=content, use_git=False)
+    assert {"toy-base", "toy-sum", "toy-sum2"} <= set(load_content(content).spaces)
+
+
+def test_book_autofill_and_override(content, tmp_path, capsys, monkeypatch):
+    import topology_by_example.frontier as F
+
+    monkeypatch.setattr(F, "load_sources", toy_sources)
+    staging = tmp_path / "staging" / "spaces"
+    common = ["--content", str(content), "--staging", str(staging), "--wip", str(tmp_path / "wip")]
+    # filled in from the π-Base id, and said so, with the reason
+    assert S.main(["toy-a", "--name", "A", "--pibase", "S000001", *common]) == 0
+    out = capsys.readouterr().out
+    assert "book example(s) 1 filled in from S000001" in out and "crosswalk maps it" in out
+    assert "steen-seebach: [1]" in (staging / "toy-a" / "index.md").read_text()
+    # an explicit --book overrides it; an explicit empty one means none
+    assert S.main(["toy-b", "--name", "B", "--pibase", "S000002", "--book", "4", *common]) == 0
+    assert "filled in" not in capsys.readouterr().out
+    assert "steen-seebach: [4]" in (staging / "toy-b" / "index.md").read_text()
+    assert S.main(["toy-c", "--name", "C", "--pibase", "S000004", "--book", "", *common]) == 0
+    assert "filled in" not in capsys.readouterr().out
+    assert "steen-seebach" not in (staging / "toy-c" / "index.md").read_text()
+
+
+def test_staged_family_in_a_higher_universe(content, tmp_path):
+    """A family whose space lives in a higher universe (over `Ordinal.{u}`, the space `Set.Iio o` is
+    in `Type (u + 1)`) is not refused by the staging check: the Python check does not read Lean types."""
+    staging = tmp_path / "staging" / "spaces"
+    S.scaffold_family("toy-ord", "Toy ordinals", "an ordinal $o$", content=content, staging=staging, wip=None)
+    fdir = tmp_path / "staging" / "families" / "toy-ord"
+    (fdir / "index.md").write_text(
+        "---\nname: Toy ordinals\nparameters: an ordinal $o$\nconditions:\n"
+        "  - {id: big, statement: \"$o$ is big\", lean: \"Ordinal.omega0 ≤ o\"}\n"
+        "lean:\n  binders: \"(o : Ordinal.{u})\"\n  space: Set.Iio o\nforms: {subject: a toy ordinal space}\n---\n"
+        "## Definition\n\nA toy family.\n")
+    S.scaffold("toy-omega", "Toy omega", content=content, staging=staging, wip=None, family="toy-ord",
+               hypothesis=["big"], witness={"o": "Ordinal.omega0.{1}"}, example="omega")
+    d = staging / "toy-omega"
+    (d / "index.md").write_text((d / "index.md").read_text().split("## Definition")[0] + "## Definition\n\nToy.\n")
+    for pid, v in (("alpha", "true"), ("gamma", "false")):
+        write(fdir / "values" / f"{pid}.md", f"---\nproperty: {pid}\nvalue: {v}\nwhen: [big]\nstatus: proved\n---\nToy.\n")
+    res = S.check("toy-omega", content=content, staging=staging, with_sources=False)
+    assert res.promotable, (res.blocking, res.open_cells, res.placeholders)
+    c = load_content(content)
+    load_staged_spaces(c, staging=staging)
+    assert c.spaces["toy-omega"].lean["type"] == "Set.Iio (Ordinal.omega0.{1})"

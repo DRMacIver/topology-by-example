@@ -9,9 +9,10 @@ half-written, and a parcel can commit its progress at any point. Three steps:
         writes staging/spaces/<id>/index.md (cross-ids, construction, a description to write) and a
         Lean stub lean/TopologyByExample/Wip/<Name>.lean (text only: nothing builds it)
     uv run tools/new_space.py <id> --check
-        runs the full content check on a copy of content/ with the staged space added, and the
-        "what remains" report (`python -m topology_by_example.remaining <id>`) on it
+        runs the full content check on a copy of content/ with the staged space added (with the
+        staged spaces it is built from, recursively, whose problems are listed as not about it)
     uv run tools/new_space.py <id> --promote
+        refuses while a space it is built from is still staged (promote that first); otherwise
         moves the space into content/spaces/<id>/ (``git mv``) once the check passes apart from the
         source differences still to pin, every main cell is settled (or open with a problem) and the
         description is written; then prints the integrator's remaining steps
@@ -103,7 +104,7 @@ def index_text(sid: str, name: str, pibase: str | None, book: list[int], lean_ty
     if family is not None:
         lines += ["lean:", f"  module: TopologyByExample.Wip.{lean_name(sid)}"]
     elif lean_type:
-        lines += ["lean:", f"  type: {lean_type}", f"  module: TopologyByExample.Wip.{lean_name(sid)}"]
+        lines += ["lean:", f"  type: {_yaml_str(lean_type)}", f"  module: TopologyByExample.Wip.{lean_name(sid)}"]
     else:
         lines.append("lean: null")
     lines.append("# forms: {subject: the ...}   (required if another space is built from this one)")
@@ -179,6 +180,40 @@ def staged_family(sid: str, staging: Path = STAGING_DIR, content: Path = CONTENT
         return None
     d = staging_families_dir(staging) / fam
     return d if d.is_dir() else None
+
+
+def construction_args(sid: str, staging: Path = STAGING_DIR) -> list[str]:
+    """The spaces a staged space's ``construction.args`` name (empty for a base space or one that
+    does not parse: the check reports that)."""
+    index = Path(staging) / sid / "index.md"
+    if not index.is_file():
+        return []
+    try:
+        meta, _ = split_front_matter(index.read_text(encoding="utf-8"))
+    except Exception:  # noqa: BLE001 - malformed front matter: the check reports it
+        return []
+    cons = meta.get("construction") if isinstance(meta, dict) else None
+    args = cons.get("args") if isinstance(cons, dict) else None
+    return [a for a in args if isinstance(a, str)] if isinstance(args, list) else []
+
+
+def staged_arguments(sid: str, staging: Path = STAGING_DIR, content: Path = CONTENT_DIR) -> list[str]:
+    """The staged spaces a staged space is built from, recursively (an argument may itself be a
+    staged construction), each before the spaces built from it; arguments already in ``content/``
+    are not listed."""
+    out: list[str] = []
+    seen = {sid}
+
+    def visit(x: str) -> None:
+        for a in construction_args(x, staging):
+            if a in seen or (Path(content) / "spaces" / a).exists() or not (Path(staging) / a / "index.md").is_file():
+                continue
+            seen.add(a)
+            visit(a)
+            out.append(a)
+
+    visit(sid)
+    return out
 
 
 def lean_stub(sid: str, name: str, lean_type: str | None, family: bool = False) -> str:
@@ -297,14 +332,30 @@ def check(sid: str, *, content: Path = CONTENT_DIR, staging: Path = STAGING_DIR,
             for f in sorted(fam.rglob("*.md")):
                 if PLACEHOLDER in f.read_text(encoding="utf-8"):
                     res.placeholders.append(f"family {fam.name}: {f.relative_to(fam)}")
+        # the staged spaces it is built from (recursively), with their staged families: their own
+        # problems are reported under `elsewhere`
+        deps = staged_arguments(sid, staging, content)
+        for a in deps:
+            shutil.copytree(Path(staging) / a, root / "spaces" / a)
+            afam = staged_family(a, staging, content)
+            if afam is not None and not (root / FAMILIES_DIR / afam.name).exists():
+                shutil.copytree(afam, root / FAMILIES_DIR / afam.name)
+        if deps:
+            res.info.append(f"{sid} is built from staged space(s) {', '.join(deps)}: checked together "
+                            "(their problems are listed as not about this space; promote them first)")
         c = load_content(root)
         refs = load_references() if with_sources else None
         problems, info = run_check(c, refs, with_sources)
-        res.info = info
+        res.info = res.info + info
         ids = [sid] + ([fam.name] if fam is not None else [])
         mine = re.compile("|".join(rf"((spaces|{FAMILIES_DIR})/{re.escape(x)}\b|\b{re.escape(x)}\b)" for x in ids))
+        dep_paths = tuple(f"spaces/{a}/" for a in deps) + tuple(
+            f"{FAMILIES_DIR}/{f.name}/" for a in deps if (f := staged_family(a, staging, content)) is not None
+            and f != fam)
         for x in problems:
-            if x.startswith("unpinned difference") and mine.search(x):
+            if x.startswith(dep_paths):
+                res.elsewhere.append(x)
+            elif x.startswith("unpinned difference") and mine.search(x):
                 res.to_pin.append(x)
             elif mine.search(x):
                 res.blocking.append(x)
@@ -330,6 +381,10 @@ def promote(sid: str, *, staging: Path = STAGING_DIR, content: Path = CONTENT_DI
     dest = Path(content) / "spaces" / sid
     if dest.exists():
         raise ValueError(f"{dest} exists already")
+    pending = staged_arguments(sid, staging, content)
+    if pending:
+        raise ValueError(f"{sid} is built from staged space(s) {', '.join(pending)}: promote "
+                         f"{pending[0]} first (content/ would otherwise name a space it lacks)")
     fam = staged_family(sid, staging, content)
     if fam is not None:
         _move(fam, Path(content) / FAMILIES_DIR / fam.name, use_git)
@@ -358,12 +413,45 @@ Integrator's steps (serial; see content/README.md, "Adding a space"):
   4. uv run python -m topology_by_example.content check"""
 
 
+def _book_numbers(text: str) -> list[int]:
+    """``--book``'s value: example numbers, comma-separated; empty for none."""
+    try:
+        return [int(x) for x in text.split(",") if x.strip()]
+    except ValueError:
+        raise argparse.ArgumentTypeError(f"not a book example number (or comma-separated numbers): {text!r}") from None
+
+
+def _autofill_book_notice(src, pibase: str, numbers: list[int]) -> str:
+    """What the scaffold filled in as book examples for ``pibase``, and why, for the user to check."""
+    lines = [f"NOTE: book example(s) {', '.join(map(str, numbers))} filled in from {pibase} "
+             "(cross_ids.steen-seebach in index.md):"]
+    pb = src.pibase
+    recorded = pb.spaces[pibase].counterexamples_id if pb is not None and pibase in pb.spaces else None
+    for n in numbers:
+        why = []
+        if tuple(src.book_to_pibase.get(n, ())) == (pibase,):
+            why.append("the book--π-Base crosswalk maps it to this π-Base space alone")
+        if recorded == n:
+            why.append("π-Base records it as this space's counterexamples_id (upstream ids can be wrong)")
+            mapped = tuple(src.book_to_pibase.get(n, ()))
+            if mapped != (pibase,):
+                why.append("the crosswalk does NOT map it here (it maps it to "
+                           f"{', '.join(mapped) or 'no π-Base space'}): likely wrong")
+        name = src.book_names.get(n)
+        lines.append(f"  example {n}{f' ({name})' if name else ''}: {'; '.join(why) or 'mapped'}")
+    lines.append("  Check each is the same space as defined (not merely homeomorphic by a deep theorem); "
+                 "to override, give --book N (or --book '' for none).")
+    return "\n".join(lines)
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools/new_space.py", description=__doc__.splitlines()[0])
     ap.add_argument("id", help="the new space's id (kebab-case)")
     ap.add_argument("--name", help="display name (default: π-Base's or the book's)")
     ap.add_argument("--pibase", help="π-Base space id, S000000")
-    ap.add_argument("--book", type=int, action="append", default=[], help="book example number (repeatable)")
+    ap.add_argument("--book", type=_book_numbers, action="append", default=None,
+                    help="book example number(s) (repeatable, or comma-separated); given explicitly, even as "
+                         "--book '' (none), it overrides the numbers filled in from --pibase")
     ap.add_argument("--lean-type", help="the Lean type with its topology instance")
     ap.add_argument("--construction", help="for a constructed space: 'operator(arg1, arg2)' over spaces we have")
     ap.add_argument("--family", help="scaffold a member of this family (in content/ or staged)")
@@ -382,6 +470,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--staging", type=Path, default=STAGING_DIR, help=argparse.SUPPRESS)
     ap.add_argument("--wip", type=Path, default=WIP_DIR, help=argparse.SUPPRESS)
     args = ap.parse_args(argv)
+    book_given = args.book is not None
+    args.book = [n for ns in args.book or [] for n in ns]
     if args.check or args.promote:
         try:
             res = check(args.id, content=args.content, staging=args.staging, with_sources=not args.no_sources)
@@ -403,7 +493,12 @@ def main(argv: list[str] | None = None) -> int:
         if args.check:
             print(f"{args.id}: ready to promote")
             return 0
-        dest = promote(args.id, staging=args.staging, content=args.content)
+        try:
+            dest = promote(args.id, staging=args.staging, content=args.content)
+        except ValueError as exc:
+            print(f"REFUSED: {exc}")
+            print(f"{args.id}: not promoted")
+            return 1
         print(f"promoted to {dest}")
         print(NEXT_STEPS.format(name=lean_name(args.id)))
         return 0
@@ -446,12 +541,17 @@ def main(argv: list[str] | None = None) -> int:
         from .remaining import book_numbers_for
 
         src = load_sources()
-        if args.pibase and not args.book:
+        if args.pibase and not book_given:
             args.book = list(book_numbers_for(src, args.pibase))
+            if args.book:
+                print(_autofill_book_notice(src, args.pibase, args.book))
         elif args.book and not args.pibase:
             mapped = tuple(src.book_to_pibase.get(args.book[0], ()))
             if len(mapped) == 1:
                 args.pibase = mapped[0]
+                print(f"NOTE: π-Base id {args.pibase} filled in from book example {args.book[0]} through the "
+                      "book--π-Base crosswalk (data/crosswalks/steen-seebach--pi-base/spaces.yaml); check that "
+                      "it is the same space, or give --pibase explicitly")
     if args.pibase:
         def pbs(sp) -> tuple:
             return sp.pibase_ids
