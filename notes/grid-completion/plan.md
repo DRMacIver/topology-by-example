@@ -474,7 +474,12 @@ existing spaces settled on them (parallel, ≈6–8 parcels), while batch 1 writ
 
 ### 5.2 The batches after it [est]
 
-**Status (2026-11-30): batch 2 integrated.** 53 grid rows (126 in all) on 51 new pages and two families,
+**Status (2026-11-30): batch 3 integrated.** 57 grid rows (183 in all) on 56 new pages and one new family
+(closed-ray topologies; 12 families), every cell Lean-verified apart from the five existing open cells; the
+minimal Hausdorff topology (#100) is the existing non-Urysohn row, and the wheel without its hub is deferred.
+57 source spaces remain (`remaining --all`).
+
+**Earlier: batch 2 integrated.** 53 grid rows (126 in all) on 51 new pages and two families,
 every cell Lean-verified, drawn from plan batches 2–4 as `notes/grid-completion/batch-2/research.md` chose them
 (the long lines, Niemytzki, the Michael line, sine curves, brooms and the earring were pulled forward).
 

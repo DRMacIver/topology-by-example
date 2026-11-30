@@ -49,7 +49,7 @@ and
 [weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional](../../theorems/t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional.md).
 The irrationals form a
 [closed discrete set of cardinality $\mathfrak{c}$](results/irrationals-closed-discrete.md),
-so the space [does not have countable extent](countable-extent.md). Hence it is
+so the space [does not have countable extent](../../theorems/closed-discrete-continuum-implies-not-countable-extent.md). Hence it is
 not Lindelöf, since
 [Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md),
 and not countably compact, since
@@ -61,5 +61,5 @@ and so not metrizable, since
 [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 So a separable, first countable, weakly locally compact Hausdorff space need not be
 Lindelöf or countably compact. The space is also
-[not normal](normal.md), and
+[not normal](../../theorems/jones-lemma-implies-not-normal.md), and
 [every compact subset contains only finitely many irrationals](results/compact-sets-finitely-many-irrationals.md).

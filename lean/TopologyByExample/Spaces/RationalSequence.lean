@@ -378,6 +378,12 @@ theorem isClosed_isDiscrete_cardinal_irrationals :
     IsClosed irrationals ∧ IsDiscrete irrationals ∧ #irrationals = 𝔠 :=
   ⟨isClosed_irrationals, isDiscrete_irrationals, cardinal_irrationals⟩
 
+/-- The rational sequence topology has a closed discrete subset of cardinality `𝔠`: the
+irrationals. -/
+theorem exists_closed_discrete_continuum_le :
+    ∃ s : Set RationalSequence, IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s :=
+  ⟨irrationals, isClosed_irrationals, isDiscrete_irrationals, cardinal_irrationals.ge⟩
+
 /-- The rational sequence topology does not have countable extent: the irrationals are an
 uncountable set with no accumulation point (they form a closed discrete set). -/
 theorem not_countableExtent :

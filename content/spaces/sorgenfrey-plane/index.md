@@ -23,7 +23,7 @@ squares $[a, b) \times [c, d)$, with $a < b$ and $c < d$, form a base.
 
 The plane is the standard example of a product of two Lindelöf spaces that is
 not Lindelöf. The line is [Lindelöf](../sorgenfrey-line/lindelof.md), while the
-plane [does not have countable extent](countable-extent.md) and so is not
+plane [does not have countable extent](../../theorems/closed-discrete-continuum-implies-not-countable-extent.md) and so is not
 Lindelöf, since
 [Lindelöf spaces have countable extent](../../theorems/lindelof-implies-countable-extent.md).
 Explicitly, each antidiagonal $\{(x, y) : x + y = c\}$ is an uncountable closed

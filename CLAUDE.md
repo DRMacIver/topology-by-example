@@ -369,9 +369,8 @@ argument of a construction, and it heads the member's column on the family page)
   may name in `forward_lean` the declaration, or `instance`, proving its forward direction ("if every argument
   has P, so does the result") with no condition: that clause is then applied to every space, the generated
   check proves it without the conditions, and the site's statement and reasons name the conditions only with
-  the converse. The 26 binary-product iff-all transfers carry `forward_lean: instance`;
-  `open-extension-second-category` has none, since no declaration proves its forward direction for an empty
-  space) and `consistency.yaml` (jointly consistent sets of axiom literals). Markdown with YAML front matter; prose in our own words, never copied from the books
+  the converse. The 26 binary-product iff-all transfers carry `forward_lean: instance`, and
+  `open-extension-second-category` names `OpenExtension.not_isMeagre_univ`) and `consistency.yaml` (jointly consistent sets of axiom literals). Markdown with YAML front matter; prose in our own words, never copied from the books
   (pi-Base text only with attribution; prefer writing fresh).
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
   project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
@@ -732,15 +731,15 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Six are published (all in `content/slices/`); the grid is 126 rows × 44 main
-  properties (5544 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
+  split and merge. Six are published (all in `content/slices/`); the grid is 183 rows × 44 main
+  properties (8052 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
   an open problem, every other one Lean-verified; the empty space is among the spaces: it is not nonempty,
-  so nothing may assume spaces are). The rows are on 112 pages: 101 spaces with a page each and 11 families
-  whose 25 member rows share their family's page; in fifteen groups (`space-groups.yaml`). Besides the 44 main
-  properties there are 20 secondary ones. 601 theorems, all Lean-verified: 202 implications, 268 transfers
-  (product 74, open extension 51, sum 47, countable power 40, one-point compactification 30, closed extension
-  26), 130 general, one characterisation. Six operators. 11 cells where a source differs from us are pinned
-  in `data/crosswalks/content--sources/differences.yaml`.
+  so nothing may assume spaces are). The rows are on 168 pages: 156 spaces with a page each and 12 families
+  whose 27 member rows share their family's page; in 22 groups (`space-groups.yaml`). Besides the 44 main
+  properties there are 22 secondary ones. 629 theorems, all Lean-verified: 209 implications, 274 transfers
+  (product 79, open extension 51, sum 47, countable power 40, one-point compactification 31, closed extension
+  26), 145 general, one characterisation. Six operators. 26 differences from the sources (21 grid cells and
+  five slice differences from π-Base) are pinned in `data/crosswalks/content--sources/differences.yaml`.
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -852,9 +851,48 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   new file under `Operators/` (`OpenExtension.lean`, written for the excluded point family, gained the
   transfers) (`lean/README.md` describes each). Research and parcels in
   `notes/grid-completion/batch-2/`.
-- **Grid completion, state (2026-11-30):** 116 source spaces (π-Base spaces and book examples with no π-Base
+- **Batch 3 of grid completion (integrated):** 57 rows, giving 183, on 56 new pages. New secondary
+  properties: submetrizable and having a closed discrete subset of cardinality 𝔠, with Jones's lemma in that
+  form, Dowker's theorem (perfectly normal ⇒ countably paracompact), metrizable ⇒ submetrizable ⇒ functionally
+  Hausdorff, and countably compact linearly orderable ⇒ sequentially compact; product transfers for Lindelöf
+  times compact and for the Lindelöf and extremally disconnected factors of a product; the one-point
+  compactification of a completely normal, Hausdorff, weakly locally compact space is completely normal; general results on collapsing a
+  closed set to a point, twin points, deleted products (the planks) and Baire topologies on the plane. The
+  Niemytzki plane, the rational sequence topology and the Sorgenfrey plane now carry the closed discrete
+  continuum fact, from which their non-normality and non-countable-paracompactness derive (the Sorgenfrey
+  plane keeps its direct proof of non-normality). A new family, the closed-ray topologies
+  (`Theorems/ClosedRayTopologies.lean`; 2 members). Rows: planks (Alexandroff, Thomas, Dieudonné, deleted
+  Dieudonné), extensions of the real line by the rationals or irrationals and of the plane, the countable
+  complement extension, the deleted sequence of intervals, the reals with a cocountable point, plane
+  topologies (butterfly, rational tangent disc, deleted diameter and radius, half-disc, radial plane), doubled
+  points (telophase, modified telophase, `[0, ω₁]` with its endpoint doubled, the everywhere doubled line,
+  the double origin plane), ordered spaces (ω₁ + 1 + ω*, the cofinite left ray on ω₁, the strong parallel
+  line), the altered long ray and the long circle, the Arens squares, the irregular lattice, the Golomb and
+  Kirch spaces, the irrational slope topology, the strong ultrafilter topology and Katětov's subspace of βℕ,
+  the Knaster–Kuratowski fans, nested rectangles and angles, the infinite cage, the wheel with detached
+  spokes, the integer broom, the post office and radial metrics, the radial interval, the countable bouquet
+  of circles, the real projective plane, concentric circles, the Alexandroff square, and three small
+  non-Hausdorff spaces. The book's minimal Hausdorff topology (#100, π-Base S000098) is the existing
+  `non-urysohn-space` row. Fifteen cells are pinned as source differences (among them a new book error on the
+  countable complement extension and one on the integer broom shared with π-Base). New Lean files:
+  `Spaces/{AlexandroffPlank,AlexandroffSquare,AlteredLongRay,ArensPlane,ArensSquare,ArithmeticProgression,
+  ButterflySpace,CofiniteLeftRayOmegaOne,ConcentricCircles,ConvergingSequenceNonHausdorff,
+  CountableBouquetOfCircles,CountableComplementExtension,DeletedDiameter,DeletedDieudonnePlank,DeletedDiscs,
+  DeletedRadius,DeletedSequenceOfIntervals,DieudonnePlank,DoubleOriginPlane,EverywhereDoubledLine,
+  FortissimoSierpinski,GolombSpace,HalfDisc,InfiniteCage,IntegerBroom,IrrationalSlope,IrregularLattice,
+  KatetovSubspace,KirchSpace,KnasterKuratowskiFan,LongCircle,ModifiedTelophase,NestedAngles,NestedRectangles,
+  OmegaOnePlusOneDoubledEndpoint,OmegaOnePlusOnePlusReverseOmega,PostOfficeMetric,RadialInterval,RadialMetric,
+  RadialPlane,RationalTangentDisc,RealExtensions,RealProjectivePlane,RealsCocountablePoint,ScottArensSquare,
+  SimplifiedArensSquare,StrongParallelLine,StrongUltrafilter,Telophase,ThomasPlank,TwoLimitLattice,
+  WheelDetachedSpokes}.lean`, `Theorems/{ClosedDiscreteContinuum,ClosedRayTopologies,ClosuresMeet,
+  CollapseQuotient,CompletelyMetrizableUnion,DeletedProduct,Dowker,ExtremallyDisconnectedDense,
+  OnePointCompletelyNormal,OrderSeqCompact,PlaneBaire,SeparatedSets,Submetrizable,TwinPoints}.lean`; additions to
+  `Operators/{OpenExtension,ProductTransfers}.lean` and `Theorems/Category.lean`. The wheel without its hub
+  is deferred (`staging/spaces/wheel-without-hub/`, `Wip/WheelWithoutHub.lean`). Research and parcels in
+  `notes/grid-completion/batch-3/`.
+- **Grid completion, state (2026-11-30):** 57 source spaces (π-Base spaces and book examples with no π-Base
   counterpart) are not yet imported (`remaining --all`); the plan, the per-space classes and the batches
-  after batch 2 are in `notes/grid-completion/plan.md` (with `spaces.csv`, `cells-*.csv`).
+  after batch 3 are in `notes/grid-completion/plan.md` (with `spaces.csv`, `cells-*.csv`).
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's
@@ -1027,7 +1065,8 @@ root does not import it, so `lake build` does not build it (build a file with `l
 TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
 (`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
 `git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
-the directory once it is empty. It does not exist at present.
+the directory once it is empty. At present it holds only `WheelWithoutHub.lean`, the stub of a row
+deferred from batch 3.
 
 ## Git
 

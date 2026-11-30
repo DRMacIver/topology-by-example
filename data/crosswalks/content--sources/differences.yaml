@@ -98,3 +98,123 @@
   theirs: "steen-seebach-2e#62 says false, we say true"
   note: >-
     A book error in the charts. The double pointed reals are the product of the real line with a two-point indiscrete space; the real line is of second category (Baire category theorem), and a product of a space of second category with a nonempty indiscrete space is of second category, since its open sets are exactly the sets $U \times I$ with $U$ open in the first factor, so the projection carries nowhere dense sets to nowhere dense sets and a meagre product would give a meagre real line. π-Base (S000054) agrees. Verified in Lean (not_isMeagre_univ_prod_iff_of_indiscreteTopology).
+- slice: null
+  source: grid
+  kind: cell
+  subject: alexandroff-square/completely-normal
+  ours: "false"
+  theirs: "steen-seebach-2e#101 says conflict, we say false"
+  note: >-
+    The book's charts disagree with each other here (the separation chart marks Example 101 completely normal, the general chart not). It is not completely normal: the open diagonal $\{(t, t) : t > 0\}$ and the open bottom edge $\{(x, 0) : x > 0\}$ are separated sets, but any neighbourhood of the second contains, for uncountably many $x$, a vertical segment above $(x, 0)$ of a common height, which a neighbourhood of the diagonal must meet, since horizontal lines converge to the diagonal. π-Base (S000099) agrees. Verified in Lean (AlexandroffSquare.not_completelyNormalSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: arens-square/urysohn
+  ours: "false"
+  theirs: "steen-seebach-2e#80 says true, we say false"
+  note: >-
+    A book error in the charts (both mark Example 80 as T₂½; the book's separate claim that the space is not functionally Hausdorff is right). The points $(\tfrac13, \tfrac12)$ and $(\tfrac23, \tfrac12)$ have no neighbourhoods with disjoint closures: their basic neighbourhoods reach heights $r\sqrt2$ with $r$ rational arbitrarily close to $\tfrac12$, and the closures of any two of them meet. π-Base (S000072) agrees. Verified in Lean (ArensSquare.not_t25Space).
+- slice: null
+  source: grid
+  kind: cell
+  subject: countable-complement-extension/locally-connected
+  ours: "false"
+  theirs: "steen-seebach-2e#63 says true, we say false"
+  note: >-
+    A book error in the charts. The countable complement extension of the real line is not locally connected at $0$: the set $K = \{1/n : n \ge 1\}$ is countable, hence closed, and every open set $V \ni 0$ inside $\mathbb{R} \setminus K$ contains some point $p > 0$ and misses some $1/n < p$, so $V$ is split by the Euclidean open sets $(-\infty, 1/n)$ and $(1/n, \infty)$. π-Base (S000055) does not decide the property. Verified in Lean (CountableComplementExtension.not_locallyConnectedSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-cage/locally-relatively-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#123 says true, we say false"
+  note: >-
+    A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-cage/sigma-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#123 says true, we say false"
+  note: >-
+    A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: infinite-cage/weakly-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#123 says true, we say false"
+  note: >-
+    A book error in the charts. The infinite cage is not locally compact at the point $(0, 5/2, 0)$: every neighbourhood of it contains points $(1/k, y, 0)$ of the bars $A_k$, for a fixed $y > 5/2$, which converge to $(0, y, 0)$, a point not in the space, so no neighbourhood of it is compact. So it is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000120) agrees. Verified in Lean (InfiniteCage.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: integer-broom/completely-normal
+  ours: "false"
+  theirs: "pi-base#S000118 says true, we say false; steen-seebach-2e#121 says true, we say false"
+  note: >-
+    An error in both the book's charts and π-Base (S000118, where the value is asserted). The integer broom is not completely normal: the sets $\{(2, 0)\}$ and $\{(1, 1/k) : k \ge 1\}$ are separated, but any open set containing $(2, 0)$ misses the apex and so contains $(2, 1/k)$ for all large $k$, while any open set containing the points $(1, 1/k)$ contains, with each, the whole ray $\{(n, 1/k) : n \ge 1\}$, so the two meet. Checked on the page image of the book (p. 200); an upstream report to π-Base is the owner's decision. Verified in Lean (IntegerBroom.not_completelyNormalSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-angles/locally-relatively-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#122 says true, we say false"
+  note: >-
+    A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact. So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-angles/sigma-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#122 says true, we say false"
+  note: >-
+    A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact. So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-angles/weakly-locally-compact
+  ours: "false"
+  theirs: "steen-seebach-2e#122 says true, we say false"
+  note: >-
+    A book error in the charts. The nested angles are not locally compact at the vertex $(0, 1)$: every neighbourhood of it contains, for a small $x > 0$, the points $(x, 1 - x/(n+1))$ of the angles, which converge to $(x, 1)$, a point not in the space, so no neighbourhood of the vertex is compact. So the space is not weakly locally compact, hence neither locally relatively compact nor σ-locally compact; π-Base (S000119) agrees. Verified in Lean (NestedAngles.not_weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-rectangles/locally-relatively-compact
+  ours: "true"
+  theirs: "steen-seebach-2e#115 says false, we say true"
+  note: >-
+    A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection with the space of a closed disc about any of its points is a compact neighbourhood of that point: the space is weakly locally compact, hence, being regular, locally relatively compact, and, being σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-rectangles/sigma-locally-compact
+  ours: "true"
+  theirs: "steen-seebach-2e#115 says false, we say true"
+  note: >-
+    A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection with the space of a closed disc about any of its points is a compact neighbourhood of that point: the space is weakly locally compact, hence, being regular, locally relatively compact, and, being σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: nested-rectangles/weakly-locally-compact
+  ours: "true"
+  theirs: "steen-seebach-2e#115 says false, we say true"
+  note: >-
+    A book error in the charts. The nested rectangles form a closed subset of the plane, so the intersection with the space of a closed disc about any of its points is a compact neighbourhood of that point: the space is weakly locally compact, hence, being regular, locally relatively compact, and, being σ-compact, σ-locally compact. π-Base (S000112) agrees. Verified in Lean (NestedRectangles.weaklyLocallyCompactSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: radial-interval/paracompact
+  ours: "true"
+  theirs: "steen-seebach-2e#141 says conflict, we say true"
+  note: >-
+    The book's charts disagree with each other here (the metrizability chart marks Example 141 not paracompact, the general chart paracompact). The space is paracompact: it is homeomorphic to the quotient of the metrizable space $\mathbb{R} \times D$, $D$ discrete, collapsing the closed set $\{0\} \times D$ to a point, and such a quotient of a metrizable space is paracompact. π-Base (S000135) agrees. Verified in Lean.
+- slice: null
+  source: grid
+  kind: cell
+  subject: simplified-arens-square/semiregular
+  ours: "true"
+  theirs: "steen-seebach-2e#81 says false, we say true"
+  note: >-
+    A book error in the charts: the text of Example 81 says the space is semiregular, and it is. For each point $p$ and small $\varepsilon$, the interior of the closure of the basic neighbourhood of radius $\varepsilon/2$ lies within the basic neighbourhood of radius $\varepsilon$, so the regular open sets form a base. π-Base (S000073) agrees. Verified in Lean (SimplifiedArensSquare.instSemiregularSpace).

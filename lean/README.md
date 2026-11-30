@@ -608,6 +608,48 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   forms, and the Warsaw circle.
 - `TopologyByExample/Spaces/SingleUltrafilter.lean`: the single ultrafilter space, `ℕ` with one
   point added whose neighbourhoods are given by an ultrafilter.
+- Batch 3 of grid completion, `TopologyByExample/Spaces/`:
+  - `AlexandroffPlank.lean`, `ThomasPlank.lean`, `DeletedDieudonnePlank.lean`, `DieudonnePlank.lean`:
+    the Alexandroff, Thomas, deleted Dieudonné and Dieudonné planks (through
+    `Theorems/DeletedProduct.lean`).
+  - `AlexandroffSquare.lean`: the Alexandroff square. `ConcentricCircles.lean`: concentric circles,
+    with the general Alexandroff duplicate `AlexandroffDuplicate Y`. `StrongParallelLine.lean`: the
+    strong parallel line topology, with lemmas on the double arrow space.
+  - `AlteredLongRay.lean`, `LongCircle.lean`: the altered long ray and the long circle (the
+    one-point compactification of the long line). `OmegaOnePlusOnePlusReverseOmega.lean`: the
+    ordered space `ω₁ + 1 + ω*`. `CofiniteLeftRayOmegaOne.lean`: the join of the cofinite and left
+    ray topologies on `ω₁`. `OmegaOnePlusOneDoubledEndpoint.lean`: `[0, ω₁]` with its endpoint
+    doubled.
+  - `ArensPlane.lean` (the generic Arens plane topology), `ArensSquare.lean`,
+    `ScottArensSquare.lean`, `SimplifiedArensSquare.lean`: the Arens squares.
+    `IrregularLattice.lean`: the irregular lattice topology. `ArithmeticProgression.lean` (the
+    arithmetic progression topologies), `GolombSpace.lean`, `KirchSpace.lean`: the Golomb and Kirch
+    spaces. `IrrationalSlope.lean`: the irrational slope topology.
+  - `ButterflySpace.lean`, `RationalTangentDisc.lean`: the butterfly space and the rational tangent
+    disc topology. `DeletedDiscs.lean` (discs with part of a horizontal diameter deleted),
+    `DeletedDiameter.lean`, `DeletedRadius.lean`: the deleted diameter and deleted radius
+    topologies. `HalfDisc.lean`: the half-disc topology. `RadialPlane.lean`: the radial plane.
+  - `RealExtensions.lean`: extensions of the real line (indiscrete, pointed and discrete, by the
+    rationals or the irrationals) and the rational extension of the plane.
+    `CountableComplementExtension.lean`, `DeletedSequenceOfIntervals.lean`,
+    `RealsCocountablePoint.lean`: the countable complement extension topology, the deleted sequence
+    of intervals topology and the real line with a cocountable point.
+  - `ConvergingSequenceNonHausdorff.lean`, `FortissimoSierpinski.lean`, `TwoLimitLattice.lean`:
+    a convergent sequence of non-Hausdorff compact spaces, the fortissimo space glued to the
+    Sierpiński space, and a lattice with two limit points.
+  - `Telophase.lean`, `ModifiedTelophase.lean`, `EverywhereDoubledLine.lean`,
+    `DoubleOriginPlane.lean`: the telophase and modified telophase spaces, the everywhere doubled
+    line and the double origin plane (through `Theorems/TwinPoints.lean`).
+  - `KnasterKuratowskiFan.lean`: the Knaster–Kuratowski fan and the punctured fan.
+    `NestedRectangles.lean`, `NestedAngles.lean`, `InfiniteCage.lean`, `WheelDetachedSpokes.lean`,
+    `IntegerBroom.lean`: nested rectangles, nested angles, the infinite cage, the wheel with
+    detached spokes and the integer broom.
+  - `PostOfficeMetric.lean`, `RadialMetric.lean`, `RadialInterval.lean`,
+    `CountableBouquetOfCircles.lean`: the post office and radial metrics, the radial interval
+    topology and the countable bouquet of circles. `RealProjectivePlane.lean`: the real projective
+    plane.
+  - `StrongUltrafilter.lean`, `KatetovSubspace.lean`: the strong ultrafilter topology and Katětov's
+    subspace of `βℕ`.
 - `TopologyByExample/Theorems/Compactness.lean`: compactness, σ-compactness, countable and
   sequential compactness and weak local compactness of `X ⊕ Y` (iff both summands); countable
   spaces are σ-compact; Lindelöf weakly locally compact spaces are σ-compact; countably compact
@@ -786,10 +828,27 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Axioms/TowerNumber.lean`: the tower number `𝔱` (`towerNumber`, with the
   ordinal `towerLength`): `ℵ₁ ≤ 𝔱 ≤ 𝔠`, `𝔱` is regular, and the continuum hypothesis implies
   `𝔱 = ℵ₁`. The axiom `𝔱 = ℵ₁` is stated as `towerNumber = Cardinal.aleph 1`.
-- `TopologyByExample/Wip/` (does not exist at present): a holding directory for files of a study
+- Batch 3 of grid completion, `TopologyByExample/Theorems/`: `Submetrizable.lean` (submetrizable
+  spaces are functionally Hausdorff), `ClosedDiscreteContinuum.lean` (Jones's lemma for a closed
+  discrete set of cardinality `𝔠`), `Dowker.lean` (Ishikawa's characterisation; perfectly normal
+  spaces are countably paracompact), `OrderSeqCompact.lean` (countably compact linearly ordered
+  spaces are sequentially compact), `CompletelyMetrizableUnion.lean` (completely metrizable
+  subspaces and unions), `ClosuresMeet.lean` (closures of nonempty open sets meet),
+  `DeletedProduct.lean` (the planks are neither normal nor countably paracompact),
+  `CollapseQuotient.lean` (collapsing a closed set to a point), `SeparatedSets.lean` (uniformly
+  separated sets in metric spaces), `TwinPoints.lean` (points no regular open set tells apart),
+  `PlaneBaire.lean` (topologies on the plane between the Euclidean and the cross topology are
+  Baire), `ExtremallyDisconnectedDense.lean` (dense subspaces of extremally disconnected spaces),
+  `OnePointCompletelyNormal.lean` (complete normality of a one-point compactification),
+  `ClosedRayTopologies.lean` (the family of closed-ray topologies). `Operators/OpenExtension.lean`
+  gained `OpenExtension.not_isMeagre_univ`, `Operators/ProductTransfers.lean` Lindelöf times compact
+  and the Lindelöf and extremally disconnected factors of a product, and `Theorems/Category.lean`
+  `baireSpace_of_dense`.
+- `TopologyByExample/Wip/`: a holding directory for files of a study
   still being written. They are not imported by the library root, so `lake build` does not build
   them, and the site does not present them among the library's pages. A file leaves `Wip/` (by
-  `git mv`) when its study is integrated, and the directory is removed when empty.
+  `git mv`) when its study is integrated, and the directory is removed when empty. At present it
+  holds only `WheelWithoutHub.lean`, the stub of a row deferred from batch 3.
 
 ## Licence
 

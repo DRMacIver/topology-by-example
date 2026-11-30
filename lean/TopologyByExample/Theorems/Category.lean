@@ -40,6 +40,9 @@ is meagre in itself is empty" (`TopologyByExample.isEmpty_of_baireSpace_of_isMea
   `TopologyByExample.baireSpace_of_le`.
 * `TopologyByExample.baireSpace_of_isOpen_of_dense`: a space with a dense open Baire subspace is a
   Baire space.
+* `TopologyByExample.baireSpace_of_isInducing_of_denseRange`,
+  `TopologyByExample.baireSpace_of_dense`: a space with a dense Baire subspace, open or not, is a
+  Baire space.
 * `TopologyByExample.baireSpace_of_forall_specializes`: a space with a point whose closure is the
   whole space is a Baire space.
 * `TopologyByExample.not_isMeagre_univ_of_hasIsolatedPoint`: a space with an isolated point is of
@@ -307,6 +310,32 @@ end Isolated
 /-! ### The empty space and the one-point space
 
 Lean types `Empty` and `Unit` (no file of their own). -/
+
+/-! ### Dense Baire subspaces -/
+
+/-- A space into which a Baire space embeds (by an inducing map) with dense image is a Baire
+space. -/
+theorem baireSpace_of_isInducing_of_denseRange {Z X : Type*} [TopologicalSpace Z]
+    [TopologicalSpace X] [BaireSpace Z] {f : Z → X} (hf : IsInducing f) (hd : DenseRange f) :
+    BaireSpace X := by
+  refine ⟨fun U hUo hUd ↦ ?_⟩
+  have hpre : ∀ n, Dense (f ⁻¹' U n) := fun n ↦ by
+    refine dense_iff_inter_open.2 fun O hO hOne ↦ ?_
+    obtain ⟨O', hO', rfl⟩ := hf.isOpen_iff.1 hO
+    obtain ⟨z, hz⟩ := hOne
+    obtain ⟨w, hw⟩ := hd.exists_mem_open (hO'.inter (hUo n))
+      ((hUd n).inter_open_nonempty O' hO' ⟨f z, hz⟩)
+    exact ⟨w, hw.1, hw.2⟩
+  have hint : Dense (⋂ n, f ⁻¹' U n) :=
+    dense_iInter_of_isOpen (fun n ↦ (hUo n).preimage hf.continuous) hpre
+  refine (hd.dense_image hf.continuous hint).mono ?_
+  rintro _ ⟨z, hz, rfl⟩
+  exact mem_iInter.2 fun n ↦ mem_iInter.1 hz n
+
+/-- **A space with a dense Baire subspace is a Baire space.** -/
+theorem baireSpace_of_dense {X : Type*} [TopologicalSpace X] {D : Set X} (hD : Dense D)
+    [BaireSpace D] : BaireSpace X :=
+  baireSpace_of_isInducing_of_denseRange IsInducing.subtypeVal hD.denseRange_subtypeVal
 
 namespace EmptySpace
 

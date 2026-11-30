@@ -1,6 +1,9 @@
 ---
 name: A countable Hausdorff space that is not Urysohn
-aliases: []
+aliases: [minimal Hausdorff topology]
+cross_ids:
+  steen-seebach: [100]
+  pi-base: S000098
 construction: base
 conditions:
   - {condition: nonempty, status: lean, lean: instance, lean_proof: "⟨TopologyByExample.NonUrysohn.pole false⟩"}

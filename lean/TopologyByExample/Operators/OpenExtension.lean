@@ -641,6 +641,16 @@ theorem not_isMeagre_univ_iff [Nonempty X] :
   rw [image_univ, range_some] at h₁
   simpa using isNowhereDense_singleton_point.isMeagre.union h₁
 
+/-- If `X` is of second category in itself, so is its open extension: `X` is then nonempty, since
+the empty set is meagre. -/
+theorem not_isMeagre_univ (h : ¬IsMeagre (univ : Set X)) :
+    ¬IsMeagre (univ : Set (OpenExtension X)) := by
+  have : Nonempty X := by
+    by_contra hX
+    rw [not_nonempty_iff, ← univ_eq_empty_iff] at hX
+    exact h (hX ▸ IsMeagre.empty)
+  exact not_isMeagre_univ_iff.2 h
+
 /-- The open extension of `X` is extremally disconnected if and only if `X` is hyperconnected. -/
 theorem extremallyDisconnected_iff :
     ExtremallyDisconnected (OpenExtension X) ↔ PreirreducibleSpace X := by

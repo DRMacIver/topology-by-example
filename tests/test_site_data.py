@@ -507,7 +507,8 @@ def test_general_theorems_and_conditions_on_pages(built):
     product = (built.out / "theorems" / "product-compact.html").read_text(encoding="utf-8")
     assert "Assume that" not in product and "Conversely, if" in product and "are nonempty" in product
     second = (built.out / "theorems" / "open-extension-second-category.html").read_text(encoding="utf-8")
-    assert "Assume that" in second and "is nonempty" in second
+    # its forward direction needs no condition either (forward_lean): only the converse names it
+    assert "Assume that" not in second and "Conversely, if" in second and "is nonempty" in second
     # a derived value gives its reason; the side condition its step uses is implied by "not compact"
     plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
     assert '<a href="#p-compact">Because the Sorgenfrey line is not compact</a>' in plane

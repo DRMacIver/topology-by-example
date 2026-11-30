@@ -717,6 +717,11 @@ theorem cardinal_axis : #axis = 𝔠 := by
 theorem isClosed_discreteTopology_mk_axis : IsClosed axis ∧ DiscreteTopology axis ∧ #axis = 𝔠 :=
   ⟨isClosed_axis, discreteTopology_axis, cardinal_axis⟩
 
+/-- The Niemytzki plane has a closed discrete subset of cardinality `𝔠`: the `x`-axis. -/
+theorem exists_closed_discrete_continuum_le :
+    ∃ s : Set Niemytzki, IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s :=
+  ⟨axis, isClosed_axis, isDiscrete_iff_discreteTopology.2 discreteTopology_axis, cardinal_axis.ge⟩
+
 /-! ### Negative properties -/
 
 /-- **The Niemytzki plane is not normal** (Jones's lemma): it is separable, and the `x`-axis is a

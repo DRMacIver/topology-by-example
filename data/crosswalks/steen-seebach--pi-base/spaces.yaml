@@ -575,7 +575,8 @@
   correspondence: counterexamples-id
   pibase:
   - S000071
-  note: pi-Base records counterexamples_id 79 on S000071.
+  note: 'pi-Base records counterexamples_id 79 on S000071. Its description puts the points (i, 0) among the
+    isolated points, where the book has the points (i, k) with i, k > 0.'
 - number: 80
   name: Arens Square
   correspondence: counterexamples-id
@@ -716,7 +717,8 @@
       (proved in Lean here, a result on the content row opc-sequential-fan), which is S97, book #99: it is
       not first countable at the added point. The space S185 actually defines (the lattice points with two
       added points, one with neighbourhoods containing all but finitely many columns, the other all but
-      finitely many rows) is a different, second countable space. No content row covers S185.'
+      finitely many rows) is a different, second countable space, which the content row two-limit-lattice
+      covers.'
 - number: 100
   name: Minimal Hausdorff Topology
   correspondence: counterexamples-id
@@ -853,6 +855,14 @@
   pibase:
   - S000118
   note: pi-Base records counterexamples_id 121 on S000118.
+  upstream_corrections:
+  - space: S000118
+    field: trait P000014
+    upstream: 'true (asserted)'
+    corrected: 'false'
+    reason: 'The integer broom is not completely normal: {(2, 0)} and {(1, 1/k) : k >= 1} are separated sets
+      without disjoint neighbourhoods (proved in Lean here, on the content row integer-broom). The book''s charts
+      (Example 121) say true as well; the difference is pinned in data/crosswalks/content--sources/differences.yaml.'
 - number: 122
   name: Nested Angles
   correspondence: counterexamples-id

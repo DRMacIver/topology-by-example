@@ -5,6 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.Compactness.Lindelof
+public import Mathlib.Topology.ExtremallyDisconnected
 public import Mathlib.Topology.Order.UpperLowerSetTopology
 public import Mathlib.Topology.WithTopology
 public import TopologyByExample.Operators.Product
@@ -44,6 +46,12 @@ Separately, a separable, first countable or second countable product of two spac
 in each factor whose companion is nonempty, and likewise for discreteness: the projection onto a
 factor is a continuous surjection, and the factor embeds in the product as a slice.
 
+The product of a Lindelöf space and a compact space is Lindelöf, by the tube lemma: for each
+`x`, finitely many members of an open cover cover the compact slice `{x} ×ˢ univ`, hence a tube
+`u ×ˢ univ` around it, and countably many of the open sets `u` cover the Lindelöf factor.
+Conversely, Lindelöfness and extremal disconnectedness pass from a product to each factor whose
+companion is nonempty, since the projection onto that factor is then a continuous open surjection.
+
 They complement the transfer results of `Operators/Product.lean`.
 
 ## Main statements
@@ -75,6 +83,11 @@ They complement the transfer results of `Operators/Product.lean`.
   `TopologyByExample.firstCountableTopology_of_prod_left`,
   `TopologyByExample.secondCountableTopology_of_prod_left`,
   `TopologyByExample.discreteTopology_of_prod_left`, and their `_right` forms.
+* `TopologyByExample.lindelofSpace_prod_of_compactSpace`,
+  `TopologyByExample.lindelofSpace_prod_of_compactSpace_left`: Lindelöf times compact;
+* `IsOpenMap.extremallyDisconnected_of_surjective`;
+* `TopologyByExample.lindelofSpace_of_prod_left`,
+  `TopologyByExample.extremallyDisconnected_of_prod_left`, and their `_right` forms.
 
 ## Tags
 
@@ -539,5 +552,75 @@ theorem discreteTopology_of_prod_right [Nonempty X] [DiscreteTopology (X × Y)] 
   (isEmbedding_prodMkRight (Classical.arbitrary X)).discreteTopology
 
 end Factors
+
+end TopologyByExample
+
+/-! ### Extremal disconnectedness along open maps -/
+
+/-- The image of an extremally disconnected space under a continuous open surjection is
+extremally disconnected: the closure of an open set `U` is the image of the closure of its
+preimage, which is open. -/
+theorem IsOpenMap.extremallyDisconnected_of_surjective {X Y : Type*} [TopologicalSpace X]
+    [TopologicalSpace Y] [ExtremallyDisconnected X] {f : X → Y} (hfo : IsOpenMap f)
+    (hfc : Continuous f) (hfs : Surjective f) : ExtremallyDisconnected Y where
+  open_closure U hU := by
+    rw [← image_preimage_eq (closure U) hfs, hfo.preimage_closure_eq_closure_preimage hfc]
+    exact hfo _ (ExtremallyDisconnected.open_closure _ (hU.preimage hfc))
+
+namespace TopologyByExample
+
+variable {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
+
+/-! ### Lindelöf times compact -/
+
+/-- The product of a Lindelöf space and a compact space is Lindelöf (the tube lemma). -/
+instance lindelofSpace_prod_of_compactSpace [LindelofSpace X] [CompactSpace Y] :
+    LindelofSpace (X × Y) := by
+  refine ⟨isLindelof_of_countable_subcover fun {ι} U hUo hU ↦ ?_⟩
+  have hfin : ∀ x : X, ∃ t : Finset ι, ({x} : Set X) ×ˢ (univ : Set Y) ⊆ ⋃ i ∈ t, U i :=
+    fun x ↦ (isCompact_singleton.prod isCompact_univ).elim_finite_subcover U hUo
+      fun p _ ↦ hU (mem_univ p)
+  choose t ht using hfin
+  have htube : ∀ x : X, ∃ u : Set X, IsOpen u ∧ x ∈ u ∧
+      u ×ˢ (univ : Set Y) ⊆ ⋃ i ∈ t x, U i := fun x ↦ by
+    obtain ⟨u, v, hu, -, hxu, hv, huv⟩ := generalized_tube_lemma isCompact_singleton
+      isCompact_univ (isOpen_biUnion fun i _ ↦ hUo i) (ht x)
+    exact ⟨u, hu, hxu (mem_singleton x), (prod_mono subset_rfl hv).trans huv⟩
+  choose u hu hxu hut using htube
+  obtain ⟨s, hs, hsu⟩ := countable_cover_nhds fun x ↦ (hu x).mem_nhds (hxu x)
+  refine ⟨⋃ x ∈ s, (t x : Set ι), hs.biUnion fun x _ ↦ (t x).countable_toSet, ?_⟩
+  rintro ⟨a, b⟩ -
+  obtain ⟨x, hx, hax⟩ := mem_iUnion₂.1 (hsu.symm ▸ mem_univ a : a ∈ ⋃ x ∈ s, u x)
+  obtain ⟨i, hi, hab⟩ := mem_iUnion₂.1 (hut x (mk_mem_prod hax (mem_univ b)))
+  exact mem_iUnion₂.2 ⟨i, mem_iUnion₂.2 ⟨x, hx, hi⟩, hab⟩
+
+/-- The product of a compact space and a Lindelöf space is Lindelöf. -/
+instance lindelofSpace_prod_of_compactSpace_left [CompactSpace X] [LindelofSpace Y] :
+    LindelofSpace (X × Y) :=
+  LindelofSpace.of_continuous_surjective (X := Y × X) continuous_swap Prod.swap_surjective
+
+/-! ### The factors of a product -/
+
+/-- If `X × Y` is Lindelöf and `Y` is nonempty, then `X` is Lindelöf. -/
+theorem lindelofSpace_of_prod_left [Nonempty Y] [LindelofSpace (X × Y)] : LindelofSpace X :=
+  LindelofSpace.of_continuous_surjective (X := X × Y) continuous_fst Prod.fst_surjective
+
+/-- If `X × Y` is Lindelöf and `X` is nonempty, then `Y` is Lindelöf. -/
+theorem lindelofSpace_of_prod_right [Nonempty X] [LindelofSpace (X × Y)] : LindelofSpace Y :=
+  LindelofSpace.of_continuous_surjective (X := X × Y) continuous_snd Prod.snd_surjective
+
+/-- If `X × Y` is extremally disconnected and `Y` is nonempty, then `X` is extremally
+disconnected. -/
+theorem extremallyDisconnected_of_prod_left [Nonempty Y] [ExtremallyDisconnected (X × Y)] :
+    ExtremallyDisconnected X :=
+  (isOpenMap_fst (X := X) (Y := Y)).extremallyDisconnected_of_surjective continuous_fst
+    Prod.fst_surjective
+
+/-- If `X × Y` is extremally disconnected and `X` is nonempty, then `Y` is extremally
+disconnected. -/
+theorem extremallyDisconnected_of_prod_right [Nonempty X] [ExtremallyDisconnected (X × Y)] :
+    ExtremallyDisconnected Y :=
+  (isOpenMap_snd (X := X) (Y := Y)).extremallyDisconnected_of_surjective continuous_snd
+    Prod.snd_surjective
 
 end TopologyByExample

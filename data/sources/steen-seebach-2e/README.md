@@ -188,3 +188,18 @@ short description.
 - **Example 119, weakly locally compact, locally relatively compact, σ-locally compact (charts).**
   Marked as satisfied; the infinite broom is not locally compact at its vertex. The text does not
   discuss local compactness. Pinned likewise.
+- **Example 63, locally connected (charts).** Marked as satisfied; the countable complement extension
+  topology is not locally connected at $0$ (a countable set accumulating at $0$ is closed). Pinned likewise.
+- **Example 80, T₂½ (charts).** Marked as satisfied in both charts; the Arens square is not Urysohn
+  (two rational points at height $\tfrac12$ have no neighbourhoods with disjoint closures). Pinned likewise.
+- **Example 81, semiregular (charts).** Marked as failing; the text (item 1, p. 100) says the simplified
+  Arens square is semiregular, and it is. Pinned likewise.
+- **Example 115, weakly locally compact, locally relatively compact, σ-locally compact (charts).** Marked
+  as failing; the nested rectangles are closed in the plane, hence locally compact. Pinned likewise.
+- **Example 121, completely normal (charts).** Marked as satisfied; the integer broom is not completely
+  normal (checked on the page image, p. 200; π-Base S000118 has the same value). Pinned likewise.
+- **Examples 122 and 123, weakly locally compact, locally relatively compact, σ-locally compact
+  (charts).** Marked as satisfied; the nested angles are not locally compact at their vertex, nor the
+  infinite cage at $(0, 5/2, 0)$. Pinned likewise.
+- **Examples 101 (completely normal) and 141 (paracompact): the charts disagree.** The Alexandroff
+  square is not completely normal; the radial interval topology is paracompact. Pinned likewise.

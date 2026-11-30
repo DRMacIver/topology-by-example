@@ -34,6 +34,8 @@ continuum. Hence the plane is neither Lindelöf nor normal, although the line is
 
 * `TopologyByExample.SorgenfreyLine.isClosed_antidiagonal`
 * `TopologyByExample.SorgenfreyLine.cardinal_antidiagonal`
+* `TopologyByExample.SorgenfreyLine.exists_closed_discrete_continuum_le_prod`: the plane has a
+  closed discrete subset of cardinality `𝔠`.
 * `TopologyByExample.SorgenfreyLine.not_countableExtent_prod`: the plane does not have countable
   extent.
 * `TopologyByExample.SorgenfreyLine.not_lindelofSpace_prod`: the plane is not Lindelöf.
@@ -43,8 +45,8 @@ continuum. Hence the plane is neither Lindelöf nor normal, although the line is
 
 ## Provenance
 
-Everything here except `not_countable_antidiagonal`, `not_countableExtent_prod` and
-`not_lindelofSpace_prod` is adapted from
+Everything here except `not_countable_antidiagonal`, `exists_closed_discrete_continuum_le_prod`,
+`not_countableExtent_prod` and `not_lindelofSpace_prod` is adapted from
 Mathlib's `Counterexamples/SorgenfreyLine.lean` by Yury Kudryashov, at the Mathlib commit this
 project pins. The changes are the namespace (`Counterexample` became `TopologyByExample`) and the
 split into a separate file; `not_separableSpace_antidiagonal` now goes through
@@ -114,6 +116,13 @@ instance instDiscreteTopologyAntidiagonal (c : ℝₗ) :
   discreteTopology_iff_forall_isClosed.2 fun C ↦ isClosed_induced_iff.2
     ⟨val '' C, isClosed_of_subset_antidiagonal <| coe_image_subset _ C,
       preimage_image_eq _ val_injective⟩
+
+/-- The Sorgenfrey plane has a closed discrete subset of cardinality `𝔠`: the antidiagonal
+through the origin. -/
+theorem exists_closed_discrete_continuum_le_prod :
+    ∃ s : Set (ℝₗ × ℝₗ), IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s :=
+  ⟨_, isClosed_antidiagonal 0, isDiscrete_iff_discreteTopology.2 inferInstance,
+    (cardinal_antidiagonal 0).ge⟩
 
 /-- The Sorgenfrey plane `ℝₗ × ℝₗ` does not have countable extent: the antidiagonal is an
 uncountable set with no accumulation point (it is closed and discrete). -/

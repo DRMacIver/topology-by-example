@@ -56,13 +56,14 @@ def cells(content, refs):
 
 
 def test_families_and_their_members(content):
-    """The families and their members (the three migrated families first, then those of the first two batches
+    """The families and their members (the three migrated families first, then those of the first three batches
     of grid completion), and that every member's row holds for every parameter of its hypothesis: none
     of its values is shown for the witness only."""
     from topology_by_example.content import witness_only
 
     members = {fid: content.members(fid) for fid in content.families}
-    assert members == {"cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
+    assert members == {"closed-ray-topologies": ["closed-ray-bounded-rationals", "closed-ray-omega-one"],
+                       "cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
                        "discrete-spaces": ["finite-discrete", "discrete-naturals", "discrete-reals"],
                        "indiscrete-spaces": ["indiscrete-pair"],
                        "cocountable-topology": ["cocountable-reals"],

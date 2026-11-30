@@ -7,10 +7,11 @@ property: second-category
 conditions: [arg1.nonempty]
 status: lean
 lean: TopologyByExample.OpenExtension.not_isMeagre_univ_iff
+forward_lean: TopologyByExample.OpenExtension.not_isMeagre_univ
 ---
 ## Statement
 
-If $X$ is nonempty, then $X^{\triangledown}$ is [of second category](../properties/second-category.md) if and only if $X$ is.
+If $X$ is nonempty, then $X^{\triangledown}$ is [of second category](../properties/second-category.md) if and only if $X$ is. In particular, if $X$ is of second category then so is $X^{\triangledown}$, with no further condition, since a space of second category is nonempty: the empty space is the union of the empty family of nowhere dense sets.
 
 ## Proof
 
