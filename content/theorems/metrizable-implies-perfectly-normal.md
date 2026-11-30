@@ -5,6 +5,8 @@ hypotheses: [metrizable]
 conclusion: perfectly-normal
 status: lean
 lean: instance
+cross_ids:
+  pi-base: [T000264, T000268]
 ---
 ## Statement
 

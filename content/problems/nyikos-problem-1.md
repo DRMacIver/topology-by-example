@@ -3,11 +3,12 @@ name: "Nyikos's Problem 1: a separable, first countable, countably compact, nonc
 origin: literature
 status: open
 axioms: [ch, tower-number-aleph-one]
-studies: [s1, compactness, countability-and-compactness]
-properties: [first-countable, separable, countably-compact, compact, weakly-locally-compact, t2]
+studies: [s1, compactness, countability-and-compactness, metrizability-normality-compactness]
+properties: [first-countable, separable, countably-compact, compact, weakly-locally-compact, t2, regular, normal]
 combinations:
   - [first-countable, separable, countably-compact, t2, ~compact, weakly-locally-compact]
   - [first-countable, separable, countably-compact, t2, ~compact, ~weakly-locally-compact]
+  - [first-countable, separable, countably-compact, regular, normal, ~compact]
 notes: [notes/merged-study/plan.md]
 lean:
   - declaration: TopologyByExample.FranklinRajagopalan.firstCountableTopology_of_towerNumber_eq
@@ -22,6 +23,16 @@ lean:
     statement: "If some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact, then some space has the same properties except that it is not weakly locally compact."
   - declaration: TopologyByExample.Slices.S3.exists_realises_open_of_ch
     statement: "Under the continuum hypothesis, some space is first countable, separable, Hausdorff, countably compact, sequentially compact and weakly locally compact, and not second countable, Lindelöf, metrizable, compact or σ-compact; and some space has the same properties except that it is not weakly locally compact."
+  - declaration: TopologyByExample.Slices.S5.exists_realises_open_iff_nyikos_t2
+    statement: "Some space is first countable, separable, countably compact and regular but not compact if and only if some space is first countable, separable, countably compact and Hausdorff but not compact."
+  - declaration: TopologyByExample.Slices.S5.nyikos_separationQuotient
+    statement: "If $X$ is first countable, separable, countably compact and regular but not compact, then the quotient of $X$ that identifies points with the same neighbourhoods is first countable, separable, countably compact and Hausdorff, and not compact."
+  - declaration: TopologyByExample.Slices.S5.realises_sum_withTopology_bool_top_rowC
+    statement: "If a space is Hausdorff, regular, normal, first countable, separable, countably compact and sequentially compact, and is not second countable, Lindelöf, compact or metrizable, then its disjoint sum with the two-point indiscrete space has the same properties except that it is not Hausdorff."
+  - declaration: TopologyByExample.Slices.S5.realises_franklinRajagopalan_rowA_of_towerNumber
+    statement: "If $\\mathfrak{t} = \\aleph_1$, the Franklin–Rajagopalan space is Hausdorff, regular, normal, first countable, separable, countably compact and sequentially compact, and it is not second countable, Lindelöf, compact or metrizable."
+  - declaration: TopologyByExample.Slices.S5.realises_sum_franklinRajagopalan_withTopology_bool_top_rowC_of_towerNumber
+    statement: "If $\\mathfrak{t} = \\aleph_1$, the disjoint sum of the Franklin–Rajagopalan space and the two-point indiscrete space is regular, normal, first countable, separable, countably compact and sequentially compact, and it is not Hausdorff, second countable, Lindelöf, compact or metrizable."
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}
@@ -31,6 +42,7 @@ references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §13, Example 13.1, pp. 159–161", note: 'the example under $\mathfrak{b} = \mathfrak{c}$'}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers"}
   - {source: bardyla-nyikos-zdomskyy-2025, locator: "Introduction", note: "the problem still open"}
+  - {source: vaughan-1979, locator: "p. 339", note: "the question for non-normal spaces, of which a positive answer would also answer this problem"}
 ---
 ## Statement
 
@@ -41,9 +53,16 @@ Is there, provably in ZFC, a [separable](../properties/separable.md),
 
 ## What is known
 
-Such a space is regular, since a first countable, countably compact Hausdorff
-space is always regular. Asking for a regular space, or for a regular T₁ space,
-therefore gives the same problem.
+Such a space is regular, since
+[first countable, countably compact Hausdorff spaces are regular](../theorems/first-countable-t2-countably-compact-implies-regular.md).
+Asking for a regular space, or for a regular T₁ space, therefore gives the same
+problem. Asking for a regular space that need not be Hausdorff also gives the same
+problem: if $X$ is first countable, separable, countably compact and regular but not
+compact, then identifying the points of $X$ that have the same neighbourhoods gives a
+first countable, separable, countably compact Hausdorff space that is not compact.
+Conversely, the disjoint sum of a Hausdorff example with the
+[two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is
+regular but not Hausdorff.
 
 Examples exist under additional axioms. Write $\mathfrak{b}$ for the least
 cardinality of a family $F$ of functions $\mathbb{N} \to \mathbb{N}$ such that
@@ -72,6 +91,11 @@ $\mathfrak{t} = \aleph_1$ or $\mathfrak{b} = \mathfrak{c}$. No model of ZFC
 without an example is known. Such a model would need $\mathfrak{t} > \aleph_1$
 and $\mathfrak{b} < \mathfrak{c}$, and so $\mathfrak{c} \ge \aleph_3$.
 
+The Franklin–Rajagopalan space is [normal](../spaces/franklin-rajagopalan-space/normal.md).
+Whether there is, in ZFC, an example that is not normal is a separate question from the
+literature, [Vaughan's question](separable-countably-compact-non-normal.md); a positive
+answer to it would answer this problem positively too.
+
 Every example gives one that is not weakly locally compact: by the theorem that
 [the countable power of a separable, first countable, countably compact, noncompact Hausdorff space is again one, and is not weakly locally compact](../theorems/countable-power-nyikos-example.md),
 the countable power of an example is an example that is not weakly locally compact.
@@ -90,3 +114,19 @@ about the combination without weak local compactness. If $\mathfrak{t} = \aleph_
 and in particular under the continuum hypothesis, both combinations occur: the
 Franklin–Rajagopalan space realises the one with weak local compactness, and its
 countable power the one without.
+
+The problem also concerns the combinations of the properties first countable,
+separable, countably compact, regular, normal and compact. One combination is
+affected: first countable, separable, countably compact, regular and normal but not
+compact. In the study of
+[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md)
+it consists of two combinations of the eleven properties there, with and without the
+Hausdorff property (both are then sequentially compact, and neither second countable,
+Lindelöf nor metrizable). A space with either of them gives an example for the problem,
+by the identification of points described above. Every example for the problem is regular, so it has this combination or the
+combination first countable, separable, countably compact and regular but neither normal
+nor compact, which is the subject of
+[Vaughan's question](separable-countably-compact-non-normal.md). If
+$\mathfrak{t} = \aleph_1$, and in particular under the continuum hypothesis, both normal
+combinations occur: the Franklin–Rajagopalan space has the one with the Hausdorff property,
+and its disjoint sum with the two-point indiscrete space the one without.

@@ -6,6 +6,7 @@ conclusion: normal
 status: lean
 lean: instance
 cross_ids:
+  pi-base: [T000009, T000026, T000335]
   mathlib: NormalSpace.of_compactSpace_r1Space
 ---
 ## Statement

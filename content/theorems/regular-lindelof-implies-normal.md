@@ -6,6 +6,7 @@ conclusion: normal
 status: lean
 lean: instance
 cross_ids:
+  pi-base: [T000030, T000343, T000282, T000170, T000214, T000648, T000213]
   mathlib: NormalSpace.of_regularSpace_lindelofSpace
 references:
   - {source: willard, locator: "16.8", note: "a regular Lindelöf space is normal"}

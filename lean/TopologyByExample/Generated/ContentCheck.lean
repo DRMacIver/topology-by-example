@@ -580,8 +580,16 @@ noncomputable example : TopologicalSpace ℕ := inferInstance
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
 -- double-arrow
 noncomputable example : TopologicalSpace TopologyByExample.DoubleArrow := inferInstance
+-- franklin-rajagopalan-initial
+noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanInitial := inferInstance
+-- franklin-rajagopalan-initial-plus-naturals
+noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) := inferInstance
+-- franklin-rajagopalan-plank
+noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) := inferInstance
 -- franklin-rajagopalan-plus-compactification
 noncomputable example : TopologicalSpace (TopologyByExample.FranklinRajagopalan ⊕ OnePoint TopologyByExample.RationalSequence) := inferInstance
+-- franklin-rajagopalan-point
+noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanPoint := inferInstance
 -- franklin-rajagopalan-power
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.FranklinRajagopalan) := inferInstance
 -- franklin-rajagopalan-power-plus-compactification
@@ -592,6 +600,8 @@ noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan :
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
 -- k-topology
 noncomputable example : TopologicalSpace TopologyByExample.KTopology := inferInstance
+-- left-ray-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
 -- mysior-space
@@ -626,6 +636,8 @@ noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := inferInstance
 -- unit-interval
 noncomputable example : TopologicalSpace unitInterval := inferInstance
+-- vaughan-space
+noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := inferInstance
 
 /-! ## Theorems with status `lean` -/
 
@@ -656,6 +668,9 @@ assert_standard_axioms TopologyByExample.CofiniteTopology.nonempty_inter
 -- cofinite-path-connected: A cofinite topology on a set of at least continuum cardinality is path connected
 noncomputable example := @TopologyByExample.CofiniteTopology.joined
 assert_standard_axioms TopologyByExample.CofiniteTopology.joined
+-- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
+noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
+assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -1909,6 +1924,66 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.DoubleArrow :=
 -- double-arrow: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.DoubleArrow :=
     TopologyByExample.DoubleArrow.instTotallySeparatedSpace
+-- franklin-rajagopalan-initial: first-countable = true
+example : FirstCountableTopology TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instFirstCountableTopology
+-- franklin-rajagopalan-initial: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.FranklinRajagopalanInitial) :=
+    TopologyByExample.FranklinRajagopalanInitial.not_lindelofSpace
+-- franklin-rajagopalan-initial: normal = true
+example : NormalSpace TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instNormalSpace
+-- franklin-rajagopalan-initial: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.FranklinRajagopalanInitial) :=
+    TopologyByExample.FranklinRajagopalanInitial.not_perfectlyNormalSpace
+-- franklin-rajagopalan-initial: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instSeparableSpace
+-- franklin-rajagopalan-initial: t2 = true
+example : T2Space TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instT2Space
+-- franklin-rajagopalan-initial: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instWeaklyLocallyCompactSpace
+-- franklin-rajagopalan-initial: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.FranklinRajagopalanInitial :=
+    TopologyByExample.FranklinRajagopalanInitial.instZeroDimensionalSpace
+-- franklin-rajagopalan-plank: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan)) :=
+    TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_prod_onePoint
+-- franklin-rajagopalan-plank: normal = false
+example : ¬(NormalSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan)) :=
+    TopologyByExample.FranklinRajagopalan.not_normalSpace_prod_onePoint
+-- franklin-rajagopalan-plank: separable = true
+example : TopologicalSpace.SeparableSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalan.separableSpace_prod_onePoint
+-- franklin-rajagopalan-plank: sequentially-compact = true
+example : SeqCompactSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalan.seqCompactSpace_prod_onePoint
+-- franklin-rajagopalan-plank: t2 = true
+example : T2Space (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalan.t2Space_prod_onePoint
+-- franklin-rajagopalan-plank: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    TopologyByExample.FranklinRajagopalan.weaklyLocallyCompactSpace_prod_onePoint
+-- franklin-rajagopalan-plank: zero-dimensional = true
+example : ZeroDimensionalSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    inferInstance
+-- franklin-rajagopalan-point: compact = false
+example : ¬(CompactSpace TopologyByExample.FranklinRajagopalanPoint) :=
+    TopologyByExample.FranklinRajagopalanPoint.not_compactSpace
+-- franklin-rajagopalan-point: regular = false
+example : ¬(RegularSpace TopologyByExample.FranklinRajagopalanPoint) :=
+    TopologyByExample.FranklinRajagopalanPoint.not_regularSpace
+-- franklin-rajagopalan-point: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.FranklinRajagopalanPoint :=
+    TopologyByExample.FranklinRajagopalanPoint.instSeparableSpace
+-- franklin-rajagopalan-point: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.FranklinRajagopalanPoint :=
+    TopologyByExample.FranklinRajagopalanPoint.instSeqCompactSpace
+-- franklin-rajagopalan-point: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.FranklinRajagopalanPoint :=
+    TopologyByExample.FranklinRajagopalanPoint.instTotallySeparatedSpace
 -- franklin-rajagopalan-power: completely-normal = false
 example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
@@ -1972,6 +2047,36 @@ example : T2Space TopologyByExample.KTopology :=
 -- k-topology: urysohn = true
 example : T25Space TopologyByExample.KTopology :=
     TopologyByExample.KTopology.instT25Space
+-- left-ray-omega-one: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instCompletelyNormalSpace
+-- left-ray-omega-one: first-countable = true
+example : FirstCountableTopology TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instFirstCountableTopology
+-- left-ray-omega-one: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.LeftRay) :=
+    TopologyByExample.LeftRay.not_lindelofSpace
+-- left-ray-omega-one: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instLocallyPathConnectedSpace
+-- left-ray-omega-one: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instPathPreconnectedSpace
+-- left-ray-omega-one: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instSeparableSpace
+-- left-ray-omega-one: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instSeqCompactSpace
+-- left-ray-omega-one: t0 = true
+example : T0Space TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instT0Space
+-- left-ray-omega-one: t1 = false
+example : ¬(T1Space TopologyByExample.LeftRay) :=
+    TopologyByExample.LeftRay.not_t1Space
+-- left-ray-omega-one: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.LeftRay :=
+    TopologyByExample.LeftRay.instWeaklyLocallyCompactSpace
 -- lexicographic-square: complete-linearly-orderable = true
 example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
@@ -2206,9 +2311,39 @@ example : TopologicalSpace.MetrizableSpace unitInterval :=
 -- unit-interval: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace unitInterval :=
     ⟨TopologyByExample.UnitInterval.joined⟩
+-- vaughan-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.VaughanSpace :=
+    TopologyByExample.VaughanSpace.instFirstCountableTopology
+-- vaughan-space: normal = false
+example : ¬(NormalSpace TopologyByExample.VaughanSpace) :=
+    TopologyByExample.VaughanSpace.not_normalSpace
+-- vaughan-space: omega-bounded = true
+example : ∀ s : Set TopologyByExample.VaughanSpace, s.Countable → IsCompact (closure s) :=
+    fun _ hs ↦ TopologyByExample.VaughanSpace.isCompact_closure_of_countable hs
+-- vaughan-space: t0 = true
+example : T0Space TopologyByExample.VaughanSpace :=
+    TopologyByExample.VaughanSpace.instT0Space
+-- vaughan-space: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.VaughanSpace :=
+    TopologyByExample.VaughanSpace.instWeaklyLocallyCompactSpace
+-- vaughan-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.VaughanSpace :=
+    TopologyByExample.VaughanSpace.instZeroDimensionalSpace
 
 /-! ## Cases of independent values with status `lean`: each axiom statement implies the value -/
 
+-- Case 1 of franklin-rajagopalan-initial/countably-compact: tower-number-aleph-one → countably-compact = true
+example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
+    TopologyByExample.FranklinRajagopalanInitial.countablyCompactSpace_of_towerNumber_eq
+-- Case 2 of franklin-rajagopalan-initial/countably-compact: ~tower-number-aleph-one → countably-compact = false
+example : (¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) → (¬(CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial)) :=
+    TopologyByExample.FranklinRajagopalanInitial.not_countablyCompactSpace_of_towerNumber_ne
+-- Case 1 of franklin-rajagopalan-initial/sequentially-compact: tower-number-aleph-one → sequentially-compact = true
+example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (SeqCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
+    TopologyByExample.FranklinRajagopalanInitial.seqCompactSpace_of_towerNumber_eq
+-- Case 2 of franklin-rajagopalan-initial/sequentially-compact: ~tower-number-aleph-one → sequentially-compact = false
+example : (¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) → (¬(SeqCompactSpace TopologyByExample.FranklinRajagopalanInitial)) :=
+    TopologyByExample.FranklinRajagopalanInitial.not_seqCompactSpace_of_towerNumber_ne
 -- Case 1 of franklin-rajagopalan-power/first-countable: tower-number-aleph-one → first-countable = true
 example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (FirstCountableTopology (ℕ → TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalanPower.firstCountableTopology_of_towerNumber_eq
@@ -2281,6 +2416,48 @@ assert_standard_axioms TopologyByExample.ConeLexicographicSquare.fst_eq_of_joine
 -- Result double-arrow/projection: The projection onto the unit interval
 noncomputable example := @TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
 assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_and_fibres
+-- Result franklin-rajagopalan-initial/open-in-whole-space: The initial part is open in the Franklin–Rajagopalan space
+noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_initialSet
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_initialSet
+-- Result franklin-rajagopalan-initial/indices-closed-copy-of-omega-one: The indices form a closed copy of $\omega_1$
+noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.isClosedEmbedding_indexPoint
+assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.isClosedEmbedding_indexPoint
+-- Result franklin-rajagopalan-initial/equals-whole-space-iff: The initial part is the whole space exactly when $\mathfrak{t} = \aleph_1$
+noncomputable example := @TopologyByExample.FranklinRajagopalan.initialSet_eq_univ_iff
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.initialSet_eq_univ_iff
+-- Result franklin-rajagopalan-initial/pseudo-intersection: If $\mathfrak{t} \ne \aleph_1$, an infinite set of natural numbers meets each $C_\alpha$, $\alpha < \omega_1$, in a finite set
+noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_infinite_forall_finite_inter_cotower
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_infinite_forall_finite_inter_cotower
+-- Result franklin-rajagopalan-initial/disjoint-closed-sets-one-bounded: Of two disjoint closed sets, one has bounded indices
+noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.exists_forall_le_of_disjoint
+assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.exists_forall_le_of_disjoint
+-- Result franklin-rajagopalan-initial/countable-sets-of-indices-compact-closure: Every countable set of indices has compact closure
+noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.isCompact_closure_image_indexPoint
+assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.isCompact_closure_image_indexPoint
+-- Result franklin-rajagopalan-initial/complete-normality-bound: If the space is completely normal, then $2^{\aleph_1} \le \mathfrak{c}$
+noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum
+assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum
+-- Result franklin-rajagopalan-plank/compactification-not-first-countable: The one-point compactification of the Franklin–Rajagopalan space is not first countable
+noncomputable example := @TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_onePoint
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_onePoint
+-- Result franklin-rajagopalan-point/open-subspace: The Franklin–Rajagopalan space is an open subspace
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.isOpenEmbedding_some
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.isOpenEmbedding_some
+-- Result franklin-rajagopalan-point/dense-subspace: The Franklin–Rajagopalan space is dense
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.denseRange_some
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.denseRange_some
+-- Result franklin-rajagopalan-point/clopen-sets: The sets $D_\alpha$ are open and closed
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.isClopen_image_downSet
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.isClopen_image_downSet
+-- Result franklin-rajagopalan-point/closure-of-neighbourhood: The closure of every neighbourhood of $\infty$ contains a final segment of the indices
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.exists_forall_some_index_mem_closure
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.exists_forall_some_index_mem_closure
+-- Result franklin-rajagopalan-point/infinity-and-indices-not-separated: The point $\infty$ and the set of indices cannot be separated
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.not_disjoint_nhds_infty_nhdsSet_range_index
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.not_disjoint_nhds_infty_nhdsSet_range_index
+-- Result franklin-rajagopalan-point/no-compact-neighbourhood: The point $\infty$ has no compact neighbourhood
+noncomputable example := @TopologyByExample.FranklinRajagopalanPoint.not_exists_isCompact_mem_nhds_infty
+assert_standard_axioms TopologyByExample.FranklinRajagopalanPoint.not_exists_isCompact_mem_nhds_infty
 -- Result franklin-rajagopalan-space/naturals-open-dense-discrete: The natural numbers are open, dense and discrete
 noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_dense_isDiscrete_range_nat
@@ -2308,6 +2485,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.discreteTopology_ra
 -- Result franklin-rajagopalan-space/complete-normality-bound: If the space is completely normal, then $2^{\mathfrak{t}} \le \mathfrak{c}$
 noncomputable example := @TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
+-- Result franklin-rajagopalan-space/compact-sets-bounded-indices: Compact sets have bounded indices
+noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
+assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
 -- Result indiscrete-pair/open-sets: The open sets
 noncomputable example := @TopologyByExample.IndiscretePair.isOpen_iff
 assert_standard_axioms TopologyByExample.IndiscretePair.isOpen_iff
@@ -2326,6 +2506,18 @@ assert_standard_axioms TopologyByExample.KTopology.continuousAt_toReal_symm
 -- Result k-topology/compact-sets-avoiding-zero: Euclidean compact sets not containing $0$ are compact
 noncomputable example := @TopologyByExample.KTopology.isCompact_image_toReal_symm
 assert_standard_axioms TopologyByExample.KTopology.isCompact_image_toReal_symm
+-- Result left-ray-omega-one/open-sets: The open sets are the whole space and the rays $\{s : s < a\}$
+noncomputable example := @TopologyByExample.LeftRay.isOpen_iff
+assert_standard_axioms TopologyByExample.LeftRay.isOpen_iff
+-- Result left-ray-omega-one/closure-of-point: The closure of a point is a final segment
+noncomputable example := @TopologyByExample.LeftRay.closure_singleton
+assert_standard_axioms TopologyByExample.LeftRay.closure_singleton
+-- Result left-ray-omega-one/open-sets-meet: Any two nonempty open sets meet
+noncomputable example := @TopologyByExample.LeftRay.instIrreducibleSpace
+assert_standard_axioms TopologyByExample.LeftRay.instIrreducibleSpace
+-- Result left-ray-omega-one/convergence: Convergence
+noncomputable example := @TopologyByExample.LeftRay.tendsto_nhds_iff
+assert_standard_axioms TopologyByExample.LeftRay.tendsto_nhds_iff
 -- Result lexicographic-square/joined-iff-same-first-coordinate: Paths stay in vertical segments
 noncomputable example := @TopologyByExample.LexicographicSquare.joined_iff
 assert_standard_axioms TopologyByExample.LexicographicSquare.joined_iff
@@ -2371,6 +2563,15 @@ assert_standard_axioms TopologyByExample.OmegaOne.isOpen_Iic
 -- Result omega-one/closed-sets-of-isolated-points-bounded: A closed set of isolated points is bounded
 noncomputable example := @TopologyByExample.OmegaOne.bddAbove_of_isClosed
 assert_standard_axioms TopologyByExample.OmegaOne.bddAbove_of_isClosed
+-- Result omega-one/product-with-successor-not-normal: $\omega_1 \times (\omega_1 + 1)$ is not normal
+noncomputable example := @TopologyByExample.OmegaOne.not_normalSpace_prod_withTop
+assert_standard_axioms TopologyByExample.OmegaOne.not_normalSpace_prod_withTop
+-- Result omega-one/interleaving-unbounded-sets: Two unbounded sets interleave below a limit
+noncomputable example := @TopologyByExample.OmegaOne.exists_isSuccLimit_of_not_bddAbove
+assert_standard_axioms TopologyByExample.OmegaOne.exists_isSuccLimit_of_not_bddAbove
+-- Result omega-one/coherent-sequence: A coherent sequence of finite-to-one functions
+noncomputable example := @TopologyByExample.OmegaOne.coherentSeq_spec
+assert_standard_axioms TopologyByExample.OmegaOne.coherentSeq_spec
 -- Result omega-one-power/closures-in-compactification-meet: Disjoint closed sets have disjoint closures in $(\omega_1 + 1)^{\mathbb{N}}$
 noncomputable example := @TopologyByExample.OmegaOnePower.exists_mem_inter_of_mem_closure
 assert_standard_axioms TopologyByExample.OmegaOnePower.exists_mem_inter_of_mem_closure
@@ -2452,6 +2653,24 @@ assert_standard_axioms TopologyByExample.TwoLimitSequence.eq_of_continuous
 -- Result unit-interval/fixed-point: Every continuous self-map has a fixed point
 noncomputable example := @TopologyByExample.UnitInterval.exists_isFixedPt
 assert_standard_axioms TopologyByExample.UnitInterval.exists_isFixedPt
+-- Result vaughan-space/colour-locally-constant: The colouring at $l$ is locally constant
+noncomputable example := @TopologyByExample.VaughanSpace.exists_colour_eq
+assert_standard_axioms TopologyByExample.VaughanSpace.exists_colour_eq
+-- Result vaughan-space/neighbourhood-base: The basic neighbourhoods form a neighbourhood base
+noncomputable example := @TopologyByExample.VaughanSpace.hasBasis_nhds
+assert_standard_axioms TopologyByExample.VaughanSpace.hasBasis_nhds
+-- Result vaughan-space/basic-neighbourhoods-clopen: The basic neighbourhoods are open and closed
+noncomputable example := @TopologyByExample.VaughanSpace.isClopen_basic
+assert_standard_axioms TopologyByExample.VaughanSpace.isClopen_basic
+-- Result vaughan-space/initial-parts-compact: The points of rank at most $\alpha$ form a compact set
+noncomputable example := @TopologyByExample.VaughanSpace.isCompact_setOf_rank_le
+assert_standard_axioms TopologyByExample.VaughanSpace.isCompact_setOf_rank_le
+-- Result vaughan-space/h-and-k-closed: The sets $H$ and $K$ are closed
+noncomputable example := @TopologyByExample.VaughanSpace.isClosed_setOf_isExtra
+assert_standard_axioms TopologyByExample.VaughanSpace.isClosed_setOf_isExtra
+-- Result vaughan-space/open-sets-contain-columns: An open set containing $H$ or $K$ contains uncountably many columns from some height on
+noncomputable example := @TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isOpen
+assert_standard_axioms TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isOpen
 
 /-! ## Side conditions established for spaces, with status `lean` -/
 
@@ -2467,9 +2686,21 @@ example : Nonempty TopologyByExample.ConeLexicographicSquare :=
 -- Condition nonempty of discrete-naturals
 example : Nonempty ℕ :=
     inferInstance
+-- Condition nonempty of franklin-rajagopalan-initial
+example : Nonempty TopologyByExample.FranklinRajagopalanInitial :=
+    ⟨TopologyByExample.FranklinRajagopalanInitial.natPoint 0⟩
+-- Condition nonempty of franklin-rajagopalan-plank
+example : Nonempty (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
+    inferInstance
+-- Condition nonempty of franklin-rajagopalan-point
+example : Nonempty TopologyByExample.FranklinRajagopalanPoint :=
+    inferInstance
 -- Condition nonempty of indiscrete-pair
 example : Nonempty (WithTopology Bool ⊤) :=
     inferInstance
+-- Condition nonempty of left-ray-omega-one
+example : Nonempty TopologyByExample.LeftRay :=
+    ⟨(⊥ : TopologyByExample.LeftRay)⟩
 -- Condition nonempty of lexicographic-square
 example : Nonempty TopologyByExample.LexicographicSquare :=
     inferInstance
@@ -2509,5 +2740,8 @@ example : Nonempty TopologyByExample.TwoLimitSequence :=
 -- Condition nonempty of unit-interval
 example : Nonempty unitInterval :=
     inferInstance
+-- Condition nonempty of vaughan-space
+example : Nonempty TopologyByExample.VaughanSpace :=
+    ⟨TopologyByExample.VaughanSpace.pt ⊥ 0⟩
 
 end TopologyByExample.Generated.ContentCheck

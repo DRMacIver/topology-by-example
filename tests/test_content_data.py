@@ -169,7 +169,11 @@ def test_open_problems(content):
     p = content.open_problems["nyikos-problem-1"]
     assert p.status == "open" and p.origin == "literature" and "ch" in p.axioms
     assert "tower-number-aleph-one" in p.axioms
-    assert set(p.studies) == {"s1", "compactness", "countability-and-compactness"}
+    assert set(p.studies) == {"s1", "compactness", "countability-and-compactness",
+                              "metrizability-normality-compactness"}
+    q = content.open_problems["separable-countably-compact-non-normal"]
+    assert q.status == "open" and q.origin == "literature"
+    assert set(q.studies) == {"metrizability-normality-compactness"}
 
 
 def test_prose_lint_clean(content):

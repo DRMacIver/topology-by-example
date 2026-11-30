@@ -52,10 +52,11 @@ def test_every_record_has_a_page(built, content):
             assert (built.out / d / f"{rid}.html").is_file(), (d, rid)
     for sid, s in content.slices.items():
         assert (built.out / "studies" / f"{sid}.html").is_file() == (not s.in_progress), sid
-    # the connectedness study is in progress; every other study is published
-    in_progress = [sid for sid, s in content.slices.items() if s.in_progress]
-    assert in_progress == ["connectedness"]
-    assert len(c.slices) == len(content.slices) - 1 and len(c.spaces) == len(content.spaces)  # every space is listed
+    # the connectedness study and the study of metrizability, normality and compactness are in
+    # progress; every other study is published
+    in_progress = sorted(sid for sid, s in content.slices.items() if s.in_progress)
+    assert in_progress == ["connectedness", "metrizability-normality-compactness"]
+    assert len(c.slices) == len(content.slices) - 2 and len(c.spaces) == len(content.spaces)  # every space is listed
     # the properties that only the study in progress lists are not grid columns of the published site
     published = {p for s in content.slices.values() if not s.in_progress for p in s.properties}
     demoted = {p for sid in in_progress for p in content.slices[sid].properties} - published

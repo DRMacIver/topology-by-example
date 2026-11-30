@@ -348,8 +348,9 @@ def rowC : Row 11 := ![false, true, true, true, false, true, false, false, true,
 /-- The open row D, `01010100101`: row A, but neither Hausdorff nor normal. -/
 def rowD : Row 11 := ![false, true, false, true, false, true, false, false, true, false, true]
 
-/-- The rows the study sets aside as open. -/
-def openRows : List (Row 11) := [rowA, rowB, rowC, rowD]
+/-- The rows the study sets aside as open, in the order of `Row.all` (the order in which the
+content's open rows are listed). -/
+def openRows : List (Row 11) := [rowD, rowB, rowC, rowA]
 
 /-- The partial assignment of Nyikos's problem, in its regular form: first countable, separable,
 countably compact, regular and not compact. -/

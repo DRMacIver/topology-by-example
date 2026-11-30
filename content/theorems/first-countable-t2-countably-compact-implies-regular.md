@@ -5,6 +5,8 @@ hypotheses: [first-countable, t2, countably-compact]
 conclusion: regular
 status: lean
 lean: TopologyByExample.regularSpace_of_firstCountableTopology_of_countablyCompactSpace
+cross_ids:
+  pi-base: [T000028, T000146]
 ---
 ## Statement
 

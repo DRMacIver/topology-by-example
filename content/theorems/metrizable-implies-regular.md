@@ -6,6 +6,8 @@ conclusion: regular
 axioms: []
 status: lean
 lean: instance
+cross_ids:
+  pi-base: [T000264, T000177, T000570, T000035]
 ---
 ## Statement
 

@@ -1,0 +1,83 @@
+---
+name: "Vaughan's question: a separable, first countable, countably compact, regular space that is not normal, in ZFC"
+origin: literature
+status: open
+axioms: [ch]
+studies: [metrizability-normality-compactness]
+properties: [first-countable, separable, countably-compact, regular, normal, compact]
+combinations:
+  - [first-countable, separable, countably-compact, regular, ~normal, ~compact]
+lean:
+  - declaration: TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff
+    statement: "Some space is first countable, separable, countably compact and regular but neither normal nor compact if and only if some space has one of the two combinations of the eleven properties of the study of metrizability, normality and compactness that are first countable, separable, countably compact and regular but neither normal nor compact."
+  - declaration: TopologyByExample.Slices.S5.realises_sum_withTopology_bool_top_rowD
+    statement: "If a space is Hausdorff, regular, first countable, separable, countably compact and sequentially compact, and is not normal, second countable, Lindelöf, compact or metrizable, then its disjoint sum with the two-point indiscrete space has the same properties except that it is not Hausdorff."
+  - declaration: TopologyByExample.Slices.S5.nyikos_separationQuotient
+    statement: "If $X$ is first countable, separable, countably compact and regular but not compact, then the quotient of $X$ that identifies points with the same neighbourhoods is first countable, separable, countably compact and Hausdorff, and not compact."
+  - declaration: TopologyByExample.VaughanSpace.not_normalSpace
+    statement: "Vaughan's space is not normal."
+  - declaration: TopologyByExample.VaughanSpace.instFirstCountableTopology
+    statement: "Vaughan's space is first countable."
+  - declaration: TopologyByExample.VaughanSpace.instCountablyCompactSpace
+    statement: "Vaughan's space is countably compact."
+  - declaration: TopologyByExample.VaughanSpace.not_separableSpace
+    statement: "Vaughan's space is not separable."
+references:
+  - {source: vaughan-1979, locator: "p. 339", note: "statement of the question, and the examples known under additional axioms"}
+---
+## Statement
+
+Is there, provably in ZFC, a [separable](../properties/separable.md),
+[first countable](../properties/first-countable.md),
+[countably compact](../properties/countably-compact.md),
+[regular](../properties/regular.md) space that is not [normal](../properties/normal.md)?
+
+## What is known
+
+The question was posed for Hausdorff spaces; it is the same question for regular spaces.
+A first countable, countably compact Hausdorff space is always
+[regular](../theorems/first-countable-t2-countably-compact-implies-regular.md), so a
+Hausdorff example is a regular one. Conversely, Hausdorffness can be added or dropped without
+changing the answer. If $X$ is an example, its disjoint sum with the
+[two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is not
+Hausdorff. And identifying the points of $X$ that have the same neighbourhoods gives a first
+countable, separable, countably compact Hausdorff space that is not compact; it is still not
+normal, since every open set of $X$ is a union of classes of the identification, so that the
+open sets of $X$ and of the quotient correspond, and with them the closed sets (this last step
+is our own working, not formally verified).
+
+Without separability the answer is yes: [Vaughan's space](../spaces/vaughan-space/index.md)
+is first countable, countably compact, regular and Hausdorff but
+[not normal](../spaces/vaughan-space/normal.md), in ZFC. It is not separable: it is
+[ω-bounded](../spaces/vaughan-space/omega-bounded.md), every countable set having compact
+closure, and not compact, and
+[separable ω-bounded spaces are compact](../theorems/separable-omega-bounded-implies-compact.md).
+
+Under additional axioms there are separable examples, constructed in the literature: one
+under the [continuum hypothesis](../axioms/ch.md) (due to M. E. Rudin), others under the
+diamond principle (Ostaszewski's and Wage's, both hereditarily separable), under Martin's
+axiom with the negation of the continuum hypothesis (Dahroug), and under further
+assumptions (Weiss). None of these constructions has been checked here, and no example
+under any axiom is formalised here.
+
+The question is closely related to
+[Nyikos's Problem 1](nyikos-problem-1.md), which asks for a separable, first countable,
+countably compact Hausdorff space that is not compact. A regular space that is not normal is
+not compact, since [compact spaces are Lindelöf](../theorems/sigma-compact-implies-lindelof.md)
+(being [σ-compact](../theorems/compact-implies-sigma-compact.md)) and
+[regular Lindelöf spaces are normal](../theorems/regular-lindelof-implies-normal.md); so an
+example for this question, passed through the Hausdorff quotient above, answers Nyikos's
+problem positively. The converse is not known: an example for Nyikos's problem need not be
+non-normal, and under the continuum hypothesis the known examples for it, such as the
+[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), are normal.
+
+## Why it matters here
+
+The question decides the combination first countable, separable, countably compact and
+regular but neither normal nor compact. In terms of the eleven properties of the study of
+[metrizability, normality and compactness](../slices/metrizability-normality-compactness.md),
+it consists of two combinations, with and without the Hausdorff property (both are then
+sequentially compact, and neither second countable, Lindelöf nor metrizable). A space with
+either combination is an example for the question, and every example has one of them; so the
+question is whether ZFC alone realises at least one of them, and by the remarks above an
+example of either gives one of the other.

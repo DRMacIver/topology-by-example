@@ -251,6 +251,29 @@
     (Theorem 0.6, p. 11, proved in section 2). Summary in
     notes/separation-study/gamma-n-paper.md.
 
+- id: vaughan-1979
+  kind: reference
+  authors:
+    - J. E. Vaughan
+  title: "A countably compact, first countable, nonnormal T2-space"
+  edition: null
+  year: 1979
+  publisher: "Proceedings of the American Mathematical Society 75, no. 2, pp. 339-342"
+  isbn: null
+  doi: 10.1090/S0002-9939-1979-0532163-0
+  notes: >-
+    Held in references/ as the publisher's PDF (four pages, with a text layer
+    that drops some Greek letters); printed page = PDF page + 338 (PDF page 1
+    is p. 339). Received 13 July 1978; presented to the Society 25 January
+    1979; MSC (1970) primary 54D15, 54A25, secondary 02K25. No DOI is printed
+    in the copy; the DOI above is the AMS identifier of the article. The
+    introduction (p. 339) reports earlier consistent examples and asks for a
+    separable example in ZFC; the construction is on pp. 340-341, the proof of
+    non-normality on pp. 341-342, and a closing remark (p. 342) on a different,
+    non-completely-regular space obtained by a construction of F. B. Jones.
+    Summary in notes/highlights-study/vaughan-search.md and
+    notes/highlights-study/parcels/vaughan.md.
+
 - id: pi-base
   kind: pi-base
   authors:
