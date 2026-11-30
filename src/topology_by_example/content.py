@@ -1260,8 +1260,76 @@ def chain_resolvent(c: Content, theorem_ids: Sequence[str]) -> frozenset[Literal
     return frozenset(acc.items())
 
 
-def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause]) -> tuple[dict, list[str]]:
-    """Unit propagation over ground clauses (disjunctions of (subject, property, value))."""
+def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
+              secondary: Iterable[str] = ()) -> tuple[dict, list[str]]:
+    """Unit propagation over ground clauses (disjunctions of (subject, property, value)).
+
+    Which values are derived, and the contradictions, come from plain unit propagation
+    (:func:`_unit_propagate`). Each derived value then gets its preferred derivation
+    (:func:`_preferred_derivations`): the best status any derivation achieves, then the shallowest
+    derivation with that status, then a last step with fewest premises about ``secondary``
+    properties, then fewest premises, then the theorem id. The facts are kept as given."""
+    known, problems = _unit_propagate(facts, clauses)
+    best = _preferred_derivations(facts, clauses, known, frozenset(secondary))
+    return {k: best.get(k, d) for k, d in known.items()}, problems
+
+
+def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[GroundClause],
+                           target: Mapping[tuple[str, str], Derivation],
+                           secondary: frozenset[str]) -> dict[tuple[str, str], Derivation]:
+    """A preferred derivation of each value of ``target`` (the result of unit propagation).
+
+    The statuses are taken from best to worst. At each status, propagation uses only the facts and
+    clauses at least that good (and the values already obtained), and assigns values in order of
+    depth (a fact has depth 0, a derived value one more than its deepest premise), so a value is
+    obtained first at the best status any of its derivations has, by a derivation of least depth
+    among those with that status. Among the steps of that depth that can assign a value it takes
+    the least by (premises about secondary properties, premises, theorem id, premises). Only values
+    of ``target`` are assigned, so a contradictory set of clauses cannot lead elsewhere."""
+    known: dict[tuple[str, str], Derivation] = dict(facts)
+    depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
+    for level in sorted(STATUS_RANK, key=lambda s: -STATUS_RANK[s]):
+        usable = [cl for cl in clauses if cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= STATUS_RANK[level]]
+        while True:
+            candidates: dict[tuple[str, str], tuple] = {}
+            for tid, status, lits in usable:
+                open_lits = []
+                for s, p, v in lits:
+                    d = known.get((s, p))
+                    if d is None:
+                        open_lits.append((s, p, v))
+                        if len(open_lits) > 1:
+                            break
+                    elif d.value == v:
+                        break
+                    elif STATUS_RANK.get(d.status, -1) < STATUS_RANK[level]:
+                        break  # a premise below this level: not usable yet
+                else:
+                    if len(open_lits) != 1:
+                        continue
+                    s, p, v = open_lits[0]
+                    t = target.get((s, p))
+                    if t is None or t.value != v:
+                        continue
+                    premises = tuple((a, b, not w) for a, b, w in lits if (a, b, w) != (s, p, v))
+                    dp = 1 + max((depth[(a, b)] for a, b, _ in premises), default=0)
+                    key = (dp, sum(b in secondary for _, b, _ in premises), len(premises), tid, premises)
+                    st = weakest([status] + [known[(a, b)].status for a, b, _ in premises])
+                    if (s, p) not in candidates or key < candidates[(s, p)][0]:
+                        candidates[(s, p)] = (key, Derivation(v, st, tid, premises))
+            if not candidates:
+                break
+            least = min(key[0] for key, _ in candidates.values())
+            for k, (key, d) in candidates.items():
+                if key[0] == least:
+                    known[k] = d
+                    depth[k] = least
+    return known
+
+
+def _unit_propagate(facts: Mapping[tuple[str, str], Derivation],
+                    clauses: Sequence[GroundClause]) -> tuple[dict, list[str]]:
+    """Plain unit propagation in clause order: the derived values and the violated clauses."""
     known: dict[tuple[str, str], Derivation] = dict(facts)
     problems: list[str] = []
     changed = True
@@ -1369,7 +1437,7 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     clauses = _implication_ground(c.implications(axioms), subject, c)
     if operator is not None:
         clauses += _transfer_ground(c.transfers(operator, axioms), subject, [a.subject for a in args], c)
-    known, problems = propagate(facts, clauses)
+    known, problems = propagate(facts, clauses, c.secondary_properties)
     row = Row(subject)
     for (s, p), d in known.items():
         if s == subject:
