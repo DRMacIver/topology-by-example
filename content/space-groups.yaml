@@ -1,0 +1,43 @@
+# Named groups of spaces, for the order of the grid's rows and of the spaces index: the groups in
+# this order, each with its entries in the listed order. An entry is a space id, or a family id (which
+# stands for all the family's members, in their `order`); a member is never listed by itself. Each
+# entry is listed at most once. Spaces in no group follow, under "Other spaces", so a new space never
+# breaks the build. Each entry is {id: <kebab-case id>, name: <heading, may carry inline TeX>,
+# spaces: [<space or family id>, ...]}. See content/README.md, "Space groups".
+- id: finite
+  name: Finite spaces
+  spaces: [empty-space, one-point-space, sierpinski-space]
+- id: euclidean
+  name: Euclidean spaces and manifolds
+  spaces: [real-line, unit-interval, half-open-interval, plane, closed-half-plane, circle, sphere, torus]
+- id: metric
+  name: Other metrizable spaces
+  spaces: [rationals, cantor-set, comb-space, real-power, hilbert-cube, rationals-power, baire-space,
+           baire-metric-c]
+- id: set-topologies
+  name: Discrete, indiscrete, cofinite and cocountable
+  spaces: [discrete-spaces, indiscrete-spaces, odd-even, cofinite-topology, cocountable-topology,
+           double-pointed-cocountable]
+- id: point-topologies
+  name: Particular point, excluded point and Fort spaces
+  spaces: [particular-point-topologies, excluded-point-topologies, fort-spaces, arens-fort-space]
+- id: ordered
+  name: Ordinals and ordered spaces
+  spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, lexicographic-square, double-arrow,
+           tychonoff-plank, omega-one-times-successor, omega-one-power, omega-one-open-extension,
+           omega-one-power-open-extension, cone-lexicographic-square, left-ray-omega-one,
+           right-order-topologies]
+- id: real-line-refinements
+  name: Refinements of the real line
+  spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology]
+- id: compactifications
+  name: Compactifications
+  spaces: [opc-rationals, rational-sequence-compactification, stone-cech-naturals]
+- id: counterexamples
+  name: Other counterexamples
+  spaces: [two-limit-sequence, non-urysohn-space, mysior-space, vaughan-space]
+- id: franklin-rajagopalan
+  name: Franklin–Rajagopalan spaces
+  spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,
+           franklin-rajagopalan-initial-plus-naturals, franklin-rajagopalan-plus-compactification,
+           franklin-rajagopalan-plank, franklin-rajagopalan-power, franklin-rajagopalan-power-plus-compactification]

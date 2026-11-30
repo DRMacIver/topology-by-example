@@ -6,6 +6,7 @@ hypothesis: [uncountable]
 order: 1
 witness: {X: ℝ}
 example: "the real line $\\mathbb{R}$"
+example_name: 'the cocountable topology on $\mathbb{R}$'
 witness_proofs:
   uncountable: TopologyByExample.CocountableReal.uncountable
 cross_ids:

@@ -81,6 +81,8 @@ def index_text(sid: str, name: str, pibase: str | None, book: list[int], lean_ty
                   f"example: {_yaml_str(example or PLACEHOLDER + ': the witness in words, e.g. the natural numbers')}",
                   "# witness_proofs: {<condition>: <Lean term>}   (where instance search cannot prove one)",
                   "# hypothesis_phrase: \"$X$ is countably infinite\"   (optional: the hypothesis in words)",
+                  "# example_name: \"the discrete space $\\\\mathbb{N}$\"   (optional: the example's name, as an "
+                  "argument of a construction)",
                   "# order: 1   (optional: its position among the family's members, smaller parameters first)"]
     xids = []
     if book:

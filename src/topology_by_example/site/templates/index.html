@@ -7,7 +7,7 @@
   <h1 id="hero-h">{{ site.config.title }}</h1>
   <div class="lede">{{ site.home_body(root) }}</div>
   <ul class="stats" aria-label="What is here">
-    <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}{% if n.families %} in the grid{% endif %}</a></li>
     <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.properties }}</strong> propert{{ "ies" if n.properties != 1 else "y" }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ n.theorems }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.studies }}</strong> stud{{ "ies" if n.studies != 1 else "y" }}</a></li>
@@ -33,7 +33,7 @@
   <h2 id="ways-h">Ways in</h2>
   <ul class="cards">
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('space') }}">Browse the spaces</a>
-      <p>{{ n.spaces }} space{{ "s" if n.spaces != 1 }}, each with the properties it has and a proof of each.</p></li>
+      <p>{% if n.families %}{{ n.spaces }} rows of the grid on {{ n.space_pages }} pages: {{ n.single_spaces }} space{{ "s" if n.single_spaces != 1 }} with a page each, and {{ n.families }} famil{{ "ies" if n.families != 1 else "y" }} of spaces with a row for each kind of parameter; each row with the properties it has and a proof of each.{% else %}{{ n.spaces }} space{{ "s" if n.spaces != 1 }}, each with the properties it has and a proof of each.{% endif %}</p></li>
     <li class="card"><a class="card-link" href="{{ root }}{{ site.page_path('property') }}">Look up a property</a>
       <p>Its definition, the theorems about it, and which spaces have it.</p></li>
     {% if site.c.slices %}

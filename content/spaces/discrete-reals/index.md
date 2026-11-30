@@ -7,6 +7,7 @@ hypothesis_phrase: "$X$ is uncountable"
 order: 2
 witness: {X: WithDiscreteTopology ℝ}
 example: "the real line $\\mathbb{R}$"
+example_name: 'the discrete space $\mathbb{R}$'
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 cross_ids:

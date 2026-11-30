@@ -3,7 +3,7 @@ name: Right order topologies
 aliases: [right ray topology, upper topology of a linear order]
 parameters: a linearly ordered set $X$
 conditions:
-  - {id: nonempty, statement: "$X$ is nonempty", lean: Nonempty X}
+  - {id: nonempty, statement: "$X$ is nonempty", lean: Nonempty X, property: nonempty}
   - id: nontrivial
     statement: "$X$ has at least two points"
     lean: Nontrivial X

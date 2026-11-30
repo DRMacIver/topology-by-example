@@ -21,7 +21,7 @@
 {% if built %}
 <section aria-labelledby="sp-h">
   <h2 id="sp-h">Spaces built with it</h2>
-  <ul>{% for b in built %}<li>{{ site.link("space", b, root) }}: {{ site.expr_html((rid, site.c.spaces[b].args), root) }}</li>{% endfor %}</ul>
+  <ul>{% for b in built %}<li>{{ site.link("space", b, root) }}: {{ site.construction_html(rid, site.c.spaces[b].args, root) }}</li>{% endfor %}</ul>
 </section>
 {% endif %}
 {% set cited = site.citations("operator", rid) %}

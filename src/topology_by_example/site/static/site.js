@@ -144,7 +144,8 @@
   function sumHtml(m, bases) {
     if (bases.length === 1 && m.bases[bases[0]].subject) return m.bases[bases[0]].subject;
     var symbol = m.combine ? m.combine.symbol : "⊔";
-    return bases.map(function (i) { return m.bases[i].html; }).join(" " + symbol + " ");
+    /* a member of a family is named by its example where it is one of several (its "arg") */
+    return bases.map(function (i) { return m.bases[i].arg || m.bases[i].html; }).join(" " + symbol + " ");
   }
 
   function axiomsHtml(m, bases) {
@@ -369,11 +370,16 @@
   function initGrid(tools) {
     var table = document.getElementById(tools.getAttribute("data-grid"));
     if (!table || !table.tBodies.length) return;
-    var all = Array.prototype.slice.call(table.tBodies[0].rows);
+    var all = [];
+    Array.prototype.forEach.call(table.tBodies, function (b) { all = all.concat(Array.prototype.slice.call(b.rows)); });
     /* a family's heading row (class family-row) is no space: it is shown when one of its members
-       (the rows after it, up to the next row that is not a member) is */
+       (the rows after it, up to the next row that is not a member) is; a group's heading row (class
+       space-group-row, first in its tbody) is shown when one of the group's spaces is */
     var families = all.filter(function (r) { return r.classList.contains("family-row"); });
-    var rows = all.filter(function (r) { return !r.classList.contains("family-row"); });
+    var groupRows = all.filter(function (r) { return r.classList.contains("space-group-row"); });
+    var rows = all.filter(function (r) {
+      return !r.classList.contains("family-row") && !r.classList.contains("space-group-row");
+    });
     var texts = rows.map(function (r) { return r.getAttribute("data-filter") || r.cells[0].textContent; });
     var codes = rows.map(function (r) {
       var s = "";
@@ -403,6 +409,11 @@
         }
         f.hidden = !any;
       });
+      groupRows.forEach(function (g) {
+        g.hidden = !Array.prototype.some.call(g.parentNode.rows, function (r) {
+          return r !== g && !r.classList.contains("family-row") && !r.hidden;
+        });
+      });
       count.textContent = (q || conds.length)
         ? (shown ? shown + " of " + rows.length + " spaces shown." : "No space matches.") : "";
     }
@@ -426,7 +437,7 @@
         if (mark) mark.textContent = fold ? "+" : "−";
         th.classList.toggle("folded", fold);
         th.colSpan = fold ? 1 : span;
-        families.forEach(function (f) { f.cells[0].colSpan += fold ? 1 - span : span - 1; });
+        families.concat(groupRows).forEach(function (f) { f.cells[0].colSpan += fold ? 1 - span : span - 1; });
         [head].concat(rows).forEach(function (r) {
           var off = r === head ? 0 : 1;
           for (var j = 0; j < span; j++) {
@@ -436,6 +447,23 @@
             else cell.hidden = fold;
           }
         });
+      });
+    });
+
+    /* Folding a group of rows: the group's heading stays, its spaces are hidden (by the class
+       "folded" on its tbody, so that the filters' choices are kept). */
+    groupRows.forEach(function (g) {
+      var button = g.querySelector(".row-group-toggle");
+      if (!button) return;
+      var label = button.querySelector(".sr-only");
+      var mark = button.querySelector("[aria-hidden]");
+      var name = label ? label.textContent.replace(/^Hide the spaces of /, "") : "";
+      button.addEventListener("click", function () {
+        var fold = button.getAttribute("aria-expanded") === "true";
+        button.setAttribute("aria-expanded", fold ? "false" : "true");
+        if (label) label.textContent = (fold ? "Show" : "Hide") + " the spaces of " + name;
+        if (mark) mark.textContent = fold ? "+" : "−";
+        g.parentNode.classList.toggle("folded", fold);
       });
     });
 

@@ -1610,3 +1610,43 @@ def test_grid_row_filter_in_node():
         {"text": "x", "codes": "tfi", "query": "", "conds": [[2, True]]},  # nor does independent
     ]
     assert grid_rows_in_node(cases) == [True, True, False, True, False, False, False]
+
+
+def test_space_groups(tmp_path):
+    """``content/space-groups.yaml`` orders the grid's rows and the spaces index by named groups (the
+    spaces in none under "Other spaces"), each a tbody with a foldable heading row; without the file
+    the rows are not grouped."""
+    from topology_by_example.content import load_content, validate_content
+
+    content = leanify(_copy_fixture(tmp_path))
+    res = build_site(tmp_path / "plain", content, with_sources=False)
+    assert res.site.space_groups == []
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    assert grid_html.count("<tbody") == 1 and "<tbody>" in grid_html and "space-group-row" not in grid_html
+    assert 'id="sl-direct"' in (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
+
+    (content / "space-groups.yaml").write_text(
+        "- {id: basics, name: Basic toys, spaces: [top, s001]}\n- {id: sums, name: 'Sums of $X$', spaces: [pair]}\n")
+    res = build_site(tmp_path / "grouped", content, with_sources=False)
+    groups = [(g.id, ids) for g, ids in res.site.space_groups]
+    assert groups == [("basics", ["top", "s001"]), ("sums", ["pair"]), ("other", ["s011", "s110"])]
+    assert res.site.space_order == ["top", "s001", "pair", "s011", "s110"]
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    bodies = re.findall(r'<tbody class="space-group" id="sg-([a-z-]+)"><tr class="space-group-row">'
+                        r'<th scope="rowgroup" colspan="(\d+)">', grid_html)
+    ncols = len(res.site.property_order) + 1
+    assert bodies == [("basics", str(ncols)), ("sums", str(ncols)), ("other", str(ncols))]
+    assert '<button type="button" class="row-group-toggle js-only" aria-expanded="true">' in grid_html
+    assert "Hide the spaces of Sums of X" in grid_html and "Other spaces" in grid_html
+    rows = re.findall(r'<tr data-filter="[^"]*"><th scope="row"><a href="spaces/([a-z0-9-]+)\.html', grid_html)
+    assert rows == ["top", "s001", "pair", "s011", "s110"]
+    spaces = (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
+    heads = re.findall(r'<section data-filter-group aria-labelledby="sl-([a-z-]+)">', spaces)
+    assert heads == ["basics", "sums", "other"] and 'id="sl-direct"' not in spaces
+    # the entries are checked: an unknown id, an entry listed twice
+    (content / "space-groups.yaml").write_text(
+        "- {id: a, name: A, spaces: [top, nosuch]}\n- {id: b, name: B, spaces: [top]}\n- {id: b, name: C, spaces: [s001]}\n")
+    problems = validate_content(load_content(content))
+    assert any("'nosuch' is neither a space nor a family" in x for x in problems)
+    assert any("top is listed twice (a and b)" in x for x in problems)
+    assert any("group id 'b' is not a fresh kebab-case id" in x for x in problems)

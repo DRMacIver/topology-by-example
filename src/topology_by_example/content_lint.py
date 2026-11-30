@@ -227,7 +227,7 @@ def display_strings(record: Any) -> list[str]:
     of its references."""
     out: list[str] = []
     for key in ("name", "abbreviation", "negation", "consistency", "subject", "literature_search",
-                "settled_by", "example"):
+                "settled_by", "example", "phrase"):
         x = getattr(record, key, None)
         if isinstance(x, str):
             out.append(x)
@@ -257,6 +257,9 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
         # and so is a member's hypothesis in words, shown wherever its condition is
         if isinstance(getattr(record, "hypothesis_phrase", None), str):
             texts.append(record.hypothesis_phrase)
+        # and so is the name of a member's example, which names it as an argument of a construction
+        if isinstance(getattr(record, "example_name", None), str):
+            texts.append(record.example_name)
         findings = [f for t in texts for f in lint_body(t, rel)]
         # front-matter strings the site shows (statements and literature notes are linted in full
         # above; the rest only for mathematics outside TeX)

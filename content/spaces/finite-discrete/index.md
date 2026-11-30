@@ -7,6 +7,7 @@ hypothesis_phrase: "$X$ is finite with at least two points"
 order: 0
 witness: {X: "Bool"}
 example: "the two-point set $\\{0, 1\\}$"
+example_name: "the two-point discrete space"
 cross_ids:
   steen-seebach: [1]
   pi-base: [S000001, S000189]

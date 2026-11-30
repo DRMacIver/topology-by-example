@@ -53,6 +53,7 @@ conditions.yaml               side conditions theorems may carry ("X is nonempty
 consistency.yaml              sets of axiom literals known to be jointly consistent
 property-order.yaml           the main properties, most basic first (breaks ties between reasons)
 property-groups.yaml          named groups for the main properties no study lists (the grid's columns)
+space-groups.yaml             named groups of spaces, in order (the grid's rows and the spaces index)
 ```
 
 Spaces being prepared live outside this directory, in `../staging/spaces/<id>/` (see "Adding a
@@ -254,9 +255,20 @@ diagram to a property of another are listed after the diagrams.
 | `requires` | optional list of axiom literals (`ch`, `~ch`) the space's construction needs beyond ZFC |
 | `conditions` | optional list of side conditions established for the space, each `{condition: <id in conditions.yaml>, status, lean?, lean_proof?}` (see "Side conditions"); a `lean` one is checked by the generated file at the space's Lean type |
 | `lean` | `null` until formalised, else `{type: <Lean type with its topology instance>, module: <module>}` |
-| `forms` | `{subject: <the name as the subject of a sentence>}` ("the Sorgenfrey line", "the first uncountable ordinal"); required for a space that is an argument of another space's construction, since the site names it in reasons ("because the Sorgenfrey line is separable") |
+| `forms` | `{subject: <the name as the subject of a sentence>}` ("the Sorgenfrey line", "the first uncountable ordinal"); required for a space that is an argument of another space's construction, since the site names it in reasons ("because the Sorgenfrey line is separable"); a member of a family may give `example_name` instead (see "Members") |
 
 Body: a self-contained definition and a short description.
+
+### Space groups: `space-groups.yaml`
+
+The grid's rows and the spaces index are ordered by kind: `space-groups.yaml` (optional) is a list
+of `{id, name, spaces}` ("Ordinals and ordered spaces"), in reading order, each with its entries in
+order. An entry is a space id or a family id, which stands for all the family's members (in their
+`order`); a member is never listed by itself, and an entry is listed at most once (`content check`
+fails otherwise, and on an id that is neither a space nor a family). Each group is a heading row of
+the grid that folds its rows, and a section of the spaces index. The spaces in no group follow under
+"Other spaces", so a new space never breaks the build; add it to its group. Without the file the rows
+are in the order of the studies' basic examples, each space after its arguments, then the rest by id.
 
 ### Values: `spaces/<id>/<property-id>.md`
 
@@ -390,7 +402,7 @@ parameters no member covers.
 |---|---|
 | `name`, `aliases` | as for a space |
 | `parameters` | the parameters in words, one line, may carry TeX (`a set $X$`) |
-| `conditions` | named conditions on the parameters: a list of `{id, statement, lean, implies?, implies_proof?, property?}`. `statement` is reader-facing (`"$X$ is uncountable"`); `lean` a proposition in the parameters (`Uncountable X`, `𝔠 ≤ #X`); `implies` lists conditions this one implies, each checked in Lean by `implies_proof`, a term in a context where this condition is the hypothesis `h_<id>` (hyphens as underscores; default `inferInstance`); `property` (optional) the property literal the condition says of the family's space, when it is one (`countable`, `"~finite"` for "$X$ is infinite", `"~subsingleton"` for "$X$ has at least two points"): a family value under this condition alone that gives this literal merely restates the condition, and the site presents it so (see "The site" below) |
+| `conditions` | named conditions on the parameters: a list of `{id, statement, lean, implies?, implies_proof?, property?}`. `statement` is reader-facing (`"$X$ is uncountable"`); `lean` a proposition in the parameters (`Uncountable X`, `𝔠 ≤ #X`); `implies` lists conditions this one implies, each checked in Lean by `implies_proof`, a term in a context where this condition is the hypothesis `h_<id>` (hyphens as underscores; default `inferInstance`); `property` (optional) the property literal the condition says of the family's space, when it is one (`countable`, `"~finite"` for "$X$ is infinite", `"~subsingleton"` for "$X$ has at least two points"), or the side condition of `conditions.yaml` it says, positively (`nonempty` for "$X$ is nonempty"): a family value under this condition alone that gives this literal (or establishes this side condition) merely restates the condition, and the site presents it so (see "The site" below) |
 | `lean` | `null`, or `{binders, space, module?}`: `binders` the parameters as Lean binders (`"(X : Type u)"`, or `"(X : Type u) [TopologicalSpace X] [DiscreteTopology X]"` when the family is a class of spaces), `space` the space as a Lean type in them (`CofiniteTopology X`, or just `X`), `module` (optional) where the family's theory is, for "See it in Lean". The parameters are the names of the explicit binders |
 | `references`, `forms` | as for a space (`forms.subject`: "a cofinite topology") |
 
@@ -432,6 +444,7 @@ links, cross-ids, problems' cells, the Lean check) with these extra fields:
 | `witness_proofs` | optional: a Lean term proving that the witness satisfies a condition of the hypothesis (default `inferInstance`) |
 | `example` | required: the witness in words, a noun phrase for a reader that may carry TeX (`"the natural numbers $\\mathbb{N}$"`), shown as the member's example |
 | `hypothesis_phrase` | optional: the hypothesis in words for a reader (`"$X$ is countably infinite"` for `[countable, infinite]`), shown wherever the member's condition is (its column and section on the family page, `remaining`) and for a family value whose `when` is exactly the member's hypothesis ("Not path connected when $X$ is countably infinite"); linted as prose. Without it the conditions' statements are joined with "and". The Lean-checked hypothesis is always the list `hypothesis` |
+| `example_name` | optional: the example space's name, a short noun phrase with its article, usable mid-sentence (`"the two-point discrete space"`, `"the discrete space $\\mathbb{N}$"`); linted as prose. A space built from a member is built from its example, so the site names the member by it wherever the member is an **argument of a construction** (a space's construction line, the spaces list, a study's sums and products, a reason or derivation that names the argument: "because the two-point discrete space is R₀"), linked to the member's section; in a formula without its article and with a capital initial ("Two-point discrete space × …"). It also heads the member's column of the members table. Without it the member is named by its `forms.subject` (or name). It stands in for `forms.subject`, which an argument space otherwise needs |
 | `order` | optional integer: the member's position among its family's members. Members are listed by it wherever they are listed together (the family page's columns and sections, the grid, the spaces list, `Content.members`), those without one after, by name; two members of a family may not share one. Set it so that smaller parameters come first |
 
 `construction` must be `base`. Its name and body describe the member. **Names a member by what its
@@ -478,14 +491,16 @@ or pin and explain the difference.
 
 **The site.** One page per family (`families/<id>.html`), in this order: the definition and
 description; the family's results (`r-<id>`; their "Used in" lines leave out the description just
-above); the members' rows side by side (each column headed by the member's name with its condition
-beneath; properties where they differ marked); the family's values with their proofs (`v-<id>`), those
-for every parameter first, each headed by what it states from the property's forms ("Not Hausdorff
+above); the members' rows side by side (each column headed by a short label, the member's
+`example_name` or else its `example`, with its full name and condition as the header's `title`;
+properties where they differ marked); the family's values with their proofs (`v-<id>`), under two
+subheadings, "For every space of the family" and "Under conditions", each headed by what it states from the property's forms ("Not Hausdorff
 when $X$ is infinite"; the conditions in a member's `hypothesis_phrase` where the value's `when` is
 exactly that member's hypothesis). A value that **restates its condition** (its `when` is one condition
-whose `property` is the value's literal, as "countable when $X$ is countable") is headed by what it
-states alone ("Countable") and introduced as "The condition that $X$ is countable, restated as a property
-of the space", never as the circular "Countable when $X$ is countable". The page's legends say that values
+whose `property` is the value's literal or side condition, as "countable when $X$ is countable") is
+headed by what it states alone ("Countable") and introduced as "The condition that $X$ is countable says
+exactly that the space is countable", never as the circular "Countable when $X$ is countable". A page
+opens, after its description, with a list of its sections ("On this page"). The page's legends say that values
 are proved once for the family, under the conditions stated, and inherited by each member its condition
 gives. Then a section per member (`m-<member>`), leading with what is specific to
 it: the condition it stands for, its example, and how it differs from each other member ("Unlike …,
@@ -611,7 +626,12 @@ definitions differently: check each).
 ## Operators: `operators/<id>.md`
 
 `name`; `arity`; `lean`: the Lean construction as a template in `{arg1}`, `{arg2}`, ...
-(e.g. `"{arg1} ⊕ {arg2}"`), or null; optional `stub: true` for a placeholder. Body: the definition.
+(e.g. `"{arg1} ⊕ {arg2}"`), or null; optional `notation`, the construction as TeX in the same
+placeholders (`'{arg1}^{\mathbb{N}}'`); optional `phrase`, the construction in words, a noun phrase
+with a lower-case initial naming every argument (`"the product of {arg1} and {arg2}"`; default "the
+<name> of {arg1} and {arg2}"), which a built space's page and the lists use ("The countable power of
+the two-point discrete space"; the words between the article and "of" link to the operator's page);
+optional `stub: true` for a placeholder. Body: the definition.
 
 ## Theorems: `theorems/<id>.md`
 

@@ -7,6 +7,7 @@ hypothesis_phrase: "$X$ has at least the cardinality of the continuum"
 order: 2
 witness: {X: ℝ}
 example: "the real line $\\mathbb{R}$"
+example_name: 'the cofinite topology on $\mathbb{R}$'
 witness_proofs:
   continuum: TopologyByExample.CofiniteReal.continuum_le
 cross_ids:

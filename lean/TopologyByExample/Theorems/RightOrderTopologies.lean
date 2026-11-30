@@ -303,8 +303,8 @@ theorem separableSpace_iff :
     obtain ⟨y, hy, huy⟩ := hcof u
     exact ⟨y, isUpperSet_of_isOpen hU huy hu, hy⟩
 
-/-- In the upper topology of a linear order, a set whose closure misses a point `u` is bounded
-above by `u`... more precisely, every point of its closure is below `u`. -/
+/-- In the upper topology of a linear order, if a point `u` is not in the closure of a set, then
+every point of that closure is strictly below `u`. -/
 theorem lt_of_mem_closure_of_notMem {s : Set α} {u x : α} (hu : u ∉ closure s)
     (hx : x ∈ closure s) : x < u :=
   lt_of_not_ge fun hux ↦ hu (isLowerSet_of_isClosed isClosed_closure hux hx)

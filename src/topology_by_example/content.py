@@ -79,7 +79,7 @@ DEFINITION_NOTE_KEYS = frozenset({"note", "lean"})
 PROPERTY_XIDS = frozenset({"steen-seebach", "pi-base", "mathlib"})
 SPACE_KEYS = frozenset({"name", "aliases", "cross_ids", "construction", "requires", "lean", "conditions", "references",
                         "forms", "family", "hypothesis", "witness", "witness_proofs", "example", "order",
-                        "hypothesis_phrase"})
+                        "hypothesis_phrase", "example_name"})
 #: An established side condition of a space (``conditions`` entry): which condition, and its proof.
 SPACE_CONDITION_KEYS = frozenset({"condition", "status", "lean", "lean_proof"})
 #: A side condition (``content/conditions.yaml`` entry): its grammatical forms (FORM_KEYS), a
@@ -126,7 +126,7 @@ RESULTS_DIR = "results"
 CASE_KEYS = frozenset({"axioms", "value", "status", "lean", "lean_proof"})
 SOURCE_KEYS = frozenset({"source", "locator"})
 REFERENCE_KEYS = frozenset({"source", "locator", "note"})
-OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "stub", "references"})
+OPERATOR_KEYS = frozenset({"name", "arity", "lean", "notation", "phrase", "stub", "references"})
 AXIOM_KEYS = frozenset({"name", "abbreviation", "negation", "consistency", "lean", "references"})
 #: The ``note`` of an axiom's reference that cites the consistency of the axiom (relative to ZFC),
 #: and of its negation: a note starting with these words (case-insensitive).
@@ -315,6 +315,19 @@ class Operator:
     references: tuple[Reference, ...] = ()
     #: the construction as TeX, a template in {arg1}, {arg2}, ... (e.g. ``{arg1}^{\mathbb{N}}``)
     notation: str | None = None
+    #: the construction in words, a noun phrase in {arg1}, {arg2}, ... with a lower-case initial
+    #: ("the product of {arg1} and {arg2}"); None for "the <name> of <the arguments>"
+    phrase: str | None = None
+
+    def phrase_template(self) -> str:
+        """The construction in words, a template in {arg1}, {arg2}, ...: ``phrase``, else "the
+        <name, lower-case initial> of {arg1} and {arg2}"."""
+        if self.phrase:
+            return self.phrase
+        name = self.name[:1].lower() + self.name[1:]
+        args = [f"{{arg{i}}}" for i in range(1, self.arity + 1)]
+        joined = args[0] if len(args) == 1 else ", ".join(args[:-1]) + " and " + args[-1]
+        return f"the {name} of {joined}"
 
 
 @dataclass
@@ -471,6 +484,10 @@ class Space:
     #: for a member: its hypothesis in words for a reader ("$X$ is countably infinite"), shown wherever
     #: the member's condition is; None to join the conditions' statements
     hypothesis_phrase: str | None = None
+    #: for a member: the example space's name, a noun phrase with its article usable mid-sentence
+    #: ("the two-point discrete space"), which names the member where it is an argument of a
+    #: construction; None to use the member's own subject or name
+    example_name: str | None = None
 
     @property
     def pibase_ids(self) -> tuple[str, ...]:
@@ -523,7 +540,8 @@ class FamilyCondition:
     #: a Lean term proving each implied condition where this one is the hypothesis ``h_<id>``
     implies_proof: str | None = None
     #: the property literal the condition says of the family's space (``("finite", False)`` for
-    #: "$X$ is infinite"), if it is one; None otherwise
+    #: "$X$ is infinite"), or the side condition (``("nonempty", True)`` for "$X$ is nonempty"), if
+    #: it is one; None otherwise
     property: tuple[str, bool] | None = None
 
 
@@ -795,6 +813,17 @@ class PropertyGroup:
     diagram: str | None = None
 
 
+@dataclass(frozen=True)
+class SpaceGroup:
+    """A named group of spaces (``content/space-groups.yaml``), for the order of the grid's rows
+    and the spaces index ("Ordinals and ordered spaces"): its entries are space ids and family ids
+    (a family stands for all its members, in member order), in order."""
+
+    id: str
+    name: str
+    entries: tuple[str, ...]
+
+
 @dataclass
 class Content:
     root: Path
@@ -817,6 +846,9 @@ class Content:
     #: groups for the main properties that no study lists (``content/property-groups.yaml``; empty
     #: if the file is absent): how the grid and the properties index group them
     property_groups: list[PropertyGroup] = field(default_factory=list)
+    #: named groups of spaces, in order, for the grid's rows and the spaces index
+    #: (``content/space-groups.yaml``; empty if the file is absent)
+    space_groups: list[SpaceGroup] = field(default_factory=list)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
     #: the parameterised families (``content/families/``); their members are in ``spaces``
@@ -1091,8 +1123,13 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         stub = meta.get("stub", False)
         if not isinstance(stub, bool):
             raise _Bad("'stub' must be true or false")
+        phrase = _str(meta, "phrase", required=False)
+        named = sorted(set(re.findall(r"\{arg(\d+)\}", phrase or "")))
+        if phrase is not None and (named != sorted(str(i) for i in range(1, arity + 1)) or phrase[:1].isupper()):
+            raise _Bad("'phrase' must be the construction in words with a lower-case initial, naming each argument "
+                       "{arg1}, ... (\"the product of {arg1} and {arg2}\")")
         c.operators[oid] = Operator(oid, _str(meta, "name"), arity, _str(meta, "lean", required=False), stub, body, path,
-                                    _references(meta), _str(meta, "notation", required=False))
+                                    _references(meta), _str(meta, "notation", required=False), phrase)
 
     def ax(aid, meta, body, path):
         _check_keys(meta, AXIOM_KEYS)
@@ -1306,6 +1343,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_consistency(c)
     _load_property_order(c)
     _load_property_groups(c)
+    _load_space_groups(c)
     _load_home(c)
 
     # expand rule shorthands once operators are known
@@ -1666,6 +1704,60 @@ def _load_property_groups(c: Content) -> None:
             c.property_groups.append(PropertyGroup(gid, e["name"].strip(), tuple(e["properties"]), diagram))
 
 
+SPACE_GROUPS_FILE = "space-groups.yaml"
+SPACE_GROUP_KEYS = frozenset({"id", "name", "spaces"})
+
+
+def _load_space_groups(c: Content) -> None:
+    """``content/space-groups.yaml`` (optional): named groups of spaces, ``{id, name, spaces}``, for
+    the order of the grid's rows and the spaces index. Its form is checked here; that each entry is a
+    space (not a member) or a family, listed once, is checked by :func:`validate_content`."""
+    path = c.root / SPACE_GROUPS_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{SPACE_GROUPS_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list):
+        c.problems.append(f"{SPACE_GROUPS_FILE}: must be a list of {{id, name, spaces}}")
+        return
+    seen: set[str] = set()
+    for e in raw:
+        if (not isinstance(e, dict) or set(e) != SPACE_GROUP_KEYS or not isinstance(e.get("id"), str)
+                or not isinstance(e.get("name"), str) or not e["name"].strip()
+                or not isinstance(e.get("spaces"), list) or not e["spaces"]
+                or not all(isinstance(x, str) for x in e["spaces"])):
+            c.problems.append(f"{SPACE_GROUPS_FILE}: entry {e!r} must be {{id, name, spaces: [<space or family id>, "
+                              "...]}} with a non-empty name and list")
+            continue
+        if not ID_RE.match(e["id"]) or e["id"] in seen:
+            c.problems.append(f"{SPACE_GROUPS_FILE}: group id {e['id']!r} is not a fresh kebab-case id")
+            continue
+        seen.add(e["id"])
+        c.space_groups.append(SpaceGroup(e["id"], e["name"].strip(), tuple(e["spaces"])))
+
+
+def space_group_problems(c: Content) -> list[str]:
+    """What is wrong with the space groups' entries: each must be a space that is not a member of a
+    family, or a family (standing for its members), and appear in at most one group."""
+    out: list[str] = []
+    placed: dict[str, str] = {}
+    for g in c.space_groups:
+        for x in g.entries:
+            if x in c.spaces and c.spaces[x].family is not None:
+                out.append(f"{SPACE_GROUPS_FILE}: {g.id}: {x!r} is a member of the family {c.spaces[x].family!r}: "
+                           "list the family")
+            elif x not in c.spaces and x not in c.families:
+                out.append(f"{SPACE_GROUPS_FILE}: {g.id}: {x!r} is neither a space nor a family")
+            elif x in placed:
+                out.append(f"{SPACE_GROUPS_FILE}: {x} is listed twice ({placed[x]} and {g.id})")
+            else:
+                placed[x] = g.id
+    return out
+
+
 CONSISTENCY_FILE = "consistency.yaml"
 
 
@@ -1784,7 +1876,8 @@ def _load_space(c: Content, d: Path) -> None:
                 raise _Bad("a member states its 'hypothesis' (a list of the family's conditions; [] for none)")
             hypothesis = _str_list(meta, "hypothesis")
         else:
-            for k in ("hypothesis", "witness", "witness_proofs", "example", "order", "hypothesis_phrase"):
+            for k in ("hypothesis", "witness", "witness_proofs", "example", "order", "hypothesis_phrase",
+                      "example_name"):
                 if k in meta:
                     raise _Bad(f"{k!r} is for a member of a family (give 'family')")
             witness, proofs, hypothesis = {}, {}, ()
@@ -1805,7 +1898,8 @@ def _load_space(c: Content, d: Path) -> None:
                    references=_references(meta), conditions=conds, subject=_space_subject(meta),
                    family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs),
                    example=_str(meta, "example", required=False), order=_member_order(meta),
-                   hypothesis_phrase=_str(meta, "hypothesis_phrase", required=False))
+                   hypothesis_phrase=_str(meta, "hypothesis_phrase", required=False),
+                   example_name=_str(meta, "example_name", required=False))
     except _Bad as exc:
         c.problems.append(f"{_rel(index, root)}: {exc}")
         return
@@ -2543,6 +2637,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     where given."""
     refs = refs or References()
     problems = list(c.problems)
+    problems += space_group_problems(c)
     rel = lambda p: str(_rel(p, c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
@@ -2709,7 +2804,8 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             for a in sp.args:
                 if a not in c.spaces:
                     problems.append(f"{where}: unknown argument space {a!r}")
-                elif c.spaces[a].subject is None:
+                elif c.spaces[a].subject is None and c.spaces[a].example_name is None:
+                    # (a member is named as an argument by its example_name, which then suffices)
                     problems.append(f"{where}: argument space {a!r} needs forms.subject (its name as the subject "
                                     "of a sentence, e.g. \"the Sorgenfrey line\")")
         x = sp.cross_ids
@@ -3063,7 +3159,11 @@ def family_problems(c: Content, refs: References | None = None) -> list[str]:
             if fc.implies_proof is not None and not fc.implies:
                 out.append(f"{where}: condition {cid} has implies_proof but implies nothing")
             if fc.property is not None and fc.property[0] not in c.properties:
-                out.append(f"{where}: condition {cid} names unknown property {fc.property[0]!r}")
+                # or a side condition (conditions.yaml), which is only ever asserted, so positive
+                if fc.property[0] not in c.conditions:
+                    out.append(f"{where}: condition {cid} names unknown property {fc.property[0]!r}")
+                elif not fc.property[1]:
+                    out.append(f"{where}: condition {cid}: a side condition ({fc.property[0]}) is named positively")
         if not c.members(fid):
             out.append(f"{where}: the family has no member (a space with family: {fid})")
         orders = [c.spaces[m].order for m in c.members(fid) if c.spaces[m].order is not None]

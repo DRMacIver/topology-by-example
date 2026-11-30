@@ -219,10 +219,13 @@ def test_site_family_page(fam, tmp_path):
     order = [page.index(f'id="{a}"') for a in ("results-h", "members-h", "values-h", "m-mem-a")]
     assert order == sorted(order)
     # each value headed by what it states, those for the whole family first
-    heads = re.findall(r'<h3 id="v-[a-z-]+-h">(.*?)</h3>', page, re.S)
+    heads = re.findall(r'<h4 id="v-[a-z-]+-h">(.*?)</h4>', page, re.S)
     assert [re.sub(r"<[^>]+>", "", h).strip() for h in heads] == ["Not gamma", "Alpha when \\(X\\) is big"]
-    # the members table: the condition beneath the name, set apart
-    assert re.search(r'Huge member</a> <span class="member-condition">.*?is huge</span></th>', table)
+    # the values for every space, then those under conditions, under headings of their own
+    assert re.findall(r'<h3 id="values-\d-h">(.*?)</h3>', page) == ["For every space of the family", "Under conditions"]
+    # the members table: each column headed by its example, the name and condition in a title
+    assert re.search(r'<th scope="col" title="Huge member: X is huge"><a href="#m-mem-a">A huge toy set</a></th>',
+                     table)
     # a member's section leads with its condition, its example and how it differs from the others
     sec = page[page.index('id="m-mem-a"'):page.index('id="m-mem-b"')]
     assert "Stands for every space of the family such that" in sec and "a huge toy set" in sec
@@ -291,12 +294,12 @@ def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     out = build_site(tmp_path / "site", leanify(fam), with_sources=False).out
     page = (out / "families" / "toy-family.html").read_text(encoding="utf-8")
     table = re.search(r'<table class="detail family-members">.*?</table>', page, re.S).group(0)
-    assert re.search(r'Huge member</a> <span class="member-condition">.*?is enormous</span></th>', table)
-    heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r'<h3 id="v-[a-z-]+-h">(.*?)</h3>', page, re.S)]
+    assert re.search(r'title="Huge member: X is enormous"', table)
+    heads = [re.sub(r"<[^>]+>", "", h).strip() for h in re.findall(r'<h4 id="v-[a-z-]+-h">(.*?)</h4>', page, re.S)]
     # alpha restates the condition big (no "when"); beta is under exactly mem-a's hypothesis (its phrase)
     assert heads == ["Not gamma", "Alpha", "Beta when \\(X\\) is enormous"]
     sec = page[page.index('id="v-alpha"'):page.index('id="v-not-beta"')]
-    assert "The condition that" in sec and "is big" in sec and "restated as a property of the space" in sec
+    assert re.search(r"The condition that .*X.* is big says exactly that the space is alpha\.", sec)
     # the family page's legend says where values are proved
     assert "Values are proved once for the whole family" in page and "Each space page proves" not in page
     # the phrase is prose: linted
@@ -305,3 +308,94 @@ def test_hypothesis_phrase_and_restated_condition(fam, tmp_path):
     # a condition's property must exist
     f.write_text(f.read_text().replace("property: alpha}", "property: \"~nosuch\"}"))
     assert any("condition big names unknown property 'nosuch'" in x for x in validate_content(load_content(fam)))
+
+
+def test_member_as_argument_named_by_its_example(fam, tmp_path):
+    """A space built from a member is built from the member's example: the construction line (in
+    words, from the operator's ``phrase``), the spaces list, a formula and a reason naming the
+    argument all name the member by its ``example_name``, linked to its section; without one, by the
+    member's own name."""
+    from topology_by_example.content_lint import lint_content
+
+    a = fam / "spaces" / "mem-a" / "index.md"
+    a.write_text(a.read_text().replace("example: a huge toy set", "example: a huge toy set\n"
+                                       "example_name: the huge toy example"))
+    (fam / "spaces" / "built").mkdir()
+    (fam / "spaces" / "built" / "index.md").write_text(
+        "---\nname: Built toy\nconstruction:\n  operator: sum\n  args: [mem-a, s001]\nlean: null\n---\nToy sum.\n")
+    op = fam / "operators" / "sum.md"
+    op.write_text(op.read_text().replace("arity: 2", 'arity: 2\nphrase: "the toy sum of {arg1} and {arg2}"'))
+    c = load_content(fam)
+    assert validate_content(c) == []
+    assert not [x for x in lint_content(c) if "mem-a" in x or "operators/" in x]
+    assert c.spaces["mem-a"].example_name == "the huge toy example"
+    res = build_site(tmp_path / "site", leanify(fam), with_sources=False)
+    page = (res.out / "spaces" / "built.html").read_text(encoding="utf-8")
+    line = re.search(r"<dt>Construction</dt><dd>(.*?)</dd>", page).group(1)
+    assert line.startswith('The <a href="../constructions/sum.html">toy sum</a> of '
+                           '<a href="../families/toy-family.html#m-mem-a">the huge toy example</a> and ')
+    assert "Huge member" not in line
+    # a reason that names the summand names the example
+    assert re.search(r'<a href="#p-gamma">Because the huge toy example is not gamma</a>', page)
+    spaces = (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
+    assert re.search(r'Built toy</a><span class="item-note">, the <a [^>]*>toy sum</a> of <a [^>]*>the huge toy '
+                     r'example</a>', spaces)
+    # in a formula: without its article, capitalised; a bare member keeps its own name
+    assert ">Huge toy example</a> ⊔ " in str(res.site.expr_html(("sum", ["mem-a", "s001"]), ""))
+    assert ">Huge member</a>" in str(res.site.expr_html("mem-a", ""))
+    # without example_name, the member's subject; without phrase, "the <name> of ..."
+    a.write_text(a.read_text().replace("example_name: the huge toy example\n", "forms: {subject: the huge member}\n"))
+    op.write_text(op.read_text().replace('phrase: "the toy sum of {arg1} and {arg2}"\n', ""))
+    res = build_site(tmp_path / "site2", leanify(fam), with_sources=False)
+    page = (res.out / "spaces" / "built.html").read_text(encoding="utf-8")
+    line = re.search(r"<dt>Construction</dt><dd>(.*?)</dd>", page).group(1)
+    assert line.startswith('The <a href="../constructions/sum.html">disjoint sum</a> of '
+                           '<a href="../families/toy-family.html#m-mem-a">the huge member</a> and ')
+    # the fields are checked: example_name is a member's, linted as prose; phrase names every argument
+    a.write_text(a.read_text().replace("forms: {subject: the huge member}", "example_name: the TopologyByExample.Huge example"))
+    assert any("mem-a" in x for x in lint_content(load_content(fam)))
+    s = fam / "spaces" / "s001" / "index.md"
+    s.write_text(s.read_text().replace("construction: base", "construction: base\nexample_name: the toy"))
+    assert any("'example_name' is for a member" in x for x in validate_content(load_content(fam)))
+    op.write_text(op.read_text().replace("arity: 2", 'arity: 2\nphrase: "the toy sum of {arg1}"'))
+    assert any("'phrase' must be" in x for x in validate_content(load_content(fam)))
+
+
+def test_space_groups_list_families(fam, tmp_path):
+    """In ``space-groups.yaml`` a family stands for its members (kept together, in member order); a
+    member may not be listed by itself."""
+    (fam / "space-groups.yaml").write_text("- {id: toys, name: Toys, spaces: [toy-family, s001]}\n")
+    c = load_content(fam)
+    assert validate_content(c) == []
+    res = build_site(tmp_path / "site", leanify(fam), with_sources=False)
+    assert res.site.space_groups[0][1] == ["mem-a", "mem-b", "s001"]
+    grid_html = (res.out / "grid.html").read_text(encoding="utf-8")
+    body = grid_html[grid_html.index('id="sg-toys"'):grid_html.index('id="sg-other"')]
+    assert body.index('<tr class="family-row">') < body.index("#m-mem-a") < body.index("#m-mem-b") < body.index("s001")
+    (fam / "space-groups.yaml").write_text("- {id: toys, name: Toys, spaces: [mem-a]}\n")
+    assert any("'mem-a' is a member of the family 'toy-family': list the family" in x
+               for x in validate_content(load_content(fam)))
+
+
+def test_side_condition_restating_its_condition(fam, tmp_path):
+    """A family condition may say a side condition of the space (``property: nonempty``): a value of
+    that side condition under it alone is headed without the circular "when"."""
+    (fam / "conditions.yaml").write_text(
+        "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, "
+        "negation: is empty, plural: are nonempty, plural_negation: are empty}}\n")
+    f = fam / "families" / "toy-family" / "index.md"
+    f.write_text(f.read_text().replace("conditions:\n", "conditions:\n"
+                                       "  - {id: inhabited, statement: \"$X$ is nonempty\", lean: Nonempty X, "
+                                       "property: nonempty}\n"))
+    (fam / "families" / "toy-family" / "values" / "nonempty.md").write_text(
+        "---\ncondition: nonempty\nvalue: true\nwhen: [inhabited]\nstatus: proved\n---\nBy hypothesis.\n")
+    c = load_content(fam)
+    assert validate_content(c) == []
+    out = build_site(tmp_path / "site", leanify(fam), with_sources=False).out
+    page = (out / "families" / "toy-family.html").read_text(encoding="utf-8")
+    sec = page[page.index('id="v-nonempty"'):]
+    assert re.search(r'<h4 id="v-nonempty-h">Nonempty </h4>', sec)
+    assert re.search(r"The condition that .*X.* is nonempty says exactly that the space is nonempty\.", sec)
+    # only positively
+    f.write_text(f.read_text().replace("property: nonempty}", 'property: "~nonempty"}'))
+    assert any("a side condition (nonempty) is named positively" in x for x in validate_content(load_content(fam)))

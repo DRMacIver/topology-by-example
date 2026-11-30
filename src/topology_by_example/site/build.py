@@ -41,6 +41,7 @@ from ..content import (
     evaluate,
     grid,
     grid_totals,
+    hypothesis_text,
     induced_clauses,
     inherited_values,
     load_content,
@@ -160,6 +161,15 @@ class ColumnGroup:
     @property
     def anchor(self) -> str:
         return {"study": f"pg-{self.id}", "group": f"pg-group-{self.id}"}.get(self.kind, "pg-other")
+
+
+@dataclass(frozen=True)
+class RowGroup:
+    """A group of the grid's rows and of the spaces index: a named group of
+    ``content/space-groups.yaml``, or the spaces in none of them (``id`` "other")."""
+
+    id: str
+    name: str
 
 
 #: The cell classes of the grid page (one letter each, to keep a 10,000-cell page small) and the
@@ -495,7 +505,8 @@ class Site:
                 ex.unverified_cells.append((x.space, x.property, state))
         self.property_groups = self._property_groups()
         self.property_order = self._property_order()
-        self.space_order = [s for s in order if s in c.spaces]
+        self.space_order = [s for s in self._display_order(c, order) if s in c.spaces]
+        self.space_groups = self._space_groups()
         self.family_order = list(dict.fromkeys(c.spaces[s].family for s in self.space_order if c.spaces[s].family))
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
@@ -623,7 +634,28 @@ class Site:
         props = self.property_order
         out = []
         esc = escape
-        for kind, sid in self.grouped_rows(self.space_order):
+        groups = self.space_groups or [(None, self.space_order)]
+        for g, ids in groups:
+            if g is None:
+                out.append("<tbody>")
+            else:
+                # a group of rows: a heading row with a button (script only) that folds the group
+                name = self.row_group_label(g)
+                out.append(f'<tbody class="space-group" id="sg-{g.id}"><tr class="space-group-row">'
+                           f'<th scope="rowgroup" colspan="{len(props) + 1}"><span class="space-group-label">'
+                           f'{name} <span class="group-count">{len(ids)}</span>'
+                           '<button type="button" class="row-group-toggle js-only" aria-expanded="true">'
+                           '<span aria-hidden="true">−</span><span class="sr-only">Hide the spaces of '
+                           f'{esc(plain_text(g.name, "space group " + g.id))}</span></button></span></th></tr>')
+            out += self._grid_rows(ids, root)
+            out.append("</tbody>")
+        return Markup("\n".join(out))
+
+    def _grid_rows(self, ids: list[str], root: str) -> list[str]:
+        props = self.property_order
+        out = []
+        esc = escape
+        for kind, sid in self.grouped_rows(ids):
             if kind == "family":
                 # a heading row above the family's members (the filter shows it when one of them is shown)
                 out.append(f'<tr class="family-row"><th scope="rowgroup" colspan="{len(props) + 1}">'
@@ -643,7 +675,7 @@ class Site:
             member = ' class="member-row"' if self.is_member(sid) else ""
             out.append(f'<tr{member} data-filter="{esc(self.filter_text("space", sid))}"><th scope="row">'
                        f'{self.link("space", sid, root)}</th>{"".join(cells)}</tr>')
-        return Markup("\n".join(out))
+        return out
 
     def _property_order(self) -> list[str]:
         """The main properties, group by group (:meth:`_property_groups`)."""
@@ -812,6 +844,47 @@ class Site:
                 grouped += sorted((m for m in out if c.spaces[m].family == fam),
                                   key=lambda m: member_order_key(c.spaces[m]))
         return grouped
+
+    @staticmethod
+    def _display_order(c: Content, order: list[str]) -> list[str]:
+        """The order of the grid's rows and the spaces index: ``order`` (:meth:`_space_order`, every
+        space after its arguments), or, with ``content/space-groups.yaml``, the named groups in its
+        order (a family by its members), then the spaces in no group, each in ``order``."""
+        grouped = order
+        if not c.space_groups:
+            return grouped
+        # the named groups of content/space-groups.yaml, in order (a family by its members), then
+        # the spaces in no group, in the order above
+        named: list[str] = []
+        for g in c.space_groups:
+            for x in g.entries:
+                for sid in grouped:
+                    if (sid == x or c.spaces[sid].family == x) and sid not in named:
+                        named.append(sid)
+        return named + [sid for sid in grouped if sid not in named]
+
+    def _space_groups(self) -> list[tuple[RowGroup, list[str]]]:
+        """The listed spaces by the named groups of ``content/space-groups.yaml`` (in its order, a
+        family standing for its members), then "Other spaces"; groups with no listed space are left
+        out. Empty when the file is absent or empty (the spaces are then not grouped)."""
+        c = self.c
+        if not c.space_groups:
+            return []
+        out: list[tuple[RowGroup, list[str]]] = []
+        placed: set[str] = set()
+        for g in c.space_groups:
+            ids = [sid for sid in self.space_order if sid not in placed
+                   and (sid in g.entries or c.spaces[sid].family in g.entries)]
+            placed.update(ids)
+            if ids:
+                out.append((RowGroup(g.id, g.name), ids))
+        rest = [sid for sid in self.space_order if sid not in placed]
+        if rest:
+            out.append((RowGroup("other", "Other spaces"), rest))
+        return out
+
+    def row_group_label(self, g: RowGroup) -> Markup:
+        return self.renderer.inline(g.name, f"space group {g.id}")
 
     # ----- the study views: minimal impossible combinations, the combinations that occur, open ones
 
@@ -1059,10 +1132,43 @@ class Site:
         """The family condition that a family value merely restates, if any: the value's only
         condition says of the space what the value does (its ``property`` is the value's literal),
         as "countable when $X$ is countable" or "not finite when $X$ is infinite"."""
-        if v.property is None or len(v.when) != 1:
+        if len(v.when) != 1:
             return None
         fc = self.full.families[v.family].conditions.get(v.when[0])
-        return fc if fc is not None and fc.property == (v.property, bool(v.value)) else None
+        said = (v.property, bool(v.value)) if v.property is not None else (v.condition, True)
+        return fc if fc is not None and fc.property == said else None
+
+    def restated_html(self, v) -> Markup:
+        """The lead-in of a value that restates its condition: "The condition that $X$ is nonempty
+        says exactly that the space is nonempty"."""
+        return Markup("The condition that {} says exactly that {}.").format(
+            self.when_html(v.family, v.when), self._family_value_says(v))
+
+    def family_values_grouped(self, fid: str) -> list[tuple[str, list]]:
+        """A family's values (:meth:`family_values`) in two groups: those for every space of the
+        family, and those under conditions (empty groups left out)."""
+        vals = self.family_values(fid)
+        groups = [("For every space of the family", [v for v in vals if not v.when]),
+                  ("Under conditions", [v for v in vals if v.when])]
+        return [(h, vs) for h, vs in groups if vs]
+
+    def member_label(self, sid: str) -> Markup:
+        """A short label for a member, where its family's members stand side by side (the columns of
+        the members table): its example's name (:meth:`arg_name`), else its example in words, with a
+        capital initial; else its name."""
+        sp = self.full.spaces[sid]
+        if sp.example_name:
+            return self.arg_name(sid)
+        if sp.example:
+            return self.renderer.inline(_cap(sp.example), f"space {sid}")
+        return self.name("space", sid)
+
+    def member_title(self, sid: str) -> str:
+        """A member's full name and condition as plain text (a ``title``)."""
+        sp = self.full.spaces[sid]
+        if not sp.hypothesis and not sp.hypothesis_phrase:
+            return self.plain("space", sid)
+        return f"{self.plain('space', sid)}: {plain_text(hypothesis_text(self.full, sid), f'space {sid}')}"
 
     def family_value_heading(self, v, root: str) -> Markup:
         """A family value as a heading, saying what it states, from the property's forms (linked):
@@ -1258,6 +1364,69 @@ class Site:
             return self.link("space", sid, root, text=self.space_subject(sid))
         return self.space_subject(sid)
 
+    # A member of a family stands for a class of spaces, but a space built from it is built from its
+    # example: where a space is an argument of a construction (a construction line, a sum or product
+    # in a study, a reason that names a factor), a member is named by its example's name.
+
+    def _example_name(self, sid: str) -> str | None:
+        sp = self.full.spaces.get(sid)
+        return sp.example_name if sp is not None and sp.family is not None and sp.example_name else None
+
+    def arg_subject(self, sid: str, initial: bool = False) -> Markup:
+        """A space as an argument of a construction, inside a sentence ("the two-point discrete
+        space"): a member's ``example_name``, else :meth:`space_subject`."""
+        ex = self._example_name(sid)
+        if ex is None:
+            return self.space_subject(sid, initial)
+        return self.renderer.inline(_cap(ex) if initial else ex, f"space {sid}")
+
+    def arg_subject_link(self, sid: str, root: str, initial: bool = False) -> Markup:
+        """:meth:`arg_subject`, linked to the space's page (a member's section of its family's page)."""
+        if sid in self.c.spaces:
+            return self.link("space", sid, root, text=self.arg_subject(sid, initial))
+        return self.arg_subject(sid, initial)
+
+    def arg_name(self, sid: str) -> Markup:
+        """A space as an argument of a construction in a formula ("Two-point discrete space ×
+        Sorgenfrey line"): a member's ``example_name`` without its article, with a capital initial;
+        else the space's name."""
+        ex = self._example_name(sid)
+        if ex is None:
+            return self.name("space", sid) if sid in self.c.spaces else self.full_name("space", sid)
+        return self.renderer.inline(_cap(re.sub(r"^(?:the|an?)\s+", "", ex)), f"space {sid}")
+
+    def construction_html(self, op: str, args, root: str, initial: bool = False) -> Markup:
+        """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
+        arguments named as arguments (:meth:`arg_subject_link`, or a nested expression), and the
+        operator's noun (between the article and "of") linked to its page: "the countable power of
+        the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence"."""
+        rec = self.full.operators[op]
+        parts = re.split(r"(\{arg\d+\})", rec.phrase_template())
+        out: list[Markup] = []
+
+        def inline(text: str) -> Markup:  # the renderer trims; the spaces between the parts are kept
+            lead, core, trail = re.fullmatch(r"(\s*)(.*?)(\s*)", text, re.S).groups()
+            return Markup("{}{}{}").format(lead, self.renderer.inline(core, f"operator {op}") if core else "", trail)
+
+        for chunk in parts:
+            m = re.fullmatch(r"\{arg(\d+)\}", chunk)
+            if m:
+                a = args[int(m.group(1)) - 1]
+                first = initial and not out
+                out.append(self.arg_subject_link(a, root, first) if isinstance(a, str)
+                           else self.expr_html(a, root, top=False, arg=True))
+                continue
+            if not chunk:
+                continue
+            text = _cap(chunk) if initial and not out else chunk
+            lm = re.fullmatch(r"((?:[Tt]he|[Aa]n?) )?(.+?)( of .*)", text, re.S) if not out else None
+            if lm and op in self.c.operators:
+                out.append(Markup("{}{}{}").format(
+                    lm.group(1) or "", self.link("operator", op, root, text=inline(lm.group(2))), inline(lm.group(3))))
+            else:
+                out.append(inline(text))
+        return Markup("").join(out)
+
     def _item(self, kind: str, rid: str, value: bool) -> tuple[Forms, bool, str, str]:
         """A literal for :meth:`predicates`: a property or side condition, with its value."""
         forms = self.full.conditions[rid].forms if kind == "condition" else self.forms(rid)
@@ -1369,7 +1538,7 @@ class Site:
         groups = self._step_groups(cell)
         if not groups:
             return Markup("by the theorem “{}”").format(self.full_name("theorem", d.theorem))
-        subject = lambda s: Markup("it") if s == cell.space else self.space_subject(s)  # noqa: E731
+        subject = lambda s: Markup("it") if s == cell.space else self.arg_subject(s)  # noqa: E731
         return Markup("because {}").format(self.clauses_html(groups, subject_html=subject))
 
     def how_text(self, cell: Cell, initial: bool = False) -> Markup:
@@ -1630,22 +1799,38 @@ class Site:
             return Markup(math_html(f" {TEX_INFIX[oid]} ".join(vars_), False, f"operator {oid}"))
         return Markup("{}({})").format(op.name, Markup(", ").join(_var(x) for x in vars_))
 
-    def expr_html(self, e: Expr, root: str, top: bool = True) -> Markup:
+    def construction_restates_name(self, sid: str) -> bool:
+        """Does a built space's name merely say its construction ("Countable power of the real line")?
+        Then a listing does not repeat the construction after the name."""
+        sp = self.c.spaces[sid]
+        words = re.sub(r"<[^>]+>", "", str(self.construction_html(sp.operator, sp.args, "")))
+
+        def norm(t: str) -> str:
+            return re.sub(r"\s+", " ", re.sub(r"^the\s+", "", html_unescape(t).strip().lower()))
+        return norm(words) == norm(re.sub(r"<[^>]+>", "", str(self.name("space", sid))))
+
+    def expr_html(self, e: Expr, root: str, top: bool = True, arg: bool = False) -> Markup:
+        """A witness expression: a space by its name, linked; an argument of a construction (``arg``)
+        by :meth:`arg_name` (a member by its example); sums and products infix ("A ⊔ B"), other
+        constructions in words (:meth:`construction_html`), bracketed when not ``top``."""
         if isinstance(e, str):
+            label = self.arg_name(e) if arg else None
             # a space this build does not list (an expected example) is named, not linked
-            return self.link("space", e, root) if e in self.c.spaces else self.full_name("space", e)
+            if e in self.c.spaces:
+                return self.link("space", e, root, text=label)
+            return label if label is not None else self.full_name("space", e)
         op, args = e
         if op in INFIX:
             parts = []
             for a in args:
                 if not isinstance(a, str) and a[0] == op and op in ASSOCIATIVE:
-                    parts.append(self.expr_html(a, root, top=True))  # sums and products are associative
+                    parts.append(self.expr_html(a, root, top=True, arg=True))  # sums and products are associative
                 else:
-                    parts.append(self.expr_html(a, root, top=False))
+                    parts.append(self.expr_html(a, root, top=False, arg=True))
             inner = Markup(f" {INFIX[op]} ").join(parts)
             return inner if top else Markup("({})").format(inner)
-        return Markup("{}({})").format(self.name("operator", op),
-                                       Markup(", ").join(self.expr_html(a, root) for a in args))
+        words = self.construction_html(op, args, root, initial=top)
+        return words if top else Markup("({})").format(words)
 
     def expr_text(self, e: Expr) -> Markup:
         """An expression without its links (for use as the text of one link), mathematics kept."""
@@ -2026,15 +2211,18 @@ class Site:
                 return Markup("{} {}").format(word, self.renderer.inline(table[rid].name, rid))
         return Markup("{}").format(rid)
 
+    def _family_value_says(self, v) -> Markup:
+        """What a family value says, of "the space" ("the space is not Hausdorff")."""
+        subject = Markup("the space")
+        if v.property is not None:
+            return self.predicate(v.property, v.value, subject=subject)
+        cond = self.full.conditions[v.condition]
+        return Markup("{} {}").format(subject, self.renderer.inline(cond.forms.predicate, f"condition {v.condition}"))
+
     def family_value_phrase(self, v) -> Markup:
         """What a family value says, of "the space" ("the space is not Hausdorff"), with the
         conditions it assumes ("when $X$ is infinite")."""
-        subject = Markup("the space")
-        if v.property is not None:
-            text = self.predicate(v.property, v.value, subject=subject)
-        else:
-            cond = self.full.conditions[v.condition]
-            text = Markup("{} {}").format(subject, self.renderer.inline(cond.forms.predicate, f"condition {v.condition}"))
+        text = self._family_value_says(v)
         if self.restated_condition(v) is not None:
             text = Markup("{}: the condition that {}").format(text, self.when_html(v.family, v.when))
         elif v.when:
@@ -2320,7 +2508,12 @@ class Site:
     @functools.cached_property
     def counts(self) -> dict[str, int]:
         """What the front page counts."""
+        members = sum(1 for sp in self.c.spaces.values() if sp.family is not None)
         return {"spaces": len(self.c.spaces), "properties": len(self.c.properties),
+                # the spaces with a page of their own, and the families (one page each, a row for
+                # each of their members)
+                "single_spaces": len(self.c.spaces) - members, "families": len(self.c.families),
+                "members": members, "space_pages": len(self.c.spaces) - members + len(self.c.families),
                 "main_properties": len(self.c.main_properties), "theorems": len(self.c.theorems),
                 "studies": len(self.c.slices), "constructions": len(self.c.operators),
                 "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
@@ -2362,7 +2555,8 @@ class Site:
     def similar_spaces(self, sid: str) -> list[tuple[str, list[tuple[str, str]]]]:
         """The spaces most like ``sid``: those whose values of the main properties differ from its
         values in at most ``SIMILAR_MAX_DIFF`` properties, fewest differences first (then in the
-        order of the spaces list), at most ``SIMILAR_MAX``; each with the differences, as (property,
+        order of the spaces list), at most one member of each family, at most ``SIMILAR_MAX``; each
+        with the differences, as (property,
         the other space's value)."""
         props = self.property_order
         mine = [self.cell[(sid, p)].value for p in props]
@@ -2375,7 +2569,17 @@ class Site:
             if len(diff) <= SIMILAR_MAX_DIFF:
                 out.append((len(diff), i, o, diff))
         out.sort(key=lambda x: (x[0], x[1]))
-        return [(o, d) for _, _, o, d in out[:SIMILAR_MAX]]
+        # one member of a family at most (the closest): its family's page compares the others
+        seen: set[str] = set()
+        picked = []
+        for _, _, o, d in out:
+            fam = self.c.spaces[o].family
+            if fam is not None:
+                if fam in seen:
+                    continue
+                seen.add(fam)
+            picked.append((o, d))
+        return picked[:SIMILAR_MAX]
 
     def difference_html(self, diff: list[tuple[str, str]], root: str) -> Markup:
         """How a space like another differs from it, from :meth:`similar_spaces`."""
@@ -2895,6 +3099,9 @@ class Site:
                        "verified": b in self.lean_listed,
                        "html": str(self.expr_html(b, root)),
                        "subject": str(self.space_subject_link(b, root))}
+            if self._example_name(b) is not None:
+                # in a sum or product of several basic examples, a member is named by its example
+                entry_b["arg"] = str(self.expr_html(b, root, arg=True))
             if b in s.conditional_spaces:
                 entry_b["conditional"] = True  # used only by conditional witnesses (never in a ZFC sum)
             bases.append(entry_b)

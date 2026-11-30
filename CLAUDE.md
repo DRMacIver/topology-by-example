@@ -325,7 +325,10 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   the check or the site), starting from `python -m topology_by_example.remaining` and `tools/new_space.py`, and
   promoted with `git mv` when complete (`content/README.md`, "Adding a space"); so are new families
   (`staging/families/<id>/`) and members of families. `property-groups.yaml` groups the
-  main properties that no study lists, for the grid and the properties index.
+  main properties that no study lists, for the grid and the properties index. `space-groups.yaml` names
+  groups of spaces (`{id, name, spaces}`, in reading order, basics first; an entry is a space or a family, which
+  stands for its members in `order`; a member is never listed alone, an entry at most once): they order and head the
+  grid's rows and the spaces index, and spaces in no group follow under "Other spaces". Ten groups at present.
 
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
   directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
@@ -337,7 +340,9 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   space). A **member** is a space with `family`, `hypothesis` (conditions under which its whole row
   holds), `witness` (Lean terms for the parameters; its Lean type is the family's space there) and `example`
   (the witness in words, for the reader), optionally `hypothesis_phrase` (the hypothesis in words, "$X$ is
-  countably infinite", linted, shown wherever its condition is) and `order` (its position among the family's
+  countably infinite", linted, shown wherever its condition is), `example_name` (the example space's name
+with its article, "the two-point discrete space", linted; the site names the member by it wherever it is an
+argument of a construction, and it heads the member's column on the family page) and `order` (its position among the family's
   members wherever they are listed, the grid included; smaller parameters first); it
   inherits as asserted values every family value its hypothesis implies (`content.inherited_values`),
   its own value files hold for the witness only (`content.witness_only`, `Cell.witness_only`), and the
@@ -472,13 +477,15 @@ or cell is expected or open, except a row that is open because a recorded open p
 labelled "not yet formalised", with a banner on every page. `... serve [--build] [--port N]` previews on
 127.0.0.1 (serving the checkout). **Families** have one page each (`families/<id>.html`: definition and
 description, the family's results `r-<id>`, the members' rows side by side with the differing properties marked,
-the family's values `v-<id>` with proofs, each headed by what it states (a value that restates its only condition,
+the family's values `v-<id>` with proofs, under two subheadings ("For every space of the family", "Under
+conditions"), each headed by what it states (a value that restates its only condition,
 whose family condition names that `property`, is headed by the property alone and introduced as the condition;
 legends say values are proved once for the family), then a section per member `m-<member>`
 leading with its condition, its `example` and how it differs from the other members, then everything a space page
-has, every id prefixed `m-<member>-`). A member is named by what its row covers ("Indiscrete space with at least
+has, every id prefixed `m-<member>-`), with an "On this page" list of these sections and the members. A member is named by what its row covers ("Indiscrete space with at least
 two points"), its familiar example's name an alias; members have no page, and every link to a member (or its values and results) goes to its section
-(`Site.href`, `Site.anchor`). The grid has a heading row per family above its members, the spaces list gives the
+(`Site.href`, `Site.anchor`). The grid's rows and the spaces index are in the groups of `space-groups.yaml` (a heading row per group that
+folds it, a section per group), the grid has a heading row per family above its members, the spaces list gives the
 family once with its members beneath, and search finds both. Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
 cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
@@ -492,7 +499,11 @@ references sit with its proof). The Lean library `lean/TopologyByExample/**` (ex
 `lean/` (one per module: docstrings as prose, each declaration with an anchor, its statement highlighted at build time
 with Pygments and its proof collapsed); every space, theorem, proof, property, construction and slice has a **"See it
 in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
-`Generated/ContentCheck.lean`. The build fails if a declaration the content names is missing. Reader-facing pages
+`Generated/ContentCheck.lean`. A built space's construction line, the spaces list and a study's sums and products
+say the construction in words: the operator's `phrase` (`"the product of {arg1} and {arg2}"`; default "the <name> of
+..."), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
+`example_name` linked to the member's section (in a formula, without its article: "Discrete space $\mathbb{N}$ ×
+..."). The build fails if a declaration the content names is missing. Reader-facing pages
 other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
 the real-content build runs the prose lint (`SiteConfig.lint`).
 
@@ -510,14 +521,15 @@ Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden
 `<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
 operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
 `content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
-(from the content), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
+(from the content; the spaces line distinguishes the grid's rows from the pages they are on: one per space that is
+not a member, one per family), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
 show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
 control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
 a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most
 `SIMILAR_MAX`, differing in at most `SIMILAR_MAX_DIFF` main properties, with the differences in words); on a property
 page, examples of spaces with and without it (`property_examples`, those proved directly first) before the full
-table, and its theorems grouped by kind; previous/next between studies. **Listings** (spaces: defined directly, then
-built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
+table, and its theorems grouped by kind; previous/next between studies. **Listings** (spaces: by the groups of `space-groups.yaml`, else
+defined directly, then built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
 filter box (`.list-filter`, items `data-filter`, groups `data-filter-group`) that shows everything without a script.
 A group longer than `LIST_SECTIONS_MIN` (40) falls into sections: the spaces alphabetically by plain name (with a line
 of letters to jump to; a family is one entry, under its own name, with its members beneath:

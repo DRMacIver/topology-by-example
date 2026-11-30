@@ -17,6 +17,17 @@
 </div>
 
 {% set ms = site.members(rid) %}
+{# a long page: what is on it, in order #}
+<nav class="page-contents" aria-label="On this page">
+  <h2 class="page-contents-h">On this page</h2>
+  <ul>
+    {% if f.results %}<li><a href="#results-h">Results</a> <span class="group-count">{{ f.results|length }}</span></li>{% endif %}
+    <li><a href="#members-h">The spaces of the family in the grid</a></li>
+    {% if f.values %}<li><a href="#values-h">Proved for the whole family</a> <span class="group-count">{{ site.family_values(rid)|length }}</span></li>{% endif %}
+    {% for sid in ms %}<li><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a></li>{% endfor %}
+  </ul>
+</nav>
+
 {% if f.results %}
 <section aria-labelledby="results-h">
   <h2 id="results-h">Results</h2>
@@ -36,12 +47,12 @@
 
 <section aria-labelledby="members-h">
   <h2 id="members-h">The spaces of the family in the grid</h2>
-  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Rows where they differ are marked.</p>
+  <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Each column is headed by an example of the spaces it stands for; its section below names them and states its condition. Rows where they differ are marked.</p>
   {{ m.legend(family=true) }}
   <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
   <table class="detail family-members">
     <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
-    <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col"><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a> <span class="member-condition">{{ site.hypothesis_html(sid, root) }}</span></th>{% endfor %}</tr></thead>
+    <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col" title="{{ site.member_title(sid) }}"><a href="#{{ site.anchor(sid) }}">{{ site.member_label(sid) }}</a></th>{% endfor %}</tr></thead>
     <tbody>
     {% for p, cells, differs in site.family_members_table(rid) %}
       <tr{% if differs %} class="differs"{% endif %}><th scope="row">{{ site.link("property", p, root) }}{% if differs %} <span class="differs-mark">(differs)</span>{% endif %}</th>
@@ -56,13 +67,18 @@
 <section aria-labelledby="values-h">
   <h2 id="values-h">Proved for the whole family</h2>
   <p>Each of these holds for every space of the family, or for every one that satisfies the condition stated; the spaces above take their values from here.</p>
-  {% for v in site.family_values(rid) %}{% set a = site.family_value_anchor(v.id) %}
+  {% for heading, vs in site.family_values_grouped(rid) %}
+  <section aria-labelledby="values-{{ loop.index }}-h">
+  <h3 id="values-{{ loop.index }}-h">{{ heading }}</h3>
+  {% for v in vs %}{% set a = site.family_value_anchor(v.id) %}
   <section class="cell-detail" id="{{ a }}" aria-labelledby="{{ a }}-h">
-    <h3 id="{{ a }}-h">{{ site.family_value_heading(v, root) }} {{ site.draft_html(v.status) }}</h3>
-    {% if site.restated_condition(v) %}<p class="how">The condition that {{ site.when_html(rid, v.when) }}, restated as a property of the space.</p>{% endif %}
+    <h4 id="{{ a }}-h">{{ site.family_value_heading(v, root) }} {{ site.draft_html(v.status) }}</h4>
+    {% if site.restated_condition(v) %}<p class="how">{{ site.restated_html(v) }}</p>{% endif %}
     {% if site.lean_href("family-value", v.key, root) %}<p class="how">{{ site.see_lean("family-value", v.key, root) }}</p>{% endif %}
-    <div class="prose">{{ site.body(v.body, v.path, root, shift=2) }}</div>
+    <div class="prose">{{ site.body(v.body, v.path, root, shift=3) }}</div>
     {{ m.proof_references(v) }}
+  </section>
+  {% endfor %}
   </section>
   {% endfor %}
 </section>

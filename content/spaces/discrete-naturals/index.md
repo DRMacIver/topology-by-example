@@ -7,6 +7,7 @@ hypothesis_phrase: "$X$ is countably infinite"
 order: 1
 witness: {X: ℕ}
 example: "the natural numbers $\\mathbb{N}$"
+example_name: 'the discrete space $\mathbb{N}$'
 cross_ids:
   steen-seebach: [2]
   pi-base: S000002

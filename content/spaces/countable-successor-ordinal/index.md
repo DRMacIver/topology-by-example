@@ -11,6 +11,7 @@ witness_proofs:
   above-omega: TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one
   successor: TopologyByExample.OrdinalSpace.not_isSuccLimit_omega0_add_one
 example: '$\omega + 1$, the space $[0, \omega]$ of a convergent sequence with its limit'
+example_name: 'the ordinal space $[0, \omega]$'
 cross_ids:
   steen-seebach: [23, 41]
   pi-base: [S000020, S000034]

@@ -30,7 +30,7 @@
 <dl class="facts">
   {% if member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>
   {% if sp.example %}<div><dt>Example</dt><dd>{{ site.renderer.inline(sp.example, rid) }}</dd></div>{% endif %}{% endif %}
-  {% if sp.operator %}<div><dt>Construction</dt><dd>{{ site.link("operator", sp.operator, root) }} of {% for a in sp.args %}{{ site.link("space", a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}: {{ site.expr_html((sp.operator, sp.args), root) }}</dd></div>{% endif %}
+  {% if sp.operator %}<div><dt>Construction</dt><dd>{{ site.construction_html(sp.operator, sp.args, root, initial=true) }}</dd></div>{% endif %}
   {% if sp.requires %}<div><dt>Assumes</dt><dd>{% for a in sp.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 {% endif %}
@@ -102,10 +102,10 @@
       <p class="how">Follows from the theorem “{{ site.link("theorem", t.id, root) }}”{{ site.draft_html(t.status) }}, applied to:</p>
       <ul class="premises">
       {% for subj, cid in site.step_conditions(cell) %}
-        <li>{{ site.condition_html(subj, cid, "this space" if subj == rid else site.space_subject_link(subj, root)) }} {{ site.draft_html(site.condition_status(subj, cid)) }} <span class="muted">({% if site.condition_recorded(subj, cid) %}proved directly{% elif site.condition_from_family(subj, cid) %}proved for the family{% else %}by its construction{% endif %})</span></li>
+        <li>{{ site.condition_html(subj, cid, "this space" if subj == rid else site.arg_subject_link(subj, root)) }} {{ site.draft_html(site.condition_status(subj, cid)) }} <span class="muted">({% if site.condition_recorded(subj, cid) %}proved directly{% elif site.condition_from_family(subj, cid) %}proved for the family{% else %}by its construction{% endif %})</span></li>
       {% endfor %}
       {% for subj, q, val in d.premises|unique %}{% set pc = site.cell[(subj, q)] %}
-        <li>{% if subj == rid %}<a href="#{{ A('p-' ~ q) }}">{{ site.predicate(q, val, subject="this space") }}</a>{% else %}{{ site.space_subject_link(subj, root) }} <a href="{{ root }}{{ site.href('space', subj, 'p-' ~ q) }}">{{ site.predicate(q, val, subject="") }}</a>{% endif %} {{ site.draft_html(pc.status) }} <span class="muted">({{ site.how_text(pc) }})</span></li>
+        <li>{% if subj == rid %}<a href="#{{ A('p-' ~ q) }}">{{ site.predicate(q, val, subject="this space") }}</a>{% else %}{{ site.arg_subject_link(subj, root) }} <a href="{{ root }}{{ site.href('space', subj, 'p-' ~ q) }}">{{ site.predicate(q, val, subject="") }}</a>{% endif %} {{ site.draft_html(pc.status) }} <span class="muted">({{ site.how_text(pc) }})</span></li>
       {% endfor %}
       </ul>
     {% endif %}

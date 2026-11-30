@@ -6,6 +6,7 @@ hypothesis: [nontrivial]
 hypothesis_phrase: "$X$ has at least two points"
 order: 1
 example: "the two-point set $\\{0, 1\\}$"
+example_name: "the two-point indiscrete space"
 witness: {X: WithTopology Bool ⊤}
 cross_ids:
   steen-seebach: [4]
