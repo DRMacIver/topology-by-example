@@ -44,9 +44,11 @@ $N(n, A)/n + N(n, \mathbb{N} \setminus A)/n = 1$ for $n \ge 1$.
 The space is [countable](countable.md) and [almost discrete](almost-discrete.md),
 with $p$ its only non-isolated point. It is [totally separated](totally-separated.md),
 since the points other than $p$ are clopen, but
-[not extremally disconnected](extremally-disconnected.md). Every infinite set has
-an infinite subset of density zero, which is closed and discrete, so
-[every compact subset is finite](anticompact.md); since
+[not extremally disconnected](extremally-disconnected.md). Every infinite set of
+points other than $p$ has an infinite subset of density zero, which is closed and
+discrete, so [every compact subset is finite](anticompact.md). Every point is closed
+(a set containing $p$ is closed, and the other points are clopen), so the space is
+T₁, and since
 [anticompact T₁ spaces are sequentially discrete](../../theorems/anticompact-t1-implies-sequentially-discrete.md),
 no sequence of points other than $p$ converges to $p$, although $p$ lies in the
 closure of the other points.

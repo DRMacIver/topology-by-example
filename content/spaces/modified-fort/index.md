@@ -23,22 +23,25 @@ point and all but finitely many points of $N$, and then so does the union; an in
 open sets either lies in $N$ or contains a new point, and then both sets contain a new point, so
 each misses only finitely many points of $N$, and so does the intersection.
 
-Here $N = \mathbb{R}$, the real line as a set.
+Here $N = \mathbb{R}$, the real line as a set. The proofs on this page use only that $N$ is
+uncountable, so everything established here holds equally for the modified Fort space on any
+uncountable set $N$.
 
 ## Description
 
-Every point of $\mathbb{R}$ is isolated, and each new point $\infty_i$ has as neighbourhoods the
-sets containing it and all but finitely many reals. So the subspace $\mathbb{R} \cup \{\infty_i\}$
-is the [uncountable Fort space](../fort-uncountable/index.md), and
-[the whole space is two copies of it glued along $\mathbb{R}$](results/fort-subspace.md).
+Every point of $N$ is isolated, and each new point $\infty_i$ has as neighbourhoods the sets
+containing it and all but finitely many points of $N$. So
+[each subspace $N \cup \{\infty_i\}$ is the Fort space on $N$](results/fort-subspace.md), for
+$N = \mathbb{R}$ the [uncountable Fort space](../fort-uncountable/index.md), and the whole space is
+two copies of it glued along $N$.
 
 The space is [compact](compact.md), [T₁](t1.md) and [scattered](scattered.md), but the two new
 points [have no disjoint neighbourhoods](results/no-disjoint-neighbourhoods.md), so it is not
 Hausdorff. Indeed [every injective sequence converges to both of them](results/injective-sequences-converge.md).
 The space is [Fréchet–Urysohn](frechet-urysohn.md) without being first countable, since the new
-points have [no countable neighbourhood base](first-countable.md). Every regular open set
-containing one new point contains the other, so the space is
-[not semiregular](semiregular.md). It is
+points have [no countable neighbourhood base](first-countable.md). [Every regular open set
+containing one new point contains the other](semiregular.md), so the space is
+not semiregular. It is
 [not extremally disconnected](extremally-disconnected.md), and the uncountably many isolated
-points show that it does
+points of $N$ show that it does
 [not satisfy the countable chain condition](countable-chain-condition.md).

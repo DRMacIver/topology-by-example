@@ -43,8 +43,9 @@ A path can therefore run off to infinity in finite time, and
 the space is [locally path connected](locally-path-connected.md).
 
 The closures of two distinct points are the points themselves, so the space is
-[not ultraconnected](ultraconnected.md), and, being hyperconnected and so strongly
-connected, it is not normal, since
+[not ultraconnected](ultraconnected.md). Being hyperconnected, it is strongly connected, since
+[hyperconnected spaces are strongly connected](../../theorems/hyperconnected-implies-strongly-connected.md),
+so it is not normal, since
 [normal strongly connected spaces are ultraconnected](../../theorems/normal-strongly-connected-implies-ultraconnected.md).
 The space is the union of the closed sets $[-n, n]$, none of which contains a
 nonempty open set, so it is [not of second category](second-category.md).

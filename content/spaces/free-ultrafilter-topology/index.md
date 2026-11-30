@@ -37,8 +37,8 @@ So the nonempty open sets are exactly the members of $F$, the neighbourhoods
 of a point $x$ are the members of $F$ that contain $x$, and the closed sets are
 $\mathbb{N}$ and the sets not in $F$.
 
-The space depends on the choice of $F$. Every statement on this page holds for
-every free ultrafilter $F$.
+The topology is defined from $F$, but every statement on this page holds for every free
+ultrafilter $F$.
 
 ## Description
 

@@ -40,8 +40,8 @@ $C \subseteq X$ whose trace $C \cap \mathbb{N}$ is not in $F$ is closed: its
 complement has trace $\mathbb{N} \setminus (C \cap \mathbb{N})$, which is in
 $F$.
 
-The space depends on the choice of $F$. Every statement on this page holds for
-every free ultrafilter $F$.
+The topology is defined from $F$, but every statement on this page holds for every free
+ultrafilter $F$.
 
 ## Description
 
@@ -53,7 +53,8 @@ formed by the principal ultrafilters and the single free ultrafilter $F$
 [totally separated](totally-separated.md) and
 [extremally disconnected](extremally-disconnected.md), and
 [every compact subset is finite](anticompact.md), so it is
-[not weakly locally compact](weakly-locally-compact.md) at $p$. Since
+[not weakly locally compact](weakly-locally-compact.md) at $p$. It is Hausdorff, since
+[totally separated spaces are Hausdorff](../../theorems/totally-separated-implies-t2.md), and
 [extremally disconnected Hausdorff spaces are sequentially discrete](../../theorems/extremally-disconnected-t2-implies-sequentially-discrete.md),
-no sequence of natural numbers converges to $p$, although $p$ lies in the
+so no sequence of natural numbers converges to $p$, although $p$ lies in the
 closure of $\mathbb{N}$.

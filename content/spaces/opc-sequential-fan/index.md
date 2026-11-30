@@ -15,7 +15,7 @@ lean:
 forms:
   subject: the one-point compactification of the sequential fan
 references:
-  - {source: steen-seebach-2e, locator: "Example 99, pp. 118–119", note: 'as the lattice points with two ideal points $x$ and $y$; the book also says that the space is not semiregular and that neither ideal point has a countable neighbourhood base, but the point at infinity has one'}
+  - {source: steen-seebach-2e, locator: "Example 99, pp. 118–119", note: 'as the lattice points with two ideal points $x$ and $y$; the book also says that neither ideal point has a countable neighbourhood base, but the point at infinity has one; its charts mark the space not semiregular in the book''s sense, which includes Hausdorff'}
 ---
 ## Definition
 
@@ -40,9 +40,11 @@ The space $X^*$ is [compact](../../theorems/one-point-compactification-compact.m
 [countable](../../theorems/one-point-compactification-countable.md) and
 [T₁](../../theorems/one-point-compactification-t1.md), and it is
 [semiregular](semiregular.md). It is not Hausdorff, since
-[a one-point compactification is Hausdorff exactly when the space is Hausdorff and weakly locally compact](../../theorems/one-point-compactification-t2.md)
-and no neighbourhood of $v$ in $X$ is compact: concretely, every neighbourhood of
-$\infty$ contains whole spines, which meet every neighbourhood of $v$. Being compact and
+[a one-point compactification is Hausdorff exactly when the space is Hausdorff and weakly locally compact](../../theorems/one-point-compactification-t2.md),
+and no neighbourhood of $v$ in $X$ is compact: a neighbourhood of $v$ meets every spine,
+while [a compact subset of $X$ meets only finitely many spines](../sequential-fan/results/compact-sets.md).
+Concretely, every neighbourhood of $\infty$ contains whole spines, which meet every
+neighbourhood of $v$. Being compact and
 countable, it is sequentially compact, by the theorem that
 [compact countable spaces are sequentially compact](../../theorems/compact-countable-implies-sequentially-compact.md).
 The point $\infty$ has a countable neighbourhood base, but $v$ does not, since the
@@ -52,5 +54,6 @@ open in $X^*$.
 The same space is
 [the one-point compactification of the metric fan](results/metric-fan.md): there the
 point at infinity has the neighbourhoods that $v$ has here, and the vertex of the metric
-fan those of $\infty$. So the two fans, which are not homeomorphic, have homeomorphic
-one-point compactifications.
+fan those of $\infty$. So the two fans, which are not homeomorphic (the metric fan is first countable, since
+[metrizable spaces are first countable](../../theorems/metrizable-implies-first-countable.md),
+and the sequential fan is not), have homeomorphic one-point compactifications.

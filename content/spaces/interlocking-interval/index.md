@@ -50,6 +50,7 @@ neighbourhood of a suitable point $x \ne a$. So the theorem that
 needs its T₁ hypothesis.
 
 The closures of $\{\tfrac32\}$ and $\{\tfrac52\}$ are disjoint, so the space is
-[not ultraconnected](ultraconnected.md), and, being hyperconnected and so strongly
-connected, it is not normal, since
+[not ultraconnected](ultraconnected.md). Being hyperconnected, it is strongly connected, since
+[hyperconnected spaces are strongly connected](../../theorems/hyperconnected-implies-strongly-connected.md),
+so it is not normal, since
 [normal strongly connected spaces are ultraconnected](../../theorems/normal-strongly-connected-implies-ultraconnected.md).

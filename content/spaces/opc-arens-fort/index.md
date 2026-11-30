@@ -35,7 +35,8 @@ The space $X^*$ is [compact](../../theorems/one-point-compactification-compact.m
 [T₁](../../theorems/one-point-compactification-t1.md), since $X$ is. It is not
 Hausdorff, since
 [a one-point compactification is Hausdorff exactly when the space is Hausdorff and weakly locally compact](../../theorems/one-point-compactification-t2.md),
-and $p$ has no compact neighbourhood in $X$. Concretely, $p$ and $\infty$ have no
+and $p$ has no compact neighbourhood in $X$, since its neighbourhoods are infinite and
+[every compact subset of $X$ is finite](results/compact-sets-finite.md). Concretely, $p$ and $\infty$ have no
 disjoint neighbourhoods: a neighbourhood of $\infty$ omits only finitely many points of
 $X$, while a neighbourhood of $p$ is infinite.
 

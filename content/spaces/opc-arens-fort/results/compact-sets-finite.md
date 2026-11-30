@@ -25,5 +25,5 @@ meets $K \setminus \{p\}$ in a finite set, so $D = K \setminus \{p\}$ is finite 
 first paragraph, and so is $K = D \cup (K \cap \{p\})$. $\blacksquare$
 
 So the open sets of $X^*$ containing $\infty$ are exactly the sets
-$\{\infty\} \cup (X \setminus F)$ with $F$ a finite subset of $X$: a finite subset of the
-Hausdorff space $X$ is closed and compact.
+$\{\infty\} \cup (X \setminus F)$ with $F$ a finite subset of $X$: a finite subset of $X$ is
+compact, and closed since $X$ is [Hausdorff](../../arens-fort-space/t2.md).
