@@ -19,5 +19,3 @@ too. The sets $A$ and $B$ cover $\mathbb{Z} \setminus \{n\}$, each
 meets it (in $n - 1$ and $n + 1$ respectively), and $A \cap B$ is empty or $\{n\}$, which does not
 meet $\mathbb{Z} \setminus \{n\}$. So $\mathbb{Z} \setminus \{n\}$ is not connected.
 $\blacksquare$
-
-So the space is connected and every point disconnects it, as in the real line.

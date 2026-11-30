@@ -31,8 +31,8 @@ The space is [connected](connected.md): a set that is both open and closed conta
 neighbours of each of its points. It is therefore path connected, since it is
 [Alexandrov](alexandrov.md) and
 [connected locally path connected spaces are path connected](../../theorems/connected-locally-path-connected-implies-path-connected.md).
-As in the real line, [every point is a cut point](results/cut-points.md): removing it leaves a
-space that is not connected. Yet the space is [scattered](scattered.md), every nonempty subset
+A point of a connected space is a *cut point* if removing it leaves a subspace that is not
+connected, and [every point of the Khalimsky line is a cut point](results/cut-points.md). Yet the space is [scattered](scattered.md), every nonempty subset
 having an isolated point. So a connected space with more than one point can be scattered.
 
 Every point has a finite smallest neighbourhood, and the space is

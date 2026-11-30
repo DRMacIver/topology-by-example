@@ -32,11 +32,12 @@ numbers.
 
 Every point other than the excluded point is isolated, so the space has continuum many isolated
 points and is [not separable](../../theorems/sum-separable.md); it does not even satisfy the
-[countable chain condition](../../theorems/sum-countable-chain-condition.md). Yet the only open
-set containing the excluded point is the whole of $E$, so any open cover has a member containing
-$E$ and the space is [compact](../../theorems/sum-compact.md). The subspace obtained by removing
-the excluded point is discrete and uncountable, so it is not Lindelöf. A compact space can
-therefore have an open subspace that is not Lindelöf.
+[countable chain condition](../../theorems/sum-countable-chain-condition.md). Yet every open set
+containing the excluded point $p$ contains all of $E$, so any open cover has a member containing
+$E$, and finitely many further members cover the two points of $D$: the space is
+[compact](../../theorems/sum-compact.md). Removing $p$ leaves an open subspace, $\mathbb{R} \sqcup D$,
+that is discrete and uncountable, and it is not Lindelöf, since its cover by singletons has no
+countable subcover. A compact space can therefore have an open subspace that is not Lindelöf.
 
 The space is [T₀](../../theorems/sum-t0.md) but [not T₁](../../theorems/sum-t1.md), since the
 closure of an isolated point $x$ of $E$ is $\{x, p\}$. It is

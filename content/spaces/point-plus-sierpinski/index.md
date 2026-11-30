@@ -33,5 +33,6 @@ disconnected without being connected or discrete. It is
 [scattered](../../theorems/sum-scattered.md) and
 [normal](../../theorems/sum-normal.md), but
 [not semiregular](../../theorems/sum-semiregular.md). A set is *regular open* if it is the
-interior of its closure. The only nonempty regular open set meeting the Sierpiński summand is
-$\{0, 1\}$, so no regular open set containing $1$ lies inside the neighbourhood $\{1\}$ of $1$.
+interior of its closure. The closure of an open set containing $1$ contains $0$, so the
+regular open sets containing $1$ are $\{0, 1\}$ and $X$, and neither lies inside the
+neighbourhood $\{1\}$ of $1$.

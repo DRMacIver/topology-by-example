@@ -37,8 +37,9 @@ classical space is $N \times Y$ with $Y$ the interval $(0, 1)$ with the indiscre
 The open sets form a chain, and every nonempty open set contains the first block
 $\{0\} \times Y$, so the space is [hyperconnected](../../theorems/product-hyperconnected.md),
 [path connected](../../theorems/product-path-connected.md) and
-[locally path connected](../../theorems/product-locally-path-connected.md). Dually, every nonempty
-closed set is a union of a final segment of blocks and so meets every other: the space is
+[locally path connected](../../theorems/product-locally-path-connected.md). Dually, the nonempty
+closed sets are the whole space and the complements $\{n + 1, n + 2, \dots\} \times Y$ of the
+open sets, so any two of them meet: the space is
 [ultraconnected](../../theorems/product-ultraconnected.md), and so normal, and even
 [completely normal](../../theorems/product-indiscrete-completely-normal.md). It is
 [not T₀](../../theorems/product-t0.md) and [not regular](../../theorems/product-regular.md).
@@ -47,7 +48,8 @@ The space has only countably many open sets, so it is
 [second countable](../../theorems/product-second-countable.md). The open sets
 $\{0, \dots, n\} \times Y$ cover it with no finite subcover, so it is not compact; it is even
 [not countably paracompact](../../theorems/product-indiscrete-countably-paracompact.md). Yet each of
-these open sets is compact, so the space is
+these open sets is compact, since an open set meeting its last block $\{n\} \times Y$ contains
+it entirely, so the space is
 [weakly locally compact](../../theorems/product-weakly-locally-compact.md), and every nonempty set
 has an accumulation point, so it is
 [limit point compact](../../theorems/product-indiscrete-limit-point-compact.md).

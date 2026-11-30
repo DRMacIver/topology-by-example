@@ -23,5 +23,6 @@ The square is [compact](../../theorems/product-compact.md) and
 [T₁](../../theorems/product-t1.md), as a product of compact T₁ spaces. Every neighbourhood of the
 corner $(\infty, \infty)$ contains a product of two dense sets, so it is dense as well. Hence the
 only regular open set containing $(\infty, \infty)$ is the whole space, and the square is
-[not semiregular](semiregular.md). The square is countable but, like $\mathbb{Q}^*$, not first
-countable.
+[not semiregular](semiregular.md). The square has only countably many points, as $\mathbb{Q}^*$ has, but
+like $\mathbb{Q}^*$ it is
+[not first countable](../../theorems/product-first-countable-first-factor.md).

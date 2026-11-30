@@ -19,7 +19,9 @@ $\{0, 1, 2\}$. It is the [open extension](../../operators/open-extension.md) of 
 ## Description
 
 As with the [closed extension](../indiscrete-pair-closed-extension/index.md) of the same space,
-the open sets form a chain, so the space is hereditarily connected and hence completely normal.
+the open sets form a chain, so the space is
+[hereditarily connected](../../theorems/open-extension-hereditarily-connected.md), every subset
+being connected, and it is [completely normal](../../theorems/open-extension-completely-normal.md).
 Every point other than $2$ lies in every nonempty open set, so the space is
 [hyperconnected](../../theorems/open-extension-hyperconnected.md). Its closed sets are $\emptyset$,
 $\{2\}$ and the whole space, so any two nonempty closed sets meet at $2$ and the space is
