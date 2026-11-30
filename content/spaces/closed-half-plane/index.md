@@ -25,10 +25,15 @@ the [Euclidean plane](../plane/index.md):
 
 ## Description
 
-The half-plane is the local model of a surface with boundary: a point $(x, 0)$ of
-the boundary line has neighbourhoods that are half-discs. Its factors are
-completely metrizable, σ-compact, weakly locally compact, path connected and
-locally path connected, and each of these passes to the product, since
+The half-plane is the local model of a surface with boundary. In $H$, a point
+$(x, 0)$ of the boundary line has the half-discs
+$\{(u, v) : (u - x)^2 + v^2 < r^2, \ v \ge 0\}$, $r > 0$, as a base of
+neighbourhoods: they are the traces on $H$ of the open discs about $(x, 0)$, and
+the topology of the [plane](../plane/index.md) is that of the Euclidean metric.
+
+The factors of $\mathbb{R} \times [0, 1)$ are completely metrizable, σ-compact,
+weakly locally compact, path connected and locally path connected, and each of
+these passes to the product, since
 [a product of two nonempty spaces is completely metrizable iff both factors are](../../theorems/product-completely-metrizable.md),
 and likewise for
 [σ-compactness](../../theorems/product-sigma-compact.md),

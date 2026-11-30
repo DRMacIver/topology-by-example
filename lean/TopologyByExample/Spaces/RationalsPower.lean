@@ -19,7 +19,9 @@ shown on its page:
 * `TopologyByExample.RationalsPower.nonempty_homeomorph_prod`: it is homeomorphic to its square.
 
 The homeomorphism splits a sequence into its terms of even and of odd index; it works for the
-countable power of any space (`TopologyByExample.RationalsPower.piNatHomeomorphProd`).
+countable power of any space (`TopologyByExample.RationalsPower.piNatHomeomorphProd`). The general
+statement, that the countable power of any space is homeomorphic to its square and to its own
+countable power, is `TopologyByExample.RationalsPower.nonempty_homeomorph_prod_and_pi`.
 
 This file was written by Claude (Anthropic's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
@@ -36,6 +38,17 @@ pair of its terms of even index and of odd index. -/
 def piNatHomeomorphProd (X : Type*) [TopologicalSpace X] : (ℕ → X) ≃ₜ (ℕ → X) × (ℕ → X) :=
   (Homeomorph.piCongrLeft (Y := fun _ ↦ X) Equiv.natSumNatEquivNat.symm).trans
     Homeomorph.sumArrowHomeomorphProdArrow
+
+/-- The countable power of any space is homeomorphic to its own countable power, through the
+pairing bijection `ℕ × ℕ ≃ ℕ`. -/
+def piNatHomeomorphPiNat (X : Type*) [TopologicalSpace X] : (ℕ → X) ≃ₜ (ℕ → ℕ → X) :=
+  (Homeomorph.piCongrLeft (Y := fun _ ↦ X) Nat.pairEquiv.symm).trans Homeomorph.piCurry
+
+/-- The countable power of any space is homeomorphic to its square and to its own countable
+power. -/
+theorem nonempty_homeomorph_prod_and_pi (X : Type*) [TopologicalSpace X] :
+    Nonempty ((ℕ → X) ≃ₜ (ℕ → X) × (ℕ → X)) ∧ Nonempty ((ℕ → X) ≃ₜ (ℕ → ℕ → X)) :=
+  ⟨⟨piNatHomeomorphProd X⟩, ⟨piNatHomeomorphPiNat X⟩⟩
 
 /-- The countable power `ℕ → ℚ` of the rationals is homeomorphic to its square. -/
 theorem nonempty_homeomorph_prod : Nonempty ((ℕ → ℚ) ≃ₜ (ℕ → ℚ) × (ℕ → ℚ)) :=

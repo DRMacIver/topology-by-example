@@ -1812,7 +1812,7 @@ assert_standard_axioms Topology.IsUpper.eq_of_continuous
 -- Result right-order-topologies/closed-rays-compact: Closed rays are compact
 noncomputable example := @Topology.IsUpper.isCompact_Ici
 assert_standard_axioms Topology.IsUpper.isCompact_Ici
--- Result right-order-topologies/compact-iff: Compact if and only if there is a least element
+-- Result right-order-topologies/compact-iff: Compact if and only if empty or with a least element
 noncomputable example := @Topology.IsUpper.compactSpace_iff
 assert_standard_axioms Topology.IsUpper.compactSpace_iff
 -- Result right-order-topologies/countably-compact-iff: When the space is countably compact
@@ -2999,6 +2999,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((SigmaCompactSpace (ℕ → X)) → (CompactSpace X)) ∧ ((CompactSpace X) → (SigmaCompactSpace (ℕ → X))) :=
     ⟨TopologyByExample.sigmaCompactSpace_pi_nat_iff.1, TopologyByExample.sigmaCompactSpace_pi_nat_iff.2⟩
+-- countable-power-square-and-power: A countable power is homeomorphic to its square and to its own countable power
+noncomputable example := @TopologyByExample.RationalsPower.nonempty_homeomorph_prod_and_pi
+assert_standard_axioms TopologyByExample.RationalsPower.nonempty_homeomorph_prod_and_pi
 -- countable-power-strongly-connected: A countable power is strongly connected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (TopologyByExample.StronglyConnectedSpace (ℕ → X)) ↔ (TopologyByExample.StronglyConnectedSpace X) :=

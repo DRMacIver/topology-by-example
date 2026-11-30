@@ -13,9 +13,11 @@ For any points $x, y \in S^2$, the subspace $S^2 \setminus \{x, y\}$ is connecte
 
 Let $h$ be a homeomorphism of $S^2 \setminus \{x\}$ onto $\mathbb{R}^2$
 (stereographic projection from $x$). If $y = x$, then $S^2 \setminus \{x, y\}$ is
-the image of $\mathbb{R}^2$ under $h^{-1}$, which is path connected. Otherwise
+the image of $\mathbb{R}^2$ under $h^{-1}$, which is path connected, and so
+connected, since
+[path connected spaces are connected](../../../theorems/path-connected-implies-connected.md). Otherwise
 $S^2 \setminus \{x, y\}$ is the image under $h^{-1}$ of $\mathbb{R}^2 \setminus \{w\}$,
 where $w = h(y)$. The set $\mathbb{R}^2 \setminus \{w\}$ is
 [path connected](../../plane/results/punctured-plane-path-connected.md), so its
-image under the continuous map $h^{-1}$ is path connected, and a path connected set
-is connected. $\blacksquare$
+image under the continuous map $h^{-1}$ is path connected, and
+[path connected spaces are connected](../../../theorems/path-connected-implies-connected.md). $\blacksquare$
