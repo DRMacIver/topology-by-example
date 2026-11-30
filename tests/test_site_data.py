@@ -384,7 +384,7 @@ def test_general_theorems_and_conditions_on_pages(built):
     plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
     assert '<a href="#p-compact">Because the Sorgenfrey line is not compact</a>' in plane
     line = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
-    assert '<a href="#p-countable-chain-condition">because it is hereditarily Lindelöf</a>' in line
+    assert '<a href="#p-countable-chain-condition">because it is separable</a>' in line
     for p in [*built.out.glob("spaces/*.html"), *built.out.glob("properties/*.html"), built.out / "errata.html"]:
         assert "ollows from theorems" not in p.read_text(encoding="utf-8"), p.name
     nyikos = (built.out / "problems" / "nyikos-problem-1.html").read_text(encoding="utf-8")
