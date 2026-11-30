@@ -24,7 +24,7 @@ This study considers nine separation properties together:
 [completely regular](../properties/completely-regular.md),
 [normal](../properties/normal.md),
 [completely normal](../properties/completely-normal.md) and
-[perfectly normal](../properties/perfectly-normal.md). The study determines which of the $2^9 = 512$ combinations of these
+[perfectly normal](../properties/perfectly-normal.md). This study determines which of the $2^9 = 512$ combinations of these
 properties occur in a topological space.
 
 ## The implications
@@ -90,7 +90,6 @@ way from the combinations of the following ten spaces:
   completely regular, normal, completely normal and perfectly normal, but not
   T₀, T₁, Hausdorff or Urysohn.
 
-Each space page proves the values stated for it. None of the ten can be
-omitted: the one-point space is the only one with all nine properties, and none
-of the other nine is obtained from the combinations of the remaining spaces in
-this way.
+None of the ten can be omitted: the one-point space is the only one with all
+nine properties, and none of the other nine is obtained from the combinations of
+the remaining spaces in this way.

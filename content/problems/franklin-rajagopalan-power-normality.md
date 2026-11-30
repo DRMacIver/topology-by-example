@@ -54,20 +54,25 @@ same question decides
 
 ## What we tried
 
-The following has been checked on paper only. The countable power
-$\omega_1^{\mathbb{N}}$ of the first uncountable ordinal is
-[normal](../spaces/omega-one-power/normal.md): two closed sets whose closures in a
-compact space of sequences meet are shown to meet by choosing points alternately
-from the two sets, approaching a common point, with the coordinates that approach the added top point bounded between consecutive terms of an increasing sequence of ordinals.
-In $X^{\mathbb{N}}$, with the notation of the
-[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), the same construction controls the coordinates that are
-indices, but not those that are natural numbers. Natural-number coordinates can be
-made to leave every set $D_\alpha$ and to be distinct, so that every limit of them
-is an index at least the supremum $\sigma$ of the bounds; but nothing forces them
-into $C_\sigma$, because each $C_{\delta}$ is only almost contained in $C_\sigma$,
-with exceptions that depend on $\sigma$, which is not known when the points are
-chosen. So the points taken from the two sets may converge to different indices.
-No counterexample was found either.
+The following has been checked on paper only.
+
+The countable power $\omega_1^{\mathbb{N}}$ of the first uncountable ordinal is
+[normal](../spaces/omega-one-power/normal.md). The proof embeds it in a compact
+space of sequences, and shows that two closed sets whose closures there meet must
+themselves meet. For this it chooses points alternately from the two sets so that
+they converge to a common point. The coordinates that approach the added top point
+are kept between consecutive terms of an increasing sequence of ordinals.
+
+In $X^{\mathbb{N}}$, in the notation of the
+[Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md), the
+same construction controls the coordinates that are indices, but not those that are
+natural numbers. The natural-number coordinates can be made to leave every set
+$D_\alpha$ and to be distinct, so that every limit of them is an index at least the
+supremum $\sigma$ of the bounds. But nothing forces them into $C_\sigma$: each
+$C_\delta$ is only almost contained in $C_\sigma$, with exceptions that depend on
+$\sigma$, and $\sigma$ is not known when the points are chosen. So the points taken
+from the two sets may converge to different indices. We found neither a proof that
+the power is normal nor a counterexample.
 
 ## Why it matters here
 

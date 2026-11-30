@@ -13,6 +13,5 @@ Suppose that both are nonempty. Then $0 \in \overline{A}$, so $0 \notin B$, and
 $0 \in \overline{B}$, so $0 \notin A$. Hence $A = B = \{1\}$, and then
 $A \cap \overline{B} \ne \emptyset$, a contradiction.
 
-If $A$ is empty, the disjoint open sets $\emptyset \supseteq A$ and
-$\{0, 1\} \supseteq B$ separate them; if $B$ is empty, exchange the roles of $A$
-and $B$. $\blacksquare$
+If $A$ is empty, the disjoint open sets $\emptyset$ and $\{0, 1\}$ contain $A$ and
+$B$ respectively; if $B$ is empty, exchange the roles of $A$ and $B$. $\blacksquare$

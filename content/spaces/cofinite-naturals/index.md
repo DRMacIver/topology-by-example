@@ -31,5 +31,8 @@ Every singleton is closed, so the space is [T₁](t1.md), but
 together with T₁ do not give Hausdorff. Since
 [T₀ regular spaces are Urysohn](../../theorems/t0-regular-implies-urysohn.md) and
 [Urysohn spaces are Hausdorff](../../theorems/urysohn-implies-t2.md), it is not
-regular, and none of the stronger separation properties holds.
+regular, hence not completely regular. It is not normal either, since
+[T₁ spaces are R₀](../../theorems/t1-implies-r0.md) and
+[normal R₀ spaces are completely regular](../../theorems/normal-r0-implies-completely-regular.md),
+and so it is neither completely normal nor perfectly normal.
 [An injective sequence converges to every point](results/injective-sequences-converge-everywhere.md).

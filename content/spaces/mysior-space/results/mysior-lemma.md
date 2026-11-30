@@ -14,6 +14,9 @@ then $f(\infty) \in C$.
 
 ## Proof
 
+We show that the hypothesis passes from each unit interval of the base line to the
+next, and then to $\infty$, since every tail contains a whole unit interval.
+
 *Step 1: for each $x$, $f(p) = f(x, 0)$ for all but countably many $p \in W_x$.*
 For $k \ge 1$ the set $V_k = \{q : |f(q) - f(x, 0)| < 1/k\}$ is open and contains
 $(x, 0)$, so it contains all but finitely many points of $W_x$. The points of
@@ -22,9 +25,9 @@ countable union of finite sets.
 
 *Step 2: if $f(x, 0) \in C$ for infinitely many $x \in (m, m + 1)$, then
 $f(y, 0) \in C$ for infinitely many $y \in (m + 1, m + 2)$.* Choose distinct
-$k_0, k_1, \dots$ in $(m, m + 1)$ with $f(k_j, 0) \in C$. Let $E$ be the set of
+$k_0, k_1, \dots$ in $(m, m + 1)$ with $f(k_j, 0) \in C$, and let $E$ be the set of
 first coordinates of the points $p \in W_{k_j}$, for some $j$, with
-$f(p) \ne f(k_j, 0)$; it is countable by Step 1. Let $y \in (m + 1, m + 2)$ with
+$f(p) \ne f(k_j, 0)$. By Step 1, $E$ is countable. Let $y \in (m + 1, m + 2)$ with
 $y \notin E$. For each $j$ let $t_j = y - k_j$, so $0 < t_j < 2$, and let
 $q_j = (y, t_j)$. Then $q_j$ lies on the vertical segment of $W_y$ and on the
 slanted segment of $W_{k_j}$, as $q_j = (k_j + t_j, t_j)$. Its first coordinate

@@ -35,11 +35,12 @@ always $\aleph_1 \le \mathfrak{t} \le \mathfrak{c}$, since
 [the tower number is uncountable](../theorems/tower-number-uncountable.md) and
 [the tower number is at most the continuum](../theorems/tower-number-at-most-continuum.md).
 
-The space is [normal](../spaces/franklin-rajagopalan-space/normal.md), and
-[not perfectly normal](../spaces/franklin-rajagopalan-space/perfectly-normal.md),
-so the question is whether its normality is hereditary.
+The space is [normal](../spaces/franklin-rajagopalan-space/normal.md) and
+[not perfectly normal](../spaces/franklin-rajagopalan-space/perfectly-normal.md).
+Complete normality of a space is the same as normality of all its subspaces, so
+the question is whether the normality of this space is inherited by its subspaces.
 
-The successor indices form
+The indices of the form $\beta + 1$ form
 [a discrete subspace](../spaces/franklin-rajagopalan-space/results/successor-indices-discrete.md)
 of cardinality $\mathfrak{t}$ of a separable space. Hence
 [if the space is completely normal, then $2^{\mathfrak{t}} \le \mathfrak{c}$](../spaces/franklin-rajagopalan-space/results/complete-normality-bound.md).
@@ -52,8 +53,7 @@ therefore open only for models of ZFC in which $2^{\mathfrak{t}} = \mathfrak{c}$
 
 ## What we tried
 
-The following reduction has been checked on paper only and is not proved on this
-site. A family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ is *almost
+The following reduction has been checked on paper only. It is not proved here. A family $\mathcal{A}$ of infinite subsets of $\mathbb{N}$ is *almost
 disjoint* if any two of its members meet in a finite set; it gives a space
 $\Psi(\mathcal{A}) = \mathbb{N} \cup \mathcal{A}$ in which every natural number is
 isolated and the sets $\{A\} \cup (A \setminus F)$, $F$ finite, form a
@@ -61,20 +61,20 @@ neighbourhood base at $A \in \mathcal{A}$. In the notation of the space's page, 
 sets $E_\beta = C_{\beta + 1} \setminus C_\beta$, $\beta < \tau$, form an almost
 disjoint family $\mathcal{A}$: for $\beta < \beta'$, the set $E_\beta$ lies in
 $C_{\beta + 1}$, which is almost contained in $C_{\beta'}$, and $C_{\beta'}$ misses
-$E_{\beta'}$. The open subspace consisting of the natural numbers and the
-successor indices is then a copy of $\Psi(\mathcal{A})$, with $\beta + 1$
+$E_{\beta'}$. The subspace consisting of the natural numbers and the
+indices $\beta + 1$ is then a copy of $\Psi(\mathcal{A})$, with $\beta + 1$
 corresponding to $E_\beta$. So if the space is completely normal, $\Psi(\mathcal{A})$
 is normal, and any two disjoint subfamilies of $\mathcal{A}$ can be separated by
-sets of natural numbers: there is $N \subseteq \mathbb{N}$ almost containing every
+a set of natural numbers: there is $N \subseteq \mathbb{N}$ almost containing every
 member of the first subfamily and almost disjoint from every member of the second.
 
-In a model with $2^{\mathfrak{t}} = \mathfrak{c}$ we found no pair of subfamilies
-that cannot be separated, and no other subspace that fails to be normal. The
-neighbourhoods of a successor index carry only a finite set of natural numbers and
-no smaller index, so the arguments by pressing down that work for ordinals do not
-apply. In the other direction, a model in which the space is completely normal
-would need every such pair to be separated while $2^{\mathfrak{t}} = \mathfrak{c}$,
-and the natural ways of adding separating sets tend to increase $\mathfrak{t}$.
+This gives no contradiction that we could find. In a model with
+$2^{\mathfrak{t}} = \mathfrak{c}$ we found no pair of subfamilies that cannot be
+separated, and no other subspace that fails to be normal. A basic neighbourhood of
+the index $\beta + 1$ consists of $\beta + 1$ and all but finitely many points of
+$E_\beta$, so it contains no smaller index, and the arguments by pressing down that
+work for ordinals do not apply. Conversely, we know of no construction of a model
+in which every such pair is separated while $2^{\mathfrak{t}} = \mathfrak{c}$.
 
 ## Why it matters here
 

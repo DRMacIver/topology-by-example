@@ -13,22 +13,25 @@ forms:
 ## Definition
 
 The points of $X$ are the points $(x, y)$ of the closed upper half-plane,
-$x \in \mathbb{R}$ and $y \ge 0$, and one further point $\infty$. The points
-$(x, 0)$ form the *base line*. For $x \in \mathbb{R}$ the *wedge* at $x$ is the
-union of a vertical and a slanted segment,
+$x \in \mathbb{R}$ and $y \ge 0$, together with one further point $\infty$. The
+points $(x, 0)$ form the *base line*. For $x \in \mathbb{R}$ the *wedge* at $x$ is
+the union of two segments of height $2$ starting at $(x, 0)$, one vertical and one
+of slope $1$ leaning to the right,
 $$W_x = \{(x, t) : 0 \le t < 2\} \cup \{(x + t, t) : 0 \le t < 2\},$$
-and for $n \in \mathbb{N}$ the *tail* is
-$T_n = \{\infty\} \cup \{(x, y) : x > n\}$. A set $U \subseteq X$ is open if
+and for $n \in \mathbb{N}$ the *tail* is the set
+$T_n = \{\infty\} \cup \{(x, y) : x > n\}$, consisting of $\infty$ and everything
+to the right of the vertical line through $(n, 0)$. A set $U \subseteq X$ is open if
 
 - for each $(x, 0) \in U$, all but finitely many points of $W_x$ lie in $U$, and
 - if $\infty \in U$, then $T_n \subseteq U$ for some $n$.
 
 These sets form a topology: the conditions are preserved by unions, and by
 intersections of two sets, since $W_x \setminus (U \cap V)$ is the union of
-$W_x \setminus U$ and $W_x \setminus V$, and $T_m \cap T_n = T_{\max(m, n)}$. So
-every point $(x, y)$ with $y > 0$ is isolated, a neighbourhood of $(x, 0)$ is a
-set containing it and all but finitely many points of $W_x$, and the tails form a
-neighbourhood base at $\infty$. The point $(x, 0)$ is the only point of the base
+$W_x \setminus U$ and $W_x \setminus V$, and $T_m \cap T_n = T_{\max(m, n)}$.
+
+Hence every point $(x, y)$ with $y > 0$ is isolated, a neighbourhood of $(x, 0)$ is
+a set containing it and all but finitely many points of $W_x$, and the tails form
+a neighbourhood base at $\infty$. The point $(x, 0)$ is the only point of the base
 line in $W_x$, and two different wedges meet in at most one point, which is off
 the base line.
 

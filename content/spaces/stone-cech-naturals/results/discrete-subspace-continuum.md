@@ -24,9 +24,9 @@ $g$ agree below $n$, so $n \le k$. Hence $B_f \cap B_g$ lies in
 $\{c_f(n) : n \le k\}$.
 
 *Ultrafilters on the sets $B_f$.* The subsets of $\mathbb{N}$ with finite
-complement form a family satisfying the first three conditions in the definition
-of an ultrafilter; by Zorn's lemma it is contained in a maximal such family $v$,
-which is an ultrafilter. No finite set belongs to $v$, since its complement
+complement form a family that does not contain $\emptyset$ and contains the
+supersets and pairwise intersections of its members. By Zorn's lemma it is
+contained in a maximal such family $v$, which is an ultrafilter. No finite set belongs to $v$, since its complement
 does. For each $f$ let
 $$u_f = \{A \subseteq \mathbb{N} : c_f^{-1}(A) \in v\}.$$
 This is an ultrafilter, as preimages respect inclusions, intersections and
