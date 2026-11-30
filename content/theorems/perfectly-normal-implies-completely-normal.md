@@ -19,7 +19,7 @@ Every [perfectly normal](../properties/perfectly-normal.md) space is
 Let $X$ be perfectly normal and let $A$ and $B$ be separated:
 $\overline{A} \cap B = \emptyset = A \cap \overline{B}$.
 
-*Countable closed covers.* The closed set $\overline{B}$ is a G_δ set,
+*Countable closed covers.* The closed set $\overline{B}$ is a $G_\delta$ set,
 $\overline{B} = \bigcap_n W_n$ with each $W_n$ open, so the open set
 $X \setminus \overline{B}$ is the union of the closed sets
 $F_n = X \setminus W_n$. It contains $A$. Likewise

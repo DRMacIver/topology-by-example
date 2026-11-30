@@ -38,4 +38,4 @@ countable set $\{c_n\}$. Then every $x \ge c$ lies in every $U_n$, hence in $L$.
 But the successor $c^+$ of $c$ is isolated, by the theorem that
 [in a linear order without a greatest element, successors are isolated](successor-isolated.md),
 so $c^+ \notin L$. This contradiction shows that the closed set $L$ is not a
-G_δ set, so $X$ is not perfectly normal. $\blacksquare$
+$G_\delta$ set, so $X$ is not perfectly normal. $\blacksquare$

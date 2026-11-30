@@ -1,14 +1,14 @@
 ---
-name: The tower number is ℵ₁
-abbreviation: 𝔱 = ℵ₁
-negation: 𝔱 > ℵ₁
-consistency: "𝔱 = ℵ₁ is consistent with ZFC, for instance because it follows from CH; so is 𝔱 > ℵ₁, which holds in models with 𝔱 = 𝔠 = ℵ₂. Both relative to the consistency of ZFC."
+name: 'The tower number is $\aleph_1$'
+abbreviation: '$\mathfrak{t} = \aleph_1$'
+negation: '$\mathfrak{t} > \aleph_1$'
+consistency: '$\mathfrak{t} = \aleph_1$ is consistent with ZFC, for instance because it follows from CH; so is $\mathfrak{t} > \aleph_1$, which holds in models with $\mathfrak{t} = \mathfrak{c} = \aleph_2$. Both relative to the consistency of ZFC.'
 lean: "TopologyByExample.towerNumber = Cardinal.aleph 1"
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §3, p. 115", note: "definition of towers and of the tower number 𝔱"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: "ω₁ ≤ 𝔱 ≤ 𝔠, and 𝔱 is regular"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 5.1, p. 127", note: "consistency of 𝔱 = ℵ₁ (with κ = λ = ω₁), relative to the consistency of ZFC"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 5.1, p. 127", note: "consistency of the negation: with κ = λ = ω₂, a model of 𝔠 = 𝔱 = ω₂"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: '$\omega_1 \le \mathfrak{t} \le \mathfrak{c}$, and $\mathfrak{t}$ is regular'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 5.1, p. 127", note: 'consistency of $\mathfrak{t} = \aleph_1$ (with $\kappa = \lambda = \omega_1$), relative to the consistency of ZFC'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 5.1, p. 127", note: 'consistency of the negation: with $\kappa = \lambda = \omega_2$, a model of $\mathfrak{c} = \mathfrak{t} = \omega_2$'}
 ---
 ## Statement
 
@@ -46,10 +46,10 @@ $B$, then $B \subseteq^* A$ and $A \ne B$, so $A \subseteq^* B$ fails by
 antisymmetry, that is, $A \setminus B$ is infinite. So both formulations give
 the same least cardinality $\mathfrak{t}$.
 
-The axiom **𝔱 = ℵ₁** states that $\mathfrak{t} = \aleph_1$. Since
+The axiom **$\mathfrak{t} = \aleph_1$** states that $\mathfrak{t} = \aleph_1$. Since
 [the tower number is uncountable](../theorems/tower-number-uncountable.md), it
 says exactly that some tower is indexed by a well-ordered set of cardinality
 $\aleph_1$. By the same theorem its negation says that $\mathfrak{t} > \aleph_1$,
-and it is written **𝔱 > ℵ₁**. It follows from the [continuum hypothesis](ch.md), by the theorem that
-[the continuum hypothesis implies 𝔱 = ℵ₁](../theorems/ch-implies-tower-number-aleph-one.md).
+and it is written **$\mathfrak{t} > \aleph_1$**. It follows from the [continuum hypothesis](ch.md), by the theorem that
+[the continuum hypothesis implies $\mathfrak{t} = \aleph_1$](../theorems/ch-implies-tower-number-aleph-one.md).
 

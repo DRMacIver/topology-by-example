@@ -1,5 +1,5 @@
 ---
-name: A space is perfectly normal iff it is normal and its closed sets are G_δ sets
+name: A space is perfectly normal iff it is normal and its closed sets are $G_\delta$ sets
 kind: general
 status: lean
 lean: TopologyByExample.perfectlyNormalSpace_iff

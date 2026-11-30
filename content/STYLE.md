@@ -272,6 +272,21 @@ A link to a file that does not exist fails the site build.
   $b < d$, and do not write $\times_\ell$. Write the Sorgenfrey line as $\mathbb{S}$.
 - Property names as words in prose ("Hausdorff", "first countable"); T₂ only as an alternative
   name on the property page.
+- **Names and other short strings.** The site typesets inline TeX wherever it shows a record's
+  name, aliases, grammatical forms, an axiom's abbreviation, negation and consistency sentence, a
+  reference note or a problem's statements, and writes a plain-text form of it where markup cannot
+  go (the browser tab title, hover text). In these strings, as in bodies, anything with a
+  subscript or superscript operator and every formula is TeX: "$G_\delta$ sets", "the
+  continuum hypothesis implies $\mathfrak{t} = \aleph_1$", "$\omega_1^{\mathbb{N}}$",
+  "$\omega_1 \le \mathfrak{t} \le \mathfrak{c}$", never `G_δ`, `X^ℕ` or `𝔱 = ℵ₁` as text. A single
+  symbol or an established name may stay in Unicode there ("cofinite topology on ℕ", "βℕ", "the
+  tower number 𝔱", "ℵ₁-compact"), but if a string, or a heading that joins two strings, also
+  needs TeX, write all of its mathematics in TeX. The established Unicode vocabulary is the same
+  in bodies and front matter: the separation axioms T₀, T₁, T₂, T₂½, T₃, T₃½, T₄, T₅, T₆, R₀, R₁
+  as names, and symbols as prefixes of words (σ-compact, ω-bounded, ℵ₁-compact). In YAML, quote
+  a string containing TeX with single quotes (`'$G_\delta$'`), so that backslashes are not
+  escapes. The lint rejects `_` or `^` between letters, digits or brackets outside mathematics,
+  and a relation (=, <, ≤, ∈, …) between Unicode mathematical symbols.
 
 ## Examples
 

@@ -1,6 +1,6 @@
 ---
 name: Baire space
-aliases: ["ℕ^ℕ", "ω^ω", "countable power of the countably infinite discrete space"]
+aliases: ['$\mathbb{N}^{\mathbb{N}}$', '$\omega^\omega$', "countable power of the countably infinite discrete space"]
 cross_ids:
   pi-base: S000028
 construction:

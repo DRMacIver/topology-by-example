@@ -18,7 +18,7 @@ Every [Lindelöf](../properties/lindelof.md)
 
 By the [equivalent form of hereditary Lindelöfness](../properties/hereditarily-lindelof.md)
 it suffices to show that every open set $U$ is Lindelöf. Its complement is closed,
-hence a G_δ set, $X \setminus U = \bigcap_n W_n$ with each $W_n$ open. So
+hence a $G_\delta$ set, $X \setminus U = \bigcap_n W_n$ with each $W_n$ open. So
 $U = \bigcup_n (X \setminus W_n)$ is a countable union of closed sets. Each
 $X \setminus W_n$ is Lindelöf, as a closed subset of a Lindelöf space, and a
 countable union of Lindelöf subspaces is Lindelöf: given a cover of $U$ by open

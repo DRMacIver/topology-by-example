@@ -446,7 +446,7 @@ def test_merged_study_beyond_zfc(built, content):
     page = (built.out / "slices" / f"{sid}.html").read_text(encoding="utf-8")
     sec = re.search(rf'<section class="conditional" id="conditional-{sid}".*?</section>', page, re.S).group(0)
     text = re.sub(r"\s+([,.])", r"\1", " ".join(_reader_text(f'<main id="main">{sec}</main>').split()))
-    assert "Assuming 𝔱 = ℵ₁, both open combinations occur, so exactly the 88 combinations that contain none of the " \
+    assert "Assuming \\(\\mathfrak{t} = \\aleph_1\\), both open combinations occur, so exactly the 88 combinations that contain none of the " \
            "impossible combinations occur." in text
     assert "Assuming CH, both open combinations occur" in text
     for k, cr in enumerate(content.slices[sid].conditional, start=1):
@@ -463,13 +463,14 @@ def test_merged_study_beyond_zfc(built, content):
         assert site.lean_links[("problem-lean", f"nyikos-problem-1/{k}")][1] == x.declaration
     # negations of axioms in their recorded wording, never with ¬
     fr = (built.out / "spaces" / "franklin-rajagopalan-space.html").read_text(encoding="utf-8")
-    assert " false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">𝔱 &gt; ℵ₁</a>" in fr
+    assert (" false</span> assuming <a href=\"../axioms/tower-number-aleph-one.html\">"
+            '<span class="math">\\(\\mathfrak{t} &gt; \\aleph_1\\)</span></a>') in fr
     for p in built.out.rglob("*.html"):
         if p.relative_to(built.out).parts[0] != "lean":
-            assert "¬𝔱" not in p.read_text(encoding="utf-8"), p
+            assert "¬𝔱" not in p.read_text(encoding="utf-8") and "¬<span" not in p.read_text(encoding="utf-8"), p
     # the axiom page lists the study that uses it
     ax = (built.out / "axioms" / "tower-number-aleph-one.html").read_text(encoding="utf-8")
-    assert f'href="../slices/{sid}.html#conditional-{sid}"' in ax and "𝔱 &gt; ℵ₁" in ax
+    assert f'href="../slices/{sid}.html#conditional-{sid}"' in ax and "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
 
 
 def test_holding_directory_is_not_presented(built):

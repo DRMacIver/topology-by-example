@@ -1,5 +1,5 @@
 ---
-name: A regular space whose point closures are G_δ sets and whose points have countably compact neighbourhoods is first countable
+name: A regular space whose point closures are $G_\delta$ sets and whose points have countably compact neighbourhoods is first countable
 kind: general
 status: lean
 lean: TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure

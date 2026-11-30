@@ -1,5 +1,5 @@
 ---
-name: A space with a closed set that is not a G_δ set is not perfectly normal
+name: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 kind: general
 status: lean
 lean: TopologyByExample.not_perfectlyNormalSpace_of_isClosed

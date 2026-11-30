@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 {% set mod = module %}
-{% block title %}{{ mod.title }} (Lean){% endblock %}
+{% block title %}{{ site.lean_doc_plain(mod.title) }} (Lean){% endblock %}
 {% block main %}
 <p class="kind"><a href="{{ root }}lean/index.html">Lean library</a> · module <span class="lean-modname">{{ mod.name }}</span></p>
 <h1>{{ site.lean_doc_inline(mod.title, root) }}</h1>

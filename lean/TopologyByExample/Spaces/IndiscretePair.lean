@@ -19,9 +19,9 @@ synonym and its `IndiscreteTopology` instance.
 
 Its two points have the same neighbourhoods, so they are inseparable and the space is not T₀.
 On the other hand every indiscrete space is perfectly normal, since its only closed sets are `∅`
-and the whole space, which are open (hence G_δ), and of any two disjoint closed sets one is empty.
-So it is also completely normal, normal, completely regular and regular, by Mathlib's instances.
-Being finite, it is compact and second countable.
+and the whole space, which are open (hence $G_\delta$), and of any two disjoint closed sets one is
+empty. So it is also completely normal, normal, completely regular and regular, by Mathlib's
+instances. Being finite, it is compact and second countable.
 
 ## Main statements
 

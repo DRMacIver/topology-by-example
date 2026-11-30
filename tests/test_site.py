@@ -1148,3 +1148,87 @@ def test_transfer_clauses_of_an_equivalence_read_as_one(built):
     # not an equivalence: the "if" clause does not need the conclusion of the "only if" one
     assert statement([(r, "alpha", False), (x, "beta", True)], [(y, "gamma", False), (r, "alpha", True)]) == \
         "If X \\sqcup Y is alpha, then X is beta. If Y is gamma, then X \\sqcup Y is alpha."
+
+
+# ----- mathematics in names
+
+
+@pytest.mark.parametrize("tex,text", [
+    (r"G_\delta", "Gδ"), (r"F_\sigma", "Fσ"), (r"\omega_1", "ω₁"), (r"T_2", "T₂"), (r"c_n", "cₙ"),
+    (r"2^{\mathfrak{t}} \le \mathfrak{c}", "2^𝔱 ≤ 𝔠"), (r"X^{\mathbb{N}}", "X^ℕ"),
+    (r"(\omega_1^{\mathbb{N}})^+", "(ω₁^ℕ)⁺"), (r"\mathfrak{t} = \aleph_1", "𝔱 = ℵ₁"), (r"[0, \Omega)", "[0, Ω)"),
+])
+def test_tex_to_text(tex, text):
+    from topology_by_example.site.render import tex_to_text
+
+    assert tex_to_text(tex) == text
+
+
+def test_plain_text_of_a_name():
+    from topology_by_example.site.render import plain_text, tex_to_text
+
+    assert plain_text(r"Closed sets are $G_\delta$ sets, by *Urysohn*") == "Closed sets are Gδ sets, by Urysohn"
+    assert plain_text("Plain T₁ spaces") == "Plain T₁ spaces"
+    with pytest.raises(SiteError, match="no plain-text form"):
+        tex_to_text(r"\frobnicate{x}")
+
+
+def test_tex_in_names_is_typeset_everywhere(tmp_path):
+    """A name carrying inline TeX is typeset wherever it is shown (headings, lists, links in
+    generated sentences, the decide control's data, the Lean "On this site" lists), has a plain-text
+    form where markup cannot go (<title>, title= attributes), and makes its page load MathJax."""
+    content = leanify(_copy_fixture(tmp_path))
+
+    def rename(rel: str, old: str, new: str) -> None:
+        p = content / rel
+        text = p.read_text()
+        assert old in text
+        p.write_text(text.replace(old, new, 1))
+
+    rename("theorems/alpha-implies-beta.md", "name: Alpha implies beta", r"name: 'Alpha implies $G_\delta$-beta'")
+    rename("properties/gamma.md", "name: Gamma", r"name: '$\Gamma_1$-gamma'")
+    rename("spaces/s011/index.md", "name: s011", r"name: 'The space $X^{\mathbb{N}}$'")
+    rename("spaces/s110/results/toy-first.md", "name: The first toy result", r"name: 'The first result on $\omega_1$'")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    out = res.out
+    assert check_site(out) == [] and external_resources(out) == []
+
+    def page(rel: str) -> str:
+        return (out / rel).read_text(encoding="utf-8")
+
+    gd = '<span class="math">\\(G_\\delta\\)</span>'
+    thm = page("theorems/alpha-implies-beta.html")
+    assert f"<h1>Alpha implies {gd}-beta</h1>" in thm
+    assert "<title>Alpha implies Gδ-beta · " in thm
+    assert "tex-chtml.js" in thm
+    # the theorems index has mathematics only through the name, and still loads MathJax
+    index = page("theorems/index.html")
+    assert gd in index and "tex-chtml.js" in index
+    # the property: its page, the grid's column heading and hover text
+    assert "<title>Γ₁-gamma · " in page("properties/gamma.html")
+    grid = page("grid.html")
+    assert '<span class="math">\\(\\Gamma_1\\)</span>-gamma' in grid
+    assert 'title="The space X^ℕ — Γ₁-gamma: ' in grid
+    # the space: its heading and title; a result's heading on the space page
+    s011 = page("spaces/s011.html")
+    assert '<h1>The space <span class="math">\\(X^{\\mathbb{N}}\\)</span></h1>' in s011
+    assert "<title>The space X^ℕ · " in s011
+    assert '<span class="math">\\(\\omega_1\\)</span>' in page("spaces/s110.html")
+    # the decide control's embedded model carries the typeset name (the script typesets it on insertion)
+    study = page("slices/toy.html")
+    # the combinations it rules out name it, typeset, in the generated sentences
+    assert gd in _section(study, "impossible")
+    assert "class=\\\"math\\\"" in study.split('class="decide-data"', 1)[1].split("</script>", 1)[0]
+    # nothing anywhere shows a dollar sign, a TeX command or a TeX subscript outside mathematics
+    for f in out.rglob("*.html"):
+        if f.relative_to(out).parts[0] == "lean":
+            continue
+        html = f.read_text(encoding="utf-8")
+        for m in re.finditer(r"<title>(.*?)</title>|\btitle=\"([^\"]*)\"", html):
+            v = m.group(1) or m.group(2)
+            assert "$" not in v and "\\" not in v, (f, v)
+        text = re.sub(r"<head>.*?</head>|<script.*?</script>|<span class=\"math[^\"]*\">.*?</span>|<code>.*?</code>",
+                      "", html, flags=re.S)
+        text = re.sub(r"<[^>]+>", " ", text)
+        bad = re.search(r".{0,40}(?:\$|\\[A-Za-z(]|G_δ|X\^).{0,40}", text)
+        assert bad is None, (f, bad.group(0))

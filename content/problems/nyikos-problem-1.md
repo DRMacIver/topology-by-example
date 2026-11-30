@@ -25,10 +25,10 @@ lean:
 references:
   - {source: nyikos-2007, locator: "Problem 1", note: "statement of the problem"}
   - {source: nyikos-2007, locator: "§0", note: "first countable countably compact Hausdorff spaces are regular"}
-  - {source: nyikos-2007, locator: "§4", note: "examples exist whenever the continuum is at most ℵ₂; a model without them would need 𝔱 > ω₁ and 𝔟 < 𝔠"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: "ℵ₁ ≤ 𝔱 ≤ 𝔟 ≤ 𝔠"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: "the Franklin–Rajagopalan space, and the example under 𝔱 = ω₁; the problem listed as open"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §13, Example 13.1, pp. 159–161", note: "the example under 𝔟 = 𝔠"}
+  - {source: nyikos-2007, locator: "§4", note: 'examples exist whenever the continuum is at most $\aleph_2$; a model without them would need $\mathfrak{t} > \omega_1$ and $\mathfrak{b} < \mathfrak{c}$'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1, p. 116", note: '$\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: 'the Franklin–Rajagopalan space, and the example under $\mathfrak{t} = \omega_1$; the problem listed as open'}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §13, Example 13.1, pp. 159–161", note: 'the example under $\mathfrak{b} = \mathfrak{c}$'}
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers"}
   - {source: bardyla-nyikos-zdomskyy-2025, locator: "Introduction", note: "the problem still open"}
 ---
@@ -64,7 +64,7 @@ $\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$.
 
 Under the [continuum hypothesis](../axioms/ch.md) both conditions hold, since
 then $\mathfrak{t} = \mathfrak{b} = \mathfrak{c} = \aleph_1$. In particular
-[the continuum hypothesis implies 𝔱 = ℵ₁](../theorems/ch-implies-tower-number-aleph-one.md),
+[the continuum hypothesis implies $\mathfrak{t} = \aleph_1$](../theorems/ch-implies-tower-number-aleph-one.md),
 so the continuum hypothesis gives examples. Examples also exist whenever
 $\mathfrak{c} \le \aleph_2$: then
 $\aleph_1 \le \mathfrak{t} \le \mathfrak{b} \le \mathfrak{c}$ forces

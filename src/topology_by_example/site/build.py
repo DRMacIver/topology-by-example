@@ -48,7 +48,7 @@ from ..content_references import ReferenceContext, RenderedReference, record_ref
 from .check import check_site
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
 from .publish import Exclusions, classify_row, explained_open, expr_leaves, lean_only, listed_spaces, publishable
-from .render import EXCLUDED, Renderer, SiteError, math_html
+from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
 
 MARKER = ".tbx-site"  # marks an output directory as ours, so a rebuild may clear it
 PIBASE_SITE = "https://topology.pi-base.org"
@@ -881,8 +881,9 @@ class Site:
         return self.renderer.inline(r.name, f"result {r.key}")
 
     def plain(self, kind: str, rid: str) -> str:
-        """A name as plain text (for titles and attributes): TeX kept, its delimiters dropped."""
-        return re.sub(r"\$+([^$]*)\$+", r"\1", self.record(kind, rid).name)
+        """A name as plain text, for places that cannot hold markup (the ``<title>`` element,
+        ``title=`` attributes): its TeX rendered as Unicode text ($G_\\delta$ as "Gδ")."""
+        return plain_text(self.record(kind, rid).name, f"{kind} {rid}")
 
     def link(self, kind: str, rid: str, root: str, fragment: str | None = None, text: Any = None) -> Markup:
         label = self.name(kind, rid) if text is None else text
@@ -1239,8 +1240,9 @@ class Site:
         return Markup("{}({})").format(self.name("operator", op),
                                        Markup(", ").join(self.expr_html(a, root) for a in args))
 
-    def expr_text(self, e: Expr) -> str:
-        return re.sub(r"<[^>]+>", "", str(self.expr_html(e, "")))
+    def expr_text(self, e: Expr) -> Markup:
+        """An expression without its links (for use as the text of one link), mathematics kept."""
+        return Markup(re.sub(r"</?a\b[^>]*>", "", str(self.expr_html(e, ""))))
 
     # ----- status and values
 
@@ -1348,7 +1350,7 @@ class Site:
                             add(("case", key), self._lean_target(cs.lean, ("case", key), f"spaces/{sid}/{pid} case {k}"),
                                 Markup("{} (assuming {})").format(
                                     self.predicate(pid, cs.value, subject=self.space_subject(sid, initial=True)),
-                                    ", ".join(self.axiom_literal_text(a) for a in cs.axioms)),
+                                    Markup(", ").join(self.axiom_literal_markup(a) for a in cs.axioms)),
                                 self.href("space", sid, f"p-{pid}"))
                 elif v.status == "lean":
                     add(("value", f"{sid}/{pid}"),
@@ -1389,7 +1391,7 @@ class Site:
                 add(("slice-" + role, sid), (m.page, d.anchor),
                     Markup(labels[role]).format(self.name("slice", sid)), self.href("slice", sid))
             for k, cr in enumerate(s.conditional, start=1):
-                assuming = ", ".join(self.axiom_literal_text(a) for a in cr.axioms)
+                assuming = Markup(", ").join(self.axiom_literal_markup(a) for a in cr.axioms)
                 for role, name in (("completeness", cr.completeness), ("count", cr.count)):
                     if name is None:
                         continue
@@ -1503,6 +1505,11 @@ class Site:
             return m.group(0)
 
         return Markup(re.sub(r"<code>([^<]*)</code>", link, html))
+
+    def lean_doc_plain(self, text: str) -> str:
+        """A one-line Lean docstring fragment (a module title) as plain text, for the ``<title>``
+        element: code spans without their backticks, mathematics as Unicode text."""
+        return plain_text(re.sub(r"`([^`]*)`", r"\1", text), "Lean docstring")
 
     def lean_doc_inline(self, text: str, root: str) -> Markup:
         """A one-line Lean docstring fragment (a module title or summary) as inline prose."""
@@ -2195,18 +2202,22 @@ class Site:
             d["problems"] = [i for i, p in enumerate(model["problems"]) if p["key"] in keys]
         return d
 
-    def axiom_literal_text(self, lit: str) -> str:
-        """An axiom literal in plain text: its abbreviation (or name); a negation in the axiom's
-        recorded wording of it (``negation``), else with ¬."""
+    def _axiom_literal_source(self, lit: str) -> str:
+        """An axiom literal as written in the content (inline TeX allowed): its abbreviation (or
+        name); a negation in the axiom's recorded wording of it (``negation``), else with ¬."""
         a = self.record("axiom", lit.lstrip("~"))
         label = a.abbreviation or a.name
         if not lit.startswith("~"):
             return label
         return a.negation or "¬" + label
 
+    def axiom_literal_markup(self, lit: str) -> Markup:
+        """An axiom literal with its mathematics typeset, unlinked."""
+        return self.renderer.inline(self._axiom_literal_source(lit), f"axiom {lit}")
+
     def axiom_literal_html(self, lit: str, root: str) -> Markup:
-        """An axiom literal as :meth:`axiom_literal_text`, linked to the axiom's page."""
-        return self.link("axiom", lit.lstrip("~"), root, text=self.axiom_literal_text(lit))
+        """An axiom literal as :meth:`axiom_literal_markup`, linked to the axiom's page."""
+        return self.link("axiom", lit.lstrip("~"), root, text=self.axiom_literal_markup(lit))
 
     # ----- rendering
 

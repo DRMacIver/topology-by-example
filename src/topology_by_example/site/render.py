@@ -150,6 +150,116 @@ def restore_math(html: str, spans: list[tuple[str, bool]], where: str) -> str:
     return _TOKEN_RE.sub(sub, html)
 
 
+# ----- plain text (for places that cannot hold markup: <title>, title= attributes)
+
+_GREEK = dict(zip("alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho "
+                  "sigma tau upsilon phi chi psi omega".split(), "αβγδεζηθικλμνξοπρστυφχψω"))
+_TEX_SYMBOLS: dict[str, str] = {
+    **_GREEK,
+    "varepsilon": "ε", "varphi": "φ", "vartheta": "θ", "varrho": "ϱ",
+    "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ",
+    "Psi": "Ψ", "Omega": "Ω",
+    "aleph": "ℵ", "beth": "ℶ", "infty": "∞", "emptyset": "∅", "varnothing": "∅",
+    "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "lt": "<", "gt": ">",
+    "in": "∈", "notin": "∉", "subseteq": "⊆", "subset": "⊂", "supseteq": "⊇", "setminus": "∖",
+    "cup": "∪", "cap": "∩", "bigcup": "⋃", "bigcap": "⋂", "times": "×", "sqcup": "⊔", "cdot": "·",
+    "to": "→", "mapsto": "↦", "colon": ":", "mid": "∣", "neg": "¬", "dots": "…", "ldots": "…",
+    "cdots": "⋯", "prec": "≺", "preceq": "≼", "{": "{", "}": "}", ",": " ", ";": " ", " ": " ",
+    "!": "", "lbrace": "{", "rbrace": "}", "langle": "⟨", "rangle": "⟩", "|": "‖",
+}
+_ALPHABETS = {
+    "mathbb": {**{c: chr(0x1D538 + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
+               "C": "ℂ", "H": "ℍ", "N": "ℕ", "P": "ℙ", "Q": "ℚ", "R": "ℝ", "Z": "ℤ"},
+    "mathfrak": {**{c: chr(0x1D51E + i) for i, c in enumerate("abcdefghijklmnopqrstuvwxyz")},
+                 **{c: chr(0x1D504 + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
+                 "C": "ℭ", "H": "ℌ", "I": "ℑ", "R": "ℜ", "Z": "ℨ"},
+    "mathcal": {**{c: chr(0x1D49C + i) for i, c in enumerate("ABCDEFGHIJKLMNOPQRSTUVWXYZ")},
+                "B": "ℬ", "E": "ℰ", "F": "ℱ", "H": "ℋ", "I": "ℐ", "L": "ℒ", "M": "ℳ", "R": "ℛ"},
+}
+_PASS_THROUGH = {"mathrm", "text", "mathit", "mathbf", "operatorname", "overline", "left", "right", "bigl",
+                 "bigr", "Bigl", "Bigr"}
+_SUB = dict(zip("0123456789+-=()aehijklmnoprstuvx", "₀₁₂₃₄₅₆₇₈₉₊₋₌₍₎ₐₑₕᵢⱼₖₗₘₙₒₚᵣₛₜᵤᵥₓ"))
+_SUP = dict(zip("0123456789+-=()n*", "⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ⁿ*"))
+
+
+def _tex_group(latex: str, i: int) -> tuple[str, int]:
+    """The argument starting at ``latex[i]``: a braced group (without its braces), a command or one
+    character. Returns (argument, index after it)."""
+    while i < len(latex) and latex[i] == " ":
+        i += 1
+    if i >= len(latex):
+        return "", i
+    if latex[i] == "{":
+        depth, j = 0, i
+        while j < len(latex):
+            if latex[j] == "\\":
+                j += 2
+                continue
+            depth += {"{": 1, "}": -1}.get(latex[j], 0)
+            if depth == 0:
+                return latex[i + 1:j], j + 1
+            j += 1
+        return latex[i + 1:], len(latex)
+    if latex[i] == "\\":
+        m = re.match(r"\\([A-Za-z]+|.)", latex[i:])
+        return m.group(0), i + len(m.group(0))
+    return latex[i], i + 1
+
+
+def tex_to_text(latex: str, where: str = "math") -> str:
+    """A readable plain-text rendering of a short TeX formula, for places that cannot hold markup:
+    ``G_\\delta`` → "Gδ", ``\\omega_1`` → "ω₁", ``2^{\\mathfrak{t}} \\le \\mathfrak{c}`` → "2^𝔱 ≤ 𝔠",
+    ``X^{\\mathbb{N}}`` → "X^ℕ". Subscripts and superscripts become Unicode sub/superscript
+    characters where every character has one; otherwise a subscript is written inline and a
+    superscript after "^". An unknown command is an error (never a backslash in the output)."""
+    out: list[str] = []
+    i = 0
+    while i < len(latex):
+        ch = latex[i]
+        if ch in "_^":
+            arg, i = _tex_group(latex, i + 1)
+            text = tex_to_text(arg, where)
+            table = _SUB if ch == "_" else _SUP
+            if text and all(c in table for c in text):
+                out.append("".join(table[c] for c in text))
+            elif ch == "_":
+                out.append(text)
+            else:
+                out.append("^" + (text if len(text) == 1 else f"({text})"))
+            continue
+        if ch == "{" or ch == "}":
+            i += 1
+            continue
+        if ch == "\\":
+            cmd, i = _tex_group(latex, i)
+            name = cmd[1:]
+            if name in _ALPHABETS:
+                arg, i = _tex_group(latex, i)
+                out.append("".join(_ALPHABETS[name].get(c, c) for c in arg))
+            elif name in _PASS_THROUGH:
+                if name in ("left", "right", "bigl", "bigr", "Bigl", "Bigr"):
+                    continue  # the delimiter that follows is copied as itself
+                arg, i = _tex_group(latex, i)
+                out.append(tex_to_text(arg, where))
+            elif name in _TEX_SYMBOLS:
+                out.append(_TEX_SYMBOLS[name])
+            else:
+                raise SiteError(f"{where}: no plain-text form for \\{name} in {latex!r} (add it to render._TEX_SYMBOLS)")
+            continue
+        out.append(ch)
+        i += 1
+    return re.sub(r"\s+", " ", "".join(out)).strip()
+
+
+def plain_text(text: str, where: str = "text") -> str:
+    """A one-line string with inline TeX (a record's name) as plain text: each ``$…$`` span by
+    :func:`tex_to_text`, the rest as written (Markdown emphasis markers dropped)."""
+    stripped, spans = extract_math(text, where)
+    stripped = re.sub(r"(?<!\w)[*_]{1,2}(?=\S)(.+?)(?<=\S)[*_]{1,2}(?!\w)", r"\1", stripped)
+    out = _TOKEN_RE.sub(lambda m: tex_to_text(spans[int(m.group(1))][0], where), stripped)
+    return re.sub(r"[ \t]+", " ", out).strip()
+
+
 class _LinkAndHeading(markdown.treeprocessors.Treeprocessor):
     def __init__(self, md, resolve: Callable[[str], str], shift: int):
         super().__init__(md)

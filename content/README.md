@@ -19,6 +19,10 @@ site links each page to its Lean proof). Reader-facing prose is written by a Son
 checked for mathematical content by Opus; a prose rewrite never touches the front matter. The
 prose lint (`topology_by_example.content_lint`, run by `content check` and the data tests)
 enforces the forbidden categories; rare exemptions go in `lint-exemptions.yaml` with a reason.
+Names, aliases, forms, axiom labels and reference notes may carry inline TeX (`$G_\delta$`): the
+site typesets it wherever they are shown and derives a plain-text form for tab titles and hover
+text. The lint checks them, and the bodies, for mathematics written outside TeX (`G_δ`,
+`𝔱 = ℵ₁`; rule in STYLE.md, "Mathematical typesetting").
 
 Licence: the prose bodies are CC BY 4.0; the structured front matter is Apache-2.0 or CC BY 4.0
 at your option (see `../LICENSING.md`).
@@ -445,9 +449,10 @@ hold:
   So an independence claim always rests on two citations.
 
 Fields: `name`, `abbreviation`, `negation` (optional: how the site writes the negation `~<id>`,
-e.g. `𝔱 > ℵ₁` for `tower-number-aleph-one`, where ℵ₁ ≤ 𝔱 is a theorem on the site, or `CH fails`;
+e.g. `'$\mathfrak{t} > \aleph_1$'` for `tower-number-aleph-one`, where ℵ₁ ≤ 𝔱 is a theorem on the site, or `CH fails`;
 without it the site writes ¬ and the abbreviation; the body says where the wording comes from),
-`consistency` (one line, in words), `lean`, `references`. Body:
+`consistency` (one line, in words), `lean`, `references`; the name, abbreviation, negation and
+consistency sentence may carry inline TeX. Body:
 the statement (style guide, "Axiom"). Results that depend on an axiom state it as a hypothesis in
 Lean (`axiom statement → …`) and list it in `axioms`/`requires`/`cases` by id (`~<id>` is the
 negation). Relations between axioms (one implies another) are general theorems with

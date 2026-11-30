@@ -503,10 +503,10 @@ noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
--- ch-implies-tower-number-aleph-one: The continuum hypothesis implies 𝔱 = ℵ₁
+-- ch-implies-tower-number-aleph-one: The continuum hypothesis implies $\mathfrak{t} = \aleph_1$
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
--- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a G_δ set is not perfectly normal
+-- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 -- closed-subspace-normal: Closed subspaces of normal spaces are normal
@@ -723,7 +723,7 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
--- first-countable-criterion-regular: A regular space whose point closures are G_δ sets and whose points have countably compact neighbourhoods is first countable
+-- first-countable-criterion-regular: A regular space whose point closures are $G_\delta$ sets and whose points have countably compact neighbourhoods is first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_of_isGδ_closure
 -- first-countable-implies-frechet-urysohn: First countable spaces are Fréchet–Urysohn
@@ -980,7 +980,7 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
--- perfectly-normal-iff-normal-closed-g-delta: A space is perfectly normal iff it is normal and its closed sets are G_δ sets
+-- perfectly-normal-iff-normal-closed-g-delta: A space is perfectly normal iff it is normal and its closed sets are $G_\delta$ sets
 noncomputable example := @TopologyByExample.perfectlyNormalSpace_iff
 assert_standard_axioms TopologyByExample.perfectlyNormalSpace_iff
 -- perfectly-normal-implies-completely-normal: Perfectly normal spaces are completely normal
@@ -1788,7 +1788,7 @@ assert_standard_axioms TopologyByExample.RationalSequence.isClopen_basicNhd
 -- Result rational-sequence-topology/totally-separated: Totally separated
 noncomputable example := @TopologyByExample.RationalSequence.instTotallySeparatedSpace
 assert_standard_axioms TopologyByExample.RationalSequence.instTotallySeparatedSpace
--- Result rational-sequence-topology/irrationals-closed-discrete: The irrationals form a closed discrete set of cardinality 𝔠
+-- Result rational-sequence-topology/irrationals-closed-discrete: The irrationals form a closed discrete set of cardinality $\mathfrak{c}$
 noncomputable example := @TopologyByExample.RationalSequence.isClosed_isDiscrete_cardinal_irrationals
 assert_standard_axioms TopologyByExample.RationalSequence.isClosed_isDiscrete_cardinal_irrationals
 -- Result rational-sequence-topology/compact-sets-finitely-many-irrationals: Compact sets contain finitely many irrationals

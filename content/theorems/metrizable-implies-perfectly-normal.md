@@ -26,6 +26,6 @@ disjoint open sets. A point $a \in A$ has $d(a, A) = 0$ and $d(a, B) > 0$,
 because $a \notin B = \overline{B}$; so $A \subseteq U$, and likewise
 $B \subseteq V$.
 
-*Closed sets are G_δ.* Let $F$ be closed. If $F$ is empty it is open. Otherwise
+*Closed sets are $G_\delta$.* Let $F$ be closed. If $F$ is empty it is open. Otherwise
 $F = \bigcap_n \{x : d(x, F) < 1/(n+1)\}$, since $d(x, F) = 0$ exactly when
 $x \in \overline{F} = F$, and each of these sets is open. $\blacksquare$

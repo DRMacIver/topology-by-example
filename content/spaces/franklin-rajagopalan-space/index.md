@@ -7,7 +7,7 @@ lean:
   module: TopologyByExample.Spaces.FranklinRajagopalan
 references:
   - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Example 7.1, p. 133", note: "spaces built from towers, and their sequential compactness"}
-  - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: "the Franklin–Rajagopalan space; first countable when 𝔱 = ω₁"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 12 (Vaughan), Example 2.11, pp. 574–575", note: 'the Franklin–Rajagopalan space; first countable when $\mathfrak{t} = \omega_1$'}
 forms:
   subject: the Franklin–Rajagopalan space
 ---

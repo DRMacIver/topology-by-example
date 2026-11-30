@@ -4,7 +4,7 @@ kind: general
 status: lean
 lean: TopologyByExample.aleph_one_le_towerNumber
 references:
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1(a), p. 116", note: "ω₁ ≤ 𝔱"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), Theorem 3.1(a), p. 116", note: '$\omega_1 \le \mathfrak{t}$'}
 ---
 ## Statement
 

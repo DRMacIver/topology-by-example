@@ -68,7 +68,7 @@ separable, Hausdorff, countably compact and not compact, with or without weak
 local compactness (these spaces are then sequentially compact, and neither second
 countable, Lindelöf, σ-compact nor metrizable). Whether either occurs in
 ZFC is [Nyikos's Problem 1](../problems/nyikos-problem-1.md). Both occur if the
-[tower number is ℵ₁](../axioms/tower-number-aleph-one.md), in particular under
+[tower number is $\aleph_1$](../axioms/tower-number-aleph-one.md), in particular under
 the [continuum hypothesis](../axioms/ch.md), since the
 [Franklin–Rajagopalan space](../spaces/franklin-rajagopalan-space/index.md) has
 the combination with weak local compactness and its

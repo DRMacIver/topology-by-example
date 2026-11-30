@@ -1,6 +1,6 @@
 ---
 name: Open extension of the countable power of the first uncountable ordinal
-aliases: ["(ω₁^ℕ)⁺"]
+aliases: ['$(\omega_1^{\mathbb{N}})^+$']
 construction:
   operator: open-extension
   args: [omega-one-power]

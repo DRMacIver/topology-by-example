@@ -257,7 +257,7 @@ class Axiom:
     references: tuple[Reference, ...] = ()
     #: the statement as a Lean proposition (checked to elaborate; consistency is not formalised)
     lean: str | None = None
-    #: how the site writes the negation (``~<id>``), e.g. "𝔱 > ℵ₁"; default: "¬" and the abbreviation
+    #: how the site writes the negation (``~<id>``), e.g. "$\mathfrak{t} > \aleph_1$" (inline TeX allowed); default: "¬" and the abbreviation
     negation: str | None = None
 
 

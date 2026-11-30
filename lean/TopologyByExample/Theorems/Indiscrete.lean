@@ -14,7 +14,8 @@ public import Mathlib.Topology.Separation.GDelta
 A space with the indiscrete topology (Mathlib's class `IndiscreteTopology`) has only `∅` and the
 whole space as open sets. All its points are inseparable, so it is not T₀ once it has two points.
 On the other hand it is perfectly normal, since its only closed sets are `∅` and the whole space,
-which are open (hence G_δ), and of any two disjoint closed sets one is empty. It is preconnected.
+which are open (hence $G_\delta$), and of any two disjoint closed sets one is empty. It is
+preconnected.
 
 ## Main statements
 
@@ -44,7 +45,7 @@ namespace IndiscreteTopology
 variable {X : Type*} [TopologicalSpace X] [IndiscreteTopology X]
 
 /-- An indiscrete space is perfectly normal: its closed sets are `∅` and the whole space, which
-are open and so G_δ, and two disjoint closed sets cannot both be nonempty. -/
+are open and so $G_\delta$, and two disjoint closed sets cannot both be nonempty. -/
 instance (priority := 100) perfectlyNormalSpace : PerfectlyNormalSpace X where
   normal s t hs ht hst := by
     rcases (IndiscreteTopology.isClosed_iff s).1 hs with rfl | rfl

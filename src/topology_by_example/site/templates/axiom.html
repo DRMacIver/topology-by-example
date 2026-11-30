@@ -4,11 +4,11 @@
 {% block title %}{{ site.plain("axiom", rid) }}{% endblock %}
 {% block main %}
 <p class="kind">Axiom beyond ZFC</p>
-<h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ a.abbreviation }}){% endif %}</h1>
+<h1>{{ site.name("axiom", rid) }}{% if a.abbreviation %} ({{ site.renderer.inline(a.abbreviation, "axiom " ~ rid) }}){% endif %}</h1>
 {% if site.lean_href("axiom", rid, root) %}<p class="see-lean-line">{{ site.see_lean("axiom", rid, root, "See its statement in Lean") }}</p>{% endif %}
 <dl class="facts">
-  {% if a.negation %}<div><dt>Its negation</dt><dd>{{ a.negation }}</dd></div>{% endif %}
-  <div><dt>Consistency</dt><dd>{{ a.consistency }} The References below give the sources.</dd></div>
+  {% if a.negation %}<div><dt>Its negation</dt><dd>{{ site.renderer.inline(a.negation, "axiom " ~ rid) }}</dd></div>{% endif %}
+  <div><dt>Consistency</dt><dd>{{ site.renderer.inline(a.consistency, "axiom " ~ rid) }} The References below give the sources.</dd></div>
 </dl>
 <div class="prose">
 {{ site.body(a.body, a.path, root) }}
@@ -33,7 +33,7 @@
   <h2 id="rel-h">Relations to other axioms</h2>
   <ul>
   {% for t in uses.relations %}<li>{{ site.link("theorem", t, root) }}</li>{% endfor %}
-  {% for r in uses.consistency %}<li>Jointly consistent with ZFC: {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.note %} ({{ r.note }}){% endif %}{% for ref in site.references(r) %}; {{ site.reference_html(ref) }}{% endfor %}</li>{% endfor %}
+  {% for r in uses.consistency %}<li>Jointly consistent with ZFC: {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.note %} ({{ site.renderer.inline(r.note, "consistency note") }}){% endif %}{% for ref in site.references(r) %}; {{ site.reference_html(ref) }}{% endfor %}</li>{% endfor %}
   </ul>
 </section>
 {% endif %}

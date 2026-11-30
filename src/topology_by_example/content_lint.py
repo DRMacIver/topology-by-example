@@ -1,7 +1,7 @@
 """Lint for the prose bodies of ``content/``: flag material that does not belong in reader-facing
 mathematics (rules and reasons: ``content/STYLE.md``).
 
-Four categories:
+Five categories:
 
 * ``lean``: talk about Lean or Mathlib (the site presents the Lean itself, by a link from each
   page): the words Lean and Mathlib, ``TopologyByExample.`` names, code spans, "instance";
@@ -14,7 +14,12 @@ Four categories:
   "is not assumed", "need not be", "we do not require"): a definition states what the property is
   and stops. These rules apply only to the ``## Definition`` section of ``properties/`` pages (the
   text before any other heading); another author's extra assumption goes in a positive terminology
-  note under ``## Conventions``.
+  note under ``## Conventions``;
+* ``math``: mathematics written outside TeX: a TeX-style subscript or superscript (``G_δ``,
+  ``X^ℕ``, ``ω₁^ω``) or a formula in Unicode symbols (``𝔱 = ℵ₁``, ``ω₁ ≤ 𝔱``). These rules apply
+  to the bodies and also to every front-matter string the site shows a reader (names, aliases,
+  grammatical forms, axiom labels, reference notes, problem statements; :func:`display_strings`),
+  since the site typesets inline TeX in all of them.
 
 Display and inline maths (``$$…$$``, ``$…$``) and link targets are ignored; code spans are
 reported once (``lean-code``) and then ignored by the other rules.
@@ -60,6 +65,11 @@ _AUTHORS = r"Steen|Seebach|Engelking|Willard|Munkres|Kelley|Dugundji|Kunen|Clont
 _TITLES = (r"Counterexamples in Topology|General Topology|Encyclopedia of General Topology|"
            r"Handbook of Set-Theoretic Topology")
 
+_SUBSUP = r"[_^]"
+#: A mathematical symbol written in Unicode (Greek, letterlike and mathematical alphanumeric
+#: symbols, ℵ), with any Unicode subscript or superscript digits.
+_SYMBOL = r"[\u0370-\u03ff\u2100-\u214f\U0001d400-\U0001d7ff][₀-₉⁰-⁹⁺⁻]*"
+
 RULES: tuple[Rule, ...] = (
     # Lean and Mathlib
     _r("lean-code", "lean", r"`[^`\n]+`",
@@ -98,6 +108,11 @@ RULES: tuple[Rule, ...] = (
        "inline citation of π-Base: put it in the record's references", _I),
     _r("source-example", "source", r"\bExamples? [0-9]+", "a book example number: put it in the references", _I),
     _r("source-page", "source", r"\bpp?\. ?[0-9]+", "a page number: put it in the references"),
+    # mathematics outside TeX (content/STYLE.md, "Mathematical typesetting")
+    _r("math-pseudo-tex", "math", rf"(?:[^\W_]|[)\]}}]){_SUBSUP}(?:[^\W_]|[{{(\\])",
+       "a subscript or superscript outside mathematics: write it in TeX ($G_\\delta$, $X^{\\mathbb{N}}$)"),
+    _r("math-unicode-formula", "math", rf"{_SYMBOL}\s*[=<>≤≥≠∈∉⊆⊂]\s*(?:{_SYMBOL}|[\w(])",
+       "a formula in Unicode symbols outside mathematics: write it in TeX ($\\mathfrak{t} = \\aleph_1$)"),
     # disclaimers in a definition
     _r("style-disclaimer", "style",
        r"\bno\b[^.]{0,60}?\b(?:is|are)\s+(?:included|assumed|required|built\s+in)\b"
@@ -126,7 +141,8 @@ class Finding:
 
 _MASKS = (
     re.compile(r"\$\$.*?\$\$", re.DOTALL),  # display maths
-    re.compile(r"(?<!\\)\$[^$\n]*?(?<!\\)\$"),  # inline maths
+    # inline maths, which may run over a line break but not a blank line (as the renderer reads it)
+    re.compile(r"(?<!\\)\$(?:[^$\n]|\n(?!\s*\n))*?(?<!\\)\$"),
     re.compile(r"(?<=\])\([^)\s]*\)"),  # link targets
 )
 _CODE = re.compile(r"`[^`\n]+`")
@@ -149,13 +165,16 @@ def _definition_section(text: str, file: str) -> str | None:
     return text if m is None else text[: m.start()] + re.sub(r"[^\n]", " ", text[m.start():])
 
 
-def lint_body(body: str, file: str) -> list[Finding]:
+MATH_RULES = tuple(r for r in RULES if r.category == "math")
+
+
+def lint_body(body: str, file: str, rules: Iterable[Rule] = RULES) -> list[Finding]:
     text = body
     for m in _MASKS:
         text = _mask(text, m)
     definition = _definition_section(text, file)
     out = []
-    for rule in RULES:
+    for rule in rules:
         if rule.scope == "definition":
             if definition is None:
                 continue
@@ -194,6 +213,31 @@ def load_exemptions(root: Path) -> tuple[list[dict], list[str]]:
     return out, problems
 
 
+def _forms_strings(forms: Any) -> list[str]:
+    if forms is None:
+        return []
+    return [x for x in (forms.adjective, forms.noun, forms.predicate, forms.negation, forms.plural,
+                        forms.plural_negation, getattr(forms, "subject", None)) if isinstance(x, str)]
+
+
+def display_strings(record: Any) -> list[str]:
+    """The front-matter strings of a record that the site shows a reader, each of which may carry
+    inline TeX: its name, aliases, grammatical forms and subject, an axiom's abbreviation, negation
+    and consistency sentence, a problem's statements, settlement and literature note, and the notes
+    of its references."""
+    out: list[str] = []
+    for key in ("name", "abbreviation", "negation", "consistency", "subject", "literature_search",
+                "settled_by"):
+        x = getattr(record, key, None)
+        if isinstance(x, str):
+            out.append(x)
+    out += [a for a in getattr(record, "aliases", None) or () if isinstance(a, str)]
+    out += _forms_strings(getattr(record, "forms", None))
+    out += [x.statement for x in getattr(record, "lean", None) or () if isinstance(x, ProblemLean)]
+    out += [r.note for r in getattr(record, "references", None) or () if isinstance(r.note, str)]
+    return out
+
+
 def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None) -> list[str]:
     """Problems: every unexempted finding in every body, plus malformed or unused exemptions.
     ``exemptions`` defaults to ``content/lint-exemptions.yaml`` under the content root."""
@@ -210,15 +254,31 @@ def lint_content(c: Content, exemptions: Iterable[dict[str, Any]] | None = None)
         # and so is what a problem of our own says of the literature
         if isinstance(getattr(record, "literature_search", None), str):
             texts.append(record.literature_search)
-        for f in (f for t in texts for f in lint_body(t, rel)):
-            hit = False
-            for i, e in enumerate(exemptions):
-                if e["file"] == rel and e["rule"] == f.rule and e.get("match") in (None, f.text):
-                    used[i] = hit = True
-            if not hit:
-                problems.append(f"prose lint: {f}")
+        findings = [f for t in texts for f in lint_body(t, rel)]
+        # front-matter strings the site shows (statements and literature notes are linted in full
+        # above; the rest only for mathematics outside TeX)
+        findings += [f for t in display_strings(record) if t not in texts for f in lint_body(t, rel, MATH_RULES)]
+        problems += _apply(findings, exemptions, used)
+    for name, strings in (("conditions.yaml", [x for cd in c.conditions.values() for x in _forms_strings(cd.forms)]),
+                          ("consistency.yaml", [x for r in c.consistency for x in
+                                                ([r.note] if isinstance(r.note, str) else []) +
+                                                [ref.note for ref in r.references if isinstance(ref.note, str)]])):
+        problems += _apply([f for t in strings for f in lint_body(t, name, MATH_RULES)], exemptions, used)
     for e, u in zip(exemptions, used):
         if not u:
             problems.append(f"{EXEMPTIONS_FILE}: exemption {e['file']} [{e['rule']}] "
                             f"{e.get('match', '')!r} silences nothing; remove it")
+    return problems
+
+
+def _apply(findings: Iterable[Finding], exemptions: list[dict], used: list[bool]) -> list[str]:
+    """The findings no exemption silences, as problems; marks the exemptions used."""
+    problems = []
+    for f in findings:
+        hit = False
+        for i, e in enumerate(exemptions):
+            if e["file"] == f.file and e["rule"] == f.rule and e.get("match") in (None, f.text):
+                used[i] = hit = True
+        if not hit:
+            problems.append(f"prose lint: {f}")
     return problems

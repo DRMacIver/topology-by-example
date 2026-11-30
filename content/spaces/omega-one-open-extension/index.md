@@ -1,6 +1,6 @@
 ---
 name: Open extension of the first uncountable ordinal
-aliases: ["ω₁⁺"]
+aliases: ['$\omega_1^+$']
 construction:
   operator: open-extension
   args: [omega-one]

@@ -7,7 +7,7 @@ cross_ids:
   mathlib: PerfectlyNormalSpace
 lean: PerfectlyNormalSpace X
 references:
-  - {source: willard, locator: "15C", note: "defines perfectly normal T₁ spaces, by functions, and shows them to be the T₄ spaces whose closed sets are G_δ"}
+  - {source: willard, locator: "15C", note: "defines perfectly normal T₁ spaces, by functions, and shows them to be the T₄ spaces whose closed sets are $G_\\delta$"}
   - {source: steen-seebach-2e, locator: "p. 16", note: "calls this property perfectly T₄ and uses \"perfectly normal\" for perfectly normal T₁ spaces"}
 forms:
   adjective: perfectly normal
@@ -18,9 +18,9 @@ forms:
 ---
 ## Definition
 
-A set is a *G_δ set* if it is the intersection of countably many open sets. A
+A set is a *$G_\delta$ set* if it is the intersection of countably many open sets. A
 space $X$ is **perfectly normal** if it is [normal](normal.md) and every closed
-subset of $X$ is a G_δ set.
+subset of $X$ is a $G_\delta$ set.
 
 Equivalently, every closed set $F \subseteq X$ is the zero set
 $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
@@ -34,7 +34,7 @@ $f^{-1}(0)$ of a continuous function $f : X \to [0, 1]$.
   $x \notin F$ then $x \notin U_n$ for some $n$, so
   $f(x) \ge 2^{-n-1} f_n(x) > 0$.
 - Suppose that every closed set is a zero set. A zero set $f^{-1}(0)$ is the
-  intersection of the open sets $f^{-1}([0, 1/(n+1)))$, so it is a G_δ set. Let
+  intersection of the open sets $f^{-1}([0, 1/(n+1)))$, so it is a $G_\delta$ set. Let
   $A$ and $B$ be disjoint closed sets, with $A = f^{-1}(0)$ and $B = g^{-1}(0)$.
   The sets $U = \{x : f(x) < g(x)\}$ and $V = \{x : g(x) < f(x)\}$ are open and
   disjoint. A point $a \in A$ has $f(a) = 0 < g(a)$, since $a \notin B$, so

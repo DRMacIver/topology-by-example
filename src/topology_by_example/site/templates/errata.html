@@ -81,7 +81,7 @@ disagreements.</p>
       {% for e in entries %}
         <tr><th scope="row">{{ site.book_property_name(e.edition, e.property) }}</th>
         <td>{% for c, mk in e.book|dictsort %}{{ site.chart_label(e.edition, c, e.example, e.property) }}: <code>{{ mk if mk else "blank" }}</code>{% if not loop.last %}; {% endif %}{% endfor %}{% if e.kind == "book-conflict" %} <span class="muted">(charts differ)</span>{% endif %}</td>
-        <td><a href="{{ site.pibase_url('S', e.pibase_space) }}">{{ e.pibase_space }}</a>: <code>{{ e.pibase_formula }}</code>{% set pn = site.pibase_name("P", e.pibase_formula) if e.pibase_formula is string else none %}{% if pn %} ({{ pn }}){% endif %} = {{ "unknown" if e.pibase_value is none else ("true" if e.pibase_value else "false") }}{% if e.pibase_basis %} <span class="muted">({{ e.pibase_basis }}{% if e.pibase_reference %}; {{ e.pibase_reference }}{% endif %})</span>{% endif %}</td>
+        <td><a href="{{ site.pibase_url('S', e.pibase_space) }}">{{ e.pibase_space }}</a>: <code>{{ e.pibase_formula }}</code>{% set pn = site.pibase_name("P", e.pibase_formula) if e.pibase_formula is string else none %}{% if pn %} ({{ site.renderer.inline(pn, "π-Base " ~ e.pibase_formula) }}){% endif %} = {{ "unknown" if e.pibase_value is none else ("true" if e.pibase_value else "false") }}{% if e.pibase_basis %} <span class="muted">({{ e.pibase_basis }}{% if e.pibase_reference %}; {{ e.pibase_reference }}{% endif %})</span>{% endif %}</td>
         <td>{{ e.get("status", "unadjudicated") }}{% if e.get("note") %} <span class="muted">— {{ e.note }}</span>{% endif %}</td></tr>
       {% endfor %}
       </tbody>

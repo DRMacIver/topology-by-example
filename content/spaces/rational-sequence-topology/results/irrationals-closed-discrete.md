@@ -1,5 +1,5 @@
 ---
-name: The irrationals form a closed discrete set of cardinality 𝔠
+name: The irrationals form a closed discrete set of cardinality $\mathfrak{c}$
 status: lean
 lean: TopologyByExample.RationalSequence.isClosed_isDiscrete_cardinal_irrationals
 order: 5

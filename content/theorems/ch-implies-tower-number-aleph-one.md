@@ -1,11 +1,11 @@
 ---
-name: The continuum hypothesis implies 𝔱 = ℵ₁
+name: 'The continuum hypothesis implies $\mathfrak{t} = \aleph_1$'
 kind: general
 status: lean
 lean: TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 axiom_implication: {hypothesis: ch, conclusion: tower-number-aleph-one}
 references:
-  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §3, p. 116, and Theorem 3.1(a)", note: "𝔱 ≤ 𝔠 (stated just before the theorem) and ω₁ ≤ 𝔱 (Theorem 3.1(a))"}
+  - {source: handbook-set-theoretic-topology, locator: "ch. 3 (van Douwen), §3, p. 116, and Theorem 3.1(a)", note: '$\mathfrak{t} \le \mathfrak{c}$ (stated just before the theorem) and $\omega_1 \le \mathfrak{t}$ (Theorem 3.1(a))'}
 ---
 ## Statement
 

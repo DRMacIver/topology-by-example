@@ -701,6 +701,38 @@ def test_lint_exemptions(copy):
     assert lint_content(load_content(copy)) == []
 
 
+def test_lint_flags_mathematics_outside_tex():
+    from topology_by_example.content_lint import lint_body
+
+    body = (
+        "Closed sets are G_δ sets, and the power X^ℕ is compact.\n"
+        "It holds when 𝔱 = ℵ₁, since ω₁ ≤ 𝔱; in ω₁^ω too.\n"
+        "Here $G_\\delta$, $\\omega_1 \\le\n\\mathfrak{t}$ and `a_b` are fine; so are T₁, σ-compact and βℕ.\n"
+    )
+    found = [(f.line, f.rule, f.text) for f in lint_body(body, "x.md")]
+    assert (1, "math-pseudo-tex", "G_δ") in found and (1, "math-pseudo-tex", "X^ℕ") in found
+    assert {(2, "math-unicode-formula"), (2, "math-pseudo-tex")} <= {(line, rule) for line, rule, _ in found}
+    assert [x for x in found if x[0] == 3 and x[1].startswith("math-")] == []
+
+
+def test_lint_checks_names_and_other_displayed_strings(copy):
+    from topology_by_example.content_lint import lint_content
+
+    toy = copy / "slices" / "toy.md"
+    toy.write_text(toy.read_text(encoding="utf-8").replace("Toy slice.", "Toy."), encoding="utf-8")
+    write(copy / "properties" / "alpha.md",
+          "---\nname: Alpha G_δ\naliases: [X^ℕ, '$X^{\\mathbb{N}}$']\n" + forms("alpha") +
+          "references:\n  - {source: toy, locator: p. 1, note: 'ω₁ ≤ 𝔱'}\n---\nAlpha.\n")
+    probs = lint_content(load_content(copy))
+    assert any("[math-pseudo-tex] 'G_δ'" in p for p in probs)
+    assert any("[math-pseudo-tex] 'X^ℕ'" in p for p in probs)
+    assert any("[math-unicode-formula]" in p for p in probs)
+    assert all("properties/alpha.md" in p for p in probs)
+    ok = [{"file": "properties/alpha.md", "rule": r, "reason": "a test"}
+          for r in ("math-pseudo-tex", "math-unicode-formula")]
+    assert lint_content(load_content(copy), ok) == []
+
+
 def test_fixture_lint_only_flags_the_slice_word(toy):
     from topology_by_example.content_lint import lint_content
 

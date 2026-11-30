@@ -1,6 +1,6 @@
 ---
 name: Countable power of the first uncountable ordinal
-aliases: [ω₁^ℕ, ω₁^ω]
+aliases: ['$\omega_1^{\mathbb{N}}$', '$\omega_1^\omega$']
 construction:
   operator: countable-power
   args: [omega-one]
