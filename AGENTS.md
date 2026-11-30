@@ -76,8 +76,8 @@ derived from them (`docs/agents/design.md`).
 ## AI authorship
 
 This project is primarily AI-authored, working under the direction of David R. MacIver, who reviews it and is
-responsible for it. Everything up to the end of November 2026 was written by Claude (Anthropic's AI model); other
-AI agents may write from now on. The project does not hide that it is AI-authored: it follows Mathlib's
+responsible for it. The initial work through grid-completion batch 3 was written by Claude (Anthropic's AI model);
+Codex (OpenAI's AI model) began contributing on 2026-11-30. The project does not hide that it is AI-authored: it follows Mathlib's
 conventions for disclosure and is transparent wherever a convention is unclear.
 
 - **Lean file headers** follow Mathlib's observed practice. `Authors:` names the responsible human only

@@ -2,8 +2,9 @@
 
 Lean 4 formalisation of the project's space studies and theorems, built on Mathlib.
 
-This project is primarily AI-authored: it is written by Claude, Anthropic's AI model,
-working under the direction of David R. MacIver, who reviews it and is responsible for it.
+This project is primarily AI-authored. The initial work was written by Claude (Anthropic),
+with subsequent contributions by Codex (OpenAI). Both work under the direction of
+David R. MacIver, who reviews the work and is responsible for it.
 
 ## Setup
 
@@ -48,7 +49,8 @@ The code should be fit for inclusion in Mathlib, even if it is never upstreamed:
   is an import list only and, like `Mathlib.lean`, has no header.
 - Authorship follows Mathlib's practice: the header's `Authors:` line names the responsible
   human (David R. MacIver) only, and the module docstring states which AI system wrote the file
-  under his direction (Claude, Anthropic's AI model, for every file so far). See "AI authorship"
+  under his direction. Existing disclosures are retained; files substantially rewritten by
+  another system name both systems. See "AI authorship"
   in `../AGENTS.md`.
 - `lakefile.toml` sets Mathlib's recommended options (`autoImplicit false` etc.) and turns on
   Mathlib's standard linter set (`weak.linter.mathlibStandardSet`). Treat its warnings as errors.

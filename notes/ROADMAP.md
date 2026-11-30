@@ -56,7 +56,12 @@ Governing decisions (details in `docs/agents/design.md`):
 - The phase runs without sign-off on each batch: announce the batch's contents and proceed; the owner gives
   feedback from the published site.
 
-## 3. Next: batch 4
+## 3. Next: smaller follow-ups, then batch 4
+
+The owner confirmed on 2026-11-30 that the smaller follow-ups in §4 take priority, to keep
+the project in good working order before batch 4. First: formalise the identification and
+minimality of the minimal Hausdorff topology (`notes/minimal-hausdorff/research.md`).
+Batch 4 remains the next grid-completion batch.
 
 ### 3.1 The 46 source spaces
 
@@ -206,11 +211,12 @@ none is planned.
 - Contested definitions (routine ones are made by the agent and reported).
 - Any upstream contribution (Mathlib, π-Base), and when to talk to those communities.
 - When to invite contributions, and the contributions policy.
-- How the README, `lean/README.md` and the site's About page describe authorship once an AI system other than Claude
-  contributes: they say the project is written by Claude, which stays true of the existing material.
+- Public authorship wording was delegated to the contributing agent on 2026-11-30, with the
+  requirement to acknowledge both Claude's original work and Codex's contributions. The README,
+  `lean/README.md` and About page now do so; existing file disclosures remain intact.
 - The alias "minimal Hausdorff topology" on `non-urysohn-space` (§4).
 - Rows whose independence has no clean consistency result in the literature, when one arises.
 - Any change to the Mathlib pin, and any move to branches or pull requests.
 
-This note was written by Claude (Anthropic's AI model) working under the direction of David R. MacIver, who reviews it
-and is responsible for it.
+This note was written by Claude (Anthropic's AI model) and updated by Codex (OpenAI's AI model),
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
