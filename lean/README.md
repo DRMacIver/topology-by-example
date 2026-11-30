@@ -342,7 +342,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   Separation: `ℕ → X` is T₀, R₀, T₁, T₂½, regular or completely regular iff `X` is; normality,
   complete and perfect normality pass from `ℕ → X` to `X`. Connectedness: `ℕ → X` is connected,
   path connected, totally disconnected, totally separated or zero-dimensional iff `X` is, and
-  locally (path) connected iff `X` is locally (path) connected and (path) connected.
+  locally (path) connected iff `X` is locally (path) connected and (path) connected. The further
+  properties: `ℕ → X` is functionally Hausdorff, completely metrizable, hyperconnected,
+  ultraconnected or strongly connected iff `X` is; scattered, discrete or totally path disconnected
+  iff `X` has at most one point; semiregular if `X` is; and `X` is pseudocompact, of second category
+  or satisfies the countable chain condition if `ℕ → X` does.
 - `TopologyByExample/Operators/Product.lean`: separation axioms of binary products: T₀, R₀, T₁,
   T₂, T₂½, regularity, complete regularity and metrizability of `X × Y` (nonempty factors) iff of
   both factors
@@ -351,6 +355,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   `X × Y` is connected, path connected, locally (path) connected, totally disconnected, totally
   separated, zero-dimensional or discrete iff both factors are (with the instances Mathlib lacks
   for path connectedness, total separatedness and zero-dimensionality of `X × Y` and `∀ i, Z i`).
+  The further properties, for nonempty factors: functionally Hausdorff, semiregular, locally
+  relatively compact, completely metrizable, hyperconnected, ultraconnected, strongly connected,
+  scattered or totally path disconnected iff both factors are (with instances for `X × Y` and,
+  where they hold, `∀ i, Z i`); pseudocompactness, second category and the countable chain
+  condition pass from the product to the factors.
 - `TopologyByExample/Operators/OpenExtension.lean`: the open extension `OpenExtension X` (`X` with
   one new point, contained in every nonempty open set): it is first or second countable,
   Lindelöf, compact, σ-compact, countably, sequentially or weakly locally compact exactly when `X`
@@ -358,7 +367,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   (so not T₁, regular or perfectly normal) when `X` is nonempty; normal iff `X` has no two disjoint
   nonempty closed sets, so not normal when `X` is a T₁ space with two points. Connectedness: path
   connected and locally path connected; for nonempty `X`, not totally disconnected, totally
-  separated or zero-dimensional.
+  separated or zero-dimensional. The further properties: always hyperconnected, with an isolated
+  point and of second category; ultraconnected or scattered iff `X` is.
 - `TopologyByExample/Operators/OnePoint.lean`: the one-point compactification `OnePoint X` is
   Hausdorff iff `X` is Hausdorff and weakly locally compact, separable iff `X` is, and first or
   second countable only if `X` is. Separation: T₀ and T₁ iff `X` is; T₂½ iff `X` is Hausdorff
@@ -367,12 +377,18 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   σ-compact if `X` is T₁ and `∞` has a countable neighbourhood base. Connectedness: local (path)
   connectedness, total disconnectedness, total separatedness and zero-dimensionality pass to `X`;
   zero-dimensional if `X` is zero-dimensional and weakly locally compact; locally connected if
-  `X` is and `∞` has a base of preconnected neighbourhoods.
+  `X` is and `∞` has a base of preconnected neighbourhoods. Scattered, and satisfies the
+  countable chain condition, iff `X` does.
 - `TopologyByExample/Operators/Sum.lean`: first countability and metrizability of `X ⊕ Y`, and
   "`X ⊕ Y` has P iff `X` and `Y` do" for the six S1 properties and for T₀, R₀, T₁, T₂½,
   regularity, complete regularity, normality, complete and perfect normality. Connectedness: a sum
   of two nonempty spaces is not connected or path connected; local (path) connectedness, total
-  disconnectedness, total separatedness and zero-dimensionality hold of `X ⊕ Y` iff of both.
+  disconnectedness, total separatedness and zero-dimensionality hold of `X ⊕ Y` iff of both. The
+  further properties: functionally Hausdorff, semiregular, limit point compact, pseudocompact,
+  locally relatively compact, completely metrizable, scattered, discrete, extremally
+  disconnected, totally path disconnected, paracompact, countably paracompact and the countable
+  chain condition hold of `X ⊕ Y` iff of both; it is of second category iff a summand is; a sum of
+  two nonempty spaces is not hyperconnected, ultraconnected or strongly connected.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is T₀, not T₁, not
   Hausdorff, path connected and locally path connected.
 - `TopologyByExample/Spaces/DiscreteNat.lean`: the discrete space `ℕ` is not connected and not
@@ -508,12 +524,15 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   and locally path connected; it is sequentially compact; on an infinite type separable and not
   Hausdorff, connected and locally connected; on an uncountable type not first countable; on a
   countable type first and second countable, with only constant paths. These are the values and
-  results of the family of cofinite topologies in `../content/families/cofinite-topology/`.
+  results of the family of cofinite topologies in `../content/families/cofinite-topology/`. On an
+  infinite type it is hyperconnected with no isolated point; on an uncountable one it is of second
+  category.
 - `TopologyByExample/Theorems/HomeomorphInvariance.lean`: every property of the content is invariant
   under homeomorphism, each as `TopologyByExample.Homeomorph.<name>_iff (e : X ≃ₜ Y) : P X ↔ P Y`
   (the properties' `lean_invariant`; orderability transfers the order along the homeomorphism); and a
   space with at most one point is homeomorphic to `Empty` or `Unit`
-  (`nonempty_homeomorph_empty_or_unit_of_subsingleton`).
+  (`nonempty_homeomorph_empty_or_unit_of_subsingleton`), including the properties of
+  `Theorems/GridProperties.lean`.
 - `TopologyByExample/Theorems/CountablyCompactRegular.lean`: a first countable, countably compact
   Hausdorff space is regular (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`).
 - `TopologyByExample/Theorems/Katetov.lean`: Katětov's theorem: if `X × Y` is completely normal
@@ -531,7 +550,41 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   disjoint closed sets meets at most one of them; so a countable T₁ space has only constant
   paths.
 - `TopologyByExample/Theorems/CountableChainCondition.lean`: the countable chain condition;
-  separable spaces satisfy it.
+  separable spaces satisfy it; continuous images and open subspaces inherit it.
+- `TopologyByExample/Theorems/GridProperties.lean`: the definitions of the grid's later properties
+  that Mathlib lacks (functionally Hausdorff, semiregular, pseudocompact, locally relatively
+  compact, countably paracompact, ultraconnected, strongly connected, totally path disconnected,
+  scattered; secondary: has an isolated point, sequentially discrete), regular open sets, the values
+  on spaces with at most one point and on indiscrete spaces, and the tactic `subsingleton_space`.
+- `TopologyByExample/Theorems/SeparationVariants.lean`: functional Hausdorffness and
+  semiregularity among the separation axioms (completely regular T₀ ⇒ functionally Hausdorff ⇒ T₂½;
+  regular ⇒ semiregular; hyperconnected semiregular spaces are indiscrete) and under the separation
+  quotient.
+- `TopologyByExample/Theorems/CompactnessVariants.lean`: limit point compactness,
+  pseudocompactness, local relative compactness and σ-local compactness: countably compact ⇒
+  pseudocompact; T₁ limit point compact ⇒ countably compact; normal pseudocompact ⇒ limit point
+  compact; an infinite closed set of isolated points prevents pseudocompactness; local relative
+  compactness against weak local compactness (equal under R₁).
+- `TopologyByExample/Theorems/Paracompactness.lean`: paracompactness and countable
+  paracompactness: compact and metrizable spaces are paracompact; regular Lindelöf ⇒ paracompact;
+  Lindelöf countably paracompact ⇒ paracompact; paracompact countably compact ⇒ compact;
+  paracompact ccc ⇒ Lindelöf; one direction of Ishikawa's characterisation; Jones's lemma for
+  countable paracompactness; a countably compact closed set with isolated points elsewhere gives
+  countable paracompactness; closed subspaces.
+- `TopologyByExample/Theorems/Category.lean`: complete metrizability, Baire spaces and second
+  category: weakly locally compact metrizable ⇒ completely metrizable; countably compact regular
+  ⇒ Baire; Baire spaces from finer topologies; an isolated point gives second category; a countable
+  T₁ space of second category has an isolated point; the empty space is meagre in itself, the
+  one-point space is not.
+- `TopologyByExample/Theorems/ConnectednessExtremes.lean`: hyperconnected, ultraconnected and
+  strongly connected spaces: hyperconnected or ultraconnected ⇒ strongly connected ⇒ connected and
+  pseudocompact; hyperconnected ⇒ ccc and extremally disconnected; ultraconnected ⇒ path connected,
+  normal and limit point compact; normal strongly connected ⇒ ultraconnected; the separation axioms
+  collapse them to indiscreteness or at most one point.
+- `TopologyByExample/Theorems/Disconnectedness.lean`: discrete, scattered, extremally disconnected
+  and totally path disconnected spaces: scattered ⇒ T₀; scattered T₁ ⇒ totally disconnected;
+  hereditarily Lindelöf scattered ⇒ countable; totally disconnected ⇒ totally path disconnected ⇒
+  T₁; extremally disconnected Hausdorff spaces have no nontrivial convergent sequences.
 - `TopologyByExample/Theorems/CountableExtent.lean`: countable extent (every uncountable set has
   an accumulation point; equivalently, closed discrete sets are countable); Lindelöf spaces have
   it; a discrete space with countable extent is countable.

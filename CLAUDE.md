@@ -556,7 +556,10 @@ groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, p
 has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
 properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
 properties"), then under "Other properties". The properties index uses the same groups. It draws the same
-kind of diagram for every Lean-verified implication between single main properties.
+kind of diagram for the Lean-verified implications between single main properties, one diagram per study's
+group of columns (a named group joins the diagram its `diagram` field names: the five groups of the property
+phase join the separation, countability-and-compactness and connectedness diagrams), and lists the
+implications between properties of different diagrams after them (`hierarchy.property_overview`).
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
 `render.py` Markdown with TeX emitted as `\(...\)`/`\[...\]` in `.math` elements for MathJax, linted at build
@@ -707,9 +710,10 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Six are published (all in `content/slices/`); the grid is 39 spaces × 26 main
-  properties (1014 cells, five of them open, each asked by an open problem; the empty space is among the
-  spaces: it is not nonempty, so nothing may assume spaces are).
+  split and merge. Six are published (all in `content/slices/`); the grid is 39 spaces × 44 main
+  properties (1716 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
+  an open problem, every other one Lean-verified; the empty space is among the spaces: it is not nonempty,
+  so nothing may assume spaces are).
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -760,6 +764,17 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   secondary properties discrete and indiscrete), 41 of 1024 combinations, thirteen nonempty basic examples
   (among them the comb, the cone over the lexicographic square, the cofinite reals, the convergent sequence
   with two limits and Mysior's space), all in ZFC. Research and parcels in `notes/connectedness-study/`.
+- **The property phase (grid completion, integrated):** eighteen main properties that no study lists, in
+  the five named groups of `content/property-groups.yaml`: functionally Hausdorff and semiregular; the
+  countable chain condition; limit point compact, pseudocompact, locally relatively compact (the book's
+  "strongly locally compact"), σ-locally compact, paracompact and countably paracompact; completely
+  metrizable and second category; hyperconnected, ultraconnected, strongly connected, totally path
+  disconnected, scattered, extremally disconnected and discrete (limit point compactness, the countable chain
+  condition and discreteness were secondary before). New secondary properties: Baire, locally compact
+  (Mathlib's `LocallyCompactSpace`), has an isolated point, sequentially discrete. They come after the older
+  properties in `content/property-order.yaml`, as less basic, so that ties keep the older reasons. No study
+  lists them; every study's theory guard still passes. Research, parcels and hand-back notes in
+  `notes/grid-completion/properties/`.
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's
@@ -908,6 +923,23 @@ quotient is) and `Theorems/Katetov.lean`; its new spaces
 `Spaces/VaughanSpace` (first countable, countably compact, Hausdorff, not normal, in ZFC),
 `Spaces/LeftRay` and the Franklin–Rajagopalan variants (`FranklinRajagopalanInitial`, `...Point`,
 `...Plank`, `...Sums`).
+
+**The property phase.** The definitions of the grid's later properties (functionally Hausdorff,
+semiregular, pseudocompact, locally relatively compact, countably paracompact, ultraconnected, strongly
+connected, totally path disconnected, scattered, has an isolated point, sequentially discrete), regular open
+sets, the subsingleton and indiscrete instances and the tactic `subsingleton_space` (side conditions of
+spaces with at most one point) are in `Theorems/GridProperties.lean`; their invariance under homeomorphism
+in `Theorems/HomeomorphInvariance.lean`. Their theory: `Theorems/SeparationVariants.lean`,
+`Theorems/CompactnessVariants.lean`, `Theorems/Paracompactness.lean` (with Jones's lemma for countable
+paracompactness and one direction of Ishikawa's characterisation), `Theorems/Category.lean` (Baire spaces,
+second category, complete metrizability), `Theorems/ConnectednessExtremes.lean`,
+`Theorems/Disconnectedness.lean`, and the countable chain condition along maps in
+`Theorems/CountableChainCondition.lean`. Their transfers are with the other transfers in
+`Operators/{Sum,Product,CountablePower,OnePoint,OpenExtension}.lean`, and each space's values in its file
+under `Spaces/` (the cofinite family's in `Theorems/CofiniteTopology.lean`; the empty and one-point spaces'
+in `Theorems/Category.lean`). The instances of `Theorems/CompactnessVariants.lean` make local relative compactness and weak local
+compactness imply each other under R₁, a cycle that instance search handles, as Mathlib's for
+`LocallyCompactSpace`.
 
 **`Wip/`, the holding directory.** When several agents write Lean for a study in parallel, put the
 new files under `lean/TopologyByExample/Wip/` (module `TopologyByExample.Wip.<Name>`): the library
