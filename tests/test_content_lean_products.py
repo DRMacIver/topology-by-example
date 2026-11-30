@@ -1,9 +1,9 @@
 """The Lean generator for studies whose witnesses are products, and the shared witness-tree
 constructor `Expr.node`, on the synthetic fixture tests/fixtures/content.
 
-The content side of a product study (a slice attribute ``combine: product`` and a Python
-algorithm that builds products) does not exist yet, so these tests set the attribute on a loaded
-slice and make the Python algorithm build ``product`` nodes where it would build ``sum`` nodes.
+These tests set the slice's ``combine`` on a loaded slice (the Python algorithm then builds
+``product`` nodes where it would build ``sum`` nodes); a product study recorded as such, end to end,
+is in tests/test_product_studies.py.
 """
 
 from __future__ import annotations
@@ -12,7 +12,6 @@ from pathlib import Path
 
 import pytest
 
-from topology_by_example import slices
 from topology_by_example.content import load_content
 from topology_by_example.content_lean import (
     COMBINATORS,
@@ -30,13 +29,6 @@ NS = "TopologyByExample.Slices.Toy"
 @pytest.fixture
 def toy():
     return load_content(FIXTURE)
-
-
-def _product_of(spaces):
-    e = spaces[0]
-    for b in spaces[1:]:
-        e = ("product", (e, b))
-    return e
 
 
 def _as_product_study(s, lean=None):
@@ -88,9 +80,8 @@ def test_sum_study_renders_node(toy):
     assert ".sum (" not in text
 
 
-def test_product_study_table(toy, monkeypatch):
-    monkeypatch.setattr(slices, "sum_of", _product_of)
-    s = _as_product_study(toy.slices["toy"])
+def test_product_study_table(toy):
+    s =_as_product_study(toy.slices["toy"])
     text = "\n".join(_render_slice(toy, s))
     # the per-row comparison is unchanged: the same table of full outcomes against `solve`
     assert "def toyTable : List (Row 3 × Outcome 3 4) := [" in text
@@ -98,9 +89,8 @@ def test_product_study_table(toy, monkeypatch):
     assert ".witness (.node (" in text and ".prod" not in text
 
 
-def test_product_study_correctness_shape(toy, monkeypatch):
-    monkeypatch.setattr(slices, "sum_of", _product_of)
-    lean = {"module": f"{NS}.Complete", "correctness": f"{NS}.solve_correct_library",
+def test_product_study_correctness_shape(toy):
+    lean ={"module": f"{NS}.Complete", "correctness": f"{NS}.solve_correct_library",
             "completeness": f"{NS}.exists_topCat_realises_iff_consistent",
             "count": f"{NS}.ncard_setOf_realisable"}
     s = _as_product_study(toy.slices["toy"], lean)
@@ -114,7 +104,6 @@ def test_product_study_correctness_shape(toy, monkeypatch):
     assert f"#print axioms {NS}.ncard_setOf_realisable" in text
     # a sum study keeps `Outcome.Correct`
     s.combine = "sum"
-    monkeypatch.undo()
     text = "\n".join(_render_slice(toy, s))
     assert f"({NS}.data.solve r).Correct {NS}.data {NS}.prop B r :=" in text
     assert "CorrectBy" not in text

@@ -425,10 +425,17 @@ theorem lists them in `conditions`: condition ids for an implication, `argN.<id>
 `result.<id>` for a transfer theorem. The generated check adds each as a hypothesis of the
 theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).
 
-The derivation engine applies a theorem with conditions to a space **only if the space records
-every condition as established** (its `conditions` field, with a status and, for `lean`, a Lean
-proof); the derived value's status is the weakest of the theorem's and the conditions'.
-Conditions are never derived. Such a theorem is not a clause about every space, so it is never
+The derivation engine applies a theorem with conditions to a space **only if every condition is
+established for it**: recorded on the space (its `conditions` field, with a status and, for
+`lean`, a Lean proof), or given by its construction (`content.established_conditions`). Only
+`nonempty` passes through constructions, and only through two operators: a `product` is nonempty
+when every factor is (status: the weakest of the factors'), a `sum` when some summand is (the
+best summand's status); both are Lean instances (`Nonempty (X × Y)`, `Nonempty (X ⊕ Y)`). This
+applies to spaces built by those operators and to witness expressions, nested ones included (a
+product of products of nonempty spaces is nonempty). A space built by another operator (countable
+power, one-point compactification, open extension) records its conditions. Conditions are not
+derived from property values (`implied_by` only words reasons). The derived value's status is the
+weakest of the theorem's and the conditions'. Such a theorem is not a clause about every space, so it is never
 part of a slice's implication basis and is left out of the projected theory that the slice check
 compares with the basis (leaving it out can only weaken what the content entails, so the guard
 stays sound).
@@ -530,7 +537,8 @@ are then not columns of the published grid; its Lean-verified spaces and theorem
 appear), included in `--drafts` builds, and not covered by `--strict` (which means "every
 *published* slice is fully verified"); `lean_name` (optional): the Lean name of the slice's
 hand-written module and namespace under `TopologyByExample.Slices` (default from the id, `s1` →
-`S1`; the compactness study uses `S2`); `chains` (optional): chains of implications in the
+`S1`; the compactness study uses `S2`); `combine` (optional, `sum` or `product`, default `sum`;
+below); `chains` (optional): chains of implications in the
 slice's basis (below); `conditional_spaces` (optional): spaces that are not base spaces, searched
 for examples of the slice's open combinations under the axioms of the problem that asks about
 them (below); `lean`
@@ -552,8 +560,37 @@ is the number of consistent rows (for a study with open rows: lies in `Set.Icc (
 consistent rows of which `k` are open); the site links it. The status roll-up reports the field
 under `algorithm`.
 
+**Studies whose witnesses are products** (`combine: product`). Some properties fail for every
+disjoint sum of nonempty spaces (connectedness), but hold of a product of two **nonempty** spaces
+exactly when they hold of both factors. Such a study's realisable rows are still closed under AND,
+so the same algorithm and check apply with the binary product in place of the sum: a witness is the
+product of the basic examples above the row (the top row is still the designated top space, a
+one-point space). The witnesses are evaluated through the content's `product` transfer theorems,
+which carry the side conditions `arg1.nonempty`, `arg2.nonempty`; so **every base space of a
+product study (the top space included) must be established as nonempty**, normally by recording
+`conditions: [{condition: nonempty, status: ..., lean?: ...}]` on the space (the check fails and
+names each one that is not), and the nonemptiness of the nested products follows from the
+factors' (see "Side conditions"). Validation: the operator named by `combine` exists and is
+binary, and a product study needs the condition `nonempty` in `conditions.yaml`. A product study
+with open combinations (and so `conditional` or `conditional_spaces`) is not supported: the
+validator and the slice check refuse it. The Lean side reads the same witness trees through the
+product combinator: the slice's `correctness` theorem has the shape `(data.solve r).CorrectBy .prod
+data prop B r` (checked by the generated `SliceCheck.lean`). The site names the operation from the
+operator's record: "products of 2 basic examples", "binary products of them give the other …", the
+formulas with ×, and the decide control writes its witnesses the same way.
+
+```yaml
+name: Connectedness
+properties: [connected, path-connected, ..., t2]
+base_spaces: [one-point-space, discrete-naturals, ...]
+top_space: one-point-space
+combine: product
+lean_name: S6
+```
+
 `conditional` (optional): results of a study with open rows under axioms beyond ZFC, a list of
-`{axioms: [<axiom literal>, ...], completeness: <declaration>, count?: <declaration>}`:
+`{axioms: [<axiom literal>, ...], completeness: <declaration>, count?: <declaration>,
+except?: {combinations: [[<property literal>, ...], ...], lean: <Lean list>}}`:
 
 ```yaml
 conditional:
@@ -570,7 +607,35 @@ axioms. Validation: the axioms exist with Lean statements and are jointly consis
 of them is realised under the axioms (and what Lean-verified axiom implications derive from them) by
 a base or conditional space or a sum of them (`slices.conditional_witness`). The site states each
 on the study page ("Assuming 𝔱 = ℵ₁, both open combinations occur, so exactly the 88 combinations
-…") and lists the study on the axiom's page. Body:
+…") and lists the study on the axiom's page.
+
+When the axioms settle only some of the open rows, the entry says which it leaves out with
+`except`: `combinations`, partial assignments (each covers the open rows that contain it), and
+`lean`, the Lean list (`List (Row n)`) of those rows that the completeness theorem names:
+
+```yaml
+conditional:
+  - axioms: [tower-number-aleph-one]
+    completeness: TopologyByExample.Slices.S5.exists_topCat_realises_iff_consistent_of_towerNumber
+    count: TopologyByExample.Slices.S5.ncard_setOf_realisable_mem_of_towerNumber
+    except:
+      combinations: [[first-countable, separable, countably-compact, regular, ~normal, ~compact]]
+      lean: TopologyByExample.Slices.S5.nonNormalOpenRows
+```
+
+`completeness` then states that, given the axioms, every row **not in that list** is realised iff
+it is consistent (`∀ r, r ∉ L → (...)`); `count`, that the number of realised rows lies between the
+number of consistent rows less the excepted ones and the number of consistent rows (`∈ Set.Icc`).
+The generated check also confirms that the Lean list holds exactly the content's excepted rows (as
+a permutation). The slice check computes which open rows the base and conditional spaces realise
+under the axioms; the excepted rows must be exactly the others: each `except` combination must
+contain some open row, the exception must not be every open row, an open row left out must have no
+witness under the axioms, and one not left out must have one. The site says which open
+combinations occur and which remain open, naming a property that separates them when there is one
+("Assuming 𝔱 = ℵ₁, the two normal open combinations occur; the other two remain open, so between
+120 and 122 combinations occur"), and otherwise by number ("two of the four open combinations
+occur; the other two remain open"). The status roll-up lists each conditional result with its
+excepted rows and the range of the count (`conditional`). Body:
 what the slice shows. Tables are derived, not stored.
 
 ### The basis: implications and chains
@@ -612,7 +677,8 @@ The slice algorithm `decide(slice, row)` returns one of:
   literals (its hypotheses, plus its conclusion unless that is `false`; for a chain, those of its
   resolvent), ties broken by the alphabetically first key;
 - `witness`: an expression; canonically the disjoint `sum` of the base spaces (other than the top
-  space) whose rows lie above the row, or the top space for the all-true row;
+  space) whose rows lie above the row (for a study with `combine: product`, their `product`), or
+  the top space for the all-true row;
 - `independent`: a pair, a witness under one extension of ZFC (spaces with `requires`) and a
   refutation under another (clauses with `axioms`);
 - `open`: none of these, and an open problem asks about a combination that the row contains (see

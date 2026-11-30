@@ -13,7 +13,8 @@ from pathlib import Path
 SITE_JS = Path(__file__).parent / "static" / "site.js"
 
 _HARNESS = r"""
-const { decideCombination } = require(process.argv[1]);
+const { decideCombination, decisionHtml } = require(process.argv[1]);
+const html = process.argv[2] === "html";
 const models = JSON.parse(require("fs").readFileSync(0, "utf8"));
 const out = {};
 for (const [key, m] of Object.entries(models)) {
@@ -21,7 +22,8 @@ for (const [key, m] of Object.entries(models)) {
   for (let r = 0; r < 2 ** m.n; r++) {
     let code = "";
     for (let i = 0; i < m.n; i++) code += (r >> i) & 1 ? "1" : "0";
-    out[key][code] = decideCombination(m, code);
+    const d = decideCombination(m, code);
+    out[key][code] = html ? decisionHtml(m, d, code) : d;
   }
 }
 process.stdout.write(JSON.stringify(out));
@@ -32,14 +34,14 @@ def node() -> str | None:
     return shutil.which("node")
 
 
-def decide_in_node(models: dict[str, dict]) -> dict[str, dict[str, dict]]:
+def decide_in_node(models: dict[str, dict], html: bool = False) -> dict[str, dict[str, dict]]:
     """For each model (a study's computed-mode decide data, by any key), the browser's decision for
-    every combination, by its code."""
+    every combination, by its code (with ``html``, the answer the control shows for it instead)."""
     exe = node()
     if exe is None:
         raise RuntimeError("node is not available")
-    proc = subprocess.run([exe, "-e", _HARNESS, str(SITE_JS)], input=json.dumps(models), capture_output=True,
-                          text=True, check=False, timeout=120)
+    proc = subprocess.run([exe, "-e", _HARNESS, str(SITE_JS), "html" if html else "decision"],
+                          input=json.dumps(models), capture_output=True, text=True, check=False, timeout=120)
     if proc.returncode != 0:
         raise RuntimeError(f"node failed: {proc.stderr}")
     return json.loads(proc.stdout)

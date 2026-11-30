@@ -12,7 +12,9 @@
      examples are embedded, and decideCombination below runs the same decision procedure: the
      first impossible combination the given one contains; else, for all properties, the designated
      example with every property; else the disjoint sum of the basic examples (without extra axioms)
-     above it, if their common properties are exactly the given ones; else, if an implication
+     above it, if their common properties are exactly the given ones (for a study whose model has
+     "combine", their combination by that operator: the product, whose properties are likewise
+     those common to its nonempty factors); else, if an implication
      needing extra axioms rules it out and basic examples (with axioms) realise it, independent of
      ZFC; else open (with, if the page embeds one, a witness from the study's conditional spaces
      under an open problem's axiom). decideCombination is a pure function of (model, code); the test suite runs it
@@ -135,11 +137,13 @@
     }).join(", ") + ")</span>";
   }
 
-  /* an example in a sentence: one space by its name as a subject ("the Sorgenfrey line"), a sum by
-     its summands' names */
+  /* an example in a sentence: one space by its name as a subject ("the Sorgenfrey line"), a sum (or,
+     for a study that combines its basic examples by products, a product: the model's "combine") by
+     its arguments' names */
   function sumHtml(m, bases) {
     if (bases.length === 1 && m.bases[bases[0]].subject) return m.bases[bases[0]].subject;
-    return bases.map(function (i) { return m.bases[i].html; }).join(" ⊔ ");
+    var symbol = m.combine ? m.combine.symbol : "⊔";
+    return bases.map(function (i) { return m.bases[i].html; }).join(" " + symbol + " ");
   }
 
   function axiomsHtml(m, bases) {

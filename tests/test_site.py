@@ -221,29 +221,32 @@ def test_space_page_shows_derivations(built):
 
 
 def test_reasons_name_parts_and_side_conditions(tmp_path):
-    """Summands with the same premises share a plural clause; a step's side conditions are named."""
+    """Summands with the same premises share a plural clause; a step's side conditions are named.
+    (The condition is a toy one, "pointed", that no construction passes on: a sum with top is
+    nonempty by its construction, and the toy theorem would then contradict s110.)"""
     content = leanify(_copy_fixture(tmp_path))
     (content / "spaces" / "both").mkdir()
     (content / "spaces" / "both" / "index.md").write_text(
         "---\nname: both\nconstruction:\n  operator: sum\n  args: [s110, top]\nlean: null\n---\nToy sum.\n")
     top = content / "spaces" / "top" / "index.md"
     top.write_text(top.read_text().replace("construction: base\n", "construction: base\nforms: {subject: top}\n"
-                                           "conditions:\n  - {condition: nonempty, status: lean, lean: instance}\n"))
+                                           "conditions:\n  - {condition: pointed, status: lean, lean: instance}\n"))
     (content / "conditions.yaml").write_text(
-        "- {id: nonempty, lean: Nonempty X, forms: {adjective: nonempty, predicate: is nonempty, negation: is empty, "
-        "plural: are nonempty, plural_negation: are empty}}\n")
+        "- {id: pointed, lean: Nonempty X, forms: {adjective: pointed, predicate: is pointed, negation: is not pointed, "
+        "plural: are pointed, plural_negation: are not pointed}}\n")
     (content / "spaces" / "top" / "gamma.md").unlink()
     (content / "theorems" / "alpha-implies-gamma.md").write_text(
         "---\nname: Alpha implies gamma\nkind: implication\nhypotheses: [alpha]\nconclusion: gamma\n"
-        "conditions: [nonempty]\nstatus: lean\nlean: Toy.ag\n---\nToy.\n")
+        "conditions: [pointed]\nstatus: lean\nlean: Toy.ag\n---\nToy.\n")
     res = build_site(tmp_path / "site", content, with_sources=False)
     html = (res.out / "spaces" / "both.html").read_text(encoding="utf-8")
     assert '<a href="#p-alpha">Because the toy space s110 and top are alpha</a>' in html
     top_html = (res.out / "spaces" / "top.html").read_text(encoding="utf-8")
-    assert '<a href="#p-gamma">Because it is nonempty and alpha</a>' in top_html
-    assert "this space is nonempty" in top_html  # the condition is shown among the premises
+    assert '<a href="#p-gamma">Because it is pointed and alpha</a>' in top_html
+    assert "this space is pointed" in top_html  # the condition is shown among the premises
+    assert "(proved directly)" in top_html
     thm = (res.out / "theorems" / "alpha-implies-gamma.html").read_text(encoding="utf-8")
-    assert re.search(r"If .*X.* is nonempty and <a [^>]*>alpha</a>, then it is <a [^>]*>gamma</a>\.", thm)
+    assert re.search(r"If .*X.* is pointed and <a [^>]*>alpha</a>, then it is <a [^>]*>gamma</a>\.", thm)
 
 
 def test_reasons_leave_out_implied_side_conditions(tmp_path):
@@ -1029,6 +1032,77 @@ def test_conditional_spaces_in_a_study(tmp_path):
     assert check_site(res.out) == []
     if node() is not None:
         _assert_decide_parity(res.site)
+
+
+def test_product_study_page(tmp_path):
+    """A study whose witnesses are products: the page names the operation from the operator's record
+    (its lists, summary and occurring paragraph), writes the formulas with ×, and the decide control
+    (both modes; Node) gives the package's answers and writes the products the same way."""
+    content = leanify(sf.product_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, SiteConfig(strict=True), with_sources=False)
+    assert not res.exclusions.unverified
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    summary = re.search(r'<dl class="summary">.*?</dl>', html, re.S).group(0)
+    assert "<strong>4</strong>; binary products of them give the other 2" in summary
+    assert "disjoint sum" not in html and "Sums of" not in html
+    occ = _section(html, "occurring")
+    assert 'realised by the <a href="../constructions/product.html">binary product</a> of the basic examples' in occ
+    assert '<h3 class="occ-group">Products of 2 basic examples</h3>' in occ
+    assert '<h3 class="occ-group">Products of 3 basic examples</h3>' in occ
+    item = re.search(r'<li id="c-toy-000".*?</li>', occ, re.S).group(0)
+    assert re.search(r's011</a> × <a [^>]*>s110</a> × <a [^>]*>(the toy space )?s001</a>', item), item
+    # the constructions listed are the product theorems
+    cons = re.search(r'<h2 id="cons-h">Constructions</h2>.*?</section>', html, re.S).group(0)
+    assert "theorems/product-alpha.html" in cons and "theorems/sum-alpha.html" not in cons
+    # a basic example is a factor of the examples built from it
+    space = (res.out / "spaces" / "s011.html").read_text(encoding="utf-8")
+    assert "A factor of the example for 2 of the combinations that occur in" in space  # 010 and 000
+    m = _model(html)
+    assert m["combine"] == {"operator": "product", "symbol": "×"}
+    ids = [b["id"] for b in m["bases"]]
+    assert [ids[i] for i in m["answers"]["000"]["bases"]] == ["s011", "s110", "s001"]
+    assert check_site(res.out) == []
+    if node() is not None:
+        _assert_decide_parity(res.site)
+        shown = decide_in_node({"toy": res.site.decide_model("toy", "", "computed")}, html=True)["toy"]
+        assert " × " in shown["010"] and "⊔" not in shown["010"]
+        assert "for example the toy space s001" not in shown["010"]
+    # a sum study's model is as it was (no "combine"), and its answers are written with ⊔
+    plain = build_site(tmp_path / "plain-site", leanify(_copy_fixture(tmp_path, "plain")), with_sources=False)
+    pm = plain.site.decide_model("toy", "", "computed")
+    assert "combine" not in pm
+    if node() is not None:
+        assert " ⊔ " in decide_in_node({"toy": pm}, html=True)["toy"]["010"]
+
+
+def test_conditional_result_with_exceptions_on_the_study_page(tmp_path):
+    """A conditional result that leaves out some open combinations: the sentence says which occur and
+    which remain open, and bounds the count."""
+    content = leanify(sf.exception_study(_copy_fixture(tmp_path)))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    sec = re.search(r'<section class="conditional".*?</section>', html, re.S).group(0)
+    text = re.sub(r"<[^>]+>", "", sec)
+    assert ("Assuming TA, the open combination that is not gamma occurs; the one that is gamma remains open, so "
+            "between 5 and 6 combinations occur.") in " ".join(text.split())
+    site = res.site
+    s = site.c.slices["toy"]
+    # one property that separates them, positive for the combinations that occur: its adjective
+    cr = dataclasses.replace(s.conditional[0], except_combinations=((("gamma", False),),))
+    s.conditional = (cr,)
+    plain = lambda m: " ".join(re.sub(r"<[^>]+>", "", str(m)).split())  # noqa: E731
+    assert plain(site.conditional_sentence("toy", 1, "")) == (
+        "Assuming TA, the gamma open combination occurs; the other remains open, so between 5 and 6 combinations "
+        "occur.")
+    # several, and no single property that separates them: by number
+    assert plain(site._exception_phrases(s, [1, 2], [3, 4, 5], cr, "")[0]) == "two of the five open combinations occur"
+    assert plain(site._exception_phrases(s, [1, 2], [3, 4, 5], cr, "")[1]) == "the other three remain open"
+    # several, with a separating property
+    occur, rest = site._exception_phrases(s, [0, 2], [4, 6], cr, "")  # gamma false / true
+    assert (plain(occur), plain(rest)) == ("the two open combinations that are not gamma occur",
+                                           "the two that are gamma remain open")
+    occur, rest = site._exception_phrases(s, [4, 6], [0, 2], cr, "")
+    assert (plain(occur), plain(rest)) == ("the two gamma open combinations occur", "the other two remain open")
 
 
 def test_independent_value_on_the_space_page(tmp_path):
