@@ -9,6 +9,7 @@ the site directory (links to Lean sources in the checkout): those must name exis
 
 from __future__ import annotations
 
+import os
 import re
 from html.parser import HTMLParser
 from pathlib import Path
@@ -110,6 +111,15 @@ def check_site(out: Path) -> list[str]:
     out = out.resolve()
     pages = {p.resolve(): parse_page(p) for p in sorted(out.rglob("*.html"))}
     problems: list[str] = []
+    # Each link target is normalised lexically (the output has no symbolic links of its own) and
+    # looked up on disk once: a 230-space site has some 100,000 links to a few thousand files.
+    kinds: dict[Path, str | None] = {}
+
+    def kind(target: Path) -> str | None:
+        if target not in kinds:
+            kinds[target] = "dir" if target.is_dir() else ("file" if target.exists() else None)
+        return kinds[target]
+
     for path, page in pages.items():
         rel = path.relative_to(out)
         problems += [f"{rel}: {x}" for x in page.problems]
@@ -123,11 +133,13 @@ def check_site(out: Path) -> list[str]:
             if not parts.path:
                 target = path
             else:
-                target = (path.parent / unquote(parts.path)).resolve()
-            if not target.exists():
+                target = Path(os.path.normpath(path.parent / unquote(parts.path)))
+                if target not in pages and kind(target) == "file":
+                    target = target.resolve()
+            if kind(target) is None:
                 problems.append(f"{rel}:{line}: broken link {href!r}")
                 continue
-            if target.is_dir():
+            if kind(target) == "dir":
                 problems.append(f"{rel}:{line}: link {href!r} names a directory (use index.html)")
                 continue
             if parts.fragment and target.suffix == ".html":

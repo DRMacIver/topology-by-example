@@ -52,7 +52,11 @@ problems/<id>.md
 conditions.yaml               side conditions theorems may carry ("X is nonempty")
 consistency.yaml              sets of axiom literals known to be jointly consistent
 property-order.yaml           the main properties, most basic first (breaks ties between reasons)
+property-groups.yaml          named groups for the main properties no study lists (the grid's columns)
 ```
+
+Spaces being prepared live outside this directory, in `../staging/spaces/<id>/` (see "Adding a
+space"); the loader never reads them.
 
 ## Verification status
 
@@ -220,6 +224,18 @@ through secondary properties, onto the slice's properties (with the SAT projecti
 `topology_by_example.enumerate`) and fails if they rule out a row that the slice's implications
 allow: such a consequence is either an error or a missing basis theorem. The problem names the
 constraint, the theorems that give it and the affected rows.
+
+### Property groups: `property-groups.yaml`
+
+The grid's columns and the properties index group the main properties by the study that works out
+their combinations. A main property that no (published) study lists goes into a named group of
+`property-groups.yaml`, a list of `{id, name, properties}` ("Further compactness properties"):
+the groups follow the studies, in the file's order, each with its properties in the listed order;
+a main property in no study and no group is shown under "Other properties". Ids are kebab-case and
+distinct, names non-empty (inline TeX allowed), and each property a main property listed in at most
+one group (`content check` fails otherwise). A grouped property that a study later lists is shown
+with the study; remove it from its group then. In a publishing build a property that only
+in-progress studies list is secondary, so its group entry is ignored there.
 
 ## Spaces: `spaces/<id>/index.md`
 
@@ -453,6 +469,18 @@ it lists one of its members, and shows only its Lean-verified values and results
 
 ### Adding a family or a member
 
+A new family and its members are prepared outside `content/` like any new space ("Adding a space"
+below): `uv run tools/new_space.py <family-id> --new-family --name "…" [--parameters "a set $X$"]`
+writes `staging/families/<family-id>/index.md` (to fill in) and a Lean stub for the family's theory in
+`Wip/`; `uv run tools/new_space.py <id> --family <family-id> --hypothesis c,d --witness X=ℕ [--pibase
+S…] [--book N]` writes a member (of a family in `content/` or staged). `--check` on a member checks it
+together with its staged family, and `--promote` moves both into `content/` (a family never joins
+without a member). Before adding a member for a source space, check whether an existing member's
+hypothesis already covers it: `remaining --pibase S…` flags a source space that the crosswalk lists
+among the instances of a book example one of our members stands for; if the space satisfies that
+member's hypothesis, that member's row already covers it (a space records one π-Base id, so the source
+space stays listed by `remaining --all`, marked as an instance). The steps:
+
 1. Write `families/<id>/index.md`: the parameters, the conditions on them that the members' rows
    need (with `implies` where one implies another), the Lean `binders` and `space` (a type former
    such as Mathlib's `CofiniteTopology X`, or a class of spaces as `[DiscreteTopology X]` binders
@@ -485,6 +513,56 @@ example numbers and property id). Those source values are derived from `data/` a
 time, never copied here. A cell where a source disagrees with us, or has a value where we have
 `unknown`, is flagged; flagged cells, and the slice differences from π-Base, must equal the
 pinned list in `data/crosswalks/content--sources/differences.yaml` (each with a note).
+
+## Adding a space
+
+Many agents prepare spaces in parallel, so a space is written **outside `content/`** until it is
+complete, in `staging/spaces/<id>/` (at the repository root, tracked by git, laid out exactly like
+`content/spaces/<id>/`). The loader, `content check`, the site and the generated Lean check never
+read `staging/`, so the shared check passes while spaces are half-written, and a parcel can commit
+its progress at any time. From start to finish:
+
+1. **Worklist.** `uv run python -m topology_by_example.remaining --pibase S000063` (or `--book N`,
+   or `--construction "product(a, b)"` for a space built from ours) prints what the sources predict
+   for each main property (π-Base's value with its derivation, the book's mark), where they disagree,
+   a suggested set of values to assert (greedy: from these our theorems derive every other predicted
+   value), the cells no other predicted value gives under our theorems ("necessarily direct"), and
+   among those the **theory gaps**: values π-Base derives that our theorems cannot, with the π-Base
+   theorems it uses. Source values are predictions to verify, never facts: prove each value, or find
+   the source wrong (and pin the difference, below). A missing general theorem is better added as a
+   theorem than worked around with a direct value on many spaces (`--gaps` ranks them). A source space
+   that is an instance of one of our families is flagged as such: it may be a member's row already, or
+   a new member ("Adding a family or a member").
+2. **Scaffold.** `uv run tools/new_space.py <id> --name "…" --pibase S… [--book N] [--lean-type "…"]
+   [--construction "op(a, b)"]` writes `staging/spaces/<id>/index.md` (name, cross-ids, the book
+   number filled in from the π-Base id or the other way through the crosswalk, construction, Lean
+   type and module, a description marked `TODO-NEW-SPACE` to write) and a Lean stub
+   `lean/TopologyByExample/Wip/<Name>.lean` with the project header and disclosure. The references the
+   cross-ids imply are added on the site; add only others.
+3. **Write.** The definition and description (to `STYLE.md`), one value file per value to assert
+   (prefer the suggested set; record facts of secondary properties where they factor the proofs),
+   results, and the Lean under `Wip/`. `uv run python -m topology_by_example.remaining <id>` reports on
+   the staged space (it loads `staging/` on top of `content/`) as it fills in.
+4. **Check.** `uv run tools/new_space.py <id> --check` runs the full `content check` on a copy of
+   `content/` with the space added and lists the space's problems, its unsettled cells (each needs a
+   value, or a `value: unknown` file naming an open problem), any placeholder left, and (once the row
+   is complete) the source differences to pin.
+5. **Promote.** `uv run tools/new_space.py <id> --promote` repeats the check and, if the space is
+   complete apart from the differences to pin, moves it into `content/spaces/<id>/` with `git mv`.
+   Then the integrator (serially, since these files are shared): moves the Lean file out of `Wip/`
+   and names its module in the space's `lean.module`, `lean/TopologyByExample.lean` and
+   `lean/README.md`; runs `uv run tools/gen_content_check.py` and `lake build`; pins the space's
+   source differences in `data/crosswalks/content--sources/differences.yaml` with notes; runs
+   `content check`.
+
+`uv run python -m topology_by_example.remaining --all` is the phase's progress report: every content
+and staged space with what remains, then every source space not yet imported with its predicted
+cells, suggested assertions, necessarily direct cells and theory gaps. `--gaps [--properties
+p,q,P000022]` ranks, over all source spaces, the π-Base theorems in our vocabulary (our properties'
+π-Base ids, and any π-Base properties named) by how many necessarily direct cells each would make
+derivable, lists the π-Base theorems outside it that π-Base's deductions use, and the implications
+between single main properties that π-Base proves and ours do not give (π-Base may bundle
+definitions differently: check each).
 
 ## Operators: `operators/<id>.md`
 

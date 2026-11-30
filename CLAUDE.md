@@ -112,6 +112,13 @@ Standalone PEP 723 scripts in `tools/`, run with `uv run tools/<script>.py`:
   `data/sources/pi-base/README.md`.
 - `gen_mathlib_crosswalk_check.py [--check]` and `gen_content_check.py [--check]`: generate
   (or verify) the Lean checks of the Mathlib crosswalk and of `content/` (see below).
+- `new_space.py <id> --name "…" [--pibase S…] [--book N] [--lean-type "…"] [--construction "op(a, b)"]`,
+  then `new_space.py <id> --check` and `--promote`: prepare a new space in `staging/spaces/<id>/` (outside
+  `content/`, so the shared check passes meanwhile) with a Lean stub in `lean/TopologyByExample/Wip/`, check it
+  on a copy of `content/`, and `git mv` it into `content/spaces/` when complete (`topology_by_example.staging`;
+  workflow in `content/README.md`, "Adding a space"). `--family F --hypothesis c,d --witness X=…` scaffolds a
+  member of a family; `<id> --new-family --name "…"` a new family in `staging/families/<id>/`, which moves into
+  `content/families/` with its first member.
 
 ## Data layout
 
@@ -314,6 +321,12 @@ only one source; `defined` page changes).
 Our own body of knowledge, citing the sources as evidence. Schema, statuses and rules:
 `content/README.md` (read it before editing content). In short:
 
+- **New spaces are prepared outside `content/`**, in `staging/spaces/<id>/` (tracked; never read by the loader,
+  the check or the site), starting from `python -m topology_by_example.remaining` and `tools/new_space.py`, and
+  promoted with `git mv` when complete (`content/README.md`, "Adding a space"); so are new families
+  (`staging/families/<id>/`) and members of families. `property-groups.yaml` groups the
+  main properties that no study lists, for the grid and the properties index.
+
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
   directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
   not any proof cites them: semantics as for a general theorem, shown in a Results section of the
@@ -492,6 +505,24 @@ page, examples of spaces with and without it (`property_examples`, those proved 
 table, and its theorems grouped by kind; previous/next between studies. **Listings** (spaces: defined directly, then
 built; properties: by study, then those used in proofs; theorems: implications, per construction, general) have a
 filter box (`.list-filter`, items `data-filter`, groups `data-filter-group`) that shows everything without a script.
+A group longer than `LIST_SECTIONS_MIN` (40) falls into sections: the spaces alphabetically by plain name (with a line
+of letters to jump to; a family is one entry, under its own name, with its members beneath:
+`Site.space_list_entries`, `Site.alpha_sections_entries`), the implications by the property their conclusion is
+about (`Site.alpha_sections`, `Site.implications_by_conclusion`).
+
+**The grid page** (`templates/grid.html`, rows written by `Site.grid_body` rather than the template engine) is built
+for ~230 rows × 44 columns: the header row and the space column are sticky inside the table's own scroll box; each
+column group has a button folding it to a narrow stub; script-only controls (`.grid-tools`) filter the rows by name
+and aliases (`<tr data-filter>`) and by up to three properties a space must have or lack (true or false cells only),
+all from the table itself (`site.js` `gridRowMatches`, tested with Node); without a script the whole table shows. A
+cell is `<td class="t|f|i|u"><a href="spaces/<id>.html#p-<property>"><i>true</i></a></td>` (for a member of a
+family, a link to its section of the family's page, `#m-<id>-p-<property>`). A family has a heading row
+(`tr.family-row`) above its members (`tr.member-row`); the filters show it when one of its members is shown, and
+folding a column group narrows it with the rest. The value in words is
+visually hidden (screen readers read it with the row and column headers, real `<th scope>`), the mark (✓ ✗ ⊥ ?) is
+drawn by the stylesheet with an empty text alternative, and hover text is added by the script. Measured on the
+synthetic 230 × 44 tree (`tests/big_fixture.py`): about 780 KB (41 KB gzipped); the previous markup (a title and
+two spans per cell, about 290 bytes) would have been about 2.9 MB.
 
 **The properties by strength.** A study's minimal impossible combinations of the form "A but not B" are the
 implications between single properties: the study page draws them, right after the introduction, as a diagram
@@ -507,8 +538,10 @@ stated as its theorem (or chain) with the combination it rules out as the conseq
 control, the combinations that occur, the open and independent ones and the results beyond ZFC. Copy that
 names how examples are combined (the summary, the occurring lists' headings, the About page) is computed from
 each study's `combine` and the operator's record (`Site.combine_words`, `Site.combine_groups`). The grid
-groups its columns by study (`Site.property_groups`): a study whose properties all belong to another study
-has no group, and each property joins the first remaining study (in `study_order`) that lists it. The properties index draws the same
+groups its columns by study (`Site.property_groups`, a list of (`ColumnGroup`, properties)): a study whose properties all belong to another study
+has no group, and each property joins the first remaining study (in `study_order`) that lists it; the main
+properties no study lists follow in the named groups of `content/property-groups.yaml` ("Further compactness
+properties"), then under "Other properties". The properties index uses the same groups. It draws the same
 kind of diagram for every Lean-verified implication between single main properties.
 
 Generator: `src/topology_by_example/site/` (`build.py` views and pages, `publish.py` the Lean-only rule,
@@ -552,7 +585,32 @@ theorems to import ranked by how many combinations they settle (with a greedy co
 no source and asked by no problem: candidates for new open problems) and every combination; `--format json|csv`
 gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
 `--no-sources`, `--top N`, `-o FILE`. Outputs go under `work/frontier/` (gitignored). Tests:
-`tests/test_frontier.py` (synthetic content, plus a small run on the real data).
+`tests/test_frontier.py` (synthetic content, plus a small run on the real data). It does not scale to 44
+properties by brute force (its enumeration over 88 literals to size 6 grows about 60-fold, its construction
+closure quadratically in spaces): run it per study or property group (`--study`, `--properties`).
+
+`python -m topology_by_example.remaining` is the worklist for adding a space and the grid phase's progress
+report. For a space of `content/`, a staged one (`staging/spaces/<id>/`, loaded on top by
+`content.load_staged_spaces`), or one not yet anywhere (`--pibase S…`, `--book N`, `--construction "op(a, b)"`;
+`--assume p,~q` adds proposed values): the derived row with status; per main property the sources' values
+(π-Base asserted or deduced, with the last theorem, its premises and the whole chain; the book's merged mark, through
+the properties' cross-ids; "no π-Base property"/"no book column" where there is none), disagreements, and the
+*prediction* where they agree; predicted values our theorems refute; a **greedy** suggested set of values (main or
+secondary) from which our theorems (status at least `--status`, default `lean`) derive every predicted value; the
+**necessarily direct** cells (no other predicted value gives them) and, among them, the theory gaps (π-Base deduces
+them; the π-Base theorems none of ours cites, and the π-Base properties outside our vocabulary it starts from); what
+a construction's transfer theorems give. New spaces are assumed `nonempty` (`--conditions`). `--all` reports every
+content and staged space and every source space not yet ours (π-Base spaces, and book examples with no π-Base
+counterpart); `--gaps [--properties p,P000022]` ranks the π-Base theorems inside our vocabulary (plus named π-Base
+properties) by how many necessarily direct cells each alone would make derivable, lists those outside it that
+π-Base's deductions use, and the single-property implications π-Base gives and our theorems do not refute
+the negation of (printed with a caution: π-Base may bundle differently). For a member of a family it states the
+hypothesis its row holds under and marks the values inherited from the family (`family value <family>/<id>`); staged
+members and staged families (`staging/families/`) are loaded too. A source space not yet ours that the crosswalk
+lists among the instances of a book example one of our members carries (`remaining.family_instance`) is flagged as
+an instance of that family, with the members' hypotheses: if it satisfies one, that member's row covers it (a space
+records one π-Base id, so it stays listed, marked as an instance), otherwise it needs a new member. Source values are predictions to verify;
+the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
 ## Design direction (decided by the project owner)
 
@@ -725,6 +783,15 @@ uv run tools/gen_content_check.py [--check]            # regenerate (verify) the
 uv run tools/gen_mathlib_crosswalk_check.py [--check]  # regenerate (verify) the Lean check of the Mathlib crosswalk
 uv run python -m topology_by_example.enumerate --preset S1 -o work/enumerate/S1.txt   # exploratory
 uv run python -m topology_by_example.frontier --max-size 6 -o work/frontier/frontier-size6.txt   # minimal unresolved combinations
+uv run python -m topology_by_example.remaining --pibase S000063 [--book N] [--assume p,~q] [--format json]   # what remains for a space
+uv run python -m topology_by_example.remaining <space-id>      # the same for a space in content/ or staged
+uv run python -m topology_by_example.remaining --all           # progress report over every space and source space
+uv run python -m topology_by_example.remaining --gaps [--properties p,P000022]   # π-Base theorems that would pay
+uv run tools/new_space.py <id> --name "…" --pibase S…          # scaffold staging/spaces/<id>/ (+ Lean stub in Wip/)
+uv run tools/new_space.py <id> --check | --promote             # check a staged space; move it into content/
+uv run tools/new_space.py <id> --family F --hypothesis c --witness X=ℕ   # scaffold a member of a family
+uv run tools/new_space.py <id> --new-family --name "…"         # scaffold a new family in staging/families/<id>/
+uv run python tests/big_fixture.py OUT_DIR                     # synthetic 230 x 44 x 600 tree (with families), for timings
 uv run python -m topology_by_example.site build [--out DIR] [--strict]   # the static site (default _site/); Lean-verified results only
 uv run python -m topology_by_example.site build --drafts --out _site_drafts   # local review build, with unformalised material
 uv run python -m topology_by_example.site serve [--build] [--port N]   # preview at http://127.0.0.1:8000/_site/index.html

@@ -709,6 +709,17 @@ class Home:
     path: Path
 
 
+@dataclass(frozen=True)
+class PropertyGroup:
+    """A named group of main properties (``content/property-groups.yaml``), for presenting the main
+    properties that no study lists ("Further compactness properties"). A property that a study
+    lists is shown with its study instead; a group lists each property at most once."""
+
+    id: str
+    name: str
+    properties: tuple[str, ...]
+
+
 @dataclass
 class Content:
     root: Path
@@ -728,6 +739,9 @@ class Content:
     #: the canonical order of the main properties, most basic first (``content/property-order.yaml``;
     #: empty if the file is absent), which breaks ties between derivations
     property_order: list[str] = field(default_factory=list)
+    #: groups for the main properties that no study lists (``content/property-groups.yaml``; empty
+    #: if the file is absent): how the grid and the properties index group them
+    property_groups: list[PropertyGroup] = field(default_factory=list)
     #: the front page's introduction and featured items (``content/home.md``; ``None`` if absent)
     home: Home | None = None
     #: the parameterised families (``content/families/``); their members are in ``spaces``
@@ -1207,6 +1221,7 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     _load_conditions(c)
     _load_consistency(c)
     _load_property_order(c)
+    _load_property_groups(c)
     _load_home(c)
 
     # expand rule shorthands once operators are known
@@ -1229,13 +1244,18 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
         for p in sorted(sdir.glob("*.md")):
             if p.name != "README.md":
                 c.problems.append(f"{p.relative_to(root)}: a space is a directory spaces/<id>/ with index.md")
-    # a member's Lean type is its family's space at the witness
-    for sp in c.spaces.values():
+    _set_member_types(c, c.spaces)
+    return c
+
+
+def _set_member_types(c: Content, ids: Iterable[str]) -> None:
+    """A member's Lean type is its family's space at the witness."""
+    for sid in ids:
+        sp = c.spaces[sid]
         f = c.families.get(sp.family) if sp.family else None
         if f is not None and f.lean is not None:
             module = (sp.lean or {}).get("module") or f.lean.get("module")
             sp.lean = {"type": member_type(f, sp.witness), **({"module": module} if module else {})}
-    return c
 
 
 def family_parameters(f: Family) -> list[str]:
@@ -1324,7 +1344,7 @@ def _load_family(c: Content, d: Path) -> None:
     index = d / "index.md"
     fid = d.name
     if not index.is_file():
-        c.problems.append(f"{d.relative_to(root)}: no index.md")
+        c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     try:
         meta, body = split_front_matter(index.read_text(encoding="utf-8"))
@@ -1349,16 +1369,16 @@ def _load_family(c: Content, d: Path) -> None:
         f = Family(fid, _str(meta, "name"), _str_list(meta, "aliases"), _str(meta, "parameters"), conds, lean, body,
                    index, _references(meta), subject=_space_subject(meta))
     except _Bad as exc:
-        c.problems.append(f"{index.relative_to(root)}: {exc}")
+        c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.families[fid] = f
     for path in sorted(d.glob("*.md")):
         if path.name != "index.md":
-            c.problems.append(f"{path.relative_to(root)}: a family directory holds index.md, {VALUES_DIR}/ and "
+            c.problems.append(f"{_rel(path, root)}: a family directory holds index.md, {VALUES_DIR}/ and "
                               f"{RESULTS_DIR}/")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
         if sub.name not in (VALUES_DIR, RESULTS_DIR):
-            c.problems.append(f"{sub.relative_to(root)}: a family directory holds index.md, {VALUES_DIR}/ and "
+            c.problems.append(f"{_rel(sub, root)}: a family directory holds index.md, {VALUES_DIR}/ and "
                               f"{RESULTS_DIR}/")
     vdir = d / VALUES_DIR
     for path in sorted(vdir.glob("*.md")) if vdir.is_dir() else []:
@@ -1378,7 +1398,7 @@ def _load_family(c: Content, d: Path) -> None:
             f.values[path.stem] = FamilyValue(fid, path.stem, prop, cond, value, _str_list(meta, "when"), status, ln,
                                               proof, _sources(meta), vbody, path, _references(meta))
         except _Bad as exc:
-            c.problems.append(f"{path.relative_to(root)}: {exc}")
+            c.problems.append(f"{_rel(path, root)}: {exc}")
     rdir = d / RESULTS_DIR
     found: list[FamilyResult] = []
     for path in sorted(rdir.glob("*.md")) if rdir.is_dir() else []:
@@ -1394,7 +1414,7 @@ def _load_family(c: Content, d: Path) -> None:
             found.append(FamilyResult(fid, path.stem, _str(meta, "name"), status, ln, _str_list(meta, "axioms"), order,
                                       _str_list(meta, "when"), _sources(meta), rbody, path, _references(meta)))
         except _Bad as exc:
-            c.problems.append(f"{path.relative_to(root)}: {exc}")
+            c.problems.append(f"{_rel(path, root)}: {exc}")
     found.sort(key=lambda r: (r.order is None, r.order or 0, r.id))
     f.results = {r.id: r for r in found}
 
@@ -1498,6 +1518,55 @@ def _load_property_order(c: Content) -> None:
     c.property_order = list(raw)
 
 
+PROPERTY_GROUPS_FILE = "property-groups.yaml"
+PROPERTY_GROUP_KEYS = frozenset({"id", "name", "properties"})
+
+
+def _load_property_groups(c: Content) -> None:
+    """``content/property-groups.yaml``: named groups of main properties, for the main properties no
+    study lists (optional). Each entry is ``{id, name, properties}``; ids are kebab-case and
+    distinct, names non-empty, and each property a main property listed in at most one group."""
+    path = c.root / PROPERTY_GROUPS_FILE
+    if not path.is_file():
+        return
+    try:
+        raw = yaml.safe_load(path.read_text(encoding="utf-8")) or []
+    except yaml.YAMLError as exc:
+        c.problems.append(f"{PROPERTY_GROUPS_FILE}: not valid YAML: {exc}")
+        return
+    if not isinstance(raw, list):
+        c.problems.append(f"{PROPERTY_GROUPS_FILE}: must be a list of {{id, name, properties}}")
+        return
+    seen_ids: set[str] = set()
+    placed: dict[str, str] = {}
+    main = c.main_properties
+    for e in raw:
+        if (not isinstance(e, dict) or set(e) != PROPERTY_GROUP_KEYS or not isinstance(e.get("id"), str)
+                or not isinstance(e.get("name"), str) or not e["name"].strip()
+                or not isinstance(e.get("properties"), list) or not e["properties"]
+                or not all(isinstance(x, str) for x in e["properties"])):
+            c.problems.append(f"{PROPERTY_GROUPS_FILE}: entry {e!r} must be {{id, name, properties: [<property id>, "
+                              "...]}} with a non-empty name and list")
+            continue
+        gid = e["id"]
+        if not ID_RE.match(gid) or gid in seen_ids:
+            c.problems.append(f"{PROPERTY_GROUPS_FILE}: group id {gid!r} is not a fresh kebab-case id")
+            continue
+        seen_ids.add(gid)
+        ok = True
+        for p in e["properties"]:
+            if p not in main:
+                c.problems.append(f"{PROPERTY_GROUPS_FILE}: {gid}: {p!r} is not a main property")
+                ok = False
+            elif p in placed:
+                c.problems.append(f"{PROPERTY_GROUPS_FILE}: {p} is in two groups ({placed[p]} and {gid})")
+                ok = False
+            else:
+                placed[p] = gid
+        if ok:
+            c.property_groups.append(PropertyGroup(gid, e["name"].strip(), tuple(e["properties"])))
+
+
 CONSISTENCY_FILE = "consistency.yaml"
 
 
@@ -1526,12 +1595,66 @@ def _load_consistency(c: Content) -> None:
             c.problems.append(f"{CONSISTENCY_FILE}: {exc}")
 
 
+def _rel(path: Path, root: Path) -> Path:
+    """``path`` relative to the content root, or, for a staged space (outside it), to the
+    repository root (``staging/spaces/<id>/...``)."""
+    try:
+        return path.relative_to(root)
+    except ValueError:
+        try:
+            return path.resolve().relative_to(REPO_ROOT)
+        except ValueError:
+            return path
+
+
+#: Where spaces are prepared before they join ``content/`` (``tools/new_space.py``): one directory
+#: per space, laid out exactly like ``content/spaces/<id>/``. The loader never reads it; tools that
+#: report on a staged space load it on top of the content with :func:`load_staged_spaces`.
+STAGING_DIR = REPO_ROOT / "staging" / "spaces"
+
+
+def staging_families_dir(staging: Path | str = STAGING_DIR) -> Path:
+    """Where new families are prepared: ``staging/families/<id>/``, beside the staged spaces and laid
+    out like ``content/families/<id>/`` (a family joins the content with its first member)."""
+    return Path(staging).parent / FAMILIES_DIR
+
+
+def load_staged_spaces(c: Content, ids: Iterable[str] | None = None, staging: Path | str = STAGING_DIR) -> list[str]:
+    """Load staged spaces (``staging/spaces/<id>/``, laid out like ``content/spaces/<id>/``) into
+    ``c`` in place, as if they were in ``content/``: all of them, or those in ``ids``. Returns the
+    ids loaded; problems go to ``c.problems`` as usual (a staged id that is already a content space
+    is a problem). Derived rows are recomputed afterwards."""
+    staging = Path(staging)
+    wanted = None if ids is None else set(ids)
+    loaded = []
+    fam = staging_families_dir(staging)
+    if fam.is_dir():
+        # staged families (every one not already in content/), so that staged members can name them
+        for d in sorted(p for p in fam.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            if d.name not in c.families:
+                _load_family(c, d)
+    if staging.is_dir():
+        for d in sorted(p for p in staging.iterdir() if p.is_dir() and not p.name.startswith(".")):
+            if wanted is not None and d.name not in wanted:
+                continue
+            if d.name in c.spaces:
+                c.problems.append(f"{_rel(d, c.root)}: a staged space has the id of a space in content/")
+                continue
+            _load_space(c, d)
+            if d.name in c.spaces:
+                loaded.append(d.name)
+    _set_member_types(c, loaded)
+    c._rows.clear()
+    c._induced = None
+    return loaded
+
+
 def _load_space(c: Content, d: Path) -> None:
     root = c.root
     index = d / "index.md"
     sid = d.name
     if not index.is_file():
-        c.problems.append(f"{d.relative_to(root)}: no index.md")
+        c.problems.append(f"{_rel(d, root)}: no index.md")
         return
     try:
         meta, body = split_front_matter(index.read_text(encoding="utf-8"))
@@ -1583,13 +1706,13 @@ def _load_space(c: Content, d: Path) -> None:
                    references=_references(meta), conditions=conds, subject=_space_subject(meta),
                    family=family, hypothesis=hypothesis, witness=dict(witness), witness_proofs=dict(proofs))
     except _Bad as exc:
-        c.problems.append(f"{index.relative_to(root)}: {exc}")
+        c.problems.append(f"{_rel(index, root)}: {exc}")
         return
     c.spaces[sid] = sp
     for path in sorted(d.glob("*.md")):
         if path.name == "index.md":
             continue
-        rel = path.relative_to(root)
+        rel = _rel(path, root)
         try:
             meta, vbody = split_front_matter(path.read_text(encoding="utf-8"))
             _check_keys(meta, VALUE_KEYS)
@@ -1630,7 +1753,7 @@ def _load_space(c: Content, d: Path) -> None:
             c.problems.append(f"{rel}: {exc}")
     for sub in sorted(p for p in d.iterdir() if p.is_dir() and not p.name.startswith(".")):
         if sub.name != RESULTS_DIR:
-            c.problems.append(f"{sub.relative_to(root)}: a space directory holds only value files and {RESULTS_DIR}/")
+            c.problems.append(f"{_rel(sub, root)}: a space directory holds only value files and {RESULTS_DIR}/")
     _load_results(c, sp, d / RESULTS_DIR)
 
 
@@ -1640,7 +1763,7 @@ def _load_results(c: Content, sp: Space, d: Path) -> None:
         return
     found: list[SpaceResult] = []
     for path in sorted(p for p in d.iterdir() if not p.name.startswith(".")):
-        rel = path.relative_to(c.root)
+        rel = _rel(path, c.root)
         if path.is_dir() or path.suffix != ".md":
             c.problems.append(f"{rel}: {RESULTS_DIR}/ holds only result files <id>.md")
             continue
@@ -2283,7 +2406,7 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
     where given."""
     refs = refs or References()
     problems = list(c.problems)
-    rel = lambda p: str(p.relative_to(c.root))  # noqa: E731
+    rel = lambda p: str(_rel(p, c.root))  # noqa: E731
 
     for kind, table in (("property", c.properties), ("operator", c.operators), ("axiom", c.axioms),
                         ("space", c.spaces), ("theorem", c.theorems), ("slice", c.slices),

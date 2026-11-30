@@ -1,29 +1,45 @@
 {% extends "base.html" %}
 {% import "_macros.html" as m with context %}
 {% block title %}Spaces{% endblock %}
+{% macro space_item(sid) %}{% set sp = site.c.spaces[sid] %}
+  <li data-filter="{{ site.filter_text('space', sid) }}">{{ site.link("space", sid, root) }}{% if sp.operator %} <span class="item-note">{{ site.expr_html((sp.operator, sp.args), root) }}</span>{% elif sp.aliases %} <span class="item-note">also {% for a in sp.aliases %}{{ site.renderer.inline(a, sid) }}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}</li>
+{% endmacro %}
+{% macro family_item(fid, ids) %}
+  <li data-filter="{{ site.family_filter_text(fid) }}">{{ site.link("family", fid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
+  <ul class="item-list family-members">
+  {% for mid in site.members(fid) if mid in ids %}
+    <li>{{ site.link("space", mid, root) }} <span class="item-note member-condition">{{ site.hypothesis_html(mid, root) }}</span></li>
+  {% endfor %}
+  </ul></li>
+{% endmacro %}
+{% macro entry(kind, rid, ids) %}{% if kind == "family" %}{{ family_item(rid, ids) }}{% else %}{{ space_item(rid) }}{% endif %}{% endmacro %}
 {% block main %}
 <h1>Spaces</h1>
-<p>Each space has a page with its definition, the value of every property in the <a href="{{ root }}grid.html">grid</a> with a proof of each, and the spaces most like it. Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.</p>
+<p>Each space has a page with its definition, the value of every property in the <a href="{{ root }}grid.html">grid</a> with a proof of each, and the spaces most like it. A family of spaces, such as the discrete spaces, is listed once, with the spaces of the grid that stand for it beneath. Spaces defined directly come first; then those built from others by a <a href="{{ root }}{{ site.page_path('operator') }}">construction</a>.</p>
 {{ m.filter_box("space-list", "spaces") }}
 <div id="space-list">
 {% set direct = site.space_order|reject("in", site.spaces_built)|list %}
 {% for heading, gid, ids in [("Defined directly", "direct", direct), ("Built from other spaces", "built", site.spaces_built)] if ids %}
+{% set entries = site.space_list_entries(ids) %}
 <section data-filter-group aria-labelledby="sl-{{ gid }}">
 <h2 id="sl-{{ gid }}">{{ heading }} <span class="group-count">{{ ids|length }}</span></h2>
+{% if entries|length > LIST_SECTIONS_MIN %}
+{# a long list: alphabetical sections, with a line of letters to jump to each #}
+{% set sections = site.alpha_sections_entries(entries) %}
+<nav class="letters" aria-label="{{ heading }}, by first letter">{% for letter, _ in sections %}<a href="#sl-{{ gid }}-{{ letter if letter != '#' else 'other' }}">{{ letter }}</a>{% if not loop.last %} {% endif %}{% endfor %}</nav>
+{% for letter, xs in sections %}
+<section data-filter-group aria-labelledby="sl-{{ gid }}-{{ letter if letter != '#' else 'other' }}">
+<h3 id="sl-{{ gid }}-{{ letter if letter != '#' else 'other' }}" class="letter">{{ letter }}</h3>
 <ul class="item-list">
-{% for kind, sid in site.grouped_rows(ids) %}
-{% if kind == "family" %}
-  <li data-filter="{{ site.family_filter_text(sid) }}">{{ site.link("family", sid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
-  <ul class="item-list family-members">
-  {% for mid in site.members(sid) if mid in ids %}
-    <li>{{ site.link("space", mid, root) }}</li>
-  {% endfor %}
-  </ul></li>
-{% elif not site.is_member(sid) %}{% set sp = site.c.spaces[sid] %}
-  <li data-filter="{{ site.filter_text('space', sid) }}">{{ site.link("space", sid, root) }}{% if sp.operator %} <span class="item-note">{{ site.expr_html((sp.operator, sp.args), root) }}</span>{% elif sp.aliases %} <span class="item-note">also {% for a in sp.aliases %}{{ site.renderer.inline(a, sid) }}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}</li>
-{% endif %}
-{% endfor %}
+{% for kind, rid in xs %}{{ entry(kind, rid, ids) }}{% endfor %}
 </ul>
+</section>
+{% endfor %}
+{% else %}
+<ul class="item-list">
+{% for kind, rid in entries %}{{ entry(kind, rid, ids) }}{% endfor %}
+</ul>
+{% endif %}
 </section>
 {% endfor %}
 </div>

@@ -377,8 +377,15 @@ class Renderer:
         return Markup(restore_math(html, spans, where))
 
     def inline(self, text: str, where: str) -> Markup:
-        """Render a one-line string (a name) with math; no block elements, no links."""
+        """Render a one-line string (a name) with math; no block elements, no links. Memoised by
+        the text (``where`` only names the string in an error, which the first rendering raises):
+        a large site renders the same names tens of thousands of times."""
+        cache = self.__dict__.setdefault("_inline_cache", {})
+        hit = cache.get(text)
+        if hit is not None:
+            return hit
         stripped, spans = extract_math(text, where)
         html = markdown.markdown(stripped)
         html = re.sub(r"^<p>(.*)</p>$", r"\1", html.strip(), flags=re.S)
-        return Markup(restore_math(html, spans, where))
+        out = cache[text] = Markup(restore_math(html, spans, where))
+        return out

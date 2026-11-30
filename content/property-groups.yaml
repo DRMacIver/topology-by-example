@@ -1,0 +1,6 @@
+# Named groups of main properties, for the grid's columns and the properties index. A main property
+# that a study lists is shown with its study; the others are shown in these groups (in this order,
+# each group's properties in its order), and any left over under "Other properties". Each entry is
+# {id: <kebab-case id>, name: <heading, may carry inline TeX>, properties: [<main property id>, ...]};
+# a property is in at most one group. See content/README.md, "Property groups".
+[]
