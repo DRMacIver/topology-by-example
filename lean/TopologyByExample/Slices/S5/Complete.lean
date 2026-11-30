@@ -25,6 +25,7 @@ public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.Sierpinski
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Theorems.SeparationQuotient
 
 /-!
 # The highlights study: the base spaces and the unconditional results
@@ -528,18 +529,9 @@ theorem nyikos_separationQuotient {X : Type u} [TopologicalSpace X] [FirstCounta
     [SeparableSpace X] [CountablyCompactSpace X] [RegularSpace X] (h : ¬CompactSpace X) :
     FirstCountableTopology (SeparationQuotient X) ∧ SeparableSpace (SeparationQuotient X) ∧
       CountablyCompactSpace (SeparationQuotient X) ∧ T2Space (SeparationQuotient X) ∧
-      ¬CompactSpace (SeparationQuotient X) := by
-  refine ⟨⟨SeparationQuotient.surjective_mk.forall.2 fun x ↦ ?_⟩,
-    SeparationQuotient.surjective_mk.denseRange.separableSpace SeparationQuotient.continuous_mk,
-    ⟨?_⟩, inferInstance, fun hc ↦ h ⟨?_⟩⟩
-  · rw [← SeparationQuotient.map_mk_nhds]
-    infer_instance
-  · simpa [SeparationQuotient.range_mk] using
-      (CountablyCompactSpace.isCountablyCompact_univ (E := X)).image
-        SeparationQuotient.continuous_mk
-  · rw [SeparationQuotient.isInducing_mk.isCompact_iff, Set.image_univ,
-      SeparationQuotient.range_mk]
-    exact isCompact_univ
+      ¬CompactSpace (SeparationQuotient X) :=
+  ⟨inferInstance, inferInstance, inferInstance, inferInstance,
+    SeparationQuotient.compactSpace_iff.not.2 h⟩
 
 /-- **Nyikos's question, in its usual form.** Some space realises one of the four open rows if
 and only if some space is first countable, separable, countably compact and Hausdorff but not

@@ -59,7 +59,9 @@ Asking for a regular space, or for a regular T₁ space, therefore gives the sam
 problem. Asking for a regular space that need not be Hausdorff also gives the same
 problem: if $X$ is first countable, separable, countably compact and regular but not
 compact, then identifying the points of $X$ that have the same neighbourhoods gives a
-first countable, separable, countably compact Hausdorff space that is not compact.
+first countable, separable, countably compact Hausdorff space that is not compact, and
+that is normal exactly when $X$ is, since
+[a space is normal if and only if its Kolmogorov quotient is](../theorems/kolmogorov-quotient-normal.md).
 Conversely, the disjoint sum of a Hausdorff example with the
 [two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is
 regular but not Hausdorff. Every example also gives one that is not weakly locally compact:

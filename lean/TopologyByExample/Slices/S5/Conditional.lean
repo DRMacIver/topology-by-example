@@ -31,6 +31,10 @@ only on the standard axioms.
   the two normal open rows;
 * `S5.mem_nonNormalOpenRows_iff`: the two remaining rows are the consistent rows that are first
   countable, separable, countably compact and regular, but neither normal nor compact;
+* `S5.exists_realises_nonNormalOpenRows_iff_t2`: some space realises one of them if and only if
+  some space is first countable, separable, countably compact and Hausdorff but not normal
+  (Vaughan's question in its usual form), since the separation quotient of a regular example is a
+  Hausdorff one (`S5.vaughan_separationQuotient`, `S5.exists_vaughan_iff_exists_vaughan_t2`);
 * `S5.exists_topCat_realises_iff_consistent_of_towerNumber`: under `𝔱 = ℵ₁`, a row other than the
   two non-normal open rows is realised by some topological space (in any universe) if and only if
   it satisfies the twenty clauses;
@@ -89,6 +93,46 @@ theorem exists_realises_nonNormalOpenRows_iff :
   rw [data.exists_mem_realises_iff valid consistentExtensions_nonNormalOpenRows]
   simp [nonNormalNyikosCells, prop, firstCountable, separable, countablyCompact, regular, normal,
     compact]
+
+/-- The separation quotient (the T₀ quotient) of a first countable, separable, countably compact
+regular space that is not normal is a first countable, separable, countably compact Hausdorff
+space that is not normal and not compact. -/
+theorem vaughan_separationQuotient {X : Type u} [TopologicalSpace X] [FirstCountableTopology X]
+    [SeparableSpace X] [CountablyCompactSpace X] [RegularSpace X] (h : ¬NormalSpace X) :
+    FirstCountableTopology (SeparationQuotient X) ∧ SeparableSpace (SeparationQuotient X) ∧
+      CountablyCompactSpace (SeparationQuotient X) ∧ T2Space (SeparationQuotient X) ∧
+      ¬NormalSpace (SeparationQuotient X) ∧ ¬CompactSpace (SeparationQuotient X) :=
+  ⟨inferInstance, inferInstance, inferInstance, inferInstance,
+    SeparationQuotient.normalSpace_iff.not.2 h,
+    SeparationQuotient.compactSpace_iff.not.2 (not_compactSpace_of_not_normalSpace h)⟩
+
+/-- **Vaughan's question, in its Hausdorff form.** Some space is first countable, separable,
+countably compact and regular but neither normal nor compact if and only if some space is first
+countable, separable, countably compact and Hausdorff but not normal. The separation quotient of
+a space of the first kind is one of the second; a space of the second kind is regular (first
+countable countably compact Hausdorff spaces are), hence not compact. -/
+theorem exists_vaughan_iff_exists_vaughan_t2 :
+    (∃ X : TopCat.{u}, FirstCountableTopology X ∧ SeparableSpace X ∧
+        CountablyCompactSpace X ∧ RegularSpace X ∧ ¬NormalSpace X ∧ ¬CompactSpace X) ↔
+      ∃ X : TopCat.{u}, FirstCountableTopology X ∧ SeparableSpace X ∧
+        CountablyCompactSpace X ∧ T2Space X ∧ ¬NormalSpace X := by
+  constructor
+  · rintro ⟨X, _, _, _, _, h, -⟩
+    obtain ⟨h₁, h₂, h₃, h₄, h₅, -⟩ := vaughan_separationQuotient h
+    exact ⟨TopCat.of (SeparationQuotient X), h₁, h₂, h₃, h₄, h₅⟩
+  · rintro ⟨X, _, _, _, _, h⟩
+    have := regularSpace_of_firstCountableTopology_of_countablyCompactSpace (X := X)
+    exact ⟨X, inferInstance, inferInstance, inferInstance, this, h,
+      not_compactSpace_of_not_normalSpace h⟩
+
+/-- Some space realises one of the two non-normal open rows if and only if some space is first
+countable, separable, countably compact and Hausdorff but not normal (Vaughan's question in its
+usual form). -/
+theorem exists_realises_nonNormalOpenRows_iff_t2 :
+    (∃ r ∈ nonNormalOpenRows, ∃ X : TopCat.{u}, Realises X r) ↔
+      ∃ X : TopCat.{u}, FirstCountableTopology X ∧ SeparableSpace X ∧
+        CountablyCompactSpace X ∧ T2Space X ∧ ¬NormalSpace X := by
+  rw [exists_realises_nonNormalOpenRows_iff, exists_vaughan_iff_exists_vaughan_t2]
 
 /-- An open row that is not one of the two non-normal ones is one of the two normal ones. -/
 theorem mem_normalOpenRows_of_mem_openRows {r : Row 11} (h : r ∈ openRows)

@@ -14,6 +14,14 @@ lean:
     statement: "If a space is Hausdorff, regular, first countable, separable, countably compact and sequentially compact, and is not normal, second countable, Lindelöf, compact or metrizable, then its disjoint sum with the two-point indiscrete space has the same properties except that it is not Hausdorff."
   - declaration: TopologyByExample.Slices.S5.nyikos_separationQuotient
     statement: "If $X$ is first countable, separable, countably compact and regular but not compact, then the quotient of $X$ that identifies points with the same neighbourhoods is first countable, separable, countably compact and Hausdorff, and not compact."
+  - declaration: SeparationQuotient.normalSpace_iff
+    statement: "A space is normal if and only if the quotient that identifies its points with the same neighbourhoods is normal."
+  - declaration: TopologyByExample.Slices.S5.vaughan_separationQuotient
+    statement: "If $X$ is first countable, separable, countably compact and regular but not normal, then the quotient of $X$ that identifies points with the same neighbourhoods is first countable, separable, countably compact and Hausdorff, and neither normal nor compact."
+  - declaration: TopologyByExample.Slices.S5.exists_vaughan_iff_exists_vaughan_t2
+    statement: "Some space is first countable, separable, countably compact and regular but neither normal nor compact if and only if some space is first countable, separable, countably compact and Hausdorff but not normal."
+  - declaration: TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff_t2
+    statement: "Some space has one of the two combinations of the eleven properties of the study of metrizability, normality and compactness that are first countable, separable, countably compact and regular but neither normal nor compact if and only if some space is first countable, separable, countably compact and Hausdorff but not normal."
   - declaration: TopologyByExample.VaughanSpace.not_normalSpace
     statement: "Vaughan's space is not normal."
   - declaration: TopologyByExample.VaughanSpace.instFirstCountableTopology
@@ -34,22 +42,17 @@ Is there, provably in ZFC, a [separable](../properties/separable.md),
 
 ## What is known
 
-*Proved.* The question was posed for Hausdorff spaces. A first countable, countably compact
-Hausdorff space is always
+*Proved.* The question was posed for Hausdorff spaces, and the question for regular spaces is
+the same. A first countable, countably compact Hausdorff space is always
 [regular](../theorems/first-countable-t2-countably-compact-implies-regular.md), so a
 Hausdorff example is a regular one. If $X$ is a Hausdorff example, its disjoint sum with the
 [two-point indiscrete space](../spaces/indiscrete-pair/index.md) is an example that is not
-Hausdorff. If $X$ is any example, identifying the points of $X$ that have the same
-neighbourhoods gives a first countable, separable, countably compact Hausdorff space that is
-not compact.
-
-*Our own working, checked by hand but not formally verified.* This quotient of $X$ is still
-not normal. Every open set of $X$ is a union of classes of the identification, and so is
-every closed set. Taking images and preimages under the quotient map is therefore a
-bijection between the open sets of $X$ and those of the quotient, and between the closed
-sets, which preserves inclusion and disjointness. So the quotient is normal exactly when $X$
-is. With the facts proved above, this shows that the question for regular spaces is the same
-as the question for Hausdorff spaces.
+Hausdorff. If $X$ is a regular example, identifying the points of $X$ that have the same
+neighbourhoods gives a first countable, separable, countably compact Hausdorff space, and this
+quotient is still not normal, since
+[a space is normal if and only if its Kolmogorov quotient is](../theorems/kolmogorov-quotient-normal.md).
+So a regular example gives a Hausdorff one. No example is compact, since a regular space that
+is not normal is not compact (see below).
 
 *Proved: without separability the answer is yes.* [Vaughan's space](../spaces/vaughan-space/index.md)
 is first countable, countably compact, regular and Hausdorff but
@@ -88,7 +91,5 @@ first countable, separable, countably compact and regular but neither normal nor
 Among the eleven properties of that study this is two combinations, with and without the
 Hausdorff property; both are then sequentially compact, and neither second countable,
 Lindelöf nor metrizable. A space with either combination is an example for the question,
-and every example has one of them. By the remarks above, an example with one of them gives
-an example with the other (from the combination without the Hausdorff property to the one
-with it by the working checked by hand), so the question is whether ZFC alone realises at
-least one.
+and every example has one of them. By the results above, an example with one of them gives
+an example with the other, so the question is whether ZFC alone realises at least one.

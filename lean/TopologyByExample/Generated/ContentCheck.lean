@@ -65,6 +65,7 @@ public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.Towers
@@ -1229,6 +1230,9 @@ assert_standard_axioms TopologyByExample.not_completelyNormalSpace_prod
 -- katetov-theorem: Katětov's theorem on completely normal products
 noncomputable example := @TopologyByExample.isGδ_of_completelyNormalSpace_prod
 assert_standard_axioms TopologyByExample.isGδ_of_completelyNormalSpace_prod
+-- kolmogorov-quotient-normal: A space is normal if and only if its Kolmogorov quotient is
+noncomputable example := @SeparationQuotient.normalSpace_iff
+assert_standard_axioms SeparationQuotient.normalSpace_iff
 -- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
 noncomputable example := @TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
@@ -3423,9 +3427,6 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 -- arens-fort-space: countable = true
 example : Countable TopologyByExample.ArensFort :=
     inferInstance
--- arens-fort-space: first-countable = false
-example : ¬(FirstCountableTopology TopologyByExample.ArensFort) :=
-    TopologyByExample.ArensFort.not_firstCountableTopology
 -- arens-fort-space: regular = true
 example : RegularSpace TopologyByExample.ArensFort :=
     TopologyByExample.ArensFort.instRegularSpace
@@ -3519,9 +3520,6 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ConeLexicographic
 -- cone-lexicographic-square: t2 = true
 example : T2Space TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instT2Space
--- discrete-naturals: connected = false
-example : ¬(PreconnectedSpace ℕ) :=
-    TopologyByExample.DiscreteNat.not_preconnectedSpace
 -- discrete-naturals: countable = true
 example : Countable ℕ :=
     inferInstance
@@ -3531,9 +3529,6 @@ example : DiscreteTopology ℕ :=
 -- discrete-naturals: finite = false
 example : ¬(Finite ℕ) :=
     Infinite.not_finite
--- discrete-reals: connected = false
-example : ¬(PreconnectedSpace (WithDiscreteTopology ℝ)) :=
-    TopologyByExample.DiscreteReals.not_preconnectedSpace
 -- discrete-reals: countable = false
 example : ¬(Countable (WithDiscreteTopology ℝ)) :=
     TopologyByExample.DiscreteReals.not_countable
@@ -3606,9 +3601,6 @@ example : WeaklyLocallyCompactSpace (TopologyByExample.FranklinRajagopalan × On
 -- franklin-rajagopalan-plank: zero-dimensional = true
 example : ZeroDimensionalSpace (TopologyByExample.FranklinRajagopalan × OnePoint TopologyByExample.FranklinRajagopalan) :=
     inferInstance
--- franklin-rajagopalan-point: compact = false
-example : ¬(CompactSpace TopologyByExample.FranklinRajagopalanPoint) :=
-    TopologyByExample.FranklinRajagopalanPoint.not_compactSpace
 -- franklin-rajagopalan-point: regular = false
 example : ¬(RegularSpace TopologyByExample.FranklinRajagopalanPoint) :=
     TopologyByExample.FranklinRajagopalanPoint.not_regularSpace
@@ -3855,9 +3847,6 @@ example : T0Space Prop :=
 -- sierpinski-space: t1 = false
 example : ¬(T1Space Prop) :=
     TopologyByExample.Sierpinski.not_t1Space
--- sierpinski-space: t2 = false
-example : ¬(T2Space Prop) :=
-    TopologyByExample.Sierpinski.not_t2Space
 -- sorgenfrey-line: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace

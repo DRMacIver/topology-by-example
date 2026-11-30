@@ -1434,8 +1434,9 @@ def propagate(facts: Mapping[tuple[str, str], Derivation], clauses: Sequence[Gro
     Which values are derived, and the contradictions, come from plain unit propagation
     (:func:`_unit_propagate`). Each derived value then gets its preferred derivation
     (:func:`_preferred_derivations`): the best status any derivation achieves, then the shallowest
-    derivation with that status, then a last step by a theorem not in ``deferred`` (the clauses a
-    characterisation induces lose ties to the content's own implications), then a last step with
+    derivation with that status, except that a theorem in ``deferred`` (the clauses a
+    characterisation induces) gives a value only where the content's own theorems give none at
+    that status, then a last step with
     fewest premises about ``secondary`` properties, then fewest premises, then premises earliest in ``order`` (the canonical order of
     properties, most basic first; properties it does not list come after, all alike), then the
     theorem id. The facts are kept as given."""
@@ -1455,9 +1456,12 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
     clauses at least that good (and the values already obtained), and assigns values in order of
     depth (a fact has depth 0, a derived value one more than its deepest premise), so a value is
     obtained first at the best status any of its derivations has, by a derivation of least depth
-    among those with that status. Among the steps of that depth that can assign a value it takes
-    the least by (whether the theorem is ``deferred``, premises about secondary properties, premises, the premises' properties ranked by
-    ``order`` and sorted, theorem id, premises). Only values of ``target`` are assigned, so a
+    among those with that status. The ``deferred`` clauses (those a characterisation induces) are
+    used only for values that the other clauses do not give at that status: at each status,
+    propagation first runs without them, and only then with them. Among the steps of that depth
+    that can assign a value it takes the least by (whether the theorem is ``deferred``, premises
+    about secondary properties, premises, the premises' properties ranked by ``order`` and sorted,
+    theorem id, premises). Only values of ``target`` are assigned, so a
     contradictory set of clauses cannot lead elsewhere."""
     position = {p: i for i, p in enumerate(order)}
 
@@ -1466,8 +1470,11 @@ def _preferred_derivations(facts: Mapping[tuple[str, str], Derivation], clauses:
 
     known: dict[tuple[str, str], Derivation] = dict(facts)
     depth: dict[tuple[str, str], int] = {k: 0 for k in facts}
-    for level in sorted(STATUS_RANK, key=lambda s: -STATUS_RANK[s]):
-        usable = [cl for cl in clauses if cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= STATUS_RANK[level]]
+    for level, phase in [(lv, ph) for lv in sorted(STATUS_RANK, key=lambda s: -STATUS_RANK[s]) for ph in (0, 1)]:
+        # phase 0 uses only the content's own theorems; phase 1 adds the deferred clauses, so a
+        # value is derived by a deferred clause only where nothing else derives it at this status
+        usable = [cl for cl in clauses if cl[1] in STATUS_RANK and STATUS_RANK[cl[1]] >= STATUS_RANK[level]
+                  and (phase or cl[0] not in deferred)]
         while True:
             candidates: dict[tuple[str, str], tuple] = {}
             for tid, status, lits in usable:

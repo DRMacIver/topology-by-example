@@ -1509,8 +1509,8 @@ def test_characterisation_pages(tmp_path):
     thm = (res.out / "theorems" / "delta-characterisation.html").read_text(encoding="utf-8")
     assert re.search(r"If .*X.* is <a [^>]*>delta</a>, then it is homeomorphic to <a [^>]*>top</a> or to "
                      r"<a [^>]*>the toy space s110</a>\.", thm)
-    assert 'id="consequences-h"' in thm and re.search(r"so every space that is <a [^>]*>delta</a> is "
-                                                      r"<a [^>]*>alpha</a>\.", thm)
+    assert 'id="consequences-h"' in thm and re.search(r"so every space that is <a [^>]*>delta</a> has them too:", thm)
+    assert re.search(r"<li>[^<]*(<a [^>]*>[^<]*</a>)?[^<]*: it is <a [^>]*>alpha</a>[^<]*", thm)
     listing = (res.out / "theorems" / "index.html").read_text(encoding="utf-8")
     assert "Characterisations" in listing and "delta-characterisation.html" in listing
     top = (res.out / "spaces" / "top.html").read_text(encoding="utf-8")

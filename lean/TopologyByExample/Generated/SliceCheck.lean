@@ -78,6 +78,7 @@ public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.Separation
+public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.Towers
@@ -6844,6 +6845,26 @@ noncomputable example := @TopologyByExample.Slices.S5.nyikos_separationQuotient
 /-- info: 'TopologyByExample.Slices.S5.nyikos_separationQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.Slices.S5.nyikos_separationQuotient
+-- problem separable-countably-compact-non-normal: SeparationQuotient.normalSpace_iff
+noncomputable example := @SeparationQuotient.normalSpace_iff
+/-- info: 'SeparationQuotient.normalSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms SeparationQuotient.normalSpace_iff
+-- problem separable-countably-compact-non-normal: TopologyByExample.Slices.S5.vaughan_separationQuotient
+noncomputable example := @TopologyByExample.Slices.S5.vaughan_separationQuotient
+/-- info: 'TopologyByExample.Slices.S5.vaughan_separationQuotient' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S5.vaughan_separationQuotient
+-- problem separable-countably-compact-non-normal: TopologyByExample.Slices.S5.exists_vaughan_iff_exists_vaughan_t2
+noncomputable example := @TopologyByExample.Slices.S5.exists_vaughan_iff_exists_vaughan_t2
+/-- info: 'TopologyByExample.Slices.S5.exists_vaughan_iff_exists_vaughan_t2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S5.exists_vaughan_iff_exists_vaughan_t2
+-- problem separable-countably-compact-non-normal: TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff_t2
+noncomputable example := @TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff_t2
+/-- info: 'TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff_t2' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff_t2
 -- problem separable-countably-compact-non-normal: TopologyByExample.VaughanSpace.not_normalSpace
 noncomputable example := @TopologyByExample.VaughanSpace.not_normalSpace
 /-- info: 'TopologyByExample.VaughanSpace.not_normalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/

@@ -27,7 +27,8 @@ first countable, separable and Lindelöf, since
 [second countable spaces are first countable](../../theorems/second-countable-implies-first-countable.md),
 [separable](../../theorems/second-countable-implies-separable.md) and
 [Lindelöf](../../theorems/second-countable-implies-lindelof.md). It is not
-[Hausdorff](t2.md), and therefore, since
+Hausdorff, since it is not even T₁ (below) and
+[Hausdorff spaces are T₁](../../theorems/t2-implies-t1.md), and therefore, since
 [metrizable spaces are Hausdorff](../../theorems/metrizable-implies-t2.md), not
 metrizable. So a finite space need not be Hausdorff.
 

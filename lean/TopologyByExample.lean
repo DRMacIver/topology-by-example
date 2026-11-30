@@ -80,6 +80,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum

@@ -23,7 +23,7 @@
 {% if t.kind == "characterisation" %}{% set cons = site.characterisation_consequences(rid, root) %}{% if cons %}
 <section aria-labelledby="consequences-h">
   <h2 id="consequences-h">Consequences</h2>
-  <p>{{ cons }}</p>
+  {{ cons }}
 </section>
 {% endif %}{% endif %}
 

@@ -326,7 +326,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   invariance lemma (`lean_invariant` on the property record, lemmas in
   `lean/TopologyByExample/Theorems/HomeomorphInvariance.lean`) on which the listed spaces agree, derived
   without characterisations, it induces the clause "hypotheses ⇒ that value", which the derivation, the
-  slice theory guard and `frontier` use; an induced clause loses ties to the content's own theorems; the
+  slice theory guard and `frontier` use; an induced clause gives a shown derivation only where the content's own theorems give none; the
   validator checks the list is sharp (each listed space satisfies the hypotheses) and the generated check
   proves each induced clause from the characterisation, the invariance lemma and the listed spaces'
   derivations; content/README.md, "Characterisations"), `axioms/` (beyond ZFC), `slices/`,
@@ -372,7 +372,8 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   every open combination of a study, is asked by an open problem on the list. Nothing is `unknown` without a
   problem, nothing is settled only by unformalised material, and no space is left out of a publishing build.
 - **Derivation preference:** where several derivations give a value, the one shown (and its short reason
-  on the site) is chosen by status (a Lean-verified derivation if any), then depth (fewest steps back to
+  on the site) is chosen by status (a Lean-verified derivation if any), then one using no clause a characterisation
+  induces wherever there is one, then depth (fewest steps back to
   directly proved values), then fewest premises about secondary properties in the last step, then fewest
   premises, then premises earliest in `content/property-order.yaml` (every main property, most basic
   first; a new main property must be added there), then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
@@ -799,9 +800,11 @@ hypotheses). The study of metrizability, normality and compactness is `Slices/S5
 and under CH: completeness outside the two non-normal open rows `S5.nonNormalOpenRows`,
 `S5.exists_topCat_realises_iff_consistent_of_towerNumber` and `..._of_ch`, and
 `S5.ncard_setOf_realisable_mem_of_towerNumber`: between 120 and 122; the record's `conditional` entries name
-them, with `except`). Its new theorems include `Theorems/CountablyCompactRegular.lean` (first countable,
+them, with `except`; `S5.exists_realises_nonNormalOpenRows_iff_t2` reduces the two non-normal open rows
+to the Hausdorff form of Vaughan's question). Its new theorems include `Theorems/CountablyCompactRegular.lean` (first countable,
 countably compact Hausdorff spaces are regular), `Theorems/PlankNotNormal.lean` (the plank argument for
-non-normal products) and `Theorems/Katetov.lean`; its new spaces
+non-normal products), `Theorems/SeparationQuotient.lean` (what the T₀ quotient inherits; normal iff its
+quotient is) and `Theorems/Katetov.lean`; its new spaces
 `Spaces/VaughanSpace` (first countable, countably compact, Hausdorff, not normal, in ZFC),
 `Spaces/LeftRay` and the Franklin–Rajagopalan variants (`FranklinRajagopalanInitial`, `...Point`,
 `...Plank`, `...Sums`).
@@ -812,7 +815,7 @@ root does not import it, so `lake build` does not build it (build a file with `l
 TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
 (`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
 `git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
-the directory once it is empty.
+the directory once it is empty. It does not exist at present.
 
 ## Git
 

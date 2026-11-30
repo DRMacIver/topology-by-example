@@ -40,8 +40,7 @@ $\infty$, and $X$ is [an open subspace of $Z$](results/open-subspace.md).
 The space is [totally separated](totally-separated.md), so Urysohn, since
 [totally separated spaces are Urysohn](../../theorems/totally-separated-implies-urysohn.md),
 and Hausdorff. It is [separable](separable.md) and
-[sequentially compact](sequentially-compact.md), hence countably compact, but
-[not compact](compact.md). The Franklin–Rajagopalan space is a subspace that is
+[sequentially compact](sequentially-compact.md), hence countably compact, but not compact (see below). The Franklin–Rajagopalan space is a subspace that is
 [open](results/open-subspace.md) and [dense](results/dense-subspace.md).
 
 It is [not regular](regular.md): the
@@ -53,6 +52,8 @@ This holds in ZFC, whereas whether the Franklin–Rajagopalan space itself is fi
 countable depends on the tower number. For the same reason it is not weakly locally
 compact, since [weakly locally compact Hausdorff spaces are regular](../../theorems/t2-weakly-locally-compact-implies-regular.md):
 indeed [the point $\infty$ has no compact neighbourhood](results/no-compact-neighbourhood.md).
+In particular it is not compact, since
+[compact spaces are weakly locally compact](../../theorems/compact-implies-weakly-locally-compact.md).
 So first countability cannot be left out of the theorem that first countable,
 countably compact Hausdorff spaces are regular, even for separable spaces.
 

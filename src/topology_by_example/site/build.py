@@ -1165,20 +1165,37 @@ class Site:
         return out
 
     def characterisation_consequences(self, tid: str, root: str) -> Markup | None:
-        """What a characterisation gives (its induced clauses in this build): "So every space that
-        has at most one point is compact, ...", or None if it gives nothing."""
+        """What a characterisation gives (its induced clauses in this build), as a lead sentence and
+        a list grouped as the grid groups the main properties (by study), the secondary properties
+        last: "The empty space and the one-point space have every property below, ... so every space
+        that has at most one point has them too:", then one item per group ("<study>: it is first
+        countable, ..."). None if it gives nothing."""
         t = self.c.theorems[tid]
         xs = [x for x in induced_clauses(self.c) if x.characterisation == tid]
         if not xs:
             return None
         order = {p: i for i, p in enumerate(self.property_order + list(self.c.secondary_properties))}
         xs.sort(key=lambda x: order.get(x.property, len(order)))
-        items = [self._item("property", x.property, x.value) for x in xs]
-        many = len(t.spaces) > 1
-        return Markup("{} {}. These properties are preserved by homeomorphisms, so every space that {} {}.").format(
+        value = {x.property: x.value for x in xs}
+        groups: list[tuple[Markup, list[str]]] = []
+        for sid, ps in self.property_groups:
+            got = [p for p in ps if p in value]
+            if got:
+                groups.append((self.link("slice", sid, root) if sid is not None else Markup("Other properties"), got))
+        placed = {p for _, ps in groups for p in ps}
+        rest = [x.property for x in xs if x.property not in placed]
+        if rest:
+            groups.append((Markup("Further properties"), rest))
+        lead = Markup("{} {} each of the properties below, and each is preserved by homeomorphisms, so every "
+                      "space that {} has them too:").format(
             _cap_html(_and_list([self.space_subject_link(s, root) for s in t.spaces])),
-            self.predicates(items, many, root), self.predicates(self._hypothesis_items(t), root=root),
-            self.predicates(items, root=root))
+            "have" if len(t.spaces) > 1 else "has",
+            self.predicates(self._hypothesis_items(t), root=root))
+        items = Markup("").join(
+            Markup("<li>{}: it {}.</li>").format(
+                label, self.predicates([self._item("property", p, value[p]) for p in ps], root=root))
+            for label, ps in groups)
+        return Markup("<p>{}</p>\n<ul>{}</ul>").format(lead, items)
 
     def _transfer_html(self, t: Theorem, root: str, conditions: dict[str, list] | None = None) -> Markup:
         """A transfer theorem's clauses as sentences. A clause reads as "If <hypotheses>, then

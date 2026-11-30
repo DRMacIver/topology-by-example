@@ -156,11 +156,12 @@ nonempty and separable"), "but" being kept for the contrast between properties t
 properties that fail. Where several derivations give a value, the one shown is chosen by status,
 then depth, then premises: a value has the best status any of its derivations has (it is
 Lean-verified if one derivation is entirely Lean-verified), and among the derivations with that
-status the shallowest (fewest steps back to directly proved values, of main or secondary properties,
-and the values of a construction's arguments), then one whose last step is not a clause induced by a
-characterisation (see "Characterisations": an induced clause loses ties to the content's own theorems,
-since "because it is compact" says more than "because it has at most one point"; it counts as one step
-like any other), then one whose last step has the fewest premises about secondary properties, then
+status, one that uses no clause induced by a characterisation wherever there is one (see
+"Characterisations": an induced clause gives a value only where the content's own theorems give none
+at that status, since "because it is infinite" says more about why a space has two points than
+"because it is not compact, and every space with at most one point is"), and among those the
+shallowest (fewest steps back to directly proved values, of main or secondary properties, and the
+values of a construction's arguments), then one whose last step has the fewest premises about secondary properties, then
 the fewest premises, then the one whose premises come earliest in the canonical order of the main
 properties, then the theorem id. The canonical order is `property-order.yaml`, a list of every main
 property exactly once, most basic first (the separation axioms from T₀ up, then the countability
@@ -438,7 +439,9 @@ status is the weakest of the characterisation's and of the listed spaces' values
 used wherever the content's implications are: by `space_row` and `evaluate`, by the theory guard of the
 slice check (which projects them with the other ZFC implications; they are never part of a slice's
 basis, since a basis clause is a theorem of the content) and by `frontier`. A property without an
-invariance lemma yields no induced clause.
+invariance lemma yields no induced clause. In choosing the derivation shown, an induced clause is a
+last resort: at each status, values are first derived without induced clauses, and an induced clause
+gives only the values that remain (see "Reasons").
 
 The generated `ContentCheck.lean` proves each Lean-verified induced clause from the characterisation,
 the invariance lemma and the listed spaces' values, each proved by compiling its derivation (asserted
