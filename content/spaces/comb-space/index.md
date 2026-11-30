@@ -8,7 +8,7 @@ lean:
   type: TopologyByExample.CombSpace
   module: TopologyByExample.Spaces.CombSpace
 references:
-  - {source: willard, locator: "27.3(b)", note: "a similar subset of the plane, made of horizontal segments accumulating at a segment, that is path connected but not locally connected"}
+  - {source: willard, locator: "27.8(b)", note: "a similar subset of the plane, made of horizontal segments accumulating at a segment, that is path connected but not locally connected"}
 forms:
   subject: the comb space
 ---

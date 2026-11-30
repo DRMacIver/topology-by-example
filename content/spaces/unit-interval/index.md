@@ -30,8 +30,9 @@ and, being compact and hence Lindelöf, second countable, since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 It is [path connected](path-connected.md) and
-[locally path connected](locally-path-connected.md), and so connected and locally
-connected. Being [infinite](finite.md), it is not totally disconnected: a
+[locally path connected](locally-path-connected.md), and so
+[connected](../../theorems/path-connected-implies-connected.md) and
+[locally connected](../../theorems/locally-path-connected-implies-locally-connected.md). Being [infinite](finite.md), it is not totally disconnected: a
 connected, totally disconnected space is
 [discrete](../../theorems/connected-totally-disconnected-implies-discrete.md), and
 [compact discrete spaces are finite](../../theorems/discrete-compact-implies-finite.md).

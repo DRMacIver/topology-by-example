@@ -17,5 +17,6 @@ $n \ge 1$, so that $D = C' \cup \{(0, 1)\}$. As in the proof that the comb is
 origin by a path in $C'$, so $C'$ is path connected, and hence connected, since
 [path connected spaces are connected](../../../theorems/path-connected-implies-connected.md).
 The points $(1/n, 1)$ of $C'$ converge to $(0, 1)$, so $(0, 1)$ lies in the closure
-of $C'$. A set lying between a connected set and its closure is connected, so $D$
-is connected. It contains the origin, so it is nonempty. $\blacksquare$
+of $C'$, and $C' \subseteq D \subseteq \overline{C'}$. So $D$ is connected, by the
+theorem that
+[a set between a preconnected set and its closure is preconnected](../../../theorems/preconnected-between-closure.md). It contains the origin, so it is nonempty. $\blacksquare$

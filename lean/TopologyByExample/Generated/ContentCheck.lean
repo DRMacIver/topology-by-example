@@ -1342,6 +1342,9 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
+-- preconnected-between-closure: A set between a preconnected set and its closure is preconnected
+noncomputable example := @IsPreconnected.subset_closure
+assert_standard_axioms IsPreconnected.subset_closure
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
@@ -2380,12 +2383,12 @@ assert_standard_axioms TopologyByExample.CofiniteNat.dense_of_infinite
 -- Result cofinite-naturals/injective-sequences-converge-everywhere: An injective sequence converges to every point
 noncomputable example := @TopologyByExample.CofiniteNat.tendsto_of_injective
 assert_standard_axioms TopologyByExample.CofiniteNat.tendsto_of_injective
--- Result cofinite-naturals/maps-to-hausdorff-constant: Continuous maps to Hausdorff spaces are constant
-noncomputable example := @TopologyByExample.CofiniteNat.eq_of_continuous
-assert_standard_axioms TopologyByExample.CofiniteNat.eq_of_continuous
 -- Result cofinite-naturals/path-components-points: Path components are single points
 noncomputable example := @TopologyByExample.CofiniteNat.pathComponent_eq_singleton
 assert_standard_axioms TopologyByExample.CofiniteNat.pathComponent_eq_singleton
+-- Result cofinite-naturals/maps-to-hausdorff-constant: Continuous maps to Hausdorff spaces are constant
+noncomputable example := @TopologyByExample.CofiniteNat.eq_of_continuous
+assert_standard_axioms TopologyByExample.CofiniteNat.eq_of_continuous
 -- Result cofinite-reals/open-sets-meet: Any two nonempty open sets meet
 noncomputable example := @TopologyByExample.CofiniteReal.nonempty_inter
 assert_standard_axioms TopologyByExample.CofiniteReal.nonempty_inter

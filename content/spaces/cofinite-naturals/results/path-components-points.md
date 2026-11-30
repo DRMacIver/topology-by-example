@@ -2,7 +2,7 @@
 name: Path components are single points
 status: lean
 lean: TopologyByExample.CofiniteNat.pathComponent_eq_singleton
-order: 6
+order: 5
 ---
 ## Statement
 

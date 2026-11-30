@@ -22,6 +22,8 @@ $(-\varepsilon, \varepsilon) \setminus K \subseteq V$. This set contains
 $-\varepsilon/2 \in N$, and it meets $P$, since $(0, \varepsilon)$ is uncountable
 and $K$ is countable.
 
-*Conclusion.* A set lying between a connected set and its closure is connected, so
-by Claims 1 and 2 the sets $N \cup \{0\}$ and $P \cup \{0\}$ are connected. They
+*Conclusion.* By Claims 1 and 2, $N \subseteq N \cup \{0\} \subseteq \overline{N}$ and
+$P \subseteq P \cup \{0\} \subseteq \overline{P}$, so by the theorem that
+[a set between a preconnected set and its closure is preconnected](../../theorems/preconnected-between-closure.md)
+the sets $N \cup \{0\}$ and $P \cup \{0\}$ are connected. They
 share the point $0$, so their union $\mathbb{R}$ is connected. $\blacksquare$

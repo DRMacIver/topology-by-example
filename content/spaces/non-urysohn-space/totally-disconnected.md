@@ -13,10 +13,10 @@ the space is [Hausdorff](t2.md). So $C$ lies in $\{p\}$, by the theorem that
 [a preconnected set meeting a clopen set lies in it](../../theorems/preconnected-subset-clopen.md).
 
 *If $C$ contains no isolated point.* Suppose that $C$ contains two points
-$p \ne q$. The sets $U = \{p\} \cup I$ and $V = X \setminus \{p\}$ contain $J$, so
+$p \ne q$. The sets $U = \{p\} \cup J$ and $V = X \setminus \{p\}$ contain $J$, so
 they are open. Every point of $C$ is $p$ or lies in $V$, so $C \subseteq U \cup V$.
 The sets $C \cap U = \{p\}$ and $C \cap V$ are nonempty, the second containing $q$,
-and they are disjoint, since $U \cap V = I$ misses $C$. So $C$ is the union of two
+and they are disjoint, since $U \cap V = J$ misses $C$. So $C$ is the union of two
 disjoint nonempty sets open in $C$, and is not connected. $\blacksquare$
 
 The space is not totally separated, since

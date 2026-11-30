@@ -43,7 +43,11 @@ The space is [first countable](first-countable.md), [separable](separable.md),
 [Hausdorff](t2.md) and [weakly locally compact](weakly-locally-compact.md); its
 topology is [finer than the Euclidean topology](results/finer-than-euclidean.md),
 and it is [locally compact](results/locally-compact.md) and
-[totally separated](totally-separated.md), and so zero-dimensional. The irrationals form a
+[totally separated](totally-separated.md), and so zero-dimensional, since
+[totally separated spaces are totally disconnected](../../theorems/totally-separated-implies-totally-disconnected.md)
+and
+[weakly locally compact, totally disconnected Hausdorff spaces are zero-dimensional](../../theorems/t2-totally-disconnected-weakly-locally-compact-implies-zero-dimensional.md).
+The irrationals form a
 [closed discrete set of cardinality $\mathfrak{c}$](results/irrationals-closed-discrete.md),
 so the space [does not have countable extent](countable-extent.md). Hence it is
 not Lindelöf, since
