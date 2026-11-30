@@ -1,0 +1,220 @@
+page,name,book,pibase,have,class,construction,batch,note,pibase_instances,pibase_distinct_rows,pibase_unknown_cells,book_unsettled_cells,frontier
+empty-space,Empty space,,S000163,yes,A,base,0,,1,1,0,,
+one-point-space,One-point space,,S000162,yes,A,base,0,,1,1,0,,
+finite-discrete,Finite discrete space (2 and 3 points),1,S000001 S000189,no,A,sum:one-point-space,1,Book allows any finite set of >=2 points; sum of one-point spaces,2,1,0,0,
+discrete-naturals,Countable discrete space,2 135,S000002,yes,A,base,0,#135 (Sierpinski's metric space) is an alias per the crosswalk: a homeomorphism result on this page or its own page,1,1,0,0,
+discrete-reals,Uncountable discrete space,3 44,S000003 S000219,instance,A,base,1,New instances: size 2^c (S219) and aleph_1 (#44); same first-pass row,2,1,0,43,
+indiscrete-pair,Indiscrete space,4,S000004 S000190 S000193 S000194,instance,A,base,1,New instances on 3 points / omega / R; same first-pass row; page becomes the family page,4,1,0,2,
+odd-even-topology,Odd-even topology,6,S000005,no,A,product:discrete-naturals indiscrete-pair,1,Homeomorphic to N x indiscrete pair,1,1,0,2,
+deleted-integer-topology,Deleted integer topology,7,S000006,no,A,product:discrete-naturals indiscrete-reals,2,Homeomorphic to N x indiscrete R (an instance of the indiscrete family),1,1,0,43,
+particular-point,Particular point topology (finite / countable / uncountable),8 9 10,S000007 S000008 S000009,no,B,base,1,One family page; Sierpinski space (#11) is the 2-point instance and keeps its page,3,3,0,6,82
+sierpinski-space,Sierpinski space,11,S000010,yes,A,base,0,,1,1,0,2,
+excluded-point,Excluded point topology (finite / countable / uncountable),13 14 15,S000011 S000012 S000013,no,B,base,1,One family page,3,2,0,6,72
+either-or,Either-or topology,17,S000014,no,B,base,2,,1,1,0,2,11
+cofinite-naturals,Cofinite topology on N,18,S000015,yes,A,base,0,,1,1,0,2,
+cofinite-reals,Cofinite topology on R,19,S000016,yes,A,base,0,,1,1,0,2,
+cocountable-reals,Cocountable topology on R,20,S000017,no,B,base,1,Mathlib has the cocountable filter but no topology,1,1,0,2,150
+double-pointed-cocountable,Double pointed cocountable topology,21,S000018,no,A,product:cocountable-reals indiscrete-pair,1,Frontier greedy cover #2,1,1,0,2,162
+compact-complement,Compact complement topology,22,S000019,no,B,base,2,,1,1,0,2,44
+fort-space,Fort space (countable / uncountable),23 24,S000020 S000154,no,A,opc:discrete-naturals|discrete-reals,1,Countable Fort = convergent sequence = omega+1 (also #41 with Gamma=omega); uncountable = OPC of uncountable discrete,2,2,0,0,22
+weak-hilbert-space,Weak topology on separable Hilbert space,,S000021,no,C,base,4,Frontier rank 1 (267). Mathlib has WeakSpace and Banach-Alaoglu; sigma-compact via weakly compact balls,1,1,0,,267
+fortissimo-space,Fortissimo space,25,S000022 S000155 S000157,no,B,base,2,Book any uncountable set; pi-Base sizes c / aleph_1 / aleph_2,3,1,0,0,6
+arens-fort-space,Arens-Fort space,26,S000023,yes,B,base,0,,1,1,0,0,
+modified-fort-space,Modified Fort space,27,S000024,no,B,base,2,,1,1,0,2,
+real-line,Real line,28,S000025,no,A,base,1,,1,1,0,0,86
+cantor-set,Cantor set,29,S000026,no,A,base,1,Mathlib cantorSet and (N -> Bool),1,1,0,0,
+rationals,Rationals,30 58 59,S000027,yes,A,base,0,#58 (evenly spaced integer topology) and #59 (p-adic topology on Z) are aliases: homeomorphic to Q (Sierpinski's characterisation not in Mathlib) or own pages with direct rows,1,1,0,0,
+baire-space,Irrationals / Baire space,31 102,S000028,yes,A,power:discrete-naturals,0,#102 (Z^Z) alias,1,1,0,0,
+opc-rationals,One-point compactification of Q,35,S000029,no,A,opc:rationals,1,,1,1,0,2,78
+opc-rationals-square,Square of the one-point compactification of Q,,S000031,no,A,product:opc-rationals opc-rationals,2,,1,1,0,,78
+real-power,Countable product of reals R^omega,36 37 108,S000030,no,A,power:real-line,1,#37 (Frechet space) and #108 (C[0;1]) are aliases (Anderson's theorem: hard; give them direct rows instead; C[0;1] is a Mathlib type),1,1,0,43,187
+hilbert-cube,Hilbert cube,38,S000032,no,A,power:unit-interval,1,,1,1,0,0,
+open-ordinal-countable,Open ordinal space [0;Gamma) with Gamma countable limit,40,S000033,no,A,base,1,Mathlib ordinal topology; Gamma=omega is discrete N; pi-Base instance omega+omega,1,1,0,0,
+closed-ordinal-countable,Closed ordinal space [0;Gamma] with Gamma countable,41,S000034 S000020,no,A,opc:open-ordinal-countable,1,All instances compact countable metrizable; Gamma=omega instance is the countable Fort space,2,1,0,0,
+omega-one,First uncountable ordinal [0;omega_1),42,S000035,yes,A,base,0,,1,1,0,0,
+omega-one-plus-one,Closed ordinal space [0;omega_1],43,S000036,no,A,opc:omega-one,1,,1,1,0,0,22
+omega-one-doubled-end,omega_1+1 with endpoint doubled,,S000037,no,B,base,2,,1,1,0,,
+long-ray,Long ray,45,S000038,no,C,base,4,No long line in Mathlib; the first long-line parcel carries the others,1,1,0,0,201
+closed-long-ray,Closed long ray,46,S000039,no,B,base,4,After long-ray,1,1,0,0,19
+altered-long-ray,Altered long ray,47,S000040,no,B,base,4,After long-ray,1,1,1,0,83
+two-sided-long-line,Two-sided long line,,S000149,no,B,base,4,After long-ray,1,1,0,,201
+open-long-ray,Open long ray,,S000153,no,B,base,4,After long-ray,1,1,0,,163
+long-circle,Long circle,,S000196,no,B,opc:two-sided-long-line,4,Probably the OPC of the two-sided long line,1,1,1,,48
+long-ray-times-cube,Product of long ray and [0;1]^c,,S000173,no,B,product:long-ray unit-interval-power-c,4,,1,1,9,,68
+lexicographic-square,Lexicographic square,48,S000041,yes,B,base,0,,1,1,0,0,
+right-order-topology,Right order (ray) topologies on linear orders,49 50,S000042 S000187 S000200 S000199 S000160 S000166 S000167 S000159 S000151 S000150 S000220 S000221,no,A,base,1,Mathlib Topology.WithUpper / WithUpperSet; Sierpinski space and left-ray-omega-one are instances with own pages; #50 (on R) is the book's instance,12,6,0,45,72
+left-ray-omega-one,Left ray topology on omega_1,,S000217,yes,A,base,0,,1,1,3,,
+sorgenfrey-line,Sorgenfrey line,51,S000043,yes,B,base,0,,1,1,0,0,
+nested-interval,Nested interval topology,52,S000044,no,B,base,2,,1,1,0,2,40
+overlapping-interval,Overlapping interval topology,53,S000045,no,B,base,2,,1,1,0,2,24
+interlocking-interval,Interlocking interval topology,54,S000046,no,B,base,2,,1,1,0,4,98
+hjalmar-ekdal,Hjalmar Ekdal topology,55,S000047,no,A,product:discrete-naturals sierpinski-space,2,Countable sum of Sierpinski spaces,1,1,0,2,
+prime-ideal-topology,Prime ideal topology (cofinite N plus a generic point),56,S000048,no,B,closed-extension:cofinite-naturals,2,The closed extension (#12) of the cofinite naturals,1,1,0,2,24
+divisor-topology,Divisor topology,57,S000049,no,B,base,2,,1,1,0,2,69
+rationals-focal-point,Q extended by a focal point,,S000050,no,A,open-extension:rationals,2,,1,1,0,,69
+khalimsky-line,Khalimsky line,,S000051,no,B,base,2,Alexandrov topology on Z,1,1,0,,82
+relatively-prime-integer,Relatively prime integer topology (Golomb),60,S000052,no,C,base,4,,1,1,0,1,59
+prime-integer,Prime integer topology,61,S000053,no,C,base,4,,1,1,0,2,105
+double-pointed-reals,Double pointed reals,62,S000054,no,A,product:real-line indiscrete-pair,2,,1,1,0,2,42
+countable-complement-extension,Countable complement extension topology,63,S000055,no,B,base,2,,1,1,4,1,128
+k-topology,Smirnov's deleted sequence topology,64,S000056,yes,B,base,0,,1,1,0,0,
+rational-sequence-topology,Rational sequence topology,65,S000057,yes,B,base,0,,1,1,0,1,
+indiscrete-rational-extension,Indiscrete rational extension of R,66,S000058,no,B,base,3,,1,1,0,1,
+indiscrete-irrational-extension,Indiscrete irrational extension of R,67,S000059,no,B,base,3,,1,1,1,1,
+pointed-rational-extension,Pointed rational extension of R,68,S000060,no,B,base,3,,1,1,0,1,73
+pointed-irrational-extension,Pointed irrational extension of R,69,S000061,no,B,base,3,,1,1,0,1,
+discrete-rational-extension,Discrete rational extension of R,70,S000062,no,B,base,3,,1,1,0,1,
+michael-line,Michael line,71,S000063,no,B,base,3,,1,1,0,0,
+rational-extension-plane,Rational extension in the plane,72,S000064,no,B,base,3,,1,1,0,2,4
+telophase,Telophase topology,73,S000065,no,B,base,3,,1,1,0,2,44
+modified-telophase,Modified telophase topology,,S000192,no,B,base,3,,1,1,0,,64
+double-origin-plane,Double origin plane,74,S000066,no,B,base,3,,1,1,0,0,147
+irrational-slope,Irrational slope topology,75,S000067,no,C,base,4,Countable connected Hausdorff,1,1,0,0,59
+deleted-diameter,Deleted diameter topology,76,S000068,no,B,base,3,,1,1,0,1,173
+deleted-radius,Deleted radius topology,77,S000069,no,B,base,3,,1,1,0,1,200
+half-disc,Half-disc topology,78,S000070,no,B,base,3,,1,1,1,1,173
+irregular-lattice,Irregular lattice topology,79,S000071,no,B,base,3,,1,1,0,0,44
+arens-square,Arens square,80,S000072,no,C,base,4,Book error on Urysohn (pinned disagreement),1,1,0,0,20
+simplified-arens-square,Simplified Arens square,81,S000073,no,B,base,3,,1,1,0,1,147
+scott-arens-square,B. Scott's modified Arens square,,S000080,no,C,base,4,,1,1,0,,23
+niemytzki-plane,Niemytzki plane,82,S000074,no,C,base,4,Not normal (Jones's lemma: not in Mathlib),1,1,0,0,243
+tangent-disc,Metrizable tangent disc topology,83,S000075,no,B,base,3,Family over countable S on the x-axis,1,1,0,2,110
+sorgenfrey-plane,Sorgenfrey plane,84,S000076,yes,B,product:sorgenfrey-line sorgenfrey-line,0,,1,1,3,1,
+michael-line-times-irrationals,Michael line times the irrationals,85,S000077,no,A,product:michael-line baire-space,3,,1,1,1,1,
+tychonoff-plank,Tychonoff plank,86,S000078,no,A,product:omega-one-plus-one closed-ordinal-countable,1,,1,1,1,1,
+deleted-tychonoff-plank,Deleted Tychonoff plank,87,S000079,no,B,subspace:tychonoff-plank,3,,1,1,0,0,
+alexandroff-plank,Alexandroff plank,88,S000081,no,B,base,3,,1,1,2,3,
+deleted-dieudonne-plank,Deleted Dieudonne plank,89,S000087,no,B,subspace:dieudonne-plank,3,,1,1,1,0,
+dieudonne-plank,Dieudonne plank,,S000191,no,B,base,3,,1,1,1,,
+tychonoff-corkscrew,Tychonoff corkscrew,90,S000088,no,C,base,4,,1,1,0,0,8
+deleted-tychonoff-corkscrew,Deleted Tychonoff corkscrew,91,S000089,no,C,subspace:tychonoff-corkscrew,4,,1,1,1,3,
+hewitt-condensed-corkscrew,Hewitt's condensed corkscrew,92,S000090,no,D,base,5,Very long construction; several values hard,1,1,12,12,22
+thomas-plank,Thomas plank,93,S000091,no,B,base,3,,1,1,0,0,
+thomas-corkscrew,Thomas corkscrew,94,S000092,no,C,base,4,,1,1,17,1,2
+double-arrow,Double arrow space,95,S000093,yes,B,base,0,,1,1,0,0,
+strong-parallel-line,Strong parallel line topology,96,S000094,no,B,base,3,,1,1,2,2,18
+concentric-circles,Concentric circles,97,S000095,no,B,base,3,,1,1,0,0,
+appert-space,Appert space,98,S000096,no,B,base,2,,1,1,0,0,
+maximal-compact-topology,Maximal compact topology (OPC of the sequential fan),99,S000097,no,B,opc:sequential-fan,2,,1,1,0,2,
+sequential-fan,Sequential fan,,S000131,no,B,quotient:fort-space,2,Quotient of a sum of convergent sequences,1,1,0,,
+minimal-hausdorff,Minimal Hausdorff topology,100,S000098,no,C,base,4,,1,1,2,2,
+alexandroff-square,Alexandroff square,101,S000099,no,C,base,4,,1,1,0,0,18
+gao-ultraconnected,David Gao's ultraconnected non-contractible space,,S000100,no,C,base,4,,1,1,1,,61
+omega-power-uncountable,Uncountable products of Z+,103,S000101 S000222,no,C,arbitrary-power:discrete-naturals,4,Two rows (separable at c; not at 2^c); non-normality is A. H. Stone's theorem,2,2,1,2,
+baire-metric-c,Baire metric space B(c),104,S000102,no,A,power:discrete-reals,1,,1,1,0,0,
+cube-power-c,[0;1]^c,105,S000103,no,C,arbitrary-power:unit-interval,4,Separable by Hewitt-Marczewski-Pondiczery,1,1,0,0,227
+omega-one-times-cube,[0;omega_1) x I^I,106,S000104,no,A,product:omega-one cube-power-c,4,,1,1,0,0,
+helly-space,Helly space,107,S000105,no,C,subspace:cube-power-c,4,,1,1,2,0,223
+box-real-power,Box product of countably many reals,109,S000107,no,D,base,5,Normality and paracompactness of the countable box power of R are open in ZFC (true under CH or d=c): expect open cells or axiom-conditional values,1,1,3,4,
+stone-cech-naturals,Stone-Cech compactification of N,111,S000108,yes,C,base,0,,1,1,0,0,
+novak-space,Novak space,112,S000109,no,D,base,5,Needs beta N machinery,1,1,5,12,
+strong-ultrafilter,Strong ultrafilter topology,113,S000110,no,B,base,2,,1,1,0,2,
+single-ultrafilter,Single ultrafilter topology,114,S000111,no,B,base,2,,1,1,0,0,
+free-ultrafilter-topology,Free ultrafilter topology on omega,,S000145,no,B,base,2,,1,1,0,,169
+nested-rectangles,Nested rectangles,115,S000112,no,B,base,3,Pinned book/pi-Base disagreement (local compactness),1,1,0,0,
+topologists-sine-curve,Topologist's sine curve,116,S000113,no,B,base,3,,1,1,0,1,51
+closed-sine-curve,Closed topologist's sine curve,117,S000114,no,B,base,3,,1,1,0,0,35
+extended-sine-curve,Extended topologist's sine curve,118,S000115,no,B,base,3,,1,1,0,0,
+infinite-broom,Infinite broom,119,S000116,no,B,base,3,Pinned disagreement (local compactness),1,1,0,1,82
+closed-infinite-broom,Closed infinite broom,120,S000117,no,B,base,3,,1,1,0,0,
+integer-broom,Integer broom,121,S000118,no,B,base,3,,1,1,3,6,59
+nested-angles,Nested angles,122,S000119,no,B,base,3,Pinned disagreement (local compactness),1,1,0,0,82
+infinite-cage,Infinite cage,123,S000120,no,B,base,3,Pinned disagreement (local compactness),1,1,0,1,82
+bernstein-connected-set,Bernstein's connected set,124,S000121,no,D,base,5,Transfinite construction over continuum many closed sets,1,1,12,43,10
+gustin-sequence-space,Gustin's sequence space,125,S000122,no,C,base,4,,1,1,0,6,59
+roy-lattice-space,Roy's lattice space,126,S000123,no,C,base,4,,1,1,0,0,
+roy-lattice-subspace,Roy's lattice subspace,127,S000124,no,C,subspace:roy-lattice-space,4,,1,1,2,2,44
+knaster-kuratowski-fan,Knaster-Kuratowski fan,128,S000125,no,C,base,4,,1,1,1,3,69
+punctured-kk-fan,Punctured Knaster-Kuratowski fan,129,S000126,no,C,subspace:knaster-kuratowski-fan,4,,1,1,3,2,19
+pseudo-arc,Pseudo-arc,130,S000127,no,D,base,5,Hereditary indecomposability is deep,1,1,0,1,35
+miller-biconnected-set,Miller's biconnected set,131,S000128,no,D,base,5,Constructed under CH,1,1,12,15,10
+wheel-without-hub,Wheel without its hub,132,S000129,no,B,base,3,,1,1,0,0,191
+tangora-connected-space,Tangora's connected space,133,S000130,no,C,base,4,,1,1,13,17,38
+duncan-space,Duncan's space,136,S000132,no,C,base,4,,1,1,1,3,
+post-office-metric,Post office metric on R,139,S000133,no,B,base,3,,1,1,0,0,
+radial-metric,Radial metric on the plane,140,S000134,no,B,base,3,,1,1,0,0,191
+radial-interval,Radial interval topology,141,S000135,no,B,base,3,Pinned disagreement (paracompact),1,1,0,0,233
+bing-g,Bing's Example G,142,S000136,no,C,base,4,,1,1,6,16,
+michael-subspace-bing-g,Michael's subspace of Bing's G,143,S000137,no,C,subspace:bing-g,4,,1,1,7,12,
+rudin-dowker,Rudin's Dowker space,,S000138,no,C,base,5,ZFC but a long construction; the hardest ZFC parcel,1,1,2,,
+bouquet-of-circles,Countable bouquet of circles,,S000139,no,B,quotient:circle,2,Frontier rank 2 (267),1,1,0,,267
+reals-cocountable-point,R extended by a point with cocountable neighbourhoods,,S000140,no,B,base,2,,1,1,0,,169
+omega-one-plus-omega-star,Ordered space omega_1+1+omega*,,S000141,no,B,base,2,Order topology on a lexicographic sum,1,1,0,,22
+erdos-space,Erdos space,,S000142,no,C,subspace:hilbert-space,4,,1,1,0,,21
+butterfly-space,Butterfly space,,S000143,no,B,base,3,Frontier rank 3 (245),1,1,0,,245
+diamond-poset,Diamond poset 2x2 (Alexandrov),,S000144,no,A,base,2,Finite,1,1,0,,28
+rationals-power,Countable power of Q,,S000146,no,A,power:rationals,1,,1,1,0,,
+luzin-special,(CH) Special Luzin set,,S000147,no,D,base,5,CH,1,1,1,,
+luzin-generic,(CH) Generic Luzin set,,S000148,no,D,base,5,CH,1,1,1,,
+poset-two-zeros,Poset with two incomparable zeros (Alexandrov),,S000152,no,A,base,2,,1,1,0,,28
+arens-space,Arens space S_2,,S000156,no,B,base,2,,1,1,0,,
+unit-interval,Unit interval,,S000158,yes,A,base,0,,1,1,0,,
+van-douwen-anti-hausdorff,Van Douwen's anti-Hausdorff Frechet space,,S000161,no,C,base,4,,1,1,0,,48
+sum-point-indiscrete-pair,Sum of a point and the indiscrete pair,,S000164,no,A,sum:one-point-space indiscrete-pair,2,,1,1,0,,
+opc-arens-fort,One-point compactification of the Arens-Fort space,,S000165,no,A,opc:arens-fort-space,2,,1,1,0,,
+projective-plane,Real projective plane,,S000168,no,B,quotient:sphere,2,,1,1,0,,
+sphere,Sphere S^2,,S000169,no,A,base,1,,1,1,0,,
+circle,Circle S^1,,S000170,no,A,base,1,,1,1,0,,
+bernstein-stack,Brian's stack of Bernstein sets,,S000171,no,D,base,5,,1,1,5,,9
+kannan-rajagopalan-hart,Kannan-Rajagopalan-Hart space,,S000172,no,D,base,5,Only 3 asserted traits; values largely unknown,1,1,14,,
+pol-t6-space,Pol's T6 non-paracompact space,,S000174,no,C,base,5,,1,1,6,,
+radial-plane,Radial plane,,S000175,no,B,base,3,,1,1,1,,185
+plane,Euclidean plane,,S000176,no,A,product:real-line real-line,1,,1,1,0,,86
+misra-e0,Misra's space E_0,,S000177,no,C,base,4,,1,1,3,,
+misra-subspace,Misra's subspace of E_0,,S000178,no,C,subspace:misra-e0,4,,1,1,3,,
+peng-wu-group,The Peng-Wu group,,S000179,no,D,base,5,,1,1,10,,1
+solomon-scattered,Solomon's scattered space,,S000180,no,C,base,5,,1,1,12,,1
+sigma-product-omega-one,Countable sigma-product of omega_1+1,,S000181,no,C,subspace:omega-one-plus-one-power,4,,1,1,11,,
+continuum-sum-rationals,Sum of continuum many copies of Q,,S000182,no,A,product:rationals discrete-reals,2,,1,1,0,,
+hart-modified-cocountable,KP Hart's modified cocountable topology,,S000183,no,C,base,4,,1,1,16,,
+sum-indiscrete-pairs,Sum of two indiscrete pairs,,S000184,no,A,sum:indiscrete-pair indiscrete-pair,2,,1,1,0,,
+opc-metric-fan,One-point compactification of the metric fan,,S000185,no,A,opc:metric-fan,2,,1,1,0,,
+metric-fan,Metric fan,,S000202,no,B,subspace:plane,2,,1,1,0,,
+converging-non-hausdorff,Converging sequence of non-Hausdorff spaces,,S000186,no,B,base,2,,1,1,0,,
+sum-point-sierpinski,Sum of a point and the Sierpinski space,,S000188,no,A,sum:one-point-space sierpinski-space,2,,1,1,0,,
+join-cofinite-left-ray,Join of cofinite and left-ray topologies on omega_1,,S000195,no,B,base,2,,1,1,2,,12
+rudin-manifold,Rudin's nonmetrizable manifold,,S000197,no,D,base,5,,1,1,9,,47
+reals-plus-point,Sum of R and a point,,S000198,no,A,sum:real-line one-point-space,2,,1,1,0,,
+infinite-earring,Infinite earring,,S000201,no,B,subspace:plane,3,,1,1,0,,
+three-point-basis-0,Three-point set with basis {{0};X},,S000203,no,A,base,2,,1,1,0,,16
+three-point-basis-01,Three-point set with basis {{0;1};X},,S000204,no,A,base,2,,1,1,0,,16
+warsaw-circle,Warsaw circle,,S000205,no,B,subspace:plane,3,,1,1,0,,
+deleted-sequence-intervals,Deleted sequence of intervals topology,,S000206,no,B,base,2,,1,1,0,,
+cohen-modification,Cohen's modification of omega_1 x (omega_1+1),,S000207,no,C,base,4,,1,1,5,,
+hewitt-realcompactification-dowker,Hewitt realcompactification of Rudin's Dowker space,,S000208,no,D,base,5,,1,1,4,,
+circle-two-origins,Circle with two origins,,S000209,no,B,base,2,,1,1,0,,44
+half-open-interval,Interval [0;1),,S000210,no,A,base,1,,1,1,0,,86
+join-cofinite-closed-ray,Join of cofinite and modified closed-ray topologies on omega_1+1,,S000211,no,B,base,2,,1,1,5,,
+lex-hilbert-cube,Lexicographically ordered Hilbert cube,,S000212,no,C,base,4,,1,1,0,,
+pseudocircle,Pseudocircle,,S000213,no,A,base,2,Four-point finite space,1,1,0,,24
+lex-z-omega-one,Lexicographically ordered Z^omega_1,,S000214,no,C,base,4,,1,1,0,,
+mysior-plane,Mysior plane,,S000215,no,B,base,3,Not our Mysior's space (different paper),1,1,1,,
+katetov-subspace,Katetov's non-normal subspace of beta N,,S000216,no,C,subspace:stone-cech-naturals,5,,1,1,2,,
+omega-one-times-successor,omega_1 x (omega_1+1),,S000218,no,A,product:omega-one omega-one-plus-one,1,,1,1,0,,
+ellentuck-topology,Ellentuck topology,,S000223,no,C,base,4,,1,1,3,,
+torus,Torus,,S000224,no,A,product:circle circle,1,,1,1,0,,
+closed-half-plane,Closed upper half-plane,,S000225,no,A,product:real-line half-open-interval,1,,1,1,0,,86
+fortissimo-sierpinski-glued,Fortissimo space of size aleph_1 glued with the Sierpinski space,,S000226,no,B,quotient:fortissimo-space,2,,1,1,0,,
+reals-times-omega,R x omega,,S000227,no,A,product:real-line discrete-naturals,2,,1,1,3,,
+wheel-detached-spokes,Wheel with detached spokes,,S000228,no,B,subspace:plane,3,,1,1,0,,51
+continuum-right-rays,Sum of continuum many right ray topologies on R,,S000082,no,A,product:right-order-topology discrete-reals,2,,1,1,0,,
+lines-many-origins,Line with 2 / countably many / uncountably many origins,,S000083 S000084 S000085,no,B,base,2,One family page,3,3,0,,114
+everywhere-doubled-line,Everywhere doubled line,,S000086,no,B,base,2,,1,1,0,,93
+comb-space,Comb space,,,yes,B,base,0,,0,,,,
+cone-lexicographic-square,Cone over the lexicographic square,,,yes,C,base,0,,0,,,,
+franklin-rajagopalan-space,Franklin-Rajagopalan space,,,yes,C,base,0,,0,,,,
+franklin-rajagopalan-initial,Franklin-Rajagopalan initial segment,,,yes,C,base,0,,0,,,,
+franklin-rajagopalan-initial-plus-naturals,FR initial segment + N,,,yes,A,sum,0,,0,,,,
+franklin-rajagopalan-plank,Franklin-Rajagopalan plank,,,yes,C,base,0,,0,,,,
+franklin-rajagopalan-plus-compactification,FR space + OPC of rational sequence,,,yes,A,sum,0,,0,,,,
+franklin-rajagopalan-point,Franklin-Rajagopalan point,,,yes,C,base,0,,0,,,,
+franklin-rajagopalan-power,FR space countable power,,,yes,A,power,0,,0,,,,
+franklin-rajagopalan-power-plus-compactification,FR power + OPC,,,yes,A,sum,0,,0,,,,
+mysior-space,Mysior's space,,,yes,C,base,0,,0,,,,
+non-urysohn-space,Countable Hausdorff non-Urysohn space,,,yes,B,base,0,,0,,,,
+omega-one-open-extension,Open extension of omega_1,,,yes,A,open-extension,0,,0,,,,
+omega-one-power,Countable power of omega_1,,,yes,A,power,0,,0,,,,
+omega-one-power-open-extension,Open extension of omega_1^omega,,,yes,A,open-extension,0,,0,,,,
+rational-sequence-compactification,OPC of the rational sequence topology,,,yes,A,opc,0,,0,,,,
+two-limit-sequence,Convergent sequence with two limits,,,yes,B,base,0,,0,,,,
+vaughan-space,Vaughan's space,,,yes,C,base,0,,0,,,,

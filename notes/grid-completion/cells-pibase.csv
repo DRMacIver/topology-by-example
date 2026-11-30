@@ -1,0 +1,228 @@
+pibase,name,ours,asserted_all,fp_asserted,fp_deduced,fp_unknown,basis_full_theory,basis_fp_theory
+S000001,"Discrete topology on $\{0,1\}$",,3,1,43,0,3,12
+S000002,Discrete topology on $\omega$,discrete-naturals,2,1,43,0,3,13
+S000003,Discrete topology on $\mathbb R$,discrete-reals,2,1,43,0,2,14
+S000004,"Indiscrete topology on $\{0,1\}$",indiscrete-pair,3,0,44,0,3,12
+S000005,Odd-Even Topology,,5,2,42,0,7,13
+S000006,Deleted integer topology on $\mathbb R\setminus\mathbb Z$,,6,2,42,0,7,13
+S000007,Particular point topology on a three-point set,,5,1,43,0,6,12
+S000008,Particular point topology on a countably infinite set,,7,1,43,0,6,13
+S000009,Particular point topology on $\mathbb R$,,7,0,44,0,7,14
+S000010,Sierpinski space,sierpinski-space,5,0,44,0,6,12
+S000011,Excluded Point Topology on a Three-Point Set,,4,0,44,0,8,15
+S000012,Excluded Point Topology on a Countably Infinite Set,,4,0,44,0,8,15
+S000013,Excluded point topology on $\mathbb R$,,4,0,44,0,8,16
+S000014,Either-Or Topology,,7,3,41,0,8,15
+S000015,Cofinite topology on $\omega$,cofinite-naturals,3,0,44,0,6,11
+S000016,Cofinite topology on $\mathbb R$,cofinite-reals,12,0,44,0,9,12
+S000017,Cocountable topology on $\mathbb R$,,16,1,43,0,7,12
+S000018,Double pointed cocountable topology on $\mathbb R$,,18,4,40,0,9,13
+S000019,Compact Complement Topology for the Euclidean Real Numbers,,15,3,41,0,7,12
+S000020,Fort space on a countably infinite set,,4,1,43,0,4,13
+S000021,Weak topology on separable Hilbert space,,12,4,40,0,8,14
+S000022,Fortissimo space on $\mathbb R$,,6,1,43,0,7,15
+S000023,Arens-Fort Space,arens-fort-space,5,2,42,0,5,13
+S000024,Modified Fort space on $\mathbb R$,,17,3,41,0,8,13
+S000025,Euclidean real numbers $\mathbb R$,,8,3,41,0,5,16
+S000026,Cantor space $2^\omega$,,5,3,41,0,4,13
+S000027,Rational numbers $\mathbb Q$,rationals,4,1,43,0,5,14
+S000028,Irrational numbers $\mathbb R\setminus\mathbb Q$,baire-space,8,5,39,0,4,16
+S000029,One-point compactification of $\mathbb Q$,,15,2,42,0,9,14
+S000030,Countable product of reals $\mathbb R^\omega$,,6,2,42,0,5,16
+S000031,Square of one-point compactification of $\mathbb Q$,,18,2,42,0,9,14
+S000032,"Hilbert cube $[0,1]^\omega$",,10,3,41,0,5,15
+S000033,Ordinal space $\omega+\omega$,,4,1,43,0,5,15
+S000034,Ordinal space $\omega+\omega+1$,,4,1,43,0,4,13
+S000035,Ordinal space $\omega_1$,omega-one,8,1,43,0,7,16
+S000036,Ordinal space $\omega_1+1$,,5,1,43,0,6,13
+S000037,$\omega_1+1$ with endpoint doubled,,16,3,41,0,8,13
+S000038,Long ray,,11,1,43,0,9,18
+S000039,Closed long ray,,10,4,40,0,10,16
+S000040,Altered long ray,,14,7,36,1,9,15
+S000041,"Lexicographically ordered unit square $[0,1]^2$",lexicographic-square,8,5,39,0,10,17
+S000042,Right ray topology on the reals,,11,3,41,0,7,14
+S000043,Sorgenfrey line,sorgenfrey-line,13,2,42,0,9,16
+S000044,Nested interval topology,,8,1,43,0,8,12
+S000045,Overlapping interval topology,,13,3,41,0,9,13
+S000046,Interlocking interval topology,,12,4,40,0,9,13
+S000047,Countable sum of Sierpinski spaces,,11,6,38,0,9,14
+S000048,Cofinite topology on $\omega$ extended by a non-open generic point,,11,4,40,0,9,13
+S000049,Divisor topology,,10,5,39,0,9,16
+S000050,$\mathbb Q$ extended by a focal point,,13,5,39,0,8,16
+S000051,Khalimsky line,,9,3,41,0,8,16
+S000052,Relatively prime integer topology,,13,6,38,0,9,16
+S000053,Prime integer topology,,12,6,38,0,9,16
+S000054,Double pointed reals,,11,5,39,0,7,16
+S000055,Countable complement extension topology on the real numbers,,8,4,36,4,8,16
+S000056,Smirnov's deleted sequence topology,k-topology,14,6,38,0,10,15
+S000057,Rational sequence topology,rational-sequence-topology,11,3,41,0,8,15
+S000058,Indiscrete rational extension of $\mathbb R$,,15,6,38,0,9,17
+S000059,Indiscrete irrational extension of $\mathbb R$,,13,7,36,1,8,16
+S000060,Pointed rational extension of $\mathbb{R}$,,15,4,40,0,11,17
+S000061,Pointed irrational extension of $\mathbb R$,,14,4,40,0,9,17
+S000062,Discrete rational extension of $\mathbb R$,,7,3,41,0,4,16
+S000063,Michael line,,12,1,43,0,10,17
+S000064,Rational extension of the plane,,12,6,38,0,9,15
+S000065,Telophase topology,,14,2,42,0,8,15
+S000066,Double origin plane,,12,6,38,0,9,17
+S000067,Irrational slope topology,,12,4,40,0,9,15
+S000068,Deleted diameter topology,,15,4,40,0,10,16
+S000069,Deleted radius topology,,18,4,40,0,11,17
+S000070,Half-disc topology,,9,3,40,1,9,15
+S000071,Irregular lattice topology,,10,8,36,0,5,14
+S000072,Arens square,,9,7,37,0,8,16
+S000073,Simplified arens square,,10,8,36,0,9,17
+S000074,Niemytzki plane,,16,3,41,0,11,16
+S000075,Rational tangent disc topology,,8,3,41,0,5,15
+S000076,Sorgenfrey plane,sorgenfrey-plane,15,5,36,3,8,15
+S000077,Product of Michael line and irrational numbers,,13,3,40,1,9,16
+S000078,Tychonoff plank,,13,6,37,1,6,12
+S000079,Deleted Tychonoff plank,,18,4,40,0,7,13
+S000080,B. Scott's modified Arens square,,9,7,37,0,8,16
+S000081,Alexandroff plank,,16,11,31,2,11,15
+S000082,Sum of continuum-many Right Ray Topology on the Reals,,19,6,38,0,13,17
+S000083,Line with two origins,,15,2,42,0,9,16
+S000084,Line with countably many origins,,15,4,40,0,10,17
+S000085,Line with uncountably many origins,,17,4,40,0,12,18
+S000086,Everywhere doubled line,,20,4,40,0,12,18
+S000087,Deleted Dieudonné plank,,14,5,38,1,9,14
+S000088,Tychonoff corkscrew,,16,5,39,0,7,14
+S000089,Deleted Tychonoff corkscrew,,14,8,35,1,7,13
+S000090,Hewitt's condensed corkscrew,,6,4,28,12,4,13
+S000091,Thomas plank,,16,5,39,0,8,14
+S000092,Thomas corkscrew,,4,3,24,17,3,11
+S000093,Double arrow space,double-arrow,7,3,41,0,6,13
+S000094,Strong parallel line topology,,14,10,32,2,8,14
+S000095,Concentric circles,,16,12,32,0,9,14
+S000096,Appert space,,7,4,40,0,5,13
+S000097,One-point compactification of the sequential fan $S_\omega$,,9,3,41,0,8,13
+S000098,Minimal Hausdorff topology,,8,7,35,2,10,15
+S000099,Alexandroff square,,10,7,37,0,8,15
+S000100,David Gao's ultraconnected non-contractible space,,11,5,38,1,8,12
+S000101,Product space $\omega^\mathfrak c$,,12,2,42,0,11,15
+S000102,Baire space of weight continuum $B(\mathfrak c)$,,8,3,41,0,5,17
+S000103,"Continuum power of $[0,1]$",,16,6,38,0,8,16
+S000104,Product of the first-uncountable ordinal with the continuum-power of unit intervals,,17,10,34,0,9,15
+S000105,Helly space,,7,4,38,2,6,15
+S000107,Countable box product of reals,,20,5,36,3,12,13
+S000108,Stone-Čech compactification $\beta\omega$ of the integers,stone-cech-naturals,14,7,37,0,6,13
+S000109,Novak space,,9,4,35,5,7,13
+S000110,Strong ultrafilter topology,,15,7,37,0,8,12
+S000111,Single ultrafilter subspace of $\beta\omega$,,8,4,40,0,5,12
+S000112,Nested rectangles in the real plane,,10,3,41,0,6,15
+S000113,Topologist's sine curve,,12,5,39,0,7,15
+S000114,Closed Topologist's Sine Curve,,8,4,40,0,5,15
+S000115,Extended topologist's sine curve,,7,2,42,0,4,15
+S000116,Infinite broom,,12,6,38,0,7,15
+S000117,Closed infinite broom,,6,2,42,0,4,15
+S000118,Integer broom,,9,5,36,3,7,14
+S000119,Nested angles in the real plane,,11,6,38,0,7,15
+S000120,Infinite cage,,10,4,40,0,7,15
+S000121,Bernstein's connected set,,4,2,30,12,5,15
+S000122,Gustin's sequence space,,8,5,39,0,9,15
+S000123,Roy's lattice space,,6,4,40,0,8,15
+S000124,Roy's lattice subspace,,7,4,38,2,5,13
+S000125,Knaster-Kuratowski fan,,7,2,41,1,7,15
+S000126,Punctured Knaster-Kuratowski fan,,6,3,38,3,4,14
+S000127,Pseudo-arc,,6,2,42,0,5,16
+S000128,Miller's biconnected set,,5,1,31,12,5,15
+S000129,Wheel without its hub,,8,2,42,0,4,17
+S000130,Tangora's connected space,,6,4,27,13,4,11
+S000131,Sequential fan with $\omega$-many spines,,7,1,43,0,5,13
+S000132,Duncan's space,,5,2,41,1,5,15
+S000133,Real line with post office metric,,9,4,40,0,4,16
+S000134,Radial metric on the plane,,9,2,42,0,4,17
+S000135,Radial interval topology on $\mathbb R^2$,,14,0,44,0,8,15
+S000136,Bing's Example G,,12,4,34,6,9,15
+S000137,Michael's subspace of Bing's Example G,,10,4,33,7,8,15
+S000138,Rudin's Dowker space,,8,0,42,2,10,14
+S000139,Countable bouquet of circles,,13,1,43,0,8,14
+S000140,$\mathbb{R}$ extended by a point with co-countable open neighborhoods,,29,7,37,0,14,16
+S000141,Ordered space $\omega_1+1+\omega^*$,,9,2,42,0,6,13
+S000142,Erdős space,,6,3,41,0,6,15
+S000143,Butterfly space,,12,7,37,0,10,15
+S000144,Diamond poset $2\times 2$ with Alexandrov topology,,8,1,43,0,7,12
+S000145,Free ultrafilter topology on $\omega$,,9,2,42,0,7,11
+S000146,Countable product of rationals $\mathbb Q^\omega$,,7,4,40,0,5,15
+S000147,(CH) A Luzin subset of the reals (The special Lusin set $L$),,8,3,40,1,5,16
+S000148,(CH) A Luzin subset of the reals (The generic Lusin set $H$),,7,3,40,1,5,16
+S000149,Two-sided long line,,11,2,42,0,9,18
+S000150,"Right ""closed-ray"" topology on $[0,1]\cap\mathbb Q$",,9,2,42,0,7,13
+S000151,"Right ""open-ray"" topology on $[0,1]\cap\mathbb Q$",,11,1,43,0,7,13
+S000152,"Poset $\{-1,0_a,0_b\}\cup\{1/n\}_{n=1}^\infty$ with Alexandrov topology",,7,1,43,0,7,12
+S000153,Open long ray,,16,2,42,0,11,18
+S000154,Fort space on the real numbers,,7,0,44,0,6,13
+S000155,Fortissimo space of size $\aleph_1$,,7,0,44,0,7,15
+S000156,Arens space,,8,2,42,0,5,13
+S000157,Fortissimo space of size $\aleph_2$,,10,1,43,0,7,15
+S000158,"Unit interval $[0,1]$",unit-interval,5,1,43,0,5,15
+S000159,"Right ""open-ray"" topology on $[0,1]$",,9,1,43,0,7,13
+S000160,"Right ""open-ray"" topology on $\omega+1$",,5,0,44,0,7,14
+S000161,Van Douwen's anti-Hausdorff Fréchet space,,5,2,42,0,8,11
+S000162,The Singleton,one-point-space,2,0,44,0,3,11
+S000163,The Empty Space,empty-space,1,0,44,0,2,11
+S000164,Sum of singleton and two-point indiscrete space,,7,1,43,0,7,12
+S000165,One-point compactification of the Arens-Fort space,,14,2,42,0,8,13
+S000166,Left ray topology on $\omega+1$,,6,0,44,0,6,12
+S000167,"Right ""open-ray"" topology on $\omega+1+\omega^\ast$",,9,1,43,0,7,13
+S000168,Real projective plane $\mathbb RP^2$,,6,1,43,0,5,15
+S000169,Sphere $S^2$,,9,1,43,0,5,15
+S000170,Circle $S^1$,,9,3,41,0,5,15
+S000171,Brian's stack of Bernstein sets,,6,4,35,5,6,14
+S000172,Kannan-Rajagopalan-Hart Space,,3,1,29,14,5,12
+S000173,Product of long ray and continuum power of a closed interval,,11,3,32,9,5,13
+S000174,Pol's $T_6$ non-paracompact space,,13,3,35,6,9,15
+S000175,Radial plane,,13,4,39,1,9,14
+S000176,Euclidean Plane $\mathbb R^2$,,8,3,41,0,5,16
+S000177,Misra's space $E_0$,,6,4,37,3,8,15
+S000178,Misra's subspace of $E_0$,,6,4,37,3,8,14
+S000179,The Peng-Wu Group,,6,1,33,10,6,13
+S000180,Solomon's scattered space,,5,2,30,12,3,11
+S000181,Countable $\sigma$-product $\sigma(\omega_1+1)^\omega$,,14,3,30,11,8,11
+S000182,Disjoint union of continuum many copies of $\mathbb{Q}$,,8,1,43,0,4,16
+S000183,KP Hart's non-sequentially discrete modified cocountable topology,,5,1,27,16,3,6
+S000184,Sum of a pair of two-point indiscrete spaces,,6,2,42,0,7,12
+S000185,One-point compactification of the metric fan,,9,4,40,0,6,13
+S000186,Converging sequence of non-Hausdorff spaces,,8,3,41,0,8,13
+S000187,Right ray topology on a three-point set,,6,1,43,0,6,12
+S000188,Sum of singleton and Sierpinski space,,5,2,42,0,8,13
+S000189,"Discrete topology on $\{0,1,2\}$",,3,1,43,0,3,12
+S000190,"Indiscrete topology on $\{0,1,2\}$",,3,0,44,0,3,11
+S000191,Dieudonné plank,,14,7,36,1,7,14
+S000192,Modified telophase topology,,16,7,37,0,10,15
+S000193,Indiscrete topology on $\omega$,,2,0,44,0,3,11
+S000194,Indiscrete topology on $\mathbb R$,,2,0,44,0,3,11
+S000195,Join of cofinite and left-ray topologies on $\omega_1$,,12,7,35,2,8,17
+S000196,Long circle,,13,4,39,1,8,15
+S000197,Rudin's nonmetrizable manifold,,5,2,33,9,7,15
+S000198,Disjoint union of the reals and a singleton,,6,1,43,0,6,15
+S000199,Left ray topology on $\omega$,,7,1,43,0,6,13
+S000200,Right ray topology on $\omega$,,8,2,42,0,7,13
+S000201,Infinite earring,,6,2,42,0,5,15
+S000202,Metric fan with $\omega$-many spines,,4,1,43,0,4,14
+S000203,"Three-point set with the basis $\{\{0\},X\}$",,7,2,42,0,7,12
+S000204,"Three-point set with the basis $\{\{0,1\},X\}$",,7,2,42,0,7,12
+S000205,Warsaw circle,,8,2,42,0,4,15
+S000206,Deleted Sequence of Intervals Topology,,13,6,38,0,11,16
+S000207,Cohen's modification of $\omega_1\times(\omega_1+1)$,,9,2,37,5,9,13
+S000208,Hewitt realcompactification of Rudin's Dowker space,,6,1,39,4,9,14
+S000209,Circle with two origins,,14,2,42,0,8,15
+S000210,"Interval $[0,1)$",,6,0,44,0,5,16
+S000211,"Join of cofinite and modified right ""closed-ray"" topologies on $\omega_1+1$",,9,2,37,5,5,8
+S000212,"Lexicographically ordered Hilbert cube $[0,1]^\omega$",,7,4,40,0,7,18
+S000213,Pseudocircle,,9,4,40,0,8,15
+S000214,Lexicographically ordered $\mathbb Z^{\omega_1}$,,10,0,44,0,11,16
+S000215,Mysior plane,,15,4,39,1,7,15
+S000216,Katětov's non-normal subspace of $\beta\mathbb{N}$,,7,2,40,2,8,12
+S000217,Left ray topology on $\omega_1$,left-ray-omega-one,6,1,40,3,6,14
+S000218,Product $\omega_1\times(\omega_1+1)$,,11,4,40,0,7,14
+S000219,Discrete space of size $2^{\mathfrak c}$,,2,1,43,0,2,14
+S000220,"Right ""closed-ray"" topology on $\omega_1$",,9,2,42,0,7,14
+S000221,"Right ""open-ray"" topology on $\omega_1$",,9,2,42,0,6,14
+S000222,Product space $\omega^{2^\mathfrak{c}}$,,17,3,40,1,11,16
+S000223,Ellentuck topology on $[\omega]^\omega$,,9,4,37,3,8,16
+S000224,Torus $S^1\times S^1$,,6,2,42,0,5,15
+S000225,Closed upper half-plane $\mathbb R^2_+$,,8,1,43,0,5,16
+S000226,Fortissimo space of size $\aleph_1$ and Sierpinski space glued at their limit points,,10,3,41,0,12,17
+S000227,Product $\mathbb{R}\times\omega$,,6,4,37,3,5,14
+S000228,Wheel with detached spokes,,9,5,39,0,7,14

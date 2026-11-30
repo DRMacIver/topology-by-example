@@ -1,0 +1,144 @@
+book,name,pibase,correspondence,settled,conflict,unsettled
+1,Finite Discrete Topology,S000001 S000189,family,43,0,0
+2,Countable Discrete Topology,S000002,counterexamples-id,43,0,0
+3,Uncountable Discrete Topology,S000003 S000219,family,43,0,0
+4,Indiscrete Topology,S000004 S000190 S000193 S000194,family,41,0,2
+5,Partition Topology,,none,0,0,43
+6,Odd-Even Topology,S000005,counterexamples-id,41,0,2
+7,Deleted Integer Topology,S000006,counterexamples-id,0,0,43
+8,Finite Particular Point Topology,S000007,family,41,0,2
+9,Countable Particular Point Topology,S000008,counterexamples-id,41,0,2
+10,Uncountable Particular Point Topology,S000009,family,41,0,2
+11,Sierpinski Space,S000010,counterexamples-id,41,0,2
+12,Closed Extension Topology,,none,0,0,43
+13,Finite Excluded Point Topology,S000011,family,41,0,2
+14,Countable Excluded Point Topology,S000012,counterexamples-id,41,0,2
+15,Uncountable Excluded Point Topology,S000013,family,41,0,2
+16,Open Extension Topology,,none,0,0,43
+17,Either-Or Topology,S000014,counterexamples-id,41,0,2
+18,Finite Complement Topology on a Countable Space,S000015,counterexamples-id,41,0,2
+19,Finite Complement Topology on an Uncountable Space,S000016,family,41,0,2
+20,Countable Complement Topology,S000017,family,41,0,2
+21,Double Pointed Countable Complement Topology,S000018,family,41,0,2
+22,Compact Complement Topology,S000019,counterexamples-id,41,0,2
+23,Countable Fort Space,S000020,counterexamples-id,43,0,0
+24,Uncountable Fort Space,S000154,family,43,0,0
+25,Fortissimo Space,S000022 S000155 S000157,family,43,0,0
+26,Arens-Fort Space,S000023,counterexamples-id,43,0,0
+27,Modified Fort Space,S000024,family,41,0,2
+28,Euclidean Topology,S000025,counterexamples-id,43,0,0
+29,The Cantor Set,S000026,counterexamples-id,43,0,0
+30,The Rational Numbers,S000027,counterexamples-id,43,0,0
+31,The Irrational Numbers,S000028,counterexamples-id,43,0,0
+32,Special Subsets of the Real Line,,none,0,0,43
+33,Special Subsets of the Plane,,none,0,0,43
+34,One Point Compactification Topology,,none,0,0,43
+35,One Point Compactification of the Rationals,S000029,counterexamples-id,40,1,2
+36,Hilbert Space,S000030,counterexamples-id,43,0,0
+37,Fréchet Space,S000030,alias-or-text,0,0,43
+38,Hilbert Cube,S000032,counterexamples-id,43,0,0
+39,Order Topology,,none,0,0,43
+40,"Open Ordinal Space [0, Γ) (Γ < Ω)",S000033,family,43,0,0
+41,"Closed Ordinal Space [0, Γ] (Γ < Ω)",S000034 S000020,family,43,0,0
+42,"Open Ordinal Space [0, Ω)",S000035,counterexamples-id,43,0,0
+43,"Closed Ordinal Space [0, Ω]",S000036,counterexamples-id,43,0,0
+44,Uncountable Discrete Ordinal Space,,none,0,0,43
+45,The Long Line,S000038,counterexamples-id,43,0,0
+46,The Extended Long Line,S000039,counterexamples-id,43,0,0
+47,An Altered Long Line,S000040,counterexamples-id,43,0,0
+48,Lexicographic Ordering on the Unit Square,S000041,counterexamples-id,43,0,0
+49,Right Order Topology,S000010 S000187 S000200 S000199 S000160 S000166 S000167 S000159 S000151 S000042 S000221 S000217,family,0,0,43
+50,Right Order Topology on R,S000042,alias-or-text,41,0,2
+51,Right Half-Open Interval Topology,S000043,counterexamples-id,43,0,0
+52,Nested Interval Topology,S000044,counterexamples-id,41,0,2
+53,Overlapping Interval Topology,S000045,counterexamples-id,41,0,2
+54,Interlocking Interval Topology,S000046,counterexamples-id,39,0,4
+55,Hjalmar Ekdal Topology,S000047,counterexamples-id,41,0,2
+56,Prime Ideal Topology,S000048,counterexamples-id,41,0,2
+57,Divisor Topology,S000049,counterexamples-id,41,0,2
+58,Evenly Spaced Integer Topology,S000027,alias-or-text,43,0,0
+59,The p-adic Topology on Z,S000027,alias-or-text,43,0,0
+60,Relatively Prime Integer Topology,S000052,counterexamples-id,42,0,1
+61,Prime Integer Topology,S000053,counterexamples-id,41,0,2
+62,Double Pointed Reals,S000054,counterexamples-id,41,0,2
+63,Countable Complement Extension Topology,S000055,counterexamples-id,42,0,1
+64,Smirnov's Deleted Sequence Topology,S000056,counterexamples-id,43,0,0
+65,Rational Sequence Topology,S000057,counterexamples-id,42,0,1
+66,Indiscrete Rational Extension of R,S000058,counterexamples-id,42,0,1
+67,Indiscrete Irrational Extension of R,S000059,counterexamples-id,42,0,1
+68,Pointed Rational Extension of R,S000060,counterexamples-id,42,0,1
+69,Pointed Irrational Extension of R,S000061,counterexamples-id,42,0,1
+70,Discrete Rational Extension of R,S000062,counterexamples-id,42,0,1
+71,Discrete Irrational Extension of R,S000063,counterexamples-id,43,0,0
+72,Rational Extension in the Plane,S000064,counterexamples-id,41,0,2
+73,Telophase Topology,S000065,counterexamples-id,41,0,2
+74,Double Origin Topology,S000066,counterexamples-id,43,0,0
+75,Irrational Slope Topology,S000067,counterexamples-id,43,0,0
+76,Deleted Diameter Topology,S000068,counterexamples-id,42,0,1
+77,Deleted Radius Topology,S000069,counterexamples-id,42,0,1
+78,Half-Disc Topology,S000070,counterexamples-id,42,0,1
+79,Irregular Lattice Topology,S000071,counterexamples-id,43,0,0
+80,Arens Square,S000072,counterexamples-id,43,0,0
+81,Simplified Arens Square,S000073,counterexamples-id,42,0,1
+82,Niemytzki's Tangent Disc Topology,S000074,counterexamples-id,43,0,0
+83,Metrizable Tangent Disc Topology,S000075,family,41,0,2
+84,Sorgenfrey's Half-Open Square Topology,S000076,counterexamples-id,42,0,1
+85,Michael's Product Topology,S000077,counterexamples-id,42,0,1
+86,Tychonoff Plank,S000078,counterexamples-id,42,0,1
+87,Deleted Tychonoff Plank,S000079,counterexamples-id,43,0,0
+88,Alexandroff Plank,S000081,counterexamples-id,40,0,3
+89,Dieudonné Plank,S000087,counterexamples-id,43,0,0
+90,Tychonoff Corkscrew,S000088,counterexamples-id,43,0,0
+91,Deleted Tychonoff Corkscrew,S000089,counterexamples-id,40,0,3
+92,Hewitt's Condensed Corkscrew,S000090,counterexamples-id,31,0,12
+93,Thomas' Plank,S000091,counterexamples-id,43,0,0
+94,Thomas' Corkscrew,S000092,counterexamples-id,42,0,1
+95,Weak Parallel Line Topology,S000093,counterexamples-id,43,0,0
+96,Strong Parallel Line Topology,S000094,counterexamples-id,41,0,2
+97,Concentric Circles,S000095,counterexamples-id,43,0,0
+98,Appert Space,S000096,counterexamples-id,43,0,0
+99,Maximal Compact Topology,S000097,counterexamples-id,41,0,2
+100,Minimal Hausdorff Topology,S000098,counterexamples-id,41,0,2
+101,Alexandroff Square,S000099,counterexamples-id,42,1,0
+102,Z^Z,S000028,alias-or-text,43,0,0
+103,Uncountable Products of Z⁺,S000101 S000222,family,40,1,2
+104,Baire Metric on R^ω,S000102,counterexamples-id,43,0,0
+105,I^I,S000103,counterexamples-id,43,0,0
+106,"[0, Ω) × I^I",S000104,counterexamples-id,43,0,0
+107,Helly Space,S000105,counterexamples-id,43,0,0
+108,"C[0, 1]",S000030,alias-or-text,43,0,0
+109,Box Product Topology on R^ω,S000107,counterexamples-id,39,0,4
+110,Stone-Čech Compactification,,none,0,0,43
+111,Stone-Čech Compactification of the Integers,S000108,counterexamples-id,43,0,0
+112,Novak Space,S000109,counterexamples-id,31,0,12
+113,Strong Ultrafilter Topology,S000110,counterexamples-id,41,0,2
+114,Single Ultrafilter Topology,S000111,counterexamples-id,43,0,0
+115,Nested Rectangles,S000112,counterexamples-id,43,0,0
+116,Topologist's Sine Curve,S000113,counterexamples-id,42,0,1
+117,Closed Topologist's Sine Curve,S000114,counterexamples-id,43,0,0
+118,Extended Topologist's Sine Curve,S000115,counterexamples-id,43,0,0
+119,The Infinite Broom,S000116,counterexamples-id,42,0,1
+120,The Closed Infinite Broom,S000117,counterexamples-id,43,0,0
+121,The Integer Broom,S000118,counterexamples-id,37,0,6
+122,Nested Angles,S000119,counterexamples-id,43,0,0
+123,The Infinite Cage,S000120,counterexamples-id,42,0,1
+124,Bernstein's Connected Sets,S000121,counterexamples-id,0,0,43
+125,Gustin's Sequence Space,S000122,counterexamples-id,37,0,6
+126,Roy's Lattice Space,S000123,counterexamples-id,43,0,0
+127,Roy's Lattice Subspace,S000124,counterexamples-id,41,0,2
+128,Cantor's Leaky Tent,S000125,counterexamples-id,40,0,3
+129,Cantor's Teepee,S000126,counterexamples-id,41,0,2
+130,A Pseudo-Arc,S000127,counterexamples-id,42,0,1
+131,Miller's Biconnected Set,S000128,counterexamples-id,28,0,15
+132,Wheel without Its Hub,S000129,counterexamples-id,43,0,0
+133,Tangora's Connected Space,S000130,counterexamples-id,26,0,17
+134,Bounded Metrics,,none,0,0,43
+135,Sierpinski's Metric Space,S000002,alias-or-text,43,0,0
+136,Duncan's Space,S000132,counterexamples-id,40,0,3
+137,Cauchy Completion,,none,0,0,43
+138,Hausdorff's Metric Topology,,none,0,0,43
+139,The Post Office Metric,S000133,counterexamples-id,43,0,0
+140,The Radial Metric,S000134,counterexamples-id,43,0,0
+141,Radial Interval Topology,S000135,counterexamples-id,42,1,0
+142,Bing's Discrete Extension Space,S000136,counterexamples-id,27,0,16
+143,Michael's Closed Subspace,S000137,counterexamples-id,31,0,12
