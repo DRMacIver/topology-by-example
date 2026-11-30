@@ -152,6 +152,7 @@ public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality
@@ -181,6 +182,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
+public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
@@ -1469,6 +1471,8 @@ noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := in
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- indiscrete-irrational-extension
 noncomputable example : TopologicalSpace TopologyByExample.IndiscreteIrrationalExtension := inferInstance
+-- indiscrete-naturals
+noncomputable example : TopologicalSpace (WithTopology (ℕ) ⊤) := inferInstance
 -- indiscrete-pair
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
 -- indiscrete-pair-closed-extension
@@ -1477,6 +1481,10 @@ noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (Wit
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) := inferInstance
 -- indiscrete-rational-extension
 noncomputable example : TopologicalSpace TopologyByExample.IndiscreteRationalExtension := inferInstance
+-- indiscrete-reals
+noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
+-- indiscrete-three
+noncomputable example : TopologicalSpace (WithTopology (Fin 3) ⊤) := inferInstance
 -- infinite-broom
 noncomputable example : TopologicalSpace TopologyByExample.InfiniteBroom := inferInstance
 -- infinite-cage
@@ -2975,6 +2983,31 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
   exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- member indiscrete-naturals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℕ) ⊤
+noncomputable example : TopologicalSpace (WithTopology (ℕ) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (ℕ) ⊤) := inferInstance
+example : Nontrivial (WithTopology (ℕ) ⊤) :=
+    inferInstance
+-- indiscrete-naturals: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-naturals: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-naturals: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-naturals: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-naturals: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
 -- member indiscrete-pair of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology Bool ⊤
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤) := inferInstance
 noncomputable example : IndiscreteTopology (WithTopology Bool ⊤) := inferInstance
@@ -2997,6 +3030,56 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial :
     ¬(Subsingleton X) := by
   exact not_subsingleton X
 -- indiscrete-pair: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- member indiscrete-reals of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (ℝ) ⊤
+noncomputable example : TopologicalSpace (WithTopology (ℝ) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (ℝ) ⊤) := inferInstance
+example : Nontrivial (WithTopology (ℝ) ⊤) :=
+    inferInstance
+-- indiscrete-reals: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-reals: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-reals: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-reals: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-reals: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    SecondCountableTopology X := by
+  exact inferInstance
+-- member indiscrete-three of indiscrete-spaces: hypothesis nontrivial; witness X := WithTopology (Fin 3) ⊤
+noncomputable example : TopologicalSpace (WithTopology (Fin 3) ⊤) := inferInstance
+noncomputable example : IndiscreteTopology (WithTopology (Fin 3) ⊤) := inferInstance
+example : Nontrivial (WithTopology (Fin 3) ⊤) :=
+    (WithTopology.equiv (Fin 3) ⊤).nontrivial
+-- indiscrete-three: compact = true, from indiscrete-spaces/compact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    CompactSpace X := by
+  exact inferInstance
+-- indiscrete-three: indiscrete = true, from indiscrete-spaces/indiscrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    IndiscreteTopology X := by
+  exact inferInstance
+-- indiscrete-three: nonempty = true, from indiscrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    Nonempty X := by
+  exact inferInstance
+-- indiscrete-three: subsingleton = false, from indiscrete-spaces/nontrivial, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
+    ¬(Subsingleton X) := by
+  exact not_subsingleton X
+-- indiscrete-three: second-countable = true, from indiscrete-spaces/second-countable, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [h_nontrivial : Nontrivial X] :
     SecondCountableTopology X := by
   exact inferInstance
@@ -3932,6 +4015,10 @@ assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
+-- countable-arc-connected-implies-subsingleton: Countable arc connected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_countable_of_arcConnectedSpace
 -- countable-chain-condition-discrete-implies-countable: Discrete spaces satisfying the countable chain condition are countable
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [DiscreteTopology X] :
     Countable X :=
@@ -9418,6 +9505,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteIrrat
 -- indiscrete-irrational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.totallyPathDisconnectedSpace
+-- indiscrete-naturals: countable = true
+example : Countable (WithTopology (ℕ) ⊤) :=
+    TopologyByExample.IndiscreteCardinality.countable (ℕ)
 -- indiscrete-pair: countable = true
 example : Countable (WithTopology Bool ⊤) :=
     inferInstance
@@ -9448,6 +9538,15 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteRatio
 -- indiscrete-rational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.totallyPathDisconnectedSpace
+-- indiscrete-reals: cardinality-c = true
+example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
+    TopologyByExample.IndiscreteCardinality.real_continuum
+-- indiscrete-reals: countable = false
+example : ¬(Countable (WithTopology (ℝ) ⊤)) :=
+    TopologyByExample.IndiscreteCardinality.real_not_countable
+-- indiscrete-three: countable = true
+example : Countable (WithTopology (Fin 3) ⊤) :=
+    TopologyByExample.IndiscreteCardinality.countable (Fin 3)
 -- infinite-broom: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.InfiniteBroom :=
     TopologyByExample.InfiniteBroom.isCompletelyMetrizableSpace
@@ -10540,12 +10639,18 @@ example : TopologicalSpace.MetrizableSpace ℚ :=
 -- rationals: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace ℚ) :=
     TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
+-- real-line: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace ℝ :=
+    TopologyByExample.arcConnectedSpace_of_real_vector_space
 -- real-line: compact = false
 example : ¬(CompactSpace ℝ) :=
     TopologyByExample.RealLine.not_compactSpace
 -- real-line: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace ℝ :=
     TopologyByExample.RealLine.isCompletelyMetrizableSpace
+-- real-line: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace ℝ :=
+    TopologyByExample.locallyArcConnectedSpace_of_normedSpace
 -- real-line: locally-path-connected = true
 example : LocallyPathConnectedSpace ℝ :=
     TopologyByExample.RealLine.locallyPathConnectedSpace
@@ -10969,6 +11074,9 @@ example : TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence :=
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
+-- unit-interval: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace unitInterval :=
+    TopologyByExample.arcConnectedSpace_unitInterval
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace

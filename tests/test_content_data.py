@@ -57,15 +57,15 @@ def cells(content, refs):
 
 def test_families_and_their_members(content):
     """The families and their members (the three migrated families first, then those of the first three batches
-    of grid completion), and that every member's row holds for every parameter of its hypothesis: none
-    of its values is shown for the witness only."""
+    of grid completion), distinguishing family facts from witness-specific cardinality facts."""
     from topology_by_example.content import witness_only
 
     members = {fid: content.members(fid) for fid in content.families}
     assert members == {"closed-ray-topologies": ["closed-ray-bounded-rationals", "closed-ray-omega-one"],
                        "cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
                        "discrete-spaces": ["finite-discrete", "discrete-naturals", "discrete-reals"],
-                       "indiscrete-spaces": ["indiscrete-pair"],
+                       "indiscrete-spaces": ["indiscrete-pair", "indiscrete-three",
+                                                  "indiscrete-naturals", "indiscrete-reals"],
                        "cocountable-topology": ["cocountable-reals"],
                        "countable-ordinal-spaces": ["countable-limit-ordinal", "countable-successor-ordinal"],
                        "excluded-point-topologies": ["excluded-point-countable", "excluded-point-uncountable"],
@@ -82,10 +82,16 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     for ms in members.values():
         for sid in ms:
-            expected = {"countable"} if sid == "indiscrete-pair" else set()
+            expected = ({"countable", "cardinality-c"} if sid == "indiscrete-reals" else
+                        {"countable"} if sid in {"indiscrete-pair", "indiscrete-three",
+                                                "indiscrete-naturals"} else set())
             assert set(content.spaces[sid].values) == expected, sid
             witness_properties = (expected | {"cardinality-less-than-c", "cardinality-c",
                                               "cardinality-at-most-2-to-c"}) if expected else set()
+            if sid == "indiscrete-reals":
+                witness_properties |= {"finite", "anticompact", "sequentially-discrete"}
+            elif expected:
+                witness_properties.add("arc-connected")
             assert witness_only(content, sid) == witness_properties, sid
 
 

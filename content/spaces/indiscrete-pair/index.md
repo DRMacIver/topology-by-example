@@ -10,7 +10,7 @@ example_name: "the two-point indiscrete space"
 witness: {X: WithTopology Bool ⊤}
 cross_ids:
   steen-seebach: [4]
-  pi-base: [S000004, S000190, S000193, S000194]
+  pi-base: [S000004]
 construction: base
 lean:
   module: TopologyByExample.Spaces.IndiscretePair

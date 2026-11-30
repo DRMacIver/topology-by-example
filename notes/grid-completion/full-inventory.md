@@ -82,6 +82,16 @@ as secondary properties with six implications; independent mathematical reviews
 passed. Arc-connected and locally arc-connected values each derive on 109 of the
 183 existing rows. Full-space coverage still remains before promotion.
 
+## Source splits integrated
+
+The indiscrete family now has explicit Bool, Fin 3, natural-number and real-number
+witnesses, with S000004, S000190, S000193 and S000194 respectively. All three new
+rows derive the full original 44-property vocabulary and cardinality predicates.
+There are 186 rows. Independent source/prose review passed. Countability obstructs
+arc connectedness for the three countable nontrivial witnesses, via the newly
+integrated convex-arcs and countability theory. The real line and unit interval
+also have direct verified arc-connectedness facts.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

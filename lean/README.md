@@ -868,6 +868,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/DispersionPoint.lean`: biconnectedness, dispersion
   points, homeomorphism invariance and elementary implications.
 
+- `TopologyByExample/Theorems/IndiscreteCardinality.lean`: countability and cardinality
+  of the indiscrete source representatives.
+
+- `TopologyByExample/Theorems/ArcConnectedExamples.lean`: convex sets are arc
+  connected, normed spaces are locally arc connected, and countability obstructs arcs.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).
