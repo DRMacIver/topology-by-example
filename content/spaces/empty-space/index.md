@@ -23,4 +23,5 @@ The space [has at most one point](subsingleton.md), so it is
 [finite](../../theorems/subsingleton-implies-finite.md). Since the empty set
 counts as connected, it is
 [connected](../../theorems/indiscrete-connected.md). It is the only space
-with no points.
+with no points. It is [not of second category](second-category.md), being the
+union of the empty family of nowhere dense sets.

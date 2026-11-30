@@ -3,6 +3,11 @@ value: true
 status: lean
 lean: TopologyByExample.NonUrysohn.instSemiregularSpace
 ---
+We use the notation of the definition of the space: the poles $a$ and $b$, the points
+$c_n$, $x_{n,m}$ and $y_{n,m}$, and the open sets $A_N$, $B_N$ and $C_{n,M}$, which form
+neighbourhood bases at $a$, at $b$ and at $c_n$; the points $x_{n,m}$ and $y_{n,m}$
+are isolated.
+
 The singletons of isolated points and the sets $A_N$, $B_N$ and $C_{n,M}$ form
 neighbourhood bases at the points of $X$, and they are open, so together they form a base
 for the topology. We show that each of them is regular open; then $X$ is

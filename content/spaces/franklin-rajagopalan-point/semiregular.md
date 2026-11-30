@@ -3,6 +3,11 @@ value: false
 status: lean
 lean: TopologyByExample.FranklinRajagopalanPoint.not_semiregularSpace
 ---
+We use the notation of the definition of $Z$: the tower is indexed by the ordinals
+below $\tau$, the *indices*; $C_\alpha$ and the basic sets $B(\gamma, \alpha, F)$ are
+those of the Franklin–Rajagopalan space $X$; and the sets $N(\alpha, F)$ form a
+neighbourhood base at $\infty$.
+
 We show that no regular open set $V$ satisfies $\infty \in V \subseteq N(0, \emptyset)$;
 since $N(0, \emptyset)$ is an open neighbourhood of $\infty$, the regular open sets then
 do not form a base, and $Z$ is not

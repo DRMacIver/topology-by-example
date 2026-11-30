@@ -9,6 +9,7 @@ lean: LocallyCompactSpace X
 lean_invariant: TopologyByExample.Homeomorph.locallyCompactSpace_iff
 references:
   - {source: willard, locator: "18.1", note: "definition"}
+  - {source: encyclopedia-general-topology, locator: "Article d-5, p. 170", note: "requires locally compact spaces to be Hausdorff"}
 forms:
   adjective: locally compact
   predicate: is locally compact

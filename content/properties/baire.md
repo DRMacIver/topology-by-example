@@ -9,7 +9,7 @@ lean: BaireSpace X
 lean_invariant: TopologyByExample.Homeomorph.baireSpace_iff
 references:
   - {source: willard, locator: "25.1", note: "definition"}
-  - {source: engelking, locator: "Section 3.9, p. 197", note: "definition"}
+  - {source: engelking, locator: "Section 3.9, p. 198", note: "definition"}
   - {source: encyclopedia-general-topology, locator: "Article e-6, p. 255", note: "definition"}
 forms:
   adjective: Baire
@@ -46,6 +46,6 @@ interior; hence $\bigcap_{n \in N} G_n$ is dense. $\blacksquare$
 
 ## Conventions
 
-- The name *Baire space* also denotes the space $\mathbb{N}^{\mathbb{N}}$ of
-  sequences of natural numbers, which is unrelated to the property defined
-  above.
+- The name *Baire space* also denotes one particular space,
+  [the space $\mathbb{N}^{\mathbb{N}}$ of sequences of natural numbers](../spaces/baire-space/index.md),
+  which is a Baire space in the sense above.

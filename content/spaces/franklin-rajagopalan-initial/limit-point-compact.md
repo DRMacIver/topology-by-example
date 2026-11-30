@@ -11,7 +11,7 @@ cases:
     lean: TopologyByExample.FranklinRajagopalanInitial.not_limitPointCompact_of_towerNumber_ne
 ---
 The space is limit point compact if $\mathfrak{t} = \aleph_1$, and not limit point
-compact if $\mathfrak{t} \ne \aleph_1$.
+compact if $\mathfrak{t} > \aleph_1$.
 
 ## If $\mathfrak{t} = \aleph_1$
 
@@ -19,7 +19,7 @@ Then $X_1$ is [countably compact](countably-compact.md), and
 [countably compact spaces are limit point compact](../../theorems/countably-compact-implies-limit-point-compact.md).
 $\blacksquare$
 
-## If $\mathfrak{t} \ne \aleph_1$
+## If $\mathfrak{t} > \aleph_1$
 
 Then $X_1$ is [not countably compact](countably-compact.md). It is
 [Hausdorff](t2.md), hence T₁, since

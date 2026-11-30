@@ -12,7 +12,7 @@ definition_note:
   lean: [TopologyByExample.pseudocompactSpace_iff]
 references:
   - {source: willard, locator: "17J", note: "definition"}
-  - {source: encyclopedia-general-topology, locator: "Article d-7, p. 177", note: "definition, noting that the original definition assumed complete regularity"}
+  - {source: encyclopedia-general-topology, locator: "Article d-7, p. 177", note: "definition, noting that it was first given for Tychonoff spaces"}
   - {source: engelking, locator: "Section 3.10, p. 206", note: "requires pseudocompact spaces to be Tychonoff"}
 forms:
   adjective: pseudocompact
