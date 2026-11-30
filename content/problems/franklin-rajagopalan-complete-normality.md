@@ -116,24 +116,30 @@ $\gamma\mathbb{N}$-space is completely normal depends on the sequence it is buil
 ## The dependence on the tower
 
 The spaces $X$ and $X_1$ are built from one tower of least length, chosen arbitrarily, and
-$X_1$ depends only on its first $\omega_1$ members. Since complete normality of a
-$\gamma\mathbb{N}$-space can depend on the sequence, the questions are best stated in two
-forms for each space: is it completely normal *for some* tower of least length, and is it
-completely normal *for every* tower of least length? Each grid cell is settled only when the
-two forms have the same answer.
+$X_1$ depends only on its first $\omega_1$ members. Complete normality of a
+$\gamma\mathbb{N}$-space can depend on the sequence it is built from, so each of the two
+spaces gives two well-posed questions:
 
-*For $X_1$.* Both forms have the answer no when $\mathfrak{c} < 2^{\aleph_1}$ and under the
-Open Colouring Axiom, whatever the tower. In the model of Martin's axiom above, our own
-working, which is not formally verified, suggests that the two forms differ. There Martin's
-axiom gives $\mathfrak{t} = \mathfrak{c}$, and we expect that every sequence $(a_\alpha)$ as
-above can be extended to a tower of least length whose first $\omega_1$ members give back
-that sequence; then $X_1$ built from an extension of the sequence with a completely normal
-space would be completely normal, and $X_1$ built from an extension of the sequence with a
-non-normal subspace would not be. If so, "for some tower" is independent of ZFC, and "for
-every tower" fails in that model as well as under the Open Colouring Axiom and when
-$\mathfrak{c} < 2^{\aleph_1}$. Whether "for every tower" fails in ZFC is not known here.
+1. Is the space completely normal *for some* tower of least length?
+2. Is the space completely normal *for every* tower of least length?
 
-*For $X$.* No model is known in which $X$ is completely normal for any tower. Write
+A negative answer to the first gives a negative answer to the second, and a positive answer
+to the second a positive answer to the first. The question in the statement of this page, for
+a tower chosen arbitrarily, has a definite answer only when the two agree.
+
+*For $X_1$.* Both questions have the answer no when $\mathfrak{c} < 2^{\aleph_1}$, and
+under the Open Colouring Axiom, whatever the tower. Our own working, checked by hand but not
+formally verified, suggests that the two questions have different answers in the model of
+Martin's axiom above. There Martin's axiom gives $\mathfrak{t} = \mathfrak{c}$, and we expect
+that every sequence $(a_\alpha)$ as above can be extended to a tower of least length whose
+first $\omega_1$ members give back that sequence. Then $X_1$ built from an extension of a
+sequence with a completely normal space would be completely normal, and $X_1$ built from an
+extension of a sequence with a non-normal subspace would not be. If so, the first question is
+independent of ZFC, and the second has the answer no in that model, as under the Open
+Colouring Axiom and when $\mathfrak{c} < 2^{\aleph_1}$. Whether the answer to the second is
+no in ZFC is not known.
+
+*For $X$.* No model is known in which $X$ is completely normal for some tower. Write
 $\mathfrak{p}$ for the least size of a family of infinite subsets of $\mathbb{N}$ whose
 finite subfamilies have infinite intersections but which has no infinite pseudo-intersection.
 A tower is such a family, so $\mathfrak{p} \le \mathfrak{t}$. Martin's axiom gives
@@ -162,12 +168,12 @@ $\Psi(\mathcal{A})$ is normal, and any two disjoint subfamilies of $\mathcal{A}$
 separated by a set of natural numbers: there is $N \subseteq \mathbb{N}$ almost containing
 every member of the first subfamily and almost disjoint from every member of the second.
 
-This gives no contradiction that we could find. Assuming $2^{\mathfrak{t}} = \mathfrak{c}$, we
-found neither a pair of subfamilies that cannot be separated nor any other subspace that fails
-to be normal. The index $\beta + 1$ has a neighbourhood base of sets $B(\beta, \beta + 1, F)$,
+This reduction gave no contradiction. Assuming $2^{\mathfrak{t}} = \mathfrak{c}$, no
+pair of subfamilies that cannot be separated and no other subspace that fails to be normal
+was found. The index $\beta + 1$ has a neighbourhood base of sets $B(\beta, \beta + 1, F)$,
 each consisting of $\beta + 1$ and all but finitely many points of $E_\beta$; these contain no
 smaller index, and the arguments by pressing down that work for ordinals do not apply.
-Conversely, we know of no construction of a model in which every such pair is separated while
+Conversely, no construction has been found of a model in which every such pair is separated while
 $2^{\mathfrak{t}} = \mathfrak{c}$.
 
 ## Why it matters here
