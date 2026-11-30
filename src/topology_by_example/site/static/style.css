@@ -554,6 +554,8 @@ section.member { border-top: 2px solid var(--rule-strong); margin-top: 2.5rem; p
 table.matrix tr.family-row th { text-align: left; font-family: var(--sans); font-size: 0.85rem;
   background: var(--surface-2); padding-top: 0.35rem; }
 table.matrix tr.member-row th[scope="row"] { padding-left: 1.25rem; }
+/* the end of a family's block of rows: a rule beneath its last member, so the next space is not read as one */
+table.matrix tr.family-end > th, table.matrix tr.family-end > td { border-bottom: 2px solid var(--rule-strong); }
 table.matrix tr.family-row th .family-label { position: sticky; left: 0.4rem; }
 /* groups of the grid's rows (content/space-groups.yaml): a heading row each, foldable */
 table.matrix tr.space-group-row th { text-align: left; font-family: var(--sans); font-size: 0.9rem; font-weight: 600;
@@ -564,6 +566,10 @@ table.matrix tr.space-group-row th .space-group-label { position: sticky; left: 
   font: inherit; font-weight: normal; line-height: 1; padding: 0 0.25rem; cursor: pointer; }
 table.grid tbody.folded > tr:not(.space-group-row) { display: none; }
 ul.family-members { margin-top: 0.25rem; }
+/* the spaces list: a family's members sit in a ruled block beneath it, closed by a gap before the next entry */
+ul.item-list > li.family-entry { margin-bottom: 0.75rem; }
+ul.item-list > li.family-entry > ul.family-members { border-left: 2px solid var(--rule-strong); padding-left: 0.9rem;
+  margin-left: 0.2rem; list-style: none; }
 /* a long page's contents (a family's page) */
 nav.page-contents { border-left: 2px solid var(--rule-strong); padding: 0.1rem 0 0.1rem 0.9rem; margin: 1.5rem 0; }
 nav.page-contents .page-contents-h { font-size: 1rem; margin: 0 0 0.3rem; }

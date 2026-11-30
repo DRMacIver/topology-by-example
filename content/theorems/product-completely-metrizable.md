@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: completely-metrizable
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.isCompletelyMetrizableSpace_prod_iff
 ---

@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: totally-separated
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.totallySeparatedSpace_prod_iff
 ---

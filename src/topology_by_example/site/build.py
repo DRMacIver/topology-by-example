@@ -180,6 +180,9 @@ GRID_WORD = {"true": "true", "false": "false", "independent": "independent of ZF
 
 #: how many "spaces most like this one" a space page lists, and the most properties they may differ in
 SIMILAR_MAX, SIMILAR_MAX_DIFF = 6, 3
+#: Binary operators applied to one space twice, in words: the product of X with itself is "the square
+#: of X" (its noun, "square", links to the operator's page as the operator's own noun would).
+SQUARE_OPERATORS = {"product": "the square of {arg1}"}
 #: a listing group longer than this is shown in sections: the spaces alphabetically, the
 #: implications by the property of their conclusion
 LIST_SECTIONS_MIN = 40
@@ -656,7 +659,8 @@ class Site:
         props = self.property_order
         out = []
         esc = escape
-        for kind, sid in self.grouped_rows(ids):
+        rows = self.grouped_rows(ids)
+        for i, (kind, sid) in enumerate(rows):
             if kind == "family":
                 # a heading row above the family's members (the filter shows it when one of them is shown)
                 out.append(f'<tr class="family-row"><th scope="rowgroup" colspan="{len(props) + 1}">'
@@ -673,7 +677,14 @@ class Site:
                     extra = (f'<span class="nv-mark" aria-hidden="true">{EXPECTED_MARK}</span>'
                              '<i> (expected, not yet formalised)</i>')
                 cells.append(f'<td class="{GRID_CLASS[v]}"><a href="{href}{p}"><i>{GRID_WORD[v]}</i>{extra}</a></td>')
-            member = ' class="member-row"' if self.is_member(sid) else ""
+            member = ""
+            if self.is_member(sid):
+                # the family's last row closes its block, so that a space listed next is not read as
+                # one of its members
+                fam = self.c.spaces[sid].family
+                nxt = rows[i + 1] if i + 1 < len(rows) else None
+                last = nxt is None or nxt[0] == "family" or self.c.spaces[nxt[1]].family != fam
+                member = ' class="member-row family-end"' if last else ' class="member-row"'
             out.append(f'<tr{member} data-filter="{esc(self.filter_text("space", sid))}"><th scope="row">'
                        f'{self.link("space", sid, root)}</th>{"".join(cells)}</tr>')
         return out
@@ -1400,9 +1411,13 @@ class Site:
         """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
         arguments named as arguments (:meth:`arg_subject_link`, or a nested expression), and the
         operator's noun (between the article and "of") linked to its page: "the countable power of
-        the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence"."""
+        the two-point discrete space", "the product of $[0, \\omega_1]$ and the convergent sequence";
+        a product of a space with itself is its square (:data:`SQUARE_OPERATORS`)."""
         rec = self.full.operators[op]
-        parts = re.split(r"(\{arg\d+\})", rec.phrase_template())
+        template = rec.phrase_template()
+        if op in SQUARE_OPERATORS and len(args) == 2 and args[0] == args[1]:
+            template = SQUARE_OPERATORS[op]  # "the square of X", not "the product of X and X"
+        parts = re.split(r"(\{arg\d+\})", template)
         out: list[Markup] = []
 
         def inline(text: str) -> Markup:  # the renderer trims; the spaces between the parts are kept
@@ -1520,7 +1535,7 @@ class Site:
             prem.setdefault(subj, []).append(self._item("property", q, val))
             lits.setdefault(subj, set()).add((q, val))
         conds: dict[str, list] = {}
-        for role, cid in t.conditions:
+        for role, cid in self._step_theorem_conditions(cell):
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
             if lits.get(subj, set()) & set(self.full.conditions[cid].implied_by):
                 continue
@@ -1529,6 +1544,24 @@ class Site:
                 conds[subj].append(item)
         order = list(prem) + [s for s in conds if s not in prem]
         return [(s, conds.get(s, []) + prem.get(s, [])) for s in order]
+
+    def _step_theorem_conditions(self, cell: Cell) -> tuple[tuple[str | None, str], ...]:
+        """The side conditions of the theorem of a derived value's last step that the clause it
+        applies needs (:meth:`~topology_by_example.content.Theorem.clause_conditions`): none for
+        the forward clause of a transfer theorem with ``forward_lean`` ("a product of Hausdorff
+        spaces is Hausdorff" needs no factor to be nonempty). The clause is the one the step's
+        premises (negated) and its conclusion make up, about the space and its arguments."""
+        d = cell.derivation
+        t = self.full.theorems[d.theorem]
+        sp = self.full.spaces.get(cell.space)
+        if t.kind != "transfer" or t.forward_lean is None or sp is None or sp.operator != t.operator:
+            return t.conditions
+        roles = {"result": cell.space, **{f"arg{i}": a for i, a in enumerate(sp.args, start=1)}}
+        step = {(s, q, not v) for s, q, v in d.premises} | {(cell.space, cell.property, cell.value == "true")}
+        for cl in t.clauses:
+            if all(r in roles for r, _, _ in cl) and {(roles[r], q, v) for r, q, v in cl} == step:
+                return t.clause_conditions(cl)
+        return t.conditions
 
     def reason(self, cell: Cell) -> Markup | None:
         """Why a derived value holds, in words, from exactly the premises of the last step of its
@@ -1563,10 +1596,9 @@ class Site:
         d = cell.derivation
         if d is None or d.asserted:
             return []
-        t = self.full.theorems[d.theorem]
         sp = self.full.spaces[cell.space]
         out = []
-        for role, cid in t.conditions:
+        for role, cid in self._step_theorem_conditions(cell):
             subj = cell.space if role in (None, "result") else sp.args[int(role[3:]) - 1]
             if (subj, cid) not in out:
                 out.append((subj, cid))
@@ -1620,6 +1652,16 @@ class Site:
             return body
         result = self.operator_formula(t.operator, vars_)
         subj = lambda role: result if role == "result" else _var(vars_[int(role[3:]) - 1])  # noqa: E731
+        if t.forward_lean is not None:
+            # the conditions are those of the converse only: "If X and Y are Hausdorff, then X × Y is
+            # Hausdorff. Conversely, if X and Y are nonempty and X × Y is Hausdorff, then X and Y are
+            # Hausdorff."
+            item = [self._item("property", t.rule_property, True)]
+            args = _and_list([_var(v) for v in vars_])
+            many = self.predicates(item, plural=len(vars_) > 1, root=root)
+            fwd = Markup("If {} {}, then {} {}.").format(args, many, result, self.predicates(item, root=root))
+            hyp = self.clauses_html(list(by_role.items()) + [("result", item)], root, subj)
+            return Markup("{} Conversely, if {}, then {} {}.").format(fwd, hyp, args, many)
         conds = self.clauses_html(list(by_role.items()), subject_html=subj)
         return Markup("Assume that {}. {}").format(conds, body)
 
@@ -2538,7 +2580,9 @@ class Site:
                 # each of their members)
                 "single_spaces": len(self.c.spaces) - members, "families": len(self.c.families),
                 "members": members, "space_pages": len(self.c.spaces) - members + len(self.c.families),
-                "main_properties": len(self.c.main_properties), "theorems": len(self.c.theorems),
+                "main_properties": len(self.c.main_properties),
+                "supporting_properties": len(self.c.properties) - len(self.c.main_properties),
+                "theorems": len(self.c.theorems),
                 "studies": len(self.c.slices), "constructions": len(self.c.operators),
                 "open_problems": sum(1 for p in self.c.open_problems.values() if p.status == "open"),
                 "problems": len(self.c.open_problems)}
@@ -2738,6 +2782,55 @@ class Site:
 
     def sorted_theorems(self) -> list[Theorem]:
         return sorted(self.c.theorems.values(), key=lambda t: (t.kind != "implication", t.operator or "", t.id))
+
+    @functools.cached_property
+    def _canonical_rank(self) -> dict[str, int]:
+        """Each property's position: the main properties in the order of
+        ``content/property-order.yaml`` (any it misses after them, in the grid's order), then the
+        secondary ones by id."""
+        order = list(self.all.property_order) + list(self.property_order) + sorted(self.c.secondary_properties)
+        out: dict[str, int] = {}
+        for p in order:
+            out.setdefault(p, len(out))
+        return out
+
+    def theorem_subject_property(self, t: Theorem) -> str | None:
+        """The property a theorem is filed under in a list by property: for a transfer theorem the
+        property it says of the result, for a general theorem the properties it concerns, for an
+        implication its conclusion's (else its hypotheses'); the earliest in the canonical order
+        (:attr:`_canonical_rank`). None if it names no property."""
+        if t.kind == "transfer":
+            ps = [p for cl in t.clauses for r, p, _ in cl if r == "result"] or sorted(t.properties())
+        elif t.kind == "general":
+            ps = list(t.concerns.get("properties", ()))
+        elif t.kind == "implication" and t.conclusion is not None:
+            ps = [t.conclusion[0]]
+        else:
+            ps = sorted(t.properties())
+        rank = self._canonical_rank
+        ps = [p for p in ps if p in self.c.properties]
+        return min(ps, key=lambda p: (rank.get(p, len(rank)), p)) if ps else None
+
+    def theorems_by_property_group(self, ts: Iterable[Theorem], root: str) -> list[tuple[str, Markup, list[Theorem]]]:
+        """Theorems filed by property (:meth:`theorem_subject_property`), in the groups of the
+        properties index (by study, then by subject), then "Properties used in proofs" (the
+        secondary ones), then "Other results" (no property): each group as (anchor key, heading,
+        theorems), the theorems ordered by their property in the canonical order, then by id."""
+        group_of: dict[str, tuple[int, str, Markup]] = {}
+        for i, (g, ps) in enumerate(self.property_groups):
+            for p in ps:
+                group_of[p] = (i, g.anchor.removeprefix("pg-"), self.group_label(g, root))
+        n = len(self.property_groups)
+        secondary = (n, "secondary", Markup("Properties used in proofs"))
+        other = (n + 1, "other-results", Markup("Other results"))
+        rank = self._canonical_rank
+        buckets: dict[int, tuple[str, Markup, list[tuple[tuple, Theorem]]]] = {}
+        for t in ts:
+            p = self.theorem_subject_property(t)
+            gi, key, label = other if p is None else group_of.get(p, secondary)
+            buckets.setdefault(gi, (key, label, []))[2].append(((rank.get(p, len(rank)) if p else 0, t.id), t))
+        return [(key, label, [t for _, t in sorted(items, key=lambda x: x[0])])
+                for _, (key, label, items) in sorted(buckets.items())]
 
     def implications_by_conclusion(self, ts: Iterable[Theorem]) -> list[tuple[str | None, list[Theorem]]]:
         """Implications grouped by the property their conclusion is about (in the order of the

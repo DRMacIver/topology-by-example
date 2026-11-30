@@ -10,7 +10,7 @@ lean:
   type: ℝ × ℕ
   module: TopologyByExample.Spaces.SimpleProducts
 forms:
-  subject: the real line times the natural numbers
+  subject: the product of the real line and the natural numbers
 ---
 ## Definition
 

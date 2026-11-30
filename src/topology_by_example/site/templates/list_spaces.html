@@ -5,7 +5,7 @@
   <li data-filter="{{ site.filter_text('space', sid) }}">{{ site.link("space", sid, root) }}{% if sp.operator and not site.construction_restates_name(sid) %}<span class="item-note">, {{ site.construction_html(sp.operator, sp.args, root) }}</span>{% elif site.shown_aliases(sp.name, sp.aliases) %} <span class="item-note">also {% for a in site.shown_aliases(sp.name, sp.aliases) %}{{ site.renderer.inline(a, sid) }}{% if not loop.last %}; {% endif %}{% endfor %}</span>{% endif %}</li>
 {% endmacro %}
 {% macro family_item(fid, ids) %}
-  <li data-filter="{{ site.family_filter_text(fid) }}">{{ site.link("family", fid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
+  <li class="family-entry" data-filter="{{ site.family_filter_text(fid) }}">{{ site.link("family", fid, root) }} <span class="item-note">a family of spaces; in the grid:</span>
   <ul class="item-list family-members">
   {% for mid in site.members(fid) if mid in ids %}
     <li>{{ site.link("space", mid, root) }} {% set ex = site.c.spaces[mid].example %}{% if ex %}<span class="item-note">example: {{ site.renderer.inline(ex, mid) }}</span>{% endif %}</li>

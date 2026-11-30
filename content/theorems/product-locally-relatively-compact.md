@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: locally-relatively-compact
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.locallyRelativelyCompactSpace_prod_iff
 ---

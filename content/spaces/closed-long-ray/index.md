@@ -15,6 +15,7 @@ lean:
   module: TopologyByExample.Spaces.LongRay
 references:
   - {source: steen-seebach-2e, locator: "Example 46", note: "as the extended long line"}
+  - {source: engelking, locator: "Problem 3.12.19, p. 237", note: "as the long segment"}
 forms:
   subject: the closed long ray
 ---

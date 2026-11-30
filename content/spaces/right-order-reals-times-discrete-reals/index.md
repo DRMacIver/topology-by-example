@@ -10,7 +10,7 @@ lean:
   type: Topology.WithUpper ℝ × WithDiscreteTopology ℝ
   module: TopologyByExample.Spaces.SimpleProducts
 forms:
-  subject: the right order reals times the discrete reals
+  subject: the product of the right order reals and the discrete reals
 ---
 ## Definition
 

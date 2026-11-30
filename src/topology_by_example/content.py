@@ -134,8 +134,8 @@ CONSISTENCY_NOTE = "consistency"
 NEGATION_CONSISTENCY_NOTE = "consistency of the negation"
 THEOREM_KEYS = frozenset(
     {"name", "kind", "hypotheses", "conclusion", "operator", "property", "rule", "clauses",
-     "conditions", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof", "cross_ids", "sources",
-     "references", "spaces"}
+     "conditions", "forward_lean", "concerns", "axiom_implication", "axioms", "status", "lean", "lean_proof",
+     "cross_ids", "sources", "references", "spaces"}
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
@@ -646,6 +646,12 @@ class Theorem:
     #: space only where each condition is established for it (``Space.conditions``), and is never
     #: part of a slice's implication basis or of the projected theory.
     conditions: tuple[tuple[str | None, str], ...] = ()
+    #: for an ``iff-all`` transfer theorem with side conditions: the Lean proof (a declaration, or
+    #: ``instance``) that its forward direction ("if every argument has P, so does the result") holds
+    #: with no side condition. That clause then needs none (:meth:`clause_conditions`): the
+    #: conditions are those of the converse only ("a product of Hausdorff spaces is Hausdorff",
+    #: while "if X × Y is Hausdorff then X is" needs Y nonempty).
+    forward_lean: str | None = None
     #: for a ``general`` theorem: the properties, operators and spaces it concerns (cross-links)
     concerns: dict[str, tuple[str, ...]] = field(default_factory=dict)
     #: for a ``general`` theorem relating axioms: (hypothesis literal, conclusion literal), e.g.
@@ -666,6 +672,13 @@ class Theorem:
     def unconditional(self) -> bool:
         """No side conditions: the theorem is a clause about every space."""
         return not self.conditions
+
+    def clause_conditions(self, clause: Sequence[RoleLiteral]) -> tuple[tuple[str | None, str], ...]:
+        """The side conditions one of the theorem's clauses needs: none for the forward clause of a
+        theorem with ``forward_lean``, else all of :attr:`conditions`."""
+        if self.forward_lean is not None and self.rule == "iff-all" and tuple(clause) == self.clauses[0]:
+            return ()
+        return self.conditions
 
     def implication_clause(self) -> tuple[Literal, ...]:
         """The implication as a disjunction of literals."""
@@ -1140,6 +1153,8 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
     def thm(tid, meta, body, path):
         _check_keys(meta, THEOREM_KEYS)
         kind = meta.get("kind")
+        if "forward_lean" in meta and kind != "transfer":
+            raise _Bad("'forward_lean' is a field of transfer theorems only")
         if kind not in THEOREM_KINDS:
             raise _Bad(f"'kind' must be one of {', '.join(THEOREM_KINDS)}")
         status, lean, proof = _status_fields(meta)
@@ -1239,6 +1254,16 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                     raise _Bad(f"condition {x!r} of a transfer theorem is not of the form argN.<id> or result.<id>")
                 conds.append((role, cid))
             t.conditions = tuple(conds)
+            fl = meta.get("forward_lean")
+            if fl is not None:
+                if not isinstance(fl, str) or not fl.strip():
+                    raise _Bad("'forward_lean' must be a Lean declaration or 'instance'")
+                if t.rule != "iff-all" or not t.conditions:
+                    raise _Bad("'forward_lean' goes with 'rule: iff-all' and side conditions: it proves the "
+                               "forward direction without them")
+                if status != "lean":
+                    raise _Bad("'forward_lean' needs 'status: lean'")
+                t.forward_lean = fl
         c.theorems[tid] = t
 
     def sl(sid, meta, body, path):
@@ -2269,10 +2294,13 @@ def _transfer_ground(theorems: Iterable[Theorem], result: str, args: Sequence[st
     roles = {"result": result, **{f"arg{i}": a for i, a in enumerate(args, start=1)}}
     for t in theorems:
         cs = _conditions_status(c, t, roles)
-        if cs is None:
-            continue
-        status = weakest([t.status, cs])
         for cl in t.clauses:
+            if not t.clause_conditions(cl):
+                status = t.status  # this clause holds with no side condition (``forward_lean``)
+            elif cs is None:
+                continue
+            else:
+                status = weakest([t.status, cs])
             lits = []
             for role, p, v in cl:
                 if role == "result":

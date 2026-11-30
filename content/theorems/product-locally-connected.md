@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: locally-connected
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.locallyConnectedSpace_prod_iff
 references:

@@ -10,7 +10,7 @@ lean:
   type: ℚ × WithDiscreteTopology ℝ
   module: TopologyByExample.Spaces.SimpleProducts
 forms:
-  subject: the rationals times the discrete reals
+  subject: the product of the rationals and the discrete reals
 ---
 ## Definition
 

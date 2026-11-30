@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: metrizable
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 axioms: []
 status: lean
 lean: TopologyByExample.metrizableSpace_prod_iff

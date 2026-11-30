@@ -196,7 +196,17 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
     if t.rule == "iff-all":
         p = t.rule_property
         rhs = " ∧ ".join(f"({_expr(c, p, v)})" for v in vars_)
-        return [f"example {' '.join(binders)} :", f"    ({_expr(c, p, term['result'])}) ↔ {rhs} :=", f"    {proof}"]
+        out = [f"example {' '.join(binders)} :", f"    ({_expr(c, p, term['result'])}) ↔ {rhs} :=", f"    {proof}"]
+        if t.forward_lean is not None:
+            # the forward direction, with no side condition
+            # (a named declaration takes the class hypotheses by instance search, the others explicitly)
+            hyps = [_binder(c, p, True, v, i) for i, v in enumerate(vars_, start=1)]
+            fwd = _proof(t.forward_lean, None)
+            if t.forward_lean != "instance":
+                fwd = " ".join([fwd] + [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")])
+            out += ["", f"example {' '.join(_space_binders(vars_) + hyps)} :", f"    {_expr(c, p, term['result'])} :=",
+                    f"    {fwd}"]
+        return out
     if t.rule == "all-implies":
         p = t.rule_property
         hyps = [_binder(c, p, True, v, i) for i, v in enumerate(vars_, start=1)]

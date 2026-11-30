@@ -494,8 +494,11 @@ def test_general_theorems_and_conditions_on_pages(built):
     assert '>General results <span class="group-count">' in index and "theorems/tychonoff.html" in index.replace("../", "")
     page = (built.out / "theorems" / "compact-linearly-orderable-implies-complete-linearly-orderable.html")
     assert "is nonempty, " in page.read_text(encoding="utf-8")  # the side condition joins the hypotheses
+    # the forward direction needs no side condition (forward_lean): only the converse names it
     product = (built.out / "theorems" / "product-compact.html").read_text(encoding="utf-8")
-    assert "Assume that" in product and "are nonempty" in product
+    assert "Assume that" not in product and "Conversely, if" in product and "are nonempty" in product
+    second = (built.out / "theorems" / "open-extension-second-category.html").read_text(encoding="utf-8")
+    assert "Assume that" in second and "is nonempty" in second
     # a derived value gives its reason; the side condition its step uses is implied by "not compact"
     plane = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
     assert '<a href="#p-compact">Because the Sorgenfrey line is not compact</a>' in plane
@@ -664,7 +667,11 @@ def test_front_page_and_navigation(built, content):
     assert built.exclusions.featured == []
     feat = re.search(r'<ul class="featured-list">(.*?)</ul>', html, re.S).group(1)
     assert len(re.findall(r"<li>", feat)) == len(content.home.featured) >= 4
-    assert f"<strong>{len(built.site.c.spaces)}</strong> spaces" in html
+    n = built.site.counts
+    assert f"<strong>{n['spaces']}</strong> rows of the grid" in html
+    assert f"<strong>{n['space_pages']}</strong> pages of spaces" in html
+    assert (f"<strong>{n['main_properties']}</strong> main properties and {n['supporting_properties']} supporting"
+            in html)
     assert f"<strong>{len(built.site.c.theorems)}</strong> theorems" in html
     nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
     for sid in built.site.front_studies:

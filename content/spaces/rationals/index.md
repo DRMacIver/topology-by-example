@@ -14,7 +14,7 @@ references:
   - {source: steen-seebach-2e, locator: "Example 30"}
   - {source: engelking, locator: "Exercise 6.2.A(d), p. 370", note: "Sierpiński's theorem: every nonempty countable metrizable space without isolated points is homeomorphic to the rationals"}
 forms:
-  subject: the rational numbers
+  subject: the space of rational numbers
 ---
 ## Definition
 

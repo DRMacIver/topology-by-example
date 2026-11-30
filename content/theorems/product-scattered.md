@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: scattered
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.scatteredSpace_prod_iff
 ---

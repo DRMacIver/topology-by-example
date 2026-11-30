@@ -399,3 +399,25 @@ def test_side_condition_restating_its_condition(fam, tmp_path):
     # only positively
     f.write_text(f.read_text().replace("property: nonempty}", 'property: "~nonempty"}'))
     assert any("a side condition (nonempty) is named positively" in x for x in validate_content(load_content(fam)))
+
+
+def test_one_member_family_page(fam, tmp_path):
+    """A family with one space in the grid: the page speaks of that one space (no comparing of
+    columns, no "Unlike ...", no "other spaces of its family"), and the grid closes the family's
+    block after its last member, so that a space listed next is not read as one of its members."""
+    shutil.rmtree(fam / "spaces" / "mem-b")
+    (fam / "space-groups.yaml").write_text("- {id: toys, name: Toys, spaces: [toy-family, s001]}\n")
+    out = build_site(tmp_path / "site", leanify(fam), with_sources=False).out
+    page = (out / "families" / "toy-family.html").read_text(encoding="utf-8")
+    text = re.sub(r"<[^>]+>", "", page)
+    assert "The space of the family in the grid" in text
+    assert "The grid has one space for this family." in text
+    assert "Rows where they differ" not in text and "Each column" not in text
+    assert "for its space in the grid" in text and "the space above takes its values from here" in text
+    assert "the family’s space in the grid inherits" in text and "each space of the family in the grid" not in text
+    assert "Unlike" not in text and "other spaces of its family" not in text
+    grid_html = (out / "grid.html").read_text(encoding="utf-8")
+    row = re.search(r'<tr class="([^"]*)"[^>]*><th scope="row"><a href="families/toy-family.html#m-mem-a"', grid_html)
+    assert row and row.group(1) == "member-row family-end"
+    spaces = (out / "spaces" / "index.html").read_text(encoding="utf-8")
+    assert '<li class="family-entry"' in spaces

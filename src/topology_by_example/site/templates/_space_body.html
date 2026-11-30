@@ -9,7 +9,7 @@
 {% macro row_table() %}
 <section aria-labelledby="{{ A('row-h') }}">
   <{{ h2 }} id="{{ A('row-h') }}">Properties</{{ h2 }}>
-  {{ m.legend(family=member) }}
+  {{ m.legend(family=member, members=(site.members(sp.family)|length if member else 2)) }}
   <div class="table-scroll" role="region" aria-labelledby="{{ A('row-cap') }}" tabindex="0">
   <table class="detail">
     <caption id="{{ A('row-cap') }}">{{ site.name("space", rid) }}: every property, its value, and how it is known: proved directly{% if member %} or for the family{% endif %}, or the reason it follows from other values</caption>
@@ -121,7 +121,7 @@
 {% if uses.slices or uses.built or uses.examples %}
 <section aria-labelledby="{{ A('uses-h') }}">
   <{{ h2 }} id="{{ A('uses-h') }}">Where it is used</{{ h2 }}>
-  {% if uses.slices %}<p>One of the basic examples of {% for s in uses.slices %}{{ site.link("slice", s, root) }}{% if not loop.last %}, {% endif %}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
+  {% if uses.slices %}<p>One of the basic examples {% for s in uses.slices %}{% if not loop.first %}{{ ", and " if loop.last else ", " }}{% endif %}of the study of {{ site.study_link_lower(s, root) }}{% endfor %}, from which the examples for the other combinations are built.</p>{% endif %}
   {% if uses.built %}<p>Spaces built from it: {% for b in uses.built %}{{ site.link("space", b, root) }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>{% endif %}
   {% for sid, os in uses.examples %}
   <p>A {{ site.combine_words(sid).part }} of the example for {{ os|length }} of the combinations that occur in {{ site.link("slice", sid, root) }}:</p>
@@ -135,7 +135,7 @@
 {% if sim %}
 <section aria-labelledby="{{ A('similar-h') }}">
   <{{ h2 }} id="{{ A('similar-h') }}">Spaces most like this one</{{ h2 }}>
-  <p>The spaces whose values in the table above differ from this space’s in the fewest properties{% if member %} (the other spaces of its family are compared above){% endif %}.</p>
+  <p>The spaces whose values in the table above differ from this space’s in the fewest properties{% if member and site.siblings(rid) %} (the other spaces of its family are compared above){% endif %}.</p>
   <ul class="similar">{% for o, diff in sim %}<li>{{ site.link("space", o, root) }}: {{ site.difference_html(diff, root) }}.</li>{% endfor %}</ul>
 </section>
 {% endif %}

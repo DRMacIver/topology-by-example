@@ -13,6 +13,7 @@ lean:
   module: TopologyByExample.Spaces.LongRay
 references:
   - {source: steen-seebach-2e, locator: "Example 45", note: "as the long line"}
+  - {source: engelking, locator: "Problem 3.12.19, p. 237", note: "as the long line"}
 forms:
   subject: the long ray
 ---

@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: strongly-connected
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.stronglyConnectedSpace_prod_iff
 ---

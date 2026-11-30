@@ -158,8 +158,9 @@ negative halves are judged separately. A space records its name as the subject o
 derivation, linked to the derivation: "because it is separable" (an implication), "because it is
 separable but not second countable" (an implication used by contraposition: the hypotheses that
 hold, then the conclusion that fails), "because the Sorgenfrey line is not compact" (a transfer
-theorem: the argument spaces, with the side conditions the step uses). A side condition that another
-premise about the same space implies (its `implied_by`, see "Side conditions") is left out of this short
+theorem: the argument spaces, with the side conditions the step uses; a side condition is named only
+when the clause applied needs it, so the forward clause of a theorem with `forward_lean` names none).
+A side condition that another premise about the same space implies (its `implied_by`, see "Side conditions") is left out of this short
 reason, though the full derivation still lists it; one that is not implied joins with "and" ("is
 nonempty and separable"), "but" being kept for the contrast between properties that hold and
 properties that fail. Where several derivations give a value, the one shown is chosen by status,
@@ -683,6 +684,15 @@ countable").
   - `clauses`: a list of disjunctions of literals `[~]result.<property id>` or
     `[~]argN.<property id>`; the shorthands expand to these.
 
+  `forward_lean` (optional; only with `rule: iff-all`, side conditions and `status: lean`) records
+  that the forward direction, "if every argument has the property, so does the result", holds with
+  no side condition: it names the Lean declaration that proves it, or `instance` when instance search
+  does (a product of Hausdorff spaces is Hausdorff, while "if $X \times Y$ is Hausdorff then $X$ is"
+  needs $Y$ nonempty). The generated check proves that direction from it, without the conditions.
+  The forward clause is then applied to every space, conditions or not (its status is the
+  theorem's), and only the converse clauses need the conditions; the site's statement and reasons
+  name the conditions only with the converse. Record it wherever such a declaration exists.
+
   The site states a transfer theorem from its clauses, one sentence per clause ("If $X^*$ is first
   countable, then $X$ is first countable"), except that clauses amounting to an equivalence are
   stated as one: one clause "if $Q_1, \dots, Q_k$ (and $H'$), then the result is $P$", and for each
@@ -743,7 +753,8 @@ theorem lists them in `conditions`: condition ids for an implication, `argN.<id>
 theorem's Lean statement (an instance binder if it is a class, after the property hypotheses).
 
 The derivation engine applies a theorem with conditions to a space **only if every condition is
-established for it**: recorded on the space (its `conditions` field, with a status and, for
+established for it** (except the forward clause of a transfer theorem with `forward_lean`, which
+needs none): recorded on the space (its `conditions` field, with a status and, for
 `lean`, a Lean proof), or given by its construction (`content.established_conditions`). Only
 `nonempty` passes through constructions, and only through two operators: a `product` is nonempty
 when every factor is (status: the weakest of the factors'), a `sum` when some summand is (the

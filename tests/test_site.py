@@ -1650,3 +1650,68 @@ def test_space_groups(tmp_path):
     assert any("'nosuch' is neither a space nor a family" in x for x in problems)
     assert any("top is listed twice (a and b)" in x for x in problems)
     assert any("group id 'b' is not a fresh kebab-case id" in x for x in problems)
+
+
+def _square_of_s011(tmp_path) -> Path:
+    """The product study, with product-beta's forward direction proved with no side condition
+    (``forward_lean``), and the square of s011 (alpha false, beta and gamma true)."""
+    content = leanify(sf.product_study(_copy_fixture(tmp_path)))
+    beta = content / "theorems" / "product-beta.md"
+    beta.write_text(beta.read_text().replace("status: lean\n", "status: lean\nforward_lean: instance\n"))
+    sf.write(content / "spaces" / "sq" / "index.md",
+             "---\nname: Square of s011\nconstruction:\n  operator: product\n  args: [s011, s011]\n"
+             "lean: {type: Toy, module: Toy}\n---\nToy square.\n")
+    s011 = content / "spaces" / "s011" / "index.md"
+    s011.write_text(s011.read_text().replace("name: s011\n", "name: s011\nforms: {subject: s011}\n"))
+    return content
+
+
+def test_reason_leaves_out_conditions_the_clause_does_not_use(tmp_path):
+    """A transfer theorem whose side conditions are needed by its converse only (``forward_lean``):
+    a value given by its forward direction is explained without them, and the theorem is stated as
+    two sentences; a theorem without the field still names its conditions, and the converse
+    direction (a value false because a factor's is) names them too. The forward direction is
+    checked in Lean with no condition."""
+    from topology_by_example.content_lean import render
+    from topology_by_example.content import validate_content
+
+    content = _square_of_s011(tmp_path)
+    c = load_content(content)
+    assert validate_content(c) == []
+    t = c.theorems["product-beta"]
+    assert t.clause_conditions(t.clauses[0]) == () and t.clause_conditions(t.clauses[1]) == t.conditions
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    text = re.sub(r"<[^>]+>", "", (res.out / "spaces" / "sq.html").read_text(encoding="utf-8"))
+    assert "Because s011 is beta" in text  # forward_lean: no condition
+    assert "Because s011 is nonempty and gamma" in text  # no forward_lean: the conditions stay
+    assert "Because s011 is nonempty and not alpha" in text  # the converse needs them
+    thm = re.sub(r"<[^>]+>", "", (res.out / "theorems" / "product-beta.html").read_text(encoding="utf-8"))
+    assert re.search(r"If \\\(X\\\) and \\\(Y\\\) are beta, then \\\(X \\times Y\\\) is beta\. Conversely, if "
+                     r"\\\(X\\\) and \\\(Y\\\) are nonempty and \\\(X \\times Y\\\) is beta, then \\\(X\\\) and "
+                     r"\\\(Y\\\) are beta\.", thm), thm
+    lean = render(c)
+    assert ("example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ToyBeta X] [ToyBeta Y] :\n"
+            "    ToyBeta (X × Y) :=\n    inferInstance") in lean
+    # a forward_lean on anything but a Lean-verified iff-all theorem with conditions is refused
+    gamma = content / "theorems" / "product-gamma.md"
+    gamma.write_text(gamma.read_text().replace("conditions: [arg1.nonempty, arg2.nonempty]\n", "")
+                     .replace("status: lean\n", "status: lean\nforward_lean: instance\n"))
+    assert any("'forward_lean' goes with" in p for p in load_content(content).problems)
+
+
+def test_square_and_transfers_by_property(tmp_path):
+    """A product of a space with itself is "the square of" it (on its page and in the spaces list);
+    a construction's page lists its transfer theorems by property, in the canonical order."""
+    content = _square_of_s011(tmp_path)
+    (content / "property-order.yaml").write_text("- gamma\n- beta\n- alpha\n")
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    page = (res.out / "spaces" / "sq.html").read_text(encoding="utf-8")
+    assert re.search(r'The <a href="\.\./constructions/product\.html">square</a> of <a [^>]*>s011</a>', page), page
+    assert "product</a> of" not in page
+    spaces = (res.out / "spaces" / "index.html").read_text(encoding="utf-8")
+    assert "Square of s011</a>" in spaces and "the <a" not in spaces[spaces.index("Square of s011</a>"):][:80]
+    op = (res.out / "constructions" / "product.html").read_text(encoding="utf-8")
+    sec = op[op.index('id="tr-h"'):op.index("</section>", op.index('id="tr-h"'))]
+    assert [sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha")] == \
+        sorted(sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha"))
+    assert check_site(res.out) == []

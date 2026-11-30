@@ -1,10 +1,10 @@
 {# Shared fragments. Import with: {% import "_macros.html" as m with context %} #}
 
 {#- family: on a family's page, where values are proved once for the family rather than for each space #}
-{% macro legend(family=false) %}
+{% macro legend(family=false, members=2) %}
 <div class="legend" role="note" aria-label="Legend">
   <p><strong>Values:</strong> {{ site.value_html("true") }} · {{ site.value_html("false") }} · {{ site.value_html("independent") }}.
-  {% if family %}Values are proved once for the whole family, each under the conditions it states, and each space of the family in the grid inherits those that its own condition gives; the rest of its row follows from those by the general theorems.{% else %}Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.{% endif %}
+  {% if family %}Values are proved once for the whole family, each under the conditions it states, and {{ "the family’s space in the grid inherits those that its condition gives" if members == 1 else "each space of the family in the grid inherits those that its own condition gives" }}; the rest of its row follows from those by the general theorems.{% else %}Each space page proves a few facts about the space directly; the rest of its row follows from those by the general theorems.{% endif %}
   {% if site.drafts %} Items labelled “not yet formalised” are not verified in Lean.{% else %} Everything listed is checked in Lean (<a href="{{ root }}about.html#lean">what that means</a>).{% endif %}</p>
 </div>
 {% endmacro %}
@@ -258,6 +258,22 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 </div>
 {% endmacro %}
 
+{# A list of theorems; a long one in sections by the property each is about (grouped as the
+   properties index groups them, in the canonical order). #}
+{% macro by_property(ts, prefix, h) %}
+{% if ts|length > LIST_SECTIONS_MIN %}
+{% set hy = "h" ~ (h + 1) %}
+{% for key, label, xs in site.theorems_by_property_group(ts, root) %}
+<section data-filter-group aria-labelledby="{{ prefix }}-{{ key }}-{{ h }}">
+<{{ hy }} id="{{ prefix }}-{{ key }}-{{ h }}">{{ label }} <span class="group-count">{{ xs|length }}</span></{{ hy }}>
+<ul class="theorems">{% for t in xs %}{{ theorem_item(t) }}{% endfor %}</ul>
+</section>
+{% endfor %}
+{% else %}
+<ul class="theorems">{% for t in ts %}{{ theorem_item(t) }}{% endfor %}</ul>
+{% endif %}
+{% endmacro %}
+
 {# Theorems in groups: implications, then those about each construction, then general results;
    headings of level ``h``. Each group carries ``data-filter-group`` for a filter box. #}
 {% macro theorem_groups(ts, h=2, intro=true) %}
@@ -287,7 +303,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% if ots %}
 <section data-filter-group aria-labelledby="tg-op-{{ oid }}-{{ h }}">
 <{{ hx }} id="tg-op-{{ oid }}-{{ h }}">Constructions: {{ site.link("operator", oid, root) }} <span class="group-count">{{ ots|length }}</span></{{ hx }}>
-<ul class="theorems">{% for t in ots %}{{ theorem_item(t) }}{% endfor %}</ul>
+{{ by_property(ots, "tg-op-" ~ oid, h) }}
 </section>
 {% endif %}
 {% endfor %}
@@ -303,8 +319,8 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% if gts %}
 <section data-filter-group aria-labelledby="tg-gen-{{ h }}">
 <{{ hx }} id="tg-gen-{{ h }}">General results <span class="group-count">{{ gts|length }}</span></{{ hx }}>
-{% if intro %}<p>Results that are not implications between properties or statements about a construction: criteria, lemmas and classical theorems that proofs on other pages cite.</p>{% endif %}
-<ul class="theorems">{% for t in gts %}{{ theorem_item(t) }}{% endfor %}</ul>
+{% if intro %}<p>Results that are not implications between properties or statements about a construction: criteria, lemmas and classical theorems that proofs on other pages cite.{% if gts|length > LIST_SECTIONS_MIN %} Grouped as the properties are, each by the first property it concerns.{% endif %}</p>{% endif %}
+{{ by_property(gts, "tg-gen", h) }}
 </section>
 {% endif %}
 {% endmacro %}

@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: functionally-hausdorff
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.functionallyHausdorffSpace_prod_iff
 ---

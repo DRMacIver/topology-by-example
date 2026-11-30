@@ -3,6 +3,8 @@
 {% set f = rec %}
 {% block title %}{{ site.plain("family", rid) }}{% endblock %}
 {% block main %}
+{% set ms = site.members(rid) %}
+{% set one = ms|length == 1 %}
 {{ m.crumb("spaces/index.html", "Spaces") }}
 <h1>{{ site.name("family", rid) }}</h1>
 {% set shown = site.shown_aliases(f.name, f.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
@@ -16,13 +18,12 @@
 {{ site.body(f.body, f.path, root) }}
 </div>
 
-{% set ms = site.members(rid) %}
 {# a long page: what is on it, in order #}
 <nav class="page-contents" aria-label="On this page">
   <h2 class="page-contents-h">On this page</h2>
   <ul>
     {% if f.results %}<li><a href="#results-h">Results</a> <span class="group-count">{{ f.results|length }}</span></li>{% endif %}
-    <li><a href="#members-h">The spaces of the family in the grid</a></li>
+    <li><a href="#members-h">The {{ "space" if one else "spaces" }} of the family in the grid</a></li>
     {% if f.values %}<li><a href="#values-h">Proved for the whole family</a> <span class="group-count">{{ site.family_values(rid)|length }}</span></li>{% endif %}
     {% for sid in ms %}<li><a href="#{{ site.anchor(sid) }}">{{ site.name("space", sid) }}</a></li>{% endfor %}
   </ul>
@@ -46,12 +47,16 @@
 {% endif %}
 
 <section aria-labelledby="members-h">
-  <h2 id="members-h">The spaces of the family in the grid</h2>
+  <h2 id="members-h">The {{ "space" if one else "spaces" }} of the family in the grid</h2>
+  {% if one %}
+  <p>The grid has one space for this family. It stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. The column is headed by an example of those spaces; the section below names them and states the condition.</p>
+  {% else %}
   <p>Each of these stands for every space of the family that satisfies its condition, and the values below hold for all of them{% if site.family_witness_only(rid) %}, except those marked as shown for the example only{% endif %}. Each column is headed by an example of the spaces it stands for; its section below names them and states its condition. Rows where they differ are marked.</p>
-  {{ m.legend(family=true) }}
+  {% endif %}
+  {{ m.legend(family=true, members=ms|length) }}
   <div class="table-scroll" role="region" aria-labelledby="members-cap" tabindex="0">
   <table class="detail family-members">
-    <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for each of its spaces in the grid</caption>
+    <caption id="members-cap">{{ site.name("family", rid) }}: the value of every property for {{ "its space" if one else "each of its spaces" }} in the grid</caption>
     <thead><tr><th scope="col">Property</th>{% for sid in ms %}<th scope="col" title="{{ site.member_title(sid) }}"><a href="#{{ site.anchor(sid) }}">{{ site.member_label(sid) }}</a></th>{% endfor %}</tr></thead>
     <tbody>
     {% for p, cells, differs in site.family_members_table(rid) %}
@@ -66,7 +71,7 @@
 {% if f.values %}
 <section aria-labelledby="values-h">
   <h2 id="values-h">Proved for the whole family</h2>
-  <p>Each of these holds for every space of the family, or for every one that satisfies the condition stated; the spaces above take their values from here.</p>
+  <p>Each of these holds for every space of the family, or for every one that satisfies the condition stated; {{ "the space above takes its values" if one else "the spaces above take their values" }} from here.</p>
   {% for heading, vs in site.family_values_grouped(rid) %}
   <section aria-labelledby="values-{{ loop.index }}-h">
   <h3 id="values-{{ loop.index }}-h">{{ heading }}</h3>

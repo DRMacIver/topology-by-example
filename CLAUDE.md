@@ -328,7 +328,7 @@ Our own body of knowledge, citing the sources as evidence. Schema, statuses and 
   main properties that no study lists, for the grid and the properties index. `space-groups.yaml` names
   groups of spaces (`{id, name, spaces}`, in reading order, basics first; an entry is a space or a family, which
   stands for its members in `order`; a member is never listed alone, an entry at most once): they order and head the
-  grid's rows and the spaces index, and spaces in no group follow under "Other spaces". Ten groups at present.
+  grid's rows and the spaces index, and spaces in no group follow under "Other spaces". Fifteen groups at present.
 
 - `properties/`, `spaces/<id>/index.md` + `spaces/<id>/<property>.md` (values we assert
   directly) + `spaces/<id>/results/<id>.md` (results about that one space, its own theory, whether or
@@ -365,8 +365,13 @@ argument of a construction, and it heads the member's column on the family page)
   `literature_search` sentence that never claims novelty), `conditions.yaml` (side conditions such as "$X$ is nonempty":
   a theorem with conditions applies to a space only where the space records them as established or
   its construction gives them, `nonempty` passing through products (every factor) and sums (some
-  summand), and is never in a slice's basis) and `consistency.yaml` (jointly consistent sets of axiom
-  literals). Markdown with YAML front matter; prose in our own words, never copied from the books
+  summand), and is never in a slice's basis; a transfer theorem with `rule: iff-all` and side conditions
+  may name in `forward_lean` the declaration, or `instance`, proving its forward direction ("if every argument
+  has P, so does the result") with no condition: that clause is then applied to every space, the generated
+  check proves it without the conditions, and the site's statement and reasons name the conditions only with
+  the converse. The 26 binary-product iff-all transfers carry `forward_lean: instance`;
+  `open-extension-second-category` has none, since no declaration proves its forward direction for an empty
+  space) and `consistency.yaml` (jointly consistent sets of axiom literals). Markdown with YAML front matter; prose in our own words, never copied from the books
   (pi-Base text only with attribution; prefer writing fresh).
 - **Prose** follows `content/STYLE.md`: mathematical exposition for a mathematician, with no
   project-internal framing (slices, base spaces, rows, "asserted"/"derived"), no inline citations
@@ -408,7 +413,8 @@ argument of a construction, and it heads the member's column on the family page)
   directly proved values), then fewest premises about secondary properties in the last step, then fewest
   premises, then premises earliest in `content/property-order.yaml` (every main property, most basic
   first; a new main property must be added there), then theorem id (`content/README.md`, "Reasons"). Side conditions that another premise implies
-  (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason.
+  (`conditions.yaml` `implied_by`, Lean-checked) are left out of the short reason, and a side condition is
+  named only when the clause applied needs it (none for a forward clause with `forward_lean`).
 - Source values (pi-Base via cross-ids, the book via its example numbers and property ids) are shown per cell
   by `content grid`, derived from `data/` at check time and never copied into `content/`, one per source space the
   row covers (`pi-base#S…`, `steen-seebach-2e#N`; a flag names the one that disagrees). Comparison rules: a
@@ -482,11 +488,15 @@ conditions"), each headed by what it states (a value that restates its only cond
 whose family condition names that `property`, is headed by the property alone and introduced as the condition;
 legends say values are proved once for the family), then a section per member `m-<member>`
 leading with its condition, its `example` and how it differs from the other members, then everything a space page
-has, every id prefixed `m-<member>-`), with an "On this page" list of these sections and the members. A member is named by what its row covers ("Indiscrete space with at least
+has, every id prefixed `m-<member>-`), with an "On this page" list of these sections and the members. A family with one member says so and shows
+its one row, with no comparison between members. A member is named by what its row covers ("Indiscrete space with at least
 two points"), its familiar example's name an alias; members have no page, and every link to a member (or its values and results) goes to its section
 (`Site.href`, `Site.anchor`). The grid's rows and the spaces index are in the groups of `space-groups.yaml` (a heading row per group that
-folds it, a section per group), the grid has a heading row per family above its members, the spaces list gives the
-family once with its members beneath, and search finds both. Pages list a space's main values and, in a **Facts** section, its positive facts
+folds it, a section per group), the grid has a heading row per family above its members (a rule beneath the last member, `tr.family-end`,
+closes the block), the spaces list gives the family once with its members beneath (in a ruled block), and
+search finds both. A **construction's page** lists its transfer theorems grouped as the properties index
+groups the properties, each under the property it says of the constructed space
+(`Site.theorems_by_property_group`; secondary properties under "Properties used in proofs"). Pages list a space's main values and, in a **Facts** section, its positive facts
 and its directly proved negative ones (negative facts that merely follow from theorems are shown only where a derivation
 cites them), then, in a **Results** section, its results (each with an anchor `r-<id>`, statement, proof and "See it
 in Lean"; only `lean` ones in a publishing build), before the table of properties and the proofs. **Backlinks**
@@ -501,7 +511,7 @@ with Pygments and its proof collapsed); every space, theorem, proof, property, c
 in Lean"** link to its declaration, or, for `instance` or Mathlib-proved results, to its statement in the rendered
 `Generated/ContentCheck.lean`. A built space's construction line, the spaces list and a study's sums and products
 say the construction in words: the operator's `phrase` (`"the product of {arg1} and {arg2}"`; default "the <name> of
-..."), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
+..."; a product of a space with itself is "the square of X", `build.SQUARE_OPERATORS`), the words before "of" linking to the operator, each argument by its subject form, or, for a member, by its
 `example_name` linked to the member's section (in a formula, without its article: "Discrete space $\mathbb{N}$ ×
 ..."). The build fails if a declaration the content names is missing. Reader-facing pages
 other than About, Errata and the Lean pages carry no Lean identifiers, source ids or internal vocabulary (tested), and
@@ -521,8 +531,8 @@ Menu link to `#site-nav`, which shows itself as the link's `:target`) are hidden
 `<main id="main">`. Output directories are named as the reader meets them (`build.OUT_DIRS`: slices under `studies/`,
 operators under `constructions/`; content directories keep their names). **The front page** introduces the site from
 `content/home.md` (its body; see `content/README.md`), then states what is different (computed/generic copy), counts
-(from the content; the spaces line distinguishes the grid's rows from the pages they are on: one per space that is
-not a member, one per family), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
+(from the content: the grid's rows, the pages they are on (one per space that is not a member, one per family),
+the main properties and the supporting (secondary) ones, theorems, studies, open problems), "ways in", the **featured items** of `home.md` (a publishing build drops one whose page it does not
 show, listed under exclusions), and one line per study (`study_order`) linking its page; each study's lists and decide
 control are on its own page, and the studies list gives each one's summary and links into its sections. **Leading on:**
 a breadcrumb above each record's title; on a space page, "Spaces most like this one" (`Site.similar_spaces`: at most
@@ -722,10 +732,15 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   theorem (not claimed exhaustive). Consistency of the extensions is cited, not formalised, so
   spaces (`requires`) and theorems (`axioms`) can carry required axioms.
 - **Studies.** Start small and do the full theory of a few properties; studies are combined by
-  split and merge. Six are published (all in `content/slices/`); the grid is 126 spaces × 44 main
+  split and merge. Six are published (all in `content/slices/`); the grid is 126 rows × 44 main
   properties (5544 cells: six independent of ZFC, each with its two cases in Lean, five open, each asked by
   an open problem, every other one Lean-verified; the empty space is among the spaces: it is not nonempty,
-  so nothing may assume spaces are).
+  so nothing may assume spaces are). The rows are on 112 pages: 101 spaces with a page each and 11 families
+  whose 25 member rows share their family's page; in fifteen groups (`space-groups.yaml`). Besides the 44 main
+  properties there are 20 secondary ones. 601 theorems, all Lean-verified: 202 implications, 268 transfers
+  (product 74, open extension 51, sum 47, countable power 40, one-point compactification 30, closed extension
+  26), 130 general, one characterisation. Six operators. 11 cells where a source differs from us are pinned
+  in `data/crosswalks/content--sources/differences.yaml`.
 - **First study (S1, published):** first countable, second countable, separable, Lindelöf, metrizable,
   Hausdorff (Mathlib: `FirstCountableTopology`, `SecondCountableTopology`,
   `TopologicalSpace.SeparableSpace`, `LindelofSpace`, `TopologicalSpace.MetrizableSpace`,
@@ -808,8 +823,10 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   `OpenExtension`. (Until 2026-11-30 the two names were swapped; notes
   written before then use the old names.) Research and parcels in `notes/grid-completion/batch-1/`.
 - **Batch 2 of grid completion (integrated):** 53 rows, giving 126. A new operator, the **open extension**
-  (`content/operators/open-extension.md`, Lean `OpenExtension`, `Operators/OpenExtension.lean`), with 52
-  transfer theorems; transfers for products with a discrete factor (`product-with-discrete-{first,second}-factor-*`)
+  (`content/operators/open-extension.md`, Lean `OpenExtension`, `Operators/OpenExtension.lean`), with 51
+  transfer theorems and a general one (`X` is an open subspace); it is named, after the book, opposite the
+  closed extension: the open extension adds a point whose only neighbourhood is the whole space (`X` open in
+  it), the closed extension a point lying in every nonempty open set (`X` closed in it); transfers for products with a discrete factor (`product-with-discrete-{first,second}-factor-*`)
   or an indiscrete one, and for one-point compactifications (`Operators/ProductTransfers.lean`,
   `Operators/OnePoint.lean`); seven implications and general results on ordered spaces, lexicographic sums and
   Alexandrov spaces (`Theorems/OrderIntervals.lean`, `LexicographicSum.lean`, `AlexandrovSpaces.lean`). Two new
@@ -825,8 +842,19 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
   paracompact), two closed and two open extensions, and the one-point compactifications of the long ray, the
   sequential fan (the book's maximal compact topology; that of the metric fan is homeomorphic to it) and the
   Arens–Fort space. A constructed row over a family member stands for the construction over every space the
-  member stands for (the deleted integer topology is a cross-id of the odd–even row). Research and parcels in
+  member stands for (the deleted integer topology is a cross-id of the odd–even row). New Lean files:
+  `Spaces/{AppertSpace,ArensSpace,Brooms,CircleTwoOrigins,CompactComplement,DeletedTychonoffPlank,
+  DivisorTopology,Earring,EitherOr,FreeUltrafilterTopology,IndiscreteSums,InterlockingInterval,KhalimskyLine,
+  LongLine,LongRay,MetricFan,MichaelLine,MichaelLineTimesIrrationals,ModifiedFort,NestedInterval,NiemytzkiPlane,
+  OpcArensFort,OpcRationalsSquare,OpcSequentialFan,OverlappingInterval,PosetTwoZeros,PrimeIdealTopology,
+  Pseudocircle,SequentialFan,SimpleProducts,SineCurves,SingleUltrafilter}.lean`,
+  `Theorems/{AlexandrovSpaces,FortissimoSpaces,LexicographicSum,LinesWithOrigins,OrderIntervals}.lean`; no
+  new file under `Operators/` (`OpenExtension.lean`, written for the excluded point family, gained the
+  transfers) (`lean/README.md` describes each). Research and parcels in
   `notes/grid-completion/batch-2/`.
+- **Grid completion, state (2026-11-30):** 116 source spaces (π-Base spaces and book examples with no π-Base
+  counterpart) are not yet imported (`remaining --all`); the plan, the per-space classes and the batches
+  after batch 2 are in `notes/grid-completion/plan.md` (with `spaces.csv`, `cells-*.csv`).
 - **Open problems:** four, all shown on the site: Nyikos's Problem 1 and Vaughan's question (from the
   literature; they ask the open combinations of the third and fifth studies), and two questions of our own
   asking the grid's five open cells: whether the Franklin–Rajagopalan space, its initial part and that part's

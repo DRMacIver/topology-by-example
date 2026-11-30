@@ -5,6 +5,8 @@ status: lean
 lean: IsClosed.not_countablyParacompactSpace_of_continuum_le_mk
 concerns:
   properties: [countably-paracompact, separable]
+references:
+  - {source: engelking, locator: "Exercise 5.2.C(b), p. 320", note: "the statement, as an exercise credited to Fleissner, with a more general bound in terms of the density"}
 ---
 ## Statement
 

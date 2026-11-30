@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: sigma-compact
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.sigmaCompactSpace_prod_iff
 ---

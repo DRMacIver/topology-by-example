@@ -48,8 +48,9 @@ def test_big_fixture_site(big, tmp_path):
     assert spaces.count('href="../families/toy-family-0.html"') == 1
     assert '<ul class="item-list family-members">' in spaces
     assert grid_html.count('<tr class="family-row">') == 3
-    assert grid_html.count('<tr class="member-row"') == 6
-    assert re.search(r'<tr class="family-row">.*?toy-family-0\.html.*?</tr>\n<tr class="member-row"', grid_html)
+    assert grid_html.count('<tr class="member-row') == 6
+    assert grid_html.count('<tr class="member-row family-end"') == 3  # each family's block is closed
+    assert re.search(r'<tr class="family-row">.*?toy-family-0\.html.*?</tr>\n<tr class="member-row', grid_html)
     assert 'href="families/toy-family-0.html#m-space-' in grid_html
     assert (out / "families" / "toy-family-0.html").is_file()
     theorems = (out / "theorems" / "index.html").read_text(encoding="utf-8")

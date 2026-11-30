@@ -13,7 +13,7 @@ lean:
 references:
   - {source: steen-seebach-2e, locator: "Example 62, pp. 84–85", note: "defined as the product of the real line with the two-point indiscrete space"}
 forms:
-  subject: the double pointed reals
+  subject: the double pointed real line
 ---
 ## Definition
 

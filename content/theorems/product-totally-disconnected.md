@@ -5,6 +5,7 @@ operator: product
 rule: iff-all
 property: totally-disconnected
 conditions: [arg1.nonempty, arg2.nonempty]
+forward_lean: instance
 status: lean
 lean: TopologyByExample.totallyDisconnectedSpace_prod_iff
 references:
