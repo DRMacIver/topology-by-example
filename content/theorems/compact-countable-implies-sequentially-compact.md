@@ -34,8 +34,8 @@ $S_0 \supseteq S_1 \supseteq S_2 \supseteq \cdots$ and open sets $U_k \ni e_k$,
 and $x_n \notin U_k$ whenever $n \in S_{k+1}$.
 
 The sets $U_k$ cover $X$, since $e_k \in U_k$ and every point is some $e_k$. By
-compactness finitely many of them, say $U_k$ for $k \in F$, already cover $X$. Let
-$m$ be the largest element of $F$ (or $0$ if $F$ is empty), and choose
+compactness finitely many of them, say $U_k$ for $k \in F$, already cover $X$. The set $F$
+is nonempty, since $X$ is. Let $m$ be the largest element of $F$, and choose
 $n \in S_{m+1}$. Then $x_n \in U_k$ for some $k \in F$. But $k \le m$, so
 $n \in S_{m+1} \subseteq S_{k+1}$ and $x_n \notin U_k$, a contradiction.
 $\blacksquare$

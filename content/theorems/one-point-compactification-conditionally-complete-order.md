@@ -26,7 +26,7 @@ bounded below by $\min W$). So $W^\top$ is a complete linear order, and it is co
 and $W^\top = [\min W^\top, \top]$.
 
 *$W^\top$ is a Hausdorff compactification of $W$ with one added point.* The subspace topology of $W$ in
-$W^\top$ is the order topology of $W$, since a ray of $W^\top$ meets $W$ in a ray of $W$ or in $W$ itself,
+$W^\top$ is the order topology of $W$, since a ray of $W^\top$ meets $W$ in a ray of $W$, in $W$ itself or in the empty set,
 and every ray of $W$ is the trace of a ray of $W^\top$. A linearly ordered space is Hausdorff. So
 $W^\top$ is a compact Hausdorff space containing $W$ as a subspace with complement the single point
 $\top$. In such a space the open sets containing $\top$ are exactly the sets $\{\top\} \cup (W \setminus K)$

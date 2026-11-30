@@ -25,11 +25,11 @@ facts are used throughout.
   $y \ne p$ outside $S$ has the open neighbourhood $\{y\}$ disjoint from $S$.
 
 We prove the contrapositive: if some open set $U$ has a closure that is not open,
-then $X$ is semiregular, that is, the regular open sets (open sets $W$ with
-$\operatorname{int} \overline{W} = W$) form a base. Let $u$ be open and $a \in u$.
+then $X$ is semiregular, that is, the regular open sets (open sets $R$ with
+$\operatorname{int} \overline{R} = R$) form a base. Let $O$ be open and $a \in O$.
 
-*Case $a = p$.* Then $\overline{u} \subseteq u \cup \{p\} = u$, so $u$ is closed
-and $\operatorname{int} \overline{u} = u$: $u$ itself is a regular open set
+*Case $a = p$.* Then $\overline{O} \subseteq O \cup \{p\} = O$, so $O$ is closed
+and $\operatorname{int} \overline{O} = O$: $O$ itself is a regular open set
 containing $a$.
 
 *Case $a \ne p$.* We show that $\{a\}$ is regular open. Since $\{a\}$ is open,
@@ -43,5 +43,5 @@ neighbourhood of $p$. If $a \in U$, then $W \subseteq \{a, p\} \subseteq \overli
 so $\overline{U}$ is a neighbourhood of $p$. So $p \notin W$, and
 $\operatorname{int} \overline{\{a\}} = \{a\}$.
 
-In both cases $a$ lies in a regular open set contained in $u$, so $X$ is
+In both cases $a$ lies in a regular open set contained in $O$, so $X$ is
 semiregular. $\blacksquare$

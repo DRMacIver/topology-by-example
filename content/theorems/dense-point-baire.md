@@ -14,6 +14,6 @@ Let $X$ be a space with a point $p$ whose closure $\overline{\{p\}}$ is $X$. The
 ## Proof
 
 Since every point lies in the closure of $\{p\}$, every nonempty open set contains $p$. Let
-$U_1, U_2, \dots$ be dense open sets. Each is nonempty, as $X$ is nonempty, so each contains
-$p$, and so does their intersection $G$. Then $\overline{G} \supseteq \overline{\{p\}} = X$,
+$G$ be the intersection of a countable family of dense open sets. Each member is nonempty, as $X$
+is nonempty, so each contains $p$, and so does $G$ (if the family is empty, $G = X$). Then $\overline{G} \supseteq \overline{\{p\}} = X$,
 so $G$ is dense. $\blacksquare$

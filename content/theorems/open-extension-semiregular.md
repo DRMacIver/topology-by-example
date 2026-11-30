@@ -14,7 +14,7 @@ If $X$ is [regular](../properties/regular.md) and not [hyperconnected](../proper
 
 ## Proof
 
-The only neighbourhood of $p$ is $X^{\triangledown}$, which is regular open. It remains to find, for $x \in X$ and an open set $U \subseteq X$ containing $x$, a regular open set of $X^{\triangledown}$ between them.
+The only neighbourhood of $p$ is $X^{\triangledown}$, which is regular open. Every open set of $X^{\triangledown}$ containing a point $x \in X$ contains its intersection with $X$, an open set of $X$ containing $x$. So it remains to find, for $x \in X$ and an open set $U \subseteq X$ containing $x$, a regular open set of $X^{\triangledown}$ between them.
 
 First, $x$ has an open neighbourhood $W \ne X$ in $X$. Suppose not. Let $U$ be a nonempty open set of $X$, and $y \in U$. If $x \notin U$, then $U$ misses the closure of $\{x\}$, so $y$ does not lie in that closed set, and by regularity some open set containing the closure of $\{x\}$ misses a neighbourhood of $y$. That open set contains $x$, so it is $X$, which is impossible. So every nonempty open set of $X$ contains $x$, any two of them meet, and $X$ is hyperconnected, contrary to the hypothesis.
 

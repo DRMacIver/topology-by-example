@@ -14,4 +14,4 @@ If $X$ is nonempty, then $X^{\triangledown}$ is not [Urysohn](../properties/urys
 
 ## Proof
 
-Choose $x \in X$, which is possible since $X$ is nonempty. The only neighbourhood of $p$ is $X^{\triangledown}$, so $p$ and $x$ have no disjoint closed neighbourhoods. $\blacksquare$
+Choose $x \in X$, which is possible since $X$ is nonempty. The only open neighbourhood of $p$ is $X^{\triangledown}$, whose closure contains every open neighbourhood of $x$, so $p$ and $x$ have no open neighbourhoods with disjoint closures. $\blacksquare$
