@@ -16,6 +16,20 @@
 </ul>
 </section>
 {% endfor %}
+{% set ov = site.property_overview(root) %}
+{% if ov.theorems %}
+<section class="hierarchy" aria-labelledby="by-strength">
+<h2 id="by-strength">The properties by strength</h2>
+<p>The implications between single properties of the grid: an arrow from one property to another means that every space with the first has the second.</p>
+<figure class="dag"><div class="dag-scroll">{{ ov.svg }}</div></figure>
+{% if ov.isolated %}<p class="dag-note">{% for p in ov.isolated %}{{ site.link("property", p, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %} {{ "neither implies nor follows" if ov.isolated|length == 1 else "neither imply nor follow" }} from any single one of the others.</p>{% endif %}
+{% if ov.redundant %}<p class="dag-note">Also proved directly, though {{ "it follows" if ov.redundant|length == 1 else "they follow" }} from the arrows: {% for t in ov.redundant %}{{ site.theorem_ref(t, root) }}{% if not loop.last %}; {% endif %}{% endfor %}.</p>{% endif %}
+<details class="dag-list">
+  <summary>Show these implications as a list</summary>
+  <ul class="theorems">{% for t in ov.theorems %}<li>{{ site.theorem_ref(t, root) }}</li>{% endfor %}</ul>
+</details>
+</section>
+{% endif %}
 {% set sec = site.c.secondary_properties|sort %}
 {% if sec %}
 <section data-filter-group aria-labelledby="secondary">

@@ -405,8 +405,33 @@
     });
   }
 
+  // A link to an item inside a closed <details> (an implication in the list beneath a study's
+  // diagram) opens it, on arrival and on navigation within the page; without the script the
+  // link still lands on the <details>.
+  function openTarget() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    var el = id && document.getElementById(id);
+    if (!el) return;
+    var opened = false;
+    for (var p = el.parentElement; p; p = p.parentElement) {
+      if (p.tagName === "DETAILS" && !p.open) { p.open = true; opened = true; }
+    }
+    if (opened) el.scrollIntoView();
+  }
+
+  function initTargets() {
+    openTarget();
+    window.addEventListener("hashchange", openTarget);
+    // a link to the fragment already in the address bar fires no hashchange
+    document.addEventListener("click", function (e) {
+      var a = e.target.closest && e.target.closest('a[href^="#"]');
+      if (a) setTimeout(openTarget, 0);
+    });
+  }
+
   function init() {
     initMenu();
+    initTargets();
     Array.prototype.forEach.call(document.querySelectorAll(".list-filter"), initListFilter);
     Array.prototype.forEach.call(document.querySelectorAll(".quick-find"), initQuickFind);
     Array.prototype.forEach.call(document.querySelectorAll(".study"), function (block) {

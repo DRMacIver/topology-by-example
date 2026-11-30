@@ -14,10 +14,7 @@
 {{ m.study_summary(rid) }}
 <p class="algorithm-line">{{ m.algorithm(rid) }}</p>
 
-<section aria-labelledby="props-h">
-  <h2 id="props-h">Properties</h2>
-  <ol>{% for p in s.properties %}<li>{{ site.link("property", p, root) }}</li>{% endfor %}</ol>
-</section>
+{{ m.hierarchy(rid) }}
 
 {{ m.study(rid, h=2) }}
 

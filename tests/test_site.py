@@ -124,8 +124,16 @@ def test_study_lists_match_decide(built, lean_content):
         assert linked == expected, code
     # one minimal impossible combination per implication, in the decision procedure's order
     assert _impossible(html) == [e.key for e in impossible_combinations(c, s)] == ["alpha-implies-beta"]
+    # alpha => beta is an implication between single properties: an arrow of the diagram (linking
+    # its theorem), listed beneath it; the impossible section says so and lists no result
+    hier = _section(html, "hierarchy")
+    svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
+    assert 'href="../theorems/alpha-implies-beta.html"' in svg and 'aria-label="Alpha implies beta"' in svg
+    assert re.findall(r'<a class="dag-node[^"]*" href="\.\./properties/([a-z-]+)\.html"', svg) == ["alpha", "beta", "gamma"]
+    details = re.search(r'<details class="dag-list".*?</details>', hier, re.S).group(0)
+    assert "Show these implications as a list" in details and 'href="../theorems/alpha-implies-beta.html"' in details
     imp_html = _section(html, "impossible")
-    assert 'href="../theorems/alpha-implies-beta.html"' in imp_html and "Alpha but not beta" in imp_html
+    assert "the diagram above" in imp_html and "<li" not in imp_html
     # the decide control: every answer embedded (a small study), and the package's answer
     m = _model(html)
     assert m["mode"] == "lookup" and set(m["answers"]) == set(results)
@@ -184,24 +192,91 @@ def test_chains_of_theorems(tmp_path, monkeypatch):
     chain = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta", "sum-alpha"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain]))
     res = build_site(tmp_path / "site", content, with_sources=False)
-    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "impossible")
+    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
     item = re.search(r'<li id="x-toy-alpha-implies-beta--sum-alpha">.*?</li>\s*</ul>', imp, re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
     assert item.index("theorems/alpha-implies-beta.html") < item.index("theorems/sum-alpha.html")
     assert "expected, not yet formalised" not in item
+    # the chain is a dashed arrow of the diagram, linking to its entry in the list beneath
+    edge = re.search(r'<a class="dag-edge dag-chain" href="([^"]*)" aria-label="([^"]*)">', imp)
+    assert edge.groups() == ("#x-toy-alpha-implies-beta--sum-alpha", "Alpha implies Beta (by two theorems together)")
+    assert "a dashed arrow" in imp
     page = (res.out / "theorems" / "sum-alpha.html").read_text(encoding="utf-8")
     assert "Combinations it rules out" in page and "studies/toy.html#x-toy-alpha-implies-beta--sum-alpha" in page
     # with a theorem of the chain unformalised, the entry (and what it rules out) is expected
     chain2 = ImpossibleCombination(chain.literals, ("alpha-implies-beta", "sum-gamma"))
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [chain2]))
     res = build_site(tmp_path / "site2", content, with_sources=False)
-    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "impossible")
+    imp = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
     assert "expected, not yet formalised" in imp and "(awaiting theorem “Sum gamma”)" in imp
+    assert '<a class="dag-edge dag-chain dag-pending" href="#x-toy-alpha-implies-beta--sum-gamma"' in imp
     assert {r for _, r, d, _ in res.exclusions.rows_expected if d == "refuted"} == {"100", "101"}
     # entries that do not rule out exactly the impossible combinations fail the build
     monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: []))
     with pytest.raises(SiteError, match="contains none of the listed minimal impossible combinations"):
         build_site(tmp_path / "site3", content, with_sources=False)
+
+
+def test_implication_diagram(built):
+    """A study's implications between single properties are drawn as a diagram: one box per
+    property (linking its page), one arrow per implication (linking its theorem), a property in no
+    implication in a row of its own; the text alternative, always in the page, lists every
+    implication under its anchor."""
+    html = (built.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    hier = _section(html, "hierarchy")
+    svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
+    assert '<title id="dag-toy-t">' in svg and '<desc id="dag-toy-d">' in svg
+    nodes = re.findall(r'<a class="(dag-node[^"]*)" href="([^"]*)" aria-label="([^"]*)">', svg)
+    assert nodes == [("dag-node", "../properties/alpha.html", "Alpha"), ("dag-node", "../properties/beta.html", "Beta"),
+                     ("dag-node dag-isolated", "../properties/gamma.html", "Gamma")]
+    edges = re.findall(r'<a class="dag-edge" href="([^"]*)"', svg)
+    assert edges == ["../theorems/alpha-implies-beta.html"]
+    # every link of the diagram resolves (the build's link check), and gamma is named beneath it
+    assert check_site(built.out) == []
+    assert re.search(r'Gamma</a> neither implies nor follows from any single one of the others', hier)
+    # the text alternative: a collapsed list with every implication and its "See it in Lean" link
+    details = re.search(r'<details class="dag-list" id="implications-toy">(.*?)</details>', hier, re.S).group(1)
+    assert re.findall(r'<li id="x-toy-([a-z0-9-]+)"', details) == ["alpha-implies-beta"]
+    assert "See it in Lean" not in svg  # the Lean links are in the list (when the build has them)
+    # the script opens the list when a link lands inside it
+    js = (built.out / "static" / "site.js").read_text(encoding="utf-8")
+    assert "function openTarget()" in js and '"hashchange", openTarget' in js
+
+
+def test_redundant_implication_listed_beneath(tmp_path, monkeypatch):
+    """An implication that follows from those drawn (here: a second proof of the same one) is not
+    drawn again: it is named beneath the diagram as also proved directly, and keeps its anchor."""
+    content = leanify(_copy_fixture(tmp_path))
+    single = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta",))
+    chain = ImpossibleCombination(single.literals, ("alpha-implies-beta", "sum-alpha"))
+    monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, chain]))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    hier = _section((res.out / "studies" / "toy.html").read_text(encoding="utf-8"), "hierarchy")
+    svg = re.search(r'<svg class="dag-svg".*?</svg>', hier, re.S).group(0)
+    assert svg.count('class="dag-line"') == 1 and "dag-chain" not in svg
+    also = re.search(r'<p class="dag-note">Also proved directly.*?</p>', hier, re.S).group(0)
+    assert 'href="#x-toy-alpha-implies-beta--sum-alpha"' in also and "Every space that is alpha is beta" in also
+    assert re.findall(r'<li id="x-toy-([a-z0-9-]+)"', hier) == ["alpha-implies-beta", "alpha-implies-beta--sum-alpha"]
+    assert "(this also follows from the others)" in hier
+    assert check_site(res.out) == []
+
+
+def test_results_with_several_hypotheses(tmp_path, monkeypatch):
+    """A minimal impossible combination with two hypotheses is not an arrow: it is listed as a
+    result, its theorem (or chain) first and the combination it rules out as the consequence."""
+    content = leanify(_copy_fixture(tmp_path), keep=("theorems/sum-gamma.md",))
+    imp = ImpossibleCombination((("alpha", True), ("beta", False), ("gamma", True)), ("alpha-implies-beta", "sum-alpha"))
+    single = ImpossibleCombination((("alpha", True), ("beta", False)), ("alpha-implies-beta",))
+    monkeypatch.setattr(site_build.Site, "impossible_entries", staticmethod(lambda c, s: [single, imp]))
+    res = build_site(tmp_path / "site", content, with_sources=False)
+    html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
+    sec = _section(html, "impossible")
+    assert "Results combining several properties" in sec and "this result rules out" in sec
+    assert "either has a property but lacks one that an arrow of the diagram says it implies" in sec
+    item = re.search(r'<li id="x-toy-alpha-implies-beta--sum-alpha">.*?</li>\s*</ul>', sec, re.S).group(0)
+    assert "Every space that is alpha and gamma is beta, by two theorems together:" in item
+    assert "So no space is alpha and gamma but not beta." in item
+    assert re.findall(r'<li id="x-toy-([a-z0-9-]+)"', _section(html, "hierarchy")) == ["alpha-implies-beta"]
 
 
 def test_space_page_shows_derivations(built):
@@ -975,7 +1050,7 @@ def test_real_chain_in_a_study(tmp_path):
     res = build_site(tmp_path / "site", content, with_sources=False)
     html = (res.out / "studies" / "toy.html").read_text(encoding="utf-8")
     assert _impossible(html) == [sf.CHAIN_KEY]
-    item = re.search(rf'<li id="x-toy-{sf.CHAIN_KEY}">.*?</li>\s*</ul>', _section(html, "impossible"), re.S).group(0)
+    item = re.search(rf'<li id="x-toy-{sf.CHAIN_KEY}">.*?</li>\s*</ul>', _section(html, "hierarchy"), re.S).group(0)
     assert '<ol class="chain">' in item and "two theorems" in item
     assert item.index("theorems/alpha-implies-delta.html") < item.index("theorems/delta-implies-beta.html")
     m = _model(html)
@@ -1290,7 +1365,10 @@ def test_tex_in_names_is_typeset_everywhere(tmp_path):
     # the decide control's embedded model carries the typeset name (the script typesets it on insertion)
     study = page("studies/toy.html")
     # the combinations it rules out name it, typeset, in the generated sentences
-    assert gd in _section(study, "impossible")
+    # (the list beneath the diagram typesets it; the diagram, which cannot hold mathematics, gives
+    # names as plain text)
+    assert gd in _section(study, "hierarchy") and 'aria-label="Alpha implies Gδ-beta"' in _section(study, "hierarchy")
+    assert ">Γ₁-gamma</tspan>" in _section(study, "hierarchy")
     assert "class=\\\"math\\\"" in study.split('class="decide-data"', 1)[1].split("</script>", 1)[0]
     # nothing anywhere shows a dollar sign, a TeX command or a TeX subscript outside mathematics
     for f in out.rglob("*.html"):

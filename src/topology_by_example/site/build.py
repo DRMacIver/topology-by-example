@@ -50,6 +50,9 @@ from ..slices import (ImpossibleCombination, Independent, Open, Refuted, Unresol
                       study_clause)
 from ..content_references import ReferenceContext, RenderedReference, record_references
 from .check import check_site
+from .hierarchy import consequence as hierarchy_consequence
+from .hierarchy import statement as hierarchy_statement
+from .hierarchy import property_overview, study_hierarchy
 from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
 from .publish import Exclusions, classify_row, explained_open, expr_leaves, lean_only, listed_spaces, publishable
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
@@ -2262,6 +2265,27 @@ class Site:
         steps = Markup("").join(Markup("<li>{}</li>").format(self.theorem_ref(t, root)) for t in x.theorems)
         return Markup('ruled out by {} theorems together:<ol class="chain">{}</ol>').format(
             _NUMBER_WORDS.get(len(x.theorems), str(len(x.theorems))), steps)
+
+    def hierarchy(self, sid: str, root: str):
+        """The study's implications between single properties (its diagram) and its other minimal
+        impossible combinations (:mod:`.hierarchy`)."""
+        cache = self.__dict__.setdefault("_hierarchies", {})
+        if (sid, root) not in cache:
+            cache[(sid, root)] = study_hierarchy(self, sid, root)
+        return cache[(sid, root)]
+
+    def property_overview(self, root: str):
+        """The implications between single main properties, for the properties index."""
+        return property_overview(self, [p for _, ps in self.property_groups for p in ps], root)
+
+    def clause_statement_html(self, literals, root: str | None = None) -> Markup:
+        """A minimal impossible combination as the statement ruling it out ("Every space that is A
+        is B")."""
+        return hierarchy_statement(self, literals, root)
+
+    def consequence_html(self, literals) -> Markup:
+        """"no space is A but not B"."""
+        return hierarchy_consequence(self, literals)
 
     def awaiting_html(self, awaiting) -> Markup:
         if not awaiting:
