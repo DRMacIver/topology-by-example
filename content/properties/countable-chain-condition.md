@@ -1,7 +1,6 @@
 ---
 name: Countable chain condition
 aliases: [ccc, Suslin property]
-role: secondary
 cross_ids:
   steen-seebach: countable-chain-condition
   pi-base: P000029

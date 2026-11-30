@@ -15,14 +15,20 @@
     plural: are nonempty
     plural_negation: are empty
   lean: Nonempty X
-  # the empty space has every one of these properties, so a space without one is nonempty
+  # the empty space has every one of these properties but second category, so a space without one
+  # is nonempty; and a space of second category is nonempty, since the empty space is meagre in
+  # itself
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
                ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
                ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
                ~perfectly-normal, ~connected, ~path-connected, ~locally-connected,
                ~locally-path-connected, ~totally-disconnected, ~totally-separated,
-               ~zero-dimensional]
-  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; infer_instance)"
+               ~zero-dimensional, ~limit-point-compact, ~countable-chain-condition, ~discrete,
+               ~functionally-hausdorff, ~semiregular, ~pseudocompact, ~locally-relatively-compact,
+               ~sigma-locally-compact, ~paracompact, ~countably-paracompact, ~hyperconnected,
+               ~ultraconnected, ~strongly-connected, ~totally-path-disconnected,
+               ~extremally-disconnected, ~scattered, ~completely-metrizable, second-category]
+  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nonempty_iff] at hc; subsingleton_space)"
 - id: nontrivial
   forms:
     adjective: nontrivial
@@ -32,11 +38,15 @@
     plural_negation: have at most one point
   lean: Nontrivial X
   # a space with at most one point has every one of these properties, so a space without one has
-  # at least two points
+  # at least two points (second category is not among them: the empty space lacks it)
   implied_by: [~first-countable, ~second-countable, ~separable, ~lindelof, ~metrizable, ~t2, ~compact,
                ~sigma-compact, ~countably-compact, ~sequentially-compact, ~weakly-locally-compact,
                ~t0, ~t1, ~urysohn, ~regular, ~completely-regular, ~normal, ~completely-normal,
                ~perfectly-normal, ~connected, ~path-connected, ~locally-connected,
                ~locally-path-connected, ~totally-disconnected, ~totally-separated,
-               ~zero-dimensional]
-  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; infer_instance)"
+               ~zero-dimensional, ~limit-point-compact, ~countable-chain-condition, ~discrete,
+               ~functionally-hausdorff, ~semiregular, ~pseudocompact, ~locally-relatively-compact,
+               ~sigma-locally-compact, ~paracompact, ~countably-paracompact, ~hyperconnected,
+               ~ultraconnected, ~strongly-connected, ~totally-path-disconnected,
+               ~extremally-disconnected, ~scattered, ~completely-metrizable]
+  implied_by_proof: "fun h ↦ by_contra fun hc ↦ h (by rw [not_nontrivial_iff_subsingleton] at hc; subsingleton_space)"
