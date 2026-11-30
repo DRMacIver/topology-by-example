@@ -1,0 +1,25 @@
+---
+name: A product with a nonempty discrete second factor is paracompact iff the first factor is
+kind: transfer
+operator: product
+clauses:
+  - [~arg2.discrete, ~arg1.paracompact, result.paracompact]
+  - [~arg2.discrete, ~result.paracompact, arg1.paracompact]
+conditions: [arg2.nonempty]
+status: lean
+lean: TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_right
+lean_proof: "⟨fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_right.2, fun _ ↦ TopologyByExample.paracompactSpace_prod_iff_of_discreteTopology_right.1⟩"
+---
+## Statement
+
+If $D$ is [discrete](../properties/discrete.md) and nonempty, then $X \times D$ is [paracompact](../properties/paracompact.md) if and only if $X$ is.
+
+## Proof
+
+For $d \in D$ let $S_d = X \times \{d\}$. Since $\{d\}$ is open and closed in the [discrete](../properties/discrete.md) space $D$, each $S_d$ is open and closed in $X \times D$, and $x \mapsto (x, d)$ is a homeomorphism of $X$ onto $S_d$. The sets $S_d$ are pairwise disjoint and cover $X \times D$. For $W \subseteq X \times D$ and $d \in D$ write $W_d = \{x \in X : (x, d) \in W\}$, so that $W = \bigcup_{d} W_d \times \{d\}$. Then $W$ is open (closed) in $X \times D$ if and only if every $W_d$ is open (closed) in $X$: the open boxes $A \times \{d\}$ form a base of $X \times D$, and the complement of $W$ has the traces $X \setminus W_d$. Since $S_d$ is open and closed, the closure of $W$ meets $S_d$ in the closure of $W \cap S_d$, so $(\overline{W})_d = \overline{W_d}$, and likewise $(\operatorname{int} W)_d = \operatorname{int} W_d$.
+
+*If $X$ is paracompact.* Let $\mathcal{W}$ be an open cover of $X \times D$. For each $d$ the traces $W_d$, $W \in \mathcal{W}$, are an open cover of $X$; choose a locally finite open cover $\mathcal{V}_d$ of $X$ refining it. The family of the sets $V \times \{d\}$ with $d \in D$ and $V \in \mathcal{V}_d$ consists of open sets and covers $X \times D$. It refines $\mathcal{W}$: if $V \subseteq W_d$, then $V \times \{d\} \subseteq W$. It is locally finite: a point $(x, d)$ has the neighbourhood $N \times \{d\}$, where $N$ is a neighbourhood of $x$ meeting only finitely many members of $\mathcal{V}_d$, and this neighbourhood meets only the sets $V \times \{d\}$ for those members, since it lies in $S_d$.
+
+*If $X \times D$ is paracompact.* Fix $d_0 \in D$; it exists because $D$ is nonempty. Let $\mathcal{U}$ be an open cover of $X$. The sets $U \times D$, $U \in \mathcal{U}$, are an open cover of $X \times D$; let $\mathcal{V}$ be a locally finite open cover of $X \times D$ refining it. The traces $V_{d_0}$, $V \in \mathcal{V}$, are open, cover $X$, and refine $\mathcal{U}$, since $V \subseteq U \times D$ gives $V_{d_0} \subseteq U$. They are locally finite: if $N$ is a neighbourhood of $(x, d_0)$ meeting only finitely many members of $\mathcal{V}$, then $N_{d_0}$ is a neighbourhood of $x$ meeting only the traces of those members. $\blacksquare$
+
+The first direction holds for empty $D$ as well; the second needs $D$ nonempty, since $X \times \emptyset$ is empty, and so paracompact, whatever $X$ is.
