@@ -6,7 +6,7 @@ lean:
   type: TopologyByExample.Mysior
   module: TopologyByExample.Spaces.Mysior
 references:
-  - {source: mysior-1981, locator: "the whole paper", note: "where the space known as Mysior's space was constructed"}
+  - {source: mysior-1981, locator: "p. 652, second paragraph", note: "construction of the space"}
 forms:
   subject: Mysior's space
 ---

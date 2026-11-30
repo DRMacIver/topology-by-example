@@ -2,6 +2,8 @@
 value: false
 status: lean
 lean: TopologyByExample.Mysior.not_completelyRegularSpace
+references:
+  - {source: mysior-1981, locator: "p. 652, fourth paragraph", note: "source of this proof"}
 ---
 Let $K = \{(x, 0) : x \le 0\}$. It is closed: a point $(z, 0)$ with $z > 0$ has
 the neighbourhood $W_z$, whose only point on the base line is $(z, 0)$; the

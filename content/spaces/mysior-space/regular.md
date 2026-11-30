@@ -2,6 +2,8 @@
 value: true
 status: lean
 lean: TopologyByExample.Mysior.instRegularSpace
+references:
+  - {source: mysior-1981, locator: "p. 652, third paragraph", note: "source of this proof, given there in outline"}
 ---
 ## Proof
 

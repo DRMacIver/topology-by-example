@@ -84,7 +84,9 @@ while each wedge is compact.
 ## References
 
 * A. Mysior, *A regular space which is not completely regular*, Proc. Amer. Math. Soc. 81
-  (1981), 652–653.
+  (1981), no. 4, 652–653, doi:10.1090/S0002-9939-1981-0601748-4. The space here is the one
+  constructed there (with `infty` for the extra point), and the proofs of regularity and of the
+  failure of complete regularity follow the paper's argument.
 
 ## Tags
 
