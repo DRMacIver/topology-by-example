@@ -117,4 +117,20 @@ The diagonal-copy argument uses the actual all-pairs definition, including repea
 
 The standalone module builds without warnings. An import check synthesizes the semiregularity instance, and an axiom audit of the two regular-open theorems reports only `propext`, `Classical.choice` and `Quot.sound`. The staged validator now reports only three unresolved properties (countable metacompactness, metacompactness and local connectedness) and the expected Wip notice: 54 of 57 main properties are settled. Full integration and clean global verification remain outstanding, and the source discrepancy remains separate from this all-pairs alternative.
 
+## Seventh parcel: failure of local connectedness
+
+`Wip/MisraLimitLocalConnectedness.lean` proves that the all-pairs limit is not locally connected. It first proves that tail extension preserves binary unions and composes across intermediate stages. An eventual-trace equality lemma shows that restarting a canonical extension at a later stage gives the same limit set.
+
+Take the canonical extension O of the whole initial stage and an initial point x. Any open neighbourhood C of x inside O meets a fresh point y at the next stage. The attachment theorem gives a clopen separator W of y from x in that stage. Intersect the trace of O with W and its complement, and extend both parts by tails. Their extensions are disjoint open sets whose union is O; each meets C. Hence C is not preconnected. The existing local-connectedness neighbourhood basis would supply such a connected open C, giving the contradiction.
+
+### Separate mathematical and exposition check
+
+No singleton is assumed open in the limit. The fresh point comes from the diagonal attached copy and the actual preimage of C. A point outside the old-stage image has a non-apex representative, so the attachment separator theorem applies; this step does not assume that arbitrary whole copies embed. The two extensions partition O because both binary unions and restart compatibility are formally proved. Their traces retain x and y on opposite sides, and both points remain in C. The argument proves failure at every initial point; a single explicitly chosen apex suffices to refute local connectedness. The property page states this neighbourhood obstruction without claiming total disconnectedness of O or any stronger unproved assertion.
+
+The standalone module builds without warnings. A separate import checks the negative local-connectedness declaration, whose axiom audit reports only `propext`, `Classical.choice` and `Quot.sound`. The staged records now settle 55 of 57 main properties. Only metacompactness and countable metacompactness remain, followed by the integration gates.
+
+### Next covering argument to test (not yet a theorem)
+
+A possible proof of metacompactness is to choose point-finite open refinements separately on the initial stage and on the fresh part of each later stage. Extend each chosen set canonically to the limit and intersect it with its assigned member of the original limit cover. This preserves its trace at its birth stage. Tail extension should preserve point finiteness: a fresh point can belong only to sets associated with one of its two attachment endpoints. A point represented at stage m lies in no sets born after m, and only finitely many birth stages precede m. For the fresh-part refinements, the non-apex part of each copy splits into row neighbourhoods; each row is a closed subspace of the already metacompact E₀. The needed embedding and disjointness facts for those row copies still require formal proof. This is an approach, not evidence for either remaining property value.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
