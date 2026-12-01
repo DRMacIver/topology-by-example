@@ -31,3 +31,6 @@
   name: Extreme connectedness and disconnectedness
   properties: [hyperconnected, ultraconnected, strongly-connected, totally-path-disconnected, scattered,
                extremally-disconnected, discrete, biconnected, has-dispersion-point]
+- id: cardinality
+  name: Cardinality
+  properties: [cardinality-less-than-c, cardinality-c, cardinality-at-most-2-to-c]

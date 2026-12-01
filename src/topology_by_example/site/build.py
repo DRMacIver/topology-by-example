@@ -1924,6 +1924,33 @@ class Site:
                           ).format(value, glyph, word)
         return Markup('<span class="val val-{}"><span aria-hidden="true">{}</span> {}</span>').format(value, glyph, word)
 
+    def conditional_proof_html(self, sid, pid, axioms, root):
+        """The complete existing derivation of one conditional value, with proof links."""
+        from ..content import space_row
+
+        def proof(space, prop, seen):
+            key = (space, prop)
+            if key in seen:
+                raise SiteError(f"cyclic conditional proof: {space}/{prop}")
+            d = space_row(self.c, space, axioms).derivations[prop]
+            assertion = Markup("{} {}").format(self.arg_subject_link(space, root),
+                self.predicate(prop, d.value, subject=""))
+            if d.asserted:
+                link = Markup('<a href="{}{}">the proof</a>').format(
+                    root, self.href("space", space, "p-" + prop))
+                return Markup("{} ({})").format(assertion, link)
+            steps = [Markup("<li>{}</li>").format(proof(subj, p, seen | {key}))
+                     for subj, p, _ in dict.fromkeys(d.premises)]
+            branch_cell = Cell(space, prop, "true" if d.value else "false", d.status,
+                               d, False, {}, [])
+            for subj, cid in self.step_conditions(branch_cell):
+                steps.append(Markup("<li>{}</li>").format(
+                    self.condition_html(subj, cid, self.arg_subject_link(subj, root))))
+            return Markup('{} by “{}”<ul>{}</ul>').format(assertion,
+                self.link("theorem", d.theorem, root), Markup("").join(steps))
+
+        return proof(sid, pid, set())
+
     @staticmethod
     def how_word(cell: Cell) -> str:
         """Reader-facing wording for how a cell is known (the data model's asserted/derived)."""
@@ -2015,6 +2042,15 @@ class Site:
                         self._lean_target(v.lean, ("value", f"{sid}/{pid}"), f"spaces/{sid}/{pid}"),
                         self.predicate(pid, v.bool_value is not False, subject=self.space_subject(sid, initial=True)),
                         self.href("space", sid, f"p-{pid}"))
+            from ..content import derived_cases
+            for pid in c.properties:
+                for k, cs in enumerate(derived_cases(c, sid, pid), start=1):
+                    if cs.status == "lean":
+                        key = f"{sid}/{pid}/{cs.axioms[0]}"
+                        add(("derived-case", key), self._lean_target(None, ("derived-case", key),
+                            f"derived case {key}"), self.predicate(pid, cs.value,
+                            subject=self.space_subject(sid, initial=True)),
+                            self.href("space", sid, f"p-{pid}"))
             for r in sp.results.values():
                 if r.status == "lean":
                     add(("result", r.key), self._lean_target(r.lean, ("result", r.key), f"spaces/{r.key}"),
@@ -2743,6 +2779,9 @@ class Site:
             "consistency": [r for r in self.c.consistency if mentions(r.axioms)],
         }
         # the places listed above, so that the prose citations of the axiom do not repeat them
+        from ..content import derived_cases
+        out["values"] += [(sid, pid) for sid in self.space_order for pid in self.c.properties
+                          if any(mentions(cs.axioms) for cs in derived_cases(self.c, sid, pid))]
         listed = ([self.href("problem", p) for p in out["problems"]] + [self.href("theorem", t) for t in out["theorems"]]
                   + [self.href("slice", x) for x in out["slices"]]
                   + [self.href("theorem", t) for t in out["relations"]]

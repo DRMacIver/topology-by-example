@@ -106,6 +106,8 @@ set_option linter.style.longLine false
 -- The conditions on a family's parameters are bound by name (`h_<condition>`), so that proofs can
 -- refer to them, whether or not a given proof does.
 set_option linter.unusedVariables false
+-- This validation-only module intentionally exports no named declarations.
+set_option linter.privateModule false
 
 universe u v
 
@@ -151,6 +153,10 @@ def _proof(lean: str, lean_proof: str | None) -> str:
     return "inferInstance" if lean == "instance" else lean
 
 
+def _axiom_binders(c: Content, t: Theorem) -> list[str]:
+    return [f"(a{i} : {axiom_statement(c, a)})" for i, a in enumerate(t.axioms, 1)]
+
+
 def _space_binders(vars_: list[str]) -> list[str]:
     return [f"({' '.join(vars_)} : Type u)"] + [f"[TopologicalSpace {v}]" for v in vars_]
 
@@ -168,13 +174,14 @@ def _condition_binders(c: Content, t: Theorem, term: dict) -> list[str]:
 def _implication(c: Content, t: Theorem) -> list[str]:
     hyps = [_binder(c, p, v, "X", i) for i, (p, v) in enumerate(t.hypotheses, start=1)]
     hyps += _condition_binders(c, t, {None: "X"})
-    binders = _space_binders(["X"]) + hyps
+    binders = _axiom_binders(c, t) + _space_binders(["X"]) + hyps
     concl = "False" if t.conclusion is None else _lit(c, *t.conclusion, "X")
     proof = _proof(t.lean, t.lean_proof)
     if t.lean_proof is None and t.lean != "instance":
         # A named declaration takes the class hypotheses by instance search and the others, in
         # order, as explicit arguments.
-        explicit = [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")]
+        explicit = [f"a{i}" for i in range(1, len(t.axioms) + 1)] + [
+            b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")]
         proof = " ".join([proof] + explicit)
     return [f"example {' '.join(binders)} :", f"    {concl} :=", f"    {proof}"]
 
@@ -191,8 +198,10 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
     vars_ = list(ARG_VARS[: op.arity])
     result = op.lean.format(**{f"arg{i}": v for i, v in enumerate(vars_, start=1)})
     term = {"result": result, **{f"arg{i}": v for i, v in enumerate(vars_, start=1)}}
-    binders = _space_binders(vars_) + _condition_binders(c, t, term)
+    binders = _axiom_binders(c, t) + _space_binders(vars_) + _condition_binders(c, t, term)
     proof = _proof(t.lean, t.lean_proof)
+    if t.axioms and t.lean_proof is None and t.lean != "instance":
+        proof += " " + " ".join(f"a{i}" for i in range(1, len(t.axioms) + 1))
     if t.rule == "iff-all":
         p = t.rule_property
         rhs = " ∧ ".join(f"({_expr(c, p, v)})" for v in vars_)
@@ -203,8 +212,9 @@ def _transfer(c: Content, t: Theorem) -> list[str]:
             hyps = [_binder(c, p, True, v, i) for i, v in enumerate(vars_, start=1)]
             fwd = _proof(t.forward_lean, None)
             if t.forward_lean != "instance":
-                fwd = " ".join([fwd] + [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")])
-            out += ["", f"example {' '.join(_space_binders(vars_) + hyps)} :", f"    {_expr(c, p, term['result'])} :=",
+                fwd = " ".join([fwd] + [f'a{i}' for i in range(1,len(t.axioms)+1)] +
+                                [b[1:].split(" :", 1)[0] for b in hyps if b.startswith("(")])
+            out += ["", f"example {' '.join(_axiom_binders(c, t) + _space_binders(vars_) + hyps)} :", f"    {_expr(c, p, term['result'])} :=",
                     f"    {fwd}"]
         return out
     if t.rule == "all-implies":
@@ -656,6 +666,8 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             lines.append(f"example : {e} :=")
             lines.append(f"    {_proof(sc.lean, sc.lean_proof)}")
 
+    from .conditional_lean import render_derived_cases
+    lines += render_derived_cases(c)
     lines += ["", "end TopologyByExample.Generated.ContentCheck", ""]
     return "\n".join(lines)
 

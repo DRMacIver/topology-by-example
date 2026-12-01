@@ -407,6 +407,9 @@ def _subject(label: str) -> tuple[str, str] | None:
     fv = _FAMILY_VALUE_LABEL.match(label)
     if fv:
         return ("family-value", fv.group(1))
+    derived = re.match(r"^-- Derived case of ([a-z0-9-]+/[a-z0-9-]+) under (~?[a-z0-9-]+):", label)
+    if derived:
+        return ("derived-case", derived.group(1) + "/" + derived.group(2))
     k = _CASE_LABEL.match(label)
     if k:
         return ("case", f"{k.group(2)}/{k.group(1)}")

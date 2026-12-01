@@ -35,6 +35,7 @@ def leanify(root: Path, keep: tuple[str, ...] = ()) -> Path:
         text = f.read_text()
         if rel.startswith("spaces/") and rel.endswith("/index.md"):
             text = text.replace("lean: null", "lean: {type: Toy, module: Toy}")
+            text = re.sub(r"status: (proved|claimed)\}", "status: lean, lean: Toy.decl}", text)
         elif rel not in keep:
             text = re.sub(r"^status: (proved|claimed)$", "status: lean\nlean: Toy.decl", text, flags=re.M)
             # the cases of an independent value

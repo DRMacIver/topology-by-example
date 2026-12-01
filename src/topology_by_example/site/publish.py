@@ -23,7 +23,7 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass, field
 
-from ..content import Content, Expr, evaluate, space_row
+from ..content import Content, Expr, derived_cases, evaluate, space_row
 from ..slices import Independent, Open, Refuted, Unresolved, Witness
 
 
@@ -61,7 +61,8 @@ def lean_only(c: Content) -> Content:
     spaces = {
         sid: dataclasses.replace(sp, values={p: v for p, v in sp.values.items()
                                              if v.status == "lean" or explained_open(v)},
-                                 results={r: x for r, x in sp.results.items() if x.status == "lean"})
+                                 results={r: x for r, x in sp.results.items() if x.status == "lean"},
+                                 conditions={k: sc for k, sc in sp.conditions.items() if sc.status == "lean"})
         for sid, sp in c.spaces.items()
     }
     theorems = {tid: t for tid, t in c.theorems.items() if t.status == "lean"}
@@ -154,6 +155,8 @@ def listed_spaces(pub: Content, order: list[str]) -> tuple[list[str], list[tuple
         row = space_row(pub, sid)
         missing = [p for p in pub.main_properties
                    if p not in row.derivations
+                   and not ((cases := derived_cases(pub, sid, p))
+                            and all(cs.status == "lean" for cs in cases))
                    and not (p in sp.values and (sp.values[p].value == "independent" or explained_open(sp.values[p])))]
         if missing:
             excluded.append((sid, "not Lean-verified on " + ", ".join(missing)))

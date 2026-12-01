@@ -614,6 +614,28 @@ product of the rationals and discrete reals, by fixing the rational coordinate.
 Both negative countable-extent values are integrated after independent review,
 a warning-free Lean build, content validation and 104 content tests.
 
+## Cardinality columns promoted
+
+The three remaining cardinality predicates are now main properties. The grid
+has 203 spaces and 55 main properties: 11,165 cells, including 55 independent
+cells with both branches Lean-verified and the same five recorded open cells.
+All three cardinality columns are settled throughout the current spaces.
+The 27 new source differences explain the book's varying-cardinality families
+versus the particular spaces considered here; there are 67 pinned differences.
+
+Conditional consequences remain derived. The engine discovers complementary
+consistent axiom branches, retains their proof trees, generates Lean checks
+for them and publishes their assumptions and derivations. Private polymorphic
+rule helpers avoid replaying instance search at concrete types. Unverified side
+conditions are excluded from publishing. Three redundant cardinality records
+were removed after checking that their consequences are still derived.
+
+Independent review and compiled synthetic cases cover nested constructions,
+axiom contraposition, family witnesses and universe compatibility. A 40-rule
+Lean stress sample and the integrated warning-free build passed. All 220
+selected content, source-data, generator and site tests passed. The full-suite
+and clean-build checkpoint remains to be run before publishing these changes.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.
