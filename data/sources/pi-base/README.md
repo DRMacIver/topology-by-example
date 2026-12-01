@@ -89,6 +89,14 @@ when the clone is at the recorded commit).
   follow the explicitly cited book examples. The positive-level construction
   is also given by Tzannes (1994), p. 556.
 
+- **S000105, P000016, compactness of Helly space.** The proof bounds the
+  uniform distance from a nonmonotone function to every nondecreasing
+  function. This establishes closedness for uniform convergence. For the
+  product topology used in the definition, take $s<t$ with $f(s)>f(t)$.
+  The cylinder $\{g:g(s)>c>g(t)\}$, for $f(t)<c<f(s)$, is an open
+  neighbourhood of $f$ disjoint from Helly space. The asserted compactness
+  follows from this product-topology argument.
+
 ## Upstream contributions
 
 pi-Base's AI policy (CONTRIBUTING.md) requires PRs to disclose AI use, and
