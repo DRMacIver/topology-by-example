@@ -1752,3 +1752,14 @@ def test_square_and_transfers_by_property(tmp_path):
     assert [sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha")] == \
         sorted(sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha"))
     assert check_site(res.out) == []
+
+
+def test_constructed_space_displays_inherited_assumptions(tmp_path):
+    content = _with_open_problem(tmp_path)
+    index = content / 'spaces' / 'pair' / 'index.md'
+    index.write_text(index.read_text().replace('args: [s110, s001]', 'args: [s110, s001ch]'))
+    res = build_site(tmp_path / 'site', content, with_sources=False)
+    html = (res.out / 'spaces' / 'pair.html').read_text()
+    assert '<dt>Assumes</dt>' in html
+    assert 'href="../axioms/ch.html"' in html
+    assert check_site(res.out) == []

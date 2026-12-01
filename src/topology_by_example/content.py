@@ -2369,6 +2369,28 @@ def _combine(subject: str, own: Mapping, args: Sequence[Row], operator: str | No
     return row
 
 
+def space_requirements(c: Content, sid: str) -> tuple[str, ...]:
+    """A construction needs its own axioms and those of every argument.
+
+    These assumptions govern availability of the space, not global deduction.
+    Traverse afresh so staged overlays and edited synthetic fixtures stay valid.
+    """
+    requirements: set[str] = set()
+    seen: set[str] = set()
+
+    def visit(name: str) -> None:
+        if name in seen or name not in c.spaces:
+            return
+        seen.add(name)
+        space = c.spaces[name]
+        requirements.update(space.requires)
+        for arg in space.args:
+            visit(arg)
+
+    visit(sid)
+    return tuple(sorted(requirements))
+
+
 def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[str, ...] = (),
               induced: bool = True) -> Row:
     """The full derived row of a space under the axiom literals ``axioms`` (and what Lean-verified
@@ -2380,13 +2402,17 @@ def space_row(c: Content, sid: str, axioms: Iterable[str] = (), _stack: tuple[st
     those of a characterisation that lists the space itself; ``induced=False`` gives the row from
     the content's own implications and transfer theorems only, from which the induced clauses are
     computed (so there is no circularity)."""
-    axioms = tuple(sorted(axiom_closure(c, axioms)))
+    axioms = tuple(sorted(axiom_closure(c, (*axioms, *space_requirements(c, sid)))))
     cache = c._rows
     key = (sid, axioms, induced)
     if key in cache:
         return cache[key]
     if sid in _stack:
         raise ValueError("construction cycle: " + " -> ".join(_stack + (sid,)))
+    if any("~" + a in axioms for a in axioms if not a.startswith("~")):
+        row = Row(sid, contradictions=["construction requirements contradict the supplied axioms"])
+        cache[key] = row
+        return row
     sp = c.spaces[sid]
     args = [space_row(c, a, axioms, _stack + (sid,), induced) for a in sp.args if a in c.spaces]
     row = _combine(sid, _asserted_facts(sp, axioms, c), args, sp.operator, c, axioms, induced)
@@ -2468,7 +2494,7 @@ def induced_clauses(c: Content) -> list[InducedClause]:
     out: list[InducedClause] = []
     for t in list(c.theorems.values()):
         if t.kind != "characterisation" or t.status not in STATUS_RANK or not t.spaces \
-                or any(s not in c.spaces for s in t.spaces):
+                or any(s not in c.spaces or space_requirements(c, s) for s in t.spaces):
             continue
         try:
             rows = characterisation_rows(c, t)
@@ -2564,13 +2590,22 @@ def evaluate(c: Content, e: Expr, axioms: Iterable[str] = ()) -> Row:
     a new or replaced Content starts with a fresh cache."""
     if isinstance(e, str):
         return space_row(c, e, axioms)
-    axioms = tuple(sorted(axiom_closure(c, axioms)))
+    def requirements(expr):
+        if isinstance(expr, str):
+            return set(space_requirements(c, expr))
+        return set().union(*(requirements(arg) for arg in expr[1]))
+
+    axioms = tuple(sorted(axiom_closure(c, set(axioms) | requirements(e))))
     subject = expr_str(e)
     key = (subject, axioms, "expression")
     if key in c._rows:
         return c._rows[key]
     op, args = e
     rows = [evaluate(c, a, axioms) for a in args]
+    if any(r.contradictions for r in rows):
+        row = Row(subject, contradictions=[message for r in rows for message in r.contradictions])
+        c._rows[key] = row
+        return row
     # Give each argument occurrence its own subject, so that sum(x, x) has two arguments.
     renamed = []
     for i, r in enumerate(rows, start=1):
@@ -3139,12 +3174,13 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
             problems.append(f"{rel(t.path)}: the axioms {', '.join(t.axioms)} are not known to be jointly consistent "
                             f"(record it in content/{CONSISTENCY_FILE})")
     for sid, sp in c.spaces.items():
-        if sp.requires and not consistency_covered(c, sp.requires):
-            problems.append(f"{rel(sp.path)}: the axioms {', '.join(sp.requires)} are not known to be jointly "
+        requirements = space_requirements(c, sid)
+        if requirements and not consistency_covered(c, requirements):
+            problems.append(f"{rel(sp.path)}: the axioms {', '.join(requirements)} are not known to be jointly "
                             f"consistent (record it in content/{CONSISTENCY_FILE})")
         for pid, v in sp.values.items():
             for cs in v.cases:
-                if not consistency_covered(c, cs.axioms):
+                if not consistency_covered(c, (*requirements, *cs.axioms)):
                     problems.append(f"{rel(v.path)}: the case axioms {', '.join(cs.axioms) or '(none)'} are not known "
                                     f"to be jointly consistent")
 
@@ -3341,6 +3377,11 @@ def characterisation_problems(c: Content, t: Theorem, where: str) -> list[str]:
         out.append(f"{where}: unknown space {s!r}")
     if missing or any(p not in c.properties for p in props):
         return out
+    conditional = [sid for sid in t.spaces if space_requirements(c, sid)]
+    if conditional:
+        out.append(f"{where}: characterisations with conditional-existence witnesses are not supported: "
+                   + ", ".join(conditional))
+        return out
     for s in t.spaces:
         if t.status == "lean" and c.spaces[s].lean is None:
             out.append(f"{where}: status lean, but the listed space {s} has no Lean type")
@@ -3452,7 +3493,7 @@ def axiom_uses(c: Content, aid: str) -> dict[str, list]:
 
     return {
         "theorems": sorted(t.id for t in c.theorems.values() if mentions(t.axioms)),
-        "spaces": sorted(s for s, sp in c.spaces.items() if mentions(sp.requires)),
+        "spaces": sorted(s for s in c.spaces if mentions(space_requirements(c, s))),
         "values": sorted((s, p) for s, sp in c.spaces.items() for p, v in sp.values.items()
                          if any(mentions(cs.axioms) for cs in v.cases)),
         "results": sorted((s, r) for s, sp in c.spaces.items() for r, x in sp.results.items() if mentions(x.axioms)),
