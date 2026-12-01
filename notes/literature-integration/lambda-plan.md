@@ -50,12 +50,24 @@ For the zero-set obstruction, extend n ↦ 1/(n+1) to a continuous h:Λ→[0,1] 
 
 The separate mathematical review checked the use of closed compact interval images and density in the openness proof, the nonempty countable intersection in the Gδ image argument, and positivity of the reciprocal denominator at both natural and nonnatural points. The module builds without warnings and passes environment lint. All four principal declarations use only the standard three axioms. These results remain staged with the rest of S03.
 
+## Remainder and local-compactness checkpoint
+
+`Wip/LambdaRemainder.lean` proves the real Stone–Čech remainder is a zero-set: the real image is open and is a countable union of compact interval images, so its complement is compact Gδ. The compact-Gδ Urysohn theorem gives a function equal to one exactly there; subtraction from one gives the zero-set representation. Pulling back along the ambient inclusion gives the zero-set Λ minus ℝ. The openness argument for the real line was factored into a lemma for any dense embedded real line in a Hausdorff space, so the existing proof for Λ and the ambient proof for βℝ use the same argument.
+
+The deleted natural-number remainder is the intersection of its closed hull with βℝ minus ℝ, hence is closed. Consequently Λ embeds as an open subspace of βℝ and is locally compact.
+
+`Wip/LambdaRemainderDensity.lean` proves that the ambient closure of Λ minus ℝ is exactly βℝ minus ℝ. Inside an arbitrary ambient neighbourhood of a remainder point, choose a smaller open set whose closure stays in that neighbourhood. The Stone–Čech images of nonnatural real points are dense. Avoiding successive compact interval images therefore supplies a sequence of nonnatural points in the smaller open set with absolute values greater than their indices. Its range is closed in ℝ by the no-convergent-subsequence criterion. Its compact hull avoids the natural-number hull and stays within the original neighbourhood. This hull must contain a nonreal point: otherwise its compact pullback to ℝ would equal the closed sequence range, contradicting the unbounded absolute values. The selected nonreal point survives the deletion and proves the density assertion.
+
+The separate mathematical review checked that all closures in the last argument are ambient Stone–Čech closures except for the explicitly stated closed sequence range, that the smaller open set is shrunk before taking the hull, and that unboundedness is used to force a nonreal hull point. In particular, density of the real line alone is not asserted to imply density of the retained remainder. The three affected standalone modules build without warnings and pass environment lint; the main declarations use only the standard three axioms, and the local-compactness instance synthesizes.
+
+An exploratory implication calculation, using only the proved T₂, complete regularity, connectedness, separability, local compactness and pseudocompactness and the proved failures of normality, countable compactness and realcompactness, resolves 45 of the 57 main properties without contradiction. The remaining properties are: arc connectedness, biconnectedness, cardinality equal to the continuum, countable metacompactness, countable paracompactness, first countability, having a dispersion point, local arc connectedness, local connectedness, local path connectedness, path connectedness and total path disconnectedness. This is a proof queue, not a generated database verification or a set of inferred answers to those questions.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
 2. Completed: pseudocompactness, including the closed-sequence extraction, disjoint-hull separation and compactness contradiction described above.
 3. Completed: nonnormality and non-realcompactness, with the required T₁ hypotheses supplied by the established Hausdorff structure.
-4. The closed Gδ/non-zero-set contrast for ℕ is now proved. The remaining §6P statement is density of Λ minus ℝ in βℝ minus ℝ, together with its zero-set description in Λ. Failure of C-embeddedness, C*-embeddedness and βΛ ≃ βℝ are also proved above.
+4. Completed: the closed Gδ/non-zero-set contrast for ℕ, density of Λ minus ℝ in βℝ minus ℝ, and its zero-set description in Λ. Failure of C-embeddedness, C*-embeddedness and βΛ ≃ βℝ are also proved above.
 5. Determine and prove the complete profile on all 57 main properties, including the cardinality, local and path connectedness questions; compare the resulting signatures with the current grid. Do not replace missing proofs with unsupported values or artificial open questions.
 6. Prepare database records and result pages, run the real generated checks on a scratch copy, review the exposition separately, promote the modules, and run all full integration gates and rendered-link checks. No merge, push or deployment is authorized.
 
