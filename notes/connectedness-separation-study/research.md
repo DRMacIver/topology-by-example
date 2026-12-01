@@ -1552,5 +1552,24 @@ space and its generated checks are integrated; the recorded 371 count remains
 the canonical count. Eleven additional main-grid properties remain to be supplied
 beyond the existing implications and anticompactness.
 
+### Covering and local compactness of the fibre attachment
+
+Four further obstructions are verified. The isolated lower singletons form an
+uncountable disjoint open family, ruling out the countable chain condition.
+A compact neighbourhood would be finite by anticompactness; in this T₁ space
+that would make its point isolated. Weak local compactness would therefore
+make the whole space discrete, contradicting the verified failure of T₂.
+The basic open sets with the entire lower layer and one upper point form a
+cover with no countable subcover. Finally, any real function supported on a
+countable lower subset extends continuously by zero on the upper layer.
+Taking unbounded natural-number values on a countably infinite lower subset
+rules out pseudocompactness.
+
+All these declarations build without warnings and pass standard-axiom audits.
+Together with canonical implications, only five main-grid properties remain:
+cardinality-at-most-2-to-c, cardinality-c, cardinality-less-than-c, extremal
+disconnectedness and semiregularity. The cardinal comparisons will be supplied
+for a concrete continuum-sized lower set. Main remains at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

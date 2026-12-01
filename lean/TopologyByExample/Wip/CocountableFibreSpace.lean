@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.LadderSystemSpace
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.OrderIntervals
 
 /-!
 # A scattered space with no countably metacompact refinement property
@@ -117,6 +118,108 @@ instance anticompactSpace : AnticompactSpace (FilterAttachment.Space (attaching 
   refine hyF ⟨x, hxF, ?_⟩
   by_contra hne
   exact hyx ⟨hyt, Ne.symm hne⟩
+
+/-- The uncountably many isolated lower points violate the countable chain condition. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set (FilterAttachment.Space (attaching B))),
+      (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable := by
+  apply not_countableChainCondition_of_pairwise_disjoint
+    (U := fun b : B ↦ {FilterAttachment.Space.lower b})
+  · exact FilterAttachment.isOpen_singleton_lower _
+  · intro b
+    exact singleton_nonempty _
+  · intro b c hbc
+    simpa using hbc
+
+/-- A compact neighbourhood would be finite and force every point to be isolated. -/
+theorem not_weaklyLocallyCompactSpace :
+    ¬ WeaklyLocallyCompactSpace (FilterAttachment.Space (attaching B)) := by
+  intro h
+  let := h
+  have hd : DiscreteTopology (FilterAttachment.Space (attaching B)) :=
+    discreteTopology_iff_isOpen_singleton.mpr fun x ↦ by
+      obtain ⟨s, hs, hx⟩ := exists_compact_mem_nhds x
+      exact isOpen_singleton_of_finite_mem_nhds x hx
+        (AnticompactSpace.finite_of_isCompact s hs)
+  exact not_t2Space B inferInstance
+
+/-- The upper layer has uncountably many points. -/
+theorem uncountable_functions : Uncountable (B → ℕ) := by
+  classical
+  let e : B → (B → ℕ) := fun b c ↦ if c = b then 1 else 0
+  have he : Function.Injective e := by
+    intro b c h
+    have hh := congrFun h b
+    by_contra hbc
+    simp [e, hbc] at hh
+  exact he.uncountable
+
+/-- The open cover with one upper point per member has no countable subcover. -/
+theorem not_lindelofSpace : ¬ LindelofSpace (FilterAttachment.Space (attaching B)) := by
+  intro h
+  let := h
+  let := uncountable_functions B
+  let U : (B → ℕ) → Set (FilterAttachment.Space (attaching B)) :=
+    fun i ↦ FilterAttachment.basic (attaching B) i univ
+  have ho (i : B → ℕ) : IsOpen (U i) := FilterAttachment.isOpen_basic _ _ Filter.univ_mem
+  have hc : univ ⊆ ⋃ i, U i := by
+    intro x _
+    cases x with
+    | lower b => exact mem_iUnion.mpr ⟨fun _ ↦ 0, Or.inl ⟨b, mem_univ _, rfl⟩⟩
+    | upper i => exact mem_iUnion.mpr ⟨i, Or.inr rfl⟩
+  obtain ⟨s, hs, hcover⟩ := isLindelof_univ.elim_countable_subcover U ho hc
+  have hall : s = univ := by
+    apply eq_univ_of_forall
+    intro i
+    obtain ⟨j, hj, hij⟩ := mem_iUnion₂.mp (hcover (mem_univ (FilterAttachment.Space.upper i)))
+    have he : i = j := by simpa [U, FilterAttachment.basic] using hij
+    exact he.symm ▸ hj
+  rw [hall] at hs
+  exact Set.not_countable_univ hs
+
+/-- Extend a lower-layer function by zero on the upper layer. -/
+def extendLower (f : B → ℝ) : FilterAttachment.Space (attaching B) → ℝ
+  | .lower b => f b
+  | .upper _ => 0
+
+/-- A function supported on countably many isolated points extends continuously by zero. -/
+theorem continuous_extendLower {f : B → ℝ} (hf : {b | f b ≠ 0}.Countable) :
+    Continuous (extendLower B f) := by
+  apply continuous_def.mpr
+  intro V _ i hi
+  have hzero : (0 : ℝ) ∈ V := hi
+  apply Filter.mem_of_superset (Filter.mem_inf_of_left
+    (Filter.mem_cocountable.mpr (show ({b | f b ≠ 0}ᶜ)ᶜ.Countable from by
+      simpa using hf)))
+  intro b hb
+  have he : f b = 0 := by simpa using hb
+  change f b ∈ V
+  rwa [he]
+
+/-- An unbounded function supported on a countable lower subset rules out pseudocompactness. -/
+theorem not_pseudocompactSpace : ¬ PseudocompactSpace (FilterAttachment.Space (attaching B)) := by
+  classical
+  intro h
+  let := h
+  let e : ℕ ↪ B := Infinite.natEmbedding B
+  let f : B → ℝ := Function.extend e (fun n : ℕ ↦ (n : ℝ)) (fun _ ↦ 0)
+  have hf : {b | f b ≠ 0}.Countable := by
+    apply (countable_range e).mono
+    intro b hb
+    by_contra he
+    have hz : f b = 0 := Function.extend_apply' _ _ _ he
+    exact hb hz
+  let g : C(FilterAttachment.Space (attaching B), ℝ) :=
+    ⟨extendLower B f, continuous_extendLower B hf⟩
+  obtain ⟨M, hM⟩ := (PseudocompactSpace.bddAbove_and_bddBelow_range g).1
+  obtain ⟨n, hn⟩ := exists_nat_gt M
+  have hval : g (FilterAttachment.Space.lower (e n)) = (n : ℝ) :=
+    by
+      change Function.extend e (fun n : ℕ ↦ (n : ℝ)) (fun _ ↦ 0) (e n) = (n : ℝ)
+      exact e.injective.extend_apply _ _ n
+  have hle := hM (mem_range_self (FilterAttachment.Space.lower (e n)))
+  rw [hval] at hle
+  exact (not_lt_of_ge hle) hn
 
 /-- Diagonalizing against the lower-layer bound rules out countable metacompactness. -/
 theorem not_countablyMetacompactSpace :
