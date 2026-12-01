@@ -385,5 +385,25 @@ The refreshed depth-one search evaluates 41,659 constructions and retains
 content/inventory tests pass after integration. Main subsequently advanced to
 `8383742` (countable extent); review it at the next boundary.
 
+## Countable-extent integration and path-image reduction
+
+Merge `b795718` integrates main through `48d8610`, including countable-extent
+criteria and the negative values for two discrete product examples. The merged
+library builds with `--wfail`, content validation passes, and all 29 targeted
+content/inventory tests pass. The refreshed inventory remains 1,223 canonical
+candidates, 1,099 combined-source candidates, 259 verified patterns (90 named),
+and 287 source-supported patterns (96 named). The depth-one search again performs
+41,659 evaluations and retains 5,856 witnesses without reaching its cap or a
+fixed point.
+
+Commit `ba206ca` adds checked preparatory lemmas in `Wip/HausdorffPathImage.lean`:
+a path into a Hausdorff space is a quotient map onto its image, that image is
+compact and locally path connected, and arcs in the image lift to the ambient
+space through its inclusion. The module builds with `--wfail`. These lemmas do
+not yet prove arc extraction and do not add canonical implications or witness
+patterns. The remaining step is to construct an injective path in the image;
+local path connectedness alone cannot be substituted for local arc connectedness
+in the existing arc-joining theorem.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
