@@ -497,3 +497,8 @@ public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementComplement
+public import TopologyByExample.Theorems.HausdorffPathImage
+public import TopologyByExample.Theorems.PathLoopErasure
+public import TopologyByExample.Theorems.GapExtension
+public import TopologyByExample.Theorems.PathParameter
+public import TopologyByExample.Theorems.PathToArc

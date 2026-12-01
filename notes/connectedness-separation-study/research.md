@@ -1318,5 +1318,39 @@ The five supporting modules remain under `Wip/`. Their promotion, canonical
 records, separate exposition review and refreshed study inventory are next; no
 numerical change is claimed before that integration. Main is still at `4757139`.
 
+## Canonical arc integration
+
+Promoted the five path-to-arc modules into `Theorems/`, with a general theorem
+page and the global and local implications. A separate prose check compared the
+statement, the compactness and quotient arguments, the separating family and the
+reparametrisation against their declarations. It added an explicit statement that
+the gap extension retains endpoints and stays inside the original image. The
+prose lint required display mathematics to use the site's dollar delimiters.
+Generated checks and content validation pass with 246 spaces and 815 theorems.
+
+The refreshed `after-arcs.json` inventory has **1,087 canonical candidates**,
+down from 1,206, and still 1,082 combined-source candidates. The two implications
+exclude 119 full patterns and resolve ten minimal triples: path versus arc
+connectedness, and their local counterparts, under each of Hausdorff, Urysohn,
+functionally Hausdorff, metrizable and completely metrizable hypotheses.
+The canonical minimal triple frontier is now **178**, while the source-supported
+frontier remains **159**. There are still 370 verified full patterns and 371
+source-supported full patterns. Only five source-theorem exclusions remain;
+they concern scattered metrizable spaces and zero-dimensionality or complete
+metrizability.
+
+`bundle-arcs` has been generated with 370 witnesses and 1,087 candidates. Its
+new numerical certificate is not yet checked; the previous combined Lean bound
+remains 370–1,206 until that check succeeds. The clean `--wfail` build passes
+(19,333 jobs), as do environment lint, generated-file freshness checks and the
+strict site build (1,643 pages). The full Python run finished with 706 passes,
+one optional clone-check skip and two failures: a prose fixture loaded before
+the display-delimiter correction, and witness-only derivation expectations for
+six family members. The new path-to-arc implication supplies shorter
+witness-dependent proofs of seven negative separation/order/metrizability values;
+the values themselves are unchanged. Those exact expectations were updated.
+All 22 content-data tests pass on rerun, including both failed tests. Both new
+numerical certificate modules are still undergoing Lean checking.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

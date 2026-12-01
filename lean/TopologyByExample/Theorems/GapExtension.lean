@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PathLoopErasure
+public import TopologyByExample.Theorems.PathLoopErasure
 
 /-!
 # Extending a map constantly across gaps

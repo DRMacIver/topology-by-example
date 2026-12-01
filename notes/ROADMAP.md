@@ -75,7 +75,10 @@ fan now has its full grid proved and is integrated. Together with its product
 with the indiscrete naturals it raises coverage to 370 patterns and settles
 22 triples, leaving 188 canonical and 159 source-supported
 minimal unresolved triples. Main through `4757139` is integrated; the additional
-spaces leave full-pattern and frontier counts unchanged (102 named patterns). The study remains incomplete.
+spaces leave full-pattern and frontier counts unchanged (102 named patterns).
+The Hausdorff path-to-arc theorem and its local consequence are now integrated,
+reducing canonical candidates to 1,087 and the minimal triple frontier to 178.
+The source-supported frontier remains 159. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

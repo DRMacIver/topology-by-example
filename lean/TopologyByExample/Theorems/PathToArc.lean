@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PathParameter
+public import TopologyByExample.Theorems.PathParameter
 
 /-!
 # Extracting an arc from a Hausdorff path

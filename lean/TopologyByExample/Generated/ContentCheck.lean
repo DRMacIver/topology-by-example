@@ -352,8 +352,10 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
+public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
@@ -413,6 +415,9 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PartitionTopology
 public import TopologyByExample.Theorems.PathDispersion
+public import TopologyByExample.Theorems.PathLoopErasure
+public import TopologyByExample.Theorems.PathParameter
+public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
@@ -5631,6 +5636,17 @@ assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- hausdorff-locally-path-connected-implies-locally-arc-connected: Hausdorff locally path connected spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+-- hausdorff-path-connected-implies-arc-connected: Hausdorff path connected spaces are arc connected
+example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected
+-- hausdorff-path-contains-arc: A Hausdorff path contains an arc between its endpoints
+noncomputable example := @TopologyByExample.PathLoopErasure.path_contains_injective
+assert_standard_axioms TopologyByExample.PathLoopErasure.path_contains_injective
 -- hereditarily-connected-biconnected-implies-finite: Hereditarily connected biconnected spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     Finite X :=

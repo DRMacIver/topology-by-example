@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HausdorffPathImage
+public import TopologyByExample.Theorems.HausdorffPathImage
 
 /-!
 # Closed domains for path loop erasure

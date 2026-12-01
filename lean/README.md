@@ -1277,3 +1277,11 @@ paracompact, second countable and semiregular.
 - `Spaces/ComplementClosureIntervals.lean`: the explicit disjoint open intervals complementary to the closure of the fourteen-set example, and their homeomorphism with the countable sum of real lines.
 
 - `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.
+
+### Hausdorff paths and arcs
+
+`Theorems/HausdorffPathImage.lean` proves compactness and metrizability of path
+images. `PathLoopErasure.lean` constructs minimal closed domains;
+`GapExtension.lean` extends constantly across their gaps. `PathParameter.lean`
+constructs a real parameter using continuous running maxima, and `PathToArc.lean`
+extracts injective paths and proves the global and local path-to-arc implications.
