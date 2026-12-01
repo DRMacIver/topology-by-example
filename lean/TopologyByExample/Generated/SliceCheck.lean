@@ -129,6 +129,7 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -166,6 +167,8 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.PsiPseudocompact
+public import TopologyByExample.Spaces.PsiSpace
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
@@ -207,6 +210,7 @@ public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage

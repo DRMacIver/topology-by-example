@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.CompactnessVariants
 public import Mathlib.Topology.Bases
+public import TopologyByExample.Theorems.PerfectMetacompact
 
 /-!
 # Spaces associated to almost disjoint families
@@ -17,7 +18,7 @@ David R. MacIver, who reviews it and is responsible for it.
 
 @[expose] public section
 
-open Set Topology TopologicalSpace
+open Set Topology TopologicalSpace Filter
 
 namespace TopologyByExample
 
@@ -31,6 +32,9 @@ inductive PsiSpace (𝒜 : Set (Set ℕ))
 namespace PsiSpace
 
 variable {𝒜 : Set (Set ℕ)}
+
+/-- Every family space contains the natural point zero. -/
+instance nonempty : Nonempty (PsiSpace 𝒜) := ⟨nat 0⟩
 
 /-- Open sets contain a cofinite tail of every family member whose added point they contain. -/
 instance : TopologicalSpace (PsiSpace 𝒜) where
@@ -172,6 +176,140 @@ theorem t2Space (h𝒜 : 𝒜.Pairwise fun A B => (A ∩ B).Finite) : T2Space (P
       have hfin := h𝒜 A.property B.property (fun h => hAB (Subtype.ext h))
       exact ⟨basic A hfin.toFinset, basic B ∅, isOpen_basic A _, isOpen_basic B _,
         mem_basic A _, mem_basic B _, disjoint_basic_of_finite_inter hAB hfin⟩
+
+/-- A neighbourhood of an added point contains one of its finite-tail basic sets. -/
+theorem mem_nhds_point_iff {A : 𝒜} {U : Set (PsiSpace 𝒜)} :
+    U ∈ 𝓝 (point A) ↔ ∃ F : Finset ℕ, basic A F ⊆ U := by
+  constructor
+  · intro hU
+    obtain ⟨V, hVU, hV, hAV⟩ := mem_nhds_iff.mp hU
+    obtain ⟨F, hF⟩ := exists_basic_subset hV hAV
+    exact ⟨F, hF.trans hVU⟩
+  · rintro ⟨F, hF⟩
+    exact mem_of_superset ((isOpen_basic A F).mem_nhds (mem_basic A F)) hF
+
+/-- The finite-tail sets are a countable neighbourhood basis at an added point. -/
+theorem nhds_point_hasBasis (A : 𝒜) :
+    (𝓝 (point A)).HasBasis (fun _ : Finset ℕ => True) (basic A) := by
+  constructor
+  intro U
+  simp only [mem_nhds_point_iff, true_and]
+
+/-- Every family space is first countable. -/
+instance firstCountableTopology : FirstCountableTopology (PsiSpace 𝒜) where
+  nhds_generated_countable x := by
+    cases x with
+    | nat n =>
+      rw [(isOpen_singleton_iff_nhds_eq_pure _).mp (isOpen_singleton_nat n)]
+      infer_instance
+    | point A => exact (nhds_point_hasBasis A).isCountablyGenerated
+
+/-- The cofinite filter on a tail converges to its attached point. -/
+theorem tendsto_nat_cofinite (A : 𝒜) (F : Finset ℕ) :
+    Tendsto (fun n : (A.val \ (F : Set ℕ) : Set ℕ) => nat n.val) cofinite (𝓝 (point A)) := by
+  classical
+  apply tendsto_def.mpr
+  intro U hU
+  obtain ⟨G, hG⟩ := mem_nhds_point_iff.mp hU
+  apply mem_cofinite.mpr
+  apply (G.finite_toSet.preimage Subtype.val_injective.injOn).subset
+  intro n hn
+  by_contra hnG
+  exact hn (hG (inl_mem_basic_iff.mpr ⟨n.property.1, hnG⟩))
+
+/-- Every basic neighbourhood of an added point is compact. -/
+theorem isCompact_basic (A : 𝒜) (F : Finset ℕ) : IsCompact (basic A F) := by
+  have h := (tendsto_nat_cofinite A F).isCompact_insert_range_of_cofinite
+  convert h using 1
+  ext x
+  simp [basic, Set.mem_range, Set.mem_image]
+
+/-- Every family space has a compact neighbourhood at each point. -/
+instance weaklyLocallyCompactSpace : WeaklyLocallyCompactSpace (PsiSpace 𝒜) where
+  exists_compact_mem_nhds x := by
+    cases x with
+    | nat n => exact ⟨{nat n}, isCompact_singleton,
+        (isOpen_singleton_nat n).mem_nhds rfl⟩
+    | point A => exact ⟨basic A ∅, isCompact_basic A ∅,
+        (isOpen_basic A ∅).mem_nhds (mem_basic A ∅)⟩
+
+/-- Under almost-disjointness, the compact basic neighbourhoods are clopen. -/
+theorem isClopen_basic (h𝒜 : 𝒜.Pairwise fun A B => (A ∩ B).Finite)
+    (A : 𝒜) (F : Finset ℕ) : IsClopen (basic A F) := by
+  let := t2Space h𝒜
+  exact ⟨(isCompact_basic A F).isClosed, isOpen_basic A F⟩
+
+/-- Almost-disjoint family spaces are zero-dimensional. -/
+theorem zeroDimensionalSpace (h𝒜 : 𝒜.Pairwise fun A B => (A ∩ B).Finite) :
+    ZeroDimensionalSpace (PsiSpace 𝒜) := by
+  rw [zeroDimensionalSpace_iff_nhds_hasBasis_isClopen]
+  intro x
+  refine ⟨fun U => ⟨fun hU => ?_, ?_⟩⟩
+  · cases x with
+    | nat n =>
+      exact ⟨{nat n}, ⟨⟨isClosed_singleton, isOpen_singleton_nat n⟩, rfl⟩,
+        singleton_subset_iff.mpr (mem_of_mem_nhds hU)⟩
+    | point A =>
+      obtain ⟨F, hF⟩ := mem_nhds_point_iff.mp hU
+      exact ⟨basic A F, ⟨isClopen_basic h𝒜 A F, mem_basic A F⟩, hF⟩
+  · rintro ⟨V, ⟨hV, hxV⟩, hVU⟩
+    exact mem_of_superset (hV.isOpen.mem_nhds hxV) hVU
+
+/-- Every subset of the added-point set is closed. -/
+theorem isClosed_image_point (S : Set 𝒜) : IsClosed (point '' S) := by
+  apply isOpen_compl_iff.mp
+  intro A hA
+  convert finite_empty (α := ℕ) using 1
+  ext n
+  simp
+
+/-- The added points form a closed discrete subspace. -/
+theorem isClosedEmbedding_point [TopologicalSpace 𝒜] [DiscreteTopology 𝒜] :
+    IsClosedEmbedding (point : 𝒜 → PsiSpace 𝒜) :=
+  .of_continuous_injective_isClosedMap continuous_of_discreteTopology
+    (fun _ _ h => point.inj h) (fun S _ => isClosed_image_point S)
+
+/-- The subset consisting of all the added points. -/
+def addedPoints : Set (PsiSpace 𝒜) := range point
+
+/-- The added-point set is closed. -/
+theorem isClosed_addedPoints : IsClosed (addedPoints (𝒜 := 𝒜)) := by
+  simpa only [image_univ, addedPoints] using isClosed_image_point (𝒜 := 𝒜) univ
+
+/-- The subspace of added points has the discrete topology. -/
+instance discreteTopology_addedPoints : DiscreteTopology (addedPoints (𝒜 := 𝒜)) := by
+  let : TopologicalSpace 𝒜 := ⊥
+  let : DiscreteTopology 𝒜 := ⟨rfl⟩
+  exact isDiscrete_iff_discreteTopology.mp isClosedEmbedding_point.isInducing.isDiscrete_range
+
+/-- Only the natural points lie outside the added-point set. -/
+theorem countable_compl_addedPoints : (addedPoints (𝒜 := 𝒜))ᶜ.Countable := by
+  have he : (addedPoints (𝒜 := 𝒜))ᶜ = range nat := by
+    ext x
+    cases x <;> simp [addedPoints]
+  rw [he]
+  exact countable_range _
+
+/-- Every family space is countably metacompact. -/
+instance countablyMetacompactSpace : CountablyMetacompactSpace (PsiSpace 𝒜) :=
+  countablyMetacompactSpace_of_closed_discrete_countable_compl isClosed_addedPoints
+    (isDiscrete_iff_discreteTopology.mpr inferInstance) countable_compl_addedPoints
+
+/-- Every nonempty subset of a family space has an isolated point. -/
+instance scatteredSpace : ScatteredSpace (PsiSpace 𝒜) := by
+  refine ⟨fun s hs => eq_empty_iff_forall_notMem.mpr fun z hz => ?_⟩
+  have hnat (n : ℕ) (hn : nat n ∈ s) : False := by
+    obtain ⟨y, ⟨hy, _⟩, hne⟩ := accPt_iff_nhds.mp (hs _ hn) _
+      ((isOpen_singleton_nat n).mem_nhds rfl)
+    exact hne hy
+  cases z with
+  | nat n => exact hnat n hz
+  | point A =>
+    obtain ⟨y, ⟨hy, hys⟩, hne⟩ := accPt_iff_nhds.mp (hs _ hz) _
+      ((isOpen_basic A ∅).mem_nhds (mem_basic A ∅))
+    cases y with
+    | nat n => exact hnat n hys
+    | point B => exact hne (congrArg point (inr_mem_basic_iff.mp hy))
 
 end PsiSpace
 end TopologyByExample

@@ -1177,3 +1177,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 `Theorems/Realcompact.lean` defines realcompactness by the closed evaluation embedding, proves equivalence with closed embedding into a real power, and establishes closed-subspace and arbitrary-product permanence, compact Hausdorff realcompactness, and compactness of pseudocompact realcompact spaces.
 
 `Theorems/PseudocompactProduct.lean` proves pseudocompactness of a product with a compact factor, in either order and without separation assumptions.
+
+## Maximal almost-disjoint families and Ψ-spaces
+
+`Theorems/AlmostDisjointFamily.lean` proves the Zorn extension theorem and existence of an infinite maximal almost-disjoint family on the naturals. `Spaces/PsiSpace.lean` defines the associated topology and proves its basis, separation, local compactness, countability and scatteredness properties. `Spaces/PsiPseudocompact.lean` proves pseudocompactness from maximality. `Spaces/MADPsiSpace.lean` selects a maximal extension of the binary-branch family, proves continuum cardinality and the countable-compactness, normality, realcompactness and countable-paracompactness obstructions, and supplies the database's chosen Ψ-space.

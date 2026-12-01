@@ -116,6 +116,7 @@ public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRay
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -153,6 +154,8 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.PsiPseudocompact
+public import TopologyByExample.Spaces.PsiSpace
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
@@ -194,6 +197,7 @@ public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -1804,6 +1808,8 @@ noncomputable example : TopologicalSpace TopologyByExample.LongLine := inferInst
 noncomputable example : TopologicalSpace TopologyByExample.LongRay := inferInstance
 -- long-ray-times-continuum-cube
 noncomputable example : TopologicalSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) := inferInstance
+-- mad-psi-space
+noncomputable example : TopologicalSpace TopologyByExample.MADPsiSpace := inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
 -- michael-line
@@ -4485,6 +4491,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     ExtremallyDisconnected X :=
     TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace h2
+-- almost-disjoint-maximal-extension: Every almost-disjoint family extends to a maximal one
+noncomputable example := @TopologyByExample.IsAlmostDisjointFamily.exists_maximal_extension
+assert_standard_axioms TopologyByExample.IsAlmostDisjointFamily.exists_maximal_extension
 -- anticompact-compact-implies-finite: Anticompact compact spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
@@ -5579,6 +5588,9 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
     subsingleton_iff_indiscreteTopology.2 inferInstance
+-- infinite-maximal-almost-disjoint-family: There exists an infinite maximal almost-disjoint family
+noncomputable example := @TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
+assert_standard_axioms TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
 -- injective-continuous-scattered: A space mapping injectively and continuously into a scattered space is scattered
 noncomputable example := @TopologyByExample.ScatteredSpace.of_injective
 assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
@@ -5743,6 +5755,9 @@ assert_standard_axioms Topology.IsLowerSet.normalSpace
 -- lower-set-sequentially-compact: A lower set topology in which every sequence is bounded above is sequentially compact
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
+-- mad-psi-pseudocompact: Maximal almost-disjoint family spaces are pseudocompact
+noncomputable example := @TopologyByExample.PsiSpace.pseudocompactSpace
+assert_standard_axioms TopologyByExample.PsiSpace.pseudocompactSpace
 -- metacompact-countably-compact-implies-compact: Metacompact countably compact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
@@ -12260,6 +12275,39 @@ example : ¬(NormalSpace (TopologyByExample.LongRay × TopologyByExample.Continu
 -- long-ray-times-continuum-cube: sequentially-compact = false
 example : ¬(SeqCompactSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
     TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.LongRay
+-- mad-psi-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.MADPsiSpace = Cardinal.continuum :=
+    TopologyByExample.MADPsiSpace.cardinality_continuum
+-- mad-psi-space: countably-compact = false
+example : ¬(CountablyCompactSpace TopologyByExample.MADPsiSpace) :=
+    TopologyByExample.MADPsiSpace.not_countablyCompactSpace
+-- mad-psi-space: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MADPsiSpace) :=
+    TopologyByExample.MADPsiSpace.not_countablyParacompactSpace
+-- mad-psi-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: t2 = true
+example : T2Space TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
+-- mad-psi-space: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.MADPsiSpace :=
+    inferInstance
 -- metric-fan: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.MetricFan :=
     TopologyByExample.MetricFan.instAlmostDiscreteSpace
@@ -15501,6 +15549,9 @@ example : Nontrivial TopologyByExample.LongRay :=
     inferInstance
 -- Condition nonempty of long-ray-times-continuum-cube
 example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
+    inferInstance
+-- Condition nonempty of mad-psi-space
+example : Nonempty TopologyByExample.MADPsiSpace :=
     inferInstance
 -- Condition nonempty of metric-fan
 example : Nonempty TopologyByExample.MetricFan :=
