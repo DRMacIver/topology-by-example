@@ -158,7 +158,7 @@ _TEX_SYMBOLS: dict[str, str] = {
     **_GREEK,
     "varepsilon": "ε", "varphi": "φ", "vartheta": "θ", "varrho": "ϱ",
     "Gamma": "Γ", "Delta": "Δ", "Theta": "Θ", "Lambda": "Λ", "Pi": "Π", "Sigma": "Σ", "Phi": "Φ",
-    "Psi": "Ψ", "Omega": "Ω",
+    "Psi": "Ψ", "Omega": "Ω", "ell": "ℓ",
     "aleph": "ℵ", "beth": "ℶ", "infty": "∞", "emptyset": "∅", "varnothing": "∅",
     "le": "≤", "leq": "≤", "ge": "≥", "geq": "≥", "ne": "≠", "neq": "≠", "lt": "<", "gt": ">",
     "in": "∈", "notin": "∉", "subseteq": "⊆", "subset": "⊂", "supseteq": "⊇", "setminus": "∖",
