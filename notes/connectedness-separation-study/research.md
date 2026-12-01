@@ -1515,5 +1515,22 @@ pass (one optional source-clone test skips), both generators are fresh, and the
 strict site builds 1,676 pages. No CH-dependent box-product fact is counted as
 an unconditional study witness.
 
+## Cocountable-fibre attachment
+
+`Wip/CocountableFibreSpace.lean` now constructs a scattered T₁ space failing
+countable metacompactness over any uncountable lower set B. Upper points are
+functions B → ℕ. For each such function, choose an uncountable fibre and attach
+its upper point along the cocountable filter restricted to that fibre. Every
+countable subset of the whole space is closed. If the space were countably
+metacompact, the previously proved eventual-domination criterion would produce
+a function f dominating the chosen fibre labels. At the upper point indexed by
+f itself, this is impossible: f is constant at that label on an uncountable
+fibre. This proof uses no additional set-theoretic hypothesis.
+
+The module builds with `--wfail` and its two principal proofs have only standard
+axioms. This remains a work-in-progress example, not a counted full study row:
+its remaining properties and canonical presentation still need to be checked.
+No claim of novelty is made. Main remains at the already-integrated 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
