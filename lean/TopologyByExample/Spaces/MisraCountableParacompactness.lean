@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraCardinality
+public import TopologyByExample.Spaces.MisraCardinality
 public import TopologyByExample.Theorems.Paracompactness
 
 /-!

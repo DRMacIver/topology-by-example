@@ -213,16 +213,19 @@
       "name": "Misra's E₀ and its Urysohn subspace",
       "source_evidence": "Misra, Example 3.1, pp. 352–353",
       "selection_notes": "Queued S000177–178. E₀ is Hausdorff semiregular but not Urysohn; the indicated subspace is Urysohn but not semiregular. These are prerequisites for the new Eω candidate.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
-        "lean/TopologyByExample/Wip/MisraE0.lean",
-        "lean/TopologyByExample/Wip/MisraSubspace.lean",
-        "lean/TopologyByExample/Wip/MisraProperties.lean",
+        "lean/TopologyByExample/Spaces/MisraE0.lean",
+        "lean/TopologyByExample/Spaces/MisraSubspace.lean",
+        "lean/TopologyByExample/Spaces/MisraProperties.lean",
         "notes/literature-integration/misra-plan.md",
-        "lean/TopologyByExample/Wip/MisraCardinality.lean",
-        "lean/TopologyByExample/Wip/MisraCountableParacompactness.lean"
+        "lean/TopologyByExample/Spaces/MisraCardinality.lean",
+        "lean/TopologyByExample/Spaces/MisraCountableParacompactness.lean",
+        "content/spaces/misra-e0/",
+        "content/spaces/misra-subspace/",
+        "notes/literature-integration/misra-check.md"
       ],
-      "progress": "E0 topology, P-space property, Hausdorffness, semiregularity and failure of Urysohn separation proved. The exact deleted-sheet subspace is closed, a P-space, totally separated and Urysohn but not semiregular. Both standalone modules build without warnings. Full cardinal/property analysis and database/site integration remain. A further standalone module proves both spaces scattered and metacompact, neither ccc nor pseudocompact; its build passes. Both carriers now have proved aleph-one cardinality, and neither is countably paracompact; both new standalone modules build successfully. Full profile assembly and site integration remain."
+      "progress": "Both source-faithful spaces are integrated with full Lean proofs and all 57 main properties settled, including CH-dependent cardinality comparisons. Each full signature differs from all 218 preceding spaces under CH and its negation. Separate exposition audit, scratch-generated Lean check, clean warning-free build, lint, content check, both generator checks, all 658 Python tests and strict site build passed. All 34 rendered proof links and source citations checked. No merge or public deployment."
     },
     {
       "id": "S26",

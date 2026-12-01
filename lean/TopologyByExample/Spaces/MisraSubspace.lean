@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraE0
+public import TopologyByExample.Spaces.MisraE0
 
 /-!
 # Misra's deleted-sheet subspace

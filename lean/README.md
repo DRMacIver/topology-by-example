@@ -1187,3 +1187,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 `Spaces/StoneCechRemainder.lean` defines the free-ultrafilter subspace of βℕ, proves its clopen classification and finite-difference inclusion criterion, compactness and separation properties, failure of ccc and extremal disconnectedness, absence of isolated points and nontrivial convergent sequences, exact cardinality, and a closed embedding of βℕ yielding failure of complete normality.
 
 `Theorems/StoneCechClosedCopies.lean` proves that every infinite closed subset of βℕ contains a closed copy of βℕ, using disjoint supports and an ultrafilter-map left inverse. It also records the absence of convergent injective sequences and a closed subspace that is not extremally disconnected.
+
+## Misra’s separation examples
+
+`Spaces/MisraE0.lean` constructs the two-sheet Hausdorff semiregular P-space that is not Urysohn. `Spaces/MisraSubspace.lean` defines its closed deleted-sheet subspace, which is totally separated but not semiregular. `Spaces/MisraCardinality.lean` proves both carriers have cardinality aleph one. `Spaces/MisraCountableParacompactness.lean` proves their countable-paracompactness obstructions, and `Spaces/MisraProperties.lean` supplies scatteredness, metacompactness, isolated-point obstructions and the subspace’s failure of extremal disconnectedness.

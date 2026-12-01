@@ -121,6 +121,11 @@ public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
+public import TopologyByExample.Spaces.MisraCardinality
+public import TopologyByExample.Spaces.MisraCountableParacompactness
+public import TopologyByExample.Spaces.MisraE0
+public import TopologyByExample.Spaces.MisraProperties
+public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
@@ -1818,6 +1823,10 @@ noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.MichaelLine := inferInstance
 -- michael-line-times-irrationals
 noncomputable example : TopologicalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) := inferInstance
+-- misra-e0
+noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInstance
+-- misra-subspace
+noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := inferInstance
 -- modified-fort
 noncomputable example : TopologicalSpace (TopologyByExample.ModifiedFort ℝ) := inferInstance
 -- modified-telophase
@@ -12384,6 +12393,66 @@ example : TopologyByExample.MetacompactSpace (TopologyByExample.MichaelLine × (
 -- michael-line-times-irrationals: normal = false
 example : ¬(NormalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace
+-- misra-e0: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.MisraE0 ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraE0.cardinality
+-- misra-e0: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.MisraE0), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MisraE0.not_countableChainCondition
+-- misra-e0: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraE0) :=
+    TopologyByExample.MisraE0.not_countablyParacompactSpace
+-- misra-e0: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.MisraE0 :=
+    inferInstance
+-- misra-e0: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.MisraE0 :=
+    inferInstance
+-- misra-e0: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.MisraE0) :=
+    TopologyByExample.MisraE0.not_pseudocompactSpace
+-- misra-e0: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.MisraE0 :=
+    inferInstance
+-- misra-e0: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.MisraE0 :=
+    inferInstance
+-- misra-e0: t2 = true
+example : T2Space TopologyByExample.MisraE0 :=
+    inferInstance
+-- misra-e0: urysohn = false
+example : ¬(T25Space TopologyByExample.MisraE0) :=
+    TopologyByExample.MisraE0.not_t25Space
+-- misra-subspace: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.MisraSubspace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSubspace.cardinality
+-- misra-subspace: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.MisraSubspace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MisraSubspace.not_countableChainCondition
+-- misra-subspace: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraSubspace) :=
+    TopologyByExample.MisraSubspace.not_countablyParacompactSpace
+-- misra-subspace: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.MisraSubspace) :=
+    TopologyByExample.MisraSubspace.not_extremallyDisconnected
+-- misra-subspace: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.MisraSubspace :=
+    inferInstance
+-- misra-subspace: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.MisraSubspace :=
+    inferInstance
+-- misra-subspace: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.MisraSubspace) :=
+    TopologyByExample.MisraSubspace.not_pseudocompactSpace
+-- misra-subspace: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.MisraSubspace :=
+    inferInstance
+-- misra-subspace: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.MisraSubspace) :=
+    TopologyByExample.MisraSubspace.not_semiregularSpace
+-- misra-subspace: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.MisraSubspace :=
+    inferInstance
 -- modified-fort: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.ModifiedFort ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.sum_bool Cardinal.mk_real
@@ -14231,6 +14300,30 @@ example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Card
 -- Case 2 of lexicographic-integer-omega-one/cardinality-c: ~continuum-power-aleph-one → cardinality-c = false
 example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum)) :=
     TopologyByExample.CardinalArithmeticCases.lexicographic_not_continuum
+-- Case 1 of misra-e0/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraE0 = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraE0.cardinality
+-- Case 2 of misra-e0/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.MisraE0 = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.MisraE0.cardinality
+-- Case 1 of misra-e0/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.MisraE0 < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.MisraE0.cardinality
+-- Case 2 of misra-e0/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.MisraE0 < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.MisraE0.cardinality
+-- Case 1 of misra-subspace/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraSubspace = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraSubspace.cardinality
+-- Case 2 of misra-subspace/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.MisraSubspace = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.MisraSubspace.cardinality
+-- Case 1 of misra-subspace/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.MisraSubspace < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.MisraSubspace.cardinality
+-- Case 2 of misra-subspace/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.MisraSubspace < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.MisraSubspace.cardinality
 -- Case 1 of omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne
@@ -14903,6 +14996,12 @@ assert_standard_axioms TopologyByExample.MichaelLineTimesIrrationals.engel_spec
 -- Result michael-line-times-irrationals/baire-category-lemma: A Baire category lemma
 noncomputable example := @TopologyByExample.MichaelLineTimesIrrationals.isMeagre_not_mem_closure
 assert_standard_axioms TopologyByExample.MichaelLineTimesIrrationals.isMeagre_not_mem_closure
+-- Result misra-e0/cardinality: Cardinality
+noncomputable example := @TopologyByExample.MisraE0.cardinality
+assert_standard_axioms TopologyByExample.MisraE0.cardinality
+-- Result misra-subspace/cardinality: Cardinality
+noncomputable example := @TopologyByExample.MisraSubspace.cardinality
+assert_standard_axioms TopologyByExample.MisraSubspace.cardinality
 -- Result modified-fort/injective-sequences-converge: Injective sequences converge to both new points
 noncomputable example := @TopologyByExample.ModifiedFort.tendsto_infty_of_injective
 assert_standard_axioms TopologyByExample.ModifiedFort.tendsto_infty_of_injective
@@ -15622,6 +15721,12 @@ example : Nonempty TopologyByExample.MetricFan :=
     inferInstance
 -- Condition nonempty of michael-line
 example : Nonempty TopologyByExample.MichaelLine :=
+    inferInstance
+-- Condition nonempty of misra-e0
+example : Nonempty TopologyByExample.MisraE0 :=
+    inferInstance
+-- Condition nonempty of misra-subspace
+example : Nonempty TopologyByExample.MisraSubspace :=
     inferInstance
 -- Condition nonempty of modified-fort
 example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=

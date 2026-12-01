@@ -134,6 +134,11 @@ public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
+public import TopologyByExample.Spaces.MisraCardinality
+public import TopologyByExample.Spaces.MisraCountableParacompactness
+public import TopologyByExample.Spaces.MisraE0
+public import TopologyByExample.Spaces.MisraProperties
+public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior

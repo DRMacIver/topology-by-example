@@ -412,3 +412,4 @@ public import TopologyByExample.Spaces.PsiPseudocompact
 public import TopologyByExample.Spaces.MADPsiSpace
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Spaces.MisraProperties

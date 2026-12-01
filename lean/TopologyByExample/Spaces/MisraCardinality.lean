@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSubspace
+public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Theorems.OrdinalCardinalities
 
 /-!

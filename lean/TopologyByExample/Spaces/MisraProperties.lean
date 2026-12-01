@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSubspace
+public import TopologyByExample.Spaces.MisraCountableParacompactness
 public import TopologyByExample.Theorems.Metacompactness
 
 /-!
@@ -199,5 +199,48 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace MisraSubspace := by
   · intro m n h
     exact e.injective (MisraE0.cell.inj (congrArg Subtype.val h)).2.2
   · exact fun n ↦ isOpen_singleton_cell ⊥ (e n)
+
+/-- Splitting an uncountable row into two uncountable sets obstructs extremal disconnectedness. -/
+theorem not_extremallyDisconnected : ¬ExtremallyDisconnected MisraSubspace := by
+  classical
+  have he : Cardinal.mk (Bool × OmegaOne) = Cardinal.mk OmegaOne := by
+    open Cardinal in
+      rw [mk_prod, lift_id, lift_id, mk_bool, OrdinalCardinalities.omegaOne, mul_comm]
+      exact mul_eq_left (aleph0_le_aleph _)
+        ((natCast_le_aleph0 (n := 2)).trans (aleph0_le_aleph _)) (by norm_num)
+  let e : Bool × OmegaOne ≃ OmegaOne := Classical.choice (Cardinal.eq.mp he)
+  let U : Bool → Set MisraSubspace := fun s ↦ range (fun β ↦ cell ⊥ (e (s, β)))
+  have hUo : ∀ s, IsOpen (U s) := by
+    intro s
+    change IsOpen (range (fun β ↦ cell ⊥ (e (s, β))))
+    rw [range_eq_iUnion]
+    exact isOpen_iUnion (fun β ↦ isOpen_singleton_cell _ _)
+  have hr : ∀ s, row ⊥ ∈ closure (U s) := by
+    intro s
+    apply mem_closure_iff.2
+    intro V hV hrV
+    obtain ⟨W, hW, rfl⟩ := isOpen_induced_iff.1 hV
+    have hc := hW.1 ⊥ hrV false
+    have hex : ∃ β, MisraE0.cell false ⊥ (e (s, β)) ∈ W := by
+      by_contra! hn
+      have hi : Function.Injective (fun β : OmegaOne ↦ e (s, β)) := by
+        intro β γ h
+        exact (Prod.mk.inj (e.injective h)).2
+      have hcount : (range (fun β : OmegaOne ↦ e (s, β))).Countable :=
+        Set.Countable.mono (by rintro _ ⟨β, rfl⟩; exact hn β) hc
+      exact not_countable_univ (countable_of_injective_of_countable_image hi.injOn
+        (by simpa using hcount))
+    obtain ⟨β, hβ⟩ := hex
+    exact ⟨cell ⊥ (e (s, β)), hβ, mem_range_self β⟩
+  have hd : Disjoint (U false) (U true) := by
+    apply disjoint_left.2
+    rintro x ⟨β, rfl⟩ ⟨γ, h⟩
+    have hc := (MisraE0.cell.inj (congrArg Subtype.val h)).2.2
+    have hs := (Prod.mk.inj (e.injective hc)).1
+    exact Bool.noConfusion hs
+  intro h
+  let := h
+  exact (ExtremallyDisconnected.disjoint_closure_of_disjoint_isOpen hd
+    (hUo false) (hUo true)).le_bot ⟨hr false, hr true⟩
 
 end TopologyByExample.MisraSubspace
