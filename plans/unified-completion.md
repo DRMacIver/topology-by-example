@@ -125,7 +125,7 @@ Dowker work or partial publication of verified batches.
 | **C2: Covering, metrization and products** | S05/T11, remaining T07, T12; S28's exact realcompactification of the C1 type. | Reuse C1 where needed, T05 and existing power theory. One owner of Rudin's carrier. |
 | **C3: Dowker variants** | S18, S19, S29 with their exact tree/diamond/cardinality hypotheses and primary constructions. | C1/C2 and audited axiom interfaces. Treat each substantive variant as a construction parcel, not a one-lemma checkpoint. |
 | **D: Independent and conditional examples** | S10, S12, S33; then L-space/finite-power and conditional compactum groups in the scope tables below. | Take ready examples with high refreshed frontier value. Obtain missing primary sources before dispatching dependent proofs. |
-| **E: Finite book-coverage package** | All remaining exact illustrations of #32/#134 and source account of #39; final generic-entry reconciliation in cooperation with B1's #110. | First available short lane after F1. Existing spaces and metric constructions are reused; this is one complete source-audit parcel. |
+| **E: Finite book-coverage package** | Exact remaining illustrations of #32/#134 and source account of #39 integrated; #110 retains its explicit primary/secondary presentation boundary. | Complete. Existing spaces and metric constructions reused; itemised source audits record every illustration. |
 | **F1: Sparse publication path** | Extend content validation, generation, CLI and site to support a sparse study with explicit witnessed/refuted/unresolved/conditional outcomes; stable proof-module generation and proof-status checks. Small synthetic correctness tests and a realistic large sparse fixture. | Immediate. Existing slice code enumerates all 2^n rows and assumes its old combinator structure; adding a 28-property record directly is unsafe. Keep the existing six studies working. |
 | **F2: Study closure and publication** | Apply integrated results, construct high-value witnesses, research remaining combinations, check final certificates and publish the classification. | Continuous consumer of A–E and later theorem packages; F1 is the publication prerequisite. This is not a separate competing space-construction queue. |
 | **G: Cardinal, forcing and selection packages** | T17–T24/T26 and the dependent constructions below, with substantial prerequisite plans for the major results. | Source and interface audits can proceed early; proofs follow dependency readiness. T23 is a major independent programme within scope, not a routine last check. |
@@ -160,6 +160,17 @@ compiled-dependency checks and bounded sparse browser/CLI output. Its lane now
 executes C1. The library has 263 spaces and 895 theorem records. The large study
 certificate remains the previous checked baseline until the next shared refresh.
 
+## Second integrated execution parcel
+
+[Batch 2](../notes/unified-execution/batch-2/research.md) integrates S26's exact
+deleted ordinal square, both directions of T16, and T25's complete selective
+partition and analytic/coanalytic Mathias package. The finite book parcel E
+settles the remaining Examples 32 and 134 illustrations and the generic Example
+39 account, with their source audits. The canonical library now has 264 spaces
+and 904 theorem records; the existing 15 documented main-property questions
+remain. S32/T27, the actual Rudin construction, and the pseudo-arc/continuum
+lane continue independently. Completed general lemmas are not recreated there.
+
 ## Exhaustive literature allocation
 
 The original source statements and locators remain in `scope.json`; this table
@@ -192,7 +203,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S23 | One arcless hereditarily decomposable continuum | A3 |
 | S24 | Ważewski universal dendrite, branching and universality, not merely its grid profile | A3 |
 | S25 | Misra E₀ and Urysohn subspace integrated | Complete |
-| S26 | Deleted ordinal square and its exact Stone–Čech compactification | B2 |
+| S26 | Exact deleted ordinal square, full profile and Stone–Čech compactification integrated | Complete |
 | S27 | Non-pseudocompact square and exact Novák–Terasaka pair integrated | Complete |
 | S28 | Exact Hewitt realcompactification of the S09 carrier | C2 |
 | S29 | Balogh and Kojman–Shelah Dowker variants with faithful cardinal conclusions | C3 |
@@ -216,7 +227,7 @@ assigns every S identifier and specifies what has actually been credited.
 | T13 | Existing Ellentuck: meagre implies nowhere dense, Baire/Ramsey equivalence, analytic sets completely Ramsey | D; G supplies required interfaces |
 | T14 | Both dimension-one results and the complete-model square homeomorphism integrated | Complete |
 | T15 | Remainder structure and infinite closed copies of βℕ integrated | Complete |
-| T16 | Full normal-Hausdorff countable-paracompactness/interval-product normality equivalence | C1 |
+| T16 | Both directions integrated for normal spaces; compact regular second-countable factor API retained | Complete |
 | T17 | PFA/T5 countably compact closures, sequential compactness and arbitrary-product consequences | G |
 | T18 | OCA gamma-N obstruction and the precisely scoped MA contrast; identify applications before attaching values | G |
 | T19 | PFA regular hereditarily separable implies hereditarily Lindelöf; no prohibition on ZFC L-spaces | G |
@@ -225,13 +236,13 @@ assigns every S identifier and specifies what has actually been credited.
 | T22 | Juhász cardinal bound and Čech–Pospíšil lower-character theorem; existing weaker bounds credited only where exact | G |
 | T23 | Full cofinality-spectrum route to p=t, with explicit prerequisite decomposition; no result-shaped axiom | G, major programme |
 | T24 | Each extension equivalence with distinct CH/b=c/b=s=c hypotheses; preserve extra real-rigidity assumptions | G |
-| T25 | Ultrafilter cardinality credited; selective partition results and Mathias remain, with distinct point notions | B2; G supplies cardinal prerequisites |
+| T25 | Ultrafilter cardinality, finite Ramsey/selectivity equivalence, analytic/coanalytic Mathias theorem and P-point implications integrated | Complete |
 | T26 | Selection-principle definitions, implications, critical cardinals and stated finite-power examples; check survey updates | G; secondary predicates |
 | T27 | Exact CH Parovičenko characterization from primary theorem, with every defining hypothesis | B2 |
 
 ## Book details and retained Wip
 
-E owns all remaining Example 32 items together: (1) accumulation notions and
+E has completed the remaining Example 32 items together: (1) accumulation notions and
 chosen reciprocal Cauchy/nonconvergence claims; (2) continuous bijection,
 irrational cuts and even-reciprocal closure; (3) enumeration versus range
 accumulation; (4) exact interval/intersection/interior statements; (5) set
@@ -242,16 +253,18 @@ embeddings and nonhomeomorphism; (8) nonextension of the subspace homeomorphism;
 metric. Item 9's fourteen exact subsets are already accounted for. Complete
 metrizability alone does not prove completeness of a specified metric.
 
-E also finishes #134's total-boundedness and open-ball-closure illustrations and
-#39's general order-topology account. B1 supplies #110. Recheck completed generic
+E also completed #134's metric illustrations, including arbitrary iteration,
+and #39's general order-topology account. B1 supplies #110's primary construction
+with the secondary-presentation boundary explicitly recorded. Recheck completed generic
 #5, #12, #16, #33, #34, #137 and #138 in the final source audit; none needs a fake
 single unconditional row. A2/A3 cover #130/#131. Miller requires the original
 selection proof, exact CH use and density convention, its actual indecomposable
 plane continuum/Cantor strip, composants/separators, and simultaneous point/curve
 recursion. Another biconnected set does not discharge it.
 
-Nine unique Wip modules survive the cleanup. A1 owns the refinement trio; A2 owns
-`PseudoArcChains`. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
+Nine unique Wip modules survived the initial cleanup. The A1 refinement trio
+is now canonical; A2 owns `PseudoArcChains` and its substantial construction
+modules. The current B2/C1 lanes own their unfinished ultrafilter and Rudin modules. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
 `LuzinGenericRecursion` modules are assigned to G/T26 for the initial reuse/source audit of the staged
 `generic-luzin-set` and its selection theorem. Retain CH. This is not a request
 to recreate the integrated special Luzin set. `CountabilityCoverage`
@@ -296,6 +309,10 @@ The default full pytest keeps every test. Its real-data checks cover canonical
 validation, prose lint, the grid, every study, pinned differences and exact
 freshness of all three generated Lean files. Its site fixtures build the real
 publishing site in strict mode and the drafts site, including HTML/link checks.
+Before that expensive gate, inspect new or changed Markdown links against the
+actual content files. Derived properties have no separate proof page: link to
+the existing premise or theorem. This inexpensive preflight catches missing
+targets without rendering the site; it does not replace the real site checks.
 Record this as the corresponding local content/generator/site gate instead of
 immediately rerunning the equivalent standalone commands. Those commands remain
 useful for regeneration, diagnosis and CLI changes. Inspect the pytest site's

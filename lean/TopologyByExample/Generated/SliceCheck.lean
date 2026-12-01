@@ -107,6 +107,10 @@ public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedDiscs
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
+public import TopologyByExample.Spaces.DeletedOrdinalCompactification
+public import TopologyByExample.Spaces.DeletedOrdinalFunctions
+public import TopologyByExample.Spaces.DeletedOrdinalProperties
+public import TopologyByExample.Spaces.DeletedOrdinalSquare
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
@@ -383,6 +387,7 @@ public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
+public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
@@ -417,6 +422,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.CompressedMetricExamples
 public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.ConnectedPolygon
@@ -468,6 +474,9 @@ public import TopologyByExample.Theorems.DoubleJonesProperties
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.DowkerCompactProduct
+public import TopologyByExample.Theorems.DowkerInterval
+public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
@@ -491,6 +500,7 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
+public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
 public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HilbertNormGraph
@@ -519,6 +529,11 @@ public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.LuzinSpecial
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+public import TopologyByExample.Theorems.MathiasAnalytic
+public import TopologyByExample.Theorems.MathiasCones
+public import TopologyByExample.Theorems.MathiasDecision
+public import TopologyByExample.Theorems.MathiasEnvelope
+public import TopologyByExample.Theorems.MathiasSigma
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricBanachEmbedding
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
@@ -550,6 +565,7 @@ public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
+public import TopologyByExample.Theorems.OrderTopologyIllustrations
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalRayArcs
@@ -584,10 +600,14 @@ public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RealIntervalOperations
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
+public import TopologyByExample.Theorems.RealLineIllustrations
 public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.RealStoneCechSequences
+public import TopologyByExample.Theorems.RealSubspaceEmbeddings
 public import TopologyByExample.Theorems.Realcompact
+public import TopologyByExample.Theorems.ReciprocalMetricExamples
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.RefinementSequence
@@ -601,6 +621,9 @@ public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SelectiveDiagonal
+public import TopologyByExample.Theorems.SelectivePoints
+public import TopologyByExample.Theorems.SelectiveUltrafilters
 public import TopologyByExample.Theorems.SeparatedRealSubsets
 public import TopologyByExample.Theorems.SeparatedSets
 public import TopologyByExample.Theorems.Separation
@@ -616,6 +639,7 @@ public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
+public import TopologyByExample.Theorems.SpecialPoints
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs

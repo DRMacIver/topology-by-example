@@ -604,3 +604,33 @@
     Corollary 2 and Theorem 3, pp. 598–600, identify the constant reciprocal
     and dyadic closed coordinate-alphabet models with complete Erdős space.
     Both alphabets are zero-dimensional and have zero as an accumulation point.
+
+- id: blass-rupprecht-ultrafilters
+  kind: reference
+  authors: [Andreas Blass, Nicholas Rupprecht]
+  title: Ultrafilters and Cardinal Characteristics of the Continuum
+  edition: null
+  year: null
+  publisher: null
+  isbn: null
+  notes: >-
+    Final workshop manuscript, based on the Tenth Appalachian Set Theory
+    Workshop lecture of 30 January 2010. The checked version has Definitions
+    27 and 30 and Theorems 28–29 in section 5, pp. 14–17; the earlier workshop
+    notes have different numbering. The title page does not state a publication
+    year. Public copy: https://www.math.cmu.edu/users/eschimme/Appalachian/BLASS.pdf
+
+- id: mathias-happy-families
+  kind: reference
+  authors: [A. R. D. Mathias]
+  title: Happy Families
+  edition: null
+  year: 1977
+  publisher: North-Holland Publishing Company
+  isbn: null
+  notes: >-
+    Annals of Mathematical Logic 12 (1977), 59–111. Theorem 0.13, p. 65,
+    and its proof in section 1, pp. 66–72, give the analytic partition theorem
+    for Ramsey ultrafilters. The title, author, journal, volume, year and page
+    span were checked on the article. Public copy:
+    https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf

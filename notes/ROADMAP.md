@@ -24,10 +24,11 @@ Fresh canonical counts at that baseline:
 
 The tools are authoritative: `content check`, `remaining --all` and the shared
 study inventory. Historical counts in earlier notes belong to their checkpoints.
-The 28-property study is not yet a published seventh study. Its refreshed
-Lean-checked certificate proves 396–1,077; the inventory has 123 canonical
-unresolved triples and 112 source-assisted triples. The review records the
-verification evidence. Missing witnesses are not automatically open problems.
+The 28-property study is not yet a published seventh study. Its last compiled
+Lean certificate proves 396–1,077. The first execution-batch inventory found
+400 witnessed patterns with 109 canonical unresolved triples and 98
+source-assisted triples; that inventory has not triggered a new large certificate
+compilation. The review records the verification evidence. Missing witnesses are not automatically open problems.
 
 ## One programme, one coordinator
 
@@ -50,10 +51,12 @@ The Erdős/refinement and Novák/compactification parcels are integrated: S20,
 S27, T06 and T14 are discharged, with 263 spaces and 895 theorem records. The
 dyadic and reciprocal complete Erdős reader pages are consolidated with both
 Lean models preserved. Active worker lanes are **pseudo-arc/inverse limits**,
-**deleted ordinal square/ultrafilters**, and **Dowker theory and Rudin's construction**.
+**weak P-points and ultrafilter compactifications**, and **Rudin's construction**.
 The sparse publication implementation is complete; its actual 28-property
 classification and registration remain F2 work.
-The coordinator completes the finite book illustrations alongside integration. The [plan](../plans/unified-completion.md) gives the full dependency and
+[Batch 2](unified-execution/batch-2/research.md) integrates S26, T16 and T25
+and completes the finite book illustrations and general order account, bringing
+the library to 264 spaces and 904 theorem records. The [plan](../plans/unified-completion.md) gives the full dependency and
 scope tables. One coordinator owns shared interfaces, integration, inventory
 refresh and a single finishing gate per batch; workers use focused checks.
 The plan now selects those gates by changed inputs: the fast Python selector is
@@ -65,7 +68,7 @@ CI is checked asynchronously at natural checkpoints and never blocks further goa
 work; record pending status honestly and investigate failures as they appear.
 
 Unique unfinished work remains in `Wip/`: pseudo-arc/inverse-limit work, the
-current ordinal-square and finite book parcels, four generic Luzin modules,
+current weak-P-point and Rudin parcels, four generic Luzin modules,
 and a historical countability helper. The refinement trio is now canonical. The staged
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
 ordinary Erdős and Novák must be extended for missing results, not recreated.

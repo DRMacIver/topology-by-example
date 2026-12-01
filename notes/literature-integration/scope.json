@@ -323,8 +323,12 @@
       "name": "The deleted ordinal square Ω",
       "source_evidence": "Gillman–Jerison, 8L, p. 128",
       "selection_notes": "`(ω₁+1)²` with its top corner removed: countably compact, pseudocompact, nonnormal, with the whole square as its Stone–Čech compactification. This is **not** the repository's Alexandroff plank, whose topology is refined at a point of `(ω₁+1) × [-1,1]`. Check operator-generated overlap before making another page.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Spaces/DeletedOrdinal{Square,Functions,Compactification,Properties}: exact carrier, full profile, and universal Stone–Čech comparison.",
+        "content/spaces/deleted-ordinal-square/; independently reviewed S26 handback in notes/unified-execution/batch-2/."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "S27",
@@ -798,8 +802,12 @@
       "id": "T16",
       "name": "Dowker characterization.",
       "requirements": "*Open Problems II*, Szeptycki's introductory characterization: for a normal Hausdorff X, countable paracompactness is equivalent to normality of X×[0,1]. This provides both a theorem linking current columns and a product witness. The announcement alone does not prove the hard properties of Rudin's example.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Theorems/Dowker{Product,Interval,CompactProduct}: both directions of countable paracompactness iff product with the unit interval is normal, for normal spaces.",
+        "The compact regular second-countable second-factor theorem is retained; independent exposition review passed."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "T17",
@@ -861,15 +869,17 @@
       "id": "T25",
       "name": "Ultrafilters, Ramsey properties, and βℕ.",
       "requirements": "Blass–Rupprecht, Proposition 6 and Theorems 28–29: cardinality of the ultrafilter space, selective-ultrafilter partition properties, and the Mathias theorem. Distinguish selectivity, P-points, and weak P-points; conditional existence of one kind is not a ZFC fact about all ultrafilters. Use this as a prerequisite package for ℕ* examples.",
-      "status": "in-progress",
-      "evidence": [],
-      "current_owner": "B2 (G supplies cardinal prerequisites)",
+      "status": "integrated",
+      "evidence": [
+        "Canonical UltrafilterCardinalities.cardinal_ultrafilter_nat, already credited.",
+        "Theorems/Selective{Ultrafilters,Diagonal,Points}, SpecialPoints, Mathias{Cones,Decision,Sigma,Envelope,Analytic}: finite partition equivalence and analytic/coanalytic Mathias theorem for free selective ultrafilters.",
+        "Four theorem pages, primary-source bibliography and independent mathematical review; no selective-ultrafilter existence assertion."
+      ],
+      "current_owner": "Complete",
       "merged_credits": [
         "UltrafilterCardinalities.cardinal_ultrafilter_nat."
       ],
-      "remaining_requirements": [
-        "Selective-ultrafilter partition results and Mathias theorem; retain distinct point notions."
-      ]
+      "remaining_requirements": []
     },
     {
       "id": "T26",

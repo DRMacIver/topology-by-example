@@ -141,6 +141,16 @@ output where possible; produce another build when a separate deployment or previ
 artifact is needed. Do not automatically run the fast selector and then the full
 suite on every edit. Plan-only changes need no executable checks.
 
+The first two integration batches each exposed a missing content-link target
+only after the costly site fixture started. In both cases, a proof page linked
+to a derived property with no separate Markdown file. Before the next finishing
+gate, parse changed record bodies with the existing `Renderer.content_links`
+and check the returned content paths against actual files. An all-record scan
+of 3,651 records took **2.97 seconds**, with no site generation. This catches
+missing targets early while retaining the complete publishing/draft link checks.
+For a prose-only link repair, rerun the affected real-site module and retain
+the unaffected Python and Lean evidence; do not restart the full gate.
+
 ### Lean costs and cache policy
 
 A fresh timed **warm unchanged `lake build --wfail` took 5.023 seconds**, with

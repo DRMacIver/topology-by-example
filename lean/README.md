@@ -1325,6 +1325,42 @@ paracompact, second countable and semiregular.
 
 - `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.
 
+### Unified construction and source-completion results
+
+`Spaces/RationalErdosDimension.lean` proves dimension one for the ordinary
+rational-coordinate Erdős space. `Spaces/RefinedErdosInfinity.lean` uses
+`Theorems/DenseOpenRefinement.lean` and `RefinementSequence.lean` for its
+complete property profile. Both complete Erdős coordinate presentations remain
+available; the reader pages use their checked source identification.
+
+`Theorems/CompactCountablyCompact.lean` treats proper preimages and products
+with a compact factor. `Spaces/NovakProducts.lean` and `NovakPair.lean` give
+non-pseudocompactness of the square and the exact involution pair.
+`Theorems/StoneCech{Construction,Universal,RemainderInterface}.lean` provide
+the evaluation closure, its universal comparison, and the remainder interface.
+`Spaces/DeletedOrdinal{Square,Functions,Compactification,Properties}.lean`
+construct the deleted closed ordinal square, prove its complete profile,
+and identify the whole square as its Stone–Čech compactification.
+
+`Theorems/Dowker{Product,Interval,CompactProduct}.lean` prove both directions
+of Dowker's characterization. The positive product theorem works with any
+compact regular second-countable second factor.
+
+`Theorems/Selective{Ultrafilters,Diagonal,Points}.lean` distinguish function
+selectivity, finite Ramsey properties and topological P-points.
+`Theorems/SpecialPoints.lean` treats P-points, weak P-points and punctures.
+`Theorems/Mathias{Cones,Decision,Sigma,Envelope,Analytic}.lean` prove the
+analytic/coanalytic partition theorem for free selective ultrafilters on
+the actual Cantor-product space of infinite subsets.
+
+`Theorems/RealIntervalOperations.lean`, `RealSubspaceEmbeddings.lean`,
+`ReciprocalMetricExamples.lean`, `HarmonicSequenceIllustrations.lean`,
+`BoundedMetricExamples.lean` and `CompressedMetricExamples.lean` complete
+the finite real-line and metric illustrations. `RealLineIllustrations.lean`
+collects their published statements. `OrderTopologyIllustrations.lean`
+supplies convex components, connected-order necessary conditions and
+punctured-order disconnection, reusing the existing order theory.
+
 ### Hausdorff paths and arcs
 
 `Theorems/HausdorffPathImage.lean` proves compactness and metrizability of path
