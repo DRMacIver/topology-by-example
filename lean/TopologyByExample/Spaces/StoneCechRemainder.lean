@@ -381,6 +381,22 @@ theorem cardinality : Cardinal.mk StoneCechRemainder = 2 ^ Cardinal.continuum :=
     exact Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)
   exact (Cardinal.mk_compl_of_infinite (range (pure : ℕ → Ultrafilter ℕ)) hsmall).trans hcard
 
+/-- The remainder has at most two-to-the-continuum many points. -/
+theorem cardinality_le : Cardinal.mk StoneCechRemainder ≤ 2 ^ Cardinal.continuum :=
+  cardinality.le
+
+/-- The remainder does not have cardinality continuum. -/
+theorem not_cardinality_continuum :
+    ¬Cardinal.mk StoneCechRemainder = Cardinal.continuum := by
+  rw [cardinality]
+  exact (Cardinal.cantor _).ne'
+
+/-- The remainder does not have cardinality smaller than continuum. -/
+theorem not_cardinality_less_than_continuum :
+    ¬Cardinal.mk StoneCechRemainder < Cardinal.continuum := by
+  rw [cardinality]
+  exact (Cardinal.cantor _).le.not_gt
+
 /-- Every convergent sequence in the remainder is eventually equal to its limit. -/
 instance : SequentiallyDiscreteSpace StoneCechRemainder where
   eventually_eq_of_tendsto u x hu := by

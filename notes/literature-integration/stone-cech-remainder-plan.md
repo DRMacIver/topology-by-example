@@ -4,7 +4,7 @@ This parcel addresses S06 and T15 without treating either as complete. Gillman�
 
 ## Implemented
 
-`Wip/StoneCechRemainder.lean` defines this subtype and proves:
+`Spaces/StoneCechRemainder.lean` defines this subtype and proves:
 
 - The principal ultrafilters form an open set, so the remainder is compact Hausdorff.
 - A free ultrafilter contains no finite set.
@@ -34,8 +34,14 @@ A separate mathematical check compared each of these arguments with its declarat
 
 ## Still required
 
-1. Prepare and assess the full main-property record against the actual derived grid; do not infer database completeness from this list of proofs.
+1. The database entry is now promoted in the worktree: twelve direct values settle all 57 main properties, and four result pages record its clopen structure, embedded compactification and cardinality. The full integration gates passed, as recorded in the execution ledger.
 2. Prove the additional T15 assertion that every infinite closed subset of βℕ contains a copy of βℕ. The particular copy in ℕ* above does not discharge that general statement.
-3. Prepare space and theorem pages, audit their exposition separately, run generated checks and the full checkpoint gates, and inspect the built site. No new database entry or public deployment is claimed yet.
+3. The [separate exposition audit](stone-cech-remainder-check.md) and scratch-generated Lean checks have passed. The clean build, lint, all 658 Python tests and strict site build passed; the built page’s proof links and citations were checked. No public deployment is claimed.
+
+## Next T15 proof route
+
+Gillman–Jerison 6O.6 was rechecked: every infinite closed subset of βℕ contains a copy of βℕ. Mathlib's `Topology/NatEmbedding.lean` supplies `exists_seq_infinite_isOpen_pairwise_disjoint`, applicable to the closed subset with its induced Hausdorff topology. Choose a point in each open set and refine an ambient neighbourhood of that point to an ultrafilter basic clopen whose trace lies in the selected open set. Subtract the finitely many earlier basic sets; their traces miss the later chosen point. The resulting basic clopens are pairwise disjoint and still contain their chosen points.
+
+Their subsets of the naturals are themselves disjoint: any natural in an intersection would give a principal ultrafilter in both clopens. Define a function on the naturals taking value n on the nth subset, with an arbitrary value outside their union. Its map on ultrafilters sends the selected point to the principal ultrafilter at n. Extend the selected sequence continuously into the compact closed subset. As in the remainder's particular embedding, density of the principal ultrafilters should make the map on ultrafilters a left inverse, proving the extension is a closed embedding. This is a proposed proof route; none of these additional declarations is claimed to exist yet.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

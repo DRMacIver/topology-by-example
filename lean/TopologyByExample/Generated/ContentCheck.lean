@@ -181,6 +181,7 @@ public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
@@ -1978,6 +1979,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × To
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- stone-cech-naturals
 noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
+-- stone-cech-remainder
+noncomputable example : TopologicalSpace TopologyByExample.StoneCechRemainder := inferInstance
 -- strong-parallel-line
 noncomputable example : TopologicalSpace TopologyByExample.StrongParallelLine := inferInstance
 -- strong-ultrafilter
@@ -13663,6 +13666,42 @@ example : ¬(SeqCompactSpace (Ultrafilter ℕ)) :=
 -- stone-cech-naturals: t2 = true
 example : T2Space (Ultrafilter ℕ) :=
     inferInstance
+-- stone-cech-remainder: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.StoneCechRemainder ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.StoneCechRemainder.cardinality_le
+-- stone-cech-remainder: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.StoneCechRemainder = Cardinal.continuum) :=
+    TopologyByExample.StoneCechRemainder.not_cardinality_continuum
+-- stone-cech-remainder: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.StoneCechRemainder < Cardinal.continuum) :=
+    TopologyByExample.StoneCechRemainder.not_cardinality_less_than_continuum
+-- stone-cech-remainder: compact = true
+example : CompactSpace TopologyByExample.StoneCechRemainder :=
+    inferInstance
+-- stone-cech-remainder: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.StoneCechRemainder) :=
+    TopologyByExample.StoneCechRemainder.not_completelyNormalSpace
+-- stone-cech-remainder: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.StoneCechRemainder), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.StoneCechRemainder.not_countableChainCondition
+-- stone-cech-remainder: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.StoneCechRemainder) :=
+    TopologyByExample.StoneCechRemainder.not_extremallyDisconnected
+-- stone-cech-remainder: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.StoneCechRemainder) :=
+    TopologyByExample.StoneCechRemainder.not_scatteredSpace
+-- stone-cech-remainder: sequentially-compact = false
+example : ¬(SeqCompactSpace TopologyByExample.StoneCechRemainder) :=
+    TopologyByExample.StoneCechRemainder.not_seqCompactSpace
+-- stone-cech-remainder: sequentially-discrete = true
+example : TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.StoneCechRemainder :=
+    inferInstance
+-- stone-cech-remainder: t2 = true
+example : T2Space TopologyByExample.StoneCechRemainder :=
+    inferInstance
+-- stone-cech-remainder: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.StoneCechRemainder :=
+    inferInstance
 -- strong-parallel-line: baire = true
 example : BaireSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.baireSpace
@@ -15208,6 +15247,18 @@ assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_discreteTopolo
 -- Result stone-cech-naturals/cardinality: Cardinality
 noncomputable example := @TopologyByExample.UltrafilterCardinalities.stoneCech
 assert_standard_axioms TopologyByExample.UltrafilterCardinalities.stoneCech
+-- Result stone-cech-remainder/cardinality: Cardinality of the remainder
+noncomputable example := @TopologyByExample.StoneCechRemainder.cardinality
+assert_standard_axioms TopologyByExample.StoneCechRemainder.cardinality
+-- Result stone-cech-remainder/clopen-inclusion: Inclusion of basic clopen subsets
+noncomputable example := @TopologyByExample.StoneCechRemainder.basic_subset_iff
+assert_standard_axioms TopologyByExample.StoneCechRemainder.basic_subset_iff
+-- Result stone-cech-remainder/clopen-subsets: Clopen subsets of the remainder
+noncomputable example := @TopologyByExample.StoneCechRemainder.exists_basic_eq_of_isClopen
+assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_basic_eq_of_isClopen
+-- Result stone-cech-remainder/compactification-copy: A closed copy of the compactification
+noncomputable example := @TopologyByExample.StoneCechRemainder.isClosedEmbedding_betaEmbedding
+assert_standard_axioms TopologyByExample.StoneCechRemainder.isClosedEmbedding_betaEmbedding
 -- Result strong-parallel-line/base: A base
 noncomputable example := @TopologyByExample.StrongParallelLine.isTopologicalBasis
 assert_standard_axioms TopologyByExample.StrongParallelLine.isTopologicalBasis
@@ -15739,6 +15790,9 @@ example : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- Condition nontrivial of sphere
 example : Nontrivial (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nontrivial
+-- Condition nonempty of stone-cech-remainder
+example : Nonempty TopologyByExample.StoneCechRemainder :=
+    inferInstance
 -- Condition nonempty of strong-parallel-line
 example : Nonempty TopologyByExample.StrongParallelLine :=
     inferInstance

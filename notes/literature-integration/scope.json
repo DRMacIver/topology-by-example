@@ -55,12 +55,14 @@
       "name": "ℕ* = βℕ ∖ ℕ",
       "source_evidence": "Gillman–Jerison, 6M, 6O.6, 6R.1 and 6S: compact zero-dimensional remainder, not extremally disconnected, with no nontrivial convergent sequences.",
       "selection_notes": "Missing signature. Direct plus standard deductions: an uncountable almost disjoint family supplies disjoint nonempty clopen subsets, hence failure of ccc and separability; an injective sequence has no convergent subsequence. Compactness is not sequential compactness here.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
-        "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
-        "notes/literature-integration/stone-cech-remainder-plan.md"
+        "lean/TopologyByExample/Spaces/StoneCechRemainder.lean",
+        "content/spaces/stone-cech-remainder/",
+        "notes/literature-integration/stone-cech-remainder-plan.md",
+        "notes/literature-integration/stone-cech-remainder-check.md"
       ],
-      "progress": "Standalone proofs now also cover all clopen subsets, failure of extremal disconnectedness, no isolated points/non-scatteredness, cardinality two to the continuum, a closed copy of beta N in the remainder and failure of complete normality. The module builds without warnings. Full database/property assessment and site integration remain; T15 still needs its general infinite-closed-subset embedding theorem."
+      "progress": "Twelve direct values settle all 57 main properties, with four result pages. Separate exposition audit, scratch-generated Lean checks, clean build, lint, content validation, both generator checks, all 658 Python tests and strict site build passed. All 17 proof links and source citations checked. No public deployment."
     },
     {
       "id": "S07",
@@ -625,10 +627,12 @@
       "requirements": "Gillman–Jerison, 6M–6S: clopen structure of ℕ*, copies of βℕ in infinite closed subsets of βℕ, absence of convergent injective sequences, and failure of hereditary extremal disconnectedness. Package these as results on βℕ and ℕ*, not global compactness rules.",
       "status": "in-progress",
       "evidence": [
-        "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
-        "notes/literature-integration/stone-cech-remainder-plan.md"
+        "lean/TopologyByExample/Spaces/StoneCechRemainder.lean",
+        "content/spaces/stone-cech-remainder/",
+        "notes/literature-integration/stone-cech-remainder-plan.md",
+        "notes/literature-integration/stone-cech-remainder-check.md"
       ],
-      "progress": "Standalone proofs now also cover all clopen subsets, failure of extremal disconnectedness, no isolated points/non-scatteredness, cardinality two to the continuum, a closed copy of beta N in the remainder and failure of complete normality. The module builds without warnings. Full database/property assessment and site integration remain; T15 still needs its general infinite-closed-subset embedding theorem."
+      "progress": "The remainder results and their site pages are verified in the worktree, including clopen classification and a closed copy of beta N in the remainder. The general theorem for every infinite closed subset of beta N remains; the construction plan records the next proof route. T15 is not complete."
     },
     {
       "id": "T16",
