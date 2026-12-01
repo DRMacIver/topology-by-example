@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 213 spaces, including the newly integrated Roy spaces,
-Duncan space, continuum power of the naturals and finite-support ordinal power;
+Full-inventory work in progress: 216 spaces, including the newly integrated Gao space,
+Hart modified cocountable topology and supercontinuum power of the naturals;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
@@ -44,11 +44,12 @@ connectedness/separation/covering study in a separate worktree while grid comple
 continues on `main`. This is an explicit exception to the sequencing rule below.
 Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
-the eventually-zero real sequence space (214 spaces there), settling three more
+the eventually-zero real sequence space (217 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `83a6094` is
+arc cardinality obstruction raises this to 317. Main through `f3c2961` is
 integrated. Six further construction recipes and the open-extension biconnectedness
-reflection theorem bring verified coverage to 342; the study remains incomplete.
+reflection theorem brought verified coverage to 342; the latest main integration
+raises it to 345. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

@@ -1195,3 +1195,13 @@ arc connectedness of indiscrete locally arc-connected spaces.
   exact source-metric neighbourhoods, cardinality and category properties.
 - `TopologyByExample/Spaces/FiniteSupportOrdinalPower.lean`: compact stages,
   ordinal retracts, category and aleph-one cardinality of the finite-support power.
+
+- `TopologyByExample/Theorems/DiscreteNaturalsPower.lean` and
+  `Spaces/NaturalsSupercontinuumPower.lean`: Baire and countable-chain-condition
+  proofs for arbitrary discrete natural powers, with the power indexed by
+  the power set of the continuum.
+- `TopologyByExample/Spaces/HartModifiedCocountable.lean`, `HartModifiedSubspaces.lean`
+  and `HartModifiedProperties.lean`: the modified cocountable topology, its two
+  embedded parts, compact subsets and covering properties.
+- `TopologyByExample/Spaces/Gao.lean`: admissible binary words, point closures,
+  compact subsets, path obstructions and noncontractibility.

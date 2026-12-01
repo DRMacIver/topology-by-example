@@ -410,3 +410,9 @@ public import TopologyByExample.Spaces.DuncanCategory
 public import TopologyByExample.Spaces.DuncanProperties
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Theorems.ExtensionBiconnected
+public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
+public import TopologyByExample.Spaces.HartModifiedCocountable
+public import TopologyByExample.Spaces.HartModifiedSubspaces
+public import TopologyByExample.Spaces.HartModifiedProperties
+public import TopologyByExample.Spaces.Gao

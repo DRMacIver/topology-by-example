@@ -436,3 +436,23 @@
   notes: >-
     Page 556 restates Roy’s construction with positive line numbers and gives
     the boundary neighbourhoods on lines one and two explicitly.
+
+- id: hart-2023-modified-cocountable
+  kind: reference
+  authors: [K. P. Hart]
+  title: "Answer to: Must US extremally disconnected spaces be sequentially discrete?"
+  year: 2023
+  url: https://mathoverflow.net/questions/452903/must-us-extremally-disconnected-spaces-be-sequentially-discrete
+  notes: >-
+    Answer posted 18 August 2023, edited 15 September 2023; checked directly.
+    The original uses an aleph-one-sized cocountable part. The pi-Base S000183
+    representative uses a continuum-sized cocountable part with the same
+    neighbourhood construction.
+
+- id: gao-2024
+  kind: reference
+  authors: [David Gao]
+  title: Answer to “Are hereditarily connected spaces and ultraconnected spaces contractible?”
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  url: https://math.stackexchange.com/questions/5000498/are-hereditarily-connected-spaces-and-ultraconnected-spaces-contractible/5001004

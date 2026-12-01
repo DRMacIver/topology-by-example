@@ -46,7 +46,7 @@ before its existing-row coverage is ready.
 
 `book-column-coverage.csv` accounts for each of the 61 chart columns in source
 order. All have canonical definitions, using 57 distinct properties and their
-conjunctions. All 57 are now main. The current 213 spaces have 12,134 Lean-verified cells
+conjunctions. All 57 are now main. The current 216 spaces have 12,305 Lean-verified cells
 and seven documented open cells across these properties.
 Expressions include `book_bundles` from canonical records; in particular
 semiregularity and extremal disconnectedness require T2 when interpreting the
@@ -747,8 +747,8 @@ record. The 57 canonical main properties still express exactly the 61 book colum
 
 `source-space-coverage.csv` is the current 57-property accounting snapshot,
 including pending sources. It separates canonical, staged and missing records.
-There are 32 concrete π-Base spaces still to integrate (one staged at the snapshot)
-and 11 generic book constructions still to account for. A staged row is not a
+There are 29 concrete π-Base spaces still to integrate
+and 11 generic book constructions or collections still to account for. A staged row is not a
 published result, and generic constructions are not silently treated as covered.
 The earlier `source-space-worklist.csv` remains the historical 44-property snapshot.
 
@@ -757,11 +757,33 @@ errors, environment lint, both isolated generators, content validation, all
 658 Python tests (256.80 seconds alongside the clean build), and a strict
 1,465-page site build.
 
+## Three more spaces integrated locally
+
+The supercontinuum power of the naturals, Hart's modified cocountable topology,
+and Gao's space have passed independent checks and are integrated. General
+Baire and countable-chain-condition theorems cover every power of the discrete
+naturals. The larger power has cardinality two to two to continuum and adds one
+pinned book comparison, bringing the total to 72. Hart's topology follows the
+continuum-sized pinned representative; its bibliography distinguishes the
+aleph-one-sized original construction. Gao's proofs include the exact compact-set
+criterion and noncontractibility, without adding a new grid property.
+
+The local grid has 216 spaces and 771 theorems: 12,312 main cells, of which
+6,015 are true, 6,231 false, 59 independent, and seven explained open.
+The integrated content check and 128 selected Python tests passed. A new clean
+build, full verification and publication checkpoint remains required.
+
+The source audit also found that book Example 33 includes the concrete subspace
+of the plane whose points have at least one irrational coordinate. It is being
+formalised. Collection headings in Examples 32 and 33 must be accounted for
+item by item; adding one member must not silently mark the whole collection
+complete.
+
 ## Active parcels
 
-- The power of the naturals indexed by the power set of the continuum (S000222).
-- Hart's modified cocountable topology (S000183).
-- Gao's ultraconnected space (S000100).
+- Cohen's modification of the ordinal product (S000207).
+- The weak topology on separable Hilbert space (S000021).
+- The plane with rational-coordinate pairs removed (book 33, item 2).
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

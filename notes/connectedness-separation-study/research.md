@@ -633,5 +633,17 @@ checkpoint, `f3c2961`, adds three further spaces and is pending integration.
 The clean 19,163-job build with `--wfail`, environment lint, content validation,
 29 focused tests and strict 1,505-page site build pass.
 
+## Three-space main integration
+
+Main through `f3c2961` adds Gao's space, Hart's modified cocountable topology
+and the supercontinuum power of the discrete naturals. The worktree now contains
+217 spaces and 796 theorems. The merged 19,175-job build with `--wfail`, lint,
+content validation and the 29 content/inventory tests pass. The new source
+checkpoint raises shallow verified coverage from 342 to 345 (97 named), with
+348 source-supported patterns (100 named). The report is
+`work/connectedness-separation-study/after-source-three.json`; candidate counts
+remain 1,206 canonical and 1,082 combined-source. Main's subsequent `f01c70f`
+contains staged literature work, which is not integrated into this checkpoint.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
