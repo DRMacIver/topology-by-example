@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ConnectedPolygonLimit
+public import TopologyByExample.Theorems.ConnectedPolygonLimit
 public import Mathlib.Topology.Connected.LocallyPathConnected
 public import Mathlib.Topology.Homeomorph.Lemmas
 public import Mathlib.Topology.Metrizable.CompletelyMetrizable

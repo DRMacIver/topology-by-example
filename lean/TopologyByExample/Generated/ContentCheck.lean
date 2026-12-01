@@ -316,9 +316,13 @@ public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.ConnectedCardinality
+public import TopologyByExample.Theorems.ConnectedPolygon
+public import TopologyByExample.Theorems.ConnectedPolygonLimit
+public import TopologyByExample.Theorems.ConnectedPolygonRefinement
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
@@ -403,6 +407,7 @@ public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedPaths
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -413,6 +418,7 @@ public import TopologyByExample.Theorems.LuzinSpecial
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricBanachEmbedding
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
@@ -5042,6 +5048,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_isCompletelyMetrizableSpace
+-- completely-metrizable-locally-connected-implies-locally-path-connected: Completely metrizable locally connected spaces are locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
 -- completely-metrizable-subspace-g-delta: A completely metrizable subspace of a metrizable space is a $G_\delta$ set
 noncomputable example := @TopologyByExample.isGδ_range_of_isEmbedding
 assert_standard_axioms TopologyByExample.isGδ_range_of_isEmbedding

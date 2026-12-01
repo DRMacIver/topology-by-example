@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LocallyConnectedPaths
-public import TopologyByExample.Wip.ConnectedPolygon
+public import TopologyByExample.Theorems.LocallyConnectedPaths
+public import TopologyByExample.Theorems.ConnectedPolygon
 
 /-!
 # Refining connected polygonal paths

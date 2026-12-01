@@ -61,12 +61,15 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The latest study checkpoint
 formalizes the Hausdorff path-to-arc implications and the zero-dimensionality
 and complete metrizability of scattered metrizable spaces. Its inventory has
-393 verified full patterns among 1,082 canonical candidates, with 128 minimal
+393 verified full patterns among 1,077 canonical candidates, with 126 minimal
 unresolved triples, after adding the complete dyadic Erdős space, the
 cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-393–1,082; all three refreshed certificate modules pass. The historical progression
+393–1,082; the refreshed 393–1,077 certificate is being checked. The complete
+metrizable locally connected ⇒ locally path connected theorem is now integrated,
+removing five candidates. Its clean build, lint, content validation, strict site
+build and Python tests (708 passed, one skipped) pass. The historical progression
 below records earlier checkpoints. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global

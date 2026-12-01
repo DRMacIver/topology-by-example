@@ -1328,3 +1328,11 @@ also computes the cardinality and proves failure of pseudocompactness.
 - `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
 - `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
 - `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.
+
+`Theorems/CompleteLocallyConnected.lean` proves that completely metrizable
+locally connected spaces are locally path connected. `LocallyConnectedPaths.lean`
+constructs finite chains of small connected neighbourhoods;
+`MetricBanachEmbedding.lean` gives a closed Banach embedding of a complete
+metric space. `ConnectedPolygon.lean`, `ConnectedPolygonRefinement.lean` and
+`ConnectedPolygonLimit.lean` implement polygonal paths, uniform refinement
+bounds and the continuous limit in the closure of the original neighbourhood.

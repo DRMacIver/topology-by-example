@@ -1941,5 +1941,24 @@ are not yet counted. All three modules of the 393-pattern certificate bundle
 now pass, including the combined classifier and standard-axiom assertions.
 The fully checked bound is 393–1,082. Main remains at 161c648.
 
+## Local path-connectedness integration
+
+The six proof modules now live under `Theorems/`, and the implication is canonical.
+The refreshed inventory has 393 verified patterns among 1,077 candidates, with
+126 canonical minimal unresolved triples and 115 source-assisted ones. Thus the
+implication removes five candidate rows and two minimal triples. The clean Lean
+build with `--wfail`, lint, content check, both generator checks and strict site
+build pass. Python tests report 708 passed and one skipped (the optional upstream
+π-Base clone check). The checked certificate remains 393–1,082 while the refreshed
+393–1,077 bundle is compiled. Main remains at 161c648.
+
+The next witness under investigation collapses a countably infinite closed
+discrete subset containing the point of the complete Erdős dispersion space.
+Existing quotient theorems provide perfect normality and non-first-countability
+once their hypotheses are supplied. The new Wip lemma proves that every
+noncompact Lindelöf T₁ space has a countably infinite closed discrete subset
+containing any prescribed point. It compiles without warnings. The proposed
+quotient and its study properties are not yet proved or counted.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

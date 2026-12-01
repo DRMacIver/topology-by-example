@@ -536,3 +536,4 @@ public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.DenseCompleteGDelta
+public import TopologyByExample.Theorems.CompleteLocallyConnected

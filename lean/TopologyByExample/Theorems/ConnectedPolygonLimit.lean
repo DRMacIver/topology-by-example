@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ConnectedPolygonRefinement
-public import TopologyByExample.Wip.MetricBanachEmbedding
+public import TopologyByExample.Theorems.ConnectedPolygonRefinement
+public import TopologyByExample.Theorems.MetricBanachEmbedding
 public import Mathlib.Topology.ContinuousMap.Compact
 public import Mathlib.Analysis.SpecificLimits.Basic
 
