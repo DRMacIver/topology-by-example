@@ -55,8 +55,12 @@
       "name": "ℕ* = βℕ ∖ ℕ",
       "source_evidence": "Gillman–Jerison, 6M, 6O.6, 6R.1 and 6S: compact zero-dimensional remainder, not extremally disconnected, with no nontrivial convergent sequences.",
       "selection_notes": "Missing signature. Direct plus standard deductions: an uncountable almost disjoint family supplies disjoint nonempty clopen subsets, hence failure of ccc and separability; an injective sequence has no convergent subsequence. Compactness is not sequential compactness here.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
+        "notes/literature-integration/stone-cech-remainder-plan.md"
+      ],
+      "progress": "Standalone proofs of compact Hausdorffness, clopen basis and inclusion modulo finite sets, nonseparability/failure of ccc, sequential discreteness and failure of sequential compactness compile without warnings. Clopen classification, non-extremal disconnectedness, full cardinal/property analysis, remaining T15 results and site integration remain."
     },
     {
       "id": "S07",
@@ -619,8 +623,12 @@
       "id": "T15",
       "name": "Stone–Čech remainder structure.",
       "requirements": "Gillman–Jerison, 6M–6S: clopen structure of ℕ*, copies of βℕ in infinite closed subsets of βℕ, absence of convergent injective sequences, and failure of hereditary extremal disconnectedness. Package these as results on βℕ and ℕ*, not global compactness rules.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
+        "notes/literature-integration/stone-cech-remainder-plan.md"
+      ],
+      "progress": "Standalone proofs of compact Hausdorffness, clopen basis and inclusion modulo finite sets, nonseparability/failure of ccc, sequential discreteness and failure of sequential compactness compile without warnings. Clopen classification, non-extremal disconnectedness, full cardinal/property analysis, remaining T15 results and site integration remain."
     },
     {
       "id": "T16",

@@ -49,6 +49,10 @@ The almost-disjoint-family module proves maximal extensions by Zorn's lemma. Thr
 
 The [separate mathematical and exposition audit](psi-space-check.md) checks the construction, assumptions and each direct value. The permanent modules and scratch-generated content checks compile without warnings. The clean Lean build and lint passed, along with content validation, both generator checks, all 658 Python tests and the strict site build (1,525 pages). The space’s twelve proof links (type plus eleven direct values), the three theorem proof links and the source citations were checked. S02 is verified in the worktree. The database now has 217 spaces and 809 theorem records; no public deployment is claimed.
 
+## Fifth parcel started: the Stone–Čech remainder
+
+The [construction parcel](stone-cech-remainder-plan.md) records the standalone proofs now compiling in `Wip/StoneCechRemainder.lean`: compact Hausdorffness, a clopen basis with inclusion modulo finite sets, failure of ccc and separability, and sequential discreteness with failure of sequential compactness. S06 and T15 remain in progress; neither a database entry nor a completed theorem package is claimed.
+
 The owner corrected the execution location: all further edits, builds and integration checks are performed in this worktree. The in-progress P-space changes were moved here from the main checkout, checked byte-for-byte, and only this task’s uncommitted main-checkout edits were restored. Earlier committed checkpoints remain in history. The worktree uses its own build cache. Reference copies remain only in the main repository's ignored references directory. The complete Rudin paper has now been visually verified as printed pp. 179–186 across five scanned spreads; the old shortlist's missing-source warning is historical.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
