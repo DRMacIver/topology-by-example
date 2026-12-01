@@ -35,6 +35,6 @@ $v_j w_i = v_i w_j$ for every $j$, so $v = (v_i / w_i) w$ and $[v] = [w]$.
 ## Description
 
 The real projective plane is [compact](compact.md), [metrizable](metrizable.md),
-[path connected](path-connected.md), [locally path connected](locally-path-connected.md) and
+[path connected](path-connected.md), [locally path connected](locally-arc-connected.md) and
 [infinite](finite.md). It is the
 [quotient of the sphere by the identification of antipodal points](results/sphere-quotient.md).

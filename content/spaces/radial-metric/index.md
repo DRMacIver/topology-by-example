@@ -38,6 +38,6 @@ $y = 0$ (two points aligned with the same nonzero point lie on its line), and eq
 The radial metric is [complete](completely-metrizable.md), and
 [the metric on each line through the origin is the Euclidean one](results/lines-euclidean.md).
 Every ball of positive radius is path connected, so the space is
-[locally path connected](locally-path-connected.md); it is also [path connected](path-connected.md). The vertical line through
+[locally path connected](locally-arc-connected.md); it is also [path connected](path-connected.md). The vertical line through
 $(1, 0)$ is [a closed discrete set with as many points as the real line](closed-discrete-continuum.md),
 and [the origin has no compact neighbourhood](weakly-locally-compact.md).

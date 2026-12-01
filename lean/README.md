@@ -1075,3 +1075,30 @@ arc connectedness of indiscrete locally arc-connected spaces.
 `Theorems/BiconnectedT0.lean` proves that infinite biconnected spaces are T₀, using inseparable-point retractions and connected complements.
 
 `Theorems/BiconnectedStrong.lean` proves that locally connected or path-connected biconnected spaces are strongly connected.
+- `TopologyByExample/Theorems/LongOrderArcs.lean` and `ManifoldArcs.lean`: local
+  arcs in long orders, the sphere and the real projective plane.
+- `TopologyByExample/Theorems/OrdinalRayArcs.lean` and `RealRayArcs.lean`: countable
+  path images obstruct ordinal arcs; real intervals retain injective paths.
+- `TopologyByExample/Theorems/TangentDiscArcs.lean`: local arcs in the Niemytzki
+  and rational tangent-disc planes.
+- `TopologyByExample/Theorems/FinalTopologyArcs.lean`, `EverywhereDoubledArcs.lean`
+  and `IndiscreteFactorArcs.lean`: locally injective final topologies and the
+  contrasting arc behaviour of two doubled real lines.
+- `TopologyByExample/Theorems/SumLocalArcs.lean`, `RadialMetricArcs.lean` and
+  `EarringArcs.lean`: local arcs in sums, the radial metric and Hawaiian earring.
+- `TopologyByExample/Theorems/DeletedAlmostDiscreteMetacompact.lean`,
+  `DeletedTychonoffMetacompact.lean`, `ThomasMetacompact.lean` and
+  `AlexandroffMetacompact.lean`: point-finite refinements and closed ordinal
+  obstructions in the plank examples.
+- `TopologyByExample/Theorems/OpenPartMetacompact.lean` and
+  `DeletedTychonoffCountablyMetacompact.lean`: countable metacompactness from an
+  open part with countably compact complement, applied to the deleted plank.
+- `TopologyByExample/Theorems/CountableComplementMetacompact.lean`: a Baire
+  obstruction to countable metacompactness in the countable-complement extension.
+- `TopologyByExample/Theorems/OpenPartCompactMetacompact.lean` and
+  `CocountablePointMetacompact.lean`: metacompactness from an open part and compact
+  complement, applied to the real line with a cocountable point.
+- `TopologyByExample/Theorems/OpenFamilyMetacompact.lean` and
+  `MetricOpenExtensionMetacompact.lean`: declaring one subset open preserves
+  metacompactness of hereditarily metacompact spaces, with metric and double-arrow
+  applications.

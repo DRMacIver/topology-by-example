@@ -28,9 +28,9 @@ subset has an upper bound, since a countable set of countable ordinals has a cou
 Since every nonempty set of ordinals has a least element, the open sets are $\emptyset$ and the
 tails $[\alpha, \omega_1)$, $\alpha < \omega_1$.
 
-Every property of this space recorded here follows from three facts about the order alone (a least
-element, no greatest element, and an upper bound for every countable subset), so the same holds of
-the closed-ray topology on any linearly ordered set with these three properties.
+The compactness, nonseparability and Baire property of this space hold more generally for the
+closed-ray topology of any linear order with a least element, no greatest element and an upper
+bound for every countable subset.
 
 ## Description
 

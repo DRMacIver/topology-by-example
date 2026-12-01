@@ -24,6 +24,6 @@ Each interval $[n, n+1]$ is mapped onto a loop at $*$, and two of these loops me
 
 The countable bouquet of circles is [T₁](t1.md), [perfectly normal](perfectly-normal.md),
 [σ-compact](sigma-compact.md) and [separable](separable.md), [path connected](path-connected.md)
-and [locally path connected](locally-path-connected.md), and [a Baire space](baire.md). But it is
+and [locally path connected](locally-arc-connected.md), and [a Baire space](baire.md). But it is
 [not first countable](first-countable.md); in particular
 [it is not homeomorphic to the Hawaiian earring](results/not-earring.md).

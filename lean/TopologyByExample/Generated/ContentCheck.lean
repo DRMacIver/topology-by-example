@@ -172,6 +172,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -200,6 +201,7 @@ public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosuresMeet
+public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseQuotient
@@ -215,14 +217,18 @@ public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
+public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
+public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
@@ -232,11 +238,14 @@ public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.EarringArcs
+public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
+public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -248,6 +257,7 @@ public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
+public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
@@ -256,8 +266,11 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NyikosPower
@@ -266,7 +279,10 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
+public import TopologyByExample.Theorems.OpenPartCompactMetacompact
+public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
@@ -275,6 +291,7 @@ public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
@@ -286,8 +303,10 @@ public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
+public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -308,6 +327,9 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.SumLocalArcs
+public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UpperMetacompactness
@@ -4750,6 +4772,9 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 -- countable-initial-segments-first-countable: Linear orders with successors and countable initial segments are first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_Iio
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
+-- countable-path-images-obstruct-arcs: Countable path images obstruct arcs in nondiscrete spaces
+noncomputable example := @TopologyByExample.not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
+assert_standard_axioms TopologyByExample.not_arcConnectedSpace_and_not_locallyArcConnectedSpace_of_countable_ranges
 -- countable-power-arc-connected-locally-arc-connected: Countable powers of arc-connected locally arc-connected spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → X))) :=
@@ -5008,6 +5033,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompac
 -- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
+-- deleted-product-isolated-coordinates-metacompact: Deleted products of spaces with at most one nonisolated point are metacompact
+noncomputable example := @TopologyByExample.metacompactSpace_deleted_prod_of_isolated
+assert_standard_axioms TopologyByExample.metacompactSpace_deleted_prod_of_isolated
 -- deleted-product-not-normal: A product with one point removed that is neither normal nor countably paracompact
 noncomputable example := @TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
 assert_standard_axioms TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
@@ -5238,6 +5266,9 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
     TopologyByExample.ScatteredSpace.countable
+-- hereditarily-metacompact-topology-plus-one-open-subset: Making one subset of a hereditarily metacompact space open
+noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
+assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
 -- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
@@ -5473,6 +5504,9 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisc
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_locallyConnectedSpace_of_zeroDimensionalSpace
+-- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
+noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
+assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final
 -- locally-path-connected-implies-locally-connected: Locally path connected spaces are locally connected
 example (X : Type u) [TopologicalSpace X] [LocallyPathConnectedSpace X] :
     LocallyConnectedSpace X :=
@@ -5507,6 +5541,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     inferInstance
+-- metric-topology-plus-one-open-subset-metacompact: Making one subset of a metrizable space open preserves metacompactness
+noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton
+assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     FirstCountableTopology X :=
@@ -5741,6 +5778,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+-- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 -- open-embedding-locally-arc-connected: Local arc connectedness is inherited along open embeddings
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
@@ -5974,6 +6014,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- open-metacompact-compact-complement: An open metacompact part with compact complement
+noncomputable example := @TopologyByExample.metacompactSpace_of_open_of_compact_compl
+assert_standard_axioms TopologyByExample.metacompactSpace_of_open_of_compact_compl
 -- open-sequentially-closed-set-traps-paths: A path cannot leave an open sequentially closed set
 noncomputable example := @TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
 assert_standard_axioms TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
@@ -6532,6 +6575,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensiona
 example (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
     T1Space X :=
     inferInstance
+-- real-intervals-imply-local-arc-connectedness: Real intervals give local arc connectedness in the order topology
+noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_intervals
+assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_intervals
 -- real-refinement-dense-codense-open-set: A refinement of the real line with an open set that is dense and codense is not σ-compact and has only constant paths
 noncomputable example := @TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
@@ -9781,6 +9827,9 @@ example : ¬(LindelofSpace TopologyByExample.AlexandroffPlank) :=
 -- alexandroff-plank: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_locallyConnectedSpace
+-- alexandroff-plank: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.AlexandroffPlank) :=
+    TopologyByExample.AlexandroffPlank.not_metacompactSpace
 -- alexandroff-plank: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.AlexandroffPlank :=
     TopologyByExample.AlexandroffPlank.pseudocompactSpace
@@ -10030,9 +10079,15 @@ example : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample
 -- closed-long-ray: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.LongRay)) :=
     TopologyByExample.ClosedLongRay.not_sequentialSpace
+-- closed-ray-omega-one: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+    TopologyByExample.OrdinalRayArcs.closedRay.1
 -- closed-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.closedRayOmegaOne
+-- closed-ray-omega-one: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpperSet TopologyByExample.OmegaOne)) :=
+    TopologyByExample.OrdinalRayArcs.closedRay.2
 -- closed-topologists-sine-curve: compact = true
 example : CompactSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.ClosedTopologistsSineCurve.instCompactSpace
@@ -10210,9 +10265,9 @@ example : Cardinal.mk TopologyByExample.CountableBouquet = Cardinal.continuum :=
 -- countable-bouquet-of-circles: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CountableBouquet) :=
     TopologyByExample.CountableBouquet.not_firstCountableTopology
--- countable-bouquet-of-circles: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.CountableBouquet :=
-    inferInstance
+-- countable-bouquet-of-circles: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CountableBouquet :=
+    TopologyByExample.CountableBouquet.locallyArcConnectedSpace
 -- countable-bouquet-of-circles: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CountableBouquet :=
     inferInstance
@@ -10246,6 +10301,9 @@ example : PreconnectedSpace TopologyByExample.CountableComplementExtension :=
 -- countable-complement-extension: countable-chain-condition = true
 example : ∀ S : Set (Set TopologyByExample.CountableComplementExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CountableComplementExtension.countableChainCondition
+-- countable-complement-extension: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableComplementExtension) :=
+    TopologyByExample.CountableComplementExtension.not_countablyMetacompactSpace
 -- countable-complement-extension: lindelof = true
 example : LindelofSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.lindelofSpace
@@ -10306,6 +10364,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.DeletedDieudonnePlank), (∀ s �
 -- deleted-dieudonne-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_countablyParacompactSpace
+-- deleted-dieudonne-plank: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.DeletedDieudonnePlank.metacompactSpace
 -- deleted-dieudonne-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_normalSpace
@@ -10402,9 +10463,15 @@ example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.c
 -- deleted-tychonoff-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.DeletedTychonoffPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.DeletedTychonoffPlank.not_countableChainCondition
+-- deleted-tychonoff-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.DeletedTychonoffPlank.countablyMetacompactSpace
 -- deleted-tychonoff-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_countablyParacompactSpace
+-- deleted-tychonoff-plank: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_metacompactSpace
 -- deleted-tychonoff-plank: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.pseudocompactSpace
@@ -10546,6 +10613,12 @@ example : T2Space TopologyByExample.DoubleOriginPlane :=
 -- double-origin-plane: urysohn = false
 example : ¬(T25Space TopologyByExample.DoubleOriginPlane) :=
     TopologyByExample.DoubleOriginPlane.not_t25Space
+-- double-pointed-reals: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.arcConnectedSpace_real_prod_indiscrete
+-- double-pointed-reals: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
+    TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
 -- ellentuck-topology: baire = true
 example : BaireSpace TopologyByExample.Ellentuck :=
     TopologyByExample.Ellentuck.instBaireSpace
@@ -10588,6 +10661,9 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- everywhere-doubled-line: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.EverywhereDoubledLine) :=
+    TopologyByExample.EverywhereDoubledLine.not_arcConnectedSpace
 -- everywhere-doubled-line: baire = true
 example : BaireSpace TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.baireSpace
@@ -10900,9 +10976,9 @@ example : CompactSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: finite = false
 example : ¬(Finite TopologyByExample.HawaiianEarring) :=
     TopologyByExample.HawaiianEarring.not_finite
--- hawaiian-earring: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.HawaiianEarring :=
-    TopologyByExample.HawaiianEarring.instLocallyPathConnectedSpace
+-- hawaiian-earring: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HawaiianEarring :=
+    TopologyByExample.HawaiianEarring.locallyArcConnectedSpace
 -- hawaiian-earring: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.metrizableSpace
@@ -10921,6 +10997,9 @@ example : PreconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
 -- indiscrete-irrational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_locallyConnectedSpace
+-- indiscrete-irrational-extension: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteIrrationalExtension :=
+    TopologyByExample.IndiscreteIrrationalExtension.metacompactSpace
 -- indiscrete-irrational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_pseudocompactSpace
@@ -10972,6 +11051,9 @@ example : PreconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
 -- indiscrete-rational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteRationalExtension) :=
     TopologyByExample.IndiscreteRationalExtension.not_locallyConnectedSpace
+-- indiscrete-rational-extension: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteRationalExtension :=
+    TopologyByExample.IndiscreteRationalExtension.metacompactSpace
 -- indiscrete-rational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.IndiscreteRationalExtension) :=
     TopologyByExample.IndiscreteRationalExtension.not_pseudocompactSpace
@@ -11308,6 +11390,9 @@ example : ¬(SigmaCompactSpace TopologyByExample.KnasterKuratowskiFan) :=
 -- knaster-kuratowski-fan: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.KnasterKuratowskiFan.totallyPathDisconnectedSpace
+-- left-ray-omega-one: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.LeftRay) :=
+    TopologyByExample.OrdinalRayArcs.left.1
 -- left-ray-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.LeftRay ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.leftRay
@@ -11323,6 +11408,9 @@ example : PreirreducibleSpace TopologyByExample.LeftRay :=
 -- left-ray-omega-one: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.LeftRay) :=
     TopologyByExample.LeftRay.not_lindelofSpace
+-- left-ray-omega-one: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LeftRay) :=
+    TopologyByExample.OrdinalRayArcs.left.2
 -- left-ray-omega-one: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instLocallyPathConnectedSpace
@@ -11434,15 +11522,15 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Le
 -- line-uncountably-many-origins: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.LineWithOrigins ℝ) = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.lineContinuumOrigins
+-- long-circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
+    TopologyByExample.LongCircle.arcConnectedSpace
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
 -- long-circle: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_locallyPathConnectedSpace
--- long-circle: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
-    TopologyByExample.LongCircle.pathPreconnectedSpace
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
@@ -11461,6 +11549,9 @@ example : FirstCountableTopology TopologyByExample.LongLine :=
 -- long-line: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.LongLine, letI := o; OrderTopology TopologyByExample.LongLine :=
     TopologyByExample.LongLine.exists_linearOrder_orderTopology
+-- long-line: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongLine :=
+    TopologyByExample.LongLine.locallyArcConnectedSpace
 -- long-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instPathPreconnectedSpace
@@ -11488,6 +11579,9 @@ example : FirstCountableTopology TopologyByExample.LongRay :=
 -- long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.LongRay, letI := o; OrderTopology TopologyByExample.LongRay :=
     TopologyByExample.LongRay.exists_linearOrder_orderTopology
+-- long-ray: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.LongRay :=
+    TopologyByExample.LongRay.locallyArcConnectedSpace
 -- long-ray: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instPathPreconnectedSpace
@@ -11764,9 +11858,9 @@ example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Niemytzk
 -- niemytzki-plane: first-countable = true
 example : FirstCountableTopology TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.firstCountableTopology
--- niemytzki-plane: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.Niemytzki :=
-    TopologyByExample.Niemytzki.locallyPathConnectedSpace
+-- niemytzki-plane: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Niemytzki :=
+    TopologyByExample.Niemytzki.locallyArcConnectedSpace
 -- niemytzki-plane: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.pathPreconnectedSpace
@@ -11944,6 +12038,9 @@ example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
 -- open-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, letI := o; OrderTopology TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology
+-- open-long-ray: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.OpenLongRay :=
+    TopologyByExample.OpenLongRay.locallyArcConnectedSpace
 -- open-long-ray: metacompact = false
 example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_metacompactSpace
@@ -12199,9 +12296,9 @@ example : ∃ s : Set TopologyByExample.RadialInterval, IsClosed s ∧ IsDiscret
 -- radial-interval: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.RadialInterval) :=
     TopologyByExample.RadialInterval.not_firstCountableTopology
--- radial-interval: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.RadialInterval :=
-    inferInstance
+-- radial-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RadialInterval :=
+    TopologyByExample.RadialInterval.locallyArcConnectedSpace
 -- radial-interval: paracompact = true
 example : ParacompactSpace TopologyByExample.RadialInterval :=
     inferInstance
@@ -12223,9 +12320,9 @@ example : ∃ s : Set TopologyByExample.RadialMetric, IsClosed s ∧ IsDiscrete 
 -- radial-metric: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RadialMetric :=
     inferInstance
--- radial-metric: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.RadialMetric :=
-    inferInstance
+-- radial-metric: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RadialMetric :=
+    TopologyByExample.RadialMetric.locallyArcConnectedSpace
 -- radial-metric: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RadialMetric :=
     inferInstance
@@ -12247,9 +12344,9 @@ example : ∃ s : Set TopologyByExample.RadialPlane, IsClosed s ∧ IsDiscrete s
 -- radial-plane: frechet-urysohn = false
 example : ¬(FrechetUrysohnSpace TopologyByExample.RadialPlane) :=
     TopologyByExample.RadialPlane.not_frechetUrysohnSpace
--- radial-plane: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.RadialPlane :=
-    TopologyByExample.RadialPlane.locallyPathConnectedSpace
+-- radial-plane: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RadialPlane :=
+    TopologyByExample.RadialPlane.locallyArcConnectedSpace
 -- radial-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RadialPlane) :=
     TopologyByExample.RadialPlane.not_pseudocompactSpace
@@ -12331,9 +12428,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.RationalSequence :=
 -- rational-tangent-disc: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.RationalTangentDisc :=
     TopologyByExample.RationalTangentDisc.isCompletelyMetrizableSpace
--- rational-tangent-disc: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.RationalTangentDisc :=
-    inferInstance
+-- rational-tangent-disc: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RationalTangentDisc :=
+    TopologyByExample.RationalTangentDisc.locallyArcConnectedSpace
 -- rational-tangent-disc: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RationalTangentDisc :=
     inferInstance
@@ -12385,9 +12482,9 @@ example : CompactSpace TopologyByExample.RealProjectivePlane :=
 -- real-projective-plane: finite = false
 example : ¬(Finite TopologyByExample.RealProjectivePlane) :=
     TopologyByExample.RealProjectivePlane.not_finite
--- real-projective-plane: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.RealProjectivePlane :=
-    TopologyByExample.RealProjectivePlane.locallyPathConnectedSpace
+-- real-projective-plane: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.RealProjectivePlane :=
+    TopologyByExample.RealProjectivePlane.locallyArcConnectedSpace
 -- real-projective-plane: metrizable = true
 example : TopologicalSpace.MetrizableSpace TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.metrizableSpace
@@ -12412,6 +12509,9 @@ example : ¬(PreirreducibleSpace TopologyByExample.RealsCocountablePoint) :=
 -- reals-cocountable-point: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.locallyConnectedSpace
+-- reals-cocountable-point: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.metacompactSpace
 -- reals-cocountable-point: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_pathPreconnectedSpace
@@ -12445,9 +12545,15 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) 
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
+-- right-order-omega-one: arc-connected = false
+example : ¬(TopologyByExample.ArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
+    TopologyByExample.OrdinalRayArcs.right.1
 -- right-order-omega-one: cardinality-at-most-2-to-c = true
 example : Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.rightOrderOmegaOne
+-- right-order-omega-one: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper TopologyByExample.OmegaOne)) :=
+    TopologyByExample.OrdinalRayArcs.right.2
 -- right-order-omega-plus-one-plus-reverse-omega: countable = true
 example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder) :=
     TopologyByExample.RightOrderSourceRepresentatives.joined_countable
@@ -12475,9 +12581,15 @@ example : TopologyByExample.BiconnectedSpace (Topology.WithUpper (Fin 3)) :=
 -- right-order-reverse-well-ordered: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint (Topology.WithUpper (Fin 3))) :=
     TopologyByExample.three_point_chain_not_hasDispersionPoint
+-- right-order-unit-interval: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
+    TopologyByExample.RealRayArcs.arcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
 -- right-order-unit-interval: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuum :=
     TopologyByExample.RightOrderSourceRepresentatives.interval_cardinality
+-- right-order-unit-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
+    TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
 -- scott-arens-square: countable = true
 example : Countable TopologyByExample.ScottArensSquare :=
     inferInstance
@@ -12637,9 +12749,9 @@ example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
 -- sphere: finite = false
 example : ¬(Finite (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1)) :=
     TopologyByExample.Sphere.not_finite
--- sphere: locally-path-connected = true
-example : LocallyPathConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
-    TopologyByExample.Sphere.locallyPathConnectedSpace
+-- sphere: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
+    TopologyByExample.Sphere.locallyArcConnectedSpace
 -- sphere: metrizable = true
 example : TopologicalSpace.MetrizableSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.metrizableSpace
@@ -12682,6 +12794,9 @@ example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.StrongParallel
 -- strong-parallel-line: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.hereditarilyLindelofSpace
+-- strong-parallel-line: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.StrongParallelLine :=
+    TopologyByExample.StrongParallelLine.metacompactSpace
 -- strong-parallel-line: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.pseudocompactSpace
@@ -12766,6 +12881,9 @@ example : ¬(FirstCountableTopology TopologyByExample.ThomasPlank) :=
 -- thomas-plank: frechet-urysohn = true
 example : FrechetUrysohnSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.frechetUrysohnSpace
+-- thomas-plank: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.ThomasPlank :=
+    TopologyByExample.ThomasPlank.metacompactSpace
 -- thomas-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.ThomasPlank) :=
     TopologyByExample.ThomasPlank.not_normalSpace
