@@ -479,3 +479,76 @@ def test_real_data_invariants():
             d = row.derivations.get(p)
             v = d.value if d is not None and F._good(d.status, opts.min_status) else None
             assert v == (True if w.pos >> i & 1 else False if w.neg >> i & 1 else None), (w.node.text, p)
+
+
+def _eager_candidates(ops, sym, frontier, older):
+    """The former candidate enumeration, retained as an ordering oracle."""
+    candidates = []
+    for op in ops:
+        if op.arity == 1:
+            candidates.extend((op.id, (a,)) for a in frontier)
+        elif sym[op.id]:
+            for i, a in enumerate(frontier):
+                candidates.extend((op.id, (a, b)) for b in older + frontier[i:])
+        else:
+            for a in frontier:
+                candidates.extend((op.id, (a, b)) for b in older + frontier)
+                candidates.extend((op.id, (b, a)) for b in older)
+    candidates.sort(key=lambda x: (1 + sum(a.size for a in x[1]),
+                                   F.expr_str((x[0], tuple(a.expr for a in x[1])))))
+    return iter(candidates), len(candidates)
+
+
+@pytest.mark.parametrize("frontier_size,older_size", [(0, 0), (0, 3), (1, 0), (9, 5)])
+def test_streamed_candidates_match_eager_order(frontier_size, older_size):
+    from types import SimpleNamespace
+
+    # Include prefixes and nested expressions to exercise delimiter-sensitive sorting.
+    expressions = ["a", "a-a", "aa", ("a", ("a",)), ("z", ("aa", "a")),
+                   "b", ("z", ("a", "aa")), "z", "za", "c", "ca", "d", "e", "f"]
+    nodes = [F.Node(e, None, i % 2, 1 + i % 3, 1 << i) for i, e in enumerate(expressions)]
+    frontier = nodes[:frontier_size]
+    older = nodes[frontier_size:frontier_size + older_size]
+    ops = [SimpleNamespace(id="unary", arity=1), SimpleNamespace(id="symmetric", arity=2),
+           SimpleNamespace(id="ordered", arity=2)]
+    sym = {"symmetric": True, "ordered": False}
+    actual, count = F._ordered_candidates(ops, sym, frontier, older)
+    expected, expected_count = _eager_candidates(ops, sym, frontier, older)
+    assert count == expected_count
+    assert list(actual) == list(expected)
+
+
+def test_streamed_candidates_start_without_rendering_all_pairs(monkeypatch):
+    from types import SimpleNamespace
+
+    nodes = [F.Node(f"space-{i}", None, 1, 1, i) for i in range(500)]
+    rendered = 0
+    original = F.expr_str
+
+    def counted(expr):
+        nonlocal rendered
+        rendered += 1
+        return original(expr)
+
+    monkeypatch.setattr(F, "expr_str", counted)
+    candidates, count = F._ordered_candidates(
+        [SimpleNamespace(id="sum", arity=2)], {"sum": True}, nodes, [])
+    assert count == 125250
+    next(candidates)
+    assert rendered < 5 * len(nodes)
+
+
+def test_streaming_preserves_closure_witnesses_and_counters(tmp_path, monkeypatch):
+    two_property_content(tmp_path)
+    prop(tmp_path, "c")
+    space(tmp_path, "z", {"a": True, "b": True, "c": False})
+    operator(tmp_path, "sum")
+    for p in ("a", "b", "c"):
+        transfer(tmp_path, "sum", p)
+    streamed = F.closure(load_content(tmp_path), "proved", max_depth=3)
+    monkeypatch.setattr(F, "_ordered_candidates", _eager_candidates)
+    eager = F.closure(load_content(tmp_path), "proved", max_depth=3)
+    assert [(n.text, n.bits, n.row) for n in streamed.witnesses] == [
+        (n.text, n.bits, n.row) for n in eager.witnesses]
+    for attr in ("levels", "fixpoint", "capped", "evaluations", "dominated", "contradictions"):
+        assert getattr(streamed, attr) == getattr(eager, attr)

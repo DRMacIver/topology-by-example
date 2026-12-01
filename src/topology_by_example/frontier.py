@@ -114,6 +114,8 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import heapq
+from itertools import islice
 import json
 import sys
 import time
@@ -519,6 +521,46 @@ def default_jobs() -> int:
     return max(1, min(16, (os.cpu_count() or 1)))
 
 
+def _ordered_candidates(ops, sym, frontier: Sequence[Node], older: Sequence[Node]):
+    """Merge sorted candidate streams without materialising the quadratic pair list.
+
+    Preserve the original orientation of symmetric pairs and the exact ordering
+    by expression size then rendered text. Each binary stream fixes one argument;
+    its other argument is sorted with the delimiter that follows it in the text.
+    """
+    def key(candidate):
+        op, args = candidate
+        return (1 + sum(a.size for a in args), expr_str((op, tuple(a.expr for a in args))))
+
+    right = sorted([(n, -1) for n in older] + list(zip(frontier, range(len(frontier)))),
+                   key=lambda x: (x[0].size, x[0].text + ")"))
+    left = sorted(older, key=lambda n: (n.size, n.text + ", "))
+
+    def forward(op, a, minimum):
+        for b, index in right:
+            if index == -1 or index >= minimum:
+                yield op, (a, b)
+
+    def backward(op, a):
+        for b in left:
+            yield op, (b, a)
+
+    streams = []
+    count = 0
+    for o in ops:
+        if o.arity == 1:
+            streams.append(iter(sorted(((o.id, (a,)) for a in frontier), key=key)))
+            count += len(frontier)
+        elif sym[o.id]:
+            streams.extend(forward(o.id, a, i) for i, a in enumerate(frontier))
+            count += len(frontier) * len(older) + len(frontier) * (len(frontier) + 1) // 2
+        else:
+            streams.extend(forward(o.id, a, 0) for a in frontier)
+            streams.extend(backward(o.id, a) for a in frontier)
+            count += len(frontier) * (len(frontier) + 2 * len(older))
+    return heapq.merge(*streams, key=key), count
+
+
 def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), max_depth: int = DEFAULT_MAX_DEPTH,
             max_nodes: int = 20000, jobs: int = 1) -> Closure:
     """The content's spaces (those whose ``requires`` are assumed) and what the operators build from
@@ -588,35 +630,23 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
                 fixpoint = True
                 break
             older = [n for n in kept.values() if n.depth < depth - 1]
-            cands: list[tuple[str, tuple[Node, ...]]] = []
-            for o in ops:
-                if o.arity == 1:
-                    cands += [(o.id, (a,)) for a in frontier]
-                elif sym[o.id]:
-                    for i, a in enumerate(frontier):
-                        cands += [(o.id, (a, b)) for b in older + frontier[i:]]
-                else:
-                    for a in frontier:
-                        cands += [(o.id, (a, b)) for b in older + frontier]
-                        cands += [(o.id, (b, a)) for b in older]
-            # cheapest expressions first, so that an information state keeps a smallest expression
-            cands.sort(key=lambda x: (1 + sum(a.size for a in x[1]), expr_str((x[0], tuple(a.expr for a in x[1])))))
-            parallel = jobs > 1 and len(cands) >= PARALLEL_THRESHOLD
+            cands, candidate_count = _ordered_candidates(ops, sym, frontier, older)
+            parallel = jobs > 1 and candidate_count >= PARALLEL_THRESHOLD
             if parallel and pool is None:
                 import multiprocessing
 
                 pool = multiprocessing.get_context("spawn").Pool(
                     jobs, initializer=_worker_init, initargs=(c, axioms, min_status))
-            batch = max(2000, 400 * jobs) if parallel else len(cands)
+            batch = max(2000, 400 * jobs) if parallel else 2000
             added = 0
 
             def live(args: Sequence[Node]) -> bool:
                 return all(a.bits in kept and kept[a.bits] is a for a in args)
 
-            for start in range(0, len(cands), max(batch, 1)):
+            for start in range(0, candidate_count, batch):
                 # drop candidates an argument of which has since been dominated: the refinement's
                 # construction covers them
-                todo = [x for x in cands[start:start + batch] if live(x[1])]
+                todo = [x for x in islice(cands, batch) if live(x[1])]
                 pre: list[int | None] | None = None
                 if parallel:
                     exprs = [(op, tuple(a.expr for a in args)) for op, args in todo]

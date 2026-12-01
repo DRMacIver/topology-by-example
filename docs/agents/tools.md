@@ -56,7 +56,10 @@ and whether it is witnessed under one more axiom through an independent value. T
 by size and category (problem, pibase-theorem, source-space, under-axiom, residue), the spaces and π-Base
 theorems to import ranked by how many combinations they settle (with a greedy cover), the residue (settled by
 no source and asked by no problem: candidates for new open problems) and every combination; `--format json|csv`
-gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
+gives the full lists. Construction candidates are streamed in the same size/text order as
+the exhaustive list, so a node cap no longer requires allocating and sorting every
+binary pair first. The number of pairs evaluated can still be quadratic.
+Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
 `--no-sources`, `--top N`, `-o FILE`. Outputs go under `work/frontier/` (gitignored). Tests:
 `tests/test_frontier.py` (synthetic content, plus a small run on the real data). It does not scale to 44
 properties by brute force (its enumeration over 88 literals to size 6 grows about 60-fold, its construction

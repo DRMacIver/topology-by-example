@@ -276,5 +276,27 @@ The full Python run launched at the preceding biconnected-T₀ checkpoint finish
 with 644 passes and one optional source-clone skip. It does not replace the
 post-merge validation of the newly imported files.
 
+## Streaming the construction search
+
+The first depth-two attempt spent its time constructing and sorting the entire
+quadratic pair list before reaching the evaluation loop. It was explicitly
+interrupted; the traceback confirmed the sort was the active bottleneck. The
+replacement merges sorted streams with one fixed argument each, preserving the
+original size/text ordering, symmetric-pair orientations and all proof checks.
+Only a bounded batch of candidates is materialized, so the node cap can act
+without first allocating millions of pairs. Evaluation work can still be quadratic.
+
+Six new regression cases compare candidate order against the former eager
+algorithm, test empty and mixed candidate sets, verify that the first yield does
+not render every pair, and compare closure witnesses, derivations and counters.
+They pass. The real depth-one run agrees exactly with the preceding report on
+all rows, witness lists, incomplete values, search statistics and source-only
+exclusions: 236 verified patterns, 40,558 evaluations and 5,796 witnesses.
+
+A depth-two run capped at 10,000 retained states is in progress, as is the broader
+frontier/inventory test run. No depth-two coverage claim is made yet. Main has
+advanced to `b62a340`, completing and promoting the arc columns; integrate it after
+these fixed-snapshot measurements finish.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
