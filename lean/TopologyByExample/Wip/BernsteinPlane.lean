@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BernsteinRecursion
+public import TopologyByExample.Wip.BernsteinMeagreReservoir
 public import TopologyByExample.Wip.PlaneRectangle
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -90,9 +91,21 @@ theorem cardinal_family : #ClosedConnected = continuum := by
 def enumeration : BernsteinRecursion.Index ≃ ClosedConnected :=
   (Cardinal.eq.mp (BernsteinRecursion.cardinal_index.trans cardinal_family.symm)).some
 
-/-- The pairs chosen in the exact source recursion. -/
+/-- The source recursion with both fresh points chosen inside the meagre reservoir. -/
 def pairs : BernsteinRecursion.Index → (ℝ × ℝ) × (ℝ × ℝ) :=
-  BernsteinRecursion.pairs (fun a ↦ (enumeration a).val) (fun a ↦ cardinal_member (enumeration a))
+  BernsteinRecursion.pairs
+    (fun a ↦ (enumeration a).val ∩ BernsteinMeagreReservoir.planeReservoir)
+    (fun a ↦ BernsteinMeagreReservoir.cardinal_inter_continuum (enumeration a))
+
+/-- The selected pairs satisfy the unrestricted source recursion's fresh-point conditions. -/
+theorem pairs_source_spec (a : BernsteinRecursion.Index) :
+    (pairs a).1 ∈ (enumeration a).val ∧ (pairs a).2 ∈ (enumeration a).val ∧
+      (pairs a).1 ≠ (pairs a).2 ∧ ∀ b < a,
+        (pairs a).1 ≠ (pairs b).1 ∧ (pairs a).1 ≠ (pairs b).2 ∧
+        (pairs a).2 ≠ (pairs b).1 ∧ (pairs a).2 ≠ (pairs b).2 := by
+  have h := BernsteinRecursion.pairs_spec _
+    (fun a ↦ BernsteinMeagreReservoir.cardinal_inter_continuum (enumeration a)) a
+  exact ⟨h.1.1, h.2.1.1, h.2.2⟩
 
 /-- The first-coordinate range of the paired recursion. -/
 def carrier : Set (ℝ × ℝ) := range (fun a ↦ (pairs a).1)
@@ -100,14 +113,17 @@ def carrier : Set (ℝ × ℝ) := range (fun a ↦ (pairs a).1)
 /-- Every nondegenerate closed connected plane set meets the chosen subset. -/
 theorem meets (C : ClosedConnected) : (C.val ∩ carrier).Nonempty := by
   obtain ⟨a, rfl⟩ := enumeration.surjective C
-  exact ⟨(pairs a).1, (BernsteinRecursion.pairs_spec (fun a ↦ (enumeration a).val)
-    (fun a ↦ cardinal_member (enumeration a)) a).1, mem_range_self a⟩
+  exact ⟨(pairs a).1, (BernsteinRecursion.pairs_spec
+    (fun a ↦ (enumeration a).val ∩ BernsteinMeagreReservoir.planeReservoir)
+    (fun a ↦ BernsteinMeagreReservoir.cardinal_inter_continuum (enumeration a)) a).1.1,
+    mem_range_self a⟩
 
 /-- Every nondegenerate closed connected plane set also meets the complement. -/
 theorem meets_compl (C : ClosedConnected) : (C.val ∩ carrierᶜ).Nonempty := by
   obtain ⟨a, rfl⟩ := enumeration.surjective C
-  refine ⟨(pairs a).2, (BernsteinRecursion.pairs_spec (fun a ↦ (enumeration a).val)
-    (fun a ↦ cardinal_member (enumeration a)) a).2.1, ?_⟩
+  refine ⟨(pairs a).2, (BernsteinRecursion.pairs_spec
+    (fun a ↦ (enumeration a).val ∩ BernsteinMeagreReservoir.planeReservoir)
+    (fun a ↦ BernsteinMeagreReservoir.cardinal_inter_continuum (enumeration a)) a).2.1.1, ?_⟩
   intro hx
   exact (BernsteinRecursion.disjoint_ranges _ _).le_bot ⟨hx, mem_range_self a⟩
 

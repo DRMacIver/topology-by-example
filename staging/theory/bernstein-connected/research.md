@@ -1,9 +1,9 @@
 # Bernstein's connected set and Miller's biconnected set
 
-Current status: the actual paired-choice Bernstein carrier has 56 of 57 main
-properties verified in Wip, including local connectedness and failure of sigma
-compactness and complete metrizability. Second category and canonical integration
-remain; earlier checkpoint sections below are historical.
+Current status: a specified first-category representative of the book's paired-choice
+construction now has all 57 main properties proved in Wip. Its choice rule is
+explicit in the staged definition and verified to satisfy the original fresh-pair
+requirements. Canonical integration remains; earlier sections are historical.
 
 ## Verified source definitions
 
@@ -388,6 +388,57 @@ The real content generator passed on an isolated scratch copy with the updated
 space and supporting theorem pages. Its generated Lean check passed with
 warnings treated as errors (19,290 jobs). Temporary check modules were removed.
 Canonical content is unchanged; this remains a staged checkpoint.
+
+## Explicit first-category choice and completed staged row
+
+The final property required specifying the permitted choices more precisely.
+The earlier carrier used unrestricted classical choices in each continuum;
+no claim that second category is invariant under all such choices was proved.
+The present representative makes an explicit additional choice inside a meagre
+plane set, while keeping the book's enumeration and fresh-pair recursion.
+This is a concrete instance of that construction, not a claim about every
+possible paired-choice outcome. The staged definition states the restriction.
+
+`Wip/BernsteinMeagreReservoir.lean` defines M as the countable union of affine
+middle-thirds Cantor sets spanning all rational intervals [p,q], p<q.
+Each copy is compact, totally disconnected and nowhere dense. Every nonempty
+real interval contains such a copy and therefore continuum many points of M.
+The plane set D=(M×R)∪(R×M) is meagre, since coordinate projections are continuous
+open maps. Every nondegenerate plane continuum has a nonconstant coordinate
+projection, whose connected image contains an interval. Its points in M give
+continuum many preimages in the intersection with D. These claims are all proved.
+
+The same continuum-length paired recursion is now applied to C_alpha∩D.
+The cardinality lemma ensures that every stage has two fresh points even when
+the continuum is singular. `BernsteinPlane.pairs_source_spec` explicitly proves
+membership in the original C_alpha, distinctness of the pair, and avoidance of
+both previous ranges. All previous carrier proofs were rebuilt against this
+actual choice, including the continuum cardinality and the two hitting properties.
+The new density/meagreness lemma shows that a dense subspace contained in an
+ambient meagre set is meagre in itself, completing the negative second-category
+entry. The endpoint passed with warnings treated as errors (5,478 jobs).
+
+Separate mathematical review checked the affine formula, countability of the
+rational index, compactness and total disconnectedness of every Cantor copy,
+interval containment, the projection cardinality argument, and the exact
+freshness requirements after restriction. The relative meagreness proof uses
+closed nowhere dense covers and density, so it does not confuse ambient and
+relative category. The staged prose was checked separately against each
+formula and declaration. No source assertion was changed.
+
+The fresh staged report settles all 57 main properties with no source
+disagreements. Complete metrizability and weak local compactness now follow
+negatively from the other recorded values; their redundant value records were
+removed, retaining their independent proofs as result pages. The two reservoir
+and relative-category theorems and the fresh-pair result have their own pages.
+Canonical content is still unchanged at this staged checkpoint.
+
+The real generator on an isolated scratch tree passed with all eight direct
+values, ten supporting results and five general theorem pages. Its generated
+Lean check passed with warnings treated as errors (19,292 jobs), verifying the
+complete derived row against the explicitly constrained carrier. Temporary
+check modules were removed. Next: move the nine supporting modules into
+Spaces/Theorems, integrate the canonical content and run all publication gates.
 
 ## Related Miller construction
 

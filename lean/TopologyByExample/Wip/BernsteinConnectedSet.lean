@@ -133,4 +133,19 @@ theorem not_completelyMetrizableSpace : ¬ IsCompletelyMetrizableSpace carrier :
   let := h
   exact not_isGδ_carrier (isGδ_of_dense_of_completelyMetrizable dense_carrier)
 
+/-- The explicit paired choices lie in the meagre plane reservoir. -/
+theorem carrier_subset_reservoir : carrier ⊆ BernsteinMeagreReservoir.planeReservoir := by
+  rintro x ⟨a, rfl⟩
+  exact (BernsteinRecursion.pairs_spec _
+    (fun a ↦ BernsteinMeagreReservoir.cardinal_inter_continuum (enumeration a)) a).1.2
+
+/-- This representative is meagre in itself. -/
+theorem isMeagre_univ : IsMeagre (univ : Set carrier) :=
+  BernsteinMeagreReservoir.meagre_univ_of_dense_subset dense_carrier
+    BernsteinMeagreReservoir.isMeagre_planeReservoir carrier_subset_reservoir
+
+/-- This representative is not of second category. -/
+theorem not_secondCategory : ¬ ¬ IsMeagre (univ : Set carrier) :=
+  not_not_intro isMeagre_univ
+
 end TopologyByExample.BernsteinPlane
