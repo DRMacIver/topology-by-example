@@ -14,7 +14,8 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 245 spaces, now including the countable real box product,
+Full-inventory work in progress: 246 spaces, now including an explicitly chosen
+first-category Bernstein connected set and the countable real box product,
 all fourteen closure–complement subsets, the compact closure, four finite interval sums
 and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set

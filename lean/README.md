@@ -1324,3 +1324,7 @@ Baire by nested cylinders with compact coordinate restrictions.
 by finite interpolation, embeds the natural-number power as a closed subspace,
 and derives the separation, covering and local compactness obstructions. It
 also computes the cardinality and proves failure of pseudocompactness.
+- `Spaces/BernsteinPlane.lean` and `BernsteinConnectedSet.lean`: a specified first-category representative of Bernstein's paired-choice plane construction, with all chart properties and the two-sided continuum intersection proofs.
+- `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
+- `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
+- `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.

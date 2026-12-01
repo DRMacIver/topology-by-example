@@ -527,3 +527,12 @@ public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BernsteinMeagreReservoir
+public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Theorems.PlaneSeparation
+public import TopologyByExample.Theorems.RectangleIVT
+public import TopologyByExample.Theorems.PlaneRectangle
+public import TopologyByExample.Theorems.CompactAvoidance
+public import TopologyByExample.Theorems.DenseCompleteGDelta

@@ -414,11 +414,13 @@ success; no canonical result or source layer was changed.
 
 - 109 is integrated, with 50 unconditional values and seven explained
   questions, plus the CH paracompactness result. All local checkpoint checks
-  passed; publication is the next step.
+  passed; checkpoint `4621621` is published with passing Checks and Pages.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
-- 124: Bernstein’s connected set; preserve the paired-choice recursion already
-  written, and finish the planar separator theorem before claiming connectedness.
+- 124: Bernstein’s connected set is integrated locally with all 57 properties
+  for an explicitly specified first-category representative of the source
+  recursion. All local checkpoint checks passed; see the integration
+  section below and the Bernstein research record.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
 - Example 32: all fourteen subsets are now accounted for; finish the remaining
@@ -453,7 +455,27 @@ validation was used for their bidirectional links. It passes: 245 spaces,
 treated as errors (19,315 jobs), followed by a successful serial environment lint.
 Both generator checks and content validation passed, as did all 664 Python tests
 (one optional local pi-Base clone check skipped) and the strict 1,609-page site
-build. Publication and remote CI confirmation follow this local checkpoint.
+build. Checkpoint `4621621` is pushed to main. Checks 46703518362 and Pages
+46703518301 both passed. Subsequent Bernstein proof work remains in Wip and
+is recorded in `staging/theory/bernstein-connected/research.md`.
+
+## Bernstein: canonical integration
+
+The explicitly specified first-category representative has all 57 main properties
+verified. Nine modules have moved from Wip into Spaces/Theorems, with root imports
+and the module index updated. The space, ten supporting results and five general
+theorems are now in canonical content, and the generated checks are regenerated.
+The definition records its additional choice rule inside the meagre plane set;
+`pairs_source_spec` verifies all original fresh-pair requirements. No assertion
+of choice-independent category is made.
+
+Canonical validation passes: 246 spaces, 794 theorems and 14,022 main cells,
+14,008 Lean-verified and the same fourteen explained open cells. The 78 source
+differences are unchanged. Full checkpoint verification passed: a clean
+own-library build with warnings treated as errors (19,333 jobs), followed
+serially by environment lint; both generator checks; content validation;
+664 Python tests (one optional local clone check skipped); and the strict
+1,624-page site build. Publication and CI confirmation are next.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

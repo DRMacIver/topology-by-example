@@ -1824,5 +1824,17 @@ through open covers; the remaining work is a shrinking-chain path construction
 and completeness argument. No canonical theorem has been added for it.
 Main remains clean at 4621621.
 
+## Main integration: Bernstein connected set
+
+Main advanced to 161c648 with the completed Bernstein connected-set parcel.
+It has been merged into the study checkout, retaining both sides of the
+additive group, README and library-import conflicts. Generated checks were
+regenerated. Content validation passes; the merged Lean build and inventory
+refresh are running. This is useful study evidence: the space is locally
+connected and metrizable but totally path disconnected. The prior verified
+real-power integration is c238d98, with all integration gates passed; its
+386-pattern numerical certificate is still being checked. The candidate counts
+above are the pre-Bernstein inventory until the fresh run finishes.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
