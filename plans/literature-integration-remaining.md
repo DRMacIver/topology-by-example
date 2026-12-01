@@ -10,6 +10,8 @@ The last isolated literature milestone was `218ea75e`: 224 spaces, 825 theorem r
 
 ## Immediate restart and overlap audit
 
+Also consult the parallel handoffs [remaining book spaces](remaining-book-spaces.md) and [connectedness study](connectedness-separation-study.md). Main now includes initial pseudo-arc chain infrastructure and a separate complete dyadic Erdős model with dispersion and norm-graph constructions. Reuse these where appropriate; do not identify the dyadic and reciprocal-coordinate models without a proved identification. The connectedness study’s generated certificates must be refreshed when the merged theory changes.
+
 Local main independently added ordinary Erdős space and a Novák space before this merge. Reuse these entries rather than adding duplicate spaces. S20 and S27 in the historical scope ledger need reconciliation against their exact source requirements; a similar name or property signature is not sufficient evidence of completion. T14 remains incomplete until the ordinary Erdős dimension theorem has a checked proof and result page on the existing entry.
 
 The newly drafted rational-coordinate model and dimension modules passed a targeted Lean build, but were not integrated because the main checkout already has an ordinary Erdős construction. Their recovery copies are in ignored task-worktree scratch storage under `work/literature-integration/ordinary-erdos-drafts/`. They are optional starting points, not committed deliverables. Adapt the sphere/coordinate-and-norm proof to the existing `ErdosSpace` type rather than introducing a second database entry.
@@ -290,11 +292,15 @@ At each integration milestone run a clean project `lake build --wfail` (without 
 
 The owner has authorised this handoff merge into local main. This does not authorise pushing, deployment or contacting upstream projects. Future development should use a task worktree unless instructed otherwise.
 
-## Merge verification
+## Initial merge verification
 
 The final clean `lake build --wfail` passes all 19,515 jobs without errors or warnings, and full `lake lint` passes.
 
 The reconciled database has 255 spaces, 850 theorem records, 57 main and 23 secondary properties. All 15 open cells are linked to explicit problems. Content validation and both generator checks pass. The full Python suite passes all 665 tests. Strict site generation produces 1,783 pages; all 323,270 local links resolve. Combining the independently developed Stone–Čech modules exposed three declaration-name collisions; the literature module’s internal basic-set definitions were renamed, preserving their mathematical statements.
+
+## Combined handoff verification
+
+Main advanced during verification to include the connectedness study and the book-space handoff. The final combined tree contains 263 spaces and 885 theorem records, with the same 57 main and 23 secondary properties and 15 explicitly documented open cells. Content validation and both generator checks pass. The final clean Lean build passes all 19,619 jobs without errors or warnings, and full lint passes. The strict site build produces 1,878 pages; all 334,027 local links resolve. A separate read-only merge audit confirmed preservation of both parents’ imports, bibliography and space-group membership. The full 709-test run passed 708 tests and exposed one expected-property fixture mismatch: the combined separation and realcompactness theory refutes realcompactness for six further non-Hausdorff family witnesses. Those six expected lists were updated, and the affected test passed on rerun. No production code or mathematical statements changed for that fixture correction.
 
 ## Blockers
 

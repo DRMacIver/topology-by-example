@@ -56,7 +56,10 @@ and whether it is witnessed under one more axiom through an independent value. T
 by size and category (problem, pibase-theorem, source-space, under-axiom, residue), the spaces and π-Base
 theorems to import ranked by how many combinations they settle (with a greedy cover), the residue (settled by
 no source and asked by no problem: candidates for new open problems) and every combination; `--format json|csv`
-gives the full lists. Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
+gives the full lists. Construction candidates are streamed in the same size/text order as
+the exhaustive list, so a node cap no longer requires allocating and sorting every
+binary pair first. The number of pairs evaluated can still be quadratic.
+Options: `--study ID` or `--properties p,q,...` (default: the main properties), `--also`,
 `--no-sources`, `--top N`, `-o FILE`. Outputs go under `work/frontier/` (gitignored). Tests:
 `tests/test_frontier.py` (synthetic content, plus a small run on the real data). It does not scale to 44
 properties by brute force (its enumeration over 88 literals to size 6 grows about 60-fold, its construction
@@ -85,6 +88,91 @@ an instance of that family, with the members' hypotheses: if it satisfies one, t
 the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it then counts as imported and is no
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
+
+## Study inventories and small frontiers
+
+`tools/study_inventory.py --spec SPEC --output FILE --frontier-size 3` reports
+minimal unresolved combinations using all partial witnesses from the requested
+construction search and saved recipes. It separately intersects canonical SAT
+models with verified witnesses, and combined-source models with source-supported
+witnesses. Missing coordinates support neither truth value. Every immediate
+proper subset must be witnessed for a combination to be minimal. Source evidence
+for each canonical frontier item distinguishes source theorem exclusions from
+named or constructed source-supported examples. The report is exact relative to
+these supplied models and witnesses; it does not establish that the search has
+exhausted spaces or that the questions are open in the literature.
+
+## Sparse study certificates
+
+`tools/study_certificate.py --spec SPEC --output FILE.lean --json-output FILE.json`
+extracts unconditional canonical implication clauses, including induced clauses
+and condition implications, enumerates their study projections with SAT, and
+emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
+tree are generated together from the same payload. Balanced lookup trees and
+small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Run the generated file with `lake env lean` from `lean/`.
+
+The default coverage theorem assumes the encoded clauses. `--topology` additionally
+emits named proofs from the canonical declarations, derives the signed clauses,
+and connects them to the Boolean row of the actual property expressions. It
+then applies coverage to that row. This does not certify witnesses or classify
+remaining candidates.
+Outputs belong under `work/` until that integration is implemented. The current
+renderer requires nonempty variable, clause, coordinate and candidate tables;
+the pure builder also handles contradictory theories. A node limit raises an
+error rather than producing a partial certificate. Tests compare projections
+and leaf semantics with independent exhaustive enumeration on small theories.
+
+## Study witness certificates
+
+`tools/study_witness_certificate.py --inventory FILE.json --output FILE.lean`
+selects a recorded verified recipe with a short expanded Lean carrier type for
+each witnessed pattern,
+validates its operators and transitive axiom requirements, and rechecks its
+signed properties with the current canonical evaluator. Contradictory rows,
+unknown values and duplicate patterns are rejected. Recipe nodes are registered
+only in a scratch content view. Output comments and optional `--manifest FILE`
+use normalized recipes.
+
+The existing conditional-proof engine reconstructs each fact with no extra
+axioms assumed. Closed intermediate lemmas are shared across witnesses, and
+each final signed-property conjunction has an `assert_standard_axioms` check.
+The generated file must pass Lean before its witnesses are certified. Optional
+`--rows` also emits row equalities and existence theorems for the ordered study
+properties. It sorts the encoded words, checks their bounds and strict ordering
+in Lean, and proves a lower bound on the number of realised rows. This still
+needs to be connected to the sparse candidate cover; the tool does not classify
+unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
+contradictory evaluator results, invalid recipes, duplicate patterns and
+multiline recipe normalization.
+
+`tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
+combines the candidate cover and witness rows with a third Lean module proving
+their row agreement, cardinality bounds and classifier correctness. Its manifest
+records the exact candidate and witness index orders and SHA-256 digests of the
+UTF-8 source bytes. The manifest remains `generated-unchecked`: generation does
+not run Lean. Compile the candidate and witness modules before the classification
+module, with their output directory on `LEAN_PATH`. The bundle currently requires
+at least one witness. An unresolved classification means no listed witness
+matches, not that the combination is impossible or open in the literature.
+
+## Focused study witness search
+
+`tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`
+searches constructions while retaining one representative per signed partial
+study signature and side-condition set. This is a heuristic: discarded spaces
+can differ on useful intermediate properties, so neither a quiet round nor the
+node cap proves exhaustion. Seeds may be saved constructions; rounds count
+expansion steps from those seeds, not expression depth. Full canonical rows
+are used in every deduction, and every retained candidate is cross-checked
+against the ordinary evaluator. Output recipes must be re-evaluated with
+`tools/study_inventory.py` before being counted.
+
+Both study tools validate recipe operator names, arities, stub status and
+transitive axiom requirements. Frontier closure applies the same validation
+before seed pruning, respecting its explicitly assumed axioms. The evaluator
+alone is not an expression validator. Tests cover malformed recipes, conditional
+named constructions, unknown values, caps and canonical re-evaluation.
 
 ## Tests
 

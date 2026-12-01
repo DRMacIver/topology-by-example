@@ -1,10 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RealRayArcs.arcConnectedSpace
-lean_proof: "TopologyByExample.RealRayArcs.arcConnectedSpace (X := ℝ)"
+lean: TopologyByExample.RightRayArcs.arc
 ---
-For the right order topology on the real line, the usual straight segment
-between distinct points is continuous and injective. Indeed, every open
-right ray is open in the usual topology, so the identity from the usual
-topology to the right order topology is continuous. $\blacksquare$
+## Proof
+
+For the real-line example, the straight segment between two distinct real numbers is injective and continuous for the usual topology. It remains continuous for the coarser right order topology. $\blacksquare$

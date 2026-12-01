@@ -149,7 +149,7 @@ class ConditionalProof:
                      for role, cid in (() if forward else t.conditions)]
             aliases = ({'X': terms[None]} if t.kind == 'implication' else
                        {v: terms[f'arg{i}'] for i,v in enumerate(('X','Y','Z','W')[:len(sp.args)],1)})
-            local = [f'let {v} := {typ}' for v,typ in aliases.items()]
+            local = [f'let {v} : Type _ := {typ}' for v,typ in aliases.items()]
             for i, ((proof, expr), cid) in enumerate(conds, 1):
                 if CLASS_EXPR_RE.match(c.conditions[cid].lean):
                     local.append(f'let : {expr} := {proof}')

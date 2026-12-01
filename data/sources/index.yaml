@@ -327,6 +327,45 @@
     cardinals satisfying the cofinality constraint. Used only for that ordinary
     theorem, not the additional preservation results concerning large cardinals.
 
+- id: clontz-biconnected-t0
+  kind: reference
+  authors: [Steven Clontz]
+  title: "Answer to: Are biconnected spaces T₀?"
+  edition: null
+  year: 2023
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/4814029/are-biconnected-spaces-t-0
+  notes: >-
+    Answer of 25 November, with clarification of the open-separation argument
+    in the comments. Gives T₀ separation for biconnected spaces with at least
+    four points; used here for the infinite-space consequence.
+
+- id: gao-path-dispersion
+  kind: reference
+  authors: [David Gao]
+  title: "Answer to: Is a path-connected space with a dispersion point necessarily contractible?"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/4993007/is-a-path-connected-space-with-a-dispersion-point-necessarily-contractible
+  notes: >-
+    Answer of 2 November. Establishes the neighbourhood dichotomy at a
+    dispersion point; the formal proof here uses a clopen path fibre.
+
+- id: patrickr-dispersion-t0
+  kind: reference
+  authors: [PatrickR]
+  title: "Answer to: Are biconnected spaces T₀?"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/a/4895754
+  notes: >-
+    Answer of 9 April. Gives a direct separation argument for spaces with a
+    dispersion point and at least three points; used for the non-T₀ case.
 - id: heath-michael-1971
   kind: reference
   authors: [Robert W. Heath, Ernest A. Michael]
@@ -476,6 +515,25 @@
   url: https://doi.org/10.1016/j.topol.2015.09.031
   notes: Sections 1.1–1.4 checked in the publisher's text. Describes the box-product problem, the CH theorem, and the eventual-equality quotient method; its open-status statements are explicitly dated 2015.
 
+- id: fremlin-1992-finite-length
+  kind: reference
+  authors: [David H. Fremlin]
+  title: Spaces of finite length
+  year: 1992
+  journal: Proceedings of the London Mathematical Society
+  volume: 64
+  pages: 449–486
+  url: https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf
+  notes: Lemma 3A on p. 454 was checked directly. It states the Mazurkiewicz–Moore–Menger theorem for connected locally connected G-delta subsets of complete metric spaces.
+
+- id: engelking-dimension-1978
+  kind: reference
+  authors: [Ryszard Engelking]
+  title: Dimension Theory
+  year: 1978
+  publisher: North-Holland
+  url: https://webhomes.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf
+  notes: Example 1.4.7 and Problem 1.4.B(b) were checked directly. They motivate the norm-graph extension; the construction here uses dyadic Erdős space and a product of coordinate spaces instead of a planar embedding.
 - id: van-douwen-1993-normal-products
   kind: reference
   authors: [Eric K. van Douwen]

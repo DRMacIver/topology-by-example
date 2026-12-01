@@ -236,6 +236,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   with the recorded axioms' statements as hypotheses). It imports every module under
   `Slices/<Id>/`, and also checks that the Lean declarations each open problem's page names
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
+- `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
+  candidate rows under arbitrary signed clauses, without enumerating every full assignment.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base
@@ -414,6 +416,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   disconnected, totally path disconnected, paracompact, countably paracompact and the countable
   chain condition hold of `X ⊕ Y` iff of both; it is of second category iff a summand is; a sum of
   two nonempty spaces is not hyperconnected, ultraconnected or strongly connected.
+- `TopologyByExample/Spaces/FiniteSupportSequences.lean`: eventually-zero real sequences in the
+  product topology: metrizability, local and global arcs, σ-compactness and meagreness.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is T₀, not T₁, not
   Hausdorff, path connected and locally path connected.
 - `TopologyByExample/Spaces/DiscreteNat.lean`: the discrete space `ℕ` is not connected and not
@@ -692,6 +696,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   space with at most one point is homeomorphic to `Empty` or `Unit`
   (`nonempty_homeomorph_empty_or_unit_of_subsingleton`), including the properties of
   `Theorems/GridProperties.lean`.
+- `TopologyByExample/Theorems/ExtensionBiconnected.lean`: a connected space is biconnected
+  whenever its open extension is biconnected.
 - `TopologyByExample/Theorems/CountablyCompactRegular.lean`: a first countable, countably compact
   Hausdorff space is regular (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`).
 - `TopologyByExample/Theorems/Katetov.lean`: Katětov's theorem: if `X × Y` is completely normal
@@ -1033,6 +1039,13 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   G-delta sets and closed discrete remainders, with applications.
 - `TopologyByExample/Theorems/OpenLongRayMetacompact.lean`: a closed tail obstructs
   metacompactness of the open long ray.
+
+`Theorems/ArcScattered.lean` proves that arc-connected scattered spaces have at most one point,
+and that locally arc-connected scattered spaces are discrete.
+
+`Theorems/LocalArcBasics.lean` proves inheritance of local arc connectedness
+along open embeddings, its equivalence on a sum with the two summands, and
+arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/ConnectedCardinality.lean`: connected spaces smaller
   than continuum have only constant continuous real-valued functions.
 - `TopologyByExample/Theorems/ExactCardinalityTransfers.lean`: exact-continuum and
@@ -1062,6 +1075,12 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   aleph-one computations and their CH comparisons.
 - `TopologyByExample/Theorems/ResidualContinuumCardinalities.lean`: the bouquet,
   nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.
+
+`Theorems/RightRayArcs.lean` proves arc and local arc connectedness of the real-line representative with the right-ray topology.
+
+`Theorems/BiconnectedT0.lean` proves that infinite biconnected spaces are T₀, using inseparable-point retractions and connected complements.
+
+`Theorems/BiconnectedStrong.lean` proves that locally connected or path-connected biconnected spaces are strongly connected.
 - `TopologyByExample/Theorems/LongOrderArcs.lean` and `ManifoldArcs.lean`: local
   arcs in long orders, the sphere and the real projective plane.
 - `TopologyByExample/Theorems/OrdinalRayArcs.lean` and `RealRayArcs.lean`: countable
@@ -1070,7 +1089,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   and rational tangent-disc planes.
 - `TopologyByExample/Theorems/FinalTopologyArcs.lean`, `EverywhereDoubledArcs.lean`
   and `IndiscreteFactorArcs.lean`: locally injective final topologies and the
-  contrasting arc behaviour of two doubled real lines.
+  contrasting arc behaviour of two doubled real lines. The indiscrete-factor
+  module also gives arc and local-arc product transfers in both factor orders,
+  and shows that nonempty open sets in nontrivial arc-connected spaces have
+  at least two points.
 - `TopologyByExample/Theorems/SumLocalArcs.lean`, `RadialMetricArcs.lean` and
   `EarringArcs.lean`: local arcs in sums, the radial metric and Hawaiian earring.
 - `TopologyByExample/Theorems/DeletedAlmostDiscreteMetacompact.lean`,
@@ -1089,6 +1111,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   `MetricOpenExtensionMetacompact.lean`: declaring one subset open preserves
   metacompactness of hereditarily metacompact spaces, with metric and double-arrow
   applications.
+
+`Theorems/UltraconnectedDispersion.lean` proves compactness of ultraconnected spaces with a dispersion point.
 - `TopologyByExample/Theorems/SpecializingArcEndpoints.lean`: changing endpoints
   by specialization, applied to the interlocking and nested interval topologies.
 - `TopologyByExample/Theorems/SimplifiedArensArcs.lean` and
@@ -1109,6 +1133,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   and conditional comparisons with the continuum.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
+
+`Theorems/PathDispersion.lean` proves the specialization dichotomy at a dispersion point in a path-connected space.
 - `TopologyByExample/Theorems/OpenRefinementMetacompact.lean` and
   `MichaelProductMetacompact.lean`: refining an open metacompact part, with
   the Michael line times the Baire space as an application.
@@ -1120,16 +1146,32 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/DiscreteExtentExamples.lean`: uncountable closed
   discrete subsets of the Baire space of weight continuum and the product of
   the rationals with the discrete reals.
+
+- `TopologyByExample/Theorems/SumCountablyMetacompact.lean`: countable metacompactness
+  of a disjoint sum if and only if both summands are countably metacompact.
+
+- `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
+  metacompact spaces are countably paracompact, by shrinking open supersets of
+  decreasing closed sets.
 - `TopologyByExample/Theorems/CountableExtentRemainders.lean`,
   `CountableExtentSum.lean` and `PositiveExtentExamples.lean`: Lindelöf remainders,
   disjoint sums and positive extent results for long rays and planks.
 - `TopologyByExample/Theorems/PlankDiscreteEdges.lean` and
   `MichaelProductDiscreteGraph.lean`: closed discrete edges and an injective
   binary Engel subgraph, completing the countable-extent obstructions.
+
+- `TopologyByExample/Theorems/LocallyConnectedZeroDimensional.lean`: open sets
+  are closed in locally connected zero-dimensional spaces, giving perfect normality.
+
+- `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
+  point that is not T₀ is indiscrete.
 - `TopologyByExample/Theorems/PerfectSecondCountableProduct.lean` and
   `SorgenfreyPerfectPlane.lean`: every closed subset of the Sorgenfrey plane
   is G-delta, hence the plane is countably metacompact.
 
+- `TopologyByExample/Theorems/BiconnectedSmallNormal.lean`: spaces with at most
+  two indistinguishability classes are completely normal. Together with the
+  three-point bound in `BiconnectedT0.lean`, this settles non-T₀ biconnected spaces.
 - `TopologyByExample/Theorems/ContinuousMapSecondCountable.lean` and
   `Spaces/ContinuumCube.lean`: the compact-open countability theorem and the
   continuum cube, with separability and sequential-compactness obstructions.
@@ -1253,6 +1295,22 @@ uses its actual carrier and proves the conditional chart properties.
 and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
 and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 
+`Slices/SparseBounds.lean` bounds a set of rows using distinct witnesses and a
+finite candidate cover, and proves injectivity of bounded binary row encodings.
+These bounds do not enumerate the full Boolean cube.
+
+`Slices/SparseDecision.lean` classifies a row by searching certified witness and
+candidate families. Its soundness theorem distinguishes a missing listed
+witness from a mathematical nonexistence result.
+
+`Theorems/PointAttachment.lean` attaches an open point specializing to a specified
+point, with a continuous retraction to the original space. It preserves
+connectedness and, for a T₁ base, the specified dispersion point.
+`Spaces/AttachedDispersionFan.lean` applies this to the Knaster–Kuratowski fan,
+giving a non-T₁ space with dispersion that is neither path connected nor strongly
+connected. The full property grid is proved; the space is also completely normal,
+paracompact, second countable and semiregular.
+
 - `Spaces/Tangora.lean`, `Spaces/TangoraConnected.lean`, and `Spaces/TangoraProperties.lean`: the dyadic/rational/irrational refinement defining Tangora’s connected space, its connected open intervals and closed totally disconnected cover, and its covering, category, and path properties.
 
 - `Spaces/BingExampleG.lean` and the accompanying `BingSeparation`, `BingCylinders`, `BingCoverObstructions`, `BingPositiveCovers`, `BingCardinality`, `BingBasicProperties`, `BingFinalProperties`, and `BingExtremal` modules: Bing’s full binary cube and Michael’s finite-support subspace, finite-coordinate compatibility, separation and covering properties, cardinalities, and parity-colour obstructions.
@@ -1267,13 +1325,80 @@ and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 
 - `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.
 
+### Hausdorff paths and arcs
+
+`Theorems/HausdorffPathImage.lean` proves compactness and metrizability of path
+images. `PathLoopErasure.lean` constructs minimal closed domains;
+`GapExtension.lean` extends constantly across their gaps. `PathParameter.lean`
+constructs a real parameter using continuous running maxima, and `PathToArc.lean`
+extracts injective paths and proves the global and local path-to-arc implications.
+
+`Theorems/ScatteredMetricGDelta.lean` assigns well-founded isolating neighbourhoods
+using Cantor–Bendixson derivatives, proves scattered metric subspaces are Gδ sets,
+and deduces complete metrizability. `Theorems/ScatteredZeroDimensional.lean` proves
+a countable closed discrete cover exists, constructs clopen separators in normal
+spaces with such covers, and deduces zero-dimensionality for scattered metrizable spaces.
+
+`Spaces/CompleteErdosSpace.lean` defines the dyadic-coordinate closed subspace of
+real ℓ², proves completeness, total separation, second countability and cardinality
+continuum. `CompleteErdosClopen.lean` proves that no clopen neighbourhood of zero
+lies in its unit ball. `CompleteErdosProperties.lean` deduces failure of sigma-compactness
+using `Theorems/SigmaCompactZeroDimensional.lean`, which constructs clopen separators
+in normal Hausdorff sigma-compact totally disconnected spaces.
 - `Spaces/BoxRealProperties.lean` and the `BoxReal` modules it imports: the countable real box product, its separation and covering obstructions, its Baire property, the eventual-equality quotient, and paracompactness under CH. `Theorems/LocallyCompactCompression.lean` and `CountableShrinkingRefinement.lean` supply the general compression and refinement lemmas.
 
+`Theorems/FilterAttachment.lean` attaches filters to an isolated lower layer,
+proves scatteredness and the eventual-domination obstruction to countable
+metacompactness. `Spaces/CocountableFibreSpace.lean` selects uncountable fibres
+of all natural-valued functions and attaches their cocountable filters. It proves
+T₁ separation, anticompactness and the separation and covering obstructions.
+`Spaces/CocountableFibreProperties.lean` chooses two copies of the reals as the
+lower set, proves failure of extremal disconnectedness and computes cardinality
+as two to continuum.
+
+`Spaces/CompleteErdosBoundedClopen.lean` rules out bounded clopen neighbourhoods
+of zero; `CompleteErdosTruncation.lean` uses finite-prefix replacement to extend
+this to every nonempty clopen subset. `Theorems/NormInfinityEmbedding.lean`
+constructs a normalized graph embedding and proves that adjoining the origin
+to the image of a closed set gives a closed set. `Spaces/CompleteErdosInfinity.lean`
+uses it to construct a complete metric connected space with a dispersion point,
+proving second countability and cardinality continuum. `CompleteErdosInfinityProperties.lean`
+proves failure of sigma-compactness using the punctured space's recovery map.
+
+`Theorems/ProductRealBaire.lean` proves that arbitrary products of real lines are
+Baire by nested cylinders with compact coordinate restrictions.
+`Spaces/RealsContinuumPower.lean` proves separability of the continuum real power
+by finite interpolation, embeds the natural-number power as a closed subspace,
+and derives the separation, covering and local compactness obstructions. It
+also computes the cardinality and proves failure of pseudocompactness.
 - `Spaces/BernsteinPlane.lean` and `BernsteinConnectedSet.lean`: a specified first-category representative of Bernstein's paired-choice plane construction, with all chart properties and the two-sided continuum intersection proofs.
 - `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
 - `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
 - `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.
 
+`Theorems/CompleteLocallyConnected.lean` proves that completely metrizable
+locally connected spaces are locally path connected. `LocallyConnectedPaths.lean`
+constructs finite chains of small connected neighbourhoods;
+`MetricBanachEmbedding.lean` gives a closed Banach embedding of a complete
+metric space. `ConnectedPolygon.lean`, `ConnectedPolygonRefinement.lean` and
+`ConnectedPolygonLimit.lean` implement polygonal paths, uniform refinement
+bounds and the continuous limit in the closure of the original neighbourhood.
+
+`Theorems/ClosedDiscreteSubset.lean` extracts a countably infinite closed discrete
+subset containing a prescribed point from a noncompact Lindelöf T₁ space.
+`Theorems/CollapseDispersion.lean` proves that the complement of a closed collapsed
+set embeds openly in the quotient and that collapsing a set containing a dispersion
+point preserves dispersion. `Spaces/CollapsedErdosInfinity.lean` constructs a
+perfectly normal, paracompact, separable Baire dispersion-point space that is not
+first countable or σ-compact and has cardinality continuum.
+
+`Theorems/HilbertNormGraph.lean` proves that coordinates and the norm determine
+Hilbert-space convergence and give a topological graph embedding.
+`Theorems/FiniteFibreDisconnected.lean` proves total disconnectedness for a T₁
+space with a continuous finite-fibre map into a totally disconnected space.
+`Spaces/ErdosNormExtension.lean` adjoins a point to the dyadic Erdős norm graph,
+producing a second-countable, completely metrizable, totally disconnected space
+that is not totally separated and has cardinality continuum.
 - `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
   Novak construction, countable compactness and its failure in the square,
   finite compact subsets, the main properties, and nonnormality under CH.

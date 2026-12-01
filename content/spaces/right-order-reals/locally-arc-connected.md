@@ -1,11 +1,8 @@
 ---
 value: true
 status: lean
-lean: TopologyByExample.RealRayArcs.locallyArcConnectedSpace
-lean_proof: "TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := ℝ)"
+lean: TopologyByExample.RightRayArcs.local_arc
 ---
-Every open set in the right order topology on the real line is an upper set,
-so it contains the straight segment between any two of its points.
-These segments give [arcs](arc-connected.md) between distinct points.
-Thus the open sets themselves form an arc connected neighbourhood base.
-$\blacksquare$
+## Proof
+
+For the real-line example, every open set is an upper set and hence convex in the usual real line. The straight segment between two distinct points stays in that set and is injective. It is continuous for the right order topology, which is coarser than the usual topology. Thus every open neighbourhood is arc connected. $\blacksquare$

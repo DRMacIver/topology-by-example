@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
+public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BernsteinConnectedSet
@@ -62,16 +63,26 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.CocountableFibreProperties
+public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.CompleteErdos
+public import TopologyByExample.Spaces.CompleteErdosBoundedClopen
+public import TopologyByExample.Spaces.CompleteErdosClopen
+public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
+public import TopologyByExample.Spaces.CompleteErdosProperties
+public import TopologyByExample.Spaces.CompleteErdosSpace
+public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -119,6 +130,7 @@ public import TopologyByExample.Spaces.ErdosClosure
 public import TopologyByExample.Spaces.ErdosDimension
 public import TopologyByExample.Spaces.ErdosMonotone
 public import TopologyByExample.Spaces.ErdosNonSigmaCompact
+public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosNormTopology
 public import TopologyByExample.Spaces.ErdosProfile
 public import TopologyByExample.Spaces.ErdosProperties
@@ -128,6 +140,7 @@ public import TopologyByExample.Spaces.ErdosSquare
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FourteenRealSubsets
@@ -297,6 +310,7 @@ public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
@@ -340,6 +354,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
@@ -347,6 +362,9 @@ public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BiconnectedSmallNormal
+public import TopologyByExample.Theorems.BiconnectedStrong
+public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
@@ -364,12 +382,14 @@ public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
+public import TopologyByExample.Theorems.ClosedDiscreteSubset
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosureComplementWords
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.CollapseDispersion
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
@@ -377,9 +397,13 @@ public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.ConnectedCardinality
+public import TopologyByExample.Theorems.ConnectedPolygon
+public import TopologyByExample.Theorems.ConnectedPolygonLimit
+public import TopologyByExample.Theorems.ConnectedPolygonRefinement
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
@@ -418,6 +442,7 @@ public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
 public import TopologyByExample.Theorems.DoubleJonesProperties
@@ -431,19 +456,25 @@ public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteFibreDisconnected
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
+public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
+public import TopologyByExample.Theorems.HilbertNormGraph
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
@@ -455,9 +486,12 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedPaths
+public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.LuzinCH
@@ -467,6 +501,7 @@ public import TopologyByExample.Theorems.LuzinSpecial
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricBanachEmbedding
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
@@ -474,6 +509,8 @@ public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.NormInfinityEmbedding
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NovakDisjointSupports
 public import TopologyByExample.Theorems.NovakRecursion
 public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
@@ -504,6 +541,10 @@ public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PartitionTopology
+public import TopologyByExample.Theorems.PathDispersion
+public import TopologyByExample.Theorems.PathLoopErasure
+public import TopologyByExample.Theorems.PathParameter
+public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
@@ -513,10 +554,12 @@ public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlaneSeparation
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.ProductRealBaire
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
@@ -534,6 +577,9 @@ public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparatedRealSubsets
 public import TopologyByExample.Theorems.SeparatedSets
@@ -544,6 +590,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
+public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SineCurveArcs
@@ -558,6 +605,7 @@ public import TopologyByExample.Theorems.StoneCechButterflyStep
 public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.StoneCechRemainder
 public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThomasMetacompact
@@ -565,6 +613,7 @@ public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
+public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
@@ -1764,6 +1813,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.ArensSpace := inferInstance
 -- arens-square
 noncomputable example : TopologicalSpace TopologyByExample.ArensSquare := inferInstance
+-- attached-dispersion-fan
+noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionFan := inferInstance
 -- baire-metric-c
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
@@ -1796,6 +1847,8 @@ noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExampl
 noncomputable example : TopologicalSpace TopologyByExample.ClosedTopologistsSineCurve := inferInstance
 -- closure-fourteen-set-example
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := inferInstance
+-- cocountable-fibre-attachment
+noncomputable example : TopologicalSpace TopologyByExample.CocountableFibre.RealSpace := inferInstance
 -- cocountable-reals
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ) := inferInstance
 -- cofinite-left-ray-omega-one
@@ -1808,10 +1861,14 @@ noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne := inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
+-- collapsed-erdos-dispersion-space
+noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
+-- complete-erdos-dispersion-space
+noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdos := inferInstance
 -- concentric-circles
@@ -1876,12 +1933,16 @@ noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := infer
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
+-- dyadic-erdos-space
+noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosSpace := inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
 -- ellentuck-topology
 noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
+-- erdos-norm-extension
+noncomputable example : TopologicalSpace TopologyByExample.ErdosNormExtension := inferInstance
 -- erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.ErdosSpace := inferInstance
 -- everywhere-doubled-line
@@ -1896,6 +1957,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSi
 noncomputable example : TopologicalSpace Bool := inferInstance
 -- finite-support-ordinal-power
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportOrdinalPower.Space := inferInstance
+-- finite-support-sequences
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequences := inferInstance
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
 -- fortissimo-aleph-one
@@ -2160,6 +2223,8 @@ noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
 -- reals-cocountable-point
 noncomputable example : TopologicalSpace TopologyByExample.RealsCocountablePoint := inferInstance
+-- reals-continuum-power
+noncomputable example : TopologicalSpace TopologyByExample.RealsContinuumPower := inferInstance
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
 -- right-order-bounded-real
@@ -4765,6 +4830,14 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
     inferInstance
+-- arc-connected-less-than-continuum-implies-subsingleton: Arc-connected spaces smaller than continuum have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum h2
+-- arc-connected-scattered-implies-subsingleton: Arc-connected scattered spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    Subsingleton X :=
+    TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace
 -- baire-continuous-surjection: A space mapping onto a Baire space so that nonempty open sets contain preimages of nonempty open sets is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_of_surjective
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
@@ -4789,6 +4862,9 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (S
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
+-- biconnected-continuous-images-real-functions: Real functions on images of locally connected spaces in biconnected spaces
+noncomputable example := @TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
+assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
 -- biconnected-iff-at-most-three-in-hereditarily-connected-spaces: Biconnectedness in hereditarily connected spaces
 noncomputable example := @TopologyByExample.biconnectedSpace_iff_finite_card_le_three
 assert_standard_axioms TopologyByExample.biconnectedSpace_iff_finite_card_le_three
@@ -4800,6 +4876,25 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+-- biconnected-locally-connected-implies-strongly-connected: Locally connected biconnected spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [LocallyConnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace
+-- biconnected-not-t0-implies-completely-normal: Biconnected spaces that are not T₀ are completely normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_biconnected_not_t0 h2
+-- biconnected-not-t0-implies-finite: Biconnected spaces that are not T₀ are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+    Finite X :=
+    TopologyByExample.BiconnectedSpace.finite_of_not_t0 h2
+-- biconnected-not-t0-three-point-bound: Biconnected spaces that are not T₀ have at most three points
+noncomputable example := @TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
+assert_standard_axioms TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
+-- biconnected-path-connected-implies-strongly-connected: Path-connected biconnected spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_of_biconnectedSpace
 -- biconnected-product-has-subsingleton-factor: A biconnected product has a factor with at most one point
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
@@ -4861,6 +4956,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ Is
 -- closed-discrete-countable-complement-implies-countably-metacompact: A closed discrete remainder with countable complement gives countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
+-- closed-discrete-cover-clopen-separation: Clopen separation from countable closed discrete covers
+noncomputable example := @TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
+assert_standard_axioms TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
 -- closed-discrete-edge-of-deleted-product: A closed discrete edge in a deleted product
 noncomputable example := @TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
@@ -5106,6 +5204,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizab
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] :
     TopologicalSpace.MetrizableSpace X :=
     TopologyByExample.metrizableSpace_of_isCompletelyMetrizableSpace
+-- completely-metrizable-locally-connected-implies-locally-path-connected: Completely metrizable locally connected spaces are locally path connected
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.IsCompletelyMetrizableSpace X] [LocallyConnectedSpace X] :
+    LocallyPathConnectedSpace X :=
+    TopologyByExample.locallyPathConnectedSpace_of_completelyMetrizable_locallyConnected
 -- completely-metrizable-subspace-g-delta: A completely metrizable subspace of a metrizable space is a $G_\delta$ set
 noncomputable example := @TopologyByExample.isGδ_range_of_isEmbedding
 assert_standard_axioms TopologyByExample.isGδ_range_of_isEmbedding
@@ -5670,6 +5772,10 @@ assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_t
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
     inferInstance
+-- dispersion-point-not-t0-implies-indiscrete: A space with a dispersion point that is not T₀ is indiscrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : ¬(T0Space X)) :
+    IndiscreteTopology X :=
+    TopologyByExample.indiscreteTopology_of_hasDispersionPoint_not_t0 h2
 -- dispersion-point-totally-path-disconnected: A T₁ space that is totally disconnected after removing one point is totally path disconnected
 noncomputable example := @TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
 assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
@@ -5692,6 +5798,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 -- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
+-- finite-implies-alexandrov: Finite spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    AlexandrovDiscrete X :=
+    Finite.toAlexandrovDiscrete
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -5770,6 +5880,17 @@ assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- hausdorff-locally-path-connected-implies-locally-arc-connected: Hausdorff locally path connected spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] [T2Space X] [LocallyPathConnectedSpace X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.locallyArcConnectedSpace_of_t2_locallyPathConnected
+-- hausdorff-path-connected-implies-arc-connected: Hausdorff path connected spaces are arc connected
+example (X : Type u) [TopologicalSpace X] [T2Space X] [TopologyByExample.PathPreconnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_t2_pathPreconnected
+-- hausdorff-path-contains-arc: A Hausdorff path contains an arc between its endpoints
+noncomputable example := @TopologyByExample.PathLoopErasure.path_contains_injective
+assert_standard_axioms TopologyByExample.PathLoopErasure.path_contains_injective
 -- hereditarily-connected-biconnected-implies-finite: Hereditarily connected biconnected spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
     Finite X :=
@@ -5853,6 +5974,10 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExa
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [T2Space X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_preirreducibleSpace_of_t2Space
+-- indiscrete-arc-connected-implies-locally-arc-connected: Indiscrete arc-connected spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.ArcConnectedSpace X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.ArcExampleCoverage.indiscrete_local_general
 -- indiscrete-connected: Indiscrete spaces are connected
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     PreconnectedSpace X :=
@@ -5889,6 +6014,10 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- indiscrete-locally-arc-connected-implies-arc-connected: Indiscrete locally arc-connected spaces are arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
 -- indiscrete-not-t0: An indiscrete space with two points is not T₀
 noncomputable example := @TopologyByExample.IndiscreteTopology.not_t0Space
 assert_standard_axioms TopologyByExample.IndiscreteTopology.not_t0Space
@@ -6038,6 +6167,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
+-- locally-arc-connected-scattered-implies-discrete: Locally arc-connected scattered spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_scatteredSpace
 -- locally-compact-compression-first-countable: First countability from a locally compact compression
 noncomputable example := @TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
 assert_standard_axioms TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
@@ -6053,6 +6186,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisc
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_locallyConnectedSpace_of_zeroDimensionalSpace
+-- locally-connected-zero-dimensional-implies-perfectly-normal: Locally connected zero-dimensional spaces are perfectly normal
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_locallyConnected_zeroDimensional
 -- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final
@@ -6164,6 +6301,14 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) [PreirreducibleSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyMetacompact_of_nonmeagre h1
+-- normal-countably-metacompact-implies-countably-paracompact: Normal countably metacompact spaces are countably paracompact
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+-- normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional: Normal Hausdorff sigma-compact totally disconnected spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [T2Space X] [SigmaCompactSpace X] [TotallyDisconnectedSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.SigmaCompactSeparation.zeroDimensionalSpace_of_sigmaCompactSpace
 -- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
@@ -6345,10 +6490,17 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
+-- open-embedding-locally-arc-connected: Local arc connectedness is inherited along open embeddings
+noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
+assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
 -- open-extension-alexandrov: An open extension is Alexandrov iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
     TopologyByExample.OpenExtension.alexandrovDiscrete_iff
+-- open-extension-biconnected-reflection: Biconnectedness descends from the open extension of a connected space
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.BiconnectedSpace X)) :=
+    fun _ _ ↦ TopologyByExample.OpenExtension.biconnectedSpace_of_openExtension
 -- open-extension-cardinality-at-most-2-to-c: An open extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     Cardinal.mk (TopologyByExample.OpenExtension X) ≤ 2 ^ Cardinal.continuum :=
@@ -6694,10 +6846,17 @@ assert_standard_axioms TopologyByExample.PartitionTopology.isOpen_quotient_iff
 -- partition-topology-sum: A partition topology is the sum of its indiscrete blocks
 noncomputable example := @TopologyByExample.PartitionTopology.blockHomeomorph
 assert_standard_axioms TopologyByExample.PartitionTopology.blockHomeomorph
+-- path-connected-dispersion-point-dichotomy: Neighbourhood dichotomy at a dispersion point
+noncomputable example := @TopologyByExample.dispersion_specialization_dichotomy
+assert_standard_axioms TopologyByExample.dispersion_specialization_dichotomy
 -- path-connected-implies-connected: Path connected spaces are connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     PreconnectedSpace X :=
     inferInstance
+-- path-dispersion-not-locally-path-connected-implies-ultraconnected: Path-connected spaces with dispersion points and no local path connectedness are ultraconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
+    TopologyByExample.UltraconnectedSpace X :=
+    TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
 -- perfect-complete-metric-cantor-injection: Cantor injection into a perfect complete metric set
 noncomputable example := @Perfect.exists_nat_bool_injection
 assert_standard_axioms Perfect.exists_nat_bool_injection
@@ -6737,6 +6896,10 @@ assert_standard_axioms IsPreconnected.subset_closure
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
+-- product-arc-connected-indiscrete: A nontrivial arc connected space times an indiscrete space is arc connected
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
+    ((TopologyByExample.ArcConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ TopologyByExample.arcConnectedSpace_prod_indiscrete
 -- product-arc-connected: The product of two arc connected spaces is arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ArcConnectedSpace Y] :
     TopologyByExample.ArcConnectedSpace (X × Y) :=
@@ -6873,6 +7036,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [PreirreducibleSpace X] [PreirreducibleSpace Y] :
     PreirreducibleSpace (X × Y) :=
     inferInstance
+-- product-indiscrete-arc-connected: An indiscrete space times a nontrivial arc connected space is arc connected
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
+    ((TopologyByExample.ArcConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ TopologyByExample.arcConnectedSpace_indiscrete_prod
 -- product-indiscrete-completely-normal: A product with a nonempty indiscrete second factor is completely normal iff the first factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (CompletelyNormalSpace X) → (CompletelyNormalSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (CompletelyNormalSpace (X × Y)) → (CompletelyNormalSpace X)) :=
@@ -6896,6 +7063,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (LindelofSpace X) → (LindelofSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (LindelofSpace (X × Y)) → (LindelofSpace X)) :=
     ⟨fun _ ↦ TopologyByExample.lindelofSpace_prod_iff_of_indiscreteTopology.2, fun _ ↦ TopologyByExample.lindelofSpace_prod_iff_of_indiscreteTopology.1⟩
+-- product-indiscrete-locally-arc-connected: Products with an indiscrete first factor preserve local arc connectedness under arc connectedness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial Y] :
+    ((TopologyByExample.ArcConnectedSpace Y) → (TopologyByExample.LocallyArcConnectedSpace Y) → (IndiscreteTopology X) → (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
+    fun _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_indiscrete_prod_arcConnected
 -- product-indiscrete-normal: A product with a nonempty indiscrete second factor is normal iff the first factor is
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (NormalSpace X) → (NormalSpace (X × Y))) ∧ ((IndiscreteTopology Y) → (NormalSpace (X × Y)) → (NormalSpace X)) :=
@@ -6920,6 +7091,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((LindelofSpace (X × Y)) → (LindelofSpace Y)) :=
     fun _ ↦ TopologyByExample.lindelofSpace_of_prod_right (X := X)
+-- product-locally-arc-connected-indiscrete: Products with an indiscrete second factor preserve local arc connectedness under arc connectedness
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nontrivial X] :
+    ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (IndiscreteTopology Y) → (TopologyByExample.LocallyArcConnectedSpace (X × Y))) :=
+    fun _ _ _ ↦ TopologyByExample.locallyArcConnectedSpace_arcConnected_prod_indiscrete
 -- product-locally-arc-connected: The product of two locally arc connected spaces is locally arc connected
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.LocallyArcConnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace Y] :
     TopologyByExample.LocallyArcConnectedSpace (X × Y) :=
@@ -7342,6 +7517,20 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_of_closure_eq
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     T0Space X :=
     inferInstance
+-- scattered-metric-closed-discrete-cover: Scattered metric spaces have countable closed discrete covers
+noncomputable example := @TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
+assert_standard_axioms TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
+-- scattered-metric-subspaces-g-delta: Scattered subspaces of metric spaces are G-delta sets
+noncomputable example := @TopologyByExample.isGδ_of_scatteredSpace
+assert_standard_axioms TopologyByExample.isGδ_of_scatteredSpace
+-- scattered-metrizable-implies-completely-metrizable: Scattered metrizable spaces are completely metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.isCompletelyMetrizableSpace_of_scatteredSpace
+-- scattered-metrizable-implies-zero-dimensional: Scattered metrizable spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
 -- scattered-no-isolated-point-implies-subsingleton: A scattered space with no isolated point has at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     Subsingleton X :=
@@ -7613,6 +7802,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (CountablyCompactSpace (X ⊕ Y)) ↔ (CountablyCompactSpace X) ∧ (CountablyCompactSpace Y) :=
     TopologyByExample.countablyCompactSpace_sum_iff
+-- sum-countably-metacompact: A disjoint sum is countably metacompact iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.CountablyMetacompactSpace (X ⊕ Y)) ↔ (TopologyByExample.CountablyMetacompactSpace X) ∧ (TopologyByExample.CountablyMetacompactSpace Y) :=
+    TopologyByExample.countablyMetacompactSpace_sum_iff
 -- sum-countably-paracompact: A disjoint sum is countably paracompact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.CountablyParacompactSpace (X ⊕ Y)) ↔ (TopologyByExample.CountablyParacompactSpace X) ∧ (TopologyByExample.CountablyParacompactSpace Y) :=
@@ -7892,6 +8085,10 @@ assert_standard_axioms TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- ultraconnected-dispersion-implies-compact: Ultraconnected spaces with dispersion points are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
 -- ultraconnected-implies-limit-point-compact: Ultraconnected spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
@@ -7970,6 +8167,34 @@ example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
 
 /-! ## Clauses induced by characterisations with status `lean`: each follows from the characterisation, the property's invariance and the listed spaces' values -/
 
+-- subsingleton-characterisation ⇒ alexandrov
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    AlexandrovDiscrete X := by
+  have s1 : AlexandrovDiscrete Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → AlexandrovDiscrete Empty := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Empty)
+    have v_alexandrov : AlexandrovDiscrete Empty := (i_2 v_finite)
+    exact v_alexandrov
+  have s2 : AlexandrovDiscrete Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → AlexandrovDiscrete Unit := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Unit)
+    have v_alexandrov : AlexandrovDiscrete Unit := (i_2 v_finite)
+    exact v_alexandrov
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X := by
@@ -9155,49 +9380,33 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyCompactSpace X := by
   have s1 : LocallyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
       intro h1
-      exact (inferInstance : DiscreteTopology Empty)
-    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → AlexandrovDiscrete Empty := by
       intro h1
-      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
-    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → RegularSpace Empty := by
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Empty)
+    have v_alexandrov : AlexandrovDiscrete Empty := (i_2 v_finite)
+    have i_3 : (AlexandrovDiscrete Empty) → LocallyCompactSpace Empty := by
       intro h1
-      exact (inferInstance : RegularSpace Empty)
-    have v_regular : RegularSpace Empty := (i_3 v_metrizable)
-    have i_4 : (DiscreteTopology Empty) → WeaklyLocallyCompactSpace Empty := by
-      intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Empty)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Empty := (i_4 v_discrete)
-    have i_5 : (RegularSpace Empty) → (WeaklyLocallyCompactSpace Empty) → LocallyCompactSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace : LocallyCompactSpace Empty)
-    have v_locally_compact : LocallyCompactSpace Empty := (i_5 v_regular v_weakly_locally_compact)
+      exact (inferInstance : LocallyCompactSpace Empty)
+    have v_locally_compact : LocallyCompactSpace Empty := (i_3 v_alexandrov)
     exact v_locally_compact
   have s2 : LocallyCompactSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
       intro h1
-      exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → AlexandrovDiscrete Unit := by
       intro h1
-      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
-    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → RegularSpace Unit := by
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Unit)
+    have v_alexandrov : AlexandrovDiscrete Unit := (i_2 v_finite)
+    have i_3 : (AlexandrovDiscrete Unit) → LocallyCompactSpace Unit := by
       intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_3 v_metrizable)
-    have i_4 : (DiscreteTopology Unit) → WeaklyLocallyCompactSpace Unit := by
-      intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_4 v_discrete)
-    have i_5 : (RegularSpace Unit) → (WeaklyLocallyCompactSpace Unit) → LocallyCompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace : LocallyCompactSpace Unit)
-    have v_locally_compact : LocallyCompactSpace Unit := (i_5 v_regular v_weakly_locally_compact)
+      exact (inferInstance : LocallyCompactSpace Unit)
+    have v_locally_compact : LocallyCompactSpace Unit := (i_3 v_alexandrov)
     exact v_locally_compact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s1
@@ -10769,6 +10978,51 @@ example : TotallyDisconnectedSpace TopologyByExample.ArensSquare :=
 -- arens-square: urysohn = false
 example : ¬(T25Space TopologyByExample.ArensSquare) :=
     TopologyByExample.ArensSquare.not_t25Space
+-- attached-dispersion-fan: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.completelyNormalSpace
+-- attached-dispersion-fan: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.hasDispersionPoint
+-- attached-dispersion-fan: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.hasIsolatedPoint
+-- attached-dispersion-fan: limit-point-compact = false
+example : ¬(∀ s : Set TopologyByExample.AttachedDispersionFan, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.AttachedDispersionFan.not_limitPointCompact
+-- attached-dispersion-fan: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_locallyConnectedSpace
+-- attached-dispersion-fan: paracompact = true
+example : ParacompactSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.paracompactSpace
+-- attached-dispersion-fan: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_pathPreconnectedSpace
+-- attached-dispersion-fan: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_scatteredSpace
+-- attached-dispersion-fan: second-countable = true
+example : SecondCountableTopology TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.secondCountableTopology
+-- attached-dispersion-fan: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.semiregularSpace
+-- attached-dispersion-fan: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_sigmaCompactSpace
+-- attached-dispersion-fan: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_stronglyConnectedSpace
+-- attached-dispersion-fan: t0 = true
+example : T0Space TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.t0Space
+-- attached-dispersion-fan: t1 = false
+example : ¬(T1Space TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_t1Space
+-- attached-dispersion-fan: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_weaklyLocallyCompactSpace
 -- baire-metric-c: countable-extent = false
 example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.BaireMetricC.not_countableExtent
@@ -10985,6 +11239,48 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosureComplementSu
 -- closure-fourteen-set-example: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_closure
+-- cocountable-fibre-attachment: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CocountableFibre.RealSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CocountableFibre.real_cardinalityAtMostTwoToContinuum
+-- cocountable-fibre-attachment: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.CocountableFibre.RealSpace = Cardinal.continuum) :=
+    TopologyByExample.CocountableFibre.real_not_cardinalityContinuum
+-- cocountable-fibre-attachment: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.CocountableFibre.RealSpace < Cardinal.continuum) :=
+    TopologyByExample.CocountableFibre.real_not_cardinalityLessThanContinuum
+-- cocountable-fibre-attachment: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CocountableFibre.RealSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CocountableFibre.not_countableChainCondition (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_countablyMetacompactSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.real_not_extremallyDisconnected
+-- cocountable-fibre-attachment: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_lindelofSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_pseudocompactSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_semiregularSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: t1 = true
+example : T1Space TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: t2 = false
+example : ¬(T2Space TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_t2Space (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_weaklyLocallyCompactSpace (ℝ ⊕ ℝ)
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
@@ -11096,6 +11392,33 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
 -- cohen-modified-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- collapsed-erdos-dispersion-space: baire = true
+example : BaireSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CollapsedErdosInfinity = Cardinal.continuum :=
+    TopologyByExample.CollapsedErdosInfinity.cardinalityContinuum
+-- collapsed-erdos-dispersion-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CollapsedErdosInfinity) :=
+    TopologyByExample.CollapsedErdosInfinity.not_firstCountableTopology
+-- collapsed-erdos-dispersion-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: paracompact = true
+example : ParacompactSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CollapsedErdosInfinity) :=
+    TopologyByExample.CollapsedErdosInfinity.not_sigmaCompactSpace
+-- collapsed-erdos-dispersion-space: t1 = true
+example : T1Space TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
 -- comb-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.arcConnectedSpace
@@ -11135,6 +11458,21 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- complete-erdos-dispersion-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
+    TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
+-- complete-erdos-dispersion-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_sigmaCompactSpace
 -- complete-erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdos = Cardinal.continuum :=
     TopologyByExample.CompleteErdos.cardinal_mk
@@ -11726,6 +12064,24 @@ example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
 -- duncan-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
+-- dyadic-erdos-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompleteErdosSpace = Cardinal.continuum :=
+    TopologyByExample.CompleteErdosSpace.cardinalityContinuum
+-- dyadic-erdos-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdosSpace) :=
+    TopologyByExample.CompleteErdosSpace.not_sigmaCompactSpace
+-- dyadic-erdos-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdosSpace) :=
+    TopologyByExample.CompleteErdosSpace.not_zeroDimensionalSpace
 -- ellentuck-topology: baire = true
 example : BaireSpace TopologyByExample.Ellentuck :=
     TopologyByExample.Ellentuck.instBaireSpace
@@ -11774,6 +12130,21 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- erdos-norm-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ErdosNormExtension = Cardinal.continuum :=
+    TopologyByExample.ErdosNormExtension.cardinalityContinuum
+-- erdos-norm-extension: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: second-countable = true
+example : SecondCountableTopology TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.ErdosNormExtension) :=
+    TopologyByExample.ErdosNormExtension.not_totallySeparatedSpace
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
@@ -11885,6 +12256,21 @@ example : T2Space TopologyByExample.FiniteSupportOrdinalPower.Space :=
 -- finite-support-ordinal-power: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.FiniteSupportOrdinalPower.Space :=
     inferInstance
+-- finite-support-sequences: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.arcConnectedSpace
+-- finite-support-sequences: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.locallyArcConnectedSpace
+-- finite-support-sequences: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.metrizableSpace
+-- finite-support-sequences: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.FiniteSupportSequences)) :=
+    TopologyByExample.FiniteSupportSequences.not_secondCategory
+-- finite-support-sequences: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.sigmaCompactSpace
 -- fort-uncountable: cardinality-c = true
 example : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
@@ -14395,6 +14781,42 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Re
 -- reals-cocountable-point: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_weaklyLocallyCompactSpace
+-- reals-continuum-power: baire = true
+example : BaireSpace TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.RealsContinuumPower.baireSpace
+-- reals-continuum-power: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.RealsContinuumPower = Cardinal.continuum) :=
+    TopologyByExample.RealsContinuumPower.not_cardinalityContinuum
+-- reals-continuum-power: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_countablyMetacompactSpace
+-- reals-continuum-power: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_firstCountableTopology
+-- reals-continuum-power: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: normal = false
+example : ¬(NormalSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_normalSpace
+-- reals-continuum-power: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_pseudocompactSpace
+-- reals-continuum-power: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.RealsContinuumPower.separableSpace
+-- reals-continuum-power: t2 = true
+example : T2Space TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_weaklyLocallyCompactSpace
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
@@ -14415,7 +14837,7 @@ example : Countable (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
     TopologyByExample.RightOrderSourceRepresentatives.rational_interval_countable
 -- right-order-reals: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper ℝ) :=
-    TopologyByExample.RealRayArcs.arcConnectedSpace (X := ℝ)
+    TopologyByExample.RightRayArcs.arc
 -- right-order-reals: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper ℝ) = Cardinal.continuum :=
     Cardinal.mk_real
@@ -14424,7 +14846,7 @@ example : ¬(Countable (Topology.WithUpper ℝ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderReals_not_countable
 -- right-order-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper ℝ) :=
-    TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := ℝ)
+    TopologyByExample.RightRayArcs.local_arc
 -- right-order-reals-times-discrete-reals: limit-point-compact = true
 example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact
@@ -15733,6 +16155,12 @@ assert_standard_axioms TopologyByExample.CohenModifiedPlank.exists_basic_subset
 -- Result cohen-modified-plank/top-edge: The closed ordinal top edge
 noncomputable example := @TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
 assert_standard_axioms TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
+-- Result collapsed-erdos-dispersion-space/collapsed-set: Existence and empty interior of the collapsed set
+noncomputable example := @TopologyByExample.CollapsedErdosInfinity.collapsedSet_spec
+assert_standard_axioms TopologyByExample.CollapsedErdosInfinity.collapsedSet_spec
+-- Result collapsed-erdos-dispersion-space/empty-interior: The collapsed set has empty interior
+noncomputable example := @TopologyByExample.CollapsedErdosInfinity.interior_collapsedSet
+assert_standard_axioms TopologyByExample.CollapsedErdosInfinity.interior_collapsedSet
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -15904,12 +16332,18 @@ assert_standard_axioms TopologyByExample.DuncanSpace.nhds_hasBasis_sourceDistanc
 -- Result duncan-space/quadratic-density-zero: Quadratic growth gives density zero
 noncomputable example := @TopologyByExample.DuncanSpace.density_zero_of_quadratic
 assert_standard_axioms TopologyByExample.DuncanSpace.density_zero_of_quadratic
+-- Result dyadic-erdos-space/clopen-unbounded: Nonempty clopen sets are unbounded
+noncomputable example := @TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
+assert_standard_axioms TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
 -- Result ellentuck-topology/van-douwen-omega: Countable metacompactness and van Douwen's space
 noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+-- Result erdos-norm-extension/norm-graph: The norm graph preserves the topology
+noncomputable example := @TopologyByExample.ErdosNormExtension.isEmbedding_embed
+assert_standard_axioms TopologyByExample.ErdosNormExtension.isEmbedding_embed
 -- Result erdos-space/hilbert-inclusion: Inclusion in real Hilbert sequence space
 noncomputable example := @TopologyByExample.ErdosSpace.isometry_inclusion
 assert_standard_axioms TopologyByExample.ErdosSpace.isometry_inclusion
@@ -16957,6 +17391,12 @@ example : Nonempty TopologyByExample.ArensSpace :=
 -- Condition nonempty of arens-square
 example : Nonempty TopologyByExample.ArensSquare :=
     ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩
+-- Condition nonempty of attached-dispersion-fan
+example : Nonempty TopologyByExample.AttachedDispersionFan :=
+    ⟨TopologyByExample.PointAttachment.point TopologyByExample.KnasterKuratowski.apexPt⟩
+-- Condition nontrivial of attached-dispersion-fan
+example : Nontrivial TopologyByExample.AttachedDispersionFan :=
+    by nontrivial_of_literal TopologyByExample.AttachedDispersionFan.not_t1Space
 -- Condition nonempty of baire-metric-c
 example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
     inferInstance
@@ -17002,6 +17442,9 @@ example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
 -- Condition nonempty of closure-fourteen-set-example
 example : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_closure
+-- Condition nonempty of cocountable-fibre-attachment
+example : Nonempty TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
 -- Condition nonempty of cofinite-left-ray-omega-one
 example : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne :=
     inferInstance
@@ -17017,11 +17460,17 @@ example : Nonempty TopologyByExample.CohenModifiedPlank :=
 -- Condition nontrivial of cohen-modified-plank
 example : Nontrivial TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- Condition nonempty of collapsed-erdos-dispersion-space
+example : Nonempty TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
+    inferInstance
+-- Condition nonempty of complete-erdos-dispersion-space
+example : Nonempty TopologyByExample.CompleteErdosInfinity :=
     inferInstance
 -- Condition nonempty of complete-erdos-space
 example : Nonempty TopologyByExample.CompleteErdos :=
@@ -17089,8 +17538,14 @@ example : Nonempty TopologyByExample.DuncanSpace :=
 -- Condition nontrivial of duncan-space
 example : Nontrivial TopologyByExample.DuncanSpace :=
     inferInstance
+-- Condition nonempty of dyadic-erdos-space
+example : Nonempty TopologyByExample.CompleteErdosSpace :=
+    inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
+-- Condition nonempty of erdos-norm-extension
+example : Nonempty TopologyByExample.ErdosNormExtension :=
     inferInstance
 -- Condition nonempty of erdos-space
 example : Nonempty TopologyByExample.ErdosSpace :=
@@ -17109,6 +17564,12 @@ example : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space :=
     inferInstance
 -- Condition nontrivial of finite-support-ordinal-power
 example : Nontrivial TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    inferInstance
+-- Condition nonempty of finite-support-sequences
+example : Nonempty TopologyByExample.FiniteSupportSequences :=
+    inferInstance
+-- Condition nontrivial of finite-support-sequences
+example : Nontrivial TopologyByExample.FiniteSupportSequences :=
     inferInstance
 -- Condition nonempty of fortissimo-sierpinski
 example : Nonempty TopologyByExample.FortissimoSierpinski :=
@@ -17440,6 +17901,12 @@ example : Nontrivial TopologyByExample.RealProjectivePlane :=
 -- Condition nonempty of reals-cocountable-point
 example : Nonempty TopologyByExample.RealsCocountablePoint :=
     inferInstance
+-- Condition nonempty of reals-continuum-power
+example : Nonempty TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- Condition nontrivial of reals-continuum-power
+example : Nontrivial TopologyByExample.RealsContinuumPower :=
+    inferInstance
 -- Condition nonempty of roy-lattice-space
 example : Nonempty TopologyByExample.RoyLattice.Space :=
     inferInstance
@@ -17623,7 +18090,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   exact (inferInstance))
   have h6 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -17638,8 +18105,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   exact (⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩))
   have h10 : (((Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum))) := by
     clear * - h8
-    let X := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h8
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum)))
   have h11 : ∀ (P1 P2 P3 : Prop), ((((P2) → (P3) → (P1)))) → (P2) → (P3) → (P1) := by
@@ -17662,7 +18129,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   exact (inferInstance))
   have h7 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -17672,8 +18139,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h4 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := h8 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h7 h5
   have h9 : (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)
   have h10 : ∀ (P1 P2 P3 : Prop), ((P3) → (P1) → (P2)) → (P3) → (P1) → (P2) := by
@@ -17682,7 +18149,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum := h10 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) h9 h3 h4
   have h11 : (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
+    let X : Type _ := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum))
   have h12 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -17705,7 +18172,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   exact (inferInstance))
   have h7 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -17720,8 +18187,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   exact (⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩))
   have h11 : (((Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum))) := by
     clear * - h9
-    let X := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h9
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum)))
   have h12 : ∀ (P1 P2 P3 : Prop), ((((P2) → (P3) → (P1)))) → (P2) → (P3) → (P1) := by
@@ -17730,7 +18197,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum := h12 (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h11 h3 h4
   have h13 : (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank = Cardinal.continuum) → (¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
+    let X : Type _ := TopologyByExample.DieudonnePlankCardinality.AlephOnePlank
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum))
   have h14 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -17753,7 +18220,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   exact (inferInstance))
   have h6 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -17763,8 +18230,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h3 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := h7 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h6 h4
   have h8 : (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk TopologyByExample.DieudonnePlankCardinality.AlephOnePlank < Cardinal.continuum)
   have h9 : ∀ (P1 P2 P3 : Prop), ((P3) → (P1) → (P2)) → (P3) → (P1) → (P2) := by
@@ -17788,7 +18255,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   exact (inferInstance))
   have h6 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
     clear * - 
-    let X := ℕ
+    let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
@@ -17798,8 +18265,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h3 : Cardinal.mk ℕ < Cardinal.continuum := h7 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h6 h4
   have h8 : (((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum))) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial
-    let Y := ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
+    let Y : Type _ := ℕ
     exact («conditional_rule.sum-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum)))
   have h9 : ∀ (P1 P2 P3 : Prop), ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
     clear * -
@@ -17822,7 +18289,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   exact (inferInstance))
   have h7 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
     clear * - 
-    let X := ℕ
+    let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
@@ -17832,8 +18299,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h4 : Cardinal.mk ℕ < Cardinal.continuum := h8 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h7 h5
   have h9 : (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial
-    let Y := ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
+    let Y : Type _ := ℕ
     intro h1 h2
     exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)
   have h10 : ∀ (P1 P2 P3 : Prop), ((P1) → (P3) → (P2)) → (P1) → (P3) → (P2) := by
@@ -17842,7 +18309,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum := h10 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h9 h3 h4
   have h11 : (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum))
   have h12 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -17866,7 +18333,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   exact (inferInstance))
   have h7 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
     clear * - 
-    let X := ℕ
+    let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
@@ -17876,8 +18343,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h4 : Cardinal.mk ℕ < Cardinal.continuum := h8 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h7 h5
   have h9 : (((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum))) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial
-    let Y := ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
+    let Y : Type _ := ℕ
     exact («conditional_rule.sum-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum)))
   have h10 : ∀ (P1 P2 P3 : Prop), ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
     clear * -
@@ -17885,7 +18352,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum := h10 (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) (Cardinal.mk ℕ < Cardinal.continuum) h9 h3 h4
   have h11 : (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum))
   have h12 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -17909,7 +18376,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   exact (inferInstance))
   have h6 : (Countable ℕ) → (Cardinal.mk ℕ < Cardinal.continuum) := by
     clear * - 
-    let X := ℕ
+    let X : Type _ := ℕ
     intro h1
     let : Countable ℕ := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk ℕ < Cardinal.continuum)
@@ -17919,8 +18386,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h3 : Cardinal.mk ℕ < Cardinal.continuum := h7 (Cardinal.mk ℕ < Cardinal.continuum) (Countable ℕ) h6 h4
   have h8 : (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) → (Cardinal.mk ℕ < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.FranklinRajagopalanInitial
-    let Y := ℕ
+    let X : Type _ := TopologyByExample.FranklinRajagopalanInitial
+    let Y : Type _ := ℕ
     intro h1 h2
     exact («conditional_rule.sum-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.FranklinRajagopalanInitial ⊕ ℕ) < Cardinal.continuum)
   have h9 : ∀ (P1 P2 P3 : Prop), ((P1) → (P3) → (P2)) → (P1) → (P3) → (P2) := by
@@ -17938,7 +18405,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h4 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -17956,7 +18423,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -17965,7 +18432,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum := h5 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h4 h3
   have h6 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h7 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -17983,7 +18450,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -17992,7 +18459,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum := h5 (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h4 h3
   have h6 : (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.ClosedExtension TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h7 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -18010,7 +18477,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.closed-extension-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (TopologyByExample.ClosedExtension TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h4 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18028,7 +18495,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h4 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18046,7 +18513,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18055,7 +18522,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := h5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h4 h3
   have h6 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h7 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -18073,7 +18540,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18082,7 +18549,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := h5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h4 h3
   have h6 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h7 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -18100,7 +18567,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h3 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h4 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18118,7 +18585,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h2 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18127,8 +18594,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h3 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := h5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h4 h2
   have h6 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
-    let Y := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
+    let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h7 : ∀ (P1 P2 P3 : Prop), ((P2) → (P1) → (P3)) → (P2) → (P1) → (P3) := by
@@ -18146,7 +18613,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h6 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18155,8 +18622,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h4 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := h6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h5 h3
   have h7 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
-    let Y := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
+    let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h8 : ∀ (P1 P2 P3 : Prop), ((P2) → (P1) → (P3)) → (P2) → (P1) → (P3) := by
@@ -18165,7 +18632,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := h8 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) h7 h3 h4
   have h9 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h10 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -18183,7 +18650,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h6 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18192,8 +18659,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h4 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := h6 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) h5 h3
   have h7 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
-    let Y := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
+    let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h8 : ∀ (P1 P2 P3 : Prop), ((P2) → (P1) → (P3)) → (P2) → (P1) → (P3) := by
@@ -18202,7 +18669,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum := h8 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) h7 h3 h4
   have h9 : (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum))
   have h10 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -18220,7 +18687,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h2 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18229,8 +18696,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h3 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum := h5 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) h4 h2
   have h6 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
-    let Y := OnePoint TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
+    let Y : Type _ := OnePoint TopologyByExample.OmegaOne
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h7 : ∀ (P1 P2 P3 : Prop), ((P2) → (P1) → (P3)) → (P2) → (P1) → (P3) := by
@@ -18248,7 +18715,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   have h3 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18262,7 +18729,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   exact (inferInstance))
   have h9 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -18277,8 +18744,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk
   exact (⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩))
   have h13 : (((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum))) := by
     clear * - h11
-    let X := OnePoint TopologyByExample.OmegaOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h11
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum)))
   have h14 : ∀ (P1 P2 P3 : Prop), ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
@@ -18296,7 +18763,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h4 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h6 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18310,7 +18777,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   exact (inferInstance))
   have h10 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -18320,8 +18787,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h7 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := h11 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h10 h8
   have h12 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)
   have h13 : ∀ (P1 P2 P3 : Prop), ((P1) → (P3) → (P2)) → (P1) → (P3) → (P2) := by
@@ -18330,7 +18797,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : ¬(Card
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum := h13 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h12 h3 h7
   have h14 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum))
   have h15 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P2) → (¬(P1)) := by
@@ -18348,7 +18815,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h4 : Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h5 : (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum)
   have h6 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18362,7 +18829,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   exact (inferInstance))
   have h10 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -18377,8 +18844,8 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   exact (⟨⟨0, Ordinal.omega0_pos.trans h_above_omega⟩⟩))
   have h14 : (((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum))) := by
     clear * - h12
-    let X := OnePoint TopologyByExample.OmegaOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     let : Nonempty (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h12
     exact («conditional_rule.product-cardinality-c-left-smaller-other» (X := X) (Y := Y) : ((Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum)))
   have h15 : ∀ (P1 P2 P3 : Prop), ((((P1) → (P3) → (P2)))) → (P1) → (P3) → (P2) := by
@@ -18387,7 +18854,7 @@ example (branchAxiom1 : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(Cardinal
   have h2 : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum := h15 (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) = Cardinal.continuum) (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) h14 h3 h7
   have h16 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) = Cardinal.continuum) → (¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})
     intro h1
     exact («conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» (X := X) (h1 := h1) : ¬(Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum))
   have h17 : ∀ (P1 P2 : Prop), ((P1) → (¬(P2))) → (P1) → (¬(P2)) := by
@@ -18405,7 +18872,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h3 : Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum := (TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne) branchAxiom1
   have h4 : (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) := by
     clear * - 
-    let X := TopologyByExample.OmegaOne
+    let X : Type _ := TopologyByExample.OmegaOne
     intro h1
     exact («conditional_rule.one-point-compactification-cardinality-less-than-c» (X := X) (h1 := h1) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum)
   have h5 : ∀ (P1 P2 : Prop), ((P2) → (P1)) → (P2) → (P1) := by
@@ -18419,7 +18886,7 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   exact (inferInstance))
   have h9 : (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) := by
     clear * - 
-    let X := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1
     let : Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) := h1
     exact («conditional_rule.countable-implies-cardinality-less-than-c» (X := X) : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum)
@@ -18429,8 +18896,8 @@ example (branchAxiom1 : ¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) : Cardina
   have h6 : Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum := h10 (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) (Countable (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0})))) h9 h7
   have h11 : (Cardinal.mk (OnePoint TopologyByExample.OmegaOne) < Cardinal.continuum) → (Cardinal.mk (Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))) < Cardinal.continuum) → (Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum) := by
     clear * - 
-    let X := OnePoint TopologyByExample.OmegaOne
-    let Y := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
+    let X : Type _ := OnePoint TopologyByExample.OmegaOne
+    let Y : Type _ := Set.Iio ((Ordinal.omega0 + 1 : Ordinal.{0}))
     intro h1 h2
     exact («conditional_rule.product-cardinality-less-than-c» (X := X) (Y := Y) (h1 := h1) (h2 := h2) : Cardinal.mk (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) < Cardinal.continuum)
   have h12 : ∀ (P1 P2 P3 : Prop), ((P1) → (P3) → (P2)) → (P1) → (P3) → (P2) := by

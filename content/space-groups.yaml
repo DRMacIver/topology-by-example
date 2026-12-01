@@ -16,7 +16,7 @@
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c, special-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
+           baire-metric-c, finite-support-sequences, special-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, two-closed-rays-and-interval, two-closed-rays-and-two-intervals, two-closed-rays-interval-and-point, closure-fourteen-set-example, fourteen-set-original, fourteen-set-complement, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Infinite products and subspaces
   spaces: [countable-box-product-reals, naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
@@ -87,12 +87,12 @@
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
            extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
-           hawaiian-earring, knaster-kuratowski-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
+           hawaiian-earring, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane,
-           vaughan-space, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, michael-bing-subspace]
+           vaughan-space, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, dyadic-erdos-space, bing-example-g, michael-bing-subspace]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,
