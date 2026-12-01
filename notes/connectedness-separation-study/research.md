@@ -748,5 +748,38 @@ minimal triples and 184 with source evidence included. The shallow search now
 makes 50,041 evaluations and retains 7,242 witnesses. These source spaces add
 useful verified mathematical material without changing these study counts.
 
+## Sparse candidate-cover certificates
+
+`Slices/Sparse.lean` adds a kernel-checked certificate framework for projected
+candidate coverage. A decision tree splits on coordinates of the full Boolean
+theory. A rejection leaf names a clause whose literals are all forced false by
+the branch. An acceptance leaf names a candidate whose selected coordinates are
+all forced by the branch. Bounded indices prevent references outside the supplied
+clause and candidate tables. Induction proves that every model of the supplied
+clauses projects to a listed candidate; no witness existence is inferred.
+Hidden intermediate properties can be split without appearing in the study.
+
+The framework does not enumerate `Row.all`. Its executable checks include a
+28-coordinate positive-unit-clause example with only 57 tree nodes, hidden
+coordinates, and rejected invalid accept/reject leaves. Independent mathematical
+review approved the soundness proof and empty/degenerate cases. The clean
+19,197-job library build with `--wfail` and environment lint pass.
+
+A scratch prototype of the current canonical theory has 80 variables, 438 clauses
+and 1,206 projected candidates. A decision tree with 6,951 nodes (1,206 acceptance
+leaves, 2,270 rejection leaves, maximum depth 77) passes an independent Python
+check of its leaves. Data, scripts and generated Lean live under
+`work/connectedness-separation-study/` as `certificate-prototype.json`,
+`benchmark_certificate.py`, `export_certificate_prototype.py` and
+`CertificatePrototype.lean`. The concrete Lean kernel check is running at this
+checkpoint, so this is not yet a Lean-checked certificate for the study.
+A production generator must also connect every encoded clause to its canonical
+topological theorem; the generic coverage theorem explicitly assumes clause
+satisfaction. Witness certification and the published sparse-study interface
+remain further work.
+
+Main now has `43fa693`, which integrates Tychonoff's corkscrew and Erdős space.
+These target previously identified frontier gaps and should be integrated next.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

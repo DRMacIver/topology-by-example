@@ -236,6 +236,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   with the recorded axioms' statements as hypotheses). It imports every module under
   `Slices/<Id>/`, and also checks that the Lean declarations each open problem's page names
   (`lean` in `content/problems/`) exist and use only the standard axioms. Do not edit it by hand.
+- `TopologyByExample/Slices/Sparse.lean`: checked decision-tree certificates covering projected
+  candidate rows under arbitrary signed clauses, without enumerating every full assignment.
 - `TopologyByExample/Slices/Basic.lean`, `Slices/Horn.lean`: the slice framework, independent of
   any particular slice. A slice is a family of properties `P : Fin n → SpaceProperty` and
   combinatorial data `SliceData n m` (Horn clauses in priority order, `m` base rows, a top base

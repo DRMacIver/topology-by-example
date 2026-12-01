@@ -427,3 +427,4 @@ public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.Helly
 
 public import TopologyByExample.Theorems.BoundedMetrics
+public import TopologyByExample.Slices.Sparse
