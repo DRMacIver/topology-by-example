@@ -31,8 +31,12 @@
       "name": "Λ = βℝ ∖ (βℕ ∖ ℕ)",
       "source_evidence": "Gillman–Jerison, 6P, p. 97: pseudocompact, not countably compact, not normal; ℕ is closed and is a Gδ but not a zero-set. Its connectedness follows from the dense connected subspace ℝ; regularity follows from being a subspace of βℝ.",
       "selection_notes": "Missing signature. Direct plus those two elementary deductions. A compactification/deletion construction that complements Ψ.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "notes/literature-integration/lambda-plan.md",
+        "lean/TopologyByExample/Wip/GillmanJerisonLambda.lean"
+      ],
+      "progress": "The actual deleted-hull subtype of StoneCech ℝ is defined. Standalone Lean proofs give the dense real embedding, connectedness, separability, complete regularity and Hausdorffness, the closed discrete natural-number embedding, and failure of countable compactness. Build without warnings, environment lint and axiom checks pass. The βℕ hull identification, pseudocompactness, remaining source results and full 57-property database profile remain pending."
     },
     {
       "id": "S04",
