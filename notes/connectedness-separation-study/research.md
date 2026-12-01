@@ -2120,5 +2120,23 @@ witnesses. The metric total-disconnectedness/nonseparation triple is settled.
 The refreshed 395-pattern certificate is being checked; the previous checked
 numerical bound remains 394–1,077. Main remains at 161c648.
 
+## Dense-open refinements for the next dispersion example
+
+`Wip/DenseOpenRefinement.lean` proves that adjoining a dense set as an open set
+creates no new clopen subsets and preserves connectedness. A refined open
+neighbourhood contains the trace on the dense set of an original open
+neighbourhood. Applying this at points in complementary refined clopen sets,
+density prevents the original neighbourhoods from intersecting. Thus those
+clopen sets were already open in the original topology. The module builds with
+`--wfail` and both main theorems pass standard-axiom audits.
+
+The planned next application makes the complement of a convergent sequence
+open in the complete Erdős dispersion space. Connectedness would follow from
+this lemma; away from the sequence's limit, the topology should be unchanged.
+Together with the existing open-refinement metacompactness theorem, this is a
+promising route to a functionally Hausdorff dispersion-point space that is not
+regular. The sequence, nonregularity and preservation of the punctured topology
+are still unproved for that construction; it is not counted.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
