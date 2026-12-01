@@ -468,5 +468,19 @@ all 29 targeted content/inventory tests pass. The new rules improve available
 derivations without increasing this shallow run's pattern count beyond the two
 saved depth-two witnesses.
 
+## Completed extent-column integration
+
+Commit `da15618` records the reviewed covering and arc-product proofs, and the
+two additional witness recipes. Merge `f1b2fdd` integrates main through
+`e2a31d2`, including completed countable-extent and metacompactness columns.
+The study's 28 coordinates are unchanged. The merged library builds with
+`--wfail`, environment lint passes, and content validation passes. The inventory
+remains 281 verified patterns (90 named), 300 source-supported (96 named),
+1,223 canonical candidates and 1,099 combined-source candidates. A fresh
+41,659-evaluation depth-one run retains 6,252 witnesses without a cap or fixed
+point. The countable-extent assertion in the supplementary-facts site test is
+updated because that property is now a main grid column. The combined
+content/inventory/site-data test run is still in progress at this checkpoint.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
