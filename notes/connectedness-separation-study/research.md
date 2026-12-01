@@ -1670,5 +1670,37 @@ back to a bounded clopen subset, yielding connectedness. This is the next proof
 plan; the closed-image model and its completeness are not yet formalized.
 Main remains at 4621621.
 
+## Complete metric dispersion-point construction
+
+`Wip/NormInfinityEmbedding.lean` verifies the normalized graph model for any
+real normed space. The map F(x) = (h(x)^2 x,h(x)), h(x) = (1+‖x‖)^(-1), is
+continuous and injective; recovery is (u,t) ↦ (t^2)^(-1)u and is continuous at
+nonzero height. The norm of F(x) equals h(x). For any closed set S, the set
+F[S] ∪ {(0,0)} is closed. Its limits satisfy ‖u‖ = t - t^2; height-zero limits
+are the origin and other limits recover points of S.
+
+`Wip/CompleteErdosInfinity.lean` applies this construction to the dyadic Erdős
+space. It is a complete metric space. A clopen set omitting the added origin
+pulls back to a bounded clopen set of Erdős space (an origin neighbourhood
+excludes all sufficiently large norms), hence is empty. Thus the extension is
+connected. Recovery maps the punctured extension continuously and injectively
+into the totally disconnected original space, proving that the origin is a
+dispersion point. A continuous surjection from the disjoint sum of Erdős space
+and a singleton proves separability; metrizability then gives second countability.
+The inclusion of Erdős space and the second-countable Hausdorff cardinal bound
+give cardinality continuum.
+
+Both modules build with `--wfail`. The completeness, dispersion-point, closedness
+and cardinality proofs pass the standard-axiom audit. Canonical implications
+determine all 28 study properties, giving signature
+`1111111111100000110100000111`. It covers 24 of the current canonical minimal
+triples and 22 of the source-supported frontier triples. These remain prospective
+counts until canonical integration. Nine main-grid cells remain: compactness,
+countable compactness, limit-point compactness, sequential compactness,
+pseudocompactness, weak local compactness, local relative compactness,
+sigma-compactness and sigma-local compactness. The existing non-sigma-compactness
+of dyadic Erdős space suggests a route via its punctured copy; the relevant
+inheritance and inverse-map proofs are still to be supplied. Main remains at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
