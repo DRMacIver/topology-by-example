@@ -5,7 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import TopologyByExample.Spaces.StoneCechNaturals
+public import TopologyByExample.Theorems.AlmostDisjointFamily
 
 /-!
 # The Stone–Čech remainder of the natural numbers
@@ -84,6 +86,32 @@ instance : ZeroDimensionalSpace StoneCechRemainder :=
   ZeroDimensionalSpace.of_isTopologicalBasis
     (by rintro U ⟨A, rfl⟩; exact isClopen_basic A) isTopologicalBasis_basic
 
+/-- Every clopen subset of the remainder is determined by a subset of the naturals. -/
+theorem exists_basic_eq_of_isClopen {U : Set StoneCechRemainder} (hU : IsClopen U) :
+    ∃ A : Set ℕ, basic A = U := by
+  classical
+  have hb (u : U) : ∃ A : Set ℕ, u.val ∈ basic A ∧ basic A ⊆ U := by
+    obtain ⟨V, ⟨A, rfl⟩, hu, hsub⟩ :=
+      isTopologicalBasis_basic.mem_nhds_iff.1 (hU.isOpen.mem_nhds u.property)
+    exact ⟨A, hu, hsub⟩
+  choose A hm hs using hb
+  obtain ⟨F, hF⟩ := hU.isClosed.isCompact.elim_finite_subcover
+    (fun u : U ↦ basic (A u)) (fun u ↦ (isClopen_basic _).isOpen) (by
+      intro u hu
+      exact mem_iUnion.2 ⟨⟨u, hu⟩, hm ⟨u, hu⟩⟩)
+  refine ⟨⋃ u ∈ F, A u, ?_⟩
+  have heq : basic (⋃ u ∈ F, A u) = ⋃ u ∈ F, basic (A u) := by
+    clear hF
+    induction F using Finset.induction_on with
+    | empty => ext v; simp [basic]
+    | @insert u F hu ih =>
+      simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left]
+      rw [← ih]
+      ext v
+      simp [basic, Ultrafilter.union_mem_iff]
+  rw [heq]
+  exact Subset.antisymm (iUnion₂_subset fun u _ ↦ hs u) hF
+
 /-- Finite sets determine the empty basic set. -/
 theorem basic_eq_empty_of_finite {A : Set ℕ} (hA : A.Finite) : basic A = ∅ := by
   ext u
@@ -122,6 +150,55 @@ theorem basic_subset_iff (A B : Set ℕ) : basic A ⊆ basic B ↔ (A \ B).Finit
 theorem basic_eq_iff (A B : Set ℕ) :
     basic A = basic B ↔ (A \ B).Finite ∧ (B \ A).Finite := by
   rw [Subset.antisymm_iff, basic_subset_iff, basic_subset_iff]
+
+/-- The Stone–Čech remainder is not extremally disconnected. -/
+theorem not_extremallyDisconnected : ¬ExtremallyDisconnected StoneCechRemainder := by
+  classical
+  intro h
+  let := h
+  let U : Set StoneCechRemainder := ⋃ n : ℕ, basic (natPairColumn n)
+  have hU : IsOpen U := isOpen_iUnion fun n ↦ (isClopen_basic _).isOpen
+  obtain ⟨A, hA⟩ := exists_basic_eq_of_isClopen
+    (show IsClopen (closure U) from ⟨isClosed_closure, h.open_closure U hU⟩)
+  have hcol (n : ℕ) : (natPairColumn n \ A).Finite := by
+    apply (basic_subset_iff _ _).1
+    rw [hA]
+    exact (subset_iUnion (fun n ↦ basic (natPairColumn n)) n).trans subset_closure
+  have hnonempty (n : ℕ) : (natPairColumn n ∩ A).Nonempty := by
+    have hi := (infinite_natPairColumn n).sdiff (hcol n)
+    have heq : natPairColumn n \ (natPairColumn n \ A) = natPairColumn n ∩ A := by
+      ext k
+      simp only [Set.mem_sdiff, mem_inter_iff]
+      tauto
+    rw [heq] at hi
+    exact hi.nonempty
+  choose x hx using hnonempty
+  have hinj : Function.Injective x := by
+    intro m n hmn
+    by_contra hne
+    exact (disjoint_left.1 (disjoint_natPairColumn hne)) (hx m).1 (hmn ▸ (hx n).1)
+  let B : Set ℕ := A \ range x
+  have hcolB (n : ℕ) : (natPairColumn n \ B).Finite := by
+    refine ((hcol n).union (finite_singleton (x n))).subset ?_
+    intro k hk
+    by_cases hkA : k ∈ A
+    · have hkx : k ∈ range x := by
+        by_contra hnot
+        exact hk.2 ⟨hkA, hnot⟩
+      obtain ⟨m, rfl⟩ := hkx
+      have hmn : m = n := by
+        by_contra hne
+        exact disjoint_left.1 (disjoint_natPairColumn hne) (hx m).1 hk.1
+      exact Or.inr (by simp [hmn])
+    · exact Or.inl ⟨hk.1, hkA⟩
+  have hUB : U ⊆ basic B := iUnion_subset fun n ↦ (basic_subset_iff _ _).2 (hcolB n)
+  have hAB : (A \ B).Finite := (basic_subset_iff _ _).1 (by
+    rw [hA]
+    exact closure_minimal hUB (isClopen_basic B).isClosed)
+  have hsub : range x ⊆ A \ B := by
+    rintro k ⟨n, rfl⟩
+    exact ⟨(hx n).2, fun hk ↦ hk.2 (mem_range_self n)⟩
+  exact (infinite_range_of_injective hinj) (hAB.subset hsub)
 
 /-- Almost-disjoint sets determine disjoint clopen subsets of the remainder. -/
 theorem disjoint_basic_of_finite_inter {A B : Set ℕ} (h : (A ∩ B).Finite) :
@@ -185,6 +262,124 @@ theorem not_separableSpace : ¬SeparableSpace StoneCechRemainder := by
   intro h
   let := h
   exact not_countableChainCondition countableChainCondition_of_separableSpace
+
+/-- Every basic neighbourhood contains a point different from its prescribed point. -/
+theorem exists_ne_mem_basic (u : StoneCechRemainder) {A : Set ℕ} (hu : u ∈ basic A) :
+    ∃ v ∈ basic A, v ≠ u := by
+  have hA : A.Infinite := fun h ↦ notMem_of_finite u h hu
+  let e := hA.natEmbedding A
+  have hinj (k : ℕ) : Function.Injective fun n ↦ (e (2 * n + k) : ℕ) := by
+    intro m n hmn
+    have := e.injective (Subtype.ext hmn)
+    omega
+  let B : Set ℕ := range fun n ↦ (e (2 * n) : ℕ)
+  let C : Set ℕ := range fun n ↦ (e (2 * n + 1) : ℕ)
+  have hBC : Disjoint B C := by
+    refine disjoint_left.2 ?_
+    rintro _ ⟨m, rfl⟩ ⟨n, hn⟩
+    have := e.injective (Subtype.ext hn)
+    omega
+  have hBi : B.Infinite := by simpa only [Nat.add_zero] using infinite_range_of_injective (hinj 0)
+  have hCi : C.Infinite := infinite_range_of_injective (hinj 1)
+  obtain ⟨T, hTA, hTi, hTu⟩ : ∃ T ⊆ A, T.Infinite ∧ T ∉ u.val := by
+    by_cases hBu : B ∈ u.val
+    · refine ⟨C, ?_, hCi, fun hCu ↦ ?_⟩
+      · rintro _ ⟨n, rfl⟩
+        exact (e _).property
+      · have hne := Ultrafilter.nonempty_of_mem (inter_mem hBu hCu)
+        rw [hBC.inter_eq] at hne
+        exact not_nonempty_empty hne
+    · refine ⟨B, ?_, hBi, hBu⟩
+      rintro _ ⟨n, rfl⟩
+      exact (e _).property
+  obtain ⟨v, hv⟩ := basic_nonempty_of_infinite hTi
+  exact ⟨v, mem_of_superset hv hTA, fun h ↦ hTu (h ▸ hv)⟩
+
+/-- The remainder has no isolated points, so is not scattered. -/
+theorem not_scatteredSpace : ¬ScatteredSpace StoneCechRemainder := by
+  intro h
+  apply Set.univ_nonempty.ne_empty (h.eq_empty_of_preperfect univ ?_)
+  apply preperfect_iff_nhds.2
+  intro u _ V hV
+  obtain ⟨W, ⟨A, rfl⟩, hu, hAV⟩ := isTopologicalBasis_basic.mem_nhds_iff.1 hV
+  obtain ⟨v, hv, hne⟩ := exists_ne_mem_basic u hu
+  exact ⟨v, ⟨hAV hv, mem_univ _⟩, hne⟩
+
+/-- A free ultrafilter supported on a pairing column. -/
+noncomputable def columnPoint (n : ℕ) : StoneCechRemainder :=
+  ⟨(hyperfilter ℕ).map (Nat.pair n), by
+    rintro ⟨k, hk⟩
+    have hinj : Function.Injective (Nat.pair n) := fun a b h ↦ (Nat.pair_eq_pair.1 h).2
+    have hf := ((finite_singleton k).preimage hinj.injOn).notMem_hyperfilter
+    apply hf
+    apply Ultrafilter.mem_map.1
+    rw [← hk]
+    simp⟩
+
+/-- The continuous extension of the column points to the compactification. -/
+noncomputable def betaEmbedding : Ultrafilter ℕ → StoneCechRemainder :=
+  Ultrafilter.extend columnPoint
+
+/-- The extension of the column points is continuous. -/
+theorem continuous_betaEmbedding : Continuous betaEmbedding :=
+  continuous_ultrafilter_extend columnPoint
+
+/-- Projecting each natural number to its pairing-column index extends continuously. -/
+theorem continuous_columnProjection :
+    Continuous (fun u : Ultrafilter ℕ ↦ u.map (fun k ↦ (Nat.unpair k).1)) := by
+  apply ultrafilterBasis_is_basis.continuous_iff.2
+  rintro _ ⟨A, rfl⟩
+  exact ultrafilter_isOpen_basic ((fun k ↦ (Nat.unpair k).1) ⁻¹' A)
+
+/-- Column projection sends a column point to its principal index. -/
+theorem columnProjection_columnPoint (n : ℕ) :
+    (columnPoint n).val.map (fun k ↦ (Nat.unpair k).1) = pure n := by
+  change ((hyperfilter ℕ).map (Nat.pair n)).map _ = _
+  rw [Ultrafilter.map_map]
+  simp only [Function.comp_def, Nat.unpair_pair]
+  apply Ultrafilter.coe_injective
+  exact Filter.map_const
+
+/-- Column projection is a left inverse of the extension. -/
+theorem columnProjection_betaEmbedding (u : Ultrafilter ℕ) :
+    (betaEmbedding u).val.map (fun k ↦ (Nat.unpair k).1) = u := by
+  have heq : (fun u ↦ (betaEmbedding u).val.map (fun k ↦ (Nat.unpair k).1)) = id := by
+    apply denseRange_pure.equalizer
+      (continuous_columnProjection.comp (continuous_subtypeVal.comp continuous_betaEmbedding))
+      continuous_id
+    funext n
+    have h := congrFun (ultrafilter_extend_extends columnPoint) n
+    change betaEmbedding (pure n) = columnPoint n at h
+    change (betaEmbedding (pure n)).val.map _ = pure n
+    rw [h]
+    exact columnProjection_columnPoint n
+  exact congrFun heq u
+
+/-- The remainder contains a closed copy of the Stone–Čech compactification. -/
+theorem isClosedEmbedding_betaEmbedding : IsClosedEmbedding betaEmbedding := by
+  apply continuous_betaEmbedding.isClosedEmbedding
+  intro u v huv
+  have h := congrArg (fun z : StoneCechRemainder ↦
+    z.val.map (fun k ↦ (Nat.unpair k).1)) huv
+  simpa only [columnProjection_betaEmbedding] using h
+
+/-- The remainder is not completely normal. -/
+theorem not_completelyNormalSpace : ¬CompletelyNormalSpace StoneCechRemainder := by
+  intro h
+  let := h
+  exact StoneCechNaturals.not_completelyNormalSpace
+    isClosedEmbedding_betaEmbedding.isEmbedding.isInducing.completelyNormalSpace
+
+/-- The remainder has cardinality two to the continuum. -/
+theorem cardinality : Cardinal.mk StoneCechRemainder = 2 ^ Cardinal.continuum := by
+  let : Infinite (Ultrafilter ℕ) := Infinite.of_injective _ Ultrafilter.pure_injective
+  have hcard : Cardinal.mk (Ultrafilter ℕ) = 2 ^ Cardinal.continuum := by
+    rw [Cardinal.mk_ultrafilter_of_infinite, Cardinal.mk_nat, Cardinal.two_power_aleph0]
+  have hsmall : Cardinal.mk (range (pure : ℕ → Ultrafilter ℕ)) <
+      Cardinal.mk (Ultrafilter ℕ) := by
+    rw [Cardinal.mk_range_eq _ Ultrafilter.pure_injective, Cardinal.mk_nat, hcard]
+    exact Cardinal.aleph0_lt_continuum.trans (Cardinal.cantor _)
+  exact (Cardinal.mk_compl_of_infinite (range (pure : ℕ → Ultrafilter ℕ)) hsmall).trans hcard
 
 /-- Every convergent sequence in the remainder is eventually equal to its limit. -/
 instance : SequentiallyDiscreteSpace StoneCechRemainder where

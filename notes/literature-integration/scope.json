@@ -60,7 +60,7 @@
         "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
         "notes/literature-integration/stone-cech-remainder-plan.md"
       ],
-      "progress": "Standalone proofs of compact Hausdorffness, clopen basis and inclusion modulo finite sets, nonseparability/failure of ccc, sequential discreteness and failure of sequential compactness compile without warnings. Clopen classification, non-extremal disconnectedness, full cardinal/property analysis, remaining T15 results and site integration remain."
+      "progress": "Standalone proofs now also cover all clopen subsets, failure of extremal disconnectedness, no isolated points/non-scatteredness, cardinality two to the continuum, a closed copy of beta N in the remainder and failure of complete normality. The module builds without warnings. Full database/property assessment and site integration remain; T15 still needs its general infinite-closed-subset embedding theorem."
     },
     {
       "id": "S07",
@@ -628,7 +628,7 @@
         "lean/TopologyByExample/Wip/StoneCechRemainder.lean",
         "notes/literature-integration/stone-cech-remainder-plan.md"
       ],
-      "progress": "Standalone proofs of compact Hausdorffness, clopen basis and inclusion modulo finite sets, nonseparability/failure of ccc, sequential discreteness and failure of sequential compactness compile without warnings. Clopen classification, non-extremal disconnectedness, full cardinal/property analysis, remaining T15 results and site integration remain."
+      "progress": "Standalone proofs now also cover all clopen subsets, failure of extremal disconnectedness, no isolated points/non-scatteredness, cardinality two to the continuum, a closed copy of beta N in the remainder and failure of complete normality. The module builds without warnings. Full database/property assessment and site integration remain; T15 still needs its general infinite-closed-subset embedding theorem."
     },
     {
       "id": "T16",

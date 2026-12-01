@@ -17,12 +17,25 @@ This parcel addresses S06 and T15 without treating either as complete. Gillman�
 
 Validation: the standalone module builds without warnings. A separate statement check verified that the chosen subtype excludes exactly principal ultrafilters, that no finite-member ultrafilter is called free, and that the sequence argument does not assume the remainder itself is extremally disconnected. The branch family supplies nonempty clopens, not merely a discrete subset: the latter alone would not disprove separability. These are proof-parcel checks, not a full integration checkpoint.
 
+## Second proof parcel
+
+The clopen classification now compiles: refine each point's neighbourhood to a basic clopen set, take a finite subcover of the compact clopen subset, and combine the indexing subsets by finite union. The proof covers the empty clopen set as well.
+
+Failure of extremal disconnectedness is proved directly. Let the columns of the natural pairing function determine basic clopen sets and take their union. If its closure were clopen, the classification would express that closure as A*. Every column is then almost contained in A. Choose one point of A in each column and remove all the chosen points to obtain B. Every column is still almost contained in B, so B* is a closed upper bound for the union. Consequently A* is contained in B*, forcing A minus B to be finite. The chosen points are distinct, giving a contradiction. This proof uses ordinary finite differences, with no additional set-theoretic hypothesis.
+
+There are also proofs of:
+
+- No isolated points, and hence failure of scatteredness. Any infinite basic neighbourhood contains two disjoint infinite subsets; at least one is absent from the prescribed ultrafilter, and a free ultrafilter containing it gives a different point of the neighbourhood.
+- Exact cardinality two to the continuum. The principal ultrafilters are countable; deleting them from the space of all ultrafilters does not change its strictly larger cardinality. The latter cardinality comes from Mathlib's proved ultrafilter-cardinality theorem.
+- A closed embedding of βℕ into ℕ*. Choose a free ultrafilter in each pairing column and extend this map continuously to βℕ. Mapping an ultrafilter by the column-index function is continuous and is a left inverse of the extension, by equality on the dense principal points. Thus the extension is injective and, by compactness and Hausdorffness, a closed embedding.
+- Failure of complete normality, pulled back along that embedding from the existing proved failure on βℕ.
+
+A separate mathematical check compared each of these arguments with its declaration. In particular, the diagonal deletion removes only one point from each column, the cardinality argument uses a countable deleted set rather than inferring equality from the branch lower bound, and the βℕ extension has an explicitly proved continuous left inverse. The whole standalone module builds without warnings. No theorem is supplied as an axiom.
+
 ## Still required
 
-1. Prove that every clopen subset of the remainder is one of the basic sets, using compactness and finite unions of basis elements.
-2. Prove failure of extremal disconnectedness. A direct route is the Boolean algebra of subsets of the naturals modulo finite sets: a partition into infinitely many infinite blocks has no least upper bound there. The preceding clopen classification translates a hypothetical clopen closure of their union into such a bound. This route is proposed, not yet a proved result.
-3. Complete the remaining main-property and cardinality analysis; supply substantive proofs for any properties not settled by existing implications. Do not confuse the continuum-sized branch family with the full cardinality of the remainder.
-4. Prove the additional T15 assertions, including copies of the compactification in infinite closed subsets; the present sequence theorem alone does not discharge that package.
-5. Prepare space and theorem pages, audit their exposition separately, run generated checks and the full checkpoint gates, and inspect the built site. No new database entry or public deployment is claimed yet.
+1. Prepare and assess the full main-property record against the actual derived grid; do not infer database completeness from this list of proofs.
+2. Prove the additional T15 assertion that every infinite closed subset of βℕ contains a copy of βℕ. The particular copy in ℕ* above does not discharge that general statement.
+3. Prepare space and theorem pages, audit their exposition separately, run generated checks and the full checkpoint gates, and inspect the built site. No new database entry or public deployment is claimed yet.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
