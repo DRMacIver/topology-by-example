@@ -561,6 +561,23 @@ review, generated Lean checking, content validation and 82 content tests.
 The cardinality transfer lemmas also now allow factors in different universes;
 the generalisation passed independent review, the full build and lint.
 
+## Remaining cardinality proofs
+
+The ultrafilter cardinality computations, punctured fan computation and
+tower-cardinality cases are integrated. The additional axiom records
+$\mathfrak t=\mathfrak c$ and its negation, with checked relative-consistency
+references. Cardinality transfers now work between different Lean universes.
+
+The line with $2^{\mathfrak c}$ origins is a separate member of the origins
+family. It carries the pinned π-Base S000085 identification; the existing
+line with $\mathfrak c$ origins remains as an additional example. There are
+now 203 spaces. The three remaining cardinality properties stay secondary
+until derived conditional cases can be published and checked throughout
+constructed spaces. This avoids storing consequences as extra value records.
+
+Independent mathematical and prose review, the generated Lean checks,
+content validation and 82 content tests pass for these parcels.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

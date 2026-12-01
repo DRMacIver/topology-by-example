@@ -1102,3 +1102,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/AlexandroffCountablyMetacompact.lean`,
   `EllentuckMetacompact.lean` and `MysiorMetacompact.lean`: covering properties
   of the Alexandroff plank, Ellentuck topology and Mysior space.
+- `TopologyByExample/Theorems/UltrafilterCardinalities.lean` and
+  `FanCardinality.lean`: exact cardinalities of ultrafilter spaces and the
+  punctured Knaster–Kuratowski fan.
+- `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
+  and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
+  a power set of real numbers indexing its origins.

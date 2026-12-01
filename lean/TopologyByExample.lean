@@ -358,3 +358,7 @@ public import TopologyByExample.Theorems.DeletedDiameterMetacompact
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.MysiorMetacompact
+public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.TowerCardinalityCases
+public import TopologyByExample.Theorems.ManyOriginsCardinality

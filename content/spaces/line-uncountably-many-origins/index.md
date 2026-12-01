@@ -8,8 +8,6 @@ order: 3
 witness: {I: "ℝ"}
 example: 'the real numbers $I = \mathbb{R}$'
 example_name: the line with continuum many origins
-cross_ids:
-  pi-base: S000085
 construction: base
 lean:
   module: TopologyByExample.Theorems.LinesWithOrigins
