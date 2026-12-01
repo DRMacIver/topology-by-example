@@ -34,9 +34,11 @@
       "status": "in-progress",
       "evidence": [
         "notes/literature-integration/lambda-plan.md",
-        "lean/TopologyByExample/Wip/GillmanJerisonLambda.lean"
+        "lean/TopologyByExample/Wip/GillmanJerisonLambda.lean",
+        "lean/TopologyByExample/Wip/LambdaNaturalHull.lean",
+        "lean/TopologyByExample/Wip/LambdaCompactification.lean"
       ],
-      "progress": "The actual deleted-hull subtype of StoneCech ℝ is defined. Standalone Lean proofs give the dense real embedding, connectedness, separability, complete regularity and Hausdorffness, the closed discrete natural-number embedding, and failure of countable compactness. Build without warnings, environment lint and axiom checks pass. The βℕ hull identification, pseudocompactness, remaining source results and full 57-property database profile remain pending."
+      "progress": "The actual deleted-hull subtype of StoneCech ℝ is defined, with dense real embedding, connectedness, separability, complete regularity and Hausdorffness, a closed discrete natural-number embedding, and failure of countable compactness. Further standalone proofs identify the natural-number hull with the ultrafilter model of βℕ, identify the deleted set with its nonprincipal remainder, extend bounded real functions on ℕ to Λ with a sup-norm bound, and identify βΛ canonically with βℝ. Warning-free builds, environment lint and standard-axiom checks pass. Pseudocompactness, the remaining source results and the full 57-property database profile remain pending."
     },
     {
       "id": "S04",
