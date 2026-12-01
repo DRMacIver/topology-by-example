@@ -1014,3 +1014,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Spaces/LexicographicIntegerOmegaOne.lean`: integer functions
   on the countable ordinals with lexicographic order topology; clopen cylinders,
   paracompactness, Baire fusion, anticompactness and cardinality two to aleph-one.
+
+`Theorems/ArcScattered.lean` proves that arc-connected scattered spaces have at most one point,
+and that locally arc-connected scattered spaces are discrete.

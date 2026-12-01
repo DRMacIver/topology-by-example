@@ -38,6 +38,12 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 
 ## 2. Current phase: complete the grid
 
+**Parallel study authorised 2026-12-01:** the owner requested the 28-property
+connectedness/separation/covering study in a separate worktree while grid completion
+continues on `main`. This is an explicit exception to the sequencing rule below.
+Scope, initial results and integration checkpoints are in
+`notes/connectedness-separation-study/research.md`.
+
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base
 spaces. The former 44-property first pass below is historical scope, not the

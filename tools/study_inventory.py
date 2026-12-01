@@ -1,0 +1,200 @@
+"""Explore a study by projected SAT enumeration, without visiting all 2**n rows.
+
+This is a research inventory, not a published study or a Lean certificate. Source
+claims stay explicitly separate from verified witnesses. Run with --help.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+import yaml
+from pysat.solvers import Solver
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from topology_by_example.content import (
+    established_conditions, induced_implications, load_content, space_row,
+)
+from topology_by_example.enumerate import Theory
+from topology_by_example.frontier import load_sources
+from topology_by_example.pibase import Atom
+
+
+def projected_models(solver: Solver, literals: list[int], activation: int,
+                     limit: int = 10000) -> list[tuple[bool, ...]]:
+    """Enumerate distinct signed-coordinate patterns; retire all blockers afterwards.
+
+    ``activation`` must be a fresh variable, distinct from all solver variables.
+    The limit raises rather than returning a misleading truncated inventory.
+    """
+    if limit < 1:
+        raise ValueError("model limit must be positive")
+    if len({abs(q) for q in literals}) != len(literals):
+        raise ValueError("coordinates must have distinct variables")
+    if activation <= max([solver.nof_vars(), *(abs(q) for q in literals)], default=0):
+        raise ValueError("activation must be a fresh variable")
+    found = []
+    try:
+        # Mention unconstrained coordinates so they occur in the returned model.
+        for q in literals:
+            solver.add_clause([q, -q])
+        solver.add_clause([activation, -activation])
+        while solver.solve(assumptions=[activation]):
+            model = set(solver.get_model())
+            pattern = tuple(q in model for q in literals)
+            if len(found) == limit:
+                raise ValueError(f"more than {limit} projected models; increase --limit")
+            found.append(pattern)
+            solver.add_clause([-activation] + [-q if b else q for q, b in zip(literals, pattern)])
+    finally:
+        solver.add_clause([-activation])
+    return sorted(found)
+
+
+class CombinedTheory:
+    """Canonical ZFC implications plus the pinned source theory, with shared cross-ids."""
+
+    def __init__(self, content, source):
+        self.content = content
+        self.theory = Theory(source.theorem_list())
+        self.own_theorems = []
+        for th in list(content.theorems.values()) + induced_implications(content, ()):
+            if th.kind != "implication" or th.status != "lean" or th.axioms:
+                continue
+            self.theory.solver.add_clause(
+                [self.literal(p, v) for p, v in th.implication_clause()]
+                + [-self.theory.var("condition:" + cid) for _, cid in th.conditions])
+            self.own_theorems.append(th.id)
+        for cond in content.conditions.values():
+            for p, v in cond.implied_by:
+                self.theory.solver.add_clause(
+                    [-self.literal(p, v), self.theory.var("condition:" + cond.id)])
+        for selector in self.theory.selectors:
+            self.theory.solver.add_clause([selector])
+        self.theory.selectors = []
+        if not self.theory.solver.solve():
+            raise ValueError("combined theory is inconsistent")
+
+    def literal(self, prop, value=True):
+        mapping = self.content.properties[prop].pibase_literal
+        q = self.theory.lit(Atom(*mapping)) if mapping else self.theory.var("own:" + prop)
+        return q if value else -q
+
+    def solve(self, given):
+        return self.theory.solver.solve(assumptions=given)
+
+    def values(self, given, properties):
+        if not self.solve(given):
+            raise ValueError("inconsistent witness assumptions")
+        out = {}
+        for p in properties:
+            q = self.literal(p)
+            if not self.solve(given + [-q]):
+                out[p] = True
+            elif not self.solve(given + [q]):
+                out[p] = False
+        return out
+
+    def patterns(self, properties, limit):
+        coords = [self.literal(p) for p in properties]
+        activation = self.theory.var("inventory-activation")
+        return projected_models(self.theory.solver, coords, activation, limit)
+
+
+def inventory(content, source, properties, excluded, limit):
+    combined = CombinedTheory(content, source)
+    try:
+        patterns = combined.patterns(properties, limit)
+        verified = {}
+        supported = {}
+        excluded_claims = []
+        skipped = []
+        own_assumptions = {}
+        aliases = {pid: sid for sid, sp in content.spaces.items() for pid in sp.pibase_ids}
+        for sid, sp in content.spaces.items():
+            if sp.requires:
+                skipped.append({"space": sid, "reason": "requires additional axioms"})
+                continue
+            row = space_row(content, sid)
+            if row.contradictions:
+                raise ValueError(f"contradictory canonical row: {sid}")
+            vals = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+            verified[sid] = {p: v for p, v in vals.items() if p in properties}
+            given = [combined.literal(p, v) for p, v in vals.items()]
+            given += [combined.theory.var("condition:" + cid)
+                      for cid, status in established_conditions(content, sid).items() if status == "lean"]
+            own_assumptions[sid] = given
+            supported[sid] = combined.values(given, properties)
+        for sid in sorted(source.spaces):
+            if sid in excluded:
+                skipped.append({"space": sid, "reason": excluded[sid]})
+                continue
+            given = list(own_assumptions.get(aliases.get(sid), ()))
+            # Check asserted claims against the authoritative row. Re-deduce from
+            # retained assertions so consequences of a rejected claim do not leak in.
+            for p, v in sorted(source.asserted(sid).items()):
+                q = combined.theory.lit(Atom(p, v))
+                if combined.solve(given + [q]):
+                    given.append(q)
+                else:
+                    excluded_claims.append({"space": sid, "property": p, "value": v})
+            supported[sid] = combined.values(given, properties)
+        def complete_index(rows):
+            out = {}
+            for sid, vals in rows.items():
+                if all(p in vals for p in properties):
+                    out.setdefault(tuple(vals[p] for p in properties), []).append(sid)
+            return out
+        vi, si = complete_index(verified), complete_index(supported)
+        rows = [{"pattern": "".join("1" if b else "0" for b in pat),
+                 "verified_witnesses": sorted(vi.get(pat, [])),
+                 "source_supported_witnesses": sorted(si.get(pat, []))} for pat in patterns]
+        return {
+            "properties": properties, "candidate_count": len(rows),
+            "verified_named_patterns": sum(bool(r["verified_witnesses"]) for r in rows),
+            "source_supported_named_patterns": sum(bool(r["source_supported_witnesses"]) for r in rows),
+            "canonical_implications": combined.own_theorems,
+            "source_theorem_count": len(source.theorems),
+            "excluded_source_claims": excluded_claims, "excluded_spaces": skipped,
+            "incomplete_witnesses": {s: [p for p in properties if p not in vals]
+                                     for s, vals in sorted(supported.items()) if len(vals) < len(properties)},
+            "rows": rows,
+        }
+    finally:
+        combined.theory.solver.delete()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--limit", type=int, default=10000)
+    args = parser.parse_args()
+    spec = yaml.safe_load(args.spec.read_text())
+    c = load_content()
+    props = spec["properties"]
+    if len(set(props)) != len(props) or any(p not in c.properties for p in props):
+        parser.error("properties must be distinct canonical property ids")
+    source = load_sources().pibase
+    report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit)
+    report["study"] = spec["id"]
+    report["provenance"] = {
+        "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
+        "main": subprocess.check_output(["git", "rev-parse", "main"], text=True).strip(),
+        "dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True)),
+        "source_commit": source.snapshot.commit,
+        "theory": "canonical ZFC implications and pinned pi-Base; not Lean-certified as a whole",
+        "witness_search": "named spaces only; no operator closure; no extra axioms",
+    }
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+    print(json.dumps({k: report[k] for k in ["candidate_count", "verified_named_patterns",
+                                           "source_supported_named_patterns"]}))
+
+
+if __name__ == "__main__":
+    main()

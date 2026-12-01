@@ -142,7 +142,10 @@ def test_families_and_their_members(content):
                          'countable',
                          'has-dispersion-point',
                          'sequentially-compact'],
-     'indiscrete-reals': ['arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
+     # Arc connectedness and nontriviality now refute scatteredness, and hence
+     # almost discreteness, for this witness (not for every family parameter).
+     'indiscrete-reals': ['almost-discrete', 'scattered',
+                          'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
                           'cardinality-c',

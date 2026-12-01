@@ -1,0 +1,105 @@
+# Connectedness under separation and covering conditions
+
+Status: started, 2026-12-01. This is an active research study, not a published or
+complete slice. The owner explicitly authorised starting it in a new worktree
+while another session completes the grid on main. The earlier sequencing rule
+is superseded for this parallel work only.
+
+## Scope and evidence
+
+`study.yaml` fixes the order of all 28 canonical properties, retaining strong
+connectedness and countable metacompactness. Empty spaces are included. No
+additional axiom is assumed. Only book-property coordinates are displayed;
+other canonical and pi-Base properties may occur in intermediate deductions.
+
+The chat's initial sizing was 1,287 assignments consistent with the combined
+canonical and pinned pi-Base theory. That was exploratory evidence, not a
+Lean-verified upper bound: the source theorems still require verification.
+The worktree starts at main commit `5d22a14`, which already includes later
+biconnectedness and dispersion results. Its reproducible baseline is **1,237**
+candidates, **54** named patterns witnessed by verified canonical values, and
+**93** named patterns supported by the combined theory and source claims.
+
+After the first two new implications, the corresponding counts are **1,171**,
+**55**, and **94**. Thus these implications exclude **66** candidate assignments.
+These numbers are computed by `tools/study_inventory.py`, not mathematical
+classification claims. No closure under operators is included in this inventory;
+the earlier chat's constructed-witness counts are not directly comparable.
+
+The report distinguishes verified witness values from source-supported values,
+lists missing cells, and records rejected source assertions. The integer broom's
+asserted complete normality is rejected against its verified canonical row.
+No source layer is modified. pi-Base-derived data retain its CC BY 4.0 provenance;
+see `data/sources/pi-base/NOTICE.md` and the pinned snapshot recorded in the report.
+
+Miller's biconnected set and the two Luzin sets are excluded from unconditional
+witnesses, following the roadmap. Miller's assumptions still need a source audit;
+this exclusion is conservative rather than a claim of an exact independence result.
+Incomplete named rows do not stand for all their logically possible completions.
+Multiple source aliases may need further representative audits as the grid grows.
+
+## First results
+
+**Lean-verified:** an arc-connected scattered space has at most one point.
+Scatteredness pulls back along continuous injections, so a nontrivial arc would
+make the unit interval scattered. The definition of arc here requires an
+injective continuous path, not an embedding; the proof needs no separation
+hypothesis on the target.
+
+**Lean-verified:** a locally arc-connected scattered space is discrete.
+Every point has an open arc-connected neighbourhood; it is scattered and hence
+has at most one point. Both results include the empty space. The statements are
+in `Theorems/ArcScattered.lean`, with canonical implication records. They are
+presented as ordinary results with no novelty claim.
+
+An independent mathematical and prose review approved both arguments, including
+the non-Hausdorff and empty cases. Its requested links to the existing theorem
+on continuous injections into scattered spaces have been added.
+
+## Reproduction
+
+From this checkout, after installing the project dependencies:
+
+```sh
+uv run tools/study_inventory.py --spec notes/connectedness-separation-study/study.yaml --output work/connectedness-separation-study/inventory.json
+uv run pytest tests/test_study_inventory.py
+```
+
+The report records HEAD, main, dirty state and the pinned source revision.
+Enumeration blocks projected patterns, so hidden-variable extensions count only
+once. A guard raises on excessive models instead of silently truncating. Unit
+tests cover projection, signed coordinates, unconstrained properties, inconsistent
+theory, blocker retirement, limits and variable freshness.
+
+## Next work
+
+1. Audit the remaining candidate triples against the new theory and classify the
+   work as missing general implications, missing facts on known spaces, missing
+   examples, or conditional questions. An unresolved database entry is not a
+   literature-open problem.
+2. Reuse main's new arc, dispersion, cardinality and space results before writing
+   overlapping proofs. Prioritise covering obstructions interacting with
+   Hausdorffness, normality and connectedness after the scatteredness parcel.
+3. Extend witness construction to the new source spaces only after their relevant
+   values are verified. Track a separate conditional inventory.
+4. Prepare scalable classification certificates. The current slice routines scan
+   all `2^n` rows (`slices.py`), so registering a 28-property slice now would scan
+   268,435,456 assignments. Keep the research specification outside `content/slices`
+   until sparse enumeration and sound Lean certificates are ready. SAT consistency
+   with source claims alone is never a publication certificate.
+
+## Worktree coordination
+
+Branch: `codex/connectedness-separation-study`. Initial main: `5d22a14`.
+At each coherent parcel and before its finishing checks, inspect `git log HEAD..main`
+and the main checkout's status. Read relevant new files; never copy the other
+session's incomplete working changes or alter its staging. Commit this worktree's
+parcel with explicit paths, then merge useful committed main advances and regenerate
+checks and inventory. Record the integrated revision here. Do not merge this
+unfinished study into main or publish it merely to checkpoint progress.
+
+Main was checked again after the first proof and inventory; it remained at
+`5d22a14`. Its uncommitted grid work is left to the other session.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.

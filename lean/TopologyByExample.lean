@@ -288,3 +288,4 @@ public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+import TopologyByExample.Theorems.ArcScattered

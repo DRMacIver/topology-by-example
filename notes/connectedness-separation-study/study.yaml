@@ -1,0 +1,36 @@
+id: connectedness-separation-covering
+name: Connectedness under separation and covering conditions
+status: research
+properties:
+  - t0
+  - t1
+  - t2
+  - urysohn
+  - functionally-hausdorff
+  - regular
+  - completely-regular
+  - normal
+  - completely-normal
+  - perfectly-normal
+  - connected
+  - path-connected
+  - arc-connected
+  - locally-connected
+  - locally-path-connected
+  - locally-arc-connected
+  - biconnected
+  - has-dispersion-point
+  - strongly-connected
+  - totally-path-disconnected
+  - totally-disconnected
+  - totally-separated
+  - zero-dimensional
+  - scattered
+  - discrete
+  - metrizable
+  - completely-metrizable
+  - countably-metacompact
+excluded_source_spaces:
+  S000128: Construction assumptions need auditing; roadmap treats Miller's set as conditional on CH.
+  S000147: CH construction; not an unconditional witness.
+  S000148: CH construction; not an unconditional witness.
