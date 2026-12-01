@@ -1,0 +1,62 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Wip.MisraLimitEnumeration
+public import TopologyByExample.Wip.MisraSparseCardinality
+public import TopologyByExample.Wip.MisraSparseCategory
+public import TopologyByExample.Wip.MisraSparseMetacompactness
+public import TopologyByExample.Wip.MisraSparseUnbounded
+
+/-!
+# Properties of the sparse limit with the countable-limit enumeration
+
+The convention here is that a limit ordinal is nonzero.
+
+This file was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public section
+open Set Cardinal Topology
+
+namespace TopologyByExample.MisraSparse.EnumeratedLimit
+
+instance : Nonempty EnumeratedLimit := ⟨toLimit limitEnumeration 0 (MisraE0.apex false)⟩
+
+/-- The enumerated sparse limit has cardinality aleph one. -/
+theorem cardinality : #EnumeratedLimit = aleph 1 := cardinality_limit limitEnumeration
+
+/-- The enumerated sparse limit is not Urysohn. -/
+theorem not_t25Space : ¬T25Space EnumeratedLimit :=
+  MisraSparse.not_t25Space limitEnumeration
+
+/-- The enumerated sparse limit is not countably paracompact. -/
+theorem not_countablyParacompactSpace : ¬CountablyParacompactSpace EnumeratedLimit :=
+  MisraSparse.not_countablyParacompactSpace limitEnumeration
+
+/-- The enumerated sparse limit is not countably compact. -/
+theorem not_countablyCompactSpace : ¬CountablyCompactSpace EnumeratedLimit :=
+  MisraSparse.not_countablyCompactSpace limitEnumeration
+
+/-- The enumerated sparse limit fails the countable chain condition. -/
+theorem not_countableChainCondition :
+    ¬∀ S : Set (Set EnumeratedLimit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
+      S.PairwiseDisjoint id → S.Countable :=
+  MisraSparse.not_countableChainCondition limitEnumeration
+
+/-- The enumerated sparse limit is meagre. -/
+theorem isMeagre_univ : IsMeagre (univ : Set EnumeratedLimit) :=
+  MisraSparse.isMeagre_univ limitEnumeration
+
+/-- The enumerated sparse limit is not pseudocompact. -/
+theorem not_pseudocompactSpace : ¬PseudocompactSpace EnumeratedLimit :=
+  MisraSparse.not_pseudocompactSpace limitEnumeration injective_limitEnumeration
+
+/-- The enumerated sparse limit is not connected. -/
+theorem not_connectedSpace : ¬ConnectedSpace EnumeratedLimit := not_connectedSpace_enumerated
+
+end TopologyByExample.MisraSparse.EnumeratedLimit

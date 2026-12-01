@@ -52,4 +52,12 @@ After correcting the definition, a clean library build with `--wfail`, full-libr
 
 The corrected public statement is unchanged: it already specified the intended ordered pairs. The definition now matches that statement and the source page. The source layer is unchanged. This checkpoint corrects the existing theorem's implementation; it does not promote the remaining staged profile or complete S04. All work stays in the task worktree, with no merge, push or deployment.
 
+## Concrete enumeration checkpoint
+
+`Wip/MisraLimitEnumeration.lean` defines the ordinal formula ω·(1+α) and transports it to the small type of countable ordinals. The convention that a limit ordinal is nonzero is explicit. Strict monotonicity is proved using strict monotonicity of left addition and multiplication by a positive ordinal. Countability follows from closure of the countable ordinals under ordinal addition and multiplication. Every value is a nonzero limit. Conversely, every nonzero limit is a nonzero multiple ω·δ; ordinal subtraction gives 1+(δ−1)=δ. The bound α≤ω·(1+α) ensures that a countable value has a countable index. Thus the range is exactly the nonzero countable limit ordinals. Both inverse-index identities and the exact ordered enumeration-edge formula are proved.
+
+The separate mathematical review checked these ordinal operations in their stated order; ordinal addition was not treated as commutative. The source calls for an order-preserving enumeration, and the proved strict monotonicity plus exact range supplies it under the explicit nonzero-limit convention. The new concrete type is `MisraSparse.EnumeratedLimit`. `Wip/MisraEnumeratedLimit.lean` specializes cardinality, separation, covering, category and real-map obstructions to it. Both modules build with `--wfail` and pass environment lint. An import check synthesizes nonemptiness, Hausdorffness, the P-space property and metacompactness and checks the enumeration, inverse-index, cardinality and pseudocompactness declarations for axiom dependencies.
+
+A fresh implication-closure calculation for both CH cases leaves exactly three main properties unresolved by the currently proved seeds: local connectedness, semiregularity and total disconnectedness. This is a worklist calculation, not publication of a partially analysed space. Database records, the remaining proofs and all integration gates are still required.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

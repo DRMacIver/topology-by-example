@@ -10,14 +10,14 @@ The edge-orientation mismatch has been corrected: the true (successor) branch pr
 
 ## Required construction work
 
-1. Fix the intended database presentation. A family indexed by an injective e may be useful, but it must not obscure the source's specific increasing enumeration of countable limit ordinals. Supply a concrete source-faithful witness or prove the necessary equivalence of presentations. Do not assume that all injections give homeomorphic spaces.
+1. Use the now-proved concrete presentation `MisraSparse.EnumeratedLimit`, with the nonzero-limit convention explicit. `Wip/MisraLimitEnumeration.lean` defines e(α)=ω·(1+α), proves strict monotonicity, countability, exact range equal to the nonzero countable limit ordinals, and both inverse-index identities. Its `printedTargets_limitIndex` theorem checks the source pair (γ,i(γ)) directly. No equivalence among arbitrary injective parameters is claimed. `Wip/MisraEnumeratedLimit.lean` specializes the established results to this type.
 2. Promote the proved compatibility, continuity, closed stage embeddings and Hausdorffness together with the remaining profile. The sparse proofs use the actual attachment maps and copy indices.
 3. Promote the proved cardinal bounds: each copy-index set has size at most aleph one, each stage has size exactly aleph one, and the countable-stage quotient has size exactly aleph one.
-4. Derive a fresh full-property worklist from the database after the preceding facts are proved. Add no unknown/open cells merely to bypass proof obligations.
+4. Complete the fresh worklist: local connectedness, semiregularity and total disconnectedness remain. Unconditional implication closure over the current database, seeded with the proved sparse properties and the existing consequences of cardinality aleph one, settles the other 54 main properties in each of the CH and not-CH cases, without contradiction. This was an exploratory deduction calculation, not a generated content proof: the actual records and generated assertions still need integration. Add no unknown/open cells merely to bypass proof obligations.
 
 ## Approaches to test, not settled properties
 
-- Semiregularity and local connectedness remain to be analysed. The new category proof establishes density of designated-copy cells in each stage and nowhere dense stage images. It uses the successor edge whose false endpoint is the chosen cell, so it requires no diagonal attachment or injectivity hypothesis. Do not assume that this alone settles semiregularity or local connectedness.
+- Semiregularity, local connectedness and total disconnectedness remain to be analysed. The new category proof establishes density of designated-copy cells in each stage and nowhere dense stage images. It uses the successor edge whose false endpoint is the chosen cell, so it requires no diagonal attachment or injectivity hypothesis. Do not assume that this alone settles semiregularity or local connectedness.
 
 Keep the source discrepancy theorem's statement precise and the printed claim unchanged in source-evidence metadata. Any additional profile statements need their own proofs. The remaining 34-space/family and 27-theorem-package objective is unchanged.
 
