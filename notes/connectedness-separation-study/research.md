@@ -897,5 +897,37 @@ nodes only in a scratch content view. This is proof generation, not yet a
 Lean-verified lower bound: the first three generated proofs are being checked.
 All scratch scripts and generated files remain under `work/`.
 
+## Shared witness certificates
+
+The additional coverage run with `assert_standard_axioms topology_coverage`
+passed. Thus the checked coverage proof depends only on Lean's standard axioms.
+
+The first three witness conjunctions passed using shared closed lemmas. The
+superseded monolithic check of the same three statements was stopped only after
+this replacement succeeded. Shared lemmas avoid repeatedly elaborating large
+local proof blocks and retain the same explicit signed property conclusions.
+`tools/study_witness_certificate.py` now validates recipe structure and axiom
+requirements, rechecks every signed inventory value against current content,
+and reconstructs proofs through the existing conditional proof engine with no
+extra axioms assumed. Anonymous recipe nodes exist only in the scratch content
+view. It emits an axiom audit for each witness conjunction.
+
+Five tests pass, covering a wrong claimed value, malformed recipe, duplicate
+pattern, contradictory evaluator result, multiline recipe normalization and a
+valid reconstructed witness. The full generated file has 365
+witness conjunctions and 12,146 shared intermediate facts; Lean checking and
+independent tool review checked all 10,220 signed conjuncts and their references.
+Review requested canonical contradiction checks and normalized recipe emission;
+both fixes are implemented. Regeneration is byte-for-byte identical to the
+file in the active Lean run. The Lean run remains in progress. This is not yet the final lower-bound
+certificate, which must also relate these conjunctions to the study's row table.
+Main through `8906eba` has Thomas and Hewitt corkscrews and a conditional special
+Luzin set, queued for integration after the running witness check.
+
+A separate small Lean probe verifies conversion from signed conjunctions to
+Boolean row equalities using `decide`. The witness generator still emits
+conjunctions; connecting all of them to the common study row representation
+remains the next implementation step after full witness validation.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

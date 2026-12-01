@@ -123,6 +123,25 @@ the pure builder also handles contradictory theories. A node limit raises an
 error rather than producing a partial certificate. Tests compare projections
 and leaf semantics with independent exhaustive enumeration on small theories.
 
+## Study witness certificates
+
+`tools/study_witness_certificate.py --inventory FILE.json --output FILE.lean`
+selects the shortest recorded verified recipe for each witnessed pattern,
+validates its operators and transitive axiom requirements, and rechecks its
+signed properties with the current canonical evaluator. Contradictory rows,
+unknown values and duplicate patterns are rejected. Recipe nodes are registered
+only in a scratch content view. Output comments and optional `--manifest FILE`
+use normalized recipes.
+
+The existing conditional-proof engine reconstructs each fact with no extra
+axioms assumed. Closed intermediate lemmas are shared across witnesses, and
+each final signed-property conjunction has an `assert_standard_axioms` check.
+The generated file must pass Lean before its witnesses are certified. It does
+not yet connect those conjunctions to the sparse candidate row table or classify
+unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
+contradictory evaluator results, invalid recipes, duplicate patterns and
+multiline recipe normalization.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`
