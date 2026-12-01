@@ -7,8 +7,12 @@
       "name": "Complete Erdős space",
       "source_evidence": "Erdős, *The dimension of the rational points in Hilbert space* (1940), pp. 734–736: the closure in ℓ² of the reciprocal-coordinate space is complete, separable, and one-dimensional. Equivalently its coordinates lie in `{0} ∪ {1/n : n ≥ 1}`. Coordinate separation gives total disconnectedness; positive dimension rules out zero-dimensionality in this separable metric setting.",
       "selection_notes": "Missing signature. Direct. Do not confuse completeness with ordinary rational-coordinate Erdős space. The paper also gives a self-homeomorphism with its square.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "notes/literature-integration/erdos-plan.md",
+        "lean/TopologyByExample/Wip/CompleteErdos.lean"
+      ],
+      "progress": "The reciprocal-coordinate ℓ² model is defined, with standalone proofs of closedness, completeness, nonemptiness, total disconnectedness and separability by finite truncations. Warning-free module build, environment lint and standard-axiom checks pass. Identification with the source closure, dimension results, square homeomorphism, full property profile and database/site integration remain pending."
     },
     {
       "id": "S02",
