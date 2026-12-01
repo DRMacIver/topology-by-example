@@ -515,5 +515,37 @@ inventory retains 6,248 witnesses in 41,659 evaluations, yielding 281 verified
 patterns (90 named) and 300 source-supported (96 named). All 83 content, inventory,
 site-data and conditional-proof tests pass on the merged state.
 
+## The small non-T₀ biconnected cases
+
+Commit `9adf01f` strengthens the existing biconnected separation proof from
+infinite spaces to spaces with at least four points. The proof only needs a
+point outside each specified triple; the previous infinite-space declarations
+remain as wrappers with unchanged signatures. Contraposition gives a covering
+triple for every non-T₀ biconnected space, hence the bound of three points.
+
+A second theorem proves complete normality for spaces with at most two
+indistinguishability classes. For nonempty separated sets, points from the two
+sets must represent different classes, so the two closures cover the space.
+Their opposite complements are disjoint open neighbourhoods. Together with the
+three-point bound and a distinct inseparable pair, this makes every non-T₀
+biconnected space completely normal. Independent review approves both proofs;
+the exposition includes the closure-of-a-pair justification and identifies the
+symmetric exchange in the separation argument.
+
+This excludes two more assignments: 1,206 canonical candidates and 1,082
+combined-source candidates remain. Witness coverage before integrating main is
+281 verified and 300 source-supported patterns. The proof package passes build,
+lint, content validation and all 29 content/inventory tests.
+
+Merge `809cae9` integrates main through `29d0b6f`, adding five spaces, the radial-plane
+covering obstruction and the completed book-column analysis of its 208 spaces.
+The fresh inventory reaches 301 verified patterns (93 named) and 319
+source-supported patterns (97 named). Candidate counts stay 1,206 and 1,082.
+The shallow construction search performs 43,685 evaluations and retains 6,589
+witnesses, with neither cap nor fixed point. Six documented open cells and
+missing source spaces remain in main's inventory; completion of the chart-column
+analysis is not completion of this study. The merged build, content validation
+and environment lint pass, as do all 87 tests in the broader focused Python suite.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
