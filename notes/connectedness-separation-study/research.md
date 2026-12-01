@@ -1645,5 +1645,30 @@ These steps are a proof plan, not established claims about a new space. The
 original space's total disconnectedness would then supply the dispersion-point
 property. Main remains clean at the integrated 4621621.
 
+## Every nonempty clopen dyadic Erdős set is unbounded
+
+`Wip/CompleteErdosTruncation.lean` now proves the full bounded-clopen obstruction.
+Finite-coordinate truncations are continuous, converge in Hilbert norm and have
+norm at most the number of retained coordinates. Replacing a finite prefix by
+that of a fixed point is continuous and changes the norm by at most two such
+finite-prefix bounds. Given a nonempty open set, a truncation of one of its
+points lies inside it. Pulling the set back along prefix replacement gives a
+neighbourhood of zero. If the original clopen set were bounded, that pullback
+would be bounded, contradicting `not_clopen_bounded_zero`.
+
+The resulting `not_clopen_bounded` and `exists_norm_gt_of_isClopen` build with
+`--wfail` and have only standard axioms. No new full study row is counted yet.
+
+The next concrete construction to check is the following closed-image model in
+Hilbert space times ℝ. For x in the dyadic Erdős space put
+h(x) = 1 / (1 + ‖x‖) and F(x) = (h(x)^2 x, h(x)), then adjoin (0,0).
+The intended proofs use ‖F(x)‖ = h(x) and the inverse (u,t) ↦ u/t^2 for t > 0.
+The closure argument should follow from ‖u‖ = t - t^2: a limit with t = 0 is
+(0,0), while a limit with t > 0 is recovered by the inverse and closedness of
+the original Erdős space. A clopen subset avoiding the added point would pull
+back to a bounded clopen subset, yielding connectedness. This is the next proof
+plan; the closed-image model and its completeness are not yet formalized.
+Main remains at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
