@@ -893,10 +893,9 @@ ordinal space below omega times two. Ambient illustrations and the remaining
 closure-complement subsets remain separately tracked.
 
 The local inventory has 231 spaces and 785 theorems: 13,167 main cells,
-6,415 true, 6,678 false, 67 independent and seven explained open. The content
-check and incremental 19,237-job Lean build pass. A clean build, environment
-lint, full tests, isolated generators and strict site build are running before
-publication. No source layer was altered; discrepancy pins remain at 76.
+6,415 true, 6,678 false, 67 independent and seven explained open. The content check, clean 19,237-job Lean build with warnings treated as errors,
+environment lint, all 665 Python tests (267.14 seconds alongside the clean
+build), both isolated generators and strict 1,550-page site build pass. No source layer was altered; discrepancy pins remain at 76.
 
 ## Active parcels
 

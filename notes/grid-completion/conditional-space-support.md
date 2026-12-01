@@ -19,7 +19,8 @@ cut out by CH. Under the hypothesis it is nonempty and connected. The check
 also includes a product whose nonemptiness is proved from the named
 conditional lemma and a carrier that takes the hypothesis as an argument.
 All these generated examples compile with warnings treated as errors.
-The actual special Luzin overlay also passes its complete generated check.
+The actual special Luzin example is now integrated and passes the complete
+generated check in the clean library build.
 Ordinary canonical content produces unchanged generated files.
 
 Regression tests cover inherited requirements, local deduction, exclusion
