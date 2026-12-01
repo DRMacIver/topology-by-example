@@ -95,20 +95,41 @@ subsets to a homeomorphism of ℝ has not been proved. It is not claimed in pros
 **Still incomplete:** exact original A uses Q∩[7,8), including7, and isolated
 point4½. The page image and Figure 12 were checked directly; the rational endpoint is included.
 
-Three unintegrated modules currently compile: `ClosureComplementSubsets`
-proves the six closure/interior formulas from A; `ClosureComplementWords`
-proves that the seven positive words and their complements exhaust every
-finite closure/complement iteration; `FourteenRealSubsets` proves all seven
-positive words distinct using five membership tests. Distinctness of the
-full14 and exact cardinality remain to be finished. No item9 row or result
-has yet been staged for publication.
+The fourteen-set theorem is integrated locally. `ClosureComplementSubsets`
+proves the six closure/interior formulas, `ClosureComplementWords` proves that
+seven positive words and their complements exhaust all iterations, and
+`FourteenRealSubsets` proves all fourteen distinct and the exact cardinality.
+The independent review checked every formula, the five-point membership table,
+and the negative point distinguishing positive words from complements.
 
-All fourteen embedded subsets require explicit type identifications or direct
-property proofs. Expected12 homeomorphism types, not14: three words give
-three real lines. Two anticipated types already have rows (two real lines,
-countably many real lines), but their exact source maps still need proof.
-Finite closed-interval/ray sums and the original A/A-complement need the
-remaining work. Never infer identification merely from coinciding profiles.
+Seven exact identifications are integrated locally: the interior and the interior
+of the closure, and the complement of the closed interior, are three real lines;
+the closed interior is two closed intervals; the closed interior of the closure
+is three closed intervals; its complement is four real lines; and the interior
+of the closed interior is the existing two-real-line space. The four new rows
+have all 57 properties covered by the sum transfer theorems. Their prose and
+homeomorphisms were checked separately, including the omitted endpoint between
+the first two intervals in the original interior.
+
+Three further subsets are now integrated locally with all 57 properties: the
+complement of the interior of the closed interior (two closed rays and one
+closed interval), the complement of the interior of the closure (two closed
+rays and two closed intervals), and the complement of the original interior
+(two closed rays, one closed interval and an isolated point). Their exact
+homeomorphisms and new property proofs passed independent review and a compiled
+scratch generated check.
+
+The closure of the original set is integrated locally as
+`closure-fourteen-set-example`, with a complete chart row and its exact real
+subspace type. The complement of the closure is identified by an explicit
+homeomorphism with the existing countable sum of real lines, using the reciprocal
+gaps and six other open intervals or rays. These two accounts passed independent
+mathematical review, a clean build, lint, full Python tests, generator checks
+and the strict site build.
+
+Only the original set and its complement remain among the fourteen subsets.
+Their obstructions are listed in the session handoff. Never infer identification
+merely from coinciding profiles.
 
 ## Item 10
 

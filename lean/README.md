@@ -1267,3 +1267,11 @@ paracompact, second countable and semiregular.
 - `Spaces/Tangora.lean`, `Spaces/TangoraConnected.lean`, and `Spaces/TangoraProperties.lean`: the dyadic/rational/irrational refinement defining Tangora’s connected space, its connected open intervals and closed totally disconnected cover, and its covering, category, and path properties.
 
 - `Spaces/BingExampleG.lean` and the accompanying `BingSeparation`, `BingCylinders`, `BingCoverObstructions`, `BingPositiveCovers`, `BingCardinality`, `BingBasicProperties`, `BingFinalProperties`, and `BingExtremal` modules: Bing’s full binary cube and Michael’s finite-support subspace, finite-coordinate compatibility, separation and covering properties, cardinalities, and parity-colour obstructions.
+
+- `Theorems/ClosureComplementWords.lean` and `Spaces/ClosureComplementSubsets.lean`, `FourteenRealSubsets.lean`, `FiniteRealIntervalSums.lean`, `RealRaySums.lean`: the fourteen closure–complement words, the exact real-line example attaining fourteen, and identifications of its finite interval sums and open-ray sums.
+
+- `Spaces/ClosedRealRaySums.lean` and `ClosedRealRayProperties.lean`: three complementary subsets from the fourteen-set example, identified with sums of closed rays, closed intervals and an isolated point, with their chart properties.
+
+- `Spaces/ClosureComplementClosure.lean`: the compact closure of the fourteen-set example, its clopen convergent-sequence component, and its chart properties.
+
+- `Spaces/ComplementClosureIntervals.lean`: the explicit disjoint open intervals complementary to the closure of the fourteen-set example, and their homeomorphism with the countable sum of real lines.

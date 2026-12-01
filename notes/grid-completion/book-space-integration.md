@@ -86,7 +86,77 @@ adaptations needed for the explicit T1 conjunction; both were repaired in the
 YAML and regenerated. The Python crosswalk validator also required the mapping
 relation to be labelled `conjunction`; its targeted regression passed. The full
 Python rerun passed: 664 tests, with only the optional local pi-Base clone
-check skipped. This is a verified publication checkpoint.
+check skipped. Checkpoint `0f7e9a0` is pushed to main. Pages run 46680491876
+passed; Checks run 46680492610 also passed.
+
+## Example 32: fourteen-set theorem and finite sums
+
+The independent review read the five modules in full, checked the reachable-word
+induction and the membership patterns, and compared all seven identification
+statements with their exact homeomorphisms. A prose pass removed irrelevant
+interval cases from three proofs; a separate mathematical pass checked the
+revised text. All four endpoint modules compiled with warnings treated as errors.
+The general word theorem is now under Theorems and the four example-specific
+modules under Spaces. Imports in the remaining Wip modules were updated.
+
+Four spaces and the fourteen-set theorem are integrated locally, together with
+seven result pages. Content validation reports 238 spaces, 787 theorems,
+13,566 cells, 13,559 verified and the same seven explained open; source pins
+remain at 78. Checkpoint validation passed: clean 19,271-job build with
+warnings treated as errors, serial environment lint, both generator checks,
+content validation, 664 Python tests (one optional clone check skipped), and
+the strict 1,576-page site build. Both unfinished modules affected by import
+changes also compile with warnings treated as errors. The itemised audit lists
+the remaining embedded subsets, and does not claim Example 32 complete.
+Checkpoint `4038406` is pushed; Checks 46682518879 and Pages 46682518988 both passed.
+
+## Example 32: three closed-ray sums
+
+The three exact closed-ray identifications were reviewed against their set
+formulas and inverse maps. A new property module proves metrizability,
+sigma-local compactness, failure of compactness and connectedness, local arc
+connectedness, existence of a nonconstant path, and continuum cardinality of
+the basic mixed sum. The other two spaces are sums with a closed interval or
+a point; all their properties follow from the existing sum theorems. A redundant
+second-countability assertion was removed.
+
+The prose was written and checked separately against the declarations, including
+the isolated point at 3 and the ordering of the final two summands. All three
+rows passed the real content generator on a scratch copy, and the complete
+scratch Lean check compiled with warnings treated as errors. The temporary
+module was removed. The three spaces and two modules are integrated locally;
+checkpoint validation passed: clean 19,275-job build with warnings treated as
+errors, serial environment lint, both generator checks, content validation,
+664 Python tests (one optional clone check skipped), and the strict 1,581-page
+site build. Checkpoint `5450ddb` is pushed; Checks 46684491929 and Pages
+46684492038 both passed.
+
+## Example 32: the closure and its complement
+
+The compact closure has passed independent review of its definition, clopen
+harmonic-sequence decomposition, and six property proofs. Its staged row was
+checked with the real generator on a scratch content copy; the complete Lean
+check compiled with warnings treated as errors. The temporary check module was
+removed and the space integrated.
+
+The complement of the closure is now explicitly homeomorphic to the existing
+real-line-times-naturals space. The proof enumerates the reciprocal gaps and six
+outer intervals, proves exact coverage and pairwise disjointness, identifies
+each component with the real line, and combines the component maps into a
+homeomorphism. A separate review checked the least-index gap argument, all six
+outer endpoints, the disjointness inequalities, the discrete sum/product map,
+and the final coordinate swap. Its prose was written and then checked against
+each declaration. The module compiled with warnings treated as errors before
+integration; its result page is attached to the existing space, which now also
+carries book cross-ID 32.
+
+The local inventory is 242 spaces, 13,794 cells, 13,787 verified, and the same
+seven explained open. No new source disagreements arise. Checkpoint validation
+passed: clean 19,279-job build with warnings treated as errors, serial environment
+lint, both generator checks, content validation, 664 Python tests (one optional
+clone check skipped), and the strict 1,584-page site build. Only the original A
+and its complement remain among
+the fourteen embedded subsets.
 
 ## Remaining parcels
 
@@ -97,8 +167,9 @@ check skipped. This is a verified publication checkpoint.
   written, and finish the planar separator theorem before claiming connectedness.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
-- Example 32: retain the separate itemised audit, fourteen-set theorem, finite
-  sums, closed-ray sums, and original/complement proof tasks from the handoff.
+- Example 32: complete the two remaining embedded subsets in the itemised
+  audit, including the original/complement proof tasks from the handoff; retain
+  the remaining ambient illustrations explicitly.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -485,3 +485,12 @@ public import TopologyByExample.Spaces.BingFinalProperties
 public import TopologyByExample.Spaces.BingExtremal
 public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Spaces.AttachedDispersionFan
+public import TopologyByExample.Theorems.ClosureComplementWords
+public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.FourteenRealSubsets
+public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.RealRaySums
+public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.ClosedRealRayProperties
+public import TopologyByExample.Spaces.ClosureComplementClosure
+public import TopologyByExample.Spaces.ComplementClosureIntervals

@@ -1174,5 +1174,20 @@ Main has advanced through `5450ddb`, adding the fourteen-set theorem and seven
 interval-sum examples. These committed changes are queued for the next useful
 integration boundary; no uncommitted main files were used.
 
+## Main integration through the fourteen-set closure
+
+Merged main through `5bcb8c4`, including the fourteen-set closure and its
+complement, the finite interval sums and the closed-ray sums. Shared space-group
+and root-import lists retain both sets of additions; the content checks were
+regenerated. The merged content has 244 spaces and 812 theorems, with 13,901 of
+13,908 main grid cells Lean-verified and seven recorded open cells.
+
+The refreshed `after-fourteen-set.json` inventory still has 370 verified full
+patterns and 371 source-supported patterns, with 1,206 canonical candidates and
+1,082 combined-source candidates. The new main spaces add no study patterns.
+The merged library passes `lake build --wfail` (19,317 jobs), and content
+validation, environment lint and all 37 focused content/inventory tests pass.
+No uncommitted main files were imported.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
