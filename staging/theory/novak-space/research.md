@@ -38,20 +38,41 @@ the three order cases in the disjointness proof, and the use of the involution
 in the reversed order case. These are general selection lemmas, not a completed
 construction of Novak's space.
 
+## Involution and infinite closed-set cardinality
+
+Three further Wip modules now compile with warnings treated as errors:
+
+- `NovakInvolution` represents the positive integer n+1 by n and swaps adjacent
+  naturals. Pushforward on ultrafilters is continuous and extends this swap.
+  The extension is involutive; the complementary parity sets prove it has no
+  fixed point. The self-homeomorphism is constructed explicitly.
+- `NovakUltrafilterEmbedding` extends a family p of ultrafilters by monadic
+  bind. Its membership formula proves continuity. Pairwise disjoint supports
+  allow their unions to encode arbitrary index sets, proving injectivity.
+  Density of principal ultrafilters keeps the extension inside any closed set
+  containing the family. Hence a disjointly supported sequence in a closed
+  subset of beta N gives that subset cardinality two to the continuum.
+- `NovakDisjointSupports` extracts that sequence from any infinite collection
+  of ultrafilters. At each step two distinct points give a separating basic
+  clopen set. At least one half has infinite trace; retain that half and choose
+  a point in the other. The retained supports decrease, so all removed supports
+  are pairwise disjoint. This proves `cardinal_infinite_closed` without any
+  regularity assumption.
+
+The endpoint build passed (6,634 jobs). A separate mathematical review checked
+parity under the zero-based indexing, both directions of the union-membership
+encoding, the closed-preimage density argument, both cases of the split, and
+pairwise disjointness at nonconsecutive indices. No new canonical values are
+claimed; these modules remain outside the library root pending integration.
+
 ## Required next proofs
 
-1. Extend the adjacent-integer swap to beta N and prove it is an involution with
-   no fixed points. The clopen partition into odd and even integers should
-   establish the latter; a fixed-point-free permutation alone is not enough
-   to assert the same for an arbitrary compactification extension.
-2. Prove that every infinite closed subset of beta N has cardinality two to the
-   continuum. A route to check is to extract a sequence with disjoint clopen
-   neighbourhoods, then embed beta N by extending that sequence; unions of
-   the neighbourhoods separate images of distinct ultrafilters.
-3. Remove the countable subset and the principal ultrafilters from its closure
-   without changing this cardinality. Enumerate all countably infinite subsets
-   with two-to-the-continuum many stages and apply the verified recursion.
-4. Establish countable compactness of the resulting subspace and the source's
+1. Remove a countable subset and the principal ultrafilters from its closure
+   without changing the two-to-the-continuum cardinality just proved.
+2. Enumerate all countably infinite subsets with two-to-the-continuum many
+   stages and apply the verified recursion to these accumulation sets and the
+   adjacent-integer involution.
+3. Establish countable compactness of the resulting subspace and the source's
    closed discrete graph in its square, then settle the complete chart row.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae

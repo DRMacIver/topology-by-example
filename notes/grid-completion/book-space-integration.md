@@ -464,8 +464,9 @@ is recorded in `staging/theory/bernstein-connected/research.md`.
 The source construction on printed pp. 134–135 has been checked against page
 images. The first Wip module proves selection avoiding an involution for any
 infinite cardinal, with no regularity hypothesis. Its endpoint build passes
-with warnings treated as errors. The accumulation-set cardinality theorem and
-the actual space remain to be constructed; see
+with warnings treated as errors. The adjacent-integer involution and the full cardinality of infinite closed
+subsets of beta N are now proved as well (6,634-job endpoint build). The
+countable-removal step and actual space remain to be constructed; see
 `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration
