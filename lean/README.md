@@ -1040,3 +1040,20 @@ and that locally arc-connected scattered spaces are discrete.
 `Theorems/LocalArcBasics.lean` proves inheritance of local arc connectedness
 along open embeddings, its equivalence on a sum with the two summands, and
 arc connectedness of indiscrete locally arc-connected spaces.
+- `TopologyByExample/Theorems/ConnectedCardinality.lean`: connected spaces smaller
+  than continuum have only constant continuous real-valued functions.
+- `TopologyByExample/Theorems/ExactCardinalityTransfers.lean`: exact-continuum and
+  smaller-than-continuum cardinalities under finite sums, products and extensions.
+- `TopologyByExample/Spaces/DieudonnePlankCardinality.lean`: the exact aleph-one
+  source representative, its non-complete-normality and CH cardinality cases.
+- `TopologyByExample/Theorems/OrdinalCardinalities.lean`: exact aleph-one sizes
+  and CH comparisons for ordinal representatives and deleted planks.
+- `TopologyByExample/Theorems/CardinalArithmeticCases.lean`: cardinal-comparison
+  hypotheses for the ordinal integer power and aleph-two Fortissimo witness,
+  including their relations to CH; no additional Lean axioms are declared.
+- `TopologyByExample/Theorems/CountablyMetacompactDecreasing.lean`,
+  `PointedIrrationalMetacompact.lean` and `EverywhereDoubledMetacompact.lean`:
+  decreasing closed sets and Baire arguments obstruct countable metacompactness.
+- `TopologyByExample/Theorems/OriginsMetacompact.lean` and
+  `InterlockingMetacompact.lean`: countable metacompactness with arbitrary origins
+  and a fixed point-finite refinement in the interlocking interval topology.

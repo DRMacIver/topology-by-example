@@ -311,3 +311,18 @@
     Fundamenta Mathematicae 127 (2), 127–132. The topology is described on
     pp. 127–128; Proposition 4 on p. 132 proves nonnormality using a closed
     separable subspace. Publication year follows the publisher's catalogue.
+
+- id: friedman-honzik-2008
+  kind: reference
+  authors: [Sy-David Friedman, Radek Honzik]
+  title: "Easton's theorem and large cardinals"
+  edition: "Preprint dated 4 February 2008"
+  year: 2008
+  publisher: null
+  isbn: null
+  url: https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.radek.pdf
+  notes: >-
+    Author-hosted preprint, consulted online. The abstract on p. 1 states
+    Easton's realization theorem for monotone cardinal functions on regular
+    cardinals satisfying the cofinality constraint. Used only for that ordinary
+    theorem, not the additional preservation results concerning large cardinals.

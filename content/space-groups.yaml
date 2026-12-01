@@ -35,7 +35,7 @@
            nested-interval, nested-interval-continuum, poset-two-zeros]
 - id: planks
   name: Planks
-  spaces: [tychonoff-plank, deleted-tychonoff-plank, alexandroff-plank, thomas-plank, dieudonne-plank,
+  spaces: [tychonoff-plank, deleted-tychonoff-plank, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
            deleted-dieudonne-plank]
 - id: long-lines
   name: Long lines

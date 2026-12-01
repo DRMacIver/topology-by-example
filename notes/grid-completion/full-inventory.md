@@ -411,11 +411,58 @@ tail rules out metacompactness of the open long ray. The three parcels settle
 19 additional cells. Independent review, generated Lean, content validation and
 all 22 content tests pass.
 
+## Connectedness bounds and exact cardinality transfers
+
+Connected spaces smaller than continuum have only constant continuous real-valued
+functions. Together with finite-sum, finite-product and one-point-construction
+cardinality rules, this settles 71 additional cells. Fifteen now-derived direct
+continuum-cardinality records were removed and their links redirected to the
+applicable general results. Independent mathematical and prose review, generated
+Lean, content validation and all 22 content tests pass.
+
+## Exact ordinal representatives and CH cases
+
+The real-carrier Dieudonné plank remains an additional example; the new
+aleph-one product now carries its exact source identifier S000191. The deleted
+plank's link points to this ordinal representative. Eight existing ordinal or
+deleted-plank representatives have exact aleph-one cardinality results and
+Lean-verified CH/negated-CH comparisons with continuum; the construction rules
+propagate further comparisons without stored derived values. Independent review
+covered both the staged proofs and the clarified real-plank exposition. Generated
+Lean, content validation and all 22 content tests pass. There are 202 rows.
+
+Both Checks and Pages CI passed for the published 200-row checkpoint `f04505d`.
+
+## Cardinal-arithmetic cases
+
+Three explicit comparison assumptions now cover equality of 2 to aleph-one with
+continuum, equality of continuum with aleph-two, and continuum strictly above
+aleph-two. They settle the remaining equality case for the lexicographic ordinal
+integer power and both comparisons for the aleph-two Fortissimo witness. Each
+positive and negative assumption has checked relative-consistency provenance;
+no joint consistency assertion is needed for these single-assumption cases.
+
+Independent review checked the author-hosted Friedman–Honzik preprint's abstract,
+which states Easton's realization theorem, and its application to the specified
+finite initial continuum-function assignments. CH supplies the negative cases.
+The formal consequences and incompatibilities with CH are ordinary Lean theorems
+with hypotheses, not added Lean axioms. Generated Lean, content validation and
+all 22 content tests pass. The bibliography now includes the checked preprint.
+
+## Further covering arguments
+
+A decreasing-closed-set criterion and Baire arguments rule out countable
+metacompactness for the pointed irrational extension and everywhere doubled line.
+Arbitrary-origin lines are countably metacompact, and the interlocking interval
+topology has a fixed point-finite refinement. These settle eight further cells.
+Independent mathematical and prose review, generated Lean, content validation
+and all 22 content tests pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.
 - Metacompactness and countable metacompactness criteria and gaps.
-- Multiple-origin arcs and the finite/infinite right-order source split.
+- Arc joining, modified planes, ordered spaces and manifolds.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

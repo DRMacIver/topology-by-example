@@ -30,4 +30,4 @@ Restricting the interval presentation to the positive real numbers gives a homeo
 
 ## Description
 
-Its underlying set has [cardinality $\mathfrak{c}$](cardinality-c.md). Each set $\{n\}\times\mathbb{R}$ is open and closed, and every open set is a union of these sets. Each of them carries the indiscrete topology.
+Its underlying set has [cardinality $\mathfrak{c}$](../../theorems/product-cardinality-c-right-smaller-other.md). Each set $\{n\}\times\mathbb{R}$ is open and closed, and every open set is a union of these sets. Each of them carries the indiscrete topology.

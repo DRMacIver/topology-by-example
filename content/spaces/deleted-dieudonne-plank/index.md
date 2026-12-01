@@ -23,7 +23,7 @@ countable ordinal is isolated and the neighbourhoods of $p$ are the sets contain
 complement is countable. Let $[0, \omega] = \mathbb{N} \cup \{\omega\}$, in which every natural
 number is isolated and the neighbourhoods of $\omega$ are the sets containing $\omega$ and all but
 finitely many natural numbers. The product $T = F \times [0, \omega]$ is the
-[Dieudonné plank](../dieudonne-plank/index.md) on $\omega_1$, and its *corner* is the point
+[Dieudonné plank](../dieudonne-plank-aleph-one/index.md) on $\omega_1$, and its *corner* is the point
 $(p, \omega)$. The
 **deleted Dieudonné plank** is the subspace
 $$D = T \setminus \{(p, \omega)\}.$$
