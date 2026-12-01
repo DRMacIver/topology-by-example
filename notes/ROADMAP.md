@@ -14,25 +14,23 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 246 spaces, now including an explicitly chosen
+Full-inventory work in progress: 247 spaces, now including an explicitly chosen
 first-category Bernstein connected set and the countable real box product,
 all fourteen closure–complement subsets, the compact closure, four finite interval sums
 and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
-and analysed on the current spaces, with fourteen documented open cells. The box product
+and analysed on the current spaces, with fifteen documented open cells. The box product
 has a verified CH paracompactness theorem; seven ZFC normality and covering questions
 are recorded explicitly, distinguishing the literature problem from the weaker questions
 whose answers were not found in the search. Missing source
-spaces remain to be integrated. Novak construction work has begun: the general
-actual carrier, countable compactness and failure of countable compactness of
-its square are proved in Wip, as are finiteness of compact subsets and the
-initial grid properties. Its staged row resolves 56 of 57 properties;
-nonnormality under CH is now proved for the actual carrier, using the
-omega-one butterfly construction and the extension obstruction. The ZFC
-normality status audit and integration remain (see
-`staging/theory/novak-space/research.md`). The historical checkpoint below predates this work.
+spaces remain to be integrated. Novak's involution construction is integrated
+locally with 56 unconditional properties and a proved CH nonnormality theorem.
+Its remaining ZFC normality cell is an explicit question with the limits of
+the literature search recorded; no independence claim is made. The clean build, lint, all 664 Python tests, generator checks, content validation
+and strict site build have passed; publication is pending (see
+`notes/grid-completion/book-space-integration.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
 The authoritative counts come from the tools, not from this file:

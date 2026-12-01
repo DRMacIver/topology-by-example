@@ -287,19 +287,21 @@ and the expanded Novak row; its complete check passed with warnings treated
 as errors (19,328 jobs). Temporary import and generated modules were removed.
 Canonical content is unchanged; unconditional coverage remains 56/57.
 
-## Required next work
+## Integration status
 
-Audit the ZFC normality status for this source construction. Targeted searches
-for Novak normality, normality under CH and ZFC found the conditional lead
-already formalized here, but no unconditional answer. That search alone is
-not a proof of independence or a claim of established open status. Inspect
-van Douwen's 1993 paper and relevant dense-subspace extension results, keeping
-the different pi-Base construction distinct. If no answer can be established,
-record the precise question with the actual search limits and the proved CH
-negative result. Then independently review all staged exposition, integrate
-Novak and the supporting theory, regenerate canonical checks, and run the
-full repository checkpoint checks before publication. The pseudo-arc,
-Miller's set and the remaining construction audits retain their original scope.
+The ZFC audit found no unconditional answer for the actual involution
+construction. Section 3 of van Douwen's 1993 paper was read in the indexed
+original text; its different normal examples do not answer this question.
+The direct PDF download was unavailable. The normality question is now
+recorded with the search limits and the proved CH negative result, without
+an independence or literature-open-status claim.
+
+All modules and pages are integrated locally. Canonical content validation
+and both generator checks pass, with 247 spaces, 14,064 verified cells and
+fifteen explained open cells. Full checkpoint verification passed: clean
+19,369-job build, serial lint, 664 Python tests (one optional skip), and
+strict 1,646-page site build. Publication remains. The detailed live record is `notes/grid-completion/book-space-integration.md`.
+The pseudo-arc, Miller's set and construction audits remain in scope.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae
 40 (1953), 106–112, DOI 10.4064/fm-40-1-106-112), but its proof has not yet been

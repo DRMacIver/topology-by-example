@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakUltrafilterEmbedding
+public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
 
 /-!
 # Disjoint supports in an infinite set of ultrafilters

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakInvolution
+public import TopologyByExample.Spaces.NovakInvolution
 public import Mathlib.Order.Filter.Ultrafilter.Cardinality
 public import Mathlib.SetTheory.Cardinal.Continuum
 

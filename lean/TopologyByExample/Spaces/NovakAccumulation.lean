@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakDisjointSupports
-public import TopologyByExample.Wip.NovakRecursion
+public import TopologyByExample.Theorems.NovakDisjointSupports
+public import TopologyByExample.Theorems.NovakRecursion
 
 /-!
 # Accumulation sets for the Novak recursion

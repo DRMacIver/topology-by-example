@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakProperties
+public import TopologyByExample.Spaces.NovakProperties
 
 /-!
 # Novak's space is not scattered

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakScattered
+public import TopologyByExample.Spaces.NovakScattered
 
 /-!
 # A continuum-sized discrete subspace of Novak's space

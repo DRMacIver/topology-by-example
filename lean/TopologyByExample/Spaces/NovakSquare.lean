@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakSpace
+public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.DiscreteNat
 
 /-!

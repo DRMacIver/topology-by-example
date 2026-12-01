@@ -3,6 +3,8 @@ name: Nonnormality under the continuum hypothesis
 status: lean
 lean: TopologyByExample.NovakSpace.not_normalSpace_of_ch
 axioms: [ch]
+references:
+  - {source: van-douwen-1993-normal-products, locator: 'Section 3, p. 512'}
 ---
 ## Statement
 

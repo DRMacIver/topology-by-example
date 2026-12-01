@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakAccumulation
+public import TopologyByExample.Spaces.NovakAccumulation
 public import Mathlib.Topology.Compactness.CountablyCompact
 
 /-!

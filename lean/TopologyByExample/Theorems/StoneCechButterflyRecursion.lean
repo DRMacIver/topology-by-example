@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.StoneCechButterflyStep
+public import TopologyByExample.Theorems.StoneCechButterflyStep
 public import TopologyByExample.Spaces.OmegaOne
 
 /-!

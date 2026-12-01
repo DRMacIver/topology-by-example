@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakCompactSets
+public import TopologyByExample.Spaces.NovakCompactSets
 public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Theorems.SeqCompactProduct
 

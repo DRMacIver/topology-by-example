@@ -475,3 +475,16 @@
   doi: 10.1016/j.topol.2015.09.031
   url: https://doi.org/10.1016/j.topol.2015.09.031
   notes: Sections 1.1–1.4 checked in the publisher's text. Describes the box-product problem, the CH theorem, and the eventual-equality quotient method; its open-status statements are explicitly dated 2015.
+
+- id: van-douwen-1993-normal-products
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: The product of two normal initially κ-compact spaces
+  year: 1993
+  journal: Transactions of the American Mathematical Society
+  volume: 336
+  number: 2
+  pages: 509–521
+  doi: 10.1090/S0002-9947-1993-1022170-8
+  url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
+  notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.

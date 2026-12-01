@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakCompleteNormal
 public import Mathlib.Topology.TietzeExtension
 
 /-!

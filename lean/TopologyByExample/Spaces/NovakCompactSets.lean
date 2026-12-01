@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakSquare
+public import TopologyByExample.Spaces.NovakSquare
 
 /-!
 # Compact subsets of Novak's space

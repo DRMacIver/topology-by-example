@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NovakNormalReduction
-public import TopologyByExample.Wip.StoneCechButterflyCH
-public import TopologyByExample.Wip.ButterflyNonextension
+public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Theorems.StoneCechButterflyCH
+public import TopologyByExample.Theorems.ButterflyNonextension
 
 /-!
 # Novak's space is not normal under CH

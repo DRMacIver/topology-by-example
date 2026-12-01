@@ -1226,3 +1226,14 @@ and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 - `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
 - `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
 - `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.
+
+- `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
+  Novak construction, countable compactness and its failure in the square,
+  finite compact subsets, the main properties, and nonnormality under CH.
+- `Theorems/NovakRecursion.lean`, `NovakUltrafilterEmbedding.lean` and
+  `NovakDisjointSupports.lean`: cardinal-safe fresh selection, ultrafilter
+  extensions and the cardinality of infinite closed subsets of beta N.
+- `Theorems/StoneCechRemainder.lean`, `StoneCechButterflyStep.lean`,
+  `StoneCechButterflyRecursion.lean`, `StoneCechButterflyCH.lean` and
+  `ButterflyNonextension.lean`: countable support and separation arguments,
+  the omega-one butterfly construction under CH, and its extension obstruction.

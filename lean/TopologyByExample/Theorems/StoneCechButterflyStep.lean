@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.StoneCechRemainder
+public import TopologyByExample.Theorems.StoneCechRemainder
 public import TopologyByExample.Spaces.SingleUltrafilter
 
 /-!
