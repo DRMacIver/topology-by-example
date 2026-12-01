@@ -279,6 +279,7 @@ public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NyikosPower
@@ -287,6 +288,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact

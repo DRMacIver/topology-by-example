@@ -516,6 +516,16 @@ countable-complement extension fails countable metacompactness by a Baire
 argument. Independent review, generated Lean, content validation and all
 22 content tests pass.
 
+## Opening a subset
+
+Making one subset open preserves metacompactness whenever every original
+subspace is metacompact. The metric and regular hereditarily Lindelöf cases
+settle both indiscrete real extensions and the strong parallel line.
+Independent review, generated Lean, content validation and all 22 content
+tests pass.
+
+Both Checks and Pages CI passed for checkpoint `e7c4227`.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

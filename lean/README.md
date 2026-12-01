@@ -1085,3 +1085,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/OpenPartCompactMetacompact.lean` and
   `CocountablePointMetacompact.lean`: metacompactness from an open part and compact
   complement, applied to the real line with a cocountable point.
+- `TopologyByExample/Theorems/OpenFamilyMetacompact.lean` and
+  `MetricOpenExtensionMetacompact.lean`: declaring one subset open preserves
+  metacompactness of hereditarily metacompact spaces, with metric and double-arrow
+  applications.

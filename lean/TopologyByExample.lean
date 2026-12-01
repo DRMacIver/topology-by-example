@@ -345,3 +345,5 @@ public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.CocountablePointMetacompact
+public import TopologyByExample.Theorems.OpenFamilyMetacompact
+public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact

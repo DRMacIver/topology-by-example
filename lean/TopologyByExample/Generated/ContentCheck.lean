@@ -266,6 +266,7 @@ public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.NyikosPower
@@ -274,6 +275,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
@@ -5236,6 +5238,9 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [TopologyByExample.ScatteredSpace X] :
     Countable X :=
     TopologyByExample.ScatteredSpace.countable
+-- hereditarily-metacompact-topology-plus-one-open-subset: Making one subset of a hereditarily metacompact space open
+noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
+assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
 -- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
@@ -5496,6 +5501,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     inferInstance
+-- metric-topology-plus-one-open-subset-metacompact: Making one subset of a metrizable space open preserves metacompactness
+noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton
+assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     FirstCountableTopology X :=
@@ -10934,6 +10942,9 @@ example : PreconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
 -- indiscrete-irrational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_locallyConnectedSpace
+-- indiscrete-irrational-extension: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteIrrationalExtension :=
+    TopologyByExample.IndiscreteIrrationalExtension.metacompactSpace
 -- indiscrete-irrational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.IndiscreteIrrationalExtension) :=
     TopologyByExample.IndiscreteIrrationalExtension.not_pseudocompactSpace
@@ -10985,6 +10996,9 @@ example : PreconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
 -- indiscrete-rational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.IndiscreteRationalExtension) :=
     TopologyByExample.IndiscreteRationalExtension.not_locallyConnectedSpace
+-- indiscrete-rational-extension: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.IndiscreteRationalExtension :=
+    TopologyByExample.IndiscreteRationalExtension.metacompactSpace
 -- indiscrete-rational-extension: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.IndiscreteRationalExtension) :=
     TopologyByExample.IndiscreteRationalExtension.not_pseudocompactSpace
@@ -12725,6 +12739,9 @@ example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.StrongParallel
 -- strong-parallel-line: hereditarily-lindelof = true
 example : HereditarilyLindelofSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.hereditarilyLindelofSpace
+-- strong-parallel-line: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.StrongParallelLine :=
+    TopologyByExample.StrongParallelLine.metacompactSpace
 -- strong-parallel-line: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.pseudocompactSpace
