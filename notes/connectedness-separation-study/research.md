@@ -2001,5 +2001,39 @@ content generator correctly rejects Wip module references; moving the three
 modules to their permanent locations precedes the generated Lean check.
 The space remains uncounted until canonical integration. Main is still 161c648.
 
+## Collapsed Erdős inventory and the next metric triple
+
+The canonical inventory after promotion has 394 verified patterns among 1,077
+candidates (108 named patterns); source-assisted coverage is also 394, with 109
+named patterns. The one-level construction search is uncapped, evaluates 61,006
+constructions and retains 7,961 witnesses. Canonical minimal unresolved triples
+fall from 126 to 124; source-assisted triples fall from 115 to 113. The two
+settled triples are functional Hausdorffness with biconnectedness and
+nonmetrizability, and functional Hausdorffness with a dispersion point and
+nonmetrizability. Integration checks are in progress; the new certificate bundle
+has not yet been checked.
+
+A remaining metric triple asks for a completely metrizable, totally disconnected
+space that is not totally separated. Engelking's
+[*Dimension Theory* (1978)](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf),
+Example 1.4.7 and Problem 1.4.B(b), provides a concrete lead. His terminology
+uses “hereditarily disconnected” for our totally disconnected and “totally
+disconnected” for our totally separated. Example 1.4.7 adjoins a point to a planar
+embedding of an Erdős-type space; Problem 1.4.B(b) describes a completely
+metrizable modification. These passages were checked, but this construction is
+not yet formalized or counted. Problem 1.4.D offers another route from failure
+of zero-dimensionality. A compatible construction from the existing dyadic
+Erdős infrastructure remains to be worked out.
+
+## Collapsed Erdős integration verification
+
+All integration gates pass: clean `lake build --wfail`, `lake lint`, content
+validation, both generator freshness checks, strict site build and the full
+Python suite (708 passed, one skipped for the optional upstream π-Base clone).
+The three modules and space pages are canonical. The generated content check
+verifies the asserted values and complete derived row. The refreshed 394-pattern
+numerical certificate is still running, so the checked numerical bound remains
+393–1,077 until all three certificate modules finish. Main is still 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ClosedDiscreteSubset
-public import TopologyByExample.Wip.CollapseDispersion
+public import TopologyByExample.Theorems.ClosedDiscreteSubset
+public import TopologyByExample.Theorems.CollapseDispersion
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 
 /-!

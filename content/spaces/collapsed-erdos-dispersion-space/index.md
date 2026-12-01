@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.CollapsedErdosInfinity
-  module: TopologyByExample.Wip.CollapsedErdosInfinity
+  module: TopologyByExample.Spaces.CollapsedErdosInfinity
 forms:
   subject: the collapsed Erdős dispersion space
 ---

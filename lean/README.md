@@ -1336,3 +1336,11 @@ constructs finite chains of small connected neighbourhoods;
 metric space. `ConnectedPolygon.lean`, `ConnectedPolygonRefinement.lean` and
 `ConnectedPolygonLimit.lean` implement polygonal paths, uniform refinement
 bounds and the continuous limit in the closure of the original neighbourhood.
+
+`Theorems/ClosedDiscreteSubset.lean` extracts a countably infinite closed discrete
+subset containing a prescribed point from a noncompact Lindelöf T₁ space.
+`Theorems/CollapseDispersion.lean` proves that the complement of a closed collapsed
+set embeds openly in the quotient and that collapsing a set containing a dispersion
+point preserves dispersion. `Spaces/CollapsedErdosInfinity.lean` constructs a
+perfectly normal, paracompact, separable Baire dispersion-point space that is not
+first countable or σ-compact and has cardinality continuum.

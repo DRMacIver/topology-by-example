@@ -537,3 +537,5 @@ public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.CompleteLocallyConnected
+
+public import TopologyByExample.Spaces.CollapsedErdosInfinity

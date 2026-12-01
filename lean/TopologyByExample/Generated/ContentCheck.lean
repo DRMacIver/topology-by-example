@@ -71,6 +71,7 @@ public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CohenModifiedPlank
+public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ComplementClosureIntervals
@@ -303,12 +304,14 @@ public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
+public import TopologyByExample.Theorems.ClosedDiscreteSubset
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosureComplementWords
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.CollapseDispersion
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
@@ -1746,6 +1749,8 @@ noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne := inferInstance
 -- cohen-modified-plank
 noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
+-- collapsed-erdos-dispersion-space
+noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinity := inferInstance
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
@@ -10979,6 +10984,33 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
 -- cohen-modified-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
     inferInstance
+-- collapsed-erdos-dispersion-space: baire = true
+example : BaireSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CollapsedErdosInfinity = Cardinal.continuum :=
+    TopologyByExample.CollapsedErdosInfinity.cardinalityContinuum
+-- collapsed-erdos-dispersion-space: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CollapsedErdosInfinity) :=
+    TopologyByExample.CollapsedErdosInfinity.not_firstCountableTopology
+-- collapsed-erdos-dispersion-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: paracompact = true
+example : ParacompactSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
+-- collapsed-erdos-dispersion-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CollapsedErdosInfinity) :=
+    TopologyByExample.CollapsedErdosInfinity.not_sigmaCompactSpace
+-- collapsed-erdos-dispersion-space: t1 = true
+example : T1Space TopologyByExample.CollapsedErdosInfinity :=
+    inferInstance
 -- comb-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.arcConnectedSpace
@@ -15352,6 +15384,12 @@ assert_standard_axioms TopologyByExample.CohenModifiedPlank.exists_basic_subset
 -- Result cohen-modified-plank/top-edge: The closed ordinal top edge
 noncomputable example := @TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
 assert_standard_axioms TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
+-- Result collapsed-erdos-dispersion-space/collapsed-set: Existence and empty interior of the collapsed set
+noncomputable example := @TopologyByExample.CollapsedErdosInfinity.collapsedSet_spec
+assert_standard_axioms TopologyByExample.CollapsedErdosInfinity.collapsedSet_spec
+-- Result collapsed-erdos-dispersion-space/empty-interior: The collapsed set has empty interior
+noncomputable example := @TopologyByExample.CollapsedErdosInfinity.interior_collapsedSet
+assert_standard_axioms TopologyByExample.CollapsedErdosInfinity.interior_collapsedSet
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -16512,6 +16550,9 @@ example : Nonempty TopologyByExample.CohenModifiedPlank :=
     inferInstance
 -- Condition nontrivial of cohen-modified-plank
 example : Nontrivial TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- Condition nonempty of collapsed-erdos-dispersion-space
+example : Nonempty TopologyByExample.CollapsedErdosInfinity :=
     inferInstance
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
