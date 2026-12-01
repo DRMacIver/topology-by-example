@@ -471,6 +471,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   `SorgenfreyLine × SorgenfreyLine`: its antidiagonals are closed, discrete and of cardinality
   continuum, so it is neither Lindelöf (`SorgenfreyLine.not_lindelofSpace_prod`) nor normal. Also
   adapted from Mathlib's Counterexamples.
+- `TopologyByExample/Spaces/LexicographicHilbertCube.lean`: natural-number sequences
+  in the unit interval with lexicographic order topology; compactness, connectedness,
+  local connectedness, first countability, constant paths and continuum cardinality.
 - `TopologyByExample/Spaces/LexicographicSquare.lean`: the lexicographically ordered unit square
   `TopologyByExample.LexicographicSquare` (`unitInterval ×ₗ unitInterval` with the order
   topology): first countable, compact (so Lindelöf), connected, Hausdorff, not separable, not

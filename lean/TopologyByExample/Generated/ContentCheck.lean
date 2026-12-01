@@ -86,6 +86,7 @@ public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
+public import TopologyByExample.Spaces.LexicographicHilbertCube
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
@@ -1599,6 +1600,8 @@ noncomputable example : TopologicalSpace TopologyByExample.KirchSpace := inferIn
 noncomputable example : TopologicalSpace TopologyByExample.KnasterKuratowskiFan := inferInstance
 -- left-ray-omega-one
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
+-- lexicographic-hilbert-cube
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicHilbertCube := inferInstance
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
 -- line-countably-many-origins
@@ -10852,6 +10855,27 @@ example : ¬(T1Space TopologyByExample.LeftRay) :=
 -- left-ray-omega-one: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instWeaklyLocallyCompactSpace
+-- lexicographic-hilbert-cube: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LexicographicHilbertCube = Cardinal.continuum :=
+    TopologyByExample.LexicographicHilbertCube.cardinality_continuum
+-- lexicographic-hilbert-cube: complete-linearly-orderable = true
+example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicHilbertCube, letI := o; OrderTopology TopologyByExample.LexicographicHilbertCube :=
+    TopologyByExample.LexicographicHilbertCube.completeLinearOrder
+-- lexicographic-hilbert-cube: connected = true
+example : PreconnectedSpace TopologyByExample.LexicographicHilbertCube :=
+    TopologyByExample.LexicographicHilbertCube.instConnectedSpace.toPreconnectedSpace
+-- lexicographic-hilbert-cube: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.LexicographicHilbertCube), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LexicographicHilbertCube.not_countableChainCondition
+-- lexicographic-hilbert-cube: first-countable = true
+example : FirstCountableTopology TopologyByExample.LexicographicHilbertCube :=
+    TopologyByExample.LexicographicHilbertCube.instFirstCountableTopology
+-- lexicographic-hilbert-cube: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.LexicographicHilbertCube :=
+    TopologyByExample.LexicographicHilbertCube.instLocallyConnectedSpace
+-- lexicographic-hilbert-cube: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LexicographicHilbertCube :=
+    TopologyByExample.LexicographicHilbertCube.instTotallyPathDisconnectedSpace
 -- lexicographic-square: complete-linearly-orderable = true
 example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
@@ -13465,6 +13489,12 @@ example : Nonempty TopologyByExample.KnasterKuratowskiFan :=
 -- Condition nonempty of left-ray-omega-one
 example : Nonempty TopologyByExample.LeftRay :=
     ⟨(⊥ : TopologyByExample.LeftRay)⟩
+-- Condition nonempty of lexicographic-hilbert-cube
+example : Nonempty TopologyByExample.LexicographicHilbertCube :=
+    inferInstance
+-- Condition nontrivial of lexicographic-hilbert-cube
+example : Nontrivial TopologyByExample.LexicographicHilbertCube :=
+    inferInstance
 -- Condition nonempty of lexicographic-square
 example : Nonempty TopologyByExample.LexicographicSquare :=
     inferInstance

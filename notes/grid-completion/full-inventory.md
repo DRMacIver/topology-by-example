@@ -328,9 +328,19 @@ and have been removed. Independent mathematical and prose review passed;
 generated Lean, content validation and all 22 content tests pass. Biconnectedness
 is settled on 152 of the 197 rows and dispersion points on 160.
 
+## Lexicographic Hilbert cube
+
+The actual lexicographic order topology on natural-number sequences in the unit
+interval is integrated as π-Base S000212. Seven direct proofs settle all 48 main
+properties and 73 total properties, with no source differences. Independent review
+checked the exact carrier, order completeness, endpoint neighbourhood bases and
+constant-path argument. Generated Lean, content validation and all 22 content
+tests pass. The inventory now contains 198 rows. Both Checks and Pages CI passed
+for the preceding published checkpoint `6a38aba`.
+
 ## Active parcels
 
-- Lexicographic Hilbert cube: proof and independent review complete; integration next.
+- Lexicographic Hilbert cube: integrated.
 - Lexicographic integer sequences of length omega-one: construction and properties.
 - Ellentuck topology: construction, covering obstructions and category properties.
 - Further biconnectedness and dispersion criteria, followed by remaining arc values.

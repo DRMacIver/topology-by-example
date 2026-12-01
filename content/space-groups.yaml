@@ -28,7 +28,7 @@
 - id: ordered
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega,
-           lexicographic-square, double-arrow, strong-parallel-line, omega-one-times-successor,
+           lexicographic-square, lexicographic-hilbert-cube, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one,
            right-order-topologies, closed-ray-topologies, right-order-reals-times-discrete-reals,
