@@ -250,3 +250,5 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CountableT1Metacompact

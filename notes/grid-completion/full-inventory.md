@@ -201,6 +201,15 @@ The final pass removed two unused topology assumptions from cardinality transfer
 lemmas and extended the site facts-scope test to cover independent secondary
 facts. Further reviewed parcels remain staged for the next integration.
 
+## Basis and countable-cover theory integrated
+
+The countable chain condition or countable compactness makes a sigma-locally
+finite base countable. The two independently reviewed implications settle 35
+previously missing basis cells. Countable T₁ spaces are metacompact, by finite
+deletion from a cover chosen along an injection into the naturals; this settles
+16 further covering cells. The integrated total is 51 new cells, with generated
+Lean, content validation and all 22 content tests passing.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

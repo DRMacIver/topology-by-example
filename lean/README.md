@@ -922,3 +922,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Spaces/WheelWithoutHub.lean`: the punctured wheel topology,
   a closed complete-metric model, local path connectedness and its closed discrete circles.
+
+- `TopologyByExample/Theorems/CccSigmaLocallyFiniteBase.lean`: a sigma-locally finite
+  basis is countable under the countable chain condition or countable compactness.
+- `TopologyByExample/Theorems/CountableT1Metacompact.lean`: countable T₁ spaces
+  are metacompact, by finite deletion from a chosen open cover.
