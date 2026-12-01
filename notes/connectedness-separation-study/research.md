@@ -430,9 +430,14 @@ to the main grid. The study keeps its original 28 coordinates. The refreshed
 inventory has the same candidate and witness counts as the sum-theorem
 checkpoint. A clean rebuild of our Lean library with `--wfail`, content
 validation, the Mathlib crosswalk generator check and a strict site build pass.
-The strict build produces 1,437 pages. Full Python tests and environment lint
-were launched after integration; their terminal results must be checked before
-reporting this as a fully verified checkpoint.
+The strict build produces 1,437 pages. Environment lint exposed unused topology arguments in the uniform generated
+conditional-rule wrappers. Commit `22cdcbd` documents a local linter exception
+for these wrappers; rebuilding and lint then pass, as do all 15 conditional-proof
+tests. The full Python run finishes with 661 passed, five site-test failures and
+one skipped optional source-clone check. The site failures concern newly main
+cardinality columns, a Lean-link filename mistaken for reader-facing source
+comparison, and generic conditional-proof wording; the five failures all pass after targeted fixes. The complete site-data test
+module is being rerun to check the surrounding rendering assertions.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
