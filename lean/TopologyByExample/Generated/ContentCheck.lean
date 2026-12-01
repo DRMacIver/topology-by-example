@@ -88,6 +88,7 @@ public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
 public import TopologyByExample.Spaces.LongRay
+public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
@@ -164,6 +165,7 @@ public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -234,6 +236,7 @@ public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
@@ -2450,6 +2453,10 @@ example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] :
 example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] [h_no_bot : NoMinOrder X] (h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x) :
     ¬(CountablyCompactSpace (Topology.WithUpper X)) :=
     TopologyByExample.RightOrderTopologies.not_countablyCompactSpace h_countable_coinitial
+-- Family value right-order-topologies/not-countably-metacompact: countably-metacompact = false when nonempty, no-bot, countable-coinitial
+example (X : Type u) [LinearOrder X] [h_nonempty : Nonempty X] [h_no_bot : NoMinOrder X] (h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x) :
+    ¬(TopologyByExample.CountablyMetacompactSpace (Topology.WithUpper X)) :=
+    TopologyByExample.RightOrderTopologies.not_countablyMetacompact_of_countableCoinitial h_countable_coinitial
 -- Family value right-order-topologies/not-scattered: scattered = false when not-reverse-well-ordered
 example (X : Type u) [LinearOrder X] (h_not_reverse_well_ordered : ¬WellFoundedGT X) :
     ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper X)) :=
@@ -3756,6 +3763,12 @@ example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMax
   have h_nonempty : Nonempty X := inferInstance
   have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
   exact TopologyByExample.RightOrderTopologies.not_countablyCompactSpace h_countable_coinitial
+-- right-order-reals: countably-metacompact = false, from right-order-topologies/not-countably-metacompact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
+    ¬(TopologyByExample.CountablyMetacompactSpace (Topology.WithUpper X)) := by
+  have h_nonempty : Nonempty X := inferInstance
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_embeds h_embeds_in_reals, TopologyByExample.RightOrderTopologies.countableCoinitial_of_embeds h_embeds_in_reals]
+  exact TopologyByExample.RightOrderTopologies.not_countablyMetacompact_of_countableCoinitial h_countable_coinitial
 -- right-order-reals: second-category = false, from right-order-topologies/not-second-category, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_no_bot : NoMinOrder X] [h_no_top : NoMaxOrder X] (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) [h_nontrivial : Nontrivial X] :
     ¬(¬ IsMeagre (Set.univ : Set (Topology.WithUpper X))) := by
@@ -3811,6 +3824,12 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoM
   have h_nonempty : Nonempty X := inferInstance
   have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
   exact TopologyByExample.RightOrderTopologies.not_countablyCompactSpace h_countable_coinitial
+-- right-order-reverse-naturals: countably-metacompact = false, from right-order-topologies/not-countably-metacompact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    ¬(TopologyByExample.CountablyMetacompactSpace (Topology.WithUpper X)) := by
+  have h_nonempty : Nonempty X := inferInstance
+  have h_countable_coinitial : ∃ s : Set X, s.Countable ∧ ∀ x, ∃ y ∈ s, y ≤ x := by solve_by_elim only [TopologyByExample.RightOrderTopologies.countableCofinal_of_countable, TopologyByExample.RightOrderTopologies.countableCoinitial_of_countable, TopologyByExample.RightOrderTopologies.countableCofinalBelow_of_countable]
+  exact TopologyByExample.RightOrderTopologies.not_countablyMetacompact_of_countableCoinitial h_countable_coinitial
 -- right-order-reverse-naturals: subsingleton = false, from right-order-topologies/not-subsingleton, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] [h_no_bot : NoMinOrder X] [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
     ¬(Subsingleton (Topology.WithUpper X)) := by
@@ -4752,6 +4771,10 @@ assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- hereditarily-connected-fully-t4-implies-compact: Hereditarily connected and fully T₄ implies compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.FullyT4Space X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_hereditarilyConnectedSpace_of_fullyT4Space
 -- hereditarily-connected-implies-completely-normal: Hereditarily connected spaces are completely normal
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] :
     CompletelyNormalSpace X :=
@@ -9179,6 +9202,9 @@ example : T2Space TopologyByExample.AlexandroffSquare :=
 -- altered-long-ray: baire = true
 example : BaireSpace TopologyByExample.AlteredLongRay :=
     TopologyByExample.AlteredLongRay.baireSpace
+-- altered-long-ray: cardinality-c = true
+example : Cardinal.mk TopologyByExample.AlteredLongRay = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.alteredLongRay
 -- altered-long-ray: connected = true
 example : PreconnectedSpace TopologyByExample.AlteredLongRay :=
     TopologyByExample.AlteredLongRay.preconnectedSpace
@@ -9368,6 +9394,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedInfini
 -- closed-long-ray: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (OnePoint TopologyByExample.LongRay)) :=
     TopologyByExample.DispersionExamples.closedLongRay_not_biconnected
+-- closed-long-ray: cardinality-c = true
+example : Cardinal.mk (OnePoint TopologyByExample.LongRay) = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.closedLongRay
 -- closed-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), letI := o; OrderTopology (OnePoint TopologyByExample.LongRay) :=
     TopologyByExample.ClosedLongRay.linearlyOrderable
@@ -10580,6 +10609,9 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Lexicogra
 -- lexicographic-square: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LexicographicSquare) :=
     TopologyByExample.LexicographicSquare.not_totallyPathDisconnectedSpace
+-- long-circle: cardinality-c = true
+example : Cardinal.mk (OnePoint TopologyByExample.OpenLongRay) = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.longCircle
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
@@ -10595,6 +10627,9 @@ example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
 -- long-line: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLine) :=
     TopologyByExample.DispersionExamples.longLine_not_biconnected
+-- long-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LongLine = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.longLine
 -- long-line: compact = false
 example : ¬(CompactSpace TopologyByExample.LongLine) :=
     TopologyByExample.LongLine.not_compactSpace
@@ -10622,6 +10657,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.LongLine :=
 -- long-ray: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongRay) :=
     TopologyByExample.DispersionExamples.longRay_not_biconnected
+-- long-ray: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LongRay = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.longRay
 -- long-ray: compact = false
 example : ¬(CompactSpace TopologyByExample.LongRay) :=
     TopologyByExample.LongRay.not_compactSpace
@@ -11009,6 +11047,9 @@ example : TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.Sequent
 -- open-long-ray: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenLongRay) :=
     TopologyByExample.DispersionExamples.openLongRay_not_biconnected
+-- open-long-ray: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OpenLongRay = Cardinal.continuum :=
+    TopologyByExample.LongSpaceCardinalities.openLongRay
 -- open-long-ray: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OpenLongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OpenLongRay.not_countableChainCondition

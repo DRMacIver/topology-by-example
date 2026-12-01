@@ -210,6 +210,18 @@ deletion from a cover chosen along an injection into the naturals; this settles
 16 further covering cells. The integrated total is 51 new cells, with generated
 Lean, content validation and all 22 content tests passing.
 
+## Upper-order, chain and long-space results integrated
+
+A point-finite open cover in a linear upper topology has a finite subcover:
+fix a point p; for each x a cover member containing min(x,p) contains both.
+The resulting countable-metacompactness obstruction settles four cells on the
+real and reversed-natural right-order examples. Separately, hereditarily
+connected fully T₄ spaces are compact by the exact point-star definition,
+settling five more fully T₄ cells. Six long spaces now have proved continuum
+cardinality, settling 18 cardinality cells. Independent review, generated Lean,
+content validation and all 22 content tests pass. These 27 additional cells
+bring this integration round to 78 newly settled cells on the existing rows.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

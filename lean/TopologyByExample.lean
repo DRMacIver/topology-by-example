@@ -252,3 +252,6 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CountableT1Metacompact
+public import TopologyByExample.Theorems.UpperMetacompactness
+public import TopologyByExample.Theorems.ChainFullNormality
+public import TopologyByExample.Spaces.LongSpaceCardinalities

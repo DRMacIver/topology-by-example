@@ -927,3 +927,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   basis is countable under the countable chain condition or countable compactness.
 - `TopologyByExample/Theorems/CountableT1Metacompact.lean`: countable T₁ spaces
   are metacompact, by finite deletion from a chosen open cover.
+
+- `TopologyByExample/Theorems/UpperMetacompactness.lean`: point-finite covers
+  in linear upper topologies have finite subcovers, obstructing countable metacompactness.
+- `TopologyByExample/Theorems/ChainFullNormality.lean`: a hereditarily connected
+  fully T₄ space is compact.
+- `TopologyByExample/Spaces/LongSpaceCardinalities.lean`: continuum cardinalities
+  of the long ray, open long ray, long line and their point adjunctions.
