@@ -319,11 +319,21 @@ build. Canonical content remained unchanged throughout those checks. This
 checkpoint includes the complete fully T₄, fully normal and sigma-locally
 finite basis columns, the Mysior plane and the separate fortissimo witnesses.
 
+## Dispersion and biconnectedness criteria
+
+General criteria for dispersion points, extensions and biconnected spaces settle
+122 additional cells: 52 biconnectedness, 62 dispersion-point, four arc and four
+local-arc values. Eight direct negative biconnectedness records are now derived
+and have been removed. Independent mathematical and prose review passed;
+generated Lean, content validation and all 22 content tests pass. Biconnectedness
+is settled on 152 of the 197 rows and dispersion points on 160.
+
 ## Active parcels
 
-- `covering_properties`: arc and local arc connectedness, biconnectedness and
-  dispersion points for the wheel, in separate additional-properties modules.
-- Mysior plane: integrated; the sigma-locally finite basis obstruction is in progress.
+- Lexicographic Hilbert cube: proof and independent review complete; integration next.
+- Lexicographic integer sequences of length omega-one: construction and properties.
+- Ellentuck topology: construction, covering obstructions and category properties.
+- Further biconnectedness and dispersion criteria, followed by remaining arc values.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

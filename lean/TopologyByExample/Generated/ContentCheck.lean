@@ -169,6 +169,7 @@ public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
@@ -197,10 +198,12 @@ public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
+public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -2107,6 +2110,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] :
     Countable (TopologyByExample.OpenExtension X) :=
     inferInstance
+-- Family value excluded-point-topologies/has-dispersion-point: has-dispersion-point = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) :=
+    TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr inferInstance
 -- Family value excluded-point-topologies/nonempty: nonempty = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     Nonempty (TopologyByExample.OpenExtension X) :=
@@ -2375,6 +2382,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] :
     Finite (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- Family value particular-point-topologies/has-dispersion-point: has-dispersion-point = true
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) :=
+    TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
 -- Family value particular-point-topologies/hyperconnected: hyperconnected = true
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) :=
@@ -2989,6 +3000,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     Countable (TopologyByExample.OpenExtension X) := by
   exact inferInstance
+-- excluded-point-countable: has-dispersion-point = true, from excluded-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr inferInstance
 -- excluded-point-countable: nonempty = true, from excluded-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_nontrivial : Nontrivial X] :
     Nonempty (TopologyByExample.OpenExtension X) := by
@@ -3026,6 +3041,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     CompactSpace (TopologyByExample.OpenExtension X) := by
   exact inferInstance
+-- excluded-point-uncountable: has-dispersion-point = true, from excluded-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X) := by
+  exact TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr inferInstance
 -- excluded-point-uncountable: nonempty = true, from excluded-point-topologies/nonempty, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.OpenExtension X) := by
@@ -3500,6 +3519,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Countable (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-countable: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
 -- particular-point-countable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -3539,6 +3562,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finit
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     Finite (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-finite: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
 -- particular-point-finite: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_finite : Finite X] [h_nontrivial : Nontrivial X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -3564,6 +3591,10 @@ example : Uncountable (WithDiscreteTopology ℝ) :=
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-uncountable: has-dispersion-point = true, from particular-point-topologies/has-dispersion-point, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X) := by
+  exact TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr inferInstance
 -- particular-point-uncountable: hyperconnected = true, from particular-point-topologies/hyperconnected, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     PreirreducibleSpace (TopologyByExample.ClosedExtension X) := by
@@ -4094,10 +4125,26 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (Set.univ : Set X))) :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_baireSpace_of_isMeagre_univ (not_not.mp h2)
+-- biconnected-arc-connected-implies-subsingleton: Arc-connected biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
 -- biconnected-implies-connected: Biconnected spaces are connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
     PreconnectedSpace X :=
     inferInstance
+-- biconnected-locally-arc-connected-implies-discrete: Locally arc-connected biconnected spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+-- biconnected-t2-implies-totally-path-disconnected: Hausdorff biconnected spaces are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace
+-- biconnected-t2-locally-connected-implies-subsingleton: Locally connected Hausdorff biconnected spaces have at most one point
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
+    Subsingleton X :=
+    TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
@@ -4145,6 +4192,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (CountablyCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (CountablyCompactSpace X) :=
     TopologyByExample.ClosedExtension.countablyCompactSpace_iff
+-- closed-extension-dispersion-point: The closed extension has a dispersion point iff the space is totally disconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.ClosedExtension X)) → (TotallyDisconnectedSpace X)) :=
+    ⟨TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mpr, TopologyByExample.ClosedExtension.hasDispersionPoint_iff.mp⟩
 -- closed-extension-first-countable: A closed extension is first countable iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (FirstCountableTopology (TopologyByExample.ClosedExtension X)) ↔ (FirstCountableTopology X) :=
@@ -4387,6 +4438,9 @@ assert_standard_axioms DenseRange.separableSpace
 -- continuous-map-normal-criterion: A space mapping continuously into a normal space so that disjoint closed sets have images with disjoint closures is normal
 noncomputable example := @Continuous.normalSpace_of_disjoint_closure_image
 assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
+-- continuous-maps-into-hausdorff-biconnected-spaces: Continuous maps into Hausdorff biconnected spaces
+noncomputable example := @TopologyByExample.BiconnectedSpace.eq_of_continuous
+assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_of_continuous
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
@@ -4782,6 +4836,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
     subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
+-- disjoint-connected-subsets-of-biconnected: Disjoint connected subsets of a biconnected space
+noncomputable example := @TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
+assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
 -- dispersion-point-implies-biconnected: A dispersion point implies biconnectedness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
@@ -5199,6 +5256,10 @@ assert_standard_axioms TopologyByExample.not_compactSpace_of_noMaxOrder
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- nonempty-subsingleton-implies-dispersion-point: The unique point of a one-point space is a dispersion point
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
+    TopologyByExample.HasDispersionPoint X :=
+    inferInstance
 -- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
@@ -5401,6 +5462,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyParacompactSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.countablyParacompactSpace
+-- open-extension-dispersion-point: The open extension has a dispersion point iff the space is totally disconnected
+example (X : Type u) [TopologicalSpace X] :
+    ((TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.HasDispersionPoint (TopologyByExample.OpenExtension X)) → (TotallyDisconnectedSpace X)) :=
+    ⟨TopologyByExample.OpenExtension.hasDispersionPoint_iff.mpr, TopologyByExample.OpenExtension.hasDispersionPoint_iff.mp⟩
 -- open-extension-extremally-disconnected: An open extension is extremally disconnected iff the space is hyperconnected
 example (X : Type u) [TopologicalSpace X] :
     ((ExtremallyDisconnected (TopologyByExample.OpenExtension X)) → (PreirreducibleSpace X)) ∧ ((PreirreducibleSpace X) → (ExtremallyDisconnected (TopologyByExample.OpenExtension X))) :=
@@ -6338,6 +6403,10 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_empty_or_unit_of_su
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X :=
     inferInstance
+-- subsingleton-implies-biconnected: Spaces with at most one point are biconnected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.BiconnectedSpace X :=
+    inferInstance
 -- subsingleton-implies-discrete: Spaces with at most one point are discrete
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     DiscreteTopology X :=
@@ -6593,6 +6662,10 @@ example (X : Type u) [TopologicalSpace X] [T0Space X] [AlexandrovDiscrete X] [Se
 example (X : Type u) [TopologicalSpace X] [T0Space X] [RegularSpace X] :
     T25Space X :=
     TopologyByExample.t25Space_of_t0Space_of_regularSpace
+-- t1-dispersion-point-implies-totally-path-disconnected: T₁ spaces with a dispersion point are totally path disconnected
+example (X : Type u) [TopologicalSpace X] [T1Space X] [TopologyByExample.HasDispersionPoint X] :
+    TopologyByExample.TotallyPathDisconnectedSpace X :=
+    TopologyByExample.totallyPathDisconnectedSpace_of_t1Space_of_hasDispersionPoint
 -- t1-first-countable-almost-discrete-implies-completely-metrizable: First countable almost discrete T₁ spaces are completely metrizable
 example (X : Type u) [TopologicalSpace X] [T1Space X] [FirstCountableTopology X] [TopologyByExample.AlmostDiscreteSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
@@ -6809,6 +6882,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.baireSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ biconnected
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.BiconnectedSpace X := by
+  have s1 : TopologyByExample.BiconnectedSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
+    exact v_biconnected
+  have s2 : TopologyByExample.BiconnectedSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    exact v_biconnected
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.biconnectedSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.biconnectedSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ cardinality-at-most-2-to-c
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum := by
@@ -7150,25 +7243,25 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     PreconnectedSpace X := by
   have s1 : PreconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
       intro h1
-      exact (inferInstance : IndiscreteTopology Empty)
-    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (IndiscreteTopology Empty) → PreconnectedSpace Empty := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.BiconnectedSpace Empty) → PreconnectedSpace Empty := by
       intro h1
-      exact (TopologyByExample.IndiscreteTopology.preconnectedSpace : PreconnectedSpace Empty)
-    have v_connected : PreconnectedSpace Empty := (i_2 v_indiscrete)
+      exact (inferInstance : PreconnectedSpace Empty)
+    have v_connected : PreconnectedSpace Empty := (i_2 v_biconnected)
     exact v_connected
   have s2 : PreconnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : IndiscreteTopology Unit)
-    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (IndiscreteTopology Unit) → PreconnectedSpace Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have i_2 : (TopologyByExample.BiconnectedSpace Unit) → PreconnectedSpace Unit := by
       intro h1
-      exact (TopologyByExample.IndiscreteTopology.preconnectedSpace : PreconnectedSpace Unit)
-    have v_connected : PreconnectedSpace Unit := (i_2 v_indiscrete)
+      exact (inferInstance : PreconnectedSpace Unit)
+    have v_connected : PreconnectedSpace Unit := (i_2 v_biconnected)
     exact v_connected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.preconnectedSpace_iff h.some).2 s1
@@ -9034,65 +9127,49 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TotallyPathDisconnectedSpace X := by
   have s1 : TopologyByExample.TotallyPathDisconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → Finite Empty := by
+    have i_1 : (Subsingleton Empty) → TopologyByExample.BiconnectedSpace Empty := by
       intro h1
-      exact (inferInstance : Finite Empty)
-    have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
-      intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Empty)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Empty := (i_1 v_subsingleton)
+    have i_2 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
-    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
-    have i_4 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+    have v_discrete : DiscreteTopology Empty := (i_2 v_subsingleton)
+    have i_3 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
       intro h1
       exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_4 v_discrete)
-    have i_5 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
       intro h1
       exact (inferInstance : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_5 v_metrizable)
-    have i_6 : (T2Space Empty) → T1Space Empty := by
-      intro h1
-      exact (inferInstance : T1Space Empty)
-    have v_t1 : T1Space Empty := (i_6 v_t2)
-    have i_7 : (Countable Empty) → (T1Space Empty) → TopologyByExample.TotallyPathDisconnectedSpace Empty := by
+    have v_t2 : T2Space Empty := (i_4 v_metrizable)
+    have i_5 : (TopologyByExample.BiconnectedSpace Empty) → (T2Space Empty) → TopologyByExample.TotallyPathDisconnectedSpace Empty := by
       intro h1 h2
-      exact (inferInstance : TopologyByExample.TotallyPathDisconnectedSpace Empty)
-    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Empty := (i_7 v_countable v_t1)
+      exact (TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace : TopologyByExample.TotallyPathDisconnectedSpace Empty)
+    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Empty := (i_5 v_biconnected v_t2)
     exact v_totally_path_disconnected
   have s2 : TopologyByExample.TotallyPathDisconnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → Finite Unit := by
+    have i_1 : (Subsingleton Unit) → TopologyByExample.BiconnectedSpace Unit := by
       intro h1
-      exact (inferInstance : Finite Unit)
-    have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
-      intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      exact (inferInstance : TopologyByExample.BiconnectedSpace Unit)
+    have v_biconnected : TopologyByExample.BiconnectedSpace Unit := (i_1 v_subsingleton)
+    have i_2 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
-    have i_4 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_discrete : DiscreteTopology Unit := (i_2 v_subsingleton)
+    have i_3 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
       intro h1
       exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_4 v_discrete)
-    have i_5 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
       intro h1
       exact (inferInstance : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_5 v_metrizable)
-    have i_6 : (T2Space Unit) → T1Space Unit := by
-      intro h1
-      exact (inferInstance : T1Space Unit)
-    have v_t1 : T1Space Unit := (i_6 v_t2)
-    have i_7 : (Countable Unit) → (T1Space Unit) → TopologyByExample.TotallyPathDisconnectedSpace Unit := by
+    have v_t2 : T2Space Unit := (i_4 v_metrizable)
+    have i_5 : (TopologyByExample.BiconnectedSpace Unit) → (T2Space Unit) → TopologyByExample.TotallyPathDisconnectedSpace Unit := by
       intro h1 h2
-      exact (inferInstance : TopologyByExample.TotallyPathDisconnectedSpace Unit)
-    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Unit := (i_7 v_countable v_t1)
+      exact (TopologyByExample.BiconnectedSpace.totallyPathDisconnectedSpace : TopologyByExample.TotallyPathDisconnectedSpace Unit)
+    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Unit := (i_5 v_biconnected v_t2)
     exact v_totally_path_disconnected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.totallyPathDisconnectedSpace_iff h.some).2 s1
@@ -9554,9 +9631,6 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosedInfiniteBroom
 -- closed-infinite-broom: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.pathPreconnectedSpace
--- closed-long-ray: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace (OnePoint TopologyByExample.LongRay)) :=
-    TopologyByExample.DispersionExamples.closedLongRay_not_biconnected
 -- closed-long-ray: cardinality-c = true
 example : Cardinal.mk (OnePoint TopologyByExample.LongRay) = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.closedLongRay
@@ -10055,6 +10129,9 @@ example : ¬(T25Space TopologyByExample.DoubleOriginPlane) :=
 -- either-or: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.sum_bool (TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real)
+-- empty-space: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint Empty) :=
+    TopologyByExample.not_hasDispersionPoint_of_isEmpty
 -- empty-space: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
     TopologyByExample.EmptySpace.not_not_isMeagre_univ
@@ -10445,9 +10522,6 @@ example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Indis
 -- indiscrete-reals: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤) :=
     TopologyByExample.ArcExampleCoverage.indiscrete_arc
--- indiscrete-reals: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (ℝ) ⊤)) :=
-    TopologyByExample.DispersionExamples.indiscrete_reals_not_biconnected
 -- indiscrete-reals: cardinality-c = true
 example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
     TopologyByExample.IndiscreteCardinality.real_continuum
@@ -10814,9 +10888,6 @@ example : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.Op
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
--- long-line: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLine) :=
-    TopologyByExample.DispersionExamples.longLine_not_biconnected
 -- long-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LongLine = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.longLine
@@ -10844,9 +10915,6 @@ example : SeqCompactSpace TopologyByExample.LongLine :=
 -- long-line: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instWeaklyLocallyCompactSpace
--- long-ray: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongRay) :=
-    TopologyByExample.DispersionExamples.longRay_not_biconnected
 -- long-ray: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LongRay = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.longRay
@@ -11279,9 +11347,6 @@ example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) 
 -- opc-sequential-fan: semiregular = true
 example : TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.SequentialFan) :=
     TopologyByExample.OpcSequentialFan.semiregularSpace
--- open-long-ray: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenLongRay) :=
-    TopologyByExample.DispersionExamples.openLongRay_not_biconnected
 -- open-long-ray: cardinality-c = true
 example : Cardinal.mk TopologyByExample.OpenLongRay = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.openLongRay
@@ -11693,9 +11758,6 @@ example : Cardinal.mk (ℕ → ℚ) = Cardinal.continuum :=
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space
--- real-line: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace ℝ) :=
-    TopologyByExample.DispersionExamples.real_not_biconnected
 -- real-line: cardinality-c = true
 example : Cardinal.mk ℝ = Cardinal.continuum :=
     Cardinal.mk_real
@@ -12164,9 +12226,6 @@ example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.I
 -- unit-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace unitInterval :=
     TopologyByExample.arcConnectedSpace_unitInterval
--- unit-interval: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace unitInterval) :=
-    TopologyByExample.DispersionExamples.unitInterval_not_biconnected
 -- unit-interval: cardinality-c = true
 example : Cardinal.mk unitInterval = Cardinal.continuum :=
     Cardinal.mk_Icc_real (by norm_num)
@@ -12242,9 +12301,6 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Wh
 -- wheel-without-hub: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
--- wheel-without-hub: biconnected = false
-example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.WheelWithoutHub) :=
-    TopologyByExample.WheelWithoutHub.not_biconnectedSpace
 -- wheel-without-hub: cardinality-c = true
 example : Cardinal.mk TopologyByExample.WheelWithoutHub = Cardinal.continuum :=
     TopologyByExample.WheelWithoutHub.cardinality_continuum

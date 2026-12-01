@@ -977,3 +977,11 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   sigma-locally finite bases.
 - `TopologyByExample/Spaces/OpenLongRaySigmaBasis.lean`: closed tails of the
   open long ray have no sigma-locally finite base.
+
+- `TopologyByExample/Theorems/DispersionCriteria.lean`: a T₁ space with a
+  dispersion point is totally path disconnected.
+- `TopologyByExample/Theorems/ExtensionDispersion.lean`: open and closed
+  extensions have dispersion points precisely when the ordinary space is totally disconnected.
+
+- `TopologyByExample/Theorems/BiconnectedObstructions.lean`: disjoint connected
+  subsets, injective paths and locally connected maps in biconnected spaces.

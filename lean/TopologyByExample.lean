@@ -272,3 +272,6 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
+public import TopologyByExample.Theorems.DispersionCriteria
+public import TopologyByExample.Theorems.ExtensionDispersion
+public import TopologyByExample.Theorems.BiconnectedObstructions

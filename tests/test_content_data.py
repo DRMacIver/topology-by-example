@@ -101,7 +101,7 @@ def test_families_and_their_members(content):
      'discrete-reals': ['cardinality-c'],
      'indiscrete-naturals': ['biconnected', 'countable'],
      'indiscrete-pair': ['countable', 'has-dispersion-point'],
-     'indiscrete-reals': ['arc-connected', 'biconnected', 'cardinality-c', 'countable', 'locally-arc-connected'],
+     'indiscrete-reals': ['arc-connected', 'cardinality-c', 'countable', 'locally-arc-connected'],
      'indiscrete-three': ['biconnected', 'countable', 'has-dispersion-point'],
      'right-order-bounded-real': ['countable'],
      'right-order-omega-plus-one-plus-reverse-omega': ['countable'],
