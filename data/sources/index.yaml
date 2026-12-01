@@ -417,3 +417,12 @@
   year: 2024
   publisher: Mathematics Stack Exchange
   url: https://math.stackexchange.com/questions/5000498/are-hereditarily-connected-spaces-and-ultraconnected-spaces-contractible/5001004
+
+- id: kehle-2025
+  kind: reference
+  authors: [Christoph Kehle]
+  title: Introduction to Functional Analysis
+  edition: Lecture notes for 18.102
+  year: 2025
+  publisher: Massachusetts Institute of Technology
+  url: https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf
