@@ -58,6 +58,19 @@ locally-path-connected theorem, Hausdorff path-to-arc results and scattered
 metrizable-space results are integrated. The detailed progression and proof
 references are in [`research.md`](../notes/connectedness-separation-study/research.md).
 
+## Handoff validation and retained artifacts
+
+The final checkpoint passes a clean `lake build --wfail`, an explicit rebuild and
+separate proof audit of the new Wip construction, `lake lint`, content validation,
+both generator freshness checks, strict site build and pytest (708 passed,
+one optional π-Base-clone check skipped). Main's concurrent book-space handoff
+is retained in `plans/remaining-book-spaces.md`.
+
+Before deleting the study worktree, the checked norm-extension certificate bundle,
+current inventories, audit files and logs were copied to the main checkout's
+ignored `work/connectedness-separation-study/` directory. These are convenient
+local evidence; the tracked tools and inputs remain the reproducible source.
+
 ## Immediate unfinished construction
 
 The latest work is deliberately outside the published inventory:

@@ -2189,7 +2189,10 @@ and instances. These proofs remain outside the canonical content and inventory.
 Baire and the remaining full-grid values, prose and promotion are left in the plan.
 The Novak integration's Python suite finished with 708 passed and one optional
 upstream-clone check skipped; build, lint, content and strict site checks passed.
-A fresh clean-build and validation run is being performed for the main merge.
+The final merge checkpoint passes a fresh clean `lake build --wfail`, explicit
+Wip builds and proof audit, `lake lint`, content validation, both generator
+freshness checks, strict site build and pytest (708 passed, one optional clone
+check skipped). Main through its paused book-space handoff is included.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
