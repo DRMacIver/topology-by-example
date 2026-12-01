@@ -814,11 +814,38 @@ build. Integration fixed a missing documentation string and added plain-text
 rendering for the script ell symbol used in the Hilbert-space name. The previous
 216-space checkpoint passed both the Checks and Pages workflows.
 
+## Erdős space and Tychonoff’s corkscrew integrated locally
+
+Both spaces passed independent review of their exact constructions, proofs and
+prose. Erdős space uses the norm topology on rational-coordinate square-summable
+sequences. Its non-zero-dimensionality proof constructs a boundary point using
+minimal dyadic coordinate increments. A separate rational-coordinate diagonal
+shows that no countable family of compact subsets covers it.
+
+The corkscrew uses the two-ended quotient of integer-indexed deleted planks,
+with alternating edge identifications. Each plank remains closed and embedded.
+This proves four negative values contrary to the book’s chart: countable
+compactness, sequential compactness, weak countable compactness and countable
+paracompactness. Independent inspection confirmed all four printed positive
+marks. The imported chart is preserved; four pins and a source erratum record
+the discrepancy, bringing the total to 76.
+
+Two further metric theorems identify the exact Fréchet weighted sum with the
+countable product topology and the book’s compressed real metric with the usual
+real topology. The latter metric is incomplete, as its isometric image is the
+open interval, while its topology is completely metrizable. No new property or
+duplicate space is introduced for these metric presentations.
+
+The local grid has 223 spaces and 775 theorems: 12,711 main cells, with 6,211 true,
+6,430 false, 63 independent and seven explained open. These additions are under
+integration checks; the last fully verified and pushed checkpoint has 221 spaces.
+
 ## Active parcels
 
-- Erdős space (S000142), with its exact rational-coordinate Hilbert-space model.
-- Tychonoff’s corkscrew (S000088), beginning reusable plank-gluing theory.
-- The remaining metric constructions in book Example 134.
+- The deleted Tychonoff corkscrew (S000089).
+- The special and generic Luzin subsets (S000147–S000148), with distinct source
+  constructions and CH existence proofs.
+- The general Cauchy completion in book Example 137.
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

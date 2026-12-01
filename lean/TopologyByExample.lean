@@ -413,3 +413,14 @@ public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.Helly
 
 public import TopologyByExample.Theorems.BoundedMetrics
+
+public import TopologyByExample.Spaces.ErdosSpace
+public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosSigmaCompact
+public import TopologyByExample.Spaces.ErdosCardinality
+public import TopologyByExample.Spaces.ErdosProperties
+public import TopologyByExample.Spaces.TychonoffCorkscrew
+public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesProperties
+public import TopologyByExample.Theorems.FrechetProductMetric
+public import TopologyByExample.Theorems.CompressedRealMetric

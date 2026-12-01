@@ -1175,3 +1175,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 `Spaces/IrrationalCoordinate{Plane,Arcs,Category,Properties}.lean` treat both
 subspaces in book Example 33. `Theorems/BoundedMetrics.lean` constructs the
 fractional and truncated metrics and proves equality of their topologies.
+
+`Spaces/Erdos{Space,Clopen,SigmaCompact,Cardinality,Properties}.lean` treats the
+rational-coordinate norm subspace of real Hilbert space.
+`Theorems/DoubleJones{,Properties}.lean` constructs the two-ended glued space;
+`Spaces/TychonoffCorkscrew.lean` specialises it to deleted planks.
+`Theorems/FrechetProductMetric.lean` and `CompressedRealMetric.lean` identify
+the remaining displayed metrics in book Example 134 with their topologies.

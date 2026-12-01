@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 221 spaces, including weak Hilbert space, Helly space,
-Cohen’s modified plank and both special subsets of the plane in book Example 33;
+Full-inventory work in progress: 223 spaces, now including Erdős space and
+Tychonoff’s corkscrew;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
