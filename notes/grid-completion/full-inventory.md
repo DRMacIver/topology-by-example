@@ -960,5 +960,21 @@ seven explained open cells. Independent review, clean build, lint, 664 Python
 tests, generator checks and the strict site build passed. The original subset and its complement are the two remaining members
 of the fourteen-set collection needing integration.
 
+## Original fourteen-set subset and complement
+
+The final two subsets are integrated locally after independent mathematical and
+prose review and a successful scratch generated Lean check. All fourteen members
+of the closure–complement collection now have exact subspace definitions or
+proved homeomorphisms to canonical spaces. The original set is sigma-compact,
+not Baire and not locally connected; its complement is completely metrizable,
+not sigma-compact and not locally connected. Both have complete chart rows.
+
+The inventory is 244 spaces and 13,908 cells: 6,815 true, 7,019 false, 67 independent
+and seven explained open. All 13,901 settled entries are Lean-verified. The 78
+source-difference pins are unchanged. Validation passed: a clean 19,285-job Lean
+build with warnings treated as errors, serial lint, 664 Python tests (one optional
+clone check skipped), both generator checks, content validation and the strict
+1,589-page site build.
+
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

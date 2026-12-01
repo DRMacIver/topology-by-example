@@ -14,7 +14,7 @@ main properties resolve. The closure H∪{0} is the already identified countable
 Fort/convergent-sequence space.
 
 **Additional illustration status:** closure H=H∪{0} has now been proved in the
-unintegrated item9 module `ClosureComplementSubsets.closure_reciprocalSet`.
+integrated item9 module `ClosureComplementSubsets.closure_reciprocalSet`.
 The assertions distinguishing limit point, omega-accumulation point, and
 condensation point at0 for H∪[2,3] have not been separately formalized. Nor has
 the particular reciprocal sequence's Cauchy/nonconvergence statement yet been
@@ -92,7 +92,7 @@ subsets to a homeomorphism of ℝ has not been proved. It is not claimed in pros
 
 ## Item 9
 
-**Still incomplete:** exact original A uses Q∩[7,8), including7, and isolated
+**All fourteen subsets accounted for:** exact original A uses Q∩[7,8), including7, and isolated
 point4½. The page image and Figure 12 were checked directly; the rational endpoint is included.
 
 The fourteen-set theorem is integrated locally. `ClosureComplementSubsets`
@@ -127,9 +127,32 @@ gaps and six other open intervals or rays. These two accounts passed independent
 mathematical review, a clean build, lint, full Python tests, generator checks
 and the strict site build.
 
-Only the original set and its complement remain among the fourteen subsets.
-Their obstructions are listed in the session handoff. Never infer identification
-merely from coinciding profiles.
+The original set and its complement are now integrated locally, each with all 57
+properties. Independent review checked their exact carriers, the open rational
+subspace obstruction in A, and the complementary reciprocal-gap sequence at zero.
+The scratch generated content check compiled with warnings treated as errors.
+
+Writing c for closure and i for interior, with words applied from right to left,
+the complete account is:
+
+| Subset | Canonical space or identifying result |
+| --- | --- |
+| A | fourteen-set-original |
+| cA | closure-fourteen-set-example |
+| iA | three-real-lines / interior |
+| ciA | two-closed-intervals / closure-interior |
+| icA | three-real-lines / interior-closure |
+| cicA | three-closed-intervals / closure-interior-closure |
+| iciA | punctured-open-interval / interior-closed-interior |
+| complement of A | fourteen-set-complement |
+| complement of cA | real-line-times-naturals / complement-fourteen-set-closure |
+| complement of iA | two-closed-rays-interval-and-point / real-subset |
+| complement of ciA | three-real-lines / complement-closed-interior |
+| complement of icA | two-closed-rays-and-two-intervals / real-subset |
+| complement of cicA | four-real-lines / complement-closed-interior-closure |
+| complement of iciA | two-closed-rays-and-interval / real-subset |
+
+These identifications use explicit homeomorphisms, not matching property profiles.
 
 ## Item 10
 

@@ -10,7 +10,7 @@ conditions:
   lean: TopologyByExample.ClosureComplementSubsets.nonempty_original
 lean:
   type: TopologyByExample.ClosureComplementSubsets.OriginalSpace
-  module: TopologyByExample.Wip.ClosureComplementOriginal
+  module: TopologyByExample.Spaces.ClosureComplementOriginal
 references:
 - source: steen-seebach-2e
   locator: Example 32, item 9, pp. 61–62, Figure 12

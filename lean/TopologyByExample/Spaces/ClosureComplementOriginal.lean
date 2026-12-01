@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Spaces.ClosureComplementSubsets
-public import TopologyByExample.Wip.ClosureComplementChart
+public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.Rationals
 public import TopologyByExample.Theorems.Connectedness
 

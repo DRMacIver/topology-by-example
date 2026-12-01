@@ -42,7 +42,10 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.ClosureComplementChart
 public import TopologyByExample.Spaces.ClosureComplementClosure
+public import TopologyByExample.Spaces.ClosureComplementComplement
+public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
@@ -1766,6 +1769,10 @@ noncomputable example : TopologicalSpace TopologyByExample.FortissimoSierpinski 
 noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo ℝ) := inferInstance
 -- four-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ (ℝ ⊕ ℝ)) := inferInstance
+-- fourteen-set-complement
+noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace := inferInstance
+-- fourteen-set-original
+noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace := inferInstance
 -- franklin-rajagopalan-initial
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalanInitial := inferInstance
 -- franklin-rajagopalan-initial-plus-naturals
@@ -11393,6 +11400,51 @@ example : ¬(SequentialSpace TopologyByExample.FortissimoSierpinski) :=
 -- fortissimo-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option Cardinal.mk_real
+-- fourteen-set-complement: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ClosureComplementSubsets.ComplementSpace = Cardinal.continuum :=
+    TopologyByExample.ClosureComplementSubsets.cardinality_complement
+-- fourteen-set-complement: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
+    TopologyByExample.ClosureComplementSubsets.completelyMetrizable_complement
+-- fourteen-set-complement: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_preconnected_complement
+-- fourteen-set-complement: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_locallyConnected_complement
+-- fourteen-set-complement: second-countable = true
+example : SecondCountableTopology TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
+    TopologyByExample.ClosureComplementSubsets.secondCountable_complement
+-- fourteen-set-complement: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_sigmaCompact_complement
+-- fourteen-set-complement: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosureComplementSubsets.ComplementSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_complement
+-- fourteen-set-original: baire = false
+example : ¬(BaireSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_baire_original
+-- fourteen-set-original: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ClosureComplementSubsets.OriginalSpace = Cardinal.continuum :=
+    TopologyByExample.ClosureComplementSubsets.cardinality_original
+-- fourteen-set-original: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_preconnected_original
+-- fourteen-set-original: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.hasIsolatedPoint_original
+-- fourteen-set-original: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_locallyConnected_original
+-- fourteen-set-original: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.metrizable_original
+-- fourteen-set-original: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.sigmaCompact_original
+-- fourteen-set-original: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosureComplementSubsets.OriginalSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_original
 -- franklin-rajagopalan-initial: countable-extent = true
 example : ∀ s : Set TopologyByExample.FranklinRajagopalanInitial, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.FranklinRajagopalanInitial.countableExtent
@@ -16015,6 +16067,12 @@ example : Nontrivial TopologyByExample.FiniteSupportOrdinalPower.Space :=
 -- Condition nonempty of fortissimo-sierpinski
 example : Nonempty TopologyByExample.FortissimoSierpinski :=
     inferInstance
+-- Condition nonempty of fourteen-set-complement
+example : Nonempty TopologyByExample.ClosureComplementSubsets.ComplementSpace :=
+    TopologyByExample.ClosureComplementSubsets.nonempty_complement
+-- Condition nonempty of fourteen-set-original
+example : Nonempty TopologyByExample.ClosureComplementSubsets.OriginalSpace :=
+    TopologyByExample.ClosureComplementSubsets.nonempty_original
 -- Condition nonempty of franklin-rajagopalan-initial
 example : Nonempty TopologyByExample.FranklinRajagopalanInitial :=
     ⟨TopologyByExample.FranklinRajagopalanInitial.natPoint 0⟩
