@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MisraAllPairs.Limit
-  module: TopologyByExample.Wip.MisraLimitColour
+  module: TopologyByExample.Wip.MisraLimitRegularOpen
 references:
 - source: misra-1972
   locator: Example 5.3 and Theorem 5.4, pp. 358–360
