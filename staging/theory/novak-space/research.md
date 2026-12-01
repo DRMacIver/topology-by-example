@@ -65,15 +65,47 @@ encoding, the closed-preimage density argument, both cases of the split, and
 pairwise disjointness at nonconsecutive indices. No new canonical values are
 claimed; these modules remain outside the library root pending integration.
 
-## Required next proofs
+## Actual carrier and square obstruction
 
-1. Remove a countable subset and the principal ultrafilters from its closure
-   without changing the two-to-the-continuum cardinality just proved.
-2. Enumerate all countably infinite subsets with two-to-the-continuum many
-   stages and apply the verified recursion to these accumulation sets and the
-   adjacent-integer involution.
-3. Establish countable compactness of the resulting subspace and the source's
-   closed discrete graph in its square, then settle the complete chart row.
+`NovakAccumulation` proves the full cardinality of each eligible set: the
+closure of a countably infinite subset minus that subset and the principal
+ultrafilters. It also proves that the family of all countably infinite subsets
+has cardinality two to the continuum. For the upper bound, choose a listing
+of each subset; distinct subsets have distinct listings, and the cardinality
+of the sequence space is computed explicitly. For the lower bound, adjoin one
+nonprincipal ultrafilter to the principal set. This gives a bijective enumeration
+by the initial ordinal, without repetitions.
+
+`NovakSpace` applies the verified recursion to the eligible sets and the actual
+adjacent-integer involution. Its carrier is precisely the principal set union
+the selected range, with the subspace topology. It proves the selected range
+has full cardinality, contains no principal point, and is disjoint from its
+involution image. Every countably infinite ambient subset has a new closure
+point in the selected range. Taking a countably infinite subset of an arbitrary
+infinite set then establishes countable compactness of the carrier.
+
+`NovakSquare` proves that the involution graph restricted to the square is
+closed and its first-coordinate image is exactly the principal set. Were the
+square countably compact, this image would be countably compact too; the dense
+embedding of discrete N identifies its induced topology and yields a
+contradiction. This verifies the source's square obstruction for the actual
+constructed carrier.
+
+The endpoint build passed with warnings treated as errors (6,676 jobs).
+A separate mathematical review checked the countable-deletion inequality,
+nonprincipal-point encoding of the family lower bound, absence of repetitions
+in the enumeration, the accumulation point's inequality to every point of its
+enumerated set, and both inclusions in the graph image identity. No regularity
+of two to the continuum is assumed. These remain Wip modules, not canonical
+content; no new grid row has yet been published.
+
+## Required next work
+
+Complete the grid properties for the constructed carrier, including the
+source-unspecified normality, complete normality, local compactness and
+scatteredness entries. Prepare the space and result pages, independently check
+their exposition, run the actual generated Lean check on the staged content,
+then integrate and run the full repository checkpoint checks.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae
 40 (1953), 106–112, DOI 10.4064/fm-40-1-106-112), but its proof has not yet been

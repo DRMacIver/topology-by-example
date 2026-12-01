@@ -26,8 +26,8 @@ has a verified CH paracompactness theorem; seven ZFC normality and covering ques
 are recorded explicitly, distinguishing the literature problem from the weaker questions
 whose answers were not found in the search. Missing source
 spaces remain to be integrated. Novak construction work has begun: the general
-involution-avoiding recursion, fixed-point-free extension and infinite closed-set
-cardinality theorem are proved in Wip; assembling the actual space remains (see
+actual carrier, countable compactness and failure of countable compactness of
+its square are proved in Wip; its full property row and integration remain (see
 `staging/theory/novak-space/research.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
