@@ -254,7 +254,9 @@ def render_rules(c, ids):
                              lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
             conclusion = lines[offset+1].strip().removesuffix(' :=')
             proof = lines[offset+2].strip()
-            out += [f'private abbrev {rule_name(tid,index > 0)} :=',
+            out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
+                    '@[nolint unusedArguments]',
+                    f'private abbrev {rule_name(tid,index > 0)} :=',
                     f'  fun {binders} ↦ ({proof} : {conclusion})']
             index += 1
         out.append('')

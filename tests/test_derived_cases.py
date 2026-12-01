@@ -74,7 +74,7 @@ def test_branch_proofs_generated_and_rendered(conditional_sum, tmp_path):
     assert 'Toy.decl' in text and 'clear * -' in text
     result = build_site(tmp_path / 'site', conditional_sum, SiteConfig(strict=True), with_sources=False)
     html = (result.out / 'spaces/pair.html').read_text()
-    assert 'Independent of ZFC. Its value follows from theorems in each case:' in html
+    assert 'Independent of ZFC. Its value in each case:' in html
     assert 'conditional-proof' in html and 'sum-beta' in html
     assert 'spaces/s001.html#p-beta' in html
     assert 'Not yet settled' not in html

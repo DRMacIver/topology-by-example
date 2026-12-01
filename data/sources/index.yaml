@@ -326,3 +326,18 @@
     Easton's realization theorem for monotone cardinal functions on regular
     cardinals satisfying the cofinality constraint. Used only for that ordinary
     theorem, not the additional preservation results concerning large cardinals.
+
+- id: heath-michael-1971
+  kind: reference
+  authors: [Robert W. Heath, Ernest A. Michael]
+  title: A property of the Sorgenfrey line
+  year: 1971
+  journal: Compositio Mathematica
+  volume: 23
+  number: 2
+  pages: 185–188
+  url: https://www.numdam.org/item/CM_1971__23_2_185_0/
+  notes: >-
+    The publisher archive was consulted directly. Lemma 2.3 on pp. 186–187
+    supplies the finite-product argument used for closed G-delta subsets of
+    the Sorgenfrey plane.

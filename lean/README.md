@@ -1126,3 +1126,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/PlankDiscreteEdges.lean` and
   `MichaelProductDiscreteGraph.lean`: closed discrete edges and an injective
   binary Engel subgraph, completing the countable-extent obstructions.
+- `TopologyByExample/Theorems/PerfectSecondCountableProduct.lean` and
+  `SorgenfreyPerfectPlane.lean`: every closed subset of the Sorgenfrey plane
+  is G-delta, hence the plane is countably metacompact.

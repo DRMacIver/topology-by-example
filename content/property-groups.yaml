@@ -17,7 +17,7 @@
   diagram: countability-and-compactness
   name: Further compactness and covering properties
   properties: [limit-point-compact, pseudocompact, locally-relatively-compact, sigma-locally-compact,
-               paracompact, countably-paracompact, countable-extent, metacompact]
+               paracompact, countably-paracompact, metacompact]
 - id: category-and-completeness
   diagram: countability-and-compactness
   name: Category and completeness

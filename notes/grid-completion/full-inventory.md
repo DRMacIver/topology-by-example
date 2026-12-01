@@ -45,11 +45,13 @@ before its existing-row coverage is ready.
 ## Auditable inventories
 
 `book-column-coverage.csv` accounts for each of the 61 chart columns in source
-order: 43 existing main definitions, five conjunctions, countability currently
-secondary, and twelve missing definitions. Expressions include `book_bundles`
-from canonical records; in particular semiregularity and extremal disconnectedness
-require T2 when interpreting the book. This inventory records definition coverage,
-not completed proof coverage on all rows.
+order. All have canonical definitions, using 57 distinct properties and their
+conjunctions. Of those properties, 56 are main; countable metacompactness is the
+only remaining secondary property awaiting complete current-row coverage.
+Expressions include `book_bundles` from canonical records; in particular
+semiregularity and extremal disconnectedness require T2 when interpreting the
+book. This inventory records definition coverage, not completed proof coverage
+on all source spaces.
 
 `source-space-worklist.csv` is the initial snapshot of `remaining --all --format
 json`, including existing, staged and missing source records. Counts in its last
@@ -655,11 +657,42 @@ All five modules and ten records passed independent mathematical and prose
 review, the integrated warning-free Lean build, content validation and 119
 content, source-data and conditional-case tests.
 
+## Chart-scope audit
+
+A direct comparison against the imported chart definitions confirms exactly
+61 column identifiers, with no missing or extra inventory rows. Their expressions
+use 57 canonical properties. Countable extent is defined in the book but is not
+a chart column, so it remains secondary: its new proofs and general criteria
+are retained as auxiliary knowledge. This corrects its provisional promotion
+above without expanding the requested grid vocabulary. The current grid has
+56 main and 22 secondary properties; completing countable metacompactness will
+bring all 57 chart properties into the main grid.
+
+## Sorgenfrey plane and checkpoint verification
+
+The Sorgenfrey plane is countably metacompact. Its closed sets are countable
+intersections of open sets. Each open set is the union of its interiors in
+the two mixed product topologies and countably many closed remainder pieces;
+the mixed interiors are F-sigma by the second-countable product lemma. The general
+closed-G-delta product lemma and the specialized plane proof are formalized.
+The exposition and the Heath–Michael reference were independently checked.
+
+The clean library build completed 19,093 jobs, and environment lint passed.
+Generated conditional-rule wrappers retain uniform binders; a local
+`unusedArguments` exemption covers topology instances unused in cardinality
+proofs. Both generators, content validation and the strict 1,426-page site
+build passed. Site tests now account for the promoted cardinality group and
+check visible source-comparison prose without rejecting declaration filenames.
+The final full Python suite passed all 654 tests in 184.93 seconds.
+
 ## Active parcels
 
-- Remaining cardinality values and conditional cardinality cases.
-- Metacompactness and countable metacompactness criteria and gaps.
-- Arc joining, modified planes, ordered spaces and manifolds.
+- Countable metacompactness: the radial-plane negative proof has passed independent
+  review; Ellentuck remains under investigation.
+- Missing source spaces: the continuum cube and cofinite right-ray topology on
+  $\omega_1+1$ have passed independent review. Cube products and Gustin's space
+  are being prepared.
+- Full verification and source-coverage accounting accompany each integration.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

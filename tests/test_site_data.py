@@ -137,7 +137,7 @@ def test_properties_index_diagram(built, content):
     lists the implications between properties of different diagrams."""
     page = (built.out / "properties" / "index.html").read_text(encoding="utf-8")
     svgs = re.findall(r'<svg class="dag-svg" id="dag-properties-([a-z0-9-]+)".*?</svg>', page, re.S)
-    assert svgs == ["countability-and-compactness", "separation", "connectedness"]
+    assert svgs == ["countability-and-compactness", "separation", "connectedness", "cardinality"]
     ov = built.site.property_overview("../")
     main = [p for _, ps in built.site.property_groups for p in ps]
     assert sorted(p for d in ov.diagrams for p in d.properties) == sorted(main)
@@ -268,7 +268,10 @@ def test_facts_section_follows_the_scope_rule(built):
         assert _facts_listed(html) == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
     ordinal_facts = _facts_listed(space_html(built, "discrete-ordinal-limit-successors"))
-    assert {"cardinality-c", "cardinality-less-than-c"} <= set(ordinal_facts)
+    # Cardinality properties now belong to the main grid, rather than auxiliary Facts.
+    assert not {"cardinality-c", "cardinality-less-than-c"} & set(ordinal_facts)
+    ordinal = space_html(built, "discrete-ordinal-limit-successors")
+    assert all(f'id="p-{p}"' in ordinal for p in ("cardinality-c", "cardinality-less-than-c"))
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     assert "complete-linearly-orderable" in _facts_listed(lex)
     assert "compact" not in _facts_listed(lex)  # a main property (of a published study), not a fact
@@ -542,9 +545,9 @@ def test_no_source_comparison_outside_errata(built):
     pages = [built.out / "index.html", built.out / "grid.html"]
     pages += sorted((built.out / "spaces").glob("*.html")) + sorted((built.out / "properties").glob("*.html"))
     for p in pages:
-        html = p.read_text(encoding="utf-8")
+        text = html_lib.unescape(re.sub(r"<[^>]+>", "", p.read_text(encoding="utf-8")))
         for marker in ("What the sources say", "Chart", "disagree", "≠", "deduced", "π-Base:"):
-            assert marker not in html, (p.name, marker)
+            assert marker not in text, (p.name, marker)
 
 
 def test_general_theorems_and_conditions_on_pages(built):
@@ -700,11 +703,11 @@ def test_grid_columns_are_grouped_by_study(built):
     assert [g.id for g, _ in groups] == [
         "countability-and-compactness", "separation", "connectedness", "further-separation",
         "further-countability", "further-compactness", "category-and-completeness",
-        "arc-connectedness", "extreme-connectedness"]
+        "arc-connectedness", "extreme-connectedness", "cardinality"]
     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "8", "7", "4", "3", "8", "2", "2", "9", "3"]
+        "11", "8", "7", "4", "3", "7", "2", "2", "9", "3"]
 
 
 def test_bibliography_states_each_year_once(built):
