@@ -106,6 +106,16 @@ The separate mathematical review checked that the extracted subsequence is injec
 
 The separate mathematical review checked closedness and disjointness of both lattices, the unboundedness needed to obtain a genuinely nonreal hull point, and the separate use of disjointness from ℕ to retain it in Λ. The argument uses compactness only for bounded closed real intervals; it never treats the dense real subspace as closed. Both modules pass targeted builds with `--wfail`, environment lint and standard-axiom checks. Countable metacompactness is the sole remaining question from the original profile queue. The full database integration and verification gates remain pending.
 
+## Countable-metacompactness research and covering checkpoint
+
+A fresh search did not establish the value for Λ. In particular, no inference from pseudocompactness and countable metacompactness to countable compactness is being used. Gillman–Jerison §6P does not state the missing covering property. The research route below is conditional and does not settle the cell.
+
+Nyikos, *Antidiamond and anti-PFA axioms and topological applications*, incomplete preliminary draft, p. 7 ([author-hosted PDF](https://people.math.sc.edu/nyikos/A.pdf)), records countable metacompactness for a T₁ space covered by countably many closed countably compact subspaces. `Wip/ClosedCountablyCompactCover.lean` now proves this covering lemma directly, without a separation hypothesis. Given a countable open cover, choose finitely many members covering each closed countably compact set Fₙ. At stage n, subtract all earlier Fₖ from those selected open sets. A point is covered at its first stage; once it belongs to Fₙ it occurs only at the finitely many earlier stages, each with finitely many selected sets.
+
+The separate mathematical review checked that the cover by Fₙ need not be increasing, that the earlier union is finite and closed, and that point finiteness survives passing from indexed open sets to their image as a set of open sets. No normality or closed shrinking of the original cover is assumed. The module passes its targeted build with `--wfail`, environment lint and standard-axiom checks.
+
+A potential application is the closed retained remainder together with compact interval images covering the real subspace. The necessary countable compactness of the retained remainder is **not proved or asserted**. The next research/proof task is to investigate closures of countable subsets of that remainder near the deleted natural-number remainder. If this route fails, return to the covering question rather than assigning a guessed value. The database entry remains pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
