@@ -86,6 +86,44 @@ for every closed totally disconnected F in the plane, its complement is
 preconnected. Proving that target finishes the connectedness reduction; the
 current lemmas alone do not prove connectedness of the carrier.
 
+## Compact separation ingredient and rectangle route
+
+`Wip/PlaneSeparation.lean` proves a general Urysohn refinement. In a normal
+Hausdorff space, for disjoint closed sets A,B and a compact totally disconnected
+set K, there is a continuous real function equal to zero on A, one on B,
+and taking only zero or one on K. Indeed the compact Hausdorff subspace K is
+zero-dimensional. Choose a relatively clopen C containing A intersect K and
+avoiding B intersect K. The ambient closed sets A union C and B union
+(K minus C) are disjoint, so Urysohn's lemma applies. The signed version
+is minus one on A, one on B, and nowhere zero on K.
+
+Both lemmas pass the endpoint build with warnings treated as errors
+(3,640 jobs). Separate review checked compact-subspace instances, ambient
+closedness of the clopen pieces, all four disjointness cases, and the signed
+rescaling. They do not assert the planar non-separation theorem.
+
+The next proof route is a rectangle argument, still to be formalised:
+
+1. Given a closed separator F, choose a nontrivial open separation U,V of
+   its complement. Distances to the closed complements of U,V provide a
+   continuous real function whose zero set is F and whose signs differ on U,V.
+2. Join a point of U to a point of V by a straight segment and thicken it to
+   a sufficiently thin affine rectangle. The two end edges lie in U,V.
+3. The intersection of F with the closed rectangle is compact and totally
+   disconnected. Apply the proved signed separation lemma to the other two
+   edges, producing a second continuous function nonzero on this intersection.
+4. The two functions have opposite signs on the two pairs of opposite edges
+   but no common zero. A two-dimensional intermediate value (Poincare–Miranda)
+   theorem would contradict this.
+
+No suitable rectangle theorem was found in the pinned library in the searches
+performed. Its proof is the next target, not an assumed lemma. The library's
+continuous complex logarithm on an open simply connected domain
+(`Complex.exists_continuousOn_eqOn_exp_comp`, applied to the whole rectangle
+subtype) and its circle covering machinery offer a possible proof route via
+the boundary; this still needs implementation and checking. The rectangle
+geometry and the signed-distance zero-set identity also remain to be proved.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an
