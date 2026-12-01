@@ -14923,36 +14923,58 @@ example : Nonempty TopologyByExample.WheelDetachedSpokes :=
 -- Condition nonempty of wheel-without-hub
 example : Nonempty TopologyByExample.WheelWithoutHub :=
     inferInstance
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk X < Cardinal.continuum))
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.countable-implies-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] [Countable X] ↦ (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk X < Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.one-point-compactification-cardinality-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.onePoint h1 : Cardinal.mk (OnePoint X) = Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.one-point-compactification-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.onePoint_less h1 : Cardinal.mk (OnePoint X) < Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.continuum) (h2 : Cardinal.mk Y = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.prod h1 h2 : Cardinal.mk (X × Y) = Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-c-left-smaller-other» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] ↦ (TopologyByExample.ExactCardinalityTransfers.prod_left_less : ((Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk Y < Cardinal.continuum) → (Cardinal.mk (X × Y) = Cardinal.continuum)))
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-less-than-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.prod_less h1 h2 : Cardinal.mk (X × Y) < Cardinal.continuum)
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.sum-cardinality-c-left-smaller-other» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.ExactCardinalityTransfers.sum_left_less : ((Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk Y < Cardinal.continuum) → (Cardinal.mk (X ⊕ Y) = Cardinal.continuum)))
 
+-- Keep the uniform checked rule signature, including topology instances.
+@[nolint unusedArguments]
 private abbrev «conditional_rule.sum-cardinality-less-than-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.sum_less h1 h2 : Cardinal.mk (X ⊕ Y) < Cardinal.continuum)
 
