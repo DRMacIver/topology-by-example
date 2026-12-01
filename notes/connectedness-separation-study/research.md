@@ -1615,5 +1615,35 @@ the strict site builds 1,680 pages. The refreshed certificate components are
 still checking; the previous checked numerical bounds remain 371–1,082 until
 the new certificates pass.
 
+## Checked fibre bounds and the next dispersion-point target
+
+All three `bundle-fibre` modules pass, including the combined classification
+and its axiom checks. The kernel-checked bounds are now **372–1,082**.
+
+A primary-source lead is David S. Lipham,
+[Dispersion points and rational curves](https://arxiv.org/abs/1904.04463),
+Example 1: a completely metrizable connected set with a dispersion point.
+Its construction and Claims 1–2 were inspected, together with the Gδ argument
+at the end of Example 1. It uses repeated compact separators in a Cantor
+product. None of this source's claims has been added as a verified witness.
+
+A possible alternative can build on the existing dyadic Erdős space. The new
+`Wip/CompleteErdosBoundedClopen.lean` proves that no clopen neighbourhood of zero
+is bounded. It extends the earlier unit-ball proof: bounded partial sums converge,
+so the chosen coordinate increments tend to zero. Eventually each increment is
+smaller than the maximal allowed dyadic value; doubling then leaves the chosen
+clopen set, while the resulting points converge to the same limit as the points
+inside it. This contradicts closedness of the set and its complement. The module
+builds with `--wfail`, and its theorem has only standard axioms.
+
+The remaining proposed steps are to extend this obstruction to every nonempty
+clopen set (using finite-coordinate approximation and tail embeddings), then
+construct and verify a complete metrizable one-point extension whose new-point
+neighbourhoods contain complements of bounded sets. Such an extension would be
+connected if every nonempty clopen subset of the original space is unbounded.
+These steps are a proof plan, not established claims about a new space. The
+original space's total disconnectedness would then supply the dispersion-point
+property. Main remains clean at the integrated 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
