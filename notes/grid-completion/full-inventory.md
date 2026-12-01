@@ -9,6 +9,8 @@ represented in the pinned π-Base and second-edition Steen–Seebach layers.
 Five bundled separation columns may be conjunctions of canonical properties.
 Include countability and the other three cardinality predicates, without requiring
 a general cardinal-invariants framework. Additional π-Base properties are excluded.
+The owner reaffirmed this boundary on 2026-12-01: finish analysing the book
+properties before selecting a later subset of π-Base-only properties.
 Family and homeomorphism identifications require explicit coverage accounting;
 generic book constructions must be accounted for rather than silently omitted.
 
@@ -156,7 +158,7 @@ All these parcels received independent mathematical review.
 
 The published countability checkpoint is 4e0b4a8: all 639 tests, clean Lean build,
 lint, generators, content validation and strict site build passed locally. Pages
-CI passed; Checks CI is still being monitored.
+and Checks CI both passed.
 
 ## Active parcels
 

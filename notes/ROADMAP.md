@@ -6,7 +6,7 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 191 spaces after splitting source representatives;
+Full-inventory work in progress: 193 spaces after splitting source representatives;
 45 main and 33 secondary properties. Countability is now main and settled on every
 row; all remaining chart definitions and their initial theory are integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
@@ -42,7 +42,9 @@ on the union of the existing spaces, Steen–Seebach examples and the pinned π-
 spaces. The former 44-property first pass below is historical scope, not the
 completion target. Include the nine deferred topological properties and all four
 cardinality predicates; bundled separation columns may be explicit conjunctions.
-Additional π-Base properties are outside this goal. See
+Additional π-Base properties are outside this goal. The owner reaffirmed on
+2026-12-01 that these wait until the book properties are in place and fully
+analysed; a later phase may select a large subset rather than all of them. See
 `notes/grid-completion/full-inventory.md` for the current execution record.
 
 
@@ -55,11 +57,9 @@ hand-back summary). Batches 1–3 and the property phase are integrated (status 
 
 Governing decisions (details in `docs/agents/design.md`):
 
-- **The property set of this pass** is the book's chart properties: 44 main properties (plan §1). Deliberately
-  deferred: the bundled duplicates (the book's T₃–T₆ with T₁ built in), the cardinality classes (left for the cardinal
-  invariants), and a second tier of nine chart columns needing new definitions or hard cells everywhere (metacompact,
-  countably metacompact, fully normal, fully T₄, arc connected, locally arc connected, biconnected, has a dispersion
-  point, σ-locally finite base).
+- **The property set of this pass** covers all 61 book chart columns, including the cardinality
+  predicates and the nine previously deferred topological properties. Bundled separation columns
+  may be explicit conjunctions. The original 44-property scope in plan §1 is superseded.
 - **Families**: one page per family, one grid row per member; only enough of the parameter range to populate each
   distinct row (a sufficient hypothesis per member, not a classification of the parameters).
 - **Homeomorphic spaces share one row and page**, even when the homeomorphism is unproved; a notable special case of
@@ -194,7 +194,7 @@ none is planned.
 
 ## 6. Later, not scheduled
 
-- **The remaining properties**: the second tier above; the cardinality classes; then the roughly 175 π-Base
+- **Additional π-Base properties**, after the book columns are fully analysed: select from the roughly 175 π-Base
   properties outside the book's charts (selection games, homotopy and manifold properties, k-spaces and networks,
   the fixed point property, functional-analytic compacta, the fine structure of convergence, non-Hausdorff order
   theory). The grid rule applies to each: a new main property is settled on every space.
