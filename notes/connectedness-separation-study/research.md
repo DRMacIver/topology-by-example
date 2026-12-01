@@ -1066,5 +1066,38 @@ neither capped nor at a fixed point. Tangora adds construction witnesses without
 adding a full study pattern. The previous full certificates remain a checkpoint;
 the new inventory is not itself a new Lean certificate.
 
+## Further witnesses and point attachment
+
+A three-round heuristic search after Tangora reached its 3,000-signature cap
+in round two (43,657 evaluations). It found one additional full pattern,
+`1111010000000000000000000000`, witnessed by the product of Hewitt's condensed
+corkscrew with the product of the Alexandroff square and the disjoint sum of
+Mysior's space and the continuum power of the discrete naturals. This recipe is
+saved in `depth-two-witnesses.txt`. Its individual 28-property row, existence
+and standard-axiom audits pass Lean without warnings in `NewProductWitness.lean`.
+The search inventory has 368 verified and 369 source-supported patterns, with
+210 canonical and 181 source-supported unresolved triples. The earlier combined
+numerical certificate still states 367–1,206; it has not yet been regenerated.
+A single-witness generator warning was fixed by marking its constant lookup
+argument unused, with a regression assertion.
+
+`Wip/PointAttachment.lean` defines the subspace of `X × Prop` consisting of the
+old copy `X × {False}` and the new point `(p, True)`, with the Sierpiński topology
+on `Prop`. It proves connectedness preservation, failure of T₁ separation, a
+continuous retraction to `X`, and preservation of a dispersion point when the
+base is T₁. The punctured attachment is separated into the new open singleton
+and the old punctured space. Independent mathematical review approved the
+construction and assumptions, including the singleton-base case.
+
+`Wip/AttachedDispersionFan.lean` applies this to the Knaster–Kuratowski apex.
+Lean proves that the attachment has a dispersion point, is not T₁, is not
+path connected, and is not strongly connected. The two modules build with
+`--wfail`. These supply witnesses for several frontier triples, but are not yet
+included in canonical counts: the full space grid, exposition and integration
+remain to be completed. No claim of novelty is made.
+
+Main has advanced to `0f7e9a0`, integrating Bing and Michael spaces. This is the
+next integration checkpoint; the other worktree's uncommitted work is untouched.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

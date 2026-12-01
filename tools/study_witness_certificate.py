@@ -125,8 +125,9 @@ def counting_declarations(witnesses, n):
             f"else {lookup(values[half:], offset + half)})"
         )
 
+    index_name = "_i" if m == 1 else "i"
     lines += [
-        f"def witnessWord (i : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
+        f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
         f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
         f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
         "theorem witnessWord_strictMono : StrictMono witnessWord :=",

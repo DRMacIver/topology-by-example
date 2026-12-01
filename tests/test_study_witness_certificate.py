@@ -69,4 +69,5 @@ def test_row_mode_preserves_nonpalindromic_bit_order():
     assert "fun i ↦ (3 : Nat).testBit i.val" in source
     assert "theorem existsRow0" in source
     assert "theorem lower_bound : 1 ≤ realisedRows.ncard" in source
+    assert "def witnessWord (_i : Fin 1) : Nat := 3" in source
     assert "decide_eq_false_iff_not" in source
