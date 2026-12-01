@@ -297,3 +297,17 @@
     copyright Steven Clontz and James Dabbs, licensed under CC BY 4.0 (see
     data/sources/pi-base/NOTICE.md). Unlike the books, its text may be
     reproduced with attribution.
+
+- id: plewik-completely-ramsey-1987
+  kind: reference
+  authors: [Szymon Plewik]
+  title: On completely Ramsey sets
+  edition: null
+  year: 1987
+  publisher: null
+  isbn: null
+  doi: 10.4064/fm-127-2-127-132
+  notes: >-
+    Fundamenta Mathematicae 127 (2), 127–132. The topology is described on
+    pp. 127–128; Proposition 4 on p. 132 proves nonnormality using a closed
+    separable subspace. Publication year follows the publisher's catalogue.

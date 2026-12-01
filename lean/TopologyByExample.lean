@@ -282,3 +282,9 @@ public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.DenseTraceBiconnected
+public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
+public import TopologyByExample.Spaces.EllentuckCompactness
+public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.EllentuckBaire
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne

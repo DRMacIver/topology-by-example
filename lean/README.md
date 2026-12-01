@@ -1000,3 +1000,17 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   retopologized real and ordinal carriers and exact cardinalities of two squares.
 - `TopologyByExample/Theorems/DenseTraceBiconnected.lean`: connected open intervals
   in dense-trace refinements of the real line, obstructing biconnectedness.
+- `TopologyByExample/Spaces/Ellentuck.lean`: infinite subsets of the natural numbers,
+  with equivalent finite-stem and initial-segment bases, first countability, a clopen
+  base, no isolated points and continuum cardinality.
+- `TopologyByExample/Spaces/EllentuckAlmostDisjoint.lean`: binary branches give a
+  disjoint uncountable family of open sets.
+- `TopologyByExample/Spaces/EllentuckCompactness.lean`: compactness obstructions
+  and the unbounded continuous minimum function.
+- `TopologyByExample/Spaces/EllentuckNormality.lean`: a closed separable subspace
+  with continuum closed discrete subset excludes normality and countable paracompactness.
+- `TopologyByExample/Spaces/EllentuckBaire.lean`: increasing finite stems and
+  decreasing infinite reservoirs prove the Baire property by fusion.
+- `TopologyByExample/Spaces/LexicographicIntegerOmegaOne.lean`: integer functions
+  on the countable ordinals with lexicographic order topology; clopen cylinders,
+  paracompactness, Baire fusion, anticompactness and cardinality two to aleph-one.

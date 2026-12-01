@@ -28,7 +28,7 @@
 - id: ordered
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega,
-           lexicographic-square, lexicographic-hilbert-cube, double-arrow, strong-parallel-line, omega-one-times-successor,
+           lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
            omega-one-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one,
            right-order-topologies, closed-ray-topologies, right-order-reals-times-discrete-reals,
@@ -89,7 +89,7 @@
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane,
-           vaughan-space]
+           vaughan-space, ellentuck-topology]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,

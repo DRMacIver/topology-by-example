@@ -72,6 +72,11 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.EitherOr
+public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
+public import TopologyByExample.Spaces.EllentuckBaire
+public import TopologyByExample.Spaces.EllentuckCompactness
+public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
@@ -100,6 +105,7 @@ public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine

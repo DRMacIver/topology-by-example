@@ -59,6 +59,11 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.EitherOr
+public import TopologyByExample.Spaces.Ellentuck
+public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
+public import TopologyByExample.Spaces.EllentuckBaire
+public import TopologyByExample.Spaces.EllentuckCompactness
+public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
@@ -87,6 +92,7 @@ public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LexicographicHilbertCube
+public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
 public import TopologyByExample.Spaces.LexicographicSquare
 public import TopologyByExample.Spaces.LongCircle
 public import TopologyByExample.Spaces.LongLine
@@ -1516,6 +1522,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology 
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
+-- ellentuck-topology
+noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
 -- everywhere-doubled-line
@@ -1608,6 +1616,8 @@ noncomputable example : TopologicalSpace TopologyByExample.KnasterKuratowskiFan 
 noncomputable example : TopologicalSpace TopologyByExample.LeftRay := inferInstance
 -- lexicographic-hilbert-cube
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicHilbertCube := inferInstance
+-- lexicographic-integer-omega-one
+noncomputable example : TopologicalSpace TopologyByExample.LexicographicIntegerOmegaOne := inferInstance
 -- lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.LexicographicSquare := inferInstance
 -- line-countably-many-origins
@@ -10196,6 +10206,39 @@ example : ¬(T25Space TopologyByExample.DoubleOriginPlane) :=
 -- either-or: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.sum_bool (TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real)
+-- ellentuck-topology: baire = true
+example : BaireSpace TopologyByExample.Ellentuck :=
+    TopologyByExample.Ellentuck.instBaireSpace
+-- ellentuck-topology: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Ellentuck = Cardinal.continuum :=
+    TopologyByExample.Ellentuck.cardinality_continuum
+-- ellentuck-topology: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.Ellentuck), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.Ellentuck.not_countableChainCondition
+-- ellentuck-topology: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_countablyParacompactSpace
+-- ellentuck-topology: first-countable = true
+example : FirstCountableTopology TopologyByExample.Ellentuck :=
+    inferInstance
+-- ellentuck-topology: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_hasIsolatedPoint
+-- ellentuck-topology: normal = false
+example : ¬(NormalSpace TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_normalSpace
+-- ellentuck-topology: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_pseudocompactSpace
+-- ellentuck-topology: t1 = true
+example : T1Space TopologyByExample.Ellentuck :=
+    inferInstance
+-- ellentuck-topology: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_weaklyLocallyCompactSpace
+-- ellentuck-topology: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.Ellentuck :=
+    inferInstance
 -- empty-space: has-dispersion-point = false
 example : ¬(TopologyByExample.HasDispersionPoint Empty) :=
     TopologyByExample.not_hasDispersionPoint_of_isEmpty
@@ -10958,6 +11001,42 @@ example : LocallyConnectedSpace TopologyByExample.LexicographicHilbertCube :=
 -- lexicographic-hilbert-cube: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LexicographicHilbertCube :=
     TopologyByExample.LexicographicHilbertCube.instTotallyPathDisconnectedSpace
+-- lexicographic-integer-omega-one: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.instAnticompactSpace
+-- lexicographic-integer-omega-one: baire = true
+example : BaireSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.instBaireSpace
+-- lexicographic-integer-omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.LexicographicIntegerOmegaOne.cardinality_atMost
+-- lexicographic-integer-omega-one: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne < Cardinal.continuum) :=
+    TopologyByExample.LexicographicIntegerOmegaOne.cardinality_not_less
+-- lexicographic-integer-omega-one: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.LexicographicIntegerOmegaOne, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.LexicographicIntegerOmegaOne.closedDiscreteContinuum
+-- lexicographic-integer-omega-one: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.LexicographicIntegerOmegaOne) :=
+    TopologyByExample.LexicographicIntegerOmegaOne.not_extremallyDisconnected
+-- lexicographic-integer-omega-one: linearly-orderable = true
+example : ∃ o : LinearOrder TopologyByExample.LexicographicIntegerOmegaOne, letI := o; OrderTopology TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.linearlyOrderable
+-- lexicographic-integer-omega-one: paracompact = true
+example : ParacompactSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.instParacompactSpace
+-- lexicographic-integer-omega-one: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
+    TopologyByExample.LexicographicIntegerOmegaOne.not_perfectlyNormal
+-- lexicographic-integer-omega-one: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
+    TopologyByExample.LexicographicIntegerOmegaOne.not_scattered
+-- lexicographic-integer-omega-one: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.LexicographicIntegerOmegaOne) :=
+    TopologyByExample.LexicographicIntegerOmegaOne.not_weaklyLocallyCompact
+-- lexicographic-integer-omega-one: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.LexicographicIntegerOmegaOne :=
+    TopologyByExample.LexicographicIntegerOmegaOne.instZeroDimensionalSpace
 -- lexicographic-square: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LexicographicSquare = Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.lexicographicSquare
@@ -12950,6 +13029,12 @@ assert_standard_axioms TopologyByExample.LeftRay.instIrreducibleSpace
 -- Result left-ray-omega-one/convergence: Convergence
 noncomputable example := @TopologyByExample.LeftRay.tendsto_nhds_iff
 assert_standard_axioms TopologyByExample.LeftRay.tendsto_nhds_iff
+-- Result lexicographic-integer-omega-one/cardinality: Cardinality
+noncomputable example := @TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
+assert_standard_axioms TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
+-- Result lexicographic-integer-omega-one/continuum-cardinality: When the cardinality is continuum
+noncomputable example := @TopologyByExample.LexicographicIntegerOmegaOne.cardinality_continuum_iff
+assert_standard_axioms TopologyByExample.LexicographicIntegerOmegaOne.cardinality_continuum_iff
 -- Result lexicographic-square/joined-iff-same-first-coordinate: Paths stay in vertical segments
 noncomputable example := @TopologyByExample.LexicographicSquare.joined_iff
 assert_standard_axioms TopologyByExample.LexicographicSquare.joined_iff
@@ -13517,6 +13602,9 @@ example : Nonempty TopologyByExample.DivisorTopology :=
 -- Condition nonempty of double-origin-plane
 example : Nonempty TopologyByExample.DoubleOriginPlane :=
     inferInstance
+-- Condition nonempty of ellentuck-topology
+example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
 -- Condition nonempty of everywhere-doubled-line
 example : Nonempty TopologyByExample.EverywhereDoubledLine :=
     inferInstance
@@ -13594,6 +13682,12 @@ example : Nonempty TopologyByExample.LexicographicHilbertCube :=
     inferInstance
 -- Condition nontrivial of lexicographic-hilbert-cube
 example : Nontrivial TopologyByExample.LexicographicHilbertCube :=
+    inferInstance
+-- Condition nonempty of lexicographic-integer-omega-one
+example : Nonempty TopologyByExample.LexicographicIntegerOmegaOne :=
+    inferInstance
+-- Condition nontrivial of lexicographic-integer-omega-one
+example : Nontrivial TopologyByExample.LexicographicIntegerOmegaOne :=
     inferInstance
 -- Condition nonempty of lexicographic-square
 example : Nonempty TopologyByExample.LexicographicSquare :=

@@ -358,12 +358,24 @@ cardinality proofs cover the two unit squares and five retopologized ordinal or
 real carriers. Independent review, generated Lean, content validation and all
 22 content tests pass. Ordinal family values are stated for their witnesses.
 
+## Ellentuck and the lexicographic integer power
+
+The Ellentuck topology (S000223) and the lexicographic integer power of length
+omega-one (S000214) are integrated, bringing the inventory to 200 spaces. Both
+have all 48 current main properties settled. Independent review checked their
+actual source constructions and every staged proof and exposition; generated
+Lean, content validation and all 22 content tests pass, with 34 unchanged source
+differences. The Ellentuck row includes its Baire fusion proof and a closed
+separable witness excluding normality and countable paracompactness. The checked
+Plewik reference is now in the bibliography. The integer power has cardinality
+2 to aleph-one; equality with the continuum awaits conditional-case handling,
+not a claim of mathematical ignorance or of a fixed ZFC value.
+
 ## Active parcels
 
-- Lexicographic Hilbert cube: integrated.
-- Lexicographic integer sequences of length omega-one: construction and properties.
-- Ellentuck topology: construction, covering obstructions and category properties.
-- Further biconnectedness and dispersion criteria, followed by remaining arc values.
+- Remaining cardinality values and conditional cardinality cases.
+- Metacompactness and countable metacompactness criteria and gaps.
+- Multiple-origin arcs and the finite/infinite right-order source split.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
