@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BernsteinRecursion
-public import TopologyByExample.Wip.BernsteinMeagreReservoir
-public import TopologyByExample.Wip.PlaneRectangle
+public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BernsteinMeagreReservoir
+public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.GridProperties

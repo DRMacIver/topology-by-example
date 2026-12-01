@@ -1,9 +1,10 @@
 # Bernstein's connected set and Miller's biconnected set
 
 Current status: a specified first-category representative of the book's paired-choice
-construction now has all 57 main properties proved in Wip. Its choice rule is
+construction now has all 57 main properties proved in canonical content. Its choice rule is
 explicit in the staged definition and verified to satisfy the original fresh-pair
-requirements. Canonical integration remains; earlier sections are historical.
+requirements. Local integration and all publication checks passed; earlier sections
+are historical.
 
 ## Verified source definitions
 
@@ -439,6 +440,17 @@ Lean check passed with warnings treated as errors (19,292 jobs), verifying the
 complete derived row against the explicitly constrained carrier. Temporary
 check modules were removed. Next: move the nine supporting modules into
 Spaces/Theorems, integrate the canonical content and run all publication gates.
+
+## Canonical integration
+
+The nine modules, space and five theorem pages have moved into canonical
+locations. The root imports, module index, space group and generated checks
+are updated. A clean own-library build passed with warnings treated as errors
+(19,333 jobs), followed serially by environment lint. Both generator checks,
+content validation, 664 Python tests (one optional clone check skipped) and the
+strict 1,624-page site build passed. The canonical inventory is 246 spaces and
+794 theorems, with 14,008 verified cells and the unchanged fourteen explained
+open cells. Publication is tracked in the book-space integration note.
 
 ## Related Miller construction
 

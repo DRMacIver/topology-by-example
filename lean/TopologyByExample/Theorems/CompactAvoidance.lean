@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PlaneSeparation
+public import TopologyByExample.Theorems.PlaneSeparation
 public import Mathlib.Topology.ContinuousMap.Bounded.Basic
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Order.IntermediateValue

@@ -1221,3 +1221,8 @@ and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 - `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.
 
 - `Spaces/BoxRealProperties.lean` and the `BoxReal` modules it imports: the countable real box product, its separation and covering obstructions, its Baire property, the eventual-equality quotient, and paracompactness under CH. `Theorems/LocallyCompactCompression.lean` and `CountableShrinkingRefinement.lean` supply the general compression and refinement lemmas.
+
+- `Spaces/BernsteinPlane.lean` and `BernsteinConnectedSet.lean`: a specified first-category representative of Bernstein's paired-choice plane construction, with all chart properties and the two-sided continuum intersection proofs.
+- `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
+- `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
+- `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.

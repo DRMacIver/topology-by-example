@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.RectangleIVT
+public import TopologyByExample.Theorems.RectangleIVT
 
 /-!
 # Thin rectangles joining two open subsets of the plane

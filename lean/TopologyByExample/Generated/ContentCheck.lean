@@ -25,6 +25,8 @@ public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Spaces.BernsteinPlane
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingCoverObstructions
@@ -266,6 +268,8 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
+public import TopologyByExample.Theorems.BernsteinMeagreReservoir
+public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
@@ -291,6 +295,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -326,6 +331,7 @@ public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -421,6 +427,8 @@ public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
+public import TopologyByExample.Theorems.PlaneRectangle
+public import TopologyByExample.Theorems.PlaneSeparation
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
@@ -433,6 +441,7 @@ public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RealRayArcs
 public import TopologyByExample.Theorems.ReciprocalSubsets
+public import TopologyByExample.Theorems.RectangleIVT
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -1650,6 +1659,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ArensSquare := inferI
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
+-- bernstein-connected-set
+noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
 -- butterfly-space
@@ -4973,6 +4984,9 @@ assert_standard_axioms TopologyByExample.CompressedRealMetric.metric_spec
 -- conditionally-complete-order-compact-intervals: Closed intervals of a conditionally complete linear order are compact
 noncomputable example := @ConditionallyCompleteLinearOrder.toCompactIccSpace
 assert_standard_axioms ConditionallyCompleteLinearOrder.toCompactIccSpace
+-- connected-compact-totally-disconnected-cover: Connected spaces with compact totally disconnected covers
+noncomputable example := @TopologyByExample.CompactAvoidance.subsingleton_of_preconnected_compact_cover
+assert_standard_axioms TopologyByExample.CompactAvoidance.subsingleton_of_preconnected_compact_cover
 -- connected-countable-implies-strongly-connected: Countable connected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [PreconnectedSpace X] [Countable X] :
     TopologyByExample.StronglyConnectedSpace X :=
@@ -5391,6 +5405,9 @@ assert_standard_axioms ordered_connected_space
 -- dense-complete-order-locally-connected: A densely ordered conditionally complete linear order is locally connected
 noncomputable example := @TopologyByExample.locallyConnectedSpace_of_orderTopology
 assert_standard_axioms TopologyByExample.locallyConnectedSpace_of_orderTopology
+-- dense-completely-metrizable-gdelta: Dense completely metrizable subspaces are G-delta
+noncomputable example := @TopologyByExample.isGδ_of_dense_of_completelyMetrizable
+assert_standard_axioms TopologyByExample.isGδ_of_dense_of_completelyMetrizable
 -- dense-neighbourhoods-continuous-maps-constant: If every neighbourhood of a point is dense, every continuous map to a Hausdorff space is constant
 noncomputable example := @TopologyByExample.apply_eq_of_forall_mem_nhds_dense
 assert_standard_axioms TopologyByExample.apply_eq_of_forall_mem_nhds_dense
@@ -5409,6 +5426,9 @@ assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_forall_special
 -- dense-subspace-extremally-disconnected: A dense subspace of an extremally disconnected space is extremally disconnected
 noncomputable example := @TopologyByExample.ExtremallyDisconnected.of_dense
 assert_standard_axioms TopologyByExample.ExtremallyDisconnected.of_dense
+-- dense-subspace-of-meagre-set: Dense subspaces contained in meagre sets
+noncomputable example := @TopologyByExample.BernsteinMeagreReservoir.meagre_univ_of_dense_subset
+assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.meagre_univ_of_dense_subset
 -- dense-traces-preserve-connected-open-intervals: Connected open intervals in refinements of the Euclidean topology
 noncomputable example := @TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
 assert_standard_axioms TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
@@ -5893,6 +5913,9 @@ assert_standard_axioms Topology.IsLowerSet.normalSpace
 -- lower-set-sequentially-compact: A lower set topology in which every sequence is bounded above is sequentially compact
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
+-- meagre-plane-continuum-intersections: A meagre plane set meeting every continuum
+noncomputable example := @TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
+assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
 -- metacompact-countably-compact-implies-compact: Metacompact countably compact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
@@ -6442,6 +6465,9 @@ assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
+-- plane-open-separation-continuum: A continuum outside two disjoint plane opens
+noncomputable example := @TopologyByExample.PlaneRectangle.exists_compact_connected_outside
+assert_standard_axioms TopologyByExample.PlaneRectangle.exists_compact_connected_outside
 -- point-finite-generated-topology-alexandrov: A topology generated by a point-finite family is Alexandrov
 noncomputable example := @TopologyByExample.alexandrovDiscrete_generateFrom
 assert_standard_axioms TopologyByExample.alexandrovDiscrete_generateFrom
@@ -10346,6 +10372,30 @@ example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → 
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
+-- bernstein-connected-set: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BernsteinPlane.carrier = Cardinal.continuum :=
+    TopologyByExample.BernsteinPlane.cardinal_carrier
+-- bernstein-connected-set: connected = true
+example : PreconnectedSpace TopologyByExample.BernsteinPlane.carrier :=
+    inferInstance
+-- bernstein-connected-set: locally-connected = true
+example : LocallyConnectedSpace TopologyByExample.BernsteinPlane.carrier :=
+    TopologyByExample.BernsteinPlane.locallyConnectedSpace
+-- bernstein-connected-set: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.BernsteinPlane.carrier :=
+    inferInstance
+-- bernstein-connected-set: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.BernsteinPlane.carrier)) :=
+    TopologyByExample.BernsteinPlane.not_secondCategory
+-- bernstein-connected-set: second-countable = true
+example : SecondCountableTopology TopologyByExample.BernsteinPlane.carrier :=
+    inferInstance
+-- bernstein-connected-set: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.BernsteinPlane.carrier) :=
+    TopologyByExample.BernsteinPlane.not_sigmaCompactSpace
+-- bernstein-connected-set: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BernsteinPlane.carrier :=
+    TopologyByExample.BernsteinPlane.totally_path_disconnected
 -- bing-example-g: cardinality-at-most-2-to-c = false
 example : ¬(Cardinal.mk TopologyByExample.BingExampleG.Space ≤ 2 ^ Cardinal.continuum) :=
     TopologyByExample.BingExampleG.not_cardinality_atMost
@@ -14803,6 +14853,36 @@ assert_standard_axioms TopologyByExample.BaireMetricC.baireDist_le_max
 -- Result baire-space/integer-power: $\mathbb{Z}^{\mathbb{Z}}$ is homeomorphic to $\mathbb{N}^{\mathbb{N}}$
 noncomputable example := @TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
 assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
+-- Result bernstein-connected-set/compact-disconnected: Compact subsets are totally disconnected
+noncomputable example := @TopologyByExample.BernsteinPlane.isTotallyDisconnected_compact
+assert_standard_axioms TopologyByExample.BernsteinPlane.isTotallyDisconnected_compact
+-- Result bernstein-connected-set/compact-interior: Compact subsets have empty interior
+noncomputable example := @TopologyByExample.BernsteinPlane.interior_compact_eq_empty
+assert_standard_axioms TopologyByExample.BernsteinPlane.interior_compact_eq_empty
+-- Result bernstein-connected-set/complement-meets-continua: Every nondegenerate closed connected set meets the complement
+noncomputable example := @TopologyByExample.BernsteinPlane.meets_compl
+assert_standard_axioms TopologyByExample.BernsteinPlane.meets_compl
+-- Result bernstein-connected-set/complement-not-sigma-compact: The complement is not sigma compact
+noncomputable example := @TopologyByExample.BernsteinPlane.not_sigmaCompactSpace_compl
+assert_standard_axioms TopologyByExample.BernsteinPlane.not_sigmaCompactSpace_compl
+-- Result bernstein-connected-set/convex-neighbourhoods: Intersections with open convex sets are connected
+noncomputable example := @TopologyByExample.BernsteinPlane.isPreconnected_inter_open_convex
+assert_standard_axioms TopologyByExample.BernsteinPlane.isPreconnected_inter_open_convex
+-- Result bernstein-connected-set/density: The space and its complement are dense
+noncomputable example := @TopologyByExample.BernsteinPlane.dense_both
+assert_standard_axioms TopologyByExample.BernsteinPlane.dense_both
+-- Result bernstein-connected-set/fresh-pairs: Fresh pairs at every stage
+noncomputable example := @TopologyByExample.BernsteinPlane.pairs_source_spec
+assert_standard_axioms TopologyByExample.BernsteinPlane.pairs_source_spec
+-- Result bernstein-connected-set/meets-continua: Every nondegenerate closed connected set meets the space
+noncomputable example := @TopologyByExample.BernsteinPlane.meets
+assert_standard_axioms TopologyByExample.BernsteinPlane.meets
+-- Result bernstein-connected-set/no-compact-neighbourhoods: No compact neighbourhoods
+noncomputable example := @TopologyByExample.BernsteinPlane.not_compact_mem_nhds
+assert_standard_axioms TopologyByExample.BernsteinPlane.not_compact_mem_nhds
+-- Result bernstein-connected-set/not-completely-metrizable: No compatible complete metric
+noncomputable example := @TopologyByExample.BernsteinPlane.not_completelyMetrizableSpace
+assert_standard_axioms TopologyByExample.BernsteinPlane.not_completelyMetrizableSpace
 -- Result bing-example-g/compatible-cylinders: Infinitely many assigned cylinders have a common point
 noncomputable example := @TopologyByExample.BingExampleG.infinite_cylinders
 assert_standard_axioms TopologyByExample.BingExampleG.infinite_cylinders
@@ -15996,6 +16076,9 @@ example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
     inferInstance
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
+    inferInstance
+-- Condition nonempty of bernstein-connected-set
+example : Nonempty TopologyByExample.BernsteinPlane.carrier :=
     inferInstance
 -- Condition nonempty of bing-example-g
 example : Nonempty TopologyByExample.BingExampleG.Space :=

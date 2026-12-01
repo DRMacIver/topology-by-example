@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PlaneSeparation
+public import TopologyByExample.Theorems.PlaneSeparation
 public import Mathlib.Analysis.Complex.BranchLogRoot
 public import Mathlib.Analysis.Convex.Contractible
 public import Mathlib.Topology.Algebra.Module.LocallyConvex

@@ -88,7 +88,7 @@
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
            extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
            hawaiian-earring, knaster-kuratowski-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
-           nested-angles, infinite-cage, wheel-detached-spokes, integer-broom]
+           nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane,

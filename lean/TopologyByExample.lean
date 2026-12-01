@@ -493,3 +493,12 @@ public import TopologyByExample.Spaces.BoxRealBaire
 public import TopologyByExample.Spaces.BoxRealObstructions
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
+public import TopologyByExample.Theorems.BernsteinRecursion
+public import TopologyByExample.Theorems.BernsteinMeagreReservoir
+public import TopologyByExample.Spaces.BernsteinPlane
+public import TopologyByExample.Spaces.BernsteinConnectedSet
+public import TopologyByExample.Theorems.PlaneSeparation
+public import TopologyByExample.Theorems.RectangleIVT
+public import TopologyByExample.Theorems.PlaneRectangle
+public import TopologyByExample.Theorems.CompactAvoidance
+public import TopologyByExample.Theorems.DenseCompleteGDelta
