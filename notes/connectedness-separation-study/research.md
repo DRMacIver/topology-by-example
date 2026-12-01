@@ -1352,5 +1352,28 @@ the values themselves are unchanged. Those exact expectations were updated.
 All 22 content-data tests pass on rerun, including both failed tests. Both new
 numerical certificate modules are still undergoing Lean checking.
 
+## Refreshed bounds and scattered metric spaces
+
+All three modules in `bundle-arcs` now pass Lean, including the standard-axiom
+checks on the combined classification theorem. The verified numerical bounds
+are **370–1,087**. These replace the pending checks described above; they do not
+classify the remaining 717 candidates.
+
+`Wip/ScatteredMetricGDelta.lean` proves that every scattered subspace of a metric
+space is a Gδ set, and consequently that every scattered metrizable space is
+completely metrizable. The proof assigns each point a derivative stage at which
+it is isolated. A sufficiently small ball contains only that point and points
+of strictly smaller stage. For a subspace A of a metric space, take the union
+of balls centred on A with radii bounded both by these isolating radii and by
+1/(n+1). Their intersection is A: an extraneous point would yield a minimal
+stage among centres whose isolating balls contain it, and sufficiently close
+approximating centres would have strictly smaller stage. Applying this to the
+image in a metric completion gives complete metrizability.
+
+The module builds with `--wfail`. This result is not yet in canonical content;
+the inventory counts above therefore remain unchanged. Zero-dimensionality of
+scattered metrizable spaces remains to be formalized. Main is still at 4757139,
+already integrated into this worktree.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
