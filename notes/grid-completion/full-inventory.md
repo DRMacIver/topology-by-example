@@ -770,8 +770,12 @@ criterion and noncontractibility, without adding a new grid property.
 
 The local grid has 216 spaces and 771 theorems: 12,312 main cells, of which
 6,015 are true, 6,231 false, 59 independent, and seven explained open.
-The integrated content check and 128 selected Python tests passed. A new clean
-build, full verification and publication checkpoint remains required.
+The integrated checkpoint passed a clean 19,147-job Lean build, environment
+lint, both isolated generators, content validation and a strict 1,476-page site
+build. All 658 Python tests passed in 263.29 seconds on a fixed snapshot. A test
+was narrowed to source-specific comparison wording after it rejected the word
+“disagrees” in a mathematical proof. Snapshot verification avoided interference
+from concurrent work in the checkout.
 
 The source audit also found that book Example 33 includes the concrete subspace
 of the plane whose points have at least one irrational coordinate. It is being
