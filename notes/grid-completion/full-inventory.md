@@ -310,6 +310,15 @@ errors (examples 15, 17, 35 and 99) are pinned and documented as errata; the raw
 charts remain unchanged. Generated Lean, content and 22 content tests pass.
 The source audit is `notes/grid-completion/sigma-basis-audit.md`.
 
+## Three-column publication checkpoint
+
+The 197-space, 48-main-property checkpoint passes the full 639-test Python
+suite (276.61 seconds while parallel proof workers were active), a clean
+own-library Lean build, Lean lint, both generator checks and the strict site
+build. Canonical content remained unchanged throughout those checks. This
+checkpoint includes the complete fully T₄, fully normal and sigma-locally
+finite basis columns, the Mysior plane and the separate fortissimo witnesses.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and
