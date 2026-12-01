@@ -246,3 +246,4 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Theorems.ArcTransfers

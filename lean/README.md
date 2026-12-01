@@ -907,6 +907,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/DiscreteSourceCardinalities.lean`: discrete power sets
   and successors of countable limit ordinals, with their precise cardinalities.
 
+- `TopologyByExample/Theorems/ArcTransfers.lean`: products and countable powers
+  preserve arc connectedness; binary products preserve local arc connectedness.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).
