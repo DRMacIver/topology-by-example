@@ -13,7 +13,7 @@ homeomorphism of this closure with its square.
 `Wip/CompleteErdos.lean` defines the coordinate-restricted model: real
 square-summable sequences with every coordinate in
 `{0} ∪ {1/(n+1) : n ∈ ℕ}`. The metric is the inherited ℓ² norm metric,
-not the product topology. Equality with the source's closure still needs proof.
+not the product topology. `Wip/ErdosClosure.lean` now proves equality with the source's closure.
 
 ## Verified foundation
 
@@ -31,11 +31,30 @@ linter. Scratch instance checks confirm completeness, total disconnectedness,
 separability and second countability. The closedness and density proofs use
 only `propext`, `Classical.choice` and `Quot.sound`.
 
+## Closure identification
+
+`TopologyByExample.CompleteErdos.closure_positiveCarrier` proves equality
+with the original closure. The approximations
+leave every nonzero coordinate unchanged and replace zero coordinates with
+`1/((k+1)·2^i)`. These are positive integer reciprocals, and their norm error is
+bounded by the norm of the scaled geometric sequence. The bound tends to zero.
+Closedness supplies the opposite inclusion.
+
+The positive-coordinate subset is dense in the relative topology as well. It is
+disjoint from the dense union of finite-coordinate stages. Since every dense set
+contains each isolated point, no point is isolated; `PerfectSpace` is proved.
+The two modules pass warning-free builds and environment lint; closure equality
+and the non-isolation theorem use only the three standard axioms.
+
+Independent statement audit: the closure is taken in the ambient norm topology,
+all reciprocal denominators are positive integers, arbitrary zero-coordinate
+sets are allowed, and the relative density theorem uses the inherited subtype
+topology. No assertion about dimension or the square is used in these proofs.
+
 ## Remaining requirements
 
-1. Identify the model with the closure of strictly positive reciprocal-coordinate
-   sequences. In particular, handle infinitely many zero coordinates by small
-   square-summable positive reciprocal replacements.
+1. The closure identification is complete; retain its exact definition when
+   preparing the space page.
 2. Prove the dimension results, including failure of zero-dimensionality and the
    upper dimension bound. Inspect the source argument against the actual norm
    and coordinate restrictions before translating its recursive boundary proof.

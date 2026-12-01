@@ -95,3 +95,5 @@ The bibliography now cites Nyikos’s author-hosted preliminary draft for the cl
 ## Eleventh parcel started: complete Erdős space
 
 The [construction plan](erdos-plan.md) records the reciprocal-coordinate ℓ² model and the outstanding source-identification, dimension and square-homeomorphism obligations. The standalone module proves closedness, completeness, nonemptiness, total disconnectedness and separability by countable finite-coordinate stages and norm convergence of truncations. Its warning-free build, environment lint and standard-axiom checks pass. S01 remains in progress; no database or public-site entry has been added.
+
+The closure-identification module now proves that the model equals the original positive-reciprocal closure, using geometric replacements of zero coordinates with a vanishing norm bound. The positive subset and the finite-support subset are disjoint and dense, proving absence of isolated points. Both modules pass warning-free builds and environment lint, and closure equality and non-isolation pass standard-axiom checks. Dimension, the square homeomorphism and integration remain pending.

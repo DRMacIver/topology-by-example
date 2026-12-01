@@ -13,14 +13,14 @@ public import Mathlib.Topology.Separation.CompletelyRegular
 # The reciprocal-coordinate model of complete Erdős space
 
 We take the closed subspace of real ℓ² whose coordinates are zero or reciprocals of
-positive integers. Identification with the closure of the strictly positive
-reciprocal-coordinate subspace is a separate obligation.
+positive integers. `ErdosClosure` identifies it with the closure of the strictly
+positive reciprocal-coordinate subspace.
 
 This file was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
-public section
+@[expose] public section
 
 noncomputable section
 
