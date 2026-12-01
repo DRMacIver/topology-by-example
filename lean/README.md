@@ -1255,3 +1255,5 @@ These bounds do not enumerate the full Boolean cube.
 `Slices/SparseDecision.lean` classifies a row by searching certified witness and
 candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
+
+- `Spaces/Tangora.lean`, `Spaces/TangoraConnected.lean`, and `Spaces/TangoraProperties.lean`: the dyadic/rational/irrational refinement defining Tangora’s connected space, its connected open intervals and closed totally disconnected cover, and its covering, category, and path properties.

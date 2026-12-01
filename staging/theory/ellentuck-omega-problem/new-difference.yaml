@@ -1,0 +1,12 @@
+- slice: null
+  source: grid
+  kind: cell
+  subject: pointed-rational-extension/countably-metacompact
+  ours: 'true'
+  theirs: 'steen-seebach-2e#68 says false, we say true'
+  note: >-
+    The General Reference Chart, p. 199, prints 0. In the pointed rational
+    extension of Example 68, p. 88, the irrationals form a closed discrete
+    subspace and the remaining points are countably many closed singletons.
+    Every open set is therefore a countable union of closed sets, which gives
+    a point-finite open refinement of every countable open cover.

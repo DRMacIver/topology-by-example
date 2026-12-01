@@ -1,0 +1,32 @@
+- slice: null
+  source: grid
+  kind: cell
+  subject: naturals-continuum-power/cardinality-at-most-2-to-c
+  ours: "true"
+  theirs: "steen-seebach-2e#103 says inapplicable (so false), we say true"
+  note: >-
+    Example 103 treats all uncountable index cardinals, without an upper bound.
+    This representative uses exactly continuum many factors, as specified by
+    pi-Base S000101, and has cardinality 2^c. The generic book entry therefore
+    does not determine the value for this fixed representative.
+- slice: null
+  source: grid
+  kind: cell
+  subject: naturals-continuum-power/countable-chain-condition
+  ours: "true"
+  theirs: "steen-seebach-2e#103 says conflict, we say true"
+  note: >-
+    The book layer has a conflict for its generic uncountable-product example.
+    This representative is the product of continuum many discrete countable
+    factors. Its proved separability implies the countable chain condition.
+- slice: null
+  source: grid
+  kind: cell
+  subject: naturals-continuum-power/separable
+  ours: "true"
+  theirs: "steen-seebach-2e#103 says inapplicable (so false), we say true"
+  note: >-
+    Example 103 ranges over all uncountable index cardinals. Its text distinguishes
+    the separable products indexed by a set of cardinality at most continuum
+    from larger nonseparable products. This representative has exactly continuum
+    many factors, in agreement with pi-Base S000101, and is separable.

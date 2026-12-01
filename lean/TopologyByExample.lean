@@ -471,3 +471,6 @@ public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.IntervalTwoPoints
+public import TopologyByExample.Spaces.Tangora
+public import TopologyByExample.Spaces.TangoraConnected
+public import TopologyByExample.Spaces.TangoraProperties

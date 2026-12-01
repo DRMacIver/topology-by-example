@@ -1053,5 +1053,18 @@ UTF-8 bytes so those digests describe the stored files on every platform.
 The manifest deliberately retains `generated-unchecked`; Lean verification is
 a separate step. Artifacts remain under `work/`, outside the published content.
 
+## Tangora integration
+
+Main through `90ddbd9` is integrated, including Tangora's connected space.
+The generated checks and merged library build pass with `--wfail` (19,277 jobs),
+and canonical content validation passes with 233 spaces and 810 theorems.
+The refreshed inventory `work/connectedness-separation-study/after-tangora.json`
+retains 1,206 canonical candidates, 1,082 combined-source candidates, 367 verified
+patterns (100 named), and 368 source-supported patterns (101 named). The shallow
+construction search retains 7,586 witnesses after 53,382 evaluations; it is
+neither capped nor at a fixed point. Tangora adds construction witnesses without
+adding a full study pattern. The previous full certificates remain a checkpoint;
+the new inventory is not itself a new Lean certificate.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

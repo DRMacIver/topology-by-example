@@ -1,0 +1,36 @@
+- slice: null
+  source: grid
+  kind: cell
+  subject: tychonoff-corkscrew/countably-compact
+  ours: 'false'
+  theirs: steen-seebach-2e#90 says true, we say false
+  note: The General Reference Chart, p. 198, marks this property positively. The right edge of a closed
+    plank quadrant is an infinite closed discrete subspace, which cannot occur in a countably compact
+    space.
+- slice: null
+  source: grid
+  kind: cell
+  subject: tychonoff-corkscrew/countably-paracompact
+  ours: 'false'
+  theirs: steen-seebach-2e#90 says true, we say false
+  note: The General Reference Chart, p. 199, marks this property positively. One quadrant is a closed
+    embedded deleted Tychonoff plank, which fails countable paracompactness. This property passes to closed
+    subspaces.
+- slice: null
+  source: grid
+  kind: cell
+  subject: tychonoff-corkscrew/limit-point-compact
+  ours: 'false'
+  theirs: steen-seebach-2e#90 says true, we say false
+  note: The General Reference Chart, p. 198, marks weak countable compactness positively. The right edge
+    of a closed plank quadrant is an infinite closed discrete set. It has no accumulation point in the
+    corkscrew.
+- slice: null
+  source: grid
+  kind: cell
+  subject: tychonoff-corkscrew/sequentially-compact
+  ours: 'false'
+  theirs: steen-seebach-2e#90 says true, we say false
+  note: The General Reference Chart, p. 198, marks this property positively. Enumerating the right edge
+    of one quadrant gives a sequence of distinct points in a closed discrete subspace. It has no convergent
+    subsequence.

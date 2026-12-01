@@ -1,0 +1,251 @@
+- slice: null
+  source: grid
+  kind: cell
+  subject: cocountable-reals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#20 says inapplicable (so false), we say true
+  note: Example 20, p. 50, allows any uncountable set with the countable-complement topology. The space
+    considered here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: cocountable-reals/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#20 says inapplicable (so false), we say true
+  note: Example 20, p. 50, allows any uncountable set with the countable-complement topology. The space
+    considered here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: cofinite-reals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#19 says inapplicable (so false), we say true
+  note: Example 19, p. 49, allows any uncountable set with the cofinite topology. The space considered
+    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: cofinite-reals/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#19 says inapplicable (so false), we say true
+  note: Example 19, p. 49, allows any uncountable set with the cofinite topology. The space considered
+    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: discrete-power-set-reals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
+    here is the power set of $\mathbb R$, of cardinality $2^{\mathfrak c}$, attaining the upper bound.
+    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: discrete-reals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
+    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: discrete-reals/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#3 says inapplicable (so false), we say true
+  note: Example 3, p. 41, allows any uncountable set with the discrete topology. The space considered
+    here has underlying set $\mathbb R$ and cardinality $\mathfrak c$. The chart marks this column inapplicable
+    for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: double-pointed-cocountable/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#21 says inapplicable (so false), we say true
+  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points. The space considered
+    here is $\mathbb R$ times a two-point set, hence has cardinality $\mathfrak c$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: double-pointed-cocountable/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#21 says inapplicable (so false), we say true
+  note: Examples 20–21, pp. 50–51, start with any uncountable set and double its points. The space considered
+    here is $\mathbb R$ times a two-point set, hence has cardinality $\mathfrak c$. The chart marks this
+    column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: excluded-point-uncountable/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#15 says inapplicable (so false), we say true
+  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded point. The space considered
+    here has the real numbers as ordinary points and one additional point, hence cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: excluded-point-uncountable/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#15 says inapplicable (so false), we say true
+  note: Example 15, p. 47, allows any uncountable set with a distinguished excluded point. The space considered
+    here has the real numbers as ordinary points and one additional point, hence cardinality $\mathfrak
+    c$. The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: fort-uncountable/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#24 says inapplicable (so false), we say true
+  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point. The space considered
+    here is the one-point compactification of the discrete reals, hence has cardinality $\mathfrak c$.
+    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: fort-uncountable/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#24 says inapplicable (so false), we say true
+  note: Example 24, p. 52, allows any uncountable set with a distinguished Fort point. The space considered
+    here is the one-point compactification of the discrete reals, hence has cardinality $\mathfrak c$.
+    The chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: fortissimo-uncountable/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#25 says inapplicable (so false), we say true
+  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo point. The space
+    considered here is $\mathbb R$ with one additional point, hence has cardinality $\mathfrak c$. The
+    chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: fortissimo-uncountable/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#25 says inapplicable (so false), we say true
+  note: Example 25, p. 53, allows any uncountable set with a distinguished Fortissimo point. The space
+    considered here is $\mathbb R$ with one additional point, hence has cardinality $\mathfrak c$. The
+    chart marks this column inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-naturals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here is $\mathbb N$, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-naturals/cardinality-less-than-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here is $\mathbb N$, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-pair/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here has two points, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-pair/cardinality-less-than-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here has two points, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-reals/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here is $\mathbb R$ and has cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-reals/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here is $\mathbb R$ and has cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-three/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here has three points, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-three/cardinality-less-than-c
+  ours: 'true'
+  theirs: steen-seebach-2e#4 says inapplicable (so false), we say true
+  note: Example 4, p. 42, allows every set with at least two points, equipped with the indiscrete topology.
+    The space considered here has three points, so its cardinality is smaller than $\mathfrak c$ and at
+    most $2^{\mathfrak c}$. The chart marks this column inapplicable for the family, whose members can
+    have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: modified-fort/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#27 says inapplicable (so false), we say true
+  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two points. The space considered
+    here takes $N=\mathbb R$ and therefore has cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: modified-fort/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#27 says inapplicable (so false), we say true
+  note: Example 27, p. 55, starts with an arbitrary infinite set $N$ and adds two points. The space considered
+    here takes $N=\mathbb R$ and therefore has cardinality $\mathfrak c$. The chart marks this column
+    inapplicable for the family, whose members can have different cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: particular-point-uncountable/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#10 says inapplicable (so false), we say true
+  note: Example 10, p. 44, allows any uncountable set with a distinguished particular point. The space
+    considered here has the real numbers as ordinary points and one additional point, hence cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose members can have different
+    cardinalities.
+- slice: null
+  source: grid
+  kind: cell
+  subject: particular-point-uncountable/cardinality-c
+  ours: 'true'
+  theirs: steen-seebach-2e#10 says inapplicable (so false), we say true
+  note: Example 10, p. 44, allows any uncountable set with a distinguished particular point. The space
+    considered here has the real numbers as ordinary points and one additional point, hence cardinality
+    $\mathfrak c$. The chart marks this column inapplicable for the family, whose members can have different
+    cardinalities.

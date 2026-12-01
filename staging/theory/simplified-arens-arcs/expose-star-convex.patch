@@ -1,0 +1,29 @@
+--- a/lean/TopologyByExample/Spaces/SimplifiedArensSquare.lean
++++ b/lean/TopologyByExample/Spaces/SimplifiedArensSquare.lean
+@@ -571,11 +571,9 @@
+   rw [mem_image_toPlane hmem]
+   trivial
+ 
+-/-- **The basic neighbourhoods are path connected**: their underlying sets in the plane are
+-star-shaped about the centre. -/
+-theorem isPathConnected_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
+-    IsPathConnected (basic z ε) := by
+-  refine isPathConnected_of_starConvex (mem_basic_self z hε) ?_
++/-- The plane coordinates of a basic neighbourhood form a set star-shaped about its centre. -/
++theorem starConvex_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
++    StarConvex ℝ z.toPlane (toPlane '' basic z ε) := by
+   intro q hq a b ha hb hab
+   obtain ⟨p, hp, rfl⟩ := hq
+   rcases eq_or_lt_of_le hb with rfl | hb'
+@@ -641,6 +639,11 @@
+             gcongr; linarith
+         _ < ε := by rw [one_mul]; exact h1
+     · exact (combo_mem hz hpb ha' hb hab).2.2.1.ne'
++
++/-- The basic neighbourhoods are path connected. -/
++theorem isPathConnected_basic (z : SimplifiedArensSquare) {ε : ℝ} (hε : 0 < ε) :
++    IsPathConnected (basic z ε) :=
++  isPathConnected_of_starConvex (mem_basic_self z hε) (starConvex_basic z hε)
+ 
+ /-- **The simplified Arens square is locally path connected.** -/
+ instance : LocallyPathConnectedSpace SimplifiedArensSquare :=

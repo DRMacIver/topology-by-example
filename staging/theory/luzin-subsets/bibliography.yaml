@@ -1,0 +1,10 @@
+- id: just-miller-scheepers-szeptycki-1995
+  kind: reference
+  authors: [Winfried Just, Arnold W. Miller, Marion Scheepers, Paul J. Szeptycki]
+  title: The combinatorics of open covers (II)
+  edition: arXiv preprint math/9509211v1
+  year: 1995
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/math/9509211
+  notes: Lemma 2.6 constructs the special Luzin set in integer sequence space. The generic construction is Theorem 2.12 in this preprint; the published numbering cited by pi-Base is Theorem 2.13.

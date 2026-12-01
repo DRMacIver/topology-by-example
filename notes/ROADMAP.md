@@ -4,9 +4,17 @@ Status: **maintained**. Unlike the other files under `notes/`, this one is kept 
 is integrated or a plan changes. Read it after [`AGENTS.md`](../AGENTS.md). Written 2026-11-30, after batch 3 of
 grid completion was pushed. Every count below was checked against the repository at commit `e22e64b`.
 
+Book-space integration resumed on 2026-12-01 in the dedicated worktree. See
+[`book-space-integration.md`](grid-completion/book-space-integration.md) for the active scope and
+[`session-handoff.md`](grid-completion/session-handoff.md) for the preserved work.
+
+Previous migration checkpoint: see
+[`session-handoff.md`](grid-completion/session-handoff.md) for the preserved
+parcels, verification status, and remaining proof gaps.
+
 ## 1. State
 
-Full-inventory work in progress: 231 spaces, now including the special Luzin set
+Full-inventory work in progress: 232 spaces, now including Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
@@ -46,7 +54,7 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `eb22ed2` is
+arc cardinality obstruction raises this to 317. Main through `90ddbd9` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
 raises it to 345. Re-evaluated full and heuristic construction searches raise

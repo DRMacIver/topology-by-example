@@ -897,11 +897,21 @@ The local inventory has 231 spaces and 785 theorems: 13,167 main cells,
 environment lint, all 665 Python tests (267.14 seconds alongside the clean
 build), both isolated generators and strict 1,550-page site build pass. No source layer was altered; discrepancy pins remain at 76.
 
+## Book-focused integration resumed
+
+The owner requested integration of the remaining book spaces in the dedicated
+worktree. Tangora’s connected space (Example 133) is now canonical, with all
+57 main properties resolved and no new source differences. The local content
+check reports 232 spaces and 13,224 cells: 6,428 true, 6,722 false, 67 independent,
+and seven documented open. Checkpoint validation is tracked in
+`book-space-integration.md`. The seven other missing named book spaces and the
+unfinished collection members retain their full scope there.
+
 ## Active parcels
 
 - The generic Luzin subset (S000148), with its persistent-cover recursion.
 - Book Example 32's remaining embedded subsets and precise source accounting.
-- Tangora's connected space (S000130).
+- Tangora's connected space (S000130) has been integrated and passed local checkpoint verification.
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

@@ -1,0 +1,113 @@
+/-
+Copyright (c) 2026 David R. MacIver. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: David R. MacIver
+-/
+module
+
+public import TopologyByExample.Wip.BernsteinRecursion
+public import TopologyByExample.Spaces.Plane
+public import TopologyByExample.Theorems.CardinalityBounds
+public import Mathlib.Analysis.Real.Cardinality
+
+/-!
+# The exact plane construction of Bernstein's connected set
+
+This file was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.
+-/
+
+@[expose] public noncomputable section
+open Set Cardinal Topology TopologicalSpace
+namespace TopologyByExample.BernsteinPlane
+
+/-- Nondegenerate closed connected subsets of the Euclidean plane. -/
+abbrev ClosedConnected :=
+  {C : Set (ℝ × ℝ) // IsClosed C ∧ IsPreconnected C ∧ C.Nontrivial}
+
+/-- Every member of the enumerated family has cardinality continuum. -/
+theorem cardinal_member (C : ClosedConnected) : #C.val = continuum := by
+  apply le_antisymm cardinal_mk_le_continuum_of_secondCountable_t0
+  obtain ⟨x, hx, y, hy, hxy⟩ := C.property.2.2
+  let : PreconnectedSpace C.val := Subtype.preconnectedSpace C.property.2.1
+  let f : C.val → ℝ := fun z ↦ dist z.val x
+  have hf : Continuous f := continuous_subtypeVal.dist continuous_const
+  have hd : 0 < dist y x := dist_pos.mpr hxy.symm
+  have hx' : 0 ∈ range f := ⟨⟨x, hx⟩, dist_self x⟩
+  have hy' : dist y x ∈ range f := ⟨⟨y, hy⟩, rfl⟩
+  have hi := (isPreconnected_range hf).Icc_subset hx' hy'
+  have hc : continuum ≤ #(range f) :=
+    (mk_Icc_real hd).symm ▸ mk_le_mk_of_subset hi
+  exact hc.trans mk_range_le
+
+/-- Countable basis coding bounds the number of closed connected plane subsets. -/
+theorem cardinal_family_le : #ClosedConnected ≤ continuum := by
+  obtain ⟨B, hBc, _, hB⟩ := exists_countable_basis (ℝ × ℝ)
+  let : Countable B := hBc.to_subtype
+  let code : ClosedConnected → Set B := fun C ↦ {b | (b : Set (ℝ × ℝ)) ⊆ C.valᶜ}
+  have hi : Function.Injective code := by
+    intro C D he
+    apply Subtype.ext
+    apply compl_injective
+    apply hB.eq_of_forall_subset_iff C.property.1.isOpen_compl D.property.1.isOpen_compl
+    intro U hU
+    exact Set.ext_iff.mp he ⟨U, hU⟩
+  calc
+    #ClosedConnected ≤ #(Set B) := mk_le_of_injective hi
+    _ = 2 ^ #B := mk_set
+    _ ≤ 2 ^ aleph0 := power_le_power_left two_ne_zero mk_le_aleph0
+    _ = continuum := two_power_aleph0
+
+/-- A vertical line is a member of the enumerated family. -/
+def vertical (r : ℝ) : ClosedConnected :=
+  ⟨{p | p.1 = r}, isClosed_eq continuous_fst continuous_const, by
+    have he : {p : ℝ × ℝ | p.1 = r} = range (fun t : ℝ ↦ (r, t)) := by
+      ext p
+      simp only [mem_ofPred_eq, mem_range]
+      aesop
+    rw [he]
+    exact isPreconnected_range (continuous_const.prodMk continuous_id),
+    ⟨(r, 0), rfl, (r, 1), rfl, by simp⟩⟩
+
+/-- Distinct real numbers determine distinct vertical lines. -/
+theorem vertical_injective : Function.Injective vertical := by
+  intro r s he
+  have h : (r, (0 : ℝ)) ∈ (vertical s).val := by rw [← he]; rfl
+  exact h
+
+/-- The closed connected nondegenerate plane subsets form a continuum-sized family. -/
+theorem cardinal_family : #ClosedConnected = continuum := by
+  apply le_antisymm cardinal_family_le
+  simpa only [mk_real] using mk_le_of_injective vertical_injective
+
+/-- A bijective continuum-length enumeration, with no repetitions. -/
+def enumeration : BernsteinRecursion.Index ≃ ClosedConnected :=
+  (Cardinal.eq.mp (BernsteinRecursion.cardinal_index.trans cardinal_family.symm)).some
+
+/-- The pairs chosen in the exact source recursion. -/
+def pairs : BernsteinRecursion.Index → (ℝ × ℝ) × (ℝ × ℝ) :=
+  BernsteinRecursion.pairs (fun a ↦ (enumeration a).val) (fun a ↦ cardinal_member (enumeration a))
+
+/-- The first-coordinate range of the paired recursion. -/
+def carrier : Set (ℝ × ℝ) := range (fun a ↦ (pairs a).1)
+
+/-- Every nondegenerate closed connected plane set meets the chosen subset. -/
+theorem meets (C : ClosedConnected) : (C.val ∩ carrier).Nonempty := by
+  obtain ⟨a, rfl⟩ := enumeration.surjective C
+  exact ⟨(pairs a).1, (BernsteinRecursion.pairs_spec (fun a ↦ (enumeration a).val)
+    (fun a ↦ cardinal_member (enumeration a)) a).1, mem_range_self a⟩
+
+/-- Every nondegenerate closed connected plane set also meets the complement. -/
+theorem meets_compl (C : ClosedConnected) : (C.val ∩ carrierᶜ).Nonempty := by
+  obtain ⟨a, rfl⟩ := enumeration.surjective C
+  refine ⟨(pairs a).2, (BernsteinRecursion.pairs_spec (fun a ↦ (enumeration a).val)
+    (fun a ↦ cardinal_member (enumeration a)) a).2.1, ?_⟩
+  intro hx
+  exact (BernsteinRecursion.disjoint_ranges _ _).le_bot ⟨hx, mem_range_self a⟩
+
+/-- The chosen subset has cardinality continuum. -/
+theorem cardinal_carrier : #carrier = continuum :=
+  (mk_range_eq _ (BernsteinRecursion.first_injective _ _)).trans
+    BernsteinRecursion.cardinal_index
+
+end TopologyByExample.BernsteinPlane
