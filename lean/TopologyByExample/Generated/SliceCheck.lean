@@ -65,6 +65,7 @@ public import TopologyByExample.Spaces.DeletedDiscs
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
+public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
@@ -232,6 +233,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -240,6 +242,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
@@ -265,6 +268,7 @@ public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent

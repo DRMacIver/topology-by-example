@@ -840,12 +840,32 @@ The local grid has 223 spaces and 775 theorems: 12,711 main cells, with 6,211 tr
 6,430 false, 63 independent and seven explained open. These additions are under
 integration checks; the last fully verified and pushed checkpoint has 221 spaces.
 
+## Deleted corkscrew and the last two metric constructions
+
+The deleted Tychonoff corkscrew is integrated after independent review, with no
+new source discrepancies. Its total separation follows from compact
+neighbourhoods of ordinary points, while complete regularity fails by extending
+a hypothetical separating function across the deleted end. A countable closed
+cover theorem supplies countable metacompactness.
+
+The exact Cauchy-sequence quotient in book Example 137 is now identified
+isometrically with the completion, including its representative-distance formula
+and dense constant-sequence embedding. Example 138's full nonempty bounded
+closed-set hyperspace has its exact Hausdorff metric; compactness is not assumed.
+Both are generic constructions, so no input-independent row is invented.
+
+The local checkpoint has 224 spaces and 779 theorems: 12,768 main cells,
+6,225 true, 6,471 false, 65 independent and seven explained open. Source pins
+remain at 76. Full verification is in progress. The published 221-space
+checkpoint passed both Checks and Pages workflows.
+
 ## Active parcels
 
-- The deleted Tychonoff corkscrew (S000089).
+- Thomas’s corkscrew (S000092).
 - The special and generic Luzin subsets (S000147–S000148), with distinct source
   constructions and CH existence proofs.
-- The general Cauchy completion in book Example 137.
+- The arbitrary partition topology and its doubled discrete real-line example
+  in book Example 5.
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

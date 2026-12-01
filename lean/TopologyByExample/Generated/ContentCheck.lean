@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.DeletedDiscs
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
+public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DieudonnePlankCardinality
@@ -219,6 +220,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -227,6 +229,7 @@ public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
+public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
@@ -252,6 +255,7 @@ public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
@@ -1650,6 +1654,8 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedIntegerContinu
 noncomputable example : TopologicalSpace TopologyByExample.DeletedRadius := inferInstance
 -- deleted-sequence-of-intervals
 noncomputable example : TopologicalSpace TopologyByExample.DeletedSequenceOfIntervals := inferInstance
+-- deleted-tychonoff-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffCorkscrew.Space := inferInstance
 -- deleted-tychonoff-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank := inferInstance
 -- dieudonne-plank
@@ -4560,6 +4566,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
+-- bounded-closed-hausdorff-metric: Nonempty bounded closed subsets carry the Hausdorff metric
+noncomputable example := @TopologyByExample.BoundedClosedHausdorff.dist_formula
+assert_standard_axioms TopologyByExample.BoundedClosedHausdorff.dist_formula
 -- bounded-countable-sets-omega-bounded: A linear order whose countable sets are bounded above is ω-bounded if its closed intervals are compact
 noncomputable example := @TopologyByExample.omegaBounded_of_countable_bddAbove
 assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
@@ -4578,6 +4587,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continu
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.cardinalityLessThanContinuum_atMost h1
+-- cauchy-completion-distance-limit: The completion distance is the limit of representative distances
+noncomputable example := @TopologyByExample.CauchySequenceCompletion.distance_limit
+assert_standard_axioms TopologyByExample.CauchySequenceCompletion.distance_limit
+-- cauchy-sequence-completion: Cauchy sequences give a complete metric space with dense isometric embedding
+noncomputable example := @TopologyByExample.CauchySequenceCompletion.completion_spec
+assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spec
 -- ch-implies-tower-number-aleph-one: The continuum hypothesis implies $\mathfrak{t} = \aleph_1$
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
@@ -5233,6 +5248,9 @@ assert_standard_axioms IsCountablyCompact.disjoint_nhdsSet_nhds_of_forall_disjoi
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_sigmaLocallyFiniteBase_of_countablyCompactSpace
+-- countably-metacompact-countable-closed-cover: Countable closed covers by countably metacompact subspaces
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_countable_closed_cover
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_countable_closed_cover
 -- countably-metacompact-decreasing-closed-sets: Open supersets of decreasing closed sets in countably metacompact spaces
 noncomputable example := @TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
 assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
@@ -10784,6 +10802,39 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.DeletedSequence
 -- deleted-sequence-of-intervals: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.DeletedSequenceOfIntervals) :=
     TopologyByExample.DeletedSequenceOfIntervals.not_totallyPathDisconnectedSpace
+-- deleted-tychonoff-corkscrew: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+-- deleted-tychonoff-corkscrew: completely-regular = false
+example : ¬(CompletelyRegularSpace TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_completelyRegularSpace
+-- deleted-tychonoff-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.DeletedTychonoffCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_countableChainCondition
+-- deleted-tychonoff-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    TopologyByExample.DeletedTychonoffCorkscrew.countablyMetacompactSpace
+-- deleted-tychonoff-corkscrew: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_countablyParacompactSpace
+-- deleted-tychonoff-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_firstCountableTopology
+-- deleted-tychonoff-corkscrew: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_metacompactSpace
+-- deleted-tychonoff-corkscrew: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.DeletedTychonoffCorkscrew.Space) :=
+    TopologyByExample.DeletedTychonoffCorkscrew.not_pseudocompactSpace
+-- deleted-tychonoff-corkscrew: regular = true
+example : RegularSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    inferInstance
+-- deleted-tychonoff-corkscrew: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    TopologyByExample.DeletedTychonoffCorkscrew.scatteredSpace
+-- deleted-tychonoff-corkscrew: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    TopologyByExample.DeletedTychonoffCorkscrew.totallySeparatedSpace
 -- deleted-tychonoff-plank: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalities.deletedTychonoff
@@ -13981,6 +14032,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of deleted-dieudonne-plank/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.DeletedDieudonnePlank < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.deletedDieudonne
+-- Case 1 of deleted-tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+-- Case 2 of deleted-tychonoff-corkscrew/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+-- Case 1 of deleted-tychonoff-corkscrew/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+-- Case 2 of deleted-tychonoff-corkscrew/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.DeletedTychonoffCorkscrew.Space < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.DeletedTychonoffCorkscrew.cardinality
 -- Case 1 of deleted-tychonoff-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedTychonoffPlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedTychonoff
@@ -14452,6 +14515,15 @@ assert_standard_axioms TopologyByExample.DeletedSequenceOfIntervals.continuousAt
 -- Result deleted-sequence-of-intervals/regular-open-neighbourhoods-of-zero: The sets $(-\delta, \delta) \setminus A$ are regular open
 noncomputable example := @TopologyByExample.DeletedSequenceOfIntervals.interior_closure_Ioo_diff
 assert_standard_axioms TopologyByExample.DeletedSequenceOfIntervals.interior_closure_Ioo_diff
+-- Result deleted-tychonoff-corkscrew/closed-plank: The closed plank quadrants
+noncomputable example := @TopologyByExample.DeletedTychonoffCorkscrew.closedEmbedding_chart
+assert_standard_axioms TopologyByExample.DeletedTychonoffCorkscrew.closedEmbedding_chart
+-- Result deleted-tychonoff-corkscrew/compact-neighbourhoods: Compact neighbourhoods of ordinary points
+noncomputable example := @TopologyByExample.DeletedTychonoffCorkscrew.exists_compact_mem_nhds_chart
+assert_standard_axioms TopologyByExample.DeletedTychonoffCorkscrew.exists_compact_mem_nhds_chart
+-- Result deleted-tychonoff-corkscrew/cardinality: Cardinality
+noncomputable example := @TopologyByExample.DeletedTychonoffCorkscrew.cardinality
+assert_standard_axioms TopologyByExample.DeletedTychonoffCorkscrew.cardinality
 -- Result deleted-tychonoff-plank/not-normal: An open subspace of a compact Hausdorff space that is not normal
 noncomputable example := @TopologyByExample.DeletedTychonoffPlank.isOpen_and_not_normalSpace
 assert_standard_axioms TopologyByExample.DeletedTychonoffPlank.isOpen_and_not_normalSpace
@@ -15441,6 +15513,12 @@ example : Nonempty TopologyByExample.DeletedRadius :=
     inferInstance
 -- Condition nonempty of deleted-sequence-of-intervals
 example : Nonempty TopologyByExample.DeletedSequenceOfIntervals :=
+    inferInstance
+-- Condition nonempty of deleted-tychonoff-corkscrew
+example : Nonempty TopologyByExample.DeletedTychonoffCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of deleted-tychonoff-corkscrew
+example : Nontrivial TopologyByExample.DeletedTychonoffCorkscrew.Space :=
     inferInstance
 -- Condition nonempty of deleted-tychonoff-plank
 example : Nonempty TopologyByExample.DeletedTychonoffPlank :=
