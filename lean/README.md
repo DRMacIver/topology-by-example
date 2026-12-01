@@ -1071,3 +1071,5 @@ arc connectedness of indiscrete locally arc-connected spaces.
   nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.
 
 `Theorems/RightRayArcs.lean` proves arc and local arc connectedness of the real-line representative with the right-ray topology.
+
+`Theorems/BiconnectedT0.lean` proves that infinite biconnected spaces are T₀, using inseparable-point retractions and connected complements.

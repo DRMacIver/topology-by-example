@@ -326,3 +326,17 @@
     Easton's realization theorem for monotone cardinal functions on regular
     cardinals satisfying the cofinality constraint. Used only for that ordinary
     theorem, not the additional preservation results concerning large cardinals.
+
+- id: clontz-biconnected-t0
+  kind: reference
+  authors: [Steven Clontz]
+  title: "Answer to: Are biconnected spaces T₀?"
+  edition: null
+  year: 2023
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/4814029/are-biconnected-spaces-t-0
+  notes: >-
+    Answer of 25 November, with clarification of the open-separation argument
+    in the comments. Gives T₀ separation for biconnected spaces with at least
+    four points; used here for the infinite-space consequence.

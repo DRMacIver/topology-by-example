@@ -328,3 +328,4 @@ public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.BiconnectedT0

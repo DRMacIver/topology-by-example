@@ -202,5 +202,34 @@ the decimal count 10100 was mistaken for a binary row code, and a bibliography
 entry repeated its year. Formatting large grid counts with separators and removing
 the redundant year from the edition field fixes both; both failing tests now pass.
 
+## Biconnectedness and T₀ separation
+
+`BiconnectedT0.lean` proves that every infinite biconnected space is T₀.
+Its canonical contrapositive says that a non-T₀ biconnected space is finite.
+The source argument is Steven Clontz's answer recorded in the bibliography;
+the formalization uses continuous replacement of inseparable points, connected
+complements of components, and continuous collapses of the two parts of an open
+separation. The source's sharper four-point bound is not claimed by this module.
+The finite consequence suffices for the implication gaps in this study.
+
+The accompanying finite-to-Alexandrov implication exposes existing Lean theory
+to deduction. Together these reduce canonical candidates from 1,559 to 1,351:
+208 previously source-only exclusions are now established. Combined candidates
+remain 1,171, leaving 180 source-only exclusions. Named verified coverage remains
+75; depth-one verified coverage remains 219. Source-supported coverage remains
+94 named and 260 with constructions.
+
+The minimal frontier through size three falls from 327 to 317 (5 pairs and
+312 triples). Ten triples are now refuted. The proof and exposition received
+independent review, including the two component ambient spaces and the open-set
+preimages of the collapse maps. Full Lean build with `--wfail`, lint, content
+validation, generated-file checks and 28 content/inventory tests pass. A fresh
+full Python test run is in progress at this checkpoint. Family witness-only
+expectations gained Alexandrov deductions for the indiscrete pair and triple,
+and Alexandrov/local compactness for the finite reverse-order representative.
+
+Main advanced to `e7c4227` during verification; integrate that committed
+checkpoint after saving this parcel.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

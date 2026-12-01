@@ -184,6 +184,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -4328,6 +4329,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+-- biconnected-not-t0-implies-finite: Biconnected spaces that are not T₀ are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+    Finite X :=
+    TopologyByExample.BiconnectedSpace.finite_of_not_t0 h2
 -- biconnected-product-has-subsingleton-factor: A biconnected product has a factor with at most one point
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
@@ -5115,6 +5120,10 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 -- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
+-- finite-implies-alexandrov: Finite spaces are Alexandrov
+example (X : Type u) [TopologicalSpace X] [Finite X] :
+    AlexandrovDiscrete X :=
+    Finite.toAlexandrovDiscrete
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -7174,6 +7183,34 @@ example (X : Type u) [TopologicalSpace X] [ZeroDimensionalSpace X] [T0Space X] :
 
 /-! ## Clauses induced by characterisations with status `lean`: each follows from the characterisation, the property's invariance and the listed spaces' values -/
 
+-- subsingleton-characterisation ⇒ alexandrov
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    AlexandrovDiscrete X := by
+  have s1 : AlexandrovDiscrete Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → AlexandrovDiscrete Empty := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Empty)
+    have v_alexandrov : AlexandrovDiscrete Empty := (i_2 v_finite)
+    exact v_alexandrov
+  have s2 : AlexandrovDiscrete Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → AlexandrovDiscrete Unit := by
+      intro h1
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Unit)
+    have v_alexandrov : AlexandrovDiscrete Unit := (i_2 v_finite)
+    exact v_alexandrov
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.alexandrovDiscrete_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ arc-connected
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.ArcConnectedSpace X := by
@@ -8375,49 +8412,33 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     LocallyCompactSpace X := by
   have s1 : LocallyCompactSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
       intro h1
-      exact (inferInstance : DiscreteTopology Empty)
-    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → AlexandrovDiscrete Empty := by
       intro h1
-      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
-    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → RegularSpace Empty := by
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Empty)
+    have v_alexandrov : AlexandrovDiscrete Empty := (i_2 v_finite)
+    have i_3 : (AlexandrovDiscrete Empty) → LocallyCompactSpace Empty := by
       intro h1
-      exact (inferInstance : RegularSpace Empty)
-    have v_regular : RegularSpace Empty := (i_3 v_metrizable)
-    have i_4 : (DiscreteTopology Empty) → WeaklyLocallyCompactSpace Empty := by
-      intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Empty)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Empty := (i_4 v_discrete)
-    have i_5 : (RegularSpace Empty) → (WeaklyLocallyCompactSpace Empty) → LocallyCompactSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace : LocallyCompactSpace Empty)
-    have v_locally_compact : LocallyCompactSpace Empty := (i_5 v_regular v_weakly_locally_compact)
+      exact (inferInstance : LocallyCompactSpace Empty)
+    have v_locally_compact : LocallyCompactSpace Empty := (i_3 v_alexandrov)
     exact v_locally_compact
   have s2 : LocallyCompactSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
       intro h1
-      exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → AlexandrovDiscrete Unit := by
       intro h1
-      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
-    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → RegularSpace Unit := by
+      exact (Finite.toAlexandrovDiscrete : AlexandrovDiscrete Unit)
+    have v_alexandrov : AlexandrovDiscrete Unit := (i_2 v_finite)
+    have i_3 : (AlexandrovDiscrete Unit) → LocallyCompactSpace Unit := by
       intro h1
-      exact (inferInstance : RegularSpace Unit)
-    have v_regular : RegularSpace Unit := (i_3 v_metrizable)
-    have i_4 : (DiscreteTopology Unit) → WeaklyLocallyCompactSpace Unit := by
-      intro h1
-      exact (inferInstance : WeaklyLocallyCompactSpace Unit)
-    have v_weakly_locally_compact : WeaklyLocallyCompactSpace Unit := (i_4 v_discrete)
-    have i_5 : (RegularSpace Unit) → (WeaklyLocallyCompactSpace Unit) → LocallyCompactSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.locallyCompactSpace_of_regularSpace_of_weaklyLocallyCompactSpace : LocallyCompactSpace Unit)
-    have v_locally_compact : LocallyCompactSpace Unit := (i_5 v_regular v_weakly_locally_compact)
+      exact (inferInstance : LocallyCompactSpace Unit)
+    have v_locally_compact : LocallyCompactSpace Unit := (i_3 v_alexandrov)
     exact v_locally_compact
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyCompactSpace_iff h.some).2 s1
