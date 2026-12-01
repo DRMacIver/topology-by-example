@@ -70,6 +70,14 @@ A countable open cover in a countably paracompact space has a locally finite ope
 
 The separate mathematical review checked that local finiteness concerns indexed members, so duplicate nonempty sets cannot invalidate the selected-index argument; that the support containment uses vanishing outside the open set; and that all summands are nonnegative, making the lower bound valid even when supports overlap. The refinement argument discards only empty sets and chooses finitely many original indices. Neither theorem asserts the corresponding implication for point-finite refinements or countable metacompactness. Both standalone targets build with `--wfail`, environment lint passes, and all three principal declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The database entry and remaining profile proofs are still pending.
 
+## Real-subspace connectedness checkpoint
+
+`Wip/LambdaConnectedness.lean` applies the continuous injective real inclusion to the established real-line obstruction to biconnectedness. Consequently Λ has no dispersion point, since a space with a dispersion point is biconnected. Total path disconnectedness would pull back along the same injection to ℝ; path connectedness of ℝ would then make it a subsingleton, contradicting 0 ≠ 1.
+
+The separate mathematical review checked that the biconnectedness obstruction uses the existing theorem for two disjoint nondegenerate connected subsets, not an unsupported assumption that the embedded interval partitions Λ. The dispersion-point implication is used in the correct direction. The path argument only exhibits the obstruction furnished by real paths and makes no assertion that remainder points can be joined to the real line. The standalone module builds with `--wfail`, passes environment lint, and all three declarations use only the standard three axioms.
+
+Of the twelve questions in the earlier exploratory queue, countable paracompactness, biconnectedness, having a dispersion point and total path disconnectedness are now settled negatively. The eight remaining questions are arc connectedness, cardinality equal to the continuum, countable metacompactness, first countability, local arc connectedness, local connectedness, local path connectedness and path connectedness. The full generated database verification remains pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
