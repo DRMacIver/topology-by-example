@@ -270,6 +270,8 @@ public import TopologyByExample.Spaces.NovakCompleteNormal
 public import TopologyByExample.Spaces.NovakInvolution
 public import TopologyByExample.Spaces.NovakNormalCH
 public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Spaces.NovakProducts
 public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
@@ -299,6 +301,7 @@ public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
+public import TopologyByExample.Spaces.RationalErdosDimension
 public import TopologyByExample.Spaces.RationalSequence
 public import TopologyByExample.Spaces.RationalSequenceCompactification
 public import TopologyByExample.Spaces.RationalTangentDisc
@@ -311,6 +314,7 @@ public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RealsCocountablePoint
 public import TopologyByExample.Spaces.RealsContinuumPower
+public import TopologyByExample.Spaces.RefinedErdosInfinity
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
@@ -394,6 +398,7 @@ public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
+public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
@@ -434,6 +439,7 @@ public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseGeneralPosition
+public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
@@ -571,6 +577,7 @@ public import TopologyByExample.Theorems.RealStoneCechSequences
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RectangleIVT
+public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -603,7 +610,10 @@ public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechButterflyRecursion
 public import TopologyByExample.Theorems.StoneCechButterflyStep
 public import TopologyByExample.Theorems.StoneCechClosedCopies
+public import TopologyByExample.Theorems.StoneCechConstruction
 public import TopologyByExample.Theorems.StoneCechRemainder
+public import TopologyByExample.Theorems.StoneCechRemainderInterface
+public import TopologyByExample.Theorems.StoneCechUniversal
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
@@ -1933,8 +1943,6 @@ noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := infer
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
--- dyadic-erdos-space
-noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosSpace := inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
 -- ellentuck-topology
@@ -2227,6 +2235,8 @@ noncomputable example : TopologicalSpace TopologyByExample.RealsCocountablePoint
 noncomputable example : TopologicalSpace TopologyByExample.RealsContinuumPower := inferInstance
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
+-- refined-erdos-infinity
+noncomputable example : TopologicalSpace TopologyByExample.RefinedErdosInfinity := inferInstance
 -- right-order-bounded-real
 noncomputable example : TopologicalSpace (Topology.WithUpper (WithTop ℕ)) := inferInstance
 -- right-order-naturals
@@ -5660,12 +5670,24 @@ assert_standard_axioms TopologyByExample.locallyConnectedSpace_of_orderTopology
 -- dense-completely-metrizable-gdelta: Dense completely metrizable subspaces are G-delta
 noncomputable example := @TopologyByExample.isGδ_of_dense_of_completelyMetrizable
 assert_standard_axioms TopologyByExample.isGδ_of_dense_of_completelyMetrizable
+-- dense-gdelta-baire-subspace: A dense countable intersection of open sets in a Baire space is Baire
+noncomputable example := @IsGδ.baireSpace_of_dense
+assert_standard_axioms IsGδ.baireSpace_of_dense
 -- dense-neighbourhoods-continuous-maps-constant: If every neighbourhood of a point is dense, every continuous map to a Hausdorff space is constant
 noncomputable example := @TopologyByExample.apply_eq_of_forall_mem_nhds_dense
 assert_standard_axioms TopologyByExample.apply_eq_of_forall_mem_nhds_dense
 -- dense-neighbourhoods-not-semiregular: If every neighbourhood of a point is dense and one is not the whole space, the space is not semiregular
 noncomputable example := @TopologyByExample.not_semiregularSpace_of_forall_mem_nhds_dense
 assert_standard_axioms TopologyByExample.not_semiregularSpace_of_forall_mem_nhds_dense
+-- dense-open-refinement-baire: Declaring a dense Baire subspace open preserves the Baire property
+noncomputable example := @TopologyByExample.baireSpace_dense_refinement
+assert_standard_axioms TopologyByExample.baireSpace_dense_refinement
+-- dense-open-refinement-clopen: Declaring a dense set open preserves the clopen sets
+noncomputable example := @TopologyByExample.isClopen_dense_refinement_iff
+assert_standard_axioms TopologyByExample.isClopen_dense_refinement_iff
+-- dense-open-refinement-not-semiregular: A boundary-point obstruction to semiregularity of a dense-open refinement
+noncomputable example := @TopologyByExample.not_semiregularSpace_open_refinement
+assert_standard_axioms TopologyByExample.not_semiregularSpace_open_refinement
 -- dense-point-baire: A space with a point whose closure is the whole space is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_forall_specializes
 assert_standard_axioms TopologyByExample.baireSpace_of_forall_specializes
@@ -6972,6 +6994,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=
     TopologyByExample.ccc_of_ccc_prod_right
+-- product-countably-compact-compact-factor: The product of a countably compact space and a compact space is countably compact
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CountablyCompactSpace X) → (CompactSpace Y) → (CountablyCompactSpace (X × Y))) ∧ ((CompactSpace X) → (CountablyCompactSpace Y) → (CountablyCompactSpace (X × Y))) :=
+    ⟨fun _ _ ↦ TopologyByExample.countablyCompactSpace_prod_of_compact_right, fun _ _ ↦ TopologyByExample.countablyCompactSpace_prod_of_compact_left⟩
 -- product-countably-metacompact-first-factor: A countably metacompact product has a countably metacompact first factor if the second is nonempty
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((TopologyByExample.CountablyMetacompactSpace (X × Y)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
@@ -7410,6 +7436,9 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] :
     ZeroDimensionalSpace (X × Y) :=
     inferInstance
+-- proper-countably-compact-preimage: Proper inverse images preserve countable compactness
+noncomputable example := @TopologyByExample.isCountablyCompact_preimage_of_isProperMap
+assert_standard_axioms TopologyByExample.isCountablyCompact_preimage_of_isProperMap
 -- pseudocompact-countably-paracompact-countably-compact: A countable compactness consequence of pseudocompactness
 noncomputable example := @TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
 assert_standard_axioms TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
@@ -7450,6 +7479,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X]
 -- reciprocal-sequence-discrete: The positive reciprocal sequence is a discrete countable space
 noncomputable example := @TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
 assert_standard_axioms TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
+-- refinement-sequence-set: A convergent countable set with dense complement
+noncomputable example := @TopologyByExample.exists_refinement_sequence_set
+assert_standard_axioms TopologyByExample.exists_refinement_sequence_set
 -- regular-hereditarily-lindelof-implies-perfectly-normal: Regular hereditarily Lindelöf spaces are perfectly normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
     PerfectlyNormalSpace X :=
@@ -7661,6 +7693,15 @@ assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_butterfly_of_
 -- stone-cech-closed-not-extremally-disconnected: A closed subspace of βℕ that is not extremally disconnected
 noncomputable example := @TopologyByExample.StoneCechNaturals.exists_closed_not_extremallyDisconnected
 assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closed_not_extremallyDisconnected
+-- stone-cech-compactification-unique: Uniqueness of the Stone–Čech compactification
+noncomputable example := @TopologyByExample.StoneCechConstruction.existsUnique_homeomorph
+assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_homeomorph
+-- stone-cech-evaluation-compactification: The evaluation construction of the Stone–Čech compactification
+noncomputable example := @TopologyByExample.StoneCechConstruction.evaluation_compactification
+assert_standard_axioms TopologyByExample.StoneCechConstruction.evaluation_compactification
+-- stone-cech-evaluation-extension: The universal extension property of the evaluation compactification
+noncomputable example := @TopologyByExample.StoneCechConstruction.existsUnique_extension
+assert_standard_axioms TopologyByExample.StoneCechConstruction.existsUnique_extension
 -- stone-cech-infinite-closed-copy: Infinite closed subsets of βℕ contain βℕ
 noncomputable example := @TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
 assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
@@ -12064,24 +12105,6 @@ example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
 -- duncan-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
--- dyadic-erdos-space: cardinality-c = true
-example : Cardinal.mk TopologyByExample.CompleteErdosSpace = Cardinal.continuum :=
-    TopologyByExample.CompleteErdosSpace.cardinalityContinuum
--- dyadic-erdos-space: completely-metrizable = true
-example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosSpace :=
-    inferInstance
--- dyadic-erdos-space: second-countable = true
-example : SecondCountableTopology TopologyByExample.CompleteErdosSpace :=
-    inferInstance
--- dyadic-erdos-space: sigma-compact = false
-example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdosSpace) :=
-    TopologyByExample.CompleteErdosSpace.not_sigmaCompactSpace
--- dyadic-erdos-space: totally-separated = true
-example : TotallySeparatedSpace TopologyByExample.CompleteErdosSpace :=
-    inferInstance
--- dyadic-erdos-space: zero-dimensional = false
-example : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdosSpace) :=
-    TopologyByExample.CompleteErdosSpace.not_zeroDimensionalSpace
 -- ellentuck-topology: baire = true
 example : BaireSpace TopologyByExample.Ellentuck :=
     TopologyByExample.Ellentuck.instBaireSpace
@@ -14817,6 +14840,30 @@ example : T2Space TopologyByExample.RealsContinuumPower :=
 -- reals-continuum-power: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsContinuumPower) :=
     TopologyByExample.RealsContinuumPower.not_weaklyLocallyCompactSpace
+-- refined-erdos-infinity: baire = true
+example : BaireSpace TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- refined-erdos-infinity: functionally-hausdorff = true
+example : TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- refined-erdos-infinity: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- refined-erdos-infinity: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- refined-erdos-infinity: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RefinedErdosInfinity) :=
+    TopologyByExample.RefinedErdosInfinity.not_pseudocompactSpace
+-- refined-erdos-infinity: second-countable = true
+example : SecondCountableTopology TopologyByExample.RefinedErdosInfinity :=
+    inferInstance
+-- refined-erdos-infinity: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RefinedErdosInfinity) :=
+    TopologyByExample.RefinedErdosInfinity.not_semiregularSpace
+-- refined-erdos-infinity: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.RefinedErdosInfinity) :=
+    TopologyByExample.RefinedErdosInfinity.not_sigmaCompactSpace
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
@@ -16182,6 +16229,9 @@ assert_standard_axioms TopologyByExample.CompactComplement.tendsto_atTop_nhds_of
 -- Result compact-complement/open-sets-path-connected: Every nonempty open set is path connected
 noncomputable example := @TopologyByExample.CompactComplement.isPathConnected_of_isOpen
 assert_standard_axioms TopologyByExample.CompactComplement.isPathConnected_of_isOpen
+-- Result complete-erdos-space/clopen-unbounded: Nonempty clopen sets are unbounded
+noncomputable example := @TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
+assert_standard_axioms TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
 -- Result complete-erdos-space/compact-interior: Compact subsets have empty interior
 noncomputable example := @TopologyByExample.CompleteErdos.interior_eq_empty_of_isCompact
 assert_standard_axioms TopologyByExample.CompleteErdos.interior_eq_empty_of_isCompact
@@ -16332,9 +16382,6 @@ assert_standard_axioms TopologyByExample.DuncanSpace.nhds_hasBasis_sourceDistanc
 -- Result duncan-space/quadratic-density-zero: Quadratic growth gives density zero
 noncomputable example := @TopologyByExample.DuncanSpace.density_zero_of_quadratic
 assert_standard_axioms TopologyByExample.DuncanSpace.density_zero_of_quadratic
--- Result dyadic-erdos-space/clopen-unbounded: Nonempty clopen sets are unbounded
-noncomputable example := @TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
-assert_standard_axioms TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
@@ -16344,9 +16391,15 @@ assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpac
 -- Result erdos-norm-extension/norm-graph: The norm graph preserves the topology
 noncomputable example := @TopologyByExample.ErdosNormExtension.isEmbedding_embed
 assert_standard_axioms TopologyByExample.ErdosNormExtension.isEmbedding_embed
+-- Result erdos-space/dimension-one: Small inductive dimension one
+noncomputable example := @TopologyByExample.ErdosSpace.smallInductiveDimension_eq_one
+assert_standard_axioms TopologyByExample.ErdosSpace.smallInductiveDimension_eq_one
 -- Result erdos-space/hilbert-inclusion: Inclusion in real Hilbert sequence space
 noncomputable example := @TopologyByExample.ErdosSpace.isometry_inclusion
 assert_standard_axioms TopologyByExample.ErdosSpace.isometry_inclusion
+-- Result erdos-space/spheres: Zero-dimensional metric spheres
+noncomputable example := @TopologyByExample.ErdosSpace.sphere_zeroDimensional
+assert_standard_axioms TopologyByExample.ErdosSpace.sphere_zeroDimensional
 -- Result everywhere-doubled-line/locally-homeomorphic-to-the-line: Every point has a neighbourhood homeomorphic to the line
 noncomputable example := @TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
 assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
@@ -16905,12 +16958,18 @@ assert_standard_axioms TopologyByExample.NovakSpace.exists_discrete_continuum
 -- Result novak-space/not-normal-under-ch: Nonnormality under the continuum hypothesis
 noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace_of_ch
 assert_standard_axioms TopologyByExample.NovakSpace.not_normalSpace_of_ch
+-- Result novak-space/novak-terasaka-pair: The Novák–Terasaka pair
+noncomputable example := @TopologyByExample.NovakSpace.exists_countablyCompact_pair
+assert_standard_axioms TopologyByExample.NovakSpace.exists_countablyCompact_pair
 -- Result novak-space/selection: Size of the eligible sets
 noncomputable example := @TopologyByExample.NovakAccumulation.cardinal_eligible
 assert_standard_axioms TopologyByExample.NovakAccumulation.cardinal_eligible
 -- Result novak-space/square: The square is not countably compact
 noncomputable example := @TopologyByExample.NovakSpace.not_countablyCompactSpace_square
 assert_standard_axioms TopologyByExample.NovakSpace.not_countablyCompactSpace_square
+-- Result novak-space/square-not-pseudocompact: The square is not pseudocompact
+noncomputable example := @TopologyByExample.NovakSpace.not_pseudocompactSpace_square
+assert_standard_axioms TopologyByExample.NovakSpace.not_pseudocompactSpace_square
 -- Result odd-even/pairs: The partition topology of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_oddEvenTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_oddEvenTopology
@@ -17127,6 +17186,9 @@ assert_standard_axioms TopologyByExample.RealsCocountablePoint.not_tendsto_ofRea
 -- Result reciprocal-sequence-and-interval/separated-sum: The reciprocal sequence and distant interval form a topological sum
 noncomputable example := @TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
 assert_standard_axioms TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
+-- Result refined-erdos-infinity/refinement-set: A countable set converging towards the dispersion point
+noncomputable example := @TopologyByExample.RefinedErdosInfinity.exists_deletedSet
+assert_standard_axioms TopologyByExample.RefinedErdosInfinity.exists_deletedSet
 -- Result right-order-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.rightOrder
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.rightOrder
@@ -17538,9 +17600,6 @@ example : Nonempty TopologyByExample.DuncanSpace :=
 -- Condition nontrivial of duncan-space
 example : Nontrivial TopologyByExample.DuncanSpace :=
     inferInstance
--- Condition nonempty of dyadic-erdos-space
-example : Nonempty TopologyByExample.CompleteErdosSpace :=
-    inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
     inferInstance
@@ -17906,6 +17965,9 @@ example : Nonempty TopologyByExample.RealsContinuumPower :=
     inferInstance
 -- Condition nontrivial of reals-continuum-power
 example : Nontrivial TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- Condition nonempty of refined-erdos-infinity
+example : Nonempty TopologyByExample.RefinedErdosInfinity :=
     inferInstance
 -- Condition nonempty of roy-lattice-space
 example : Nonempty TopologyByExample.RoyLattice.Space :=

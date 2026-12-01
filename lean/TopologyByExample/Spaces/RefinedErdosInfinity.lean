@@ -5,11 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.DenseOpenRefinement
-public import TopologyByExample.Wip.RefinementSequence
+public import TopologyByExample.Theorems.DenseOpenRefinement
+public import TopologyByExample.Theorems.RefinementSequence
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparationVariants
+public import TopologyByExample.Theorems.CompactnessVariants
 
 /-!
 # A nonregular dispersion-point refinement
@@ -60,6 +61,8 @@ instance : TopologicalSpace RefinedErdosInfinity :=
 /-- The original dispersion point. -/
 def point : RefinedErdosInfinity := toOriginal.symm CompleteErdosInfinity.point
 
+instance : Nonempty RefinedErdosInfinity := ⟨point⟩
+
 /-- The refinement map to the original space is continuous. -/
 theorem continuous_toOriginal : Continuous toOriginal :=
   continuous_iff_le_induced.mpr inf_le_left
@@ -79,6 +82,14 @@ theorem not_regularSpace : ¬ RegularSpace RefinedErdosInfinity := by
     (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
   rw [induced_id]
   exact not_regularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
+    (by simpa using deletedSet_spec.2.2.1)
+
+/-- The added open set has no regular open neighbourhood basis at the dispersion point. -/
+theorem not_semiregularSpace : ¬ SemiregularSpace RefinedErdosInfinity := by
+  change ¬ @SemiregularSpace CompleteErdosInfinity
+    (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
+  rw [induced_id]
+  exact not_semiregularSpace_open_refinement deletedSet_spec.2.2.2.2 deletedSet_spec.2.1
     (by simpa using deletedSet_spec.2.2.1)
 
 instance : SecondCountableTopology RefinedErdosInfinity :=
@@ -105,6 +116,14 @@ instance : MetacompactSpace RefinedErdosInfinity := by
   rw [induced_id]
   exact metacompactSpace_open_refinement (fun _ => inferInstance)
 
+instance : BaireSpace RefinedErdosInfinity := by
+  let : BaireSpace (deletedSetᶜ : Set CompleteErdosInfinity) :=
+    deletedSet_spec.1.isGδ_compl.baireSpace_of_dense deletedSet_spec.2.2.2.2
+  change @BaireSpace CompleteErdosInfinity
+    (induced id inferInstance ⊓ generateFrom {deletedSetᶜ})
+  rw [induced_id]
+  exact baireSpace_dense_refinement deletedSet_spec.2.2.2.2
+
 /-- The refinement has the same underlying cardinality as the original space. -/
 theorem cardinalityContinuum : CardinalityContinuum RefinedErdosInfinity :=
   CompleteErdosInfinity.cardinalityContinuum
@@ -116,6 +135,18 @@ theorem not_sigmaCompactSpace : ¬ SigmaCompactSpace RefinedErdosInfinity := by
   have hs := isSigmaCompact_univ.image continuous_toOriginal
   rw [Set.image_univ_of_surjective toOriginal.surjective] at hs
   exact CompleteErdosInfinity.not_sigmaCompactSpace (isSigmaCompact_univ_iff.mp hs)
+
+/-- Pseudocompactness would make the original second-countable metric space compact. -/
+theorem not_pseudocompactSpace : ¬ PseudocompactSpace RefinedErdosInfinity := by
+  intro h
+  let := h
+  let : PseudocompactSpace CompleteErdosInfinity :=
+    PseudocompactSpace.of_surjective continuous_toOriginal toOriginal.surjective
+  let : CountablyCompactSpace CompleteErdosInfinity :=
+    countablyCompactSpace_of_limitPointCompact
+      limitPointCompact_of_normalSpace_of_pseudocompactSpace
+  let : CompactSpace CompleteErdosInfinity := LindelofSpace.compactSpace
+  exact CompleteErdosInfinity.not_sigmaCompactSpace inferInstance
 
 end RefinedErdosInfinity
 end TopologyByExample

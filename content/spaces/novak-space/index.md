@@ -10,6 +10,7 @@ lean:
   module: TopologyByExample.Spaces.NovakNormalCH
 references:
   - {source: steen-seebach-2e, locator: 'Example 112, pp. 134–135'}
+  - {source: gillman-jerison, locator: 'Example 9.15, pp. 135–136'}
 forms:
   subject: Novak's space
 ---
@@ -35,7 +36,9 @@ and give $X$ the subspace topology from $\beta\mathbb N$.
 ## Description
 
 Novak's space is [countably compact](countably-compact.md), but
-[its square is not countably compact](results/square.md).
+[its square is not pseudocompact](results/square-not-pseudocompact.md).
+Together with its involution image, it gives a
+[Novák–Terasaka pair](results/novak-terasaka-pair.md).
 It is [separable](separable.md) and
 [extremally disconnected](extremally-disconnected.md).
 Every [compact subset is finite](results/compact-subsets.md), and the space is

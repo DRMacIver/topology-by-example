@@ -9,6 +9,7 @@ public import TopologyByExample.Spaces.ErdosNonSigmaCompact
 public import TopologyByExample.Spaces.ErdosDimension
 public import TopologyByExample.Spaces.ErdosClosure
 public import TopologyByExample.Spaces.ErdosSquare
+public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Theorems.CardinalityBounds
 public import Mathlib.Topology.MetricSpace.Perfect
 

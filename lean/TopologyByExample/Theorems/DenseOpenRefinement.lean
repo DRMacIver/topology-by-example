@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
+public import TopologyByExample.Theorems.Category
 public import Mathlib.Topology.Order
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Regular
@@ -104,6 +105,35 @@ theorem isClopen_dense_refinement_iff (hD : Dense D) :
     let : TopologicalSpace X := t ⊓ generateFrom {D}
     exact ⟨⟨hc⟩, ho⟩
 
+/-- Every regular open set of the dense-open refinement was already open. -/
+theorem isOpen_of_isRegularOpen_dense_refinement (hD : Dense D)
+    (hU : @IsRegularOpen X (t ⊓ generateFrom {D}) U) : IsOpen U := by
+  apply isOpen_iff_forall_mem_open.mpr
+  intro x hx
+  obtain ⟨V, hVo, hxV, hVU⟩ := exists_open_trace_of_open_refinement
+    (@IsRegularOpen.isOpen X (t ⊓ generateFrom {D}) U hU) hx
+  refine ⟨V, ?_, hVo, hxV⟩
+  have hVc : V ⊆ @closure X (t ⊓ generateFrom {D}) U :=
+    (subset_closure_trace_open_refinement hD hVo).trans
+      (@closure_mono X (t ⊓ generateFrom {D}) _ _ hVU)
+  rw [← hU]
+  exact @interior_maximal X (t ⊓ generateFrom {D}) _ _ hVc
+    (TopologicalSpace.le_def.mp inf_le_left V hVo)
+
+/-- A dense-open refinement is not semiregular at an old boundary point of its added set. -/
+theorem not_semiregularSpace_open_refinement (hD : Dense D) {p : X}
+    (hpD : p ∈ D) (hp : p ∈ closure Dᶜ) :
+    ¬ @SemiregularSpace X (t ⊓ generateFrom {D}) := by
+  have hpmeet := mem_closure_iff.mp hp
+  intro hsem
+  let : TopologicalSpace X := t ⊓ generateFrom {D}
+  obtain ⟨U, hU, hpU, hUD⟩ :=
+    (semiregularSpace_iff_isRegularOpen.mp hsem).exists_subset_of_mem_open hpD
+      (isOpen_open_refinement (t := t))
+  obtain ⟨x, hxU, hxD⟩ := hpmeet U
+    (isOpen_of_isRegularOpen_dense_refinement (t := t) hD hU) hpU
+  exact hxD (hUD hxU)
+
 /-- Declaring a dense subset open preserves connectedness. -/
 theorem preconnectedSpace_dense_refinement [PreconnectedSpace X] (hD : Dense D) :
     @PreconnectedSpace X (t ⊓ generateFrom {D}) := by
@@ -139,6 +169,20 @@ theorem induced_open_refinement_self :
   apply le_induced_generateFrom
   rintro S (rfl : S = D)
   simp
+
+/-- A dense set remains dense when it is declared open. -/
+theorem dense_open_refinement (hD : Dense D) : @Dense X (t ⊓ generateFrom {D}) D := by
+  intro x
+  simpa only [univ_inter] using
+    subset_closure_trace_open_refinement hD isOpen_univ (mem_univ x)
+
+/-- Declaring a dense Baire subspace open preserves the Baire property. -/
+theorem baireSpace_dense_refinement (hD : Dense D) [BaireSpace D] :
+    @BaireSpace X (t ⊓ generateFrom {D}) := by
+  have hB : @BaireSpace D (induced (Subtype.val : D → X) (t ⊓ generateFrom {D})) := by
+    rw [induced_open_refinement_self]
+    infer_instance
+  exact @baireSpace_of_dense X (t ⊓ generateFrom {D}) D (dense_open_refinement hD) hB
 
 /-- Making a set open preserves metacompactness when all original subspaces are metacompact. -/
 theorem metacompactSpace_open_refinement (h : ∀ S : Set X, MetacompactSpace S) :

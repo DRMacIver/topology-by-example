@@ -13,7 +13,7 @@ forms:
 ---
 ## Definition
 
-Let $E_d$ be the [dyadic Erdős space](../dyadic-erdos-space/index.md), with its
+Let $E_d$ be the [dyadic presentation of complete Erdős space](../complete-erdos-space/index.md), with its
 norm inherited from $H=\ell^2(\mathbb N,\mathbb R)$. Put
 $$h(x)=\frac1{1+\lVert x\rVert},\qquad F(x)=(h(x)^2x,h(x))\in H\times\mathbb R.$$
 The complete Erdős dispersion space is

@@ -577,3 +577,30 @@
     Author-hosted incomplete preliminary draft, undated. Page 7 records the
     countable-metacompactness consequence of a countable closed cover by
     countably compact subspaces.
+
+- id: vaughan-scarborough-stone-2007
+  kind: reference
+  authors: [Jerry E. Vaughan]
+  title: The Scarborough–Stone problem
+  year: 2007
+  publisher: 'In: Open Problems in Topology II (E. Pearl, ed.), Elsevier, pp. 249–256'
+  notes: >-
+    Section 2, Example 2.2, p. 250 states the Novák–Terasaka pair of countably
+    compact Tychonoff subspaces of the Stone–Čech compactification of the
+    natural numbers, with intersection the natural numbers and product not
+    countably compact. The article assumes Hausdorff spaces throughout.
+
+- id: dijkstra-2005
+  kind: reference
+  authors: [Jan J. Dijkstra]
+  title: A Criterion for Erdős Spaces
+  year: 2005
+  journal: Proceedings of the Edinburgh Mathematical Society
+  volume: 48
+  pages: 595–601
+  doi: 10.1017/S0013091504000823
+  url: https://doi.org/10.1017/S0013091504000823
+  notes: >-
+    Corollary 2 and Theorem 3, pp. 598–600, identify the constant reciprocal
+    and dyadic closed coordinate-alphabet models with complete Erdős space.
+    Both alphabets are zero-dimensional and have zero as an accumulation point.

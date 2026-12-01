@@ -16,7 +16,7 @@ references:
 ---
 ## Definition
 
-Let $E_d$ be the [dyadic Erdős space](../dyadic-erdos-space/index.md).
+Let $E_d$ be the [dyadic presentation of complete Erdős space](../complete-erdos-space/index.md).
 In $\mathbb R^{\mathbb N}\times\mathbb R$, with the product topology, put
 $$g(x)=((x_n)_n,\lVert x\rVert),\qquad p=(0,1).$$
 The **Erdős norm-graph extension** is the subspace

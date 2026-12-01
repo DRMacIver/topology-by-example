@@ -8,7 +8,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.ErdosSpace
-  module: TopologyByExample.Spaces.ErdosProperties
+  module: TopologyByExample.Spaces.RationalErdosDimension
 references:
   - {source: pi-base, locator: S000142}
   - {source: erdos-1940, locator: "pp. 734–735"}
@@ -35,3 +35,6 @@ It has [no isolated points](has-isolated-point.md), is
 [meagre in itself](second-category.md), and is
 [not σ-compact](sigma-compact.md).
 Its cardinality is [the continuum](cardinality-c.md).
+
+Its [small inductive dimension is one](results/dimension-one.md), and every
+[metric sphere is zero-dimensional](results/spheres.md).

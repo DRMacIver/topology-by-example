@@ -577,3 +577,14 @@ public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechButterflyRecursion
 public import TopologyByExample.Theorems.StoneCechButterflyStep
 public import TopologyByExample.Theorems.StoneCechRemainder
+
+public import TopologyByExample.Spaces.RationalErdosDimension
+public import TopologyByExample.Theorems.DenseOpenRefinement
+public import TopologyByExample.Theorems.RefinementSequence
+public import TopologyByExample.Spaces.RefinedErdosInfinity
+public import TopologyByExample.Theorems.CompactCountablyCompact
+public import TopologyByExample.Spaces.NovakProducts
+public import TopologyByExample.Spaces.NovakPair
+public import TopologyByExample.Theorems.StoneCechConstruction
+public import TopologyByExample.Theorems.StoneCechUniversal
+public import TopologyByExample.Theorems.StoneCechRemainderInterface

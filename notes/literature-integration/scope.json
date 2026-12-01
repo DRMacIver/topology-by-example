@@ -254,15 +254,18 @@
       "name": "Ordinary Erdős space",
       "source_evidence": "Erdős (1940), pp. 734–736",
       "selection_notes": "Queued S000142. Its metric + totally disconnected + not zero-dimensional partial signature already matches the punctured Knaster–Kuratowski fan, but its Hilbert-space model and dimension theorem independently justify it.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "integrated",
+      "evidence": [
+        "content/spaces/erdos-space/results/dimension-one.md",
+        "lean/TopologyByExample/Spaces/RationalErdosDimension.lean"
+      ],
       "current_owner": "A1",
       "merged_credits": [
-        "Ordinary Erdos carrier and full canonical profile already integrated."
+        "Ordinary Erdos carrier and full canonical profile already integrated.",
+        "Ordinary rational-coordinate small inductive dimension one, with zero-dimensional metric spheres."
       ],
-      "remaining_requirements": [
-        "Ordinary small inductive dimension one, tracked jointly with T14; extend the existing type."
-      ]
+      "remaining_requirements": [],
+      "progress": "The remaining assertions are proved and independently reviewed in unified batch 1; promoted endpoint builds and generated checks are recorded with that batch."
     },
     {
       "id": "S21",
@@ -328,15 +331,20 @@
       "name": "Novák-type space and the Novák–Terasaka pair",
       "source_evidence": "Gillman–Jerison, 9.15; *Open Problems II*, Vaughan, Example 2.2, p. 250",
       "selection_notes": "Countably compact subspaces of βℕ with badly behaved products: the GJ example has a square that is not pseudocompact; the pair has intersection ℕ and product not countably compact. Crosswalk against queued S000109 before naming anything new.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "integrated",
+      "evidence": [
+        "content/spaces/novak-space/results/square-not-pseudocompact.md",
+        "content/spaces/novak-space/results/novak-terasaka-pair.md",
+        "lean/TopologyByExample/Spaces/NovakProducts.lean",
+        "lean/TopologyByExample/Spaces/NovakPair.lean"
+      ],
       "current_owner": "B1",
       "merged_credits": [
-        "Canonical Novak countably compact space and non-countably-compact square."
+        "Canonical Novak countably compact space and non-countably-compact square.",
+        "Compact-factor transfer and source-faithful non-pseudocompact square / exact Novák–Terasaka pair are integrated."
       ],
-      "remaining_requirements": [
-        "Source-faithful non-pseudocompact square and explicit Novak-Terasaka pair."
-      ]
+      "remaining_requirements": [],
+      "progress": "The remaining assertions are proved and independently reviewed in unified batch 1; promoted endpoint builds and generated checks are recorded with that batch."
     },
     {
       "id": "S28",
@@ -668,15 +676,20 @@
       "id": "T06",
       "name": "Compactness products and their failure.",
       "requirements": "Pair the compact-factor/countably-compact theorem with GJ 9.15 and the Novák–Terasaka pair. Record the positive transfer and the negative witnesses together. Search existing product transfers first.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "integrated",
+      "evidence": [
+        "content/theorems/product-countably-compact-compact-factor.md",
+        "lean/TopologyByExample/Theorems/CompactCountablyCompact.lean",
+        "content/spaces/novak-space/results/square-not-pseudocompact.md",
+        "content/spaces/novak-space/results/novak-terasaka-pair.md"
+      ],
       "current_owner": "B1",
       "merged_credits": [
-        "Existing Novak square counterexample to countable compactness."
+        "Existing Novak square counterexample to countable compactness.",
+        "Compact-factor transfer and source-faithful non-pseudocompact square / exact Novák–Terasaka pair are integrated."
       ],
-      "remaining_requirements": [
-        "Compact-factor/countably-compact transfer, stronger GJ square and explicit pair."
-      ]
+      "remaining_requirements": [],
+      "progress": "The remaining assertions are proved and independently reviewed in unified batch 1; promoted endpoint builds and generated checks are recorded with that batch."
     },
     {
       "id": "T07",
@@ -745,21 +758,22 @@
       "id": "T14",
       "name": "The Erdős dimension and square results.",
       "requirements": "Erdős (1940): both rational-coordinate and complete Erdős spaces have dimension one; the complete example is homeomorphic to its square. The dimension theorem is the substantive route to failure of zero-dimensionality, not a mere appeal to coordinate projections.",
-      "status": "in-progress",
+      "status": "integrated",
       "evidence": [
         "content/spaces/complete-erdos-space/results/dimension-one.md",
         "content/spaces/complete-erdos-space/results/square.md",
         "lean/TopologyByExample/Spaces/ErdosDimension.lean",
-        "lean/TopologyByExample/Spaces/ErdosSquare.lean"
+        "lean/TopologyByExample/Spaces/ErdosSquare.lean",
+        "content/spaces/erdos-space/results/dimension-one.md",
+        "lean/TopologyByExample/Spaces/RationalErdosDimension.lean"
       ],
-      "progress": "The complete Erdős small-inductive-dimension and square-homeomorphism results are integrated and verified in the worktree. The ordinary rational-coordinate Erdős-space dimension result remains pending; T14 is not complete.",
+      "progress": "The remaining assertions are proved and independently reviewed in unified batch 1; promoted endpoint builds and generated checks are recorded with that batch.",
       "current_owner": "A1",
       "merged_credits": [
-        "Complete Erdos small inductive dimension one and square homeomorphism."
+        "Complete Erdos small inductive dimension one and square homeomorphism.",
+        "Ordinary rational-coordinate small inductive dimension one, with zero-dimensional metric spheres."
       ],
-      "remaining_requirements": [
-        "Ordinary Erdos small inductive dimension one on existing carrier."
-      ]
+      "remaining_requirements": []
     },
     {
       "id": "T15",
