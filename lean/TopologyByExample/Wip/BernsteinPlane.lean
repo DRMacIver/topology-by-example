@@ -13,6 +13,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.Convex
 public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 /-!
@@ -254,5 +255,49 @@ theorem isPreconnected_carrier : IsPreconnected carrier := by
 theorem isConnected_carrier : IsConnected carrier := by
   obtain ⟨x, _, hx⟩ := meets (vertical 0)
   exact ⟨⟨x, hx⟩, isPreconnected_carrier⟩
+
+/-- Intersections of the chosen set with open convex plane sets are preconnected. -/
+theorem isPreconnected_inter_open_convex {O : Set (ℝ × ℝ)}
+    (hO : IsOpen O) (hcO : Convex ℝ O) : IsPreconnected (carrier ∩ O) := by
+  intro U V hU hV hcover hSU hSV
+  by_contra hempty
+  have hd : Disjoint (U ∩ O) (V ∩ O) := by
+    apply Set.disjoint_left.mpr
+    intro x hxU hxV
+    obtain ⟨z, hz, hzS⟩ := dense_carrier.inter_open_nonempty ((U ∩ V) ∩ O)
+      ((hU.inter hV).inter hO) ⟨x, ⟨hxU.1, hxV.1⟩, hxU.2⟩
+    exact hempty ⟨z, ⟨hzS, hz.2⟩, hz.1⟩
+  obtain ⟨a, haS, haU⟩ := hSU
+  obtain ⟨b, hbS, hbV⟩ := hSV
+  obtain ⟨K, hK, hc, hnt, hsub, hKO⟩ := PlaneRectangle.exists_compact_connected_outside_within
+    (hU.inter hO) (hV.inter hO) ⟨a, haU, haS.2⟩ ⟨b, hbV, hbS.2⟩ hd
+    hO hcO inter_subset_right inter_subset_right
+  obtain ⟨x, hxK, hxS⟩ := meets ⟨K, hK.isClosed, hc, hnt⟩
+  have hxO := hKO hxK
+  rcases hcover ⟨hxS, hxO⟩ with hxU | hxV
+  · exact hsub hxK (Or.inl ⟨hxU, hxO⟩)
+  · exact hsub hxK (Or.inr ⟨hxV, hxO⟩)
+
+/-- Every metric ball in the chosen subspace is preconnected. -/
+theorem isPreconnected_ball (x : carrier) (r : ℝ) :
+    IsPreconnected (Metric.ball x r) := by
+  apply Topology.IsInducing.subtypeVal.isPreconnected_image.mp
+  have he : ((↑) : carrier → ℝ × ℝ) '' Metric.ball x r =
+      carrier ∩ Metric.ball x.val r := by
+    ext z
+    constructor
+    · rintro ⟨y, hy, rfl⟩
+      exact ⟨y.property, hy⟩
+    · rintro ⟨hz, hball⟩
+      exact ⟨⟨z, hz⟩, hball, rfl⟩
+  rw [he]
+  exact isPreconnected_inter_open_convex Metric.isOpen_ball (convex_ball _ _)
+
+/-- The chosen Bernstein subspace is locally connected. -/
+theorem locallyConnectedSpace : LocallyConnectedSpace carrier := by
+  apply locallyConnectedSpace_iff_connected_subsets.mpr
+  intro x U hU
+  obtain ⟨r, hr, hsub⟩ := Metric.mem_nhds_iff.mp hU
+  exact ⟨Metric.ball x r, Metric.ball_mem_nhds x hr, isPreconnected_ball x r, hsub⟩
 
 end TopologyByExample.BernsteinPlane

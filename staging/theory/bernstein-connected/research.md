@@ -244,6 +244,40 @@ image stays in that neighbourhood, then repeat the hitting contradiction.
 This route is expected to address local connectedness; further consequences
 for dispersion points and biconnectedness still require their own proofs.
 
+## Local connectedness checkpoint
+
+The thin-rectangle theorem now keeps its image inside a prescribed open convex
+set. At width zero its image is the segment joining the chosen endpoints;
+convexity contains that segment, and the tube lemma on the compact square
+supplies a positive width preserving both end-edge conditions and containment.
+The previous unrestricted theorems remain as special cases with the whole plane.
+
+`BernsteinPlane.isPreconnected_inter_open_convex` repeats the separation
+argument inside this neighbourhood. Density makes the two relative ambient
+opens disjoint, and the bounded rectangle produces a nondegenerate compact
+connected set inside the neighbourhood and outside their union. Its required
+intersection with the carrier contradicts separation. The subtype-ball image
+identity then supplies a connected neighbourhood basis and proves
+`BernsteinPlane.locallyConnectedSpace`.
+
+A separate mathematical review checked convex containment at width zero,
+compactness of the full square parameter, positivity and injectivity of the
+rectangle, the restricted separation argument, and the subtype-ball identity.
+The two new proof pages agree with the declarations, including empty convex
+intersections. Existing canonical implications now also give failure of
+biconnectedness and of having a dispersion point; these derived values are
+not stored. The fresh staged report settles 54 of 57 main properties.
+Complete metrizability, second category and sigma compactness remain proof
+work, not asserted open questions. The arbitrary paired-choice carrier has
+not been replaced by a more specialised construction.
+
+The real content generator passed on an isolated scratch copy containing the
+updated space and its supporting plane theorem. The generated Lean check
+compiled successfully with warnings treated as errors (19,286 jobs), checking
+all seven direct values, five results and the general theorem. Temporary check
+modules were removed afterwards. This is a staged checkpoint; canonical
+content and the published grid are unchanged.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an
