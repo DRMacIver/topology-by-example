@@ -98,6 +98,14 @@ The separate mathematical review checked that the inherited topology is the esta
 
 The separate mathematical review checked that the extracted subsequence is injective before its even and odd ranges are declared disjoint, that real closedness is proved before invoking disjoint compactification hulls, and that both subsequences retain the original ambient limit. Sequential closedness is used to get a closed inverse image only for sequential domains, never to claim that ℝ is closed in Λ. The four negative profile declarations are unconditional. Both modules pass targeted builds with `--wfail`, environment lint and standard-axiom checks. Local connectedness and countable metacompactness are the two remaining questions from the original profile queue; database integration and full verification remain pending.
 
+## Local-connectedness checkpoint
+
+`Wip/LambdaConnectedIntervals.lean` proves that a preconnected subset of Λ which avoids real endpoints a and b and contains a real point strictly between them lies in the real interval (a,b). The closed compact image of [a,b] and the closed complement of the open image of (a,b) cover the space; their intersection within the subset is empty because both endpoints are excluded. Preconnectedness puts the subset on one side, and the interior real point determines which side.
+
+`Wip/LambdaLocalConnectedness.lean` uses the closed half-integer lattice A and integer lattice B in ℝ. They are disjoint, so their Stone–Čech hulls are disjoint. Unboundedness of A gives a nonreal hull point; its whole hull survives in Λ because A avoids ℕ. The complement of the integer hull is an open neighbourhood of this point. If Λ were locally connected, it would contain a connected open neighbourhood there. Density supplies a real point x in that neighbourhood. The surrounding consecutive integers are excluded, so the interval-confinement lemma puts the whole neighbourhood in the real interval between them, contradicting its nonreal point.
+
+The separate mathematical review checked closedness and disjointness of both lattices, the unboundedness needed to obtain a genuinely nonreal hull point, and the separate use of disjointness from ℕ to retain it in Λ. The argument uses compactness only for bounded closed real intervals; it never treats the dense real subspace as closed. Both modules pass targeted builds with `--wfail`, environment lint and standard-axiom checks. Countable metacompactness is the sole remaining question from the original profile queue. The full database integration and verification gates remain pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
