@@ -30,7 +30,7 @@ circles shrink to $o$: [every neighbourhood of $o$ contains all but finitely man
 them](results/circles-converge.md). It is [compact](compact.md), [metrizable](metrizable.md) and
 [infinite](finite.md). It is [path connected](path-connected.md), since every circle passes
 through $o$, and, unlike the [closed infinite broom](../closed-infinite-broom/index.md), it is
-[locally path connected](locally-path-connected.md). At $o$ the small path connected
+[locally path connected](locally-arc-connected.md). At $o$ the small path connected
 neighbourhoods are the parts of the earring to the left of a vertical line $x = \delta$, each a
 union of whole small circles and arcs of the large ones; away from $o$, since
 [inversion carries each circle onto a straight line](results/inversion.md), small neighbourhoods

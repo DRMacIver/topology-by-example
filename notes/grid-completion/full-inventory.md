@@ -493,6 +493,18 @@ reported by the grid, and a distinct representative for the line with
 prepared without duplicating derived values. Additional arc and covering parcels
 have passed independent review and await serial integration.
 
+## Ordered spaces, final topologies and local arcs
+
+Arc proofs now cover long orders, the sphere and projective plane, tangent-disc
+topologies, radial topologies, the Hawaiian earring and the countable bouquet.
+Countable path images obstruct both forms of arc connectedness for the ordinal
+ray topologies. Injective paths distinguish two different doubled real lines.
+General results handle final topologies defined by locally injective maps,
+products with indiscrete spaces and local arc connectedness of sums.
+Ten redundant path-connectedness records were removed and links redirected.
+Independent review, generated Lean, content validation and all 22 content tests
+pass. The family tests reflect the new witness-specific arc proofs.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

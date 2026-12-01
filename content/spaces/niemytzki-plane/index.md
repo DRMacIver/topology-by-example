@@ -59,6 +59,6 @@ Away from the axis nothing unusual happens: the open half-plane $H$
 [is an open subspace carrying its Euclidean topology](results/open-half-plane-euclidean.md), and
 the whole topology [is finer than the Euclidean one](results/finer-than-euclidean.md). A vertical
 segment from a point of the axis enters every disc tangent there, so the plane is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md); it
+[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md); it
 is a [Baire space](baire.md). It is [not pseudocompact](pseudocompact.md), and
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

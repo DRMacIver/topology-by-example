@@ -325,3 +325,14 @@ public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.LongOrderArcs
+public import TopologyByExample.Theorems.ManifoldArcs
+public import TopologyByExample.Theorems.OrdinalRayArcs
+public import TopologyByExample.Theorems.RealRayArcs
+public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.EverywhereDoubledArcs
+public import TopologyByExample.Theorems.IndiscreteFactorArcs
+public import TopologyByExample.Theorems.SumLocalArcs
+public import TopologyByExample.Theorems.RadialMetricArcs
+public import TopologyByExample.Theorems.EarringArcs

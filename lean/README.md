@@ -1062,3 +1062,14 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   aleph-one computations and their CH comparisons.
 - `TopologyByExample/Theorems/ResidualContinuumCardinalities.lean`: the bouquet,
   nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.
+- `TopologyByExample/Theorems/LongOrderArcs.lean` and `ManifoldArcs.lean`: local
+  arcs in long orders, the sphere and the real projective plane.
+- `TopologyByExample/Theorems/OrdinalRayArcs.lean` and `RealRayArcs.lean`: countable
+  path images obstruct ordinal arcs; real intervals retain injective paths.
+- `TopologyByExample/Theorems/TangentDiscArcs.lean`: local arcs in the Niemytzki
+  and rational tangent-disc planes.
+- `TopologyByExample/Theorems/FinalTopologyArcs.lean`, `EverywhereDoubledArcs.lean`
+  and `IndiscreteFactorArcs.lean`: locally injective final topologies and the
+  contrasting arc behaviour of two doubled real lines.
+- `TopologyByExample/Theorems/SumLocalArcs.lean`, `RadialMetricArcs.lean` and
+  `EarringArcs.lean`: local arcs in sums, the radial metric and Hawaiian earring.

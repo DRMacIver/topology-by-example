@@ -36,7 +36,7 @@ The long circle is the [quotient of the closed long ray](results/closed-long-ray
 identification of its two end points. It is [compact](../../theorems/one-point-compactification-compact.md),
 [Hausdorff](../../theorems/one-point-compactification-t2.md),
 [completely normal](../../theorems/one-point-compactification-completely-normal-of-t2.md),
-[path connected](path-connected.md) and [locally connected](locally-connected.md), but
+[path connected](arc-connected.md) and [locally connected](locally-connected.md), but
 [not locally path connected](locally-path-connected.md) and [not sequential](sequential.md): for
 $p \in M$ the point $\infty$ lies in the closure of the long end $\{x \in M : x \ge p\}$, but a
 sequence in that set is bounded, so it lies in a closed interval $[p, c]$, which is closed in $M^*$,
