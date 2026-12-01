@@ -66,10 +66,9 @@ theorem Block.compact (b : Block) : IsCompact b.productSet :=
 theorem Block.product_nonempty (b : Block) : b.productSet.Nonempty :=
   ⟨b.lower, fun n _ ↦ ⟨le_rfl, (b.lt n).le⟩⟩
 
-/-- Every nonempty box-open set contains a closed block with nonempty open part. -/
-theorem exists_block {W : Set Space} (hW : IsOpen W) (hne : W.Nonempty) :
-    ∃ b : Block, b.closedSet ⊆ W := by
-  obtain ⟨x, hx⟩ := hne
+/-- Every open neighbourhood contains a closed block whose open part contains the point. -/
+theorem exists_block_mem {W : Set Space} (hW : IsOpen W) {x : Space} (hx : x ∈ W) :
+    ∃ b : Block, x ∈ b.openSet ∧ b.closedSet ⊆ W := by
   obtain ⟨B, hB, hxB, hBW⟩ := basis.exists_subset_of_mem_open hx hW
   obtain ⟨U, hU, rfl⟩ := hB
   have he : ∀ n, ∃ ε : ℝ, 0 < ε ∧ Metric.ball (x.coord n) ε ⊆ U n := by
@@ -78,7 +77,10 @@ theorem exists_block {W : Set Space} (hW : IsOpen W) (hne : W.Nonempty) :
   choose ε hε hsub using he
   let b : Block := ⟨fun n ↦ x.coord n - ε n / 2,
     fun n ↦ x.coord n + ε n / 2, fun n ↦ by linarith [hε n]⟩
-  refine ⟨b, fun y hy ↦ hBW ?_⟩
+  refine ⟨b, ?_, fun y hy ↦ hBW ?_⟩
+  · intro n
+    change x.coord n - ε n / 2 < x.coord n ∧ x.coord n < x.coord n + ε n / 2
+    constructor <;> linarith [hε n]
   intro n
   apply hsub n
   have hyl := (hy n (mem_univ n)).1
@@ -87,6 +89,13 @@ theorem exists_block {W : Set Space} (hW : IsOpen W) (hne : W.Nonempty) :
   change y.coord n ≤ x.coord n + ε n / 2 at hyu
   rw [Metric.mem_ball, Real.dist_eq, abs_lt]
   constructor <;> linarith [hε n]
+
+/-- Every nonempty box-open set contains a closed block with nonempty open part. -/
+theorem exists_block {W : Set Space} (hW : IsOpen W) (hne : W.Nonempty) :
+    ∃ b : Block, b.closedSet ⊆ W := by
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨b, _, hb⟩ := exists_block_mem hW hx
+  exact ⟨b, hb⟩
 
 /-- Countable intersections of dense box-open sets are dense. -/
 theorem baire : BaireSpace Space := by

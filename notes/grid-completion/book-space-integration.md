@@ -268,9 +268,43 @@ formalized, and is not treated as an open mathematical question merely because
 it remains unformalized. Normality of the full real box product and the covering
 properties remain a separate conditional/open-question audit.
 
+## Box product: the complete-normality obstruction
+
+The original van Douwen paper was successfully downloaded from the public archive
+with the local client, and Section 2, pp. 128–129, was read directly from the page
+images. Its shorter corollary uses Katětov's theorem after a finite-prefix
+argument showing that the all-nonzero points of the convergent-sequence box
+product are not F-sigma. This avoids needing the separate nonnormal-product
+example for the hereditary-normality conclusion.
+
+`Wip/BoxRealPerfectNormal.lean` adapts that finite-prefix argument directly to
+strictly positive real sequences. The diagonal state contains a finite-prefix
+point with a zero tail inside an open block. Each step makes one more coordinate
+positive and takes a smaller closed block avoiding the next closed set in a
+proposed countable cover. The blocks are nested and compact in the ordinary
+product topology. A common point is positive in every coordinate but lies in
+none of the covering closed sets. The stronger block-refinement lemma was added
+to `Wip/BoxRealBaire.lean`, preserving its Baire proof.
+
+Consequently the box product is not perfectly normal. Splitting off one real
+coordinate and applying the existing Katětov theorem to the reciprocal sequence
+in the real factor proves failure of complete normality. The endpoint compiled
+with warnings treated as errors (4,552 jobs). The complete-normality fact and
+two supporting results are staged. The main row now resolves 50 of 57 properties,
+with no source disagreements. The seven remaining properties are normal,
+paracompact, fully normal, fully T4, metacompact, countably paracompact and
+countably metacompact; their conditional and open status still needs auditing.
+
+The checked paper is now in the bibliography. Source and data-integrity tests
+passed (27 tests). Independent review checked the diagonal state invariant,
+the compactness topology, the index shift, the open-set obstruction to perfect
+normality, and the coordinate swap before Katětov. The expanded generated
+scratch check passed warning-free (19,256 jobs); temporary check modules were
+removed.
+
 ## Remaining parcels
 
-- 109: countable box product of the reals; the construction and 48-property
+- 109: countable box product of the reals; the construction and 50-property
   staged coverage are ready, with the proof packages above remaining.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
