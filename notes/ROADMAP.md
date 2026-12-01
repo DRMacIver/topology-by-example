@@ -25,7 +25,10 @@ and analysed on the current spaces, with fourteen documented open cells. The box
 has a verified CH paracompactness theorem; seven ZFC normality and covering questions
 are recorded explicitly, distinguishing the literature problem from the weaker questions
 whose answers were not found in the search. Missing source
-spaces remain to be integrated. The historical checkpoint below predates this work.
+spaces remain to be integrated. Novak construction work has begun: the general
+involution-avoiding recursion is proved in Wip; the actual space and its
+accumulation-set cardinality theorem remain (see
+`staging/theory/novak-space/research.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
 The authoritative counts come from the tools, not from this file:

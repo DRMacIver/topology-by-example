@@ -459,6 +459,15 @@ build. Checkpoint `4621621` is pushed to main. Checks 46703518362 and Pages
 46703518301 both passed. Subsequent Bernstein proof work remains in Wip and
 is recorded in `staging/theory/bernstein-connected/research.md`.
 
+## Novak: recursion started
+
+The source construction on printed pp. 134–135 has been checked against page
+images. The first Wip module proves selection avoiding an involution for any
+infinite cardinal, with no regularity hypothesis. Its endpoint build passes
+with warnings treated as errors. The accumulation-set cardinality theorem and
+the actual space remain to be constructed; see
+`staging/theory/novak-space/research.md`.
+
 ## Bernstein: canonical integration
 
 The explicitly specified first-category representative has all 57 main properties
@@ -475,7 +484,8 @@ differences are unchanged. Full checkpoint verification passed: a clean
 own-library build with warnings treated as errors (19,333 jobs), followed
 serially by environment lint; both generator checks; content validation;
 664 Python tests (one optional local clone check skipped); and the strict
-1,624-page site build. Publication and CI confirmation are next.
+1,624-page site build. Checkpoint `161c648` is published. Checks 46719069926 and Pages
+46719069950 both passed.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
