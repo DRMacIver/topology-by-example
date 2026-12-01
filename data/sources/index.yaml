@@ -406,3 +406,33 @@
   notes: >-
     Question 87 records the countable metacompactness question for Ω as open
     and gives page 129 of van Douwen’s 1977 chapter as its original location.
+
+- id: aldaz-1997
+  kind: reference
+  authors: [J. M. Aldaz]
+  title: Borel extensions of Baire measures
+  year: 1997
+  journal: Fundamenta Mathematicae
+  volume: 154
+  number: 3
+  pages: 275–293
+  doi: 10.4064/fm-154-3-275-293
+  url: https://www.impan.pl/en/publishing-house/journals-and-series/fundamenta-mathematicae/all/154/3/109950/borel-extensions-of-baire-measures
+  notes: >-
+    Theorem 3.15 and Corollary 3.16, pp. 290–291, were checked directly in
+    the publisher's freely available paper. The direct finite-requirement proof
+    of failure of countable metacompactness is credited there to M. E. Rudin.
+
+- id: tzannes-1994-roy
+  kind: reference
+  authors: [V. Tzannes]
+  title: Every countable regular space without isolated points is connectifiable
+  year: 1994
+  journal: Canadian Mathematical Bulletin
+  volume: 37
+  number: 4
+  pages: 556–559
+  doi: 10.4153/CMB-1994-082-8
+  notes: >-
+    Page 556 restates Roy’s construction with positive line numbers and gives
+    the boundary neighbourhoods on lines one and two explicitly.

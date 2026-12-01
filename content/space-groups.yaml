@@ -16,10 +16,11 @@
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c, finite-support-sequences, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
+           baire-metric-c, finite-support-sequences, duncan-space, real-line-plus-point,
+           real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
-  name: Powers of intervals and their products
-  spaces: [continuum-cube, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
+  name: Uncountable products
+  spaces: [naturals-continuum-power, continuum-cube, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
   spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, double-pointed-reals, countable-sum-sierpinski,
@@ -32,7 +33,7 @@
   name: Ordinals and ordered spaces
   spaces: [countable-ordinal-spaces, omega-one, omega-one-plus-one, omega-one-plus-one-plus-reverse-omega,
            lexicographic-square, lexicographic-hilbert-cube, lexicographic-integer-omega-one, double-arrow, strong-parallel-line, omega-one-times-successor,
-           omega-one-power, omega-one-closed-extension, omega-one-power-closed-extension,
+           omega-one-power, finite-support-ordinal-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one, cofinite-right-ray-omega-one-plus-one,
            right-order-topologies, closed-ray-topologies, right-order-reals-times-discrete-reals,
            nested-interval, nested-interval-continuum, poset-two-zeros]
@@ -66,7 +67,7 @@
 - id: non-regular-hausdorff
   name: Hausdorff spaces that are not regular
   spaces: [non-urysohn-space, arens-square, scott-arens-square, simplified-arens-square, irregular-lattice,
-           golomb-space, kirch-space, irrational-slope, gustin-sequence-space]
+           golomb-space, kirch-space, irrational-slope, gustin-sequence-space, roy-lattice-space, roy-lattice-subspace]
 - id: ultrafilters
   name: Ultrafilter spaces
   spaces: [single-ultrafilter, free-ultrafilter-topology, strong-ultrafilter, stone-cech-naturals,

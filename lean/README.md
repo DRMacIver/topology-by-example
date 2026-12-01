@@ -1179,3 +1179,17 @@ arc connectedness of indiscrete locally arc-connected spaces.
   and `RadialCountablyMetacompact.lean`: the radial plane fails countable metacompactness.
 - `TopologyByExample/Theorems/EllentuckVanDouwen.lean`: closed embeddings in both
   directions identify the countable-metacompactness question with the one about Ω.
+
+- `TopologyByExample/Spaces/NaturalsContinuumPower.lean`: the continuum power
+  of the discrete naturals, its dense subset, Baire property and closed discrete set.
+- `TopologyByExample/Theorems/FiniteSupportKernel.lean` and
+  `NaturalsPowerMetacompact.lean`: finite-support combinatorics and the obstruction
+  to countable metacompactness of uncountable powers of the naturals.
+- `TopologyByExample/Spaces/RoyLattice.lean`: Roy's lattice and punctured lattice,
+  with the source's positive-level convention, connectedness and separation proofs.
+- `TopologyByExample/Spaces/DuncanSpace.lean`, `DuncanFiniteChanges.lean`,
+  `DuncanSparse.lean`, `DuncanInsertions.lean`, `DuncanSourceMetric.lean`,
+  `DuncanCategory.lean` and `DuncanProperties.lean`: density sequences with the
+  exact source-metric neighbourhoods, cardinality and category properties.
+- `TopologyByExample/Spaces/FiniteSupportOrdinalPower.lean`: compact stages,
+  ordinal retracts, category and aleph-one cardinality of the finite-support power.

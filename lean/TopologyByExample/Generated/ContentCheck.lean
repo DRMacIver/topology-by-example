@@ -61,6 +61,13 @@ public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
+public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanFiniteChanges
+public import TopologyByExample.Spaces.DuncanInsertions
+public import TopologyByExample.Spaces.DuncanProperties
+public import TopologyByExample.Spaces.DuncanSourceMetric
+public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.DuncanSparse
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.Ellentuck
@@ -69,6 +76,7 @@ public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
@@ -114,6 +122,7 @@ public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.MysiorPlaneCovering
+public import TopologyByExample.Spaces.NaturalsContinuumPower
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
@@ -153,6 +162,7 @@ public import TopologyByExample.Spaces.RealLine
 public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
 public import TopologyByExample.Spaces.Sierpinski
@@ -268,6 +278,7 @@ public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
@@ -301,6 +312,7 @@ public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
+public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
@@ -1649,6 +1661,8 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := 
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
+-- duncan-space
+noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
 -- ellentuck-topology
@@ -1665,6 +1679,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithD
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- finite-discrete
 noncomputable example : TopologicalSpace Bool := inferInstance
+-- finite-support-ordinal-power
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportOrdinalPower.Space := inferInstance
 -- finite-support-sequences
 noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequences := inferInstance
 -- fort-uncountable
@@ -1785,6 +1801,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ModifiedTelophase := 
 noncomputable example : TopologicalSpace TopologyByExample.MysiorPlane := inferInstance
 -- mysior-space
 noncomputable example : TopologicalSpace TopologyByExample.Mysior := inferInstance
+-- naturals-continuum-power
+noncomputable example : TopologicalSpace TopologyByExample.NaturalsContinuumPower := inferInstance
 -- nested-angles
 noncomputable example : TopologicalSpace TopologyByExample.NestedAngles := inferInstance
 -- nested-interval
@@ -1911,6 +1929,10 @@ noncomputable example : TopologicalSpace (Topology.WithUpper ℕᵒᵈ) := infer
 noncomputable example : TopologicalSpace (Topology.WithUpper (Fin 3)) := inferInstance
 -- right-order-unit-interval
 noncomputable example : TopologicalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := inferInstance
+-- roy-lattice-space
+noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Space := inferInstance
+-- roy-lattice-subspace
+noncomputable example : TopologicalSpace TopologyByExample.RoyLattice.Point := inferInstance
 -- scott-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensSquare := inferInstance
 -- sequential-fan
@@ -5371,6 +5393,9 @@ example (X : Type u) [TopologicalSpace X] [Finite X] :
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     SecondCountableTopology X :=
     inferInstance
+-- finite-support-kernel: A finite kernel for an uncountable family of finite sets
+noncomputable example := @TopologyByExample.finiteSupportKernel
+assert_standard_axioms TopologyByExample.finiteSupportKernel
 -- finite-t0-implies-scattered: Finite T₀ spaces are scattered
 example (X : Type u) [TopologicalSpace X] [Finite X] [T0Space X] :
     TopologyByExample.ScatteredSpace X :=
@@ -7448,6 +7473,9 @@ assert_standard_axioms TopologyByExample.not_scatteredSpace_ultrafilter
 -- uncountable-closed-discrete-obstructs-countable-extent: Uncountable closed discrete subspaces obstruct countable extent
 noncomputable example := @TopologyByExample.not_countableExtent_of_uncountable_closed_discrete
 assert_standard_axioms TopologyByExample.not_countableExtent_of_uncountable_closed_discrete
+-- uncountable-naturals-power-not-countably-metacompact: Uncountable powers of the discrete naturals are not countably metacompact
+noncomputable example := @TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
+assert_standard_axioms TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
 -- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
 noncomputable example := @IsSeqCompact.union
 assert_standard_axioms IsSeqCompact.union
@@ -10928,6 +10956,30 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- duncan-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DuncanSpace = Cardinal.continuum :=
+    TopologyByExample.DuncanSpace.cardinalityContinuum
+-- duncan-space: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.DuncanSpace) :=
+    TopologyByExample.DuncanSpace.not_hasIsolatedPoint
+-- duncan-space: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.DuncanSpace :=
+    inferInstance
+-- duncan-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.DuncanSpace)) :=
+    TopologyByExample.DuncanSpace.not_not_isMeagre_univ
+-- duncan-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.DuncanSpace :=
+    inferInstance
+-- duncan-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.DuncanSpace) :=
+    TopologyByExample.DuncanSpace.not_sigmaCompactSpace
+-- duncan-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
+    inferInstance
+-- duncan-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
+    TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
 -- ellentuck-topology: baire = true
 example : BaireSpace TopologyByExample.Ellentuck :=
     TopologyByExample.Ellentuck.instBaireSpace
@@ -11033,6 +11085,36 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Extende
 -- extended-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.ExtendedTopologistsSineCurve.not_locallyConnectedSpace
+-- finite-support-ordinal-power: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- finite-support-ordinal-power: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
+    TopologyByExample.FiniteSupportOrdinalPower.not_completelyNormalSpace
+-- finite-support-ordinal-power: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.FiniteSupportOrdinalPower.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.FiniteSupportOrdinalPower.not_countableChainCondition
+-- finite-support-ordinal-power: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.FiniteSupportOrdinalPower.Space)) :=
+    fun h ↦ h TopologyByExample.FiniteSupportOrdinalPower.isMeagre_univ
+-- finite-support-ordinal-power: sequential = false
+example : ¬(SequentialSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
+    TopologyByExample.FiniteSupportOrdinalPower.not_sequentialSpace
+-- finite-support-ordinal-power: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
+    TopologyByExample.FiniteSupportOrdinalPower.not_sequentiallyDiscreteSpace
+-- finite-support-ordinal-power: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    inferInstance
+-- finite-support-ordinal-power: submetrizable = false
+example : ¬(TopologyByExample.SubmetrizableSpace TopologyByExample.FiniteSupportOrdinalPower.Space) :=
+    TopologyByExample.FiniteSupportOrdinalPower.not_submetrizableSpace
+-- finite-support-ordinal-power: t2 = true
+example : T2Space TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    inferInstance
+-- finite-support-ordinal-power: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    inferInstance
 -- finite-support-sequences: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
     TopologyByExample.FiniteSupportSequences.arcConnectedSpace
@@ -12191,6 +12273,47 @@ example : TotallySeparatedSpace TopologyByExample.Mysior :=
 -- mysior-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_weaklyLocallyCompactSpace
+-- naturals-continuum-power: baire = true
+example : BaireSpace TopologyByExample.NaturalsContinuumPower :=
+    TopologyByExample.NaturalsContinuumPower.baireSpace
+-- naturals-continuum-power: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.NaturalsContinuumPower = Cardinal.continuum) :=
+    TopologyByExample.NaturalsContinuumPower.not_cardinalityContinuum
+-- naturals-continuum-power: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.NaturalsContinuumPower < Cardinal.continuum) :=
+    TopologyByExample.NaturalsContinuumPower.not_cardinalityLessThanContinuum
+-- naturals-continuum-power: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.NaturalsContinuumPower, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.NaturalsContinuumPower.closedDiscreteContinuum
+-- naturals-continuum-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactContinuum
+-- naturals-continuum-power: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsContinuumPower.not_firstCountableTopology
+-- naturals-continuum-power: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.NaturalsContinuumPower) :=
+    by
+  intro h
+  exact TopologyByExample.NaturalsContinuumPower.no_isolated_point h.exists_isOpen_singleton
+-- naturals-continuum-power: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsContinuumPower.not_pseudocompactSpace
+-- naturals-continuum-power: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.NaturalsContinuumPower :=
+    TopologyByExample.NaturalsContinuumPower.separableSpace
+-- naturals-continuum-power: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsContinuumPower.not_sequentiallyDiscreteSpace
+-- naturals-continuum-power: t2 = true
+example : T2Space TopologyByExample.NaturalsContinuumPower :=
+    TopologyByExample.NaturalsContinuumPower.t2Space
+-- naturals-continuum-power: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NaturalsContinuumPower) :=
+    TopologyByExample.NaturalsContinuumPower.not_weaklyLocallyCompactSpace
+-- naturals-continuum-power: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.NaturalsContinuumPower :=
+    TopologyByExample.NaturalsContinuumPower.zeroDimensionalSpace
 -- nested-angles: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NestedAngles :=
     TopologyByExample.NestedAngles.isCompletelyMetrizableSpace
@@ -13025,6 +13148,45 @@ example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuu
 -- right-order-unit-interval: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) :=
     TopologyByExample.RealRayArcs.locallyArcConnectedSpace (X := Set.Icc (0 : ℝ) 1)
+-- roy-lattice-space: countable = true
+example : Countable TopologyByExample.RoyLattice.Space :=
+    inferInstance
+-- roy-lattice-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.RoyLattice.Space :=
+    inferInstance
+-- roy-lattice-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.RoyLattice.Space :=
+    TopologyByExample.RoyLattice.hasDispersionPoint
+-- roy-lattice-space: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RoyLattice.Space) :=
+    TopologyByExample.RoyLattice.not_hasIsolatedPoint
+-- roy-lattice-space: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RoyLattice.Space) :=
+    TopologyByExample.RoyLattice.not_semiregular
+-- roy-lattice-space: urysohn = true
+example : T25Space TopologyByExample.RoyLattice.Space :=
+    inferInstance
+-- roy-lattice-subspace: countable = true
+example : Countable TopologyByExample.RoyLattice.Point :=
+    inferInstance
+-- roy-lattice-subspace: first-countable = true
+example : FirstCountableTopology TopologyByExample.RoyLattice.Point :=
+    inferInstance
+-- roy-lattice-subspace: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.RoyLattice.Point) :=
+    TopologyByExample.RoyLattice.not_hasIsolatedPoint_point
+-- roy-lattice-subspace: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RoyLattice.Point) :=
+    TopologyByExample.RoyLattice.not_pseudocompactSpace_point
+-- roy-lattice-subspace: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.RoyLattice.Point) :=
+    TopologyByExample.RoyLattice.not_semiregular_point
+-- roy-lattice-subspace: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.RoyLattice.Point :=
+    TopologyByExample.RoyLattice.submetrizable_point
+-- roy-lattice-subspace: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.RoyLattice.Point :=
+    inferInstance
 -- scott-arens-square: countable = true
 example : Countable TopologyByExample.ScottArensSquare :=
     inferInstance
@@ -13589,6 +13751,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of discrete-ordinal-limit-successors/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace < Cardinal.continuum) :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_less_of_not_ch
+-- Case 1 of finite-support-ordinal-power/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- Case 2 of finite-support-ordinal-power/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- Case 1 of finite-support-ordinal-power/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- Case 2 of finite-support-ordinal-power/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.FiniteSupportOrdinalPower.Space < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.FiniteSupportOrdinalPower.cardinality
 -- Case 1 of fortissimo-aleph-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) :=
     TopologyByExample.FortissimoCardinalities.alephOne_continuum_of_ch
@@ -14036,6 +14210,15 @@ assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_
 -- Result double-origin-plane/closures-of-neighbourhoods-meet: The closures of neighbourhoods of the two origins meet
 noncomputable example := @TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
 assert_standard_axioms TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
+-- Result duncan-space/finite-changes: Finite changes preserve density
+noncomputable example := @TopologyByExample.DuncanSpace.density_of_agree_above
+assert_standard_axioms TopologyByExample.DuncanSpace.density_of_agree_above
+-- Result duncan-space/metric-identification: The density graph and the metric topology
+noncomputable example := @TopologyByExample.DuncanSpace.nhds_hasBasis_sourceDistance
+assert_standard_axioms TopologyByExample.DuncanSpace.nhds_hasBasis_sourceDistance
+-- Result duncan-space/quadratic-density-zero: Quadratic growth gives density zero
+noncomputable example := @TopologyByExample.DuncanSpace.density_zero_of_quadratic
+assert_standard_axioms TopologyByExample.DuncanSpace.density_zero_of_quadratic
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
@@ -14045,6 +14228,12 @@ assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpac
 -- Result everywhere-doubled-line/locally-homeomorphic-to-the-line: Every point has a neighbourhood homeomorphic to the line
 noncomputable example := @TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
 assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
+-- Result finite-support-ordinal-power/cardinality: Cardinality
+noncomputable example := @TopologyByExample.FiniteSupportOrdinalPower.cardinality
+assert_standard_axioms TopologyByExample.FiniteSupportOrdinalPower.cardinality
+-- Result finite-support-ordinal-power/first-zero: The first zero coordinate
+noncomputable example := @TopologyByExample.FiniteSupportOrdinalPower.continuous_surjective_firstZero
+assert_standard_axioms TopologyByExample.FiniteSupportOrdinalPower.continuous_surjective_firstZero
 -- Result fortissimo-aleph-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.FortissimoCardinalities.alephOne_cardinal
 assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephOne_cardinal
@@ -14387,6 +14576,9 @@ assert_standard_axioms TopologyByExample.Mysior.countable_setOf_mk_notMem_of_isC
 -- Result mysior-space/wedges-compact: Every wedge is compact
 noncomputable example := @TopologyByExample.Mysior.isCompact_wedge
 assert_standard_axioms TopologyByExample.Mysior.isCompact_wedge
+-- Result naturals-continuum-power/cardinality: Cardinality of the continuum power of the naturals
+noncomputable example := @TopologyByExample.NaturalsContinuumPower.cardinality
+assert_standard_axioms TopologyByExample.NaturalsContinuumPower.cardinality
 -- Result nested-angles/apex-no-compact-neighbourhood: The vertex of the angles has no compact neighbourhood
 noncomputable example := @TopologyByExample.NestedAngles.not_isCompact_of_mem_nhds_apex
 assert_standard_axioms TopologyByExample.NestedAngles.not_isCompact_of_mem_nhds_apex
@@ -14909,6 +15101,12 @@ example : Nonempty TopologyByExample.DivisorTopology :=
 -- Condition nonempty of double-origin-plane
 example : Nonempty TopologyByExample.DoubleOriginPlane :=
     inferInstance
+-- Condition nonempty of duncan-space
+example : Nonempty TopologyByExample.DuncanSpace :=
+    inferInstance
+-- Condition nontrivial of duncan-space
+example : Nontrivial TopologyByExample.DuncanSpace :=
+    inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
     inferInstance
@@ -14917,6 +15115,12 @@ example : Nonempty TopologyByExample.EverywhereDoubledLine :=
     inferInstance
 -- Condition nonempty of extended-topologists-sine-curve
 example : Nonempty TopologyByExample.ExtendedTopologistsSineCurve :=
+    inferInstance
+-- Condition nonempty of finite-support-ordinal-power
+example : Nonempty TopologyByExample.FiniteSupportOrdinalPower.Space :=
+    inferInstance
+-- Condition nontrivial of finite-support-ordinal-power
+example : Nontrivial TopologyByExample.FiniteSupportOrdinalPower.Space :=
     inferInstance
 -- Condition nonempty of finite-support-sequences
 example : Nonempty TopologyByExample.FiniteSupportSequences :=
@@ -15050,6 +15254,12 @@ example : Nonempty TopologyByExample.MysiorPlane :=
 -- Condition nonempty of mysior-space
 example : Nonempty TopologyByExample.Mysior :=
     ⟨TopologyByExample.Mysior.infty⟩
+-- Condition nonempty of naturals-continuum-power
+example : Nonempty TopologyByExample.NaturalsContinuumPower :=
+    inferInstance
+-- Condition nontrivial of naturals-continuum-power
+example : Nontrivial TopologyByExample.NaturalsContinuumPower :=
+    inferInstance
 -- Condition nonempty of nested-angles
 example : Nonempty TopologyByExample.NestedAngles :=
     inferInstance
@@ -15172,6 +15382,18 @@ example : Nontrivial TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.nontrivial
 -- Condition nonempty of reals-cocountable-point
 example : Nonempty TopologyByExample.RealsCocountablePoint :=
+    inferInstance
+-- Condition nonempty of roy-lattice-space
+example : Nonempty TopologyByExample.RoyLattice.Space :=
+    inferInstance
+-- Condition nontrivial of roy-lattice-space
+example : Nontrivial TopologyByExample.RoyLattice.Space :=
+    inferInstance
+-- Condition nonempty of roy-lattice-subspace
+example : Nonempty TopologyByExample.RoyLattice.Point :=
+    inferInstance
+-- Condition nontrivial of roy-lattice-subspace
+example : Nontrivial TopologyByExample.RoyLattice.Point :=
     inferInstance
 -- Condition nonempty of scott-arens-square
 example : Nonempty TopologyByExample.ScottArensSquare :=

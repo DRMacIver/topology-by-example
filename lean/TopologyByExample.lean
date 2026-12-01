@@ -397,3 +397,15 @@ public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
 public import TopologyByExample.Spaces.FiniteSupportSequences
+public import TopologyByExample.Spaces.RoyLattice
+public import TopologyByExample.Spaces.NaturalsContinuumPower
+public import TopologyByExample.Theorems.FiniteSupportKernel
+public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Spaces.DuncanSpace
+public import TopologyByExample.Spaces.DuncanFiniteChanges
+public import TopologyByExample.Spaces.DuncanSparse
+public import TopologyByExample.Spaces.DuncanInsertions
+public import TopologyByExample.Spaces.DuncanSourceMetric
+public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanProperties
+public import TopologyByExample.Spaces.FiniteSupportOrdinalPower

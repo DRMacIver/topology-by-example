@@ -1,0 +1,216 @@
+{
+  "status": "research-source-claims-not-Lean-results",
+  "observed_on": "2026-12-01",
+  "main_head_at_export": "29d0b6ffdb6d6f8864f060ee9c165a084935ae25",
+  "snapshot_note": "Working-tree export during concurrent integration; not an assertion about the committed tree alone.",
+  "space_count": 208,
+  "main_property_count": 57,
+  "rows_sha256": "956e0bd4d394cb486959dd20ff12169e8d3eef2fb0eb1418fbb78abad2f7d6bd",
+  "comparison_rule": "A row is excluded only by an established true/false opposite to a candidate literal. Unknown and independent cells remain compatible. No constructed-expression closure searched.",
+  "source_and_inference_evidence": "README.md, Selected spaces",
+  "checks": [
+    {
+      "candidate": "l-space",
+      "signature": {
+        "lindelof": true,
+        "countable-chain-condition": true,
+        "separable": false,
+        "t2": true,
+        "regular": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "dowker",
+      "signature": {
+        "normal": true,
+        "countably-paracompact": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "filippov",
+      "signature": {
+        "compact": true,
+        "perfectly-normal": true,
+        "locally-connected": true,
+        "metrizable": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "suslin",
+      "signature": {
+        "first-countable": true,
+        "countable-chain-condition": true,
+        "separable": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "mad-psi",
+      "signature": {
+        "first-countable": true,
+        "separable": true,
+        "pseudocompact": true,
+        "countably-compact": false,
+        "t2": true,
+        "normal": false,
+        "regular": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "misra-connected",
+      "signature": {
+        "connected": true,
+        "strongly-connected": true,
+        "t2": true,
+        "first-countable": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "erdos",
+      "signature": {
+        "metrizable": true,
+        "totally-disconnected": true,
+        "zero-dimensional": false
+      },
+      "compatible_named_spaces": [
+        "punctured-knaster-kuratowski-fan"
+      ],
+      "missing_named_signature": false
+    },
+    {
+      "candidate": "pseudo-arc",
+      "signature": {
+        "compact": true,
+        "connected": true,
+        "totally-path-disconnected": true,
+        "t2": true,
+        "metrizable": true,
+        "countable": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "ostaszewski",
+      "signature": {
+        "first-countable": true,
+        "countably-compact": true,
+        "perfectly-normal": true,
+        "compact": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "van-douwen",
+      "signature": {
+        "compact": true,
+        "countable": true,
+        "hyperconnected": true,
+        "t1": true,
+        "first-countable": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "regular-rigid-cc",
+      "signature": {
+        "regular": true,
+        "strongly-connected": true,
+        "countably-compact": true,
+        "t1": true,
+        "totally-disconnected": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "solenoid",
+      "signature": {
+        "compact": true,
+        "connected": true,
+        "path-connected": false,
+        "locally-connected": false,
+        "metrizable": true
+      },
+      "compatible_named_spaces": [
+        "closed-topologists-sine-curve"
+      ],
+      "missing_named_signature": false
+    },
+    {
+      "candidate": "complete-erdos",
+      "signature": {
+        "completely-metrizable": true,
+        "totally-disconnected": true,
+        "zero-dimensional": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "bing-h",
+      "signature": {
+        "perfectly-normal": true,
+        "paracompact": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "beta-n-remainder",
+      "signature": {
+        "compact": true,
+        "separable": false,
+        "countable-chain-condition": false,
+        "extremally-disconnected": false,
+        "t2": true,
+        "zero-dimensional": true,
+        "sequentially-compact": false
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "gj-lambda",
+      "signature": {
+        "connected": true,
+        "pseudocompact": true,
+        "countably-compact": false,
+        "normal": false,
+        "t2": true,
+        "regular": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    },
+    {
+      "candidate": "todorcevic-compact",
+      "signature": {
+        "compact": true,
+        "countable-chain-condition": true,
+        "separable": false,
+        "t2": true
+      },
+      "compatible_named_spaces": [],
+      "missing_named_signature": true
+    }
+  ]
+}

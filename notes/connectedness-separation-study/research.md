@@ -585,5 +585,22 @@ now witnesses 317 verified patterns, up from 304; source-supported coverage stay
 all 29 content/inventory tests pass. No mathematical proof was changed: the new
 generated check applies the existing declaration to the canonical property types.
 
+## Integrating the five-space source checkpoint
+
+Main through `83a6094` is merged, including the two Roy spaces, Duncan space,
+the continuum power of the discrete naturals and the finite-support ordinal
+power. Additive conflicts in the space grouping and root imports retain both
+branches; generated checks are regenerated from the merged canonical content.
+The study worktree now has 214 spaces and seven documented open grid cells.
+
+The shallow inventory `work/connectedness-separation-study/after-source-five.json`
+reaches 335 verified patterns (96 named) and 339 source-supported patterns
+(99 named), an increase of 18 verified patterns over the global arc bound
+checkpoint. Candidate counts remain 1,206 canonical and 1,082 combined-source.
+The search evaluates 46,808 constructions and retains 6,895 witnesses without
+hitting its cap or reaching a fixed point. The merged 19,161-job build with
+`--wfail`, environment lint, content validation and all 87 focused Python tests
+(content, inventory, derived cases and site data) pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

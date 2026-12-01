@@ -46,8 +46,8 @@ before its existing-row coverage is ready.
 
 `book-column-coverage.csv` accounts for each of the 61 chart columns in source
 order. All have canonical definitions, using 57 distinct properties and their
-conjunctions. All 57 are now main. The current 208 spaces have 11,850 Lean-verified cells
-and six documented open cells across these properties.
+conjunctions. All 57 are now main. The current 213 spaces have 12,134 Lean-verified cells
+and seven documented open cells across these properties.
 Expressions include `book_bundles` from canonical records; in particular
 semiregularity and extremal disconnectedness require T2 when interpreting the
 book. This inventory records definition coverage, not completed proof coverage
@@ -722,14 +722,49 @@ lint, both isolated generators, content validation, all 658 Python tests
 (250.65 seconds while the clean build also ran), and the strict 1,445-page site
 build. All six open grid cells are explained by recorded problems.
 
+## Five further source spaces
+
+The continuum power of the discrete naturals, Duncan's space, both Roy lattice
+spaces and the finite-support countable power of the closed ordinal interval
+are integrated, after independent checks of the constructions, proofs and prose.
+The naturals power uses finite interpolation for separability and a finite-support
+kernel argument for failure of countable metacompactness. Its source comparison
+adds three pinned differences, bringing the total to 71. Two concern the book's
+variable index cardinality; the countable-chain-condition difference is a source
+error, independent of that choice.
+
+Roy's lattice uses the positive-level convention in the book. Source notes record
+both a false neighbourhood claim in the book and malformed indexing in the pinned
+π-Base description; imported source records remain unchanged. Duncan's graph
+model has the same neighbourhoods as the displayed source metric. Its remaining
+zero-dimensionality question is recorded with the book's problem reference and a
+dated, bounded literature search. The finite-support ordinal power has cardinality
+aleph one, with both continuum comparisons verified under CH and its negation.
+
+At 213 spaces the grid has 12,141 cells: 5,964 true, 6,111 false, 59 independent,
+and seven open. All settled cells are Lean-verified; each open cell has a problem
+record. The 57 canonical main properties still express exactly the 61 book columns.
+
+`source-space-coverage.csv` is the current 57-property accounting snapshot,
+including pending sources. It separates canonical, staged and missing records.
+There are 32 concrete π-Base spaces still to integrate (one staged at the snapshot)
+and 11 generic book constructions still to account for. A staged row is not a
+published result, and generic constructions are not silently treated as covered.
+The earlier `source-space-worklist.csv` remains the historical 44-property snapshot.
+
+The checkpoint passed a clean 19,135-job Lean build with warnings treated as
+errors, environment lint, both isolated generators, content validation, all
+658 Python tests (256.80 seconds alongside the clean build), and a strict
+1,465-page site build.
+
 ## Active parcels
 
-- The continuum power of the discrete naturals, including its covering properties.
-- Duncan's density-sequence space, including exact identification with the source metric.
-- Roy's two lattice spaces, using the book's positive-level convention and auditing
-  the malformed zero-based π-Base description separately.
-- Remaining source spaces and generic book constructions; chart-property completion
-  on the current spaces does not complete this broader inventory.
+- The power of the naturals indexed by the power set of the continuum (S000222).
+- Hart's modified cocountable topology (S000183).
+- Gao's ultraconnected space (S000100).
+- Source coverage and generic book constructions, alongside serial integration
+  and verification. Chart-property completion on current spaces does not finish
+  this broader inventory.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
