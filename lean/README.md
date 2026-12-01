@@ -1171,3 +1171,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 `Theorems/PSpaces.lean` defines the unbundled P-space property and proves its subspace and quotient permanence, countable-subset and compactness results, zero-dimensionality under regularity, and constancy results for continuous maps.
 
 `Theorems/PSpacesPermanence.lean` proves the neighbourhood-filter characterization, sum and finite-product permanence, the infinite-product obstruction, local-compactness collapse, and the closed-subset, separation and product theorems for Lindelöf P-spaces.
+
+## Realcompactness and products
+
+`Theorems/Realcompact.lean` defines realcompactness by the closed evaluation embedding, proves equivalence with closed embedding into a real power, and establishes closed-subspace and arbitrary-product permanence, compact Hausdorff realcompactness, and compactness of pseudocompact realcompact spaces.
+
+`Theorems/PseudocompactProduct.lean` proves pseudocompactness of a product with a compact factor, in either order and without separation assumptions.

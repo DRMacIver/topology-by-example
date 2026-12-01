@@ -372,7 +372,7 @@
     {
       "id": "T02",
       "name": "P-spaces and separation.",
-      "requirements": "Misra, Theorem 3.2: regular P-spaces are zero-dimensional. Proposition 5.1 and Corollary 5.2: a P-space is connected exactly when all continuous real functions are constant, and functionally Hausdorff P-spaces are totally disconnected. These connect directly to existing `strongly-connected` and `functionally-hausdorff` definitions.",
+      "requirements": "Misra, Proposition 3.2 and the following corollary: regular P-spaces are zero-dimensional. Proposition 5.1 and Corollary 5.2: a P-space is connected exactly when all continuous real functions are constant, and functionally Hausdorff P-spaces are totally disconnected. These connect directly to existing `strongly-connected` and `functionally-hausdorff` definitions.",
       "status": "verified-in-worktree",
       "evidence": [
         "lean/TopologyByExample/Theorems/PSpaces.lean",
@@ -470,15 +470,79 @@
       "id": "T04",
       "name": "Pseudocompactness with a compact factor.",
       "requirements": "Gillman–Jerison, 9.14: a compact factor times a pseudocompact factor is pseudocompact, under the completely regular Hausdorff conventions. This is not preservation by arbitrary products of pseudocompact spaces.",
-      "status": "pending",
-      "evidence": []
+      "status": "verified-in-worktree",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/PseudocompactProduct.lean",
+        "content/theorems/product-pseudocompact-compact-factor.md"
+      ],
+      "verification": {
+        "lean": "clean lake build --wfail and lake lint passed",
+        "content": "content check and both generator checks passed",
+        "site": "strict build produced 1517 pages; 10 theorem proof/source links, property citation and real-line fact checked",
+        "tests": "658 passed after updating two expected witness-only negative realcompactness facts",
+        "prose": "notes/literature-integration/realcompact-check.md",
+        "deployment": "not merged or deployed from this worktree"
+      }
     },
     {
       "id": "T05",
       "name": "Realcompactness infrastructure.",
-      "requirements": "Gillman–Jerison, 8.10–8.11 and 11.3: closed subspaces and products of realcompact spaces are realcompact; characterize them as closed subspaces of powers of ℝ. Combine with 5.9, compact iff realcompact and pseudocompact. Realcompactness should initially be secondary, not a new column requiring immediate work on every space.",
-      "status": "pending",
-      "evidence": []
+      "requirements": "Gillman–Jerison, 8.10–8.11 and 11.12 (with the evaluation map from 11.3): closed subspaces and products of realcompact spaces are realcompact; characterize them as closed subspaces of powers of ℝ. Combine with 5.9, compact iff realcompact and pseudocompact. Realcompactness should initially be secondary, not a new column requiring immediate work on every space.",
+      "status": "verified-in-worktree",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/Realcompact.lean",
+        "content/properties/realcompact.md"
+      ],
+      "deliverables": [
+        {
+          "statement": "Closed subspaces of realcompact spaces are realcompact",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.IsClosed.realcompactSpace",
+            "content/theorems/realcompact-closed-subspaces.md"
+          ]
+        },
+        {
+          "statement": "Arbitrary products of realcompact spaces are realcompact",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.RealcompactSpace.pi",
+            "content/theorems/realcompact-products.md"
+          ]
+        },
+        {
+          "statement": "Realcompactness is equivalent to closed embeddability in a real power",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.realcompactSpace_iff_exists_closedEmbedding",
+            "content/theorems/realcompact-evaluation-criterion.md"
+          ]
+        },
+        {
+          "statement": "Compact Hausdorff spaces are realcompact",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.RealcompactSpace.of_compactSpace",
+            "content/theorems/compact-hausdorff-implies-realcompact.md"
+          ]
+        },
+        {
+          "statement": "Pseudocompact realcompact spaces are compact",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.RealcompactSpace.compactSpace",
+            "content/theorems/realcompact-pseudocompact-implies-compact.md"
+          ]
+        }
+      ],
+      "verification": {
+        "lean": "clean lake build --wfail and lake lint passed",
+        "content": "content check and both generator checks passed",
+        "site": "strict build produced 1517 pages; 10 theorem proof/source links, property citation and real-line fact checked",
+        "tests": "658 passed after updating two expected witness-only negative realcompactness facts",
+        "prose": "notes/literature-integration/realcompact-check.md",
+        "deployment": "not merged or deployed from this worktree"
+      }
     },
     {
       "id": "T06",

@@ -5,7 +5,7 @@ status: lean
 lean: TopologyByExample.PSpace.zeroDimensionalSpace
 references:
 - source: misra-1972
-  locator: Theorem 3.2
+  locator: Proposition 3.2 and the following corollary
 hypotheses:
 - p-space
 - regular

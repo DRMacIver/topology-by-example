@@ -147,6 +147,7 @@ def test_families_and_their_members(content):
                                 'has-dispersion-point', 'locally-arc-connected', 'sequentially-discrete',
                                 't1', 'totally-disconnected', 'totally-path-disconnected'],
      'closed-ray-omega-one': [
+         'realcompact',
          'arc-connected',
          'cardinality-at-most-2-to-c',
          'complete-linearly-orderable',
@@ -249,6 +250,7 @@ def test_families_and_their_members(content):
                                             'sequentially-discrete',
                                             't1'],
      'right-order-omega-one': [
+         'realcompact',
          'arc-connected',
          'cardinality-at-most-2-to-c',
          'complete-linearly-orderable',

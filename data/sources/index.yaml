@@ -427,3 +427,14 @@
   publisher: North-Holland
   isbn: null
   notes: General Topology and its Applications 2, 349–362. The source includes T1 in its P-space convention; the formal definition is unbundled and theorem hypotheses supply separation where needed.
+
+- id: gillman-jerison
+  kind: reference
+  authors: [Leonard Gillman, Meyer Jerison]
+  title: Rings of Continuous Functions
+  year: 1960
+  publisher: D. Van Nostrand Company, Inc., Princeton, New Jersey
+  notes: >-
+    The original edition. The source works with completely regular Hausdorff
+    spaces. Section 5.9 introduces realcompactness algebraically; Theorem 11.12
+    identifies it with closed embeddability in a product of real lines.

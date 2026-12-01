@@ -348,11 +348,13 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RealRayArcs
+public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -643,6 +645,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- r0
 example (X : Type u) [TopologicalSpace X] : Prop :=
     R0Space X
+-- realcompact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.RealcompactSpace X
 -- regular
 example (X : Type u) [TopologicalSpace X] : Prop :=
     RegularSpace X
@@ -937,6 +942,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (R0Space X) ↔ (R0Space Y) :=
     TopologyByExample.Homeomorph.r0Space_iff e
+-- realcompact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.RealcompactSpace X) ↔ (TopologyByExample.RealcompactSpace Y) :=
+    TopologyByExample.Homeomorph.realcompactSpace_iff e
 -- regular
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (RegularSpace X) ↔ (RegularSpace Y) :=
@@ -1096,6 +1105,8 @@ example := @TopologyByExample.pathPreconnectedSpace_iff_isEmpty_or_pathConnected
 example := @TopologyByExample.pseudocompactSpace_iff
 -- r0
 example := @specializes_iff_mem_closure
+-- realcompact
+example := @TopologyByExample.realcompactSpace_iff_exists_closedEmbedding
 -- regular
 example := @separatedNhds_iff_disjoint
 example := @nhdsSet_singleton
@@ -4746,6 +4757,10 @@ assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isC
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [Countable X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_countable
+-- compact-hausdorff-implies-realcompact: Compact Hausdorff spaces are realcompact
+example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
+    TopologyByExample.RealcompactSpace X :=
+    TopologyByExample.RealcompactSpace.of_compactSpace
 -- compact-implies-countably-compact: Compact spaces are countably compact
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
     CountablyCompactSpace X :=
@@ -5069,6 +5084,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (R0Space (ℕ → X)) ↔ (R0Space X) :=
     TopologyByExample.r0Space_pi_nat_iff
+-- countable-power-realcompact: Countable powers of realcompact spaces are realcompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+    TopologyByExample.RealcompactSpace (ℕ → X) :=
+    inferInstance
 -- countable-power-regular: A countable power is regular iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (RegularSpace (ℕ → X)) ↔ (RegularSpace X) :=
@@ -6617,6 +6636,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((PerfectlyNormalSpace (X × Y)) → (PerfectlyNormalSpace Y)) :=
     fun _ ↦ TopologyByExample.perfectlyNormalSpace_of_perfectlyNormalSpace_prod_right (X := X)
+-- product-pseudocompact-compact-factor: The product of a pseudocompact space and a compact space is pseudocompact
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.PseudocompactSpace X) → (CompactSpace Y) → (TopologyByExample.PseudocompactSpace (X × Y))) ∧ ((CompactSpace X) → (TopologyByExample.PseudocompactSpace Y) → (TopologyByExample.PseudocompactSpace (X × Y))) :=
+    ⟨fun _ _ ↦ TopologyByExample.PseudocompactSpace.prod_of_compactSpace, fun _ _ ↦ TopologyByExample.PseudocompactSpace.prod_of_compactSpace_left⟩
 -- product-pseudocompact-first-factor: If a product is pseudocompact and its second factor is nonempty, its first factor is pseudocompact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((TopologyByExample.PseudocompactSpace (X × Y)) → (TopologyByExample.PseudocompactSpace X)) :=
@@ -6632,6 +6655,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [R0Space X] [R0Space Y] :
     R0Space (X × Y) :=
+    inferInstance
+-- product-realcompact: Products of two realcompact spaces are realcompact
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.RealcompactSpace X] [TopologyByExample.RealcompactSpace Y] :
+    TopologyByExample.RealcompactSpace (X × Y) :=
     inferInstance
 -- product-regular: A product of two nonempty spaces is regular iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
@@ -6855,6 +6882,27 @@ assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_intervals
 -- real-refinement-dense-codense-open-set: A refinement of the real line with an open set that is dense and codense is not σ-compact and has only constant paths
 noncomputable example := @TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
+-- realcompact-closed-subspaces: Closed subspaces of realcompact spaces are realcompact
+noncomputable example := @TopologyByExample.IsClosed.realcompactSpace
+assert_standard_axioms TopologyByExample.IsClosed.realcompactSpace
+-- realcompact-evaluation-criterion: Realcompactness and the evaluation embedding
+noncomputable example := @TopologyByExample.realcompactSpace_iff_exists_closedEmbedding
+assert_standard_axioms TopologyByExample.realcompactSpace_iff_exists_closedEmbedding
+-- realcompact-implies-completely-regular: Realcompact spaces are completely regular
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+    CompletelyRegularSpace X :=
+    inferInstance
+-- realcompact-implies-hausdorff: Realcompact spaces are Hausdorff
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] :
+    T2Space X :=
+    inferInstance
+-- realcompact-products: Arbitrary products of realcompact spaces are realcompact
+noncomputable example := @TopologyByExample.RealcompactSpace.pi
+assert_standard_axioms TopologyByExample.RealcompactSpace.pi
+-- realcompact-pseudocompact-implies-compact: Pseudocompact realcompact spaces are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.RealcompactSpace X] [TopologyByExample.PseudocompactSpace X] :
+    CompactSpace X :=
+    TopologyByExample.RealcompactSpace.compactSpace
 -- regular-hereditarily-lindelof-implies-perfectly-normal: Regular hereditarily Lindelöf spaces are perfectly normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
     PerfectlyNormalSpace X :=
@@ -9164,6 +9212,66 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.r0Space_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ realcompact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.RealcompactSpace X := by
+  have s1 : TopologyByExample.RealcompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → CompactSpace Empty := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Empty)
+    have v_compact : CompactSpace Empty := (i_2 v_finite)
+    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_4 v_discrete)
+    have i_5 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_5 v_metrizable)
+    have i_6 : (CompactSpace Empty) → (T2Space Empty) → TopologyByExample.RealcompactSpace Empty := by
+      intro h1 h2
+      exact (TopologyByExample.RealcompactSpace.of_compactSpace : TopologyByExample.RealcompactSpace Empty)
+    have v_realcompact : TopologyByExample.RealcompactSpace Empty := (i_6 v_compact v_t2)
+    exact v_realcompact
+  have s2 : TopologyByExample.RealcompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → CompactSpace Unit := by
+      intro h1
+      exact (Finite.compactSpace : CompactSpace Unit)
+    have v_compact : CompactSpace Unit := (i_2 v_finite)
+    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_4 v_discrete)
+    have i_5 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_5 v_metrizable)
+    have i_6 : (CompactSpace Unit) → (T2Space Unit) → TopologyByExample.RealcompactSpace Unit := by
+      intro h1 h2
+      exact (TopologyByExample.RealcompactSpace.of_compactSpace : TopologyByExample.RealcompactSpace Unit)
+    have v_realcompact : TopologyByExample.RealcompactSpace Unit := (i_6 v_compact v_t2)
+    exact v_realcompact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.realcompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.realcompactSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ regular
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     RegularSpace X := by
@@ -13150,6 +13258,9 @@ example : LocallyPathConnectedSpace ℝ :=
 -- real-line: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace ℝ :=
     TopologyByExample.RealLine.pathPreconnectedSpace
+-- real-line: realcompact = true
+example : TopologyByExample.RealcompactSpace ℝ :=
+    inferInstance
 -- real-line: sigma-locally-compact = true
 example : SigmaCompactSpace ℝ ∧ WeaklyLocallyCompactSpace ℝ :=
     TopologyByExample.RealLine.sigmaLocallyCompact
