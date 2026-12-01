@@ -169,11 +169,13 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -217,6 +219,7 @@ public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis

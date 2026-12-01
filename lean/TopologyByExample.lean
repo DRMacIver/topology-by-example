@@ -258,3 +258,6 @@ public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Spaces.PowerCardinalities
+public import TopologyByExample.Theorems.ArcPathTools
+public import TopologyByExample.Spaces.WheelAdditionalProperties
+public import TopologyByExample.Theorems.LocalArcCardinality

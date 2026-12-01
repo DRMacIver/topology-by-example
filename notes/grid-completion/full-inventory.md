@@ -243,6 +243,18 @@ eight failures of strict inequality below the continuum. The integrated 32
 cells pass generated Lean, content validation and all 22 content tests.
 The published d31b9e2 checkpoint has now passed both Checks and Pages CI.
 
+## Arc obstructions and the wheel
+
+The wheel now has direct arc-connected and locally arc-connected proofs, replacing
+the weaker direct path-connected records. It is not biconnected; absence of a
+dispersion point derives from that fact. The local proof retains the collar-basis
+argument and omits constant radial segments when an endpoint lies on the rim.
+The general theorem that locally arc-connected spaces smaller than continuum are
+discrete settles many finite and countable examples. Together these additions
+settle 34 cells. Independent review, generated Lean, content validation and all
+22 content tests pass; six family witness expectations now include the new local
+arc obstruction.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

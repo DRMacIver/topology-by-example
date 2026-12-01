@@ -156,11 +156,13 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -204,6 +206,7 @@ public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
@@ -5084,6 +5087,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     LocallyPathConnectedSpace X :=
     inferInstance
+-- locally-arc-connected-less-than-continuum-implies-discrete: Locally arc-connected spaces smaller than continuum are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
+    DiscreteTopology X :=
+    TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
 -- locally-compact-implies-weakly-locally-compact: Locally compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -12102,6 +12109,12 @@ example : SigmaCompactSpace TopologyByExample.WheelDetachedSpokes :=
 -- wheel-detached-spokes: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.WheelDetachedSpokes) :=
     TopologyByExample.WheelDetachedSpokes.not_totallyPathDisconnectedSpace
+-- wheel-without-hub: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.WheelWithoutHub :=
+    inferInstance
+-- wheel-without-hub: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.WheelWithoutHub) :=
+    TopologyByExample.WheelWithoutHub.not_biconnectedSpace
 -- wheel-without-hub: cardinality-c = true
 example : Cardinal.mk TopologyByExample.WheelWithoutHub = Cardinal.continuum :=
     TopologyByExample.WheelWithoutHub.cardinality_continuum
@@ -12111,11 +12124,8 @@ example : ∃ s : Set TopologyByExample.WheelWithoutHub, IsClosed s ∧ IsDiscre
 -- wheel-without-hub: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
--- wheel-without-hub: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.WheelWithoutHub :=
-    inferInstance
--- wheel-without-hub: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.WheelWithoutHub :=
+-- wheel-without-hub: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WheelWithoutHub :=
     inferInstance
 -- wheel-without-hub: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.WheelWithoutHub) :=

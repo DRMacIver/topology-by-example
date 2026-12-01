@@ -942,3 +942,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   compact fully T₄ spaces are compact, using point-star refinements and cluster points.
 - `TopologyByExample/Spaces/PowerCardinalities.lean`: continuum cardinalities
   for countable powers of infinite sets of size at most continuum and the double arrow.
+
+- `TopologyByExample/Theorems/ArcPathTools.lean`: circle arcs, injective path
+  concatenation and arc-connected section/fibre constructions.
+- `TopologyByExample/Spaces/WheelAdditionalProperties.lean`: arc and local arc
+  connectedness of the wheel, and its failure of biconnectedness.
+- `TopologyByExample/Theorems/LocalArcCardinality.lean`: locally arc-connected
+  spaces smaller than continuum are discrete.
