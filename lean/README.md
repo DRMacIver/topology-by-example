@@ -414,6 +414,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   disconnected, totally path disconnected, paracompact, countably paracompact and the countable
   chain condition hold of `X ⊕ Y` iff of both; it is of second category iff a summand is; a sum of
   two nonempty spaces is not hyperconnected, ultraconnected or strongly connected.
+- `TopologyByExample/Spaces/FiniteSupportSequences.lean`: eventually-zero real sequences in the
+  product topology: metrizability, local and global arcs, σ-compactness and meagreness.
 - `TopologyByExample/Spaces/Sierpinski.lean`: the Sierpiński space `Prop` is T₀, not T₁, not
   Hausdorff, path connected and locally path connected.
 - `TopologyByExample/Spaces/DiscreteNat.lean`: the discrete space `ℕ` is not connected and not

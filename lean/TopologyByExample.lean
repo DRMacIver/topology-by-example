@@ -396,3 +396,4 @@ public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Spaces.FiniteSupportSequences

@@ -69,6 +69,7 @@ public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.FiniteSupportSequences
 public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalan
@@ -1664,6 +1665,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithD
 noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSineCurve := inferInstance
 -- finite-discrete
 noncomputable example : TopologicalSpace Bool := inferInstance
+-- finite-support-sequences
+noncomputable example : TopologicalSpace TopologyByExample.FiniteSupportSequences := inferInstance
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
 -- fortissimo-aleph-one
@@ -11026,6 +11029,21 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Extende
 -- extended-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.ExtendedTopologistsSineCurve.not_locallyConnectedSpace
+-- finite-support-sequences: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.arcConnectedSpace
+-- finite-support-sequences: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.locallyArcConnectedSpace
+-- finite-support-sequences: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.metrizableSpace
+-- finite-support-sequences: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.FiniteSupportSequences)) :=
+    TopologyByExample.FiniteSupportSequences.not_secondCategory
+-- finite-support-sequences: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.FiniteSupportSequences :=
+    TopologyByExample.FiniteSupportSequences.sigmaCompactSpace
 -- fort-uncountable: cardinality-c = true
 example : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
@@ -14895,6 +14913,12 @@ example : Nonempty TopologyByExample.EverywhereDoubledLine :=
     inferInstance
 -- Condition nonempty of extended-topologists-sine-curve
 example : Nonempty TopologyByExample.ExtendedTopologistsSineCurve :=
+    inferInstance
+-- Condition nonempty of finite-support-sequences
+example : Nonempty TopologyByExample.FiniteSupportSequences :=
+    inferInstance
+-- Condition nontrivial of finite-support-sequences
+example : Nontrivial TopologyByExample.FiniteSupportSequences :=
     inferInstance
 -- Condition nonempty of fortissimo-sierpinski
 example : Nonempty TopologyByExample.FortissimoSierpinski :=

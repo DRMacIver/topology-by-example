@@ -16,7 +16,7 @@
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
+           baire-metric-c, finite-support-sequences, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Powers of intervals and their products
   spaces: [continuum-cube, omega-one-times-continuum-cube, long-ray-times-continuum-cube]

@@ -43,7 +43,10 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 connectedness/separation/covering study in a separate worktree while grid completion
 continues on `main`. This is an explicit exception to the sequencing rule below.
 Scope, initial results and integration checkpoints are in
-`notes/connectedness-separation-study/research.md`.
+`notes/connectedness-separation-study/research.md`. The study worktree now includes
+the eventually-zero real sequence space (209 spaces there), settling three more
+study patterns and bringing verified coverage to 304. Main through `29d0b6f` is
+integrated; the study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

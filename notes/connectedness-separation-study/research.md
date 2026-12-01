@@ -547,5 +547,27 @@ missing source spaces remain in main's inventory; completion of the chart-column
 analysis is not completion of this study. The merged build, content validation
 and environment lint pass, as do all 87 tests in the broader focused Python suite.
 
+## Eventually-zero sequences
+
+The space of eventually-zero real sequences, with the subspace topology inherited
+from the countable product of real lines, supplies a metrizable, arc-connected,
+locally arc-connected witness that is not completely metrizable. The subspaces
+supported below a fixed index are closed and nowhere dense and cover the whole
+space. Extension by zero from finite-dimensional Euclidean spaces also proves
+σ-compactness. Five direct values settle all 57 main properties; second countability
+is derived from σ-compactness and metrizability rather than stored redundantly.
+The Lean proofs and exposition received independent mathematical review.
+
+The depth-one inventory in `work/connectedness-separation-study/finite-support-sequences.json`
+raises verified coverage from 301 to 304 patterns (94 named), and source-supported
+coverage from 319 to 322 (98 named). The three additional patterns are represented
+by the space itself, its disjoint sum with a circle, and its product with the
+closed infinite broom. Candidate counts remain 1,206 canonical and 1,082 with
+source theorems. The search performs 44,198 evaluations and retains 6,639 witnesses;
+it hits neither its node cap nor a fixed point. Main remains at `29d0b6f`, already
+integrated in this worktree. The clean 19,137-job Lean build with `--wfail`,
+environment lint, content validation, strict 1,482-page site build and all 29
+content/inventory tests pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
