@@ -8,7 +8,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.BoxRealPower.Space
-  module: TopologyByExample.Wip.BoxRealPower
+  module: TopologyByExample.Wip.BoxRealObstructions
 references:
   - {source: pi-base, locator: S000107}
 forms:

@@ -183,7 +183,7 @@ validation passed: clean 19,285-job Lean build with warnings treated as errors,
 serial lint, 664 Python tests (one optional clone check skipped), both generator
 checks, content validation and the strict 1,589-page site build. The inventory is
 244 spaces, 13,908 cells, 13,901 verified and seven explained open. Checkpoint
-`4757139` is pushed; Pages 46691067508 passed and Checks 46691067759 is running.
+`4757139` is pushed; Pages 46691067508 and Checks 46691067759 both passed.
 
 ## Countable box product: construction and first properties
 
@@ -207,9 +207,37 @@ the source predictions alone are not proofs. The scratch generated check passed
 with warnings treated as errors (19,244 jobs), checking all seven declared facts
 and the nonemptiness witness. Its temporary modules were removed.
 
+## Box product: separation and local obstructions
+
+`Wip/BoxRealGroup.lean` transports coordinatewise addition to the wrapped carrier,
+proves addition and negation continuous, and obtains complete regularity from
+the compatible topological-group uniformity. `Wip/BoxRealObstructions.lean`
+proves failure of first countability by a coordinatewise diagonal box, failure
+of local connectedness by rescaling a point in a proposed open component to an
+unbounded sequence, and failure of weak local compactness. The last uses the
+new general theorem in `Wip/LocallyCompactCompression.lean`: a weakly locally
+compact space continuously injecting into a first-countable Hausdorff space
+is first countable. Its compact neighbourhoods inherit the image topology,
+so their countable neighbourhood bases give ambient countable bases.
+
+The endpoint compiled with warnings treated as errors (4,388 jobs). Independent
+review checked the group operations, the local-basis diagonal, the rescaled
+clopen separation, and the compact-neighbourhood argument. Four new staged
+facts bring coverage to 47 of 57 main properties, without source disagreements.
+The general theorem has its own staged page, linked from the local-compactness
+proof. The real generator on a scratch copy checked all eleven facts and the
+general theorem; its check compiled warning-free (19,250 jobs). Temporary check
+modules were removed.
+
+The ten remaining properties are completely normal, perfectly normal,
+second category, normal, paracompact, fully normal, fully T4, metacompact,
+countably paracompact, and countably metacompact. The Baire proof should supply
+second category; complete normality needs the actual source obstruction.
+Normality and covering properties still need the conditional/open-question audit.
+
 ## Remaining parcels
 
-- 109: countable box product of the reals; the construction and 35-property
+- 109: countable box product of the reals; the construction and 47-property
   staged coverage are ready, with the proof packages above remaining.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
