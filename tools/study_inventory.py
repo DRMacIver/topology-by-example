@@ -23,6 +23,7 @@ from topology_by_example.content import (
 from topology_by_example.enumerate import Theory
 from topology_by_example.frontier import Theory as CanonicalTheory, closure, load_sources
 from topology_by_example.pibase import Atom
+from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
 
 
 def projected_models(solver: Solver, literals: list[int], activation: int,
@@ -130,7 +131,9 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
         own_assumptions = {}
         aliases = {pid: sid for sid, sp in content.spaces.items() for pid in sp.pibase_ids}
         for sid, sp in content.spaces.items():
-            if sp.requires:
+            try:
+                validate_unconditional_recipe(content, sid)
+            except ConditionalRecipe:
                 skipped.append({"space": sid, "reason": "requires additional axioms"})
                 continue
             row = space_row(content, sid)
@@ -165,6 +168,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             return out
         named_vi, named_si = complete_index(verified), complete_index(supported)
         def add_construction(name, row):
+            validate_unconditional_recipe(content, parse_expr(name))
             if row.contradictions:
                 raise ValueError(f"contradictory construction: {name}")
             vals = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
@@ -177,6 +181,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
 
         recipes = sorted({expr_str(parse_expr(text)) for text in witness_recipes})
         for name in recipes:
+            validate_unconditional_recipe(content, parse_expr(name))
             add_construction(name, evaluate(content, parse_expr(name), ()))
         construction_stats = None
         if max_depth:

@@ -89,6 +89,24 @@ the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it t
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
+## Focused study witness search
+
+`tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`
+searches constructions while retaining one representative per signed partial
+study signature and side-condition set. This is a heuristic: discarded spaces
+can differ on useful intermediate properties, so neither a quiet round nor the
+node cap proves exhaustion. Seeds may be saved constructions; rounds count
+expansion steps from those seeds, not expression depth. Full canonical rows
+are used in every deduction, and every retained candidate is cross-checked
+against the ordinary evaluator. Output recipes must be re-evaluated with
+`tools/study_inventory.py` before being counted.
+
+Both study tools validate recipe operator names, arities, stub status and
+transitive axiom requirements. Frontier closure applies the same validation
+before seed pruning, respecting its explicitly assumed axioms. The evaluator
+alone is not an expression validator. Tests cover malformed recipes, conditional
+named constructions, unknown values, caps and canonical re-evaluation.
+
 ## Tests
 
 Use `uv run pytest --durations=20` when investigating iteration speed. The full suite

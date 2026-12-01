@@ -1,0 +1,132 @@
+"""Heuristic construction search, retaining one representative per study signature.
+
+Discarded representatives can have useful properties outside the study, so this
+search cannot certify exhaustion or a fixed point. Every retained construction is
+evaluated with the full canonical theory. Its output contains recipes, not facts
+to import: re-evaluate them with study_inventory before counting coverage.
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+import sys
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from topology_by_example.content import evaluate, load_content, parse_expr
+from topology_by_example.frontier import (
+    Node, _Bits, _CandidateEvaluator, _apply, _expr_size, _ordered_candidates,
+    symmetric_operator,
+)
+from topology_by_example.recipe_validation import ConditionalRecipe, validate_unconditional_recipe
+
+
+def search(content, properties, recipes=(), *, rounds=3, max_nodes=2000, progress=None):
+    """Keep the first witness for each signed partial signature and condition set.
+
+Unknown, true and false are distinct. Full rows (including unselected properties)
+are used in every construction, even though the retention key projects them.
+Seeds may already be deep constructions; rounds count expansion steps from seeds,
+not expression depth. Only unconditional canonical results are used.
+"""
+    if rounds < 0 or max_nodes < 1:
+        raise ValueError("rounds must be nonnegative and max_nodes positive")
+    if len(set(properties)) != len(properties) or not set(properties) <= content.properties.keys():
+        raise ValueError("properties must be distinct canonical ids")
+    bits = _Bits(content)
+    mask = sum(3 << (2 * bits.prop[p]) for p in properties)
+    mask |= sum(1 << b for b in bits.cond.values())
+    evaluator = _CandidateEvaluator(content, (), "lean", bits)
+    kept = {}
+    capped = False
+    evaluations = 0
+
+    def retain(expr, row, level):
+        if row.contradictions:
+            raise ValueError(f"contradictory construction: {row.subject}")
+        state = bits.of(content, row.subject, row, "lean")
+        key = state & mask
+        if key in kept:
+            return False
+        kept[key] = Node(expr, row, level, _expr_size(expr), state)
+        return True
+
+    seeds = []
+    for sid in sorted(content.spaces):
+        try:
+            validate_unconditional_recipe(content, sid)
+        except ConditionalRecipe:
+            continue
+        seeds.append(sid)
+    # Validate every explicit input before a node cap can stop seed processing.
+    for text in sorted(set(recipes), key=lambda s: (len(s), s)):
+        expr = parse_expr(text)
+        validate_unconditional_recipe(content, expr)
+        seeds.append(expr)
+    for expr in seeds:
+        retain(expr, evaluate(content, expr, ()), 0)
+        if len(kept) >= max_nodes:
+            capped = True
+            break
+    ops = sorted((o for o in content.operators.values() if not o.stub and o.arity in (1, 2)),
+                 key=lambda o: o.id)
+    sym = {o.id: o.arity == 2 and symmetric_operator(content, o.id) for o in ops}
+    levels = []
+    for level in range(1, rounds + 1):
+        if capped:
+            break
+        frontier = [n for n in kept.values() if n.depth == level - 1]
+        older = [n for n in kept.values() if n.depth < level - 1]
+        candidates, _ = _ordered_candidates(ops, sym, frontier, older)
+        added = 0
+        for op, args in candidates:
+            evaluations += 1
+            state = evaluator.apply(op, args)
+            if state is not None and state & mask in kept:
+                continue
+            expr = (op, tuple(a.expr for a in args))
+            row = _apply(content, op, args, ())
+            if state is not None and bits.of(content, row.subject, row, "lean") != state:
+                raise RuntimeError(f"compiled and full evaluation disagree: {row.subject}")
+            added += retain(expr, row, level)
+            if len(kept) >= max_nodes:
+                capped = True
+                break
+        info = {"round": level, "added": added, "retained": len(kept),
+                "evaluations": evaluations}
+        levels.append(info)
+        if progress:
+            progress(info)
+        if not added:
+            break
+    nodes = list(kept.values())
+    return {"heuristic": True, "exhaustive": False, "capped": capped,
+            "levels": levels, "evaluations": evaluations,
+            "retained": len(nodes),
+            "recipes": sorted(n.text for n in nodes if not isinstance(n.expr, str))}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--spec", type=Path, required=True)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--max-nodes", type=int, default=2000)
+    args = parser.parse_args()
+    spec = yaml.safe_load(args.spec.read_text())
+    recipes = []
+    if spec.get("witness_file"):
+        recipes = [s.strip() for s in (args.spec.parent / spec["witness_file"]).read_text().splitlines()
+                   if s.strip() and not s.lstrip().startswith("#")]
+    report = search(load_content(), spec["properties"], recipes, rounds=args.rounds,
+                    max_nodes=args.max_nodes, progress=lambda x: print(json.dumps(x), flush=True))
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps({k: v for k, v in report.items() if k != "recipes"}))
+
+
+if __name__ == "__main__":
+    main()

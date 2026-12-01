@@ -576,6 +576,8 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
     With ``jobs > 1`` a large level is evaluated by worker processes (each gets a copy of ``c``); the
     main process re-evaluates every space it keeps and checks that it agrees, so the result is the
     same as with one job."""
+    from .recipe_validation import ConditionalRecipe, validate_recipe
+
     t0 = time.perf_counter()
     axioms = tuple(sorted(axiom_closure(c, assume)))
     bits = _Bits(c)
@@ -604,7 +606,9 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
 
     level0 = []
     for sid, sp in c.spaces.items():
-        if not set(sp.requires) <= set(axioms):
+        try:
+            validate_recipe(c, sid, axioms)
+        except ConditionalRecipe:
             continue
         row = space_row(c, sid, axioms)
         if row.contradictions:

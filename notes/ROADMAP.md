@@ -49,7 +49,9 @@ study patterns and bringing verified coverage to 304. Registering the already-pr
 arc cardinality obstruction raises this to 317. Main through `f3c2961` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
-raises it to 345. The study remains incomplete.
+raises it to 345. Re-evaluated full and heuristic construction searches raise
+it to 353. Recipe validation now checks transitive axiom requirements and
+operator arities before counting witnesses. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

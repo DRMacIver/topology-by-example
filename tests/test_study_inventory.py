@@ -92,3 +92,39 @@ def test_saved_recipes_are_rederived_and_do_not_count_as_named_spaces(tmp_path):
                                witness_recipes=after["witness_recipes"])
     row = next(r for r in changed["rows"] if r["pattern"] == "000")
     assert not row["verified_witnesses"]
+
+
+@pytest.mark.parametrize("recipe", ["sum(s001, s110, s011)", "invented(s001)", "s001"])
+def test_inventory_rejects_invalid_or_conditional_recipes(tmp_path, recipe):
+    from topology_by_example.content import load_content
+    from topology_by_example.pibase import PiBase
+
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    if recipe == "s001":
+        content.spaces["s001"].requires = ("CH",)
+    with pytest.raises(ValueError):
+        module.inventory(content, PiBase(path=tmp_path), ["alpha", "beta", "gamma"], {}, 100,
+                         witness_recipes=[recipe])
+
+
+def test_transitive_conditional_constructions_are_excluded_before_closure(tmp_path):
+    import copy
+    from topology_by_example.content import load_content
+    from topology_by_example.pibase import PiBase
+    from topology_by_example.frontier import closure
+
+    c = load_content(Path(__file__).parent / "fixtures" / "content")
+    c.spaces["s001"].requires = ("CH",)
+    alias = copy.deepcopy(c.spaces["top"])
+    alias.id = "conditional-alias"
+    alias.operator = "sum"
+    alias.args = ("s001", "s011")
+    alias.values.clear()
+    c.spaces[alias.id] = alias
+    report = module.inventory(c, PiBase(path=tmp_path), ["alpha", "beta", "gamma"], {}, 100,
+                              max_depth=2)
+    assert {r["space"] for r in report["excluded_spaces"]} >= {"s001", alias.id}
+    assert all("conditional-alias" not in n.text and "s001" not in n.text
+               for n in closure(c, max_depth=2).witnesses)
+    from topology_by_example.recipe_validation import validate_recipe
+    validate_recipe(c, alias.id, ("CH",))

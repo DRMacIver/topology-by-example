@@ -645,5 +645,38 @@ checkpoint raises shallow verified coverage from 342 to 345 (97 named), with
 remain 1,206 canonical and 1,082 combined-source. Main's subsequent `f01c70f`
 contains staged literature work, which is not integrated into this checkpoint.
 
+## Focused construction search and recipe validation
+
+`tools/study_witness_search.py` explores constructions using one representative
+per signed partial study signature and established side-condition set. It retains
+full canonical rows for deductions and checks accepted compiled states against
+the ordinary evaluator. Retention is deliberately heuristic: properties outside
+the study can distinguish discarded representatives, so no fixed-point or
+exhaustion claim follows. The output is recipes to re-evaluate, not stored values.
+A 2,000-signature run found one further pattern, represented by the open extension
+of the sum of the open extension of Kirch's space and the odd-even topology.
+A subsequent 5,000-signature run made 89,241 evaluations without adding another
+pattern after the full-search recipes had been incorporated.
+
+The full depth-two search on the previous main checkpoint finished with
+1,481,506 evaluations and 21,222 retained witnesses, hitting its 12,000-node cap.
+Seven further recipes survive re-evaluation against the latest merge. Together
+with the focused search's one recipe, they raise verified coverage from 345 to
+353, and source-supported coverage from 348 to 356. The current audited inventory
+is `work/connectedness-separation-study/validated-depth-two.json`. Candidate counts
+remain 1,206 canonical and 1,082 combined-source; 97 verified named patterns and
+100 source-supported named patterns are unchanged.
+
+Independent code review found that the existing row evaluator accepts malformed
+expressions, including incorrect operator arities. Both study tools now use a
+shared validator before accepting recipes. It checks operator identity, arity,
+stub status, unknown spaces, cycles and transitive axiom requirements in named
+constructions. Frontier closure filters these requirements before dominance,
+respecting explicitly assumed axioms. Every explicit input is checked before
+node caps apply. The saved research recipes pass validation; no counted witness
+was removed. Regression tests cover the malformed terms and conditional nested
+spaces that exposed the bug. Independent re-review approved the fix, and all
+69 frontier, inventory, focused-search and canonical-content tests pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
