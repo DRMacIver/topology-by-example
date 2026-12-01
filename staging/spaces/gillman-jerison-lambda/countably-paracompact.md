@@ -5,6 +5,4 @@ lean: TopologyByExample.GillmanJerisonLambda.not_countablyParacompactSpace
 ---
 ## Proof
 
-In a completely regular pseudocompact space, a locally finite family of nonempty open sets is finite. Otherwise continuous functions supported in a countable subfamily, nonnegative everywhere and taking successively larger values at selected points, have a continuous unbounded sum. Thus a locally finite open refinement of a countable cover would yield a finite subcover.
-
-The natural numbers form a closed discrete subspace of Λ. Consequently Λ is not countably compact: countable compactness would pass to this closed subspace, whereas the singleton cover of $\mathbb N$ has no finite subcover. Since Λ is completely regular and pseudocompact, it cannot be countably paracompact. $\blacksquare$
+The [closed discrete natural-number subspace](results/closed-naturals.md) prevents countable compactness: the singleton cover of $\mathbb N$ has no finite subcover, and countable compactness passes to closed subspaces. Λ is completely regular, as a subspace of $\beta\mathbb R$, and [pseudocompact](pseudocompact.md). If it were countably paracompact, the [pseudocompact covering theorem](../../theorems/pseudocompact-countably-paracompact-countably-compact.md) would make it countably compact, a contradiction. $\blacksquare$

@@ -134,6 +134,10 @@ A fresh unconditional implication calculation settles all 57 main properties wit
 
 This is a staging checkpoint, not promotion. Result pages for the source's finer assertions still need to be written, general arguments factored into theorem pages, and the exposition reviewed independently against the complete declaration set. After that, promote the modules and records, regenerate the real checks, run the clean build and full verification suite, and inspect the rendered page and links. S03 remains in progress.
 
+## Staged result pages and exposition audit
+
+The staged Λ entry now has 13 result pages covering the compactification, natural hull, extension and zero-set properties, retained βℕ and countably compact dense remainder. Four supporting general theorem pages factor the covering and disjoint-hull arguments. The separate exposition/declaration audit is recorded in lambda-check.md. Validation has only the expected Wip holding-directory warning, and the actual scratch-generated content assertions for the complete staged parcel compile. Bibliographic finishing, promotion, clean build, full checks and rendered-link inspection remain pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
