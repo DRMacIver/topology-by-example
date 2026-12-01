@@ -131,6 +131,17 @@ errors, serial environment lint, both generator checks, content validation,
 site build. Four embedded subsets remain: A, its
 complement, its closure, and the complement of its closure.
 
+## Next parcel: closure of the original subset
+
+`Wip/ClosureComplementClosure.lean` now proves the exact closure is compact,
+metrizable, disconnected, not locally connected, contains a nonconstant path,
+and has continuum cardinality. Its clopen decomposition splits off the harmonic
+sequence with its limit. Local connectedness would make this infinite compact
+totally disconnected component discrete, contradicting compactness. The module
+compiled with warnings treated as errors (4,344 jobs). The staged
+`closure-fourteen-set-example` passes the staging check with all 57 columns.
+Independent review and a scratch generated Lean check remain before integration.
+
 ## Remaining parcels
 
 - 109: countable box product of the reals; construction and proofs remain.
