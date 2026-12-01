@@ -405,5 +405,34 @@ patterns. The remaining step is to construct an injective path in the image;
 local path connectedness alone cannot be substituted for local arc connectedness
 in the existing arc-joining theorem.
 
+## Countable metacompactness of sums
+
+Commit `9e5671d` proves that a disjoint sum is countably metacompact if and only
+if both summands are, with no nonemptiness or separation hypotheses. The proof
+combines refinements transported through the open summand embeddings; the
+converse uses the existing closed-embedding inheritance theorem. Independent
+review approved the formal theorem and transfer and requested an explicit
+instruction to discard empty traces in the prose's converse, which was added.
+
+A fresh depth-one inventory with saved recipes increases verified coverage from
+259 to 279 patterns. Source-supported coverage increases from 287 to 298.
+Named coverage remains 90 verified and 96 source-supported. Candidate counts
+remain 1,223 canonical and 1,099 combined-source: this transfer supplies witnesses
+rather than excludes assignments. The search evaluates 41,659 constructions and
+retains 6,064 witnesses, with neither cap nor fixed point reached. The theorem
+parcel passes the full Lean build, content validation and 29 targeted tests.
+
+## Derived conditional-proof integration
+
+Merge `0960b9a` integrates main through `b7a7a77`, including generated proofs
+for derived conditional values and promotion of three cardinality properties
+to the main grid. The study keeps its original 28 coordinates. The refreshed
+inventory has the same candidate and witness counts as the sum-theorem
+checkpoint. A clean rebuild of our Lean library with `--wfail`, content
+validation, the Mathlib crosswalk generator check and a strict site build pass.
+The strict build produces 1,437 pages. Full Python tests and environment lint
+were launched after integration; their terminal results must be checked before
+reporting this as a fully verified checkpoint.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
