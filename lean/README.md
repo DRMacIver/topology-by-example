@@ -1197,3 +1197,11 @@ assignments for closed images; `Spaces/ThomasCorkscrew.lean` treats Thomas's
 two-ended corkscrew. `Spaces/Hewitt{CondensedCorkscrew,Neighbourhoods,Bands,
 CompactSets,OpenSets,Biconnected}.lean` constructs Hewitt's condensed corkscrew
 and proves its chart properties.
+
+`Theorems/Luzin{Sets,CH,Special,IntegerPower}.lean` proves the CH paired
+avoidance construction in integer sequence space; `Spaces/SpecialLuzinSpace.lean`
+uses its actual carrier and proves the conditional chart properties.
+`Theorems/SeparatedRealSubsets.lean`, `ReciprocalSubsets.lean`,
+`AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
+and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
+and `IntervalTwoPoints.lean` identify the other displayed finite sums.

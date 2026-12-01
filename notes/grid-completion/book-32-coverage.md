@@ -1,27 +1,125 @@
-# Special subsets of the real line: coverage audit
+# Example 32: exact coverage after integration of the first sum parcel
 
-Status: incomplete, 1 December 2026. This audits Example 32 of the second edition,
-pp. 60–61. Its chart row is blank because the heading collects several examples.
-The table distinguishes existing identifications from work still needed.
+Audit date: 1 December 2026. Source: second edition, printed pp.60–62,
+including Figure 12. This separates identification of spaces and their chart
+properties from additional claims about their embeddings or chosen metrics.
+A shared book cross-ID does not discharge the whole collection.
 
-| Item | Spaces or constructions | Coverage |
-| --- | --- | --- |
-| 1 | The positive reciprocal sequence, and its union with a disjoint closed interval | The sequence is countably infinite and discrete. Record its exact identification with the discrete family; account separately for the interval union. |
-| 2 | The reciprocal sequence together with zero | Already identified with the countable Fort space by `FortSpaces.exists_homeomorph_harmonicSet`, exposed in `content/families/fort-spaces/results/convergent-sequence.md`. The ordinal representative is identified by the same family's ordinal result. |
-| 3 | The sequence alternating reciprocals with one plus reciprocals | Its range contains the point 1, which is also a limit of the translated reciprocals. It is not a discrete space. Account for its decomposition into a convergent sequence with its limit and an infinite discrete summand. |
-| 4 | Shrinking open intervals about 1, their intersection and interiors | Open intervals and the singleton have existing representatives. Record the concrete identifications and distinguish the ambient set operations from properties of these subspaces. |
-| 5 | An open interval with its midpoint removed | Two disjoint open intervals; account for the sum of two real lines. The regular-open-set calculations are ambient statements. |
-| 6 | Two closed intervals meeting at one endpoint | Each interval and their union are closed-interval spaces; their intersection is a singleton. Record the exact identifications. |
-| 7 | An open and a closed interval, with embeddings into one another | Existing real-line and closed-interval representatives. Record the displayed embeddings; they do not establish a homeomorphism. |
-| 8 | A closed interval and two isolated points in different orders on the line | Account for their common topological sum. The failure of an ambient homeomorphism is a separate assertion. |
-| 9 | The composite subset used for the fourteen closure–complement sets | Audit the displayed set and its summands against the diagram, then account for the resulting subspace types. This item remains unfinished; the initial subset alone does not account for all the displayed sets. |
-| 10 | Positive integers with the ordinary and reciprocal-distance metrics | Both topologies are discrete. Record the exact metric identification; failure of completeness for a chosen metric does not imply failure of complete metrizability. |
+## Item 1
 
-The theorem for item 2 is already part of the canonical Lean library and has a
-reader-facing proof. No new source cross-identification is added for Example 32
-until the remaining items are accounted for. The presence of an existing space
-with the same property values is not, by itself, an identification of these
-subsets.
+**Spaces covered:** the positive reciprocal set is explicitly homeomorphic to
+existing discrete ℕ. Its union with [2,3] has the new row
+`reciprocal-sequence-and-interval`, identified with ℕ ⊕ unitInterval; all57
+main properties resolve. The closure H∪{0} is the already identified countable
+Fort/convergent-sequence space.
 
-This note was written by Codex (OpenAI's AI model) working under the direction
+**Additional illustration status:** closure H=H∪{0} has now been proved in the
+unintegrated item9 module `ClosureComplementSubsets.closure_reciprocalSet`.
+The assertions distinguishing limit point, omega-accumulation point, and
+condensation point at0 for H∪[2,3] have not been separately formalized. Nor has
+the particular reciprocal sequence's Cauchy/nonconvergence statement yet been
+recorded (its carrier topology is discrete, not evidence that this metric is
+complete).
+
+## Item 2
+
+**Space covered:** existing Fort harmonic-set homeomorphism, hence existing
+countable-successor-ordinal witness [0,ω]. Its full main-property row covers
+failure of local connectedness, total separatedness, and failure of extremal
+disconnectedness.
+
+**Additional illustrations:** the arbitrary continuous bijection from a
+countable discrete space, the displayed irrational-cut separations, and the
+specific even-reciprocal closure witness have not been packaged as exact
+source statements. They are not additional source-space rows.
+
+## Item 3
+
+**Space covered:** exact alternating range is explicitly homeomorphic to the
+existing countable-limit-ordinal witness [0,ω·2), through
+ℕ ⊕ OnePoint ℕ. The shared point1 is correctly nonisolated. No new row.
+
+**Additional illustration:** the difference between accumulation of the
+sequence's range at0 and convergence/limit-point behaviour of the particular
+alternating enumeration has not been separately formalized.
+
+## Item 4
+
+**Space types known, source account unfinished:** every displayed open interval
+(1−1/n,1+1/n), n≥1, is a real-line space. The new generic helper `intervalReal`
+proves the required interval homeomorphisms, but there is not yet an exact
+source-facing result instantiating the family. Their intersection is {1}, an
+existing one-point type; the exact infinite intersection and its interior
+comparison have not yet been formalized. No new row appears necessary.
+
+## Item 5
+
+**Space covered:** `punctured-open-interval`, with exact identification
+(0,½)∪(½,1) ≃ ℝ⊕ℝ and all57 main properties. Its individual intervals are
+real-line types and [0,1] is the existing closed-interval type.
+
+**Additional illustrations:** the exact interior/closure/exterior operations,
+regular openness of the two pieces but not their union, and the comparison
+between closure of an intersection and intersection of closures have not yet
+been separately recorded. No such ambient claims appear in the new prose.
+
+## Item 6
+
+**Source account unfinished:** [0,½], [½,1], and their union [0,1] all have the
+existing closed-interval type; their intersection {½} has the existing
+one-point type. `iccHomeoI` supplies the general affine identification, but
+source-specific identifications and the exact set equalities still need
+explicit records. The regular-closed and interior-of-union illustrations are
+not yet proved as source statements. No new row appears necessary.
+
+## Item 7
+
+**Source account unfinished:** (0,1) and [0,1] have existing real-line and
+closed-interval representatives. The open interval homeomorphism is available
+in the new helper, but the displayed embeddings into one another (identity
+and affine map into [¼,¾]) have not yet been recorded. Their nonhomeomorphism
+follows from differing compactness, but there is no dedicated exact source
+statement yet. No new row appears necessary.
+
+## Item 8
+
+**Both spaces covered:** `closed-interval-two-points`, with explicit
+homeomorphisms from unitInterval⊕Bool to BOTH {0}∪[1,2]∪{3} and
+[0,1]∪{2,3}; all57 main properties. Their composite homeomorphism is proved.
+
+**Additional illustration:** failure to extend a homeomorphism between these
+subsets to a homeomorphism of ℝ has not been proved. It is not claimed in prose.
+
+## Item 9
+
+**Still incomplete:** exact original A uses Q∩[7,8), including7, and isolated
+point4½. The page image and Figure 12 were checked directly; the rational endpoint is included.
+
+Three unintegrated modules currently compile: `ClosureComplementSubsets`
+proves the six closure/interior formulas from A; `ClosureComplementWords`
+proves that the seven positive words and their complements exhaust every
+finite closure/complement iteration; `FourteenRealSubsets` proves all seven
+positive words distinct using five membership tests. Distinctness of the
+full14 and exact cardinality remain to be finished. No item9 row or result
+has yet been staged for publication.
+
+All fourteen embedded subsets require explicit type identifications or direct
+property proofs. Expected12 homeomorphism types, not14: three words give
+three real lines. Two anticipated types already have rows (two real lines,
+countably many real lines), but their exact source maps still need proof.
+Finite closed-interval/ray sums and the original A/A-complement need the
+remaining work. Never infer identification merely from coinciding profiles.
+
+## Item 10
+
+**Source account unfinished:** positive integers with either the ordinary or
+reciprocal-distance metric have the existing discrete-natural type. The exact
+isometry n↦1/n to the positive reciprocal set and topology identity need an
+explicit record; the required reciprocal-set homeomorphism is now available.
+The two metric-completeness claims concern those metrics, not the chart's
+complete-metrizability property. They have not yet been separately formalized.
+
+No assertion of complete coverage of Example32 is justified at this checkpoint.
+
+This note was written by Codex (OpenAI's AI model), working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
