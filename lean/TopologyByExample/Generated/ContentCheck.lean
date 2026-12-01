@@ -35,10 +35,13 @@ public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -76,6 +79,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.GolombSpace
+public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HilbertCube
@@ -212,6 +216,7 @@ public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
@@ -235,6 +240,7 @@ public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
@@ -247,6 +253,7 @@ public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
+public import TopologyByExample.Theorems.EllentuckVanDouwen
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -314,12 +321,14 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
+public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
@@ -1567,6 +1576,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CofiniteLeftRayOmegaO
 noncomputable example : TopologicalSpace (CofiniteTopology ℕ) := inferInstance
 -- cofinite-reals
 noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
+-- cofinite-right-ray-omega-one-plus-one
+noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne := inferInstance
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
@@ -1575,6 +1586,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := 
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- cone-lexicographic-square
 noncomputable example : TopologicalSpace TopologyByExample.ConeLexicographicSquare := inferInstance
+-- continuum-cube
+noncomputable example : TopologicalSpace TopologyByExample.ContinuumCube := inferInstance
 -- converging-sequence-non-hausdorff
 noncomputable example : TopologicalSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) := inferInstance
 -- countable-bouquet-of-circles
@@ -1669,6 +1682,8 @@ noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan :
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
+-- gustin-sequence-space
+noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstance
 -- half-disc
 noncomputable example : TopologicalSpace TopologyByExample.HalfDisc := inferInstance
 -- half-open-interval
@@ -1739,6 +1754,8 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OpenLongRay
 noncomputable example : TopologicalSpace TopologyByExample.LongLine := inferInstance
 -- long-ray
 noncomputable example : TopologicalSpace TopologyByExample.LongRay := inferInstance
+-- long-ray-times-continuum-cube
+noncomputable example : TopologicalSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) := inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
 -- michael-line
@@ -1781,6 +1798,8 @@ noncomputable example : TopologicalSpace TopologyByExample.OmegaOnePlusOnePlusRe
 noncomputable example : TopologicalSpace (ℕ → TopologyByExample.OmegaOne) := inferInstance
 -- omega-one-power-closed-extension
 noncomputable example : TopologicalSpace (TopologyByExample.ClosedExtension (ℕ → TopologyByExample.OmegaOne)) := inferInstance
+-- omega-one-times-continuum-cube
+noncomputable example : TopologicalSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) := inferInstance
 -- omega-one-times-successor
 noncomputable example : TopologicalSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) := inferInstance
 -- one-point-space
@@ -4648,6 +4667,9 @@ assert_standard_axioms TopologyByExample.isGδ_closed_prod_of_secondCountable_ri
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
+-- closed-ordinal-embeds-continuum-cube: The closed first uncountable ordinal embeds in the continuum cube
+noncomputable example := @TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
+assert_standard_axioms TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
 -- closed-subspace-fully-t4: Closed subspaces of fully T₄ spaces are fully T₄
 noncomputable example := @TopologyByExample.fullyT4Space_of_isClosedEmbedding
 assert_standard_axioms TopologyByExample.fullyT4Space_of_isClosedEmbedding
@@ -4803,6 +4825,9 @@ assert_standard_axioms TopologyByExample.not_biconnected_of_continuous_injective
 -- continuous-map-normal-criterion: A space mapping continuously into a normal space so that disjoint closed sets have images with disjoint closures is normal
 noncomputable example := @Continuous.normalSpace_of_disjoint_closure_image
 assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
+-- continuous-map-second-countable-separable: Countability of spaces of continuous maps
+noncomputable example := @TopologyByExample.continuousMap_secondCountable_separable
+assert_standard_axioms TopologyByExample.continuousMap_secondCountable_separable
 -- continuous-maps-into-hausdorff-biconnected-spaces: Continuous maps into Hausdorff biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.eq_of_continuous
 assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_of_continuous
@@ -4821,6 +4846,9 @@ assert_standard_axioms TopologyByExample.CardinalArithmeticCases.power_aleph_one
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
+-- coordinate-lines-closed-cover-rectangle: Rectangles in countable closed covers
+noncomputable example := @TopologyByExample.exists_rectangle_subset_closed_cover
+assert_standard_axioms TopologyByExample.exists_rectangle_subset_closed_cover
 -- countable-arc-connected-implies-subsingleton: Countable arc connected spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [Countable X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
@@ -6175,6 +6203,9 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
+-- plane-dense-closed-sequence-not-countably-metacompact: Dense closed sequences obstruct countable metacompactness in plane topologies
+noncomputable example := @TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
+assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
 -- plane-horizontal-vertical-baire: A topology on the plane finer than the Euclidean one, in which horizontal and vertical lines are continuous, is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_horizontal_vertical
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_horizontal_vertical
@@ -10238,6 +10269,33 @@ example : WeaklyLocallyCompactSpace TopologyByExample.CofiniteLeftRayOmegaOne :=
 -- cofinite-reals: cardinality-c = true
 example : Cardinal.mk (CofiniteTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
+-- cofinite-right-ray-omega-one-plus-one: baire = true
+example : BaireSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.baire
+-- cofinite-right-ray-omega-one-plus-one: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_biconnected
+-- cofinite-right-ray-omega-one-plus-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.atMost
+-- cofinite-right-ray-omega-one-plus-one: compact = true
+example : CompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.compactSpace
+-- cofinite-right-ray-omega-one-plus-one: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.preirreducible
+-- cofinite-right-ray-omega-one-plus-one: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_separable
+-- cofinite-right-ray-omega-one-plus-one: sequential = false
+example : ¬(SequentialSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_sequential
+-- cofinite-right-ray-omega-one-plus-one: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.seqCompactSpace
+-- cofinite-right-ray-omega-one-plus-one: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.totallyPathDisconnected
 -- comb-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.arcConnectedSpace
@@ -10334,6 +10392,30 @@ example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ConeLexicographic
 -- cone-lexicographic-square: t2 = true
 example : T2Space TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instT2Space
+-- continuum-cube: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.ContinuumCube :=
+    TopologyByExample.ContinuumCube.arcConnectedSpace
+-- continuum-cube: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.ContinuumCube = Cardinal.continuum) :=
+    TopologyByExample.ContinuumCube.not_cardinalityContinuum
+-- continuum-cube: compact = true
+example : CompactSpace TopologyByExample.ContinuumCube :=
+    TopologyByExample.ContinuumCube.compactSpace
+-- continuum-cube: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.ContinuumCube) :=
+    TopologyByExample.ContinuumCube.not_completelyNormalSpace
+-- continuum-cube: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ContinuumCube :=
+    TopologyByExample.ContinuumCube.locallyArcConnectedSpace
+-- continuum-cube: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.ContinuumCube :=
+    TopologyByExample.ContinuumCube.separableSpace
+-- continuum-cube: sequentially-compact = false
+example : ¬(SeqCompactSpace TopologyByExample.ContinuumCube) :=
+    TopologyByExample.ContinuumCube.not_seqCompactSpace
+-- continuum-cube: t2 = true
+example : T2Space TopologyByExample.ContinuumCube :=
+    TopologyByExample.ContinuumCube.t2Space
 -- converging-sequence-non-hausdorff: compact = true
 example : CompactSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
     inferInstance
@@ -11042,6 +11124,33 @@ example : T2Space TopologyByExample.GolombSpace :=
 -- golomb-space: urysohn = false
 example : ¬(T25Space TopologyByExample.GolombSpace) :=
     TopologyByExample.GolombSpace.not_t25Space
+-- gustin-sequence-space: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Gustin) :=
+    TopologyByExample.Gustin.not_biconnected
+-- gustin-sequence-space: connected = true
+example : PreconnectedSpace TopologyByExample.Gustin :=
+    inferInstance
+-- gustin-sequence-space: countable = true
+example : Countable TopologyByExample.Gustin :=
+    inferInstance
+-- gustin-sequence-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.Gustin :=
+    inferInstance
+-- gustin-sequence-space: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Gustin) :=
+    TopologyByExample.Gustin.not_hasIsolatedPoint
+-- gustin-sequence-space: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.Gustin) :=
+    TopologyByExample.Gustin.not_locallyConnected
+-- gustin-sequence-space: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.Gustin) :=
+    TopologyByExample.Gustin.not_semiregular
+-- gustin-sequence-space: t2 = true
+example : T2Space TopologyByExample.Gustin :=
+    inferInstance
+-- gustin-sequence-space: urysohn = false
+example : ¬(T25Space TopologyByExample.Gustin) :=
+    TopologyByExample.Gustin.not_t25
 -- half-disc: baire = true
 example : BaireSpace TopologyByExample.HalfDisc :=
     TopologyByExample.HalfDisc.baireSpace
@@ -11732,6 +11841,18 @@ example : SeqCompactSpace TopologyByExample.LongRay :=
 -- long-ray: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongRay :=
     TopologyByExample.LongRay.instWeaklyLocallyCompactSpace
+-- long-ray-times-continuum-cube: cardinality-c = false
+example : ¬(Cardinal.mk (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) = Cardinal.continuum) :=
+    TopologyByExample.ContinuumCubeProducts.not_cardinalityContinuum_prod TopologyByExample.LongRay
+-- long-ray-times-continuum-cube: countably-compact = true
+example : CountablyCompactSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
+    TopologyByExample.ContinuumCubeProducts.countablyCompactSpace_longRay
+-- long-ray-times-continuum-cube: normal = false
+example : ¬(NormalSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
+    TopologyByExample.ContinuumCubeProducts.not_normalSpace_longRay
+-- long-ray-times-continuum-cube: sequentially-compact = false
+example : ¬(SeqCompactSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube)) :=
+    TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.LongRay
 -- metric-fan: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.MetricFan :=
     TopologyByExample.MetricFan.instAlmostDiscreteSpace
@@ -12137,6 +12258,21 @@ example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.OmegaOne)) :=
 -- omega-one-power: normal = true
 example : NormalSpace (ℕ → TopologyByExample.OmegaOne) :=
     TopologyByExample.OmegaOnePower.instNormalSpace
+-- omega-one-times-continuum-cube: cardinality-c = false
+example : ¬(Cardinal.mk (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) = Cardinal.continuum) :=
+    TopologyByExample.ContinuumCubeProducts.not_cardinalityContinuum_prod TopologyByExample.OmegaOne
+-- omega-one-times-continuum-cube: cardinality-less-than-c = false
+example : ¬(Cardinal.mk (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) < Cardinal.continuum) :=
+    TopologyByExample.ContinuumCubeProducts.not_cardinalityLessThanContinuum_prod TopologyByExample.OmegaOne
+-- omega-one-times-continuum-cube: countably-compact = true
+example : CountablyCompactSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) :=
+    TopologyByExample.ContinuumCubeProducts.countablyCompactSpace_omegaOne
+-- omega-one-times-continuum-cube: normal = false
+example : ¬(NormalSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
+    TopologyByExample.ContinuumCubeProducts.not_normalSpace_omegaOne
+-- omega-one-times-continuum-cube: sequentially-compact = false
+example : ¬(SeqCompactSpace (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube)) :=
+    TopologyByExample.ContinuumCubeProducts.not_seqCompactSpace_prod TopologyByExample.OmegaOne
 -- omega-one-times-successor: normal = false
 example : ¬(NormalSpace (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne)) :=
     TopologyByExample.OmegaOneTimesSuccessor.not_normalSpace
@@ -12500,6 +12636,9 @@ example : Cardinal.mk TopologyByExample.RadialPlane = Cardinal.continuum :=
 -- radial-plane: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RadialPlane, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RadialPlane.exists_closed_discrete_continuum_le
+-- radial-plane: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RadialPlane) :=
+    TopologyByExample.RadialPlane.not_countablyMetacompactSpace
 -- radial-plane: frechet-urysohn = false
 example : ¬(FrechetUrysohnSpace TopologyByExample.RadialPlane) :=
     TopologyByExample.RadialPlane.not_frechetUrysohnSpace
@@ -13268,6 +13407,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of cofinite-left-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CofiniteLeftRayOmegaOne < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.cofiniteLeftRay
+-- Case 1 of cofinite-right-ray-omega-one-plus-one/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.continuum) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.continuum_of_ch
+-- Case 2 of cofinite-right-ray-omega-one-plus-one/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne = Cardinal.continuum)) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_continuum_of_not_ch
+-- Case 1 of cofinite-right-ray-omega-one-plus-one/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne < Cardinal.continuum)) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.not_less_of_ch
+-- Case 2 of cofinite-right-ray-omega-one-plus-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne < Cardinal.continuum) :=
+    TopologyByExample.CofiniteRightRayOmegaOnePlusOne.less_of_not_ch
 -- Case 1 of deleted-dieudonne-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedDieudonnePlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -13616,6 +13767,18 @@ assert_standard_axioms TopologyByExample.CofiniteLeftRayOmegaOne.not_disjoint_nh
 -- Result cofinite-left-ray-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.cofiniteLeftRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.cofiniteLeftRay
+-- Result cofinite-right-ray-omega-one-plus-one/open-tails: Tails in open sets
+noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
+assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.contains_tail
+-- Result cofinite-right-ray-omega-one-plus-one/compact-subsets: Compactness of all subsets
+noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.isCompact_any
+assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.isCompact_any
+-- Result cofinite-right-ray-omega-one-plus-one/separable-images: Continuous images of separable spaces
+noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.countable_range
+assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.countable_range
+-- Result cofinite-right-ray-omega-one-plus-one/cardinality: Cardinality
+noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
+assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -13649,6 +13812,12 @@ assert_standard_axioms TopologyByExample.ConeLexicographicSquare.hasBasis_nhds_i
 -- Result cone-lexicographic-square/paths-avoiding-apex: Paths avoiding the apex keep their first coordinate
 noncomputable example := @TopologyByExample.ConeLexicographicSquare.fst_eq_of_joinedIn
 assert_standard_axioms TopologyByExample.ConeLexicographicSquare.fst_eq_of_joinedIn
+-- Result continuum-cube/cardinality: The continuum cube has cardinality two to the continuum
+noncomputable example := @TopologyByExample.ContinuumCube.cardinality
+assert_standard_axioms TopologyByExample.ContinuumCube.cardinality
+-- Result continuum-cube/sorgenfrey-plane-embeds: The Sorgenfrey plane embeds in the continuum cube
+noncomputable example := @TopologyByExample.ContinuumCube.exists_isEmbedding_sorgenfreyPlane
+assert_standard_axioms TopologyByExample.ContinuumCube.exists_isEmbedding_sorgenfreyPlane
 -- Result converging-sequence-non-hausdorff/neighbourhoods-of-infinity: The copies of $Y$ converge to $\infty$
 noncomputable example := @TopologyByExample.ConvergingSequenceNonHausdorff.hasBasis_nhds_infty
 assert_standard_axioms TopologyByExample.ConvergingSequenceNonHausdorff.hasBasis_nhds_infty
@@ -13736,6 +13905,9 @@ assert_standard_axioms TopologyByExample.DoubleOriginPlane.closure_inter_closure
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
+-- Result ellentuck-topology/van-douwen-omega: Countable metacompactness and van Douwen's space
+noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 -- Result everywhere-doubled-line/locally-homeomorphic-to-the-line: Every point has a neighbourhood homeomorphic to the line
 noncomputable example := @TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
 assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
@@ -13859,6 +14031,9 @@ assert_standard_axioms TopologyByExample.GolombSpace.subsingleton_of_isPreconnec
 -- Result golomb-space/sets-meeting-all-progressions: A set meeting every residue class is connected
 noncomputable example := @TopologyByExample.ArithProgSpace.isPreconnected_of_meets_progressions
 assert_standard_axioms TopologyByExample.ArithProgSpace.isPreconnected_of_meets_progressions
+-- Result gustin-sequence-space/closures-meet: The closures of nonempty open sets meet
+noncomputable example := @TopologyByExample.Gustin.closure_inter_closure_nonempty
+assert_standard_axioms TopologyByExample.Gustin.closure_inter_closure_nonempty
 -- Result half-disc/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.HalfDisc.continuous_toPlane
 assert_standard_axioms TopologyByExample.HalfDisc.continuous_toPlane
@@ -14540,6 +14715,12 @@ example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
 -- Condition nonempty of cofinite-left-ray-omega-one
 example : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne :=
     inferInstance
+-- Condition nonempty of cofinite-right-ray-omega-one-plus-one
+example : Nonempty TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    inferInstance
+-- Condition nontrivial of cofinite-right-ray-omega-one-plus-one
+example : Nontrivial TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    inferInstance
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
@@ -14551,6 +14732,12 @@ example : Nonempty TopologyByExample.ConcentricCircles :=
     inferInstance
 -- Condition nonempty of cone-lexicographic-square
 example : Nonempty TopologyByExample.ConeLexicographicSquare :=
+    inferInstance
+-- Condition nonempty of continuum-cube
+example : Nonempty TopologyByExample.ContinuumCube :=
+    inferInstance
+-- Condition nontrivial of continuum-cube
+example : Nontrivial TopologyByExample.ContinuumCube :=
     inferInstance
 -- Condition nonempty of converging-sequence-non-hausdorff
 example : Nonempty (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :=
@@ -14611,6 +14798,12 @@ example : Nonempty TopologyByExample.FranklinRajagopalanPoint :=
     inferInstance
 -- Condition nonempty of golomb-space
 example : Nonempty TopologyByExample.GolombSpace :=
+    inferInstance
+-- Condition nonempty of gustin-sequence-space
+example : Nonempty TopologyByExample.Gustin :=
+    inferInstance
+-- Condition nontrivial of gustin-sequence-space
+example : Nontrivial TopologyByExample.Gustin :=
     inferInstance
 -- Condition nonempty of half-disc
 example : Nonempty TopologyByExample.HalfDisc :=
@@ -14696,6 +14889,9 @@ example : Nonempty TopologyByExample.LongRay :=
 -- Condition nontrivial of long-ray
 example : Nontrivial TopologyByExample.LongRay :=
     inferInstance
+-- Condition nonempty of long-ray-times-continuum-cube
+example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) :=
+    inferInstance
 -- Condition nonempty of metric-fan
 example : Nonempty TopologyByExample.MetricFan :=
     inferInstance
@@ -14749,6 +14945,9 @@ example : Nonempty (ℕ → TopologyByExample.OmegaOne) :=
     inferInstance
 -- Condition nontrivial of omega-one-power
 example : Nontrivial (ℕ → TopologyByExample.OmegaOne) :=
+    inferInstance
+-- Condition nonempty of omega-one-times-continuum-cube
+example : Nonempty (TopologyByExample.OmegaOne × TopologyByExample.ContinuumCube) :=
     inferInstance
 -- Condition nonempty of omega-one-times-successor
 example : Nonempty (TopologyByExample.OmegaOne × OnePoint TopologyByExample.OmegaOne) :=
