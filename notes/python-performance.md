@@ -76,5 +76,20 @@ The mathematical content is unchanged by this performance pass. The immediately
 preceding proof checkpoint passed a clean Lean build and lint; no Lean source was
 changed during these optimisations.
 
+## Inventory-growth follow-up
+
+With 203 spaces and 56 main properties, the real frontier invariant test took
+244.03 seconds. It requested construction closures under every independent
+axiom even though all its assertions concern the unconditional closure and
+minimal gaps. Disabling those unused annotations preserves every assertion
+and the full property and construction range. The synthetic conditional-witness
+test still checks axiom annotations, classification and realization under an
+assumed axiom. Independent review confirmed that the optional branch does not
+change the values inspected by the real-data test.
+
+The final full suite passed all 654 tests in 184.93 seconds, with this test
+taking 19.03 seconds; a separate unconditional analysis took 18.54 seconds. These are workflow measurements rather than an
+isolated benchmark. No mathematical content or frontier behaviour was changed.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

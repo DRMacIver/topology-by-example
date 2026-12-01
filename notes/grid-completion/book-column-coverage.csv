@@ -1,62 +1,62 @@
 book_column,canonical_expression,inventory_status
-t0,t0,existing-main
-t1,t1,existing-main
-t2,t2,existing-main
-t2-half,urysohn,existing-main
-t3,regular,existing-main
-t3-half,completely-regular,existing-main
-t4,normal,existing-main
-t5,completely-normal,existing-main
-urysohn,functionally-hausdorff,existing-main
-semiregular,semiregular & t2,existing-main
-regular,regular & t1,existing-conjunction
-completely-regular,completely-regular & t1,existing-conjunction
-normal,normal & t1,existing-conjunction
-completely-normal,completely-normal & t1,existing-conjunction
-perfectly-normal,perfectly-normal & t1,existing-conjunction
-compact,compact,existing-main
-sigma-compact,sigma-compact,existing-main
-lindelof,lindelof,existing-main
-countably-compact,countably-compact,existing-main
-sequentially-compact,sequentially-compact,existing-main
-weakly-countably-compact,limit-point-compact,existing-main
-pseudocompact,pseudocompact,existing-main
-locally-compact,weakly-locally-compact,existing-main
-strongly-locally-compact,locally-relatively-compact,existing-main
-sigma-locally-compact,sigma-locally-compact,existing-main
-separable,separable,existing-main
-second-countable,second-countable,existing-main
-first-countable,first-countable,existing-main
-countable-chain-condition,countable-chain-condition,existing-main
-paracompact,paracompact,existing-main
-metacompact,metacompact,existing-secondary
-countably-paracompact,countably-paracompact,existing-main
-countably-metacompact,countably-metacompact,existing-secondary
-fully-normal,fully-normal,existing-secondary
-fully-t4,fully-t4,existing-secondary
-connected,connected,existing-main
-path-connected,path-connected,existing-main
-arc-connected,arc-connected,existing-secondary
-hyperconnected,hyperconnected,existing-main
-ultraconnected,ultraconnected,existing-main
-locally-connected,locally-connected,existing-main
-locally-path-connected,locally-path-connected,existing-main
-locally-arc-connected,locally-arc-connected,existing-secondary
-biconnected,biconnected,existing-secondary
-has-dispersion-point,has-dispersion-point,existing-secondary
-totally-path-disconnected,totally-path-disconnected,existing-main
-totally-disconnected,totally-disconnected,existing-main
-totally-separated,totally-separated,existing-main
-extremally-disconnected,extremally-disconnected & t2,existing-main
-zero-dimensional,zero-dimensional,existing-main
-scattered,scattered,existing-main
-discrete,discrete,existing-main
-metrizable,metrizable,existing-main
-sigma-locally-finite-base,sigma-locally-finite-base,existing-secondary
-topologically-complete,completely-metrizable,existing-main
-second-category,second-category,existing-main
-countable,countable,existing-main
-cardinality-less-than-c,cardinality-less-than-c,existing-secondary
-cardinality-c,cardinality-c,existing-secondary
-cardinality-at-most-2-to-c,cardinality-at-most-2-to-c,existing-secondary
-strongly-connected,strongly-connected,existing-main
+t0,t0,main
+t1,t1,main
+t2,t2,main
+t2-half,urysohn,main
+t3,regular,main
+t3-half,completely-regular,main
+t4,normal,main
+t5,completely-normal,main
+urysohn,functionally-hausdorff,main
+semiregular,semiregular & t2,conjunction-main
+regular,regular & t1,conjunction-main
+completely-regular,completely-regular & t1,conjunction-main
+normal,normal & t1,conjunction-main
+completely-normal,completely-normal & t1,conjunction-main
+perfectly-normal,perfectly-normal & t1,conjunction-main
+compact,compact,main
+sigma-compact,sigma-compact,main
+lindelof,lindelof,main
+countably-compact,countably-compact,main
+sequentially-compact,sequentially-compact,main
+weakly-countably-compact,limit-point-compact,main
+pseudocompact,pseudocompact,main
+locally-compact,weakly-locally-compact,main
+strongly-locally-compact,locally-relatively-compact,main
+sigma-locally-compact,sigma-locally-compact,main
+separable,separable,main
+second-countable,second-countable,main
+first-countable,first-countable,main
+countable-chain-condition,countable-chain-condition,main
+paracompact,paracompact,main
+metacompact,metacompact,main
+countably-paracompact,countably-paracompact,main
+countably-metacompact,countably-metacompact,secondary
+fully-normal,fully-normal,main
+fully-t4,fully-t4,main
+connected,connected,main
+path-connected,path-connected,main
+arc-connected,arc-connected,main
+hyperconnected,hyperconnected,main
+ultraconnected,ultraconnected,main
+locally-connected,locally-connected,main
+locally-path-connected,locally-path-connected,main
+locally-arc-connected,locally-arc-connected,main
+biconnected,biconnected,main
+has-dispersion-point,has-dispersion-point,main
+totally-path-disconnected,totally-path-disconnected,main
+totally-disconnected,totally-disconnected,main
+totally-separated,totally-separated,main
+extremally-disconnected,extremally-disconnected & t2,conjunction-main
+zero-dimensional,zero-dimensional,main
+scattered,scattered,main
+discrete,discrete,main
+metrizable,metrizable,main
+sigma-locally-finite-base,sigma-locally-finite-base,main
+topologically-complete,completely-metrizable,main
+second-category,second-category,main
+countable,countable,main
+cardinality-less-than-c,cardinality-less-than-c,main
+cardinality-c,cardinality-c,main
+cardinality-at-most-2-to-c,cardinality-at-most-2-to-c,main
+strongly-connected,strongly-connected,main

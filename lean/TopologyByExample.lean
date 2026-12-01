@@ -384,3 +384,5 @@ public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
+public import TopologyByExample.Theorems.PerfectSecondCountableProduct
+public import TopologyByExample.Theorems.SorgenfreyPerfectPlane

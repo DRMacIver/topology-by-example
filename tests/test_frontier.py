@@ -461,7 +461,9 @@ def test_real_data_invariants():
     from topology_by_example.content import CONTENT_DIR
 
     c = load_content(CONTENT_DIR)
-    opts = F.Options(max_size=3, max_depth=1, jobs=1)
+    # These invariants concern the unconditional closure and its minimal gaps.
+    # Conditional witness annotations have separate synthetic coverage above.
+    opts = F.Options(max_size=3, max_depth=1, jobs=1, axiom_witnesses=False)
     an = F.analyse(c, opts)
     props = an.properties
     th = F.Theory(c, opts.min_status)

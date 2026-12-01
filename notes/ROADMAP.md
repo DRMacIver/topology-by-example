@@ -8,7 +8,7 @@ grid completion was pushed. Every count below was checked against the repository
 
 Full-inventory work in progress: 203 spaces after source splits and integration of the wheel, Mysior plane,
 two lexicographic powers and Ellentuck topology;
-57 main and 21 secondary properties. Countability is now main and settled on every
+56 main and 22 secondary properties. Countability is now main and settled on every
 row; all remaining chart definitions and their initial theory are integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 

@@ -319,6 +319,7 @@ public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PerfectMetacompact
+public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankDiscreteEdges
@@ -351,6 +352,7 @@ public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
@@ -4670,6 +4672,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- closed-gdelta-implies-countably-metacompact: Spaces whose closed sets are G-delta are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_gdelta
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_gdelta
+-- closed-gdelta-product-second-countable: Closed G-delta sets in a product with a second countable factor
+noncomputable example := @TopologyByExample.isGδ_closed_prod_of_secondCountable_right
+assert_standard_axioms TopologyByExample.isGδ_closed_prod_of_secondCountable_right
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
@@ -13001,6 +13006,9 @@ example : BaireSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.Sorg
 -- sorgenfrey-plane: closed-discrete-continuum = true
 example : ∃ s : Set (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.SorgenfreyLine.exists_closed_discrete_continuum_le_prod
+-- sorgenfrey-plane: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) :=
+    TopologyByExample.SorgenfreyLine.countablyMetacompactSpace_prod
 -- sorgenfrey-plane: normal = false
 example : ¬(NormalSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine)) :=
     TopologyByExample.SorgenfreyLine.not_normalSpace_prod
@@ -14474,6 +14482,9 @@ assert_standard_axioms TopologyByExample.SorgenfreyLine.not_separableSpace_antid
 -- Result sorgenfrey-plane/rational-irrational-points-not-separated: The rational and irrational points of an antidiagonal cannot be separated
 noncomputable example := @TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_irrational_antidiag
 assert_standard_axioms TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_irrational_antidiag
+-- Result sorgenfrey-plane/closed-sets-gdelta: Closed subsets are G-delta
+noncomputable example := @TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_prod
+assert_standard_axioms TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_prod
 -- Result sphere/one-point-compactification: The one-point compactification of the plane
 noncomputable example := @TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
 assert_standard_axioms TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
@@ -14990,57 +15001,57 @@ example : Nonempty TopologyByExample.WheelDetachedSpokes :=
 -- Condition nonempty of wheel-without-hub
 example : Nonempty TopologyByExample.WheelWithoutHub :=
     inferInstance
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.cardinality-c-implies-not-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.cardinalityContinuum_not_less h1 : ¬(Cardinal.mk X < Cardinal.continuum))
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) = Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.closed-extension-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.closedExtension_less h1 : Cardinal.mk (TopologyByExample.ClosedExtension X) < Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.countable-implies-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] [Countable X] ↦ (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk X < Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.one-point-compactification-cardinality-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.onePoint h1 : Cardinal.mk (OnePoint X) = Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.one-point-compactification-cardinality-less-than-c» :=
   fun (X : Type _) [TopologicalSpace X] (h1 : Cardinal.mk X < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.onePoint_less h1 : Cardinal.mk (OnePoint X) < Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X = Cardinal.continuum) (h2 : Cardinal.mk Y = Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.prod h1 h2 : Cardinal.mk (X × Y) = Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-c-left-smaller-other» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] ↦ (TopologyByExample.ExactCardinalityTransfers.prod_left_less : ((Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk Y < Cardinal.continuum) → (Cardinal.mk (X × Y) = Cardinal.continuum)))
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.product-cardinality-less-than-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.prod_less h1 h2 : Cardinal.mk (X × Y) < Cardinal.continuum)
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.sum-cardinality-c-left-smaller-other» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] ↦ (TopologyByExample.ExactCardinalityTransfers.sum_left_less : ((Cardinal.mk X = Cardinal.continuum) → (Cardinal.mk Y < Cardinal.continuum) → (Cardinal.mk (X ⊕ Y) = Cardinal.continuum)))
 
--- Keep the uniform checked rule signature, including topology instances.
+-- Retain uniform template binders, including unused topology instances for cardinality rules.
 @[nolint unusedArguments]
 private abbrev «conditional_rule.sum-cardinality-less-than-c» :=
   fun (X : Type _) (Y : Type _) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) ↦ (TopologyByExample.ExactCardinalityTransfers.sum_less h1 h2 : Cardinal.mk (X ⊕ Y) < Cardinal.continuum)

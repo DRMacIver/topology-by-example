@@ -254,9 +254,7 @@ def render_rules(c, ids):
                              lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
             conclusion = lines[offset+1].strip().removesuffix(' :=')
             proof = lines[offset+2].strip()
-            # The shared rule-call interface preserves all checked binders, including
-            # topology instances that cardinality-only rules do not use.
-            out += ['-- Keep the uniform checked rule signature, including topology instances.',
+            out += ['-- Retain uniform template binders, including unused topology instances for cardinality rules.',
                     '@[nolint unusedArguments]',
                     f'private abbrev {rule_name(tid,index > 0)} :=',
                     f'  fun {binders} ↦ ({proof} : {conclusion})']

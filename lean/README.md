@@ -1159,3 +1159,6 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 - `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
   point that is not T₀ is indiscrete.
+- `TopologyByExample/Theorems/PerfectSecondCountableProduct.lean` and
+  `SorgenfreyPerfectPlane.lean`: every closed subset of the Sorgenfrey plane
+  is G-delta, hence the plane is countably metacompact.
