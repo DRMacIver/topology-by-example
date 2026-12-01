@@ -83,24 +83,35 @@ denominator tends to infinity. Thus an open neighbourhood admits an insertion.
 For an open set contained in the norm unit ball, the least successful denominator
 is greater than one, and the next larger reciprocal lies outside the set.
 Both modules pass warning-free builds, environment lint and standard-axiom checks.
-These are supporting results, not a proof of non-zero-dimensionality yet.
+The recursive argument below now uses these supporting results to prove failure of zero-dimensionality.
 
-The planned lower-bound argument starts at the zero vector in a hypothetical
-clopen neighbourhood contained in the unit ball and fills successive zero
-coordinates using the proved step. The increasing bounded sequence has a norm
-limit. Minimality gives points outside the neighbourhood differing in one
-coordinate; their distances to the inside points must be shown to tend to zero.
-The two limits then contradict clopenness. Using the unit-ball bound explicitly
-avoids relying on an unproved numerical inference from the paper's diameter
-formulation. The upper dimension bound remains a separate obligation.
+`Wip/ErdosBoundary.lean` completes the lower-bound argument. Starting at the
+zero vector in a hypothetical clopen neighbourhood contained in the norm unit
+ball, it fills successive zero coordinates using the proved step. The increasing
+bounded sequence has a norm limit. The chosen reciprocal index is positive;
+minimality supplies an outside point at the next larger reciprocal. The gap
+between these reciprocals is at most twice the corresponding coordinate of the
+limit. Those coordinates tend to zero, so the exterior sequence has the same
+limit as the interior sequence. Closedness of the neighbourhood and its
+complement gives a contradiction. The clopen basis characterization then proves
+`not_zeroDimensionalSpace`.
+
+The module passes warning-free build, environment lint and standard-axiom checks.
+A separate statement audit confirms that the recurrence retains membership and
+finite support at each stage, uses the norm topology for both limits, and proves
+the outside points are in the same space. The contradiction concerns an actual
+clopen neighbourhood of the zero point; it neither assumes nor proves a
+homeomorphism moving arbitrary points to zero. The upper dimension bound remains
+separate, so dimension exactly one is not yet claimed.
 
 ## Remaining requirements
 
 1. The closure identification is complete; retain its exact definition when
    preparing the space page.
-2. Prove the dimension results, including failure of zero-dimensionality and the
-   upper dimension bound. Inspect the source argument against the actual norm
-   and coordinate restrictions before translating its recursive boundary proof.
+2. Complete the upper dimension bound. Failure of zero-dimensionality is now
+   proved by the recursive boundary argument. Mathlib provides
+   `HasSmallInductiveDimensionLE`; identify the precise dimension convention in
+   each final claim and prove the required sphere/frontier result.
 3. The square homeomorphism is complete; include its result page at integration.
 4. Complete all main-property proofs and compare the resulting signature with
    the current database; add the space, result pages and reusable theorem pages.
