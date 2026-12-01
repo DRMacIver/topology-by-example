@@ -86,7 +86,28 @@ adaptations needed for the explicit T1 conjunction; both were repaired in the
 YAML and regenerated. The Python crosswalk validator also required the mapping
 relation to be labelled `conjunction`; its targeted regression passed. The full
 Python rerun passed: 664 tests, with only the optional local pi-Base clone
-check skipped. This is a verified publication checkpoint.
+check skipped. Checkpoint `0f7e9a0` is pushed to main. Pages run 46680491876
+passed; Checks run 46680492610 is still running.
+
+## Example 32: fourteen-set theorem and finite sums
+
+The independent review read the five modules in full, checked the reachable-word
+induction and the membership patterns, and compared all seven identification
+statements with their exact homeomorphisms. A prose pass removed irrelevant
+interval cases from three proofs; a separate mathematical pass checked the
+revised text. All four endpoint modules compiled with warnings treated as errors.
+The general word theorem is now under Theorems and the four example-specific
+modules under Spaces. Imports in the remaining Wip modules were updated.
+
+Four spaces and the fourteen-set theorem are integrated locally, together with
+seven result pages. Content validation reports 238 spaces, 787 theorems,
+13,566 cells, 13,559 verified and the same seven explained open; source pins
+remain at 78. Checkpoint validation passed: clean 19,271-job build with
+warnings treated as errors, serial environment lint, both generator checks,
+content validation, 664 Python tests (one optional clone check skipped), and
+the strict 1,576-page site build. Both unfinished modules affected by import
+changes also compile with warnings treated as errors. The itemised audit lists
+the seven remaining embedded subsets, and does not claim Example 32 complete.
 
 ## Remaining parcels
 
@@ -97,8 +118,9 @@ check skipped. This is a verified publication checkpoint.
   written, and finish the planar separator theorem before claiming connectedness.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
-- Example 32: retain the separate itemised audit, fourteen-set theorem, finite
-  sums, closed-ray sums, and original/complement proof tasks from the handoff.
+- Example 32: complete the seven remaining embedded subsets in the itemised
+  audit, including the three closed-ray sums and the original/complement proof
+  tasks from the handoff; retain the remaining ambient illustrations explicitly.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

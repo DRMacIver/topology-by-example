@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ClosureComplementSubsets
-public import TopologyByExample.Wip.ClosureComplementWords
+public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Theorems.ClosureComplementWords
 public import Mathlib.Data.Set.Card
 
 /-!

@@ -16,7 +16,7 @@
 - id: metric
   name: Other metrizable spaces
   spaces: [rationals, cantor-set, real-power, hilbert-cube, rationals-power, baire-space,
-           baire-metric-c, special-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
+           baire-metric-c, special-luzin-set, reciprocal-sequence-and-interval, punctured-open-interval, three-real-lines, four-real-lines, two-closed-intervals, three-closed-intervals, closed-interval-two-points, duncan-space, irrational-coordinate-plane, hyperbolic-region, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: continuum-products
   name: Uncountable products and subspaces
   spaces: [naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube]

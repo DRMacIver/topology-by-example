@@ -6,7 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Theorems.SeparatedRealSubsets
-public import TopologyByExample.Wip.ClosureComplementSubsets
+public import TopologyByExample.Spaces.ClosureComplementSubsets
 
 /-!
 # Finite interval sums in the closure–complement example

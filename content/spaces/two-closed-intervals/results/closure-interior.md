@@ -13,9 +13,6 @@ Here $c$ denotes closure and $i$ interior, applied from right to left.
 
 ## Proof
 
-The displayed intervals are pairwise disjoint and open in their union.
-Cutting in the gaps between them identifies the union with their topological
-sum. Each closed interval is affinely homeomorphic to $[0,1]$, and each
-nonempty bounded open interval is homeomorphic to the real line.
-Applying the appropriate interval homeomorphisms to the summands gives the
-identification. $\blacksquare$
+The two closed intervals are separated by a gap, so each is open and
+closed in their union. Affine homeomorphisms from each interval to
+$[0,1]$ combine to give the claimed homeomorphism. $\blacksquare$

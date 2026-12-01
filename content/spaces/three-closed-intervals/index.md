@@ -7,7 +7,7 @@ construction:
   args: [two-closed-intervals, unit-interval]
 lean:
   type: (unitInterval ⊕ unitInterval) ⊕ unitInterval
-  module: TopologyByExample.Wip.FiniteRealIntervalSums
+  module: TopologyByExample.Spaces.FiniteRealIntervalSums
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 9, pp. 61–62, Figure 12'}
 forms:

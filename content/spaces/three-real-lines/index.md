@@ -7,7 +7,7 @@ construction:
   args: [punctured-open-interval, real-line]
 lean:
   type: (ℝ ⊕ ℝ) ⊕ ℝ
-  module: TopologyByExample.Wip.FiniteRealIntervalSums
+  module: TopologyByExample.Spaces.FiniteRealIntervalSums
 references:
   - {source: steen-seebach-2e, locator: 'Example 32, item 9, pp. 61–62, Figure 12'}
 forms:

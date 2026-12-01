@@ -466,3 +466,8 @@ public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingFinalProperties
 public import TopologyByExample.Spaces.BingExtremal
+public import TopologyByExample.Theorems.ClosureComplementWords
+public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.FourteenRealSubsets
+public import TopologyByExample.Spaces.FiniteRealIntervalSums
+public import TopologyByExample.Spaces.RealRaySums

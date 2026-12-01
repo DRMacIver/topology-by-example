@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ClosureComplementSubsets
+public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Theorems.ChartCardinality
 public import Mathlib.Topology.MetricSpace.Polish

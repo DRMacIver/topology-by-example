@@ -927,5 +927,16 @@ status are in `book-space-integration.md`.
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.
 
+## Example 32: finite interval sums and fourteen-set theorem
+
+Four further spaces are integrated locally: sums of three and four real lines,
+and sums of two and three closed intervals. Seven explicit homeomorphisms identify
+them and the existing two-real-line space with the displayed closure–complement
+subsets. The exact fourteen-set theorem is now included. Independent Lean and
+prose review passed; content validation gives 238 spaces and 13,559 verified
+cells out of 13,566, with the same seven open cells. Clean build, lint, 664 Python
+tests, generator checks and the strict site build passed;
+see `book-space-integration.md` and the updated `book-32-coverage.md`.
+
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
