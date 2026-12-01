@@ -216,7 +216,7 @@ def test_template_carrier_aliases_and_axiom_aware_check_ids(conditional_sum):
     c.theorems['sum-beta'] = dataclasses.replace(c.theorems['sum-beta'],
         lean_proof='Toy.decl (X := X) (Y := Y)')
     text = render(c)
-    assert 'let X := Toy' in text and 'let Y := Toy' in text
+    assert 'let X : Type _ := Toy' in text and 'let Y : Type _ := Toy' in text
     assert 'Toy.decl (X := X) (Y := Y)' in text
     assert _subject('-- Derived case of pair/beta under ~toy-axiom: true') == (
         'derived-case', 'pair/beta/~toy-axiom')

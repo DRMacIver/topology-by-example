@@ -1247,3 +1247,7 @@ uses its actual carrier and proves the conditional chart properties.
 `AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
 and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
 and `IntervalTwoPoints.lean` identify the other displayed finite sums.
+
+`Slices/SparseBounds.lean` bounds a set of rows using distinct witnesses and a
+finite candidate cover, and proves injectivity of bounded binary row encodings.
+These bounds do not enumerate the full Boolean cube.

@@ -126,7 +126,8 @@ and leaf semantics with independent exhaustive enumeration on small theories.
 ## Study witness certificates
 
 `tools/study_witness_certificate.py --inventory FILE.json --output FILE.lean`
-selects the shortest recorded verified recipe for each witnessed pattern,
+selects a recorded verified recipe with a short expanded Lean carrier type for
+each witnessed pattern,
 validates its operators and transitive axiom requirements, and rechecks its
 signed properties with the current canonical evaluator. Contradictory rows,
 unknown values and duplicate patterns are rejected. Recipe nodes are registered
@@ -136,8 +137,11 @@ use normalized recipes.
 The existing conditional-proof engine reconstructs each fact with no extra
 axioms assumed. Closed intermediate lemmas are shared across witnesses, and
 each final signed-property conjunction has an `assert_standard_axioms` check.
-The generated file must pass Lean before its witnesses are certified. It does
-not yet connect those conjunctions to the sparse candidate row table or classify
+The generated file must pass Lean before its witnesses are certified. Optional
+`--rows` also emits row equalities and existence theorems for the ordered study
+properties. It sorts the encoded words, checks their bounds and strict ordering
+in Lean, and proves a lower bound on the number of realised rows. This still
+needs to be connected to the sparse candidate cover; the tool does not classify
 unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.

@@ -58,3 +58,15 @@ def test_multiline_recipe_is_normalized():
     source, manifest = module.render(load_content(), data)
     assert manifest[0]["recipe"] == "sum(one-point-space, one-point-space)"
     assert "-- 1: sum(one-point-space, one-point-space)" in source
+
+
+def test_row_mode_preserves_nonpalindromic_bit_order():
+    data = {
+        "properties": ["t0", "connected", "has-isolated-point"],
+        "rows": [{"pattern": "110", "verified_witnesses": ["empty-space"]}],
+    }
+    source, _ = module.render(load_content(), data, include_rows=True)
+    assert "fun i ↦ (3 : Nat).testBit i.val" in source
+    assert "theorem existsRow0" in source
+    assert "theorem lower_bound : 1 ≤ realisedRows.ncard" in source
+    assert "decide_eq_false_iff_not" in source

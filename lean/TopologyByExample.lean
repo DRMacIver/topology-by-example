@@ -428,6 +428,7 @@ public import TopologyByExample.Spaces.Helly
 
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Slices.Sparse
+public import TopologyByExample.Slices.SparseBounds
 
 public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.ErdosClopen

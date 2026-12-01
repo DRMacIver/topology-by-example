@@ -965,5 +965,57 @@ limitation to resolve before claiming support for that extended property set.
 The full 367-conjunction check remains active; full row certification has not
 started. Five witness-tool tests pass after the mode addition.
 
+## Remaining witness-generator failures and row tests
+
+The 367-conjunction run finished with four generator failures: an untyped
+carrier alias interpreted a set as a value; indentation was lost inside an
+asserted multiline proof; and two intermediate orderability expressions selected
+ambient order structures. Witness axiom audits rejected every affected result.
+Carrier aliases now explicitly have type `Type _`, multiline blocks retain
+indentation, and concrete order witnesses may be supplied directly by existing
+instances. The regenerated library builds and 24 focused Python tests pass.
+
+A targeted run over all 15 affected patterns, now including row equalities and
+existence, reduced the failure to a mixed-universe construction involving the
+Dieudonné plank. The recorded product theorem's carrier universes do not support
+that concrete specialization. The tool now ranks available recipes by expanded
+carrier-type length before recipe length; every selected full pattern is still
+revalidated. A second targeted run uses alternative known witnesses for the same
+15 patterns. No pattern is dropped or weakened. The general mixed-universe
+reconstruction limitation remains; this is not a repair of that theorem.
+
+Two scratch generic counting lemmas also pass Lean: distinct witnesses contained
+in a set and a candidate cover bound its cardinality, and bounded natural-number
+encodings induce distinct Boolean rows. They avoid enumerating all `2^28` rows
+and remain to be integrated with the concrete certificates.
+
+## Targeted row certification and numerical lower bounds
+
+The 15 alternative witnesses all pass Lean, including their 420 signed row
+coordinates, existence in `Type 0` and standard-axiom audits. Independent review
+confirmed the row order and bit encodings. Reusing the compiled artifact, a
+second checked theorem proves at least 15 realised rows: encoded words are
+bounded and strictly increasing, hence their Boolean rows are distinct.
+The generated full 367-row certificate includes the same counting argument.
+It has not yet finished checking. The clean 19,269-job library build passes
+without warnings; the full row certificate and a reusable compiled candidate
+coverage certificate are now running. Environment lint also passes.
+
+`Slices/SparseBounds.lean` supplies the reviewed generic lower and upper
+cardinality bounds and binary-encoding injectivity theorem. Its clean library
+build passes. The generator's `--rows` mode now emits a lower-bound theorem,
+not just per-space conjunctions. A nonpalindromic mixed-sign regression protects
+coordinate order, and all 25 focused tests pass.
+
+Main has advanced through `10c1e89`, a checkpoint of inventory work and staged
+parcels; it has not been integrated during these active certificate checks.
+
+The new counting generator also received independent review: every sorted word
+and its original witness index were checked in both the 15-row and 367-row
+outputs. It preserves all patterns and proves a lower bound specifically for
+spaces in `Type 0`. Twenty-two canonical-content tests also pass. The full
+certificates are saved with compiled artifacts so their eventual combination
+will not require re-elaborating all witness proofs.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
