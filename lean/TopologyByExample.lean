@@ -502,3 +502,5 @@ public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredZeroDimensional

@@ -443,6 +443,8 @@ public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.ScatteredMetricGDelta
+public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparatedRealSubsets
 public import TopologyByExample.Theorems.SeparatedSets
@@ -4749,6 +4751,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ Is
 -- closed-discrete-countable-complement-implies-countably-metacompact: A closed discrete remainder with countable complement gives countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
+-- closed-discrete-cover-clopen-separation: Clopen separation from countable closed discrete covers
+noncomputable example := @TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
+assert_standard_axioms TopologyByExample.exists_isClopen_separator_of_closed_discrete_cover
 -- closed-discrete-edge-of-deleted-product: A closed discrete edge in a deleted product
 noncomputable example := @TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
@@ -7121,6 +7126,20 @@ assert_standard_axioms TopologyByExample.preconnectedSpace_of_closure_eq
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] :
     T0Space X :=
     inferInstance
+-- scattered-metric-closed-discrete-cover: Scattered metric spaces have countable closed discrete covers
+noncomputable example := @TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
+assert_standard_axioms TopologyByExample.exists_closed_discrete_cover_of_scatteredSpace
+-- scattered-metric-subspaces-g-delta: Scattered subspaces of metric spaces are G-delta sets
+noncomputable example := @TopologyByExample.isGδ_of_scatteredSpace
+assert_standard_axioms TopologyByExample.isGδ_of_scatteredSpace
+-- scattered-metrizable-implies-completely-metrizable: Scattered metrizable spaces are completely metrizable
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologicalSpace.IsCompletelyMetrizableSpace X :=
+    TopologyByExample.isCompletelyMetrizableSpace_of_scatteredSpace
+-- scattered-metrizable-implies-zero-dimensional: Scattered metrizable spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] [TopologicalSpace.MetrizableSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.zeroDimensionalSpace_of_scatteredSpace_of_metrizableSpace
 -- scattered-no-isolated-point-implies-subsingleton: A scattered space with no isolated point has at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ScatteredSpace X] (h2 : ¬(TopologyByExample.HasIsolatedPoint X)) :
     Subsingleton X :=

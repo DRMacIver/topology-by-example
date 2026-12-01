@@ -1285,3 +1285,9 @@ images. `PathLoopErasure.lean` constructs minimal closed domains;
 `GapExtension.lean` extends constantly across their gaps. `PathParameter.lean`
 constructs a real parameter using continuous running maxima, and `PathToArc.lean`
 extracts injective paths and proves the global and local path-to-arc implications.
+
+`Theorems/ScatteredMetricGDelta.lean` assigns well-founded isolating neighbourhoods
+using Cantor–Bendixson derivatives, proves scattered metric subspaces are Gδ sets,
+and deduces complete metrizability. `Theorems/ScatteredZeroDimensional.lean` proves
+a countable closed discrete cover exists, constructs clopen separators in normal
+spaces with such covers, and deduces zero-dimensionality for scattered metrizable spaces.

@@ -1375,5 +1375,46 @@ the inventory counts above therefore remain unchanged. Zero-dimensionality of
 scattered metrizable spaces remains to be formalized. Main is still at 4757139,
 already integrated into this worktree.
 
+## Scattered metrizability integrated
+
+The complete-metrizability proof is now permanent in
+`Theorems/ScatteredMetricGDelta.lean`. The new
+`Theorems/ScatteredZeroDimensional.lean` proves zero-dimensionality as follows.
+Group the well-founded isolating radii by the bounds 1/(n+1). Each resulting set
+is uniformly separated, because two sufficiently close points would each precede
+the other. Thus every subset of each set is closed. In a normal space with a
+countable cover of this form, extend disjoint closed sets to disjoint closed
+neighbourhoods successively covering each set of the cover. The unions of the
+interiors are complementary open sets. Applying this separator construction to
+a point and the complement of an open neighbourhood gives a clopen basis.
+
+Five canonical theorem pages record the Gδ result, complete metrizability,
+the closed discrete cover, the normal-space clopen separator, and
+zero-dimensionality. A separate mathematical prose check compared their
+statements and steps with the declarations, including the empty cases.
+
+`after-scattered.json` now has **1,082 canonical candidates**, matching the
+combined-source candidate count. **No full pattern is excluded only by source
+theorems.** The canonical minimal triple frontier is **173**, down by five;
+the source-supported frontier remains **159**. There are still **370 verified
+full patterns**, 371 with source claims, and 712 candidates without verified
+witnesses. The depth-one construction search was uncapped but did not reach a
+fixed point (56,837 evaluations, 7,738 witnesses).
+
+The clean `lake build --wfail` passes (19,337 jobs), as do environment lint,
+content validation (246 spaces, 820 theorems, unchanged seven recorded open
+cells), generator freshness and the strict site build (1,650 pages). The full
+Python suite passes: 708 tests, with one optional local π-Base clone check skipped.
+A refreshed `bundle-scattered` has been generated;
+its candidate and witness modules are checking. Until the combined certificate
+passes, the previous kernel-checked numerical bounds remain 370–1,087.
+Main is still at 4757139, already integrated.
+
+A promising next witness is the closed subspace of real ℓ² with coordinates
+in {0} ∪ {2⁻ⁿ : n ∈ ℕ}. The existing Erdős clopen obstruction uses only finite
+positive dyadic sequences and their bounded limits, so it suggests a proof
+for this completely metrizable variant. This adaptation and all required grid
+properties remain to be checked; no new witness is counted on this basis.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

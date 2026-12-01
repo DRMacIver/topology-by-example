@@ -53,7 +53,13 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 connectedness/separation/covering study in a separate worktree while grid completion
 continues on `main`. This is an explicit exception to the sequencing rule below.
 Scope, initial results and integration checkpoints are in
-`notes/connectedness-separation-study/research.md`. The study worktree now includes
+`notes/connectedness-separation-study/research.md`. The latest study checkpoint
+formalizes the Hausdorff path-to-arc implications and the zero-dimensionality
+and complete metrizability of scattered metrizable spaces. Its inventory has
+370 verified full patterns among 1,082 canonical candidates, with 173 minimal
+unresolved triples. Canonical and source-assisted candidate covers now agree;
+the refreshed numerical certificate is checking. The historical progression
+below records earlier checkpoints. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
 arc cardinality obstruction raises this to 317. Main through `0f7e9a0` is
