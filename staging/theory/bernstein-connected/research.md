@@ -211,6 +211,39 @@ for the precise choice construction; no unknown source cell is an open-problem
 claim. In particular the previously discussed meagre specialization of the
 paired choices remains unproved and has not changed the carrier.
 
+## Staged space and generated-check checkpoint
+
+`staging/spaces/bernstein-connected-set/` now contains the exact paired-choice
+definition and six direct values: metrizability, second countability,
+connectedness, total path disconnectedness, continuum cardinality and failure
+of weak local compactness. Four result pages record the two hitting properties,
+density of both sides and empty relative interior of every compact subset.
+The plane open-separation theorem has a staged general theorem page.
+`Wip/BernsteinConnectedSet.lean` supplies the nonempty and preconnected instances
+and aggregates the proofs.
+
+The current derived row settles 51 of 57 main properties without source
+disagreements. The six outstanding main cells are biconnectedness, dispersion
+points, local connectedness, complete metrizability, second category and sigma
+compactness. They remain missing work, not recorded open mathematics.
+
+The prose was written, then checked separately against the exact enumeration,
+fresh-pair recursion, cardinality theorem, ambient versus relative topology,
+compactness statements and the rectangle proof. The staging checker reports
+the expected Wip location and six unsettled cells; unrelated older staging
+parcels also produce their existing diagnostics. The real content generator
+on a scratch copy containing only this new parcel passed, and its Lean check
+compiled with warnings treated as errors (19,286 jobs). This checked all six
+values, the nonempty condition, four results and the new general theorem.
+Both temporary Lean check modules were removed afterwards. Canonical content
+and its generated checks remain unchanged.
+
+A useful next proof target is connectedness of the intersection with an open
+convex neighbourhood: strengthen the thin rectangle lemma so that its whole
+image stays in that neighbourhood, then repeat the hitting contradiction.
+This route is expected to address local connectedness; further consequences
+for dispersion points and biconnectedness still require their own proofs.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an

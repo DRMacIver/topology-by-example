@@ -419,7 +419,8 @@ success; no canonical result or source layer was changed.
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; the actual paired-choice construction is now
   proved connected via the rectangle intermediate value theorem. Complete the
-  remaining property audit and staged row before canonical integration.
+  remaining property audit before canonical integration. The staged row now
+  settles 51 of 57 main properties, with its actual generated Lean check passing.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
 - Example 32: all fourteen subsets are now accounted for; finish the remaining
