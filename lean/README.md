@@ -1102,3 +1102,5 @@ arc connectedness of indiscrete locally arc-connected spaces.
   `MetricOpenExtensionMetacompact.lean`: declaring one subset open preserves
   metacompactness of hereditarily metacompact spaces, with metric and double-arrow
   applications.
+
+`Theorems/UltraconnectedDispersion.lean` proves compactness of ultraconnected spaces with a dispersion point.

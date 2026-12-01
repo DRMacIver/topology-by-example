@@ -298,5 +298,29 @@ frontier/inventory test run. No depth-two coverage claim is made yet. Main has
 advanced to `b62a340`, completing and promoting the arc columns; integrate it after
 these fixed-snapshot measurements finish.
 
+## Deeper witnesses and dispersion compactness
+
+The streamed depth-two search finished at its 10,000 retained-state cap after
+1,139,349 evaluations, retaining 17,726 witnesses including retired states.
+It found 254 verified patterns and 288 source-supported patterns, increases of
+18 each over depth one. It did not reach a fixed point. The 18 additional witness
+expressions are saved in `depth-two-witnesses.txt`; they are recipes to re-evaluate,
+not stored property values. All 32 frontier/inventory tests passed, including the
+real-data invariants, parallel equivalence and new streaming regressions.
+
+`UltraconnectedDispersion.lean` proves that an ultraconnected space with a
+dispersion point is compact. Each other point's closure is confined to itself
+and the dispersion point. When the complement has at least two points,
+ultraconnectedness forces the dispersion point into every singleton closure,
+so its only open neighbourhood is the whole space. The smaller case is finite.
+Independent mathematical/prose review approved the proof; its requested links
+to connectedness between a set and its closure and finite compactness are included.
+
+The theorem reduces canonical candidates from 1,243 to 1,231, with combined
+candidates unchanged at 1,099. The remaining source-only gap is 132. The module
+and generated content checks compile with `--wfail`, and content validation passes.
+Main has advanced through `b473cf6`; integrate its completed arc columns and
+universe-polymorphic cardinality transfers after checkpointing this parcel.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

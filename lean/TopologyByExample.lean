@@ -352,3 +352,4 @@ public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
+public import TopologyByExample.Theorems.UltraconnectedDispersion

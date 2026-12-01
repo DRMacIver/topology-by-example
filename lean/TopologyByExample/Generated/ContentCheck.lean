@@ -332,6 +332,7 @@ public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WellOrder
@@ -7169,6 +7170,10 @@ assert_standard_axioms TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
 -- tychonoff: Tychonoff's theorem
 noncomputable example := @isCompact_univ_pi
 assert_standard_axioms isCompact_univ_pi
+-- ultraconnected-dispersion-implies-compact: Ultraconnected spaces with dispersion points are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] [TopologyByExample.HasDispersionPoint X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_ultraconnectedSpace_of_hasDispersionPoint
 -- ultraconnected-implies-limit-point-compact: Ultraconnected spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.UltraconnectedSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
