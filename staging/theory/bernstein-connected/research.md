@@ -1,8 +1,8 @@
 # Bernstein's connected set and Miller's biconnected set
 
-Current status: the actual paired-choice Bernstein carrier has 55 of 57 main
+Current status: the actual paired-choice Bernstein carrier has 56 of 57 main
 properties verified in Wip, including local connectedness and failure of sigma
-compactness. Complete metrizability, second category and canonical integration
+compactness and complete metrizability. Second category and canonical integration
 remain; earlier checkpoint sections below are historical.
 
 ## Verified source definitions
@@ -353,6 +353,41 @@ which is a countable union of closed plane sets, hence sigma compact. Finishing
 this route also needs the converse complete-metrizability/G-delta embedding
 lemma; only the forward G-delta-to-complete-metrizability direction was found
 in the pinned Mathlib search. None of this next route is yet claimed proved.
+
+## Failure of complete metrizability
+
+The connectedness proof now exposes `isPreconnected_of_meets`, allowing its
+application to both sides of the paired-choice construction. Compact subsets
+of the complementary subspace are totally disconnected by the carrier-hitting
+property. The compact-cover obstruction therefore also proves
+`not_sigmaCompactSpace_compl`. A G-delta carrier would have a complement which
+is a countable union of closed plane sets, each sigma compact; this proves
+`not_isGδ_carrier`.
+
+`Wip/DenseCompleteGDelta.lean` supplies the missing embedding lemma: a dense
+completely metrizable subspace of any Hausdorff space is G-delta. Use a compatible
+complete metric on the subspace and lift each of its radius 1/(n+1) balls to
+an ambient open set. The unions of those lifts contain the subspace. At a
+point in all the unions, the traces of ambient neighbourhoods form a proper
+Cauchy filter. Completeness supplies a subspace limit, and Hausdorff uniqueness
+of the ambient limit shows that the original point belongs to the subspace.
+
+Combining these results proves `not_completelyMetrizableSpace` for the exact
+carrier, without changing its choices. The endpoint passed with warnings
+treated as errors (5,464 jobs). The new negative value, a complementary-subspace
+result and the general dense-complete G-delta theorem have staged proof pages.
+A separate mathematical review checked the two-sided intersection hypotheses,
+closed compact images, the closed-set sigma-compactness step, the unchanged
+subspace topology after choosing a complete metric, properness of the trace
+filter, its small-diameter members, and uniqueness of its two ambient limits.
+The proof pages match the declarations, including the empty ambient case of
+the general theorem. The fresh staged report settles 56 of 57 main properties
+without source disagreements. Only second category remains missing proof work.
+
+The real content generator passed on an isolated scratch copy with the updated
+space and supporting theorem pages. Its generated Lean check passed with
+warnings treated as errors (19,290 jobs). Temporary check modules were removed.
+Canonical content is unchanged; this remains a staged checkpoint.
 
 ## Related Miller construction
 

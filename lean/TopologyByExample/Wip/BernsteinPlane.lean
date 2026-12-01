@@ -234,22 +234,30 @@ theorem closed_totally_disconnected_separator_of_not_preconnected
   obtain ⟨F, hF, hd, hc⟩ := exists_closed_separator dense_carrier hn
   exact ⟨F, hF, isTotallyDisconnected_of_closed_disjoint hF hd, hc⟩
 
-/-- The exact paired-choice Bernstein subset of the plane is preconnected. -/
-theorem isPreconnected_carrier : IsPreconnected carrier := by
+/-- A plane subset meeting every nondegenerate closed connected set is preconnected. -/
+theorem isPreconnected_of_meets {S : Set (ℝ × ℝ)}
+    (hS : ∀ C : ClosedConnected, (C.val ∩ S).Nonempty) : IsPreconnected S := by
   intro U V hU hV hcover hSU hSV
   by_contra hempty
   have hd : Disjoint U V := by
     apply Set.disjoint_left.mpr
     intro x hxU hxV
-    obtain ⟨z, hz, hzS⟩ := dense_carrier.inter_open_nonempty (U ∩ V)
+    obtain ⟨z, hz, hzS⟩ := (dense_of_meets hS).inter_open_nonempty (U ∩ V)
       (hU.inter hV) ⟨x, hxU, hxV⟩
     exact hempty ⟨z, hzS, hz⟩
   obtain ⟨a, _, ha⟩ := hSU
   obtain ⟨b, _, hb⟩ := hSV
   obtain ⟨K, hK, hc, hnt, hsub⟩ := PlaneRectangle.exists_compact_connected_outside
     hU hV ⟨a, ha⟩ ⟨b, hb⟩ hd
-  obtain ⟨x, hxK, hxS⟩ := meets ⟨K, hK.isClosed, hc, hnt⟩
+  obtain ⟨x, hxK, hxS⟩ := hS ⟨K, hK.isClosed, hc, hnt⟩
   exact hsub hxK (hcover hxS)
+
+/-- The exact paired-choice Bernstein subset of the plane is preconnected. -/
+theorem isPreconnected_carrier : IsPreconnected carrier := isPreconnected_of_meets meets
+
+/-- The complement of the chosen carrier is preconnected. -/
+theorem isPreconnected_compl_carrier : IsPreconnected carrierᶜ :=
+  isPreconnected_of_meets meets_compl
 
 /-- The exact paired-choice Bernstein subset of the plane is connected. -/
 theorem isConnected_carrier : IsConnected carrier := by

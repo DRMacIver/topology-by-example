@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.BernsteinPlane
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Wip.CompactAvoidance
+public import TopologyByExample.Wip.DenseCompleteGDelta
 
 /-!
 # Properties of Bernstein's connected set
@@ -17,7 +18,7 @@ of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public noncomputable section
-open TopologicalSpace
+open Set TopologicalSpace
 namespace TopologyByExample.BernsteinPlane
 
 instance : Nonempty carrier := isConnected_carrier.nonempty.to_subtype
@@ -86,5 +87,50 @@ theorem not_sigmaCompactSpace : ¬ SigmaCompactSpace carrier := by
   have hy1 : y.1 = 1 := hy
   rw [he, hy1] at hx0
   norm_num at hx0
+
+/-- Compact subsets of the complementary subspace are totally disconnected. -/
+theorem isTotallyDisconnected_compact_compl {K : Set ↥carrierᶜ} (hK : IsCompact K) :
+    IsTotallyDisconnected K := by
+  apply isTotallyDisconnected_of_image continuous_subtypeVal.continuousOn Subtype.val_injective
+  have hJ := hK.image (continuous_subtypeVal : Continuous ((↑) : ↥carrierᶜ → ℝ × ℝ))
+  apply isTotallyDisconnected_of_closed_disjoint hJ.isClosed
+  apply Set.disjoint_left.mpr
+  rintro x ⟨y, _, rfl⟩ hx
+  exact y.property hx
+
+/-- The complement of the chosen carrier is not sigma compact. -/
+theorem not_sigmaCompactSpace_compl : ¬ SigmaCompactSpace ↥carrierᶜ := by
+  intro hs
+  let := hs
+  let : PreconnectedSpace ↥carrierᶜ :=
+    Subtype.preconnectedSpace isPreconnected_compl_carrier
+  obtain ⟨K, hK, hcover⟩ := SigmaCompactSpace.exists_compact_covering (X := ↥carrierᶜ)
+  have hsub := CompactAvoidance.subsingleton_of_preconnected_compact_cover K hK
+    (fun n ↦ isTotallyDisconnected_compact_compl (hK n)) hcover
+  obtain ⟨x, hx, hxA⟩ := meets_compl (vertical 0)
+  obtain ⟨y, hy, hyA⟩ := meets_compl (vertical 1)
+  have he : x = y := congrArg Subtype.val (hsub.elim (⟨x, hxA⟩ : ↥carrierᶜ) ⟨y, hyA⟩)
+  have hx0 : x.1 = 0 := hx
+  have hy1 : y.1 = 1 := hy
+  rw [he, hy1] at hx0
+  norm_num at hx0
+
+/-- The chosen carrier is not a countable intersection of open plane sets. -/
+theorem not_isGδ_carrier : ¬ IsGδ carrier := by
+  intro h
+  obtain ⟨U, hU, he⟩ := h.eq_iInter_nat
+  apply not_sigmaCompactSpace_compl
+  apply isSigmaCompact_iff_sigmaCompactSpace.mp
+  have hec : carrierᶜ = ⋃ n, (U n)ᶜ := by rw [he, compl_iInter]
+  rw [hec]
+  apply isSigmaCompact_iUnion
+  intro n
+  exact isSigmaCompact_iff_sigmaCompactSpace.mpr (hU n).isClosed_compl.sigmaCompactSpace
+
+/-- Bernstein's connected set admits no compatible complete metric. -/
+theorem not_completelyMetrizableSpace : ¬ IsCompletelyMetrizableSpace carrier := by
+  intro h
+  let := h
+  exact not_isGδ_carrier (isGδ_of_dense_of_completelyMetrizable dense_carrier)
 
 end TopologyByExample.BernsteinPlane
