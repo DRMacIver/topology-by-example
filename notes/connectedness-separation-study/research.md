@@ -231,5 +231,30 @@ and Alexandrov/local compactness for the finite reverse-order representative.
 Main advanced to `e7c4227` during verification; integrate that committed
 checkpoint after saving this parcel.
 
+## Strong connectedness of biconnected spaces
+
+`BiconnectedStrong.lean` proves a general composition lemma: if a connected,
+locally connected domain maps continuously into a biconnected space, composing
+with any continuous real-valued function is constant. Distinct values would
+force disjoint nondegenerate connected subsets above disjoint real open sets.
+The fibre argument uses closed singletons only in the real line, so no separation
+hypothesis on the biconnected target is needed. Applying the lemma to the identity
+and to paths proves strong connectedness for locally connected and path-connected
+biconnected spaces respectively. Empty spaces are included.
+
+Independent mathematical/prose review approved the results; its wording fixes
+clarify that local connectedness is assumed on the domain, not on its image.
+The implications reduce canonical candidates from 1,351 to 1,243 and combined
+source candidates from 1,171 to 1,099. Thus 108 canonical assignments are newly
+excluded, including 72 not previously excluded by the combined theory. This is
+an inventory comparison, not a claim of mathematical novelty. The source-only
+exclusion gap is now 144. Witness coverage stays 75 verified named patterns and
+219 with depth-one constructions (94 and 260 source-supported).
+
+The integrated Lean build with warnings as errors, lint and content validation
+pass. Main has advanced through `55c61a2`, adding relevant ordered-space arcs
+and covering values; integrate it after checkpointing this parcel. Its right-ray
+and sum local-arc records overlap earlier work here and need deliberate reconciliation.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

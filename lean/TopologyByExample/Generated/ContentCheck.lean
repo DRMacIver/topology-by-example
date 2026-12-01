@@ -184,6 +184,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
@@ -4318,6 +4319,9 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (S
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
+-- biconnected-continuous-images-real-functions: Real functions on images of locally connected spaces in biconnected spaces
+noncomputable example := @TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
+assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_comp_of_continuous
 -- biconnected-iff-at-most-three-in-hereditarily-connected-spaces: Biconnectedness in hereditarily connected spaces
 noncomputable example := @TopologyByExample.biconnectedSpace_iff_finite_card_le_three
 assert_standard_axioms TopologyByExample.biconnectedSpace_iff_finite_card_le_three
@@ -4329,10 +4333,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+-- biconnected-locally-connected-implies-strongly-connected: Locally connected biconnected spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [LocallyConnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace
 -- biconnected-not-t0-implies-finite: Biconnected spaces that are not T₀ are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
     Finite X :=
     TopologyByExample.BiconnectedSpace.finite_of_not_t0 h2
+-- biconnected-path-connected-implies-strongly-connected: Path-connected biconnected spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.stronglyConnectedSpace_of_pathPreconnectedSpace_of_biconnectedSpace
 -- biconnected-product-has-subsingleton-factor: A biconnected product has a factor with at most one point
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
