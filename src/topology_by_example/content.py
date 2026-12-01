@@ -3495,6 +3495,97 @@ def _source_refs(sources: Iterable[dict], where: str, refs: References, problems
 # The grid: every space x every property
 
 
+@dataclass(frozen=True)
+class DerivedCase:
+    """A derived value under one literal of an exhaustive, consistent axiom split."""
+
+    axioms: tuple[str, ...]
+    value: bool
+    status: str
+    derivation: Derivation
+
+
+def derived_cases(c: Content, sid: str, pid: str) -> tuple[DerivedCase, ...]:
+    """Find opposite derived values under a consistent axiom and its negation.
+
+    Only existing proofs are used. No value records are synthesized, and no assertion of
+    independence is made without cited relative consistency of both complementary cases.
+    Candidates come from conditional premises in the construction tree and conditional
+    theorems. The ordinary row and branch rows are cached by ``space_row``; results are
+    cached with the ordinary row's identity so clearing the row cache also invalidates them.
+    """
+    row = space_row(c, sid)
+    if pid in row.derivations or pid in c.spaces[sid].values:
+        return ()
+    key = (sid, pid)
+    cache = c.__dict__.setdefault('_derived_case_cache', {})
+    if key in cache and cache[key][0] is row:
+        return cache[key][1]
+    candidates = set()
+    seen = set()
+    requirements = set()
+
+    def visit(space):
+        if space in seen or space not in c.spaces:
+            return
+        seen.add(space)
+        sp = c.spaces[space]
+        requirements.update(sp.requires)
+        for value in sp.values.values():
+            for case in value.cases:
+                candidates.update(a.lstrip('~') for a in case.axioms)
+        for arg in sp.args:
+            visit(arg)
+
+    visit(sid)
+    if requirements:
+        # Existence only under extra axioms does not establish independence for a ZFC space.
+        cache[key] = (row, ())
+        return ()
+    for theorem in c.theorems.values():
+        candidates.update(a.lstrip('~') for a in theorem.axioms)
+    def reconstructible(space, prop, axioms, minimum, seen=frozenset()):
+        key = space, prop
+        if key in seen or space not in c.spaces:
+            return False
+        branch = space_row(c, space, axioms)
+        d = branch.derivations.get(prop)
+        if branch.contradictions or d is None or STATUS_RANK[d.status] < minimum:
+            return False
+        if d.asserted:
+            return True
+        theorem = c.theorems.get(d.theorem)
+        if theorem is None or theorem.kind not in ("implication", "transfer"):
+            return False
+        return all(reconstructible(subj, p, axioms, minimum, seen | {key})
+                   and space_row(c, subj, axioms).derivations[p].value == value
+                   for subj, p, value in d.premises)
+
+    answer = ()
+    for aid in sorted(candidates):
+        literals = (aid, '~' + aid)
+        if not all(consistency_covered(c, (a,)) and not _contradictory(c, (a,))
+                   for a in literals):
+            continue
+        branches = [space_row(c, sid, (a,)) for a in literals]
+        ds = [branch.derivations.get(pid) for branch in branches]
+        if any(branch.contradictions for branch in branches) or any(d is None for d in ds):
+            continue
+        if ds[0].value == ds[1].value:
+            continue
+        if not all(reconstructible(sid, pid, (a,), STATUS_RANK[d.status])
+                   for a, d in zip(literals, ds)):
+            continue
+        pair = tuple(DerivedCase((a,), d.value, d.status, d) for a, d in zip(literals, ds))
+        if all(cs.status == "lean" for cs in pair):
+            answer = pair
+            break
+        if not answer:
+            answer = pair
+    cache[key] = (row, answer)
+    return answer
+
+
 @dataclass
 class Cell:
     space: str
@@ -3510,6 +3601,7 @@ class Cell:
     #: for a member of a family: the value is shown for the witness only, not for every parameter
     #: satisfying the member's hypothesis (:func:`witness_only`)
     witness_only: bool = False
+    cases: tuple[DerivedCase, ...] = ()
 
     @property
     def explained(self) -> bool:
@@ -3559,9 +3651,12 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
         for pid, p in c.main_properties.items():
             v = sp.values.get(pid)
             d = row.derivations.get(pid)
+            cases = derived_cases(c, sid, pid) if v is None and d is None else ()
             recorded_unknown = v is not None and v.value == "unknown"
             if v is not None and v.value == "independent":
                 value, status = "independent", v.status
+            elif cases:
+                value, status = "independent", min((cs.status for cs in cases), key=STATUS_RANK.get)
             elif d is not None:
                 value, status = ("true" if d.value else "false"), d.status
             else:
@@ -3589,7 +3684,7 @@ def grid(c: Content, refs: References | None = None, books: Mapping | None = Non
                 flags.append("unrecorded unknown")
             cells.append(Cell(sid, pid, value, status, d, recorded_unknown, sources, flags,
                               v.problem if recorded_unknown else None,
-                              sp.family is not None and value != "unknown" and (pid in only or d is None)))
+                              sp.family is not None and value != "unknown" and (pid in only or d is None), cases))
     return cells
 
 
@@ -3599,6 +3694,7 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
     empty), positive values first, then negative and independent ones, each group in content
     order. A secondary property with no known value is simply absent (the grid rule does not apply
     to secondary properties); an explicit ``value: unknown`` file is listed as ``unknown``."""
+    axioms = tuple(axioms)
     sp = c.spaces[sid]
     row = space_row(c, sid, axioms)
     only = witness_only(c, sid, axioms)
@@ -3612,6 +3708,9 @@ def facts(c: Content, sid: str, axioms: Iterable[str] = ()) -> list[Cell]:
         elif d is not None:
             out.append(Cell(sid, pid, "true" if d.value else "false", d.status, d, False, {}, [],
                             witness_only=pid in only))
+        elif not axioms and v is None and (cases := derived_cases(c, sid, pid)):
+            out.append(Cell(sid, pid, "independent", min((cs.status for cs in cases), key=STATUS_RANK.get),
+                            None, False, {}, [], witness_only=member, cases=cases))
         elif v is not None and v.value == "unknown":
             out.append(Cell(sid, pid, "unknown", None, None, True, {}, [], v.problem))
     order = {"true": 0, "false": 1, "independent": 2, "unknown": 3}

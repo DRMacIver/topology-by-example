@@ -1,0 +1,289 @@
+"""Checked Lean proof trees for conditionally derived property values."""
+from .content import (applicable_family_values, axiom_closure, condition_closure,
+                      derived_cases, established_conditions, space_row, substitute)
+from .content_lean import (_expr, _lit, _proof, _family_value_proof, axiom_statement,
+                           CLASS_EXPR_RE, FAMILY_CLASS_RE, _substitute_x)
+
+
+class ConditionalProof:
+    """Reconstruct an existing branch, retaining every premise and transfer theorem."""
+
+    def __init__(self, c, axioms):
+        self.c = c
+        self.axioms = axioms
+        self.lines = ['classical']
+        self.done = {}
+        self.serial = 0
+        self.rules = set()
+        self.ax = {a: 'branchAxiom' + str(i) for i, a in enumerate(axioms, 1)}
+
+    def fresh(self):
+        self.serial += 1
+        return 'h' + str(self.serial)
+
+    def axiom(self, lit):
+        if lit in self.ax:
+            return self.ax[lit]
+        # Breadth-first search gives a finite proof even when implications contain cycles.
+        neg = lambda x: x[1:] if x.startswith('~') else '~' + x
+        queue = list(self.ax)
+        paths = {a: [] for a in queue}
+        for source in queue:
+            for t in self.c.theorems.values():
+                if t.axiom_implication is None or t.status != 'lean':
+                    continue
+                a, b = t.axiom_implication
+                for left, right, contra in [(a,b,False),(neg(b),neg(a),True)]:
+                    if left != source or right in paths:
+                        continue
+                    paths[right] = paths[source] + [(source,right,t,contra)]
+                    queue.append(right)
+            if lit in paths:
+                for source,target,t,contra in paths[lit]:
+                    if target in self.ax:
+                        continue
+                    name = self.fresh()
+                    left, right = t.axiom_implication
+                    rule = self.fresh()
+                    self.lines.append(f'have {rule} : ({axiom_statement(self.c,left)}) → '
+                                      f'({axiom_statement(self.c,right)}) := {t.lean}')
+                    self.lines.append(f'have {name} : {axiom_statement(self.c,target)} := by tauto')
+                    self.ax[target] = name
+                return self.ax[lit]
+        raise ValueError(f'Cannot reconstruct axiom implication to {lit}')
+
+    def condition(self, sid, cid):
+        sp = self.c.spaces[sid]
+        sc = sp.conditions.get(cid)
+        name = self.fresh()
+        expr = _substitute_x(self.c.conditions[cid].lean, sp.lean['type'])
+        if sc is not None and sc.status == 'lean':
+            term = _proof(sc.lean, sc.lean_proof)
+        else:
+            fv = next((v for v in applicable_family_values(self.c, sid)
+                       if v.condition == cid and v.status == 'lean'), None) if sp.family else None
+            if fv is not None:
+                term = self.family(sid, fv.key)
+            elif cid == 'nonempty' and sp.operator in ('sum', 'product'):
+                args = [arg for arg in sp.args
+                        if established_conditions(self.c,arg).get(cid) == 'lean']
+                if not args or (sp.operator == 'product' and len(args) != len(sp.args)):
+                    raise ValueError(f'{sid}: no Lean proof of condition {cid}')
+                for arg in (args[:1] if sp.operator == 'sum' else args):
+                    proof, typ = self.condition(arg,cid)
+                    self.lines.append(f'let : {typ} := {proof}')
+                term = 'inferInstance'
+            else:
+                raise ValueError(f'{sid}: no Lean proof of condition {cid}')
+        self.lines.append(f'have {name} : {expr} := {term}')
+        return name, expr
+
+    def family(self, sid, key):
+        sp = self.c.spaces[sid]
+        f = self.c.families[sp.family]
+        v = next(v for v in applicable_family_values(self.c, sid) if v.key == key)
+        closure = condition_closure(f, sp.hypothesis)
+        names = {}
+
+        def specialized(proof):
+            aliases = [f'let {var} := {typ}' for var,typ in sp.witness.items()]
+            aliases += [f'let {var} := {term}' for var,term in names.items() if var.startswith('h_')]
+            return '(by\n' + '\n'.join('  '+line for line in aliases) + f'\n  exact ({proof}))'
+
+        def add(cid):
+            if cid in names:
+                return
+            expr = substitute(f.conditions[cid].lean, sp.witness)
+            parent = closure[cid]
+            if parent is None:
+                term = sp.witness_proofs.get(cid, 'inferInstance')
+            else:
+                add(parent)
+                term = specialized(f.conditions[parent].implies_proof or 'inferInstance')
+            name = self.fresh()
+            self.lines.append(f'have {name} : {expr} := {term}')
+            if FAMILY_CLASS_RE.match(f.conditions[cid].lean):
+                self.lines.append(f'let : {expr} := {name}')
+            names['h_' + cid.replace('-', '_')] = name
+            names[cid] = name
+
+        for cid in v.when:
+            add(cid)
+        return specialized(_family_value_proof(f, v))
+
+    def prove(self, sid, pid):
+        key = sid, pid
+        if key in self.done:
+            return self.done[key]
+        c = self.c
+        sp = c.spaces[sid]
+        d = space_row(c, sid, self.axioms).derivations[pid]
+        target = _lit(c, pid, d.value, sp.lean['type'])
+        name = self.fresh()
+        if d.asserted:
+            if d.family:
+                term = self.family(sid, d.family)
+            else:
+                v = sp.values[pid]
+                if v.value == 'independent':
+                    cs = next(cs for cs in v.cases if cs.value == d.value
+                              and set(cs.axioms) <= axiom_closure(c, self.axioms))
+                    term = '(' + _proof(cs.lean, cs.lean_proof) + ') ' + ' '.join(self.axiom(a) for a in cs.axioms)
+                else:
+                    term = _proof(v.lean, v.lean_proof)
+            self.lines.append(f'have {name} : {target} := {term}')
+        else:
+            premises = [self.prove(subj, p) for subj, p, _ in d.premises]
+            t = c.theorems[d.theorem]
+            if t.kind not in ('implication', 'transfer'):
+                raise ValueError(f'Conditional proof via {t.kind} is not supported: {t.id}')
+            subjects = {None: sid} if t.kind == 'implication' else {
+                'result': sid, **{f'arg{i}': a for i, a in enumerate(sp.args, 1)}}
+            terms = {role: c.spaces[subj].lean['type'] for role, subj in subjects.items()}
+            forward = False
+            if t.kind == 'transfer' and t.forward_lean is not None:
+                step = {(s,p,not v) for s,p,v in d.premises} | {(sid,pid,d.value)}
+                forward = any({(subjects[r],p,v) for r,p,v in clause} == step
+                              and not t.clause_conditions(clause) for clause in t.clauses)
+            conds = [(self.condition(subjects[role], cid), cid)
+                     for role, cid in (() if forward else t.conditions)]
+            aliases = ({'X': terms[None]} if t.kind == 'implication' else
+                       {v: terms[f'arg{i}'] for i,v in enumerate(('X','Y','Z','W')[:len(sp.args)],1)})
+            local = [f'let {v} := {typ}' for v,typ in aliases.items()]
+            for i, ((proof, expr), cid) in enumerate(conds, 1):
+                if CLASS_EXPR_RE.match(c.conditions[cid].lean):
+                    local.append(f'let : {expr} := {proof}')
+                else:
+                    local.append(f'let c{i} : {expr} := {proof}')
+            axiom_args = [self.axiom(a) for a in t.axioms]
+            local = [f'let a{i} : {axiom_statement(c,a)} := {proof}'
+                     for i,(a,proof) in enumerate(zip(t.axioms,axiom_args),1)] + local
+            hyps = []
+            if t.kind == 'implication':
+                hyps = [(p, v, terms[None]) for p, v in t.hypotheses]
+            elif t.rule == 'all-implies' or forward:
+                hyps = [(t.rule_property, True, terms[f'arg{i}']) for i in range(1, len(sp.args)+1)]
+            def literal(expr, p, value, typ):
+                e = expr(p,typ)
+                return e if value else f'¬({e})'
+            def statement_parts(expr):
+                if t.kind == 'implication':
+                    end = 'False' if t.conclusion is None else literal(expr,*t.conclusion,terms[None])
+                elif t.rule == 'all-implies' or forward:
+                    end = expr(t.rule_property,terms['result'])
+                elif t.rule == 'iff-all':
+                    rhs = ' ∧ '.join(f'({expr(t.rule_property,terms[f"arg{i}"])})'
+                                     for i in range(1,len(sp.args)+1))
+                    end = f'({expr(t.rule_property,terms["result"])}) ↔ {rhs}'
+                else:
+                    clauses = []
+                    for clause in t.clauses:
+                        neg = [expr(p,terms[r]) for r,p,v in clause if not v]
+                        pos = [expr(p,terms[r]) for r,p,v in clause if v]
+                        rhs = ' ∨ '.join(f'({e})' for e in pos) or 'False'
+                        clauses.append('(' + ' → '.join([f'({e})' for e in neg]+[rhs]) + ')')
+                    end = ' ∧ '.join(clauses)
+                return ' → '.join([f'({literal(expr,p,v,ty)})' for p,v,ty in hyps]+[f'({end})']), end
+            statement, conclusion = statement_parts(lambda p,ty: _expr(c,p,ty))
+            self.rules.add(t.id)
+            proof = rule_name(t.id, forward)
+            explicit = [f'(a{i} := a{i})' for i in range(1, len(t.axioms)+1)]
+            explicit += [f'({v} := {v})' for v in aliases]
+            explicit += [f'(h{i} := h{i})' for i,(p,v,_) in enumerate(hyps,1)
+                         if not(v and CLASS_EXPR_RE.match(c.properties[p].lean or ''))]
+            explicit += [f'(c{i} := c{i})' for i,(_,cid) in enumerate(conds,1)
+                         if not CLASS_EXPR_RE.match(c.conditions[cid].lean)]
+            proof = ' '.join([proof] + explicit)
+            rule = self.fresh()
+            self.lines.append(f'have {rule} : {statement} := by')
+            keep = [pair[0][0] for pair in conds] + axiom_args
+            self.lines.append('  clear * - ' + ' '.join(keep))
+            self.lines += ['  '+line for line in local]
+            if hyps:
+                self.lines.append('  intro '+' '.join('h'+str(i) for i in range(1,len(hyps)+1)))
+                for i,(p,v,ty) in enumerate(hyps,1):
+                    if v and CLASS_EXPR_RE.match(c.properties[p].lean or ''):
+                        self.lines.append(f'  let : {_expr(c,p,ty)} := h{i}')
+            self.lines.append(f'  exact ({proof} : {conclusion})')
+            # Propositional reasoning is checked on opaque proposition variables: unfolding
+            # concrete topological classes here can make even a three-literal step expensive.
+            atoms = {(sid, pid)} | {(subj,p) for subj,p,_ in d.premises}
+            if t.kind == 'implication':
+                atoms.update((sid,p) for p,_ in t.hypotheses)
+                if t.conclusion is not None:
+                    atoms.add((sid,t.conclusion[0]))
+            else:
+                atoms.update((subjects[r],p) for clause in t.clauses for r,p,_ in clause)
+            keys = sorted({(p,c.spaces[subj].lean['type']) for subj,p in atoms})
+            atom_names = {key: f'P{i}' for i,key in enumerate(keys,1)}
+            exprs = [_expr(c,p,ty) for p,ty in keys]
+            abstract = lambda p,ty: atom_names[p,ty]
+            premise_types = [literal(abstract,p,v,c.spaces[subj].lean['type']) for subj,p,v in d.premises]
+            logic = self.fresh()
+            abstract_statement, _ = statement_parts(abstract)
+            abstract_target = literal(abstract,pid,d.value,sp.lean['type'])
+            logical_type = ' → '.join(f'({e})' for e in [abstract_statement]+premise_types+[abstract_target])
+            self.lines.append(f'have {logic} : ∀ ('+' '.join(f'P{i}' for i in range(1,len(exprs)+1))+
+                              f' : Prop), {logical_type} := by')
+            self.lines += ['  clear * -', '  tauto']
+            self.lines.append(f'have {name} : {target} := {logic} '+
+                              ' '.join(f'({e})' for e in exprs)+' '+ ' '.join([rule]+premises))
+        self.done[key] = name
+        return name
+
+
+def rule_name(tid, forward=False):
+    return '«conditional_rule.' + tid + ('.forward' if forward else '') + '»'
+
+
+def render_rules(c, ids):
+    """Check templates once at abstract carriers, avoiding concrete instance-search pollution."""
+    from .content_lean import _implication, _transfer
+    import re
+
+    out = []
+    for tid in sorted(ids):
+        t = c.theorems[tid]
+        lines = _implication(c,t) if t.kind == 'implication' else _transfer(c,t)
+        index = 0
+        for offset,line in enumerate(lines):
+            if not line.startswith('example '):
+                continue
+            binders = line.removeprefix('example ').removesuffix(' :')
+            binders = re.sub(r'\(([XYZW ]+) : Type u\)',
+                             lambda m: ' '.join(f'({v} : Type _)' for v in m[1].split()), binders)
+            conclusion = lines[offset+1].strip().removesuffix(' :=')
+            proof = lines[offset+2].strip()
+            out += [f'private abbrev {rule_name(tid,index > 0)} :=',
+                    f'  fun {binders} ↦ ({proof} : {conclusion})']
+            index += 1
+        out.append('')
+    return out
+
+
+def render_derived_cases(c):
+    from .site.publish import lean_only
+
+    lines = ['', '/-! ## Derived independent cases -/', '']
+    done = set()
+    rules = set()
+    for view in (c, lean_only(c)):
+        for sid, sp in view.spaces.items():
+            for pid in view.properties:
+                for cs in derived_cases(view,sid,pid):
+                    key = sid,pid,cs.axioms
+                    if cs.status != 'lean' or key in done:
+                        continue
+                    done.add(key)
+                    pr = ConditionalProof(view,cs.axioms)
+                    result = pr.prove(sid,pid)
+                    rules.update(pr.rules)
+                    hyps = ' '.join(f'(branchAxiom{i} : {axiom_statement(view,a)})'
+                                    for i,a in enumerate(cs.axioms,1))
+                    lines += ['set_option maxHeartbeats 800000 in',
+                              '-- Reconstructing deep conditional proof trees needs extra elaboration steps.',
+                              'set_option linter.unusedTactic false in', f'-- Derived case of {sid}/{pid} under {cs.axioms[0]}: {str(cs.value).lower()}',
+                              f'example {hyps} : {_lit(view,pid,cs.value,sp.lean["type"])} := by']
+                    lines += ['  '+line for line in pr.lines]
+                    lines += [f'  exact {result}', '']
+    return render_rules(c, rules) + lines

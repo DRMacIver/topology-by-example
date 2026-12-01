@@ -91,6 +91,12 @@
     {% if cell.value == "independent" and v %}
       <p class="how">Independent of ZFC. Its value in each case:</p>
       <ul class="cases">{% for cs in v.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ loop.index %}<li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("case", case_id, root) %} {{ site.see_lean("case", case_id, root) }}{% endif %}</li>{% endfor %}</ul>
+    {% elif cell.cases %}
+      <p class="how">Independent of ZFC. Its value follows from theorems in each case:</p>
+      <ul class="cases">{% for cs in cell.cases %}{% set case_id = rid ~ "/" ~ p ~ "/" ~ cs.axioms[0] %}
+        <li>{{ site.value_html("true" if cs.value else "false") }} assuming {% for a in cs.axioms %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %} and {% endif %}{% endfor %}{{ site.draft_html(cs.status) }}{% if site.lean_href("derived-case", case_id, root) %} {{ site.see_lean("derived-case", case_id, root) }}{% endif %}
+          <div class="conditional-proof">{{ site.conditional_proof_html(rid, p, cs.axioms, root) }}</div>
+        </li>{% endfor %}</ul>
     {% elif d is none %}
       <p class="how">{% if cell.explained %}An open question, asked in “{{ site.link("problem", cell.problem, root) }}”.{% elif cell.recorded_unknown %}An open question.{% else %}Not yet settled.{% endif %}</p>
     {% elif d.asserted and d.family %}{% set fv = site.family_of_value(d.family) %}
