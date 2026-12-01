@@ -258,6 +258,7 @@ public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
@@ -292,6 +293,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs

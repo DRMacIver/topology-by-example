@@ -1153,3 +1153,9 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/PlankDiscreteEdges.lean` and
   `MichaelProductDiscreteGraph.lean`: closed discrete edges and an injective
   binary Engel subgraph, completing the countable-extent obstructions.
+
+- `TopologyByExample/Theorems/LocallyConnectedZeroDimensional.lean`: open sets
+  are closed in locally connected zero-dimensional spaces, giving perfect normality.
+
+- `TopologyByExample/Theorems/DispersionT0.lean`: a space with a dispersion
+  point that is not T₀ is indiscrete.

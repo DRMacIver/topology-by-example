@@ -353,3 +353,16 @@
   notes: >-
     Answer of 2 November. Establishes the neighbourhood dichotomy at a
     dispersion point; the formal proof here uses a clopen path fibre.
+
+- id: patrickr-dispersion-t0
+  kind: reference
+  authors: [PatrickR]
+  title: "Answer to: Are biconnected spaces T₀?"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/a/4895754
+  notes: >-
+    Answer of 9 April. Gives a direct separation argument for spaces with a
+    dispersion point and at least three points; used for the non-T₀ case.

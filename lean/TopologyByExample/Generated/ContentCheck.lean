@@ -245,6 +245,7 @@ public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
+public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
@@ -279,6 +280,7 @@ public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
+public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.ManifoldArcs
@@ -5279,6 +5281,10 @@ assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_t
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
     inferInstance
+-- dispersion-point-not-t0-implies-indiscrete: A space with a dispersion point that is not T₀ is indiscrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] (h2 : ¬(T0Space X)) :
+    IndiscreteTopology X :=
+    TopologyByExample.indiscreteTopology_of_hasDispersionPoint_not_t0 h2
 -- dispersion-point-totally-path-disconnected: A T₁ space that is totally disconnected after removing one point is totally path disconnected
 noncomputable example := @TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
 assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
@@ -5648,6 +5654,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [TotallyDisc
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_locallyConnectedSpace_of_zeroDimensionalSpace
+-- locally-connected-zero-dimensional-implies-perfectly-normal: Locally connected zero-dimensional spaces are perfectly normal
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] [ZeroDimensionalSpace X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_locallyConnected_zeroDimensional
 -- locally-injective-final-locally-arc-connected: Local arc connectedness for final topologies given by locally injective maps
 noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_final
 assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_final

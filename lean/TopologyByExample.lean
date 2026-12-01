@@ -180,6 +180,7 @@ public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Connectedness
+public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
@@ -331,6 +332,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.ManifoldArcs
