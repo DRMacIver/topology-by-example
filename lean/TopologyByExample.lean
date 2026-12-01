@@ -362,3 +362,6 @@ public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+public import TopologyByExample.Theorems.OpenRefinementMetacompact
+public import TopologyByExample.Theorems.MichaelProductMetacompact
+public import TopologyByExample.Theorems.KatetovMetacompact

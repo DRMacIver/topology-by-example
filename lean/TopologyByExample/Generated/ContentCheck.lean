@@ -265,6 +265,7 @@ public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
+public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcCardinality
@@ -276,6 +277,7 @@ public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NyikosPower
@@ -288,6 +290,7 @@ public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
 public import TopologyByExample.Theorems.OpenPartMetacompact
+public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
@@ -5608,6 +5611,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
     TopologyByExample.CountablyMetacompactSpace X :=
     inferInstance
+-- metacompact-refinement-on-open-part: Refining the topology on an open metacompact part
+noncomputable example := @TopologyByExample.metacompactSpace_of_refinement_on_open_part
+assert_standard_axioms TopologyByExample.metacompactSpace_of_refinement_on_open_part
 -- metric-topology-plus-one-open-subset-metacompact: Making one subset of a metrizable space open preserves metacompactness
 noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton
 assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton
@@ -11370,6 +11376,9 @@ example : Cardinal.mk (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ
 -- katetov-subspace: closed-discrete-continuum = true
 example : ∃ s : Set (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.KatetovSubspace.exists_closed_discrete_continuum_le_hyperfilter
+-- katetov-subspace: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
+    TopologyByExample.KatetovSubspace.countablyMetacompactSpace_hyperfilter
 -- katetov-subspace: extremally-disconnected = true
 example : ExtremallyDisconnected (TopologyByExample.KatetovSubspace (Filter.hyperfilter ℕ)) :=
     TopologyByExample.KatetovSubspace.extremallyDisconnected_hyperfilter
@@ -11733,6 +11742,9 @@ example : BaireSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) :=
 -- michael-line-times-irrationals: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_countablyParacompactSpace
+-- michael-line-times-irrationals: metacompact = true
+example : TopologyByExample.MetacompactSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) :=
+    TopologyByExample.MichaelLineTimesIrrationals.metacompactSpace
 -- michael-line-times-irrationals: normal = false
 example : ¬(NormalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace

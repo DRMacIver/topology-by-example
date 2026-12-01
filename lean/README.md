@@ -1109,3 +1109,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   and conditional comparisons with the continuum.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
+- `TopologyByExample/Theorems/OpenRefinementMetacompact.lean` and
+  `MichaelProductMetacompact.lean`: refining an open metacompact part, with
+  the Michael line times the Baire space as an application.
+- `TopologyByExample/Theorems/KatetovMetacompact.lean`: countable
+  metacompactness of the Katětov subspace for any free ultrafilter parameter.

@@ -578,6 +578,19 @@ constructed spaces. This avoids storing consequences as extra value records.
 Independent mathematical and prose review, the generated Lean checks,
 content validation and 82 content tests pass for these parcels.
 
+## Metacompactness settled on the current spaces
+
+A topology refinement on an open metacompact part preserves metacompactness
+when every subspace of the original topology is metacompact and neighbourhoods
+outside that part are unchanged. Applying this to the Michael line times the
+Baire space settles the last metacompactness cell on the 203 current spaces.
+Katětov's subspace is countably metacompact by the closed discrete subset with
+countable complement criterion. The remaining countable-metacompactness cells
+are the Ellentuck topology, radial plane and Sorgenfrey plane.
+
+The three modules and three records passed independent mathematical and prose
+review, the integrated Lean build, content validation and 82 content tests.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.
