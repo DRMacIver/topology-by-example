@@ -504,3 +504,7 @@ public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
+public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Spaces.CompleteErdosSpace
+public import TopologyByExample.Spaces.CompleteErdosClopen
+public import TopologyByExample.Spaces.CompleteErdosProperties

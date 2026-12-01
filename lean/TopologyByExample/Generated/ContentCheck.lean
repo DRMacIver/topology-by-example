@@ -57,6 +57,9 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ComplementClosureIntervals
+public import TopologyByExample.Spaces.CompleteErdosClopen
+public import TopologyByExample.Spaces.CompleteErdosProperties
+public import TopologyByExample.Spaces.CompleteErdosSpace
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -455,6 +458,7 @@ public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
+public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SineCurveArcs
@@ -1762,6 +1766,8 @@ noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := infer
 noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
+-- dyadic-erdos-space
+noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosSpace := inferInstance
 -- either-or
 noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) := inferInstance
 -- ellentuck-topology
@@ -6039,6 +6045,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) 
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompactSpace_of_normal_countablyMetacompact
+-- normal-hausdorff-sigma-compact-totally-disconnected-implies-zero-dimensional: Normal Hausdorff sigma-compact totally disconnected spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [T2Space X] [SigmaCompactSpace X] [TotallyDisconnectedSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.SigmaCompactSeparation.zeroDimensionalSpace_of_sigmaCompactSpace
 -- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
@@ -11401,6 +11411,24 @@ example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
 -- duncan-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
+-- dyadic-erdos-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompleteErdosSpace = Cardinal.continuum :=
+    TopologyByExample.CompleteErdosSpace.cardinalityContinuum
+-- dyadic-erdos-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdosSpace) :=
+    TopologyByExample.CompleteErdosSpace.not_sigmaCompactSpace
+-- dyadic-erdos-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.CompleteErdosSpace :=
+    inferInstance
+-- dyadic-erdos-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdosSpace) :=
+    TopologyByExample.CompleteErdosSpace.not_zeroDimensionalSpace
 -- ellentuck-topology: baire = true
 example : BaireSpace TopologyByExample.Ellentuck :=
     TopologyByExample.Ellentuck.instBaireSpace
@@ -16271,6 +16299,9 @@ example : Nonempty TopologyByExample.DuncanSpace :=
     inferInstance
 -- Condition nontrivial of duncan-space
 example : Nontrivial TopologyByExample.DuncanSpace :=
+    inferInstance
+-- Condition nonempty of dyadic-erdos-space
+example : Nonempty TopologyByExample.CompleteErdosSpace :=
     inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=

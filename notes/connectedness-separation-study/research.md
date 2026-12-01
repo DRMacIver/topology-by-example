@@ -1416,5 +1416,77 @@ positive dyadic sequences and their bounded limits, so it suggests a proof
 for this completely metrizable variant. This adaptation and all required grid
 properties remain to be checked; no new witness is counted on this basis.
 
+## Dyadic Erdős space
+
+The scattered-space numerical bundle now passes in full: both component modules
+and `StudyClassification.lean` compile, including the standard-axiom checks.
+The kernel-checked numerical bounds are **370–1,082**. An initial combination
+attempt before the witness module finished failed on its missing compiled import;
+the combination was rerun successfully after both dependencies passed.
+
+The proposed dyadic-coordinate Hilbert subspace has now been formalized and
+integrated as `dyadic-erdos-space`. Its permitted coordinate set is the closed
+set {0} ∪ {2⁻ⁿ : n ∈ ℕ}, so the Hilbert metric is complete. The inclusion into
+Erdős space is isometric, giving second countability and total separation.
+Binary sequences with geometrically decreasing coordinates give cardinality
+continuum.
+
+For the zero-dimensionality obstruction, assume a clopen neighbourhood of zero
+lies in the unit ball. At each unused coordinate append the largest positive
+dyadic value that keeps the finite sequence in the neighbourhood. The values
+cannot equal 1, so doubling the chosen coordinate is still allowed but leaves
+the neighbourhood. The bounded partial sums converge to a point in the space;
+the doubled-coordinate sequences have the same limit, contradicting clopenness.
+The Lean recursion explicitly keeps all future coordinates zero, so every
+append satisfies the defining coordinate condition.
+
+`SigmaCompactZeroDimensional.lean` proves that normal Hausdorff sigma-compact
+totally disconnected spaces are zero-dimensional. Each compact set is
+zero-dimensional and admits clopen separation of closed subsets. Use such a
+separation to extend disjoint closed neighbourhoods while covering one compact
+set at each stage; the limiting unions of interiors are complementary open
+sets. This proves the dyadic space is not sigma-compact. Its six direct value
+records settle all 57 main properties. A separate prose check verified the
+coordinate set, inherited metric, binary encoding, greedy construction and
+compact-cover argument against their formal statements and proofs.
+
+The `after-dyadic.json` inventory has **371 verified patterns (103 named)** and
+**372 with source claims (104 named)**, among the same **1,082 candidates**.
+The new example settles three canonical minimal triples: complete metrizability
+and failure of zero-dimensionality together with total path disconnectedness,
+total disconnectedness, or total separation. The canonical frontier is **170**;
+the source-supported frontier is **157**. No unresolved pairs or singletons
+remain. The depth-one search was uncapped but did not reach a fixed point
+(57,422 evaluations, 7,758 witnesses). There are 711 candidates without a
+verified witness in this search; they are not asserted to be literature-open.
+
+Content validation, generator freshness and the strict site build pass
+(247 spaces, 821 theorems, 1,656 pages, no new open grid cells). The clean Lean
+build passes with `--wfail` (19,345 jobs), environment lint passes, and the full
+Python suite passes with 708 tests and one optional local π-Base clone check skipped.
+`bundle-dyadic` has been generated and both component modules are checking;
+the checked numerical certificate above remains the previous 370-witness one.
+Main is clean and remains at 4757139, already integrated.
+
+## Literature lead: scattered spaces and countable metacompactness
+
+A targeted search found a relevant ZFC construction outside the pinned source
+inventory. Carvalho, Inamdar and Rinot,
+[Diamond on ladder systems and countably metacompact topological spaces](https://arxiv.org/html/2309.13367v2),
+Theorem A and Corollary 4.5, construct regular Hausdorff ladder-system spaces
+that fail countable metacompactness. Their defining topology has an isolated
+lower layer and a discrete upper layer; this gives scatteredness directly
+(an inference from the definition, not a quoted theorem). The ZFC existence
+argument uses a diamond principle on high-cardinal ladder systems and Shelah's
+revised GCH. Sections 1 and 4 were checked; the combinatorial proof has not yet
+been audited or formalized. This is a concrete lead for the scattered/covering
+frontier, not a verified witness or an added axiom.
+
+Good's [Large Cardinals and Small Dowker Spaces](https://web.mat.bham.ac.uk/C.Good/research/pdfs/large.pdf),
+Theorem 1, gives a scattered Dowker space under the hypothesis that no inner
+model contains a measurable cardinal. Its conditional nature must be retained.
+Neither source justifies treating the remaining scattered/countable-metacompact
+combinations as literature-open merely because the current inventory lacks them.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

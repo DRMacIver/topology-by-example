@@ -1291,3 +1291,10 @@ using Cantor–Bendixson derivatives, proves scattered metric subspaces are Gδ 
 and deduces complete metrizability. `Theorems/ScatteredZeroDimensional.lean` proves
 a countable closed discrete cover exists, constructs clopen separators in normal
 spaces with such covers, and deduces zero-dimensionality for scattered metrizable spaces.
+
+`Spaces/CompleteErdosSpace.lean` defines the dyadic-coordinate closed subspace of
+real ℓ², proves completeness, total separation, second countability and cardinality
+continuum. `CompleteErdosClopen.lean` proves that no clopen neighbourhood of zero
+lies in its unit ball. `CompleteErdosProperties.lean` deduces failure of sigma-compactness
+using `Theorems/SigmaCompactZeroDimensional.lean`, which constructs clopen separators
+in normal Hausdorff sigma-compact totally disconnected spaces.
