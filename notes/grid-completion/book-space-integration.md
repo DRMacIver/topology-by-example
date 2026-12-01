@@ -360,10 +360,61 @@ not yet paracompactness of the real box product: the transfer of refinements
 back to the original space remains the next substantive proof obligation.
 The real box-product row remains at 50 of 57 properties.
 
+## Box product: the CH theorem for the original space
+
+The quotient transfer is now proved. `Wip/BoxRealFibres.lean` proves finite-prefix
+replacement jointly continuous and identifies each fibre as a countable union
+of continuous images of finite-dimensional real spaces. Thus each fibre is
+Lindelof in the box topology. `Wip/BoxRealClosedMap.lean` proves the quotient map
+closed. For an open set containing a fibre, compact finite-prefix boxes give
+tail tubes. A diagonal box imposes the first n+1 tube restrictions at coordinate
+n and bounds the coordinate displacement by one. Every eventual member of this
+box lies in one of the tubes: choose a prefix long enough to contain all exceptional
+coordinates and large enough to bound their displacements.
+
+`Wip/CountableShrinkingRefinement.lean` supplies two general refinement lemmas.
+On a clopen piece, a countable open cover A_n with closures inside prescribed
+open sets B_n gives a locally finite refinement by removing earlier closures
+from B_n. Refinements supported on disjoint open pieces combine into a locally
+finite family. `Wip/BoxRealParacompact.lean` uses these with the closed map and
+Lindelof fibres to prove `paracompact_of_ch` for the actual real box-product
+carrier. The hypothesis is precisely continuum = aleph one, not an assumed
+covering principle or an axiom naming the desired conclusion.
+
+The endpoint and aggregate module build passed with warnings treated as errors
+(4,680 jobs). Separate mathematical review checked the finite-prefix topology,
+compact tubes, the diagonal bound including its exceptional prefix, saturation
+in the closed-map argument, the countable cover of each nonempty fibre, the
+least-closure-index coverage, and local finiteness across the disjoint pieces.
+The result has a staged page with its CH hypothesis and proof; the countable
+shrinking lemma has a staged general theorem page. Their prose was checked
+against the declarations in a separate pass. The aggregate module keeps the
+previous negative results available alongside the new conditional theorem.
+
+Williams's 1984 survey, *Paracompactness in box products*, Corollary 2.4 and the
+following discussion on printed pp. 319–320, was consulted through the public
+DML text extraction. It confirms the closed-map and Lindelof-fibre route for
+locally compact sigma-compact factors; its image capture failed, so it is not
+added as a newly checked bibliographical citation here. The formal proof above
+specializes the construction directly to real coordinates.
+
+The unconditional row still resolves 50 of 57 properties, without source
+disagreements. The known CH theorem is no longer an unformalized obstacle;
+the outstanding work is the honest ZFC status audit of the seven remaining
+normality and covering entries, followed by canonical integration and the full
+checkpoint checks.
+
+The real content generator on a scratch content tree checked all staged facts,
+the supporting results, both general theorem pages, and the new result under
+its explicit CH hypothesis. The generated check compiled warning-free
+(19,272 jobs). Its temporary import and generated modules were removed after
+success; no canonical result or source layer was changed.
+
 ## Remaining parcels
 
 - 109: countable box product of the reals; the construction and 50-property
-  staged coverage are ready, with the proof packages above remaining.
+  staged coverage and the CH paracompactness proof are ready; the remaining
+  unconditional covering-property status audit is described above.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; preserve the paired-choice recursion already
