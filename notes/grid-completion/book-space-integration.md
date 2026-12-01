@@ -158,7 +158,7 @@ clone check skipped), and the strict 1,584-page site build. Only the original A
 and its complement remain to be integrated among the fourteen embedded subsets.
 Checkpoint `5bcb8c4` is pushed; Pages 46687651861 passed. Checks 46687652193
 passed its Python job but failed downloading a Mathlib cache artifact (HTTP 502
-and retry timeout), before our Lean build. The failed job has been retried.
+and retry timeout), before our Lean build. The retry passed.
 
 ## Next parcel: original subset and complement
 
@@ -182,11 +182,35 @@ are now under `Spaces/`, and both rows are integrated locally. Full checkpoint
 validation passed: clean 19,285-job Lean build with warnings treated as errors,
 serial lint, 664 Python tests (one optional clone check skipped), both generator
 checks, content validation and the strict 1,589-page site build. The inventory is
-244 spaces, 13,908 cells, 13,901 verified and seven explained open.
+244 spaces, 13,908 cells, 13,901 verified and seven explained open. Checkpoint
+`4757139` is pushed; Pages 46691067508 passed and Checks 46691067759 is running.
+
+## Countable box product: construction and first properties
+
+`Wip/BoxRealPower.lean` defines a separate carrier for real sequences with the
+box topology and proves that arbitrary products of open real sets form a basis.
+It proves continuous coordinate projections and coordinate lines, disconnectedness
+via the clopen set of bounded sequences, continuum cardinality, submetrizability,
+failure of pseudocompactness, and a nonconstant path. The sequences x_r(n)=nr
+form a closed discrete continuum-sized subset; their radius-one boxes are pairwise
+disjoint, proving failure of the countable chain condition. The module compiled
+with warnings treated as errors (4,378 jobs).
+
+Seven staged facts settle 35 of 57 main properties. Independent mathematical and
+prose review checked the exact box basis, both sides of the bounded-sequence
+separation, the growth-rate inequality and the closed discrete witness. No row
+has been published yet. The main remaining proof packages are complete regularity,
+the sequential/first-countability obstruction, local connectedness and local
+compactness obstructions, and the Baire property. Normality and the various
+covering properties require a careful source/conditional/open-question audit;
+the source predictions alone are not proofs. The scratch generated check passed
+with warnings treated as errors (19,244 jobs), checking all seven declared facts
+and the nonemptiness witness. Its temporary modules were removed.
 
 ## Remaining parcels
 
-- 109: countable box product of the reals; construction and proofs remain.
+- 109: countable box product of the reals; the construction and 35-property
+  staged coverage are ready, with the proof packages above remaining.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; preserve the paired-choice recursion already
