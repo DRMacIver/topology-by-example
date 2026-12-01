@@ -65,7 +65,7 @@
   spaces: [khalimsky-line, divisor-topology, prime-ideal-topology, appert-space]
 - id: non-regular-hausdorff
   name: Hausdorff spaces that are not regular
-  spaces: [non-urysohn-space, misra-e0, misra-subspace, arens-square, scott-arens-square, simplified-arens-square, irregular-lattice,
+  spaces: [non-urysohn-space, misra-e0, misra-subspace, misra-all-pairs-limit, arens-square, scott-arens-square, simplified-arens-square, irregular-lattice,
            golomb-space, kirch-space, irrational-slope, gustin-sequence-space, roy-lattice-space, roy-lattice-subspace]
 - id: ultrafilters
   name: Ultrafilter spaces

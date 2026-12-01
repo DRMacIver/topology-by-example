@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraAttachmentTopology
+public import TopologyByExample.Spaces.MisraAttachmentTopology
 
 /-!
 # Iterated all-pairs attachment of Misra's E₀

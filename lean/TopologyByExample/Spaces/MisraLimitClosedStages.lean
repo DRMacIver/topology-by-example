@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitProperties
+public import TopologyByExample.Spaces.MisraLimitProperties
 public import TopologyByExample.Spaces.MisraCountableParacompactness
 
 /-!

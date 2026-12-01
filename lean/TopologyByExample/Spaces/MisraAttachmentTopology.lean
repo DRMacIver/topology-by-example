@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraAttachment
+public import TopologyByExample.Spaces.MisraAttachment
 
 /-!
 # Topology of the Misra adjunction
@@ -21,7 +21,9 @@ namespace TopologyByExample.MisraAttachment
 
 /-- Compatible subsets of the old space and all attached copies. -/
 structure Patch {X ι : Type*} (t : ι → Bool → X) where
+  /-- The prescribed subset of the old space. -/
   old : Set X
+  /-- The prescribed subset in each attached copy. -/
   fresh : ι → Set MisraE0
   agrees : ∀ i s, MisraE0.apex s ∈ fresh i ↔ t i s ∈ old
 

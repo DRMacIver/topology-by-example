@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraPointFinite
+public import TopologyByExample.Spaces.MisraPointFinite
 
 /-!
 # Metacompactness of the all-pairs limit

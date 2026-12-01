@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.MisraAllPairs.Limit
-  module: TopologyByExample.Wip.MisraLimitMetacompactness
+  module: TopologyByExample.Spaces.MisraLimitMetacompactness
 references:
 - source: misra-1972
   locator: Example 5.3 and Theorem 5.4, pp. 358–360
@@ -21,5 +21,7 @@ Start with $X_0=E_0$, [Misra’s two-sheet space](../misra-e0/index.md). Given $
 The **all-pairs Misra limit** is the quotient of $\bigsqcup_{n\in\mathbb N}X_n$ that identifies each point with its image in the next stage. It carries the quotient topology.
 
 ## Description
+
+This is a [connected](connected.md), [Hausdorff](t2.md) [P-space](p-space.md) of [cardinality $\aleph_1$](results/cardinality.md). It is [semiregular](semiregular.md) and [metacompact](metacompact.md), but [not Urysohn](urysohn.md), [not locally connected](locally-connected.md) and [not countably paracompact](countably-paracompact.md). Its [closed nowhere dense finite stages](results/nowhere-dense-stages.md) form a countable cover.
 
 Each attachment uses every ordered pair of old points. This differs from the successor and limit-enumeration pairs in the printed construction of $E_\omega$.

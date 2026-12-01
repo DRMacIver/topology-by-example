@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitTopology
+public import TopologyByExample.Spaces.MisraLimitTopology
 public import TopologyByExample.Spaces.MisraCardinality
 
 /-!

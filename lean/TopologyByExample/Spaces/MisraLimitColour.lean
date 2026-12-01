@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitClosedStages
+public import TopologyByExample.Spaces.MisraLimitClosedStages
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!

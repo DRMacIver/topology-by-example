@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitLocalConnectedness
+public import TopologyByExample.Spaces.MisraLimitLocalConnectedness
 public import TopologyByExample.Spaces.MisraProperties
 
 /-!

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitRegularOpen
+public import TopologyByExample.Spaces.MisraLimitRegularOpen
 public import Mathlib.Topology.Connected.LocallyConnected
 
 /-!

@@ -121,9 +121,21 @@ public import TopologyByExample.Spaces.MetricFan
 public import TopologyByExample.Spaces.MichaelLine
 public import TopologyByExample.Spaces.MichaelLineTimesIrrationals
 public import TopologyByExample.Spaces.MinimalHausdorffIdentification
+public import TopologyByExample.Spaces.MisraAllPairs
+public import TopologyByExample.Spaces.MisraAttachment
+public import TopologyByExample.Spaces.MisraAttachmentTopology
 public import TopologyByExample.Spaces.MisraCardinality
 public import TopologyByExample.Spaces.MisraCountableParacompactness
 public import TopologyByExample.Spaces.MisraE0
+public import TopologyByExample.Spaces.MisraLimitCardinality
+public import TopologyByExample.Spaces.MisraLimitClosedStages
+public import TopologyByExample.Spaces.MisraLimitColour
+public import TopologyByExample.Spaces.MisraLimitLocalConnectedness
+public import TopologyByExample.Spaces.MisraLimitMetacompactness
+public import TopologyByExample.Spaces.MisraLimitProperties
+public import TopologyByExample.Spaces.MisraLimitRegularOpen
+public import TopologyByExample.Spaces.MisraLimitTopology
+public import TopologyByExample.Spaces.MisraPointFinite
 public import TopologyByExample.Spaces.MisraProperties
 public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
@@ -1823,6 +1835,8 @@ noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.MichaelLine := inferInstance
 -- michael-line-times-irrationals
 noncomputable example : TopologicalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) := inferInstance
+-- misra-all-pairs-limit
+noncomputable example : TopologicalSpace TopologyByExample.MisraAllPairs.Limit := inferInstance
 -- misra-e0
 noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInstance
 -- misra-subspace
@@ -4748,6 +4762,9 @@ assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 -- closed-ordinal-embeds-continuum-cube: The closed first uncountable ordinal embeds in the continuum cube
 noncomputable example := @TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
 assert_standard_axioms TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
+-- closed-subspace-countably-paracompact: Closed subspaces of countably paracompact spaces are countably paracompact
+noncomputable example := @Topology.IsClosedEmbedding.countablyParacompactSpace
+assert_standard_axioms Topology.IsClosedEmbedding.countablyParacompactSpace
 -- closed-subspace-fully-t4: Closed subspaces of fully T₄ spaces are fully T₄
 noncomputable example := @TopologyByExample.fullyT4Space_of_isClosedEmbedding
 assert_standard_axioms TopologyByExample.fullyT4Space_of_isClosedEmbedding
@@ -5824,6 +5841,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [WeaklyLocallyCompactSpace X] :
     TopologicalSpace.IsCompletelyMetrizableSpace X :=
     TopologyByExample.isCompletelyMetrizableSpace_of_metrizableSpace_of_weaklyLocallyCompactSpace
+-- misra-e0-apex-identification: Continuous maps identify the apices of Misra's two-sheet space
+noncomputable example := @TopologyByExample.MisraE0.apply_apex_eq
+assert_standard_axioms TopologyByExample.MisraE0.apply_apex_eq
 -- multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.not_arcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
@@ -12393,6 +12413,42 @@ example : TopologyByExample.MetacompactSpace (TopologyByExample.MichaelLine × (
 -- michael-line-times-irrationals: normal = false
 example : ¬(NormalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace
+-- misra-all-pairs-limit: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.MisraAllPairs.Limit) :=
+    TopologyByExample.MisraAllPairs.not_biconnectedSpace
+-- misra-all-pairs-limit: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.MisraAllPairs.Limit ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraAllPairs.cardinality_limit
+-- misra-all-pairs-limit: connected = true
+example : PreconnectedSpace TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- misra-all-pairs-limit: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.MisraAllPairs.Limit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MisraAllPairs.not_countableChainCondition
+-- misra-all-pairs-limit: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraAllPairs.Limit) :=
+    TopologyByExample.MisraAllPairs.not_countablyParacompactSpace
+-- misra-all-pairs-limit: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.MisraAllPairs.Limit) :=
+    TopologyByExample.MisraAllPairs.not_locallyConnectedSpace
+-- misra-all-pairs-limit: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- misra-all-pairs-limit: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- misra-all-pairs-limit: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.MisraAllPairs.Limit)) :=
+    not_not_intro TopologyByExample.MisraAllPairs.isMeagre_univ
+-- misra-all-pairs-limit: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- misra-all-pairs-limit: t2 = true
+example : T2Space TopologyByExample.MisraAllPairs.Limit :=
+    inferInstance
+-- misra-all-pairs-limit: urysohn = false
+example : ¬(T25Space TopologyByExample.MisraAllPairs.Limit) :=
+    TopologyByExample.MisraAllPairs.not_t25Space
 -- misra-e0: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraE0 ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraE0.cardinality
@@ -14300,6 +14356,18 @@ example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Card
 -- Case 2 of lexicographic-integer-omega-one/cardinality-c: ~continuum-power-aleph-one → cardinality-c = false
 example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum)) :=
     TopologyByExample.CardinalArithmeticCases.lexicographic_not_continuum
+-- Case 1 of misra-all-pairs-limit/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraAllPairs.Limit = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraAllPairs.cardinality_limit
+-- Case 2 of misra-all-pairs-limit/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.MisraAllPairs.Limit = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.MisraAllPairs.cardinality_limit
+-- Case 1 of misra-all-pairs-limit/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.MisraAllPairs.Limit < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.MisraAllPairs.cardinality_limit
+-- Case 2 of misra-all-pairs-limit/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.MisraAllPairs.Limit < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.MisraAllPairs.cardinality_limit
 -- Case 1 of misra-e0/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraE0 = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraE0.cardinality
@@ -14996,6 +15064,24 @@ assert_standard_axioms TopologyByExample.MichaelLineTimesIrrationals.engel_spec
 -- Result michael-line-times-irrationals/baire-category-lemma: A Baire category lemma
 noncomputable example := @TopologyByExample.MichaelLineTimesIrrationals.isMeagre_not_mem_closure
 assert_standard_axioms TopologyByExample.MichaelLineTimesIrrationals.isMeagre_not_mem_closure
+-- Result misra-all-pairs-limit/cardinality: Cardinality
+noncomputable example := @TopologyByExample.MisraAllPairs.cardinality_limit
+assert_standard_axioms TopologyByExample.MisraAllPairs.cardinality_limit
+-- Result misra-all-pairs-limit/closed-stages: Closed finite-stage embeddings
+noncomputable example := @TopologyByExample.MisraAllPairs.isClosedEmbedding_toLimit
+assert_standard_axioms TopologyByExample.MisraAllPairs.isClosedEmbedding_toLimit
+-- Result misra-all-pairs-limit/connected-colour-classes: Two connected colour classes
+noncomputable example := @TopologyByExample.MisraAllPairs.isConnected_colour_fibre
+assert_standard_axioms TopologyByExample.MisraAllPairs.isConnected_colour_fibre
+-- Result misra-all-pairs-limit/nowhere-dense-stages: Nowhere dense finite stages
+noncomputable example := @TopologyByExample.MisraAllPairs.isNowhereDense_range_toLimit
+assert_standard_axioms TopologyByExample.MisraAllPairs.isNowhereDense_range_toLimit
+-- Result misra-all-pairs-limit/point-finite-extensions: Point-finite families extend to the limit
+noncomputable example := @TopologyByExample.MisraAllPairs.finite_limitSet_support
+assert_standard_axioms TopologyByExample.MisraAllPairs.finite_limitSet_support
+-- Result misra-all-pairs-limit/regular-open-refinements: Regular open refinements with prescribed finite-stage trace
+noncomputable example := @TopologyByExample.MisraAllPairs.exists_regularOpen_refinement
+assert_standard_axioms TopologyByExample.MisraAllPairs.exists_regularOpen_refinement
 -- Result misra-e0/cardinality: Cardinality
 noncomputable example := @TopologyByExample.MisraE0.cardinality
 assert_standard_axioms TopologyByExample.MisraE0.cardinality
@@ -15721,6 +15807,9 @@ example : Nonempty TopologyByExample.MetricFan :=
     inferInstance
 -- Condition nonempty of michael-line
 example : Nonempty TopologyByExample.MichaelLine :=
+    inferInstance
+-- Condition nonempty of misra-all-pairs-limit
+example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
     inferInstance
 -- Condition nonempty of misra-e0
 example : Nonempty TopologyByExample.MisraE0 :=

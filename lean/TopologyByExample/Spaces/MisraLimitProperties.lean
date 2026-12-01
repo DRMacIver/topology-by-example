@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitCardinality
+public import TopologyByExample.Spaces.MisraLimitCardinality
 
 /-!
 # Initial property analysis of the all-pairs Misra limit

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraAllPairs
+public import TopologyByExample.Spaces.MisraAllPairs
 
 /-!
 # Hausdorffness of the all-pairs Misra limit
@@ -139,7 +139,7 @@ noncomputable def limitSet (n : ℕ) (U : Set (Stage n)) : Set Limit :=
     toLimit k ⁻¹' limitSet n U = thread n U k := rfl
 
 /-- The limit extension has the original prescribed trace. -/
-@[simp] theorem preimage_limitSet_self (n : ℕ) (U : Set (Stage n)) :
+theorem preimage_limitSet_self (n : ℕ) (U : Set (Stage n)) :
     toLimit n ⁻¹' limitSet n U = U := thread_self n U
 
 /-- Open stage subsets extend to open limit subsets. -/

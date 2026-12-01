@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitColour
+public import TopologyByExample.Spaces.MisraLimitColour
 
 /-!
 # Regular open extensions in the all-pairs limit
@@ -195,7 +195,7 @@ theorem restrictedSet_subset (O : Set Limit) (n : ℕ) : restrictedSet O n ⊆ O
     · exact id
 
 /-- A clipped extension retains the complete prescribed trace at its starting stage. -/
-@[simp] theorem preimage_restrictedSet_self (O : Set Limit) (n : ℕ) :
+theorem preimage_restrictedSet_self (O : Set Limit) (n : ℕ) :
     toLimit n ⁻¹' restrictedSet O n = toLimit n ⁻¹' O := by
   simp [restrictedThread]
 
