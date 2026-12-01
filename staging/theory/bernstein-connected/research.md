@@ -117,12 +117,56 @@ The next proof route is a rectangle argument, still to be formalised:
    theorem would contradict this.
 
 No suitable rectangle theorem was found in the pinned library in the searches
-performed. Its proof is the next target, not an assumed lemma. The library's
+performed. At that checkpoint its proof was the next target, not an assumed lemma. The library's
 continuous complex logarithm on an open simply connected domain
 (`Complex.exists_continuousOn_eqOn_exp_comp`, applied to the whole rectangle
 subtype) and its circle covering machinery offer a possible proof route via
-the boundary; this still needs implementation and checking. The rectangle
-geometry and the signed-distance zero-set identity also remain to be proved.
+the boundary. The following checkpoint implements a square-root version of that
+argument and the signed-distance identity; the rectangle geometry remains.
+
+## Verified rectangle theorem and zero-set continuum
+
+`Wip/RectangleIVT.lean` now proves the strict two-dimensional intermediate value
+theorem on the closed unit square. For a continuous complex function with
+negative real part on the left edge, positive real part on the right edge,
+negative imaginary part on the bottom edge and positive imaginary part on the
+top edge, there is a zero.
+
+If there were no zero, the square's contractibility and local path connectedness
+supply a continuous square root via Mathlib's complex covering theorem. Its
+imaginary part cannot vanish on the bottom or left edge, and its real part
+cannot vanish on the right or top edge. Constancy of the signs along those
+edges makes both coordinate signs agree at the bottom-right and top-left
+corners. The imaginary part of the original function is twice their product,
+so it would have the same sign at those corners, contradicting the hypotheses.
+
+Combining this theorem with the previous binary Urysohn lemma proves that a
+continuous real function negative on the left edge and positive on the right
+cannot have a totally disconnected zero set. Taking the closure of a
+nontrivial connected subset gives `exists_compact_connected_zeros`: a
+nondegenerate compact connected subset of the zero set.
+
+`Wip/PlaneSeparation.lean` also now proves `exists_signed_separator` for any
+metric space. For disjoint nonempty open U,V, subtract the distance to the
+closed complement of V from the distance to the closed complement of U.
+This is positive on U, negative on V, and zero precisely outside their union.
+Nonemptiness of both closed complements is proved before using the distance
+criterion, so the empty-set convention for infimum distance is harmless.
+
+The aggregate endpoint build passed with warnings treated as errors (5,154 jobs).
+Separate mathematical review checked contractibility and local path connectedness
+of the square, the global continuous-root hypothesis, the four edge inequalities,
+the corner-sign contradiction, compactness and nontriviality of the closure,
+and the exact signed-distance zero set. No connectedness result for the Bernstein
+carrier is claimed yet.
+
+The remaining geometric step is to embed a sufficiently thin affine rectangle
+between points of U and V, with its two end edges contained in those opens.
+Pull back the signed separator, use the compact connected zero subset above,
+and map it into the plane. Injectivity preserves nontriviality, and compactness
+makes the image closed. That image lies outside the Bernstein carrier, contrary
+to its proved hitting property. This embedding and the final application are
+the next implementation targets.
 
 ## Related Miller construction
 

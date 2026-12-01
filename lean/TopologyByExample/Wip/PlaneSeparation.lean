@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import Mathlib.Topology.MetricSpace.HausdorffDistance
 public import Mathlib.Topology.UrysohnsLemma
 public import Mathlib.Topology.Separation.Regular
 
@@ -80,5 +81,47 @@ theorem exists_continuous_nonzero_on_compact {X : Type*} [TopologicalSpace X]
   · intro x hx
     change 2 * f x - 1 ≠ 0
     rcases hfK x hx with h | h <;> rw [h] <;> norm_num
+
+/-- Disjoint nonempty open sets admit a continuous signed separator whose zero set
+is exactly the complement of their union. -/
+theorem exists_signed_separator {X : Type*} [MetricSpace X] {U V : Set X}
+    (hU : IsOpen U) (hV : IsOpen V) (hUn : U.Nonempty) (hVn : V.Nonempty)
+    (hd : Disjoint U V) :
+    ∃ f : C(X, ℝ), (∀ x ∈ U, 0 < f x) ∧ (∀ x ∈ V, f x < 0) ∧
+      ∀ x, f x = 0 ↔ x ∉ U ∪ V := by
+  have hUc : Uᶜ.Nonempty := by
+    obtain ⟨x, hx⟩ := hVn
+    exact ⟨x, fun hxU ↦ Set.disjoint_left.mp hd hxU hx⟩
+  have hVc : Vᶜ.Nonempty := by
+    obtain ⟨x, hx⟩ := hUn
+    exact ⟨x, fun hxV ↦ Set.disjoint_left.mp hd hx hxV⟩
+  let f : C(X, ℝ) := ⟨fun x ↦ Metric.infDist x Uᶜ - Metric.infDist x Vᶜ,
+    (Metric.continuous_infDist_pt Uᶜ).sub (Metric.continuous_infDist_pt Vᶜ)⟩
+  have hp : ∀ x ∈ U, 0 < f x := by
+    intro x hx
+    have hp := (hU.isClosed_compl.notMem_iff_infDist_pos hUc).mp (by simpa using hx)
+    have hz := Metric.infDist_zero_of_mem
+      (show x ∈ Vᶜ from fun hxV ↦ Set.disjoint_left.mp hd hx hxV)
+    change 0 < Metric.infDist x Uᶜ - Metric.infDist x Vᶜ
+    rwa [hz, sub_zero]
+  have hn : ∀ x ∈ V, f x < 0 := by
+    intro x hx
+    have hp := (hV.isClosed_compl.notMem_iff_infDist_pos hVc).mp (by simpa using hx)
+    have hz := Metric.infDist_zero_of_mem
+      (show x ∈ Uᶜ from fun hxU ↦ Set.disjoint_left.mp hd hxU hx)
+    change Metric.infDist x Uᶜ - Metric.infDist x Vᶜ < 0
+    rw [hz]
+    linarith
+  refine ⟨f, hp, hn, fun x ↦ ⟨?_, ?_⟩⟩
+  · intro he hx
+    rcases hx with hx | hx
+    · have := hp x hx
+      linarith
+    · have := hn x hx
+      linarith
+  · intro hx
+    change Metric.infDist x Uᶜ - Metric.infDist x Vᶜ = 0
+    rw [Metric.infDist_zero_of_mem (show x ∈ Uᶜ from fun h ↦ hx (Or.inl h)),
+      Metric.infDist_zero_of_mem (show x ∈ Vᶜ from fun h ↦ hx (Or.inr h)), sub_self]
 
 end TopologyByExample.PlaneSeparation
