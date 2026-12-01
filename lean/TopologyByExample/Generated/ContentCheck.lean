@@ -119,6 +119,7 @@ public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PosetTwoZeros
 public import TopologyByExample.Spaces.PostOfficeMetric
+public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.Pseudocircle
 public import TopologyByExample.Spaces.RadialInterval
@@ -183,6 +184,7 @@ public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableT1Metacompact
+public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DensePointMetacompact
@@ -4428,6 +4430,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
     Cardinal.mk (ℕ → X) ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.cardinalityAtMostTwoToContinuum_power h1
+-- countable-power-cardinality-c: Countable powers preserve continuum cardinality
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
+    Cardinal.mk (ℕ → X) = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.power h1
 -- countable-power-compact: A countable power is compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (ℕ → X)) ↔ (CompactSpace X) :=
@@ -4619,6 +4625,10 @@ assert_standard_axioms Joined.eq_of_countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [T1Space X] (h3 : ¬ IsMeagre (Set.univ : Set X)) :
     TopologyByExample.HasIsolatedPoint X :=
     TopologyByExample.hasIsolatedPoint_of_countable_of_not_isMeagre_univ h3
+-- countably-compact-fully-t4-implies-compact: Countably compact and fully T₄ implies compact
+example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.FullyT4Space X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_countablyCompactSpace_of_fullyT4Space
 -- countably-compact-implies-countably-paracompact: Countably compact spaces are countably paracompact
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
@@ -9371,6 +9381,9 @@ example : TotallyDisconnectedSpace TopologyByExample.ArensSquare :=
 -- arens-square: urysohn = false
 example : ¬(T25Space TopologyByExample.ArensSquare) :=
     TopologyByExample.ArensSquare.not_t25Space
+-- baire-space: cardinality-c = true
+example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.baire
 -- butterfly-space: baire = true
 example : BaireSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.baireSpace
@@ -9404,6 +9417,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.Butterfly :=
 -- butterfly-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.Butterfly) :=
     TopologyByExample.Butterfly.not_weaklyLocallyCompactSpace
+-- cantor-set: cardinality-c = true
+example : Cardinal.mk (ℕ → Bool) = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.cantor
 -- cantor-set: countable = false
 example : ¬(Countable (ℕ → Bool)) :=
     TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
@@ -9899,6 +9915,9 @@ example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.DivisorTopolog
 -- divisor-topology: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.DivisorTopology :=
     TopologyByExample.DivisorTopology.ultraconnectedSpace
+-- double-arrow: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DoubleArrow = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.doubleArrow
 -- double-arrow: complete-linearly-orderable = true
 example : ∃ o : CompleteLinearOrder TopologyByExample.DoubleArrow, letI := o; OrderTopology TopologyByExample.DoubleArrow :=
     TopologyByExample.DoubleArrow.exists_completeLinearOrder_orderTopology
@@ -11081,6 +11100,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.OmegaOnePlusOnePlus
 -- omega-one-plus-one-plus-reverse-omega: sequential = false
 example : ¬(SequentialSpace TopologyByExample.OmegaOnePlusOnePlusReverseOmega) :=
     TopologyByExample.OmegaOnePlusOnePlusReverseOmega.not_sequentialSpace
+-- omega-one-power: cardinality-c = true
+example : Cardinal.mk (ℕ → TopologyByExample.OmegaOne) = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.omegaOne
 -- omega-one-power: completely-normal = false
 example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.OmegaOne)) :=
     TopologyByExample.OmegaOnePower.not_completelyNormalSpace
@@ -11525,6 +11547,9 @@ example : TopologicalSpace.MetrizableSpace ℚ :=
 -- rationals: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace ℚ) :=
     TopologyByExample.Rationals.not_weaklyLocallyCompactSpace
+-- rationals-power: cardinality-c = true
+example : Cardinal.mk (ℕ → ℚ) = Cardinal.continuum :=
+    TopologyByExample.PowerCardinalities.rationals
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space

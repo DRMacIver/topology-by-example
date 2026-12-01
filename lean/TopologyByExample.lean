@@ -256,3 +256,5 @@ public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Spaces.LongSpaceCardinalities
 public import TopologyByExample.Spaces.FortissimoCardinalities
+public import TopologyByExample.Theorems.CountablyCompactFullNormality
+public import TopologyByExample.Spaces.PowerCardinalities

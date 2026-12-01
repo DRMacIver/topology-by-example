@@ -937,3 +937,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Spaces/FortissimoCardinalities.lean`: separate aleph-one
   and aleph-two fortissimo representatives and their cardinal comparisons.
+
+- `TopologyByExample/Theorems/CountablyCompactFullNormality.lean`: countably
+  compact fully T₄ spaces are compact, using point-star refinements and cluster points.
+- `TopologyByExample/Spaces/PowerCardinalities.lean`: continuum cardinalities
+  for countable powers of infinite sets of size at most continuum and the double arrow.

@@ -233,6 +233,16 @@ and remain unfilled secondary cells rather than unsupported independence claims.
 Both new upper bounds by two to the continuum are verified. There are 196 rows.
 Independent source/prose review, generated Lean, content and 22 content tests pass.
 
+## Countably compact full normality and powers
+
+The independently reviewed point-star argument proves countably compact fully
+T₄ spaces compact without separation assumptions. It settles eight fully T₄
+and eight fully normal values. Countable-power cardinal arithmetic, together
+with the double-arrow cardinality, settles eight continuum equalities and
+eight failures of strict inequality below the continuum. The integrated 32
+cells pass generated Lean, content validation and all 22 content tests.
+The published d31b9e2 checkpoint has now passed both Checks and Pages CI.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and
