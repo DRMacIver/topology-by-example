@@ -15,9 +15,11 @@
         "lean/TopologyByExample/Wip/ErdosSquare.lean",
         "lean/TopologyByExample/Wip/ErdosMonotone.lean",
         "lean/TopologyByExample/Wip/ErdosBoundaryStep.lean",
-        "lean/TopologyByExample/Wip/ErdosBoundary.lean"
+        "lean/TopologyByExample/Wip/ErdosBoundary.lean",
+        "lean/TopologyByExample/Wip/ErdosNormTopology.lean",
+        "lean/TopologyByExample/Wip/ErdosDimension.lean"
       ],
-      "progress": "The reciprocal-coordinate ℓ² model has proofs of completeness, nonemptiness, total disconnectedness, separability and absence of isolated points. Equality with the original positive-reciprocal closure and a homeomorphism with its square are proved. The latter uses even/odd coordinate splitting and norm bounds for restriction and joining. Warning-free module builds, environment lint and standard-axiom checks pass. Dimension results, full property profile and database/site integration remain pending. Dimension-proof infrastructure now includes norm convergence of bounded nonnegative coordinatewise monotone sequences, vanishing coordinates and single-coordinate perturbations, and the least-denominator boundary step inside the norm unit ball. Both new modules pass warning-free builds, environment lint and standard-axiom checks; the recursive boundary contradiction is now proved in a further checked module. Complete Erdős space is proved not zero-dimensional. The dimension upper bound, remaining property profile and integration are still pending."
+      "progress": "The coordinate ℓ² construction, equality with the original positive-reciprocal closure, completeness, separability, total disconnectedness, absence of isolated points and square homeomorphism are proved. The recursive boundary contradiction proves failure of zero-dimensionality. Norm convergence from coordinates and norms makes every sphere zero-dimensional; the metric-ball basis now proves small inductive dimension exactly one. All standalone modules pass warning-free builds, environment lint and standard-axiom checks. The remaining main-property profile and database/site integration are pending. Final exposition must specify small inductive dimension; no equivalence with other dimension conventions is claimed."
     },
     {
       "id": "S02",

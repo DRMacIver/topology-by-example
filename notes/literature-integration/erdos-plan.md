@@ -101,17 +101,41 @@ A separate statement audit confirms that the recurrence retains membership and
 finite support at each stage, uses the norm topology for both limits, and proves
 the outside points are in the same space. The contradiction concerns an actual
 clopen neighbourhood of the zero point; it neither assumes nor proves a
-homeomorphism moving arbitrary points to zero. The upper dimension bound remains
-separate, so dimension exactly one is not yet claimed.
+homeomorphism moving arbitrary points to zero. The upper dimension bound is established in the next parcel below.
+
+## Small inductive dimension exactly one
+
+`Wip/ErdosNormTopology.lean` proves a general real ℓ² convergence result for
+arbitrary filters: coordinate convergence plus convergence of norms implies
+norm convergence. Finite heads converge directly. The squared tail norm is the
+full squared norm minus the finite sum of coordinate squares, so tail norms
+converge too; a three-term triangle estimate finishes the proof.
+
+`Wip/ErdosDimension.lean` proves that the coordinate map from each metric sphere
+in complete Erdős space into the countable-coordinate product is inducing.
+For a sphere centered at any point, subtracting the center makes the norm
+constant; the convergence theorem applies. Each coordinate alphabet is a
+countable real subspace and is zero-dimensional. Products and subspaces preserve
+zero-dimensionality, giving it for the sphere and the frontier of each metric
+ball. The metric-ball basis gives small inductive dimension at most one.
+Together with `not_zeroDimensionalSpace`, the declaration
+`smallInductiveDimension_eq_one` proves the exact value one.
+
+Both modules pass warning-free builds and environment lint; the convergence,
+sphere and dimension results use only the three standard axioms. A separate
+statement audit checks arbitrary sphere centers and radii, the inherited norm
+metric, the ordinary product topology of the coordinates, and the inclusion of
+ball frontiers in spheres. No unproved equivalence of dimension conventions is
+used: the exact formal statement is **small inductive dimension one**. Final
+exposition must name this convention rather than claim that covering or large
+inductive dimension has separately been formalised.
 
 ## Remaining requirements
 
 1. The closure identification is complete; retain its exact definition when
    preparing the space page.
-2. Complete the upper dimension bound. Failure of zero-dimensionality is now
-   proved by the recursive boundary argument. Mathlib provides
-   `HasSmallInductiveDimensionLE`; identify the precise dimension convention in
-   each final claim and prove the required sphere/frontier result.
+2. The lower and upper bounds for small inductive dimension are complete;
+   include the exact dimension theorem and supporting sphere result at integration.
 3. The square homeomorphism is complete; include its result page at integration.
 4. Complete all main-property proofs and compare the resulting signature with
    the current database; add the space, result pages and reusable theorem pages.
