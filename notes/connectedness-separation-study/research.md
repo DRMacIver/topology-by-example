@@ -1290,5 +1290,33 @@ interval. A positive weighted sum of a suitable countable separating family
 might yield the required parameter. This route has not yet been formalised;
 in particular, strict separation of distinct fibres still needs proof.
 
+## Arc extraction and its connectedness consequences
+
+`Wip/PathParameter.lean` completes the reparametrisation argument. Continuous
+running maxima on a compact ordered domain are continuous, nondecreasing and
+preserve constant intervals. On the compact second-countable Hausdorff path image,
+a dense sequence of interval-valued continuous functions supplies countably many
+running maxima. They separate distinct path fibres: a continuous function vanishing
+on an initial image and equal to one at a later, distinct point can be approximated
+uniformly within one quarter by a member of that sequence. A positive geometric
+weighted sum is continuous and nondecreasing, and has exactly the path's fibres.
+
+`Wip/PathToArc.lean` factors the path through this real parameter. The induced map
+from the parameter range is continuous by the quotient property and injective by
+the equality of fibres. Composing it with the real segment between endpoint
+parameters gives an injective path inside the original image. The final theorem
+`path_contains_injective` applies to any Hausdorff path with distinct endpoints.
+
+The global and local consequences are also proved:
+`arcConnectedSpace_of_t2_pathPreconnected` and
+`locallyArcConnectedSpace_of_t2_locallyPathConnected`. The first allows the empty
+space; the second uses open path components inside open neighbourhoods. Both new
+modules pass focused `--wfail` builds and environment lint. The parameter theorem,
+arc-extraction theorem and both consequences pass standard-axiom audits.
+
+The five supporting modules remain under `Wip/`. Their promotion, canonical
+records, separate exposition review and refreshed study inventory are next; no
+numerical change is claimed before that integration. Main is still at `4757139`.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
