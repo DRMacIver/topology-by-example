@@ -1532,5 +1532,25 @@ axioms. This remains a work-in-progress example, not a counted full study row:
 its remaining properties and canonical presentation still need to be checked.
 No claim of novelty is made. Main remains at the already-integrated 4621621.
 
+### Separation and study signature
+
+The cocountable-fibre module now also proves failure of Hausdorff separation:
+the upper points indexed by distinct constant functions both attach along the
+cocountable filter, so their open neighbourhoods intersect. It also proves
+anticompactness by the countably infinite subset obstruction to compactness.
+The module builds with `--wfail`; all four principal declarations pass the
+standard-axiom audit.
+
+The canonical implication theory determines all 28 study values from T₁,
+scatteredness, failure of T₂ and failure of countable metacompactness. In study
+order the signature is `1100000000000000000110010000`. The previous inventory
+has neither a verified nor a source-supported witness for this signature.
+It covers three currently unresolved minimal triples: scattered and not
+countably metacompact together with, respectively, T₁, total path disconnectedness,
+and total disconnectedness. These are prospective inventory changes until the
+space and its generated checks are integrated; the recorded 371 count remains
+the canonical count. Eleven additional main-grid properties remain to be supplied
+beyond the existing implications and anticompactness.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

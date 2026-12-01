@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Wip.LadderSystemSpace
 public import Mathlib.Order.Filter.Cocardinal
+public import TopologyByExample.Theorems.SmallClasses
 
 /-!
 # A scattered space with no countably metacompact refinement property
@@ -44,6 +45,43 @@ noncomputable def attaching (f : B → ℕ) : Filter B :=
 theorem fibre_uncountable (f : B → ℕ) : ¬ ({b | f b = label B f} : Set B).Countable :=
   (exists_uncountable_fibre B f).choose_spec
 
+/-- A constant function has its constant value as selected label. -/
+theorem label_const (n : ℕ) : label B (fun _ ↦ n) = n := by
+  by_contra h
+  apply fibre_uncountable B (fun _ ↦ n)
+  have he : {b : B | n = label B (fun _ ↦ n)} = ∅ := by
+    ext b
+    simp [Ne.symm h]
+  rw [he]
+  exact countable_empty
+
+/-- The constant functions attach along the same cocountable filter. -/
+theorem attaching_const (n : ℕ) : attaching B (fun _ ↦ n) = cocountable := by
+  simp [attaching, label_const]
+
+/-- Distinct constant-function points cannot have disjoint neighbourhoods. -/
+theorem not_t2Space : ¬ T2Space (FilterAttachment.Space (attaching B)) := by
+  intro h
+  let := h
+  have hne : (FilterAttachment.Space.upper (fun _ : B ↦ 0) :
+      FilterAttachment.Space (attaching B)) ≠ FilterAttachment.Space.upper (fun _ ↦ 1) := by
+    intro he
+    have hf := FilterAttachment.Space.upper.inj he
+    have := congrFun hf (Classical.choice (inferInstance : Nonempty B))
+    omega
+  obtain ⟨U, V, hU, hV, hu, hv, hd⟩ := t2_separation hne
+  have hu' := hU _ hu
+  have hv' := hV _ hv
+  rw [attaching_const] at hu' hv'
+  have hc := Filter.mem_cocountable.mp (Filter.inter_mem hu' hv')
+  have he : (FilterAttachment.Space.lower ⁻¹' U ∩
+      FilterAttachment.Space.lower ⁻¹' V : Set B) = ∅ := by
+    apply eq_empty_of_forall_notMem
+    intro b hb
+    exact Set.disjoint_left.mp hd hb.1 hb.2
+  rw [he, compl_empty] at hc
+  exact Set.not_countable_univ hc
+
 /-- Every countable set is closed in the fibre attachment. -/
 theorem isClosed_of_countable {s : Set (FilterAttachment.Space (attaching B))}
     (hs : s.Countable) : IsClosed s := by
@@ -57,8 +95,28 @@ theorem isClosed_of_countable {s : Set (FilterAttachment.Space (attaching B))}
   exact hb
 
 /-- In particular, the fibre attachment is T₁. -/
-instance : T1Space (FilterAttachment.Space (attaching B)) where
+instance t1Space : T1Space (FilterAttachment.Space (attaching B)) where
   t1 x := isClosed_of_countable B (countable_singleton x)
+
+/-- Every compact subset is finite. -/
+instance anticompactSpace : AnticompactSpace (FilterAttachment.Space (attaching B)) := by
+  refine ⟨fun s hs ↦ ?_⟩
+  by_contra hinf
+  obtain ⟨t, hts, htc, hti⟩ := Set.Infinite.exists_subset_countable_infinite hinf
+  have hopen (x : t) : IsOpen ((t \ {(x : FilterAttachment.Space (attaching B))})ᶜ) :=
+    (isClosed_of_countable B (htc.mono sdiff_subset)).isOpen_compl
+  have hcover : s ⊆ ⋃ x : t, (t \ {(x : FilterAttachment.Space (attaching B))})ᶜ := by
+    intro y _
+    by_cases hy : y ∈ t
+    · exact mem_iUnion.2 ⟨⟨y, hy⟩, fun h ↦ h.2 rfl⟩
+    · obtain ⟨x, hx⟩ := hti.nonempty
+      exact mem_iUnion.2 ⟨⟨x, hx⟩, fun h ↦ hy h.1⟩
+  obtain ⟨F, hF⟩ := hs.elim_finite_subcover _ hopen hcover
+  obtain ⟨y, hyt, hyF⟩ := (hti.sdiff (F.finite_toSet.image Subtype.val)).nonempty
+  obtain ⟨x, hxF, hyx⟩ := mem_iUnion₂.1 (hF (hts hyt))
+  refine hyF ⟨x, hxF, ?_⟩
+  by_contra hne
+  exact hyx ⟨hyt, Ne.symm hne⟩
 
 /-- Diagonalizing against the lower-layer bound rules out countable metacompactness. -/
 theorem not_countablyMetacompactSpace :
