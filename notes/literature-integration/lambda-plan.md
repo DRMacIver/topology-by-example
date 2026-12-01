@@ -62,6 +62,14 @@ The separate mathematical review checked that all closures in the last argument 
 
 An exploratory implication calculation, using only the proved T₂, complete regularity, connectedness, separability, local compactness and pseudocompactness and the proved failures of normality, countable compactness and realcompactness, resolves 45 of the 57 main properties without contradiction. The remaining properties are: arc connectedness, biconnectedness, cardinality equal to the continuum, countable metacompactness, countable paracompactness, first countability, having a dispersion point, local arc connectedness, local connectedness, local path connectedness, path connectedness and total path disconnectedness. This is a proof queue, not a generated database verification or a set of inferred answers to those questions.
 
+## Countable-covering checkpoint
+
+`Wip/PseudocompactCovers.lean` proves that a locally finite family of open sets in a completely regular pseudocompact space has only finitely many nonempty members. If infinitely many indices have nonempty sets, select distinct such indices and a point in each selected set. Complete regularity supplies continuous unit-interval functions that are one at the chosen points and zero outside the corresponding open sets. Multiply the nth function by n. Their supports form a locally finite family, so the pointwise finite sum is continuous. Nonnegativity makes its values at the chosen points at least n, contradicting pseudocompactness.
+
+A countable open cover in a countably paracompact space has a locally finite open refinement. The preceding result leaves only finitely many nonempty refinement members; choosing an original cover member above each gives a finite subcover. Thus completely regular pseudocompact countably paracompact spaces are countably compact. `Wip/LambdaCovering.lean` applies this to the established failure of countable compactness of Λ, proving that Λ is not countably paracompact.
+
+The separate mathematical review checked that local finiteness concerns indexed members, so duplicate nonempty sets cannot invalidate the selected-index argument; that the support containment uses vanishing outside the open set; and that all summands are nonnegative, making the lower bound valid even when supports overlap. The refinement argument discards only empty sets and chooses finitely many original indices. Neither theorem asserts the corresponding implication for point-finite refinements or countable metacompactness. Both standalone targets build with `--wfail`, environment lint passes, and all three principal declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. The database entry and remaining profile proofs are still pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
