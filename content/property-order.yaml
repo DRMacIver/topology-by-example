@@ -57,3 +57,5 @@
 - sigma-locally-finite-base
 - biconnected
 - has-dispersion-point
+- arc-connected
+- locally-arc-connected

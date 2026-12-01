@@ -194,7 +194,7 @@ def test_families_and_their_members(content):
                          'countable',
                          'has-dispersion-point',
                          'sequentially-compact'],
-     'indiscrete-reals': ['arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
+     'indiscrete-reals': ['locally-connected', 'locally-path-connected', 'totally-path-disconnected', 'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
                           'cardinality-c',
@@ -263,7 +263,7 @@ def test_families_and_their_members(content):
          'totally-separated',
          'urysohn',
      ],
-     'right-order-reals': [
+     'right-order-reals': ['locally-connected', 'locally-path-connected', 
          'alexandrov',
          'almost-discrete',
          'anticompact',
@@ -287,7 +287,7 @@ def test_families_and_their_members(content):
                                           'fully-normal', 'has-dispersion-point', 'locally-arc-connected',
                                           'sequentially-discrete', 't1', 'totally-disconnected',
                                           'totally-path-disconnected', 'zero-dimensional'],
-     'right-order-unit-interval': [
+     'right-order-unit-interval': ['locally-connected', 'locally-path-connected', 'sequentially-discrete', 'totally-disconnected', 'totally-path-disconnected', 
          'alexandrov',
          'arc-connected',
          'biconnected',

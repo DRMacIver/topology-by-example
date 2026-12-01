@@ -1,7 +1,7 @@
 ---
 name: Arc connected
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: arc-connected
   pi-base: P000038

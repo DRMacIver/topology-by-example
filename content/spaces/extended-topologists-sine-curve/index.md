@@ -29,7 +29,7 @@ $(1/(\pi/2 + 2n\pi), 1)$, and meets $L$ at $(0, 1)$.
 ## Description
 
 The segment $H$ supplies the paths that the closed sine curve lacks, so $T$ is
-[path connected](path-connected.md). It is still
+[path connected](arc-connected.md). It is still
 [not locally connected](locally-connected.md): every point of $H$ is at height $1$, so $T$ and
 the closed sine curve have the same points at distance less than $1$ from the origin. So path
 connectedness does not imply local connectedness, even for [compact](compact.md)

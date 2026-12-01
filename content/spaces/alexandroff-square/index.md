@@ -37,7 +37,7 @@ $[0, 1]$.
 
 The space is [Hausdorff](t2.md), [compact](compact.md) and [sequentially compact](sequentially-compact.md).
 The [vertical lines](results/arcs.md) and [the diagonal](results/diagonal-arc.md) are arcs, so it is
-[path connected](path-connected.md). Along each horizontal line, the points
+[path connected](arc-connected.md). Along each horizontal line, the points
 [converge to the diagonal point of the line](results/horizontal-convergence.md); so the space is
 [not first countable](first-countable.md). It is [not locally connected](locally-connected.md),
 does [not satisfy the countable chain condition](countable-chain-condition.md), since the punctured

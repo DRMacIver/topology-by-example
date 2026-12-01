@@ -22,6 +22,10 @@
   diagram: countability-and-compactness
   name: Category and completeness
   properties: [completely-metrizable, second-category]
+- id: arc-connectedness
+  diagram: connectedness
+  name: Arc connectedness
+  properties: [arc-connected, locally-arc-connected]
 - id: extreme-connectedness
   diagram: connectedness
   name: Extreme connectedness and disconnectedness

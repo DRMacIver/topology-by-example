@@ -526,6 +526,26 @@ tests pass.
 
 Both Checks and Pages CI passed for checkpoint `e7c4227`.
 
+## Arc columns complete on the current spaces
+
+Arc connectedness and local arc connectedness are now main properties.
+All 404 cells on the 202 current spaces are Lean-verified: global arcs hold
+on 47 spaces and fail on 155; local arcs hold on 54 and fail on 148. The
+remaining proofs cover specializing endpoints, compact-complement
+neighbourhoods, the simplified Arens square, Alexandroff square, lexicographic
+cone and both extended sine curves. Six redundant path-connectedness records
+were removed. The grid now has 52 main and 26 secondary properties.
+
+The three new source differences comprise two indiscrete-family scope marks
+and the telophase error: the book calls the doubled-endpoint interval arc
+connected, but an injective path between the endpoints would repeat an ordinary
+point by the intermediate value theorem. The printed marks and text were
+checked visually; the source README records this erratum and imported data
+remain unchanged. There are 40 pinned differences.
+
+Independent review, generated Lean, content validation, all 22 content tests
+and the strict 1,391-page site build pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

@@ -1089,3 +1089,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   `MetricOpenExtensionMetacompact.lean`: declaring one subset open preserves
   metacompactness of hereditarily metacompact spaces, with metric and double-arrow
   applications.
+- `TopologyByExample/Theorems/SpecializingArcEndpoints.lean`: changing endpoints
+  by specialization, applied to the interlocking and nested interval topologies.
+- `TopologyByExample/Theorems/SimplifiedArensArcs.lean` and
+  `CompactComplementLocalArcs.lean`: arc-connected neighbourhoods in the
+  simplified Arens square and compact-complement real line.
+- `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
+  global arcs in the two squares, extended sine curve and Warsaw circle.

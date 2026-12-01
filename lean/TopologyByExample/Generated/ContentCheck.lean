@@ -203,6 +203,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
@@ -319,8 +320,12 @@ public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SimplifiedArensArcs
+public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
+public import TopologyByExample.Theorems.SpecializingArcEndpoints
+public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
@@ -5335,6 +5340,9 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
 -- injective-continuous-scattered: A space mapping injectively and continuously into a scattered space is scattered
 noncomputable example := @TopologyByExample.ScatteredSpace.of_injective
 assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
+-- intersecting-arc-connected-subspaces: The union of two intersecting arc connected subspaces of a Hausdorff space is arc connected
+noncomputable example := @TopologyByExample.arcConnectedSpace_union
+assert_standard_axioms TopologyByExample.arcConnectedSpace_union
 -- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
 noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
 assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
@@ -6720,6 +6728,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : SigmaCompactSpace X ∧ WeaklyLo
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     FirstCountableTopology X :=
     inferInstance
+-- specializing-arc-endpoints: Specializing the endpoints of an arc
+noncomputable example := @TopologyByExample.arcJoined_of_specializing_endpoints
+assert_standard_axioms TopologyByExample.arcJoined_of_specializing_endpoints
 -- star-convex-implies-arc-connected: Star-convex sets are arc connected
 noncomputable example := @TopologyByExample.arcConnectedSpace_of_starConvex
 assert_standard_axioms TopologyByExample.arcConnectedSpace_of_starConvex
@@ -9787,6 +9798,9 @@ example : TopologyByExample.SemiregularSpace TopologyByExample.AlexandroffPlank 
 -- alexandroff-plank: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_totallyPathDisconnectedSpace
+-- alexandroff-square: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.AlexandroffSquare :=
+    TopologyByExample.AlexandroffSquare.arcConnectedSpace
 -- alexandroff-square: cardinality-c = true
 example : Cardinal.mk TopologyByExample.AlexandroffSquare = Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.alexandroffSquare
@@ -9805,9 +9819,6 @@ example : ¬(FirstCountableTopology TopologyByExample.AlexandroffSquare) :=
 -- alexandroff-square: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.AlexandroffSquare) :=
     TopologyByExample.AlexandroffSquare.not_locallyConnectedSpace
--- alexandroff-square: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.AlexandroffSquare :=
-    TopologyByExample.AlexandroffSquare.pathPreconnectedSpace
 -- alexandroff-square: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.AlexandroffSquare :=
     TopologyByExample.AlexandroffSquare.seqCompactSpace
@@ -10111,9 +10122,9 @@ example : CompactSpace TopologyByExample.CompactComplement :=
 -- compact-complement: hyperconnected = true
 example : PreirreducibleSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.instPreirreducibleSpace
--- compact-complement: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.CompactComplement :=
-    TopologyByExample.CompactComplement.instLocallyPathConnectedSpace
+-- compact-complement: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.CompactComplement.locallyArcConnectedSpace
 -- compact-complement: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.CompactComplement)) :=
     TopologyByExample.CompactComplement.not_not_isMeagre_univ
@@ -10153,6 +10164,9 @@ example : T2Space TopologyByExample.ConcentricCircles :=
 -- concentric-circles: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ConcentricCircles) :=
     TopologyByExample.ConcentricCircles.not_totallyPathDisconnectedSpace
+-- cone-lexicographic-square: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.ConeLexicographicSquare :=
+    TopologyByExample.ConeLexicographicSquare.arcConnectedSpace
 -- cone-lexicographic-square: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConeLexicographicSquare = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.coneLexicographicSquare
@@ -10174,9 +10188,6 @@ example : LocallyConnectedSpace TopologyByExample.ConeLexicographicSquare :=
 -- cone-lexicographic-square: locally-path-connected = false
 example : ¬(LocallyPathConnectedSpace TopologyByExample.ConeLexicographicSquare) :=
     TopologyByExample.ConeLexicographicSquare.not_locallyPathConnectedSpace
--- cone-lexicographic-square: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ConeLexicographicSquare :=
-    TopologyByExample.ConeLexicographicSquare.instPathPreconnectedSpace
 -- cone-lexicographic-square: separable = false
 example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.ConeLexicographicSquare) :=
     TopologyByExample.ConeLexicographicSquare.not_separableSpace
@@ -10651,6 +10662,9 @@ example : T1Space TopologyByExample.EverywhereDoubledLine :=
 -- excluded-point-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- extended-topologists-sine-curve: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
+    TopologyByExample.ExtendedTopologistsSineCurve.arcConnectedSpace
 -- extended-topologists-sine-curve: compact = true
 example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.instCompactSpace
@@ -10660,9 +10674,6 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Extende
 -- extended-topologists-sine-curve: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurve) :=
     TopologyByExample.ExtendedTopologistsSineCurve.not_locallyConnectedSpace
--- extended-topologists-sine-curve: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
-    TopologyByExample.ExtendedTopologistsSineCurve.pathPreconnectedSpace
 -- fort-uncountable: cardinality-c = true
 example : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
@@ -11116,6 +11127,9 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.IntegerBroom :
 -- interlocking-interval: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.instAlexandrovDiscrete
+-- interlocking-interval: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.InterlockingInterval :=
+    TopologyByExample.InterlockingInterval.arcConnectedSpace
 -- interlocking-interval: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.InterlockingInterval) :=
     TopologyByExample.InterlockingInterval.not_biconnected
@@ -11137,6 +11151,9 @@ example : PreirreducibleSpace TopologyByExample.InterlockingInterval :=
 -- interlocking-interval: limit-point-compact = true
 example : ∀ s : Set TopologyByExample.InterlockingInterval, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.InterlockingInterval.limitPointCompact
+-- interlocking-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.InterlockingInterval :=
+    TopologyByExample.InterlockingInterval.locallyArcConnectedSpace
 -- interlocking-interval: metacompact = true
 example : TopologyByExample.MetacompactSpace TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.metacompactSpace
@@ -11758,9 +11775,15 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NestedAngles) :=
 -- nested-interval: countable = true
 example : Countable (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) :=
     by let : Countable (Topology.WithUpper ℕᵒᵈ) := Function.Injective.countable Topology.WithUpper.ofUpper.injective; infer_instance
+-- nested-interval-continuum: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
+    TopologyByExample.NestedIntervalContinuum.arcConnectedSpace
 -- nested-interval-continuum: countable = false
 example : ¬(Countable TopologyByExample.NestedIntervalContinuum.Space) :=
     TopologyByExample.NestedIntervalContinuum.not_countable
+-- nested-interval-continuum: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.NestedIntervalContinuum.Space :=
+    TopologyByExample.NestedIntervalContinuum.locallyArcConnectedSpace
 -- nested-rectangles: cardinality-c = true
 example : Cardinal.mk TopologyByExample.NestedRectangles = Cardinal.continuum :=
     TopologyByExample.ResidualContinuumCardinalities.nestedRectangles
@@ -12601,9 +12624,9 @@ example : ¬(T1Space Prop) :=
 -- sierpinski-square: completely-normal = false
 example : ¬(CompletelyNormalSpace (Prop × Prop)) :=
     TopologyByExample.SierpinskiSquare.not_completelyNormalSpace
--- simplified-arens-square: locally-path-connected = true
-example : LocallyPathConnectedSpace TopologyByExample.SimplifiedArensSquare :=
-    inferInstance
+-- simplified-arens-square: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.SimplifiedArensSquare :=
+    TopologyByExample.SimplifiedArensSquare.locallyArcConnectedSpace
 -- simplified-arens-square: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.SimplifiedArensSquare :=
     inferInstance
@@ -12955,6 +12978,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.VaughanSpace :=
 -- vaughan-space: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.VaughanSpace :=
     TopologyByExample.VaughanSpace.instZeroDimensionalSpace
+-- warsaw-circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.WarsawCircle :=
+    TopologyByExample.WarsawCircle.arcConnectedSpace
 -- warsaw-circle: compact = true
 example : CompactSpace TopologyByExample.WarsawCircle :=
     TopologyByExample.WarsawCircle.instCompactSpace
@@ -12964,9 +12990,6 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawC
 -- warsaw-circle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) :=
     TopologyByExample.WarsawCircle.not_locallyConnectedSpace
--- warsaw-circle: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.WarsawCircle :=
-    TopologyByExample.WarsawCircle.pathPreconnectedSpace
 -- wheel-detached-spokes: connected = true
 example : PreconnectedSpace TopologyByExample.WheelDetachedSpokes :=
     TopologyByExample.WheelDetachedSpokes.preconnectedSpace

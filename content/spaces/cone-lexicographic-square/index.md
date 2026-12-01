@@ -36,7 +36,7 @@ $H_r \subseteq W$.
 ## Description
 
 The cone is [compact](compact.md), [Hausdorff](t2.md) and
-[first countable](first-countable.md). It is [path connected](path-connected.md),
+[first countable](first-countable.md). It is [path connected](arc-connected.md),
 every point being joined to the apex along its ray, and
 [locally connected](locally-connected.md); indeed
 [the apex has a neighbourhood base of path connected sets](results/apex-path-connected-neighbourhoods.md).

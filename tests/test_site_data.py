@@ -700,10 +700,11 @@ def test_grid_columns_are_grouped_by_study(built):
     assert [g.id for g, _ in groups] == [
         "countability-and-compactness", "separation", "connectedness", "further-separation",
         "further-countability", "further-compactness", "category-and-completeness",
-        "extreme-connectedness"]
+        "arc-connectedness", "extreme-connectedness"]
     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7", "4", "3", "6", "2", "9"]
+    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
+        "11", "8", "7", "4", "3", "6", "2", "2", "9"]
 
 
 def test_bibliography_states_each_year_once(built):
