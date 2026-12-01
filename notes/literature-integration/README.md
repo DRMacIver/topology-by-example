@@ -59,6 +59,10 @@ The [construction parcel](stone-cech-remainder-plan.md) records the standalone p
 
 The [separate requirement and exposition audit](stone-cech-closed-copies-check.md) maps every T15 requirement to its proof and page. The standalone module builds without warnings, and scratch-generated Lean checks passed. The clean build and lint, content validation, both generator checks, all 658 Python tests and strict site build passed (1,532 pages). All four new proof links, local page links and both source citations were checked. T15 is verified in the worktree. The database has 813 theorem records; no new space is introduced by this parcel. No public deployment is claimed.
 
+## Seventh parcel started: Misra's E₀
+
+The [construction plan](misra-plan.md) records the image-checked source definition and the standalone `Wip/MisraE0.lean` proofs of the topology, P-space property, Hausdorffness and failure of Urysohn separation. S25 remains in progress: semiregularity, the indicated subspace and both full property analyses are still required. No database entry is claimed yet; the connected Eω construction remains S04’s separate requirement.
+
 The owner corrected the execution location: all further edits, builds and integration checks are performed in this worktree. The in-progress P-space changes were moved here from the main checkout, checked byte-for-byte, and only this task’s uncommitted main-checkout edits were restored. Earlier committed checkpoints remain in history. The worktree uses its own build cache. Reference copies remain only in the main repository's ignored references directory. The complete Rudin paper has now been visually verified as printed pp. 179–186 across five scanned spreads; the old shortlist's missing-source warning is historical.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

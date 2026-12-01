@@ -213,8 +213,12 @@
       "name": "Misra's E₀ and its Urysohn subspace",
       "source_evidence": "Misra, Example 3.1, pp. 352–353",
       "selection_notes": "Queued S000177–178. E₀ is Hausdorff semiregular but not Urysohn; the indicated subspace is Urysohn but not semiregular. These are prerequisites for the new Eω candidate.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/MisraE0.lean",
+        "notes/literature-integration/misra-plan.md"
+      ],
+      "progress": "Source p. 352 visually checked. E0 topology, P-space property, singleton closure, Hausdorffness and failure of Urysohn separation proved in the standalone module. Semiregularity, the deleted-sheet subspace, full property analysis and site integration remain."
     },
     {
       "id": "S26",
