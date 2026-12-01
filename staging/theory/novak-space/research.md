@@ -99,6 +99,33 @@ enumerated set, and both inclusions in the graph image identity. No regularity
 of two to the continuum is assumed. These remain Wip modules, not canonical
 content; no new grid row has yet been published.
 
+## Compact subsets and initial grid properties
+
+`NovakCompactSets` proves every ambient closed subset contained in the carrier
+is finite. If such a subset K were infinite, take a countably infinite subset
+of its involution image. The construction supplies a selected point in its
+closure, hence in the closed image of K. Its inverse image is in K and cannot
+be principal, so is selected too, contradicting disjointness of the selected
+range and its involution image. Compact carrier subsets have closed ambient
+images, so all compact subsets of the carrier are finite.
+
+`NovakProperties` proves separability from the principal points and extremal
+disconnectedness by dense-subspace inheritance from beta N. Compactness and
+sequential compactness contradict the square obstruction via their product
+results. First countability would give sequential compactness. Weak local
+compactness, together with finiteness of compact subsets, would give finite
+neighbourhoods at every point and hence discreteness, again contradicting first
+countability's failure. Sigma compactness would make the carrier countable,
+contrary to its verified cardinality.
+
+The endpoint build passes with warnings treated as errors (6,838 jobs).
+Separate mathematical review checked the use of closedness after the
+involution, both possibilities for the inverse image point, the ambient image
+of a compact subtype set, and each compactness-to-discreteness implication.
+These results are still in Wip; staging the content and calculating the exact
+remaining row are next. Normality, complete normality and scatteredness still
+need separate work; no unknown status is assigned merely for lack of a proof.
+
 ## Required next work
 
 Complete the grid properties for the constructed carrier, including the

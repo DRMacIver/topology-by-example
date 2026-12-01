@@ -27,7 +27,8 @@ are recorded explicitly, distinguishing the literature problem from the weaker q
 whose answers were not found in the search. Missing source
 spaces remain to be integrated. Novak construction work has begun: the general
 actual carrier, countable compactness and failure of countable compactness of
-its square are proved in Wip; its full property row and integration remain (see
+its square are proved in Wip, as are finiteness of compact subsets and the
+initial grid properties; its full property row and integration remain (see
 `staging/theory/novak-space/research.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 

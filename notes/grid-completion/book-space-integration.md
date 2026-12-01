@@ -469,8 +469,9 @@ subsets of beta N are now proved as well (6,634-job endpoint build). The
 countable-removal step, bijective family enumeration and actual carrier are
 now constructed too, with countable compactness and the square obstruction
 verified (6,676-job endpoint build). The full property row and integration
-remain; see
-`staging/theory/novak-space/research.md`.
+remain. Compact subsets are now proved finite, and separability, extremal
+disconnectedness and the main compactness obstructions compile in the
+6,838-job endpoint build. See `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration
 
