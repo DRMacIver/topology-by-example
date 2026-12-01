@@ -151,4 +151,10 @@ All twelve Misra attachment and limit modules now live under `Spaces/`; the stag
 
 The all-pairs alternative is integrated and verified in the worktree. The full S04 source item remains in progress: the printed sparse-pattern final limit and its discrepancy are not silently replaced by this construction. No merge, push or deployment was performed. The rest of the 34-space/family and 27-theorem-package scope is unchanged.
 
+## Sparse-limit follow-up
+
+The page images of pp. 359–360 were rechecked after the all-pairs checkpoint. `Wip/MisraSparseLimit.lean` now models the entire printed iteration: the initial E₀, successive attachments along strands in the just-added copies, and the final quotient of the stage sum. Enumeration pairs have the printed orientation (e(β),β). The invariant initial Boolean indicator extends constantly on every new copy, satisfies every later attachment agreement, and descends continuously to the limit with two different initial values. Lean proves failure of preconnectedness and connectedness for every injective enumeration parameter. The finite stages are Hausdorff P-spaces and the limit is a P-space.
+
+The source correspondence and separate mathematical check are in `misra-sparse-check.md`. The new standalone module builds without warnings. Imported axiom checks use only `propext`, `Classical.choice` and `Quot.sound`. A general theorem page defining the full sparse pattern is staged; its content validation passes, and scratch-generated Lean assertions compiled successfully. This supersedes the earlier limitation to a first-stage obstruction, but the public theorem and its integration gates are still pending. The integrated all-pairs space remains distinct.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

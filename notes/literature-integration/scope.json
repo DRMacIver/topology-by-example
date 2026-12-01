@@ -57,9 +57,12 @@
         "lean/TopologyByExample/Spaces/MisraLimitMetacompactness.lean",
         "content/theorems/misra-e0-apex-identification.md",
         "content/theorems/closed-subspace-countably-paracompact.md",
-        "notes/literature-integration/misra-all-pairs-check.md"
+        "notes/literature-integration/misra-all-pairs-check.md",
+        "lean/TopologyByExample/Wip/MisraSparseLimit.lean",
+        "notes/literature-integration/misra-sparse-check.md",
+        "staging/theory/misra-sparse/theorems/misra-sparse-limit-disconnected.md"
       ],
-      "progress": "The printed successor/enumeration pattern has a formally proved first-stage obstruction to its asserted induction step; the source discrepancy remains recorded and the final printed direct limit is not claimed formalized. An explicitly different all-pairs alternative is now promoted in this worktree with all 57 main properties settled and six result pages. Twelve permanent Lean modules prove its construction and full profile. Scratch-generated content assertions compiled before promotion. The final clean build without warnings, lint, content and generator checks, all 658 Python tests and strict site verification passed (1554 pages). All 25 proof links resolve. The alternative is integrated and verified in the worktree. S04 remains in progress for the printed sparse-pattern final limit and its recorded discrepancy; it is not silently equated with the all-pairs alternative."
+      "progress": "The all-pairs alternative is integrated and verified in the worktree with all 57 properties, six results and two supporting theorems; clean build, lint, content/generator checks, all 658 tests and strict site build passed. A new source recheck and full recursive Lean model now extend the sparse-pattern nonconstant Boolean function through every finite stage and the quotient limit, proving that indexed sparse limit is not connected for any injective enumeration parameter. The theorem restores the printed orientation of enumeration edges. The module builds without warnings and its axiom audits are standard. The source-correspondence audit and a fully defined public theorem are staged; the actual generated content assertions compiled successfully with the staged module import. Canonical integration gates remain. S04 remains in progress until that discrepancy theorem is integrated, without identifying the printed pattern with the all-pairs alternative."
     },
     {
       "id": "S05",
