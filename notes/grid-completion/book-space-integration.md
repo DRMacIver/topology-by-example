@@ -302,6 +302,33 @@ normality, and the coordinate swap before Katětov. The expanded generated
 scratch check passed warning-free (19,256 jobs); temporary check modules were
 removed.
 
+## Box product: eventual-equality quotient
+
+`Wip/BoxRealNabla.lean` defines eventual equality of real sequences and the
+quotient of the box topology by this equivalence relation. It proves each
+equivalence class closed, hence the quotient T1. A diagonal open box proves
+that countable intersections of finite-change-invariant open sets are open:
+coordinate n imposes the restrictions from the first n+1 neighbourhoods, and
+membership in each original neighbourhood follows after changing a finite
+prefix. Consequently countable intersections of open sets in the quotient are
+open, and every enumerated subset is closed.
+
+The endpoint build passed with warnings treated as errors. A separate review
+checked the prefix cutoff, the direction of finite-change invariance, the
+closed-class neighbourhood and the quotient topology. These are preliminary
+lemmas; neither paracompactness under CH nor another chart entry is claimed.
+Coverage remains 50 of 57 properties.
+
+The research route is motivated by the checked discussion in Judith Roitman
+and Scott Williams, *Paracompactness, normality, and related properties of
+topologies on infinite products* (2015), DOI 10.1016/j.topol.2015.09.031,
+Sections 1.3–1.4. It states the CH theorem for locally compact sigma-compact
+metric factors and describes a quotient-based proof for compact metric factors.
+Transferring an appropriate refinement back to the real box product, including
+the locally compact rather than compact factors, remains to be proved. The
+survey's 2015 open-status statements do not by themselves establish present-day
+status for all seven outstanding properties.
+
 ## Remaining parcels
 
 - 109: countable box product of the reals; the construction and 50-property
