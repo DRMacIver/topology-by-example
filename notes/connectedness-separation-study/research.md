@@ -731,5 +731,22 @@ Main was checked through `610a2a7`; its changes since the last merge concern sta
 literature work, source coverage prose and verification notes, so this checkpoint
 does not integrate them.
 
+## Integrating weak Hilbert space and the next source checkpoint
+
+Main through `7706647` is integrated, including the weak topology on separable
+Hilbert space, Helly space, Cohen's modified plank, the irrational-coordinate
+plane and the hyperbolic region. Additive conflicts in the space grouping retain
+both branches; generated checks are regenerated. The merged 19,195-job build,
+lint and 180 selected Python tests (including canonical content and site data)
+pass. Staged literature files from main remain staged material, not canonical
+facts of this study.
+
+The inventory `work/connectedness-separation-study/after-weak-hilbert.json` retains
+353 verified and 356 source-supported patterns, with 1,206 canonical and 1,082
+combined-source candidates. There are still no unresolved pairs, 233 canonical
+minimal triples and 184 with source evidence included. The shallow search now
+makes 50,041 evaluations and retains 7,242 witnesses. These source spaces add
+useful verified mathematical material without changing these study counts.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

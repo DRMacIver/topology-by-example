@@ -49,6 +49,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -108,12 +109,19 @@ public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces
+public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HyperbolicRegion
+public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.IrrationalCoordinateArcs
+public import TopologyByExample.Spaces.IrrationalCoordinateCategory
+public import TopologyByExample.Spaces.IrrationalCoordinatePlane
+public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.KTopology
@@ -202,6 +210,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
@@ -222,6 +231,7 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage

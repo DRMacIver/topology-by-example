@@ -1351,6 +1351,7 @@ def test_tex_to_text(tex, text):
 def test_plain_text_of_a_name():
     from topology_by_example.site.render import plain_text, tex_to_text
 
+    assert plain_text(r"Weak topology on $\ell^2$") == "Weak topology on ℓ²"
     assert plain_text(r"Closed sets are $G_\delta$ sets, by *Urysohn*") == "Closed sets are Gδ sets, by Urysohn"
     assert plain_text("Plain T₁ spaces") == "Plain T₁ spaces"
     with pytest.raises(SiteError, match="no plain-text form"):

@@ -546,7 +546,10 @@ def test_no_source_comparison_outside_errata(built):
     pages += sorted((built.out / "spaces").glob("*.html")) + sorted((built.out / "properties").glob("*.html"))
     for p in pages:
         text = html_lib.unescape(re.sub(r"<[^>]+>", "", p.read_text(encoding="utf-8")))
-        for marker in ("What the sources say", "Chart", "disagree", "≠", "deduced", "π-Base:"):
+        # Words can disagree at a coordinate in a proof; only source-specific
+        # comparison wording belongs exclusively on the errata page.
+        for marker in ("What the sources say", "Chart", "sources disagree", "source disagreement",
+                       "≠", "deduced", "π-Base:"):
             assert marker not in text, (p.name, marker)
 
 

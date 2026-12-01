@@ -1,0 +1,29 @@
+# Generic constructions and collections in the book
+
+Status: audit in progress, 1 December 2026. This supplements the source-space
+inventory; it does not remove any unresolved concrete example from that inventory.
+All 61 cells in each of these eleven rows of the imported general chart are blank.
+A generic construction has no single fixed property assignment. A collection may
+contain several concrete spaces and must be checked item by item.
+
+| Example | Kind | Current evidence and remaining work |
+| --- | --- | --- |
+| 5, partition topology | Family | Odd-even, deleted-integer and doubled discrete examples are present. Account for the arbitrary-partition definition and the parameter-dependent representatives explicitly. |
+| 12, closed extension | Operator | The definition in item 20, p. 46 matches `content/operators/closed-extension.md` and `ClosedExtension.isOpen_iff` in Lean. Existing constructed rows and transfer theorems provide its uses. No single unconditional row is appropriate. |
+| 16, open extension | Operator | The definition in item 8, p. 48 matches `content/operators/open-extension.md` and `OpenExtension.isOpen_iff` in Lean. Existing constructed rows and transfer theorems provide its uses. No single unconditional row is appropriate. |
+| 32, special subsets of the real line | Collection | Enumerate the subsets and identify their actual topologies with existing or additional rows. The reciprocal sequence with and without its limit, finite unions of intervals and points, and the closure-complement example must not disappear behind one cross-identification. |
+| 33, special subsets of the plane | Collection | Both members are integrated: the closed hyperbolic region (item 1), with its nonclosed projection, and the plane minus the rational-coordinate pairs (item 2). Each has a complete book-property row and independently checked proofs. |
+| 34, one-point compactification | Operator | The open-set definition on p. 63 matches `content/operators/one-point-compactification.md` and Mathlib's `OnePoint`. Existing constructed rows and transfer theorems provide its uses, including the named non-Hausdorff example on the rationals. |
+| 39, order topology | Family/construction | Ordered examples are present, but the generic source definition and its representative coverage still need an explicit account. |
+| 110, Stone–Čech compactification | Operator | The compactification of the naturals is present. Account for the source's general construction and its relationship to the Lean construction. |
+| 134, bounded metrics | Topology-preserving construction | The source gives two transformations of an arbitrary metric. Their topologies are unchanged, so new rows for the same topological space would be inappropriate. Both displayed metrics are now constructed with proofs of their bounds and exact topology equality. The weighted product metric and special incomplete real metric in items 7–8 are being formalised; the remaining metric illustrations stay explicitly outside the current coverage. |
+| 137, Cauchy completion | Operator | The source completes an arbitrary metric space. Account for the general construction and its Lean identification; property signs beyond universal consequences depend on the input. |
+| 138, Hausdorff metric | Hyperspace construction | The source takes all nonempty bounded closed subsets of an arbitrary metric space. Account for this precise carrier and metric, not just the compact-subset special case. |
+
+The three existing extension/compactification definitions above were compared
+with the second edition directly. Their correspondence concerns the construction,
+not a claim that every property has a fixed value independent of the input.
+The remaining generic entries stay visible until the listed work is done.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
+of David R. MacIver, who reviews it and is responsible for it.

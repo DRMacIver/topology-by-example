@@ -1,0 +1,474 @@
+{
+  "objective": "Integrate all new material in the research shortlist into the site, with full Lean proofs and new spaces and families in the database.",
+  "status": "active",
+  "spaces": [
+    {
+      "id": "S01",
+      "name": "Complete Erdős space",
+      "source_evidence": "Erdős, *The dimension of the rational points in Hilbert space* (1940), pp. 734–736: the closure in ℓ² of the reciprocal-coordinate space is complete, separable, and one-dimensional. Equivalently its coordinates lie in `{0} ∪ {1/n : n ≥ 1}`. Coordinate separation gives total disconnectedness; positive dimension rules out zero-dimensionality in this separable metric setting.",
+      "selection_notes": "Missing signature. Direct. Do not confuse completeness with ordinary rational-coordinate Erdős space. The paper also gives a self-homeomorphism with its square.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S02",
+      "name": "The MAD Ψ-space",
+      "source_evidence": "Gillman–Jerison, 5I, p. 79. Start with an infinite maximal almost disjoint family of infinite subsets of ℕ; add one point for each member, with cofinite tails as neighbourhoods. First countable, separable, completely regular, pseudocompact, not countably compact, and not normal.",
+      "selection_notes": "Missing signature. Direct. Compact clopen convergent-sequence neighbourhoods supply local compactness and zero-dimensionality. No additional set-theoretic hypothesis. Maximality matters.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S03",
+      "name": "Λ = βℝ ∖ (βℕ ∖ ℕ)",
+      "source_evidence": "Gillman–Jerison, 6P, p. 97: pseudocompact, not countably compact, not normal; ℕ is closed and is a Gδ but not a zero-set. Its connectedness follows from the dense connected subspace ℝ; regularity follows from being a subspace of βℝ.",
+      "selection_notes": "Missing signature. Direct plus those two elementary deductions. A compactification/deletion construction that complements Ψ.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S04",
+      "name": "Misra's Eω",
+      "source_evidence": "Misra (1972), Example 5.3 and Theorem 5.4, pp. 358–360: a Hausdorff connected P-space, obtained by iterated adjunction. Proposition 5.1 makes every continuous real function constant.",
+      "selection_notes": "Missing signature. Direct; the theorem on p. 359 was checked in the page image. It is nontrivial. A first-countable T1 P-space is discrete, so this example is not first countable. This is a third Misra space, beyond the queued pair.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S05",
+      "name": "Bing's Example H",
+      "source_evidence": "Bing (1951), Example H, pp. 185–186: normal, every closed set a Gδ, but not collectionwise normal. The construction retains the Hausdorff separation needed here.",
+      "selection_notes": "Missing signature. Direct. Paracompact Hausdorff spaces are collectionwise normal, so H is not paracompact. Keep it distinct from Example G and Michael's subspace.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S06",
+      "name": "ℕ* = βℕ ∖ ℕ",
+      "source_evidence": "Gillman–Jerison, 6M, 6O.6, 6R.1 and 6S: compact zero-dimensional remainder, not extremally disconnected, with no nontrivial convergent sequences.",
+      "selection_notes": "Missing signature. Direct plus standard deductions: an uncountable almost disjoint family supplies disjoint nonempty clopen subsets, hence failure of ccc and separability; an injective sequence has no convergent subsequence. Compactness is not sequential compactness here.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S07",
+      "name": "Moore's L-space",
+      "source_evidence": "Moore, *A solution to the L space problem*, Theorem 1.3: a nonseparable hereditarily Lindelöf subspace of a product of circles.",
+      "selection_notes": "Missing signature. Direct. Regularity comes from the ambient product. Hereditary Lindelöfness implies ccc. ZFC; do not import CH from older L-space constructions.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S08",
+      "name": "Peng–Wu L-group and powers",
+      "source_evidence": "Peng–Wu (2018), Theorems 1 and 4, pp. 216, 218; §6, especially Proposition 20 and Lemmas 21–22, pp. 239–241. For each positive integer n there is a group G ⊂ ℝ^ω₁ with Gⁿ an L-space and Gⁿ⁺¹ neither normal nor metacompact.",
+      "selection_notes": "Missing signature for the L-space members; additional interest in the product threshold. The n = 1 group overlaps queued S000179. Use a family and selected powers, not an unmotivated row for every integer. In this paper **weakly paracompact means metacompact**.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S09",
+      "name": "Rudin's Dowker space",
+      "source_evidence": "Rudin's one-page announcement (1971), p. 246, gives the definition and asserts collectionwise normality and failure of countable paracompactness. Simon (1971) studies its realcompactification.",
+      "selection_notes": "Missing signature; already queued S000138. The supplied Rudin item is an announcement, **not the full proof paper**. Resolve the proof-source gap before a large Lean parcel.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S10",
+      "name": "Van Douwen's compact space with unique sequential limits",
+      "source_evidence": "Van Douwen (1993), §§5 and 7, pp. 149–154: a countable compact T1 hyperconnected Fréchet space with unique sequential limits.",
+      "selection_notes": "Missing signature; queued S000161. It is non-Hausdorff; first countability plus uniqueness of sequential limits would imply Hausdorffness, so it is not first countable. The homogeneous version in §9 uses `𝔞 = 𝔠`; do not attach that assumption to the basic construction.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S11",
+      "name": "Pseudo-arc",
+      "source_evidence": "Nadler, 1.23 and Chapter XII: a nondegenerate hereditarily indecomposable arc-like metric continuum.",
+      "selection_notes": "Missing signature; queued S000127. No nondegenerate arc can be a subcontinuum, hence every path is constant; nondegenerate metric continua are uncountable. The uniqueness theorem is attributed by Nadler to Bing; do not cite 12.11 as though it were itself the uniqueness theorem.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S12",
+      "name": "Regular countably compact ℝ-rigid space",
+      "source_evidence": "Bardyla–Nyikos–Zdomskyy (2024), introduction, reports the ZFC example of Bardyla–Osipov: a nontrivial regular countably compact space with only constant continuous real functions.",
+      "selection_notes": "Missing signature; **survey lead**, not the construction proved in the supplied paper. Connectedness follows because a nontrivial clopen partition gives a nonconstant real function. Find the original construction before implementation. Do not add first countability.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S13",
+      "name": "Ostaszewski's perfectly normal space",
+      "source_evidence": "*Open Problems in Topology* (1990), Nyikos's chapter, around pp. 130–133; compare the 2007 Nyikos survey's construction discussion. Under ◇: a first-countable, countably compact, noncompact perfectly normal space.",
+      "selection_notes": "Missing signature. This is the normal Ostaszewski example, not the separate nonnormal variant mentioned in Vaughan (1979). Survey lead for the original construction.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S14",
+      "name": "A Suslin line",
+      "source_evidence": "*Open Problems in Topology II*, Gruenhage–Moore, discussion around p. 151, together with the ordered-space literature cited there. Under existence of a Suslin line, use a complete dense version. Its ccc and nonseparability, with first countability and Hausdorffness, give a missing signature.",
+      "selection_notes": "Missing signature; assumption must be explicit. Fix the exact order convention and endpoint choices before building a compactification. No ZFC existence claim.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S15",
+      "name": "Filippov compactum",
+      "source_evidence": "Same chapter, p. 151: under CH, resolve points of a Luzin subset of the sphere into circles, obtaining a perfectly normal locally connected nonmetrizable compactum.",
+      "selection_notes": "Missing signature. Survey lead. Distinctive even without adding a new main property.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S16",
+      "name": "Fedorchuk's compact S-space",
+      "source_evidence": "*Open Problems II*, Hart's chapter on Efimov's problem, p. 173: the ◇ construction gives a hereditarily separable compact space without nontrivial convergent sequences.",
+      "selection_notes": "Interest and likely strong new combinations; no machine signature asserted here. The construction is not in the supplied survey. Retain one prototype, not every subsequent variant.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S17",
+      "name": "Todorčević's strong S-space A[H]",
+      "source_evidence": "*Partition Problems*, Theorems 2.4–2.5, pp. 25–26. Under `𝔟 = ℵ₁`, an uncountable locally countable locally compact space whose every finite power is hereditarily separable and perfectly normal.",
+      "selection_notes": "Interest: hereditary properties survive every finite power. Non-Lindelöfness follows from uncountability and local countability. The actual hypothesis is an unbounded family of size ℵ₁, not merely an arbitrary uncountable family. Direct construction.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S18",
+      "name": "First-countable locally compact Dowker space",
+      "source_evidence": "*Open Problems II*, Szeptycki's Dowker chapter, p. 233: existence from a Souslin tree.",
+      "selection_notes": "Interest and a different signature from the classic Rudin witness. Survey lead. Keep the tree assumption; do not silently identify it with CH.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S19",
+      "name": "Hereditarily separable locally countable Dowker space",
+      "source_evidence": "Same chapter, p. 236: Nyikos's ◇ example, also locally compact and hereditarily normal.",
+      "selection_notes": "Strong contrast with the nonseparable Rudin construction. Survey lead.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S20",
+      "name": "Ordinary Erdős space",
+      "source_evidence": "Erdős (1940), pp. 734–736",
+      "selection_notes": "Queued S000142. Its metric + totally disconnected + not zero-dimensional partial signature already matches the punctured Knaster–Kuratowski fan, but its Hilbert-space model and dimension theorem independently justify it.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S21",
+      "name": "Dyadic solenoid",
+      "source_evidence": "Nadler, 2.8 and 2.16, pp. 21–25",
+      "selection_notes": "An inverse limit of circles under degree-two coverings, with compact group structure, indecomposability, and strong homogeneity properties. The tested compact connected non-path-connected non-locally-connected metric signature matches the closed topologist's sine curve: select for interest, not a claimed new row.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S22",
+      "name": "Bucket-handle continuum",
+      "source_evidence": "Nadler, 2.9, p. 22",
+      "selection_notes": "Inverse limit of intervals with the tent map; a concrete indecomposable continuum. It is not the punctured Knaster–Kuratowski fan. Share inverse-limit infrastructure with the solenoid.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S23",
+      "name": "An arcless hereditarily decomposable continuum",
+      "source_evidence": "Nadler, 2.27, pp. 28–30",
+      "selection_notes": "Counterbalances the pseudo-arc: the absence of arcs does not force hereditary indecomposability. One representative is enough unless full row computation distinguishes variants.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S24",
+      "name": "Ważewski's universal dendrite",
+      "source_evidence": "Nadler, 10.37, pp. 181–185",
+      "selection_notes": "Universality among dendrites and explicit branching structure. Worth a page even if its present properties coincide with a simpler Peano continuum.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S25",
+      "name": "Misra's E₀ and its Urysohn subspace",
+      "source_evidence": "Misra, Example 3.1, pp. 352–353",
+      "selection_notes": "Queued S000177–178. E₀ is Hausdorff semiregular but not Urysohn; the indicated subspace is Urysohn but not semiregular. These are prerequisites for the new Eω candidate.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S26",
+      "name": "The deleted ordinal square Ω",
+      "source_evidence": "Gillman–Jerison, 8L, p. 128",
+      "selection_notes": "`(ω₁+1)²` with its top corner removed: countably compact, pseudocompact, nonnormal, with the whole square as its Stone–Čech compactification. This is **not** the repository's Alexandroff plank, whose topology is refined at a point of `(ω₁+1) × [-1,1]`. Check operator-generated overlap before making another page.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S27",
+      "name": "Novák-type space and the Novák–Terasaka pair",
+      "source_evidence": "Gillman–Jerison, 9.15; *Open Problems II*, Vaughan, Example 2.2, p. 250",
+      "selection_notes": "Countably compact subspaces of βℕ with badly behaved products: the GJ example has a square that is not pseudocompact; the pair has intersection ℕ and product not countably compact. Crosswalk against queued S000109 before naming anything new.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S28",
+      "name": "Hewitt realcompactification of Rudin's space",
+      "source_evidence": "Simon (1971), principal theorems and corollaries",
+      "selection_notes": "Queued S000208. Valuable as a worked realcompactification rather than a second unrelated Dowker definition. Check which ambient product subspace is identified with vY before reusing a type.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S29",
+      "name": "Small Dowker variants",
+      "source_evidence": "*Open Problems II*, Szeptycki, pp. 234–236",
+      "selection_notes": "Balogh's continuum-sized example and Kojman–Shelah's ℵω+1-sized example are cardinal-invariant priorities. Survey leads. Their cardinalities need not distinguish them in every model; do not generate separate rows solely from names.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S30",
+      "name": "Todorčević's pair X,Y",
+      "source_evidence": "*Partition Problems*, Theorem 3.1, p. 27",
+      "selection_notes": "First-countable Hausdorff X,Y are hereditarily separable and hereditarily Lindelöf in every finite power, but X×Y has an uncountable discrete subspace. Intrinsic product interest. **Do not add regularity**: the text explicitly warns about absence of uncountable regular subspaces.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S31",
+      "name": "Todorčević's finite-power threshold family",
+      "source_evidence": "Same book, Theorem 3.6, p. 31",
+      "selection_notes": "For each n > 1 a zero-dimensional space with no weakly separated subspace of size 𝔟 in its nth power, but a closed discrete subspace of size 𝔟 in its next power. Later cardinal-invariant work; do not replace “weakly separated” with “discrete.”",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S32",
+      "name": "ℕ* with a weak P-point removed",
+      "source_evidence": "Nyikos (2007), p. 2",
+      "selection_notes": "Choose a weak P-point that is not a P-point. The remainder is locally compact and ω-bounded but not strongly ω-bounded. Intrinsic compactness distinction; requires the point-existence theorem, not an assumption that every free ultrafilter is such a point.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S33",
+      "name": "Vaughan's ω-bounded nonnormal space",
+      "source_evidence": "Vaughan (1979), pp. 339 onward",
+      "selection_notes": "ZFC, first countable, locally countable, locally compact, zero-dimensional and nonnormal, of size ℵ₁. Use as supporting material for the existing space/queue before adding a duplicate. It is nonseparable; it does not settle the separable version of Vaughan's question.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "S34",
+      "name": "Todorčević compact ccc nonseparable space of size continuum",
+      "source_evidence": "Partition Problems in Topology, Theorem 7.3, pp. 59–60",
+      "status": "pending",
+      "evidence": []
+    }
+  ],
+  "theorem_packages": [
+    {
+      "id": "T01",
+      "name": "P-space permanence and collapse.",
+      "requirements": "Misra, Proposition 2.2 and §4: subspaces, sums, finite products, and T1 quotient spaces preserve the P-space property; infinite products of nontrivial T1 factors fail it. A T1 P-space that is countably compact or sequentially compact is finite; a locally compact T1 P-space is discrete. Prove the elementary first-countable collapse separately. Keep “P-product” distinct from ordinary product.",
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/LiteraturePSpaces.lean",
+        "staging/theory/literature-p-spaces"
+      ]
+    },
+    {
+      "id": "T02",
+      "name": "P-spaces and separation.",
+      "requirements": "Misra, Theorem 3.2: regular P-spaces are zero-dimensional. Proposition 5.1 and Corollary 5.2: a P-space is connected exactly when all continuous real functions are constant, and functionally Hausdorff P-spaces are totally disconnected. These connect directly to existing `strongly-connected` and `functionally-hausdorff` definitions.",
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/LiteraturePSpaces.lean",
+        "staging/theory/literature-p-spaces"
+      ]
+    },
+    {
+      "id": "T03",
+      "name": "Lindelöf P-spaces.",
+      "requirements": "Misra, Proposition 4.2: Lindelöf subspaces of Hausdorff P-spaces are closed; Hausdorff Lindelöf P-spaces are normal; finite products of Lindelöf P-spaces are Lindelöf. Preserve the source's T1 standing convention.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T04",
+      "name": "Pseudocompactness with a compact factor.",
+      "requirements": "Gillman–Jerison, 9.14: a compact factor times a pseudocompact factor is pseudocompact, under the completely regular Hausdorff conventions. This is not preservation by arbitrary products of pseudocompact spaces.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T05",
+      "name": "Realcompactness infrastructure.",
+      "requirements": "Gillman–Jerison, 8.10–8.11 and 11.3: closed subspaces and products of realcompact spaces are realcompact; characterize them as closed subspaces of powers of ℝ. Combine with 5.9, compact iff realcompact and pseudocompact. Realcompactness should initially be secondary, not a new column requiring immediate work on every space.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T06",
+      "name": "Compactness products and their failure.",
+      "requirements": "Pair the compact-factor/countably-compact theorem with GJ 9.15 and the Novák–Terasaka pair. Record the positive transfer and the negative witnesses together. Search existing product transfers first.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T07",
+      "name": "Non-normal powers of discrete spaces.",
+      "requirements": "Stone (1948), Theorem 3: ℕ^I is not normal for uncountable I. His corollary forces all but countably many factors of a normal product of nonempty T1 spaces to be countably compact; Theorem 4 gives the normality/paracompactness criterion for products of nonempty metric spaces. Concurrent work is already implementing powers of ℕ, so coordinate rather than duplicate.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T08",
+      "name": "Inverse limits of metric continua.",
+      "requirements": "Nadler, 2.4: nonempty compactness and connectedness; surjectivity of projections under surjective bonding maps. Add projections, cylinders, and a usable inverse-limit model before writing three separate continuum constructions.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T09",
+      "name": "Peano continua.",
+      "requirements": "Nadler, 8.18, 8.23 and 8.25: the Hahn–Mazurkiewicz characterization and arc/local-arc connectedness consequences. Check existing compact metrizable locally connected results before adding pages.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T10",
+      "name": "Dendrites and arc-like continua.",
+      "requirements": "Nadler, 10.36 and 12.19–12.20: monotone inverse limits of dendrites remain dendrites; arc-like continua have inverse-limit representations by arcs and are planar. Defer specialised predicates to secondary properties unless used in a study.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T11",
+      "name": "Metrization and collectionwise normality.",
+      "requirements": "Bing (1951), Theorems 3, 10 and 12: σ-discrete-base metrization, collectionwise normal Moore-space metrization, and full normality implying collectionwise normality. Translate old “fully normal” terminology against the project's definition; it is not just ordinary normality.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T12",
+      "name": "Countable powers and Gδ closed sets.",
+      "requirements": "Heath–Michael (1971), Theorem 1.1 and Proposition 2.1: the countable power of the Sorgenfrey line is perfect, and a general finite-initial-product criterion yields perfectness of a countable product. Here “perfect” means every closed set is Gδ, **not perfectly normal**. The distinction is essential since the square is nonnormal.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T13",
+      "name": "Ellentuck category/Ramsey equivalence.",
+      "requirements": "Ellentuck (1974), Corollary 8, Theorem 9 and Corollary 11: meager sets are nowhere dense in this topology; the Baire-property characterization of completely Ramsey sets; usual analytic sets are completely Ramsey. These enrich the existing Ellentuck space rather than adding a duplicate.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T14",
+      "name": "The Erdős dimension and square results.",
+      "requirements": "Erdős (1940): both rational-coordinate and complete Erdős spaces have dimension one; the complete example is homeomorphic to its square. The dimension theorem is the substantive route to failure of zero-dimensionality, not a mere appeal to coordinate projections.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T15",
+      "name": "Stone–Čech remainder structure.",
+      "requirements": "Gillman–Jerison, 6M–6S: clopen structure of ℕ*, copies of βℕ in infinite closed subsets of βℕ, absence of convergent injective sequences, and failure of hereditary extremal disconnectedness. Package these as results on βℕ and ℕ*, not global compactness rules.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T16",
+      "name": "Dowker characterization.",
+      "requirements": "*Open Problems II*, Szeptycki's introductory characterization: for a normal Hausdorff X, countable paracompactness is equivalent to normality of X×[0,1]. This provides both a theorem linking current columns and a product witness. The announcement alone does not prove the hard properties of Rudin's example.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T17",
+      "name": "PFA and hereditary normality.",
+      "requirements": "Nyikos–Soukup–Veličković (1995), Theorem 0.1, Corollary 0.3 and Corollary 1.4: under PFA a countably compact T5 space has compact Fréchet–Urysohn closures of countable subsets; hence it is sequentially compact, and arbitrary products of such spaces are countably compact. This is more useful than merely copying one consequence from a survey.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T18",
+      "name": "OCA obstruction to γℕ-spaces.",
+      "requirements": "Same paper, Theorem 1.1: under OCA no γℕ-space is hereditarily normal. Its consistency construction also shows that MA plus failure of CH does not suffice for all the stronger conclusions. This is directly relevant to the Franklin–Rajagopalan family; identify the actual space with the theorem's γℕ hypotheses before attaching a conditional value.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T19",
+      "name": "No regular S-spaces under PFA.",
+      "requirements": "Todorčević, Theorem 8.9: PFA implies every regular hereditarily separable space is hereditarily Lindelöf. It is not a prohibition on L-spaces; Moore's ZFC L-space is compatible with it.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T20",
+      "name": "PFA and compact countable tightness.",
+      "requirements": "Todorčević, Corollary 8.16: a nonempty compact countably tight space has a point of countable character. Keep the nonempty qualification when formalising. The source assumes Hausdorff spaces throughout. Related sequentiality results are cited in Nyikos–Soukup–Veličković, Theorem 1.3.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T21",
+      "name": "Topology refinement by orders.",
+      "requirements": "Todorčević, Lemmas 0.0–0.1: refine by principal initial sets of a reflexive transitive relation; local character does not increase, and closedness of the relation preserves regularity/zero-dimensionality. This reusable construction explains multiple examples rather than treating each as an opaque topology.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T22",
+      "name": "Cardinal bounds.",
+      "requirements": "Juhász (1980), §2, especially the cardinality bound involving Lindelöf degree and character, and §3, especially 3.16 (Čech–Pospíšil). A first-countable Lindelöf Hausdorff space has size at most 𝔠; lower character bounds in compact Hausdorff spaces give lower cardinality bounds. Recheck displayed inequalities from images before encoding general cardinal formulas: OCR is poor, and cardinal functions use conventions that often inflate finite values to ℵ₀.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T23",
+      "name": "𝔭 = 𝔱.",
+      "requirements": "Malliaris–Shelah, *Cofinality spectrum theorems*, main theorem and its cardinal-characteristic application. This should eventually identify two axiom interfaces rather than pretend they are independent assumptions. Full formalisation is a major project; the equality alone does not settle the existing Nyikos question.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T24",
+      "name": "Extension theorems for Nyikos spaces.",
+      "requirements": "Bardyla–Nyikos–Zdomskyy (2024), Theorems 3.1–3.5: equivalences involving CH, `𝔟 = 𝔠`, and `𝔟 = 𝔰 = 𝔠` and embeddings into countably compact extensions. Their different weight, separation, and first-countability hypotheses must remain separate. In particular, the ℝ-rigid existence theorem has extra hypotheses; do not infer it solely from `𝔟 = 𝔰 = 𝔠`.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T25",
+      "name": "Ultrafilters, Ramsey properties, and βℕ.",
+      "requirements": "Blass–Rupprecht, Proposition 6 and Theorems 28–29: cardinality of the ultrafilter space, selective-ultrafilter partition properties, and the Mathias theorem. Distinguish selectivity, P-points, and weak P-points; conditional existence of one kind is not a ZFC fact about all ultrafilters. Use this as a prerequisite package for ℕ* examples.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T26",
+      "name": "Selection principles and critical cardinalities.",
+      "requirements": "Tsaban's survey, §§2–3 and the diagrams: Menger/Hurewicz/Rothberger-type distinctions, their cardinal thresholds, and concrete sets of reals satisfying stronger finite-power properties. These mostly repeat existing metric rows; postpone columns and focus first on definitions and implications. The survey includes updates to its own historical problem list: do not extract an “open” problem from an earlier paragraph without reading its update.",
+      "status": "pending",
+      "evidence": []
+    },
+    {
+      "id": "T27",
+      "name": "Parovičenko theory.",
+      "requirements": "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
+      "status": "pending",
+      "evidence": []
+    }
+  ]
+}
