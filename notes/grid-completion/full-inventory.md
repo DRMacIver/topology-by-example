@@ -546,6 +546,21 @@ remain unchanged. There are 40 pinned differences.
 Independent review, generated Lean, content validation, all 22 content tests
 and the strict 1,391-page site build pass.
 
+## Further covering results
+
+Countable closed refinements with countable or closed discrete remainders now
+provide point-finite refinements for the deleted-radius and deleted-diameter
+planes. The Alexandroff plank is countably metacompact: its closed bottom edge
+is countably compact, and its open complement is Hausdorff and sigma-compact.
+Mysior's space is metacompact by a point-finite family of wedge neighbourhoods.
+The Ellentuck topology is not metacompact, since its closed separable supersets
+subspace contains a closed discrete subset of continuum cardinality.
+
+All six modules and seven records passed independent mathematical and prose
+review, generated Lean checking, content validation and 82 content tests.
+The cardinality transfer lemmas also now allow factors in different universes;
+the generalisation passed independent review, the full build and lint.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

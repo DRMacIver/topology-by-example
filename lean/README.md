@@ -1096,3 +1096,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   simplified Arens square and compact-complement real line.
 - `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
   global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
+  `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
+  refinements with countable or closed discrete remainders in modified planes.
+- `TopologyByExample/Theorems/AlexandroffCountablyMetacompact.lean`,
+  `EllentuckMetacompact.lean` and `MysiorMetacompact.lean`: covering properties
+  of the Alexandroff plank, Ellentuck topology and Mysior space.

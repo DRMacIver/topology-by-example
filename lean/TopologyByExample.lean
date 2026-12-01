@@ -352,3 +352,9 @@ public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.SineCurveArcs
+public import TopologyByExample.Theorems.CountableRemainderMetacompact
+public import TopologyByExample.Theorems.DeletedRadiusMetacompact
+public import TopologyByExample.Theorems.DeletedDiameterMetacompact
+public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
+public import TopologyByExample.Theorems.EllentuckMetacompact
+public import TopologyByExample.Theorems.MysiorMetacompact

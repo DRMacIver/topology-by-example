@@ -172,6 +172,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
@@ -218,13 +219,16 @@ public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
+public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
+public import TopologyByExample.Theorems.DeletedDiameterMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DensePointMetacompact
@@ -237,6 +241,7 @@ public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EarringArcs
+public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -270,6 +275,7 @@ public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -4711,6 +4717,12 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ 
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [TopologyByExample.SigmaLocallyFiniteBase X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_sigmaLocallyFiniteBase_of_ccc h1
+-- countable-closed-refinement-countable-remainder: A countable closed refinement with a countable remainder
+noncomputable example := @TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
+assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_countable_remainder
+-- countable-closed-refinement-discrete-remainder: A countable closed refinement with a closed discrete remainder
+noncomputable example := @TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_discrete_remainder
+assert_standard_axioms TopologyByExample.pointFinite_refinement_of_countable_closed_refinement_discrete_remainder
 -- countable-complement-open-sets-obstruct-biconnectedness: Countable complements of open sets obstruct biconnectedness on an uncountable space
 noncomputable example := @TopologyByExample.not_biconnected_of_countable_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complements
@@ -9768,6 +9780,9 @@ example : ¬(PreconnectedSpace TopologyByExample.AlexandroffPlank) :=
 -- alexandroff-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.AlexandroffPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.AlexandroffPlank.not_countableChainCondition
+-- alexandroff-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.AlexandroffPlank :=
+    TopologyByExample.AlexandroffPlank.countablyMetacompactSpace
 -- alexandroff-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_countablyParacompactSpace
@@ -10290,6 +10305,9 @@ example : Cardinal.mk TopologyByExample.DeletedDiameter = Cardinal.continuum :=
 -- deleted-diameter: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.DeletedDiameter, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.DeletedDiameter.exists_closed_discrete_continuum_le
+-- deleted-diameter: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedDiameter :=
+    TopologyByExample.DeletedDiameter.countablyMetacompactSpace
 -- deleted-diameter: first-countable = true
 example : FirstCountableTopology TopologyByExample.DeletedDiameter :=
     TopologyByExample.DeletedDiameter.firstCountableTopology
@@ -10359,6 +10377,9 @@ example : HereditarilyLindelofSpace TopologyByExample.DeletedRadius :=
 -- deleted-radius: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.locallyArcConnectedSpace
+-- deleted-radius: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.DeletedRadius :=
+    TopologyByExample.DeletedRadius.metacompactSpace
 -- deleted-radius: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.pathPreconnectedSpace
@@ -10593,6 +10614,9 @@ example : FirstCountableTopology TopologyByExample.Ellentuck :=
 -- ellentuck-topology: has-isolated-point = false
 example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.Ellentuck) :=
     TopologyByExample.Ellentuck.not_hasIsolatedPoint
+-- ellentuck-topology: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.Ellentuck) :=
+    TopologyByExample.Ellentuck.not_metacompactSpace
 -- ellentuck-topology: normal = false
 example : ¬(NormalSpace TopologyByExample.Ellentuck) :=
     TopologyByExample.Ellentuck.not_normalSpace
@@ -11730,6 +11754,9 @@ example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Mysio
 -- mysior-space: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_firstCountableTopology
+-- mysior-space: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.Mysior :=
+    TopologyByExample.Mysior.metacompactSpace
 -- mysior-space: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_pseudocompactSpace
