@@ -241,3 +241,4 @@ public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Spaces.NestedIntervalContinuum
+public import TopologyByExample.Spaces.DeletedIntegerContinuum

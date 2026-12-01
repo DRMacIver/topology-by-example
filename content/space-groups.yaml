@@ -19,7 +19,7 @@
            baire-metric-c, real-line-plus-point, real-line-times-naturals, rationals-times-discrete-reals]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
-  spaces: [discrete-spaces, indiscrete-spaces, odd-even, double-pointed-reals, countable-sum-sierpinski,
+  spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, double-pointed-reals, countable-sum-sierpinski,
            cofinite-topology, cocountable-topology, double-pointed-cocountable]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces

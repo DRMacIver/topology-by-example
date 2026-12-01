@@ -45,6 +45,7 @@ public import TopologyByExample.Spaces.CountableComplementExtension
 public import TopologyByExample.Spaces.DeletedDiameter
 public import TopologyByExample.Spaces.DeletedDieudonnePlank
 public import TopologyByExample.Spaces.DeletedDiscs
+public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Spaces.DeletedRadius
 public import TopologyByExample.Spaces.DeletedSequenceOfIntervals
 public import TopologyByExample.Spaces.DeletedTychonoffPlank
@@ -1443,6 +1444,8 @@ noncomputable example : TopologicalSpace (ℕ × Prop) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.DeletedDiameter := inferInstance
 -- deleted-dieudonne-plank
 noncomputable example : TopologicalSpace TopologyByExample.DeletedDieudonnePlank := inferInstance
+-- deleted-integer
+noncomputable example : TopologicalSpace TopologyByExample.DeletedIntegerContinuum.Space := inferInstance
 -- deleted-radius
 noncomputable example : TopologicalSpace TopologyByExample.DeletedRadius := inferInstance
 -- deleted-sequence-of-intervals
@@ -8724,57 +8727,65 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.TotallyPathDisconnectedSpace X := by
   have s1 : TopologyByExample.TotallyPathDisconnectedSpace Empty := by
     have v_subsingleton : Subsingleton Empty := inferInstance
-    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+    have i_1 : (Subsingleton Empty) → Finite Empty := by
+      intro h1
+      exact (inferInstance : Finite Empty)
+    have v_finite : Finite Empty := (i_1 v_subsingleton)
+    have i_2 : (Finite Empty) → Countable Empty := by
+      intro h1
+      exact (inferInstance : Countable Empty)
+    have v_countable : Countable Empty := (i_2 v_finite)
+    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
       exact (inferInstance : DiscreteTopology Empty)
-    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Empty) → ExtremallyDisconnected Empty := by
-      intro h1
-      exact (inferInstance : ExtremallyDisconnected Empty)
-    have v_extremally_disconnected : ExtremallyDisconnected Empty := (i_2 v_discrete)
-    have i_3 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
       intro h1
       exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_discrete)
-    have i_4 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_4 v_discrete)
+    have i_5 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
       intro h1
       exact (inferInstance : T2Space Empty)
-    have v_t2 : T2Space Empty := (i_4 v_metrizable)
-    have i_5 : (ExtremallyDisconnected Empty) → (T2Space Empty) → TopologyByExample.SequentiallyDiscreteSpace Empty := by
-      intro h1 h2
-      exact (TopologyByExample.SequentiallyDiscreteSpace.of_extremallyDisconnected : TopologyByExample.SequentiallyDiscreteSpace Empty)
-    have v_sequentially_discrete : TopologyByExample.SequentiallyDiscreteSpace Empty := (i_5 v_extremally_disconnected v_t2)
-    have i_6 : (TopologyByExample.SequentiallyDiscreteSpace Empty) → TopologyByExample.TotallyPathDisconnectedSpace Empty := by
+    have v_t2 : T2Space Empty := (i_5 v_metrizable)
+    have i_6 : (T2Space Empty) → T1Space Empty := by
       intro h1
-      exact (TopologyByExample.SequentiallyDiscreteSpace.totallyPathDisconnectedSpace : TopologyByExample.TotallyPathDisconnectedSpace Empty)
-    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Empty := (i_6 v_sequentially_discrete)
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_6 v_t2)
+    have i_7 : (Countable Empty) → (T1Space Empty) → TopologyByExample.TotallyPathDisconnectedSpace Empty := by
+      intro h1 h2
+      exact (inferInstance : TopologyByExample.TotallyPathDisconnectedSpace Empty)
+    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Empty := (i_7 v_countable v_t1)
     exact v_totally_path_disconnected
   have s2 : TopologyByExample.TotallyPathDisconnectedSpace Unit := by
     have v_subsingleton : Subsingleton Unit := inferInstance
-    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+    have i_1 : (Subsingleton Unit) → Finite Unit := by
+      intro h1
+      exact (inferInstance : Finite Unit)
+    have v_finite : Finite Unit := (i_1 v_subsingleton)
+    have i_2 : (Finite Unit) → Countable Unit := by
+      intro h1
+      exact (inferInstance : Countable Unit)
+    have v_countable : Countable Unit := (i_2 v_finite)
+    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
       exact (inferInstance : DiscreteTopology Unit)
-    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
-    have i_2 : (DiscreteTopology Unit) → ExtremallyDisconnected Unit := by
-      intro h1
-      exact (inferInstance : ExtremallyDisconnected Unit)
-    have v_extremally_disconnected : ExtremallyDisconnected Unit := (i_2 v_discrete)
-    have i_3 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
       intro h1
       exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
-    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_3 v_discrete)
-    have i_4 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_4 v_discrete)
+    have i_5 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
       intro h1
       exact (inferInstance : T2Space Unit)
-    have v_t2 : T2Space Unit := (i_4 v_metrizable)
-    have i_5 : (ExtremallyDisconnected Unit) → (T2Space Unit) → TopologyByExample.SequentiallyDiscreteSpace Unit := by
-      intro h1 h2
-      exact (TopologyByExample.SequentiallyDiscreteSpace.of_extremallyDisconnected : TopologyByExample.SequentiallyDiscreteSpace Unit)
-    have v_sequentially_discrete : TopologyByExample.SequentiallyDiscreteSpace Unit := (i_5 v_extremally_disconnected v_t2)
-    have i_6 : (TopologyByExample.SequentiallyDiscreteSpace Unit) → TopologyByExample.TotallyPathDisconnectedSpace Unit := by
+    have v_t2 : T2Space Unit := (i_5 v_metrizable)
+    have i_6 : (T2Space Unit) → T1Space Unit := by
       intro h1
-      exact (TopologyByExample.SequentiallyDiscreteSpace.totallyPathDisconnectedSpace : TopologyByExample.TotallyPathDisconnectedSpace Unit)
-    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Unit := (i_6 v_sequentially_discrete)
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_6 v_t2)
+    have i_7 : (Countable Unit) → (T1Space Unit) → TopologyByExample.TotallyPathDisconnectedSpace Unit := by
+      intro h1 h2
+      exact (inferInstance : TopologyByExample.TotallyPathDisconnectedSpace Unit)
+    have v_totally_path_disconnected : TopologyByExample.TotallyPathDisconnectedSpace Unit := (i_7 v_countable v_t1)
     exact v_totally_path_disconnected
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.totallyPathDisconnectedSpace_iff h.some).2 s1
@@ -9494,6 +9505,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DeletedDieudonnePlank) 
 -- deleted-dieudonne-plank: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.DeletedDieudonnePlank :=
     TopologyByExample.DeletedDieudonnePlank.zeroDimensionalSpace
+-- deleted-integer: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DeletedIntegerContinuum.Space = Cardinal.continuum :=
+    TopologyByExample.DeletedIntegerContinuum.cardinality_continuum
 -- deleted-radius: baire = true
 example : BaireSpace TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.baireSpace
@@ -11873,6 +11887,9 @@ assert_standard_axioms TopologyByExample.DeletedDiameter.continuous_line
 -- Result deleted-diameter/horizontal-lines-closed-discrete: Every horizontal line is closed, discrete and of cardinality continuum
 noncomputable example := @TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_horizontalLine
 assert_standard_axioms TopologyByExample.DeletedDiameter.isClosed_isDiscrete_mk_horizontalLine
+-- Result deleted-integer/deleted-integer-presentation: The deleted integer presentation
+noncomputable example := @TopologyByExample.DeletedIntegerContinuum.presentationHomeomorph
+assert_standard_axioms TopologyByExample.DeletedIntegerContinuum.presentationHomeomorph
 -- Result deleted-radius/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.DeletedRadius.continuous_toPlane
 assert_standard_axioms TopologyByExample.DeletedRadius.continuous_toPlane

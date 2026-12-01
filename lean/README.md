@@ -894,6 +894,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/NestedIntervalContinuum.lean`: the classical interval
   presentation, its product homeomorphism, and continuum cardinality.
 
+- `TopologyByExample/Spaces/DeletedIntegerContinuum.lean`: the deleted-integer
+  presentation, product homeomorphism and continuum cardinality.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

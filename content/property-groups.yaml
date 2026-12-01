@@ -12,7 +12,7 @@
 - id: further-countability
   diagram: countability-and-compactness
   name: Further countability properties
-  properties: [countable-chain-condition]
+  properties: [countable-chain-condition, countable]
 - id: further-compactness
   diagram: countability-and-compactness
   name: Further compactness and covering properties

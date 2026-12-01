@@ -134,6 +134,16 @@ these source issues are resolved, rather than pinning an incorrect source identi
 Cardinality bounds are integrated, and the nested-interval continuum source
 representative is now a separate row; its countable model remains available.
 
+## Countability promoted
+
+The deleted-integer space is now separately represented by discrete naturals times
+indiscrete reals, with a proved homeomorphism to the integer-block presentation.
+Book 7/S000006 moved from odd-even; book 6/S000005 remain on the countable model.
+The generic indiscrete source mark is explained in three pinned differences.
+Countability is now main: all 191 rows have verified values. Content validation
+and generated Lean checks pass with 45 main properties, 8,590 Lean cells and the
+five pre-existing open cells. This supersedes the promotion blocker above.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

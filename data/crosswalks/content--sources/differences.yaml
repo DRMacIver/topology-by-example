@@ -218,3 +218,39 @@
   theirs: "steen-seebach-2e#81 says false, we say true"
   note: >-
     A book error in the charts: the text of Example 81 says the space is semiregular, and it is. For each point $p$ and small $\varepsilon$, the interior of the closure of the basic neighbourhood of radius $\varepsilon/2$ lies within the basic neighbourhood of radius $\varepsilon$, so the regular open sets form a base. π-Base (S000073) agrees. Verified in Lean (SimplifiedArensSquare.instSemiregularSpace).
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-naturals/countable
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter,
+    rather than a false claim about a fixed space in the source.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-pair/countable
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter,
+    rather than a false claim about a fixed space in the source.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-three/countable
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 describes the indiscrete topology on any set with at least two points.
+    Its chart marks countability inapplicable because the underlying cardinality is
+    unspecified. This member has a countable underlying set. The comparison treats
+    an inapplicable mark as false; the difference concerns the chosen parameter,
+    rather than a false claim about a fixed space in the source.

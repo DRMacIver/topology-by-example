@@ -1,7 +1,7 @@
 ---
 name: Countable
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: countable
   pi-base: P000057

@@ -6,9 +6,9 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 186 spaces after splitting the indiscrete source
-representatives; 44 main and 29 secondary properties, with arc, dispersion and
-cardinality theory integrated. The historical checkpoint below predates this work.
+Full-inventory work in progress: 191 spaces after splitting source representatives;
+45 main and 33 secondary properties. Countability is now main and settled on every
+row; all remaining chart definitions and their initial theory are integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
 The authoritative counts come from the tools, not from this file:
