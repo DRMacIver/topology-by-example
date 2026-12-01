@@ -305,3 +305,5 @@ public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
+public import TopologyByExample.Theorems.ConnectedCardinality
+public import TopologyByExample.Theorems.ExactCardinalityTransfers

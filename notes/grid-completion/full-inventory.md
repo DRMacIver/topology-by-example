@@ -411,6 +411,15 @@ tail rules out metacompactness of the open long ray. The three parcels settle
 19 additional cells. Independent review, generated Lean, content validation and
 all 22 content tests pass.
 
+## Connectedness bounds and exact cardinality transfers
+
+Connected spaces smaller than continuum have only constant continuous real-valued
+functions. Together with finite-sum, finite-product and one-point-construction
+cardinality rules, this settles 71 additional cells. Fifteen now-derived direct
+continuum-cardinality records were removed and their links redirected to the
+applicable general results. Independent mathematical and prose review, generated
+Lean, content validation and all 22 content tests pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

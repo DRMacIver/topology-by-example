@@ -29,4 +29,4 @@ It is [homeomorphic](results/interval-description.md) to $(0,1)$ with the topolo
 
 ## Description
 
-The factor $Y$ has [cardinality $\mathfrak{c}$](../indiscrete-reals/cardinality-c.md), and the product also has [cardinality $\mathfrak{c}$](cardinality-c.md). The [countable product model](../nested-interval/index.md) instead uses a two-point indiscrete factor.
+The factor $Y$ has [cardinality $\mathfrak{c}$](../indiscrete-reals/cardinality-c.md), and the product also has [cardinality $\mathfrak{c}$](../../theorems/product-cardinality-c-right-smaller-other.md). The [countable product model](../nested-interval/index.md) instead uses a two-point indiscrete factor.

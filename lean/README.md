@@ -1033,3 +1033,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   G-delta sets and closed discrete remainders, with applications.
 - `TopologyByExample/Theorems/OpenLongRayMetacompact.lean`: a closed tail obstructs
   metacompactness of the open long ray.
+- `TopologyByExample/Theorems/ConnectedCardinality.lean`: connected spaces smaller
+  than continuum have only constant continuous real-valued functions.
+- `TopologyByExample/Theorems/ExactCardinalityTransfers.lean`: exact-continuum and
+  smaller-than-continuum cardinalities under finite sums, products and extensions.
