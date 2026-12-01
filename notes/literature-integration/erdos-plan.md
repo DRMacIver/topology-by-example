@@ -68,6 +68,32 @@ coordinate-restricted space, the codomain is its ordinary topological product,
 both inverse identities are proved, and no product-topology assumption on the
 ambient sequence space is used. This discharges the source's square claim.
 
+## Dimension proof infrastructure
+
+`Wip/ErdosMonotone.lean` proves that nonnegative, coordinatewise increasing,
+norm-bounded sequences in real ℓ² converge in norm. The coordinate supremum is
+in ℓ² by the bounded-pointwise-limit theorem; dominated convergence for squared
+coordinate differences gives norm convergence. It also proves that coordinates
+of any ℓ² sequence tend to zero, and that single-coordinate perturbations whose
+amplitudes tend to zero converge to the zero vector.
+
+`Wip/ErdosBoundaryStep.lean` defines insertion of a positive reciprocal at a zero
+coordinate. These insertions converge back to the original vector as the
+denominator tends to infinity. Thus an open neighbourhood admits an insertion.
+For an open set contained in the norm unit ball, the least successful denominator
+is greater than one, and the next larger reciprocal lies outside the set.
+Both modules pass warning-free builds, environment lint and standard-axiom checks.
+These are supporting results, not a proof of non-zero-dimensionality yet.
+
+The planned lower-bound argument starts at the zero vector in a hypothetical
+clopen neighbourhood contained in the unit ball and fills successive zero
+coordinates using the proved step. The increasing bounded sequence has a norm
+limit. Minimality gives points outside the neighbourhood differing in one
+coordinate; their distances to the inside points must be shown to tend to zero.
+The two limits then contradict clopenness. Using the unit-ball bound explicitly
+avoids relying on an unproved numerical inference from the paper's diameter
+formulation. The upper dimension bound remains a separate obligation.
+
 ## Remaining requirements
 
 1. The closure identification is complete; retain its exact definition when
