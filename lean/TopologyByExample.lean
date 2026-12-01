@@ -368,3 +368,4 @@ public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+public import TopologyByExample.Theorems.PathDispersion

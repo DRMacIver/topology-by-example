@@ -1124,3 +1124,5 @@ arc connectedness of indiscrete locally arc-connected spaces.
   and conditional comparisons with the continuum.
 - `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
   a power set of real numbers indexing its origins.
+
+`Theorems/PathDispersion.lean` proves the specialization dichotomy at a dispersion point in a path-connected space.

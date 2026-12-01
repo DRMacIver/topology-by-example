@@ -346,5 +346,32 @@ source-supported inventory: only the recipes yielding the 18 additional verified
 patterns were retained. The depth-one search takes 41,161 evaluations and retains
 5,855 witnesses, without reaching a fixed point or hitting its cap.
 
+## Path-connected spaces with dispersion points
+
+`PathDispersion.lean` proves the specialization dichotomy at a dispersion point
+of a path-connected space. Each point is comparable with the dispersion point:
+otherwise its singleton is closed and a path fibre is also open, contradicting
+connectedness of the interval. Transitivity and the two-point bound on other
+singleton closures then give either a dense dispersion point or one whose only
+open neighbourhood is the whole space. The statement is attributed to David Gao's
+checked answer; the formal proof uses a clopen fibre instead of a first hitting time.
+
+The canonical consequence says that failure of local path connectedness forces
+ultraconnectedness. Existing implications then give normality and compactness,
+settling eight canonical candidates. Independent review approved the mathematics;
+the exposition explicitly identifies the space, links dispersion points, and
+states that the clopen fibre contains zero and misses one.
+
+Canonical candidates are now 1,223, versus 1,099 combined-source candidates.
+Witness coverage remains 259 verified patterns including saved recipes (89 named)
+and 287 source-supported (96 named). The 124 source-only exclusions now concern
+Hausdorff path-to-arc extraction and its local consequence, and the complete
+metrizability/zero dimensionality of scattered metrizable spaces. These remain
+formalization tasks, not recorded open questions.
+
+The full Lean build with `--wfail`, content validation and 29 content/inventory
+tests pass. Main advanced to `fe3bba8`, settling further covering values; integrate
+that commit at this parcel boundary.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

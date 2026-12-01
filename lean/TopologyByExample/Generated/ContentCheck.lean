@@ -305,6 +305,7 @@ public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
@@ -6159,10 +6160,17 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [RegularSpace X] 
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     NormalSpace X :=
     TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space
+-- path-connected-dispersion-point-dichotomy: Neighbourhood dichotomy at a dispersion point
+noncomputable example := @TopologyByExample.dispersion_specialization_dichotomy
+assert_standard_axioms TopologyByExample.dispersion_specialization_dichotomy
 -- path-connected-implies-connected: Path connected spaces are connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     PreconnectedSpace X :=
     inferInstance
+-- path-dispersion-not-locally-path-connected-implies-ultraconnected: Path-connected spaces with dispersion points and no local path connectedness are ultraconnected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
+    TopologyByExample.UltraconnectedSpace X :=
+    TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
 -- perfectly-normal-iff-normal-closed-g-delta: A space is perfectly normal iff it is normal and its closed sets are $G_\delta$ sets
 noncomputable example := @TopologyByExample.perfectlyNormalSpace_iff
 assert_standard_axioms TopologyByExample.perfectlyNormalSpace_iff

@@ -340,3 +340,16 @@
     Answer of 25 November, with clarification of the open-separation argument
     in the comments. Gives T₀ separation for biconnected spaces with at least
     four points; used here for the infinite-space consequence.
+
+- id: gao-path-dispersion
+  kind: reference
+  authors: [David Gao]
+  title: "Answer to: Is a path-connected space with a dispersion point necessarily contractible?"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange
+  isbn: null
+  url: https://math.stackexchange.com/questions/4993007/is-a-path-connected-space-with-a-dispersion-point-necessarily-contractible
+  notes: >-
+    Answer of 2 November. Establishes the neighbourhood dichotomy at a
+    dispersion point; the formal proof here uses a clopen path fibre.
