@@ -55,9 +55,9 @@ operator arities before counting witnesses. The refreshed frontier has no
 unresolved pairs, 219 canonical unresolved triples and 184 when the searched
 source evidence is included. A Lean-checked sparse candidate-cover framework
 is in place, and its concrete encoded-theory certificate passes the kernel.
-The latest main integration raises verified coverage to 365 patterns. Linking the
-certificate to topological declarations and the publication interface remain
-in progress. The study remains incomplete.
+The latest main integration raises verified coverage to 365 patterns. The generated
+certificate now proves coverage for actual topological spaces in Lean. Witness
+certification and the publication interface remain in progress. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

@@ -1,7 +1,8 @@
 """Generate a chunked Lean certificate covering a study's canonical SAT projections.
 
-The exported theorem assumes the encoded clauses. It does not yet connect them
-with topology, certify witnesses, or assert that unresolved rows are realizable.
+By default the exported theorem assumes the encoded clauses. --topology proves
+those clauses from canonical topology declarations. Neither mode certifies
+witnesses or asserts that unresolved rows are realizable.
 """
 
 from __future__ import annotations
@@ -15,7 +16,17 @@ import yaml
 from pysat.solvers import Solver
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from topology_by_example.content import load_content, induced_implications
+from topology_by_example.content import (
+    load_content,
+    induced_implications,
+    induced_clauses,
+)
+from topology_by_example.content_lean import (
+    _implication,
+    _induced,
+    _expr,
+    hand_written_modules,
+)
 from topology_by_example.frontier import Theory
 
 
@@ -233,6 +244,100 @@ def canonical_certificate(content, properties, *, node_limit=300000):
         theory.close()
 
 
+def render_topology(c, d):
+    """Connect canonical implication proofs to the encoded Boolean clauses."""
+    ts = [
+        t
+        for t in list(c.theorems.values()) + induced_implications(c, ())
+        if t.kind == "implication" and t.status == "lean" and not t.axioms
+    ]
+    ics = {(x.characterisation, x.property, x.value): x for x in induced_clauses(c)}
+
+    def balanced(xs, off=0):
+        if len(xs) == 1:
+            return xs[0]
+        h = len(xs) // 2
+        return f"(if i.val < {off + h} then {balanced(xs[:h], off)} else {balanced(xs[h:], off + h)})"
+
+    def prop(v):
+        return c.conditions[v[1:]].lean if v.startswith("?") else _expr(c, v, "X")
+
+    s = "universe u\nopen Set Filter Topology Cardinal\n"
+    s += "".join(f"-- Coordinate {i}: {v}\n" for i, v in enumerate(d["variables"]))
+    s += (
+        f"def proposition (X : Type u) [TopologicalSpace X] (i : Fin {len(d['variables'])}) : Prop := "
+        + balanced([f"({prop(v)})" for v in d["variables"]])
+        + "\n"
+    )
+    s += f"noncomputable def topologyRow (X : Type u) [TopologicalSpace X] : Row {len(d['variables'])} := fun i ↦ @decide (proposition X i) (Classical.propDecidable _)\n"
+    fin = lambda i: f"⟨{i}, by decide⟩"
+    for j, origin in enumerate(d["origins"]):
+        if origin.startswith("condition:"):
+            _, cid, p = origin.split(":")
+            cond = c.conditions[cid]
+            v = d["clauses"][j][0] < 0
+            if (p, v) not in cond.implied_by:
+                raise ValueError(
+                    f"condition origin does not match its literal: {origin}"
+                )
+            hyp = _expr(c, p, "X")
+            hyp = f"({hyp})" if v else f"¬({hyp})"
+            lines = [
+                f"theorem rule{j} (X : Type u) [TopologicalSpace X] : ({hyp}) → ({cond.lean}) :=",
+                f"  {cond.implied_by_proof}",
+            ]
+        else:
+            t = ts[j]
+            assert t.id == origin
+            lines = (
+                _implication(c, t)
+                if t.induced_by is None
+                else _induced(c, ics[(t.induced_by, *t.conclusion)])
+            )
+            lines[0] = lines[0].replace("example ", f"theorem rule{j} ", 1)
+        s += "\n".join(lines) + "\n"
+        terms = [
+            f"({prop(d['variables'][abs(l) - 1])})"
+            if l > 0
+            else f"¬({prop(d['variables'][abs(l) - 1])})"
+            for l in d["clauses"][j]
+        ]
+        s += f"theorem clause{j} (X : Type u) [TopologicalSpace X] : {' ∨ '.join(terms) or 'False'} := by\n  classical\n  by_contra hn\n"
+        for ix, term in enumerate(terms):
+            path = "hn"
+            for _ in range(ix):
+                path = f"(not_or.mp {path}).2"
+            if ix < len(terms) - 1:
+                path = f"(not_or.mp {path}).1"
+            s += f"  have hn{ix} : ¬({term}) := {path}\n"
+        if origin.startswith("condition:"):
+            args = [0]
+            ci = 1
+        else:
+            args = list(range(len(t.hypotheses))) + list(
+                range(len(t.hypotheses) + (t.conclusion is not None), len(terms))
+            )
+            ci = len(t.hypotheses) if t.conclusion is not None else None
+        proof = f"@rule{j} X ‹TopologicalSpace X›"
+        for ix in args:
+            proof += " " + (
+                f"(not_not.mp hn{ix})" if d["clauses"][j][ix] < 0 else f"hn{ix}"
+            )
+        s += f"  exact " + (f"hn{ci} ({proof})" if ci is not None else proof) + "\n"
+        cl = (
+            "["
+            + ", ".join(
+                f"({fin(abs(l) - 1)}, {str(l > 0).lower()})" for l in d["clauses"][j]
+            )
+            + "]"
+        )
+        s += f"theorem satisfies{j} (X : Type u) [TopologicalSpace X] : Satisfies {cl} (topologyRow X) := by\n  classical\n  simpa [Satisfies, topologyRow, proposition] using clause{j} X\n"
+    s += "theorem topology_satisfies (X : Type u) [TopologicalSpace X] : ∀ i, Satisfies (clauses i) (topologyRow X) := by\n  intro i\n  fin_cases i\n"
+    s += "".join(f"  · exact satisfies{j} X\n" for j in range(len(d["clauses"])))
+    s += "theorem topology_coverage (X : Type u) [TopologicalSpace X] : ∃ j, (fun i ↦ topologyRow X (projection i)) = candidates j :=\n  coverage (topologyRow X) (topology_satisfies X)\n"
+    return s
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -240,13 +345,37 @@ def main():
         "--output", type=Path, required=True, help="Generated Lean file"
     )
     parser.add_argument("--json-output", type=Path)
+    parser.add_argument(
+        "--topology",
+        action="store_true",
+        help="Also prove clause validity for topological spaces",
+    )
     parser.add_argument("--node-limit", type=int, default=300000)
     args = parser.parse_args()
     spec = yaml.safe_load(args.spec.read_text())
+    content = load_content()
     data = canonical_certificate(
-        load_content(), spec["properties"], node_limit=args.node_limit
+        content, spec["properties"], node_limit=args.node_limit
     )
     lean = render(data)
+    if args.topology:
+        imports = (
+            "import Mathlib\nimport TopologyByExample.Crosswalk.AssertDecl\n"
+            + "\n".join("import " + m for m in hand_written_modules())
+        )
+        lean = lean.replace(
+            "import TopologyByExample.Slices.Sparse",
+            imports + "\nimport TopologyByExample.Slices.Sparse",
+        )
+        lean = lean.replace(
+            "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\nis an assumption; this file does not assert topological realizability.",
+            "Generated candidate coverage for every topological space, using canonical\nimplication proofs. Candidate realizability is not asserted.",
+        )
+        lean = lean.replace(
+            "end SparseStudyCertificate\n",
+            render_topology(content, data)
+            + "assert_standard_axioms topology_coverage\nend SparseStudyCertificate\n",
+        )
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(lean)
     if args.json_output:

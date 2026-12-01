@@ -72,3 +72,26 @@ def test_render_has_no_external_table_dependency():
     assert "Certificate.covers" in source
     assert "decide +kernel" in source
     assert "Prototype" not in source
+
+
+def test_condition_polarity_is_not_lost_in_shared_origin():
+    from copy import copy
+    from dataclasses import replace
+    from topology_by_example.content import load_content
+
+    content = copy(load_content())
+    content.conditions = dict(content.conditions)
+    condition = content.conditions["nonempty"]
+    content.conditions["nonempty"] = replace(
+        condition, implied_by=(("t0", True), ("t0", False))
+    )
+    data = dict(
+        variables=["t0", "?nonempty"],
+        clauses=[[-1, 2], [1, 2]],
+        origins=["condition:nonempty:t0"] * 2,
+    )
+    rendered = module.render_topology(content, data)
+    assert "theorem rule0 (X : Type u) [TopologicalSpace X] : ((T0Space X))" in rendered
+    assert (
+        "theorem rule1 (X : Type u) [TopologicalSpace X] : (¬(T0Space X))" in rendered
+    )

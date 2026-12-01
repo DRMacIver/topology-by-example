@@ -112,8 +112,11 @@ tree are generated together from the same payload. Balanced lookup trees and
 small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
 Run the generated file with `lake env lean` from `lean/`.
 
-The coverage theorem assumes the encoded clauses. It does not yet prove those
-clauses from topology, certify witnesses, or classify remaining candidates.
+The default coverage theorem assumes the encoded clauses. `--topology` additionally
+emits named proofs from the canonical declarations, derives the signed clauses,
+and connects them to the Boolean row of the actual property expressions. It
+then applies coverage to that row. This does not certify witnesses or classify
+remaining candidates.
 Outputs belong under `work/` until that integration is implemented. The current
 renderer requires nonempty variable, clause, coordinate and candidate tables;
 the pure builder also handles contradictory theories. A node limit raises an

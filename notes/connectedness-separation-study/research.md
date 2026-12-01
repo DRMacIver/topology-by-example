@@ -857,5 +857,45 @@ clause-negation elimination throughout; it is in progress.
 Characterisation-induced clauses share theorem IDs, so bridge generation must
 also match their individual conclusions, not collapse them into an ID-keyed map.
 
+## Clause validity for actual topological spaces
+
+All 438 scratch clause proofs now pass Lean, including their identification
+with `Satisfies` for the Boolean row formed by deciding the actual property
+expressions. Explicit application of each named implication avoids premature
+instance synthesis; classical clause-negation elimination avoids propositional
+automation failures on existential predicates. The bridge handles ordinary
+implications, characterisation-induced implications and condition implications.
+
+`tools/study_certificate.py --topology` now generates that bridge together with
+the candidate certificate and a final `topology_coverage` theorem. The combined
+file is being checked and independent generator review is pending. This mode
+has not yet been promoted as a library theorem. Witness certification, the
+unresolved patterns and publication remain unfinished.
+
+## Topological candidate coverage checked
+
+The combined generated `topology_coverage` theorem has passed Lean: for every
+carrier in any universe and every topology, its 28-coordinate study pattern
+is one of the 1,206 candidates. Independent review reconstructed all 438 clauses
+(274 direct, 69 characterisation-induced and 95 condition clauses), matched
+their actual proposition expressions and checked the ordered projection.
+This is now a topological coverage result, not merely conditional CNF coverage.
+It still does not assert that every candidate is realisable.
+
+Review found a general generator defect outside the current dataset: two
+condition implications for the same property with opposite signs shared an
+origin, and lookup discarded the sign. The renderer now derives polarity from
+the encoded literal and validates it against the condition's premises. A new
+regression covers both signs; all four certificate tests pass. The current
+generated proof statements are unchanged by the fix. The generated header now
+distinguishes conditional CNF coverage from topology coverage. An additional
+run enforces `assert_standard_axioms topology_coverage`; it is in progress.
+
+Witness reconstruction through the existing `ConditionalProof` engine succeeds
+for one recipe for each of the 365 verified patterns, after registering recipe
+nodes only in a scratch content view. This is proof generation, not yet a
+Lean-verified lower bound: the first three generated proofs are being checked.
+All scratch scripts and generated files remain under `work/`.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
