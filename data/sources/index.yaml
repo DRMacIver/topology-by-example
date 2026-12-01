@@ -534,3 +534,15 @@
   publisher: North-Holland
   url: https://webhomes.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf
   notes: Example 1.4.7 and Problem 1.4.B(b) were checked directly. They motivate the norm-graph extension; the construction here uses dyadic Erdős space and a product of coordinate spaces instead of a planar embedding.
+- id: van-douwen-1993-normal-products
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: The product of two normal initially κ-compact spaces
+  year: 1993
+  journal: Transactions of the American Mathematical Society
+  volume: 336
+  number: 2
+  pages: 509–521
+  doi: 10.1090/S0002-9947-1993-1022170-8
+  url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
+  notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.

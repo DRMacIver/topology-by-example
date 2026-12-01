@@ -70,7 +70,7 @@
 - id: ultrafilters
   name: Ultrafilter spaces
   spaces: [single-ultrafilter, free-ultrafilter-topology, strong-ultrafilter, stone-cech-naturals,
-           katetov-subspace]
+           katetov-subspace, novak-space]
 - id: compactifications
   name: Compactifications
   spaces: [opc-rationals, opc-rationals-square, rational-sequence-compactification]

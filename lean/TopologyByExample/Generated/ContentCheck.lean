@@ -203,6 +203,16 @@ public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
 public import TopologyByExample.Spaces.NonUrysohnMinimal
+public import TopologyByExample.Spaces.NovakAccumulation
+public import TopologyByExample.Spaces.NovakCompactSets
+public import TopologyByExample.Spaces.NovakCompleteNormal
+public import TopologyByExample.Spaces.NovakInvolution
+public import TopologyByExample.Spaces.NovakNormalCH
+public import TopologyByExample.Spaces.NovakNormalReduction
+public import TopologyByExample.Spaces.NovakProperties
+public import TopologyByExample.Spaces.NovakScattered
+public import TopologyByExample.Spaces.NovakSpace
+public import TopologyByExample.Spaces.NovakSquare
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -293,6 +303,7 @@ public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -434,6 +445,9 @@ public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NormInfinityEmbedding
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
+public import TopologyByExample.Theorems.NovakDisjointSupports
+public import TopologyByExample.Theorems.NovakRecursion
+public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -513,6 +527,10 @@ public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StoneCechButterflyCH
+public import TopologyByExample.Theorems.StoneCechButterflyRecursion
+public import TopologyByExample.Theorems.StoneCechButterflyStep
+public import TopologyByExample.Theorems.StoneCechRemainder
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
@@ -2002,6 +2020,8 @@ noncomputable example : TopologicalSpace TopologyByExample.NestedRectangles := i
 noncomputable example : TopologicalSpace TopologyByExample.Niemytzki := inferInstance
 -- non-urysohn-space
 noncomputable example : TopologicalSpace TopologyByExample.NonUrysohn := inferInstance
+-- novak-space
+noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
 -- odd-even
 noncomputable example : TopologicalSpace (ℕ × WithTopology Bool ⊤) := inferInstance
 -- omega-one
@@ -4786,6 +4806,9 @@ assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- bounded-countable-sets-sequentially-compact-order: A first countable space with a linear order whose closed intervals are compact and whose countable sets are bounded is sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
 assert_standard_axioms TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
+-- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
+noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
+assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
 -- cardinality-c-implies-cardinality-at-most-2-to-c: Every space of cardinality $\mathfrak{c}$ has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X = Cardinal.continuum) :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
@@ -7356,6 +7379,9 @@ assert_standard_axioms TopologyByExample.arcJoined_of_specializing_endpoints
 -- star-convex-implies-arc-connected: Star-convex sets are arc connected
 noncomputable example := @TopologyByExample.arcConnectedSpace_of_starConvex
 assert_standard_axioms TopologyByExample.arcConnectedSpace_of_starConvex
+-- stone-cech-butterfly-under-ch: Butterfly wings in the Stone–Čech remainder under CH
+noncomputable example := @TopologyByExample.StoneCechRemainder.exists_butterfly_of_ch
+assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_butterfly_of_ch
 -- strictly-increasing-continuous-embedding: A continuous strictly increasing map between linearly ordered spaces is an embedding
 noncomputable example := @TopologyByExample.isInducing_of_strictMono_of_continuous
 assert_standard_axioms TopologyByExample.isInducing_of_strictMono_of_continuous
@@ -13442,6 +13468,48 @@ example : T2Space TopologyByExample.NonUrysohn :=
 -- non-urysohn-space: urysohn = false
 example : ¬(T25Space TopologyByExample.NonUrysohn) :=
     TopologyByExample.NonUrysohn.not_t25Space
+-- novak-space: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.NovakSpace.Carrier ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.NovakSpace.cardinalityAtMostTwoToContinuum
+-- novak-space: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.NovakSpace.Carrier = Cardinal.continuum) :=
+    TopologyByExample.NovakSpace.not_cardinalityContinuum
+-- novak-space: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.NovakSpace.Carrier < Cardinal.continuum) :=
+    TopologyByExample.NovakSpace.not_cardinalityLessThanContinuum
+-- novak-space: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_completelyNormalSpace
+-- novak-space: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
+-- novak-space: countably-compact = true
+example : CountablyCompactSpace TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
+-- novak-space: extremally-disconnected = true
+example : ExtremallyDisconnected TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.NovakSpace.extremallyDisconnected
+-- novak-space: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.NovakSpace.hasIsolatedPoint
+-- novak-space: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_scatteredSpace
+-- novak-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.NovakSpace.Carrier :=
+    TopologyByExample.NovakSpace.separableSpace
+-- novak-space: sequentially-compact = false
+example : ¬(SeqCompactSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_seqCompactSpace
+-- novak-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_sigmaCompactSpace
+-- novak-space: t2 = true
+example : T2Space TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
+-- novak-space: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NovakSpace.Carrier) :=
+    TopologyByExample.NovakSpace.not_weaklyLocallyCompactSpace
 -- odd-even: countable = true
 example : Countable (ℕ × WithTopology Bool ⊤) :=
     inferInstance
@@ -16037,6 +16105,24 @@ assert_standard_axioms TopologyByExample.MinimalHausdorff.homeomorph
 -- Result non-urysohn-space/minimal-hausdorff: Minimality of the Hausdorff topology
 noncomputable example := @TopologyByExample.NonUrysohn.minimal_hausdorff
 assert_standard_axioms TopologyByExample.NonUrysohn.minimal_hausdorff
+-- Result novak-space/cardinality: Cardinality of Novak’s space
+noncomputable example := @TopologyByExample.NovakSpace.cardinal_carrier
+assert_standard_axioms TopologyByExample.NovakSpace.cardinal_carrier
+-- Result novak-space/compact-subsets: Compact subsets are finite
+noncomputable example := @TopologyByExample.NovakSpace.finite_of_isCompact
+assert_standard_axioms TopologyByExample.NovakSpace.finite_of_isCompact
+-- Result novak-space/discrete-subspace: A discrete subspace of cardinality continuum
+noncomputable example := @TopologyByExample.NovakSpace.exists_discrete_continuum
+assert_standard_axioms TopologyByExample.NovakSpace.exists_discrete_continuum
+-- Result novak-space/not-normal-under-ch: Nonnormality under the continuum hypothesis
+noncomputable example := @TopologyByExample.NovakSpace.not_normalSpace_of_ch
+assert_standard_axioms TopologyByExample.NovakSpace.not_normalSpace_of_ch
+-- Result novak-space/selection: Size of the eligible sets
+noncomputable example := @TopologyByExample.NovakAccumulation.cardinal_eligible
+assert_standard_axioms TopologyByExample.NovakAccumulation.cardinal_eligible
+-- Result novak-space/square: The square is not countably compact
+noncomputable example := @TopologyByExample.NovakSpace.not_countablyCompactSpace_square
+assert_standard_axioms TopologyByExample.NovakSpace.not_countablyCompactSpace_square
 -- Result odd-even/pairs: The partition topology of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_oddEvenTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_oddEvenTopology
@@ -16880,6 +16966,9 @@ example : Nonempty TopologyByExample.Niemytzki :=
 -- Condition nonempty of non-urysohn-space
 example : Nonempty TopologyByExample.NonUrysohn :=
     ⟨TopologyByExample.NonUrysohn.pole false⟩
+-- Condition nonempty of novak-space
+example : Nonempty TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
 -- Condition nonempty of omega-one
 example : Nonempty TopologyByExample.OmegaOne :=
     inferInstance

@@ -415,8 +415,9 @@ success; no canonical result or source layer was changed.
 - 109 is integrated, with 50 unconditional values and seven explained
   questions, plus the CH paracompactness result. All local checkpoint checks
   passed; checkpoint `4621621` is published with passing Checks and Pages.
-- 112: Novak space; the source recursion needs particular care about singular
-  cardinality. The pinned π-Base description flags the book’s regularity assumption.
+- 112: Novak space is integrated locally with 56 unconditional properties and
+  a CH nonnormality theorem. The remaining ZFC normality question records the
+  search limits explicitly; all local checkpoint checks passed, publication pending.
 - 124: Bernstein’s connected set is integrated locally with all 57 properties
   for an explicitly specified first-category representative of the source
   recursion. All local checkpoint checks passed; see the integration
@@ -459,6 +460,31 @@ build. Checkpoint `4621621` is pushed to main. Checks 46703518362 and Pages
 46703518301 both passed. Subsequent Bernstein proof work remains in Wip and
 is recorded in `staging/theory/bernstein-connected/research.md`.
 
+## Novak: recursion started
+
+The source construction on printed pp. 134–135 has been checked against page
+images. The first Wip module proves selection avoiding an involution for any
+infinite cardinal, with no regularity hypothesis. Its endpoint build passes
+with warnings treated as errors. The adjacent-integer involution and the full cardinality of infinite closed
+subsets of beta N are now proved as well (6,634-job endpoint build). The
+countable-removal step, bijective family enumeration and actual carrier are
+now constructed too, with countable compactness and the square obstruction
+verified (6,676-job endpoint build). The full property row and integration
+remain. Compact subsets are now proved finite, and separability, extremal
+disconnectedness and the main compactness obstructions compile in the
+6,838-job endpoint build. The staged row now resolves 56 of 57 main
+properties; only normality remains.
+The normality-to-extension reduction, countable butterfly extension step,
+omega-one recursion and CH neighbourhood enumeration are now proved. The
+resulting two-valued function cannot extend from the selected part, so
+`NovakNormalCH.not_normalSpace_of_ch` proves nonnormality of the actual carrier
+under CH. Two general theorem pages and the conditional result are staged.
+Independent mathematical/prose review passed; the endpoint passed with
+warnings treated as errors (6,960 jobs), as did the real generated scratch
+content check (19,328 jobs). The ZFC normality status audit and canonical
+integration remain; no unconditional value or independence claim is made.
+See `staging/theory/novak-space/research.md`.
+
 ## Bernstein: canonical integration
 
 The explicitly specified first-category representative has all 57 main properties
@@ -475,7 +501,41 @@ differences are unchanged. Full checkpoint verification passed: a clean
 own-library build with warnings treated as errors (19,333 jobs), followed
 serially by environment lint; both generator checks; content validation;
 664 Python tests (one optional local clone check skipped); and the strict
-1,624-page site build. Publication and CI confirmation are next.
+1,624-page site build. Checkpoint `161c648` is published. Checks 46719069926 and Pages
+46719069950 both passed.
+
+## Novak: status audit and canonical integration
+
+The audit read the indexed original text of Section 3, printed p. 512, of
+van Douwen's 1993 paper. It states the CH nonnormality argument for intermediate
+Novak subspaces of beta N and uses the same extension obstruction now proved
+here. The paper's normal examples use a different compactification, so they
+do not settle the status of the actual involution carrier. Targeted searches
+for Novak normality in ZFC and for related dense-subspace extension results
+found no unconditional answer for this carrier. The 1989 dense C-star-embedded
+subspace paper was identified bibliographically, not treated as a normality
+result for Novak's space. Direct PDF retrieval of the 1993 article failed;
+the checked Section 3 text and that access limit are recorded in its new
+bibliographical entry.
+
+The normality cell is now an explicitly recorded question arising here,
+with the bounded search statement and the proved CH negative result. It is
+not labelled independent or claimed to be an established literature problem.
+All eighteen supporting modules have moved into Spaces or Theorems, and the
+space, six results, two general theorems and question page are canonical.
+The source construction, all value and result prose, and the new question
+were reviewed separately against their definitions and declarations. Root
+imports, the module index, the ultrafilter group and generated checks are
+updated. The pi-Base cross-ID remains absent because its partition construction
+has not been identified with this involution construction.
+
+Canonical content validation passes: 247 spaces, 796 theorems, 14,079 main
+cells, 14,064 verified and fifteen explained open cells. The 78 pinned source
+differences are unchanged. Both generator checks pass. The clean own-library
+build passed with warnings treated as errors (19,369 jobs), followed serially
+by environment lint. All 664 Python tests passed (one optional local clone
+check skipped), and the strict site build produced 1,646 pages. Publication
+and confirmation of both GitHub workflows remain.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

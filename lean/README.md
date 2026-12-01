@@ -1352,3 +1352,13 @@ space with a continuous finite-fibre map into a totally disconnected space.
 `Spaces/ErdosNormExtension.lean` adjoins a point to the dyadic Erdős norm graph,
 producing a second-countable, completely metrizable, totally disconnected space
 that is not totally separated and has cardinality continuum.
+- `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
+  Novak construction, countable compactness and its failure in the square,
+  finite compact subsets, the main properties, and nonnormality under CH.
+- `Theorems/NovakRecursion.lean`, `NovakUltrafilterEmbedding.lean` and
+  `NovakDisjointSupports.lean`: cardinal-safe fresh selection, ultrafilter
+  extensions and the cardinality of infinite closed subsets of beta N.
+- `Theorems/StoneCechRemainder.lean`, `StoneCechButterflyStep.lean`,
+  `StoneCechButterflyRecursion.lean`, `StoneCechButterflyCH.lean` and
+  `ButterflyNonextension.lean`: countable support and separation arguments,
+  the omega-one butterfly construction under CH, and its extension obstruction.
