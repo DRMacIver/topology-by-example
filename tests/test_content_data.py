@@ -73,7 +73,7 @@ def test_families_and_their_members(content):
                        "fort-spaces": ["fort-uncountable"],
                        "fortissimo-spaces": ["fortissimo-uncountable", "fortissimo-aleph-one", "fortissimo-aleph-two"],
                        "lines-with-origins": ["line-two-origins", "line-countably-many-origins",
-                                              "line-uncountably-many-origins"],
+                                              "line-uncountably-many-origins", "line-power-set-many-origins"],
                        "particular-point-topologies": ["particular-point-finite", "particular-point-countable",
                                                        "particular-point-uncountable"],
                        "right-order-topologies": ["right-order-reverse-well-ordered", "right-order-naturals",
@@ -85,6 +85,8 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
+        "line-power-set-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
+                                        "cardinality-less-than-c"],
         "line-uncountably-many-origins": ["cardinality-c"],
      'left-ray-omega-plus-one': ['finite'],
      'closed-ray-omega-one': [
@@ -136,6 +138,9 @@ def test_families_and_their_members(content):
          'locally-arc-connected',
      ]}
     expected_witness = {
+        "line-power-set-many-origins": ["alexandrov", "almost-discrete",
+             "cardinality-at-most-2-to-c", "cardinality-c", "cardinality-less-than-c",
+             "countable", "discrete"],
         "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
                                            "cardinality-less-than-c"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
@@ -196,7 +201,8 @@ def test_families_and_their_members(content):
                          'sequentially-compact'],
      # Arc connectedness and nontriviality now refute scatteredness, and hence
      # almost discreteness, for this witness (not for every family parameter).
-     'indiscrete-reals': ['almost-discrete', 'scattered',
+     'indiscrete-reals': ['locally-connected', 'locally-path-connected',
+                          'totally-path-disconnected', 'almost-discrete', 'scattered',
                           'arc-connected', 'locally-arc-connected', 'path-connected', 'anticompact',
                           'biconnected',
                           'cardinality-at-most-2-to-c',
@@ -266,7 +272,7 @@ def test_families_and_their_members(content):
          'totally-separated',
          'urysohn',
      ],
-     'right-order-reals': [
+     'right-order-reals': ['locally-connected', 'locally-path-connected',
          'discrete',
          'alexandrov',
          'almost-discrete',
@@ -291,7 +297,7 @@ def test_families_and_their_members(content):
                                           'fully-normal', 'has-dispersion-point', 'locally-arc-connected',
                                           'sequentially-discrete', 't1', 'totally-disconnected',
                                           'totally-path-disconnected', 'zero-dimensional'],
-     'right-order-unit-interval': [
+     'right-order-unit-interval': ['locally-connected', 'locally-path-connected', 'sequentially-discrete', 'totally-disconnected', 'totally-path-disconnected',
          'alexandrov',
          'arc-connected',
          'biconnected',

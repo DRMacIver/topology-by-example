@@ -1104,3 +1104,23 @@ arc connectedness of indiscrete locally arc-connected spaces.
   applications.
 
 `Theorems/UltraconnectedDispersion.lean` proves compactness of ultraconnected spaces with a dispersion point.
+- `TopologyByExample/Theorems/SpecializingArcEndpoints.lean`: changing endpoints
+  by specialization, applied to the interlocking and nested interval topologies.
+- `TopologyByExample/Theorems/SimplifiedArensArcs.lean` and
+  `CompactComplementLocalArcs.lean`: arc-connected neighbourhoods in the
+  simplified Arens square and compact-complement real line.
+- `TopologyByExample/Theorems/SquareConeArcs.lean` and `SineCurveArcs.lean`:
+  global arcs in the two squares, extended sine curve and Warsaw circle.
+- `TopologyByExample/Theorems/CountableRemainderMetacompact.lean`,
+  `DeletedRadiusMetacompact.lean` and `DeletedDiameterMetacompact.lean`: point-finite
+  refinements with countable or closed discrete remainders in modified planes.
+- `TopologyByExample/Theorems/AlexandroffCountablyMetacompact.lean`,
+  `EllentuckMetacompact.lean` and `MysiorMetacompact.lean`: covering properties
+  of the Alexandroff plank, Ellentuck topology and Mysior space.
+- `TopologyByExample/Theorems/UltrafilterCardinalities.lean` and
+  `FanCardinality.lean`: exact cardinalities of ultrafilter spaces and the
+  punctured Knaster–Kuratowski fan.
+- `TopologyByExample/Theorems/TowerCardinalityCases.lean`: tower-sized spaces
+  and conditional comparisons with the continuum.
+- `TopologyByExample/Theorems/ManyOriginsCardinality.lean`: the line with
+  a power set of real numbers indexing its origins.

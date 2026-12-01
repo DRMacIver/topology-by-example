@@ -29,7 +29,7 @@ the end $(1, \sin 1)$ of the graph.
 ## Description
 
 The Warsaw circle is [compact](compact.md),
-[completely metrizable](completely-metrizable.md) and [path connected](path-connected.md),
+[completely metrizable](completely-metrizable.md) and [path connected](arc-connected.md),
 but [not locally connected](locally-connected.md): the only points of $A$ at distance less than
 $1$ from the origin lie on $L$, so $W$ and the closed sine curve have the same points there. The
 [extended topologist's sine curve](../extended-topologists-sine-curve/index.md) has the same

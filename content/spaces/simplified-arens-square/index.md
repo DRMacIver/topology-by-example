@@ -39,5 +39,5 @@ small, and so [every continuous map from it to a Urysohn space takes the same va
 corners](results/maps-to-urysohn-identify-corners.md). It is nevertheless
 [semiregular](semiregular.md), [second countable](second-countable.md) and
 [σ-compact](sigma-compact.md). Since its topology is coarser than the Euclidean one, it is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is
+[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md). It is
 [of second category](second-category.md). It is [not pseudocompact](pseudocompact.md).

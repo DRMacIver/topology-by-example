@@ -17,22 +17,23 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public section
 open Cardinal
 namespace TopologyByExample.ExactCardinalityTransfers
-universe u
-variable {X Y : Type u}
+universe u v
+variable {X : Type u} {Y : Type v}
 
 /-- Adding a set of size at most continuum to a continuum-sized set preserves its size. -/
 theorem sum_left (hX : CardinalityContinuum X) (hY : #Y ≤ 𝔠) :
     CardinalityContinuum (X ⊕ Y) := by
   unfold CardinalityContinuum at *
-  rw [mk_sum, lift_id, lift_id, hX]
-  exact add_eq_left aleph0_le_continuum hY
+  rw [mk_sum, hX, lift_continuum]
+  exact add_eq_left aleph0_le_continuum (by simpa only [lift_continuum] using lift_le.2 hY)
 
 /-- Multiplying by a nonempty set of size at most continuum preserves continuum size. -/
 theorem prod_left [Nonempty Y] (hX : CardinalityContinuum X) (hY : #Y ≤ 𝔠) :
     CardinalityContinuum (X × Y) := by
   unfold CardinalityContinuum at *
-  rw [mk_prod, lift_id, lift_id, hX]
-  exact mul_eq_left aleph0_le_continuum hY (mk_ne_zero Y)
+  rw [mk_prod, hX, lift_continuum]
+  exact mul_eq_left aleph0_le_continuum
+    (by simpa only [lift_continuum] using lift_le.2 hY) (by simp [mk_ne_zero Y])
 
 /-- Sums of two continuum-sized sets have continuum size. -/
 theorem sum (hX : CardinalityContinuum X) (hY : CardinalityContinuum Y) :
@@ -42,7 +43,8 @@ theorem sum (hX : CardinalityContinuum X) (hY : CardinalityContinuum Y) :
 theorem prod (hX : CardinalityContinuum X) (hY : CardinalityContinuum Y) :
     CardinalityContinuum (X × Y) := by
   unfold CardinalityContinuum at *
-  rw [mk_prod, lift_id, lift_id, hX, hY, mul_eq_self aleph0_le_continuum]
+  rw [mk_prod, hX, hY, lift_continuum, lift_continuum,
+    mul_eq_self aleph0_le_continuum]
 
 /-- A smaller summand does not change continuum size. -/
 theorem sum_left_less (hX : CardinalityContinuum X) (hY : CardinalityLessThanContinuum Y) :
@@ -70,15 +72,19 @@ theorem prod_right_less [Nonempty X] (hX : CardinalityLessThanContinuum X)
 theorem sum_less (hX : CardinalityLessThanContinuum X) (hY : CardinalityLessThanContinuum Y) :
     CardinalityLessThanContinuum (X ⊕ Y) := by
   unfold CardinalityLessThanContinuum at *
-  rw [mk_sum, lift_id, lift_id]
-  exact add_lt_of_lt aleph0_le_continuum hX hY
+  rw [mk_sum]
+  exact add_lt_of_lt aleph0_le_continuum
+    (by simpa only [lift_continuum] using lift_lt.2 hX)
+    (by simpa only [lift_continuum] using lift_lt.2 hY)
 
 /-- A finite product of sets smaller than continuum remains smaller than continuum. -/
 theorem prod_less (hX : CardinalityLessThanContinuum X) (hY : CardinalityLessThanContinuum Y) :
     CardinalityLessThanContinuum (X × Y) := by
   unfold CardinalityLessThanContinuum at *
-  rw [mk_prod, lift_id, lift_id]
-  exact mul_lt_of_lt aleph0_le_continuum hX hY
+  rw [mk_prod]
+  exact mul_lt_of_lt aleph0_le_continuum
+    (by simpa only [lift_continuum] using lift_lt.2 hX)
+    (by simpa only [lift_continuum] using lift_lt.2 hY)
 
 /-- Adding one point preserves continuum cardinality. -/
 theorem option (hX : CardinalityContinuum X) : CardinalityContinuum (Option X) := by

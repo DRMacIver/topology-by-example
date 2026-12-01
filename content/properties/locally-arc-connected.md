@@ -1,7 +1,7 @@
 ---
 name: Locally arc connected
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: locally-arc-connected
   pi-base: P000043

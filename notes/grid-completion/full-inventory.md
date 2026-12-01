@@ -526,6 +526,58 @@ tests pass.
 
 Both Checks and Pages CI passed for checkpoint `e7c4227`.
 
+## Arc columns complete on the current spaces
+
+Arc connectedness and local arc connectedness are now main properties.
+All 404 cells on the 202 current spaces are Lean-verified: global arcs hold
+on 47 spaces and fail on 155; local arcs hold on 54 and fail on 148. The
+remaining proofs cover specializing endpoints, compact-complement
+neighbourhoods, the simplified Arens square, Alexandroff square, lexicographic
+cone and both extended sine curves. Six redundant path-connectedness records
+were removed. The grid now has 52 main and 26 secondary properties.
+
+The three new source differences comprise two indiscrete-family scope marks
+and the telophase error: the book calls the doubled-endpoint interval arc
+connected, but an injective path between the endpoints would repeat an ordinary
+point by the intermediate value theorem. The printed marks and text were
+checked visually; the source README records this erratum and imported data
+remain unchanged. There are 40 pinned differences.
+
+Independent review, generated Lean, content validation, all 22 content tests
+and the strict 1,391-page site build pass.
+
+## Further covering results
+
+Countable closed refinements with countable or closed discrete remainders now
+provide point-finite refinements for the deleted-radius and deleted-diameter
+planes. The Alexandroff plank is countably metacompact: its closed bottom edge
+is countably compact, and its open complement is Hausdorff and sigma-compact.
+Mysior's space is metacompact by a point-finite family of wedge neighbourhoods.
+The Ellentuck topology is not metacompact, since its closed separable supersets
+subspace contains a closed discrete subset of continuum cardinality.
+
+All six modules and seven records passed independent mathematical and prose
+review, generated Lean checking, content validation and 82 content tests.
+The cardinality transfer lemmas also now allow factors in different universes;
+the generalisation passed independent review, the full build and lint.
+
+## Remaining cardinality proofs
+
+The ultrafilter cardinality computations, punctured fan computation and
+tower-cardinality cases are integrated. The additional axiom records
+$\mathfrak t=\mathfrak c$ and its negation, with checked relative-consistency
+references. Cardinality transfers now work between different Lean universes.
+
+The line with $2^{\mathfrak c}$ origins is a separate member of the origins
+family. It carries the pinned π-Base S000085 identification; the existing
+line with $\mathfrak c$ origins remains as an additional example. There are
+now 203 spaces. The three remaining cardinality properties stay secondary
+until derived conditional cases can be published and checked throughout
+constructed spaces. This avoids storing consequences as extra value records.
+
+Independent mathematical and prose review, the generated Lean checks,
+content validation and 82 content tests pass for these parcels.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.
