@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealGroup
-public import TopologyByExample.Wip.LocallyCompactCompression
+public import TopologyByExample.Spaces.BoxRealGroup
+public import TopologyByExample.Theorems.LocallyCompactCompression
 
 /-!
 # Countability obstructions in the countable box product

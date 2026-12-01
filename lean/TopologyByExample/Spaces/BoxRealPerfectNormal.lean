@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealSplit
+public import TopologyByExample.Spaces.BoxRealSplit
 public import TopologyByExample.Theorems.Katetov
 
 /-!

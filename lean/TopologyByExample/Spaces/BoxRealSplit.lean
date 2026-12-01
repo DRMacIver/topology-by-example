@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealBaire
+public import TopologyByExample.Spaces.BoxRealBaire
 
 /-!
 # Splitting the first coordinate of the countable box product

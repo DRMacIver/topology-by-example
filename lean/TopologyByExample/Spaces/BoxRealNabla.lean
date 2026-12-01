@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealPower
+public import TopologyByExample.Spaces.BoxRealPower
 public import Mathlib.Topology.Constructions
 
 /-!

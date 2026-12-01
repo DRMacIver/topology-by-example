@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealFibres
+public import TopologyByExample.Spaces.BoxRealFibres
 
 /-!
 # Closedness of the real nabla projection

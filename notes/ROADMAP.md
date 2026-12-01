@@ -14,12 +14,16 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 244 spaces, now including all fourteen closure–complement subsets, the compact closure, four finite interval sums
+Full-inventory work in progress: 245 spaces, now including the countable real box product,
+all fourteen closure–complement subsets, the compact closure, four finite interval sums
 and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
-and analysed on the current spaces, with seven documented open cells. Missing source
+and analysed on the current spaces, with fourteen documented open cells. The box product
+has a verified CH paracompactness theorem; seven ZFC normality and covering questions
+are recorded explicitly, distinguishing the literature problem from the weaker questions
+whose answers were not found in the search. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 

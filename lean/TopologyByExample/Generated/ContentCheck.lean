@@ -34,6 +34,19 @@ public import TopologyByExample.Spaces.BingExtremal
 public import TopologyByExample.Spaces.BingFinalProperties
 public import TopologyByExample.Spaces.BingPositiveCovers
 public import TopologyByExample.Spaces.BingSeparation
+public import TopologyByExample.Spaces.BoxRealBaire
+public import TopologyByExample.Spaces.BoxRealClosedMap
+public import TopologyByExample.Spaces.BoxRealEventualBoxes
+public import TopologyByExample.Spaces.BoxRealFibres
+public import TopologyByExample.Spaces.BoxRealGroup
+public import TopologyByExample.Spaces.BoxRealNabla
+public import TopologyByExample.Spaces.BoxRealNablaCH
+public import TopologyByExample.Spaces.BoxRealObstructions
+public import TopologyByExample.Spaces.BoxRealParacompact
+public import TopologyByExample.Spaces.BoxRealPerfectNormal
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.BoxRealProperties
+public import TopologyByExample.Spaces.BoxRealSplit
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CantorSet
@@ -301,6 +314,7 @@ public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
+public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
@@ -359,6 +373,7 @@ public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -1687,6 +1702,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ContinuumCube := infe
 noncomputable example : TopologicalSpace (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) := inferInstance
 -- countable-bouquet-of-circles
 noncomputable example : TopologicalSpace TopologyByExample.CountableBouquet := inferInstance
+-- countable-box-product-reals
+noncomputable example : TopologicalSpace TopologyByExample.BoxRealPower.Space := inferInstance
 -- countable-complement-extension
 noncomputable example : TopologicalSpace TopologyByExample.CountableComplementExtension := inferInstance
 -- countable-limit-ordinal
@@ -4687,6 +4704,9 @@ assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_e
 -- ch-implies-tower-number-continuum: CH implies that the tower number equals continuum
 noncomputable example := @TopologyByExample.TowerCardinalityCases.of_ch
 assert_standard_axioms TopologyByExample.TowerCardinalityCases.of_ch
+-- clopen-countable-shrinking-refinement: A countable shrinking cover on a clopen subset
+noncomputable example := @TopologyByExample.clopen_countable_shrinking_refinement
+assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement
 -- closed-discrete-continuum-implies-not-countable-extent: A space with a closed discrete subset of cardinality $\mathfrak{c}$ does not have countable extent
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
@@ -5829,6 +5849,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] (h2 : Cardinal.mk X < Cardinal.continuum) :
     DiscreteTopology X :=
     TopologyByExample.discreteTopology_of_locallyArcConnectedSpace_of_cardinalityLessThanContinuum h2
+-- locally-compact-compression-first-countable: First countability from a locally compact compression
+noncomputable example := @TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
+assert_standard_axioms TopologyByExample.firstCountable_of_weaklyLocallyCompact_compression
 -- locally-compact-implies-weakly-locally-compact: Locally compact spaces are weakly locally compact
 example (X : Type u) [TopologicalSpace X] [LocallyCompactSpace X] :
     WeaklyLocallyCompactSpace X :=
@@ -10785,6 +10808,45 @@ example : SigmaCompactSpace TopologyByExample.CountableBouquet :=
 -- countable-bouquet-of-circles: t1 = true
 example : T1Space TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-box-product-reals: baire = true
+example : BaireSpace TopologyByExample.BoxRealPower.Space :=
+    TopologyByExample.BoxRealPower.baire
+-- countable-box-product-reals: cardinality-c = true
+example : Cardinal.mk TopologyByExample.BoxRealPower.Space = Cardinal.continuum :=
+    TopologyByExample.BoxRealPower.cardinality
+-- countable-box-product-reals: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BoxRealPower.Space, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BoxRealPower.closedDiscreteContinuum
+-- countable-box-product-reals: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_completelyNormal
+-- countable-box-product-reals: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.BoxRealPower.Space :=
+    TopologyByExample.BoxRealPower.completelyRegular
+-- countable-box-product-reals: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_preconnected
+-- countable-box-product-reals: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BoxRealPower.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BoxRealPower.not_countableChainCondition
+-- countable-box-product-reals: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_firstCountable
+-- countable-box-product-reals: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_locallyConnected
+-- countable-box-product-reals: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_pseudocompact
+-- countable-box-product-reals: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.BoxRealPower.Space :=
+    TopologyByExample.BoxRealPower.submetrizable
+-- countable-box-product-reals: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_totallyPathDisconnected
+-- countable-box-product-reals: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BoxRealPower.Space) :=
+    TopologyByExample.BoxRealPower.not_weaklyLocallyCompact
 -- countable-complement-extension: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.anticompactSpace
@@ -14888,6 +14950,15 @@ assert_standard_axioms TopologyByExample.ConvergingSequenceNonHausdorff.isEmpty_
 -- Result countable-bouquet-of-circles/not-earring: Not homeomorphic to the Hawaiian earring
 noncomputable example := @TopologyByExample.CountableBouquet.not_nonempty_homeomorph_hawaiianEarring
 assert_standard_axioms TopologyByExample.CountableBouquet.not_nonempty_homeomorph_hawaiianEarring
+-- Result countable-box-product-reals/first-coordinate-split: Splitting off the first coordinate
+noncomputable example := @TopologyByExample.BoxRealPower.headTailHomeomorph
+assert_standard_axioms TopologyByExample.BoxRealPower.headTailHomeomorph
+-- Result countable-box-product-reals/paracompact-under-ch: Paracompactness under the continuum hypothesis
+noncomputable example := @TopologyByExample.BoxRealPower.paracompact_of_ch
+assert_standard_axioms TopologyByExample.BoxRealPower.paracompact_of_ch
+-- Result countable-box-product-reals/positive-sequences: Positive sequences are not a countable union of closed sets
+noncomputable example := @TopologyByExample.BoxRealPower.positive_not_countable_closed_union
+assert_standard_axioms TopologyByExample.BoxRealPower.positive_not_countable_closed_union
 -- Result countable-complement-extension/open-sets: The open sets are the sets $U \setminus C$
 noncomputable example := @TopologyByExample.CountableComplementExtension.isOpen_iff
 assert_standard_axioms TopologyByExample.CountableComplementExtension.isOpen_iff
@@ -16000,6 +16071,9 @@ example : Nonempty (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) 
     inferInstance
 -- Condition nonempty of countable-bouquet-of-circles
 example : Nonempty TopologyByExample.CountableBouquet :=
+    inferInstance
+-- Condition nonempty of countable-box-product-reals
+example : Nonempty TopologyByExample.BoxRealPower.Space :=
     inferInstance
 -- Condition nonempty of countable-complement-extension
 example : Nonempty TopologyByExample.CountableComplementExtension :=

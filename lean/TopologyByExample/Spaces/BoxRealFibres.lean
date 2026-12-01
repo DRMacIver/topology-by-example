@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealEventualBoxes
+public import TopologyByExample.Spaces.BoxRealEventualBoxes
 public import Mathlib.Topology.Compactness.Lindelof
 
 /-!

@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealPerfectNormal
-public import TopologyByExample.Wip.BoxRealParacompact
+public import TopologyByExample.Spaces.BoxRealPerfectNormal
+public import TopologyByExample.Spaces.BoxRealParacompact
 
 /-!
 # Properties of the countable real box product

@@ -412,9 +412,9 @@ success; no canonical result or source layer was changed.
 
 ## Remaining parcels
 
-- 109: countable box product of the reals; the construction and 50-property
-  staged coverage and the CH paracompactness proof are ready; the remaining
-  unconditional covering-property status audit is described above.
+- 109 is integrated, with 50 unconditional values and seven explained
+  questions, plus the CH paracompactness result. All local checkpoint checks
+  passed; publication is the next step.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; preserve the paired-choice recursion already
@@ -424,5 +424,36 @@ success; no canonical result or source layer was changed.
 - Example 32: all fourteen subsets are now accounted for; finish the remaining
   exact source identifications and ambient illustrations in the itemised audit.
 
-This note was written by Codex (OpenAI’s AI model) working under the direction
+## Box-product status audit and local integration
+
+The search covered the 2015 Roitman–Williams survey, the 1984 Williams survey,
+the introduction and results summary of Barriga-Acosta and Gartside's 2021
+preprint on D-spaces, and targeted searches for countable paracompactness and
+metacompactness of real box products. No ZFC answer to the seven entries was
+found. The D-space results do not supply the missing covering properties, and
+results about uniform or quasi-uniform box products do not apply to this topology.
+No negative consistent case was found or asserted.
+
+Two problem records preserve the distinction: normality and paracompactness
+are the literature's box-product problem; full normality, full T4, metacompactness,
+countable paracompactness and countable metacompactness are recorded as questions
+met here, with an explicit search limitation rather than a claim that all are
+established open problems. The CH proof gives positive conditional results for
+all seven. The 2015 survey is now in the bibliography, with its historical
+open-status date stated explicitly.
+
+All thirteen BoxReal modules are under `Spaces/`; the compression and countable
+shrinking modules are under `Theorems/`. The space, its results, two general
+theorem pages and two question pages are in canonical content. Root imports,
+the module index and the space group are updated, and both content checks are
+regenerated. The staging checker cannot load problem records, so canonical
+validation was used for their bidirectional links. It passes: 245 spaces,
+789 theorems, 13,965 cells, 13,951 Lean-verified and 14 explained open, with
+78 source differences unchanged. The clean own-library build passed with warnings
+treated as errors (19,315 jobs), followed by a successful serial environment lint.
+Both generator checks and content validation passed, as did all 664 Python tests
+(one optional local pi-Base clone check skipped) and the strict 1,609-page site
+build. Publication and remote CI confirmation follow this local checkpoint.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

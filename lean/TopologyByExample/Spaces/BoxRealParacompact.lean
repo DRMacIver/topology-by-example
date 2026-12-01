@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealClosedMap
-public import TopologyByExample.Wip.BoxRealNablaCH
-public import TopologyByExample.Wip.CountableShrinkingRefinement
+public import TopologyByExample.Spaces.BoxRealClosedMap
+public import TopologyByExample.Spaces.BoxRealNablaCH
+public import TopologyByExample.Theorems.CountableShrinkingRefinement
 
 /-!
 # Paracompactness of the real box product under CH

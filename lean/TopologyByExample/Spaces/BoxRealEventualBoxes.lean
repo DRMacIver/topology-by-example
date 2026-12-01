@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealNabla
-public import TopologyByExample.Wip.BoxRealBaire
+public import TopologyByExample.Spaces.BoxRealNabla
+public import TopologyByExample.Spaces.BoxRealBaire
 
 /-!
 # Eventual boxes

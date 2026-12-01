@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BoxRealObstructions
+public import TopologyByExample.Spaces.BoxRealObstructions
 public import Mathlib.Topology.Baire.Lemmas
 public import Mathlib.Topology.Compactness.Compact
 

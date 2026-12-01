@@ -463,3 +463,15 @@
   doi: 10.4064/fm-88-2-127-132
   url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
   notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
+
+- id: roitman-williams-2015-box-products
+  kind: reference
+  authors: [Judith Roitman, Scott Williams]
+  title: Paracompactness, normality, and related properties of topologies on infinite products
+  year: 2015
+  journal: Topology and its Applications
+  volume: 195
+  pages: 79–92
+  doi: 10.1016/j.topol.2015.09.031
+  url: https://doi.org/10.1016/j.topol.2015.09.031
+  notes: Sections 1.1–1.4 checked in the publisher's text. Describes the box-product problem, the CH theorem, and the eventual-equality quotient method; its open-status statements are explicitly dated 2015.
