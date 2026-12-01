@@ -218,9 +218,11 @@
         "lean/TopologyByExample/Wip/MisraE0.lean",
         "lean/TopologyByExample/Wip/MisraSubspace.lean",
         "lean/TopologyByExample/Wip/MisraProperties.lean",
-        "notes/literature-integration/misra-plan.md"
+        "notes/literature-integration/misra-plan.md",
+        "lean/TopologyByExample/Wip/MisraCardinality.lean",
+        "lean/TopologyByExample/Wip/MisraCountableParacompactness.lean"
       ],
-      "progress": "E0 topology, P-space property, Hausdorffness, semiregularity and failure of Urysohn separation proved. The exact deleted-sheet subspace is closed, a P-space, totally separated and Urysohn but not semiregular. Both standalone modules build without warnings. Full cardinal/property analysis and database/site integration remain. A further standalone module proves both spaces scattered and metacompact, neither ccc nor pseudocompact; its build passes."
+      "progress": "E0 topology, P-space property, Hausdorffness, semiregularity and failure of Urysohn separation proved. The exact deleted-sheet subspace is closed, a P-space, totally separated and Urysohn but not semiregular. Both standalone modules build without warnings. Full cardinal/property analysis and database/site integration remain. A further standalone module proves both spaces scattered and metacompact, neither ccc nor pseudocompact; its build passes. Both carriers now have proved aleph-one cardinality, and neither is countably paracompact; both new standalone modules build successfully. Full profile assembly and site integration remain."
     },
     {
       "id": "S26",
