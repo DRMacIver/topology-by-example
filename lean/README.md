@@ -897,6 +897,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Spaces/DeletedIntegerContinuum.lean`: the deleted-integer
   presentation, product homeomorphism and continuum cardinality.
 
+- `TopologyByExample/Theorems/CardinalityTransfers.lean`: cardinal upper bounds
+  for standard constructions and the first uncountable ordinal.
+- `TopologyByExample/Theorems/DispersionExamples.lean`: dispersion points and
+  biconnectedness obstructions for finite spaces, ordered spaces and the fan.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

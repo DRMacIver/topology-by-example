@@ -158,6 +158,7 @@ public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
+public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
@@ -177,6 +178,7 @@ public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.ExcludedPointTopologies
@@ -3951,6 +3953,10 @@ assert_standard_axioms TopologyByExample.not_pseudocompactSpace_of_isClosed_of_i
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
     TopologyByExample.ClosedExtension.instAlexandrovDiscrete
+-- closed-extension-cardinality-at-most-2-to-c: A closed extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (TopologyByExample.ClosedExtension X) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_closedExtension h1
 -- closed-extension-closed-subspace: A space is a closed subspace of its closed extension
 noncomputable example := @TopologyByExample.ClosedExtension.isClosedEmbedding_some
 assert_standard_axioms TopologyByExample.ClosedExtension.isClosedEmbedding_some
@@ -4251,6 +4257,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 -- countable-initial-segments-first-countable: Linear orders with successors and countable initial segments are first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_Iio
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
+-- countable-power-cardinality-at-most-2-to-c: A countable power of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (ℕ → X) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_power h1
 -- countable-power-compact: A countable power is compact iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (CompactSpace (ℕ → X)) ↔ (CompactSpace X) :=
@@ -4992,6 +5002,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → I
 -- one-non-isolated-point-scattered: A space in which every point but one is isolated is scattered
 noncomputable example := @TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
 assert_standard_axioms TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
+-- one-point-compactification-cardinality-at-most-2-to-c: A one-point compactification of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (OnePoint X) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_onePoint h1
 -- one-point-compactification-compact: A one-point compactification is compact
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (OnePoint X))) :=
@@ -5135,6 +5149,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
     TopologyByExample.OpenExtension.alexandrovDiscrete_iff
+-- open-extension-cardinality-at-most-2-to-c: An open extension of a space of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (TopologyByExample.OpenExtension X) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_openExtension h1
 -- open-extension-compact: An open extension is compact
 example (X : Type u) [TopologicalSpace X] :
     ((CompactSpace (TopologyByExample.OpenExtension X))) :=
@@ -5413,6 +5431,10 @@ assert_standard_axioms IsPreconnected.subset_closure
 -- preconnected-subset-clopen: A preconnected set meeting a clopen set lies in it
 noncomputable example := @IsPreconnected.subset_isClopen
 assert_standard_axioms IsPreconnected.subset_isClopen
+-- product-cardinality-at-most-2-to-c: A product of two spaces each of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (X × Y) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_prod h1 h2
 -- product-compact: A product of two nonempty spaces is compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (CompactSpace (X × Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y) :=
@@ -6090,6 +6112,10 @@ assert_standard_axioms Topology.IsEmbedding.t25Space
 -- successor-isolated: In a linear order without a greatest element, successors are isolated
 noncomputable example := @TopologyByExample.isOpen_singleton_succ
 assert_standard_axioms TopologyByExample.isOpen_singleton_succ
+-- sum-cardinality-at-most-2-to-c: A disjoint sum of two spaces each of cardinality at most $2^{\mathfrak{c}}$ also has cardinality at most $2^{\mathfrak{c}}$
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X ≤ 2 ^ Cardinal.continuum) (h2 : Cardinal.mk Y ≤ 2 ^ Cardinal.continuum) :
+    Cardinal.mk (X ⊕ Y) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_sum h1 h2
 -- sum-compact: A disjoint sum is compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (CompactSpace (X ⊕ Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y) :=
@@ -9238,6 +9264,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosedInfiniteBroom
 -- closed-infinite-broom: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedInfiniteBroom :=
     TopologyByExample.ClosedInfiniteBroom.pathPreconnectedSpace
+-- closed-long-ray: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (OnePoint TopologyByExample.LongRay)) :=
+    TopologyByExample.DispersionExamples.closedLongRay_not_biconnected
 -- closed-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder (OnePoint TopologyByExample.LongRay), letI := o; OrderTopology (OnePoint TopologyByExample.LongRay) :=
     TopologyByExample.ClosedLongRay.linearlyOrderable
@@ -10000,15 +10029,27 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteIrrat
 -- indiscrete-irrational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.totallyPathDisconnectedSpace
+-- indiscrete-naturals: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (ℕ) ⊤)) :=
+    TopologyByExample.DispersionExamples.indiscrete_naturals_not_biconnected
 -- indiscrete-naturals: countable = true
 example : Countable (WithTopology (ℕ) ⊤) :=
     TopologyByExample.IndiscreteCardinality.countable (ℕ)
 -- indiscrete-pair: countable = true
 example : Countable (WithTopology Bool ⊤) :=
     inferInstance
+-- indiscrete-pair: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint (WithTopology Bool ⊤) :=
+    TopologyByExample.DispersionExamples.indiscrete_pair_dispersion
+-- indiscrete-pair-closed-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) :=
+    TopologyByExample.DispersionExamples.closedExtensionPair_biconnected
 -- indiscrete-pair-closed-extension: countable = true
 example : Countable (TopologyByExample.ClosedExtension (WithTopology Bool ⊤)) :=
     TopologyByExample.CardinalitySpaceCoverage.closedExtensionPair_countable
+-- indiscrete-pair-open-extension: biconnected = true
+example : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
+    TopologyByExample.DispersionExamples.openExtensionPair_biconnected
 -- indiscrete-pair-open-extension: countable = true
 example : Countable (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
     TopologyByExample.CardinalitySpaceCoverage.openExtensionPair_countable
@@ -10039,15 +10080,24 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteRatio
 -- indiscrete-rational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.totallyPathDisconnectedSpace
+-- indiscrete-reals: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (ℝ) ⊤)) :=
+    TopologyByExample.DispersionExamples.indiscrete_reals_not_biconnected
 -- indiscrete-reals: cardinality-c = true
 example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
     TopologyByExample.IndiscreteCardinality.real_continuum
 -- indiscrete-reals: countable = false
 example : ¬(Countable (WithTopology (ℝ) ⊤)) :=
     TopologyByExample.IndiscreteCardinality.real_not_countable
+-- indiscrete-three: biconnected = true
+example : TopologyByExample.BiconnectedSpace (WithTopology (Fin 3) ⊤) :=
+    TopologyByExample.DispersionExamples.indiscrete_three_biconnected
 -- indiscrete-three: countable = true
 example : Countable (WithTopology (Fin 3) ⊤) :=
     TopologyByExample.IndiscreteCardinality.countable (Fin 3)
+-- indiscrete-three: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint (WithTopology (Fin 3) ⊤)) :=
+    TopologyByExample.DispersionExamples.indiscrete_three_not_dispersion
 -- infinite-broom: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.InfiniteBroom :=
     TopologyByExample.InfiniteBroom.isCompletelyMetrizableSpace
@@ -10303,6 +10353,9 @@ example : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.Knas
 -- knaster-kuratowski-fan: connected = true
 example : PreconnectedSpace TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.KnasterKuratowskiFan.preconnectedSpace
+-- knaster-kuratowski-fan: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.KnasterKuratowskiFan :=
+    TopologyByExample.DispersionExamples.knasterKuratowski_hasDispersionPoint
 -- knaster-kuratowski-fan: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.KnasterKuratowskiFan) :=
     TopologyByExample.KnasterKuratowskiFan.not_locallyConnectedSpace
@@ -10387,6 +10440,9 @@ example : TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample.Op
 -- long-circle: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
     TopologyByExample.LongCircle.not_sequentialSpace
+-- long-line: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLine) :=
+    TopologyByExample.DispersionExamples.longLine_not_biconnected
 -- long-line: compact = false
 example : ¬(CompactSpace TopologyByExample.LongLine) :=
     TopologyByExample.LongLine.not_compactSpace
@@ -10411,6 +10467,9 @@ example : SeqCompactSpace TopologyByExample.LongLine :=
 -- long-line: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.LongLine :=
     TopologyByExample.LongLine.instWeaklyLocallyCompactSpace
+-- long-ray: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongRay) :=
+    TopologyByExample.DispersionExamples.longRay_not_biconnected
 -- long-ray: compact = false
 example : ¬(CompactSpace TopologyByExample.LongRay) :=
     TopologyByExample.LongRay.not_compactSpace
@@ -10681,6 +10740,9 @@ example : ¬(T25Space TopologyByExample.NonUrysohn) :=
 -- odd-even: countable = true
 example : Countable (ℕ × WithTopology Bool ⊤) :=
     inferInstance
+-- omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOne ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.omegaOne_cardinalityAtMostTwoToContinuum
 -- omega-one: compact = false
 example : ¬(CompactSpace TopologyByExample.OmegaOne) :=
     TopologyByExample.OmegaOne.not_compactSpace
@@ -10786,6 +10848,9 @@ example : ¬(TopologyByExample.SemiregularSpace (OnePoint ℚ × OnePoint ℚ)) 
 -- opc-sequential-fan: semiregular = true
 example : TopologyByExample.SemiregularSpace (OnePoint TopologyByExample.SequentialFan) :=
     TopologyByExample.OpcSequentialFan.semiregularSpace
+-- open-long-ray: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.OpenLongRay) :=
+    TopologyByExample.DispersionExamples.openLongRay_not_biconnected
 -- open-long-ray: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OpenLongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OpenLongRay.not_countableChainCondition
@@ -11158,6 +11223,9 @@ example : ¬(WeaklyLocallyCompactSpace ℚ) :=
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space
+-- real-line: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace ℝ) :=
+    TopologyByExample.DispersionExamples.real_not_biconnected
 -- real-line: compact = false
 example : ¬(CompactSpace ℝ) :=
     TopologyByExample.RealLine.not_compactSpace
@@ -11296,6 +11364,9 @@ example : CompletelyNormalSpace Prop :=
 -- sierpinski-space: finite = true
 example : Finite Prop :=
     inferInstance
+-- sierpinski-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint Prop :=
+    TopologyByExample.DispersionExamples.sierpinski_dispersion
 -- sierpinski-space: hyperconnected = true
 example : PreirreducibleSpace Prop :=
     TopologyByExample.Sierpinski.preirreducibleSpace
@@ -11608,6 +11679,9 @@ example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.I
 -- unit-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace unitInterval :=
     TopologyByExample.arcConnectedSpace_unitInterval
+-- unit-interval: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace unitInterval) :=
+    TopologyByExample.DispersionExamples.unitInterval_not_biconnected
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace

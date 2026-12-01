@@ -242,3 +242,5 @@ public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
+public import TopologyByExample.Theorems.CardinalityTransfers
+public import TopologyByExample.Theorems.DispersionExamples
