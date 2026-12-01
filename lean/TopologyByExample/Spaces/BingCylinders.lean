@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BingExampleG
+public import TopologyByExample.Spaces.BingExampleG
 
 /-!
 # An infinite compatible family of binary cylinders

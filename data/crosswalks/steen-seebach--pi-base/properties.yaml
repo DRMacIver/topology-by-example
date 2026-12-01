@@ -142,11 +142,13 @@
   warning: 'Name trap: pi-Base''s "Completely normal" (P14) is the book''s T5.'
   note: The book's completely normal = T1 + T5; pi-Base's P8 "T5" = Completely normal + T1.
 - book: perfectly-normal
-  relation: same-under-different-name
+  relation: conjunction
   pibase:
-  - P000067
+  - P000015
+  - P000002
   pibase_names:
-  - $T_6$
+  - Perfectly normal
+  - $T_1$
   warning: 'Name trap: pi-Base''s "Perfectly normal" (P15) is the book''s perfectly T4 (no T1).'
   note: The book's perfectly normal = T1 + perfectly T4; pi-Base's P67 "T6" = Perfectly normal + T1.
 - book: compact

@@ -38,6 +38,15 @@ public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BingBasicProperties
+public import TopologyByExample.Spaces.BingCardinality
+public import TopologyByExample.Spaces.BingCoverObstructions
+public import TopologyByExample.Spaces.BingCylinders
+public import TopologyByExample.Spaces.BingExampleG
+public import TopologyByExample.Spaces.BingExtremal
+public import TopologyByExample.Spaces.BingFinalProperties
+public import TopologyByExample.Spaces.BingPositiveCovers
+public import TopologyByExample.Spaces.BingSeparation
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CantorSet

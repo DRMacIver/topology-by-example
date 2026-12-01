@@ -39,7 +39,54 @@ both generator checks, content validation, 664 Python tests (one optional
 local π-Base clone check skipped), and the strict 1,554-page site build.
 An overlapping lint-triggered build caused an output-file race in the unchanged
 S5 study; the subsequent build and lint both passed. Run build and lint serially
-at future checkpoints. Publication and CI confirmation remain pending.
+at future checkpoints. Checkpoint `90ddbd9` was pushed to main; Checks
+46673142503 and Pages 46673142579 both passed.
+
+## Bing and Michael, Examples 142–143
+
+Both exact source constructions are integrated locally. The initial five modules
+were reviewed independently of the new work, including the bounded finite
+specification induction, complete normality, countable paracompactness, and
+Michael’s point-finite refinement. The integration adds exact cardinalities,
+first-countability obstructions, closed discrete continuum subsets, failures of
+the countable chain condition and full T4, and two parity colours witnessing
+failure of extremal disconnectedness. The closed Michael subspace supplies the
+full space’s weak local compactness obstruction.
+
+The mathematical exposition was written and then checked in a separate pass
+against the declarations and definitions. Finite-coordinate compatibility has a
+general theorem page and a result page for the assigned cylinders. Redundant
+T1 assertions and Michael’s derived failure of paracompactness were removed.
+The real generator was run on a scratch content copy, using a temporary import
+module outside Wip. Its compiled check exposed a missing scattered-subspace
+instance; this was supplied, and the complete generated check passed. Temporary
+check modules were removed before integration.
+
+Two source differences were checked against the printed charts on pp. 202–203:
+Michael’s space is perfectly normal and has cardinality exactly two to the
+continuum. For perfect normality, the principal set and each bounded finite
+support stratum are closed discrete, giving every subset as an F-sigma and hence
+a G-delta. The pinned pi-Base negative assertion cites the printed chart.
+Source assertions remain unchanged; errata and two difference records were added.
+
+The audit also found that the canonical perfect-normality property pointed to
+the book’s uncharted perfectly-T4 definition. It now compares with the charted
+T1 conjunction. The two crosswalks express that same conjunction explicitly;
+this changes no mathematical definition or source assertion. Content validation
+reports no additional disagreements on earlier rows.
+
+Current content: 234 spaces, 786 theorems, 13,338 main cells: 6,467 true, 6,797
+false, 67 independent, and seven explained open. All 114 new cells are verified
+by their direct proofs or derivations. There are 78 pinned source differences.
+The own-library build from an initially empty build directory passed with
+warnings treated as errors (19,261 jobs), followed serially by environment lint.
+Both generator checks, content validation, pi-Base validation and the strict
+1,566-page site build passed. The crosswalk check exposed two proof-term
+adaptations needed for the explicit T1 conjunction; both were repaired in the
+YAML and regenerated. The Python crosswalk validator also required the mapping
+relation to be labelled `conjunction`; its targeted regression passed. The full
+Python rerun passed: 664 tests, with only the optional local pi-Base clone
+check skipped. This is a verified publication checkpoint.
 
 ## Remaining parcels
 
@@ -50,13 +97,6 @@ at future checkpoints. Publication and CI confirmation remain pending.
   written, and finish the planar separator theorem before claiming connectedness.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
-- 142–143: Bing and Michael; five preserved modules contain substantial proofs.
-  The exact source definitions on pp. 157–158 agree with the full characteristic
-  function cube, principal evaluations, and finite-support subspace used there.
-  Independent full proof review, remaining values and exposition are still needed.
-  Perfect normality of Michael’s space is proved in the preserved module via
-  countably many closed discrete support-size strata; audit the source column
-  before recording any discrepancy.
 - Example 32: retain the separate itemised audit, fourteen-set theorem, finite
   sums, closed-ray sums, and original/complement proof tasks from the handoff.
 

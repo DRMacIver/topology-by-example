@@ -230,14 +230,15 @@
   relation: same
   declarations:
   - {name: T6Space, kind: class, module: Mathlib.Topology.Separation.GDelta}
-  expression: T6Space X
+  expression: PerfectlyNormalSpace X ∧ T1Space X
   variants:
   - {name: PerfectlyNormalSpace, kind: class, module: Mathlib.Topology.Separation.GDelta, difference: 'No T₁:
       the book''s perfectly T₄ (see perfectly-t4).'}
   warnings:
   - Mathlib's T6Space adds only T₀, not T₁; this is equivalent because PerfectlyNormalSpace implies R₀.
   pibase_lean:
-  - {pibase: P000067, path: PiBaseLean/Properties/P67/Defs.lean, defines: mathlib, name: T6Space}
+  - {pibase: P000015, path: PiBaseLean/Properties/P15/Defs.lean, defines: mathlib, name: PerfectlyNormalSpace}
+  - {pibase: P000002, path: PiBaseLean/Properties/P2/Defs.lean, defines: mathlib, name: T1Space}
   note: T₁ + T₄ with every closed set a G_δ; Mathlib's T6Space is T₀ + PerfectlyNormalSpace, the same class
     of spaces.
 - book: compact

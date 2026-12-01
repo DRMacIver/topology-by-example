@@ -14,7 +14,8 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 232 spaces, now including Tangora’s connected space, the special Luzin set
+Full-inventory work in progress: 234 spaces, now including Bing’s Example G, Michael’s subspace,
+Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source

@@ -25,6 +25,15 @@ public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
+public import TopologyByExample.Spaces.BingBasicProperties
+public import TopologyByExample.Spaces.BingCardinality
+public import TopologyByExample.Spaces.BingCoverObstructions
+public import TopologyByExample.Spaces.BingCylinders
+public import TopologyByExample.Spaces.BingExampleG
+public import TopologyByExample.Spaces.BingExtremal
+public import TopologyByExample.Spaces.BingFinalProperties
+public import TopologyByExample.Spaces.BingPositiveCovers
+public import TopologyByExample.Spaces.BingSeparation
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CantorSet
@@ -1614,6 +1623,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ArensSquare := inferI
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
 noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
+-- bing-example-g
+noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
 -- butterfly-space
 noncomputable example : TopologicalSpace TopologyByExample.Butterfly := inferInstance
 -- cantor-set
@@ -1850,6 +1861,8 @@ noncomputable example : TopologicalSpace TopologyByExample.LongRay := inferInsta
 noncomputable example : TopologicalSpace (TopologyByExample.LongRay × TopologyByExample.ContinuumCube) := inferInstance
 -- metric-fan
 noncomputable example : TopologicalSpace TopologyByExample.MetricFan := inferInstance
+-- michael-bing-subspace
+noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Michael := inferInstance
 -- michael-line
 noncomputable example : TopologicalSpace TopologyByExample.MichaelLine := inferInstance
 -- michael-line-times-irrationals
@@ -5655,6 +5668,9 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
     subsingleton_iff_indiscreteTopology.2 inferInstance
+-- infinite-compatible-binary-specifications: Infinitely many bounded finite binary specifications have a common extension
+noncomputable example := @TopologyByExample.BingExampleG.compatible_of_bounded
+assert_standard_axioms TopologyByExample.BingExampleG.compatible_of_bounded
 -- injective-continuous-scattered: A space mapping injectively and continuously into a scattered space is scattered
 noncomputable example := @TopologyByExample.ScatteredSpace.of_injective
 assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
@@ -10272,6 +10288,45 @@ example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → 
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
+-- bing-example-g: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.BingExampleG.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.BingExampleG.not_cardinality_atMost
+-- bing-example-g: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BingExampleG.Space, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BingExampleG.closed_discrete_continuum
+-- bing-example-g: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.BingExampleG.Space :=
+    inferInstance
+-- bing-example-g: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BingExampleG.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BingExampleG.not_countableChainCondition
+-- bing-example-g: countably-paracompact = true
+example : TopologyByExample.CountablyParacompactSpace TopologyByExample.BingExampleG.Space :=
+    inferInstance
+-- bing-example-g: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_extremallyDisconnected
+-- bing-example-g: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_firstCountableTopology
+-- bing-example-g: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_fullyT4Space
+-- bing-example-g: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_metacompactSpace
+-- bing-example-g: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_perfectlyNormalSpace
+-- bing-example-g: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Space :=
+    inferInstance
+-- bing-example-g: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BingExampleG.Space) :=
+    TopologyByExample.BingExampleG.not_weaklyLocallyCompactSpace
+-- bing-example-g: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BingExampleG.Space :=
+    inferInstance
 -- butterfly-space: baire = true
 example : BaireSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.baireSpace
@@ -12372,6 +12427,42 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.MetricFan :=
 -- metric-fan: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MetricFan) :=
     TopologyByExample.MetricFan.not_weaklyLocallyCompactSpace
+-- michael-bing-subspace: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.BingExampleG.Michael ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.BingExampleG.michael_cardinality_atMost
+-- michael-bing-subspace: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.BingExampleG.Michael = Cardinal.continuum) :=
+    TopologyByExample.BingExampleG.michael_not_cardinality_continuum
+-- michael-bing-subspace: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.BingExampleG.Michael < Cardinal.continuum) :=
+    TopologyByExample.BingExampleG.michael_not_cardinality_less
+-- michael-bing-subspace: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.BingExampleG.Michael, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.BingExampleG.michael_closed_discrete_continuum
+-- michael-bing-subspace: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BingExampleG.Michael), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BingExampleG.michael_not_countableChainCondition
+-- michael-bing-subspace: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingExampleG.michael_not_extremallyDisconnected
+-- michael-bing-subspace: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingExampleG.michael_not_firstCountableTopology
+-- michael-bing-subspace: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.BingExampleG.Michael) :=
+    TopologyByExample.BingExampleG.michael_not_fullyT4Space
+-- michael-bing-subspace: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.BingExampleG.Michael :=
+    inferInstance
+-- michael-bing-subspace: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.BingExampleG.Michael :=
+    inferInstance
+-- michael-bing-subspace: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleG.Michael :=
+    inferInstance
+-- michael-bing-subspace: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BingExampleG.Michael :=
+    inferInstance
 -- michael-line: baire = true
 example : BaireSpace TopologyByExample.MichaelLine :=
     TopologyByExample.MichaelLine.instBaireSpace
@@ -14531,6 +14622,9 @@ assert_standard_axioms TopologyByExample.BaireMetricC.baireDist_le_max
 -- Result baire-space/integer-power: $\mathbb{Z}^{\mathbb{Z}}$ is homeomorphic to $\mathbb{N}^{\mathbb{N}}$
 noncomputable example := @TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
 assert_standard_axioms TopologyByExample.BaireSpace.nonempty_homeomorph_int_pi_int
+-- Result bing-example-g/compatible-cylinders: Infinitely many assigned cylinders have a common point
+noncomputable example := @TopologyByExample.BingExampleG.infinite_cylinders
+assert_standard_axioms TopologyByExample.BingExampleG.infinite_cylinders
 -- Result butterfly-space/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.Butterfly.continuous_toPlane
 assert_standard_axioms TopologyByExample.Butterfly.continuous_toPlane
@@ -15680,6 +15774,12 @@ example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
 -- Condition nonempty of baire-space
 example : Nonempty (ℕ → ℕ) :=
     inferInstance
+-- Condition nonempty of bing-example-g
+example : Nonempty TopologyByExample.BingExampleG.Space :=
+    inferInstance
+-- Condition nontrivial of bing-example-g
+example : Nontrivial TopologyByExample.BingExampleG.Space :=
+    inferInstance
 -- Condition nonempty of butterfly-space
 example : Nonempty TopologyByExample.Butterfly :=
     inferInstance
@@ -15955,6 +16055,12 @@ example : Nonempty (TopologyByExample.LongRay × TopologyByExample.ContinuumCube
     inferInstance
 -- Condition nonempty of metric-fan
 example : Nonempty TopologyByExample.MetricFan :=
+    inferInstance
+-- Condition nonempty of michael-bing-subspace
+example : Nonempty TopologyByExample.BingExampleG.Michael :=
+    inferInstance
+-- Condition nontrivial of michael-bing-subspace
+example : Nontrivial TopologyByExample.BingExampleG.Michael :=
     inferInstance
 -- Condition nonempty of michael-line
 example : Nonempty TopologyByExample.MichaelLine :=

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BingExampleG
+public import TopologyByExample.Spaces.BingExampleG
 public import Mathlib.Topology.Separation.GDelta
 
 /-!
@@ -55,6 +55,7 @@ instance : CompletelyNormalSpace Space := by
 def level (n : ℕ) : Set Space :=
   {x | ∀ f : Finset Coord, ↑f ⊆ x.support → f.card ≤ n}
 
+/-- A fixed finite support bound excludes all principal evaluations. -/
 theorem level_disjoint_principals (n : ℕ) : Disjoint (level n) (range point) := by
   apply Set.disjoint_left.2
   rintro _ hn ⟨r, rfl⟩
@@ -63,6 +64,7 @@ theorem level_disjoint_principals (n : ℕ) : Disjoint (level n) (range point) :
   have := hn f hf
   omega
 
+/-- The vectors with a fixed finite bound on their support size form a closed set. -/
 theorem isClosed_level (n : ℕ) : IsClosed (level n) := by
   apply isOpen_compl_iff.1
   apply isOpen_iff_mem_nhds.2
@@ -73,6 +75,7 @@ theorem isClosed_level (n : ℕ) : IsClosed (level n) := by
   refine (nhds_basis x).mem_iff.2 ⟨f, trivial, fun y hy hyl ↦ hn.not_ge (hyl f ?_)⟩
   exact fun q hq ↦ (basic_subset_cyl x f hy q hq).2 (hf hq)
 
+/-- The vectors with bounded finite support form a discrete subspace. -/
 theorem isDiscrete_level (n : ℕ) : IsDiscrete (level n) := by
   apply isDiscrete_iff_forall_mem_exists_isOpen.2
   intro x hx
@@ -80,6 +83,7 @@ theorem isDiscrete_level (n : ℕ) : IsDiscrete (level n) := by
     (Set.disjoint_left.1 (level_disjoint_principals n) hx),
     inter_eq_left.2 (singleton_subset_iff.2 hx)⟩
 
+/-- Every finite support belongs to some bounded support level. -/
 theorem finite_mem_level {x : Space} (hx : x.support.Finite) : ∃ n, x ∈ level n := by
   classical
   refine ⟨hx.toFinset.card, fun f hf ↦ Finset.card_le_card fun q hq ↦ ?_⟩

@@ -457,3 +457,12 @@ public import TopologyByExample.Spaces.IntervalTwoPoints
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
+public import TopologyByExample.Spaces.BingExampleG
+public import TopologyByExample.Spaces.BingSeparation
+public import TopologyByExample.Spaces.BingCylinders
+public import TopologyByExample.Spaces.BingCoverObstructions
+public import TopologyByExample.Spaces.BingPositiveCovers
+public import TopologyByExample.Spaces.BingCardinality
+public import TopologyByExample.Spaces.BingBasicProperties
+public import TopologyByExample.Spaces.BingFinalProperties
+public import TopologyByExample.Spaces.BingExtremal

@@ -37,11 +37,13 @@ abbrev Coord := Set ℝ
 /-- The principal evaluation at a real number. -/
 def point (r : ℝ) : Space := ⟨{q | r ∈ q}⟩
 
+/-- Distinct real labels give distinct principal evaluations. -/
 theorem point_injective : Function.Injective point := by
   intro r s h
   have he := congrArg (fun x : Space ↦ ({r} : Coord) ∈ x.support) h
   exact (show s = r by simpa [point] using he).symm
 
+/-- Every principal evaluation has uncountably many nonzero coordinates. -/
 theorem not_countable_support_point (r : ℝ) : ¬ (point r).support.Countable := by
   intro h
   have hf : Function.Injective (fun a : ℝ ↦ ({r, a} : Coord)) := by
@@ -57,11 +59,14 @@ theorem not_countable_support_point (r : ℝ) : ¬ (point r).support.Countable :
 def cyl (x : Space) (f : Finset Coord) : Set Space :=
   {y | ∀ q ∈ f, q ∈ y.support ↔ q ∈ x.support}
 
+/-- A vector belongs to each cylinder centred at it. -/
 theorem mem_cyl_self (x : Space) (f : Finset Coord) : x ∈ cyl x f := fun _ _ ↦ Iff.rfl
 
+/-- Specifying more coordinates makes the cylinder smaller. -/
 theorem cyl_anti {x : Space} {f g : Finset Coord} (h : f ⊆ g) : cyl x g ⊆ cyl x f :=
   fun _ hy q hq ↦ hy q (h hq)
 
+/-- Agreement on the same finite coordinates is transitive. -/
 theorem cyl_trans {x y z : Space} {f : Finset Coord} (hy : y ∈ cyl x f) (hz : z ∈ cyl y f) :
     z ∈ cyl x f := fun q hq ↦ (hz q hq).trans (hy q hq)
 
@@ -69,16 +74,20 @@ theorem cyl_trans {x y z : Space} {f : Finset Coord} (hy : y ∈ cyl x f) (hz : 
 def basic (x : Space) (f : Finset Coord) : Set Space := by
   classical exact if x ∈ range point then cyl x f else {x}
 
+/-- Principal points retain their finite-coordinate cylinders. -/
 theorem basic_point (r : ℝ) (f : Finset Coord) : basic (point r) f = cyl (point r) f := by
   simp [basic]
 
+/-- Every nonprincipal point has a singleton basic neighbourhood. -/
 theorem basic_other {x : Space} (h : x ∉ range point) (f : Finset Coord) :
     basic x f = {x} := by simp [basic, h]
 
+/-- Each basic neighbourhood contains its centre. -/
 theorem mem_basic_self (x : Space) (f : Finset Coord) : x ∈ basic x f := by
   classical
   by_cases h : x ∈ range point <;> simp [basic, h, mem_cyl_self]
 
+/-- Every basic neighbourhood lies in its corresponding cylinder. -/
 theorem basic_subset_cyl (x : Space) (f : Finset Coord) : basic x f ⊆ cyl x f := by
   classical
   by_cases h : x ∈ range point <;> simp [basic, h, mem_cyl_self]
@@ -109,16 +118,19 @@ private theorem basis_filter (x : Space) :
 
 instance : TopologicalSpace Space := .mkOfNhds neighbourhoods
 
+/-- The specified basic sets form the neighbourhood basis. -/
 theorem nhds_basis (x : Space) : (𝓝 x).HasBasis (fun _ ↦ True) (basic x) := by
   have he : 𝓝 x = neighbourhoods x := nhds_mkOfNhds_of_hasBasis basis_filter
     (fun a f _ ↦ mem_basic_self a f) (fun a f _ ↦ (basis_filter a).eventually_iff.2
       ⟨f, trivial, fun b hb ↦ (basis_filter b).mem_iff.2 ⟨f, trivial, fun _ ↦ basic_trans hb⟩⟩) x
   exact he ▸ basis_filter x
 
+/-- Principal points have the finite-coordinate neighbourhood basis. -/
 theorem nhds_point (r : ℝ) : (𝓝 (point r)).HasBasis (fun _ ↦ True) (cyl (point r)) := by
   rw [← show basic (point r) = cyl (point r) from funext (basic_point r)]
   exact nhds_basis _
 
+/-- Nonprincipal points are isolated. -/
 theorem isOpen_singleton_of_not_principal {x : Space} (hx : x ∉ range point) :
     IsOpen ({x} : Set Space) := by
   apply isOpen_iff_mem_nhds.2
@@ -126,15 +138,18 @@ theorem isOpen_singleton_of_not_principal {x : Space} (hx : x ∉ range point) :
   obtain rfl : y = x := hy
   exact (nhds_basis _).mem_iff.2 ⟨∅, trivial, (basic_other (x := _) hx ∅).le⟩
 
+/-- Every set of nonprincipal points is open. -/
 theorem isOpen_of_disjoint_principals {s : Set Space} (hs : Disjoint s (range point)) :
     IsOpen s := by
   apply isOpen_iff_forall_mem_open.2
   exact fun x hx ↦ ⟨{x}, singleton_subset_iff.2 hx,
     isOpen_singleton_of_not_principal (Set.disjoint_left.1 hs hx), rfl⟩
 
+/-- The principal evaluations form a closed set. -/
 theorem isClosed_principals : IsClosed (range point) :=
   isOpen_compl_iff.1 (isOpen_of_disjoint_principals disjoint_compl_left)
 
+/-- Every finite-coordinate cylinder is clopen. -/
 theorem isClopen_cyl (x : Space) (f : Finset Coord) : IsClopen (cyl x f) := by
   constructor
   · apply isOpen_compl_iff.1
@@ -149,6 +164,7 @@ theorem isClopen_cyl (x : Space) (f : Finset Coord) : IsClopen (cyl x f) := by
 /-- The clopen set of vectors whose value at the specified coordinate is one. -/
 def yes (q : Coord) : Set Space := {x | q ∈ x.support}
 
+/-- The positive cylinder at one coordinate is clopen. -/
 theorem isClopen_yes (q : Coord) : IsClopen (yes q) := by
   have he : cyl ⟨{q}⟩ {q} = yes q := by ext x; simp [cyl, yes]
   exact he ▸ isClopen_cyl _ _
@@ -177,6 +193,7 @@ instance : ZeroDimensionalSpace Space := by
   · rw [basic_other h]
     exact ⟨isClosed_singleton, isOpen_singleton_of_not_principal h⟩
 
+/-- The principal evaluations form a discrete subspace. -/
 theorem isDiscrete_principals : IsDiscrete (range point) := by
   apply isDiscrete_iff_forall_mem_exists_isOpen.2
   rintro _ ⟨r, rfl⟩
@@ -191,6 +208,7 @@ theorem isDiscrete_principals : IsDiscrete (range point) := by
 /-- Michael's closed subspace of Bing's Example G. -/
 abbrev Michael := {x : Space // x ∈ range point ∨ x.support.Finite}
 
+/-- Michael’s finite-support extension of the principal set is closed. -/
 theorem isClosed_michael : IsClosed {x : Space | x ∈ range point ∨ x.support.Finite} := by
   apply isOpen_compl_iff.1 (isOpen_of_disjoint_principals ?_)
   exact Set.disjoint_left.2 fun _ h hp ↦ h (Or.inl hp)

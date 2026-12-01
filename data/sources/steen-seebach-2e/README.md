@@ -254,3 +254,14 @@ short description.
   overlapping intervals.
   The displayed tails at the ideal point also need to include that point
   itself, as the neighbourhood description and diagram indicate.
+
+- **Example 143, perfect normality and cardinality at most $2^{\mathfrak c}$
+  (General Reference Chart, pp. 202–203).** Both printed entries are `0`,
+  confirmed visually. The principal evaluations form a closed discrete set.
+  For each natural number $n$, the finite-support vectors with at most $n$
+  nonzero coordinates form another closed discrete set. These sets cover the
+  space, so every subset is F-sigma and G-delta; inherited normality makes
+  Michael's subspace perfectly normal. The finite subsets of the coordinate
+  set have cardinality $2^{\mathfrak c}$, and singleton supports give the
+  matching lower bound. Adding the principal evaluations does not increase
+  that cardinality. The imported charts retain their printed marks.

@@ -33,7 +33,7 @@
 proved:
 # --- separation: the book's named classes (Mathlib's T-classes) -------------
 - {hypotheses: [perfectly-normal], conclusion: completely-normal, declaration: T6Space.toT5Space, kind: instance,
-  module: Mathlib.Topology.Separation.GDelta, checked: full}
+  module: Mathlib.Topology.Separation.GDelta, proof: 'by let : PerfectlyNormalSpace X := h1.1; let : T1Space X := h1.2; let : T6Space X := {}; exact T6Space.toT5Space', checked: full}
 - {hypotheses: [completely-normal], conclusion: normal, declaration: T5Space.toT4Space, kind: instance, module: Mathlib.Topology.Separation.Regular,
   checked: full}
 - {hypotheses: [normal], conclusion: completely-regular, declaration: T4Space.instT35Space, kind: instance,
@@ -145,7 +145,7 @@ proved:
 - {hypotheses: [metrizable], conclusion: first-countable, declaration: TopologicalSpace.PseudoMetrizableSpace.firstCountableTopology,
   kind: instance, module: Mathlib.Topology.Metrizable.Basic, checked: full}
 - {hypotheses: [metrizable], conclusion: perfectly-normal, declaration: instT6SpaceOfMetrizableSpace, kind: instance,
-  module: Mathlib.Topology.GDelta.MetrizableSpace, checked: full}
+  module: Mathlib.Topology.GDelta.MetrizableSpace, proof: '⟨inferInstance, inferInstance⟩', checked: full}
 - {hypotheses: [metrizable], conclusion: normal, declaration: instT4SpaceOfMetrizableSpace, kind: instance,
   module: Mathlib.Topology.GDelta.MetrizableSpace, checked: full}
 - {hypotheses: [metrizable], conclusion: t2, declaration: TopologicalSpace.t2Space_of_metrizableSpace, kind: instance,

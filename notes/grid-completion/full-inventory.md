@@ -907,6 +907,17 @@ and seven documented open. Checkpoint validation is tracked in
 `book-space-integration.md`. The seven other missing named book spaces and the
 unfinished collection members retain their full scope there.
 
+## Bing and Michael integrated locally
+
+The exact binary-cube refinement and finite-support closed subspace now have
+complete 57-property rows. The 234-space grid has 13,338 cells, with 13,331
+verified and the same seven documented open. Their finite-coordinate compatibility
+lemma has a general theorem page. Two chart errors for Michael’s space are pinned:
+perfect normality and the upper cardinality bound by two to the continuum.
+The printed entries were checked visually and preserved. The perfect-normality
+source comparison now includes the book’s T1 bundle. Details and verification
+status are in `book-space-integration.md`.
+
 ## Active parcels
 
 - The generic Luzin subset (S000148), with its persistent-cover recursion.

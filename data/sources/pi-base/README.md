@@ -97,6 +97,13 @@ when the clone is at the recorded commit).
   neighbourhood of $f$ disjoint from Helly space. The asserted compactness
   follows from this product-topology argument.
 
+- **S000137, P000015, perfect normality.** The pinned negative assertion cites
+  the book’s General Reference Chart for Example 143. In the stated finite-support
+  subspace, the principal evaluations and the sets of vectors with support size
+  at most $n$ are closed discrete sets covering the space. Every subset is thus
+  F-sigma and G-delta. Together with normality, this proves perfect normality.
+  The imported assertion is preserved.
+
 ## Upstream contributions
 
 pi-Base's AI policy (CONTRIBUTING.md) requires PRs to disclose AI use, and
