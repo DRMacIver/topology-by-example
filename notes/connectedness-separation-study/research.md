@@ -1875,5 +1875,44 @@ embedded space. Starting with a connected neighbourhood whose closure lies
 in the prescribed open set keeps the resulting path there. This is a proof
 plan, not an established result. Main remains at 161c648.
 
+## Banach embedding and controlled polygon refinement
+
+The clean merged-library build passes (19,413 jobs), and its lint passes.
+Together with the previous content, site, Python and generator checks, this
+completes the verification of the Bernstein merge. The 393-pattern candidate
+and witness certificate modules are now running; the latest fully checked
+numerical bound remains 386–1,082.
+
+Three new Wip modules implement the next part of the local-path argument.
+`MetricBanachEmbedding.lean` embeds any metric space into bounded continuous
+real-valued functions by x ↦ (z ↦ d(x,z) − d(o,z)). The triangle inequality
+bounds these functions. Evaluation at one endpoint gives the reverse bound
+on distances, proving isometry. Completeness of the original space makes its
+image closed. No separability assumption is needed.
+
+`ConnectedPolygon.lean` represents polygonal paths by finite binary
+concatenation trees. Each leaf carries a connected open set containing its
+endpoints. The realized path stays in any convex set containing all the
+labelled sets' images. Concatenation preserves pointwise uniform error bounds.
+
+`ConnectedPolygonRefinement.lean` turns the small connected chains into
+polygons with arbitrarily small labels. A polygon whose labels have diameter
+at most δ can be refined to any positive target diameter while preserving
+all ambient-set containments and moving the path pointwise by at most 2δ.
+Every point on a δ-small polygon is within δ of an embedded original-space
+vertex in the specified ambient set. These modules build without warnings,
+and the isometry, closed embedding, convex containment, refinement and
+near-vertex results pass standard-axiom audits.
+
+The remaining step is to choose successive refinements with diameters
+(1/2)^n. Their continuous-map distances should be bounded by 2(1/2)^n, giving
+a Cauchy sequence in the Banach space of continuous interval maps. The
+near-vertex estimate should place its limit in the closed embedded space
+and in the closure of the initial connected neighbourhood. Choosing that
+closure inside the requested open set should finish local path connectedness.
+These limiting and neighbourhood conclusions are still unproved, and no
+canonical implication or new candidate refutation is counted. Main remains
+unchanged at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

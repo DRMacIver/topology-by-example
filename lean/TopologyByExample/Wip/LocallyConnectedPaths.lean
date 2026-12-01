@@ -17,7 +17,7 @@ This file was written by Codex (OpenAI's AI model) working under the direction o
 David R. MacIver, who reviews it and is responsible for it.
 -/
 
-public section
+@[expose] public section
 noncomputable section
 open Set Topology TopologicalSpace Metric
 namespace TopologyByExample.LocallyConnectedPaths
