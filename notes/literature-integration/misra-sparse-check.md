@@ -60,4 +60,14 @@ The separate mathematical review checked these ordinal operations in their state
 
 A fresh implication-closure calculation for both CH cases leaves exactly three main properties unresolved by the currently proved seeds: local connectedness, semiregularity and total disconnectedness. This is a worklist calculation, not publication of a partially analysed space. Database records, the remaining proofs and all integration gates are still required.
 
+## Local connectedness and endpoint-separation checkpoint
+
+`Wip/MisraSparseLocalConnectedness.lean` proves failure of local connectedness for every ordinal map e. It is specialized to the concrete enumeration in `Wip/MisraEnumeratedLimit.lean`. The separate mathematical review checked that tail extension commutes with binary unions and can restart at any later trace. Inside the canonical open extension of the entire initial stage, any open neighbourhood of an initial point meets a genuinely fresh point at stage one. A clopen separator of that fresh point from the original point splits the stage-one trace. Extending both pieces gives disjoint open subsets covering the canonical extension, with the neighbourhood meeting both. Thus that neighbourhood cannot be preconnected.
+
+The fresh-point step uses the sparse density proof, not a diagonal all-pairs attachment. The only reused all-pairs-namespaced lemma is the explicitly generic `tailPatch_union`, whose statement allows any attachment map. The concrete specialization therefore uses the actual sparse topology throughout.
+
+`Wip/MisraSparseRegularOpen.lean` proves a generic one-endpoint separation lemma and eligibility of every designated non-apex point at the next step. In the former proof, a cell on the excluded endpoint's sheet has a clopen singleton patch disjoint from the tail extension; possible membership of the opposite endpoint does not affect that sheet. These are tools for the remaining semiregularity proof, not a proof of semiregularity themselves.
+
+The three changed standalone modules build with `--wfail` and pass environment lint. Axiom checks on the generic and concrete local-connectedness obstructions and both supporting lemmas report only `propext`, `Classical.choice` and `Quot.sound`. The revised deduction worklist leaves semiregularity and total disconnectedness in both CH cases. The remaining integration obligations are unchanged.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

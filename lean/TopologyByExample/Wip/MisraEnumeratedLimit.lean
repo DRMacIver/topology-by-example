@@ -10,6 +10,7 @@ public import TopologyByExample.Wip.MisraSparseCardinality
 public import TopologyByExample.Wip.MisraSparseCategory
 public import TopologyByExample.Wip.MisraSparseMetacompactness
 public import TopologyByExample.Wip.MisraSparseUnbounded
+public import TopologyByExample.Wip.MisraSparseLocalConnectedness
 
 /-!
 # Properties of the sparse limit with the countable-limit enumeration
@@ -58,5 +59,9 @@ theorem not_pseudocompactSpace : ¬PseudocompactSpace EnumeratedLimit :=
 
 /-- The enumerated sparse limit is not connected. -/
 theorem not_connectedSpace : ¬ConnectedSpace EnumeratedLimit := not_connectedSpace_enumerated
+
+/-- The enumerated sparse limit is not locally connected. -/
+theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace EnumeratedLimit :=
+  MisraSparse.not_locallyConnectedSpace limitEnumeration
 
 end TopologyByExample.MisraSparse.EnumeratedLimit
