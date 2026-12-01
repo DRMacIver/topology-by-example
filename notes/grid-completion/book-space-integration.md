@@ -155,8 +155,27 @@ seven explained open. No new source disagreements arise. Checkpoint validation
 passed: clean 19,279-job build with warnings treated as errors, serial environment
 lint, both generator checks, content validation, 664 Python tests (one optional
 clone check skipped), and the strict 1,584-page site build. Only the original A
-and its complement remain among
-the fourteen embedded subsets.
+and its complement remain to be integrated among the fourteen embedded subsets.
+Checkpoint `5bcb8c4` is pushed; Checks 46687652193 and Pages 46687651861 are running.
+
+## Next parcel: original subset and complement
+
+The two final members of the fourteen-set collection now have complete staged
+rows: `fourteen-set-original` and `fourteen-set-complement`. Their staging checks
+pass on all 57 properties. `Wip/ClosureComplementOriginal.lean` embeds the open
+rational interval (7,8) into the original subset and proves it is not Baire and
+not locally connected. The point 9/2 is isolated, giving second category despite
+failure of the Baire property. The earlier `ClosureComplementChart` supplies
+sigma-compactness, the interval paths, disconnectedness and cardinalities.
+
+The complement is not sigma-compact: otherwise its compact real subsets would
+make A a G-delta, hence completely metrizable and Baire, a contradiction. The new
+`Wip/ClosureComplementComplement.lean` proves its failure of local connectedness
+at zero. Midpoints of reciprocal gaps converge to zero, but a connected subset
+containing zero and any positive point would contain a missing reciprocal.
+Both new modules compile with warnings treated as errors (endpoint 4,776 jobs).
+Independent mathematical/prose review and a scratch generated check remain
+before serial integration of the three Wip modules and two spaces.
 
 ## Remaining parcels
 
