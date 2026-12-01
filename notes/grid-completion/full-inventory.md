@@ -862,13 +862,46 @@ validation, all 658 Python tests (276.68 seconds alongside the clean build), and
 a strict 1,516-page site build. The preceding 221-space checkpoint passed both
 Checks and Pages workflows.
 
+## Three further source spaces
+
+The Thomas and Hewitt corkscrews and the doubled discrete real line are now
+integrated after independent mathematical review. Arbitrary partition
+identifications and a closed-image metacompactness theorem accompany them.
+Conditional-space support passed all 665 Python tests, an actual generated
+CH-dependent Lean fixture, content validation and a strict site build before
+this integration. The 224-space checkpoint's Checks and Pages CI both passed.
+
+The current local content check reports 227 spaces and 783 theorems:
+12,939 main cells, comprising 6,274 true, 6,591 false, 67 independent and
+seven explained open. Source differences remain at 76. The incremental
+19,215-job Lean build passes; the clean build and complete checkpoint checks
+are still pending.
+
+## Special Luzin set and real subsets
+
+The special Luzin set is integrated with its CH hypothesis explicit in every
+proof that needs it. Its carrier is the actual paired avoidance construction
+in integer sequence space, with full sumset. Independent review strengthened
+the formal cross-avoidance specification to match the stated construction.
+All 57 main properties are settled under CH, without new source differences.
+
+Book Example 32 items 1, 3, 5 and 8 now have exact homeomorphism proofs.
+Three additional rows represent the reciprocal sequence with a distant closed
+interval, the punctured open interval, and a closed interval with two isolated
+points. The alternating reciprocal subset is identified with the existing
+ordinal space below omega times two. Ambient illustrations and the remaining
+closure-complement subsets remain separately tracked.
+
+The local inventory has 231 spaces and 785 theorems: 13,167 main cells,
+6,415 true, 6,678 false, 67 independent and seven explained open. The content check, clean 19,237-job Lean build with warnings treated as errors,
+environment lint, all 665 Python tests (267.14 seconds alongside the clean
+build), both isolated generators and strict 1,550-page site build pass. No source layer was altered; discrepancy pins remain at 76.
+
 ## Active parcels
 
-- Thomas’s corkscrew (S000092).
-- The special and generic Luzin subsets (S000147–S000148), with distinct source
-  constructions and CH existence proofs.
-- The arbitrary partition topology and its doubled discrete real-line example
-  in book Example 5.
+- The generic Luzin subset (S000148), with its persistent-cover recursion.
+- Book Example 32's remaining embedded subsets and precise source accounting.
+- Tangora's connected space (S000130).
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

@@ -62,6 +62,7 @@ from pathlib import Path
 from typing import Any
 
 from . import REPO_ROOT
+from .content import space_requirements
 from .content import (CONTENT_DIR, Content, Theorem, induced_clauses, load_content, mathlib_declarations,
                       substitute, validate_content)
 from .mathlib_crosswalk import CLASS_EXPR_RE, LEAN_DIR, _substitute_x, _wrap
@@ -277,6 +278,8 @@ class _ValueProver:
     def __init__(self, c: Content, sid: str):
         from .content import space_row
 
+        if space_requirements(c, sid):
+            raise ValueError(f"{sid}: conditional-existence witnesses are not supported in characterisations")
         self.c, self.sid = c, sid
         self.sp = c.spaces[sid]
         self.ty = self.sp.lean["type"]
@@ -391,11 +394,26 @@ def axiom_statement(c: Content, lit: str) -> str:
     return f"¬({a.lean})" if lit.startswith("~") else a.lean
 
 
-def _case(c: Content, cs, prop: str, ty: str) -> list[str]:
+def required_axiom_name(lit: str) -> str:
+    """Stable Lean hypothesis names, independent of construction traversal order."""
+    sign = "neg" if lit.startswith("~") else "pos"
+    # Hex escapes are injective even for identifiers containing underscores.
+    name = "".join(ch if ch.isascii() and ch.isalnum() else f"_{ord(ch):x}_"
+                   for ch in lit.lstrip("~"))
+    return f"required_{sign}_{name}"
+
+
+def _required_binders(c: Content, sid: str) -> str:
+    requirements = space_requirements(c, sid)
+    return "".join(f" ({required_axiom_name(a)} : {axiom_statement(c, a)})"
+                   for a in requirements)
+
+
+def _case(c: Content, cs, prop: str, ty: str, binders: str = "") -> list[str]:
     """A case of an independent value: the case's axiom statements, as hypotheses in order, imply
     the property (or its negation) at the space's type."""
     hyps = " → ".join(f"({axiom_statement(c, a)})" for a in cs.axioms)
-    return [f"example : {hyps} → ({_lit(c, prop, cs.value, ty)}) :=", f"    {_proof(cs.lean, cs.lean_proof)}"]
+    return [f"example{binders} : {hyps} → ({_lit(c, prop, cs.value, ty)}) :=", f"    {_proof(cs.lean, cs.lean_proof)}"]
 
 
 #: A family condition that is a type class applied to parameters (``Countable X``): bound as an
@@ -475,9 +493,9 @@ def _member_lines(c: Content, sid: str) -> list[str]:
            + ", ".join(f"{k} := {v}" for k, v in sp.witness.items())]
     for inst in re.findall(r"\[([^\]]+)\]", b):
         e = inst.split(":", 1)[1] if re.match(r"^\s*\w+\s*:", inst) else inst
-        out.append(f"noncomputable example : {substitute(e.strip(), sp.witness)} := inferInstance")
+        out.append(f"noncomputable example{_required_binders(c, sid)} : {substitute(e.strip(), sp.witness)} := inferInstance")
     for cid in sp.hypothesis:
-        out.append(f"example : {substitute(f.conditions[cid].lean, sp.witness)} :=")
+        out.append(f"example{_required_binders(c, sid)} : {substitute(f.conditions[cid].lean, sp.witness)} :=")
         out.append(f"    {sp.witness_proofs.get(cid, 'inferInstance')}")
     closure = condition_closure(f, sp.hypothesis)
     hyp = " ".join(_cond_binder(f, x) for x in sp.hypothesis)
@@ -583,7 +601,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
             continue
         lines.append(f"-- {sid}")
         # `noncomputable`: a space's topology may be defined noncomputably (e.g. from ℝ).
-        lines.append(f"noncomputable example : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance")
+        lines.append(f"noncomputable example{_required_binders(c, sid)} : TopologicalSpace {_wrap(sp.lean['type'])} := inferInstance")
 
     lines += ["", "/-! ## Families: each space is a topological space in the parameters; the implications "
               "between the conditions on the parameters; each value for every parameter satisfying its conditions; "
@@ -632,7 +650,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
                 continue
             ty = sp.lean["type"]
             lines.append(f"-- {sid}: {pid} = {v.value}")
-            lines.append(f"example : {_lit(c, pid, v.value == 'true', ty)} :=")
+            lines.append(f"example{_required_binders(c, sid)} : {_lit(c, pid, v.value == 'true', ty)} :=")
             lines.append(f"    {_proof(v.lean, v.lean_proof)}")
 
     lines += ["", "/-! ## Cases of independent values with status `lean`: each axiom statement implies the "
@@ -645,7 +663,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
                 if cs.status != "lean":
                     continue
                 lines.append(f"-- Case {k} of {sid}/{pid}: {', '.join(cs.axioms)} → {pid} = {str(cs.value).lower()}")
-                lines += _case(c, cs, pid, sp.lean["type"])
+                lines += _case(c, cs, pid, sp.lean["type"], _required_binders(c, sid))
 
     lines += ["", "/-! ## Results about spaces with status `lean`: each declaration exists and uses only the "
               "standard axioms -/", ""]
@@ -663,7 +681,7 @@ def render(c: Content, mathlib_cw=None, lean_dir: Path = LEAN_DIR) -> str:
                 continue
             lines.append(f"-- Condition {cid} of {sid}")
             e = _substitute_x(c.conditions[cid].lean, sp.lean["type"])
-            lines.append(f"example : {e} :=")
+            lines.append(f"example{_required_binders(c, sid)} : {e} :=")
             lines.append(f"    {_proof(sc.lean, sc.lean_proof)}")
 
     from .conditional_lean import render_derived_cases
@@ -905,7 +923,7 @@ def _render_slice(c: Content, s) -> list[str]:
         r = rows[b]
         if r is None:
             raise ValueError(f"slice {s.id}: base space {b} has an undetermined row")
-        if c.spaces[b].requires:
+        if space_requirements(c, b):
             raise ValueError(f"slice {s.id}: base spaces needing axioms are not supported in Lean yet")
         lines.append(f"-- {k}: {b} ({row_str(r, n)})")
         lines.append(f"example : ({ns}.data.baseRow {k}).toList = {_lean_bools(r >> i & 1 for i in range(n))} := by decide")

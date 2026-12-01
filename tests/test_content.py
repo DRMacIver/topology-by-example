@@ -1484,3 +1484,81 @@ def test_home_record(copy, toy):
     assert any("home.md" in p and "[lean-word]" in p for p in lint_content(load_content(copy)))
     home.write_text("---\nfeatured: [x]\nextra: 1\n---\nBody.\n", encoding="utf-8")
     assert any(p.startswith("home.md: unknown field") for p in load_content(copy).problems)
+
+
+def test_inherited_construction_requirements_and_local_deduction(copy):
+    from topology_by_example.content import space_requirements
+
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    c.spaces['s110'].requires = ('ch',)
+    c.theorems['alpha-implies-beta'].axioms = ('ch',)
+    assert space_requirements(c, 'pair') == ('ch',)
+    assert space_row(c, 's110').get('beta') is True
+    assert space_row(c, 'top').get('beta') is None
+    assert space_row(c, 'pair', ['~ch']).contradictions
+    assert evaluate(c, ('sum', ('s110', 's001')), ['~ch']).contradictions
+    assert not space_requirements(c, 'top')
+
+
+def test_required_constructed_witness_is_not_unconditional(copy):
+    from topology_by_example.slices import sum_witness
+
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    c.spaces['s001'].requires = ('ch',)
+    s = c.slices['toy']
+    row = parse_row(s, '000')
+    assert sum_witness(c, s, row, ['pair'], axioms=()) is None
+    res = sum_witness(c, s, row, ['pair'], axioms=('ch',))
+    assert isinstance(res, Witness)
+    assert res.requires == ('ch',)
+
+
+def test_incompatible_inherited_requirements_are_rejected(copy):
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    c.spaces['s001'].requires = ('ch',)
+    c.spaces['s110'].requires = ('~ch',)
+    problems = validate_content(c)
+    assert any('pair/index.md' in p and 'jointly consistent' in p for p in problems)
+
+
+def test_generator_binds_required_axioms_for_dependent_types_and_proofs(copy):
+    from topology_by_example.content_lean import required_axiom_name
+
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    sp = c.spaces['s001']
+    sp.requires = ('ch',)
+    sp.lean = {'type': 'ConditionalSpace required_pos_ch', 'module': 'ConditionalSpace'}
+    v = sp.values['gamma']
+    v.status, v.lean, v.lean_proof = 'lean', 'conditionalGamma', 'conditionalGamma required_pos_ch'
+    out = render(c, lean_dir=FIXTURE)
+    assert 'example (required_pos_ch : True) : TopologicalSpace (ConditionalSpace required_pos_ch)' in out
+    assert 'conditionalGamma required_pos_ch' in out
+    assert 'set_option linter.unusedVariables false\n' in out
+    assert required_axiom_name('~ch') == 'required_neg_ch'
+    assert required_axiom_name('a-b') != required_axiom_name('a_2d_b')
+
+
+def test_required_space_rejects_inconsistent_independent_case(copy):
+    from topology_by_example.content import Case
+
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    sp = c.spaces['s001']
+    sp.requires = ('ch',)
+    sp.values['gamma'].cases = (Case(('~ch',), False, 'lean', 'test'),)
+    problems = validate_content(c)
+    assert any('s001/gamma.md' in p and 'case axioms ~ch' in p
+               and 'jointly consistent' in p for p in problems)
+
+
+def test_axiom_uses_includes_inherited_requirements(copy):
+    from topology_by_example.content import axiom_uses
+
+    write(copy / 'axioms' / 'ch.md', TOY_AXIOM)
+    c = load_content(copy)
+    c.spaces['s001'].requires = ('ch',)
+    assert axiom_uses(c, 'ch')['spaces'] == ['pair', 's001']

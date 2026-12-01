@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 224 spaces, now including Erdős space and
-the Tychonoff and deleted Tychonoff corkscrews;
+Full-inventory work in progress: 231 spaces, now including the special Luzin set
+and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
@@ -46,16 +46,16 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `7f7b62a` is
+arc cardinality obstruction raises this to 317. Main through `eb22ed2` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
 raises it to 345. Re-evaluated full and heuristic construction searches raise
 it to 353. Recipe validation now checks transitive axiom requirements and
 operator arities before counting witnesses. The refreshed frontier has no
-unresolved pairs, 219 canonical unresolved triples and 184 when the searched
+unresolved pairs, 210 canonical unresolved triples and 181 when the searched
 source evidence is included. A Lean-checked sparse candidate-cover framework
 is in place, and its concrete encoded-theory certificate passes the kernel.
-The latest main integration raises verified coverage to 365 patterns. The generated
+The latest main integration raises verified coverage to 367 patterns. The generated
 certificate now proves coverage for actual topological spaces in Lean. Witness
 certification and the publication interface remain in progress. The study remains incomplete.
 

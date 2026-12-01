@@ -929,5 +929,41 @@ Boolean row equalities using `decide`. The witness generator still emits
 conjunctions; connecting all of them to the common study row representation
 remains the next implementation step after full witness validation.
 
+## Main's corkscrews and witness-proof specialization
+
+Main through `eb22ed2` is integrated, including Thomas and Hewitt corkscrews,
+doubled discrete reals, the conditional special Luzin set and exact real-subset
+identifications. The worktree has 232 spaces and 810 theorems. Its 19,267-job
+Lean build, lint, content check, 167 focused Python tests and 156 additional
+site/content tests pass. Merge resolution preserves the study's
+stronger recipe validation, which already checks named constructions' inherited
+axioms, alongside main's conditional-space changes elsewhere.
+
+The refreshed inventory has 367 verified patterns (100 named) and 368
+source-supported patterns (101 named), still with 1,206 canonical and 1,082
+combined-source candidates. Minimal unresolved triples fall to 210 canonical
+and 181 source-supported. The bounded depth-one search evaluates 53,382 recipes
+and retains 7,583 witnesses. Its source claims remain predictions, and the
+conditional Luzin construction is excluded from unconditional witnesses.
+
+The first full 365-witness Lean check failed on specialization of orderability
+implications: a concrete ordinal's ambient order instance was selected inside
+a property expression instead of the existentially bound order. The failed
+facts were caught by the witness axiom audits. The generator now first attempts
+the concrete target's existing Lean instance, then falls back to the reconstructed
+proof. The isolated ordinal case passes this way. This does not change any
+canonical property or theorem; the new full 367-witness check is in progress,
+with output saved to `work/connectedness-separation-study/witness367-check.log`.
+
+The generator's new optional `--rows` mode emits Boolean row equalities and
+explicit existence theorems as well as signed conjunctions. Its ordinal test
+using the actual 28 study properties passes Lean and the standard-axiom audit.
+A test including the secondary linearly-orderable coordinate instead correctly
+fails at the abstract-to-concrete property identification: the ambient-order
+capture issue remains outside this study's coordinates. This is a generator
+limitation to resolve before claiming support for that extended property set.
+The full 367-conjunction check remains active; full row certification has not
+started. Five witness-tool tests pass after the mode addition.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

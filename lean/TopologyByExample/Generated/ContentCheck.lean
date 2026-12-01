@@ -63,6 +63,7 @@ public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
+public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
@@ -103,6 +104,12 @@ public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces
 public import TopologyByExample.Spaces.Helly
+public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.HewittBiconnected
+public import TopologyByExample.Spaces.HewittCompactSets
+public import TopologyByExample.Spaces.HewittCondensedCorkscrew
+public import TopologyByExample.Spaces.HewittNeighbourhoods
+public import TopologyByExample.Spaces.HewittOpenSets
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.HyperbolicRegion
 public import TopologyByExample.Spaces.HyperbolicRegionProperties
@@ -111,6 +118,7 @@ public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.IntervalTwoPoints
 public import TopologyByExample.Spaces.IrrationalCoordinateArcs
 public import TopologyByExample.Spaces.IrrationalCoordinateCategory
 public import TopologyByExample.Spaces.IrrationalCoordinatePlane
@@ -168,6 +176,7 @@ public import TopologyByExample.Spaces.PostOfficeMetric
 public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Spaces.PrimeIdealTopology
 public import TopologyByExample.Spaces.Pseudocircle
+public import TopologyByExample.Spaces.PuncturedInterval
 public import TopologyByExample.Spaces.RadialInterval
 public import TopologyByExample.Spaces.RadialMetric
 public import TopologyByExample.Spaces.RadialPlane
@@ -191,11 +200,13 @@ public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
+public import TopologyByExample.Spaces.SpecialLuzinSpace
 public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
 public import TopologyByExample.Spaces.Telophase
+public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TwoLimitLattice
@@ -211,6 +222,7 @@ public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandroffCountablyMetacompact
 public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
+public import TopologyByExample.Theorems.AlternatingReciprocals
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
@@ -292,6 +304,7 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesMetacompact
 public import TopologyByExample.Theorems.DoubleJonesProperties
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
@@ -334,6 +347,10 @@ public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.LuzinCH
+public import TopologyByExample.Theorems.LuzinIntegerPower
+public import TopologyByExample.Theorems.LuzinSets
+public import TopologyByExample.Theorems.LuzinSpecial
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
@@ -369,6 +386,7 @@ public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PartitionTopology
 public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
@@ -386,6 +404,7 @@ public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RealRayArcs
+public import TopologyByExample.Theorems.ReciprocalSubsets
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
@@ -394,6 +413,7 @@ public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SeparatedRealSubsets
 public import TopologyByExample.Theorems.SeparatedSets
 public import TopologyByExample.Theorems.Separation
 public import TopologyByExample.Theorems.SeparationQuotient
@@ -418,6 +438,7 @@ public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
+public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UpperMetacompactness
@@ -1616,6 +1637,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CircleTwoOrigins := i
 noncomputable example : TopologicalSpace (ℝ × Set.Ico (0 : ℝ) 1) := inferInstance
 -- closed-infinite-broom
 noncomputable example : TopologicalSpace TopologyByExample.ClosedInfiniteBroom := inferInstance
+-- closed-interval-two-points
+noncomputable example : TopologicalSpace TopologyByExample.IntervalTwoPoints.Space := inferInstance
 -- closed-long-ray
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.LongRay) := inferInstance
 -- closed-ray-bounded-rationals
@@ -1696,6 +1719,8 @@ noncomputable example : TopologicalSpace TopologyByExample.DoubleOriginPlane := 
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ × WithTopology Bool ⊤) := inferInstance
 -- double-pointed-reals
 noncomputable example : TopologicalSpace (ℝ × WithTopology Bool ⊤) := inferInstance
+-- doubled-discrete-reals
+noncomputable example : TopologicalSpace TopologyByExample.DoubledDiscreteReals.Space := inferInstance
 -- duncan-space
 noncomputable example : TopologicalSpace TopologyByExample.DuncanSpace := inferInstance
 -- either-or
@@ -1764,6 +1789,8 @@ noncomputable example : TopologicalSpace TopologyByExample.HartModifiedCocountab
 noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := inferInstance
 -- helly-space
 noncomputable example : TopologicalSpace TopologyByExample.Helly.Space := inferInstance
+-- hewitt-condensed-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.HewittCondensedCorkscrew.Space := inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
 -- hyperbolic-region
@@ -1924,6 +1951,8 @@ noncomputable example : TopologicalSpace (PrimeSpectrum ℤ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.Pseudocircle := inferInstance
 -- punctured-knaster-kuratowski-fan
 noncomputable example : TopologicalSpace TopologyByExample.PuncturedKnasterKuratowskiFan := inferInstance
+-- punctured-open-interval
+noncomputable example : TopologicalSpace (ℝ ⊕ ℝ) := inferInstance
 -- radial-interval
 noncomputable example : TopologicalSpace TopologyByExample.RadialInterval := inferInstance
 -- radial-metric
@@ -1958,6 +1987,8 @@ noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
 -- reals-cocountable-point
 noncomputable example : TopologicalSpace TopologyByExample.RealsCocountablePoint := inferInstance
+-- reciprocal-sequence-and-interval
+noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
 -- right-order-bounded-real
 noncomputable example : TopologicalSpace (Topology.WithUpper (WithTop ℕ)) := inferInstance
 -- right-order-naturals
@@ -1998,6 +2029,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (F
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-plane
 noncomputable example : TopologicalSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) := inferInstance
+-- special-luzin-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.SpecialLuzinSpace := inferInstance
 -- sphere
 noncomputable example : TopologicalSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) := inferInstance
 -- stone-cech-naturals
@@ -2008,6 +2041,8 @@ noncomputable example : TopologicalSpace TopologyByExample.StrongParallelLine :=
 noncomputable example : TopologicalSpace TopologyByExample.StrongUltrafilter := inferInstance
 -- telophase
 noncomputable example : TopologicalSpace TopologyByExample.Telophase := inferInstance
+-- thomas-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.ThomasCorkscrew.Space := inferInstance
 -- thomas-plank
 noncomputable example : TopologicalSpace TopologyByExample.ThomasPlank := inferInstance
 -- topologists-sine-curve
@@ -4519,6 +4554,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AlmostDiscreteSpace X] (h2 : ¬(TopologyByExample.SemiregularSpace X)) :
     ExtremallyDisconnected X :=
     TopologyByExample.extremallyDisconnected_of_almostDiscreteSpace_of_not_semiregularSpace h2
+-- alternating-reciprocals-ordinal: The alternating reciprocal subset is homeomorphic to the ordinal space below omega times two
+noncomputable example := @TopologyByExample.TwoOmegaSum.alternatingHomeomorph
+assert_standard_axioms TopologyByExample.TwoOmegaSum.alternatingHomeomorph
 -- anticompact-compact-implies-finite: Anticompact compact spaces are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [CompactSpace X] :
     Finite X :=
@@ -4793,6 +4831,9 @@ assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_gde
 -- closed-gdelta-product-second-countable: Closed G-delta sets in a product with a second countable factor
 noncomputable example := @TopologyByExample.isGδ_closed_prod_of_secondCountable_right
 assert_standard_axioms TopologyByExample.isGδ_closed_prod_of_secondCountable_right
+-- closed-image-point-finite-neighbourhoods-metacompact: Closed images of spaces with point-finite neighbourhood assignments
+noncomputable example := @TopologyByExample.metacompactSpace_of_closed_image_of_pointFinite_neighbourhoods
+assert_standard_axioms TopologyByExample.metacompactSpace_of_closed_image_of_pointFinite_neighbourhoods
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
@@ -5418,6 +5459,9 @@ assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsin
 -- disjoint-specialization-pairs-obstruct-biconnectedness: Disjoint pairs of comparable points obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_specialization_pairs
 assert_standard_axioms TopologyByExample.not_biconnected_of_specialization_pairs
+-- disjoint-sum-countably-metacompact: Disjoint sums of countably metacompact spaces
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_sigma
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_sigma
 -- dispersion-point-iff-one-or-two-in-hereditarily-connected-spaces: Dispersion points in hereditarily connected spaces
 noncomputable example := @TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
 assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
@@ -6369,6 +6413,12 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [RegularSpace X] 
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
     NormalSpace X :=
     TopologyByExample.normalSpace_of_paracompactSpace_of_t2Space
+-- partition-topology-open-sets: Open sets in a partition topology are the saturated sets
+noncomputable example := @TopologyByExample.PartitionTopology.isOpen_quotient_iff
+assert_standard_axioms TopologyByExample.PartitionTopology.isOpen_quotient_iff
+-- partition-topology-sum: A partition topology is the sum of its indiscrete blocks
+noncomputable example := @TopologyByExample.PartitionTopology.blockHomeomorph
+assert_standard_axioms TopologyByExample.PartitionTopology.blockHomeomorph
 -- path-connected-dispersion-point-dichotomy: Neighbourhood dichotomy at a dispersion point
 noncomputable example := @TopologyByExample.dispersion_specialization_dichotomy
 assert_standard_axioms TopologyByExample.dispersion_specialization_dichotomy
@@ -6925,6 +6975,9 @@ assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_intervals
 -- real-refinement-dense-codense-open-set: A refinement of the real line with an open set that is dense and codense is not σ-compact and has only constant paths
 noncomputable example := @TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.not_sigmaCompactSpace_and_totallyPathDisconnectedSpace
+-- reciprocal-sequence-discrete: The positive reciprocal sequence is a discrete countable space
+noncomputable example := @TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
+assert_standard_axioms TopologyByExample.ReciprocalSubsets.reciprocalHomeomorph
 -- regular-hereditarily-lindelof-implies-perfectly-normal: Regular hereditarily Lindelöf spaces are perfectly normal
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [HereditarilyLindelofSpace X] :
     PerfectlyNormalSpace X :=
@@ -11124,6 +11177,9 @@ example : TopologyByExample.ArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
 -- double-pointed-reals: locally-arc-connected = true
 example : TopologyByExample.LocallyArcConnectedSpace (ℝ × WithTopology Bool ⊤) :=
     TopologyByExample.locallyArcConnectedSpace_real_prod_indiscrete
+-- doubled-discrete-reals: locally-arc-connected = false
+example : ¬(TopologyByExample.LocallyArcConnectedSpace TopologyByExample.DoubledDiscreteReals.Space) :=
+    TopologyByExample.DoubledDiscreteReals.not_locallyArcConnectedSpace
 -- duncan-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.DuncanSpace = Cardinal.continuum :=
     TopologyByExample.DuncanSpace.cardinalityContinuum
@@ -11718,6 +11774,42 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space :=
 -- helly-space: t2 = true
 example : T2Space TopologyByExample.Helly.Space :=
     inferInstance
+-- hewitt-condensed-corkscrew: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_biconnectedSpace
+-- hewitt-condensed-corkscrew: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- hewitt-condensed-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.HewittCondensedCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_countableChainCondition
+-- hewitt-condensed-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
+    TopologyByExample.HewittCondensedCorkscrew.countablyMetacompactSpace
+-- hewitt-condensed-corkscrew: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_countablyParacompactSpace
+-- hewitt-condensed-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.HewittCondensedCorkscrew.Space) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_firstCountableTopology
+-- hewitt-condensed-corkscrew: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_locallyConnectedSpace
+-- hewitt-condensed-corkscrew: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.HewittCondensedCorkscrew.Space) :=
+    TopologyByExample.HewittCondensedCorkscrew.not_metacompactSpace
+-- hewitt-condensed-corkscrew: regular = true
+example : RegularSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
+    TopologyByExample.HewittCondensedCorkscrew.regularSpace
+-- hewitt-condensed-corkscrew: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.HewittCondensedCorkscrew.Space)) :=
+    fun h => h TopologyByExample.HewittCondensedCorkscrew.isMeagre_univ
+-- hewitt-condensed-corkscrew: strongly-connected = true
+example : TopologyByExample.StronglyConnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
+    TopologyByExample.HewittCondensedCorkscrew.stronglyConnectedSpace
+-- hewitt-condensed-corkscrew: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HewittCondensedCorkscrew.Space :=
+    TopologyByExample.HewittCondensedCorkscrew.totallyPathDisconnectedSpace
 -- hyperbolic-region: cardinality-c = true
 example : Cardinal.mk TopologyByExample.HyperbolicRegion = Cardinal.continuum :=
     TopologyByExample.HyperbolicRegion.cardinalityContinuum
@@ -13712,6 +13804,27 @@ example : TopologyByExample.CountablyMetacompactSpace (TopologyByExample.Sorgenf
 -- sorgenfrey-plane: normal = false
 example : ¬(NormalSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine)) :=
     TopologyByExample.SorgenfreyLine.not_normalSpace_prod
+-- special-luzin-set: cardinality-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.SpecialLuzinSpace = Cardinal.continuum :=
+    TopologyByExample.SpecialLuzinSpace.cardinalityContinuum required_pos_ch
+-- special-luzin-set: completely-metrizable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.SpecialLuzinSpace) :=
+    TopologyByExample.SpecialLuzinSpace.not_isCompletelyMetrizableSpace required_pos_ch
+-- special-luzin-set: metrizable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.SpecialLuzinSpace :=
+    TopologyByExample.SpecialLuzinSpace.metrizableSpace
+-- special-luzin-set: second-category = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set TopologyByExample.SpecialLuzinSpace) :=
+    TopologyByExample.SpecialLuzinSpace.secondCategory required_pos_ch
+-- special-luzin-set: second-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.SpecialLuzinSpace :=
+    TopologyByExample.SpecialLuzinSpace.secondCountableTopology
+-- special-luzin-set: sigma-compact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.SpecialLuzinSpace) :=
+    TopologyByExample.SpecialLuzinSpace.not_sigmaCompactSpace required_pos_ch
+-- special-luzin-set: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.SpecialLuzinSpace :=
+    TopologyByExample.SpecialLuzinSpace.zeroDimensionalSpace
 -- sphere: compact = true
 example : CompactSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.compactSpace
@@ -13847,6 +13960,33 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.Telophas
 -- telophase: t1 = true
 example : T1Space TopologyByExample.Telophase :=
     TopologyByExample.Telophase.t1Space
+-- thomas-corkscrew: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ThomasCorkscrew.Space = Cardinal.continuum :=
+    TopologyByExample.ThomasCorkscrew.cardinality
+-- thomas-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.ThomasCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.ThomasCorkscrew.not_countableChainCondition
+-- thomas-corkscrew: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.ThomasCorkscrew.Space) :=
+    TopologyByExample.ThomasCorkscrew.not_countablyParacompactSpace
+-- thomas-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.ThomasCorkscrew.Space) :=
+    TopologyByExample.ThomasCorkscrew.not_firstCountableTopology
+-- thomas-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.ThomasCorkscrew.Space) :=
+    TopologyByExample.ThomasCorkscrew.not_functionallyHausdorffSpace
+-- thomas-corkscrew: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.ThomasCorkscrew.Space :=
+    TopologyByExample.ThomasCorkscrew.metacompactSpace
+-- thomas-corkscrew: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.ThomasCorkscrew.Space) :=
+    TopologyByExample.ThomasCorkscrew.not_pseudocompactSpace
+-- thomas-corkscrew: regular = true
+example : RegularSpace TopologyByExample.ThomasCorkscrew.Space :=
+    inferInstance
+-- thomas-corkscrew: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.ThomasCorkscrew.Space :=
+    TopologyByExample.ThomasCorkscrew.scatteredSpace
 -- thomas-plank: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ThomasPlank = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.thomasPlank
@@ -14339,6 +14479,18 @@ example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (FirstCountable
 -- Case 2 of franklin-rajagopalan-space/first-countable: ~tower-number-aleph-one → first-countable = false
 example : (¬(TopologyByExample.towerNumber = Cardinal.aleph 1)) → (¬(FirstCountableTopology TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_of_towerNumber_ne
+-- Case 1 of hewitt-condensed-corkscrew/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- Case 2 of hewitt-condensed-corkscrew/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- Case 1 of hewitt-condensed-corkscrew/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- Case 2 of hewitt-condensed-corkscrew/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.HewittCondensedCorkscrew.Space < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.HewittCondensedCorkscrew.cardinality
 -- Case 1 of left-ray-omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.LeftRay = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.leftRay
@@ -14525,6 +14677,9 @@ assert_standard_axioms TopologyByExample.ClosedHalfPlane.isClosed_and_nonempty_h
 -- Result closed-infinite-broom/one-segment: A connected set off the vertical axis lies on one segment
 noncomputable example := @TopologyByExample.Broom.slope_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.Broom.slope_eq_of_isPreconnected
+-- Result closed-interval-two-points/two-arrangements: Two real arrangements of an interval and two isolated points
+noncomputable example := @TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
+assert_standard_axioms TopologyByExample.IntervalTwoPoints.arrangementsHomeomorph
 -- Result closed-long-ray/long-ray-with-top: The space is the long ray with a greatest point added
 noncomputable example := @TopologyByExample.ClosedLongRay.exists_homeomorph_withTop
 assert_standard_axioms TopologyByExample.ClosedLongRay.exists_homeomorph_withTop
@@ -14900,6 +15055,27 @@ assert_standard_axioms TopologyByExample.Earring.inversion_fst
 -- Result helly-space/discrete-jumps: A discrete subspace of single-jump functions
 noncomputable example := @TopologyByExample.Helly.discrete_jumps
 assert_standard_axioms TopologyByExample.Helly.discrete_jumps
+-- Result hewitt-condensed-corkscrew/cardinality: Cardinality
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.cardinality
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.cardinality
+-- Result hewitt-condensed-corkscrew/ambient-topology: The ambient subspace topology
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.isOpen_iff_ambient_trace
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.isOpen_iff_ambient_trace
+-- Result hewitt-condensed-corkscrew/closed-plank: Closed plank quadrants
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.closedEmbedding_chart
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.closedEmbedding_chart
+-- Result hewitt-condensed-corkscrew/neighbourhoods: Expanding a set through attached ends
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.preimage_grow
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.preimage_grow
+-- Result hewitt-condensed-corkscrew/bands: Closed disjoint sums of plank quadrants
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.closedEmbedding_bandMap
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.closedEmbedding_bandMap
+-- Result hewitt-condensed-corkscrew/compact-subspaces: Compact subspaces are scattered
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.scatteredSpace_of_isCompact
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.scatteredSpace_of_isCompact
+-- Result hewitt-condensed-corkscrew/connected-partition: A partition into two strongly connected subspaces
+noncomputable example := @TopologyByExample.HewittCondensedCorkscrew.exists_partition_stronglyConnected
+assert_standard_axioms TopologyByExample.HewittCondensedCorkscrew.exists_partition_stronglyConnected
 -- Result hilbert-cube/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.HilbertCube.exists_isEmbedding
 assert_standard_axioms TopologyByExample.HilbertCube.exists_isEmbedding
@@ -15287,6 +15463,9 @@ assert_standard_axioms TopologyByExample.Pseudocircle.isQuotientMap_ofCircle
 -- Result punctured-knaster-kuratowski-fan/quasi-components: Open and closed sets contain whole segments
 noncomputable example := @TopologyByExample.PuncturedKnasterKuratowskiFan.exists_isClopen_iff
 assert_standard_axioms TopologyByExample.PuncturedKnasterKuratowskiFan.exists_isClopen_iff
+-- Result punctured-open-interval/two-real-lines: The punctured interval is the sum of two real lines
+noncomputable example := @TopologyByExample.PuncturedInterval.homeomorph
+assert_standard_axioms TopologyByExample.PuncturedInterval.homeomorph
 -- Result radial-interval/wedge: The radial interval topology is the wedge of the lines through the origin
 noncomputable example := @TopologyByExample.RadialInterval.nonempty_homeomorph_wedge
 assert_standard_axioms TopologyByExample.RadialInterval.nonempty_homeomorph_wedge
@@ -15359,6 +15538,9 @@ assert_standard_axioms TopologyByExample.RealsCocountablePoint.dense_of_mem_nhds
 -- Result reals-cocountable-point/no-sequence-converges-to-infinity: No sequence of reals converges to $\infty$
 noncomputable example := @TopologyByExample.RealsCocountablePoint.not_tendsto_ofReal_infty
 assert_standard_axioms TopologyByExample.RealsCocountablePoint.not_tendsto_ofReal_infty
+-- Result reciprocal-sequence-and-interval/separated-sum: The reciprocal sequence and distant interval form a topological sum
+noncomputable example := @TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
+assert_standard_axioms TopologyByExample.ReciprocalSubsets.intervalUnionHomeomorph
 -- Result right-order-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.rightOrder
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.rightOrder
@@ -15419,6 +15601,12 @@ assert_standard_axioms TopologyByExample.SorgenfreyLine.not_separatedNhds_rat_ir
 -- Result sorgenfrey-plane/closed-sets-gdelta: Closed subsets are G-delta
 noncomputable example := @TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_prod
 assert_standard_axioms TopologyByExample.SorgenfreyLine.isGδ_of_isClosed_prod
+-- Result special-luzin-set/construction: Luzin property
+noncomputable example := @TopologyByExample.SpecialLuzinSpace.isLuzinSet
+assert_standard_axioms TopologyByExample.SpecialLuzinSpace.isLuzinSet
+-- Result special-luzin-set/full-sumset: Full sumset
+noncomputable example := @TopologyByExample.SpecialLuzinSpace.full_sumset
+assert_standard_axioms TopologyByExample.SpecialLuzinSpace.full_sumset
 -- Result sphere/one-point-compactification: The one-point compactification of the plane
 noncomputable example := @TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
 assert_standard_axioms TopologyByExample.Sphere.nonempty_onePoint_plane_homeomorph
@@ -15461,6 +15649,12 @@ assert_standard_axioms TopologyByExample.Telophase.nonempty_homeomorph_compl_end
 -- Result telophase/compact-sets-noncompact-intersection: Two compact sets whose intersection is not compact
 noncomputable example := @TopologyByExample.Telophase.isCompact_compl_endpoint_and_not_isCompact_inter
 assert_standard_axioms TopologyByExample.Telophase.isCompact_compl_endpoint_and_not_isCompact_inter
+-- Result thomas-corkscrew/closed-plank: The closed Thomas plank quadrants
+noncomputable example := @TopologyByExample.ThomasCorkscrew.closedEmbedding_chart
+assert_standard_axioms TopologyByExample.ThomasCorkscrew.closedEmbedding_chart
+-- Result thomas-corkscrew/ideal-values: Continuous functions at the two ends
+noncomputable example := @TopologyByExample.ThomasCorkscrew.ideal_values_eq
+assert_standard_axioms TopologyByExample.ThomasCorkscrew.ideal_values_eq
 -- Result topologists-sine-curve/path-components: The path components are the graph and the origin
 noncomputable example := @TopologyByExample.TopologistsSineCurve.joined_iff
 assert_standard_axioms TopologyByExample.TopologistsSineCurve.joined_iff
@@ -15755,6 +15949,12 @@ example : Nonempty TopologyByExample.Helly.Space :=
 -- Condition nontrivial of helly-space
 example : Nontrivial TopologyByExample.Helly.Space :=
     inferInstance
+-- Condition nonempty of hewitt-condensed-corkscrew
+example : Nonempty TopologyByExample.HewittCondensedCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of hewitt-condensed-corkscrew
+example : Nontrivial TopologyByExample.HewittCondensedCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of hilbert-cube
 example : Nonempty (ℕ → unitInterval) :=
     inferInstance
@@ -16025,6 +16225,12 @@ example : Nonempty TopologyByExample.SimplifiedArensSquare :=
 -- Condition nonempty of sorgenfrey-line
 example : Nonempty TopologyByExample.SorgenfreyLine :=
     inferInstance
+-- Condition nonempty of special-luzin-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.SpecialLuzinSpace :=
+    TopologyByExample.SpecialLuzinSpace.nonempty required_pos_ch
+-- Condition nontrivial of special-luzin-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.SpecialLuzinSpace :=
+    TopologyByExample.SpecialLuzinSpace.nontrivial required_pos_ch
 -- Condition nonempty of sphere
 example : Nonempty (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     TopologyByExample.Sphere.nonempty
@@ -16039,6 +16245,12 @@ example : Nonempty TopologyByExample.StrongUltrafilter :=
     inferInstance
 -- Condition nonempty of telophase
 example : Nonempty TopologyByExample.Telophase :=
+    inferInstance
+-- Condition nonempty of thomas-corkscrew
+example : Nonempty TopologyByExample.ThomasCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of thomas-corkscrew
+example : Nontrivial TopologyByExample.ThomasCorkscrew.Space :=
     inferInstance
 -- Condition nonempty of thomas-plank
 example : Nonempty TopologyByExample.ThomasPlank :=

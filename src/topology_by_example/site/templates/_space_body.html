@@ -26,12 +26,13 @@
 </section>
 {% endmacro %}
 {% set shown = site.shown_aliases(sp.name, sp.aliases) %}{% if shown %}<p class="aliases">Also: {% for a in shown %}{{ site.renderer.inline(a, rid) }}{% if not loop.last %}; {% endif %}{% endfor %}</p>{% endif %}
-{% if sp.operator or sp.requires or member %}
+{% set requirements = site.space_requirements(rid) %}
+{% if sp.operator or requirements or member %}
 <dl class="facts">
   {% if member %}<div><dt>Stands for every space of the family such that</dt><dd>{{ site.hypothesis_html(rid, root) }}{% if site.witness_only_count(rid) %} (except where a value is marked as shown for this example only){% endif %}</dd></div>
   {% if sp.example %}<div><dt>Example</dt><dd>{{ site.renderer.inline(sp.example, rid) }}</dd></div>{% endif %}{% endif %}
   {% if sp.operator %}<div><dt>Construction</dt><dd>{{ site.construction_html(sp.operator, sp.args, root, initial=true) }}</dd></div>{% endif %}
-  {% if sp.requires %}<div><dt>Assumes</dt><dd>{% for a in sp.requires %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
+  {% if requirements %}<div><dt>Assumes</dt><dd>{% for a in requirements %}{{ site.axiom_literal_html(a, root) }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>{% endif %}
 </dl>
 {% endif %}
 {% if site.lean_href("space", rid, root) %}<p class="see-lean-line">{{ site.see_lean("space", rid, root) }}</p>{% endif %}

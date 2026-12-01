@@ -27,6 +27,7 @@ from jinja2 import Environment, PackageLoader, StrictUndefined, TemplateError, s
 from markupsafe import Markup, escape
 
 from .. import REPO_ROOT, SOURCES_DIR
+from ..content import space_requirements
 from ..content import (
     BOOKS,
     CONTENT_DIR,
@@ -956,7 +957,7 @@ class Site:
         basic: list[OccurringView] = []
         seen: set[str] = set()
         for b in s.base_spaces:
-            if full.spaces[b].requires:
+            if space_requirements(full, b):
                 continue
             vals = [rows[b].get(p) for p in s.properties]
             if any(v is None for v in vals):
@@ -989,7 +990,7 @@ class Site:
                 cd.witness, cd.witness_requires, cd.witness_kind = w.expression, w.requires, cls.kind
                 leaves = _expr_leaves_list(w.expression)
                 cd.extended = (any(x in s.conditional_spaces for x in leaves)
-                               or set(w.requires) != {a for x in leaves for a in full.spaces[x].requires})
+                               or set(w.requires) != {a for x in leaves for a in space_requirements(full, x)})
             if t is not None:
                 cd.refutation, cd.refutation_axioms = t.theorem, t.axioms
                 cd.refutation_kind = ("refuted" if all(full.theorems[x].status == "lean" for x in t.theorems)
@@ -1000,7 +1001,7 @@ class Site:
     def _occurring(self, s, rv: RowView, e: Expr, basic: bool) -> OccurringView:
         if basic:
             cls = classify_row(self.full, self.pub, self.lean_listed, s.properties, rv.row,
-                               Witness(e, tuple(self.full.spaces[e].requires)))
+                               Witness(e, tuple(space_requirements(self.full, e))))
             kind, awaiting = cls.kind, cls.awaiting
         else:
             kind, awaiting = rv.kind, rv.awaiting
@@ -1028,7 +1029,7 @@ class Site:
     def _used_theorems(self, e: Expr) -> set[str]:
         """The theorems used at a witness's operator nodes."""
         c = self.c
-        axioms = sorted({a for x in expr_leaves(e) for a in self.full.spaces[x].requires})
+        axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(self.full, x)})
         used: set[str] = set()
 
         def walk(node: Expr) -> None:
@@ -1406,6 +1407,10 @@ class Site:
         if ex is None:
             return self.name("space", sid) if sid in self.c.spaces else self.full_name("space", sid)
         return self.renderer.inline(_cap(re.sub(r"^(?:the|an?)\s+", "", ex)), f"space {sid}")
+
+    def space_requirements(self, sid: str) -> tuple[str, ...]:
+        """Display assumptions inherited through named constructions as well as direct ones."""
+        return space_requirements(self.full, sid)
 
     def construction_html(self, op: str, args, root: str, initial: bool = False) -> Markup:
         """A construction in words, from the operator's ``phrase`` (or "the <name> of ..."), its
@@ -2766,7 +2771,7 @@ class Site:
 
         out = {
             "theorems": sorted(t.id for t in self.c.theorems.values() if mentions(t.axioms)),
-            "spaces": [s for s in self.space_order if mentions(self.c.spaces[s].requires)],
+            "spaces": [s for s in self.space_order if mentions(space_requirements(self.c, s))],
             "values": [(s, p) for s in self.space_order for p, v in self.c.spaces[s].values.items()
                        if any(mentions(cs.axioms) for cs in v.cases)],
             "results": [self.c.spaces[s].results[r] for s in self.space_order for r, x in self.c.spaces[s].results.items()
@@ -3274,7 +3279,7 @@ class Site:
             name_key("space", b)
             entry_b = {"id": b, "top": b == s.top_space,
                        "row": None if any(v is None for v in vals) else "".join("1" if v else "0" for v in vals),
-                       "requires": list(self.full.spaces[b].requires),
+                       "requires": list(space_requirements(self.full, b)),
                        "verified": b in self.lean_listed,
                        "html": str(self.expr_html(b, root)),
                        "subject": str(self.space_subject_link(b, root))}
@@ -3294,7 +3299,7 @@ class Site:
             if g.problem and all(p in idx for p, _ in g.literals) and g.key not in {x["key"] for x in problems}:
                 problems.append({"key": g.key, "lits": [[idx[p], 1 if v else 0] for p, v in g.literals],
                                  "html": str(self.link("problem", g.problem, root))})
-        axioms = {a: str(self.axiom_literal_html(a, root)) for b in s.base_spaces for a in self.full.spaces[b].requires}
+        axioms = {a: str(self.axiom_literal_html(a, root)) for b in s.base_spaces for a in space_requirements(self.full, b)}
         # conditional witnesses from the conditional spaces under an open problem's axioms: the
         # browser cannot derive their rows, so they are embedded for the open combinations
         cond_witnesses = {}

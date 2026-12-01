@@ -259,6 +259,21 @@ diagram to a property of another are listed after the diagrams.
 | `lean` | `null` until formalised, else `{type: <Lean type with its topology instance>, module: <module>}` |
 | `forms` | `{subject: <the name as the subject of a sentence>}` ("the Sorgenfrey line", "the first uncountable ordinal"); required for a space that is an argument of another space's construction, since the site names it in reasons ("because the Sorgenfrey line is separable"); a member of a family may give `example_name` instead (see "Members") |
 
+Construction requirements are inherited from every argument, including through nested
+constructions. Row deduction uses these assumptions locally; a witness search may use the
+space only in a context that supplies them. The site displays the inherited assumptions too.
+The combined requirements must have a recorded consistency justification.
+
+Generated checks bind these assumptions explicitly. For `requires: [ch]`, a `lean_proof`
+may refer to `required_pos_ch`; for `~ch`, use `required_neg_ch`. The space's `lean.type`
+may also refer to these names. For other axiom identifiers, each non-ASCII-alphanumeric
+character is encoded as its hexadecimal code point between underscores (for example,
+`a-b` becomes `required_pos_a_2d_b`). These binders apply to topology, value, condition
+and member-witness checks. Independent cases retain their own ordered implication
+hypotheses inside this context, and their axioms must be consistent with the construction
+requirements. Characterisations and Lean slice base-space checks currently reject spaces
+with construction requirements.
+
 Body: a self-contained definition and a short description.
 
 ### Space groups: `space-groups.yaml`

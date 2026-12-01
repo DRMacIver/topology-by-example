@@ -1230,3 +1230,20 @@ the remaining displayed metrics in book Example 134 with their topologies.
 `Theorems/CauchySequenceCompletion.lean` identifies the exact sequence quotient
 with the metric completion. `Theorems/BoundedClosedHausdorff.lean` constructs
 the Hausdorff metric on all nonempty bounded closed subsets.
+
+`Theorems/PartitionTopology.lean` identifies arbitrary partition topologies with
+disjoint sums of indiscrete fibres. `Spaces/DoubledDiscreteReals.lean` handles
+the book's continuum-sized sum of indiscrete pairs.
+`Theorems/DoubleJonesMetacompact.lean` supplies point-finite neighbourhood
+assignments for closed images; `Spaces/ThomasCorkscrew.lean` treats Thomas's
+two-ended corkscrew. `Spaces/Hewitt{CondensedCorkscrew,Neighbourhoods,Bands,
+CompactSets,OpenSets,Biconnected}.lean` constructs Hewitt's condensed corkscrew
+and proves its chart properties.
+
+`Theorems/Luzin{Sets,CH,Special,IntegerPower}.lean` proves the CH paired
+avoidance construction in integer sequence space; `Spaces/SpecialLuzinSpace.lean`
+uses its actual carrier and proves the conditional chart properties.
+`Theorems/SeparatedRealSubsets.lean`, `ReciprocalSubsets.lean`,
+`AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
+and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
+and `IntervalTwoPoints.lean` identify the other displayed finite sums.
