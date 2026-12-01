@@ -89,6 +89,19 @@ the comparison agrees, add its id to the member's `cross_ids.pi-base` list; it t
 longer listed), otherwise it needs a new member. Source values are predictions to verify;
 the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
+## Study inventories and small frontiers
+
+`tools/study_inventory.py --spec SPEC --output FILE --frontier-size 3` reports
+minimal unresolved combinations using all partial witnesses from the requested
+construction search and saved recipes. It separately intersects canonical SAT
+models with verified witnesses, and combined-source models with source-supported
+witnesses. Missing coordinates support neither truth value. Every immediate
+proper subset must be witnessed for a combination to be minimal. Source evidence
+for each canonical frontier item distinguishes source theorem exclusions from
+named or constructed source-supported examples. The report is exact relative to
+these supplied models and witnesses; it does not establish that the search has
+exhausted spaces or that the questions are open in the literature.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`

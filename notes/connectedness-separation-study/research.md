@@ -678,5 +678,58 @@ was removed. Regression tests cover the malformed terms and conditional nested
 spaces that exposed the bug. Independent re-review approved the fix, and all
 69 frontier, inventory, focused-search and canonical-content tests pass.
 
+## Refreshed minimal frontier through triples
+
+The inventory now accepts `--frontier-size 3`. It intersects literal-support
+bitsets for all projected models and all partial witness rows, including saved
+recipes. A witness with unknown coordinates supports neither sign there; it is
+not discarded merely because it lacks a full 28-property assignment. Minimality
+requires every immediate proper sub-combination to be witnessed. Canonical and
+combined-source evidence are computed separately, and canonical frontier items
+record their source theorem exclusion or supporting source witnesses.
+
+Reproduction:
+
+```sh
+uv run tools/study_inventory.py --spec notes/connectedness-separation-study/study.yaml --output work/connectedness-separation-study/frontier-triples.json --max-depth 1 --max-nodes 12000 --frontier-size 3
+```
+
+There are **no unresolved singletons or pairs** in either evidence mode.
+The canonical frontier has **233 triples**. Of these, **15** are excluded by
+source theorems not yet available to the canonical deduction, **34** have
+source-supported examples, and **184** remain unresolved with the searched
+source evidence included. This is an exact count relative to the models and
+witnesses in the report, not a claim that the construction search is exhaustive
+or that all these questions are open in the literature.
+
+The 15 source-excluded triples fall into two proof packages: Hausdorff
+path connectedness implies arc connectedness (and the local counterpart), and
+the zero-dimensionality and complete metrizability of scattered metrizable
+spaces. The existing source witnesses for the other 34 triples are:
+
+| Source space | Canonical frontier triples supported |
+| --- | ---: |
+| Hewitt's condensed corkscrew | 10 |
+| Rudin's Dowker space | 10 |
+| Tychonoff corkscrew | 9 |
+| Erdős space | 5 |
+| Thomas corkscrew | 4 |
+| Pseudo-arc | 3 |
+| Solomon's scattered space | 1 |
+
+These cover counts overlap. Among the 184 remaining triples, failure of
+countable metacompactness occurs in 62, biconnectedness in 57, and having a
+dispersion point in 55. These are concrete priorities for further witness and
+theorem work. The full-assignment counts remain 353 verified patterns and 356
+source-supported patterns, with 1,206 canonical and 1,082 combined-source candidates.
+
+Independent review approved the algorithm and compared it with exhaustive
+partial-assignment enumeration in 780 randomized cases. The tracked tests also
+include a deterministic randomized exhaustive oracle, partial-witness regression,
+a triple with all pairs witnessed, and empty-evidence cases. All 73 frontier, inventory, focused-search and canonical-content tests pass. No Lean or canonical mathematical records changed in this checkpoint.
+Main was checked through `610a2a7`; its changes since the last merge concern staged
+literature work, source coverage prose and verification notes, so this checkpoint
+does not integrate them.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

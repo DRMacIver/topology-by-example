@@ -128,3 +128,59 @@ def test_transitive_conditional_constructions_are_excluded_before_closure(tmp_pa
                for n in closure(c, max_depth=2).witnesses)
     from topology_by_example.recipe_validation import validate_recipe
     validate_recipe(c, alias.id, ("CH",))
+
+
+def test_frontier_uses_partial_witnesses_and_rejects_inconsistent_combinations():
+    props = ["a", "b", "c"]
+    # a and b cannot both hold; c is independent.
+    models = [(a, b, c) for a in (False, True) for b in (False, True)
+              for c in (False, True) if not (a and b)]
+    witnesses = [{"a": False, "b": False}, {"a": True, "c": True},
+                 {"b": True, "c": False}]
+    result = module.minimal_frontier(props, models, witnesses, 3)
+    assert ["a", "b"] not in result
+    assert ["a", "~c"] in result
+    assert ["~a", "~b"] not in result  # a partial row already witnesses this pair
+    assert all(len(r) == 2 for r in result)
+
+
+def test_frontier_detects_triple_with_all_pairs_witnessed():
+    from itertools import product
+    props = ["a", "b", "c"]
+    models = list(product((False, True), repeat=3))
+    witnesses = [dict(zip(props, m)) for m in models if m != (True, True, True)]
+    assert module.minimal_frontier(props, models, witnesses, 3) == [["a", "b", "c"]]
+    assert module.minimal_frontier(props, models, witnesses, 2) == []
+
+
+def test_frontier_empty_evidence_cases():
+    assert module.minimal_frontier(["a"], [], [], 3) == []
+    assert module.minimal_frontier(["a"], [(True,)], [], 3) == [[]]
+    assert module.minimal_frontier(["a"], [(True,)], [{}], 3) == [["a"]]
+
+
+def test_frontier_matches_exhaustive_partial_assignment_oracle():
+    import random
+    from itertools import product
+
+    rng = random.Random(749)
+    props = ["a", "b", "c", "d"]
+    universe = list(product((False, True), repeat=4))
+    for _ in range(40):
+        models = [m for m in universe if rng.randrange(3)]
+        witnesses = [{p: v for p, v in zip(props, m) if rng.randrange(3)}
+                     for m in models if rng.randrange(2)]
+        unresolved = []
+        for choices in product((None, False, True), repeat=4):
+            literals = frozenset((p, v) for p, v in zip(props, choices) if v is not None)
+            if len(literals) > 3:
+                continue
+            if not any(all(dict(zip(props, m))[p] == v for p, v in literals) for m in models):
+                continue
+            if any(all(w.get(p) == v for p, v in literals) for w in witnesses):
+                continue
+            unresolved.append(literals)
+        expected = {r for r in unresolved if not any(s < r for s in unresolved)}
+        actual = {frozenset((s.lstrip("~"), not s.startswith("~")) for s in row)
+                  for row in module.minimal_frontier(props, models, witnesses, 3)}
+        assert actual == expected

@@ -9,6 +9,7 @@ import argparse
 import json
 import subprocess
 import sys
+from itertools import combinations, product
 from pathlib import Path
 
 import yaml
@@ -117,8 +118,55 @@ def canonical_patterns(content, properties, limit):
         theory.close()
 
 
+def minimal_frontier(properties, models, witnesses, max_size):
+    """Exact minimal unwitnessed combinations relative to the supplied evidence.
+
+Models are complete projected assignments; witness dictionaries may be partial.
+A missing witness value supports neither sign. Immediate proper subsets suffice
+for minimality, since witnessing is downward closed. No claim is made that the
+supplied construction search has exhausted possible examples.
+"""
+    models, witnesses = list(models), list(witnesses)
+    if max_size < 0:
+        raise ValueError("frontier size must be nonnegative")
+    if not models:
+        return []
+    if not witnesses:
+        return [[]]
+    literals = [(p, v) for p in properties for v in (False, True)]
+    model_support = {lit: 0 for lit in literals}
+    witness_support = {lit: 0 for lit in literals}
+    for i, model in enumerate(models):
+        for p, v in zip(properties, model):
+            model_support[p, v] |= 1 << i
+    for i, witness in enumerate(witnesses):
+        for p, v in witness.items():
+            if p in properties:
+                witness_support[p, v] |= 1 << i
+
+    def support(combo, index, size):
+        result = (1 << size) - 1
+        for lit in combo:
+            result &= index[lit]
+        return result
+
+    result = []
+    for size in range(1, min(max_size, len(properties)) + 1):
+        for props in combinations(properties, size):
+            for values in product((False, True), repeat=size):
+                combo = tuple(zip(props, values))
+                if not support(combo, model_support, len(models)):
+                    continue
+                if support(combo, witness_support, len(witnesses)):
+                    continue
+                if all(support(combo[:j] + combo[j + 1:], witness_support, len(witnesses))
+                       for j in range(size)):
+                    result.append([p if v else "~" + p for p, v in combo])
+    return result
+
+
 def inventory(content, source, properties, excluded, limit, max_depth=0, max_nodes=20000,
-              witness_recipes=()):
+              witness_recipes=(), frontier_size=0):
     canonical = canonical_patterns(content, properties, limit)
     combined = CombinedTheory(content, source)
     try:
@@ -199,6 +247,19 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
         rows = [{"pattern": "".join("1" if b else "0" for b in pat),
                  "verified_witnesses": sorted(vi.get(pat, [])),
                  "source_supported_witnesses": sorted(si.get(pat, []))} for pat in patterns]
+        canonical_frontier = (minimal_frontier(properties, canonical, verified.values(), frontier_size)
+                              if frontier_size else None)
+        frontier_evidence = []
+        for combo in canonical_frontier or []:
+            literals = [(s.lstrip("~"), not s.startswith("~")) for s in combo]
+            indices = [(properties.index(p), v) for p, v in literals]
+            frontier_evidence.append({
+                "literals": combo,
+                "source_refuted": not any(all(pat[i] == v for i, v in indices) for pat in patterns),
+                "source_supported_witnesses": sorted(
+                    name for name, values in supported.items()
+                    if all(values.get(p) == v for p, v in literals)),
+            })
         return {
             "properties": properties, "candidate_count": len(rows),
             "canonical_candidate_count": len(canonical),
@@ -209,6 +270,11 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             "verified_patterns": sum(bool(r["verified_witnesses"]) for r in rows),
             "source_supported_patterns": sum(bool(r["source_supported_witnesses"]) for r in rows),
             "construction_search": construction_stats, "witness_recipes": recipes,
+            "frontier_max_size": frontier_size,
+            "canonical_frontier": canonical_frontier,
+            "canonical_frontier_evidence": frontier_evidence if frontier_size else None,
+            "source_supported_frontier": minimal_frontier(properties, patterns, supported.values(), frontier_size)
+                if frontier_size else None,
             "canonical_implications": combined.own_theorems,
             "source_theorem_count": len(source.theorems),
             "excluded_source_claims": excluded_claims, "excluded_spaces": skipped,
@@ -228,6 +294,8 @@ def main():
     parser.add_argument("--max-depth", type=int, default=0,
                         help="verified operator-construction depth (default: named spaces only)")
     parser.add_argument("--max-nodes", type=int, default=20000)
+    parser.add_argument("--frontier-size", type=int, default=0,
+                        help="minimal unresolved combinations up to this size, using partial witnesses")
     args = parser.parse_args()
     spec = yaml.safe_load(args.spec.read_text())
     c = load_content()
@@ -235,15 +303,15 @@ def main():
     if len(set(props)) != len(props) or any(p not in c.properties for p in props):
         parser.error("properties must be distinct canonical property ids")
     source = load_sources().pibase
-    if args.max_depth < 0 or args.max_nodes < 1:
-        parser.error("construction depth must be nonnegative and node limit positive")
+    if args.max_depth < 0 or args.max_nodes < 1 or args.frontier_size < 0:
+        parser.error("construction depth and frontier size must be nonnegative, and node limit positive")
     recipes = []
     if spec.get("witness_file"):
         recipe_path = args.spec.parent / spec["witness_file"]
         recipes = [line.strip() for line in recipe_path.read_text().splitlines()
                    if line.strip() and not line.lstrip().startswith("#")]
     report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit,
-                       args.max_depth, args.max_nodes, recipes)
+                       args.max_depth, args.max_nodes, recipes, args.frontier_size)
     report["study"] = spec["id"]
     report["provenance"] = {
         "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
