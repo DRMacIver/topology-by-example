@@ -1232,5 +1232,23 @@ audits. These are auxiliary results only: existence of a minimal domain, constru
 of the loop-erased continuous map, and injective reparametrisation remain to be
 proved. No additional patterns or frontier exclusions are counted.
 
+## Minimal closed domains for loop erasure
+
+The compactness and Zorn steps are now formalised in `Wip/PathLoopErasure.lean`.
+For a continuous map from a compact densely ordered linear order into a Hausdorff
+space, descending intersections of closed domains preserve equality at gap
+endpoints. Given a gap in the intersection, compactness supplies a member missing
+a smaller closed interval. Greatest and least points on its two sides give gap
+endpoints whose images lie in prescribed neighbourhoods of the limiting images.
+Disjoint neighbourhoods rule out unequal limiting images.
+
+Zorn's lemma therefore supplies a minimal closed domain containing both order
+endpoints. The checked deletion lemma implies that two points of this domain
+with the same image have no domain point strictly between them. The resulting
+`exists_reduced_domain` theorem packages the domain and this property. Continuous
+extension across its gaps and injective reparametrisation are still outstanding;
+the Hausdorff path-to-arc theorem is not yet proved or counted. The focused
+`--wfail` build, environment lint and standard-axiom audits all pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
