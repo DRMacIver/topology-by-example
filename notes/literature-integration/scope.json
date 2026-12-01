@@ -279,11 +279,12 @@
       "id": "T01",
       "name": "P-space permanence and collapse.",
       "requirements": "Misra, Proposition 2.2 and §4: subspaces, sums, finite products, and T1 quotient spaces preserve the P-space property; infinite products of nontrivial T1 factors fail it. A T1 P-space that is countably compact or sequentially compact is finite; a locally compact T1 P-space is discrete. Prove the elementary first-countable collapse separately. Keep “P-product” distinct from ordinary product.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
         "lean/TopologyByExample/Theorems/PSpaces.lean",
         "content/properties/p-space.md",
-        "content/theorems/p-space-regular-zero-dimensional.md"
+        "content/theorems/p-space-regular-zero-dimensional.md",
+        "lean/TopologyByExample/Theorems/PSpacesPermanence.lean"
       ],
       "deliverables": [
         {
@@ -296,13 +297,19 @@
         },
         {
           "statement": "Sums of P-spaces are P-spaces",
-          "status": "pending",
-          "evidence": []
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.sigma",
+            "content/theorems/p-space-disjoint-unions.md"
+          ]
         },
         {
           "statement": "Finite products of P-spaces are P-spaces",
-          "status": "pending",
-          "evidence": []
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.pi",
+            "content/theorems/p-space-finite-products.md"
+          ]
         },
         {
           "statement": "Quotient images of P-spaces are P-spaces",
@@ -314,8 +321,11 @@
         },
         {
           "statement": "Infinite products of nontrivial T1 spaces are not P-spaces",
-          "status": "pending",
-          "evidence": []
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.not_pSpace_pi_infinite",
+            "content/theorems/p-space-infinite-product-obstruction.md"
+          ]
         },
         {
           "statement": "Countably compact T1 P-spaces are finite",
@@ -335,8 +345,11 @@
         },
         {
           "statement": "Locally compact T1 P-spaces are discrete",
-          "status": "pending",
-          "evidence": []
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.discreteTopology_of_weaklyLocallyCompactSpace",
+            "content/theorems/p-space-weakly-locally-compact-discrete.md"
+          ]
         },
         {
           "statement": "First-countable T1 P-spaces are discrete",
@@ -346,7 +359,15 @@
             "content/theorems/p-space-first-countable-discrete.md"
           ]
         }
-      ]
+      ],
+      "verification": {
+        "lean": "clean lake build --wfail and lake lint passed",
+        "content": "content check and both generators --check passed",
+        "site": "strict build passed (1504 pages); all 13 new theorem proof links and 11 source links checked",
+        "tests": "658 passed",
+        "prose": "notes/literature-integration/p-space-permanence-check.md",
+        "deployment": "not merged or deployed from this worktree"
+      }
     },
     {
       "id": "T02",
@@ -406,8 +427,44 @@
       "id": "T03",
       "name": "Lindelöf P-spaces.",
       "requirements": "Misra, Proposition 4.2: Lindelöf subspaces of Hausdorff P-spaces are closed; Hausdorff Lindelöf P-spaces are normal; finite products of Lindelöf P-spaces are Lindelöf. Preserve the source's T1 standing convention.",
-      "status": "pending",
-      "evidence": []
+      "status": "verified-in-worktree",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/PSpacesPermanence.lean"
+      ],
+      "deliverables": [
+        {
+          "statement": "Lindelöf subsets of Hausdorff P-spaces are closed",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.isClosed_of_isLindelof",
+            "content/theorems/p-space-lindelof-subsets-closed.md"
+          ]
+        },
+        {
+          "statement": "Hausdorff Lindelöf P-spaces are normal",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.normalSpace_of_lindelofSpace",
+            "content/theorems/p-space-lindelof-normal.md"
+          ]
+        },
+        {
+          "statement": "Finite products of Lindelöf P-spaces are Lindelöf",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.lindelofSpace_pi",
+            "content/theorems/p-space-lindelof-finite-products.md"
+          ]
+        }
+      ],
+      "verification": {
+        "lean": "clean lake build --wfail and lake lint passed",
+        "content": "content check and both generators --check passed",
+        "site": "strict build passed (1504 pages); all 13 new theorem proof links and 11 source links checked",
+        "tests": "658 passed",
+        "prose": "notes/literature-integration/p-space-permanence-check.md",
+        "deployment": "not merged or deployed from this worktree"
+      }
     },
     {
       "id": "T04",

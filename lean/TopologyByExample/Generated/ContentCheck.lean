@@ -334,6 +334,7 @@ public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PerfectMetacompact
@@ -5295,6 +5296,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologicalSpace.MetrizableSpace X :=
     inferInstance
+-- discrete-implies-p-space: Discrete spaces are P-spaces
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.PSpace X :=
+    TopologyByExample.DiscreteTopology.pSpace
 -- discrete-implies-scattered: Discrete spaces are scattered
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     TopologyByExample.ScatteredSpace X :=
@@ -6227,6 +6232,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [Countabl
 -- p-space-countably-compact-finite: Countably compact T1 P-spaces are finite
 noncomputable example := @TopologyByExample.PSpace.finite_of_countablyCompactSpace
 assert_standard_axioms TopologyByExample.PSpace.finite_of_countablyCompactSpace
+-- p-space-disjoint-unions: Disjoint unions of P-spaces are P-spaces
+noncomputable example := @TopologyByExample.PSpace.sigma
+assert_standard_axioms TopologyByExample.PSpace.sigma
+-- p-space-finite-products: Finite products of P-spaces are P-spaces
+noncomputable example := @TopologyByExample.PSpace.pi
+assert_standard_axioms TopologyByExample.PSpace.pi
 -- p-space-first-countable-discrete: First-countable T1 P-spaces are discrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [FirstCountableTopology X] [T1Space X] :
     DiscreteTopology X :=
@@ -6235,6 +6246,30 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [FirstCou
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     TotallySeparatedSpace X :=
     TopologyByExample.PSpace.totallySeparatedSpace
+-- p-space-infinite-product-obstruction: Infinite products of nontrivial T1 spaces are not P-spaces
+noncomputable example := @TopologyByExample.not_pSpace_pi_infinite
+assert_standard_axioms TopologyByExample.not_pSpace_pi_infinite
+-- p-space-lindelof-finite-products: Finite products of Lindelöf P-spaces are Lindelöf
+noncomputable example := @TopologyByExample.PSpace.lindelofSpace_pi
+assert_standard_axioms TopologyByExample.PSpace.lindelofSpace_pi
+-- p-space-lindelof-normal: Hausdorff Lindelöf P-spaces are normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T2Space X] [LindelofSpace X] :
+    NormalSpace X :=
+    TopologyByExample.PSpace.normalSpace_of_lindelofSpace
+-- p-space-lindelof-product: A Lindelöf P-space times a Lindelöf space is Lindelöf
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.PSpace X) → (LindelofSpace X) → (LindelofSpace Y) → (LindelofSpace (X × Y))) :=
+    fun _ _ _ ↦ TopologyByExample.PSpace.lindelofSpace_prod
+-- p-space-lindelof-regular: Hausdorff Lindelöf P-spaces are regular
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T2Space X] [LindelofSpace X] :
+    RegularSpace X :=
+    TopologyByExample.PSpace.regularSpace_of_lindelofSpace
+-- p-space-lindelof-subsets-closed: Lindelöf subsets of Hausdorff P-spaces are closed
+noncomputable example := @TopologyByExample.PSpace.isClosed_of_isLindelof
+assert_standard_axioms TopologyByExample.PSpace.isClosed_of_isLindelof
+-- p-space-neighbourhood-intersections: P-spaces and countable intersections of neighbourhoods
+noncomputable example := @TopologyByExample.pSpace_iff_countableInterFilter_nhds
+assert_standard_axioms TopologyByExample.pSpace_iff_countableInterFilter_nhds
 -- p-space-open-fibres: Continuous maps from P-spaces have open fibres in first-countable T1 targets
 noncomputable example := @TopologyByExample.PSpace.isOpen_fiber
 assert_standard_axioms TopologyByExample.PSpace.isOpen_fiber
@@ -6255,6 +6290,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space 
 -- p-space-subspace: Subspaces of P-spaces are P-spaces
 noncomputable example := @TopologyByExample.PSpace.subtype
 assert_standard_axioms TopologyByExample.PSpace.subtype
+-- p-space-weakly-locally-compact-discrete: Weakly locally compact T1 P-spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] [WeaklyLocallyCompactSpace X] :
+    DiscreteTopology X :=
+    TopologyByExample.PSpace.discreteTopology_of_weaklyLocallyCompactSpace
 -- paracompact-countable-chain-condition-implies-lindelof: Paracompact spaces satisfying the countable chain condition are Lindelöf
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     LindelofSpace X :=
@@ -6554,6 +6593,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 -- product-omega-bounded: Products of ω-bounded spaces are ω-bounded
 noncomputable example := @TopologyByExample.omegaBounded_pi
 assert_standard_axioms TopologyByExample.omegaBounded_pi
+-- product-p-space: Products of two P-spaces are P-spaces
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.PSpace X] [TopologyByExample.PSpace Y] :
+    TopologyByExample.PSpace (X × Y) :=
+    TopologyByExample.PSpace.prod
 -- product-paracompact-compact: The product of a paracompact space and a compact space is paracompact
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((ParacompactSpace X) → (CompactSpace Y) → (ParacompactSpace (X × Y))) :=
@@ -7215,6 +7258,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     ((TopologyByExample.UltraconnectedSpace (X ⊕ Y)) → False) :=
     TopologyByExample.not_ultraconnectedSpace_sum
+-- sum-p-space: Disjoint sums of two P-spaces are P-spaces
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.PSpace X] [TopologyByExample.PSpace Y] :
+    TopologyByExample.PSpace (X ⊕ Y) :=
+    TopologyByExample.PSpace.sum
 -- sum-paracompact: A disjoint sum is paracompact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (ParacompactSpace (X ⊕ Y)) ↔ (ParacompactSpace X) ∧ (ParacompactSpace Y) :=
@@ -8917,6 +8964,34 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.normalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ p-space
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.PSpace X := by
+  have s1 : TopologyByExample.PSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.PSpace Empty := by
+      intro h1
+      exact (TopologyByExample.DiscreteTopology.pSpace : TopologyByExample.PSpace Empty)
+    have v_p_space : TopologyByExample.PSpace Empty := (i_2 v_discrete)
+    exact v_p_space
+  have s2 : TopologyByExample.PSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.PSpace Unit := by
+      intro h1
+      exact (TopologyByExample.DiscreteTopology.pSpace : TopologyByExample.PSpace Unit)
+    have v_p_space : TopologyByExample.PSpace Unit := (i_2 v_discrete)
+    exact v_p_space
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.pSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ paracompact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     ParacompactSpace X := by

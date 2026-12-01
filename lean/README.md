@@ -1169,3 +1169,5 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 ## P-spaces
 
 `Theorems/PSpaces.lean` defines the unbundled P-space property and proves its subspace and quotient permanence, countable-subset and compactness results, zero-dimensionality under regularity, and constancy results for continuous maps.
+
+`Theorems/PSpacesPermanence.lean` proves the neighbourhood-filter characterization, sum and finite-product permanence, the infinite-product obstruction, local-compactness collapse, and the closed-subset, separation and product theorems for Lindelöf P-spaces.

@@ -403,3 +403,4 @@ public import TopologyByExample.Spaces.HartModifiedSubspaces
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Theorems.PSpaces
+public import TopologyByExample.Theorems.PSpacesPermanence
