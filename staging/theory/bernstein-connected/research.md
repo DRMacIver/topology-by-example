@@ -26,6 +26,22 @@ and covering columns then follow from existing general theory. Other chart
 claims must be checked for the exact choice construction; source gaps are
 not proofs and should not be filled by an unrelated standard Bernstein set.
 
+## Verified compactness and path obstruction
+
+`Wip/BernsteinPlane.lean` now proves that every closed preconnected plane
+subset contained in the chosen set is subsingleton: otherwise it belongs to
+the enumerated family and its complement-hitting point contradicts containment.
+Compact plane subsets are closed, so the same conclusion holds for compact
+preconnected subsets. The continuous plane image of any path is compact and
+preconnected; its two endpoints therefore coincide. This proves total path
+disconnectedness for the exact carrier, without assuming connectedness.
+
+The endpoint build passed with warnings treated as errors (4,588 jobs).
+Separate review checked the ambient closedness requirement, the nontriviality
+contradiction, compactness of the path image and the endpoint coercions.
+These results remain in Wip; the planar separator theorem is still needed
+before integrating the space.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an

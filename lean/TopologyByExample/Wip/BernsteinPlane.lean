@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.BernsteinRecursion
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Theorems.GridProperties
 public import Mathlib.Analysis.Real.Cardinality
 
 /-!
@@ -109,5 +110,33 @@ theorem meets_compl (C : ClosedConnected) : (C.val ∩ carrierᶜ).Nonempty := b
 theorem cardinal_carrier : #carrier = continuum :=
   (mk_range_eq _ (BernsteinRecursion.first_injective _ _)).trans
     BernsteinRecursion.cardinal_index
+
+/-- A closed connected subset contained in the chosen set has at most one point. -/
+theorem subsingleton_of_isClosed_of_isPreconnected {K : Set (ℝ × ℝ)}
+    (hK : IsClosed K) (hc : IsPreconnected K) (hs : K ⊆ carrier) :
+    K.Subsingleton := by
+  by_contra hn
+  have hnt : K.Nontrivial := Set.not_subsingleton_iff.mp hn
+  obtain ⟨x, hx, hxc⟩ := meets_compl ⟨K, hK, hc, hnt⟩
+  exact hxc (hs hx)
+
+/-- Every compact connected subset of the chosen set has at most one point. -/
+theorem subsingleton_of_isCompact_of_isPreconnected {K : Set (ℝ × ℝ)}
+    (hK : IsCompact K) (hc : IsPreconnected K) (hs : K ⊆ carrier) :
+    K.Subsingleton :=
+  subsingleton_of_isClosed_of_isPreconnected hK.isClosed hc hs
+
+/-- Every path in the chosen subset is constant. -/
+theorem totally_path_disconnected : TotallyPathDisconnectedSpace carrier := by
+  refine ⟨fun x y ⟨p⟩ ↦ ?_⟩
+  let f : unitInterval → ℝ × ℝ := fun t ↦ (p t).val
+  have hf : Continuous f := continuous_subtypeVal.comp p.continuous
+  have hs : range f ⊆ carrier := by
+    rintro z ⟨t, rfl⟩
+    exact (p t).property
+  have h := subsingleton_of_isCompact_of_isPreconnected
+    (isCompact_range hf) (isPreconnected_range hf) hs
+  apply Subtype.ext
+  simpa [f] using h (mem_range_self (f := f) 0) (mem_range_self (f := f) 1)
 
 end TopologyByExample.BernsteinPlane
