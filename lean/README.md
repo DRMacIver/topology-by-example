@@ -1044,3 +1044,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/CardinalArithmeticCases.lean`: cardinal-comparison
   hypotheses for the ordinal integer power and aleph-two Fortissimo witness,
   including their relations to CH; no additional Lean axioms are declared.
+- `TopologyByExample/Theorems/CountablyMetacompactDecreasing.lean`,
+  `PointedIrrationalMetacompact.lean` and `EverywhereDoubledMetacompact.lean`:
+  decreasing closed sets and Baire arguments obstruct countable metacompactness.
+- `TopologyByExample/Theorems/OriginsMetacompact.lean` and
+  `InterlockingMetacompact.lean`: countable metacompactness with arbitrary origins
+  and a fixed point-finite refinement in the interlocking interval topology.

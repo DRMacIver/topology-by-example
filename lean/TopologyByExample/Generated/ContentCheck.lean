@@ -212,6 +212,7 @@ public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -221,6 +222,7 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -235,6 +237,7 @@ public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
+public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
@@ -259,6 +262,7 @@ public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
@@ -266,6 +270,7 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RealCardinalities
@@ -2346,6 +2351,10 @@ example (I : Type u) [h_uncountable : Uncountable I] : Infinite I :=
 example (I : Type u) :
     BaireSpace (TopologyByExample.LineWithOrigins I) :=
     TopologyByExample.LineWithOrigins.baireSpace
+-- Family value lines-with-origins/countably-metacompact: countably-metacompact = true
+example (I : Type u) :
+    TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) :=
+    TopologyByExample.LineWithOrigins.countablyMetacompactSpace
 -- Family value lines-with-origins/first-countable: first-countable = true
 example (I : Type u) :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) :=
@@ -3461,6 +3470,10 @@ example : Infinite ℕ :=
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-countably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
+example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
+    TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
 -- line-countably-many-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_countable : Countable I] [h_infinite : Infinite I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
@@ -3528,6 +3541,10 @@ example : Nontrivial Bool :=
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-two-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
+example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
+    TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
 -- line-two-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_finite : Finite I] [h_nontrivial : Nontrivial I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
@@ -3590,6 +3607,10 @@ example : Uncountable ℝ :=
 example (I : Type u) [h_uncountable : Uncountable I] :
     BaireSpace (TopologyByExample.LineWithOrigins I) := by
   exact TopologyByExample.LineWithOrigins.baireSpace
+-- line-uncountably-many-origins: countably-metacompact = true, from lines-with-origins/countably-metacompact, for every parameter of the hypothesis
+example (I : Type u) [h_uncountable : Uncountable I] :
+    TopologyByExample.CountablyMetacompactSpace (TopologyByExample.LineWithOrigins I) := by
+  exact TopologyByExample.LineWithOrigins.countablyMetacompactSpace
 -- line-uncountably-many-origins: first-countable = true, from lines-with-origins/first-countable, for every parameter of the hypothesis
 example (I : Type u) [h_uncountable : Uncountable I] :
     FirstCountableTopology (TopologyByExample.LineWithOrigins I) := by
@@ -4932,6 +4953,9 @@ assert_standard_axioms IsCountablyCompact.disjoint_nhdsSet_nhds_of_forall_disjoi
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_sigmaLocallyFiniteBase_of_countablyCompactSpace
+-- countably-metacompact-decreasing-closed-sets: Open supersets of decreasing closed sets in countably metacompact spaces
+noncomputable example := @TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
 -- countably-paracompact-decreasing-closed-sets: Decreasing closed sets with empty intersection in a countably paracompact space
 noncomputable example := @TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
 assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
@@ -10470,6 +10494,9 @@ example : BaireSpace TopologyByExample.EverywhereDoubledLine :=
 -- everywhere-doubled-line: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.EverywhereDoubledLine, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.EverywhereDoubledLine.exists_closed_discrete_continuum_le
+-- everywhere-doubled-line: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.EverywhereDoubledLine) :=
+    TopologyByExample.EverywhereDoubledLine.not_countablyMetacompactSpace
 -- everywhere-doubled-line: first-countable = true
 example : FirstCountableTopology TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.firstCountableTopology
@@ -10968,6 +10995,9 @@ example : PreirreducibleSpace TopologyByExample.InterlockingInterval :=
 -- interlocking-interval: limit-point-compact = true
 example : ∀ s : Set TopologyByExample.InterlockingInterval, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.InterlockingInterval.limitPointCompact
+-- interlocking-interval: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.InterlockingInterval :=
+    TopologyByExample.InterlockingInterval.metacompactSpace
 -- interlocking-interval: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.InterlockingInterval)) :=
     TopologyByExample.InterlockingInterval.not_not_isMeagre_univ
@@ -11844,6 +11874,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.PointedIrratio
 -- pointed-irrational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.preconnectedSpace
+-- pointed-irrational-extension: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.PointedIrrationalExtension) :=
+    TopologyByExample.PointedIrrationalExtension.not_countablyMetacompactSpace
 -- pointed-irrational-extension: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.PointedIrrationalExtension) :=
     TopologyByExample.PointedIrrationalExtension.not_locallyConnectedSpace

@@ -225,6 +225,7 @@ public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
+public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
@@ -234,6 +235,7 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
+public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
 public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtensionDispersion
@@ -248,6 +250,7 @@ public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
+public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
@@ -272,6 +275,7 @@ public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
@@ -279,6 +283,7 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RealCardinalities
