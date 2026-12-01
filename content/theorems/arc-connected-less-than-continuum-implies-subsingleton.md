@@ -1,0 +1,19 @@
+---
+name: Arc-connected spaces smaller than continuum have at most one point
+kind: implication
+hypotheses: [arc-connected, cardinality-less-than-c]
+conclusion: subsingleton
+status: lean
+lean: TopologyByExample.subsingleton_of_arcConnectedSpace_of_cardinalityLessThanContinuum
+---
+## Statement
+
+An [arc-connected](../properties/arc-connected.md) space of
+[cardinality less than continuum](../properties/cardinality-less-than-c.md)
+has [at most one point](../properties/subsingleton.md).
+
+## Proof
+
+An arc between distinct points would give an injection of $[0,1]$ into the
+space. Since $[0,1]$ has cardinality $\mathfrak c$, this contradicts the assumed
+cardinality bound. $\blacksquare$

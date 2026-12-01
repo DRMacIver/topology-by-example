@@ -569,5 +569,21 @@ integrated in this worktree. The clean 19,137-job Lean build with `--wfail`,
 environment lint, content validation, strict 1,482-page site build and all 29
 content/inventory tests pass.
 
+## Registering the global arc cardinality bound
+
+The existing proof in `Theorems/LocalArcCardinality.lean` that an arc-connected
+space smaller than continuum has at most one point is now registered as a
+canonical implication. Previously only its local consequence was registered.
+The global rule supplies negative arc values on nontrivial countable
+constructions. Independent review confirms the statement, including empty spaces
+and the absence of separation assumptions.
+
+The shallow inventory `work/connectedness-separation-study/global-arc-bound.json`
+now witnesses 317 verified patterns, up from 304; source-supported coverage stays
+322. Candidate counts remain 1,206 canonical and 1,082 combined-source. The
+19,137-job incremental build with `--wfail`, environment lint, content check and
+all 29 content/inventory tests pass. No mathematical proof was changed: the new
+generated check applies the existing declaration to the canonical property types.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
