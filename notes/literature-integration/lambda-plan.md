@@ -116,6 +116,16 @@ The separate mathematical review checked that the cover by Fₙ need not be incr
 
 A potential application is the closed retained remainder together with compact interval images covering the real subspace. The necessary countable compactness of the retained remainder is **not proved or asserted**. The next research/proof task is to investigate closures of countable subsets of that remainder near the deleted natural-number remainder. If this route fails, return to the covering question rather than assigning a guessed value. The database entry remains pending.
 
+## Retained remainder and countable-metacompactness checkpoint
+
+The conditional route above is now proved. `Wip/LambdaRemainderDiagonal.lean` starts with a sequence qᵢ of nonreal points outside the natural hull. Choose ambient open neighbourhoods Tᵢ of that hull whose closures exclude qᵢ. Around the real natural number n, intersect (n−1,n+1) with the real traces of T₀ through Tₙ, and let O be the union. For fixed i, the image of O lies in Tᵢ together with a bounded compact real interval image. Thus qᵢ is outside the closure of O's image: it is outside the closure of Tᵢ and is nonreal. The closures of the images of O and its complement cover βℝ, so every qᵢ lies in the latter closed hull. Since the real complement of O is closed and disjoint from ℕ, its hull is disjoint from the natural hull. The closure of the sequence therefore avoids the entire natural hull.
+
+For a sequence in Λ minus ℝ, this compact ambient closure pulls back to a compact subset of Λ minus ℝ containing the sequence. It avoids real points because the ambient real remainder is closed. Every sequence eventually in the retained remainder can be altered at finitely many initial indices to lie there throughout; the compact subset supplies a cluster point in the remainder, also a cluster point of the original sequence. This proves countable compactness of the retained remainder.
+
+`Wip/LambdaMetacompactness.lean` covers Λ by its closed retained remainder and the compact images of [−n,n]. The previously proved closed-countably-compact-cover theorem supplies countable metacompactness. In particular, it does not upgrade the result to countable paracompactness, which was already refuted.
+
+The separate mathematical review checked the finite-prefix/tail split in the diagonal neighbourhood, the use of nonrealness to exclude the compact prefix, and both closure containments before pulling the compact set back to Λ. It also checked that the finite initial modification preserves the cluster point. Both modules pass targeted builds with `--wfail`, environment lint and standard-axiom checks; the countable-metacompactness instance synthesizes. All questions in the original profile queue now have staged proofs. A fresh deduction/signature calculation, database records, independent exposition review and full integration gates are still required; S03 is not yet verified.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
