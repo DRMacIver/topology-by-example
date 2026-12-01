@@ -269,3 +269,6 @@ public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.ArcExampleCoverage
+public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
+public import TopologyByExample.Theorems.SigmaBasisProduct
+public import TopologyByExample.Spaces.OpenLongRaySigmaBasis

@@ -1,7 +1,7 @@
 ---
 name: Has a σ-locally finite base
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: sigma-locally-finite-base
   pi-base: P000054

@@ -970,3 +970,10 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   convex subspaces and products, with interval instances.
 - `TopologyByExample/Theorems/ArcExampleCoverage.lean`: arcs in cofinite spaces
   of at least continuum cardinality, the circle, indiscrete reals and plane topologies.
+
+- `TopologyByExample/Theorems/PerfectlyNormalSigmaBasis.lean`: regular normal
+  spaces with sigma-locally finite bases are perfectly normal.
+- `TopologyByExample/Theorems/SigmaBasisProduct.lean`: binary products preserve
+  sigma-locally finite bases.
+- `TopologyByExample/Spaces/OpenLongRaySigmaBasis.lean`: closed tails of the
+  open long ray have no sigma-locally finite base.

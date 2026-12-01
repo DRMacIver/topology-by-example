@@ -299,6 +299,17 @@ heterogeneous-coordinate product argument is stated explicitly, and cofinite
 endpoint choices are distinct. Generated Lean, content and all 22 content tests
 pass; the indiscrete-real witness expectations include its new arc facts.
 
+## Sigma-locally finite basis column promoted
+
+All 197 rows now have Lean-verified values: 110 true and 87 false. Product
+preservation and the regular-normal perfect-normality criterion settle the final
+three gaps; a separate theorem rules out such bases on every closed tail of the
+open long ray. The property is now main, bringing the grid to 48 columns.
+Independent mathematical and source review passed. Four genuine printed book
+errors (examples 15, 17, 35 and 99) are pinned and documented as errata; the raw
+charts remain unchanged. Generated Lean, content and 22 content tests pass.
+The source audit is `notes/grid-completion/sigma-basis-audit.md`.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

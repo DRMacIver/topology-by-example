@@ -267,3 +267,43 @@
     set containing its closed point. The singleton cover consisting of the
     whole space is therefore an open point-star refinement. Fully normal
     still fails because the space is not T₁.
+- slice: null
+  source: grid
+  kind: cell
+  subject: excluded-point-uncountable/sigma-locally-finite-base
+  ours: "false"
+  theirs: "steen-seebach-2e#15 says true, we say false"
+  note: >-
+    The General Reference Chart (p. 195) marks this property as true. This space is compact but not second countable. A countably compact space with a sigma-locally finite base is second countable, so this entry is false.
+    Visual reinspection confirms the printed marks. The source definition
+    agrees with the ambient-neighbourhood definition of local finiteness.
+- slice: null
+  source: grid
+  kind: cell
+  subject: either-or/sigma-locally-finite-base
+  ours: "false"
+  theirs: "steen-seebach-2e#17 says true, we say false"
+  note: >-
+    The General Reference Chart (p. 195) marks this property as true. This space is compact but not second countable. A countably compact space with a sigma-locally finite base is second countable, so this entry is false.
+    Visual reinspection confirms the printed marks. The source definition
+    agrees with the ambient-neighbourhood definition of local finiteness.
+- slice: null
+  source: grid
+  kind: cell
+  subject: opc-rationals/sigma-locally-finite-base
+  ours: "false"
+  theirs: "steen-seebach-2e#35 says true, we say false"
+  note: >-
+    The General Reference Chart (p. 197) and Metrizability Chart (p. 193) mark this property as true. This one-point compactification is not first countable, whereas every space with a sigma-locally finite base is first countable.
+    Visual reinspection confirms the printed marks. The source definition
+    agrees with the ambient-neighbourhood definition of local finiteness.
+- slice: null
+  source: grid
+  kind: cell
+  subject: opc-sequential-fan/sigma-locally-finite-base
+  ours: "false"
+  theirs: "steen-seebach-2e#99 says true, we say false"
+  note: >-
+    The General Reference Chart (p. 201) marks this property as true. This one-point compactification is not first countable, whereas every space with a sigma-locally finite base is first countable.
+    Visual reinspection confirms the printed marks. The source definition
+    agrees with the ambient-neighbourhood definition of local finiteness.

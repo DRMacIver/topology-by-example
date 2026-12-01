@@ -12,7 +12,7 @@
 - id: further-countability
   diagram: countability-and-compactness
   name: Further countability properties
-  properties: [countable-chain-condition, countable]
+  properties: [countable-chain-condition, countable, sigma-locally-finite-base]
 - id: further-compactness
   diagram: countability-and-compactness
   name: Further compactness and covering properties

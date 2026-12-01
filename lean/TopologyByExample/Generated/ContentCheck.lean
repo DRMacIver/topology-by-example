@@ -118,6 +118,7 @@ public import TopologyByExample.Spaces.OpcArensFort
 public import TopologyByExample.Spaces.OpcRationals
 public import TopologyByExample.Spaces.OpcRationalsSquare
 public import TopologyByExample.Spaces.OpcSequentialFan
+public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
 public import TopologyByExample.Spaces.OverlappingInterval
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Spaces.PosetTwoZeros
@@ -229,6 +230,7 @@ public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
@@ -245,6 +247,7 @@ public import TopologyByExample.Theorems.SeparationQuotient
 public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
+public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.Submetrizable
@@ -5966,6 +5969,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [SigmaCompactSpace X] [SigmaCompactSpace Y] :
     SigmaCompactSpace (X × Y) :=
     inferInstance
+-- product-sigma-locally-finite-base: A product of two nonempty spaces has a σ-locally finite base iff both factors do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
+    (TopologyByExample.SigmaLocallyFiniteBase (X × Y)) ↔ (TopologyByExample.SigmaLocallyFiniteBase X) ∧ (TopologyByExample.SigmaLocallyFiniteBase Y) :=
+    TopologyByExample.sigmaLocallyFiniteBase_prod_iff
+
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.SigmaLocallyFiniteBase X] [TopologyByExample.SigmaLocallyFiniteBase Y] :
+    TopologyByExample.SigmaLocallyFiniteBase (X × Y) :=
+    TopologyByExample.sigmaLocallyFiniteBase_prod
 -- product-strongly-connected: A product of two nonempty spaces is strongly connected iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.StronglyConnectedSpace (X × Y)) ↔ (TopologyByExample.StronglyConnectedSpace X) ∧ (TopologyByExample.StronglyConnectedSpace Y) :=
@@ -6137,6 +6148,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+-- regular-normal-sigma-locally-finite-base-implies-perfectly-normal: Regular normal spaces with a σ-locally finite base are perfectly normal
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    PerfectlyNormalSpace X :=
+    TopologyByExample.perfectlyNormalSpace_of_regularSpace_of_normalSpace_of_sigmaLocallyFiniteBase
 -- regular-sigma-locally-finite-base-implies-countably-paracompact: Regular spaces with a σ-locally finite base are countably paracompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     TopologyByExample.CountablyParacompactSpace X :=
@@ -12953,6 +12968,9 @@ assert_standard_axioms TopologyByExample.OpenLongRay.bddAbove_of_countable
 -- Result open-long-ray/rays-countably-compact: Rays to the right are countably compact
 noncomputable example := @TopologyByExample.OpenLongRay.isCountablyCompact_Ici
 assert_standard_axioms TopologyByExample.OpenLongRay.isCountablyCompact_Ici
+-- Result open-long-ray/no-sigma-locally-finite-base-on-tails: No closed tail has a σ-locally finite base
+noncomputable example := @TopologyByExample.OpenLongRay.not_sigmaLocallyFiniteBase_Ici
+assert_standard_axioms TopologyByExample.OpenLongRay.not_sigmaLocallyFiniteBase_Ici
 -- Result open-long-ray/positive-ordinals-embed: The space contains a copy of the positive countable ordinals
 noncomputable example := @TopologyByExample.OpenLongRay.isInducing_ofIoi
 assert_standard_axioms TopologyByExample.OpenLongRay.isInducing_ofIoi

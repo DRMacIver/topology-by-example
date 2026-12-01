@@ -210,3 +210,14 @@ short description.
   the space is fully T₄. Its fully-normal entry remains false because it is
   not T₁. The imported chart preserves the printed entry; the difference is
   pinned in `data/crosswalks/content--sources/differences.yaml`.
+
+- **Examples 15 and 17, σ-locally finite base (General Reference Chart, p. 195).**
+  Both printed entries are `1`, confirmed visually. These compact spaces are
+  not second countable; a countably compact space with such a base is second
+  countable, so both entries are false.
+- **Examples 35 and 99, σ-locally finite base (General Reference Chart,
+  pp. 197 and 201; also Example 35 in the Metrizability Chart, p. 193).**
+  The printed entries are `1`, confirmed visually. Both one-point
+  compactifications fail first countability, which a sigma-locally finite
+  base implies. The source definition agrees with this implication.
+  These differences are pinned; the imported charts retain the printed marks.
