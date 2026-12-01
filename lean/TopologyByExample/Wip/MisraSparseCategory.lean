@@ -69,7 +69,7 @@ theorem exists_designated_cell (n : ℕ) {U : Set (Stage e n)}
     rcases base_or_new (attachment e (layer e n)) x with ⟨y, rfl⟩ | ⟨i, y, _, rfl⟩
     · obtain ⟨i, s, α, β, hi⟩ := ih
         (hU.preimage (isClosedEmbedding_step e n).continuous) ⟨y, hx⟩
-      let j : (layer e (n + 1)).Copies := (i, some (s, α), false, β)
+      let j : (layer e (n + 1)).Copies := (i, some (s, α), true, β)
       have hj : attachment e (layer e n) j false =
           (layer e n).copyMap i (MisraE0.cell s α β) := rfl
       obtain ⟨t, γ, δ, hh⟩ := exists_fresh_cell_of_endpoint e n j hU (hj.symm ▸ hi)
@@ -84,7 +84,7 @@ theorem exists_new_mem (n : ℕ) (x : Stage e n) {U : Set (Stage e (n + 1))}
     ∃ z ∈ U, z ∉ range (step e n) := by
   obtain ⟨i, s, α, β, hi⟩ := exists_designated_cell e n
     (hU.preimage (isClosedEmbedding_step e n).continuous) ⟨x, hx⟩
-  let j : (layer e (n + 1)).Copies := (i, some (s, α), false, β)
+  let j : (layer e (n + 1)).Copies := (i, some (s, α), true, β)
   have hj : attachment e (layer e n) j false =
       (layer e n).copyMap i (MisraE0.cell s α β) := rfl
   obtain ⟨t, γ, δ, hh⟩ := exists_fresh_cell_of_endpoint e n j hU (hj.symm ▸ hi)

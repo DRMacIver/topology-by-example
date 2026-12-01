@@ -28,7 +28,27 @@ abbrev Edge := Option (Bool × OmegaOne) × Bool × OmegaOne
 
 /-- Restore the printed orientation of enumeration edges; successor edges keep their order. -/
 noncomputable def printedTargets (e : OmegaOne → OmegaOne) (i : Edge) (s : Bool) : MisraE0 :=
-  targets e i (if i.2.1 then !s else s)
+  targets e i (if i.2.1 then s else !s)
+
+/-- The first successor endpoint is the indexed strand point. -/
+@[simp] theorem printedTargets_successor_false (e : OmegaOne → OmegaOne)
+    (d : Option (Bool × OmegaOne)) (β : OmegaOne) :
+    printedTargets e (d, true, β) false = strand d β := rfl
+
+/-- The second successor endpoint is the next strand point. -/
+@[simp] theorem printedTargets_successor_true (e : OmegaOne → OmegaOne)
+    (d : Option (Bool × OmegaOne)) (β : OmegaOne) :
+    printedTargets e (d, true, β) true = strand d (Order.succ β) := rfl
+
+/-- The first enumeration endpoint is indexed by the enumeration value. -/
+@[simp] theorem printedTargets_enumeration_false (e : OmegaOne → OmegaOne)
+    (d : Option (Bool × OmegaOne)) (β : OmegaOne) :
+    printedTargets e (d, false, β) false = strand d (e β) := rfl
+
+/-- The second enumeration endpoint is indexed by the enumeration argument. -/
+@[simp] theorem printedTargets_enumeration_true (e : OmegaOne → OmegaOne)
+    (d : Option (Bool × OmegaOne)) (β : OmegaOne) :
+    printedTargets e (d, false, β) true = strand d β := rfl
 
 /-- A finite attachment layer together with the copies whose strands are used next. -/
 structure Layer where
@@ -150,8 +170,8 @@ theorem exists_initial_section (e : OmegaOne → OmegaOne) (he : Function.Inject
       change U.boolIndicator (printedTargets e i.2 false) =
         U.boolIndicator (printedTargets e i.2 true)
       cases h : i.2.2.1
-      · simpa [printedTargets, h] using hp i.2
-      · simpa [printedTargets, h] using (hp i.2).symm }
+      · simpa [printedTargets, h] using (hp i.2).symm
+      · simpa [printedTargets, h] using hp i.2 }
   exact ⟨f, (U.mem_iff_boolIndicator _).1 hx, (U.notMem_iff_boolIndicator _).1 ha⟩
 
 /-- The nonconstant Boolean function survives all sparse attachment stages and the limit. -/

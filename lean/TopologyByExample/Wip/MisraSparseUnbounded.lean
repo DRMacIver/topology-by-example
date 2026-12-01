@@ -81,8 +81,8 @@ theorem exists_unbounded_initial_section (e : OmegaOne → OmegaOne) (he : Funct
       intro i
       change g (printedTargets e i.2 false) = g (printedTargets e i.2 true)
       cases h : i.2.2.1
-      · simpa [printedTargets, h] using hp i.2
-      · simpa [printedTargets, h] using (hp i.2).symm }
+      · simpa [printedTargets, h] using (hp i.2).symm
+      · simpa [printedTargets, h] using hp i.2 }
   refine ⟨f, fun n ↦ ⟨MisraE0.cell false (r n) ⊥, ?_⟩⟩
   change g (MisraE0.cell false (r n) ⊥) = n
   simp [g, h₀, Function.leftInverse_invFun r.injective n]
