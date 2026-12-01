@@ -15,8 +15,12 @@
       "name": "The MAD Ψ-space",
       "source_evidence": "Gillman–Jerison, 5I, p. 79. Start with an infinite maximal almost disjoint family of infinite subsets of ℕ; add one point for each member, with cofinite tails as neighbourhoods. First countable, separable, completely regular, pseudocompact, not countably compact, and not normal.",
       "selection_notes": "Missing signature. Direct. Compact clopen convergent-sequence neighbourhoods supply local compactness and zero-dimensionality. No additional set-theoretic hypothesis. Maximality matters.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/PsiSpace.lean",
+        "notes/literature-integration/psi-space-plan.md"
+      ],
+      "progress": "The family-space topology and basis, T1 separation, density and separability for infinite-member families, and Hausdorffness for almost-disjoint families compile. Maximal-family existence, pseudocompactness, the remaining main properties and database/site integration remain pending."
     },
     {
       "id": "S03",
