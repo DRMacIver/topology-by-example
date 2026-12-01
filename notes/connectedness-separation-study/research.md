@@ -1766,5 +1766,23 @@ uncountable product is not metrizable. The staged exposition has been checked
 separately against the statements and proofs; source-relative links target
 existing records. Main remains unchanged at 4621621.
 
+## Baire property of arbitrary real powers
+
+`Wip/ProductRealBaire.lean` proves that every product of real lines is Baire.
+A nonempty open set contains a finite-coordinate cylinder whose restrictions
+are compact sets with nonempty interior. Successively refine such cylinders
+inside their open cores and the prescribed dense open sets. Cylinder inclusion
+implies coordinatewise inclusion, by changing one coordinate of a point in the
+smaller cylinder. At each coordinate ever restricted, the decreasing closed
+restrictions have a compact tail and hence a common point; unrestricted
+coordinates may be set to zero. Choosing these coordinates gives a point in
+all cylinders and therefore in all prescribed dense open sets.
+
+The theorem and its application to the continuum real power build with
+`--wfail` and pass standard-axiom audits. The exposition was checked separately
+against the coordinatewise compact-intersection proof. The staged space now
+has all 57 main properties settled and its staging check reports ready to
+promote. Main is still at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

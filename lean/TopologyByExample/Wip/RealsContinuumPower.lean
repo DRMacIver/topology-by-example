@@ -7,6 +7,7 @@ module
 
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import Mathlib.Analysis.Normed.Group.Uniform
+public import TopologyByExample.Wip.ProductRealBaire
 
 /-!
 # The continuum power of the real line
@@ -104,6 +105,9 @@ theorem not_pseudocompactSpace : ¬ PseudocompactSpace RealsContinuumPower := by
   obtain ⟨b, hb⟩ := (PseudocompactSpace.bddAbove_and_bddBelow_range f).1
   have hle : b + 1 ≤ b := hb ⟨fun _ ↦ b + 1, rfl⟩
   linarith
+
+/-- The continuum real power is Baire. -/
+theorem baireSpace : BaireSpace RealsContinuumPower := ProductRealBaire.baireSpace
 
 end RealsContinuumPower
 
