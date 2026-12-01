@@ -17,9 +17,11 @@
         "lean/TopologyByExample/Wip/ErdosBoundaryStep.lean",
         "lean/TopologyByExample/Wip/ErdosBoundary.lean",
         "lean/TopologyByExample/Wip/ErdosNormTopology.lean",
-        "lean/TopologyByExample/Wip/ErdosDimension.lean"
+        "lean/TopologyByExample/Wip/ErdosDimension.lean",
+        "lean/TopologyByExample/Wip/ErdosProfile.lean",
+        "lean/TopologyByExample/Wip/ErdosNonSigmaCompact.lean"
       ],
-      "progress": "The coordinate ℓ² construction, equality with the original positive-reciprocal closure, completeness, separability, total disconnectedness, absence of isolated points and square homeomorphism are proved. The recursive boundary contradiction proves failure of zero-dimensionality. Norm convergence from coordinates and norms makes every sphere zero-dimensional; the metric-ball basis now proves small inductive dimension exactly one. All standalone modules pass warning-free builds, environment lint and standard-axiom checks. The remaining main-property profile and database/site integration are pending. Final exposition must specify small inductive dimension; no equivalence with other dimension conventions is claimed."
+      "progress": "All space-specific mathematical obligations now have standalone proofs: original closure identification, square homeomorphism, small inductive dimension one and a complete main-property profile. Six direct facts settle all 57 main properties. The profile differs from all 223 existing spaces in both CH cases. Compact subsets have empty interior, proving non-σ-compactness by Baire. Builds, environment lint, exact profile assertions and standard-axiom checks pass. Database records, result/theorem pages, source registration, independent exposition audit, promotion and full integration gates remain pending."
     },
     {
       "id": "S02",

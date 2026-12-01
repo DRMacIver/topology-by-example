@@ -130,6 +130,39 @@ used: the exact formal statement is **small inductive dimension one**. Final
 exposition must name this convention rather than claim that covering or large
 inductive dimension has separately been formalised.
 
+## Complete property profile
+
+`Wip/ErdosProfile.lean` proves total separation by the continuous injective
+coordinate map into the product of the coordinate alphabet. It proves
+cardinality continuum using a Cantor-space injection into a nonempty perfect
+complete metric space and the second-countable Hausdorff upper bound. Absence
+of isolated points is also recorded explicitly.
+
+`Wip/ErdosNonSigmaCompact.lean` proves every compact subset has empty interior.
+Every nonempty open set contains a finite-support point. Fix a sufficiently
+small positive reciprocal, and insert it at successively later zero coordinates
+of that point. The resulting sequence stays in the open set and its distinct
+terms have a common positive lower bound on their distances. No compact metric
+set contains such a sequence. Since the whole space is nonempty and Baire, it
+cannot be a countable union of compact sets with empty interiors.
+
+The six minimal direct facts are complete metrizability, separability, total
+separation, cardinality continuum, failure of zero-dimensionality and failure
+of σ-compactness. Existing implication closure settles all 57 main properties,
+with no contradiction. Its complete signature matches none of the existing
+223 spaces, either unconditionally, under CH or under its negation. The scratch
+Lean profile check verifies the exact six assertions. Both new modules pass
+warning-free builds and environment lint; the cardinality and compact-subset
+proofs use only the standard axioms. This is not yet a promoted database entry.
+
+Independent mathematical audit: the separated sequence uses a fixed positive
+amplitude and distinct tail coordinates; all its terms stay in the same open
+ball and satisfy the reciprocal-coordinate restriction. The compactness
+contradiction uses a strictly increasing convergent subsequence. The Baire step
+uses completeness and nonemptiness, and each compact set is closed because the
+space is Hausdorff. No implication from total disconnectedness to
+zero-dimensionality is assumed.
+
 ## Remaining requirements
 
 1. The closure identification is complete; retain its exact definition when
@@ -137,8 +170,8 @@ inductive dimension has separately been formalised.
 2. The lower and upper bounds for small inductive dimension are complete;
    include the exact dimension theorem and supporting sphere result at integration.
 3. The square homeomorphism is complete; include its result page at integration.
-4. Complete all main-property proofs and compare the resulting signature with
-   the current database; add the space, result pages and reusable theorem pages.
+4. The main-property proofs and signature comparison are complete. Add the space
+   with its six direct values, result pages and reusable theorem pages.
 5. Check bibliography and exposition separately, then run all integration gates
    and inspect the generated site and proof links.
 
