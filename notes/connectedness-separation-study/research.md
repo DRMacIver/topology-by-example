@@ -1960,5 +1960,27 @@ noncompact Lindelöf T₁ space has a countably infinite closed discrete subset
 containing any prescribed point. It compiles without warnings. The proposed
 quotient and its study properties are not yet proved or counted.
 
+## Collapsed Erdős dispersion space: core construction
+
+The refreshed local-path certificate now passes all three Lean modules, including
+the combined classifier and its standard-axiom assertions. The fully checked
+numerical bound is **393–1,077**.
+
+Three Wip modules provide the next witness. `ClosedDiscreteSubset` obtains a
+countably infinite closed discrete subset containing a prescribed point of any
+noncompact Lindelöf T₁ space, and proves that discrete subsets of perfect spaces
+have empty interior. `CollapseDispersion` proves that the quotient map restricted
+to the complement of a closed collapsed set is an open embedding. Its range is
+the complement of the collapsed point. Consequently, collapsing a closed set
+containing a dispersion point preserves the dispersion property.
+
+`CollapsedErdosInfinity` applies these lemmas to the complete Erdős dispersion
+space. It proves connectedness, perfect normality, paracompactness, separability,
+the Baire property and the existence of a dispersion point. The closed discrete
+collapse theorem proves failure of first countability, hence nonmetrizability.
+All three modules build with `--wfail`. This witness is not yet canonical or
+counted: remaining grid properties, exposition and integration are outstanding.
+Main remains unchanged at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

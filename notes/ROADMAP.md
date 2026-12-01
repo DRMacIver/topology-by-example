@@ -66,7 +66,7 @@ unresolved triples, after adding the complete dyadic Erdős space, the
 cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-393–1,082; the refreshed 393–1,077 certificate is being checked. The complete
+393–1,077; all three refreshed certificate modules pass. The complete
 metrizable locally connected ⇒ locally path connected theorem is now integrated,
 removing five candidates. Its clean build, lint, content validation, strict site
 build and Python tests (708 passed, one skipped) pass. The historical progression
