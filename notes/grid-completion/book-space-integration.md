@@ -414,7 +414,7 @@ success; no canonical result or source layer was changed.
 
 - 109 is integrated, with 50 unconditional values and seven explained
   questions, plus the CH paracompactness result. All local checkpoint checks
-  passed; publication is the next step.
+  passed; checkpoint `4621621` is published with passing Checks and Pages.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; preserve the paired-choice recursion already
@@ -453,7 +453,9 @@ validation was used for their bidirectional links. It passes: 245 spaces,
 treated as errors (19,315 jobs), followed by a successful serial environment lint.
 Both generator checks and content validation passed, as did all 664 Python tests
 (one optional local pi-Base clone check skipped) and the strict 1,609-page site
-build. Publication and remote CI confirmation follow this local checkpoint.
+build. Checkpoint `4621621` is pushed to main. Checks 46703518362 and Pages
+46703518301 both passed. Subsequent Bernstein proof work remains in Wip and
+is recorded in `staging/theory/bernstein-connected/research.md`.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

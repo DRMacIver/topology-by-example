@@ -19,8 +19,8 @@ recursion and its certified hitting/avoidance properties.
 
 ## Expected subsequent claims
 
-Density of both sides follows from nondegenerate segments in every ball.
-No nondegenerate compact connected set can lie in the selected subset.
+Density of both sides and the absence of nondegenerate compact connected
+subsets are now proved below.
 Connectedness requires the separator theorem. Many metric/countability
 and covering columns then follow from existing general theory. Other chart
 claims must be checked for the exact choice construction; source gaps are
@@ -41,6 +41,26 @@ Separate review checked the ambient closedness requirement, the nontriviality
 contradiction, compactness of the path image and the endpoint coercions.
 These results remain in Wip; the planar separator theorem is still needed
 before integrating the space.
+
+## Verified density and local compactness obstruction
+
+Both the chosen subset and its complement are now proved dense in the plane.
+More generally, any subset meeting every nondegenerate closed connected plane
+set is dense: inside a nonempty open ball, the concentric closed ball with
+half the radius is closed, connected and nondegenerate. The sphere supplies
+a point distinct from its centre, so no nontriviality assumption is hidden.
+
+The subtype inclusion is a dense embedding with dense complement. Mathlib's
+compact-interior theorem therefore shows that every compact subset has empty
+relative interior. Consequently no point has a compact neighbourhood, and
+the actual carrier fails weak local compactness. These arguments require
+neither CH nor the still-unproved connectedness of the carrier.
+
+The endpoint build passed with warnings treated as errors (4,588 jobs).
+Separate mathematical review checked the positive half-radius, closed-ball
+containment and nondegeneracy, the ambient versus relative interiors, and
+nonemptiness supplied by the vertical-line hitting lemma. No canonical space
+or result page is added by this checkpoint.
 
 ## Related Miller construction
 

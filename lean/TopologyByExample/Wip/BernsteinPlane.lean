@@ -9,7 +9,10 @@ public import TopologyByExample.Wip.BernsteinRecursion
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.GridProperties
+public import Mathlib.Topology.DenseEmbedding
 public import Mathlib.Analysis.Real.Cardinality
+public import Mathlib.Analysis.Normed.Module.Connected
+public import Mathlib.Analysis.Normed.Module.RCLike.Real
 
 /-!
 # The exact plane construction of Bernstein's connected set
@@ -105,6 +108,53 @@ theorem meets_compl (C : ClosedConnected) : (C.val ∩ carrierᶜ).Nonempty := b
     (fun a ↦ cardinal_member (enumeration a)) a).2.1, ?_⟩
   intro hx
   exact (BernsteinRecursion.disjoint_ranges _ _).le_bot ⟨hx, mem_range_self a⟩
+
+/-- Meeting every nondegenerate closed connected plane set implies density. -/
+theorem dense_of_meets {S : Set (ℝ × ℝ)}
+    (hS : ∀ C : ClosedConnected, (C.val ∩ S).Nonempty) : Dense S := by
+  refine dense_iff_inter_open.mpr fun U hU ⟨x, hx⟩ ↦ ?_
+  obtain ⟨r, hr, hsub⟩ := Metric.isOpen_iff.mp hU x hx
+  have hh : 0 < r / 2 := half_pos hr
+  obtain ⟨y, hy⟩ := (NormedSpace.sphere_nonempty
+    (x := x) (r := r / 2)).mpr hh.le
+  have hxy : x ≠ y := by
+    intro he
+    subst y
+    have hz : (0 : ℝ) = r / 2 := by simpa using hy
+    linarith
+  have hn : (Metric.closedBall x (r / 2)).Nontrivial :=
+    ⟨x, Metric.mem_closedBall_self hh.le, y, Metric.sphere_subset_closedBall hy, hxy⟩
+  obtain ⟨z, hz, hzs⟩ := hS ⟨Metric.closedBall x (r / 2),
+    Metric.isClosed_closedBall, Metric.isPreconnected_closedBall, hn⟩
+  exact ⟨z, hsub ((Metric.closedBall_subset_ball (half_lt_self hr)) hz), hzs⟩
+
+/-- The chosen subset is dense in the plane. -/
+theorem dense_carrier : Dense carrier := dense_of_meets meets
+
+/-- The complement of the chosen subset is dense in the plane. -/
+theorem dense_compl_carrier : Dense carrierᶜ := dense_of_meets meets_compl
+
+/-- Compact subsets have empty interior in the chosen subspace. -/
+theorem interior_compact_eq_empty {K : Set carrier} (hK : IsCompact K) :
+    interior K = ∅ := by
+  apply dense_carrier.isDenseInducing_val.interior_compact_eq_empty _ hK
+  simpa only [Subtype.range_coe_subtype, ofPred_mem_eq] using dense_compl_carrier
+
+/-- No point of the chosen subspace has a compact neighbourhood. -/
+theorem not_compact_mem_nhds (x : carrier) {K : Set carrier} (hK : IsCompact K) :
+    K ∉ nhds x := by
+  intro hx
+  have hi := mem_interior_iff_mem_nhds.mpr hx
+  rw [interior_compact_eq_empty hK] at hi
+  exact hi
+
+/-- The chosen subspace is not weakly locally compact. -/
+theorem not_weakly_locally_compact : ¬ WeaklyLocallyCompactSpace carrier := by
+  intro h
+  let := h
+  obtain ⟨x, _, hx⟩ := meets (vertical 0)
+  obtain ⟨K, hK, hKx⟩ := exists_compact_mem_nhds (⟨x, hx⟩ : carrier)
+  exact not_compact_mem_nhds _ hK hKx
 
 /-- The chosen subset has cardinality continuum. -/
 theorem cardinal_carrier : #carrier = continuum :=
