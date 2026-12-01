@@ -204,6 +204,9 @@ public import TopologyByExample.Spaces.Sphere
 public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.Tangora
+public import TopologyByExample.Spaces.TangoraConnected
+public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
@@ -2023,6 +2026,8 @@ noncomputable example : TopologicalSpace (Ultrafilter ℕ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.StrongParallelLine := inferInstance
 -- strong-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.StrongUltrafilter := inferInstance
+-- tangora-connected-space
+noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance
 -- telophase
 noncomputable example : TopologicalSpace TopologyByExample.Telophase := inferInstance
 -- thomas-corkscrew
@@ -13794,6 +13799,45 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.StrongUltrafilter :=
 -- strong-ultrafilter: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.StrongUltrafilter :=
     TopologyByExample.StrongUltrafilter.totallySeparatedSpace
+-- tangora-connected-space: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Tangora) :=
+    TopologyByExample.Tangora.not_biconnectedSpace
+-- tangora-connected-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Tangora = Cardinal.continuum :=
+    TopologyByExample.Tangora.cardinality
+-- tangora-connected-space: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.Tangora, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.Tangora.exists_closed_discrete_continuum_le
+-- tangora-connected-space: connected = true
+example : PreconnectedSpace TopologyByExample.Tangora :=
+    inferInstance
+-- tangora-connected-space: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Tangora :=
+    TopologyByExample.Tangora.countablyMetacompactSpace
+-- tangora-connected-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.Tangora :=
+    inferInstance
+-- tangora-connected-space: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.Tangora) :=
+    TopologyByExample.Tangora.not_locallyConnectedSpace
+-- tangora-connected-space: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.Tangora) :=
+    TopologyByExample.Tangora.not_pseudocompactSpace
+-- tangora-connected-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.Tangora)) :=
+    TopologyByExample.Tangora.not_secondCategory
+-- tangora-connected-space: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.Tangora) :=
+    TopologyByExample.Tangora.not_semiregularSpace
+-- tangora-connected-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Tangora :=
+    inferInstance
+-- tangora-connected-space: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.Tangora :=
+    TopologyByExample.Tangora.submetrizableSpace
+-- tangora-connected-space: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Tangora :=
+    TopologyByExample.Tangora.totallyPathDisconnectedSpace
 -- telophase: arc-connected = false
 example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.Telophase) :=
     TopologyByExample.Telophase.not_arcConnectedSpace
@@ -15504,6 +15548,15 @@ assert_standard_axioms TopologyByExample.StrongUltrafilter.isClopen_clopenSet
 -- Result strong-ultrafilter/cardinality: Cardinality
 noncomputable example := @TopologyByExample.UltrafilterCardinalities.strong
 assert_standard_axioms TopologyByExample.UltrafilterCardinalities.strong
+-- Result tangora-connected-space/euclidean-open-intervals: Connected Euclidean open sets
+noncomputable example := @TopologyByExample.Tangora.isPreconnected_preimage
+assert_standard_axioms TopologyByExample.Tangora.isPreconnected_preimage
+-- Result tangora-connected-space/closed-cover: A cover by two closed totally disconnected sets
+noncomputable example := @TopologyByExample.Tangora.closed_totallyDisconnected_cover
+assert_standard_axioms TopologyByExample.Tangora.closed_totallyDisconnected_cover
+-- Result tangora-connected-space/compact-subsets: Countability of compact subsets
+noncomputable example := @TopologyByExample.Tangora.countable_of_isCompact
+assert_standard_axioms TopologyByExample.Tangora.countable_of_isCompact
 -- Result telophase/removing-an-endpoint: Removing an endpoint leaves the unit interval
 noncomputable example := @TopologyByExample.Telophase.nonempty_homeomorph_compl_endpoint
 assert_standard_axioms TopologyByExample.Telophase.nonempty_homeomorph_compl_endpoint
@@ -16097,6 +16150,12 @@ example : Nonempty TopologyByExample.StrongParallelLine :=
     inferInstance
 -- Condition nonempty of strong-ultrafilter
 example : Nonempty TopologyByExample.StrongUltrafilter :=
+    inferInstance
+-- Condition nonempty of tangora-connected-space
+example : Nonempty TopologyByExample.Tangora :=
+    inferInstance
+-- Condition nontrivial of tangora-connected-space
+example : Nontrivial TopologyByExample.Tangora :=
     inferInstance
 -- Condition nonempty of telophase
 example : Nonempty TopologyByExample.Telophase :=

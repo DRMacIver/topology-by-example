@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.TangoraConnected
+public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CompactnessVariants
@@ -30,9 +30,11 @@ namespace TopologyByExample.Tangora
 /-- The irrationals in the refined topology. -/
 def irrationals : Set Tangora := toReal ⁻¹' rationalᶜ
 
+/-- The rational points form a countable subset. -/
 theorem countable_rationals : (toReal ⁻¹' rational).Countable :=
   (countable_range ((↑) : ℚ → ℝ)).preimage toReal.injective
 
+/-- The rational points are dense in the refined topology. -/
 theorem dense_rationals : Dense (toReal ⁻¹' rational) := by
   intro x
   apply (mem_closure_iff_nhds_basis (nhds_basis x)).2
@@ -43,6 +45,7 @@ theorem dense_rationals : Dense (toReal ⁻¹' rational) := by
 
 instance : SeparableSpace Tangora := ⟨⟨_, countable_rationals, dense_rationals⟩⟩
 
+/-- The irrational points form a closed subset. -/
 theorem isClosed_irrationals : IsClosed irrationals := by
   apply IsOpen.isClosed_compl (s := toReal ⁻¹' rational)
   apply isOpen_iff_mem_nhds.2
@@ -54,6 +57,7 @@ theorem isClosed_irrationals : IsClosed irrationals := by
   · exact (show _ ∈ other from core_of_other h ▸ hz.2).1
   · exact (h hx).elim
 
+/-- The subspace of irrational points is discrete. -/
 theorem isDiscrete_irrationals : IsDiscrete irrationals := by
   apply isDiscrete_iff_forall_mem_exists_isOpen.2
   intro x hx
@@ -68,8 +72,10 @@ theorem isDiscrete_irrationals : IsDiscrete irrationals := by
   · rintro rfl
     exact ⟨mem_insert _ _, hx⟩
 
+/-- Tangora’s space has cardinality continuum. -/
 theorem cardinality : #Tangora = 𝔠 := (mk_congr toReal).trans mk_real
 
+/-- The irrational subspace has cardinality continuum. -/
 theorem cardinal_irrationals : #irrationals = 𝔠 := by
   have : Infinite Tangora := toReal.infinite_iff.2 inferInstance
   have h : #(toReal ⁻¹' rational) < #Tangora := by
@@ -78,20 +84,24 @@ theorem cardinal_irrationals : #irrationals = 𝔠 := by
     exact mk_le_aleph0.trans_lt aleph0_lt_continuum
   exact (mk_compl_of_infinite _ h).trans cardinality
 
+/-- There is a closed discrete subset of cardinality continuum. -/
 theorem exists_closed_discrete_continuum_le :
     ∃ s : Set Tangora, IsClosed s ∧ IsDiscrete s ∧ 𝔠 ≤ #s :=
   ⟨_, isClosed_irrationals, isDiscrete_irrationals, cardinal_irrationals.ge⟩
 
+/-- Tangora’s space is countably metacompact. -/
 theorem countablyMetacompactSpace : CountablyMetacompactSpace Tangora :=
   countablyMetacompactSpace_of_closed_discrete_countable_compl
     isClosed_irrationals isDiscrete_irrationals (by simpa [irrationals] using countable_rationals)
 
+/-- The Euclidean topology witnesses submetrizability. -/
 theorem submetrizableSpace : SubmetrizableSpace Tangora := by
   refine ⟨induced toReal inferInstance, continuous_iff_le_induced.1 continuous_toReal, ?_⟩
   exact @IsEmbedding.metrizableSpace Tangora ℝ (induced toReal inferInstance) _ _ _
     (@IsEmbedding.mk Tangora ℝ (induced toReal inferInstance) _ toReal
       (@IsInducing.induced Tangora ℝ _ toReal) toReal.injective)
 
+/-- The unbounded real coordinate obstructs pseudocompactness. -/
 theorem not_pseudocompactSpace : ¬ PseudocompactSpace Tangora := by
   intro ⟨h⟩
   obtain ⟨⟨b, hb⟩, -⟩ := h ⟨toReal, continuous_toReal⟩
@@ -101,6 +111,7 @@ private theorem singleton_not_open (x : Tangora) : ¬ IsOpen ({x} : Set Tangora)
   intro h
   rcases isClopen_iff.1 ⟨isClosed_singleton, h⟩ with he | he <;> simp_all
 
+/-- Tangora’s space is a countable union of nowhere dense subsets. -/
 theorem meagre_univ : IsMeagre (univ : Set Tangora) := by
   have hi : IsNowhereDense irrationals := isClosed_isNowhereDense_iff_compl.2
     ⟨isClosed_irrationals.isOpen_compl, by simpa [irrationals] using dense_rationals⟩ |>.2
@@ -116,6 +127,7 @@ theorem meagre_univ : IsMeagre (univ : Set Tangora) := by
     exact interior_singleton x
   simpa [irrationals, ← preimage_union] using hr.union hi.isMeagre
 
+/-- Tangora’s space is not of second category. -/
 theorem not_secondCategory : ¬ ¬ IsMeagre (univ : Set Tangora) :=
   fun h ↦ h meagre_univ
 
@@ -134,11 +146,13 @@ private theorem totallyDisconnected_countable {s : Set Tangora} (h : s.Countable
   isTotallyDisconnected_of_image continuous_toReal.continuousOn toReal.injective
     (h.image toReal).isTotallyDisconnected
 
+/-- Every path in Tangora’s space is constant. -/
 theorem totallyPathDisconnectedSpace : TotallyPathDisconnectedSpace Tangora := by
   refine ⟨fun x y ⟨p⟩ ↦ ?_⟩
   have h := totallyDisconnected_countable (countable_of_isCompact (isCompact_range p.continuous))
   exact h _ Subset.rfl (isPreconnected_range p.continuous) ⟨0, p.source⟩ ⟨1, p.target⟩
 
+/-- Tangora’s space is not locally connected. -/
 theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace Tangora := by
   intro h
   obtain ⟨a, ha⟩ := dense_dyadic.nonempty
@@ -152,6 +166,7 @@ theorem not_locallyConnectedSpace : ¬ LocallyConnectedSpace Tangora := by
   have he : V = {x} := Subset.antisymm (fun _ hy ↦ hone hy hx) (singleton_subset_iff.2 hx)
   exact singleton_not_open x (he ▸ ho)
 
+/-- Tangora’s space has no basis of regular open sets. -/
 theorem not_semiregularSpace : ¬ SemiregularSpace Tangora := by
   obtain ⟨c, hc⟩ := dense_compl_rational.nonempty
   let x := toReal.symm c

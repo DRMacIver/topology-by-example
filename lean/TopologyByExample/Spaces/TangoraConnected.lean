@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.Tangora
+public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import Mathlib.Topology.Order.IntermediateValue
 

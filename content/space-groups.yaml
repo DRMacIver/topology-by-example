@@ -52,7 +52,7 @@
   spaces: [sorgenfrey-line, sorgenfrey-plane, k-topology, rational-sequence-topology, michael-line,
            michael-line-times-irrationals, indiscrete-rational-extension, indiscrete-irrational-extension,
            pointed-rational-extension, pointed-irrational-extension, discrete-rational-extension,
-           countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point]
+           countable-complement-extension, deleted-sequence-of-intervals, reals-cocountable-point, tangora-connected-space]
 - id: plane-topologies
   name: Topologies on the plane
   spaces: [niemytzki-plane, rational-extension-plane, butterfly-space, rational-tangent-disc,

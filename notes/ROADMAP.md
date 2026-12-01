@@ -4,13 +4,17 @@ Status: **maintained**. Unlike the other files under `notes/`, this one is kept 
 is integrated or a plan changes. Read it after [`AGENTS.md`](../AGENTS.md). Written 2026-11-30, after batch 3 of
 grid completion was pushed. Every count below was checked against the repository at commit `e22e64b`.
 
-Session paused for migration to a dedicated worktree: see
+Book-space integration resumed on 2026-12-01 in the dedicated worktree. See
+[`book-space-integration.md`](grid-completion/book-space-integration.md) for the active scope and
+[`session-handoff.md`](grid-completion/session-handoff.md) for the preserved work.
+
+Previous migration checkpoint: see
 [`session-handoff.md`](grid-completion/session-handoff.md) for the preserved
 parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 231 spaces, now including the special Luzin set
+Full-inventory work in progress: 232 spaces, now including Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
