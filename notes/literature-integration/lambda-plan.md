@@ -126,6 +126,14 @@ For a sequence in Λ minus ℝ, this compact ambient closure pulls back to a com
 
 The separate mathematical review checked the finite-prefix/tail split in the diagonal neighbourhood, the use of nonrealness to exclude the compact prefix, and both closure containments before pulling the compact set back to Λ. It also checked that the finite initial modification preserves the cluster point. Both modules pass targeted builds with `--wfail`, environment lint and standard-axiom checks; the countable-metacompactness instance synthesizes. All questions in the original profile queue now have staged proofs. A fresh deduction/signature calculation, database records, independent exposition review and full integration gates are still required; S03 is not yet verified.
 
+## Staged database profile checkpoint
+
+A fresh unconditional implication calculation settles all 57 main properties without contradiction. Removing redundant inputs leaves 12 direct facts: Hausdorffness, connectedness, separability, local compactness, pseudocompactness and countable metacompactness; failure of countable paracompactness, total path disconnectedness, cardinality continuum, first countability, path connectedness and local connectedness. The full signature matches none of the 222 current database spaces, both under CH and under its negation.
+
+`staging/spaces/gillman-jerison-lambda/` now holds the definition and these 12 value records. `Wip/LambdaProfile.lean` imports the complete proof collection. Its targeted build and environment lint pass. A scratch copy of the actual content tree with the staged space validates with only the expected holding-directory warning; no other validation problem was suppressed. The actual generated content assertions for that scratch tree compile successfully, including the staged values and their standard-axiom checks.
+
+This is a staging checkpoint, not promotion. Result pages for the source's finer assertions still need to be written, general arguments factored into theorem pages, and the exposition reviewed independently against the complete declaration set. After that, promote the modules and records, regenerate the real checks, run the clean build and full verification suite, and inspect the rendered page and links. S03 remains in progress.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
