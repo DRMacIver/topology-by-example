@@ -84,6 +84,12 @@ Of the twelve questions in the earlier exploratory queue, countable paracompactn
 
 The separate mathematical review checked the reflection constant (so zero is sent to −1, not left in the natural hull), the use of closed-set density to retain every ultrafilter point, and injectivity before applying cardinal comparison. The cardinality of βℕ gives 2^𝔠 ≤ |Λ|; Cantor's theorem then excludes cardinality continuum without assuming CH. This is a lower bound, not a claim of an exact cardinality formula. The module builds with `--wfail`, passes environment lint, and its embedding and cardinality declarations use only the standard three axioms. Seven questions remain from the earlier profile queue: arc connectedness, countable metacompactness, first countability, local arc connectedness, local connectedness, local path connectedness and path connectedness.
 
+## First-countability checkpoint
+
+The retained βℕ embedding now also proves that Λ is not first countable. First countability passes to a subspace through an embedding. A compact first-countable space is sequentially compact, whereas the existing βℕ proof rules out a convergent subsequence of the sequence of principal ultrafilters. This contradicts first countability of the retained subspace.
+
+The separate mathematical review checked that the inherited topology is the established ultrafilter topology, not merely a set injection, and that compactness belongs to βℕ itself. The proof uses neither an unproved cardinal bound for first-countable spaces nor a cardinal-arithmetic assumption. The updated module passes the targeted build with `--wfail` and environment lint; the new declaration uses only the standard three axioms. Six earlier profile questions remain: arc connectedness, countable metacompactness, local arc connectedness, local connectedness, local path connectedness and path connectedness. Full database integration and its complete verification gates remain pending.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.

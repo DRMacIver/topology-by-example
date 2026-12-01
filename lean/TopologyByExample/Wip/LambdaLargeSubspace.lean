@@ -8,6 +8,7 @@ module
 public import TopologyByExample.Wip.LambdaNaturalHull
 public import TopologyByExample.Wip.LambdaCompactHulls
 public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Spaces.StoneCechNaturals
 
 /-!
 # A copy of βℕ retained in Λ
@@ -99,5 +100,13 @@ theorem not_cardinalityContinuum : ¬CardinalityContinuum GillmanJerisonLambda :
   change Cardinal.mk GillmanJerisonLambda = Cardinal.continuum at h
   rw [h] at hle
   exact (Cardinal.cantor Cardinal.continuum).not_ge hle
+
+/-- Λ is not first countable, since its retained copy of βℕ is not first countable. -/
+theorem not_firstCountableTopology : ¬FirstCountableTopology GillmanJerisonLambda := by
+  intro h
+  let := h
+  let : FirstCountableTopology (Ultrafilter ℕ) :=
+    isClosedEmbedding_retainedNaturals.isEmbedding.firstCountableTopology
+  exact StoneCechNaturals.not_seqCompactSpace inferInstance
 
 end TopologyByExample.GillmanJerisonLambda
