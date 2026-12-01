@@ -420,6 +420,19 @@ continuum-cardinality records were removed and their links redirected to the
 applicable general results. Independent mathematical and prose review, generated
 Lean, content validation and all 22 content tests pass.
 
+## Exact ordinal representatives and CH cases
+
+The real-carrier Dieudonné plank remains an additional example; the new
+aleph-one product now carries its exact source identifier S000191. The deleted
+plank's link points to this ordinal representative. Eight existing ordinal or
+deleted-plank representatives have exact aleph-one cardinality results and
+Lean-verified CH/negated-CH comparisons with continuum; the construction rules
+propagate further comparisons without stored derived values. Independent review
+covered both the staged proofs and the clarified real-plank exposition. Generated
+Lean, content validation and all 22 content tests pass. There are 202 rows.
+
+Both Checks and Pages CI passed for the published 200-row checkpoint `f04505d`.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

@@ -1037,3 +1037,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   than continuum have only constant continuous real-valued functions.
 - `TopologyByExample/Theorems/ExactCardinalityTransfers.lean`: exact-continuum and
   smaller-than-continuum cardinalities under finite sums, products and extensions.
+- `TopologyByExample/Spaces/DieudonnePlankCardinality.lean`: the exact aleph-one
+  source representative, its non-complete-normality and CH cardinality cases.
+- `TopologyByExample/Theorems/OrdinalCardinalities.lean`: exact aleph-one sizes
+  and CH comparisons for ordinal representatives and deleted planks.

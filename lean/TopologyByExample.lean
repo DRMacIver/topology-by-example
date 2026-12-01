@@ -307,3 +307,5 @@ public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
+public import TopologyByExample.Spaces.DieudonnePlankCardinality
+public import TopologyByExample.Theorems.OrdinalCardinalities

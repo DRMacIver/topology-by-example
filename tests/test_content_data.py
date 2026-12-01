@@ -86,7 +86,7 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
      'left-ray-omega-plus-one': ['finite'],
-     'closed-ray-omega-one': ['cardinality-at-most-2-to-c'],
+     'closed-ray-omega-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-uncountable': ['cardinality-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
@@ -109,7 +109,7 @@ def test_families_and_their_members(content):
      'right-order-bounded-real': ['countable'],
      'right-order-omega-plus-one-plus-reverse-omega': ['countable'],
      'right-order-rational-unit-interval': ['countable'],
-     'right-order-omega-one': ['cardinality-at-most-2-to-c'],
+     'right-order-omega-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'right-order-reals': ['cardinality-c', 'countable'],
      'right-order-reverse-well-ordered': ['biconnected', 'has-dispersion-point'],
      'right-order-unit-interval': ['cardinality-c']}
