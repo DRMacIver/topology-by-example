@@ -274,7 +274,7 @@ def test_facts_section_follows_the_scope_rule(built):
     assert "complete-linearly-orderable" in _facts_listed(lex)
     assert "compact" not in _facts_listed(lex)  # a main property (of a published study), not a fact
     assert "countable-chain-condition" not in _facts_listed(lex)  # a main property of the grid
-    assert "countable-extent" in _facts_listed(lex) and "finite" not in _facts_listed(lex)
+    assert "countable-extent" not in _facts_listed(lex) and "finite" not in _facts_listed(lex)
 
 
 def _lean_pages(built):
@@ -705,7 +705,7 @@ def test_grid_columns_are_grouped_by_study(built):
     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
     html = (built.out / "grid.html").read_text(encoding="utf-8")
     assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
-        "11", "8", "7", "4", "3", "6", "2", "2", "9", "3"]
+        "11", "8", "7", "4", "3", "8", "2", "2", "9", "3"]
 
 
 def test_bibliography_states_each_year_once(built):

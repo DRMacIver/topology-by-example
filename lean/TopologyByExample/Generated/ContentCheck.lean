@@ -223,6 +223,8 @@ public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
+public import TopologyByExample.Theorems.CountableExtentRemainders
+public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableT1Metacompact
@@ -284,6 +286,7 @@ public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
@@ -316,8 +319,10 @@ public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
+public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
+public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RadialMetricArcs
@@ -4525,6 +4530,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ Is
 -- closed-discrete-countable-complement-implies-countably-metacompact: A closed discrete remainder with countable complement gives countable metacompactness
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
+-- closed-discrete-edge-of-deleted-product: A closed discrete edge in a deleted product
+noncomputable example := @TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
+assert_standard_axioms TopologyByExample.isClosed_isDiscrete_deletedProduct_edge
 -- closed-discrete-isolated-not-pseudocompact: A space with an infinite closed set of isolated points is not pseudocompact
 noncomputable example := @TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
 assert_standard_axioms TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
@@ -5128,6 +5136,9 @@ example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] :
     TopologyByExample.PseudocompactSpace X :=
     inferInstance
+-- countably-compact-part-lindelof-remainder-implies-countable-extent: A countably compact part with Lindelöf remainder gives countable extent
+noncomputable example := @TopologyByExample.countableExtent_of_countablyCompact_of_lindelof_compl
+assert_standard_axioms TopologyByExample.countableExtent_of_countablyCompact_of_lindelof_compl
 -- countably-compact-perfectly-normal-implies-first-countable: Countably compact perfectly normal spaces are first countable
 example (X : Type u) [TopologicalSpace X] [CountablyCompactSpace X] [PerfectlyNormalSpace X] :
     FirstCountableTopology X :=
@@ -7059,6 +7070,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (∀ S : Set (Set (X ⊕ Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ↔ (∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) ∧ (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ccc_sum_iff
+-- sum-countable-extent: A disjoint sum has countable extent iff both summands do
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (∀ s : Set (X ⊕ Y), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ↔ (∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) ∧ (∀ s : Set Y, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.countableExtent_sum_iff
 -- sum-countably-compact: A disjoint sum is countably compact iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (CountablyCompactSpace (X ⊕ Y)) ↔ (CountablyCompactSpace X) ∧ (CountablyCompactSpace Y) :=
@@ -9973,6 +9988,9 @@ example : ¬(PreconnectedSpace TopologyByExample.AlexandroffPlank) :=
 -- alexandroff-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.AlexandroffPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.AlexandroffPlank.not_countableChainCondition
+-- alexandroff-plank: countable-extent = true
+example : ∀ s : Set TopologyByExample.AlexandroffPlank, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.AlexandroffPlank.countableExtent
 -- alexandroff-plank: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.AlexandroffPlank :=
     TopologyByExample.AlexandroffPlank.countablyMetacompactSpace
@@ -10531,6 +10549,9 @@ example : Cardinal.mk TopologyByExample.DeletedDieudonnePlank ≤ 2 ^ Cardinal.c
 -- deleted-dieudonne-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.DeletedDieudonnePlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.DeletedDieudonnePlank.not_countableChainCondition
+-- deleted-dieudonne-plank: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.DeletedDieudonnePlank, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.DeletedDieudonnePlank.not_countableExtent
 -- deleted-dieudonne-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_countablyParacompactSpace
@@ -10636,6 +10657,9 @@ example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.c
 -- deleted-tychonoff-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.DeletedTychonoffPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.DeletedTychonoffPlank.not_countableChainCondition
+-- deleted-tychonoff-plank: countable-extent = true
+example : ∀ s : Set TopologyByExample.DeletedTychonoffPlank, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.DeletedTychonoffPlank.countableExtent
 -- deleted-tychonoff-plank: countably-metacompact = true
 example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.countablyMetacompactSpace
@@ -10945,6 +10969,9 @@ example : ¬(SequentialSpace TopologyByExample.FortissimoSierpinski) :=
 -- fortissimo-uncountable: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.Fortissimo ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option Cardinal.mk_real
+-- franklin-rajagopalan-initial: countable-extent = true
+example : ∀ s : Set TopologyByExample.FranklinRajagopalanInitial, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.FranklinRajagopalanInitial.countableExtent
 -- franklin-rajagopalan-initial: countably-paracompact = true
 example : TopologyByExample.CountablyParacompactSpace TopologyByExample.FranklinRajagopalanInitial :=
     TopologyByExample.FranklinRajagopalanInitial.instCountablyParacompactSpace
@@ -11842,6 +11869,9 @@ example : ZeroDimensionalSpace TopologyByExample.MichaelLine :=
 -- michael-line-times-irrationals: baire = true
 example : BaireSpace (TopologyByExample.MichaelLine × (ℕ → ℕ)) :=
     TopologyByExample.MichaelLineTimesIrrationals.baireSpace
+-- michael-line-times-irrationals: closed-discrete-continuum = true
+example : ∃ s : Set (TopologyByExample.MichaelLine × (ℕ → ℕ)), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.MichaelLineTimesIrrationals.exists_closed_discrete_continuum_le
 -- michael-line-times-irrationals: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_countablyParacompactSpace
@@ -12235,6 +12265,9 @@ example : Cardinal.mk TopologyByExample.OpenLongRay = Cardinal.continuum :=
 -- open-long-ray: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.OpenLongRay), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.OpenLongRay.not_countableChainCondition
+-- open-long-ray: countable-extent = true
+example : ∀ s : Set TopologyByExample.OpenLongRay, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.OpenLongRay.countableExtent
 -- open-long-ray: countably-compact = false
 example : ¬(CountablyCompactSpace TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_countablyCompactSpace
@@ -13099,6 +13132,9 @@ example : T1Space TopologyByExample.Telophase :=
 -- thomas-plank: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ThomasPlank = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.thomasPlank
+-- thomas-plank: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.ThomasPlank, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.ThomasPlank.exists_closed_discrete_continuum_le
 -- thomas-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ThomasPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ThomasPlank.not_countableChainCondition

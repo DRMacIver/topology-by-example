@@ -1147,3 +1147,9 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
   metacompact spaces are countably paracompact, by shrinking open supersets of
   decreasing closed sets.
+- `TopologyByExample/Theorems/CountableExtentRemainders.lean`,
+  `CountableExtentSum.lean` and `PositiveExtentExamples.lean`: Lindelöf remainders,
+  disjoint sums and positive extent results for long rays and planks.
+- `TopologyByExample/Theorems/PlankDiscreteEdges.lean` and
+  `MichaelProductDiscreteGraph.lean`: closed discrete edges and an injective
+  binary Engel subgraph, completing the countable-extent obstructions.

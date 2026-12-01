@@ -377,3 +377,8 @@ public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableExtentCover
 public import TopologyByExample.Theorems.DiscreteExtentExamples
+public import TopologyByExample.Theorems.CountableExtentRemainders
+public import TopologyByExample.Theorems.PositiveExtentExamples
+public import TopologyByExample.Theorems.CountableExtentSum
+public import TopologyByExample.Theorems.PlankDiscreteEdges
+public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
