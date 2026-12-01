@@ -431,3 +431,14 @@ public import TopologyByExample.Theorems.BoundedClosedHausdorff
 
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
+
+public import TopologyByExample.Theorems.PartitionTopology
+public import TopologyByExample.Spaces.DoubledDiscreteReals
+public import TopologyByExample.Theorems.DoubleJonesMetacompact
+public import TopologyByExample.Spaces.ThomasCorkscrew
+public import TopologyByExample.Spaces.HewittCondensedCorkscrew
+public import TopologyByExample.Spaces.HewittNeighbourhoods
+public import TopologyByExample.Spaces.HewittBands
+public import TopologyByExample.Spaces.HewittCompactSets
+public import TopologyByExample.Spaces.HewittOpenSets
+public import TopologyByExample.Spaces.HewittBiconnected

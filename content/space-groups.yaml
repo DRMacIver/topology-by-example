@@ -22,7 +22,7 @@
   spaces: [naturals-continuum-power, naturals-supercontinuum-power, continuum-cube, helly-space, omega-one-times-continuum-cube, long-ray-times-continuum-cube]
 - id: set-topologies
   name: Discrete, indiscrete, cofinite and cocountable
-  spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, double-pointed-reals, countable-sum-sierpinski,
+  spaces: [discrete-spaces, indiscrete-spaces, odd-even, deleted-integer, doubled-discrete-reals, double-pointed-reals, countable-sum-sierpinski,
            cofinite-topology, cocountable-topology, double-pointed-cocountable, hart-modified-cocountable]
 - id: point-topologies
   name: Particular point, excluded point and Fort spaces
@@ -39,7 +39,7 @@
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
-           deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew, deleted-tychonoff-corkscrew]
+           deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew, deleted-tychonoff-corkscrew, thomas-corkscrew, hewitt-condensed-corkscrew]
 - id: long-lines
   name: Long lines
   spaces: [long-ray, open-long-ray, long-line, closed-long-ray, altered-long-ray, long-circle]

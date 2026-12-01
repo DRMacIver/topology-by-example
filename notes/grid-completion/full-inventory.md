@@ -862,13 +862,29 @@ validation, all 658 Python tests (276.68 seconds alongside the clean build), and
 a strict 1,516-page site build. The preceding 221-space checkpoint passed both
 Checks and Pages workflows.
 
+## Three further source spaces
+
+The Thomas and Hewitt corkscrews and the doubled discrete real line are now
+integrated after independent mathematical review. Arbitrary partition
+identifications and a closed-image metacompactness theorem accompany them.
+Conditional-space support passed all 665 Python tests, an actual generated
+CH-dependent Lean fixture, content validation and a strict site build before
+this integration. The 224-space checkpoint's Checks and Pages CI both passed.
+
+The current local content check reports 227 spaces and 783 theorems:
+12,939 main cells, comprising 6,274 true, 6,591 false, 67 independent and
+seven explained open. Source differences remain at 76. The incremental
+19,215-job Lean build passes; the clean build and complete checkpoint checks
+are still pending.
+
 ## Active parcels
 
-- Thomas’s corkscrew (S000092).
 - The special and generic Luzin subsets (S000147–S000148), with distinct source
-  constructions and CH existence proofs.
-- The arbitrary partition topology and its doubled discrete real-line example
-  in book Example 5.
+  constructions and CH existence proofs. The special construction has passed
+  full generated checks; final source review and integration remain.
+- Book Example 32: three exact sum spaces and the alternating-sequence
+  identification are ready for review; the remaining embedded sets continue.
+- Tangora's connected space (S000130).
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

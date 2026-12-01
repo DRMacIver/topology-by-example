@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 224 spaces, now including Erdős space and
-the Tychonoff and deleted Tychonoff corkscrews;
+Full-inventory work in progress: 227 spaces, now including the Thomas and Hewitt
+corkscrews and the doubled discrete real line;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.

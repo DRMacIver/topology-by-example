@@ -54,6 +54,7 @@ double-arrow,Double arrow space,content,S000093,95,57,57,0,canonical
 double-origin-plane,Double origin plane,content,S000066,74,57,57,0,canonical
 double-pointed-cocountable,Double pointed cocountable topology,content,S000018,21,57,57,0,canonical
 double-pointed-reals,Double pointed reals,content,S000054,62,57,57,0,canonical
+doubled-discrete-reals,Doubled discrete real line,content,,5,57,57,0,canonical
 duncan-space,Duncan's space,content,S000132,136,57,56,1,canonical
 either-or,Either–or topology,content,S000014,17,57,57,0,canonical
 ellentuck-topology,Ellentuck topology,content,S000223,,57,56,1,canonical
@@ -87,6 +88,7 @@ half-open-interval,"Interval $[0, 1)$",content,S000210,,57,57,0,canonical
 hart-modified-cocountable,Hart's modified cocountable topology,content,S000183,,57,57,0,canonical
 hawaiian-earring,Hawaiian earring,content,S000201,,57,57,0,canonical
 helly-space,Helly space,content,S000105,107,57,57,0,canonical
+hewitt-condensed-corkscrew,Hewitt's condensed corkscrew,content,S000090,92,57,57,0,canonical
 hilbert-cube,Hilbert cube,content,S000032,38,57,57,0,canonical
 hyperbolic-region,Closed hyperbolic region,content,,33,57,57,0,canonical
 indiscrete-irrational-extension,Indiscrete irrational extension of the real line,content,S000059,67,57,57,0,canonical
@@ -209,6 +211,7 @@ stone-cech-naturals,Stone–Čech compactification of the natural numbers,conten
 strong-parallel-line,Strong parallel line topology,content,S000094,96,57,57,0,canonical
 strong-ultrafilter,Strong ultrafilter topology,content,S000110,113,57,57,0,canonical
 telophase,Telophase space,content,S000065,73,57,57,0,canonical
+thomas-corkscrew,Thomas corkscrew,content,S000092,94,57,57,0,canonical
 thomas-plank,Thomas plank,content,S000091,93,57,57,0,canonical
 topologists-sine-curve,Topologist's sine curve,content,S000113,116,57,57,0,canonical
 torus,Torus,content,S000224,,57,57,0,canonical
@@ -223,8 +226,10 @@ warsaw-circle,Warsaw circle,content,S000205,,57,57,0,canonical
 weak-hilbert-space,Weak topology on separable Hilbert space,content,S000021,,57,57,0,canonical
 wheel-detached-spokes,Wheel with detached spokes,content,S000228,,57,57,0,canonical
 wheel-without-hub,Wheel without its hub,content,S000129,132,57,57,0,canonical
-new-s000090,Hewitt's condensed corkscrew,new,S000090,92,57,0,57,pending-integration
-new-s000092,Thomas corkscrew,new,S000092,94,57,0,57,pending-integration
+closed-interval-two-points,Closed interval with two isolated points,staged,,32,57,57,0,pending-construction-accounting
+punctured-open-interval,Punctured open interval,staged,,32,57,57,0,pending-construction-accounting
+reciprocal-sequence-and-interval,Reciprocal sequence with a closed interval,staged,,32,57,57,0,pending-construction-accounting
+special-luzin-set,Special Luzin set,staged,S000147,,57,57,0,pending-integration
 new-s000107,Countable box product of reals,new,S000107,109,57,0,57,pending-integration
 new-s000109,Novak space,new,S000109,112,57,0,57,pending-integration
 new-s000121,Bernstein's connected set,new,S000121,124,57,0,57,pending-integration
@@ -234,7 +239,6 @@ new-s000130,Tangora's connected space,new,S000130,133,57,0,57,pending-integratio
 new-s000136,Bing's Example G,new,S000136,142,57,0,57,pending-integration
 new-s000137,Michael's subspace of Bing's Example G,new,S000137,143,57,0,57,pending-integration
 new-s000138,Rudin's Dowker space,new,S000138,,57,0,57,pending-integration
-new-s000147,(CH) A Luzin subset of the reals (The special Lusin set $L$),new,S000147,,57,0,57,pending-integration
 new-s000148,(CH) A Luzin subset of the reals (The generic Lusin set $H$),new,S000148,,57,0,57,pending-integration
 new-s000161,Van Douwen's anti-Hausdorff Fréchet space,new,S000161,,57,0,57,pending-integration
 new-s000171,Brian's stack of Bernstein sets,new,S000171,,57,0,57,pending-integration
@@ -246,10 +250,8 @@ new-s000179,The Peng-Wu Group,new,S000179,,57,0,57,pending-integration
 new-s000180,Solomon's scattered space,new,S000180,,57,0,57,pending-integration
 new-s000197,Rudin's nonmetrizable manifold,new,S000197,,57,0,57,pending-integration
 new-s000208,Hewitt realcompactification of Rudin's Dowker space,new,S000208,,57,0,57,pending-integration
-new-book-5,Partition Topology,new,,5,57,0,57,pending-construction-accounting
 new-book-12,Closed Extension Topology,new,,12,57,0,57,pending-construction-accounting
 new-book-16,Open Extension Topology,new,,16,57,0,57,pending-construction-accounting
-new-book-32,Special Subsets of the Real Line,new,,32,57,0,57,pending-construction-accounting
 new-book-34,One Point Compactification Topology,new,,34,57,0,57,pending-construction-accounting
 new-book-39,Order Topology,new,,39,57,0,57,pending-construction-accounting
 new-book-110,Stone-Čech Compactification,new,,110,57,0,57,pending-construction-accounting
