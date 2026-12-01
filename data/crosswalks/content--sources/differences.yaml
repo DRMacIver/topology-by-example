@@ -735,3 +735,26 @@
   note: The General Reference Chart, p. 198, marks this property positively. Enumerating the right edge
     of one quadrant gives a sequence of distinct points in a closed discrete subspace. It has no convergent
     subsequence.
+- slice: null
+  source: grid
+  kind: cell
+  subject: michael-bing-subspace/cardinality-at-most-2-to-c
+  ours: 'true'
+  theirs: steen-seebach-2e#143 says false, we say true
+  note: >-
+    The General Reference Chart, p. 203, prints 0, confirmed visually. Michael's space
+    consists of continuum many principal evaluations and the finite subsets of a coordinate
+    set of cardinality two to the continuum. Singleton supports give the matching lower bound,
+    so its cardinality is exactly two to the continuum.
+- slice: null
+  source: grid
+  kind: cell
+  subject: michael-bing-subspace/perfectly-normal
+  ours: 'true'
+  theirs: pi-base#S000137 says false, we say true; steen-seebach-2e#143 says false, we say true
+  note: >-
+    The General Reference Chart, p. 202, prints 0, confirmed visually; the pinned pi-Base
+    assertion cites that chart. The principal evaluations form a closed discrete set, as does
+    each set of vectors with support size at most n. These countably many closed discrete
+    sets cover Michael's space, so every subset is F-sigma and G-delta. Its inherited normality
+    therefore makes it perfectly normal. Its T1 property also satisfies the book's convention.

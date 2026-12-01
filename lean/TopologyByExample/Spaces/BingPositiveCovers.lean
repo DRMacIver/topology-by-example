@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.BingCoverObstructions
+public import TopologyByExample.Spaces.BingCoverObstructions
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
 
 /-!

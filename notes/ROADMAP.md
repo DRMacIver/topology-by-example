@@ -14,7 +14,8 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 232 spaces, now including Tangora’s connected space, the special Luzin set
+Full-inventory work in progress: 234 spaces, now including Bing’s Example G, Michael’s subspace,
+Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
@@ -54,7 +55,7 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `90ddbd9` is
+arc cardinality obstruction raises this to 317. Main through `0f7e9a0` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
 raises it to 345. Re-evaluated full and heuristic construction searches raise
@@ -67,7 +68,10 @@ The latest main integration raises verified coverage to 367 patterns. The genera
 certificate now proves coverage for actual topological spaces in Lean. The full
 row certificates prove between 367 and 1,206 realised patterns in `Type 0`, with
 standard-axiom audits. A sound sparse classifier is in place; further classification
-and the publication interface remain in progress. The study remains incomplete.
+and the publication interface remain in progress. A further certified product
+witness raises coverage to 368. A staged point attachment to the Knaster–Kuratowski
+fan proves dispersion without T₁ separation, path connectedness or strong
+connectedness; its full grid remains to be integrated. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

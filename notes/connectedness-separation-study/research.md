@@ -1099,5 +1099,29 @@ remain to be completed. No claim of novelty is made.
 Main has advanced to `0f7e9a0`, integrating Bing and Michael spaces. This is the
 next integration checkpoint; the other worktree's uncommitted work is untouched.
 
+## Bing–Michael integration and attachment follow-up
+
+Main through `0f7e9a0` is merged. The regenerated content checks pass: 235 spaces,
+811 theorems, and seven recorded open cells. Twenty-eight focused study tests
+pass. The new inventory `work/connectedness-separation-study/after-bing-michael.json`
+has 1,206 canonical candidates, 1,082 combined-source candidates, 368 verified
+patterns and 369 source-supported patterns. Named counts remain 100 and 101.
+The depth-one search performs 54,522 evaluations and retains 7,688 witnesses,
+without reaching its cap or a fixed point. The clean combined library build
+passes with `--wfail` (19,295 jobs), environment lint passes, and both
+generated-check freshness checks pass.
+
+The two attachment modules pass their focused environment linters as well as
+`--wfail` builds. All four concrete fan conclusions pass standard-axiom audits.
+They remain staged mathematical work, not a published space.
+
+Next for the attachment: prove the base inclusion is a closed embedding and
+complete its grid. A proposed covering argument is to pull an open cover back
+along the base inclusion, refine it there, then pull that refinement back along
+the continuous retraction. Every point specializes to its section–retraction
+image, so these lifted sets refine the original cover. Local finiteness pulls
+back along a continuous map. This suggests paracompactness transfer; it has not
+yet been formalised and must not be counted as a result.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

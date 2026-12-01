@@ -1256,4 +1256,13 @@ These bounds do not enumerate the full Boolean cube.
 candidate families. Its soundness theorem distinguishes a missing listed
 witness from a mathematical nonexistence result.
 
+`Wip/PointAttachment.lean` attaches an open point specializing to a specified
+point, with a continuous retraction to the original space. It preserves
+connectedness and, for a T₁ base, the specified dispersion point.
+`Wip/AttachedDispersionFan.lean` applies this to the Knaster–Kuratowski fan,
+giving a non-T₁ space with dispersion that is neither path connected nor strongly
+connected. Its full property grid remains in progress.
+
 - `Spaces/Tangora.lean`, `Spaces/TangoraConnected.lean`, and `Spaces/TangoraProperties.lean`: the dyadic/rational/irrational refinement defining Tangora’s connected space, its connected open intervals and closed totally disconnected cover, and its covering, category, and path properties.
+
+- `Spaces/BingExampleG.lean` and the accompanying `BingSeparation`, `BingCylinders`, `BingCoverObstructions`, `BingPositiveCovers`, `BingCardinality`, `BingBasicProperties`, `BingFinalProperties`, and `BingExtremal` modules: Bing’s full binary cube and Michael’s finite-support subspace, finite-coordinate compatibility, separation and covering properties, cardinalities, and parity-colour obstructions.
