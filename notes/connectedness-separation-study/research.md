@@ -1982,5 +1982,24 @@ All three modules build with `--wfail`. This witness is not yet canonical or
 counted: remaining grid properties, exposition and integration are outstanding.
 Main remains unchanged at 161c648.
 
+## Collapsed Erdős space: all properties prepared
+
+The quotient is now proved non-σ-compact and of cardinality continuum. If the
+quotient were σ-compact, perfect normality would make its puncture a countable
+union of closed σ-compact sets. The open embedding identifies this with the
+complement of the countable collapsed set, forcing the original space to be
+σ-compact. Cardinality follows because removing countably many points from a
+continuum-sized set preserves its size and the quotient is injective there.
+The updated module builds with `--wfail`; all construction and obstruction
+lemmas pass standard-axiom audits.
+
+The space and its proofs are staged under `collapsed-erdos-dispersion-space`.
+All 57 main properties are settled by the asserted values and existing theory.
+The staging check reports ready to promote. The prose has been checked in a
+separate pass against the formal declarations and their hypotheses. The scratch
+content generator correctly rejects Wip module references; moving the three
+modules to their permanent locations precedes the generated Lean check.
+The space remains uncounted until canonical integration. Main is still 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
