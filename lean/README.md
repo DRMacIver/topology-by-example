@@ -1073,3 +1073,15 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   contrasting arc behaviour of two doubled real lines.
 - `TopologyByExample/Theorems/SumLocalArcs.lean`, `RadialMetricArcs.lean` and
   `EarringArcs.lean`: local arcs in sums, the radial metric and Hawaiian earring.
+- `TopologyByExample/Theorems/DeletedAlmostDiscreteMetacompact.lean`,
+  `DeletedTychonoffMetacompact.lean`, `ThomasMetacompact.lean` and
+  `AlexandroffMetacompact.lean`: point-finite refinements and closed ordinal
+  obstructions in the plank examples.
+- `TopologyByExample/Theorems/OpenPartMetacompact.lean` and
+  `DeletedTychonoffCountablyMetacompact.lean`: countable metacompactness from an
+  open part with countably compact complement, applied to the deleted plank.
+- `TopologyByExample/Theorems/CountableComplementMetacompact.lean`: a Baire
+  obstruction to countable metacompactness in the countable-complement extension.
+- `TopologyByExample/Theorems/OpenPartCompactMetacompact.lean` and
+  `CocountablePointMetacompact.lean`: metacompactness from an open part and compact
+  complement, applied to the real line with a cocountable point.

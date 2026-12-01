@@ -172,6 +172,7 @@ public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
+public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -197,6 +198,7 @@ public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosuresMeet
+public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseQuotient
@@ -212,14 +214,18 @@ public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
+public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
+public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
@@ -269,6 +275,8 @@ public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
+public import TopologyByExample.Theorems.OpenPartCompactMetacompact
+public import TopologyByExample.Theorems.OpenPartMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
@@ -314,6 +322,7 @@ public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
+public import TopologyByExample.Theorems.ThomasMetacompact
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UpperMetacompactness
@@ -4998,6 +5007,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompac
 -- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
+-- deleted-product-isolated-coordinates-metacompact: Deleted products of spaces with at most one nonisolated point are metacompact
+noncomputable example := @TopologyByExample.metacompactSpace_deleted_prod_of_isolated
+assert_standard_axioms TopologyByExample.metacompactSpace_deleted_prod_of_isolated
 -- deleted-product-not-normal: A product with one point removed that is neither normal nor countably paracompact
 noncomputable example := @TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
 assert_standard_axioms TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
@@ -5718,6 +5730,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+-- open-countably-metacompact-countably-compact-complement: An open countably metacompact part with countably compact complement
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_of_countablyCompact_compl
 -- open-extension-alexandrov: An open extension is Alexandrov iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
@@ -5948,6 +5963,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- open-image-weakly-locally-compact: Weak local compactness passes to open continuous images
 noncomputable example := @IsOpenQuotientMap.weaklyLocallyCompactSpace
 assert_standard_axioms IsOpenQuotientMap.weaklyLocallyCompactSpace
+-- open-metacompact-compact-complement: An open metacompact part with compact complement
+noncomputable example := @TopologyByExample.metacompactSpace_of_open_of_compact_compl
+assert_standard_axioms TopologyByExample.metacompactSpace_of_open_of_compact_compl
 -- open-sequentially-closed-set-traps-paths: A path cannot leave an open sequentially closed set
 noncomputable example := @TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
 assert_standard_axioms TopologyByExample.Joined.mem_of_isOpen_of_isSeqClosed
@@ -9746,6 +9764,9 @@ example : ¬(LindelofSpace TopologyByExample.AlexandroffPlank) :=
 -- alexandroff-plank: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_locallyConnectedSpace
+-- alexandroff-plank: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.AlexandroffPlank) :=
+    TopologyByExample.AlexandroffPlank.not_metacompactSpace
 -- alexandroff-plank: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.AlexandroffPlank :=
     TopologyByExample.AlexandroffPlank.pseudocompactSpace
@@ -10217,6 +10238,9 @@ example : PreconnectedSpace TopologyByExample.CountableComplementExtension :=
 -- countable-complement-extension: countable-chain-condition = true
 example : ∀ S : Set (Set TopologyByExample.CountableComplementExtension), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
     TopologyByExample.CountableComplementExtension.countableChainCondition
+-- countable-complement-extension: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CountableComplementExtension) :=
+    TopologyByExample.CountableComplementExtension.not_countablyMetacompactSpace
 -- countable-complement-extension: lindelof = true
 example : LindelofSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.lindelofSpace
@@ -10277,6 +10301,9 @@ example : ¬(∀ S : Set (Set TopologyByExample.DeletedDieudonnePlank), (∀ s �
 -- deleted-dieudonne-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_countablyParacompactSpace
+-- deleted-dieudonne-plank: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.DeletedDieudonnePlank :=
+    TopologyByExample.DeletedDieudonnePlank.metacompactSpace
 -- deleted-dieudonne-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.DeletedDieudonnePlank) :=
     TopologyByExample.DeletedDieudonnePlank.not_normalSpace
@@ -10373,9 +10400,15 @@ example : Cardinal.mk TopologyByExample.DeletedTychonoffPlank ≤ 2 ^ Cardinal.c
 -- deleted-tychonoff-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.DeletedTychonoffPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.DeletedTychonoffPlank.not_countableChainCondition
+-- deleted-tychonoff-plank: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.DeletedTychonoffPlank :=
+    TopologyByExample.DeletedTychonoffPlank.countablyMetacompactSpace
 -- deleted-tychonoff-plank: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
     TopologyByExample.DeletedTychonoffPlank.not_countablyParacompactSpace
+-- deleted-tychonoff-plank: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.DeletedTychonoffPlank) :=
+    TopologyByExample.DeletedTychonoffPlank.not_metacompactSpace
 -- deleted-tychonoff-plank: pseudocompact = true
 example : TopologyByExample.PseudocompactSpace TopologyByExample.DeletedTychonoffPlank :=
     TopologyByExample.DeletedTychonoffPlank.pseudocompactSpace
@@ -12407,6 +12440,9 @@ example : ¬(PreirreducibleSpace TopologyByExample.RealsCocountablePoint) :=
 -- reals-cocountable-point: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.locallyConnectedSpace
+-- reals-cocountable-point: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.RealsCocountablePoint :=
+    TopologyByExample.RealsCocountablePoint.metacompactSpace
 -- reals-cocountable-point: path-connected = false
 example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_pathPreconnectedSpace
@@ -12773,6 +12809,9 @@ example : ¬(FirstCountableTopology TopologyByExample.ThomasPlank) :=
 -- thomas-plank: frechet-urysohn = true
 example : FrechetUrysohnSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.frechetUrysohnSpace
+-- thomas-plank: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.ThomasPlank :=
+    TopologyByExample.ThomasPlank.metacompactSpace
 -- thomas-plank: normal = false
 example : ¬(NormalSpace TopologyByExample.ThomasPlank) :=
     TopologyByExample.ThomasPlank.not_normalSpace

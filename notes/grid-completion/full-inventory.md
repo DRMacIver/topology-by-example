@@ -505,6 +505,17 @@ Ten redundant path-connectedness records were removed and links redirected.
 Independent review, generated Lean, content validation and all 22 content tests
 pass. The family tests reflect the new witness-specific arc proofs.
 
+## Further covering properties of planks and extensions
+
+Deleted products of spaces with one possible nonisolated point have explicit
+point-finite refinements. Closed copies of the countable ordinals obstruct
+metacompactness in the deleted Tychonoff and Alexandroff planks. Open-part
+criteria prove countable metacompactness of the deleted Tychonoff plank and
+metacompactness after adjoining a cocountable point to the real line. The
+countable-complement extension fails countable metacompactness by a Baire
+argument. Independent review, generated Lean, content validation and all
+22 content tests pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

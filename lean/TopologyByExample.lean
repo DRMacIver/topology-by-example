@@ -336,3 +336,12 @@ public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.EarringArcs
+public import TopologyByExample.Theorems.DeletedAlmostDiscreteMetacompact
+public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.ThomasMetacompact
+public import TopologyByExample.Theorems.OpenPartMetacompact
+public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
+public import TopologyByExample.Theorems.CountableComplementMetacompact
+public import TopologyByExample.Theorems.AlexandroffMetacompact
+public import TopologyByExample.Theorems.OpenPartCompactMetacompact
+public import TopologyByExample.Theorems.CocountablePointMetacompact
