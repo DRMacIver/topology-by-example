@@ -1,5 +1,10 @@
 # Bernstein's connected set and Miller's biconnected set
 
+Current status: the actual paired-choice Bernstein carrier is now proved
+connected. The construction, cardinality, density, total path disconnectedness
+and failure of weak local compactness are verified in Wip. Full property coverage
+and canonical integration remain; earlier checkpoint sections below are historical.
+
 ## Verified source definitions
 
 The second-edition book, Example 124 p.142, and pinned S000121 construct a
@@ -167,6 +172,44 @@ and map it into the plane. Injectivity preserves nontriviality, and compactness
 makes the image closed. That image lies outside the Bernstein carrier, contrary
 to its proved hitting property. This embedding and the final application are
 the next implementation targets.
+
+## Verified thin rectangle and connectedness
+
+`Wip/PlaneRectangle.lean` constructs a continuous injective image of the closed
+unit square with its two vertical end edges inside any prescribed open
+neighbourhoods of two distinct complex points. The affine formula is
+`a + (b-a) * (s + epsilon*t*i)`. At width zero both edges collapse to their
+respective endpoints. The tube lemma, applied to the compact interval, gives
+an open neighbourhood of zero consisting of admissible widths; choose a
+positive width there. Multiplication by the nonzero difference b-a and comparison
+of real and imaginary parts prove injectivity.
+
+Pulling back the signed separator and applying the rectangle zero-set theorem
+gives a nondegenerate compact connected subset outside the union of any two
+disjoint nonempty plane opens. The complex-to-real-product homeomorphism
+transfers the result to the carrier's actual ambient plane.
+
+`BernsteinPlane.isPreconnected_carrier` now applies this result to a supposed
+open separation of the carrier. Density makes the ambient opens disjoint.
+Their complement contains the resulting nondegenerate compact connected set,
+which the carrier must meet, contradicting coverage by the two opens.
+`BernsteinPlane.isConnected_carrier` adds the already proved nonemptiness.
+No separation axiom or connectedness claim has been postulated.
+
+The aggregate endpoint build passed with warnings treated as errors (5,442 jobs).
+Separate mathematical review checked the compact parameter in the tube lemma,
+strict positivity of the chosen width, injectivity, orientation of the signed
+separator, preservation of nontriviality under the image, compact-to-closed
+conversion in the plane, and the final hitting contradiction.
+
+A fresh source-property report still has unknown predictions for biconnectedness,
+dispersion points, local connectedness, complete metrizability, second category,
+sigma compactness and several compactness/local compactness variants. The proved
+failure of weak local compactness resolves some of these by implications, but
+this is not yet a completed canonical row. The remaining values must be checked
+for the precise choice construction; no unknown source cell is an open-problem
+claim. In particular the previously discussed meagre specialization of the
+paired choices remains unproved and has not changed the carrier.
 
 ## Related Miller construction
 

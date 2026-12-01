@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import TopologyByExample.Wip.BernsteinRecursion
+public import TopologyByExample.Wip.PlaneRectangle
 public import TopologyByExample.Spaces.Plane
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.GridProperties
@@ -231,5 +232,27 @@ theorem closed_totally_disconnected_separator_of_not_preconnected
       ¬ IsPreconnected Fᶜ := by
   obtain ⟨F, hF, hd, hc⟩ := exists_closed_separator dense_carrier hn
   exact ⟨F, hF, isTotallyDisconnected_of_closed_disjoint hF hd, hc⟩
+
+/-- The exact paired-choice Bernstein subset of the plane is preconnected. -/
+theorem isPreconnected_carrier : IsPreconnected carrier := by
+  intro U V hU hV hcover hSU hSV
+  by_contra hempty
+  have hd : Disjoint U V := by
+    apply Set.disjoint_left.mpr
+    intro x hxU hxV
+    obtain ⟨z, hz, hzS⟩ := dense_carrier.inter_open_nonempty (U ∩ V)
+      (hU.inter hV) ⟨x, hxU, hxV⟩
+    exact hempty ⟨z, hzS, hz⟩
+  obtain ⟨a, _, ha⟩ := hSU
+  obtain ⟨b, _, hb⟩ := hSV
+  obtain ⟨K, hK, hc, hnt, hsub⟩ := PlaneRectangle.exists_compact_connected_outside
+    hU hV ⟨a, ha⟩ ⟨b, hb⟩ hd
+  obtain ⟨x, hxK, hxS⟩ := meets ⟨K, hK.isClosed, hc, hnt⟩
+  exact hsub hxK (hcover hxS)
+
+/-- The exact paired-choice Bernstein subset of the plane is connected. -/
+theorem isConnected_carrier : IsConnected carrier := by
+  obtain ⟨x, _, hx⟩ := meets (vertical 0)
+  exact ⟨⟨x, hx⟩, isPreconnected_carrier⟩
 
 end TopologyByExample.BernsteinPlane

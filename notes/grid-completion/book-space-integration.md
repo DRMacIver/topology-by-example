@@ -417,8 +417,9 @@ success; no canonical result or source layer was changed.
   passed; checkpoint `4621621` is published with passing Checks and Pages.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
-- 124: Bernstein’s connected set; preserve the paired-choice recursion already
-  written, and finish the planar separator theorem before claiming connectedness.
+- 124: Bernstein’s connected set; the actual paired-choice construction is now
+  proved connected via the rectangle intermediate value theorem. Complete the
+  remaining property audit and staged row before canonical integration.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
 - Example 32: all fourteen subsets are now accounted for; finish the remaining
