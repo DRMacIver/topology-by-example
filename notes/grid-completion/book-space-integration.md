@@ -235,9 +235,42 @@ countably paracompact, and countably metacompact. The Baire proof should supply
 second category; complete normality needs the actual source obstruction.
 Normality and covering properties still need the conditional/open-question audit.
 
+## Box product: Baire property
+
+`Wip/BoxRealBaire.lean` proves the Baire property by nested closed boxes. Every
+nonempty box-open set contains a product of nondegenerate bounded closed intervals
+with nonempty open part. Given dense open sets G_n, the next closed box lies in
+G_n and the preceding open box. In the ordinary product topology these closed
+boxes are nested nonempty compact sets, so their intersection supplies the
+required point. No claim of compactness in the box topology is used.
+
+The module compiled with warnings treated as errors (4,390 jobs). Independent
+review checked the two topologies separately, the closed-box refinement, and
+the recursion's index shift. The Baire fact is staged and gives second category,
+bringing the main-property coverage to 48 of 57, without source disagreements.
+The expanded scratch generated check passed with warnings treated as errors
+(19,252 jobs); its temporary modules were removed.
+
+`Wip/BoxRealSplit.lean` also proves an explicit homeomorphism from the box
+product to the ordinary product of its first real coordinate and its remaining
+box-product tail. The preimages of basic boxes are computed exactly in both
+directions. The module compiled warning-free (4,392 jobs), and independent
+review checked the coordinate indexing and both inverse identities. This is
+preparatory work for the nonnormal-subspace argument, not that argument itself.
+
+For complete normality, the second edition's Appendix note 109, pp. 224–225,
+was checked directly (including the page image). It identifies the nonnormal
+subspace as the irrationals times the countable box power of the convergent
+reciprocal sequence with its limit, and cites van Douwen's 1975 paper. The
+publisher landing page confirms DOI 10.4064/fm-88-2-127-132, but its download
+returned an access error. The nonnormality proof has not yet been read there or
+formalized, and is not treated as an open mathematical question merely because
+it remains unformalized. Normality of the full real box product and the covering
+properties remain a separate conditional/open-question audit.
+
 ## Remaining parcels
 
-- 109: countable box product of the reals; the construction and 47-property
+- 109: countable box product of the reals; the construction and 48-property
   staged coverage are ready, with the proof packages above remaining.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
