@@ -278,6 +278,41 @@ all seven direct values, five results and the general theorem. Temporary check
 modules were removed afterwards. This is a staged checkpoint; canonical
 content and the published grid are unchanged.
 
+## Category constraints and definition audit
+
+The three remaining cells must be treated together. The new endpoint lemmas
+`isMeagre_univ_of_sigmaCompactSpace`,
+`not_sigmaCompactSpace_of_secondCategory`, and
+`not_completelyMetrizable_and_sigmaCompact` prove that sigma compactness would
+make this carrier meagre in itself, that second category would therefore
+exclude sigma compactness, and that complete metrizability and sigma compactness
+cannot both hold. Every compact subset is closed with empty relative interior;
+a countable compact cover is consequently a countable nowhere dense cover.
+The last conclusion uses the nonempty carrier and the Baire category theorem.
+The endpoint compiled with warnings treated as errors (5,456 jobs). Separate
+review checked relative closedness, the covering equality, and nonemptiness
+in the Baire contradiction. These are conditional constraints, not new grid
+values; coverage remains 54 of 57.
+
+The primary text of Michał Ryszard Wójcik's 2008 dissertation,
+[Closed and connected graphs of functions; examples of connected punctiform spaces](https://www.apronus.com/math/MRWojcikPhD.htm),
+was checked in its discussion immediately before the appendix. Its Bernstein
+hypothesis requires both sides to meet every continuum-sized compact set.
+Its hereditary Baire argument uses a compact set extracted from a residual
+set, with no connectedness guarantee. That argument therefore does not apply
+to the book's enumeration of nondegenerate closed connected sets alone.
+No category conclusion from that stronger hypothesis is imported here.
+
+A route still requiring formal work for sigma compactness is the countable
+closed-sum theorem for dimension zero: compact subsets of this carrier are
+totally disconnected and hence zero-dimensional, so that theorem would make
+a sigma-compact carrier zero-dimensional, contradicting its nontrivial
+connectedness. A search of the pinned dimension modules found finite clopen
+refinement lemmas but no ready-made countable closed-sum theorem. Complete
+metrizability likewise requires an additional argument, such as constructing
+paths in a locally connected completely metrizable space. Neither route is
+being recorded as a completed proof.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an
