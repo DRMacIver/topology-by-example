@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseMaps
+public import TopologyByExample.Spaces.MisraSparseMaps
 
 /-!
 # An unbounded real function on the sparse Misra limit

@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraInvariantNeighbourhoods
-public import TopologyByExample.Wip.MisraSparseStageMaps
-public import TopologyByExample.Wip.MisraSparseStageDisconnectedness
+public import TopologyByExample.Spaces.MisraInvariantNeighbourhoods
+public import TopologyByExample.Spaces.MisraSparseStageMaps
+public import TopologyByExample.Spaces.MisraSparseStageDisconnectedness
 
 /-!
 # Total disconnectedness of the sparse Misra limit

@@ -39,7 +39,7 @@
       "name": "Misra's Eω",
       "source_evidence": "Misra (1972), Example 5.3 and Theorem 5.4, pp. 358–360: a Hausdorff connected P-space, obtained by iterated adjunction. Proposition 5.1 makes every continuous real function constant.",
       "selection_notes": "Missing signature. Direct; the theorem on p. 359 was checked in the page image. It is nontrivial. A first-countable T1 P-space is discrete, so this example is not first countable. This is a third Misra space, beyond the queued pair.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
         "lean/TopologyByExample/Spaces/MisraAttachment.lean",
         "notes/literature-integration/misra-omega-plan.md",
@@ -61,9 +61,25 @@
         "lean/TopologyByExample/Spaces/MisraSparseLimit.lean",
         "notes/literature-integration/misra-sparse-check.md",
         "content/theorems/misra-sparse-limit-disconnected.md",
-        "notes/literature-integration/misra-sparse-profile-plan.md"
+        "notes/literature-integration/misra-sparse-profile-plan.md",
+        "content/spaces/misra-sparse-limit/",
+        "lean/TopologyByExample/Spaces/MisraEnumeratedLimit.lean",
+        "lean/TopologyByExample/Spaces/MisraLimitEnumeration.lean",
+        "lean/TopologyByExample/Spaces/MisraInvariantNeighbourhoods.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseCardinality.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseCategory.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseDisconnectedness.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseLocalConnectedness.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseMaps.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseMetacompactness.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseRefinements.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseRegularOpen.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseStageDisconnectedness.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseStageMaps.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseTopology.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseUnbounded.lean"
       ],
-      "progress": "The all-pairs alternative is integrated and verified with all 57 properties. The full sparse-pattern recursion now has complete Lean proofs of a nonconstant continuous Boolean function and disconnectedness for any injective enumeration parameter. Its source-correspondence audit checks the just-added-copy recursion and restores the printed orientation of enumeration edges. The discrepancy theorem and module are now integrated and linked from the all-pairs page. Clean build without warnings, lint, content/generator checks, all 658 tests and strict site build passed (1556 pages); proof and source links were checked. Counts are 221 spaces and 816 theorems, with unchanged open cells and source differences. S04 remains in progress: the original sparse limit itself has not yet been entered as a fully analysed database space or family. The all-pairs alternative and the discrepancy theorem do not silently replace that remaining space analysis."
+      "progress": "The original sparse-pattern limit is now integrated in the task worktree, separately from the connected all-pairs alternative. Its concrete nonzero-limit enumeration, source-ordered attachments and full 57-property profile have complete Lean proofs. The entry has 14 direct value records and seven result pages; neither CH-case signature matches an existing database space. Fifteen staged modules have moved to permanent locations. Clean warning-free build, full lint, content and both generator checks, all 658 tests and the strict site build pass. The site has 1,572 pages; 405 rendered local links on the new page, including 24 proof links, resolve. Source citation and discrepancy text were inspected. Counts are 222 spaces and 816 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed. The printed connectedness claim remains recorded as source evidence, while the actual sparse space is proved totally disconnected and not pseudocompact; the all-pairs alternative supplies the separately identified connected example."
     },
     {
       "id": "S05",

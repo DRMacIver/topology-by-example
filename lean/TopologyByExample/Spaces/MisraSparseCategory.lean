@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseTopology
+public import TopologyByExample.Spaces.MisraSparseTopology
 public import TopologyByExample.Theorems.Category
 
 /-!

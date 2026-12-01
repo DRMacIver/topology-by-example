@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseMaps
-public import TopologyByExample.Wip.MisraSparseTopology
+public import TopologyByExample.Spaces.MisraSparseMaps
+public import TopologyByExample.Spaces.MisraSparseTopology
 
 /-!
 # Extending a continuous section from any finite sparse stage

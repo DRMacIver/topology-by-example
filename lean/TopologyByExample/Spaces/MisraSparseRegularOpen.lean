@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseLocalConnectedness
+public import TopologyByExample.Spaces.MisraSparseLocalConnectedness
 
 /-!
 # Regular-open refinement tools for sparse attachments

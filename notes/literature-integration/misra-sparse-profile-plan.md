@@ -32,4 +32,9 @@ The original all-pairs argument cannot be copied unchanged because sparse initia
 
 Keep the source discrepancy theorem's statement precise and the printed claim unchanged in source-evidence metadata. Any additional profile statements need their own proofs. The remaining 34-space/family and 27-theorem-package objective is unchanged.
 
+
+## Integration outcome
+
+The original sparse-pattern limit is now integrated in the task worktree, separately from the connected all-pairs alternative. Its concrete nonzero-limit enumeration, source-ordered attachments and full 57-property profile have complete Lean proofs. The entry has 14 direct value records and seven result pages; neither CH-case signature matches an existing database space. Fifteen staged modules have moved to permanent locations. Clean warning-free build, full lint, content and both generator checks, all 658 tests and the strict site build pass. The site has 1,572 pages; 405 rendered local links on the new page, including 24 proof links, resolve. Source citation and discrepancy text were inspected. Counts are 222 spaces and 816 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed. S04 is verified in the worktree; the other outstanding shortlist items remain active.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

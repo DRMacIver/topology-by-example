@@ -5,14 +5,14 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraLimitEnumeration
-public import TopologyByExample.Wip.MisraSparseCardinality
-public import TopologyByExample.Wip.MisraSparseCategory
-public import TopologyByExample.Wip.MisraSparseMetacompactness
-public import TopologyByExample.Wip.MisraSparseUnbounded
-public import TopologyByExample.Wip.MisraSparseLocalConnectedness
-public import TopologyByExample.Wip.MisraSparseRefinements
-public import TopologyByExample.Wip.MisraSparseDisconnectedness
+public import TopologyByExample.Spaces.MisraLimitEnumeration
+public import TopologyByExample.Spaces.MisraSparseCardinality
+public import TopologyByExample.Spaces.MisraSparseCategory
+public import TopologyByExample.Spaces.MisraSparseMetacompactness
+public import TopologyByExample.Spaces.MisraSparseUnbounded
+public import TopologyByExample.Spaces.MisraSparseLocalConnectedness
+public import TopologyByExample.Spaces.MisraSparseRefinements
+public import TopologyByExample.Spaces.MisraSparseDisconnectedness
 
 /-!
 # Properties of the sparse limit with the countable-limit enumeration

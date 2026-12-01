@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseRefinements
+public import TopologyByExample.Spaces.MisraSparseRefinements
 public import TopologyByExample.Spaces.MisraProperties
 
 /-!

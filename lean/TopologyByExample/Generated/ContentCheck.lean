@@ -127,9 +127,12 @@ public import TopologyByExample.Spaces.MisraAttachmentTopology
 public import TopologyByExample.Spaces.MisraCardinality
 public import TopologyByExample.Spaces.MisraCountableParacompactness
 public import TopologyByExample.Spaces.MisraE0
+public import TopologyByExample.Spaces.MisraEnumeratedLimit
+public import TopologyByExample.Spaces.MisraInvariantNeighbourhoods
 public import TopologyByExample.Spaces.MisraLimitCardinality
 public import TopologyByExample.Spaces.MisraLimitClosedStages
 public import TopologyByExample.Spaces.MisraLimitColour
+public import TopologyByExample.Spaces.MisraLimitEnumeration
 public import TopologyByExample.Spaces.MisraLimitLocalConnectedness
 public import TopologyByExample.Spaces.MisraLimitMetacompactness
 public import TopologyByExample.Spaces.MisraLimitProperties
@@ -137,7 +140,19 @@ public import TopologyByExample.Spaces.MisraLimitRegularOpen
 public import TopologyByExample.Spaces.MisraLimitTopology
 public import TopologyByExample.Spaces.MisraPointFinite
 public import TopologyByExample.Spaces.MisraProperties
+public import TopologyByExample.Spaces.MisraSparseCardinality
+public import TopologyByExample.Spaces.MisraSparseCategory
+public import TopologyByExample.Spaces.MisraSparseDisconnectedness
 public import TopologyByExample.Spaces.MisraSparseLimit
+public import TopologyByExample.Spaces.MisraSparseLocalConnectedness
+public import TopologyByExample.Spaces.MisraSparseMaps
+public import TopologyByExample.Spaces.MisraSparseMetacompactness
+public import TopologyByExample.Spaces.MisraSparseRefinements
+public import TopologyByExample.Spaces.MisraSparseRegularOpen
+public import TopologyByExample.Spaces.MisraSparseStageDisconnectedness
+public import TopologyByExample.Spaces.MisraSparseStageMaps
+public import TopologyByExample.Spaces.MisraSparseTopology
+public import TopologyByExample.Spaces.MisraSparseUnbounded
 public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
@@ -1840,6 +1855,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.MichaelLine × (ℕ 
 noncomputable example : TopologicalSpace TopologyByExample.MisraAllPairs.Limit := inferInstance
 -- misra-e0
 noncomputable example : TopologicalSpace TopologyByExample.MisraE0 := inferInstance
+-- misra-sparse-limit
+noncomputable example : TopologicalSpace TopologyByExample.MisraSparse.EnumeratedLimit := inferInstance
 -- misra-subspace
 noncomputable example : TopologicalSpace TopologyByExample.MisraSubspace := inferInstance
 -- modified-fort
@@ -12483,6 +12500,42 @@ example : T2Space TopologyByExample.MisraE0 :=
 -- misra-e0: urysohn = false
 example : ¬(T25Space TopologyByExample.MisraE0) :=
     TopologyByExample.MisraE0.not_t25Space
+-- misra-sparse-limit: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- misra-sparse-limit: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.MisraSparse.EnumeratedLimit), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MisraSparse.EnumeratedLimit.not_countableChainCondition
+-- misra-sparse-limit: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+    TopologyByExample.MisraSparse.EnumeratedLimit.not_countablyParacompactSpace
+-- misra-sparse-limit: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+    TopologyByExample.MisraSparse.EnumeratedLimit.not_locallyConnectedSpace
+-- misra-sparse-limit: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+    inferInstance
+-- misra-sparse-limit: p-space = true
+example : TopologyByExample.PSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+    inferInstance
+-- misra-sparse-limit: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.MisraSparse.EnumeratedLimit) :=
+    TopologyByExample.MisraSparse.EnumeratedLimit.not_pseudocompactSpace
+-- misra-sparse-limit: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.MisraSparse.EnumeratedLimit)) :=
+    not_not_intro TopologyByExample.MisraSparse.EnumeratedLimit.isMeagre_univ
+-- misra-sparse-limit: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+    inferInstance
+-- misra-sparse-limit: t2 = true
+example : T2Space TopologyByExample.MisraSparse.EnumeratedLimit :=
+    inferInstance
+-- misra-sparse-limit: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.MisraSparse.EnumeratedLimit :=
+    inferInstance
+-- misra-sparse-limit: urysohn = false
+example : ¬(T25Space TopologyByExample.MisraSparse.EnumeratedLimit) :=
+    TopologyByExample.MisraSparse.EnumeratedLimit.not_t25Space
 -- misra-subspace: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.MisraSubspace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.MisraSubspace.cardinality
@@ -14384,6 +14437,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of misra-e0/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.MisraE0 < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.MisraE0.cardinality
+-- Case 1 of misra-sparse-limit/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- Case 2 of misra-sparse-limit/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- Case 1 of misra-sparse-limit/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- Case 2 of misra-sparse-limit/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.MisraSparse.EnumeratedLimit < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
 -- Case 1 of misra-subspace/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.MisraSubspace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.MisraSubspace.cardinality
@@ -15089,6 +15154,27 @@ assert_standard_axioms TopologyByExample.MisraAllPairs.exists_regularOpen_refine
 -- Result misra-e0/cardinality: Cardinality
 noncomputable example := @TopologyByExample.MisraE0.cardinality
 assert_standard_axioms TopologyByExample.MisraE0.cardinality
+-- Result misra-sparse-limit/cardinality: Cardinality
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.cardinality
+-- Result misra-sparse-limit/closed-stages: Closed finite-stage embeddings
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.closed_stage
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.closed_stage
+-- Result misra-sparse-limit/enumeration: Enumeration of the countable limit ordinals
+noncomputable example := @TopologyByExample.MisraSparse.increasing_limitEnumeration
+assert_standard_axioms TopologyByExample.MisraSparse.increasing_limitEnumeration
+-- Result misra-sparse-limit/nowhere-dense-stages: Nowhere dense finite stages
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.nowhere_dense_stage
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.nowhere_dense_stage
+-- Result misra-sparse-limit/preconnected-stages: Preconnected subsets stay in finite stages
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.preconnected_subset_stage
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.preconnected_subset_stage
+-- Result misra-sparse-limit/regular-open-refinements: Regular-open neighbourhood refinements
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.regularOpen_neighbourhood
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.regularOpen_neighbourhood
+-- Result misra-sparse-limit/unbounded-map: An unbounded continuous real function
+noncomputable example := @TopologyByExample.MisraSparse.EnumeratedLimit.unbounded_map
+assert_standard_axioms TopologyByExample.MisraSparse.EnumeratedLimit.unbounded_map
 -- Result misra-subspace/cardinality: Cardinality
 noncomputable example := @TopologyByExample.MisraSubspace.cardinality
 assert_standard_axioms TopologyByExample.MisraSubspace.cardinality
@@ -15817,6 +15903,9 @@ example : Nonempty TopologyByExample.MisraAllPairs.Limit :=
     inferInstance
 -- Condition nonempty of misra-e0
 example : Nonempty TopologyByExample.MisraE0 :=
+    inferInstance
+-- Condition nonempty of misra-sparse-limit
+example : Nonempty TopologyByExample.MisraSparse.EnumeratedLimit :=
     inferInstance
 -- Condition nonempty of misra-subspace
 example : Nonempty TopologyByExample.MisraSubspace :=

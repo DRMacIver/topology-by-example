@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseRegularOpen
+public import TopologyByExample.Spaces.MisraSparseRegularOpen
 
 /-!
 # Clipped regular-open extensions in the sparse Misra limit

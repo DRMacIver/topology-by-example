@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.MisraSparseCategory
+public import TopologyByExample.Spaces.MisraSparseCategory
 public import TopologyByExample.Spaces.MisraLimitLocalConnectedness
 public import Mathlib.Topology.Connected.LocallyConnected
 
