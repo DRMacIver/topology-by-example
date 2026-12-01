@@ -122,5 +122,32 @@ by reviewing and integrating that commit**, then refreshing this inventory befor
 choosing proofs. It is not part of this verified checkpoint. Main's working files
 were never changed by this study session.
 
+## Local arc neighbourhoods and construction inventory
+
+Main through `0406f02` was integrated in `a7f33bf`. The next parcel proves
+inheritance of local arc-connectedness along open embeddings, its equivalence
+on a disjoint sum with the property on both summands, and the equivalence of
+arc-connectedness and local arc-connectedness for indiscrete spaces. All
+statements include empty spaces and impose no separation hypothesis. Independent
+mathematical and prose review approved the four records.
+
+The inventory now separately enumerates the canonical verified implication
+theory. Before this parcel it admitted 1,586 patterns; afterwards 1,584. The
+combined source theory still admits 1,171. Thus 413 exclusions still depend on
+source theorems not established by the canonical implication inventory. The
+1,171 count must not be presented as a Lean-certified upper bound.
+
+With verified operator constructions to depth one, complete verified patterns
+increase from 182 to 190; source-supported patterns increase from 219 to 231.
+Named-space counts remain 68 verified and 94 source-supported. The search
+performed 39,109 construction evaluations and retained 5,254 witnesses. It was
+not capped, but did not reach a fixed point. These are coverage lower bounds,
+not an exhaustive construction search or a completed study.
+
+The final theorem module and generated content check compile without warnings;
+projected-enumeration tests include a regression separating canonical candidates
+from source-only exclusions. Main has since advanced through `e8ffe1d`; integrate
+its committed covering and cardinality work at the next parcel boundary.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

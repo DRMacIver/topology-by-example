@@ -20,7 +20,7 @@ from topology_by_example.content import (
     established_conditions, induced_implications, load_content, space_row,
 )
 from topology_by_example.enumerate import Theory
-from topology_by_example.frontier import load_sources
+from topology_by_example.frontier import Theory as CanonicalTheory, closure, load_sources
 from topology_by_example.pibase import Atom
 
 
@@ -105,10 +105,22 @@ class CombinedTheory:
         return projected_models(self.theory.solver, coords, activation, limit)
 
 
-def inventory(content, source, properties, excluded, limit):
+def canonical_patterns(content, properties, limit):
+    """Enumerate using verified canonical implications, without source exclusions."""
+    theory = CanonicalTheory(content)
+    try:
+        coords = [theory.var[p] for p in properties]
+        return projected_models(theory.solver, coords, max(theory.var.values()) + 1, limit)
+    finally:
+        theory.close()
+
+
+def inventory(content, source, properties, excluded, limit, max_depth=0, max_nodes=20000):
+    canonical = canonical_patterns(content, properties, limit)
     combined = CombinedTheory(content, source)
     try:
         patterns = combined.patterns(properties, limit)
+        pattern_set = set(patterns)
         verified = {}
         supported = {}
         excluded_claims = []
@@ -149,14 +161,39 @@ def inventory(content, source, properties, excluded, limit):
                 if all(p in vals for p in properties):
                     out.setdefault(tuple(vals[p] for p in properties), []).append(sid)
             return out
+        named_vi, named_si = complete_index(verified), complete_index(supported)
+        construction_stats = None
+        if max_depth:
+            cl = closure(content, "lean", (), max_depth, max_nodes, 1)
+            if cl.contradictions:
+                raise ValueError(f"contradictory constructions: {cl.contradictions}")
+            for node in cl.witnesses:
+                if node.depth == 0:
+                    continue
+                vals = {p: d.value for p, d in node.row.derivations.items() if d.status == "lean"}
+                verified[node.text] = {p: v for p, v in vals.items() if p in properties}
+                given = [combined.literal(p, v) for p, v in vals.items()]
+                given += [combined.theory.var("condition:" + cid)
+                          for cid, status in established_conditions(content, node.text).items()
+                          if status == "lean"]
+                supported[node.text] = combined.values(given, properties)
+            construction_stats = {"levels": cl.levels, "fixpoint": cl.fixpoint,
+                                  "capped": cl.capped, "evaluations": cl.evaluations,
+                                  "witnesses": len(cl.witnesses)}
         vi, si = complete_index(verified), complete_index(supported)
         rows = [{"pattern": "".join("1" if b else "0" for b in pat),
                  "verified_witnesses": sorted(vi.get(pat, [])),
                  "source_supported_witnesses": sorted(si.get(pat, []))} for pat in patterns]
         return {
             "properties": properties, "candidate_count": len(rows),
-            "verified_named_patterns": sum(bool(r["verified_witnesses"]) for r in rows),
-            "source_supported_named_patterns": sum(bool(r["source_supported_witnesses"]) for r in rows),
+            "canonical_candidate_count": len(canonical),
+            "source_refuted_rows": ["".join("1" if b else "0" for b in pat)
+                                    for pat in canonical if pat not in pattern_set],
+            "verified_named_patterns": len(named_vi),
+            "source_supported_named_patterns": len(named_si),
+            "verified_patterns": sum(bool(r["verified_witnesses"]) for r in rows),
+            "source_supported_patterns": sum(bool(r["source_supported_witnesses"]) for r in rows),
+            "construction_search": construction_stats,
             "canonical_implications": combined.own_theorems,
             "source_theorem_count": len(source.theorems),
             "excluded_source_claims": excluded_claims, "excluded_spaces": skipped,
@@ -173,6 +210,9 @@ def main():
     parser.add_argument("--spec", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--limit", type=int, default=10000)
+    parser.add_argument("--max-depth", type=int, default=0,
+                        help="verified operator-construction depth (default: named spaces only)")
+    parser.add_argument("--max-nodes", type=int, default=20000)
     args = parser.parse_args()
     spec = yaml.safe_load(args.spec.read_text())
     c = load_content()
@@ -180,7 +220,10 @@ def main():
     if len(set(props)) != len(props) or any(p not in c.properties for p in props):
         parser.error("properties must be distinct canonical property ids")
     source = load_sources().pibase
-    report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit)
+    if args.max_depth < 0 or args.max_nodes < 1:
+        parser.error("construction depth must be nonnegative and node limit positive")
+    report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit,
+                       args.max_depth, args.max_nodes)
     report["study"] = spec["id"]
     report["provenance"] = {
         "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
@@ -188,12 +231,13 @@ def main():
         "dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True)),
         "source_commit": source.snapshot.commit,
         "theory": "canonical ZFC implications and pinned pi-Base; not Lean-certified as a whole",
-        "witness_search": "named spaces only; no operator closure; no extra axioms",
+        "witness_search": f"named spaces and verified constructions to depth {args.max_depth}; no extra axioms",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
-    print(json.dumps({k: report[k] for k in ["candidate_count", "verified_named_patterns",
-                                           "source_supported_named_patterns"]}))
+    print(json.dumps({k: report[k] for k in ["canonical_candidate_count", "candidate_count",
+                     "verified_named_patterns", "source_supported_named_patterns",
+                     "verified_patterns", "source_supported_patterns", "construction_search"]}))
 
 
 if __name__ == "__main__":

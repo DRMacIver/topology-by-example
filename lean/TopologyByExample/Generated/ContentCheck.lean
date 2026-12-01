@@ -236,6 +236,7 @@ public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
+public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LowerSetTopology
@@ -5181,6 +5182,10 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [TopologyByExa
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [T2Space X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_preirreducibleSpace_of_t2Space
+-- indiscrete-arc-connected-implies-locally-arc-connected: Indiscrete arc-connected spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.ArcConnectedSpace X] :
+    TopologyByExample.LocallyArcConnectedSpace X :=
+    TopologyByExample.ArcExampleCoverage.indiscrete_local_general
 -- indiscrete-connected: Indiscrete spaces are connected
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     PreconnectedSpace X :=
@@ -5217,6 +5222,10 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- indiscrete-locally-arc-connected-implies-arc-connected: Indiscrete locally arc-connected spaces are arc connected
+example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [TopologyByExample.LocallyArcConnectedSpace X] :
+    TopologyByExample.ArcConnectedSpace X :=
+    TopologyByExample.arcConnectedSpace_of_indiscrete_of_locallyArcConnectedSpace
 -- indiscrete-not-t0: An indiscrete space with two points is not T₀
 noncomputable example := @TopologyByExample.IndiscreteTopology.not_t0Space
 assert_standard_axioms TopologyByExample.IndiscreteTopology.not_t0Space
@@ -5621,6 +5630,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((ZeroDimensionalSpace (OnePoint X)) → (ZeroDimensionalSpace X)) :=
     fun _ ↦ TopologyByExample.zeroDimensionalSpace_of_onePoint
+-- open-embedding-locally-arc-connected: Local arc connectedness is inherited along open embeddings
+noncomputable example := @TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
+assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbedding
 -- open-extension-alexandrov: An open extension is Alexandrov iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
@@ -6721,6 +6733,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (LindelofSpace (X ⊕ Y)) ↔ (LindelofSpace X) ∧ (LindelofSpace Y) :=
     TopologyByExample.lindelofSpace_sum_iff
+-- sum-locally-arc-connected: A disjoint sum is locally arc connected iff both summands are
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    (TopologyByExample.LocallyArcConnectedSpace (X ⊕ Y)) ↔ (TopologyByExample.LocallyArcConnectedSpace X) ∧ (TopologyByExample.LocallyArcConnectedSpace Y) :=
+    TopologyByExample.locallyArcConnectedSpace_sum_iff
 -- sum-locally-connected: A disjoint sum is locally connected iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (LocallyConnectedSpace (X ⊕ Y)) ↔ (LocallyConnectedSpace X) ∧ (LocallyConnectedSpace Y) :=

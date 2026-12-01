@@ -1036,3 +1036,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 `Theorems/ArcScattered.lean` proves that arc-connected scattered spaces have at most one point,
 and that locally arc-connected scattered spaces are discrete.
+
+`Theorems/LocalArcBasics.lean` proves inheritance of local arc connectedness
+along open embeddings, its equivalence on a sum with the two summands, and
+arc connectedness of indiscrete locally arc-connected spaces.

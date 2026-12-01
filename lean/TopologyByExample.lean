@@ -306,3 +306,4 @@ public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.ArcScattered
+public import TopologyByExample.Theorems.LocalArcBasics

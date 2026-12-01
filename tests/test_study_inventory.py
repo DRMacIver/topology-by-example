@@ -39,3 +39,21 @@ def test_existing_activation_rejected():
     with Solver(name="g4", bootstrap_with=[[1, 2]]) as solver:
         with pytest.raises(ValueError, match="fresh"):
             module.projected_models(solver, [1], 2)
+
+
+def test_source_exclusions_do_not_shrink_canonical_inventory(tmp_path):
+    from topology_by_example.content import load_content
+    from topology_by_example.pibase import Atom, PiBase, PiTheorem
+
+    content = load_content(Path(__file__).parent / "fixtures" / "content")
+    content.spaces.clear()
+    content.properties["alpha"].cross_ids["pi-base"] = "A"
+    content.properties["beta"].cross_ids["pi-base"] = "B"
+    source = PiBase(path=tmp_path)
+    source.theorems["T1"] = PiTheorem("T1", Atom("B", True), Atom("A", True), (), "")
+    report = module.inventory(content, source, ["alpha", "beta"], {}, 100)
+    assert report["canonical_candidate_count"] == 3
+    assert report["candidate_count"] == 2
+    assert report["source_refuted_rows"] == ["01"]
+    assert report["verified_patterns"] == 0
+    assert report["construction_search"] is None
