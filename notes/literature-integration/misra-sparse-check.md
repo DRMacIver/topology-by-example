@@ -28,4 +28,14 @@ In a separate mathematical review, the open-set construction was checked to use 
 
 The standalone target builds with `--wfail`; environment lint passes for both modules. An import check synthesizes the Hausdorff instance and checks the six principal theorem declarations: only `propext`, `Classical.choice` and `Quot.sound` occur. This is a staged proof checkpoint, not a new published space or a repeat of the full integration gates. The remaining database analysis is unchanged in scope.
 
+## Covering and category checkpoint
+
+Two further standalone modules prove metacompactness and meagreness of the sparse limit for every ordinal map e. Both targets build with `--wfail` and pass their environment linters. An import check verifies the metacompactness instance, meagreness theorem and nowhere dense stage theorem with only the standard three axioms.
+
+A separate review of the covering argument checks point finiteness at two levels. Tail extension preserves finite index support at each point. Birth pieces at positive stages avoid the preceding stage, so a point represented at stage m meets only families born at stages at most m. Intersecting those pieces with chosen cover members preserves point finiteness and still covers every centre. Passing from indices to distinct subsets uses a finite-image argument.
+
+The category proof does not use all-pairs diagonal attachments. Inductively every nonempty open stage subset contains a cell in a designated copy. An enumeration edge has that cell as its false endpoint, and an open neighbourhood of the attached apex contains a fresh cell. Thus every open subset meeting the old stage also meets its complement at the next stage. The exact stage-range preimage theorem then gives empty interior of every stage image in the limit. Those images are already closed and cover the limit countably, proving meagreness. No property of e beyond its type is assumed.
+
+These remain staged proofs, not a completed sparse database entry. The source-specific enumeration and the remaining property analysis are still required.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

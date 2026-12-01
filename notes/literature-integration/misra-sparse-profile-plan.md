@@ -4,7 +4,7 @@ The original sparse limit is still part of S04. Its disconnectedness theorem and
 
 ## Established evidence
 
-`Spaces/MisraSparseLimit.lean` defines the finite-stage recursion and quotient limit with an injective ordinal parameter e. It proves that the finite stages are Hausdorff P-spaces, the limit is a P-space, and the limit admits a continuous Boolean map taking different values on two explicitly specified initial points. In particular the limit is nonempty, nontrivial and not preconnected. The additional standalone modules `Wip/MisraSparseTopology.lean` and `Wip/MisraSparseCardinality.lean` now prove Hausdorffness of the limit, closed embeddings of every finite stage, and cardinality aleph one. They also prove failure of Urysohn separation, countable paracompactness, countable compactness and the countable chain condition. These results hold for every ordinal map e, without injectivity. They are not yet promoted to the published library or a database space.
+`Spaces/MisraSparseLimit.lean` defines the finite-stage recursion and quotient limit with an injective ordinal parameter e. It proves that the finite stages are Hausdorff P-spaces, the limit is a P-space, and the limit admits a continuous Boolean map taking different values on two explicitly specified initial points. In particular the limit is nonempty, nontrivial and not preconnected. The additional standalone modules `Wip/MisraSparseTopology.lean` and `Wip/MisraSparseCardinality.lean` now prove Hausdorffness of the limit, closed embeddings of every finite stage, and cardinality aleph one. They also prove failure of Urysohn separation, countable paracompactness, countable compactness and the countable chain condition. These results hold for every ordinal map e, without injectivity. `Wip/MisraSparseMetacompactness.lean` additionally proves metacompactness, while `Wip/MisraSparseCategory.lean` proves that all stage images are nowhere dense and the limit is meagre. These modules are not yet promoted to the published library or a database space.
 
 ## Required construction work
 
@@ -15,8 +15,7 @@ The original sparse limit is still part of S04. Its disconnectedness theorem and
 
 ## Approaches to test, not settled properties
 
-- The point-finite attachment lemmas already handle arbitrary attachment maps. Birth-stage pieces should yield metacompactness once the limit extension and trace machinery is available. Retain the distinction between a point-finite indexed family and its range of distinct subsets.
-- The diagonal-copy arguments from the all-pairs limit cannot be copied verbatim: arbitrary sparse points need not have a diagonal attachment. Investigate the successor edge from each eligible non-apex point and density of the successive fresh parts. This matters for nowhere dense stages, category, semiregularity and local connectedness.
+- Semiregularity and local connectedness remain to be analysed. The new category proof establishes density of designated-copy cells in each stage and nowhere dense stage images. It uses the enumeration edge whose false endpoint is the chosen cell, so it requires no diagonal attachment or injectivity hypothesis. Do not assume that this alone settles semiregularity or local connectedness.
 - The invariant-orbit construction may supply countably many distinct clopen initial supports and an unbounded continuous real function that extends through the sparse iteration. The current Boolean theorem alone does not prove failure of pseudocompactness.
 
 Keep the source discrepancy theorem's statement precise and the printed claim unchanged in source-evidence metadata. Any additional profile statements need their own proofs. The remaining 34-space/family and 27-theorem-package objective is unchanged.
