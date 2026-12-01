@@ -27,11 +27,6 @@ open scoped Cardinal Ordinal
 
 namespace TopologyByExample.RudinDowker
 
-instance (a : Index 0) : Countable (Iio a) := by
-  apply Cardinal.mk_le_aleph0_iff.1
-  apply Cardinal.lt_aleph_one_iff.1
-  simpa using cardinal_initial_lt a
-
 variable {ι : Type*} (H : ι → Set Space) (hH : IsDiscreteFamily H)
 
 /-- Disjoint open refinements indexed by the countable ordinals. -/

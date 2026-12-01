@@ -711,3 +711,34 @@
   isbn: null
   url: https://math.stackexchange.com/a/5013612
   notes: Posted on 20 December 2024. The original two-coordinate stationary-set argument was read in full on 1 December 2026; the answer was edited by Brian M. Scott on 21 July 2025. The formalization uses the subset of cofinality exactly aleph-one, proves its stationarity, and handles the relative topology directly. All exposition is rewritten in our own words.
+
+- id: parovicenko-1963
+  kind: reference
+  authors:
+  - I. I. Parovičenko
+  title: On a universal bicompactum of weight ℵ
+  edition: null
+  year: 1963
+  publisher: Doklady Akademii Nauk SSSR 150(1), 36–39
+  isbn: null
+  url: https://www.mathnet.ru/eng/dan/v150/i1/p36
+  notes: The Russian primary paper was checked. Theorem 1 on p. 37 gives the
+    characterization by the Boolean Cantor and Du Bois-Reymond separation conditions
+    for perfect zero-dimensional compact spaces. CH is a standing hypothesis on p. 36.
+    The equivalent F-space/G-delta formulation is checked in Handbook chapter 11, §1.2.
+
+- id: simon-1971-rudin
+  kind: reference
+  authors:
+  - Petr Simon
+  title: A note on Rudin's example of Dowker space
+  edition: null
+  year: 1971
+  publisher: Commentationes Mathematicae Universitatis Carolinae 12(4), 825–834
+  isbn: null
+  url: https://dml.cz/dmlcz/105386
+  notes: All mathematical pages of the primary paper were inspected visually. Theorems
+    2–3 supply the coordinate-cut argument for realcompactness and identification.
+    Its coordinate bounds begin above the continuum, unlike the original finite-aleph
+    bounds; the argument is applied here with those original bounds after proving
+    its hypotheses directly.

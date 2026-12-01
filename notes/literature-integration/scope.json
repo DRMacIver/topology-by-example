@@ -282,16 +282,26 @@
       "name": "Dyadic solenoid",
       "source_evidence": "Nadler, 2.8 and 2.16, pp. 21–25",
       "selection_notes": "An inverse limit of circles under degree-two coverings, with compact group structure, indecomposability, and strong homogeneity properties. The tested compact connected non-path-connected non-locally-connected metric signature matches the closed topologist's sine curve: select for interest, not a claimed new row.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Actual circle-squaring subgroup inverse limit with continuous group operations, translation homogeneity, indecomposability and every proper nondegenerate subcontinuum an arc.",
+        "All 57 main properties settled; canonical shared compact-projection, indecomposable-continuum and composant theory. No geometric embedding, uniqueness characterization or new property signature is claimed.",
+        "notes/unified-execution/batch-4/a3-review.md: independent proof/prose/source review and all-nine-module build/lint passed; combined finishing gate pending."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "S22",
       "name": "Bucket-handle continuum",
       "source_evidence": "Nadler, 2.9, p. 22",
       "selection_notes": "Inverse limit of intervals with the tent map; a concrete indecomposable continuum. It is not the punctured Knaster–Kuratowski fan. Share inverse-limit infrastructure with the solenoid.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Actual full tent-map interval inverse limit, indecomposability, explicit arcs and every proper nondegenerate subcontinuum an arc.",
+        "All 57 main properties settled; canonical shared compact-projection, indecomposable-continuum and composant theory. No geometric embedding, uniqueness characterization or new property signature is claimed.",
+        "notes/unified-execution/batch-4/a3-review.md: independent proof/prose/source review and all-nine-module build/lint passed; combined finishing gate pending."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "S23",
@@ -365,8 +375,17 @@
       "name": "Hewitt realcompactification of Rudin's space",
       "source_evidence": "Simon (1971), principal theorems and corollaries",
       "selection_notes": "Queued S000208. Valuable as a worked realcompactification rather than a second unrelated Dowker definition. Check which ambient product subspace is identified with vY before reusing a type.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Spaces/RudinRealcompactification.lean",
+        "lean/TopologyByExample/Spaces/RudinRealcompactParacompact.lean",
+        "lean/TopologyByExample/Theorems/HewittRealcompactification.lean",
+        "content/spaces/rudin-realcompactification/index.md",
+        "notes/unified-execution/batch-4/s28-review.md"
+      ],
+      "current_owner": "C2",
+      "remaining_requirements": [],
+      "progress": "Exact original-coordinate Hewitt realcompactification, fixing homeomorphism, disjoint open refinements and full 57-property profile independently reviewed and promoted. Combined fourth-batch clean build, lint and all 727 tests passed; see notes/unified-execution/batch-4/review.md."
     },
     {
       "id": "S29",
@@ -740,15 +759,17 @@
       "id": "T09",
       "name": "Peano continua.",
       "requirements": "Nadler, 8.18, 8.23 and 8.25: the Hahn–Mazurkiewicz characterization and arc/local-arc connectedness consequences. Check existing compact metrizable locally connected results before adding pages.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "integrated",
+      "evidence": [
+        "Theorems/HahnMazurkiewicz.lean constructs an actual interval surjection and proves the full Hausdorff characterization; exact arc and open-subspace local-arc specializations reuse canonical path theory.",
+        "UniformSmallPaths, IntervalGaps and IntervalPathExtension prove the actual extension over all gaps, including accumulating endpoints. No assumed extension field.",
+        "notes/unified-execution/batch-4/peano-review.md: independent proof/prose/source review, real scratch assertions and canonical focused build/lint passed; combined fourth-batch gate passed."
+      ],
       "current_owner": "A3",
       "merged_credits": [
         "CompleteLocallyConnected and PathToArc supply arc/local-arc consequences after exact specialization."
       ],
-      "remaining_requirements": [
-        "Hahn-Mazurkiewicz characterization and exact package/result-page audit."
-      ]
+      "remaining_requirements": []
     },
     {
       "id": "T10",
@@ -912,13 +933,15 @@
       "id": "T27",
       "name": "Parovičenko theory.",
       "requirements": "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "partial",
+      "evidence": [
+        "Theorems/ParovicenkoCH.lean proves the full CH characterization with exact weight continuum, the F-space condition, and nonempty G-delta interior for compact zero-dimensional Hausdorff spaces without isolated points.",
+        "Actual omega-one clopen back-and-forth construction; all hypotheses verified on the canonical remainder. Independent proof/prose/source review and targeted build/lint passed; combined fourth-batch gate passed. See notes/unified-execution/batch-4/parovicenko-review.md.",
+        "Book Example 110 items 4–6 now have an independently reviewed zero-set-ultrafilter construction and inclusion-preserving evaluation homeomorphism, with a proved correction of the source continuity formula; see notes/unified-execution/batch-4/zero-set-review.md. Combined fourth-batch gate passed."
+      ],
       "current_owner": "B2",
       "remaining_requirements": [
-        "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
-        "The checked CH theorem that every point deletion from the Stone-Cech remainder is nonnormal, kept distinct from deletion in beta N; see notes/unified-execution/batch-3/s32-source-audit.md.",
-        "Book Example 110 items 4-6: exact zero-set-ultrafilter presentation and identification with the already integrated general evaluation compactification."
+        "The checked CH theorem that every point deletion from the Stone-Cech remainder is nonnormal, kept distinct from deletion in beta N; see notes/unified-execution/batch-3/s32-source-audit.md."
       ]
     }
   ],

@@ -10,6 +10,16 @@
 # difference is reviewed and recorded here rather than silently accepted.
 #
 # Each entry: {slice, source, kind, subject, ours, theirs, note}.
+#
+# Pinned text discrepancy (not a grid cell or slice clause):
+# steen-seebach-2e, Example 110 item 6, p. 132. Its final zero-set inverse-image
+# equality fails for the reciprocal sequence N -> [0,1] and the zero-set {0}.
+# The extension has value zero at a free ultrafilter, while the original inverse
+# image is empty, hence has an empty membership closed set. The extension theorem
+# itself is retained with a corrected argument. Formal evidence:
+# StoneCechConstruction.exists_zeroSet_inverseImage_failure, in
+# Theorems/StoneCechZeroSetCounterexample.lean. The source README records the
+# erratum; the book's recorded claims are unchanged. No computed cell differs.
 - slice: connectedness
   source: pi-base
   kind: citation

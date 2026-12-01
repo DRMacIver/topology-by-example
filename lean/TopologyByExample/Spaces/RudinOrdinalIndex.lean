@@ -45,6 +45,11 @@ theorem cardinal_initial_lt {n : ℕ} (a : Index n) :
   exact Cardinal.mk_Iio_lt a (by simp only [Index, Cardinal.mk_toType,
     Ordinal.card_omega, Cardinal.ord_aleph, Ordinal.type_toType])
 
+instance (a : Index 0) : Countable (Iio a) := by
+  apply Cardinal.mk_le_aleph0_iff.1
+  apply Cardinal.lt_aleph_one_iff.1
+  simpa using cardinal_initial_lt a
+
 /-- The index type is regular. -/
 theorem cof_index (n : ℕ) : Order.cof (Index n) = Cardinal.aleph (n + 1) := by
   simp only [Index, Ordinal.cof_toType, Cardinal.cof_omega_add_one]

@@ -87,12 +87,12 @@
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
            extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
-           hawaiian-earring, pseudo-arc, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
+           hawaiian-earring, pseudo-arc, bucket-handle, dyadic-solenoid, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples
   spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane,
-           vaughan-space, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, michael-bing-subspace, rudin-dowker-space]
+           vaughan-space, ellentuck-topology, gao-space, mad-psi-space, stone-cech-remainder, weak-p-point-deletion, gillman-jerison-lambda, complete-erdos-space, weak-hilbert-space, erdos-space, bing-example-g, michael-bing-subspace, rudin-dowker-space, rudin-realcompactification]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces
   spaces: [franklin-rajagopalan-space, franklin-rajagopalan-point, franklin-rajagopalan-initial,

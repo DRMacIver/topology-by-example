@@ -265,3 +265,15 @@ short description.
   set have cardinality $2^{\mathfrak c}$, and singleton supports give the
   matching lower bound. Adding the principal evaluations does not increase
   that cardinality. The imported charts retain their printed marks.
+
+- **Example 110, item 6, p. 132 (text).** The final equality identifying the
+  inverse image of every zero-set under the extension with its membership
+  closed set is false. For the discrete naturals, take the map into $[0,1]$
+  given by $f(n)=1/(n+1)$ and the zero-set $A=\{0\}$. Then $f^{-1}(A)$ is empty,
+  but the continuous extension has value zero at every free ultrafilter.
+  The claimed equality therefore has a nonempty left side and an empty right
+  side. The continuous-extension conclusion itself remains valid; its proof
+  needs a different continuity argument. Formal counterexample:
+  `StoneCechConstruction.exists_zeroSet_inverseImage_failure` in
+  `Theorems/StoneCechZeroSetCounterexample.lean`. See the text-discrepancy
+  annotation in `data/crosswalks/content--sources/differences.yaml`.

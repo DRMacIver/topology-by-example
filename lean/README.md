@@ -1474,3 +1474,19 @@ cardinality aleph_omega^aleph_0. `RudinStatements.lean` collects the complete
 profile and the closed-tail obstruction. `Theorems/DiscreteFamilies.lean` is
 the reusable indexed-family interface; `FullNormalCountableParacompact.lean`
 proves countable paracompactness from point-star refinements.
+
+`Theorems/IndecomposableInverseLimits.lean` provides compact projection and
+indecomposability criteria. `IndecomposableContinua.lean` and `Composants.lean`
+prove the general local-connectedness and path obstructions, while
+`ContinuumArcs.lean` isolates the real-line injection criterion.
+`Spaces/BucketHandle.lean` and `DyadicSolenoid.lean` use the actual tent and circle
+squaring maps; their `Arcs` companion modules prove that every proper
+nondegenerate subcontinuum is an arc. `IndecomposableExamples.lean` collects the
+profiles and explicit arcs, with compact group structure and translation
+homogeneity proved for the solenoid.
+
+The realcompactification of Rudin's original space now has an explicit dense
+inclusion, real-function extension and identification with the Hewitt
+evaluation-closure model, together with disjoint open partition refinements.
+The generic real-ultrafilter and ordinal-refinement arguments are separate from
+the coordinate construction.

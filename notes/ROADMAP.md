@@ -67,6 +67,14 @@ questions, including the newly researched puncture normality question; Rudin
 adds two independently variable cardinal comparisons with checked consistency
 references. The original Miller proof has been read in full and its separate
 construction requirements are recorded; formalization continues in A3.
+[Batch 4](unified-execution/batch-4/research.md) now promotes the bucket-handle,
+dyadic solenoid and exact Rudin realcompactification, with T09, the full CH
+Parovičenko characterization, and the remaining Example 110 zero-set account.
+Its independent reviews and combined preflight pass: 270 spaces and 940 theorem
+records, with the same sixteen researched main-property questions. The single
+combined finishing gate passed, including all 727 tests and both site variants. Both CI workflows for the third checkpoint
+passed asynchronously. The active worker lanes now continue standard dendrite
+and arc-like constructions, CH puncture nonnormality, and Bing H/metrization.
 The plan now selects those gates by changed inputs: the fast Python selector is
 `pytest -m 'not integration'`, full pytest already covers content/generators and
 strict/draft site builds, and unchanged Lean inputs reuse prior clean evidence.
@@ -76,7 +84,7 @@ CI is checked asynchronously at natural checkpoints and never blocks further goa
 work; record pending status honestly and investigate failures as they appear.
 
 Unique unfinished work remains in `Wip/`: further continuum constructions, the
-current compactification and Rudin realcompactification parcels, the uniform
+current CH puncture and Bing metrization parcels, the uniform
 cone witness, four generic Luzin modules,
 and a historical countability helper. The refinement trio is now canonical. The staged
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
