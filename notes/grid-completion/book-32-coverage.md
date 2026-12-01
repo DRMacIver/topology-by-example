@@ -119,11 +119,17 @@ rays and two closed intervals), and the complement of the original interior
 homeomorphisms and new property proofs passed independent review and a compiled
 scratch generated check.
 
-Four embedded subsets remain: the original set, its complement, its closure,
-and the complement of its closure. The last should identify with the existing
-countable sum of real lines. The original and its complement still need the
-obstructions listed in the session handoff. Never infer identification merely
-from coinciding profiles.
+The closure of the original set is integrated locally as
+`closure-fourteen-set-example`, with a complete chart row and its exact real
+subspace type. The complement of the closure is identified by an explicit
+homeomorphism with the existing countable sum of real lines, using the reciprocal
+gaps and six other open intervals or rays. These two accounts passed independent
+mathematical review, a clean build, lint, full Python tests, generator checks
+and the strict site build.
+
+Only the original set and its complement remain among the fourteen subsets.
+Their obstructions are listed in the session handoff. Never infer identification
+merely from coinciding profiles.
 
 ## Item 10
 

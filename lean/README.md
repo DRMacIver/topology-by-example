@@ -1213,3 +1213,7 @@ and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 - `Theorems/ClosureComplementWords.lean` and `Spaces/ClosureComplementSubsets.lean`, `FourteenRealSubsets.lean`, `FiniteRealIntervalSums.lean`, `RealRaySums.lean`: the fourteen closure–complement words, the exact real-line example attaining fourteen, and identifications of its finite interval sums and open-ray sums.
 
 - `Spaces/ClosedRealRaySums.lean` and `ClosedRealRayProperties.lean`: three complementary subsets from the fourteen-set example, identified with sums of closed rays, closed intervals and an isolated point, with their chart properties.
+
+- `Spaces/ClosureComplementClosure.lean`: the compact closure of the fourteen-set example, its clopen convergent-sequence component, and its chart properties.
+
+- `Spaces/ComplementClosureIntervals.lean`: the explicit disjoint open intervals complementary to the closure of the fourteen-set example, and their homeomorphism with the countable sum of real lines.

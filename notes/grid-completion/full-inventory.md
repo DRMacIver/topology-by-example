@@ -950,5 +950,15 @@ and strict site build passed. Four of the
 fourteen embedded subsets still need their exact accounts; the itemised audit
 keeps these and the additional illustrations visible.
 
+## Example 32: closure and complement of closure
+
+The compact closure now has its own space and complete row. The complement of
+that closure is explicitly homeomorphic to the existing countable sum of real
+lines; its proof lists every interval component and combines their maps. The
+inventory is 242 spaces and 13,787 verified cells out of 13,794, with the same
+seven explained open cells. Independent review, clean build, lint, 664 Python
+tests, generator checks and the strict site build passed. The original subset and its complement are the two remaining members
+of the fourteen-set collection needing integration.
+
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -473,3 +473,5 @@ public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosedRealRayProperties
+public import TopologyByExample.Spaces.ClosureComplementClosure
+public import TopologyByExample.Spaces.ComplementClosureIntervals

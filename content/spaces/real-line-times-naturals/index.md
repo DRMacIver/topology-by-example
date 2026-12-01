@@ -3,6 +3,7 @@ name: Real line times the natural numbers
 aliases: [countable sum of real lines, disjoint union of countably many real lines]
 cross_ids:
   pi-base: S000227
+  steen-seebach: [32]
 construction:
   operator: product
   args: [real-line, discrete-naturals]
@@ -35,3 +36,6 @@ What it loses is everything that needs the whole space at once. It is
 yet [not totally disconnected](../../theorems/product-totally-disconnected.md), since each layer is
 a connected subset with more than one point. It is
 [not pseudocompact](../../theorems/product-pseudocompact-first-factor.md), and so not compact.
+
+The [complement of the closure of the fourteen-set example](results/complement-fourteen-set-closure.md)
+is homeomorphic to this space.

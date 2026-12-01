@@ -14,7 +14,7 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 241 spaces, now including four finite interval sums
+Full-inventory work in progress: 242 spaces, now including the compact closure, four finite interval sums
 and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;

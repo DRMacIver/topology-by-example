@@ -42,6 +42,7 @@ public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
 public import TopologyByExample.Spaces.ClosedRealRayProperties
 public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
@@ -51,6 +52,7 @@ public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -1654,6 +1656,8 @@ noncomputable example : TopologicalSpace (Topology.WithUpperSet (Set.Icc (0 : �
 noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExample.OmegaOne) := inferInstance
 -- closed-topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.ClosedTopologistsSineCurve := inferInstance
+-- closure-fourteen-set-example
+noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := inferInstance
 -- cocountable-reals
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ) := inferInstance
 -- cofinite-left-ray-omega-one
@@ -10480,6 +10484,24 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTop
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
+-- closure-fourteen-set-example: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ClosureComplementSubsets.ClosureSpace = Cardinal.continuum :=
+    TopologyByExample.ClosureComplementSubsets.cardinality_closure
+-- closure-fourteen-set-example: compact = true
+example : CompactSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
+    TopologyByExample.ClosureComplementSubsets.compact_closure
+-- closure-fourteen-set-example: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_preconnected_closure
+-- closure-fourteen-set-example: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_locallyConnected_closure
+-- closure-fourteen-set-example: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
+    TopologyByExample.ClosureComplementSubsets.metrizable_closure
+-- closure-fourteen-set-example: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
+    TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_closure
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
@@ -15576,6 +15598,9 @@ assert_standard_axioms TopologyByExample.RealLine.not_countable
 -- Result real-line/contractible: The real line is contractible
 noncomputable example := @TopologyByExample.RealLine.contractibleSpace
 assert_standard_axioms TopologyByExample.RealLine.contractibleSpace
+-- Result real-line-times-naturals/complement-fourteen-set-closure: The complement of the fourteen-set closure is a countable sum of real lines
+noncomputable example := @TopologyByExample.ComplementClosureIntervals.complementHomeomorph
+assert_standard_axioms TopologyByExample.ComplementClosureIntervals.complementHomeomorph
 -- Result real-power/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.RealPower.exists_isEmbedding
 assert_standard_axioms TopologyByExample.RealPower.exists_isEmbedding
@@ -15882,6 +15907,9 @@ example : Nontrivial (OnePoint TopologyByExample.LongRay) :=
 -- Condition nonempty of closed-topologists-sine-curve
 example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
     inferInstance
+-- Condition nonempty of closure-fourteen-set-example
+example : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
+    TopologyByExample.ClosureComplementSubsets.nonempty_closure
 -- Condition nonempty of cofinite-left-ray-omega-one
 example : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne :=
     inferInstance

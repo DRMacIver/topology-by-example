@@ -128,19 +128,35 @@ module was removed. The three spaces and two modules are integrated locally;
 checkpoint validation passed: clean 19,275-job build with warnings treated as
 errors, serial environment lint, both generator checks, content validation,
 664 Python tests (one optional clone check skipped), and the strict 1,581-page
-site build. Four embedded subsets remain: A, its
-complement, its closure, and the complement of its closure.
+site build. Checkpoint `5450ddb` is pushed; Checks 46684491929 and Pages
+46684492038 both passed.
 
-## Next parcel: closure of the original subset
+## Example 32: the closure and its complement
 
-`Wip/ClosureComplementClosure.lean` now proves the exact closure is compact,
-metrizable, disconnected, not locally connected, contains a nonconstant path,
-and has continuum cardinality. Its clopen decomposition splits off the harmonic
-sequence with its limit. Local connectedness would make this infinite compact
-totally disconnected component discrete, contradicting compactness. The module
-compiled with warnings treated as errors (4,344 jobs). The staged
-`closure-fourteen-set-example` passes the staging check with all 57 columns.
-Independent review and a scratch generated Lean check remain before integration.
+The compact closure has passed independent review of its definition, clopen
+harmonic-sequence decomposition, and six property proofs. Its staged row was
+checked with the real generator on a scratch content copy; the complete Lean
+check compiled with warnings treated as errors. The temporary check module was
+removed and the space integrated.
+
+The complement of the closure is now explicitly homeomorphic to the existing
+real-line-times-naturals space. The proof enumerates the reciprocal gaps and six
+outer intervals, proves exact coverage and pairwise disjointness, identifies
+each component with the real line, and combines the component maps into a
+homeomorphism. A separate review checked the least-index gap argument, all six
+outer endpoints, the disjointness inequalities, the discrete sum/product map,
+and the final coordinate swap. Its prose was written and then checked against
+each declaration. The module compiled with warnings treated as errors before
+integration; its result page is attached to the existing space, which now also
+carries book cross-ID 32.
+
+The local inventory is 242 spaces, 13,794 cells, 13,787 verified, and the same
+seven explained open. No new source disagreements arise. Checkpoint validation
+passed: clean 19,279-job build with warnings treated as errors, serial environment
+lint, both generator checks, content validation, 664 Python tests (one optional
+clone check skipped), and the strict 1,584-page site build. Only the original A
+and its complement remain among
+the fourteen embedded subsets.
 
 ## Remaining parcels
 
@@ -151,7 +167,7 @@ Independent review and a scratch generated Lean check remain before integration.
   written, and finish the planar separator theorem before claiming connectedness.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
-- Example 32: complete the four remaining embedded subsets in the itemised
+- Example 32: complete the two remaining embedded subsets in the itemised
   audit, including the original/complement proof tasks from the handoff; retain
   the remaining ambient illustrations explicitly.
 
