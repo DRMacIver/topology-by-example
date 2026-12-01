@@ -7,6 +7,7 @@ module
 
 public import Mathlib.Topology.Order
 public import Mathlib.Topology.Connected.Clopen
+public import Mathlib.Topology.Separation.Regular
 
 /-!
 # Adjoining a dense open set preserves clopen sets
@@ -33,6 +34,42 @@ theorem exists_open_trace_of_open_refinement
   have hh := Filter.mem_inf_principal.mp (hle hn)
   obtain ⟨V, hVsub, hVo, hxV⟩ := mem_nhds_iff.mp hh
   exact ⟨V, hVo, hxV, fun z hz => hVsub hz.1 hz.2⟩
+
+/-- Outside the adjoined open set, neighbourhoods are unchanged. -/
+theorem nhds_open_refinement_of_notMem {x : X} (hx : x ∉ D) :
+    @nhds X (t ⊓ generateFrom {D}) x = 𝓝 x := by
+  rw [nhds_inf, nhds_generateFrom]
+  simp [hx]
+
+/-- Inside the adjoined open set, neighbourhoods are restricted to that set. -/
+theorem nhds_open_refinement_of_mem {x : X} (hx : x ∈ D) :
+    @nhds X (t ⊓ generateFrom {D}) x = 𝓝 x ⊓ 𝓟 D := by
+  rw [nhds_inf, nhds_generateFrom]
+  simp only [mem_ofPred_eq, mem_singleton_iff, and_comm (a := x ∈ _), iInf_and, iInf_iInf_eq_left]
+  exact congrArg _ (iInf_pos hx)
+
+/-- The refinement does not change neighbourhoods where the set was already a neighbourhood. -/
+theorem nhds_open_refinement_of_mem_nhds {x : X} (hx : D ∈ 𝓝 x) :
+    @nhds X (t ⊓ generateFrom {D}) x = 𝓝 x := by
+  rw [nhds_open_refinement_of_mem (mem_of_mem_nhds hx)]
+  exact inf_eq_left.mpr (Filter.le_principal_iff.mpr hx)
+
+/-- The added set is open in the refinement. -/
+theorem isOpen_open_refinement : @IsOpen X (t ⊓ generateFrom {D}) D :=
+  TopologicalSpace.le_def.mp inf_le_right D (isOpen_generateFrom_of_mem rfl)
+
+/-- The refined closure of the dense trace of an original open set contains that open set. -/
+theorem subset_closure_trace_open_refinement (hD : Dense D) {V : Set X} (hV : IsOpen V) :
+    V ⊆ @closure X (t ⊓ generateFrom {D}) (V ∩ D) := by
+  have hmeet := hD.inter_open_nonempty
+  intro x hx
+  let : TopologicalSpace X := t ⊓ generateFrom {D}
+  apply mem_closure_iff.mpr
+  intro U hU hxU
+  obtain ⟨W, hWo, hxW, hWU⟩ := exists_open_trace_of_open_refinement (t := t) hU hxU
+  obtain ⟨z, ⟨hzW, hzV⟩, hzD⟩ := hmeet (W ∩ V)
+    (@IsOpen.inter X t W V hWo hV) ⟨x, hxW, hx⟩
+  exact ⟨z, hWU ⟨hzW, hzD⟩, hzV, hzD⟩
 
 /-- Making a dense subset open creates no new clopen sets. -/
 theorem isOpen_of_isClopen_dense_refinement (hD : Dense D)
@@ -73,5 +110,23 @@ theorem preconnectedSpace_dense_refinement [PreconnectedSpace X] (hD : Dense D) 
   intro U hU
   exact (preconnectedSpace_iff_clopen.mp inferInstance) U
     ((isClopen_dense_refinement_iff hD).mp hU)
+
+/-- Declaring a dense set open destroys regularity at each of its old boundary points. -/
+theorem not_regularSpace_open_refinement (hD : Dense D) {p : X}
+    (hpD : p ∈ D) (hp : p ∈ closure Dᶜ) :
+    ¬ @RegularSpace X (t ⊓ generateFrom {D}) := by
+  have hpmeet := mem_closure_iff.mp hp
+  intro hreg
+  let : TopologicalSpace X := t ⊓ generateFrom {D}
+  let : RegularSpace X := hreg
+  have hDo : IsOpen D := isOpen_open_refinement (t := t)
+  obtain ⟨F, hpF, hFc, hFD⟩ := exists_mem_nhds_isClosed_subset (hDo.mem_nhds hpD)
+  obtain ⟨U, hUF, hUo, hpU⟩ := mem_nhds_iff.mp hpF
+  obtain ⟨V, hVo, hpV, hVU⟩ := exists_open_trace_of_open_refinement (t := t) hUo hpU
+  have hVF : V ⊆ F :=
+    (subset_closure_trace_open_refinement (t := t) hD hVo).trans
+      (closure_minimal (hVU.trans hUF) hFc)
+  obtain ⟨x, hxV, hxD⟩ := hpmeet V hVo hpV
+  exact hxD (hFD (hVF hxV))
 
 end TopologyByExample

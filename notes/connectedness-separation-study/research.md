@@ -2138,5 +2138,16 @@ promising route to a functionally Hausdorff dispersion-point space that is not
 regular. The sequence, nonregularity and preservation of the punctured topology
 are still unproved for that construction; it is not counted.
 
+## Dense-open refinement obstruction verified
+
+The generic refinement module now also gives exact neighbourhood formulas and
+proves nonregularity whenever the adjoined dense open set contains an old
+boundary point. Every original open neighbourhood lies in the refined closure
+of its trace on the dense set. A refined closed neighbourhood contained in the
+new open set would therefore contain an original neighbourhood, contradicting
+the boundary condition. The targeted warning-free build and separate standard-
+axiom audits pass. The particular convergent sequence and dispersion-space
+application remain to be constructed.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
