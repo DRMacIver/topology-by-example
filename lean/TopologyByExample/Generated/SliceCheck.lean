@@ -192,6 +192,7 @@ public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
+public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint

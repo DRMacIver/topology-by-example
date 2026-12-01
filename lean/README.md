@@ -910,6 +910,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ArcTransfers.lean`: products and countable powers
   preserve arc connectedness; binary products preserve local arc connectedness.
 
+- `TopologyByExample/Theorems/DensePointMetacompact.lean`: a common point in
+  nonempty open sets forces a metacompact space to be compact; particular-point consequences.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

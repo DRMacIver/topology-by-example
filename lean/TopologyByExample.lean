@@ -247,3 +247,4 @@ public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Theorems.ArcTransfers
+public import TopologyByExample.Theorems.DensePointMetacompact
