@@ -187,17 +187,52 @@ remaining main-property entry; no value is yet recorded for it. The expanded
 real generated scratch check also passed with warnings treated as errors
 (19,314 jobs). Temporary import and generated modules were removed.
 
+## Normality reduction and remainder lemmas
+
+`NovakNormalReduction` proves that the selected set P has ambient closure
+exactly beta N minus N, and omits a point of that remainder: the involution
+image of any selected point is omitted. Its copy inside the actual carrier
+is closed. Every continuous map from the carrier to a compact Hausdorff
+space extends over beta N, by extending its restriction to N and using
+density for equality. Tietze's interval-preserving extension theorem therefore
+shows that normality would extend every continuous interval-valued map on P
+to beta N. An explicit nonextension criterion records the remaining obligation.
+No nonnormality theorem follows from the reduction alone.
+
+`StoneCechRemainder` supplies two preparatory arguments without CH. Countably
+many basic neighbourhoods of a free ultrafilter have a common infinite
+pseudo-intersection; the corresponding nonempty basic open subset of the
+remainder lies in every neighbourhood in the sequence. It need not contain
+the original ultrafilter. For countable families A_n and B_m with finite
+cross-intersections, the union of A_n minus the first n+1 sets B_m almost
+contains every A_n and almost avoids every B_m. In the free-ultrafilter
+remainder this gives a clopen separator of two disjoint countable unions
+of basic sets.
+
+A separate mathematical review checked density using accumulation points of
+principal supports, properness using the fixed-point-free involution,
+compact-target uniqueness on the dense principal points, the interval bounds
+in the Tietze application, and both finite-error bounds of the separator.
+Both endpoints passed the targeted build with warnings treated as errors
+(6,848 jobs). Canonical content is unchanged and the staged row remains 56/57.
+The publisher download of Fine–Gillman's 1960 paper returned HTTP 403;
+the original theorem has not been read in full or imported as an assumption.
+
 ## Required next work
 
-Complete the grid properties for the constructed carrier, including the
-source-unspecified normality, complete normality, local compactness and
-scatteredness entries. Prepare the space and result pages, independently check
-their exposition, run the actual generated Lean check on the staged content,
-then integrate and run the full repository checkpoint checks.
+Prove the missing extension obstruction, with explicit set-theoretic
+hypotheses if needed, and settle or honestly document the unconditional
+normality question. The CH butterfly argument is a possible route; the
+countable separation and intersection lemmas above are ingredients, not a
+completed transfinite construction. Check the original source theorem before
+citing it as verified. Then finish the staged result pages, independently
+check their exposition, rerun the actual generated Lean check, integrate,
+and run the full repository checkpoint checks. Complete normality, local
+compactness and scatteredness are already settled.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae
 40 (1953), 106–112, DOI 10.4064/fm-40-1-106-112), but its proof has not yet been
-read. The book construction above is the source actually checked this turn.
+read. The book construction is the source actually checked.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

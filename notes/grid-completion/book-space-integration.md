@@ -473,6 +473,11 @@ remain. Compact subsets are now proved finite, and separability, extremal
 disconnectedness and the main compactness obstructions compile in the
 6,838-job endpoint build. The staged row now resolves 56 of 57 main
 properties; only normality remains.
+The normality-to-extension reduction is now proved for the actual carrier,
+as are countable common-support and clopen-separation lemmas in the
+Stone–Čech remainder. Their targeted endpoint build passed with warnings
+treated as errors (6,848 jobs). The nonextension obstruction itself remains;
+no normality value is claimed.
 See `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration
