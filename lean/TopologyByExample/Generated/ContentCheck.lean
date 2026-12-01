@@ -36,6 +36,7 @@ public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ConcentricCircles
@@ -94,12 +95,19 @@ public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.HartModifiedSubspaces
+public import TopologyByExample.Spaces.Helly
 public import TopologyByExample.Spaces.HilbertCube
+public import TopologyByExample.Spaces.HyperbolicRegion
+public import TopologyByExample.Spaces.HyperbolicRegionProperties
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
 public import TopologyByExample.Spaces.InfiniteCage
 public import TopologyByExample.Spaces.IntegerBroom
 public import TopologyByExample.Spaces.InterlockingInterval
+public import TopologyByExample.Spaces.IrrationalCoordinateArcs
+public import TopologyByExample.Spaces.IrrationalCoordinateCategory
+public import TopologyByExample.Spaces.IrrationalCoordinatePlane
+public import TopologyByExample.Spaces.IrrationalCoordinateProperties
 public import TopologyByExample.Spaces.IrrationalSlope
 public import TopologyByExample.Spaces.IrregularLattice
 public import TopologyByExample.Spaces.KTopology
@@ -188,6 +196,7 @@ public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
+public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Spaces.WheelWithoutHub
@@ -204,6 +213,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BoundedMetrics
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -1596,6 +1606,8 @@ noncomputable example : TopologicalSpace (CofiniteTopology ℕ) := inferInstance
 noncomputable example : TopologicalSpace (CofiniteTopology ℝ) := inferInstance
 -- cofinite-right-ray-omega-one-plus-one
 noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne := inferInstance
+-- cohen-modified-plank
+noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank := inferInstance
 -- comb-space
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
@@ -1716,8 +1728,12 @@ noncomputable example : TopologicalSpace (Set.Ico (0 : ℝ) 1) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.HartModifiedCocountable := inferInstance
 -- hawaiian-earring
 noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := inferInstance
+-- helly-space
+noncomputable example : TopologicalSpace TopologyByExample.Helly.Space := inferInstance
 -- hilbert-cube
 noncomputable example : TopologicalSpace (ℕ → unitInterval) := inferInstance
+-- hyperbolic-region
+noncomputable example : TopologicalSpace TopologyByExample.HyperbolicRegion := inferInstance
 -- indiscrete-irrational-extension
 noncomputable example : TopologicalSpace TopologyByExample.IndiscreteIrrationalExtension := inferInstance
 -- indiscrete-naturals
@@ -1742,6 +1758,8 @@ noncomputable example : TopologicalSpace TopologyByExample.InfiniteCage := infer
 noncomputable example : TopologicalSpace TopologyByExample.IntegerBroom := inferInstance
 -- interlocking-interval
 noncomputable example : TopologicalSpace TopologyByExample.InterlockingInterval := inferInstance
+-- irrational-coordinate-plane
+noncomputable example : TopologicalSpace TopologyByExample.IrrationalCoordinatePlane := inferInstance
 -- irrational-slope
 noncomputable example : TopologicalSpace TopologyByExample.IrrationalSlope := inferInstance
 -- irregular-lattice
@@ -1976,6 +1994,8 @@ noncomputable example : TopologicalSpace unitInterval := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := inferInstance
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
+-- weak-hilbert-space
+noncomputable example : TopologicalSpace TopologyByExample.WeakHilbert.Space := inferInstance
 -- wheel-detached-spokes
 noncomputable example : TopologicalSpace TopologyByExample.WheelDetachedSpokes := inferInstance
 -- wheel-without-hub
@@ -5385,6 +5405,9 @@ example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] [T2Space X]
 -- first-factor-embeds-in-product: A space embeds in its product with a space as a horizontal slice
 noncomputable example := @isEmbedding_prodMkLeft
 assert_standard_axioms isEmbedding_prodMkLeft
+-- fractional-bounded-metric: Fractional compression gives an equivalent bounded metric
+noncomputable example := @TopologyByExample.BoundedMetrics.fractionMetric_spec
+assert_standard_axioms TopologyByExample.BoundedMetrics.fractionMetric_spec
 -- frechet-urysohn-implies-sequential: Fréchet–Urysohn spaces are sequential
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
@@ -7349,6 +7372,9 @@ assert_standard_axioms TopologyByExample.aleph_one_le_towerNumber
 -- towers-exist: Towers exist
 noncomputable example := @TopologyByExample.exists_isTower_toType
 assert_standard_axioms TopologyByExample.exists_isTower_toType
+-- truncated-bounded-metric: Truncation gives an equivalent bounded metric
+noncomputable example := @TopologyByExample.BoundedMetrics.cappedMetric_spec
+assert_standard_axioms TopologyByExample.BoundedMetrics.cappedMetric_spec
 -- twin-points: Points with the same punctured neighbourhoods
 noncomputable example := @TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
 assert_standard_axioms TopologyByExample.closure_mem_nhds_of_nhdsNE_eq
@@ -10342,6 +10368,54 @@ example : SeqCompactSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
 -- cofinite-right-ray-omega-one-plus-one: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.totallyPathDisconnected
+-- cohen-modified-plank: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CohenModifiedPlank ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CohenModifiedPlank.cardinalityAtMostTwoToContinuum
+-- cohen-modified-plank: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- cohen-modified-plank: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CohenModifiedPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CohenModifiedPlank.not_countableChainCondition
+-- cohen-modified-plank: countable = false
+example : ¬(Countable TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_countable
+-- cohen-modified-plank: countably-paracompact = true
+example : TopologyByExample.CountablyParacompactSpace TopologyByExample.CohenModifiedPlank :=
+    TopologyByExample.CohenModifiedPlank.countablyParacompactSpace
+-- cohen-modified-plank: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_firstCountableTopology
+-- cohen-modified-plank: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_fullyT4Space
+-- cohen-modified-plank: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.CohenModifiedPlank :=
+    TopologyByExample.CohenModifiedPlank.hasIsolatedPoint
+-- cohen-modified-plank: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_metacompactSpace
+-- cohen-modified-plank: perfectly-normal = false
+example : ¬(PerfectlyNormalSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_perfectlyNormalSpace
+-- cohen-modified-plank: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_pseudocompactSpace
+-- cohen-modified-plank: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.CohenModifiedPlank :=
+    TopologyByExample.CohenModifiedPlank.scatteredSpace
+-- cohen-modified-plank: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_sequentiallyDiscreteSpace
+-- cohen-modified-plank: t2 = true
+example : T2Space TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- cohen-modified-plank: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CohenModifiedPlank) :=
+    TopologyByExample.CohenModifiedPlank.not_weaklyLocallyCompactSpace
+-- cohen-modified-plank: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.CohenModifiedPlank :=
+    inferInstance
 -- comb-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.arcConnectedSpace
@@ -11386,6 +11460,54 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.HawaiianEarring :=
 -- hawaiian-earring: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.pathPreconnectedSpace
+-- helly-space: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.Helly.Space :=
+    TopologyByExample.Helly.arcConnectedSpace
+-- helly-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Helly.Space = Cardinal.continuum :=
+    TopologyByExample.Helly.cardinalityContinuum
+-- helly-space: compact = true
+example : CompactSpace TopologyByExample.Helly.Space :=
+    inferInstance
+-- helly-space: completely-normal = false
+example : ¬(CompletelyNormalSpace TopologyByExample.Helly.Space) :=
+    TopologyByExample.Helly.not_completelyNormalSpace
+-- helly-space: first-countable = true
+example : FirstCountableTopology TopologyByExample.Helly.Space :=
+    inferInstance
+-- helly-space: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.Helly.Space :=
+    TopologyByExample.Helly.locallyArcConnectedSpace
+-- helly-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.Helly.Space :=
+    inferInstance
+-- helly-space: t2 = true
+example : T2Space TopologyByExample.Helly.Space :=
+    inferInstance
+-- hyperbolic-region: cardinality-c = true
+example : Cardinal.mk TopologyByExample.HyperbolicRegion = Cardinal.continuum :=
+    TopologyByExample.HyperbolicRegion.cardinalityContinuum
+-- hyperbolic-region: compact = false
+example : ¬(CompactSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.HyperbolicRegion.not_compactSpace
+-- hyperbolic-region: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.HyperbolicRegion.not_preconnectedSpace
+-- hyperbolic-region: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.HyperbolicRegion) :=
+    TopologyByExample.HyperbolicRegion.not_hasIsolatedPoint
+-- hyperbolic-region: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- hyperbolic-region: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- hyperbolic-region: second-countable = true
+example : SecondCountableTopology TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- hyperbolic-region: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.HyperbolicRegion :=
+    inferInstance
 -- indiscrete-irrational-extension: baire = true
 example : BaireSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.baireSpace
@@ -11611,6 +11733,27 @@ example : ¬(T0Space TopologyByExample.InterlockingInterval) :=
 -- interlocking-interval: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.InterlockingInterval) :=
     TopologyByExample.InterlockingInterval.not_ultraconnectedSpace
+-- irrational-coordinate-plane: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
+    inferInstance
+-- irrational-coordinate-plane: cardinality-c = true
+example : Cardinal.mk TopologyByExample.IrrationalCoordinatePlane = Cardinal.continuum :=
+    TopologyByExample.IrrationalCoordinatePlane.cardinalityContinuum
+-- irrational-coordinate-plane: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.IrrationalCoordinatePlane :=
+    inferInstance
+-- irrational-coordinate-plane: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.IrrationalCoordinatePlane :=
+    inferInstance
+-- irrational-coordinate-plane: second-countable = true
+example : SecondCountableTopology TopologyByExample.IrrationalCoordinatePlane :=
+    inferInstance
+-- irrational-coordinate-plane: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.IrrationalCoordinatePlane.not_sigmaCompactSpace
+-- irrational-coordinate-plane: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.IrrationalCoordinatePlane) :=
+    TopologyByExample.IrrationalCoordinatePlane.not_weaklyLocallyCompactSpace
 -- irrational-slope: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.IrrationalSlope) :=
     TopologyByExample.IrrationalSlope.not_biconnected
@@ -13629,6 +13772,39 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawC
 -- warsaw-circle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) :=
     TopologyByExample.WarsawCircle.not_locallyConnectedSpace
+-- weak-hilbert-space: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.WeakHilbert.arcConnectedSpace
+-- weak-hilbert-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.WeakHilbert.Space = Cardinal.continuum :=
+    TopologyByExample.WeakHilbert.cardinalityContinuum
+-- weak-hilbert-space: hereditarily-lindelof = true
+example : HereditarilyLindelofSpace TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.WeakHilbert.hereditarilyLindelofSpace
+-- weak-hilbert-space: linearly-orderable = false
+example : ¬(∃ o : LinearOrder TopologyByExample.WeakHilbert.Space, letI := o; OrderTopology TopologyByExample.WeakHilbert.Space) :=
+    TopologyByExample.WeakHilbert.not_linearlyOrderable
+-- weak-hilbert-space: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.WeakHilbert.locallyArcConnectedSpace
+-- weak-hilbert-space: regular = true
+example : RegularSpace TopologyByExample.WeakHilbert.Space :=
+    inferInstance
+-- weak-hilbert-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.WeakHilbert.Space)) :=
+    fun h ↦ h TopologyByExample.WeakHilbert.isMeagre_univ
+-- weak-hilbert-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.WeakHilbert.separableSpace
+-- weak-hilbert-space: sequential = false
+example : ¬(SequentialSpace TopologyByExample.WeakHilbert.Space) :=
+    TopologyByExample.WeakHilbert.not_sequentialSpace
+-- weak-hilbert-space: sigma-compact = true
+example : SigmaCompactSpace TopologyByExample.WeakHilbert.Space :=
+    inferInstance
+-- weak-hilbert-space: submetrizable = true
+example : TopologyByExample.SubmetrizableSpace TopologyByExample.WeakHilbert.Space :=
+    TopologyByExample.WeakHilbert.submetrizableSpace
 -- wheel-detached-spokes: connected = true
 example : PreconnectedSpace TopologyByExample.WheelDetachedSpokes :=
     TopologyByExample.WheelDetachedSpokes.preconnectedSpace
@@ -13707,6 +13883,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of cofinite-right-ray-omega-one-plus-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CofiniteRightRayOmegaOnePlusOne < Cardinal.continuum) :=
     TopologyByExample.CofiniteRightRayOmegaOnePlusOne.less_of_not_ch
+-- Case 1 of cohen-modified-plank/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.CohenModifiedPlank = Cardinal.continuum) :=
+    TopologyByExample.CohenModifiedPlank.cardinalityContinuum_of_ch
+-- Case 2 of cohen-modified-plank/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.CohenModifiedPlank = Cardinal.continuum)) :=
+    TopologyByExample.CohenModifiedPlank.not_cardinalityContinuum_of_not_ch
+-- Case 1 of cohen-modified-plank/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.CohenModifiedPlank < Cardinal.continuum)) :=
+    TopologyByExample.CohenModifiedPlank.not_cardinalityLessThanContinuum_of_ch
+-- Case 2 of cohen-modified-plank/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.CohenModifiedPlank < Cardinal.continuum) :=
+    TopologyByExample.CohenModifiedPlank.cardinalityLessThanContinuum_of_not_ch
 -- Case 1 of deleted-dieudonne-plank/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DeletedDieudonnePlank = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.deletedDieudonne
@@ -14079,6 +14267,18 @@ assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.countab
 -- Result cofinite-right-ray-omega-one-plus-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
 assert_standard_axioms TopologyByExample.CofiniteRightRayOmegaOnePlusOne.cardinality
+-- Result cohen-modified-plank/cardinality: Cardinality of the modified ordinal plank
+noncomputable example := @TopologyByExample.CohenModifiedPlank.cardinality
+assert_standard_axioms TopologyByExample.CohenModifiedPlank.cardinality
+-- Result cohen-modified-plank/countable-interior: Countable subsets below the top edge
+noncomputable example := @TopologyByExample.CohenModifiedPlank.countable_interior_clopen_discrete
+assert_standard_axioms TopologyByExample.CohenModifiedPlank.countable_interior_clopen_discrete
+-- Result cohen-modified-plank/neighbourhoods: Clopen neighbourhoods
+noncomputable example := @TopologyByExample.CohenModifiedPlank.exists_basic_subset
+assert_standard_axioms TopologyByExample.CohenModifiedPlank.exists_basic_subset
+-- Result cohen-modified-plank/top-edge: The closed ordinal top edge
+noncomputable example := @TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
+assert_standard_axioms TopologyByExample.CohenModifiedPlank.isClosedEmbedding_edge
 -- Result comb-space/connected-sets-in-one-tooth: A connected set above the base lies in a single tooth
 noncomputable example := @TopologyByExample.CombSpace.fst_eq_of_isPreconnected
 assert_standard_axioms TopologyByExample.CombSpace.fst_eq_of_isPreconnected
@@ -14397,12 +14597,24 @@ assert_standard_axioms TopologyByExample.Earring.eventually_circle_subset
 -- Result hawaiian-earring/inversion: Inversion straightens the circles
 noncomputable example := @TopologyByExample.Earring.inversion_fst
 assert_standard_axioms TopologyByExample.Earring.inversion_fst
+-- Result helly-space/discrete-jumps: A discrete subspace of single-jump functions
+noncomputable example := @TopologyByExample.Helly.discrete_jumps
+assert_standard_axioms TopologyByExample.Helly.discrete_jumps
 -- Result hilbert-cube/separable-metrizable-embeds: Every separable metrizable space embeds in it
 noncomputable example := @TopologyByExample.HilbertCube.exists_isEmbedding
 assert_standard_axioms TopologyByExample.HilbertCube.exists_isEmbedding
 -- Result hilbert-cube/image-of-cantor-set: A continuous image of the Cantor set
 noncomputable example := @TopologyByExample.HilbertCube.exists_continuous_surjective_cantor
 assert_standard_axioms TopologyByExample.HilbertCube.exists_continuous_surjective_cantor
+-- Result hyperbolic-region/closed-subset: The hyperbolic region is closed
+noncomputable example := @TopologyByExample.HyperbolicRegion.isClosed_set
+assert_standard_axioms TopologyByExample.HyperbolicRegion.isClosed_set
+-- Result hyperbolic-region/nonclosed-projection: The first projection of the plane is not closed
+noncomputable example := @TopologyByExample.HyperbolicRegion.not_isClosedMap_fst
+assert_standard_axioms TopologyByExample.HyperbolicRegion.not_isClosedMap_fst
+-- Result hyperbolic-region/product-homeomorphism: Straightening the hyperbolic boundary
+noncomputable example := @TopologyByExample.HyperbolicRegion.productHomeomorph
+assert_standard_axioms TopologyByExample.HyperbolicRegion.productHomeomorph
 -- Result indiscrete-irrational-extension/closures-of-open-sets: Open sets have their Euclidean closures
 noncomputable example := @TopologyByExample.IndiscreteIrrationalExtension.closure_eq
 assert_standard_axioms TopologyByExample.IndiscreteIrrationalExtension.closure_eq
@@ -14436,6 +14648,9 @@ assert_standard_axioms TopologyByExample.InterlockingInterval.nhds_eq_principal_
 -- Result interlocking-interval/indistinguishable-points: The points of each interval $(n, n + 1)$ are indistinguishable
 noncomputable example := @TopologyByExample.InterlockingInterval.inseparable_of_mem_Ioo
 assert_standard_axioms TopologyByExample.InterlockingInterval.inseparable_of_mem_Ioo
+-- Result irrational-coordinate-plane/compact-interiors: Compact subsets have empty interior
+noncomputable example := @TopologyByExample.IrrationalCoordinatePlane.interior_compact_eq_empty
+assert_standard_axioms TopologyByExample.IrrationalCoordinatePlane.interior_compact_eq_empty
 -- Result irrational-slope/closure-of-neighbourhoods: The closure of a basic neighbourhood contains strips
 noncomputable example := @TopologyByExample.IrrationalSlope.mem_closure_nhd
 assert_standard_axioms TopologyByExample.IrrationalSlope.mem_closure_nhd
@@ -15003,6 +15218,18 @@ assert_standard_axioms TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isO
 -- Result vaughan-space/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.vaughan
 assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- Result weak-hilbert-space/riesz-correspondence: The Riesz homeomorphism
+noncomputable example := @TopologyByExample.WeakHilbert.riesz
+assert_standard_axioms TopologyByExample.WeakHilbert.riesz
+-- Result weak-hilbert-space/compact-balls: Weak compactness of norm balls
+noncomputable example := @TopologyByExample.WeakHilbert.isCompact_ball
+assert_standard_axioms TopologyByExample.WeakHilbert.isCompact_ball
+-- Result weak-hilbert-space/compact-sets-bounded: Weakly compact sets are norm bounded
+noncomputable example := @TopologyByExample.WeakHilbert.norm_bounded_of_isCompact
+assert_standard_axioms TopologyByExample.WeakHilbert.norm_bounded_of_isCompact
+-- Result weak-hilbert-space/coordinate-topology: Coordinatewise convergence
+noncomputable example := @TopologyByExample.WeakHilbert.weak_lt_coordinateTopology
+assert_standard_axioms TopologyByExample.WeakHilbert.weak_lt_coordinateTopology
 -- Result wheel-detached-spokes/spoke-nowhere-dense: Each spoke is nowhere dense
 noncomputable example := @TopologyByExample.WheelDetachedSpokes.isNowhereDense_spoke
 assert_standard_axioms TopologyByExample.WheelDetachedSpokes.isNowhereDense_spoke
@@ -15068,6 +15295,12 @@ example : Nonempty TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
     inferInstance
 -- Condition nontrivial of cofinite-right-ray-omega-one-plus-one
 example : Nontrivial TopologyByExample.CofiniteRightRayOmegaOnePlusOne :=
+    inferInstance
+-- Condition nonempty of cohen-modified-plank
+example : Nonempty TopologyByExample.CohenModifiedPlank :=
+    inferInstance
+-- Condition nontrivial of cohen-modified-plank
+example : Nontrivial TopologyByExample.CohenModifiedPlank :=
     inferInstance
 -- Condition nonempty of comb-space
 example : Nonempty TopologyByExample.CombSpace :=
@@ -15186,8 +15419,20 @@ example : Nontrivial TopologyByExample.HartModifiedCocountable :=
 -- Condition nonempty of hawaiian-earring
 example : Nonempty TopologyByExample.HawaiianEarring :=
     inferInstance
+-- Condition nonempty of helly-space
+example : Nonempty TopologyByExample.Helly.Space :=
+    inferInstance
+-- Condition nontrivial of helly-space
+example : Nontrivial TopologyByExample.Helly.Space :=
+    inferInstance
 -- Condition nonempty of hilbert-cube
 example : Nonempty (ℕ → unitInterval) :=
+    inferInstance
+-- Condition nonempty of hyperbolic-region
+example : Nonempty TopologyByExample.HyperbolicRegion :=
+    inferInstance
+-- Condition nontrivial of hyperbolic-region
+example : Nontrivial TopologyByExample.HyperbolicRegion :=
     inferInstance
 -- Condition nonempty of indiscrete-irrational-extension
 example : Nonempty TopologyByExample.IndiscreteIrrationalExtension :=
@@ -15206,6 +15451,12 @@ example : Nonempty TopologyByExample.IntegerBroom :=
     inferInstance
 -- Condition nonempty of interlocking-interval
 example : Nonempty TopologyByExample.InterlockingInterval :=
+    inferInstance
+-- Condition nonempty of irrational-coordinate-plane
+example : Nonempty TopologyByExample.IrrationalCoordinatePlane :=
+    inferInstance
+-- Condition nontrivial of irrational-coordinate-plane
+example : Nontrivial TopologyByExample.IrrationalCoordinatePlane :=
     inferInstance
 -- Condition nonempty of irrational-slope
 example : Nonempty TopologyByExample.IrrationalSlope :=
@@ -15485,6 +15736,12 @@ example : Nonempty TopologyByExample.VaughanSpace :=
     ⟨TopologyByExample.VaughanSpace.pt ⊥ 0⟩
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
+    inferInstance
+-- Condition nonempty of weak-hilbert-space
+example : Nonempty TopologyByExample.WeakHilbert.Space :=
+    inferInstance
+-- Condition nontrivial of weak-hilbert-space
+example : Nontrivial TopologyByExample.WeakHilbert.Space :=
     inferInstance
 -- Condition nonempty of wheel-detached-spokes
 example : Nonempty TopologyByExample.WheelDetachedSpokes :=

@@ -1165,3 +1165,13 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   embedded parts, compact subsets and covering properties.
 - `TopologyByExample/Spaces/Gao.lean`: admissible binary words, point closures,
   compact subsets, path obstructions and noncontractibility.
+
+### Further source spaces and equivalent metrics
+
+`Spaces/WeakHilbert.lean` treats the weak topology on real square-summable sequences.
+`Spaces/Helly.lean` treats pointwise-convergent monotone interval functions.
+`Spaces/CohenModifiedPlank.lean` treats Cohen’s modified ordinal plank.
+`Spaces/HyperbolicRegion{,Properties}.lean` and
+`Spaces/IrrationalCoordinate{Plane,Arcs,Category,Properties}.lean` treat both
+subspaces in book Example 33. `Theorems/BoundedMetrics.lean` constructs the
+fractional and truncated metrics and proves equality of their topologies.

@@ -784,11 +784,34 @@ construction and collection headings. Collection headings in Examples 32 and 33
 must be accounted for item by item; adding one member must not silently mark the whole collection
 complete.
 
+## Five further spaces and bounded metrics integrated locally
+
+Weak Hilbert space, Helly space, Cohen’s modified plank and both concrete
+members of book Example 33 have passed independent mathematical and prose
+review and are integrated. The hyperbolic region includes the nonclosed
+projection example. The irrational-coordinate plane includes its local arc
+connectedness and its failure of local compactness and σ-compactness.
+Helly’s compactness proof uses finite coordinate conditions; a separate source
+erratum records the invalid uniform-distance argument in the pinned π-Base
+proof without changing its correct compactness assertion.
+
+Two general theorems construct the fractional and truncated bounded metrics,
+with their exact distance formulae and unchanged topologies. They introduce
+no duplicate space or property. Further metric constructions in book Example
+134 remain in progress.
+
+The local grid now has 221 spaces and 773 theorems: 12,597 main cells, of which
+6,169 are true, 6,360 false, 61 independent, and seven explained open.
+Source differences remain at 72. There are 26 concrete π-Base spaces and ten
+blank-chart book construction headings left in the source report. The
+construction audit distinguishes the already covered operators from genuinely
+unfinished work; this count alone is not the completion criterion.
+
 ## Active parcels
 
-- Cohen's modification of the ordinal product (S000207).
-- The weak topology on separable Hilbert space (S000021).
-- The plane with rational-coordinate pairs removed (book 33, item 2).
+- Erdős space (S000142), with its exact rational-coordinate Hilbert-space model.
+- Tychonoff’s corkscrew (S000088), beginning reusable plank-gluing theory.
+- The remaining metric constructions in book Example 134.
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.

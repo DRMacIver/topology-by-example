@@ -23,6 +23,7 @@ cofinite-left-ray-omega-one,Join of the cofinite and left ray topologies on $\om
 cofinite-naturals,Cofinite topology on a countably infinite set,content,S000015,18,57,57,0,canonical
 cofinite-reals,Cofinite topology on a set of at least continuum size,content,S000016,19,57,57,0,canonical
 cofinite-right-ray-omega-one-plus-one,Join of the cofinite and modified right ray topologies on $\omega_1+1$,content,S000211,,57,57,0,canonical
+cohen-modified-plank,Cohen's modified ordinal plank,content,S000207,,57,57,0,canonical
 comb-space,Comb space,content,,,57,57,0,canonical
 compact-complement,Compact complement topology,content,S000019,22,57,57,0,canonical
 concentric-circles,Concentric circles,content,S000095,97,57,57,0,canonical
@@ -83,7 +84,9 @@ half-disc,Half-disc topology,content,S000070,78,57,57,0,canonical
 half-open-interval,"Interval $[0, 1)$",content,S000210,,57,57,0,canonical
 hart-modified-cocountable,Hart's modified cocountable topology,content,S000183,,57,57,0,canonical
 hawaiian-earring,Hawaiian earring,content,S000201,,57,57,0,canonical
+helly-space,Helly space,content,S000105,107,57,57,0,canonical
 hilbert-cube,Hilbert cube,content,S000032,38,57,57,0,canonical
+hyperbolic-region,Closed hyperbolic region,content,,33,57,57,0,canonical
 indiscrete-irrational-extension,Indiscrete irrational extension of the real line,content,S000059,67,57,57,0,canonical
 indiscrete-naturals,Countably infinite indiscrete space,content,S000193,4,57,57,0,canonical
 indiscrete-pair,Indiscrete space with at least two points,content,S000004,4,57,57,0,canonical
@@ -96,6 +99,7 @@ infinite-broom,Infinite broom,content,S000116,119,57,57,0,canonical
 infinite-cage,Infinite cage,content,S000120,123,57,57,0,canonical
 integer-broom,Integer broom,content,S000118,121,57,57,0,canonical
 interlocking-interval,Interlocking interval topology,content,S000046,54,57,57,0,canonical
+irrational-coordinate-plane,Plane with rational pairs removed,content,,33,57,57,0,canonical
 irrational-slope,Irrational slope topology,content,S000067,75,57,57,0,canonical
 irregular-lattice,Irregular lattice topology,content,S000071,79,57,57,0,canonical
 k-topology,K-topology on the real line,content,S000056,64,57,57,0,canonical
@@ -213,14 +217,13 @@ tychonoff-plank,Tychonoff plank,content,S000078,86,57,57,0,canonical
 unit-interval,Unit interval,content,S000158,,57,57,0,canonical
 vaughan-space,Vaughan's space,content,,,57,57,0,canonical
 warsaw-circle,Warsaw circle,content,S000205,,57,57,0,canonical
+weak-hilbert-space,Weak topology on separable Hilbert space,content,S000021,,57,57,0,canonical
 wheel-detached-spokes,Wheel with detached spokes,content,S000228,,57,57,0,canonical
 wheel-without-hub,Wheel without its hub,content,S000129,132,57,57,0,canonical
-new-s000021,Weak topology on separable Hilbert space,new,S000021,,57,0,57,pending-integration
 new-s000088,Tychonoff corkscrew,new,S000088,90,57,0,57,pending-integration
 new-s000089,Deleted Tychonoff corkscrew,new,S000089,91,57,0,57,pending-integration
 new-s000090,Hewitt's condensed corkscrew,new,S000090,92,57,0,57,pending-integration
 new-s000092,Thomas corkscrew,new,S000092,94,57,0,57,pending-integration
-new-s000105,Helly space,new,S000105,107,57,0,57,pending-integration
 new-s000107,Countable box product of reals,new,S000107,109,57,0,57,pending-integration
 new-s000109,Novak space,new,S000109,112,57,0,57,pending-integration
 new-s000121,Bernstein's connected set,new,S000121,124,57,0,57,pending-integration
@@ -242,13 +245,11 @@ new-s000178,Misra's subspace of $E_0$,new,S000178,,57,0,57,pending-integration
 new-s000179,The Peng-Wu Group,new,S000179,,57,0,57,pending-integration
 new-s000180,Solomon's scattered space,new,S000180,,57,0,57,pending-integration
 new-s000197,Rudin's nonmetrizable manifold,new,S000197,,57,0,57,pending-integration
-new-s000207,Cohen's modification of $\omega_1\times(\omega_1+1)$,new,S000207,,57,0,57,pending-integration
 new-s000208,Hewitt realcompactification of Rudin's Dowker space,new,S000208,,57,0,57,pending-integration
 new-book-5,Partition Topology,new,,5,57,0,57,pending-construction-accounting
 new-book-12,Closed Extension Topology,new,,12,57,0,57,pending-construction-accounting
 new-book-16,Open Extension Topology,new,,16,57,0,57,pending-construction-accounting
 new-book-32,Special Subsets of the Real Line,new,,32,57,0,57,pending-construction-accounting
-new-book-33,Special Subsets of the Plane,new,,33,57,0,57,pending-construction-accounting
 new-book-34,One Point Compactification Topology,new,,34,57,0,57,pending-construction-accounting
 new-book-39,Order Topology,new,,39,57,0,57,pending-construction-accounting
 new-book-110,Stone-Čech Compactification,new,,110,57,0,57,pending-construction-accounting
