@@ -1836,5 +1836,44 @@ real-power integration is c238d98, with all integration gates passed; its
 386-pattern numerical certificate is still being checked. The candidate counts
 above are the pre-Bernstein inventory until the fresh run finishes.
 
+## Bernstein inventory and small connected chains
+
+The post-merge inventory has 393 verified full patterns among 1,082 candidates,
+107 verified named patterns, and 128 canonical minimal unresolved triples.
+Source-assisted counts are 393 patterns, 108 named patterns and 117 minimal
+unresolved triples. No singleton or pair is unresolved. The uncapped one-level
+search evaluates 60,401 constructions and retains 7,901 witnesses; it is not a
+fixed point. There are 689 candidates without verified witnesses. Bernstein's
+space and its constructions add seven full patterns and settle three triples.
+
+The merged incremental build (19,413 jobs), lint, content validation, strict
+site build (1,704 pages), and all 708 Python tests pass, with the optional
+source-clone check skipped. A clean merged-library build remains to be run.
+All three 386-pattern certificate modules now pass, including the combined
+classification theorem and its standard-axiom assertions. The checked bound
+is 386–1,082. A 393-pattern bundle is generated
+separately and is not yet checked.
+
+`Wip/LocallyConnectedPaths.lean` now proves that any two points in a connected
+locally connected metric space are joined by a finite chain of small connected
+open sets. Reachability by such chains is clopen: a small connected
+neighbourhood of each point stays in its reachability class or its complement.
+Connectedness makes the class the whole space. Applying the argument in an
+open subspace gives chains staying inside a prescribed connected open set.
+A separate relation lemma turns reflexive-transitive witnesses into explicit
+finite sequences of vertices. All these lemmas build without warnings and
+pass standard-axiom audits. They do not yet prove local path connectedness;
+no new canonical implication is counted.
+
+A possible continuation is to embed the complete metric space isometrically
+as a closed subset of a Banach space, then refine polygonal paths using the
+small connected chains. A binary concatenation tree can preserve the timing
+of parent pieces while replacing each leaf by a finite subchain. Bounds on
+the diameters of the connected sets should give uniform summable errors;
+continuous-map completeness then supplies a continuous limit in the closed
+embedded space. Starting with a connected neighbourhood whose closure lies
+in the prescribed open set keeps the resulting path there. This is a proof
+plan, not an established result. Main remains at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
