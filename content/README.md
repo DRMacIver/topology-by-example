@@ -1112,3 +1112,13 @@ Python's `decide` on every row. For a slice with open rows it also checks the mo
 against the content's open rows, and compares the algorithm with Python through a compact table
 (`List OutcomeCode`: the refuting clause's index, the witness's base spaces from left to right,
 or `open`) by `decide +kernel`.
+
+### Sparse studies
+
+A study with many properties can use an explicit sparse candidate cover and
+verified witness recipes instead of a dense table or a meet-closed construction.
+The record schema, proof bindings, generated manifests and change-aware
+verification commands are documented in
+[`docs/agents/sparse-studies.md`](../docs/agents/sparse-studies.md). An unresolved
+candidate needs an explicitly researched question before strict publication;
+conditional witnesses and independence remain distinct.

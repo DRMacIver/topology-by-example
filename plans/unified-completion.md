@@ -105,9 +105,10 @@ against 208 spaces are not current rankings.
 
 The initial three worker assignments are **A1, B1 and F1** below. This finishes
 existing work, resolves the principal cross-session overlap, and removes the
-publication bottleneck while mathematical work proceeds. When A1 finishes, its
-lane continues with A2; when F1 finishes, that lane takes E, then C1. B's lane
-continues its compactification package and then the independent examples in D.
+publication bottleneck while mathematical work proceeds. A1 and B1 have now been integrated, discharging S20/S27/T06/T14; their lanes
+continue with A2 and B2. The coordinator owns E alongside serial integration,
+so F1's lane takes C1 directly after its complete handback. B's lane later
+continues with the independent examples in D.
 Workers can finish at different times: a slot takes the highest-priority ready
 parcel, without waiting for every sibling. C1 should start as soon as a slot is
 free after the finite book-audit parcel. A difficult A2 does not block independent
@@ -144,6 +145,21 @@ focused verification evidence, remaining gaps and reusable interfaces. Save
 recoverable progress in `work/`; intermediate lemmas do not trigger another full
 integration cycle. Difficult packages may continue over multiple goal turns.
 
+## First integrated execution parcel
+
+A1/B1 add the ordinary Erdős dimension theorem, the complete refined dispersion
+profile, compact-factor countable compactness, the stronger Novák square and exact
+pair, and the general evaluation compactification. The independently checked
+Dijkstra identification consolidates the two complete Erdős reader pages while
+preserving both Lean carriers and the explicitly dyadic norm result. S20, S27,
+T06 and T14 are now discharged; the exhaustive allocation tables and source ledger below record current credit.
+See [A1 integration](../notes/unified-execution/batch-1/a1-integration.md) and
+[B1 source boundaries](../notes/unified-execution/batch-1/b1-source-audit.md).
+F1 is integrated and verified, including strict unresolved-question checks, fresh
+compiled-dependency checks and bounded sparse browser/CLI output. Its lane now
+executes C1. The library has 263 spaces and 895 theorem records. The large study
+certificate remains the previous checked baseline until the next shared refresh.
+
 ## Exhaustive literature allocation
 
 The original source statements and locators remain in `scope.json`; this table
@@ -170,14 +186,14 @@ assigns every S identifier and specifies what has actually been credited.
 | S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties | D; G supplies T21 |
 | S18 | First-countable locally compact Dowker construction from a Souslin tree | C3; G supplies axioms |
 | S19 | Nyikos hereditarily separable locally countable Dowker construction under diamond | C3; G supplies axioms |
-| S20 | Ordinary Erdős carrier and full profile exist; remaining dimension result is T14 | A1; no second space |
+| S20 | Ordinary Erdős carrier, full profile and dimension one integrated | Complete |
 | S21 | Dyadic solenoid: inverse-limit construction, compact group, indecomposability and stated homogeneity results | A3 |
 | S22 | Bucket-handle via tent-map inverse limit and indecomposability | A3 |
 | S23 | One arcless hereditarily decomposable continuum | A3 |
 | S24 | Ważewski universal dendrite, branching and universality, not merely its grid profile | A3 |
 | S25 | Misra E₀ and Urysohn subspace integrated | Complete |
 | S26 | Deleted ordinal square and its exact Stone–Čech compactification | B2 |
-| S27 | Existing Novák countable compactness/square obstruction credited; stronger square and pair still required | B1 |
+| S27 | Non-pseudocompact square and exact Novák–Terasaka pair integrated | Complete |
 | S28 | Exact Hewitt realcompactification of the S09 carrier | C2 |
 | S29 | Balogh and Kojman–Shelah Dowker variants with faithful cardinal conclusions | C3 |
 | S30 | Todorčević pair: hereditary finite-power properties, discrete product obstruction; no invented regularity | D; G supplies required interfaces |
@@ -190,7 +206,7 @@ assigns every S identifier and specifies what has actually been credited.
 | --- | --- | --- |
 | T01, T02, T03 | P-space permanence, collapse, separation and Lindelöf results integrated | Complete |
 | T04–T05 | Compact-factor pseudocompactness and realcompactness infrastructure integrated | Complete |
-| T06 | Positive compact×countably-compact transfer plus GJ 9.15 and Novák–Terasaka witnesses | B1 |
+| T06 | Compact-factor transfer, stronger square obstruction and exact pair integrated | Complete |
 | T07 | Credit concrete uncountable powers and cylinder/covering theory; prove full Stone arbitrary-index theorem, factor consequence and metric-product criterion | C2 |
 | T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit, surjective projections | A2 |
 | T09 | Credit arc/local-arc consequences of existing complete-local-connectedness theory; prove Hahn–Mazurkiewicz and link exact specialisations | A3 |
@@ -198,7 +214,7 @@ assigns every S identifier and specifies what has actually been credited.
 | T11 | All three Bing metrization/collectionwise-normality results; translate full normality correctly | C2 |
 | T12 | General finite-initial-product criterion and Sorgenfrey power: every closed set Gδ, without claiming perfectly normal | C2 |
 | T13 | Existing Ellentuck: meagre implies nowhere dense, Baire/Ramsey equivalence, analytic sets completely Ramsey | D; G supplies required interfaces |
-| T14 | Complete-model dimension and square credited; ordinary small inductive dimension one remains | A1 |
+| T14 | Both dimension-one results and the complete-model square homeomorphism integrated | Complete |
 | T15 | Remainder structure and infinite closed copies of βℕ integrated | Complete |
 | T16 | Full normal-Hausdorff countable-paracompactness/interval-product normality equivalence | C1 |
 | T17 | PFA/T5 countably compact closures, sequential compactness and arbitrary-product consequences | G |

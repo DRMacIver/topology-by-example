@@ -64,43 +64,7 @@ class SharedProof(ConditionalProof):
         return name
 
 
-def register_recipe(content, expression):
-    """Add anonymous recipe nodes to this scratch Content only."""
-    if isinstance(expression, str):
-        return expression
-    sid = expr_str(expression)
-    if sid in content.spaces:
-        return sid
-    op, args = expression
-    names = tuple(register_recipe(content, arg) for arg in args)
-    typ = content.operators[op].lean
-    if typ is None:
-        raise ValueError(f"operator lacks a Lean type: {op}")
-    for i, name in enumerate(names, 1):
-        space = content.spaces[name]
-        if space.lean is None:
-            raise ValueError(f"space lacks a Lean type: {name}")
-        typ = typ.replace("{arg" + str(i) + "}", "(" + space.lean["type"] + ")")
-    content.spaces[sid] = Space(
-        sid, sid, (), {}, op, names, (), {"type": typ}, "", Path("/tmp/study-witness")
-    )
-    return sid
-
-
-def recipe_type(content, expression):
-    """Expand the carrier type without registering scratch nodes."""
-    if isinstance(expression, str):
-        space = content.spaces[expression]
-        if space.lean is None:
-            raise ValueError(f"space lacks a Lean type: {expression}")
-        return space.lean["type"]
-    op, args = expression
-    typ = content.operators[op].lean
-    if typ is None:
-        raise ValueError(f"operator lacks a Lean type: {op}")
-    for i, arg in enumerate(args, 1):
-        typ = typ.replace("{arg" + str(i) + "}", "(" + recipe_type(content, arg) + ")")
-    return typ
+from topology_by_example.sparse_studies import register_recipe, recipe_type
 
 
 def counting_declarations(witnesses, n):
@@ -269,7 +233,7 @@ namespace StudyWitnessCertificate
             )
 
         header += "universe u\n"
-        header += f"def studyProperty (X : Type u) [TopologicalSpace X] (i : Fin {len(properties)}) : Prop := "
+        header += f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if len(properties) > 1 else '_i'} : Fin {len(properties)}) : Prop := "
         header += (
             balanced([f"({_expr(content, pid, 'X')})" for pid in properties]) + "\n"
         )

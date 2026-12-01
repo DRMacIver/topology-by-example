@@ -96,3 +96,8 @@ def test_condition_polarity_is_not_lost_in_shared_origin():
     assert (
         "theorem rule1 (X : Type u) [TopologicalSpace X] : (¬(T0Space X))" in rendered
     )
+
+
+def test_large_unconstrained_projection_has_an_explicit_bound():
+    with pytest.raises(ValueError, match='candidate limit exceeded'):
+        module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)

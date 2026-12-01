@@ -55,3 +55,82 @@ def test_written_bytes_match_hashes(tmp_path):
     assert written == source.encode("utf-8")
     assert hashlib.sha256(written).hexdigest() == digest
     assert json.loads((tmp_path / "manifest.json").read_bytes()) == manifest
+
+
+def _fake_environment(tmp_path):
+    lean = tmp_path / 'lean'
+    lean.mkdir()
+    for name in ('lean-toolchain', 'lake-manifest.json', 'lakefile.toml'):
+        (lean / name).write_text(name)
+    return lean
+
+
+def _fake_bundle(tmp_path):
+    sources = {name: '-- synthetic compiler test\n' for name in module.SOURCE_NAMES}
+    manifest = {'module_prefix': 'Synthetic.Proof', 'status': 'generated-unchecked',
+                'source_sha256': {n: hashlib.sha256(s.encode()).hexdigest() for n, s in sources.items()}}
+    output = tmp_path / 'bundle'
+    module.write_bundle(sources, manifest, output)
+    return sources, manifest, output
+
+
+def test_verification_requires_compilation_and_exact_cached_artifacts(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    calls = []
+    def compiler(command, **kwargs):
+        calls.append(command)
+        if '-o' in command:
+            Path(command[command.index('-o') + 1]).write_bytes(('compiled:' + command[-1]).encode())
+        return SimpleNamespace(returncode=0, stdout='/warm/library' if 'printenv' in command else '', stderr='')
+    # Merely claiming success cannot avoid the compiler.
+    (out / 'verification.json').write_text('{"status":"lean-verified"}')
+    first = module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)
+    assert not first['reused'] and len(calls) == 4
+    assert [x['module'] for x in first['checks']] == ['CandidateCoverage', 'AllWitnessRows', 'StudyClassification']
+    assert module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
+    assert len(calls) == 4
+    artifact = out / next(iter(first['olean_sha256']))
+    artifact.write_bytes(b'stale compiled object')
+    assert not module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
+    assert len(calls) == 8
+    (lean / 'lean-toolchain').write_text('different-pin')
+    assert not module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=compiler)['reused']
+    assert len(calls) == 12
+    # Fresh imports are explicitly placed before the warm library, after Lake sets its env.
+    assert all(any(x.startswith('LEAN_PATH=') and x.endswith(':/warm/library') for x in c) for c in calls if '-o' in c)
+
+
+def test_verification_failure_and_stale_inputs_invalidate_success(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    lean = _fake_environment(tmp_path)
+    def failed(command, **kwargs):
+        return SimpleNamespace(returncode=1 if '-o' in command else 0, stdout='', stderr='compile error')
+    (out / 'verification.json').write_text('{"status":"lean-verified"}')
+    with pytest.raises(ValueError, match='CandidateCoverage'):
+        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=failed)
+    assert not (out / 'verification.json').exists()
+    assert 'compile error' in (out / 'CandidateCoverage.verify.log').read_text()
+    (out / 'CandidateCoverage.lean').write_text('-- stale')
+    with pytest.raises(ValueError, match='missing or stale'):
+        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=failed)
+
+
+def test_stale_imports_stop_before_compilation_even_with_cached_success(tmp_path):
+    from types import SimpleNamespace
+    sources, manifest, out = _fake_bundle(tmp_path)
+    sources['CandidateCoverage.lean'] = 'module\npublic import TopologyByExample.Slices.Sparse\n'
+    module.write_bundle(sources, manifest, out)
+    lean = _fake_environment(tmp_path)
+    (out / 'verification.json').write_text('{"status":"lean-verified"}')
+    calls = []
+    def stale(command, **kwargs):
+        calls.append(command)
+        assert '--no-build' in command and '--rehash' in command
+        return SimpleNamespace(returncode=1, stdout='', stderr='dependency requires rebuilding')
+    with pytest.raises(ValueError, match='dependencies are stale'):
+        module.verify_bundle(sources, manifest, out, lean_dir=lean, runner=stale)
+    assert len(calls) == 1 and not (out / 'verification.json').exists()
+    assert '+TopologyByExample.Slices.Sparse:olean' in calls[0]

@@ -46,10 +46,14 @@ The union preserves:
 - The exact 28-property study, researched unresolved/conditional questions,
   Lean-checked classification and a usable publication path.
 
-Initial worker parcels: **Erdős/refinement completion**, **Novák/compactification
-products**, and **sparse study publication**. Subsequent ready parcels cover
-pseudo-arc/continuum foundations, the finite book illustrations, and Dowker
-work. The [plan](../plans/unified-completion.md) gives the full dependency and
+The Erdős/refinement and Novák/compactification parcels are integrated: S20,
+S27, T06 and T14 are discharged, with 263 spaces and 895 theorem records. The
+dyadic and reciprocal complete Erdős reader pages are consolidated with both
+Lean models preserved. Active worker lanes are **pseudo-arc/inverse limits**,
+**deleted ordinal square/ultrafilters**, and **Dowker theory and Rudin's construction**.
+The sparse publication implementation is complete; its actual 28-property
+classification and registration remain F2 work.
+The coordinator completes the finite book illustrations alongside integration. The [plan](../plans/unified-completion.md) gives the full dependency and
 scope tables. One coordinator owns shared interfaces, integration, inventory
 refresh and a single finishing gate per batch; workers use focused checks.
 The plan now selects those gates by changed inputs: the fast Python selector is
@@ -60,8 +64,9 @@ After local verification and a push, resume the next ready parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further goal
 work; record pending status honestly and investigate failures as they appear.
 
-Unique unfinished work remains in `Wip/`: the refinement trio, pseudo-arc chains,
-four generic Luzin modules, and a historical countability helper. The staged
+Unique unfinished work remains in `Wip/`: pseudo-arc/inverse-limit work, the
+current ordinal-square and finite book parcels, four generic Luzin modules,
+and a historical countability helper. The refinement trio is now canonical. The staged
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
 ordinary Erdős and Novák must be extended for missing results, not recreated.
 

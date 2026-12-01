@@ -1069,11 +1069,14 @@ def _render_slice_theorems(s, ns: str, n: int, m: int, open_rows: bool = False,
 
 def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
     """The Lean check of the slices for (valid, slice-checked) content. Deterministic."""
-    formalised = [s for s in c.slices.values() if slice_module_path(s, lean_dir).is_file()]
-    imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised]
+    formalised = [s for s in c.slices.values() if
+                  (s.lean is not None if s.sparse is not None else slice_module_path(s, lean_dir).is_file())]
+    imports = [f"public import TopologyByExample.Slices.{slice_lean_name(s)}" for s in formalised if s.sparse is None]
     for s in formalised:
         if s.lean is not None and f"public import {s.lean['module']}" not in imports:
             imports.append(f"public import {s.lean['module']}")
+        if s.sparse is not None:
+            continue
         sub = slice_module_path(s, lean_dir).with_suffix("")
         if sub.is_dir():
             for f in sorted(sub.rglob("*.lean")):
@@ -1093,7 +1096,11 @@ def render_slices(c: Content, lean_dir: Path = LEAN_DIR) -> str:
         if s not in formalised:
             lines += [f"-- slice {s.id}: no Lean module TopologyByExample.Slices.{slice_lean_name(s)}", ""]
             continue
-        lines += _render_slice(c, s)
+        if s.sparse is not None:
+            from .sparse_studies import render_check
+            lines += render_check(c, s)
+        else:
+            lines += _render_slice(c, s)
     problem_decls = [(pid, x) for pid, pr in c.open_problems.items() for x in pr.lean]
     if problem_decls:
         lines += ["/-! ## Open problems: the Lean results each problem's page relies on exist and use only the "

@@ -518,6 +518,15 @@ class Site:
         self._results: dict[str, dict[int, Any]] = {}
         for sid, s in sorted(full.slices.items()):
             report = check_slice(full, s)
+            if s.sparse is not None:
+                from ..sparse_studies import proof_problems
+                bad = proof_problems(self.all, s, self.lean_dir)
+                if bad:
+                    raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
+                if s.lean is None:
+                    ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
+                for problem in report.problems:
+                    ex.rows_expected.append((sid, "certificate", "verification", problem))
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
             views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
@@ -566,7 +575,12 @@ class Site:
                 for a in c.spaces[x].args:
                     add(a)
 
-        for b in list(sl.base_spaces) + list(sl.conditional_spaces):
+        if sl.sparse is not None:
+            from ..sparse_studies import sparse_spaces
+            seeds = sparse_spaces(c, sl)
+        else:
+            seeds = list(sl.base_spaces) + list(sl.conditional_spaces)
+        for b in seeds:
             add(b)
         return out
 
@@ -2106,7 +2120,9 @@ class Site:
             labels = {"correctness": "The correctness of the decision procedure for {}",
                       "completeness": "The completeness of the decision procedure for {}",
                       "count": "The number of combinations of {} that occur"}
-            for role in ("correctness", "completeness", "count"):
+            labels.update({"coverage": "The candidate cover of {}", "bounds": "Bounds for the number of combinations of {}"})
+            roles = ("correctness", "coverage", "bounds") if s.sparse is not None else ("correctness", "completeness", "count")
+            for role in roles:
                 name = lean.get(role)
                 if role == "count" and name is None:
                     continue
@@ -2956,7 +2972,7 @@ class Site:
     def slice_transfers(self, sid: str) -> list[Theorem]:
         s = self.c.slices[sid]
         props = set(s.properties)
-        ops = {self.c.spaces[x].operator for x in self.slice_spaces(sid) if self.c.spaces[x].operator} | {s.combine}
+        ops = {self.c.spaces[x].operator for x in self.slice_spaces(sid) if self.c.spaces[x].operator} | ({s.combine} if s.sparse is None else set())
         return [t for t in self.sorted_theorems()
                 if t.kind == "transfer" and t.operator in ops and t.properties() <= props]
 
@@ -2971,7 +2987,12 @@ class Site:
                 for a in self.c.spaces[x].args:
                     add(a)
 
-        for b in s.base_spaces:
+        if s.sparse is not None:
+            from ..sparse_studies import sparse_spaces
+            seeds = sparse_spaces(self.full, s)
+        else:
+            seeds = s.base_spaces
+        for b in seeds:
             add(b)
         return [x for x in self.space_order if x in need]
 
@@ -3060,7 +3081,8 @@ class Site:
         operation most studies use first."""
         groups: dict[str, list[str]] = {}
         for sid in self.study_order(self.c.slices):
-            groups.setdefault(self.c.slices[sid].combine, []).append(sid)
+            if self.c.slices[sid].sparse is None:
+                groups.setdefault(self.c.slices[sid].combine, []).append(sid)
         ordered = sorted(groups.items(), key=lambda kv: -len(kv[1]))
         return [{"words": self.combine_words(sids[0]), "studies": sids} for _, sids in ordered]
 
@@ -3080,7 +3102,15 @@ class Site:
         others (by the study's ``combine``), and how many are open, independent or not yet formalised."""
         st = self.studies[sid]
         occurring = st.occurring
+        s = self.full.slices[sid]
+        sparse = s.sparse
         return {
+            "sparse": sparse is not None,
+            "candidates": len(sparse.candidates) if sparse is not None else 0,
+            "outside": st.total - len(sparse.candidates) if sparse is not None else 0,
+            "coverage_verified": s.lean is not None,
+            "unresolved": sum(isinstance(r, Unresolved) for r in self._results[sid].values()),
+            "researched_open": sum(isinstance(r, Open) for r in self._results[sid].values()),
             "n": st.n, "total": st.total,
             "occurring": sum(1 for o in occurring if o.kind == "witness"),
             "occurring_expected": sum(1 for o in occurring if o.kind != "witness"),
@@ -3245,6 +3275,8 @@ class Site:
     # ----- the "decide a combination" control
 
     def decide_mode(self, sid: str) -> str:
+        if self.full.slices[sid].sparse is not None:
+            return "sparse"
         return "lookup" if self.studies[sid].n <= self.config.decide_lookup_max else "computed"
 
     def decide_model(self, sid: str, root: str, mode: str | None = None) -> dict:
@@ -3256,6 +3288,8 @@ class Site:
         (the study's page)."""
         s = self.full.slices[sid]
         st = self.studies[sid]
+        if s.sparse is not None:
+            return self.sparse_decide_model(sid, root)
         mode = mode or self.decide_mode(sid)
         idx = {p: i for i, p in enumerate(s.properties)}
         names: dict[str, str] = {}
@@ -3329,9 +3363,44 @@ class Site:
             model["answers"] = {v.row: self.decision(sid, v, model) for v in self.rows[sid]}
         return model
 
+    def sparse_decision(self, sid: str, rv: RowView, root: str) -> dict:
+        """A checked candidate outcome; unmatched candidates are not literature claims."""
+        s = self.full.slices[sid]
+        res = self._results[sid][int(rv.row[::-1], 2)]
+        kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
+        if isinstance(res, Witness):
+            text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
+        elif isinstance(res, Independent):
+            cd = Conditional(res.witness.expression, res.witness.requires, "witness" if rv.kind == "independent" else "expected",
+                             res.refutation.theorem, res.refutation.axioms, "refuted")
+            text = Markup("Independent of ZFC. ") + self.conditional_html(cd, root)
+        elif isinstance(res, Open):
+            text = Markup("Open: whether this combination occurs is {}.").format(self.link("problem", res.problem, root))
+        else:
+            text = Markup("Unresolved: no example or refutation is recorded here. Its status in the literature has not been established.")
+        if rv.kind == "expected":
+            text = self.mark_html("expected") + self.awaiting_html(rv.awaiting)
+        elif isinstance(res, (Open, Unresolved)):
+            cd = self.studies[sid].conditionals.get(rv.row)
+            if cd:
+                text += Markup(" ") + self.conditional_html(cd, root)
+        return {"kind": kind, "direction": rv.direction, "html": str(text)}
+
+    def sparse_decide_model(self, sid: str, root: str) -> dict:
+        s = self.full.slices[sid]
+        covered = s.lean is not None
+        text = (Markup("Impossible: every space has one of the candidate combinations in this study. ")
+                + self.see_lean("slice-coverage", sid, root, "Coverage proof") if covered else
+                Markup("Unresolved: the candidate cover is not yet verified."))
+        return {"mode": "sparse", "study": sid, "n": len(s.properties),
+                "answers": {v.row: self.sparse_decision(sid, v, root) for v in self.rows[sid]},
+                "outside": {"kind": "refuted" if covered else "unresolved", "html": str(text)}}
+
     def decision(self, sid: str, rv: RowView, model: dict) -> dict:
         """The package's answer for one combination, in the decide control's terms: indices into the
         model's impossible combinations, conditional implications, basic examples and problems."""
+        if model.get("mode") == "sparse":
+            return model["answers"][rv.row]
         s = self.full.slices[sid]
         r = sum(1 << i for i, b in enumerate(rv.values) if b)
         res = self._results[sid][r]

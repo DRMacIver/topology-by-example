@@ -79,6 +79,10 @@
   function entryAwaiting(e) { return e.awaiting.slice(); }
 
   function decideCombination(m, code) {
+    if (m.mode === "sparse") {
+      if (code.length !== m.n || /[^01]/.test(code)) throw new Error("Invalid study combination");
+      return Object.prototype.hasOwnProperty.call(m.answers, code) ? m.answers[code] : m.outside;
+    }
     var bits = code.split("").map(function (ch) { return ch === "1"; });
     var d = { kind: null, direction: null, imp: null, cimp: null, bases: null, cbases: null,
               problems: [], awaiting: [] };
@@ -158,6 +162,7 @@
   }
 
   function decisionHtml(m, d, code) {
+    if (m.mode === "sparse") return d.html;
     var dir = d.kind === "expected" ? d.direction : d.kind;
     var shown = d.kind !== "expected" || m.drafts;
     var out = "";

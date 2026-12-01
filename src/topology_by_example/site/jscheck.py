@@ -15,13 +15,24 @@ SITE_JS = Path(__file__).parent / "static" / "site.js"
 _HARNESS = r"""
 const { decideCombination, decisionHtml } = require(process.argv[1]);
 const html = process.argv[2] === "html";
-const models = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const input = JSON.parse(require("fs").readFileSync(0, "utf8"));
+const models = input.models;
 const out = {};
 for (const [key, m] of Object.entries(models)) {
   out[key] = {};
-  for (let r = 0; r < 2 ** m.n; r++) {
-    let code = "";
-    for (let i = 0; i < m.n; i++) code += (r >> i) & 1 ? "1" : "0";
+  let codes = input.rows && input.rows[key];
+  if (!codes && m.mode === "sparse") {
+    codes = Object.keys(m.answers);
+    for (let r = 0; r <= codes.length && r < 2 ** m.n; r++) {
+      const code = Array.from({length: m.n}, (_, i) => Math.floor(r / 2 ** i) % 2 ? "1" : "0").join("");
+      if (!(code in m.answers)) { codes = codes.concat([code]); break; }
+    }
+  }
+  if (!codes) {
+    if (m.n > 20) throw new Error("Large models require explicit query rows");
+    codes = Array.from({length: 2 ** m.n}, (_, r) => Array.from({length: m.n}, (_, i) => Math.floor(r / 2 ** i) % 2 ? "1" : "0").join(""));
+  }
+  for (const code of codes) {
     const d = decideCombination(m, code);
     out[key][code] = html ? decisionHtml(m, d, code) : d;
   }
@@ -53,14 +64,16 @@ def node() -> str | None:
     return shutil.which("node")
 
 
-def decide_in_node(models: dict[str, dict], html: bool = False) -> dict[str, dict[str, dict]]:
+def decide_in_node(models: dict[str, dict], html: bool = False, *, rows: dict[str, list[str]] | None = None) -> dict[str, dict[str, dict]]:
     """For each model (a study's computed-mode decide data, by any key), the browser's decision for
-    every combination, by its code (with ``html``, the answer the control shows for it instead)."""
+    every combination, by its code (with ``html``, the displayed answer). Sparse models
+    default to their candidates plus one complement query. ``rows`` supplies explicit
+    queries; large dense models require it rather than silently scanning the cube."""
     exe = node()
     if exe is None:
         raise RuntimeError("node is not available")
     proc = subprocess.run([exe, "-e", _HARNESS, str(SITE_JS), "html" if html else "decision"],
-                          input=json.dumps(models), capture_output=True, text=True, check=False, timeout=120)
+                          input=json.dumps({"models": models, "rows": rows}), capture_output=True, text=True, check=False, timeout=120)
     if proc.returncode != 0:
         raise RuntimeError(f"node failed: {proc.stderr}")
     return json.loads(proc.stdout)

@@ -74,18 +74,18 @@ of David R. MacIver, who reviews it and is responsible for it.
     namespace SparseStudyCertificate
     """
     s += (
-        f"def rowValue (i : Fin {m}) : Nat := "
+        f"def rowValue ({'i' if m > 1 else '_i'} : Fin {m}) : Nat := "
         + balanced(list(map(str, rows)), "i.val")
         + "\n"
     )
     s += f"def candidates (i : Fin {m}) (j : Fin {q}) : Bool := (rowValue i).testBit j.val\n"
     s += (
-        f"def projection (i : Fin {q}) : Fin {n} := "
+        f"def projection ({'i' if q > 1 else '_i'} : Fin {q}) : Fin {n} := "
         + balanced(list(map(fin, d["coordinates"])), "i.val")
         + "\n"
     )
     s += (
-        f"def clauses (i : Fin {k}) : List (Literal {n}) := "
+        f"def clauses ({'i' if k > 1 else '_i'} : Fin {k}) : List (Literal {n}) := "
         + balanced(cls, "i.val")
         + "\n"
     )
@@ -142,7 +142,7 @@ of David R. MacIver, who reviews it and is responsible for it.
     return s
 
 
-def build_certificate(variables, coordinates, clauses, origins, *, node_limit=300000):
+def build_certificate(variables, coordinates, clauses, origins, *, node_limit=300000, candidate_limit=100000):
     """Enumerate projections, then prove coverage by a finite splitting tree.
 
     DIMACS clauses are one-based; certificate coordinates are zero-based.
@@ -165,6 +165,8 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
         while solver.solve():
             model = set(solver.get_model())
             patterns.append("".join("1" if v in model else "0" for v in coords))
+            if len(patterns) > candidate_limit:
+                raise ValueError("candidate limit exceeded; projection is not sparse enough")
             solver.add_clause([-v if v in model else v for v in coords])
     patterns.sort()
     lookup = {r: i for i, r in enumerate(patterns)}
@@ -216,7 +218,7 @@ def build_certificate(variables, coordinates, clauses, origins, *, node_limit=30
     )
 
 
-def canonical_certificate(content, properties, *, node_limit=300000):
+def canonical_certificate(content, properties, *, node_limit=300000, candidate_limit=100000):
     theory = Theory(content)
     try:
         clauses, origins = [], []
@@ -239,6 +241,7 @@ def canonical_certificate(content, properties, *, node_limit=300000):
             clauses,
             origins,
             node_limit=node_limit,
+            candidate_limit=candidate_limit,
         )
     finally:
         theory.close()
@@ -265,7 +268,7 @@ def render_topology(c, d):
     s = "universe u\nopen Set Filter Topology Cardinal\n"
     s += "".join(f"-- Coordinate {i}: {v}\n" for i, v in enumerate(d["variables"]))
     s += (
-        f"def proposition (X : Type u) [TopologicalSpace X] (i : Fin {len(d['variables'])}) : Prop := "
+        f"def proposition (X : Type u) [TopologicalSpace X] ({'i' if len(d['variables']) > 1 else '_i'} : Fin {len(d['variables'])}) : Prop := "
         + balanced([f"({prop(v)})" for v in d["variables"]])
         + "\n"
     )
@@ -375,11 +378,12 @@ def main():
         help="Also prove clause validity for topological spaces",
     )
     parser.add_argument("--node-limit", type=int, default=300000)
+    parser.add_argument("--candidate-limit", type=int, default=100000)
     args = parser.parse_args()
     spec = yaml.safe_load(args.spec.read_text())
     content = load_content()
     data = canonical_certificate(
-        content, spec["properties"], node_limit=args.node_limit
+        content, spec["properties"], node_limit=args.node_limit, candidate_limit=args.candidate_limit
     )
     lean = render_complete(content, data, topology=args.topology)
     args.output.parent.mkdir(parents=True, exist_ok=True)

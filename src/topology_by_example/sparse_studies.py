@@ -1,0 +1,453 @@
+"""Sparse study records: candidate covers and explicit, rechecked witness recipes.
+
+The generated manifest is data, never proof of its own verification status. A published
+study additionally needs generated Lean assertions binding these data to its proof module.
+No operation here visits the full Boolean cube.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, fields, is_dataclass
+import hashlib
+import json
+from pathlib import Path
+from typing import Any
+
+from .mathlib_crosswalk import LEAN_DIR
+
+FORMAT = "topology-by-example.sparse-study.v1"
+LEAN_KEYS = frozenset({"module", "correctness", "coverage", "bounds"})
+DECLARATION_KEYS = frozenset({"row", "realised", "candidates", "witness_rows", "classify"})
+SOURCE_NAMES = ("CandidateCoverage.lean", "AllWitnessRows.lean", "StudyClassification.lean")
+# These fields only affect presentation or provenance, not generated proof statements.
+_PRESENTATION = frozenset({"body", "path", "name", "aliases", "references", "cross_ids", "sources",
+                          "forms", "role", "example", "example_name", "hypothesis_phrase", "order", "notes",
+                          "literature_search", "abbreviation", "negation", "consistency"})
+
+
+def _mathematical(value: Any) -> Any:
+    if is_dataclass(value):
+        return {f.name: _mathematical(getattr(value, f.name)) for f in fields(value)
+                if not f.name.startswith("_") and f.name not in _PRESENTATION}
+    if isinstance(value, dict):
+        return {str(k): _mathematical(v) for k, v in sorted(value.items())}
+    if isinstance(value, (tuple, list)):
+        return [_mathematical(v) for v in value]
+    if isinstance(value, (set, frozenset)):
+        return sorted((_mathematical(v) for v in value), key=lambda v: json.dumps(v, sort_keys=True))
+    if isinstance(value, Path):
+        return str(value)
+    return value
+
+
+def input_digest(content) -> str:
+    """Hash mathematical records, excluding prose, studies and generated artifacts.
+
+    Including property order preserves deterministic derivation preferences. Study order and
+    witness recipes are separately bound by the manifest's own digest/source generation.
+    """
+    payload = {k: _mathematical(getattr(content, k)) for k in
+               ("properties", "operators", "axioms", "spaces", "theorems", "conditions",
+                "families", "property_order", "consistency")}
+    return json_digest(payload)
+
+
+def json_digest(value) -> str:
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                     ensure_ascii=False).encode("utf-8")).hexdigest()
+
+
+def word(pattern: str) -> int:
+    """The first displayed property is bit zero, as in the dense study interface."""
+    return sum((bit == "1") << i for i, bit in enumerate(pattern))
+
+
+@dataclass(frozen=True)
+class ConditionalRecipe:
+    recipe: str
+    axioms: tuple[str, ...]
+
+
+@dataclass
+class SparseStudy:
+    path: Path
+    manifest: dict
+    conditional_recipes: tuple[ConditionalRecipe, ...] = ()
+
+    @property
+    def candidates(self) -> dict[int, str]:
+        return {word(p): p for p in self.manifest["candidate_patterns"]}
+
+    @property
+    def witnesses(self) -> dict[int, dict]:
+        return {word(w["pattern"]): w for w in self.manifest["witnesses"]}
+
+
+def load_sparse(root: Path, raw: dict, properties) -> SparseStudy:
+    """Load one generated manifest, rejecting path escapes and malformed table schemas."""
+    if not isinstance(raw, dict) or set(raw) - {"certificate", "conditional_recipes"} or "certificate" not in raw:
+        raise ValueError("'sparse' must contain certificate and optional conditional_recipes")
+    rel = raw["certificate"]
+    if not isinstance(rel, str) or not rel or Path(rel).is_absolute():
+        raise ValueError("sparse certificate must be a content-root-relative path")
+    path = (root / rel).resolve()
+    if not path.is_relative_to(root.resolve()):
+        raise ValueError("sparse certificate escapes the content root")
+    try:
+        manifest = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"cannot load sparse certificate {rel}: {exc}") from exc
+    validate_manifest(manifest, properties)
+    conditional = raw.get("conditional_recipes", [])
+    if not isinstance(conditional, list):
+        raise ValueError("sparse conditional_recipes must be a list")
+    entries = []
+    for entry in conditional:
+        if (not isinstance(entry, dict) or set(entry) != {"recipe", "axioms"}
+                or not isinstance(entry["recipe"], str) or not entry["recipe"].strip()
+                or not isinstance(entry["axioms"], list) or not entry["axioms"]
+                or any(not isinstance(a, str) or not a for a in entry["axioms"])
+                or len(set(entry["axioms"])) != len(entry["axioms"])):
+            raise ValueError("a sparse conditional recipe is {recipe: <expression>, axioms: [<literal>, ...]}")
+        entries.append(ConditionalRecipe(entry["recipe"], tuple(entry["axioms"])))
+    return SparseStudy(path, manifest, tuple(entries))
+
+
+def validate_manifest(m: dict, properties) -> None:
+    from .content import LEAN_NAME_RE
+    if not isinstance(m, dict) or m.get("format") != FORMAT:
+        raise ValueError("unrecognised sparse certificate format")
+    if m.get("properties") != list(properties) or not properties or len(set(properties)) != len(properties):
+        raise ValueError("sparse certificate property order differs from the study")
+    n = len(properties)
+    def pattern(p):
+        return isinstance(p, str) and len(p) == n and not set(p) - {"0", "1"}
+    candidates = m.get("candidate_patterns")
+    if (not isinstance(candidates, list) or not candidates or any(not pattern(p) for p in candidates)
+            or candidates != sorted(set(candidates))):
+        raise ValueError("sparse candidates must be distinct sorted bit patterns")
+    witnesses = m.get("witnesses")
+    if not isinstance(witnesses, list):
+        raise ValueError("sparse witnesses must be a list")
+    seen, indices = set(), set()
+    for w in witnesses:
+        if (not isinstance(w, dict) or set(w) != {"pattern", "recipe", "proof_index"}
+                or not pattern(w["pattern"]) or w["pattern"] not in candidates
+                or not isinstance(w["recipe"], str) or not w["recipe"].strip()
+                or type(w["proof_index"]) is not int or w["proof_index"] < 0):
+            raise ValueError("invalid sparse witness entry")
+        if w["pattern"] in seen or w["proof_index"] in indices:
+            raise ValueError("duplicate sparse witness pattern or proof index")
+        seen.add(w["pattern"])
+        indices.add(w["proof_index"])
+    if indices != set(range(len(witnesses))):
+        raise ValueError("sparse witness proof indices are not contiguous")
+    if [word(w["pattern"]) for w in witnesses] != sorted(word(w["pattern"]) for w in witnesses):
+        raise ValueError("sparse witness order differs from the Lean word table")
+    for key, expected in (("candidate_count", len(candidates)), ("witness_count", len(witnesses)),
+                          ("unresolved_candidate_count", len(candidates) - len(witnesses))):
+        if type(m.get(key)) is not int or m[key] != expected:
+            raise ValueError(f"incorrect sparse {key}")
+    for key, keys in (("lean", LEAN_KEYS), ("declarations", DECLARATION_KEYS)):
+        obj = m.get(key)
+        if (not isinstance(obj, dict) or set(obj) != keys
+                or any(not isinstance(v, str) or not LEAN_NAME_RE.fullmatch(v) for v in obj.values())):
+            raise ValueError(f"sparse certificate has invalid {key} declarations")
+    prefix = m.get("module_prefix")
+    if not isinstance(prefix, str) or not LEAN_NAME_RE.fullmatch(prefix):
+        raise ValueError("sparse certificate needs a stable module_prefix")
+    if m["lean"]["module"] != prefix + ".StudyClassification":
+        raise ValueError("sparse classification module differs from module_prefix")
+    digest = m.get("input_sha256")
+    if not isinstance(digest, str) or len(digest) != 64 or set(digest) - set("0123456789abcdef"):
+        raise ValueError("sparse certificate needs a canonical input digest")
+    hashes = m.get("source_sha256")
+    if (not isinstance(hashes, dict) or set(hashes) != set(SOURCE_NAMES)
+            or any(not isinstance(h, str) or len(h) != 64 or set(h) - set("0123456789abcdef")
+                   for h in hashes.values())):
+        raise ValueError("sparse certificate needs exact generated-source digests")
+
+
+def proof_problems(c, s, lean_dir: Path | None = None) -> list[str]:
+    """Check freshness and the proof interface, never trusting a manifest status string."""
+    data = s.sparse.manifest
+    problems = []
+    if input_digest(c) != data["input_sha256"]:
+        problems.append("sparse certificate has stale canonical mathematical inputs")
+    if s.lean is not None:
+        from .content import lean_module_problems
+        problems += lean_module_problems("sparse study", s.lean["module"], lean_dir or LEAN_DIR)
+        if s.lean != data["lean"]:
+            problems.append("sparse Lean interface differs from generated certificate")
+        root = (lean_dir or LEAN_DIR).joinpath(*data["module_prefix"].split("."))
+        for name, expected in data["source_sha256"].items():
+            path = root / name
+            if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:
+                problems.append(f"sparse generated source missing or stale: {data['module_prefix']}.{Path(name).stem}")
+    return problems
+
+
+def recipe_pattern(c, properties, recipe: str, axioms=()) -> tuple[int, Any]:
+    from .content import parse_expr, evaluate, consistency_covered
+    from .recipe_validation import validate_recipe
+    expression = parse_expr(recipe)
+    validate_recipe(c, expression, axioms)
+    if not consistency_covered(c, axioms):
+        raise ValueError("recipe axioms have no recorded joint consistency")
+    row = evaluate(c, expression, tuple(axioms))
+    if row.contradictions:
+        raise ValueError("contradictory sparse witness recipe")
+    values = [row.derivations.get(p) for p in properties]
+    if any(d is None or d.status != "lean" for d in values):
+        raise ValueError("sparse witness recipe has an unverified or unknown property")
+    return sum(bool(d.value) << i for i, d in enumerate(values)), expression
+
+
+def conditional_witnesses(c, s) -> dict[int, list]:
+    from .slices import Witness
+    out = {}
+    for entry in s.sparse.conditional_recipes:
+        row, expression = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+        out.setdefault(row, []).append(Witness(expression, entry.axioms))
+    return out
+
+
+def decide_sparse(c, s, row, *, checked=False, candidates=None, witnesses=None, conditional=None):
+    from .slices import Refuted, Witness, Independent, Open, Unresolved, row_problems, study_clauses, violates
+    if not 0 <= row < (1 << len(s.properties)):
+        raise ValueError("row is outside the study's Boolean cube")
+    sp = s.sparse
+    if not checked:
+        problems = proof_problems(c, s)
+        if problems:
+            raise ValueError("; ".join(problems))
+    candidates = sp.candidates if candidates is None else candidates
+    witnesses = sp.witnesses if witnesses is None else witnesses
+    if row not in candidates:
+        return (Refuted(sp.manifest["lean"]["coverage"], certificate=s.id) if s.lean is not None else
+                Unresolved("candidate coverage is not yet formalised"))
+    witness = witnesses.get(row)
+    if witness is not None:
+        from .content import parse_expr
+        if not checked and recipe_pattern(c, s.properties, witness["recipe"])[0] != row:
+            raise ValueError("sparse witness pattern does not match its recipe")
+        return Witness(parse_expr(witness["recipe"]))
+    conditional = (conditional_witnesses(c, s) if conditional is None else conditional).get(row, [])
+    refutations = [t for t in study_clauses(c, s, zfc=False) if t.status == "lean" and violates(t, s, row)]
+    if conditional and refutations:
+        from .content import consistency_covered
+        t = min(refutations, key=lambda t: (len(t.forbidden()), t.id))
+        if consistency_covered(c, t.axioms):
+            return Independent(conditional[0], Refuted(t.id, t.axioms))
+    questions = row_problems(c, s, row)
+    return Open(questions[0][0]) if questions else Unresolved("candidate has no recorded unconditional witness or researched question")
+
+
+def check_sparse(c, s):
+    from .slices import SliceReport, Unresolved, Refuted
+    problems = proof_problems(c, s)
+    rep = SliceReport(s.id, {}, problems)
+    candidates, witnesses = s.sparse.candidates, s.sparse.witnesses
+    if s.lean is None and not s.in_progress:
+        problems.append("sparse candidate coverage is not yet formalised")
+    for row, witness in witnesses.items():
+        try:
+            actual, _ = recipe_pattern(c, s.properties, witness["recipe"])
+            if actual != row:
+                raise ValueError("sparse witness pattern does not match its recipe")
+        except (ValueError, KeyError) as exc:
+            problems.append(f"{witness['pattern']}: {exc}")
+    try:
+        conditional = conditional_witnesses(c, s)
+        if set(conditional) - set(candidates):
+            problems.append("conditional witness lies outside the candidate cover")
+    except (ValueError, KeyError) as exc:
+        problems.append(f"conditional sparse witness: {exc}")
+        conditional = {}
+    for row, pattern in candidates.items():
+        try:
+            result = decide_sparse(c, s, row, checked=True, candidates=candidates, witnesses=witnesses, conditional=conditional)
+        except (ValueError, KeyError) as exc:
+            problems.append(f"{pattern}: {exc}")
+            continue
+        rep.results[row] = result
+        if isinstance(result, Unresolved) and not s.in_progress:
+            problems.append(f"{pattern}: {result.reason}")
+        if isinstance(result, Refuted):
+            problems.append(f"{pattern}: candidate is unexpectedly refuted")
+    from .slices import Open, _open_problems
+    problems += _open_problems(c, s, rep, {r for r, x in rep.results.items() if isinstance(x, Open)})
+    # The whole cube is covered symbolically by the Lean coverage theorem; only the
+    # sparse candidates are stored. Derived counts must include its complement.
+    rep.notes.append(f"sparse: {len(candidates)} candidates; {(1 << len(s.properties)) - len(candidates)} outside the cover")
+    return rep
+
+
+def sparse_spaces(c, s) -> list[str]:
+    from .content import parse_expr, expr_spaces
+    recipes = [w["recipe"] for w in s.sparse.manifest["witnesses"]]
+    recipes += [w.recipe for w in s.sparse.conditional_recipes]
+    return list(dict.fromkeys(x for recipe in recipes for x in sorted(expr_spaces(parse_expr(recipe)))))
+
+
+def sparse_status(c, s, report) -> dict:
+    from .slices import Open
+    kinds = {k: sum(r.kind == k for r in report.results.values())
+             for k in ("witness", "refuted", "independent", "open", "unresolved")}
+    total, candidates = 1 << len(s.properties), len(s.sparse.candidates)
+    kinds["refuted" if s.lean is not None else "unresolved"] += total - candidates
+    return {"slice": s.id, "name": s.name, "mode": "sparse", "in_progress": s.in_progress,
+            "properties": list(s.properties), "spaces": sparse_spaces(c, s),
+            "rows": {"total": total, "candidates": candidates, **kinds},
+            "realised": {"min": kinds["witness"], "max": candidates},
+            "check": {"ok": report.ok, "problems": report.problems, "notes": report.notes},
+            "algorithm": {"status": "lean" if s.lean is not None else "not formalised", **(s.lean or {})},
+            "open_problems": sorted({r.problem for r in report.results.values() if isinstance(r, Open)}),
+            "conditional_witnesses": [{"row": s.sparse.candidates[r], "recipe": e.recipe,
+                                        "axioms": list(e.axioms)}
+                                       for e in s.sparse.conditional_recipes
+                                       for r, _ in [recipe_pattern(c, s.properties, e.recipe, e.axioms)]
+                                       if r in s.sparse.candidates]}
+
+
+def source_crosscheck(c, s, refs, *, limit=100000) -> list[dict]:
+    """Compare sparse candidate sets using SAT projection, without dense clause minimisation.
+
+    Source claims are compared, never used as canonical refutations. A projection cap
+    fails explicitly rather than silently treating a partial source enumeration as complete.
+    """
+    from .enumerate import Theory
+    from .pibase import Atom
+    from .slices import row_str
+    def diff(kind, ours, theirs):
+        return {"slice": s.id, "source": "pi-base", "kind": kind, "subject": s.id,
+                "ours": ours, "theirs": theirs}
+    literals = [c.properties[p].pibase_literal for p in s.properties]
+    if any(x is None for x in literals):
+        return [diff("columns", "all properties", "some property has no pi-base cross-id")]
+    theory = Theory(refs.pibase.theorem_list())
+    try:
+        coords = [theory.lit(Atom(p, v)) for p, v in literals]
+        for v in coords:
+            theory.solver.add_clause([v, -v])
+        theirs = set()
+        while theory.solver.solve(assumptions=theory.selectors):
+            model = set(theory.solver.get_model())
+            row = sum((v in model) << i for i, v in enumerate(coords))
+            theirs.add(row)
+            if len(theirs) > limit:
+                raise ValueError("sparse pi-Base projection limit exceeded; comparison is incomplete")
+            theory.solver.add_clause([-v if v in model else v for v in coords])
+        ours = set(s.sparse.candidates)
+        if ours == theirs:
+            return []
+        n = len(s.properties)
+        return [diff("consistent-rows", [row_str(r, n) for r in sorted(ours - theirs)],
+                     [row_str(r, n) for r in sorted(theirs - ours)])]
+    finally:
+        theory.solver.delete()
+
+
+def register_recipe(content, expression):
+    """Add anonymous recipe nodes to this scratch Content only."""
+    from .content import Space, expr_str
+    if isinstance(expression, str):
+        return expression
+    sid = expr_str(expression)
+    if sid in content.spaces:
+        return sid
+    op, args = expression
+    names = tuple(register_recipe(content, arg) for arg in args)
+    typ = content.operators[op].lean
+    if typ is None:
+        raise ValueError(f"operator lacks a Lean type: {op}")
+    for i, name in enumerate(names, 1):
+        space = content.spaces[name]
+        if space.lean is None:
+            raise ValueError(f"space lacks a Lean type: {name}")
+        typ = typ.replace("{arg" + str(i) + "}", "(" + space.lean["type"] + ")")
+    content.spaces[sid] = Space(
+        sid, sid, (), {}, op, names, (), {"type": typ}, "", Path("/tmp/study-witness")
+    )
+    return sid
+
+
+def recipe_type(content, expression):
+    """Expand the carrier type without registering scratch nodes."""
+    if isinstance(expression, str):
+        space = content.spaces[expression]
+        if space.lean is None:
+            raise ValueError(f"space lacks a Lean type: {expression}")
+        return space.lean["type"]
+    op, args = expression
+    typ = content.operators[op].lean
+    if typ is None:
+        raise ValueError(f"operator lacks a Lean type: {op}")
+    for i, arg in enumerate(args, 1):
+        typ = typ.replace("{arg" + str(i) + "}", "(" + recipe_type(content, arg) + ")")
+    return typ
+
+
+
+def render_check(c, s) -> list[str]:
+    """Bind the generated sparse interface to the current record, with no cube scan.
+
+    These kernel-checked equalities, not the manifest's status or claimed digests,
+    establish that the compiled cover and witnesses describe this exact study.
+    """
+    from copy import deepcopy
+    from .content import parse_expr
+    from .content_lean import _expr, _lit, axiom_statement
+    from .conditional_lean import ConditionalProof, render_rules
+    m = s.sparse.manifest
+    n, k, w = len(s.properties), m['candidate_count'], m['witness_count']
+    d, proof = m['declarations'], s.lean
+    lines = ['', f'/-! Sparse study {s.id}: exact properties, tables and witness carriers. -/',
+             f'namespace «sparse.{s.id}»', 'open Set Filter Topology Cardinal', '']
+    lines += [f'example : Fin {k} → Fin {n} → Bool := {d["candidates"]}',
+              f'example : Fin {w} → Fin {n} → Bool := {d["witness_rows"]}',
+              f'example : (Fin {n} → Bool) → TopologyByExample.Slices.Sparse.Outcome {w} {k} := {d["classify"]}']
+    for i, pid in enumerate(s.properties):
+        lines += [f'example (X : Type u) [TopologicalSpace X] :',
+                  f'    {d["row"]} X ⟨{i}, by decide⟩ =',
+                  f'      @decide ({_expr(c, pid, "X")}) (Classical.propDecidable _) := rfl']
+    lines += [f'example : {d["realised"]} =',
+              f'    {{r : Fin {n} → Bool | ∃ X : Type, ∃ t : TopologicalSpace X, @{d["row"]} X t = r}} := rfl']
+    for i, pattern in enumerate(m['candidate_patterns']):
+        lines += [f'example : {d["candidates"]} ⟨{i}, by decide⟩ =',
+                  f'    (fun j : Fin {n} ↦ ({word(pattern)} : Nat).testBit j.val) := rfl']
+    for i, entry in enumerate(m['witnesses']):
+        encoded = f'(fun j : Fin {n} ↦ ({word(entry["pattern"])} : Nat).testBit j.val)'
+        typ = recipe_type(c, parse_expr(entry['recipe']))
+        decl = m['module_prefix'] + '.Witnesses.realises' + str(entry['proof_index'])
+        lines += [f'example : {d["witness_rows"]} ⟨{i}, by decide⟩ = {encoded} := rfl',
+                  f'example : {d["row"]} ({typ}) = {encoded} := {decl}',
+                  f'assert_standard_axioms {decl}']
+    lines += [f'example (r : Fin {n} → Bool) : {d["classify"]} r =',
+              f'    TopologyByExample.Slices.Sparse.classify {d["witness_rows"]} {d["candidates"]} r := rfl',
+              f'example (r : Fin {n} → Bool) :',
+              f'    TopologyByExample.Slices.Sparse.Outcome.Correct {d["realised"]}',
+              f'      {d["witness_rows"]} {d["candidates"]} r ({d["classify"]} r) := {proof["correctness"]} r',
+              f'example (X : Type u) [TopologicalSpace X] :',
+              f'    ∃ i, {d["row"]} X = {d["candidates"]} i := {proof["coverage"]} X',
+              f'example : {d["realised"]}.ncard ∈ Set.Icc {w} {k} := {proof["bounds"]}']
+    lines += [f'assert_standard_axioms {proof[key]}' for key in ('correctness', 'coverage', 'bounds')]
+    scratch = deepcopy(c)
+    conditional, rules = [], set()
+    for i, entry in enumerate(s.sparse.conditional_recipes):
+        row, expr = recipe_pattern(c, s.properties, entry.recipe, entry.axioms)
+        sid = register_recipe(scratch, expr)
+        typ = scratch.spaces[sid].lean['type']
+        pr = ConditionalProof(scratch, entry.axioms)
+        names = [pr.prove(sid, pid) for pid in s.properties]
+        rules.update(pr.rules)
+        hyps = ' '.join(f'(branchAxiom{j} : {axiom_statement(c, a)})' for j, a in enumerate(entry.axioms, 1))
+        terms = [_lit(c, pid, bool(row & (1 << j)), typ) for j, pid in enumerate(s.properties)]
+        conjunction = ' ∧ '.join('(' + t + ')' for t in terms)
+        result = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
+        conditional += ['set_option maxHeartbeats 800000 in', 'set_option linter.unusedTactic false in',
+                        'set_option linter.unusedVariables false in',
+                        f'theorem conditionalWitness{i} {hyps} : {conjunction} := by']
+        conditional += ['  ' + line for block in pr.lines for line in block.splitlines()]
+        conditional += [f'  exact {result}', f'assert_standard_axioms conditionalWitness{i}', '']
+    lines += render_rules(scratch, rules) + conditional
+    return lines + [f'end «sparse.{s.id}»', '']

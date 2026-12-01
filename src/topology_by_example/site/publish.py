@@ -208,6 +208,10 @@ def witness_awaiting(full: Content, listed: set[str], e: Expr, axioms=()) -> lis
 
 def _unformalised(full: Content, ref: Refuted) -> list[tuple[str, str]]:
     """The theorems of a refutation (one, or the steps of a chain) not yet in Lean."""
+    if ref.certificate is not None:
+        s = full.slices[ref.certificate]
+        from ..sparse_studies import proof_problems
+        return [] if s.lean is not None and not proof_problems(full, s) else [("slice", s.id)]
     return [("theorem", t) for t in ref.theorems if full.theorems[t].status != "lean"]
 
 
@@ -223,11 +227,11 @@ def classify_row(full: Content, pub: Content, listed: set[str], props, row: str,
             return RowClass("witness")
         return RowClass("expected", "witness", witness_awaiting(full, listed, res.expression, res.requires))
     if isinstance(res, Independent):
-        ok_w = witness_verified(pub, listed, props, row, res.witness.expression)
+        ok_w = witness_verified(pub, listed, props, row, res.witness.expression, res.witness.requires)
         missing = _unformalised(full, res.refutation)
         if ok_w and not missing:
             return RowClass("independent")
-        aw = [] if ok_w else witness_awaiting(full, listed, res.witness.expression)
+        aw = [] if ok_w else witness_awaiting(full, listed, res.witness.expression, res.witness.requires)
         aw += missing
         return RowClass("expected", "independent", aw)
     assert isinstance(res, (Open, Unresolved))

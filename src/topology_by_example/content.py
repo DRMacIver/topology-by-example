@@ -139,7 +139,7 @@ THEOREM_KEYS = frozenset(
 )
 THEOREM_XIDS = frozenset({"pi-base", "mathlib"})
 SLICE_KEYS = frozenset({"name", "properties", "base_spaces", "top_space", "lean", "lean_name", "in_progress",
-                        "order", "references", "chains", "conditional_spaces", "conditional", "combine"})
+                        "order", "references", "chains", "conditional_spaces", "conditional", "combine", "sparse"})
 #: How a study's witnesses combine its basic examples (a slice's ``combine``, default ``sum``): the
 #: operator id of the nodes of its witness expressions. Every property of a ``sum`` study holds of a
 #: disjoint sum exactly when it holds of both summands; every property of a ``product`` study holds
@@ -732,7 +732,7 @@ class Slice:
     name: str
     properties: tuple[str, ...]
     base_spaces: tuple[str, ...]
-    top_space: str
+    top_space: str | None
     body: str
     path: Path
     #: ``{module, correctness, completeness}``: the Lean declarations proving the slice's
@@ -756,6 +756,8 @@ class Slice:
     conditional: tuple[ConditionalResult, ...] = ()
     #: how witnesses combine the basic examples: ``sum`` or ``product`` (SLICE_COMBINES)
     combine: str = "sum"
+    #: A generated candidate/witness certificate, without any closure assumption.
+    sparse: Any = None
 
 
 @dataclass(frozen=True)
@@ -1268,12 +1270,26 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
 
     def sl(sid, meta, body, path):
         _check_keys(meta, SLICE_KEYS)
+        sparse = None
+        if "sparse" in meta:
+            from .sparse_studies import load_sparse
+            dense_fields = {"base_spaces", "top_space", "combine", "chains", "conditional_spaces", "conditional"}
+            if dense_fields & set(meta):
+                raise _Bad("a sparse study cannot specify dense algorithm fields: " + ", ".join(sorted(dense_fields & set(meta))))
+            try:
+                sparse = load_sparse(root, meta["sparse"], _str_list(meta, "properties"))
+            except ValueError as exc:
+                raise _Bad(str(exc)) from exc
         lean = meta.get("lean")
         if lean is not None:
-            if (not isinstance(lean, dict) or not SLICE_LEAN_KEYS <= set(lean)
-                    or set(lean) - SLICE_LEAN_KEYS - SLICE_LEAN_OPTIONAL_KEYS
+            from .sparse_studies import LEAN_KEYS as SPARSE_LEAN_KEYS
+            required = SPARSE_LEAN_KEYS if sparse is not None else SLICE_LEAN_KEYS
+            optional = frozenset() if sparse is not None else SLICE_LEAN_OPTIONAL_KEYS
+            if (not isinstance(lean, dict) or not required <= set(lean)
+                    or set(lean) - required - optional
                     or not all(isinstance(v, str) and LEAN_NAME_RE.match(v) for v in lean.values())):
-                raise _Bad("'lean' must be null or {module: <module>, correctness: <declaration>, "
+                raise _Bad("sparse 'lean' must name module, correctness, coverage and bounds" if sparse is not None else
+                           "'lean' must be null or {module: <module>, correctness: <declaration>, "
                            "completeness: <declaration>, count?: <declaration>}, each a Lean name")
         conditional = []
         raw_cond = meta.get("conditional") or []
@@ -1318,9 +1334,9 @@ def load_content(root: Path | str = CONTENT_DIR) -> Content:
                 isinstance(ch, list) and ch and all(isinstance(x, str) and x for x in ch) for ch in raw_chains):
             raise _Bad("'chains' must be a list of chains, each a non-empty list of theorem ids")
         c.slices[sid] = Slice(sid, _str(meta, "name"), _str_list(meta, "properties"), _str_list(meta, "base_spaces"),
-                              _str(meta, "top_space"), body, path, lean, _references(meta), lean_name, in_progress,
+                              _str(meta, "top_space", required=sparse is None), body, path, lean, _references(meta), lean_name, in_progress,
                               order, tuple(tuple(ch) for ch in raw_chains), _str_list(meta, "conditional_spaces"),
-                              tuple(conditional), combine)
+                              tuple(conditional), combine, sparse)
 
     def prob(pid, meta, body, path):
         _check_keys(meta, PROBLEM_KEYS)
@@ -3060,6 +3076,18 @@ def validate_content(c: Content, refs: References | None = None) -> list[str]:
                 problems.append(f"{where}: {pid!r} is a secondary property; a slice lists only main properties")
         if len(set(s.properties)) != len(s.properties):
             problems.append(f"{where}: repeated property")
+        if s.sparse is not None:
+            from .sparse_studies import proof_problems
+            problems += [f"{where}: {p}" for p in proof_problems(c, s)]
+            for entry in s.sparse.conditional_recipes:
+                _axiom_refs(c, entry.axioms, where, problems)
+                if not consistency_covered(c, entry.axioms):
+                    problems.append(f"{where}: conditional recipe axioms have no recorded joint consistency")
+                for a in entry.axioms:
+                    ax = c.axioms.get(a.lstrip("~"))
+                    if ax is not None and ax.lean is None:
+                        problems.append(f"{where}: conditional recipe axiom {a!r} has no Lean statement")
+            continue
         for b in s.base_spaces + (s.top_space,):
             if b not in c.spaces:
                 problems.append(f"{where}: unknown space {b!r}")
@@ -3482,6 +3510,7 @@ def axiom_negations_used(c: Content) -> set[str]:
     lits += [a for sp in c.spaces.values() for r in sp.results.values() for a in r.axioms]
     lits += [a for f in c.families.values() for r in f.results.values() for a in r.axioms]
     lits += [a for s in c.slices.values() for cr in s.conditional for a in cr.axioms]
+    lits += [a for s in c.slices.values() if s.sparse is not None for cr in s.sparse.conditional_recipes for a in cr.axioms]
     return {a[1:] for a in lits if a.startswith("~")}
 
 
@@ -3498,7 +3527,7 @@ def axiom_uses(c: Content, aid: str) -> dict[str, list]:
                          if any(mentions(cs.axioms) for cs in v.cases)),
         "results": sorted((s, r) for s, sp in c.spaces.items() for r, x in sp.results.items() if mentions(x.axioms)),
         "problems": sorted(p for p, pr in c.open_problems.items() if mentions(pr.axioms)),
-        "slices": sorted(x for x, s in c.slices.items() if any(mentions(cr.axioms) for cr in s.conditional)),
+        "slices": sorted(x for x, s in c.slices.items() if any(mentions(cr.axioms) for cr in (*s.conditional, *(s.sparse.conditional_recipes if s.sparse is not None else ())))),
     }
 
 

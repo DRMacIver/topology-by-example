@@ -23,6 +23,9 @@
 
 {# The numbers that summarise a study. #}
 {% macro study_summary(sid) %}
+{% if site.c.slices[sid].sparse %}
+{{ sparse_summary(sid) }}
+{% else %}
 {% set ss = site.study_summary(sid) %}
 {% set cw = site.combine_words(sid) %}
 <dl class="summary">
@@ -32,12 +35,16 @@
   {% if ss.open %}<div><dt>Open</dt><dd><strong>{{ ss.open }}</strong> combination{{ "s" if ss.open != 1 }}</dd></div>{% endif %}
   {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd><strong>{{ ss.independent }}</strong> combination{{ "s" if ss.independent != 1 }}</dd></div>{% endif %}
 </dl>
+{% endif %}
 {% endmacro %}
 
 {# A study's combinations: the minimal impossible combinations (after the diagram of
    ``hierarchy``), the decide control, the combinations that occur, and those whose status is
    open or independent of ZFC. ``h`` is the heading level of its sections. #}
 {% macro study(sid, h=2) %}
+{% if site.c.slices[sid].sparse %}
+{{ sparse_study(sid, h) }}
+{% else %}
 {% set s = site.c.slices[sid] %}
 {% set st = site.studies[sid] %}
 {% set ss = site.study_summary(sid) %}
@@ -117,6 +124,7 @@
 
   {{ conditional(sid, h) }}
 </div>
+{% endif %}
 {% endmacro %}
 
 {# One combination that occurs, with its example. #}
@@ -209,6 +217,10 @@
 
 {# The decision procedure behind a study's lists: what is proved about it, with its Lean theorems. #}
 {% macro algorithm(sid) %}
+{% if site.c.slices[sid].sparse %}
+{% set ss = site.study_summary(sid) %}
+{% if ss.coverage_verified %}Every space has one of the {{ ss.candidates }} candidate combinations. The {{ ss.occurring }} displayed examples give a lower bound; hence between {{ ss.occurring }} and {{ ss.candidates }} combinations occur. {{ site.see_lean("slice-correctness", sid, root, "Classification") }} · {{ site.see_lean("slice-coverage", sid, root, "Coverage") }} · {{ site.see_lean("slice-bounds", sid, root, "Bounds") }}.{% else %}The candidate cover has not yet been verified.{% endif %}
+{% else %}
 {% set ss = site.study_summary(sid) %}
 {% if site.slice_algorithm(sid) %}
 {% if ss.open %}
@@ -223,6 +235,7 @@ combination of the properties is realised by some space exactly when it contains
 {% if site.lean_href("slice-correctness", sid, root) %}<span class="see-lean-group">See it in Lean: {{ site.see_lean("slice-correctness", sid, root, "correctness") }} · {{ site.see_lean("slice-completeness", sid, root, "completeness") }}{% if site.lean_href("slice-count", sid, root) %} · {{ site.see_lean("slice-count", sid, root, "the count") }}{% endif %}</span>{% endif %}
 {% else %}
 Each answer is checked individually; the decision procedure as a whole is not yet proved correct.
+{% endif %}
 {% endif %}
 {% endmacro %}
 
@@ -326,7 +339,7 @@ Each answer is checked individually; the decision procedure as a whole is not ye
 {% endmacro %}
 
 {# A study in one line: how many of its combinations occur, and how many are open or independent. #}
-{% macro study_line(sid) %}{% set ss = site.study_summary(sid) %}{{ ss.n }} properties: {{ ss.occurring }} of the {{ ss.total }} combinations occur{% if ss.occurring_expected %} (and {{ ss.occurring_expected }} expected, not yet formalised){% endif %}{% if ss.independent %}, {{ ss.independent }} {{ "is" if ss.independent == 1 else "are" }} independent of ZFC{% endif %}{% if ss.open %}, {{ ss.open }} {{ "is" if ss.open == 1 else "are" }} open{% endif %}, and the other {{ ss.total - ss.occurring_all - ss.open - ss.independent }} are impossible.{% endmacro %}
+{% macro study_line(sid) %}{% set ss = site.study_summary(sid) %}{% if ss.sparse %}{{ ss.n }} properties: {{ ss.occurring }} combinations witnessed among {{ ss.candidates }} candidates{% if ss.coverage_verified %}; every other combination is impossible{% else %}; coverage awaits verification{% endif %}.{% if ss.open %} {{ ss.researched_open }} researched open and {{ ss.unresolved }} unresolved combinations.{% endif %}{% else %}{{ ss.n }} properties: {{ ss.occurring }} of the {{ ss.total }} combinations occur{% if ss.occurring_expected %} (and {{ ss.occurring_expected }} expected, not yet formalised){% endif %}{% if ss.independent %}, {{ ss.independent }} {{ "is" if ss.independent == 1 else "are" }} independent of ZFC{% endif %}{% if ss.open %}, {{ ss.open }} {{ "is" if ss.open == 1 else "are" }} open{% endif %}, and the other {{ ss.total - ss.occurring_all - ss.open - ss.independent }} are impossible.{% endif %}{% endmacro %}
 
 {# Links to the previous and next pages of a listing in its order: ``pair`` is (previous id or
    none, next id or none). #}
@@ -411,4 +424,45 @@ Each answer is checked individually; the decision procedure as a whole is not ye
   </ul>
   {% endif %}
 </section>
+{% endmacro %}
+
+
+{% macro sparse_summary(sid) %}
+{% set ss = site.study_summary(sid) %}
+<dl class="summary">
+  <div><dt>Combinations witnessed</dt><dd><strong>{{ ss.occurring }}</strong></dd></div>
+  <div><dt>Candidate combinations</dt><dd><strong>{{ ss.candidates }}</strong> <span class="of">of {{ ss.total }}</span></dd></div>
+  <div><dt>Outside the candidate cover</dt><dd><strong>{{ ss.outside }}</strong>{% if not ss.coverage_verified %} (coverage not yet verified){% endif %}</dd></div>
+  {% if ss.researched_open %}<div><dt>Researched open combinations</dt><dd>{{ ss.researched_open }}</dd></div>{% endif %}
+  {% if ss.unresolved %}<div><dt>Unresolved combinations</dt><dd>{{ ss.unresolved }}</dd></div>{% endif %}
+  {% if ss.independent %}<div><dt>Independent of ZFC</dt><dd>{{ ss.independent }}</dd></div>{% endif %}
+</dl>
+{% endmacro %}
+
+{% macro sparse_study(sid, h=2) %}
+{% set s = site.c.slices[sid] %}{% set st = site.studies[sid] %}{% set ss = site.study_summary(sid) %}{% set hx = "h" ~ h %}
+<div class="study sparse-study" data-study="{{ sid }}">
+  <section aria-labelledby="imp-{{ sid }}">
+    <{{ hx }} id="imp-{{ sid }}">The candidate cover</{{ hx }}>
+    {% if ss.coverage_verified %}<p>Every space has one of {{ ss.candidates }} combinations. This rules out the other {{ ss.outside }} assignments of the {{ ss.n }} properties. Membership in the candidate cover alone does not show that a combination occurs.</p>{% else %}<p>The proposed cover has {{ ss.candidates }} combinations; it has not yet been verified.</p>{% endif %}
+  </section>
+  <section class="decide js-only" aria-labelledby="decide-{{ sid }}">
+    <{{ hx }} id="decide-{{ sid }}">Decide a combination</{{ hx }}>
+    <p>Choose the properties to look up an example, a refutation, or what remains unresolved.</p>
+    <div class="toggles">{% for p in s.properties %}<label class="toggle"><input type="checkbox" data-index="{{ loop.index0 }}" checked> <span class="toggle-name">{{ site.name("property", p) }}</span> <span class="toggle-state" aria-hidden="true">yes</span></label>{% endfor %}</div>
+    <div class="decide-out" aria-live="polite"></div>
+    <script type="application/json" class="decide-data">{{ site.decide_model(sid, root)|json_script }}</script>
+  </section>
+  <section class="occurring" aria-labelledby="occ-{{ sid }}">
+    <{{ hx }} id="occ-{{ sid }}">The {{ ss.occurring_all }} combinations with examples</{{ hx }}>
+    <p>Each example has exactly the indicated properties.</p>
+    <form class="filters js-only" aria-label="Filter the combinations that occur"><fieldset class="f-props"><legend>Fix properties</legend>{% for p in s.properties %}<label><span>{{ site.name("property", p) }}</span><select data-index="{{ loop.index0 }}"><option value="">either</option><option value="1">has</option><option value="0">lacks</option></select></label>{% endfor %}</fieldset><p class="count" aria-live="polite"></p></form>
+    <ul class="occ-list">{% for o in st.occurring %}{{ occurrence(sid, o) }}{% endfor %}</ul>
+  </section>
+  {% if st.independent %}<section aria-labelledby="ind-{{ sid }}"><{{ hx }} id="ind-{{ sid }}">Combinations independent of ZFC</{{ hx }}><ul>{% for rv in st.independent %}<li id="i-{{ sid }}-{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></li>{% endfor %}</ul></section>{% endif %}
+  {% if st.open %}<section class="open-combos" aria-labelledby="open-{{ sid }}"><{{ hx }} id="open-{{ sid }}">Open questions and unresolved combinations</{{ hx }}>
+    <p>Researched open questions link to their problem pages. An unresolved combination without such a link records a gap here; it makes no claim about what is known in the literature.</p>
+    <ul class="open-list">{% for g in st.open %}<li id="o-{{ sid }}-{{ g.key }}">{% for rv in g.rows %}<div class="open-row" data-combo="{{ rv.row }}">{{ site.values_html(sid, rv.values) }}<p>{{ Markup(site.sparse_decision(sid, rv, root).html) }}</p></div>{% endfor %}</li>{% endfor %}</ul>
+  </section>{% endif %}
+</div>
 {% endmacro %}

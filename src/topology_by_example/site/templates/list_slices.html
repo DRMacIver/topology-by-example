@@ -3,7 +3,7 @@
 {% block title %}Studies{% endblock %}
 {% block main %}
 <h1>Studies</h1>
-<p>A study takes a few properties and settles every combination of them: for each way of choosing which of the properties a space has, either a space with exactly that combination or a theorem showing that no space has it. Each study’s page lets you look up a combination, and lists the combinations that occur, each with an example, and the impossible ones, each with the theorem that rules it out.</p>
+<p>A study investigates combinations of a fixed list of properties: for each way of choosing which of the properties a space has, it seeks a space with exactly that combination or a theorem showing that no space has it. Remaining questions are stated explicitly. Each study’s page lets you look up a combination, and lists the combinations that occur, each with an example, and the impossible ones, each with the theorem that rules it out.</p>
 <ol class="study-overview">
 {% for sid in site.study_order(site.c.slices) %}{% set s = site.c.slices[sid] %}
   <li class="study-card" id="study-{{ sid }}">

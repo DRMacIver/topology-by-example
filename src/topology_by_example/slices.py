@@ -249,11 +249,13 @@ class Refuted:
     theorem: str
     axioms: tuple[str, ...] = ()
     kind: str = "refuted"
+    #: A sparse coverage theorem, rather than a content implication/chain.
+    certificate: str | None = None
 
     @property
     def theorems(self) -> tuple[str, ...]:
         """The theorems of the clause, in order (one, or the steps of a chain)."""
-        return tuple(self.theorem.split("--"))
+        return () if self.certificate is not None else tuple(self.theorem.split("--"))
 
 
 @dataclass(frozen=True)
@@ -313,6 +315,9 @@ def witness_of(s: Slice, spaces: Sequence[str]) -> Expr:
 
 
 def decide(c: Content, s: Slice, row: int) -> Result:
+    if s.sparse is not None:
+        from .sparse_studies import decide_sparse
+        return decide_sparse(c, s, row)
     n = len(s.properties)
     top = (1 << n) - 1
     t = _minimal(x for x in study_clauses(c, s) if violates(x, s, row))
@@ -456,6 +461,11 @@ def conditional_results(c: Content, s: Slice, row: int) -> tuple[Witness | None,
     ``requires`` is that literal.
     Of several such literals the weakest is preferred (one that no other found literal implies),
     then the problem's order."""
+    if s.sparse is not None:
+        from .sparse_studies import conditional_witnesses
+        witnesses = conditional_witnesses(c, s).get(row, [])
+        t = _minimal(x for x in study_clauses(c, s, zfc=False) if x.status == "lean" and violates(x, s, row))
+        return (witnesses[0] if witnesses else None), (Refuted(t.id, t.axioms) if t is not None else None)
     w = sum_witness(c, s, row, s.base_spaces)
     if w is not None and not w.requires:
         w = None
@@ -500,6 +510,8 @@ def pretty(e: Expr) -> str:
 def result_json(r: Result) -> dict:
     if isinstance(r, Refuted):
         out = {"kind": r.kind, "theorem": r.theorem, "axioms": list(r.axioms)}
+        if r.certificate is not None:
+            out["certificate"] = r.certificate
         if len(r.theorems) > 1:
             out["theorems"] = list(r.theorems)
         return out
@@ -515,6 +527,8 @@ def result_json(r: Result) -> dict:
 
 def result_text(c: Content, r: Result) -> str:
     if isinstance(r, Refuted):
+        if r.certificate is not None:
+            return f"refuted by the candidate coverage theorem of {r.certificate} ({r.theorem})"
         if len(r.theorems) > 1:
             return "refuted by the chain " + " -> ".join(f"{t} ({c.theorems[t].name})" for t in r.theorems)
         t = c.theorems[r.theorem]
@@ -534,6 +548,8 @@ def result_text(c: Content, r: Result) -> str:
 
 def consistent_rows(c: Content, s: Slice) -> list[int]:
     """The rows that no ZFC clause of the slice (implication or chain) rules out."""
+    if s.sparse is not None:
+        return sorted(s.sparse.candidates)
     ts = study_clauses(c, s)
     return [r for r in range(1 << len(s.properties)) if not any(violates(t, s, r) for t in ts)]
 
@@ -572,6 +588,9 @@ class SliceReport:
 
 
 def check_slice(c: Content, s: Slice) -> SliceReport:
+    if s.sparse is not None:
+        from .sparse_studies import check_sparse
+        return check_sparse(c, s)
     n = len(s.properties)
     top = (1 << n) - 1
     rep = SliceReport(s.id, {})
@@ -678,7 +697,8 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
     out = []
     for pid, cl in slice_problems(c, s):
         lits = ", ".join(literal_str(x) for x in cl)
-        rows = [r for r in range(1 << n) if all(bool(r >> idx[p] & 1) == v for p, v in cl)]
+        rows = [r for r in (rep.results if s.sparse is not None else range(1 << n))
+                if all(bool(r >> idx[p] & 1) == v for p, v in cl)]
         settled = [r for r in rows if isinstance(rep.results[r], (Witness, Independent))]
         for r in settled:
             out.append(f"{row_str(r, n)}: {rep.results[r].kind}, but it has the combination {lits} that the open "
@@ -692,6 +712,8 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
     for x, r in zfc_rows.items():
         if r in opened:
             out.append(f"{row_str(r, n)}: open, but the space {x} has it: the problem is settled; update its record")
+    if s.sparse is not None:
+        return out
     spaces = [b for b in list(s.base_spaces) + list(s.conditional_spaces) if not space_requirements(c, b)]
     for r in sorted(opened):
         w = sum_witness(c, s, r, spaces)
@@ -854,6 +876,9 @@ def pibase_crosscheck(c: Content, s: Slice, refs: References) -> list[dict]:
     its theorems' citations must refute the assignment the chain forbids). Each a dict {slice,
     source, kind, subject, ours, theirs}.
     Space rows are compared cell by cell in the grid (:func:`source_differences`)."""
+    if s.sparse is not None:
+        from .sparse_studies import source_crosscheck
+        return source_crosscheck(c, s, refs)
     from .enumerate import project
     from .pibase import Atom, refute
 
@@ -929,13 +954,17 @@ def _slice_spaces(c: Content, s: Slice) -> list[str]:
             add(a)
         out.append(sid)
 
-    for b in list(s.base_spaces) + list(s.conditional_spaces):
+    from .sparse_studies import sparse_spaces
+    for b in (sparse_spaces(c, s) if s.sparse is not None else list(s.base_spaces) + list(s.conditional_spaces)):
         add(b)
     return out
 
 
 def status_rollup(c: Content, s: Slice, report: SliceReport | None = None, cells: Sequence | None = None) -> dict:
     report = report or check_slice(c, s)
+    if s.sparse is not None:
+        from .sparse_studies import sparse_status
+        return sparse_status(c, s, report)
     props = set(s.properties)
     ops = {c.spaces[x].operator for x in _slice_spaces(c, s) if c.spaces[x].operator} | {s.combine}
     theorems = [t for t in slice_theorems(c, s)] + [
@@ -1092,7 +1121,9 @@ def run_check(c: Content, refs: References | None, with_sources: bool = True) ->
         kinds = {k: sum(1 for r in rep.results.values() if r.kind == k) for k in ("refuted", "witness", "independent")}
         if any(r.kind == "open" for r in rep.results.values()):
             kinds["open"] = sum(1 for r in rep.results.values() if r.kind == "open")
-        info.append(f"slice {s.id}: {len(rep.results)} rows, {kinds}; check {'passed' if rep.ok else 'FAILED'}")
+        count = (f"{len(rep.results)} candidates of {1 << len(s.properties)} assignments" if s.sparse is not None
+                 else f"{len(rep.results)} rows")
+        info.append(f"slice {s.id}: {count}, {kinds}; check {'passed' if rep.ok else 'FAILED'}")
         info += [f"  note: {x}" for x in rep.notes]
         problems += [f"slice {s.id}: {x}" for x in rep.problems]
         if with_sources and refs is not None and refs.pibase is not None:
@@ -1195,12 +1226,20 @@ def main(argv: list[str] | None = None) -> int:
     if args.cmd == "table":
         rep = check_slice(c, s)
         if args.format == "json":
-            print(json.dumps({"slice": s.id, "properties": list(s.properties), "combine": s.combine,
-                              "rows": [{"row": row_str(r, n), **result_json(x)} for r, x in rep.results.items()]},
+            output = {"slice": s.id, "properties": list(s.properties), "combine": s.combine,
+                      "rows": [{"row": row_str(r, n), **result_json(x)} for r, x in rep.results.items()]}
+            if s.sparse is not None:
+                output.pop("combine")
+                output.update(mode="sparse", total_assignments=1 << n,
+                              outside_cover=(1 << n) - len(s.sparse.candidates),
+                              coverage=s.lean and s.lean["coverage"])
+            print(json.dumps(output,
                              indent=2, ensure_ascii=False))
         else:
             print("  ".join(f"{chr(97 + i)}={p}" for i, p in enumerate(s.properties)))
-            if s.combine != "sum":
+            if s.sparse is not None:
+                print(f"Sparse candidate table; {(1 << n) - len(s.sparse.candidates)} assignments lie outside the cover.")
+            elif s.combine != "sum":
                 print(f"witnesses combine the basic examples by {s.combine}")
             for r, x in rep.results.items():
                 print(f"{row_str(r, n)}  {result_text(c, x)}")

@@ -23,13 +23,13 @@
 
 <section aria-labelledby="cons-h">
   <h2 id="cons-h">Constructions</h2>
-  <p>The theorems that give the properties of the examples built from the basic ones.</p>
+  <p>The theorems that give the properties of the {% if s.sparse %}constructed examples{% else %}examples built from the basic ones{% endif %}.</p>
   <ul class="theorems">{% for t in site.slice_transfers(rid) %}{{ m.theorem_item(t) }}{% endfor %}</ul>
 </section>
 
 <section aria-labelledby="grid-h">
-  <h2 id="grid-h">The basic examples × these properties</h2>
-  {{ m.matrix(site.slice_spaces(rid), s.properties, "The basic examples (and the spaces they are built from) × these properties", "slice-grid-cap") }}
+  <h2 id="grid-h">{{ "The witness spaces" if s.sparse else "The basic examples" }} × these properties</h2>
+  {{ m.matrix(site.slice_spaces(rid), s.properties, ("The witness spaces × these properties" if s.sparse else "The basic examples (and the spaces they are built from) × these properties"), "slice-grid-cap") }}
   <p>The <a href="{{ root }}grid.html">full grid</a> has every space and every property.</p>
 </section>
 

@@ -212,3 +212,11 @@ against the sources and crosswalks, grid completeness, every slice check, the pi
 differences, and that the generated `ContentCheck.lean` is up to date. `tests/test_site.py` (fixture) and
 `tests/test_site_data.py` (the real site) test the site. Unit-test fixtures in `tests/fixtures/` (and the variants
 built by `tests/study_fixtures.py`) are synthetic toy data, never book or π-Base data.
+
+## Sparse study certificates
+
+Use the [sparse-study guide](sparse-studies.md) for candidate-cover generation,
+manifest installation and verification. The verifier refuses stale canonical
+imports without rebuilding them, then checks the three generated modules in
+dependency order. Prepare the library once per changed batch and reuse matching
+verification evidence; do not run large certificates after prose-only edits.
