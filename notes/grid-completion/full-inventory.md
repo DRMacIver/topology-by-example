@@ -399,6 +399,18 @@ finite witnesses satisfy the properties proved here. Direct inspection of the
 example, chart and chart guide confirms this distinction; no book erratum is
 claimed. There are 37 pinned source differences.
 
+## Metacompactness criteria and examples
+
+Countable closed compact covers give metacompactness; nonmeagre hyperconnected
+countably metacompact spaces are countably compact. A countable closed-refinement
+construction proves countable metacompactness whenever closed sets are G-delta,
+including the closed-discrete remainder criteria. The rational-sequence and
+strong-ultrafilter spaces, pointed rational extension, rational extension plane,
+Niemytzki plane and half-disc plane follow. A closed countably compact noncompact
+tail rules out metacompactness of the open long ray. The three parcels settle
+19 additional cells. Independent review, generated Lean, content validation and
+all 22 content tests pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

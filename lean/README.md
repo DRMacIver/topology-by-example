@@ -1024,3 +1024,12 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/CountableComplementExtensionBiconnected.lean`,
   `IrrationalSlopeBiconnected.lean`, `PrimeIdealBiconnected.lean` and
   `ArithmeticProgressionBiconnected.lean`: the remaining connected-partition obstructions.
+- `TopologyByExample/Theorems/SigmaCompactMetacompact.lean` and
+  `HyperconnectedMetacompact.lean`: countable closed compact covers and
+  nonmeagre hyperconnected spaces supply covering criteria.
+- `TopologyByExample/Theorems/PerfectMetacompact.lean`,
+  `ClosedDiscreteMetacompactExamples.lean`, `LocallyCompactRemainderMetacompact.lean`
+  and `UpperPlaneMetacompactExamples.lean`: countable metacompactness from closed
+  G-delta sets and closed discrete remainders, with applications.
+- `TopologyByExample/Theorems/OpenLongRayMetacompact.lean`: a closed tail obstructs
+  metacompactness of the open long ray.

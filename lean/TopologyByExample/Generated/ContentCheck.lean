@@ -189,6 +189,7 @@ public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
+public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CocountableTopology
@@ -227,6 +228,7 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HomeomorphInvariance
+public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
@@ -234,6 +236,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricSigmaBasis
@@ -244,6 +247,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
@@ -253,6 +257,7 @@ public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
+public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
@@ -273,6 +278,7 @@ public import TopologyByExample.Theorems.SeparationVariants
 public import TopologyByExample.Theorems.SeqCompactProduct
 public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
+public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.SpecializationPairs
@@ -280,6 +286,7 @@ public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.UpperMetacompactness
+public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public meta import TopologyByExample.Crosswalk.AssertDecl
@@ -4304,9 +4311,15 @@ assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_e
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.not_countableExtent_of_exists_closed_discrete_continuum_le h1
+-- closed-discrete-countable-complement-implies-countably-metacompact: A closed discrete remainder with countable complement gives countable metacompactness
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_countable_compl
 -- closed-discrete-isolated-not-pseudocompact: A space with an infinite closed set of isolated points is not pseudocompact
 noncomputable example := @TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
 assert_standard_axioms TopologyByExample.not_pseudocompactSpace_of_isClosed_of_isOpen_singleton
+-- closed-discrete-locally-compact-complement-implies-countably-metacompact: A locally compact second countable open part with closed discrete remainder gives countable metacompactness
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_discrete_locallyCompact_compl
 -- closed-extension-alexandrov: The closed extension of an Alexandrov space is Alexandrov
 example (X : Type u) [TopologicalSpace X] [AlexandrovDiscrete X] :
     AlexandrovDiscrete (TopologyByExample.ClosedExtension X) :=
@@ -4425,6 +4438,9 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (WeaklyLocallyCompactSpace (TopologyByExample.ClosedExtension X)) ↔ (WeaklyLocallyCompactSpace X) :=
     TopologyByExample.ClosedExtension.weaklyLocallyCompactSpace_iff
+-- closed-gdelta-implies-countably-metacompact: Spaces whose closed sets are G-delta are countably metacompact
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_gdelta
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_gdelta
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
@@ -5422,6 +5438,10 @@ assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] [Nonempty X] :
     TopologyByExample.HasDispersionPoint X :=
     inferInstance
+-- nonmeagre-hyperconnected-countably-metacompact-implies-countably-compact: Nonmeagre hyperconnected countably metacompact spaces are countably compact
+example (X : Type u) [TopologicalSpace X] (h1 : ¬ IsMeagre (Set.univ : Set X)) [PreirreducibleSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+    CountablyCompactSpace X :=
+    TopologyByExample.countablyCompactSpace_of_countablyMetacompact_of_nonmeagre h1
 -- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
     TopologyByExample.FullyT4Space X :=
@@ -6521,6 +6541,10 @@ example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
 -- sigma-compact-product-cofinitely-compact: A σ-compact product of nonempty spaces has only finitely many non-compact factors
 noncomputable example := @TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
 assert_standard_axioms TopologyByExample.finite_setOf_not_compactSpace_of_sigmaCompactSpace_pi
+-- sigma-compact-t2-implies-metacompact: Hausdorff sigma-compact spaces are metacompact
+example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [T2Space X] :
+    TopologyByExample.MetacompactSpace X :=
+    TopologyByExample.metacompactSpace_of_sigmaCompactSpace_of_t2Space
 -- sigma-compact-weakly-locally-compact-implies-sigma-locally-compact: σ-compact weakly locally compact spaces are σ-locally compact
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] [WeaklyLocallyCompactSpace X] :
     SigmaCompactSpace X ∧ WeaklyLocallyCompactSpace X :=
@@ -10604,6 +10628,9 @@ example : BaireSpace TopologyByExample.HalfDisc :=
 -- half-disc: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.HalfDisc, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.HalfDisc.exists_closed_discrete_continuum_le
+-- half-disc: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.HalfDisc :=
+    TopologyByExample.HalfDisc.countablyMetacompactSpace
 -- half-disc: first-countable = true
 example : FirstCountableTopology TopologyByExample.HalfDisc :=
     TopologyByExample.HalfDisc.firstCountableTopology
@@ -11504,6 +11531,9 @@ example : ∃ s : Set TopologyByExample.Niemytzki, IsClosed s ∧ IsDiscrete s �
 -- niemytzki-plane: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.completelyRegularSpace
+-- niemytzki-plane: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.Niemytzki :=
+    TopologyByExample.Niemytzki.countablyMetacompactSpace
 -- niemytzki-plane: first-countable = true
 example : FirstCountableTopology TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.firstCountableTopology
@@ -11681,6 +11711,9 @@ example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
 -- open-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, letI := o; OrderTopology TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology
+-- open-long-ray: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRay.not_metacompactSpace
 -- open-long-ray: paracompact = false
 example : ¬(ParacompactSpace TopologyByExample.OpenLongRay) :=
     TopologyByExample.OpenLongRay.not_paracompactSpace
@@ -11780,6 +11813,9 @@ example : ∃ s : Set TopologyByExample.PointedRationalExtension, IsClosed s ∧
 -- pointed-rational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.preconnectedSpace
+-- pointed-rational-extension: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.PointedRationalExtension :=
+    TopologyByExample.PointedRationalExtension.countablyMetacompactSpace
 -- pointed-rational-extension: first-countable = true
 example : FirstCountableTopology TopologyByExample.PointedRationalExtension :=
     TopologyByExample.PointedRationalExtension.firstCountableTopology
@@ -12005,6 +12041,9 @@ example : Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.contin
 -- rational-extension-plane: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RationalExtensionPlane, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RationalExtensionPlane.exists_closed_discrete_continuum_le
+-- rational-extension-plane: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.RationalExtensionPlane :=
+    TopologyByExample.RationalExtensionPlane.countablyMetacompactSpace
 -- rational-extension-plane: first-countable = true
 example : FirstCountableTopology TopologyByExample.RationalExtensionPlane :=
     TopologyByExample.RationalExtensionPlane.firstCountableTopology
@@ -12035,6 +12074,9 @@ example : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
 -- rational-sequence-topology: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RationalSequence.exists_closed_discrete_continuum_le
+-- rational-sequence-topology: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.RationalSequence :=
+    TopologyByExample.RationalSequence.countablyMetacompactSpace
 -- rational-sequence-topology: first-countable = true
 example : FirstCountableTopology TopologyByExample.RationalSequence :=
     TopologyByExample.RationalSequence.instFirstCountableTopology
@@ -12428,6 +12470,9 @@ example : TotallySeparatedSpace TopologyByExample.StrongParallelLine :=
 -- strong-ultrafilter: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.StrongUltrafilter, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.StrongUltrafilter.exists_closed_discrete_continuum_le
+-- strong-ultrafilter: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.StrongUltrafilter :=
+    TopologyByExample.StrongUltrafilter.countablyMetacompactSpace
 -- strong-ultrafilter: extremally-disconnected = true
 example : ExtremallyDisconnected TopologyByExample.StrongUltrafilter :=
     TopologyByExample.StrongUltrafilter.extremallyDisconnected
