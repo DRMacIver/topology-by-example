@@ -1298,3 +1298,4 @@ continuum. `CompleteErdosClopen.lean` proves that no clopen neighbourhood of zer
 lies in its unit ball. `CompleteErdosProperties.lean` deduces failure of sigma-compactness
 using `Theorems/SigmaCompactZeroDimensional.lean`, which constructs clopen separators
 in normal Hausdorff sigma-compact totally disconnected spaces.
+- `Spaces/BoxRealProperties.lean` and the `BoxReal` modules it imports: the countable real box product, its separation and covering obstructions, its Baire property, the eventual-equality quotient, and paracompactness under CH. `Theorems/LocallyCompactCompression.lean` and `CountableShrinkingRefinement.lean` supply the general compression and refinement lemmas.

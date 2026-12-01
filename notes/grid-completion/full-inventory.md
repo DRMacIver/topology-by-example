@@ -976,5 +976,16 @@ build with warnings treated as errors, serial lint, 664 Python tests (one option
 clone check skipped), both generator checks, content validation and the strict
 1,589-page site build.
 
+## Countable real box product integrated locally
+
+Example 109 is now in canonical content with 50 unconditional properties and
+seven documented ZFC questions. Its CH paracompactness theorem is proved for
+the actual box topology, through the closed eventual-equality quotient map
+with Lindelof fibres. The weaker covering questions explicitly state the limits
+of the literature search. This gives 245 spaces and 13,965 cells: 6,826 true,
+7,058 false, 67 independent, and 14 explained open. All 13,951 settled entries
+are Lean-verified; source differences remain at 78. Full checkpoint validation
+is tracked in `book-space-integration.md`.
+
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

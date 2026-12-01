@@ -1505,9 +1505,15 @@ and the obstruction passes the standard-axiom audit. This is a topological
 reduction, not yet a witness: the requisite combinatorial system has not been
 constructed or assumed.
 
-Main has advanced to 4621621 with the countable real box product, its CH
-paracompactness proof and recorded ZFC questions. The committed parcel has been
-reviewed and will be integrated after this checkpoint.
+Main through 4621621 is integrated, including the countable real box product,
+its CH paracompactness proof and recorded ZFC questions. The refreshed study
+inventory is unchanged: 371 verified patterns among 1,082 candidates, with
+170 canonical and 157 source-supported minimal unresolved triples. The merged
+content has 248 spaces and 823 theorems; 14 of its 14,136 main grid cells remain
+explicitly unresolved. The clean Lean build passes (19,375 jobs), all 708 tests
+pass (one optional source-clone test skips), both generators are fresh, and the
+strict site builds 1,676 pages. No CH-dependent box-product fact is counted as
+an unconditional study witness.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -158,7 +158,7 @@ clone check skipped), and the strict 1,584-page site build. Only the original A
 and its complement remain to be integrated among the fourteen embedded subsets.
 Checkpoint `5bcb8c4` is pushed; Pages 46687651861 passed. Checks 46687652193
 passed its Python job but failed downloading a Mathlib cache artifact (HTTP 502
-and retry timeout), before our Lean build. The failed job has been retried.
+and retry timeout), before our Lean build. The retry passed.
 
 ## Next parcel: original subset and complement
 
@@ -182,11 +182,239 @@ are now under `Spaces/`, and both rows are integrated locally. Full checkpoint
 validation passed: clean 19,285-job Lean build with warnings treated as errors,
 serial lint, 664 Python tests (one optional clone check skipped), both generator
 checks, content validation and the strict 1,589-page site build. The inventory is
-244 spaces, 13,908 cells, 13,901 verified and seven explained open.
+244 spaces, 13,908 cells, 13,901 verified and seven explained open. Checkpoint
+`4757139` is pushed; Pages 46691067508 and Checks 46691067759 both passed.
+
+## Countable box product: construction and first properties
+
+`Wip/BoxRealPower.lean` defines a separate carrier for real sequences with the
+box topology and proves that arbitrary products of open real sets form a basis.
+It proves continuous coordinate projections and coordinate lines, disconnectedness
+via the clopen set of bounded sequences, continuum cardinality, submetrizability,
+failure of pseudocompactness, and a nonconstant path. The sequences x_r(n)=nr
+form a closed discrete continuum-sized subset; their radius-one boxes are pairwise
+disjoint, proving failure of the countable chain condition. The module compiled
+with warnings treated as errors (4,378 jobs).
+
+Seven staged facts settle 35 of 57 main properties. Independent mathematical and
+prose review checked the exact box basis, both sides of the bounded-sequence
+separation, the growth-rate inequality and the closed discrete witness. No row
+has been published yet. The main remaining proof packages are complete regularity,
+the sequential/first-countability obstruction, local connectedness and local
+compactness obstructions, and the Baire property. Normality and the various
+covering properties require a careful source/conditional/open-question audit;
+the source predictions alone are not proofs. The scratch generated check passed
+with warnings treated as errors (19,244 jobs), checking all seven declared facts
+and the nonemptiness witness. Its temporary modules were removed.
+
+## Box product: separation and local obstructions
+
+`Wip/BoxRealGroup.lean` transports coordinatewise addition to the wrapped carrier,
+proves addition and negation continuous, and obtains complete regularity from
+the compatible topological-group uniformity. `Wip/BoxRealObstructions.lean`
+proves failure of first countability by a coordinatewise diagonal box, failure
+of local connectedness by rescaling a point in a proposed open component to an
+unbounded sequence, and failure of weak local compactness. The last uses the
+new general theorem in `Wip/LocallyCompactCompression.lean`: a weakly locally
+compact space continuously injecting into a first-countable Hausdorff space
+is first countable. Its compact neighbourhoods inherit the image topology,
+so their countable neighbourhood bases give ambient countable bases.
+
+The endpoint compiled with warnings treated as errors (4,388 jobs). Independent
+review checked the group operations, the local-basis diagonal, the rescaled
+clopen separation, and the compact-neighbourhood argument. Four new staged
+facts bring coverage to 47 of 57 main properties, without source disagreements.
+The general theorem has its own staged page, linked from the local-compactness
+proof. The real generator on a scratch copy checked all eleven facts and the
+general theorem; its check compiled warning-free (19,250 jobs). Temporary check
+modules were removed.
+
+The ten remaining properties are completely normal, perfectly normal,
+second category, normal, paracompact, fully normal, fully T4, metacompact,
+countably paracompact, and countably metacompact. The Baire proof should supply
+second category; complete normality needs the actual source obstruction.
+Normality and covering properties still need the conditional/open-question audit.
+
+## Box product: Baire property
+
+`Wip/BoxRealBaire.lean` proves the Baire property by nested closed boxes. Every
+nonempty box-open set contains a product of nondegenerate bounded closed intervals
+with nonempty open part. Given dense open sets G_n, the next closed box lies in
+G_n and the preceding open box. In the ordinary product topology these closed
+boxes are nested nonempty compact sets, so their intersection supplies the
+required point. No claim of compactness in the box topology is used.
+
+The module compiled with warnings treated as errors (4,390 jobs). Independent
+review checked the two topologies separately, the closed-box refinement, and
+the recursion's index shift. The Baire fact is staged and gives second category,
+bringing the main-property coverage to 48 of 57, without source disagreements.
+The expanded scratch generated check passed with warnings treated as errors
+(19,252 jobs); its temporary modules were removed.
+
+`Wip/BoxRealSplit.lean` also proves an explicit homeomorphism from the box
+product to the ordinary product of its first real coordinate and its remaining
+box-product tail. The preimages of basic boxes are computed exactly in both
+directions. The module compiled warning-free (4,392 jobs), and independent
+review checked the coordinate indexing and both inverse identities. This is
+preparatory work for the nonnormal-subspace argument, not that argument itself.
+
+For complete normality, the second edition's Appendix note 109, pp. 224–225,
+was checked directly (including the page image). It identifies the nonnormal
+subspace as the irrationals times the countable box power of the convergent
+reciprocal sequence with its limit, and cites van Douwen's 1975 paper. The
+publisher landing page confirms DOI 10.4064/fm-88-2-127-132, but its download
+returned an access error. The nonnormality proof has not yet been read there or
+formalized, and is not treated as an open mathematical question merely because
+it remains unformalized. Normality of the full real box product and the covering
+properties remain a separate conditional/open-question audit.
+
+## Box product: the complete-normality obstruction
+
+The original van Douwen paper was successfully downloaded from the public archive
+with the local client, and Section 2, pp. 128–129, was read directly from the page
+images. Its shorter corollary uses Katětov's theorem after a finite-prefix
+argument showing that the all-nonzero points of the convergent-sequence box
+product are not F-sigma. This avoids needing the separate nonnormal-product
+example for the hereditary-normality conclusion.
+
+`Wip/BoxRealPerfectNormal.lean` adapts that finite-prefix argument directly to
+strictly positive real sequences. The diagonal state contains a finite-prefix
+point with a zero tail inside an open block. Each step makes one more coordinate
+positive and takes a smaller closed block avoiding the next closed set in a
+proposed countable cover. The blocks are nested and compact in the ordinary
+product topology. A common point is positive in every coordinate but lies in
+none of the covering closed sets. The stronger block-refinement lemma was added
+to `Wip/BoxRealBaire.lean`, preserving its Baire proof.
+
+Consequently the box product is not perfectly normal. Splitting off one real
+coordinate and applying the existing Katětov theorem to the reciprocal sequence
+in the real factor proves failure of complete normality. The endpoint compiled
+with warnings treated as errors (4,552 jobs). The complete-normality fact and
+two supporting results are staged. The main row now resolves 50 of 57 properties,
+with no source disagreements. The seven remaining properties are normal,
+paracompact, fully normal, fully T4, metacompact, countably paracompact and
+countably metacompact; their conditional and open status still needs auditing.
+
+The checked paper is now in the bibliography. Source and data-integrity tests
+passed (27 tests). Independent review checked the diagonal state invariant,
+the compactness topology, the index shift, the open-set obstruction to perfect
+normality, and the coordinate swap before Katětov. The expanded generated
+scratch check passed warning-free (19,256 jobs); temporary check modules were
+removed.
+
+## Box product: eventual-equality quotient
+
+`Wip/BoxRealNabla.lean` defines eventual equality of real sequences and the
+quotient of the box topology by this equivalence relation. It proves each
+equivalence class closed, hence the quotient T1. A diagonal open box proves
+that countable intersections of finite-change-invariant open sets are open:
+coordinate n imposes the restrictions from the first n+1 neighbourhoods, and
+membership in each original neighbourhood follows after changing a finite
+prefix. Consequently countable intersections of open sets in the quotient are
+open, and every enumerated subset is closed.
+
+The endpoint build passed with warnings treated as errors. A separate review
+checked the prefix cutoff, the direction of finite-change invariance, the
+closed-class neighbourhood and the quotient topology. These are preliminary
+lemmas; neither paracompactness under CH nor another chart entry is claimed.
+Coverage remains 50 of 57 properties.
+
+The research route is motivated by the checked discussion in Judith Roitman
+and Scott Williams, *Paracompactness, normality, and related properties of
+topologies on infinite products* (2015), DOI 10.1016/j.topol.2015.09.031,
+Sections 1.3–1.4. It states the CH theorem for locally compact sigma-compact
+metric factors and describes a quotient-based proof for compact metric factors.
+Transferring an appropriate refinement back to the real box product, including
+the locally compact rather than compact factors, remains to be proved. The
+survey's 2015 open-status statements do not by themselves establish present-day
+status for all seven outstanding properties.
+
+## Box product: clopen quotient refinements under CH
+
+`Wip/BoxRealEventualBoxes.lean` defines coordinate membership from some index
+onwards. Such sets are invariant under finite changes; open coordinate sets
+give open eventual boxes, and closed coordinate sets give closed eventual
+boxes. The latter proof uses an open box preserving every coordinate at which
+the given point misses the closed set, so infinitely many failures persist.
+Closed interval boxes inside a saturated open neighbourhood then prove the
+nabla quotient regular. Nested closed neighbourhoods, together with the earlier
+countable-intersection lemma, give a clopen neighbourhood basis.
+
+`Wip/BoxRealNablaCH.lean` now proves that under CH every open cover of the actual
+real-sequence quotient has a pairwise disjoint clopen refinement, and hence
+that the quotient is paracompact. Its cardinality bound follows from the
+surjective quotient map and the previously proved continuum cardinality of
+the real box product. Choose a clopen cover indexed by omega one and subtract
+all earlier members at each index. Initial segments are countable, their
+unions are clopen, and the least original cover member containing a point
+ensures that the resulting disjoint family still covers. This construction
+does not need a transfinite choice recursion.
+
+The endpoint build passed with warnings treated as errors (4,666 jobs).
+Separate mathematical review checked eventual-box saturation, the nonempty-box
+hypothesis, the closed-neighbourhood refinement, both inclusions in the nested
+intersection identity, the cardinality inequality, least-index coverage, and
+local finiteness of the disjoint open cover. The proofs remain in Wip and no
+canonical result is added. In particular, paracompactness of this quotient is
+not yet paracompactness of the real box product: the transfer of refinements
+back to the original space remains the next substantive proof obligation.
+The real box-product row remains at 50 of 57 properties.
+
+## Box product: the CH theorem for the original space
+
+The quotient transfer is now proved. `Wip/BoxRealFibres.lean` proves finite-prefix
+replacement jointly continuous and identifies each fibre as a countable union
+of continuous images of finite-dimensional real spaces. Thus each fibre is
+Lindelof in the box topology. `Wip/BoxRealClosedMap.lean` proves the quotient map
+closed. For an open set containing a fibre, compact finite-prefix boxes give
+tail tubes. A diagonal box imposes the first n+1 tube restrictions at coordinate
+n and bounds the coordinate displacement by one. Every eventual member of this
+box lies in one of the tubes: choose a prefix long enough to contain all exceptional
+coordinates and large enough to bound their displacements.
+
+`Wip/CountableShrinkingRefinement.lean` supplies two general refinement lemmas.
+On a clopen piece, a countable open cover A_n with closures inside prescribed
+open sets B_n gives a locally finite refinement by removing earlier closures
+from B_n. Refinements supported on disjoint open pieces combine into a locally
+finite family. `Wip/BoxRealParacompact.lean` uses these with the closed map and
+Lindelof fibres to prove `paracompact_of_ch` for the actual real box-product
+carrier. The hypothesis is precisely continuum = aleph one, not an assumed
+covering principle or an axiom naming the desired conclusion.
+
+The endpoint and aggregate module build passed with warnings treated as errors
+(4,680 jobs). Separate mathematical review checked the finite-prefix topology,
+compact tubes, the diagonal bound including its exceptional prefix, saturation
+in the closed-map argument, the countable cover of each nonempty fibre, the
+least-closure-index coverage, and local finiteness across the disjoint pieces.
+The result has a staged page with its CH hypothesis and proof; the countable
+shrinking lemma has a staged general theorem page. Their prose was checked
+against the declarations in a separate pass. The aggregate module keeps the
+previous negative results available alongside the new conditional theorem.
+
+Williams's 1984 survey, *Paracompactness in box products*, Corollary 2.4 and the
+following discussion on printed pp. 319–320, was consulted through the public
+DML text extraction. It confirms the closed-map and Lindelof-fibre route for
+locally compact sigma-compact factors; its image capture failed, so it is not
+added as a newly checked bibliographical citation here. The formal proof above
+specializes the construction directly to real coordinates.
+
+The unconditional row still resolves 50 of 57 properties, without source
+disagreements. The known CH theorem is no longer an unformalized obstacle;
+the outstanding work is the honest ZFC status audit of the seven remaining
+normality and covering entries, followed by canonical integration and the full
+checkpoint checks.
+
+The real content generator on a scratch content tree checked all staged facts,
+the supporting results, both general theorem pages, and the new result under
+its explicit CH hypothesis. The generated check compiled warning-free
+(19,272 jobs). Its temporary import and generated modules were removed after
+success; no canonical result or source layer was changed.
 
 ## Remaining parcels
 
-- 109: countable box product of the reals; construction and proofs remain.
+- 109 is integrated, with 50 unconditional values and seven explained
+  questions, plus the CH paracompactness result. All local checkpoint checks
+  passed; publication is the next step.
 - 112: Novak space; the source recursion needs particular care about singular
   cardinality. The pinned π-Base description flags the book’s regularity assumption.
 - 124: Bernstein’s connected set; preserve the paired-choice recursion already
@@ -196,5 +424,36 @@ checks, content validation and the strict 1,589-page site build. The inventory i
 - Example 32: all fourteen subsets are now accounted for; finish the remaining
   exact source identifications and ambient illustrations in the itemised audit.
 
-This note was written by Codex (OpenAI’s AI model) working under the direction
+## Box-product status audit and local integration
+
+The search covered the 2015 Roitman–Williams survey, the 1984 Williams survey,
+the introduction and results summary of Barriga-Acosta and Gartside's 2021
+preprint on D-spaces, and targeted searches for countable paracompactness and
+metacompactness of real box products. No ZFC answer to the seven entries was
+found. The D-space results do not supply the missing covering properties, and
+results about uniform or quasi-uniform box products do not apply to this topology.
+No negative consistent case was found or asserted.
+
+Two problem records preserve the distinction: normality and paracompactness
+are the literature's box-product problem; full normality, full T4, metacompactness,
+countable paracompactness and countable metacompactness are recorded as questions
+met here, with an explicit search limitation rather than a claim that all are
+established open problems. The CH proof gives positive conditional results for
+all seven. The 2015 survey is now in the bibliography, with its historical
+open-status date stated explicitly.
+
+All thirteen BoxReal modules are under `Spaces/`; the compression and countable
+shrinking modules are under `Theorems/`. The space, its results, two general
+theorem pages and two question pages are in canonical content. Root imports,
+the module index and the space group are updated, and both content checks are
+regenerated. The staging checker cannot load problem records, so canonical
+validation was used for their bidirectional links. It passes: 245 spaces,
+789 theorems, 13,965 cells, 13,951 Lean-verified and 14 explained open, with
+78 source differences unchanged. The clean own-library build passed with warnings
+treated as errors (19,315 jobs), followed by a successful serial environment lint.
+Both generator checks and content validation passed, as did all 664 Python tests
+(one optional local pi-Base clone check skipped) and the strict 1,609-page site
+build. Publication and remote CI confirmation follow this local checkpoint.
+
+This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -48,6 +48,19 @@ public import TopologyByExample.Spaces.BingExtremal
 public import TopologyByExample.Spaces.BingFinalProperties
 public import TopologyByExample.Spaces.BingPositiveCovers
 public import TopologyByExample.Spaces.BingSeparation
+public import TopologyByExample.Spaces.BoxRealBaire
+public import TopologyByExample.Spaces.BoxRealClosedMap
+public import TopologyByExample.Spaces.BoxRealEventualBoxes
+public import TopologyByExample.Spaces.BoxRealFibres
+public import TopologyByExample.Spaces.BoxRealGroup
+public import TopologyByExample.Spaces.BoxRealNabla
+public import TopologyByExample.Spaces.BoxRealNablaCH
+public import TopologyByExample.Spaces.BoxRealObstructions
+public import TopologyByExample.Spaces.BoxRealParacompact
+public import TopologyByExample.Spaces.BoxRealPerfectNormal
+public import TopologyByExample.Spaces.BoxRealPower
+public import TopologyByExample.Spaces.BoxRealProperties
+public import TopologyByExample.Spaces.BoxRealSplit
 public import TopologyByExample.Spaces.Brooms
 public import TopologyByExample.Spaces.ButterflySpace
 public import TopologyByExample.Spaces.CantorSet
@@ -323,6 +336,7 @@ public import TopologyByExample.Theorems.CountableExtentRemainders
 public import TopologyByExample.Theorems.CountableExtentSum
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
+public import TopologyByExample.Theorems.CountableShrinkingRefinement
 public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
@@ -386,6 +400,7 @@ public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
 public import TopologyByExample.Theorems.LongOrderArcs
@@ -7246,6 +7261,16 @@ noncomputable example := @TopologyByExample.Slices.S5.realises_sum_franklinRajag
 /-- info: 'TopologyByExample.Slices.S5.realises_sum_franklinRajagopalan_withTopology_bool_top_rowC_of_towerNumber' depends on axioms: [propext, Classical.choice, Quot.sound] -/
 #guard_msgs (whitespace := lax) in
 #print axioms TopologyByExample.Slices.S5.realises_sum_franklinRajagopalan_withTopology_bool_top_rowC_of_towerNumber
+-- problem real-box-covering-properties: TopologyByExample.BoxRealPower.paracompact_of_ch
+noncomputable example := @TopologyByExample.BoxRealPower.paracompact_of_ch
+/-- info: 'TopologyByExample.BoxRealPower.paracompact_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.BoxRealPower.paracompact_of_ch
+-- problem real-box-normality: TopologyByExample.BoxRealPower.paracompact_of_ch
+noncomputable example := @TopologyByExample.BoxRealPower.paracompact_of_ch
+/-- info: 'TopologyByExample.BoxRealPower.paracompact_of_ch' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.BoxRealPower.paracompact_of_ch
 -- problem separable-countably-compact-non-normal: TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff
 noncomputable example := @TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff
 /-- info: 'TopologyByExample.Slices.S5.exists_realises_nonNormalOpenRows_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
