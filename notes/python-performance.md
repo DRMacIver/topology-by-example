@@ -148,8 +148,22 @@ gate, parse changed record bodies with the existing `Renderer.content_links`
 and check the returned content paths against actual files. An all-record scan
 of 3,651 records took **2.97 seconds**, with no site generation. This catches
 missing targets early while retaining the complete publishing/draft link checks.
-For a prose-only link repair, rerun the affected real-site module and retain
-the unaffected Python and Lean evidence; do not restart the full gate.
+The same preflight must call `content_lint.lint_content` on the complete overlaid
+content, including consistency metadata. `content.validate` alone does not run
+that lint. The third batch exposed this distinction: mathematical prose and
+plain-text cardinal formulas passed structural scratch validation but failed
+prose lint, aborting the shared site fixture. The whole-corpus lint takes only a
+few seconds and should precede the expensive finishing gate. Workers include it
+in their single completed-parcel scratch check as well.
+
+For prose/metadata repairs, rerun the affected content tests and real-site module
+and retain unaffected Python and Lean evidence; do not restart the full gate.
+A new general theorem can also change a family's preferred derivation: update
+an expectation only after inspecting the actual theorem/condition chain, then
+rerun that test. The batch-three family change was failure of countable
+paracompactness implying failure of fully T4, discreteness and (under T1)
+Alexandrovness under the same family hypothesis. It required no Python logic
+change or repeat Lean build.
 
 ### Lean costs and cache policy
 

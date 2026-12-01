@@ -1327,6 +1327,17 @@ paracompact, second countable and semiregular.
 
 ### Unified construction and source-completion results
 
+- `Theorems/PlaneChains`, `PlaneChainCharts`, `CrookedWalks`,
+  `CrookedWalkRealization`, `RectangleChains`, `MetricCrookedChains` and
+  `CrookedPlaneRefinement`: actual finite traversals, plane charts, quantitative
+  closure refinements and hereditary-indecomposability criterion.
+- `Spaces/PseudoArc`, `PseudoArcArcLike`, `PseudoArcProperties` and
+  `PseudoArcEndpoints`: the compact connected nondegenerate plane limit, nested
+  subcontinua, arbitrarily small-fiber interval maps and prescribed endpoints.
+- `Theorems/CompactLimits`, `SequentialInverseLimit` and `NestedSubcontinua`:
+  reusable compact connected intersections, dependent-product inverse limits
+  with precise projection hypotheses, and generic continuum obstructions.
+
 `Spaces/RationalErdosDimension.lean` proves dimension one for the ordinary
 rational-coordinate Erdős space. `Spaces/RefinedErdosInfinity.lean` uses
 `Theorems/DenseOpenRefinement.lean` and `RefinementSequence.lean` for its
@@ -1445,3 +1456,21 @@ that is not totally separated and has cardinality continuum.
   `StoneCechButterflyRecursion.lean`, `StoneCechButterflyCH.lean` and
   `ButterflyNonextension.lean`: countable support and separation arguments,
   the omega-one butterfly construction under CH, and its extension obstruction.
+
+`Theorems/IndependentLinkedMatrix.lean`, `LinkedRowFilter.lean`,
+`IndependentLinkedFilters.lean`, `LinkedOKRefinement.lean`,
+`LinkedSequenceRequirements.lean`, `LinkedFilterRecursion.lean`,
+`OKUltrafilters.lean`, `OKPoints.lean` and `WeakPPoints.lean` construct a weak
+P-point which is not a P-point in ZFC. `StoneCechRemainderCopies.lean` embeds the
+remainder as a clopen subset of every puncture. `Spaces/WeakPPointDeletion.lean`
+proves the puncture's local compactness, omega boundedness, failure of strong
+omega boundedness and the remaining proved profile; normality is an explicit
+researched question.
+
+`Spaces/RudinDowker.lean` and its `Rudin` companion modules define the original
+finite-uniform-cofinality space, prove collectionwise normality, failure of
+countable paracompactness and hereditary normality, and compute the exact
+cardinality aleph_omega^aleph_0. `RudinStatements.lean` collects the complete
+profile and the closed-tail obstruction. `Theorems/DiscreteFamilies.lean` is
+the reusable indexed-family interface; `FullNormalCountableParacompact.lean`
+proves countable paracompactness from point-star refinements.

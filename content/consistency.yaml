@@ -6,4 +6,17 @@
 # several axiom literals together. A single literal needs no entry (its axiom record cites its
 # consistency), and a set implied by one literal through Lean-verified axiom implications (general
 # theorems with `axiom_implication`) is covered by that literal's consistency.
-[]
+- axioms: [continuum-at-least-aleph-omega, power-continuum-at-least-aleph-omega]
+  references:
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Set $\lambda=\aleph_{\omega+1}$ and $F(\kappa)=\max(\kappa^+,\lambda)$ on regular cardinals. The resulting continuum equals $\lambda$, so both comparisons hold.'
+- axioms: ['~continuum-at-least-aleph-omega', '~power-continuum-at-least-aleph-omega']
+  references:
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Under GCH the continuum is aleph-one and its power set has cardinality aleph-two; both lie below aleph-omega.'
+- axioms: ['~continuum-at-least-aleph-omega', power-continuum-at-least-aleph-omega]
+  references:
+  - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
+  - {source: godel-1940, locator: 'consistency of GCH'}
+  note: 'Set $F(\aleph_0)=\aleph_1$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. This preserves CH while making the power set of the continuum have cardinality $\aleph_{\omega+1}$.'

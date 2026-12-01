@@ -50,8 +50,8 @@ The union preserves:
 The Erdős/refinement and Novák/compactification parcels are integrated: S20,
 S27, T06 and T14 are discharged, with 263 spaces and 895 theorem records. The
 dyadic and reciprocal complete Erdős reader pages are consolidated with both
-Lean models preserved. Active worker lanes are **pseudo-arc/inverse limits**,
-**weak P-points and ultrafilter compactifications**, and **Rudin's construction**.
+Lean models preserved. Active worker lanes are **further continua and Miller prerequisites**,
+**ultrafilter compactifications**, and **realcompactification and covering theory**.
 The sparse publication implementation is complete; its actual 28-property
 classification and registration remain F2 work.
 [Batch 2](unified-execution/batch-2/research.md) integrates S26, T16 and T25
@@ -59,6 +59,14 @@ and completes the finite book illustrations and general order account, bringing
 the library to 264 spaces and 904 theorem records. The [plan](../plans/unified-completion.md) gives the full dependency and
 scope tables. One coordinator owns shared interfaces, integration, inventory
 refresh and a single finishing gate per batch; workers use focused checks.
+[Batch 3](unified-execution/batch-3/research.md) has promoted the reviewed
+pseudo-arc/inverse-limit, weak-P-point deletion and Rudin packages: 267 spaces
+and 916 theorems in the verified third checkpoint. S11,
+S32, S09 and T08 are discharged there. The main grid has sixteen documented
+questions, including the newly researched puncture normality question; Rudin
+adds two independently variable cardinal comparisons with checked consistency
+references. The original Miller proof has been read in full and its separate
+construction requirements are recorded; formalization continues in A3.
 The plan now selects those gates by changed inputs: the fast Python selector is
 `pytest -m 'not integration'`, full pytest already covers content/generators and
 strict/draft site builds, and unchanged Lean inputs reuse prior clean evidence.
@@ -67,8 +75,9 @@ After local verification and a push, resume the next ready parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further goal
 work; record pending status honestly and investigate failures as they appear.
 
-Unique unfinished work remains in `Wip/`: pseudo-arc/inverse-limit work, the
-current weak-P-point and Rudin parcels, four generic Luzin modules,
+Unique unfinished work remains in `Wip/`: further continuum constructions, the
+current compactification and Rudin realcompactification parcels, the uniform
+cone witness, four generic Luzin modules,
 and a historical countability helper. The refinement trio is now canonical. The staged
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
 ordinary Erdős and Novák must be extended for missing results, not recreated.

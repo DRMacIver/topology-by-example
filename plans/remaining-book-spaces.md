@@ -33,10 +33,14 @@ handoff into main. Neither missing space has been promoted by that groundwork.
 
 ## 1. Pseudo-arc — Example 130
 
+Update: this construction and its full profile are now integrated in unified
+batch 3; see the [integration map](../notes/unified-execution/batch-3/a2-integration.md).
+The following requirements and evidence describe the historical handoff.
+
 Files to resume:
 
-- [Research and proof obligations](../staging/theory/pseudo-arc/research.md).
-- [Current Lean module](../lean/TopologyByExample/Wip/PseudoArcChains.lean).
+- [Research and proof obligations, now with completion evidence](../notes/grid-completion/pseudo-arc-construction.md).
+- [Original chain foundation, now promoted](../lean/TopologyByExample/Theorems/PlaneChains.lean).
 
 Already proved: finite open-chain definitions; linkwise closure refinement
 implies closure refinement of the union; the intersection of the unions equals
@@ -72,6 +76,10 @@ connectedness proof. Useful pinned-Mathlib leads are
 `Disjoint.exists_thickenings` in `Topology/MetricSpace/Thickening.lean`.
 
 ## 2. Miller's biconnected set — Example 131
+
+Update: the owner supplied the primary paper and it has been read in full. The
+[exact prerequisites](../notes/unified-execution/batch-3/miller-prerequisites.md)
+now guide A3. The access failure below belongs to the historical handoff.
 
 Start with the [source audit](../staging/theory/miller-biconnected/research.md).
 No carrier or property proofs exist yet.

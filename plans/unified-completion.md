@@ -171,6 +171,39 @@ and 904 theorem records; the existing 15 documented main-property questions
 remain. S32/T27, the actual Rudin construction, and the pseudo-arc/continuum
 lane continue independently. Completed general lemmas are not recreated there.
 
+## Third verified integration batch
+
+A2, S32 and C1 are integrated in the working tree with 267 spaces and 916
+theorem records. The pseudo-arc has an actual plane construction, all 57 main
+properties, strict small-fiber maps and prescribed endpoints; T08's general
+inverse-limit API is separate. S32 proves weak-P-not-P existence in ZFC and the
+exact puncture's boundedness distinction, with 56 proved properties and one
+researched normality question. C1 proves collectionwise normality and the
+covering obstruction on Rudin's original carrier, with 55 unconditional values
+and two independent cardinal comparisons. All independent mathematics and
+exposition reviews passed. S11, S32, S09 and T08 are discharged; the combined
+finishing gate passed after targeted integration repairs, with unchanged Lean
+evidence retained; see [verification](../notes/unified-execution/batch-3/review.md).
+
+B2 continues T27 and the checked but unformalized CH puncture nonnormality
+theorem. It also owns the remaining Example 110 items 4–6 zero-set-ultrafilter
+presentation and identification; the earlier primary-construction boundary is
+not a waiver of the full book account. C2 now owns the actual realcompactification
+of Rudin's space and its covering/metrization/product package.
+A3 now owns genuine bucket-handle and dyadic-solenoid constructions, sharing
+compact projection and indecomposable inverse-sequence theory before composant
+work. T09/T10, S23/S24 and Miller retain their full obligations. Miller's original
+paper has been checked in full: its actual Cantor-strip continuum, Jordan-curve
+selection and CH recursion remain required. The pseudo-arc does not replace it.
+
+The coordinator also owns `Wip/F2UniformCone*`: the uniform-height cone over
+the existing Tychonoff corkscrew, targeting Urysohn/non-functionally-Hausdorff
+path and arc connected combinations in the frozen frontier. Its topology,
+closed base embedding, regularity transfer, continuous radial maps and path/arc
+connectedness are compiled. Covering transfer and the complete profile remain required before it becomes
+a study witness. It is distinct from A3's compact inverse limits and C1's
+Rudin carrier; no other lane should rebuild this construction.
+
 ## Exhaustive literature allocation
 
 The original source statements and locators remain in `scope.json`; this table
@@ -186,9 +219,9 @@ assigns every S identifier and specifies what has actually been credited.
 | S06 | Stone–Čech remainder integrated | Complete |
 | S07 | Moore's ZFC L-space with actual construction | D; G supplies combinatorics |
 | S08 | Peng–Wu L-group and finite-power threshold family, including nonnormal/nonmetacompact next power | D; G supplies required interfaces |
-| S09 | Rudin's actual Dowker space, not a substitute witness | C1 |
+| S09 | Exact original Rudin carrier, collectionwise normality, covering obstruction and full profile | Complete; third-batch gate passed |
 | S10 | Basic ZFC van Douwen compact T1 hyperconnected Fréchet space with unique sequential limits; do not add the homogeneous variant's assumption | D |
-| S11 | Actual pseudo-arc; identical obligation to book #130 | A2 |
+| S11 | Actual plane pseudo-arc, full profile, small-fiber maps and prescribed endpoints; source identification reviewed | Complete; third-batch gate passed |
 | S12 | Original ZFC regular countably compact real-rigid construction; locate primary source, no added first countability | D with G/T24 audit |
 | S13 | Normal Ostaszewski example under diamond, distinct from nonnormal variant | D; G supplies required interfaces |
 | S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | D; G supplies required interfaces |
@@ -209,7 +242,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S29 | Balogh and Kojman–Shelah Dowker variants with faithful cardinal conclusions | C3 |
 | S30 | Todorčević pair: hereditary finite-power properties, discrete product obstruction; no invented regularity | D; G supplies required interfaces |
 | S31 | Todorčević finite-power threshold for weakly separated sets, not replacement by discreteness | D; G supplies required interfaces |
-| S32 | Existence of weak P-point that is not a P-point, and deleted remainder with stated boundedness distinction | B2 |
+| S32 | ZFC weak-P-not-P existence and exact puncture, 56 proved properties and one researched normality question | Complete; conditional CH nonnormality continues under B2/T27 |
 | S33 | Source-identify Vaughan's omega-bounded nonnormal example against existing entries before adding anything; not the separable open question | D |
 | S34 | Todorčević compact ccc nonseparable continuum-sized construction | D; G supplies required interfaces |
 
@@ -219,7 +252,7 @@ assigns every S identifier and specifies what has actually been credited.
 | T04–T05 | Compact-factor pseudocompactness and realcompactness infrastructure integrated | Complete |
 | T06 | Compact-factor transfer, stronger square obstruction and exact pair integrated | Complete |
 | T07 | Credit concrete uncountable powers and cylinder/covering theory; prove full Stone arbitrary-index theorem, factor consequence and metric-product criterion | C2 |
-| T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit, surjective projections | A2 |
+| T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit and surjective projections integrated | Complete; third-batch gate passed |
 | T09 | Credit arc/local-arc consequences of existing complete-local-connectedness theory; prove Hahn–Mazurkiewicz and link exact specialisations | A3 |
 | T10 | Monotone inverse limits of dendrites; arc-like inverse-limit representation and planarity | A3 |
 | T11 | All three Bing metrization/collectionwise-normality results; translate full normality correctly | C2 |
@@ -255,7 +288,7 @@ metrizability alone does not prove completeness of a specified metric.
 
 E also completed #134's metric illustrations, including arbitrary iteration,
 and #39's general order-topology account. B1 supplies #110's primary construction
-with the secondary-presentation boundary explicitly recorded. Recheck completed generic
+with its remaining zero-set-ultrafilter presentation assigned explicitly to B2/T27. Recheck completed generic
 #5, #12, #16, #33, #34, #137 and #138 in the final source audit; none needs a fake
 single unconditional row. A2/A3 cover #130/#131. Miller requires the original
 selection proof, exact CH use and density convention, its actual indecomposable
@@ -263,8 +296,10 @@ plane continuum/Cantor strip, composants/separators, and simultaneous point/curv
 recursion. Another biconnected set does not discharge it.
 
 Nine unique Wip modules survived the initial cleanup. The A1 refinement trio
-is now canonical; A2 owns `PseudoArcChains` and its substantial construction
-modules. The current B2/C1 lanes own their unfinished ultrafilter and Rudin modules. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
+is now canonical; the complete A2 construction is promoted for the third batch,
+with generic continuum theory separated from its application. A3 owns the next
+inverse-limit constructions; B2 and C2 now own the unfinished
+ultrafilter and Rudin-realcompactification modules. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
 `LuzinGenericRecursion` modules are assigned to G/T26 for the initial reuse/source audit of the staged
 `generic-luzin-set` and its selection theorem. Retain CH. This is not a request
 to recreate the integrated special Luzin set. `CountabilityCoverage`
@@ -290,6 +325,10 @@ artifacts. Validate the existing six studies as well as synthetic sparse cases.
 
 During development, workers run changed endpoint builds and focused tests only.
 The real scratch-content generator is run once for a complete staged parcel.
+Include `content_lint.lint_content` on that complete overlaid tree: structural
+validation alone does not run prose lint. Before the full finishing gate, run
+the cheap all-record prose-lint and missing-content-link preflight, including
+consistency metadata.
 The coordinator integrates theory, then spaces and constructions, commissions a
 separate exposition check, and runs only the invalidated checks at one finishing
 gate per coherent batch. [The performance investigation](../notes/python-performance.md#check-cost-and-cadence-follow-up)

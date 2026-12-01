@@ -314,18 +314,15 @@
 
 - id: friedman-honzik-2008
   kind: reference
-  authors: [Sy-David Friedman, Radek Honzik]
-  title: "Easton's theorem and large cardinals"
-  edition: "Preprint dated 4 February"
+  authors: [Sy-David Friedman, Radek Honzík]
+  title: Easton's theorem and large cardinals
+  edition: null
   year: 2008
-  publisher: null
+  publisher: Annals of Pure and Applied Logic 154(3), 191–208
   isbn: null
   url: https://www.logic.univie.ac.at/~dsyfriedman/papers/joint.radek.pdf
   notes: >-
-    Author-hosted preprint, consulted online. The abstract on p. 1 states
-    Easton's realization theorem for monotone cardinal functions on regular
-    cardinals satisfying the cofinality constraint. Used only for that ordinary
-    theorem, not the additional preservation results concerning large cardinals.
+    The authors' 4 February 2008 preprint was checked directly: Definition 3.1 specifies Easton functions; Theorem 3.8 realizes any such function over GCH while preserving cofinalities. The added preservation of measurable cardinals is not needed. The printed preprint pages are 11–12 and 15; published bibliographic details were checked against both authors' publication lists.
 
 - id: clontz-biconnected-t0
   kind: reference
@@ -634,3 +631,83 @@
     for Ramsey ultrafilters. The title, author, journal, volume, year and page
     span were checked on the article. Public copy:
     https://people.math.wisc.edu/~awmille1/old/m873-09/bib/mathias-happy.pdf
+
+- id: bing-1951-continua
+  kind: reference
+  authors: [R. H. Bing]
+  title: Concerning hereditarily indecomposable continua
+  edition: null
+  year: 1951
+  publisher: Pacific Journal of Mathematics
+  isbn: null
+  url: https://msp.org/pjm/1951/1-1/pjm-v1-n1-p04-s.pdf
+  notes: >-
+    Volume 1, pages 43–51. The publisher's primary PDF was checked at
+    pages 43–45: Example 1 gives the chain construction, and Theorem 1
+    identifies compact nondegenerate chainable hereditarily indecomposable
+    metric continua up to homeomorphism.
+
+- id: nadler-continuum-theory
+  kind: reference
+  authors: ["Sam B. Nadler, Jr."]
+  title: "Continuum Theory: An Introduction"
+  edition: null
+  year: 1992
+  publisher: Marcel Dekker, New York
+  isbn: 0-8247-8659-9
+  url: https://www.routledge.com/Continuum-Theory-An-Introduction/Nadler/p/book/9780824786595
+  notes: >-
+    Author and title checked in the supplied copy. Publication year, original
+    publisher and ISBN checked on the primary copyright page in the publisher
+    preview at https://api.pageplace.de/preview/DT0400.9781482277166_A34073808/preview-9781482277166_A34073808.pdf,
+    PDF pages 8–9. The supplied text was checked at 1.23, pp. 13–15;
+    2.2–2.4, pp. 18–19; 2.11–2.14, pp. 24–25; and 12.8–12.11, pp. 234–236.
+    The current publisher lists the first edition, but no edition statement
+    was found in the inspected original title page.
+- id: brian-verner-2016
+  kind: reference
+  authors:
+  - William R. Brian
+  - Jonathan L. Verner
+  title: Gδ and co-meager semifilters
+  edition: null
+  year: 2016
+  publisher: Fundamenta Mathematicae 235, 153–166
+  isbn: null
+  url: https://doi.org/10.4064/fm182-2-2016
+  notes: The publisher’s primary PDF was checked, especially §4. It gives Simon’s
+    finite-function independent linked matrix and the finite-column OK-filter recursion.
+    The row-lifted initial filter used here is proved directly.
+- id: hart-van-mill-2025
+  kind: reference
+  authors:
+  - Klaas Pieter Hart
+  - Jan van Mill
+  title: Problems on βN
+  edition: null
+  year: 2025
+  publisher: Topology and its Applications 364, article 109092
+  isbn: null
+  url: https://doi.org/10.1016/j.topol.2024.109092
+  notes: Final published version checked through the TU Delft repository. Published
+    online in October 2024; the journal volume is dated 2025. Question 13, p. 5, discusses
+    normality of punctured remainders.
+- id: rudin-1971-dowker
+  kind: reference
+  authors: [Mary Ellen Rudin]
+  title: A normal space X for which X × I is not normal
+  edition: null
+  year: 1971
+  publisher: Fundamenta Mathematicae 73, 179–186
+  isbn: null
+  notes: The full eight-page primary paper was inspected visually. Sections I–III define the original space and prove the covering obstruction and collectionwise normality; Section IV is reserved for the larger realcompactification construction.
+- id: mathse-5013612
+  kind: reference
+  authors: [Jakobian]
+  title: "Answer to: Is Rudin's Dowker space hereditarily normal?"
+  edition: null
+  year: 2024
+  publisher: Mathematics Stack Exchange, answer 5013612
+  isbn: null
+  url: https://math.stackexchange.com/a/5013612
+  notes: Posted on 20 December 2024. The original two-coordinate stationary-set argument was read in full on 1 December 2026; the answer was edited by Brian M. Scott on 21 July 2025. The formalization uses the subset of cofinality exactly aleph-one, proves its stationarity, and handles the relative topology directly. All exposition is rewritten in our own words.

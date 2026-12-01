@@ -142,9 +142,11 @@ def test_families_and_their_members(content):
     # The merged separation theory refutes Hausdorffness for six further witnesses;
     # their failure of realcompactness is witness-specific as well.
     expected_witness = {
-        "line-power-set-many-origins": ["alexandrov", "almost-discrete",
+        # Failure of countable paracompactness refutes fully T4, hence discreteness
+        # and Alexandrovness, already under the same family hypothesis.
+        "line-power-set-many-origins": ["almost-discrete",
              "cardinality-at-most-2-to-c", "cardinality-c", "cardinality-less-than-c",
-             "countable", "discrete"],
+             "countable"],
         "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
                                            "cardinality-less-than-c"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',

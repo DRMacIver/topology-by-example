@@ -166,8 +166,13 @@
       "name": "Rudin's Dowker space",
       "source_evidence": "Rudin's one-page announcement (1971), p. 246, gives the definition and asserts collectionwise normality and failure of countable paracompactness. Simon (1971) studies its realcompactification. The full Fundamenta Mathematicae 73 (1971), 179–186 paper is now available: §I defines the space, §II proves nonnormality of its interval product, and §III proves collectionwise normality.",
       "selection_notes": "Missing signature; already queued S000138. The full proof source has now been supplied and its page coverage visually checked. Proof reconstruction and Lean implementation remain pending.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Spaces/RudinDowker and its companion modules construct the exact positive-integer ordinal carrier and half-open box topology from the full 1971 primary proof.",
+        "Collectionwise normality, the decreasing-closed-tail obstruction and nonnormal interval product are proved. All 57 main properties are settled: 55 unconditional and two independent exact cardinal comparisons, with all three consistent branches explicitly referenced.",
+        "All 32 handwritten modules passed targeted lint; real scratch-generated assertions and independent mathematics/exposition/source review passed. notes/unified-execution/batch-3/c1-review.md; combined canonical finishing gate passed; see notes/unified-execution/batch-3/review.md."
+      ],
+      "remaining": []
     },
     {
       "id": "S10",
@@ -182,8 +187,13 @@
       "name": "Pseudo-arc",
       "source_evidence": "Nadler, 1.23 and Chapter XII: a nondegenerate hereditarily indecomposable arc-like metric continuum.",
       "selection_notes": "Missing signature; queued S000127. No nondegenerate arc can be a subcontinuum, hence every path is constant; nondegenerate metric continua are uncountable. The uniqueness theorem is attributed by Nadler to Bing; do not cite 12.11 as though it were itself the uniqueness theorem.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Spaces/PseudoArc, PseudoArcArcLike, PseudoArcProperties and PseudoArcEndpoints construct a nondegenerate plane continuum with hereditary indecomposability, chainability, onto interval maps with arbitrarily small fibers, and arbitrary prescribed endpoints.",
+        "All 57 main properties, five result pages and independent proof/exposition review; checked Bing 1951 characterization identifies the space under the owner's one-page policy. No formal uniqueness, homogeneity or literal relative-crookedness theorem is claimed.",
+        "notes/grid-completion/pseudo-arc-construction.md; notes/unified-execution/batch-3/a2-review.md."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "S12",
@@ -387,8 +397,13 @@
       "name": "ℕ* with a weak P-point removed",
       "source_evidence": "Nyikos (2007), p. 2",
       "selection_notes": "Choose a weak P-point that is not a P-point. The remainder is locally compact and ω-bounded but not strongly ω-bounded. Intrinsic compactness distinction; requires the point-existence theorem, not an assumption that every free ultrafilter is such a point.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Theorems/WeakPPoints proves the existence of a weak P-point which is not a P-point in ZFC by an explicit independent-linked matrix, row filter and continuum recursion.",
+        "Spaces/WeakPPointDeletion is the exact puncture: locally compact and omega bounded but not strongly omega bounded; 56 proved main values and one explicitly researched normality question, without claiming the chosen case is known open or independent.",
+        "Independent construction, puncture and exposition review passed. notes/unified-execution/batch-3/s32-source-audit.md preserves the conditional CH nonnormality theorem as a continuing B2/T27 obligation; combined third-batch gate passed; see notes/unified-execution/batch-3/review.md."
+      ],
+      "remaining": []
     },
     {
       "id": "S33",
@@ -713,8 +728,13 @@
       "id": "T08",
       "name": "Inverse limits of metric continua.",
       "requirements": "Nadler, 2.4: nonempty compactness and connectedness; surjectivity of projections under surjective bonding maps. Add projections, cylinders, and a usable inverse-limit model before writing three separate continuum constructions.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Theorems/SequentialInverseLimit gives the actual dependent-product subspace, continuous projections, finite-cylinder basis, compatible-family lifts and extensionality.",
+        "Compact Hausdorff nonempty factors give nonempty compact limits without surjective bonding maps; connected factors give connectedness. Onto bonds and nonempty factors give onto projections without compactness. Countable product/subspace instances supply metrization and second countability.",
+        "Five theorem pages and independent proof/exposition review; checked Nadler 2.2–2.4 and Exercise 2.14."
+      ],
+      "remaining_requirements": []
     },
     {
       "id": "T09",
@@ -892,8 +912,14 @@
       "id": "T27",
       "name": "Parovičenko theory.",
       "requirements": "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "B2",
+      "remaining_requirements": [
+        "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
+        "The checked CH theorem that every point deletion from the Stone-Cech remainder is nonnormal, kept distinct from deletion in beta N; see notes/unified-execution/batch-3/s32-source-audit.md.",
+        "Book Example 110 items 4-6: exact zero-set-ultrafilter presentation and identification with the already integrated general evaluation compactification."
+      ]
     }
   ],
   "handoff": "plans/literature-integration-remaining.md",
