@@ -380,3 +380,29 @@
     The publisher archive was consulted directly. Lemma 2.3 on pp. 186–187
     supplies the finite-product argument used for closed G-delta subsets of
     the Sorgenfrey plane.
+
+- id: daniels-1982
+  kind: reference
+  authors: [Peg Daniels]
+  title: The co-less-than-λ topology and Pixley–Roy spaces
+  year: 1982
+  journal: Topology Proceedings
+  volume: 7
+  pages: 207–224
+  url: https://topology.nipissingu.ca/tp/reprints/v07/tp07202.pdf
+  notes: >-
+    Pages 208–210 describe van Douwen’s Ω as a powerset with the cofinite
+    Pixley–Roy neighbourhoods extended to the empty set. Page 218 attributes
+    the question of its countable metacompactness to van Douwen and B. Scott
+    independently.
+- id: van-mill-1994-problems
+  kind: reference
+  authors: [Jan van Mill (editor)]
+  title: Open problems in van Douwen’s papers
+  year: 1994
+  edition: In Eric K. van Douwen, Collected Papers
+  publisher: North-Holland
+  url: https://staff.science.uva.nl/j.vanmill/Collections/eric.pdf
+  notes: >-
+    Question 87 records the countable metacompactness question for Ω as open
+    and gives page 129 of van Douwen’s 1977 chapter as its original location.

@@ -48,10 +48,13 @@ public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
 public import TopologyByExample.Spaces.CofiniteReal
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.ContinuumCubeProducts
 public import TopologyByExample.Spaces.ConvergingSequenceNonHausdorff
 public import TopologyByExample.Spaces.CountableBouquetOfCircles
 public import TopologyByExample.Spaces.CountableComplementExtension
@@ -89,6 +92,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.GolombSpace
+public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
 public import TopologyByExample.Spaces.HilbertCube
@@ -229,6 +233,7 @@ public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
@@ -252,6 +257,7 @@ public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
@@ -265,6 +271,7 @@ public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
+public import TopologyByExample.Theorems.EllentuckVanDouwen
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -336,12 +343,14 @@ public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
+public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
@@ -7000,6 +7009,11 @@ end S4
 
 /-! ## Open problems: the Lean results each problem's page relies on exist and use only the standard axioms -/
 
+-- problem ellentuck-countable-metacompactness: TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+/-- info: 'TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 -- problem franklin-rajagopalan-complete-normality: TopologyByExample.FranklinRajagopalan.instNormalSpace
 noncomputable example := @TopologyByExample.FranklinRajagopalan.instNormalSpace
 /-- info: 'TopologyByExample.FranklinRajagopalan.instNormalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/

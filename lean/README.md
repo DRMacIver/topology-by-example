@@ -1166,3 +1166,14 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/BiconnectedSmallNormal.lean`: spaces with at most
   two indistinguishability classes are completely normal. Together with the
   three-point bound in `BiconnectedT0.lean`, this settles non-T₀ biconnected spaces.
+- `TopologyByExample/Theorems/ContinuousMapSecondCountable.lean` and
+  `Spaces/ContinuumCube.lean`: the compact-open countability theorem and the
+  continuum cube, with separability and sequential-compactness obstructions.
+- `TopologyByExample/Spaces/ContinuumCubeProducts.lean`: closed ordinal embeddings
+  and the two nonnormal, countably compact products with the cube.
+- `TopologyByExample/Spaces/CofiniteRightRayOmegaOnePlusOne.lean` and
+  `Spaces/Gustin.lean`: two additional source spaces and their properties.
+- `TopologyByExample/Theorems/PlaneClosedCover.lean`, `DenseGeneralPosition.lean`
+  and `RadialCountablyMetacompact.lean`: the radial plane fails countable metacompactness.
+- `TopologyByExample/Theorems/EllentuckVanDouwen.lean`: closed embeddings in both
+  directions identify the countable-metacompactness question with the one about Ω.

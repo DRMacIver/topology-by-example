@@ -387,3 +387,12 @@ public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
+public import TopologyByExample.Theorems.ContinuousMapSecondCountable
+public import TopologyByExample.Spaces.ContinuumCube
+public import TopologyByExample.Spaces.ContinuumCubeProducts
+public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
+public import TopologyByExample.Spaces.Gustin
+public import TopologyByExample.Theorems.DenseGeneralPosition
+public import TopologyByExample.Theorems.PlaneClosedCover
+public import TopologyByExample.Theorems.RadialCountablyMetacompact
+public import TopologyByExample.Theorems.EllentuckVanDouwen

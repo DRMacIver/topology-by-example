@@ -1,6 +1,8 @@
 """Conditional transfer proofs stay derived, checked, and visible in publishing builds."""
 import dataclasses
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -52,6 +54,51 @@ def test_missing_consistency_does_not_establish_independence(conditional_sum):
     c.axioms['toy-axiom'] = dataclasses.replace(c.axioms['toy-axiom'], references=())
     assert not derived_cases(c, 'pair', 'beta')
     assert next(x for x in grid(c) if x.space == 'pair' and x.property == 'beta').value == 'unknown'
+
+
+@pytest.mark.parametrize('status', ['lean', 'proved', 'mixed'])
+def test_remaining_report_includes_derived_independence(conditional_sum, status):
+    from topology_by_example import remaining as R
+    from topology_by_example.frontier import Sources
+
+    c = load_content(conditional_sum)
+    if status == 'mixed':
+        value = c.spaces['s001'].values['beta']
+        value.cases = (dataclasses.replace(value.cases[0], status='proved'), *value.cases[1:])
+        assert {cs.status for cs in derived_cases(c, 'pair', 'beta')} == {'lean', 'proved'}
+        status = 'proved'
+    else:
+        c.theorems['sum-beta'] = dataclasses.replace(c.theorems['sum-beta'], status=status)
+    idx = R.SourceIndex.build(c, Sources())
+    target = R.Target('pair', 'Conditional sum', 'content')
+    report = R.analyse(c, idx, target)
+    cell = report.cells['beta']
+    expected = next(x for x in grid(c) if x.space == 'pair' and x.property == 'beta')
+    assert cell.ours == expected.value == 'independent'
+    assert cell.status == expected.status == status
+    assert cell.settled and cell.how == 'derived conditional cases'
+    assert 'beta' not in c.spaces['pair'].values
+
+
+def test_conditional_generator_does_not_import_html_dependencies(conditional_sum):
+    # The standalone generator's declared environment has YAML and SAT, but no
+    # HTML renderer. A fresh process catches accidental package-initializer imports.
+    script = '''
+import builtins, sys
+from pathlib import Path
+sys.path.insert(0, sys.argv[2])
+original_import = builtins.__import__
+def limited_import(name, *args, **kwargs):
+    if name.split('.')[0] in {'jinja2', 'markdown', 'latex2mathml', 'pygments'}:
+        raise ModuleNotFoundError(name)
+    return original_import(name, *args, **kwargs)
+builtins.__import__ = limited_import
+from topology_by_example.content import load_content
+from topology_by_example.content_lean import render
+assert 'Derived case of pair/beta' in render(load_content(Path(sys.argv[1])))
+'''
+    subprocess.run([sys.executable, '-c', script, str(conditional_sum),
+                    str(Path(__file__).resolve().parents[1] / 'src')], check=True)
 
 
 def test_unverified_branch_not_published(conditional_sum):

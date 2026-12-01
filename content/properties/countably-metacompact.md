@@ -1,6 +1,6 @@
 ---
 name: Countably metacompact
-role: secondary
+role: main
 aliases: []
 cross_ids:
   steen-seebach: countably-metacompact

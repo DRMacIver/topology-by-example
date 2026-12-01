@@ -46,8 +46,8 @@ before its existing-row coverage is ready.
 
 `book-column-coverage.csv` accounts for each of the 61 chart columns in source
 order. All have canonical definitions, using 57 distinct properties and their
-conjunctions. Of those properties, 56 are main; countable metacompactness is the
-only remaining secondary property awaiting complete current-row coverage.
+conjunctions. All 57 are now main. The current 208 spaces have 11,850 Lean-verified cells
+and six documented open cells across these properties.
 Expressions include `book_bundles` from canonical records; in particular
 semiregularity and extremal disconnectedness require T2 when interpreting the
 book. This inventory records definition coverage, not completed proof coverage
@@ -664,9 +664,9 @@ A direct comparison against the imported chart definitions confirms exactly
 use 57 canonical properties. Countable extent is defined in the book but is not
 a chart column, so it remains secondary: its new proofs and general criteria
 are retained as auxiliary knowledge. This corrects its provisional promotion
-above without expanding the requested grid vocabulary. The current grid has
-56 main and 22 secondary properties; completing countable metacompactness will
-bring all 57 chart properties into the main grid.
+above without expanding the requested grid vocabulary. At that checkpoint the grid had
+56 main and 22 secondary properties; the countable-metacompactness integration
+below brings all 57 chart properties into the main grid.
 
 ## Sorgenfrey plane and checkpoint verification
 
@@ -685,14 +685,51 @@ build passed. Site tests now account for the promoted cardinality group and
 check visible source-comparison prose without rejecting declaration filenames.
 The final full Python suite passed all 654 tests in 184.93 seconds.
 
+## All book chart properties on the current spaces
+
+Countable metacompactness is now main, completing the 57 canonical properties
+used by the book's 61 columns. Across 208 spaces it has 193 positive and 14
+negative Lean-verified values, and one documented open value for Ellentuck.
+The radial-plane obstruction uses a Euclidean-dense sequence with no three
+collinear points: its tails are radially closed, and two applications of the
+Baire theorem to countable closed covers exclude countable metacompactness.
+
+The Ellentuck space and van Douwen's Ω embed as closed subspaces of each other.
+The equivalence of their countable metacompactness is proved in Lean. Daniels
+records the question of van Douwen and Scott, and van Mill lists it as open in
+1994; targeted searches found no later resolution. The problem record states
+that bounded literature-search outcome without claiming novelty or a current
+literature consensus. The pointed rational extension is positive, contrary to
+the book's printed chart entry: its closed discrete irrationals and countable
+complement make every open subset F-sigma. The source layer retains its mark;
+the erratum and 68th pinned difference explain it.
+
+Five source spaces were integrated: the continuum cube (book 105 / S000103),
+its products with ω₁ (book 106 / S000104) and the long ray (S000173), Gustin's
+sequence space (book 125 / S000122), and the cofinite right-ray topology on
+ω₁+1 (S000211). Their constructions, proofs and prose were independently checked.
+The cube's separability uses finite interpolation in the separable continuous-map
+space; its products contain closed copies of the nonnormal ordinal product.
+
+The remaining-work report now includes derived conditional independence, matching
+the grid and preserving the weakest branch's verification status. CI exposed an
+unnecessary HTML dependency through the site package initializer in the standalone
+Lean generator. Lazy public exports remove that dependency; a subprocess regression
+and the actual isolated `uv run` commands check it.
+
+The integrated checkpoint passed a clean 19,111-job Lean build, environment
+lint, both isolated generators, content validation, all 658 Python tests
+(250.65 seconds while the clean build also ran), and the strict 1,445-page site
+build. All six open grid cells are explained by recorded problems.
+
 ## Active parcels
 
-- Countable metacompactness: the radial-plane negative proof has passed independent
-  review; Ellentuck remains under investigation.
-- Missing source spaces: the continuum cube and cofinite right-ray topology on
-  $\omega_1+1$ have passed independent review. Cube products and Gustin's space
-  are being prepared.
-- Full verification and source-coverage accounting accompany each integration.
+- The continuum power of the discrete naturals, including its covering properties.
+- Duncan's density-sequence space, including exact identification with the source metric.
+- Roy's two lattice spaces, using the book's positive-level convention and auditing
+  the malformed zero-based π-Base description separately.
+- Remaining source spaces and generic book constructions; chart-property completion
+  on the current spaces does not complete this broader inventory.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
