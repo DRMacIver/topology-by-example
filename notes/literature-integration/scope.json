@@ -36,9 +36,11 @@
         "notes/literature-integration/lambda-plan.md",
         "lean/TopologyByExample/Wip/GillmanJerisonLambda.lean",
         "lean/TopologyByExample/Wip/LambdaNaturalHull.lean",
-        "lean/TopologyByExample/Wip/LambdaCompactification.lean"
+        "lean/TopologyByExample/Wip/LambdaCompactification.lean",
+        "lean/TopologyByExample/Wip/LambdaCompactHulls.lean",
+        "lean/TopologyByExample/Wip/LambdaPseudocompact.lean"
       ],
-      "progress": "The actual deleted-hull subtype of StoneCech ℝ is defined, with dense real embedding, connectedness, separability, complete regularity and Hausdorffness, a closed discrete natural-number embedding, and failure of countable compactness. Further standalone proofs identify the natural-number hull with the ultrafilter model of βℕ, identify the deleted set with its nonprincipal remainder, extend bounded real functions on ℕ to Λ with a sup-norm bound, and identify βΛ canonically with βℝ. Warning-free builds, environment lint and standard-axiom checks pass. Pseudocompactness, the remaining source results and the full 57-property database profile remain pending."
+      "progress": "The actual deleted-hull subtype of StoneCech ℝ is defined, with dense real embedding, connectedness, separability, complete regularity and Hausdorffness, a closed discrete natural-number embedding, and failure of countable compactness. Further standalone proofs identify the natural-number hull with the ultrafilter model of βℕ, identify the deleted set with its nonprincipal remainder, extend bounded real functions on ℕ to Λ with a sup-norm bound, and identify βΛ canonically with βℝ. Warning-free builds, environment lint and standard-axiom checks pass. Pseudocompactness is now proved using closed unbounded sequences of nonnatural real points and compact hulls that survive the deletion. Further proofs give nonnormality, non-realcompactness and the failure of a continuous extension of n ↦ n. These modules also pass warning-free builds, environment lint and standard-axiom checks. The Gδ/non-zero-set and remainder-density source results, full 57-property profile and database integration remain pending."
     },
     {
       "id": "S04",

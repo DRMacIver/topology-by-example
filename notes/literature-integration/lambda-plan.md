@@ -30,12 +30,22 @@ The standalone target builds with `--wfail` and passes environment lint. The com
 
 The separate mathematical review checked the hull map's principal values, both containments of its range, the use of interval-valued separation in the injectivity argument, and both directions of the deleted-remainder equality. The bounded-function extension uses a compact interval with the Tietze extension's sup-norm bound, so it asserts a bounded extension rather than only a continuous one. The compactification identities use density and the extension equations, without assuming pseudocompactness. Both standalone modules build without warnings and pass environment lint; their principal declarations use only the standard three axioms.
 
+## Pseudocompactness checkpoint
+
+`Wip/LambdaCompactHulls.lean` proves a general normal-space lemma: disjoint closed subsets have disjoint closures of their images in the Stone–Čech compactification. A Urysohn function into the unit interval extends to the compactification; the values zero and one persist on the respective closures. For a closed real subset disjoint from ℕ, its compact hull therefore avoids the entire natural-number hull and lies inside Λ. The ambient embedding pulls it back to a compact subset of Λ.
+
+`Wip/LambdaPseudocompact.lean` proves pseudocompactness. An unbounded continuous real function on Λ is already unbounded on its dense real subspace, since any upper bound on that subspace extends across its closure. The complement of a countable subset of ℝ is dense, so one can choose nonnatural points xₙ with f(xₙ)>n. Their range is closed: a convergent subsequence would have convergent function values, whereas the selected values tend to infinity along every strictly increasing subsequence. The compact hull of this closed range stays in Λ, contradicting boundedness of the continuous function on that compact set. Applying the upper-bound result to the negative function gives the lower bound.
+
+The separate mathematical review checked the distinction between closure in ℝ and the Stone–Čech hull, the exact set excluded by the deletion, and the use of the real sequence's closedness before applying the compact-hull lemma. The sequence need not be monotone in ℝ or be asserted injective; its values under the continuous function rule out every convergent subsequence, which suffices in the real line. The proof never infers pseudocompactness merely from a dense subspace or from the compactness of the ambient space.
+
+The same module derives nonnormality using the T₁ normal-pseudocompact countable-compactness implication, and non-realcompactness using realcompact plus pseudocompact implies compact. It also proves directly that n ↦ n on the closed natural-number subspace has no continuous extension to Λ. These results complement the already proved C*-embeddedness. The two new standalone modules build without warnings and pass environment lint; the pseudocompactness instance and the principal construction and obstruction declarations use only the standard three axioms.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
-2. Prove pseudocompactness. The source's hint reduces an unbounded function on Λ to unbounded values on a closed real subset disjoint from ℕ. Such a subset's Stone–Čech closure survives the deletion, giving a compactness contradiction. The closed-subset extraction and separation of the two hulls require proofs.
-3. Derive nonnormality from the normal pseudocompact/countably compact implication, and non-realcompactness from the established compactness characterization. Check the precise separation conventions of each supporting theorem.
-4. Prove the remaining §6P facts: ℕ is not C-embedded in Λ; it is a closed Gδ but not a zero-set; Λ minus ℝ is dense in βℝ minus ℝ. C*-embeddedness and βΛ ≃ βℝ are now proved above.
+2. Completed: pseudocompactness, including the closed-sequence extraction, disjoint-hull separation and compactness contradiction described above.
+3. Completed: nonnormality and non-realcompactness, with the required T₁ hypotheses supplied by the established Hausdorff structure.
+4. Prove the remaining §6P facts: ℕ is a closed Gδ but not a zero-set; Λ minus ℝ is dense in βℝ minus ℝ. Failure of C-embeddedness, C*-embeddedness and βΛ ≃ βℝ are now proved above.
 5. Determine and prove the complete profile on all 57 main properties, including the cardinality, local and path connectedness questions; compare the resulting signatures with the current grid. Do not replace missing proofs with unsupported values or artificial open questions.
 6. Prepare database records and result pages, run the real generated checks on a scratch copy, review the exposition separately, promote the modules, and run all full integration gates and rendered-link checks. No merge, push or deployment is authorized.
 
