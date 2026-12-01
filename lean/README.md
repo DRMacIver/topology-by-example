@@ -1224,3 +1224,9 @@ rational-coordinate norm subspace of real Hilbert space.
 `Spaces/TychonoffCorkscrew.lean` specialises it to deleted planks.
 `Theorems/FrechetProductMetric.lean` and `CompressedRealMetric.lean` identify
 the remaining displayed metrics in book Example 134 with their topologies.
+
+`Spaces/DeletedTychonoffCorkscrew.lean` removes the lower ideal end, using
+`Theorems/CountableClosedMetacompactCover.lean` for countable closed covers.
+`Theorems/CauchySequenceCompletion.lean` identifies the exact sequence quotient
+with the metric completion. `Theorems/BoundedClosedHausdorff.lean` constructs
+the Hausdorff metric on all nonempty bounded closed subsets.

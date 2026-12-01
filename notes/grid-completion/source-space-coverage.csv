@@ -40,6 +40,7 @@ deleted-dieudonne-plank,Deleted Dieudonné plank,content,S000087,89,57,57,0,cano
 deleted-integer,Deleted integer topology,content,S000006,7,57,57,0,canonical
 deleted-radius,Deleted radius topology,content,S000069,77,57,57,0,canonical
 deleted-sequence-of-intervals,Deleted sequence of intervals topology,content,S000206,,57,57,0,canonical
+deleted-tychonoff-corkscrew,Deleted Tychonoff corkscrew,content,S000089,91,57,57,0,canonical
 deleted-tychonoff-plank,Deleted Tychonoff plank,content,S000079,87,57,57,0,canonical
 dieudonne-plank,Dieudonné plank on the reals,content,,,57,57,0,canonical
 dieudonne-plank-aleph-one,Dieudonné plank on the first uncountable ordinal,content,S000191,,57,57,0,canonical
@@ -222,7 +223,6 @@ warsaw-circle,Warsaw circle,content,S000205,,57,57,0,canonical
 weak-hilbert-space,Weak topology on separable Hilbert space,content,S000021,,57,57,0,canonical
 wheel-detached-spokes,Wheel with detached spokes,content,S000228,,57,57,0,canonical
 wheel-without-hub,Wheel without its hub,content,S000129,132,57,57,0,canonical
-new-s000089,Deleted Tychonoff corkscrew,new,S000089,91,57,0,57,pending-integration
 new-s000090,Hewitt's condensed corkscrew,new,S000090,92,57,0,57,pending-integration
 new-s000092,Thomas corkscrew,new,S000092,94,57,0,57,pending-integration
 new-s000107,Countable box product of reals,new,S000107,109,57,0,57,pending-integration

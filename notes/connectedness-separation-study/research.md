@@ -834,5 +834,28 @@ topological upper-bound theorem. Main has advanced through `7f7b62a`, including
 the deleted Tychonoff corkscrew; integration is deferred until the running
 certificate check finishes.
 
+## Deleted corkscrew integration and topology bridge
+
+Main through `7f7b62a` is integrated, adding the deleted Tychonoff corkscrew,
+countable closed metacompact covers, the exact Cauchy-sequence completion and the
+bounded-closed Hausdorff metric. The merged 19,225-job build, lint and content
+check pass, as do 89 selected content, certificate, inventory, search and site tests.
+The worktree has 225 spaces, 804 theorems and 12,818 Lean-verified
+cells, with seven documented open cells. The refreshed inventory remains at
+365 verified patterns, 366 source-supported patterns, 219 canonical minimal
+triples and 184 source-supported minimal triples. Its shallow search evaluates
+51,142 constructions and retains 7,323 witnesses.
+
+The reproducible generated certificate passed Lean (session 48385). Its 438
+clauses and 80 variables still match the newly merged canonical extraction.
+A scratch topology bridge has proved the first 20 clauses from their canonical
+Lean declarations. The full bridge builds named implication proofs, converts
+each to its disjunctive clause, and connects it to the Boolean row obtained by
+deciding the actual property expressions. The first full run found three propositional-automation failures involving
+existential predicates. A second run uses explicit implication application and
+clause-negation elimination throughout; it is in progress.
+Characterisation-induced clauses share theorem IDs, so bridge generation must
+also match their individual conclusions, not collapse them into an ID-keyed map.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -40,7 +40,7 @@
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, alexandroff-plank, thomas-plank, dieudonne-plank, dieudonne-plank-aleph-one,
-           deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew]
+           deleted-dieudonne-plank, cohen-modified-plank, tychonoff-corkscrew, deleted-tychonoff-corkscrew]
 - id: long-lines
   name: Long lines
   spaces: [long-ray, open-long-ray, long-line, closed-long-ray, altered-long-ray, long-circle]

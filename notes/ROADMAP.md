@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 223 spaces, now including Erdős space and
-Tychonoff’s corkscrew;
+Full-inventory work in progress: 224 spaces, now including Erdős space and
+the Tychonoff and deleted Tychonoff corkscrews;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
@@ -46,7 +46,7 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `43fa693` is
+arc cardinality obstruction raises this to 317. Main through `7f7b62a` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
 raises it to 345. Re-evaluated full and heuristic construction searches raise

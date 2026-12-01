@@ -439,3 +439,10 @@ public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesProperties
 public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.CompressedRealMetric
+
+public import TopologyByExample.Theorems.CauchySequenceCompletion
+
+public import TopologyByExample.Theorems.BoundedClosedHausdorff
+
+public import TopologyByExample.Theorems.CountableClosedMetacompactCover
+public import TopologyByExample.Spaces.DeletedTychonoffCorkscrew
