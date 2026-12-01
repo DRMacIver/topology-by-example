@@ -51,6 +51,23 @@ all reciprocal denominators are positive integers, arbitrary zero-coordinate
 sets are allowed, and the relative density theorem uses the inherited subtype
 topology. No assertion about dimension or the square is used in these proofs.
 
+## Homeomorphism with the square
+
+`Wip/ErdosSquare.lean` defines `squareHomeomorph`. Its forward map extracts the
+coordinates at `2i` and `2i+1`; its inverse interleaves two sequences. Both maps
+preserve the allowed coordinate set. Coordinate restriction along an arbitrary
+injection is formalised as a continuous linear map with norm at most one.
+Joining on the disjoint sum of indices has squared norm equal to the sum of the
+two squared norms, and consequently is bounded for the product maximum norm.
+These bounds prove continuity for the actual norm topologies.
+
+The module passes a warning-free build and environment lint. The homeomorphism,
+restriction estimate and squared-norm identity use only the three standard
+axioms. A separate statement audit checks that the domain is the actual
+coordinate-restricted space, the codomain is its ordinary topological product,
+both inverse identities are proved, and no product-topology assumption on the
+ambient sequence space is used. This discharges the source's square claim.
+
 ## Remaining requirements
 
 1. The closure identification is complete; retain its exact definition when
@@ -58,8 +75,7 @@ topology. No assertion about dimension or the square is used in these proofs.
 2. Prove the dimension results, including failure of zero-dimensionality and the
    upper dimension bound. Inspect the source argument against the actual norm
    and coordinate restrictions before translating its recursive boundary proof.
-3. Construct the homeomorphism with the square, using coordinate interleaving
-   and norm estimates.
+3. The square homeomorphism is complete; include its result page at integration.
 4. Complete all main-property proofs and compare the resulting signature with
    the current database; add the space, result pages and reusable theorem pages.
 5. Check bibliography and exposition separately, then run all integration gates

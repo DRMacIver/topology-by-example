@@ -11,9 +11,10 @@
       "evidence": [
         "notes/literature-integration/erdos-plan.md",
         "lean/TopologyByExample/Wip/CompleteErdos.lean",
-        "lean/TopologyByExample/Wip/ErdosClosure.lean"
+        "lean/TopologyByExample/Wip/ErdosClosure.lean",
+        "lean/TopologyByExample/Wip/ErdosSquare.lean"
       ],
-      "progress": "The reciprocal-coordinate ℓ² model has standalone proofs of completeness, nonemptiness, total disconnectedness, separability and absence of isolated points. Its equality with the closure of strictly positive reciprocal sequences is proved by geometric replacements of zero coordinates. Warning-free module builds, environment lint and standard-axiom checks pass. Dimension results, square homeomorphism, full property profile and database/site integration remain pending."
+      "progress": "The reciprocal-coordinate ℓ² model has proofs of completeness, nonemptiness, total disconnectedness, separability and absence of isolated points. Equality with the original positive-reciprocal closure and a homeomorphism with its square are proved. The latter uses even/odd coordinate splitting and norm bounds for restriction and joining. Warning-free module builds, environment lint and standard-axiom checks pass. Dimension results, full property profile and database/site integration remain pending."
     },
     {
       "id": "S02",
