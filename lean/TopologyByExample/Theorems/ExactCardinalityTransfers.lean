@@ -94,27 +94,27 @@ theorem option_less (hX : CardinalityLessThanContinuum X) :
   exact add_lt_of_lt aleph0_le_continuum hX (one_lt_aleph0.trans aleph0_lt_continuum)
 
 /-- An open extension preserves continuum cardinality. -/
-theorem openExtension [TopologicalSpace X] (hX : CardinalityContinuum X) :
+theorem openExtension (hX : CardinalityContinuum X) :
     CardinalityContinuum (OpenExtension X) := option hX
 
 /-- A closed extension preserves continuum cardinality. -/
-theorem closedExtension [TopologicalSpace X] (hX : CardinalityContinuum X) :
+theorem closedExtension (hX : CardinalityContinuum X) :
     CardinalityContinuum (ClosedExtension X) := option hX
 
 /-- A one-point compactification preserves continuum cardinality. -/
-theorem onePoint [TopologicalSpace X] (hX : CardinalityContinuum X) :
+theorem onePoint (hX : CardinalityContinuum X) :
     CardinalityContinuum (OnePoint X) := option hX
 
 /-- An open extension preserves cardinality smaller than continuum. -/
-theorem openExtension_less [TopologicalSpace X] (hX : CardinalityLessThanContinuum X) :
+theorem openExtension_less (hX : CardinalityLessThanContinuum X) :
     CardinalityLessThanContinuum (OpenExtension X) := option_less hX
 
 /-- A closed extension preserves cardinality smaller than continuum. -/
-theorem closedExtension_less [TopologicalSpace X] (hX : CardinalityLessThanContinuum X) :
+theorem closedExtension_less (hX : CardinalityLessThanContinuum X) :
     CardinalityLessThanContinuum (ClosedExtension X) := option_less hX
 
 /-- A one-point compactification preserves cardinality smaller than continuum. -/
-theorem onePoint_less [TopologicalSpace X] (hX : CardinalityLessThanContinuum X) :
+theorem onePoint_less (hX : CardinalityLessThanContinuum X) :
     CardinalityLessThanContinuum (OnePoint X) := option_less hX
 
 end TopologyByExample.ExactCardinalityTransfers

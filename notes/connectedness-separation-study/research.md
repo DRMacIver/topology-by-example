@@ -149,5 +149,23 @@ projected-enumeration tests include a regression separating canonical candidates
 from source-only exclusions. Main has since advanced through `e8ffe1d`; integrate
 its committed covering and cardinality work at the next parcel boundary.
 
+## Covering-results integration
+
+Merge `497a43d` integrates main through `e8ffe1d`, including countable
+metacompactness results for multiple-origin lines, the pointed irrational
+extension and the everywhere-doubled line, and cardinality refinements.
+The full Lean build with warnings treated as errors and content validation pass.
+Canonical and combined candidate counts remain 1,584 and 1,171. Verified named
+patterns increase to 69; source-supported named patterns remain 94. At depth one,
+verified coverage is now 202 patterns and source-supported coverage 253, from
+38,641 construction evaluations and 5,822 retained witnesses. The search is
+uncapped and has not reached a fixed point. The full study remains unfinished.
+
+The integrated library builds with `--wfail` and passes `lake lint` after removing
+six unused topology parameters from the imported cardinality transfer lemmas.
+Content validation, both generated-file checks, and a strict 1,348-page site build
+pass. Main subsequently added `939f31c` (arc joining and modified-plane arcs) and
+`e396945` (further cardinalities); review those at the next integration boundary.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
