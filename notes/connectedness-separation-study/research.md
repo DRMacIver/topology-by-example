@@ -602,5 +602,36 @@ hitting its cap or reaching a fixed point. The merged 19,161-job build with
 `--wfail`, environment lint, content validation and all 87 focused Python tests
 (content, inventory, derived cases and site data) pass.
 
+## Additional constructions and open-extension reflection
+
+The depth-two search started before the arc-cardinality registration and latest
+main merge finished after 1,399,393 evaluations, retaining 21,239 witnesses and
+hitting its 12,000-node cap (the retained-witness total includes retired nodes).
+It was not a fixed point. Six recipes witness patterns absent from the later
+shallow inventory. They are saved in `depth-two-witnesses.txt`; re-evaluation
+against the merged canonical theory raises verified coverage from 335 to 341,
+with 345 patterns supported by source claims. No values from the older search
+are carried forward without re-evaluation.
+
+A new Lean theorem proves that a connected space is biconnected whenever its
+open extension is biconnected. A connected partition of the original space
+extends to one of the extension by adjoining the new point to a nonempty part;
+the new point lies in its closure. The theorem and its canonical transfer clause
+received independent mathematical and prose review, including empty cases.
+It settles the missing negative biconnectedness of the open extension of the
+cofinite naturals, raising verified coverage to 342. The source-supported total
+remains 345. Only the patterns supplied by the Tychonoff corkscrew, Erdős space
+and pseudo-arc still lack verified representatives among the source-supported
+patterns found by this search. This is a statement about the searched witnesses,
+not a claim that all other candidate patterns lack examples in the literature.
+
+The latest report is `work/connectedness-separation-study/open-extension-biconnected.json`:
+1,206 canonical candidates, 1,082 combined-source candidates, 342 verified
+patterns and 345 source-supported patterns; 46,808 shallow evaluations and 6,891
+retained witnesses. The study includes main through `83a6094`; a later main
+checkpoint, `f3c2961`, adds three further spaces and is pending integration.
+The clean 19,163-job build with `--wfail`, environment lint, content validation,
+29 focused tests and strict 1,505-page site build pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

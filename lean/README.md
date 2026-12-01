@@ -694,6 +694,8 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   space with at most one point is homeomorphic to `Empty` or `Unit`
   (`nonempty_homeomorph_empty_or_unit_of_subsingleton`), including the properties of
   `Theorems/GridProperties.lean`.
+- `TopologyByExample/Theorems/ExtensionBiconnected.lean`: a connected space is biconnected
+  whenever its open extension is biconnected.
 - `TopologyByExample/Theorems/CountablyCompactRegular.lean`: a first countable, countably compact
   Hausdorff space is regular (`regularSpace_of_firstCountableTopology_of_countablyCompactSpace`).
 - `TopologyByExample/Theorems/Katetov.lean`: Katětov's theorem: if `X × Y` is completely normal

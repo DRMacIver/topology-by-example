@@ -409,3 +409,4 @@ public import TopologyByExample.Spaces.DuncanSourceMetric
 public import TopologyByExample.Spaces.DuncanCategory
 public import TopologyByExample.Spaces.DuncanProperties
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
+public import TopologyByExample.Theorems.ExtensionBiconnected

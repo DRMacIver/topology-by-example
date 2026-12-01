@@ -47,7 +47,8 @@ Scope, initial results and integration checkpoints are in
 the eventually-zero real sequence space (214 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
 arc cardinality obstruction raises this to 317. Main through `83a6094` is
-integrated, bringing verified coverage to 335; the study remains incomplete.
+integrated. Six further construction recipes and the open-extension biconnectedness
+reflection theorem bring verified coverage to 342; the study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base
