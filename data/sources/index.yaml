@@ -514,3 +514,14 @@
   doi: 10.1016/j.topol.2015.09.031
   url: https://doi.org/10.1016/j.topol.2015.09.031
   notes: Sections 1.1–1.4 checked in the publisher's text. Describes the box-product problem, the CH theorem, and the eventual-equality quotient method; its open-status statements are explicitly dated 2015.
+
+- id: fremlin-1992-finite-length
+  kind: reference
+  authors: [David H. Fremlin]
+  title: Spaces of finite length
+  year: 1992
+  journal: Proceedings of the London Mathematical Society
+  volume: 64
+  pages: 449–486
+  url: https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf
+  notes: Lemma 3A on p. 454 was checked directly. It states the Mazurkiewicz–Moore–Menger theorem for connected locally connected G-delta subsets of complete metric spaces.

@@ -1914,5 +1914,32 @@ These limiting and neighbourhood conclusions are still unproved, and no
 canonical implication or new candidate refutation is counted. Main remains
 unchanged at 161c648.
 
+## Complete local path-connectedness proof
+
+`Wip/ConnectedPolygonLimit.lean` now recursively refines polygons with label
+diameters (1/2)^n. The continuous interval maps are Cauchy because successive
+uniform distances are at most 2(1/2)^n. Their limit keeps the endpoints.
+The near-vertex estimate puts every limit value in the closure of the
+embedded original open set.
+
+`Wip/CompleteLocallyConnected.lean` transfers the path through the closed
+isometric embedding back into the original complete metric space. Given a
+neighbourhood O of x, regularity supplies a closed neighbourhood inside O;
+local connectedness supplies a connected open V inside that neighbourhood.
+Paths from x to points of V lie in its closure, hence in O. Thus the path
+component in O is a neighbourhood, proving local path connectedness.
+The topological wrapper chooses a compatible complete metric for an arbitrary
+completely metrizable space. All new limit, recovery and local-path theorems
+build with `--wfail` and pass standard-axiom audits.
+
+The implication is prepared under `staging/theory/complete-locally-connected/`.
+Its exposition has been checked separately against the construction, including
+the empty-space case, summable uniform bounds and closure containment.
+The Fremlin citation is catalogued as checked provenance. Canonical promotion
+and a refreshed inventory are next; the five expected candidate refutations
+are not yet counted. All three modules of the 393-pattern certificate bundle
+now pass, including the combined classifier and standard-axiom assertions.
+The fully checked bound is 393–1,082. Main remains at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

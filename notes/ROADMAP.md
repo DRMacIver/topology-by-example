@@ -66,7 +66,7 @@ unresolved triples, after adding the complete dyadic Erdős space, the
 cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-386–1,082; all three modules pass. The refreshed 393–1,082 bundle is generated but not yet checked. The historical progression
+393–1,082; all three refreshed certificate modules pass. The historical progression
 below records earlier checkpoints. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
