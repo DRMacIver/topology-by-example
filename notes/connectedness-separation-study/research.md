@@ -2059,5 +2059,42 @@ to Mathlib's G-delta completeness theorem was found in the pinned library.
 The 394-pattern candidate and witness certificates now pass. The combined
 classifier is running; the previous checked bound remains 393–1,077 meanwhile.
 
+## Refreshed certificate and reused completeness theorem
+
+The combined classifier for the collapsed Erdős bundle now passes, including
+its standard-axiom assertions. The fully checked numerical bound is 394–1,077.
+The completeness theorem needed for the next norm-graph extension already
+exists in the project as `Theorems/CompletelyMetrizableUnion.lean`, including
+`isGδ_range_of_isEmbedding`. The earlier search only checked Mathlib; no new
+proof of that converse is needed. Main remains at 161c648.
+
+## Completely metrizable disconnected norm-graph extension
+
+`Wip/ErdosNormExtension.lean` now constructs the dyadic Erdős norm graph
+inside `(ℕ → ℝ) × ℝ`, with the point having zero coordinates and height one
+adjoined. It proves second countability, complete metrizability, total
+disconnectedness, failure of total separation and cardinality continuum.
+The module builds with `--wfail`; the key declarations and the complete-metric
+and total-disconnectedness instances pass the separate audit.
+
+Complete metrizability follows from the established graph embedding and the
+existing theorem that a completely metrizable embedded subspace is G-delta.
+Adjoining a singleton preserves the G-delta property. Coordinate projection
+lands in a product of countable dyadic subspaces of the real line and has finite
+fibres, so the finite-fibre lemma gives total disconnectedness.
+
+For nonseparation, a clopen set containing the added point has an ambient open
+extension. A clopen coordinate neighbourhood of zero has its height-one section
+inside this extension. Its original graph points of norm below one that avoid
+the clopen set form a bounded clopen subset of dyadic Erdős space. If the
+original zero point were omitted, that subset would contain zero, contradicting
+the proved bounded-clopen obstruction. Thus the original zero and the added
+point cannot be separated by a clopen set.
+
+This is a proved witness for the remaining completely-metrizable / totally-
+disconnected / not-totally-separated triple, but its pages and full-grid
+integration are not prepared yet and it remains outside the inventory.
+Main is unchanged at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

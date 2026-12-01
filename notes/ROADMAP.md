@@ -67,7 +67,7 @@ cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main and
 the collapsed Erdős dispersion space. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-393–1,077; the refreshed 394-pattern certificate is being checked. The collapsed
+394–1,077; all three refreshed certificate modules pass. The collapsed
 Erdős space has all 57 main properties settled; its clean build, lint, content
 validation, generator checks, strict site build and Python tests (708 passed,
 one skipped) pass. The complete
