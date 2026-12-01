@@ -31,7 +31,7 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 is dense, which makes the space [separable](separable.md) and a [Baire space](baire.md). It is
 [first countable](first-countable.md). Each point $(x, 0)$ of the axis is joined to a point above it
 by a vertical segment, which is a path, and the half-discs $H_r(x)$ are convex, so the space is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
+[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md).
 
 The $x$-axis [is a closed discrete set of cardinality $\mathfrak{c}$](results/axis-closed-discrete.md),
 so the space [has such a set](closed-discrete-continuum.md), and, being separable, is [not normal](../../theorems/jones-lemma-implies-not-normal.md)

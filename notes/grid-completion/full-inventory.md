@@ -458,6 +458,25 @@ topology has a fixed point-finite refinement. These settle eight further cells.
 Independent mathematical and prose review, generated Lean, content validation
 and all 22 content tests pass.
 
+## Arc joining and modified planes
+
+First-intersection shortening proves transitivity of arc joining in Hausdorff
+spaces, and connected locally arc connected Hausdorff spaces are arc connected.
+The comb and closed broom are arc connected; five modified plane topologies are
+locally arc connected. Seven redundant path-connectedness records were removed
+and incoming links redirected to the stronger results. Independent review,
+generated Lean, content validation and all 22 content tests pass.
+
+## Further exact cardinalities
+
+Fifteen spaces with real coordinates have continuum cardinality. Four more
+ordinal constructions have size aleph-one, with both continuum comparisons
+checked under CH and its negation. The bouquet and nested rectangles have
+continuum cardinality. The Franklin–Rajagopalan space has size equal to the
+tower number, and its countable power has continuum cardinality in ZFC.
+Independent review, generated Lean, content validation and all 22 content tests
+pass; family-witness expectations now include the real-indexed origins example.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

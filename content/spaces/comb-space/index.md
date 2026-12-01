@@ -30,7 +30,7 @@ and, being compact and hence Lindelöf, second countable, since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
 It is
-[path connected](path-connected.md): every point is joined to the origin by going
+[path connected](arc-connected.md): every point is joined to the origin by going
 down its tooth and along the base. But it is
 [not locally connected](locally-connected.md), at the point $(0, 1)$ for example,
 since

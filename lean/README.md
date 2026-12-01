@@ -1057,3 +1057,15 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/OriginsMetacompact.lean` and
   `InterlockingMetacompact.lean`: countable metacompactness with arbitrary origins
   and a fixed point-finite refinement in the interlocking interval topology.
+- `TopologyByExample/Theorems/ArcJoining.lean` and `CombBroomArcs.lean`: joining
+  arcs in Hausdorff spaces, local-to-global arc connectedness, star-convex sets,
+  the comb and closed broom.
+- `TopologyByExample/Theorems/ArcSubspaceTools.lean`, `DoubleOriginPlaneArcs.lean`,
+  `DeletedDiscArcs.lean`, `HalfDiscArcs.lean` and `ButterflyArcs.lean`: local arcs
+  in open charts and the modified plane topologies.
+- `TopologyByExample/Theorems/CoordinateCardinalities.lean`: continuum-sized
+  carriers with real coordinates, quotients and multiple origins.
+- `TopologyByExample/Theorems/OrdinalCardinalityRemainder.lean`: four further
+  aleph-one computations and their CH comparisons.
+- `TopologyByExample/Theorems/ResidualContinuumCardinalities.lean`: the bouquet,
+  nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.

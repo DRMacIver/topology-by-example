@@ -32,7 +32,7 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 [submetrizable](submetrizable.md). It is [separable](separable.md),
 [first countable](first-countable.md) and a [Baire space](baire.md); lines that are not horizontal
 [are continuous](results/non-horizontal-lines.md), which makes the space
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
+[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md).
 
 A basic neighbourhood of a point meets the horizontal line through it only in the point and points
 to its left. The space is [hereditarily Lindelöf](hereditarily-lindelof.md) but

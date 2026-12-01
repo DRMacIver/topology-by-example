@@ -70,5 +70,5 @@ The space is glued from two Euclidean pieces: the open half-plane is
 [submetrizable](submetrizable.md). It is [σ-compact](sigma-compact.md) and a
 [Baire space](baire.md). Since [the bow-ties are path connected](results/bow-ties-path-connected.md),
 it is [path connected](path-connected.md) and
-[locally path connected](locally-path-connected.md). But
+[locally path connected](locally-arc-connected.md). But
 [no point of the axis has a compact neighbourhood](weakly-locally-compact.md).

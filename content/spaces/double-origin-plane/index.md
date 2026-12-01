@@ -35,6 +35,6 @@ space is [Hausdorff](t2.md). But
 [the closures of any neighbourhoods of the two origins meet](results/closures-of-neighbourhoods-meet.md),
 on the $x$-axis near $0$, so it is [not Urysohn](urysohn.md). It is
 [second countable](second-countable.md), [σ-compact](sigma-compact.md),
-[path connected](path-connected.md), [locally path connected](locally-path-connected.md) and
+[path connected](path-connected.md), [locally path connected](locally-arc-connected.md) and
 [semiregular](semiregular.md), and the first coordinate of $\pi$ is an unbounded continuous real function, so the space is
 [not pseudocompact](pseudocompact.md).
