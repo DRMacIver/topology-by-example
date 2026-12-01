@@ -525,3 +525,12 @@
   pages: 449–486
   url: https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf
   notes: Lemma 3A on p. 454 was checked directly. It states the Mazurkiewicz–Moore–Menger theorem for connected locally connected G-delta subsets of complete metric spaces.
+
+- id: engelking-dimension-1978
+  kind: reference
+  authors: [Ryszard Engelking]
+  title: Dimension Theory
+  year: 1978
+  publisher: North-Holland
+  url: https://webhomes.maths.ed.ac.uk/~v1ranick/papers/engelking.pdf
+  notes: Example 1.4.7 and Problem 1.4.B(b) were checked directly. They motivate the norm-graph extension; the construction here uses dyadic Erdős space and a product of coordinate spaces instead of a planar embedding.

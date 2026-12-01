@@ -2096,5 +2096,16 @@ disconnected / not-totally-separated triple, but its pages and full-grid
 integration are not prepared yet and it remains outside the inventory.
 Main is unchanged at 161c648.
 
+## Norm-graph extension prepared for integration
+
+The pages for `erdos-norm-extension` are staged. Five asserted values—complete
+metrizability, second countability, total disconnectedness, failure of total
+separation and cardinality continuum—settle all 57 main properties through the
+existing theory. A separate prose review checked the definition, graph-embedding
+argument, G-delta completeness proof, finite-fibre argument and bounded-clopen
+contradiction against their formal declarations. The checked Engelking source
+is catalogued, with the difference from its planar presentation explicit.
+Canonical promotion and refreshed inventory remain next. Main remains 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
