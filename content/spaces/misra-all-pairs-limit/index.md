@@ -24,4 +24,4 @@ The **all-pairs Misra limit** is the quotient of $\bigsqcup_{n\in\mathbb N}X_n$ 
 
 This is a [connected](connected.md), [Hausdorff](t2.md) [P-space](p-space.md) of [cardinality $\aleph_1$](results/cardinality.md). It is [semiregular](semiregular.md) and [metacompact](metacompact.md), but [not Urysohn](urysohn.md), [not locally connected](locally-connected.md) and [not countably paracompact](countably-paracompact.md). Its [closed nowhere dense finite stages](results/nowhere-dense-stages.md) form a countable cover.
 
-Each attachment uses every ordered pair of old points. This differs from the successor and limit-enumeration pairs in the printed construction of $E_\omega$.
+Each attachment uses every ordered pair of old points. This differs from the successor and limit-enumeration pairs in the printed construction of $E_\omega$. That [sparse attachment pattern admits a nonconstant continuous Boolean-valued function on its limit](../../theorems/misra-sparse-limit-disconnected.md), whereas the all-pairs construction here is connected.

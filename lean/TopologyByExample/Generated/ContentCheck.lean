@@ -137,6 +137,7 @@ public import TopologyByExample.Spaces.MisraLimitRegularOpen
 public import TopologyByExample.Spaces.MisraLimitTopology
 public import TopologyByExample.Spaces.MisraPointFinite
 public import TopologyByExample.Spaces.MisraProperties
+public import TopologyByExample.Spaces.MisraSparseLimit
 public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
@@ -5844,6 +5845,9 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 -- misra-e0-apex-identification: Continuous maps identify the apices of Misra's two-sheet space
 noncomputable example := @TopologyByExample.MisraE0.apply_apex_eq
 assert_standard_axioms TopologyByExample.MisraE0.apply_apex_eq
+-- misra-sparse-limit-disconnected: Disconnectedness of the sparse Misra attachment limit
+noncomputable example := @TopologyByExample.MisraSparse.not_connectedSpace
+assert_standard_axioms TopologyByExample.MisraSparse.not_connectedSpace
 -- multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.not_arcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace

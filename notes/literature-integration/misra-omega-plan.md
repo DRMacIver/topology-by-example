@@ -157,4 +157,10 @@ The page images of pp. 359–360 were rechecked after the all-pairs checkpoint. 
 
 The source correspondence and separate mathematical check are in `misra-sparse-check.md`. The new standalone module builds without warnings. Imported axiom checks use only `propext`, `Classical.choice` and `Quot.sound`. A general theorem page defining the full sparse pattern is staged; its content validation passes, and scratch-generated Lean assertions compiled successfully. This supersedes the earlier limitation to a first-stage obstruction, but the public theorem and its integration gates are still pending. The integrated all-pairs space remains distinct.
 
+## Sparse discrepancy integration checkpoint
+
+`Spaces/MisraSparseLimit.lean` and `content/theorems/misra-sparse-limit-disconnected.md` are now integrated, with a link from the all-pairs space's explanation of the construction difference. The clean build passed without warnings, lint passed, content and generator checks passed, all 658 Python tests passed, and the strict site build passed (1,556 pages). The theorem's source note and proof link were inspected. Counts are 221 spaces and 816 theorems; open cells and pinned differences are unchanged. The detailed audit is `misra-sparse-check.md`.
+
+This completes integration of the full-limit discrepancy theorem, not a complete database analysis of the original sparse limit. That remaining S04 work is recorded in `misra-sparse-profile-plan.md`. The full literature objective remains active. No merge, push or upstream contact was performed.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

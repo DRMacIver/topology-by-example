@@ -58,11 +58,12 @@
         "content/theorems/misra-e0-apex-identification.md",
         "content/theorems/closed-subspace-countably-paracompact.md",
         "notes/literature-integration/misra-all-pairs-check.md",
-        "lean/TopologyByExample/Wip/MisraSparseLimit.lean",
+        "lean/TopologyByExample/Spaces/MisraSparseLimit.lean",
         "notes/literature-integration/misra-sparse-check.md",
-        "staging/theory/misra-sparse/theorems/misra-sparse-limit-disconnected.md"
+        "content/theorems/misra-sparse-limit-disconnected.md",
+        "notes/literature-integration/misra-sparse-profile-plan.md"
       ],
-      "progress": "The all-pairs alternative is integrated and verified in the worktree with all 57 properties, six results and two supporting theorems; clean build, lint, content/generator checks, all 658 tests and strict site build passed. A new source recheck and full recursive Lean model now extend the sparse-pattern nonconstant Boolean function through every finite stage and the quotient limit, proving that indexed sparse limit is not connected for any injective enumeration parameter. The theorem restores the printed orientation of enumeration edges. The module builds without warnings and its axiom audits are standard. The source-correspondence audit and a fully defined public theorem are staged; the actual generated content assertions compiled successfully with the staged module import. Canonical integration gates remain. S04 remains in progress until that discrepancy theorem is integrated, without identifying the printed pattern with the all-pairs alternative."
+      "progress": "The all-pairs alternative is integrated and verified with all 57 properties. The full sparse-pattern recursion now has complete Lean proofs of a nonconstant continuous Boolean function and disconnectedness for any injective enumeration parameter. Its source-correspondence audit checks the just-added-copy recursion and restores the printed orientation of enumeration edges. The discrepancy theorem and module are now integrated and linked from the all-pairs page. Clean build without warnings, lint, content/generator checks, all 658 tests and strict site build passed (1556 pages); proof and source links were checked. Counts are 221 spaces and 816 theorems, with unchanged open cells and source differences. S04 remains in progress: the original sparse limit itself has not yet been entered as a fully analysed database space or family. The all-pairs alternative and the discrepancy theorem do not silently replace that remaining space analysis."
     },
     {
       "id": "S05",

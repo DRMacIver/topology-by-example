@@ -150,6 +150,7 @@ public import TopologyByExample.Spaces.MisraLimitRegularOpen
 public import TopologyByExample.Spaces.MisraLimitTopology
 public import TopologyByExample.Spaces.MisraPointFinite
 public import TopologyByExample.Spaces.MisraProperties
+public import TopologyByExample.Spaces.MisraSparseLimit
 public import TopologyByExample.Spaces.MisraSubspace
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
