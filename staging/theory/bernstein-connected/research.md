@@ -62,6 +62,30 @@ containment and nondegeneracy, the ambient versus relative interiors, and
 nonemptiness supplied by the vertical-line hitting lemma. No canonical space
 or result page is added by this checkpoint.
 
+## Verified reduction of connectedness to planar separation
+
+`exists_closed_separator` now proves a general statement for dense subsets:
+if a dense subset S is not preconnected, there is a closed set F disjoint
+from S whose complement is not preconnected. An open separation U,V of S
+has empty ambient intersection by density; take F to be the complement
+of their union. The proof preserves nonemptiness of both separated sides.
+
+`isTotallyDisconnected_of_closed_disjoint` proves that every closed plane
+set disjoint from the chosen carrier is totally disconnected. A nontrivial
+connected subset K would have a nontrivial closed connected closure still
+inside that closed set, contradicting the carrier's hitting property.
+Consequently `closed_totally_disconnected_separator_of_not_preconnected`
+reduces a disconnection of the actual carrier to a closed totally disconnected
+separator of the plane.
+
+The endpoint build passed with warnings treated as errors (4,588 jobs).
+Separate review checked the density argument, both nonempty sides of the
+complement, closure containment and preservation of nontriviality. No planar
+separation assertion was assumed or added as an axiom. The remaining target is:
+for every closed totally disconnected F in the plane, its complement is
+preconnected. Proving that target finishes the connectedness reduction; the
+current lemmas alone do not prove connectedness of the carrier.
+
 ## Related Miller construction
 
 The book Example131 pp.148–150 and pinned S000128 start inside an

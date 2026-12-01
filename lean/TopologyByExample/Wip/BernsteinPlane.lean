@@ -189,4 +189,47 @@ theorem totally_path_disconnected : TotallyPathDisconnectedSpace carrier := by
   apply Subtype.ext
   simpa [f] using h (mem_range_self (f := f) 0) (mem_range_self (f := f) 1)
 
+/-- A disconnection of a dense subset yields a disjoint closed separator. -/
+theorem exists_closed_separator {X : Type*} [TopologicalSpace X] {S : Set X}
+    (hS : Dense S) (hn : ¬ IsPreconnected S) :
+    ∃ F : Set X, IsClosed F ∧ Disjoint F S ∧ ¬ IsPreconnected Fᶜ := by
+  classical
+  simp only [IsPreconnected, not_forall] at hn
+  obtain ⟨U, V, hn⟩ := hn
+  push Not at hn
+  obtain ⟨hU, hV, hcover, hSU, hSV, hempty⟩ := hn
+  have hd : Disjoint U V := by
+    apply Set.disjoint_left.mpr
+    intro x hxU hxV
+    obtain ⟨z, hz, hzS⟩ := hS.inter_open_nonempty (U ∩ V) (hU.inter hV)
+      ⟨x, hxU, hxV⟩
+    exact Set.notMem_empty z (hempty ▸ ⟨hzS, hz⟩)
+  refine ⟨(U ∪ V)ᶜ, (hU.union hV).isClosed_compl, ?_, ?_⟩
+  · exact Set.disjoint_left.mpr fun x hxF hxS ↦ hxF (hcover hxS)
+  · rw [compl_compl]
+    intro hc
+    obtain ⟨x, hxS, hxU⟩ := hSU
+    obtain ⟨y, hyS, hyV⟩ := hSV
+    obtain ⟨z, _, hzU, hzV⟩ := hc U V hU hV Subset.rfl
+      ⟨x, Or.inl hxU, hxU⟩ ⟨y, Or.inr hyV, hyV⟩
+    exact Set.disjoint_left.mp hd hzU hzV
+
+/-- Closed sets disjoint from the chosen set are totally disconnected. -/
+theorem isTotallyDisconnected_of_closed_disjoint {F : Set (ℝ × ℝ)}
+    (hF : IsClosed F) (hd : Disjoint F carrier) : IsTotallyDisconnected F := by
+  intro K hKF hK
+  by_contra hn
+  have hnt : (closure K).Nontrivial :=
+    (Set.not_subsingleton_iff.mp hn).mono subset_closure
+  obtain ⟨x, hx, hxc⟩ := meets ⟨closure K, isClosed_closure, hK.closure, hnt⟩
+  exact Set.disjoint_left.mp hd ((closure_minimal hKF hF) hx) hxc
+
+/-- A failure of connectedness would give a closed totally disconnected plane separator. -/
+theorem closed_totally_disconnected_separator_of_not_preconnected
+    (hn : ¬ IsPreconnected carrier) :
+    ∃ F : Set (ℝ × ℝ), IsClosed F ∧ IsTotallyDisconnected F ∧
+      ¬ IsPreconnected Fᶜ := by
+  obtain ⟨F, hF, hd, hc⟩ := exists_closed_separator dense_carrier hn
+  exact ⟨F, hF, isTotallyDisconnected_of_closed_disjoint hF hd, hc⟩
+
 end TopologyByExample.BernsteinPlane
