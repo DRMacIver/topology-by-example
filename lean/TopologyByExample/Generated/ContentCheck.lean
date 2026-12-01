@@ -2356,6 +2356,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Inf
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     Nonempty (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- Family value particular-point-topologies/not-countably-metacompact: countably-metacompact = false when infinite
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) :=
+    TopologyByExample.ClosedExtension.not_countablyMetacompact_of_infinite
 -- Family value particular-point-topologies/not-limit-point-compact: limit-point-compact = false when infinite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
     ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
@@ -2364,10 +2368,6 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Inf
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(LindelofSpace (TopologyByExample.ClosedExtension X)) :=
     TopologyByExample.ClosedExtension.not_lindelofSpace_of_discreteTopology
--- Family value particular-point-topologies/not-metacompact: metacompact = false when infinite
-example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
-    ¬(TopologyByExample.MetacompactSpace (TopologyByExample.ClosedExtension X)) :=
-    TopologyByExample.ClosedExtension.not_metacompact_of_infinite
 -- Family value particular-point-topologies/not-ultraconnected: ultraconnected = false when nontrivial
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_nontrivial : Nontrivial X] :
     ¬(TopologyByExample.UltraconnectedSpace (TopologyByExample.ClosedExtension X)) :=
@@ -3415,14 +3415,14 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-countable: countably-metacompact = false, from particular-point-topologies/not-countably-metacompact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) := by
+  exact TopologyByExample.ClosedExtension.not_countablyMetacompact_of_infinite
 -- particular-point-countable: limit-point-compact = false, from particular-point-topologies/not-limit-point-compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
   exact TopologyByExample.ClosedExtension.not_limitPointCompact_of_discreteTopology
--- particular-point-countable: metacompact = false, from particular-point-topologies/not-metacompact, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
-    ¬(TopologyByExample.MetacompactSpace (TopologyByExample.ClosedExtension X)) := by
-  exact TopologyByExample.ClosedExtension.not_metacompact_of_infinite
 -- particular-point-countable: scattered = true, from particular-point-topologies/scattered, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by
@@ -3480,6 +3480,11 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-uncountable: countably-metacompact = false, from particular-point-topologies/not-countably-metacompact, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) := by
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.ClosedExtension.not_countablyMetacompact_of_infinite
 -- particular-point-uncountable: limit-point-compact = false, from particular-point-topologies/not-limit-point-compact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(∀ s : Set (TopologyByExample.ClosedExtension X), s.Infinite → ∃ x, AccPt x (𝓟 s)) := by
@@ -3489,11 +3494,6 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(LindelofSpace (TopologyByExample.ClosedExtension X)) := by
   exact TopologyByExample.ClosedExtension.not_lindelofSpace_of_discreteTopology
--- particular-point-uncountable: metacompact = false, from particular-point-topologies/not-metacompact, for every parameter of the hypothesis
-example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
-    ¬(TopologyByExample.MetacompactSpace (TopologyByExample.ClosedExtension X)) := by
-  have h_infinite : Infinite X := inferInstance
-  exact TopologyByExample.ClosedExtension.not_metacompact_of_infinite
 -- particular-point-uncountable: scattered = true, from particular-point-topologies/scattered, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     TopologyByExample.ScatteredSpace (TopologyByExample.ClosedExtension X) := by

@@ -171,6 +171,16 @@ pass. Family-member facts refer to the specified witnesses. The fortissimo
 record remains staged until its real, aleph-one and aleph-two source
 representatives are separated.
 
+## Particular-point covering properties
+
+Infinite particular-point spaces are now recorded as not countably metacompact.
+A point-finite refinement has only finitely many nonempty members because all
+contain the particular point, which would force countable compactness. The
+ordinary points have no accumulation point, contradicting that consequence.
+The weaker failure of metacompactness is derived rather than stored separately.
+Independent review, generated Lean, content validation and all 22 content tests
+pass.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness
