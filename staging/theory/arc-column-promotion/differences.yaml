@@ -1,0 +1,40 @@
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-reals/arc-connected
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 (pp. 42–43) permits every indiscrete space with at least two
+    points. The General Reference Chart (p. 195) gives a dash, denoting
+    inapplicability (p. 185). The indiscrete real line admits an injective
+    linear parametrisation between each pair of distinct points, since
+    every map into it is continuous. A countable indiscrete space with at
+    least two points admits no injective path.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-reals/locally-arc-connected
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 (pp. 42–43) allows an arbitrary underlying set of at least
+    two points. The General Reference Chart (p. 195) gives a dash, denoting
+    inapplicability (p. 185). The only nonempty open set in an indiscrete
+    space is the whole space, so local arc connectedness is equivalent to
+    arc connectedness. This holds for the indiscrete real line and fails
+    for a countable indiscrete space with at least two points.
+- slice: null
+  source: grid
+  kind: cell
+  subject: telophase/arc-connected
+  ours: "false"
+  theirs: "steen-seebach-2e#73 says true, we say false"
+  note: >-
+    Example 73, item 3 (p. 92) calls the telophase space arc connected, and
+    the General Reference Chart (p. 199) prints 1. A path between the two
+    right endpoints has a continuous real coordinate with both end values
+    equal to 1. If the path were injective, its midpoint would have
+    coordinate below 1. Each coordinate strictly between that value and 1
+    would occur on both halves of the path. Such a coordinate has only
+    one preimage in the space, contradicting injectivity.

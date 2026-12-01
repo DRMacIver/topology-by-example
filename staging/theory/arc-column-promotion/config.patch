@@ -1,0 +1,59 @@
+--- a/content/properties/arc-connected.md
++++ b/content/properties/arc-connected.md
+@@ -1,7 +1,7 @@
+ ---
+ name: Arc connected
+ aliases: []
+-role: secondary
++role: main
+ cross_ids:
+   steen-seebach: arc-connected
+   pi-base: P000038
+--- a/content/properties/locally-arc-connected.md
++++ b/content/properties/locally-arc-connected.md
+@@ -1,7 +1,7 @@
+ ---
+ name: Locally arc connected
+ aliases: []
+-role: secondary
++role: main
+ cross_ids:
+   steen-seebach: locally-arc-connected
+   pi-base: P000043
+--- a/content/property-order.yaml
++++ b/content/property-order.yaml
+@@ -57,3 +57,5 @@
+ - sigma-locally-finite-base
+ - biconnected
+ - has-dispersion-point
++- arc-connected
++- locally-arc-connected
+--- a/content/property-groups.yaml
++++ b/content/property-groups.yaml
+@@ -22,6 +22,10 @@
+   diagram: countability-and-compactness
+   name: Category and completeness
+   properties: [completely-metrizable, second-category]
++- id: arc-connectedness
++  diagram: connectedness
++  name: Arc connectedness
++  properties: [arc-connected, locally-arc-connected]
+ - id: extreme-connectedness
+   diagram: connectedness
+   name: Extreme connectedness and disconnectedness
+--- a/tests/test_site_data.py
++++ b/tests/test_site_data.py
+@@ -700,10 +700,11 @@
+     assert [g.id for g, _ in groups] == [
+         "countability-and-compactness", "separation", "connectedness", "further-separation",
+         "further-countability", "further-compactness", "category-and-completeness",
+-        "extreme-connectedness"]
++        "arc-connectedness", "extreme-connectedness"]
+     assert groups[1][1][:2] == ["t0", "t1"] and "t2" in groups[0][1]
+     html = (built.out / "grid.html").read_text(encoding="utf-8")
+-    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == ["11", "8", "7", "4", "3", "6", "2", "9"]
++    assert re.findall(r'<th scope="colgroup" colspan="(\d+)"', html) == [
++        "11", "8", "7", "4", "3", "6", "2", "2", "9"]
+ 
+ 
+ def test_bibliography_states_each_year_once(built):

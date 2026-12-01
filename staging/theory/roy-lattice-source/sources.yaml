@@ -1,0 +1,13 @@
+- id: tzannes-1994-roy
+  kind: reference
+  authors: [V. Tzannes]
+  title: Every countable regular space without isolated points is connectifiable
+  year: 1994
+  journal: Canadian Mathematical Bulletin
+  volume: 37
+  number: 4
+  pages: 556–559
+  doi: 10.4153/CMB-1994-082-8
+  notes: >-
+    Page 556 restates Roy’s construction with positive line numbers and gives
+    the boundary neighbourhoods on lines one and two explicitly.

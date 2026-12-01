@@ -4,6 +4,10 @@ Status: **maintained**. Unlike the other files under `notes/`, this one is kept 
 is integrated or a plan changes. Read it after [`AGENTS.md`](../AGENTS.md). Written 2026-11-30, after batch 3 of
 grid completion was pushed. Every count below was checked against the repository at commit `e22e64b`.
 
+Session paused for migration to a dedicated worktree: see
+[`session-handoff.md`](grid-completion/session-handoff.md) for the preserved
+parcels, verification status, and remaining proof gaps.
+
 ## 1. State
 
 Full-inventory work in progress: 231 spaces, now including the special Luzin set

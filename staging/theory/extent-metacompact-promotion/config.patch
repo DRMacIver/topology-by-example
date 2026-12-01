@@ -1,0 +1,42 @@
+--- a/content/properties/countable-extent.md
++++ b/content/properties/countable-extent.md
+@@ -1,7 +1,7 @@
+ ---
+ name: Countable extent
+ aliases: [ℵ₁-compact]
+-role: secondary
++role: main
+ cross_ids:
+   steen-seebach: aleph-1-compact
+   pi-base: P000198
+--- a/content/properties/metacompact.md
++++ b/content/properties/metacompact.md
+@@ -1,6 +1,6 @@
+ ---
+ name: Metacompact
+-role: secondary
++role: main
+ aliases: []
+ cross_ids:
+   steen-seebach: metacompact
+--- a/content/property-order.yaml
++++ b/content/property-order.yaml
+@@ -62,3 +62,5 @@
+ - cardinality-less-than-c
+ - cardinality-c
+ - cardinality-at-most-2-to-c
++- countable-extent
++- metacompact
+--- a/content/property-groups.yaml
++++ b/content/property-groups.yaml
+@@ -16,8 +16,8 @@
+ - id: further-compactness
+   diagram: countability-and-compactness
+   name: Further compactness and covering properties
+-  properties: [limit-point-compact, pseudocompact, locally-relatively-compact, sigma-locally-compact,
+-               paracompact, countably-paracompact]
++  properties: [limit-point-compact, countable-extent, pseudocompact, locally-relatively-compact, sigma-locally-compact,
++               paracompact, countably-paracompact, metacompact]
+ - id: category-and-completeness
+   diagram: countability-and-compactness
+   name: Category and completeness
