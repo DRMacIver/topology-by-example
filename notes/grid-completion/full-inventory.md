@@ -856,8 +856,11 @@ Both are generic constructions, so no input-independent row is invented.
 
 The local checkpoint has 224 spaces and 779 theorems: 12,768 main cells,
 6,225 true, 6,471 false, 65 independent and seven explained open. Source pins
-remain at 76. Full verification is in progress. The published 221-space
-checkpoint passed both Checks and Pages workflows.
+remain at 76. The checkpoint passed a clean 19,195-job Lean build with
+warnings treated as errors, environment lint, both isolated generators, content
+validation, all 658 Python tests (276.68 seconds alongside the clean build), and
+a strict 1,516-page site build. The preceding 221-space checkpoint passed both
+Checks and Pages workflows.
 
 ## Active parcels
 
