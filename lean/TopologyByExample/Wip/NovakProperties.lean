@@ -78,4 +78,37 @@ theorem not_sigmaCompactSpace : ¬SigmaCompactSpace Carrier := by
   rw [cardinal_carrier] at hm
   exact NovakAccumulation.aleph0_lt_kappa.not_ge hm
 
+/-- The carrier is larger than the continuum. -/
+theorem not_cardinalityContinuum : ¬CardinalityContinuum Carrier := by
+  unfold CardinalityContinuum
+  rw [cardinal_carrier]
+  exact (cantor continuum).ne'
+
+/-- The carrier is not smaller than the continuum. -/
+theorem not_cardinalityLessThanContinuum : ¬CardinalityLessThanContinuum Carrier := by
+  unfold CardinalityLessThanContinuum
+  rw [cardinal_carrier]
+  exact (cantor continuum).le.not_gt
+
+/-- The cardinality bound by two to the continuum is attained. -/
+theorem cardinalityAtMostTwoToContinuum : CardinalityAtMostTwoToContinuum Carrier :=
+  cardinal_carrier.le
+
+/-- Every principal point is isolated. -/
+theorem isOpen_singleton_nat (n : ℕ) : IsOpen ({nat n} : Set Carrier) := by
+  have he : {nat n} = Subtype.val ⁻¹' {u : Ultrafilter ℕ | {n} ∈ u} := by
+    ext x
+    constructor
+    · rintro rfl
+      simp [nat]
+    · intro hx
+      apply Set.mem_singleton_iff.mpr
+      apply Subtype.ext
+      exact KatetovSubspace.eq_pure_of_singleton_mem hx
+  rw [he]
+  exact (ultrafilter_isOpen_basic {n}).preimage continuous_subtypeVal
+
+/-- Novak's space has isolated points. -/
+theorem hasIsolatedPoint : HasIsolatedPoint Carrier := ⟨nat 0, isOpen_singleton_nat 0⟩
+
 end TopologyByExample.NovakSpace

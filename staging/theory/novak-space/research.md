@@ -126,6 +126,39 @@ These results are still in Wip; staging the content and calculating the exact
 remaining row are next. Normality, complete normality and scatteredness still
 need separate work; no unknown status is assigned merely for lack of a proof.
 
+## Staged row and separation research
+
+The space now has a staged definition, twelve direct values and four results.
+Its generated property row resolves 54 of 57 main properties; normality,
+complete normality and scatteredness remain. The staged content checker
+reports precisely those three unsettled cells and no space-specific blocking
+errors or source disagreements. The cardinality wrappers and isolated
+principal-point theorem compile in the 6,838-job endpoint build.
+
+A separate prose review checked the zero-based parity convention, the
+bijection rather than a repeated enumeration, all forbidden sets in the
+recursion, and each result statement against its declaration. The definition's
+choices are the choices in the actual carrier. The pi-Base cross-ID inserted
+by the scaffold was removed: its pinned description differs from the book's
+involution construction, and an equivalence has not been established. The book
+cross-ID remains, so its chart is compared directly.
+
+A search located Eric K. van Douwen, *The product of two normal initially
+kappa-compact spaces*, Transactions of the AMS 336 (1993), 509–521. The
+indexed text of Section 3 says that related countably compact intermediate
+subspaces between N and beta N are nonnormal under CH, using a theorem that
+under CH no proper dense subspace of the remainder is C-star-embedded.
+This is a research lead, not a verified result for our carrier. The complete
+paper and cited theorem still need to be checked, including their precise
+hypotheses and a serious formalization attempt. No unconditional value or
+independence claim is inferred from this search.
+
+The real content generator was run on a scratch copy containing canonical
+content plus the staged Novak row. A temporary import module exposed its Wip
+proofs. The complete generated check passed with warnings treated as errors
+(19,310 jobs), verifying the values, nonemptiness, results and derivations.
+The temporary generated and import modules were removed after success.
+
 ## Required next work
 
 Complete the grid properties for the constructed carrier, including the
