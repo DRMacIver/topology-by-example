@@ -78,6 +78,12 @@ The separate mathematical review checked that the biconnectedness obstruction us
 
 Of the twelve questions in the earlier exploratory queue, countable paracompactness, biconnectedness, having a dispersion point and total path disconnectedness are now settled negatively. The eight remaining questions are arc connectedness, cardinality equal to the continuum, countable metacompactness, first countability, local arc connectedness, local connectedness, local path connectedness and path connectedness. The full generated database verification remains pending.
 
+## Retained large subspace checkpoint
+
+`Wip/LambdaLargeSubspace.lean` extends the real reflection x ↦ −x−1 to βℝ. Agreement on the dense real image proves that its square is the identity, hence it is injective. Composing it with the established natural-hull embedding gives a continuous injection from βℕ. On principal ultrafilters its values lie in the image of the closed half-line (−∞,−1]; density puts its entire range in that half-line's compact hull. This hull is retained in Λ by the disjoint-closed-hulls theorem. The resulting map into Λ is a closed embedding, since βℕ is compact and Λ is Hausdorff.
+
+The separate mathematical review checked the reflection constant (so zero is sent to −1, not left in the natural hull), the use of closed-set density to retain every ultrafilter point, and injectivity before applying cardinal comparison. The cardinality of βℕ gives 2^𝔠 ≤ |Λ|; Cantor's theorem then excludes cardinality continuum without assuming CH. This is a lower bound, not a claim of an exact cardinality formula. The module builds with `--wfail`, passes environment lint, and its embedding and cardinality declarations use only the standard three axioms. Seven questions remain from the earlier profile queue: arc connectedness, countable metacompactness, first countability, local arc connectedness, local connectedness, local path connectedness and path connectedness.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
