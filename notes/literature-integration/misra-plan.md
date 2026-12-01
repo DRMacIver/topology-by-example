@@ -19,12 +19,23 @@ There are two apex points a and b, two sheets of isolated points indexed by pair
 
 The proof and a separate mathematical check distinguish uncountability of each row from boundedness of countable sets of row indices. The former gives intersections of cocountable sets; the latter is used only for the countable-intersection topology argument. The source's Hausdorff and non-Urysohn claims are now backed by proofs, not imported as axioms.
 
+## Second proof parcel: semiregularity and the subspace
+
+E₀ is now proved semiregular. Every whole row with its row point is closed as well as open. Intersecting it with an open neighbourhood of that row point gives a clopen refinement: no other row or apex can enter its closure, and isolated cells cannot be added by closure. At an apex, retain the apex and the cells on its own sheet that lie in the given neighbourhood. This portion is open. The opposite apex is outside its closure. No row point can enter the interior of its closure, since the opposite-sheet cells are absent. Isolated cells enter the closure only when already in the set. Thus this portion is regular open and refines the original neighbourhood.
+
+`Wip/MisraSubspace.lean` defines the retained points by deleting exactly the true-sheet apex and cells. Its topology is induced from E₀. The retained set is closed: its complement is the true-sheet portion of the whole space. The subspace inherits the P-space and Hausdorff properties.
+
+Every two retained points are separated by a clopen set. At least one is a non-apex point, which has clopen neighbourhood refinements in E₀. Apply that refinement to the complement of the other point, and take its trace. This proves total separation as well as Urysohn separation.
+
+The subspace is not semiregular. For a row-large set on the retained sheet, its trace accumulates at the row point. A basic row neighbourhood obtained by deleting its countable exceptional indices lies in the relative closure: its cells already belong to the set, and its row point belongs to the closure. Thus the row point is interior to that closure. Every apex neighbourhood consequently has all sufficiently high row points in the interior of its closure. The open single-sheet apex neighbourhood that omits every row point therefore has no regular-open neighbourhood refinement.
+
+A separate mathematical check compared the predicates and proof statements: the subspace retains all row points and only one apex; relative closures are proved directly using retained cells, rather than inferred from ambient closure membership; the change from closure to interior of closure uses the removal of the opposite sheet and is not asserted for E₀. Both standalone modules build without warnings.
+
 ## Remaining requirements
 
-1. Prove semiregularity. Row-point neighbourhoods can be chosen clopen. At an apex, take its part of an arbitrary open neighbourhood lying on its own sheet, together with that apex. Its closure can add row points, but those points cannot enter the interior because the opposite-sheet cells are absent. This is a proposed route to regular-open apex neighbourhoods, not an implemented result.
-2. Define the indicated subspace by deleting b and the b-sheet, and prove that it is Urysohn but not semiregular. Preserve the source's precise deletion, rather than changing the topology on the retained points.
-3. Resolve all main-property and cardinality cells for both representatives and compare their full signatures with the current database. The source description does not automatically settle those properties.
-4. Write and independently audit the space/result pages, run the real generated checks on a scratch copy, promote the complete entries and pass every integration gate. No database entry or public deployment is claimed by this proof parcel.
-5. Continue to Eω using the source's iterated construction; S04 remains pending until that construction is implemented and proved connected.
+1. Resolve all main-property and cardinality cells for both representatives and compare their full signatures with the current database. The source description does not automatically settle those properties. The worklists for π-Base S000177 and S000178 confirm the identifiers and record seven main properties without predictions: the two continuum-comparison predicates, countable chain condition, countable metacompactness, countable paracompactness, metacompactness and pseudocompactness. These require proofs rather than transcription.
+2. Prove the additional scatteredness, size, covering and compactness facts needed by the full records. The existing P-space theory should be used wherever its separation assumptions hold; it does not make a nonregular Hausdorff P-space completely regular.
+3. Write and independently audit the space/result pages, run the real generated checks on a scratch copy, promote the complete entries and pass every integration gate. No database entry or public deployment is claimed by these proof parcels.
+4. Continue to Eω using the source's iterated construction; S04 remains pending until that construction is implemented and proved connected.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

@@ -266,5 +266,143 @@ theorem not_t25Space : ¬T25Space MisraE0 := by
     (hδ α (lt_of_le_of_lt (le_max_left _ _) hα))
     (hε α (lt_of_le_of_lt (le_max_right _ _) hα))
 
+/-- An isolated cell belongs to a closure exactly when it belongs to the set. -/
+theorem cell_mem_closure_iff (s : Bool) (α β : OmegaOne) (U : Set MisraE0) :
+    cell s α β ∈ closure U ↔ cell s α β ∈ U := by
+  refine ⟨fun h ↦ ?_, fun h ↦ subset_closure h⟩
+  have hne := mem_closure_iff.1 h _ (isOpen_singleton_cell s α β) (mem_singleton _)
+  simpa only [singleton_inter_nonempty] using hne
+
+/-- A whole row together with its row point is closed. -/
+theorem isClosed_rowNhd (α : OmegaOne) : IsClosed (rowNhd α) := by
+  apply isOpen_compl_iff.1
+  constructor
+  · intro γ hγ s
+    have hne : γ ≠ α := by simpa [rowNhd] using hγ
+    simp [RowLarge, rowNhd, hne]
+  · intro s _
+    refine ⟨α, fun γ hγ ↦ ?_⟩
+    have hne : γ ≠ α := ne_of_gt hγ
+    simp [RowLarge, rowNhd, hne]
+
+/-- Intersecting an open row-point neighbourhood with its whole row gives a clopen set. -/
+theorem isClopen_row_inter {U : Set MisraE0} {α : OmegaOne}
+    (hU : IsOpen U) (hα : row α ∈ U) : IsClopen (U ∩ rowNhd α) := by
+  refine ⟨isClosed_of_closure_subset ?_, hU.inter (isOpen_rowNhd α)⟩
+  intro x hx
+  have hr : x ∈ rowNhd α := (closure_minimal inter_subset_right (isClosed_rowNhd α)) hx
+  cases x with
+  | apex s => simp [rowNhd] at hr
+  | row γ =>
+    have heq : γ = α := by simpa [rowNhd] using hr
+    subst γ
+    exact ⟨hα, hr⟩
+  | cell s γ β => exact (cell_mem_closure_iff s γ β _).1 hx
+
+/-- The portion of a neighbourhood on one sheet, together with that sheet's apex. -/
+def apexPart (s : Bool) (U : Set MisraE0) : Set MisraE0 :=
+  {x | match x with
+    | apex t => t = s
+    | row _ => False
+    | cell t _ _ => t = s ∧ x ∈ U}
+
+/-- The single-sheet portion of an apex neighbourhood is open. -/
+theorem isOpen_apexPart {s : Bool} {U : Set MisraE0}
+    (hU : IsOpen U) (hs : apex s ∈ U) : IsOpen (apexPart s U) := by
+  constructor
+  · simp [apexPart]
+  · intro t ht
+    have hts : t = s := ht
+    subst t
+    obtain ⟨δ, hδ⟩ := hU.2 s hs
+    refine ⟨δ, fun α hα ↦ ?_⟩
+    simpa only [RowLarge, apexPart, mem_ofPred_eq, true_and] using hδ α hα
+
+/-- The opposite apex is not in the closure of a single-sheet portion. -/
+theorem apex_not_mem_closure_apexPart {s t : Bool} (hst : t ≠ s) (U : Set MisraE0) :
+    apex t ∉ closure (apexPart s U) := by
+  intro h
+  obtain ⟨x, hx, hy⟩ := mem_closure_iff.1 h _ (isOpen_apexNhd t ⊥)
+    (show apex t ∈ apexNhd t ⊥ by simp [apexNhd])
+  cases x <;> simp_all [apexNhd, apexPart]
+
+/-- A row point cannot be interior to the closure of a single-sheet portion. -/
+theorem row_not_mem_interior_closure_apexPart (s : Bool) (α : OmegaOne)
+    (U : Set MisraE0) : row α ∉ interior (closure (apexPart s U)) := by
+  intro h
+  have hopen : IsOpen (interior (closure (apexPart s U))) := isOpen_interior
+  have hlarge := hopen.1 α h (!s)
+  have hall : RowLarge univ (!s) α := by simp [RowLarge]
+  obtain ⟨β, hβ, _⟩ := hlarge.exists_mem_inter hall
+  have hc := (cell_mem_closure_iff (!s) α β _).1 (interior_subset hβ)
+  simp [apexPart] at hc
+
+/-- The single-sheet portion of an apex neighbourhood is regular open. -/
+theorem isRegularOpen_apexPart {s : Bool} {U : Set MisraE0}
+    (hU : IsOpen U) (hs : apex s ∈ U) : IsRegularOpen (apexPart s U) := by
+  apply isRegularOpen_iff.2
+  apply Subset.antisymm
+  · intro x hx
+    cases x with
+    | cell t α β => exact (cell_mem_closure_iff t α β _).1 (interior_subset hx)
+    | row α => exact (row_not_mem_interior_closure_apexPart s α U hx).elim
+    | apex t =>
+      by_cases hts : t = s
+      · exact hts
+      · exact (apex_not_mem_closure_apexPart hts U (interior_subset hx)).elim
+  · exact interior_maximal subset_closure (isOpen_apexPart hU hs)
+
+instance : SemiregularSpace MisraE0 := by
+  rw [semiregularSpace_iff_isRegularOpen]
+  refine isTopologicalBasis_of_isOpen_of_nhds (fun _ hs ↦ IsRegularOpen.isOpen hs)
+    fun x U hx hU ↦ ?_
+  cases x with
+  | cell s α β =>
+    exact ⟨{cell s α β}, TopologyByExample.IsClopen.isRegularOpen
+      ⟨isClosed_singleton, isOpen_singleton_cell s α β⟩,
+      mem_singleton _, singleton_subset_iff.2 hx⟩
+  | row α =>
+    exact ⟨U ∩ rowNhd α, TopologyByExample.IsClopen.isRegularOpen (isClopen_row_inter hU hx),
+      ⟨hx, by simp [rowNhd]⟩, inter_subset_left⟩
+  | apex s =>
+    refine ⟨apexPart s U, isRegularOpen_apexPart hU hx, rfl, ?_⟩
+    intro y hy
+    cases y with
+    | apex t => exact (show t = s from hy) ▸ hx
+    | row α => exact hy.elim
+    | cell t α β => exact hy.2
+
+/-- Every non-apex point has clopen refinements of its open neighbourhoods. -/
+theorem exists_isClopen_subset_of_ne_apex {x : MisraE0}
+    (hx : ∀ s, x ≠ apex s) {U : Set MisraE0} (hU : IsOpen U) (hxU : x ∈ U) :
+    ∃ V : Set MisraE0, IsClopen V ∧ x ∈ V ∧ V ⊆ U := by
+  cases x with
+  | apex s => exact (hx s rfl).elim
+  | row α =>
+    exact ⟨U ∩ rowNhd α, isClopen_row_inter hU hxU,
+      ⟨hxU, by simp [rowNhd]⟩, inter_subset_left⟩
+  | cell s α β =>
+    exact ⟨{cell s α β}, ⟨isClosed_singleton, isOpen_singleton_cell s α β⟩,
+      mem_singleton _, singleton_subset_iff.2 hxU⟩
+
+/-- A row neighbourhood with a common set of omitted column indices. -/
+def rowTail (α : OmegaOne) (C : Set OmegaOne) : Set MisraE0 :=
+  {row α} ∪ {x | ∃ s β, β ∉ C ∧ x = cell s α β}
+
+/-- Deleting countably many indices from a row neighbourhood leaves it open. -/
+theorem isOpen_rowTail (α : OmegaOne) {C : Set OmegaOne} (hC : C.Countable) :
+    IsOpen (rowTail α C) := by
+  constructor
+  · intro γ hγ s
+    have heq : γ = α := by simpa [rowTail] using hγ
+    subst γ
+    have hbad : {β : OmegaOne | cell s α β ∉ rowTail α C} = C := by
+      ext β
+      cases s <;> simp [rowTail]
+    unfold RowLarge
+    rw [hbad]
+    exact hC
+  · simp [rowTail]
+
 end MisraE0
 end TopologyByExample
