@@ -329,6 +329,37 @@ the locally compact rather than compact factors, remains to be proved. The
 survey's 2015 open-status statements do not by themselves establish present-day
 status for all seven outstanding properties.
 
+## Box product: clopen quotient refinements under CH
+
+`Wip/BoxRealEventualBoxes.lean` defines coordinate membership from some index
+onwards. Such sets are invariant under finite changes; open coordinate sets
+give open eventual boxes, and closed coordinate sets give closed eventual
+boxes. The latter proof uses an open box preserving every coordinate at which
+the given point misses the closed set, so infinitely many failures persist.
+Closed interval boxes inside a saturated open neighbourhood then prove the
+nabla quotient regular. Nested closed neighbourhoods, together with the earlier
+countable-intersection lemma, give a clopen neighbourhood basis.
+
+`Wip/BoxRealNablaCH.lean` now proves that under CH every open cover of the actual
+real-sequence quotient has a pairwise disjoint clopen refinement, and hence
+that the quotient is paracompact. Its cardinality bound follows from the
+surjective quotient map and the previously proved continuum cardinality of
+the real box product. Choose a clopen cover indexed by omega one and subtract
+all earlier members at each index. Initial segments are countable, their
+unions are clopen, and the least original cover member containing a point
+ensures that the resulting disjoint family still covers. This construction
+does not need a transfinite choice recursion.
+
+The endpoint build passed with warnings treated as errors (4,666 jobs).
+Separate mathematical review checked eventual-box saturation, the nonempty-box
+hypothesis, the closed-neighbourhood refinement, both inclusions in the nested
+intersection identity, the cardinality inequality, least-index coverage, and
+local finiteness of the disjoint open cover. The proofs remain in Wip and no
+canonical result is added. In particular, paracompactness of this quotient is
+not yet paracompactness of the real box product: the transfer of refinements
+back to the original space remains the next substantive proof obligation.
+The real box-product row remains at 50 of 57 properties.
+
 ## Remaining parcels
 
 - 109: countable box product of the reals; the construction and 50-property

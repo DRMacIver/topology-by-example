@@ -151,4 +151,21 @@ theorem nabla_isClosed_range (f : ℕ → Nabla) : IsClosed (range f) := by
   rw [he]
   exact nabla_isOpen_iInter _ fun _ ↦ isClosed_singleton.isOpen_compl
 
+/-- The intersection assertion holds for every countable index type. -/
+theorem nabla_isOpen_iInter_countable {ι : Type*} [Countable ι]
+    (U : ι → Set Nabla) (hU : ∀ i, IsOpen (U i)) : IsOpen (⋂ i, U i) := by
+  cases isEmpty_or_nonempty ι with
+  | inl h => simp
+  | inr h =>
+    obtain ⟨f, hf⟩ := exists_surjective_nat ι
+    rw [← hf.iInter_comp U]
+    exact nabla_isOpen_iInter _ fun n ↦ hU (f n)
+
+/-- Countable unions of clopen subsets of the quotient are clopen. -/
+theorem nabla_isClopen_iUnion {ι : Type*} [Countable ι]
+    (U : ι → Set Nabla) (hU : ∀ i, IsClopen (U i)) : IsClopen (⋃ i, U i) := by
+  refine ⟨?_, isOpen_iUnion fun i ↦ (hU i).isOpen⟩
+  rw [← isOpen_compl_iff, compl_iUnion]
+  exact nabla_isOpen_iInter_countable _ fun i ↦ (hU i).isClosed.isOpen_compl
+
 end TopologyByExample.BoxRealPower
