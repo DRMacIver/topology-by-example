@@ -9,6 +9,7 @@ public import TopologyByExample.Wip.LadderSystemSpace
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.OrderIntervals
+public import TopologyByExample.Theorems.TwinPoints
 
 /-!
 # A scattered space with no countably metacompact refinement property
@@ -45,6 +46,23 @@ noncomputable def attaching (f : B → ℕ) : Filter B :=
 /-- The selected fibre cannot be discarded by the cocountable filter. -/
 theorem fibre_uncountable (f : B → ℕ) : ¬ ({b | f b = label B f} : Set B).Countable :=
   (exists_uncountable_fibre B f).choose_spec
+
+/-- Each attaching filter is nontrivial. -/
+instance attaching_neBot (f : B → ℕ) : (attaching B f).NeBot := by
+  constructor
+  intro h
+  rw [attaching, Filter.inf_principal_eq_bot, Filter.mem_cocountable] at h
+  exact fibre_uncountable B f (by simpa using h)
+
+/-- A set whose lower trace belongs to an attaching filter accumulates at that upper point. -/
+theorem upper_mem_closure (i : B → ℕ)
+    {s : Set (FilterAttachment.Space (attaching B))}
+    (hs : FilterAttachment.Space.lower ⁻¹' s ∈ attaching B i) :
+    FilterAttachment.Space.upper i ∈ closure s := by
+  apply mem_closure_iff.mpr
+  intro V hV hi
+  obtain ⟨b, hbV, hbs⟩ := Filter.nonempty_of_mem (Filter.inter_mem (hV i hi) hs)
+  exact ⟨FilterAttachment.Space.lower b, hbV, hbs⟩
 
 /-- A constant function has its constant value as selected label. -/
 theorem label_const (n : ℕ) : label B (fun _ ↦ n) = n := by
@@ -118,6 +136,62 @@ instance anticompactSpace : AnticompactSpace (FilterAttachment.Space (attaching 
   refine hyF ⟨x, hxF, ?_⟩
   by_contra hne
   exact hyx ⟨hyt, Ne.symm hne⟩
+
+/-- The two constant-function points cannot be separated by regular open neighbourhoods. -/
+theorem not_semiregularSpace : ¬ SemiregularSpace (FilterAttachment.Space (attaching B)) := by
+  apply not_semiregularSpace_of_closure_mem_nhds_of_ne
+    (x := FilterAttachment.Space.upper (fun _ : B ↦ 0))
+    (y := FilterAttachment.Space.upper (fun _ : B ↦ 1))
+  · intro U hU
+    obtain ⟨V, hVU, hVo, hv⟩ := mem_nhds_iff.mp hU
+    have ht := hVo _ hv
+    rw [attaching_const] at ht
+    have ht1 : FilterAttachment.Space.lower ⁻¹' V ∈ attaching B (fun _ ↦ 1) := by
+      rwa [attaching_const]
+    apply mem_of_superset ((FilterAttachment.isOpen_basic _ _ ht1).mem_nhds (Or.inr rfl))
+    rintro z (⟨b, hb, rfl⟩ | hz)
+    · exact subset_closure (hVU hb)
+    · have he : z = FilterAttachment.Space.upper (fun _ : B ↦ 1) := hz
+      rw [he]
+      exact closure_mono hVU (upper_mem_closure B _ ht1)
+  · intro h
+    have hf := FilterAttachment.Space.upper.inj h
+    have := congrFun hf (Classical.choice (inferInstance : Nonempty B))
+    omega
+
+/-- Splitting the lower layer into two uncountable sets obstructs extremal disconnectedness. -/
+theorem not_extremallyDisconnected_of_split (s : Set B)
+    (hs : ¬ s.Countable) (hsc : ¬ sᶜ.Countable) :
+    ¬ ExtremallyDisconnected (FilterAttachment.Space (attaching B)) := by
+  intro h
+  let A : Set (FilterAttachment.Space (attaching B)) := FilterAttachment.Space.lower '' s
+  have hAo : IsOpen A := by
+    intro i hi
+    simp [A] at hi
+  have hx : FilterAttachment.Space.upper (fun _ : B ↦ 0) ∈ closure A := by
+    apply mem_closure_iff.mpr
+    intro V hV hv
+    have ht := hV _ hv
+    rw [attaching_const, Filter.mem_cocountable] at ht
+    by_contra hempty
+    apply hs
+    apply ht.mono
+    intro b hb hbV
+    exact hempty ⟨FilterAttachment.Space.lower b, hbV, ⟨b, hb, rfl⟩⟩
+  have he : FilterAttachment.Space.lower ⁻¹' closure A = s := by
+    ext b
+    constructor
+    · intro hb
+      obtain ⟨x, hx, ha⟩ := mem_closure_iff.mp hb _
+        (FilterAttachment.isOpen_singleton_lower _ b) rfl
+      have hx' : x = FilterAttachment.Space.lower b := hx
+      rw [hx'] at ha
+      simpa [A] using ha
+    · intro hb
+      exact subset_closure ⟨b, hb, rfl⟩
+  have ht := h.open_closure A hAo _ hx
+  rw [attaching_const, he, Filter.mem_cocountable] at ht
+  exact hsc ht
 
 /-- The uncountably many isolated lower points violate the countable chain condition. -/
 theorem not_countableChainCondition :

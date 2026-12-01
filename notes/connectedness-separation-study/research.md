@@ -1571,5 +1571,26 @@ cardinality-at-most-2-to-c, cardinality-c, cardinality-less-than-c, extremal
 disconnectedness and semiregularity. The cardinal comparisons will be supplied
 for a concrete continuum-sized lower set. Main remains at 4621621.
 
+### Full main-grid proof coverage for the fibre attachment
+
+The remaining topology proofs now pass. Each attaching filter is nontrivial.
+A lower trace belonging to a filter accumulates at its attached upper point;
+this shows that the closure of every neighbourhood of the constant-zero point
+is a neighbourhood of the constant-one point. The existing twin-point theorem
+therefore rules out semiregularity. If the lower set splits into two uncountable
+pieces, the image of either piece is open and accumulates at a constant-function
+upper point, but its closure is not open: its lower trace is the original piece,
+which is not cocountable. This rules out extremal disconnectedness.
+
+`Wip/CocountableFibreProperties.lean` fixes the lower set to ℝ ⊕ ℝ. The two
+summands provide the split. The two-layer underlying set has cardinality
+𝔠 + ℵ₀^𝔠 = 2^𝔠, supplying all three cardinality comparisons. The space is
+nonempty. Both modules build with `--wfail`; all principal declarations have
+only propext, Classical.choice and Quot.sound as axioms. The canonical SAT
+implication check finds the asserted values consistent and determines every
+one of the 57 main properties. Canonical exposition, generated verification and
+inventory integration remain; these proofs are still under Wip. Main remains
+at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
