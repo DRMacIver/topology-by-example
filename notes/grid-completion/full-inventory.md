@@ -775,8 +775,9 @@ build, full verification and publication checkpoint remains required.
 
 The source audit also found that book Example 33 includes the concrete subspace
 of the plane whose points have at least one irrational coordinate. It is being
-formalised. Collection headings in Examples 32 and 33 must be accounted for
-item by item; adding one member must not silently mark the whole collection
+formalised. The separate `book-construction-coverage.md` audit records all eleven blank-chart
+construction and collection headings. Collection headings in Examples 32 and 33
+must be accounted for item by item; adding one member must not silently mark the whole collection
 complete.
 
 ## Active parcels
