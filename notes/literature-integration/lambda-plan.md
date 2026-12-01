@@ -40,12 +40,22 @@ The separate mathematical review checked the distinction between closure in ℝ 
 
 The same module derives nonnormality using the T₁ normal-pseudocompact countable-compactness implication, and non-realcompactness using realcompact plus pseudocompact implies compact. It also proves directly that n ↦ n on the closed natural-number subspace has no continuous extension to Λ. These results complement the already proved C*-embeddedness. The two new standalone modules build without warnings and pass environment lint; the pseudocompactness instance and the principal construction and obstruction declarations use only the standard three axioms.
 
+## Natural-number Gδ and zero-set checkpoint
+
+`Wip/LambdaNaturalGDelta.lean` proves that the real inclusion is open. At a real point, choose an ambient open set whose real trace is a bounded open interval. The image of the corresponding closed interval is compact and therefore closed in Λ. Density forces the ambient open set to lie inside this compact image: the implication “membership in the open set implies membership in the compact image” is a closed condition already true at every real point. This gives an ambient neighbourhood contained in the real subspace.
+
+The closed natural-number subset of ℝ is Gδ. An open embedding carries its countable intersection of open sets to a countable intersection of open sets; injectivity supplies the image/intersection identity. Thus ℕ is Gδ in Λ as well as closed.
+
+For the zero-set obstruction, extend n ↦ 1/(n+1) to a continuous h:Λ→[0,1] using the established interval-extension theorem. If a continuous f had zero-set exactly ℕ, then |f|+h would be strictly positive everywhere: a zero would force f=0, hence a natural-number point where h is positive. The continuous function 1/(|f|+h)−1 would agree with n ↦ n on ℕ, contradicting the already proved absence of such an extension. This proves the precise failure of a continuous real zero-set representation.
+
+The separate mathematical review checked the use of closed compact interval images and density in the openness proof, the nonempty countable intersection in the Gδ image argument, and positivity of the reciprocal denominator at both natural and nonnatural points. The module builds without warnings and passes environment lint. All four principal declarations use only the standard three axioms. These results remain staged with the rest of S03.
+
 ## Remaining obligations
 
 1. Completed: the closed-hull identification, the image of the nonprincipal remainder, C*-embeddedness of ℕ, and the canonical homeomorphism βΛ ≃ βℝ.
 2. Completed: pseudocompactness, including the closed-sequence extraction, disjoint-hull separation and compactness contradiction described above.
 3. Completed: nonnormality and non-realcompactness, with the required T₁ hypotheses supplied by the established Hausdorff structure.
-4. Prove the remaining §6P facts: ℕ is a closed Gδ but not a zero-set; Λ minus ℝ is dense in βℝ minus ℝ. Failure of C-embeddedness, C*-embeddedness and βΛ ≃ βℝ are now proved above.
+4. The closed Gδ/non-zero-set contrast for ℕ is now proved. The remaining §6P statement is density of Λ minus ℝ in βℝ minus ℝ, together with its zero-set description in Λ. Failure of C-embeddedness, C*-embeddedness and βΛ ≃ βℝ are also proved above.
 5. Determine and prove the complete profile on all 57 main properties, including the cardinality, local and path connectedness questions; compare the resulting signatures with the current grid. Do not replace missing proofs with unsupported values or artificial open questions.
 6. Prepare database records and result pages, run the real generated checks on a scratch copy, review the exposition separately, promote the modules, and run all full integration gates and rendered-link checks. No merge, push or deployment is authorized.
 
