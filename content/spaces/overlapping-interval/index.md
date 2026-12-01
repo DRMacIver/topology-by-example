@@ -37,7 +37,7 @@ $0$, is dense: the space is a [Baire space](baire.md).
 The topology is [coarser than the Euclidean topology](results/coarser-than-euclidean.md)
 of $[-1, 1]$, so the space is [compact](compact.md), and the straight segments that
 join $0$ to the points of an open set make it
-[locally path connected](locally-path-connected.md). The generating intervals with
+[locally path connected](locally-arc-connected.md). The generating intervals with
 rational endpoints generate the same topology, so it is
 [second countable](second-countable.md).
 

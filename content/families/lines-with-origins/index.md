@@ -56,7 +56,7 @@ neighbourhoods.
 With a single origin the space is therefore the real line itself, and with no origin it is empty.
 In general it inherits the local properties of the line: it is [T₁](values/t1.md),
 [first countable](values/first-countable.md), [locally compact](values/locally-compact.md) and
-[locally path connected](values/locally-path-connected.md), and also
+[locally path connected](values/locally-arc-connected.md), and also
 [path connected](values/path-connected.md), [separable](values/separable.md) and a
 [Baire space](values/baire.md). With at least one origin it is
 [not pseudocompact](values/not-pseudocompact.md).

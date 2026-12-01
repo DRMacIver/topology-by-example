@@ -288,3 +288,13 @@ public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.LexicographicIntegerOmegaOne
+public import TopologyByExample.Theorems.MultipleOriginArcs
+public import TopologyByExample.Theorems.DoubledCircleArcs
+public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
+public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
+public import TopologyByExample.Theorems.SpecializationPairs
+public import TopologyByExample.Theorems.OverlappingIntervalArcs
+public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
+public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
+public import TopologyByExample.Theorems.PrimeIdealBiconnected
+public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected

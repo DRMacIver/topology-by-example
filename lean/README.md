@@ -1014,3 +1014,13 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Spaces/LexicographicIntegerOmegaOne.lean`: integer functions
   on the countable ordinals with lexicographic order topology; clopen cylinders,
   paracompactness, Baire fusion, anticompactness and cardinality two to aleph-one.
+- `TopologyByExample/Theorems/MultipleOriginArcs.lean` and `DoubledCircleArcs.lean`:
+  local arcs under multiplying a point, the line obstruction and the doubled-circle arc.
+- `TopologyByExample/Spaces/LeftRayOmegaPlusOne.lean`: the infinite ordinal witness
+  distinct from the three-point right-order example.
+- `TopologyByExample/Theorems/RealLineBiconnectedObstruction.lean` and
+  `SpecializationPairs.lean`: obstructions from real-line injections and comparable pairs.
+- `TopologyByExample/Theorems/OverlappingIntervalArcs.lean`: global and local arcs.
+- `TopologyByExample/Theorems/CountableComplementExtensionBiconnected.lean`,
+  `IrrationalSlopeBiconnected.lean`, `PrimeIdealBiconnected.lean` and
+  `ArithmeticProgressionBiconnected.lean`: the remaining connected-partition obstructions.

@@ -380,6 +380,25 @@ and lint pass, both generator checks pass, and the strict site builds 1,280 page
 The full test suite was rerun after the source-link fixes. This checkpoint has
 200 spaces, 48 main properties and 34 pinned source differences.
 
+## Biconnectedness and dispersion-point columns promoted
+
+Both columns are now main and Lean-settled on all 201 rows: biconnectedness
+has 19 true and 182 false values; dispersion points have 13 true and 188 false
+values. The distinct left-ray omega-plus-one witness now carries S000166,
+while the three-point chain retains S000187. General specialization-pair,
+real-injection and connected-partition criteria complete the remaining values;
+multiple-origin and overlapping-interval arc results are also integrated.
+Six weaker direct path/local-path records were removed and their links redirected.
+Independent mathematical and prose review, generated Lean, content validation
+and all 22 content tests pass. The main grid has 50 columns.
+
+The three new source-comparison notes concern the finite indiscrete pair and
+triple. The book's Example 4 treats an unspecified set of at least two points,
+and its chart marks these properties inapplicable at the family level. The
+finite witnesses satisfy the properties proved here. Direct inspection of the
+example, chart and chart guide confirms this distinction; no book erratum is
+claimed. There are 37 pinned source differences.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

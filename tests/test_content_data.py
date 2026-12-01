@@ -80,10 +80,12 @@ def test_families_and_their_members(content):
                                                   "right-order-reverse-naturals", "right-order-bounded-real",
                                                   "right-order-reals", "right-order-omega-one",
                                                       "right-order-unit-interval", "right-order-rational-unit-interval",
-                                                      "right-order-omega-plus-one-plus-reverse-omega"]}
+                                                      "right-order-omega-plus-one-plus-reverse-omega",
+                                                      "left-ray-omega-plus-one"]}
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
+     'left-ray-omega-plus-one': ['finite'],
      'closed-ray-omega-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-uncountable': ['cardinality-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
@@ -112,6 +114,9 @@ def test_families_and_their_members(content):
      'right-order-reverse-well-ordered': ['biconnected', 'has-dispersion-point'],
      'right-order-unit-interval': ['cardinality-c']}
     expected_witness = {
+     'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
+                                'has-dispersion-point', 'locally-arc-connected', 'sequentially-discrete',
+                                't1', 'totally-disconnected', 'totally-path-disconnected'],
      'closed-ray-omega-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c'],
