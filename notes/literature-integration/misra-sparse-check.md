@@ -38,4 +38,12 @@ The category proof does not use all-pairs diagonal attachments. Inductively ever
 
 These remain staged proofs, not a completed sparse database entry. The source-specific enumeration and the remaining property analysis are still required.
 
+## Unbounded-function checkpoint
+
+`Wip/MisraSparseMaps.lean` generalizes the continuous-section construction to arbitrary topological targets. `Wip/MisraSparseUnbounded.lean` constructs an unbounded real section and proves that the sparse limit is not pseudocompact for every injective e. Both standalone targets build with `--wfail` and pass environment lint; the four principal map, existence and obstruction declarations have only the standard three axioms. These checks do not replace the full integration gates at promotion.
+
+In the separate mathematical review, the initial function has support contained in the cells of one sheet indexed by a countable set of rows and a countable column set invariant in both directions under e and successor. It takes value n on the invariant columns of the nth chosen row and zero elsewhere. The support is countable and hence closed in the T₁ P-space E₀; each of its cells is isolated. Consequently the function is locally constant at every point, including points outside the support. Each strand edge preserves its value, since it preserves the row and sheet and preserves membership in the invariant column set. Reversing the printed successor-edge orientation preserves agreement. Extending constantly over each fresh copy therefore produces compatible continuous maps at every stage. The quotient map retains every initial value n. A bounded-above range would contradict the Archimedean property of the reals.
+
+A subsequent code review found an orientation mismatch: `targets` uses true for successor, but `printedTargets` flips that branch while its comment says it flips enumeration. The proofs above are checked for the actual definition, and endpoint agreement is symmetric; the earlier prose claiming exact printed orientation must be revalidated after correction. This issue is explicitly queued in the profile plan. No claim that this result is new is made. The full source-specific presentation and remaining sparse property analysis stay pending.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
