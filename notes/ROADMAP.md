@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 213 spaces, including the newly integrated Roy spaces,
-Duncan space, continuum power of the naturals and finite-support ordinal power;
+Full-inventory work in progress: 216 spaces, including the newly integrated Gao space,
+Hart modified cocountable topology and supercontinuum power of the naturals;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.

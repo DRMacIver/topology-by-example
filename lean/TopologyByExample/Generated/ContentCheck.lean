@@ -86,10 +86,14 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPoint
 public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
+public import TopologyByExample.Spaces.Gao
 public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
 public import TopologyByExample.Spaces.HalfOpenInterval
+public import TopologyByExample.Spaces.HartModifiedCocountable
+public import TopologyByExample.Spaces.HartModifiedProperties
+public import TopologyByExample.Spaces.HartModifiedSubspaces
 public import TopologyByExample.Spaces.HilbertCube
 public import TopologyByExample.Spaces.IndiscretePair
 public import TopologyByExample.Spaces.IndiscreteSums
@@ -122,6 +126,7 @@ public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.MysiorPlaneCovering
 public import TopologyByExample.Spaces.NaturalsContinuumPower
+public import TopologyByExample.Spaces.NaturalsSupercontinuumPower
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
@@ -255,6 +260,7 @@ public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteExtentExamples
+public import TopologyByExample.Theorems.DiscreteNaturalsPower
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
@@ -1696,6 +1702,8 @@ noncomputable example : TopologicalSpace ((ℕ → TopologyByExample.FranklinRaj
 noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan := inferInstance
 -- free-ultrafilter-topology
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
+-- gao-space
+noncomputable example : TopologicalSpace TopologyByExample.Gao.Space := inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- gustin-sequence-space
@@ -1704,6 +1712,8 @@ noncomputable example : TopologicalSpace TopologyByExample.Gustin := inferInstan
 noncomputable example : TopologicalSpace TopologyByExample.HalfDisc := inferInstance
 -- half-open-interval
 noncomputable example : TopologicalSpace (Set.Ico (0 : ℝ) 1) := inferInstance
+-- hart-modified-cocountable
+noncomputable example : TopologicalSpace TopologyByExample.HartModifiedCocountable := inferInstance
 -- hawaiian-earring
 noncomputable example : TopologicalSpace TopologyByExample.HawaiianEarring := inferInstance
 -- hilbert-cube
@@ -1788,6 +1798,8 @@ noncomputable example : TopologicalSpace TopologyByExample.MysiorPlane := inferI
 noncomputable example : TopologicalSpace TopologyByExample.Mysior := inferInstance
 -- naturals-continuum-power
 noncomputable example : TopologicalSpace TopologyByExample.NaturalsContinuumPower := inferInstance
+-- naturals-supercontinuum-power
+noncomputable example : TopologicalSpace TopologyByExample.NaturalsSupercontinuumPower := inferInstance
 -- nested-angles
 noncomputable example : TopologicalSpace TopologyByExample.NestedAngles := inferInstance
 -- nested-interval
@@ -5293,6 +5305,12 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopology X] :
     Subsingleton X :=
     subsingleton_iff_discrete_and_indiscrete.2 ⟨inferInstance, inferInstance⟩
+-- discrete-naturals-power-baire: Every power of the discrete naturals is Baire
+noncomputable example := @TopologyByExample.DiscreteNaturalsPower.baireSpace
+assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.baireSpace
+-- discrete-naturals-power-ccc: Every power of the discrete naturals satisfies the countable chain condition
+noncomputable example := @TopologyByExample.DiscreteNaturalsPower.countableChainCondition
+assert_standard_axioms TopologyByExample.DiscreteNaturalsPower.countableChainCondition
 -- disjoint-connected-subsets-of-biconnected: Disjoint connected subsets of a biconnected space
 noncomputable example := @TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
 assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
@@ -11179,6 +11197,42 @@ example : T1Space (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ
 -- free-ultrafilter-topology: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
     TopologyByExample.UltrafilterTopology.not_weaklyLocallyCompactSpace_hyperfilter
+-- gao-space: anticompact = false
+example : ¬(TopologyByExample.AnticompactSpace TopologyByExample.Gao.Space) :=
+    TopologyByExample.Gao.not_anticompactSpace
+-- gao-space: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Gao.Space) :=
+    TopologyByExample.Gao.not_biconnected
+-- gao-space: countable = true
+example : Countable TopologyByExample.Gao.Space :=
+    inferInstance
+-- gao-space: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.Gao.Space) :=
+    TopologyByExample.Gao.not_countablyMetacompactSpace
+-- gao-space: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.Gao.Space) :=
+    TopologyByExample.Gao.not_fullyT4Space
+-- gao-space: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.Gao.Space :=
+    inferInstance
+-- gao-space: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.Gao.Space :=
+    inferInstance
+-- gao-space: locally-path-connected = false
+example : ¬(LocallyPathConnectedSpace TopologyByExample.Gao.Space) :=
+    TopologyByExample.Gao.not_locallyPathConnectedSpace
+-- gao-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.Gao.Space)) :=
+    fun h ↦ h TopologyByExample.Gao.isMeagre_univ
+-- gao-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.Gao.Space :=
+    inferInstance
+-- gao-space: t0 = true
+example : T0Space TopologyByExample.Gao.Space :=
+    inferInstance
+-- gao-space: ultraconnected = true
+example : TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space :=
+    inferInstance
 -- golomb-space: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.GolombSpace) :=
     TopologyByExample.GolombSpace.not_biconnected
@@ -11281,6 +11335,42 @@ example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
 -- half-open-interval: sigma-locally-compact = true
 example : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
+-- hart-modified-cocountable: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_biconnectedSpace
+-- hart-modified-cocountable: cardinality-c = true
+example : Cardinal.mk TopologyByExample.HartModifiedCocountable = Cardinal.continuum :=
+    TopologyByExample.HartModifiedCocountable.cardinalityContinuum
+-- hart-modified-cocountable: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_countablyMetacompactSpace
+-- hart-modified-cocountable: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_firstCountableTopology
+-- hart-modified-cocountable: hyperconnected = true
+example : PreirreducibleSpace TopologyByExample.HartModifiedCocountable :=
+    inferInstance
+-- hart-modified-cocountable: lindelof = true
+example : LindelofSpace TopologyByExample.HartModifiedCocountable :=
+    inferInstance
+-- hart-modified-cocountable: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_isMeagre_univ
+-- hart-modified-cocountable: separable = false
+example : ¬(TopologicalSpace.SeparableSpace TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_separableSpace
+-- hart-modified-cocountable: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_sigmaCompactSpace
+-- hart-modified-cocountable: t1 = true
+example : T1Space TopologyByExample.HartModifiedCocountable :=
+    inferInstance
+-- hart-modified-cocountable: totally-path-disconnected = true
+example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.HartModifiedCocountable :=
+    inferInstance
+-- hart-modified-cocountable: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.HartModifiedCocountable) :=
+    TopologyByExample.HartModifiedCocountable.not_weaklyLocallyCompactSpace
 -- hawaiian-earring: compact = true
 example : CompactSpace TopologyByExample.HawaiianEarring :=
     TopologyByExample.HawaiianEarring.instCompactSpace
@@ -12180,6 +12270,42 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NaturalsContinuumPower)
 -- naturals-continuum-power: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.NaturalsContinuumPower :=
     TopologyByExample.NaturalsContinuumPower.zeroDimensionalSpace
+-- naturals-supercontinuum-power: baire = true
+example : BaireSpace TopologyByExample.NaturalsSupercontinuumPower :=
+    TopologyByExample.NaturalsSupercontinuumPower.baireSpace
+-- naturals-supercontinuum-power: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.NaturalsSupercontinuumPower ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_cardinalityAtMostTwoToContinuum
+-- naturals-supercontinuum-power: countable-chain-condition = true
+example : ∀ S : Set (Set TopologyByExample.NaturalsSupercontinuumPower), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
+    TopologyByExample.NaturalsSupercontinuumPower.countableChainCondition
+-- naturals-supercontinuum-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_countablyMetacompactSpace
+-- naturals-supercontinuum-power: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_firstCountableTopology
+-- naturals-supercontinuum-power: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_hasIsolatedPoint
+-- naturals-supercontinuum-power: normal = false
+example : ¬(NormalSpace TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_normalSpace
+-- naturals-supercontinuum-power: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_pseudocompactSpace
+-- naturals-supercontinuum-power: sequentially-discrete = false
+example : ¬(TopologyByExample.SequentiallyDiscreteSpace TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_sequentiallyDiscreteSpace
+-- naturals-supercontinuum-power: t2 = true
+example : T2Space TopologyByExample.NaturalsSupercontinuumPower :=
+    TopologyByExample.NaturalsSupercontinuumPower.t2Space
+-- naturals-supercontinuum-power: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NaturalsSupercontinuumPower) :=
+    TopologyByExample.NaturalsSupercontinuumPower.not_weaklyLocallyCompactSpace
+-- naturals-supercontinuum-power: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.NaturalsSupercontinuumPower :=
+    TopologyByExample.NaturalsSupercontinuumPower.zeroDimensionalSpace
 -- nested-angles: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.NestedAngles :=
     TopologyByExample.NestedAngles.isCompletelyMetrizableSpace
@@ -14205,6 +14331,18 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber
 -- Result franklin-rajagopalan-space/compact-sets-bounded-indices: Compact sets have bounded indices
 noncomputable example := @TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of_isCompact
+-- Result gao-space/point-closures: Closures of individual words
+noncomputable example := @TopologyByExample.Gao.closure_singleton
+assert_standard_axioms TopologyByExample.Gao.closure_singleton
+-- Result gao-space/compact-subsets: Compact subsets
+noncomputable example := @TopologyByExample.Gao.isCompact_iff_bddBelow
+assert_standard_axioms TopologyByExample.Gao.isCompact_iff_bddBelow
+-- Result gao-space/paths-above-a-cut: Paths above a fixed length
+noncomputable example := @TopologyByExample.Gao.label_eq_endpoints
+assert_standard_axioms TopologyByExample.Gao.label_eq_endpoints
+-- Result gao-space/noncontractibility: Noncontractibility
+noncomputable example := @TopologyByExample.Gao.not_contractibleSpace
+assert_standard_axioms TopologyByExample.Gao.not_contractibleSpace
 -- Result golomb-space/multiples-in-closure: The closure of a progression contains the multiples of its modulus
 noncomputable example := @TopologyByExample.GolombSpace.mem_closure_prog_of_dvd
 assert_standard_axioms TopologyByExample.GolombSpace.mem_closure_prog_of_dvd
@@ -14241,6 +14379,18 @@ assert_standard_axioms TopologyByExample.HalfOpenInterval.nonempty_onePoint_home
 -- Result half-open-interval/not-homeomorphic: Not homeomorphic to the real line or to $[0, 1]$
 noncomputable example := @TopologyByExample.HalfOpenInterval.not_homeomorphic
 assert_standard_axioms TopologyByExample.HalfOpenInterval.not_homeomorphic
+-- Result hart-modified-cocountable/closed-sequence: The attached convergent sequence is a closed subspace
+noncomputable example := @TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right
+assert_standard_axioms TopologyByExample.HartModifiedCocountable.isClosedEmbedding_right
+-- Result hart-modified-cocountable/collapse-map: Collapsing the attached sequence
+noncomputable example := @TopologyByExample.HartModifiedCocountable.continuous_collapse
+assert_standard_axioms TopologyByExample.HartModifiedCocountable.continuous_collapse
+-- Result hart-modified-cocountable/compact-subsets: Compact subsets are countable
+noncomputable example := @TopologyByExample.HartModifiedCocountable.countable_of_isCompact
+assert_standard_axioms TopologyByExample.HartModifiedCocountable.countable_of_isCompact
+-- Result hart-modified-cocountable/open-cocountable-part: The cocountable part is an open subspace
+noncomputable example := @TopologyByExample.HartModifiedCocountable.isOpenEmbedding_cocountableInclusion
+assert_standard_axioms TopologyByExample.HartModifiedCocountable.isOpenEmbedding_cocountableInclusion
 -- Result hawaiian-earring/circles-converge: The circles converge to the origin
 noncomputable example := @TopologyByExample.Earring.eventually_circle_subset
 assert_standard_axioms TopologyByExample.Earring.eventually_circle_subset
@@ -14445,6 +14595,12 @@ assert_standard_axioms TopologyByExample.Mysior.isCompact_wedge
 -- Result naturals-continuum-power/cardinality: Cardinality of the continuum power of the naturals
 noncomputable example := @TopologyByExample.NaturalsContinuumPower.cardinality
 assert_standard_axioms TopologyByExample.NaturalsContinuumPower.cardinality
+-- Result naturals-supercontinuum-power/cardinality: Cardinality of the supercontinuum power of the naturals
+noncomputable example := @TopologyByExample.NaturalsSupercontinuumPower.cardinality
+assert_standard_axioms TopologyByExample.NaturalsSupercontinuumPower.cardinality
+-- Result naturals-supercontinuum-power/closed-smaller-power: A closed copy of the continuum power
+noncomputable example := @TopologyByExample.NaturalsSupercontinuumPower.exists_isClosedEmbedding
+assert_standard_axioms TopologyByExample.NaturalsSupercontinuumPower.exists_isClosedEmbedding
 -- Result nested-angles/apex-no-compact-neighbourhood: The vertex of the angles has no compact neighbourhood
 noncomputable example := @TopologyByExample.NestedAngles.not_isCompact_of_mem_nhds_apex
 assert_standard_axioms TopologyByExample.NestedAngles.not_isCompact_of_mem_nhds_apex
@@ -15000,6 +15156,12 @@ example : Nonempty (TopologyByExample.FranklinRajagopalan × OnePoint TopologyBy
 -- Condition nonempty of franklin-rajagopalan-point
 example : Nonempty TopologyByExample.FranklinRajagopalanPoint :=
     inferInstance
+-- Condition nonempty of gao-space
+example : Nonempty TopologyByExample.Gao.Space :=
+    inferInstance
+-- Condition nontrivial of gao-space
+example : Nontrivial TopologyByExample.Gao.Space :=
+    inferInstance
 -- Condition nonempty of golomb-space
 example : Nonempty TopologyByExample.GolombSpace :=
     inferInstance
@@ -15015,6 +15177,12 @@ example : Nonempty TopologyByExample.HalfDisc :=
 -- Condition nonempty of half-open-interval
 example : Nonempty (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.nonempty
+-- Condition nonempty of hart-modified-cocountable
+example : Nonempty TopologyByExample.HartModifiedCocountable :=
+    inferInstance
+-- Condition nontrivial of hart-modified-cocountable
+example : Nontrivial TopologyByExample.HartModifiedCocountable :=
+    inferInstance
 -- Condition nonempty of hawaiian-earring
 example : Nonempty TopologyByExample.HawaiianEarring :=
     inferInstance
@@ -15119,6 +15287,12 @@ example : Nonempty TopologyByExample.NaturalsContinuumPower :=
     inferInstance
 -- Condition nontrivial of naturals-continuum-power
 example : Nontrivial TopologyByExample.NaturalsContinuumPower :=
+    inferInstance
+-- Condition nonempty of naturals-supercontinuum-power
+example : Nonempty TopologyByExample.NaturalsSupercontinuumPower :=
+    inferInstance
+-- Condition nontrivial of naturals-supercontinuum-power
+example : Nontrivial TopologyByExample.NaturalsSupercontinuumPower :=
     inferInstance
 -- Condition nonempty of nested-angles
 example : Nonempty TopologyByExample.NestedAngles :=

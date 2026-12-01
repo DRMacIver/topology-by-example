@@ -684,3 +684,17 @@
     the separable products indexed by a set of cardinality at most continuum
     from larger nonseparable products. This representative has exactly continuum
     many factors, in agreement with pi-Base S000101, and is separable.
+
+- slice: null
+  source: grid
+  kind: cell
+  subject: naturals-supercontinuum-power/countable-chain-condition
+  ours: "true"
+  theirs: "steen-seebach-2e#103 says conflict, we say true"
+  note: >-
+    The book layer contains a conflict for its generic uncountable product of
+    discrete naturals. Every such product satisfies the countable chain condition:
+    an uncountable disjoint open family would give finite cylinders whose
+    coordinate-value requirements have a common finite kernel, allowing two
+    compatible cylinders. This representative has 2^c factors, as in pi-Base
+    S000222, which also records the condition as true.

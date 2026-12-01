@@ -76,10 +76,12 @@ franklin-rajagopalan-power,Countable power of the Franklin–Rajagopalan space,c
 franklin-rajagopalan-power-plus-compactification,Sum of the countable power of the Franklin–Rajagopalan space and the one-point compactification of the rational sequence topology,content,,,57,56,1,canonical
 franklin-rajagopalan-space,Franklin–Rajagopalan space,content,,,57,56,1,canonical
 free-ultrafilter-topology,Free ultrafilter topology,content,S000145,,57,57,0,canonical
+gao-space,Gao's space of binary functions,content,S000100,,57,57,0,canonical
 golomb-space,Golomb space,content,S000052,60,57,57,0,canonical
 gustin-sequence-space,Gustin's sequence space,content,S000122,125,57,57,0,canonical
 half-disc,Half-disc topology,content,S000070,78,57,57,0,canonical
 half-open-interval,"Interval $[0, 1)$",content,S000210,,57,57,0,canonical
+hart-modified-cocountable,Hart's modified cocountable topology,content,S000183,,57,57,0,canonical
 hawaiian-earring,Hawaiian earring,content,S000201,,57,57,0,canonical
 hilbert-cube,Hilbert cube,content,S000032,38,57,57,0,canonical
 indiscrete-irrational-extension,Indiscrete irrational extension of the real line,content,S000059,67,57,57,0,canonical
@@ -122,6 +124,7 @@ modified-telophase,Modified telophase space,content,S000192,,57,57,0,canonical
 mysior-plane,Mysior plane,content,S000215,,57,57,0,canonical
 mysior-space,Mysior's space,content,,,57,57,0,canonical
 naturals-continuum-power,Continuum power of the discrete naturals,content,S000101,103,57,57,0,canonical
+naturals-supercontinuum-power,Product of $2^{\mathfrak c}$ discrete copies of the naturals,content,S000222,103,57,57,0,canonical
 nested-angles,Nested angles,content,S000119,122,57,57,0,canonical
 nested-interval,Countable nested interval model,content,,,57,57,0,canonical
 nested-interval-continuum,"Nested interval topology on $(0,1)$",content,S000044,52,57,57,0,canonical
@@ -212,13 +215,11 @@ vaughan-space,Vaughan's space,content,,,57,57,0,canonical
 warsaw-circle,Warsaw circle,content,S000205,,57,57,0,canonical
 wheel-detached-spokes,Wheel with detached spokes,content,S000228,,57,57,0,canonical
 wheel-without-hub,Wheel without its hub,content,S000129,132,57,57,0,canonical
-naturals-supercontinuum-power,Product of $2^{\mathfrak c}$ discrete copies of the naturals,staged,S000222,103,57,57,0,pending-integration
 new-s000021,Weak topology on separable Hilbert space,new,S000021,,57,0,57,pending-integration
 new-s000088,Tychonoff corkscrew,new,S000088,90,57,0,57,pending-integration
 new-s000089,Deleted Tychonoff corkscrew,new,S000089,91,57,0,57,pending-integration
 new-s000090,Hewitt's condensed corkscrew,new,S000090,92,57,0,57,pending-integration
 new-s000092,Thomas corkscrew,new,S000092,94,57,0,57,pending-integration
-new-s000100,David Gao's ultraconnected non-contractible space,new,S000100,,57,0,57,pending-integration
 new-s000105,Helly space,new,S000105,107,57,0,57,pending-integration
 new-s000107,Countable box product of reals,new,S000107,109,57,0,57,pending-integration
 new-s000109,Novak space,new,S000109,112,57,0,57,pending-integration
@@ -240,7 +241,6 @@ new-s000177,Misra's space $E_0$,new,S000177,,57,0,57,pending-integration
 new-s000178,Misra's subspace of $E_0$,new,S000178,,57,0,57,pending-integration
 new-s000179,The Peng-Wu Group,new,S000179,,57,0,57,pending-integration
 new-s000180,Solomon's scattered space,new,S000180,,57,0,57,pending-integration
-new-s000183,KP Hart's non-sequentially discrete modified cocountable topology,new,S000183,,57,0,57,pending-integration
 new-s000197,Rudin's nonmetrizable manifold,new,S000197,,57,0,57,pending-integration
 new-s000207,Cohen's modification of $\omega_1\times(\omega_1+1)$,new,S000207,,57,0,57,pending-integration
 new-s000208,Hewitt realcompactification of Rudin's Dowker space,new,S000208,,57,0,57,pending-integration
