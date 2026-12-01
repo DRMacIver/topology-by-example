@@ -66,8 +66,8 @@ unresolved pairs, 210 canonical unresolved triples and 181 when the searched
 source evidence is included. A Lean-checked sparse candidate-cover framework
 is in place, and its concrete encoded-theory certificate passes the kernel.
 The latest main integration raises verified coverage to 367 patterns. The generated
-certificate now proves coverage for actual topological spaces in Lean. The full
-row certificates prove between 367 and 1,206 realised patterns in `Type 0`, with
+certificate now proves coverage for actual topological spaces in Lean. The refreshed full
+row certificates prove between 370 and 1,206 realised patterns in `Type 0`, with
 standard-axiom audits. A sound sparse classifier is in place; further classification
 and the publication interface remain in progress. A further certified product
 witness raises coverage to 368. The point attachment to the Knaster–Kuratowski

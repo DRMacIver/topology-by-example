@@ -1211,5 +1211,26 @@ The 370-witness numerical bundle has been regenerated under
 standard-axiom audits. The candidate-cover module is still undergoing checking,
 and the final combined module has not yet been checked.
 
+## Refreshed bounds and loop-erasure work
+
+All three modules of `work/connectedness-separation-study/bundle-370` now pass
+Lean: `AllWitnessRows`, `CandidateCoverage`, and `StudyClassification`.
+The combined theorem proves **370 ≤ realisedRows.ncard ≤ 1,206** for spaces
+in `Type 0`. The candidate-cover theorem applies to actual topological spaces;
+the witnesses have checked row equalities and existence proofs, and the final
+bounds and classifier-correctness theorems pass standard-axiom audits. The
+manifest remains the generator's `generated-unchecked` record; the compilation
+results, rather than that manifest status, establish this verification.
+
+`Wip/PathLoopErasure.lean` starts the remaining path-to-arc argument. It defines
+equality of images at gap endpoints, proves that deleting an interval between
+equal images preserves that condition, and proves that a minimal closed domain
+retaining both order endpoints has no domain point strictly between two points
+with equal images. The whole densely ordered domain satisfies the gap condition.
+The module passes its `--wfail` build, environment lint and standard-axiom
+audits. These are auxiliary results only: existence of a minimal domain, construction
+of the loop-erased continuous map, and injective reparametrisation remain to be
+proved. No additional patterns or frontier exclusions are counted.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
