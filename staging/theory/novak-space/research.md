@@ -159,6 +159,34 @@ proofs. The complete generated check passed with warnings treated as errors
 (19,310 jobs), verifying the values, nonemptiness, results and derivations.
 The temporary generated and import modules were removed after success.
 
+## Scatteredness and complete normality
+
+`NovakScattered` proves that P has no isolated points in its subspace topology.
+Every basic support A at a selected point p is infinite. Split a countable
+subset of A into two infinite pieces and choose one, T, absent from p.
+The construction supplies a selected closure point of the principal points
+on T. That point contains T and A, and differs from p. The nonempty subspace
+P therefore witnesses failure of scatteredness.
+
+`NovakCompleteNormal` uses the existing binary-branch encoding to obtain
+continuum many infinite supports with pairwise finite intersections. For each
+support, the actual Novak construction supplies a selected accumulation point
+of its principal points. Each support belongs to precisely its own chosen
+point. Consequently these points form a discrete subspace of cardinality
+continuum. Separability and the existing Jones-lemma consequence rule out
+complete normality. The endpoint compiles with warnings treated as errors
+(6,842 jobs).
+
+Both negative values and the discrete-subspace result are staged. A separate
+mathematical review checked the choice of an infinite support absent from p,
+the use of closed basic sets to retain that support at the selected limit,
+the absence of finite sets in selected ultrafilters, and the topology of the
+discrete subspace of the actual carrier. Prose statements were compared with
+the declarations independently of writing them. Normality is the only
+remaining main-property entry; no value is yet recorded for it. The expanded
+real generated scratch check also passed with warnings treated as errors
+(19,314 jobs). Temporary import and generated modules were removed.
+
 ## Required next work
 
 Complete the grid properties for the constructed carrier, including the

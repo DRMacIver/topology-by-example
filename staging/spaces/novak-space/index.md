@@ -7,7 +7,7 @@ conditions:
   - {condition: nonempty, status: lean, lean: instance}
 lean:
   type: TopologyByExample.NovakSpace.Carrier
-  module: TopologyByExample.Wip.NovakProperties
+  module: TopologyByExample.Wip.NovakCompleteNormal
 references:
   - {source: steen-seebach-2e, locator: 'Example 112, pp. 134–135'}
 forms:

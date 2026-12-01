@@ -471,8 +471,8 @@ now constructed too, with countable compactness and the square obstruction
 verified (6,676-job endpoint build). The full property row and integration
 remain. Compact subsets are now proved finite, and separability, extremal
 disconnectedness and the main compactness obstructions compile in the
-6,838-job endpoint build. The staged row now resolves 54 of 57 main
-properties; only normality, complete normality and scatteredness remain.
+6,838-job endpoint build. The staged row now resolves 56 of 57 main
+properties; only normality remains.
 See `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration
