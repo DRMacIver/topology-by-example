@@ -218,6 +218,8 @@ public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
 public import TopologyByExample.Theorems.CountableExtent
+public import TopologyByExample.Theorems.CountableExtentCover
+public import TopologyByExample.Theorems.CountableExtentEmbeddings
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
 public import TopologyByExample.Theorems.CountableRemainderMetacompact
 public import TopologyByExample.Theorems.CountableT1Metacompact
@@ -2528,6 +2530,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Inf
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     Nonempty (TopologyByExample.ClosedExtension X) :=
     inferInstance
+-- Family value particular-point-topologies/not-countable-extent: countable-extent = false when uncountable
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.ClosedExtension.not_countableExtent_of_discrete
 -- Family value particular-point-topologies/not-countably-metacompact: countably-metacompact = false when infinite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_infinite : Infinite X] :
     ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) :=
@@ -3909,6 +3915,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.ClosedExtension X) := by
   exact inferInstance
+-- particular-point-uncountable: countable-extent = false, from particular-point-topologies/not-countable-extent, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(∀ s : Set (TopologyByExample.ClosedExtension X), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) := by
+  exact TopologyByExample.ClosedExtension.not_countableExtent_of_discrete
 -- particular-point-uncountable: countably-metacompact = false, from particular-point-topologies/not-countably-metacompact, for every parameter of the hypothesis
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.ClosedExtension X)) := by
@@ -4820,6 +4830,9 @@ assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complement
 example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
     inferInstance
+-- countable-countably-compact-cover-implies-countable-extent: Countable covers by countably compact sets give countable extent
+noncomputable example := @TopologyByExample.countableExtent_of_countable_countablyCompact_cover
+assert_standard_axioms TopologyByExample.countableExtent_of_countable_countablyCompact_cover
 -- countable-cover-by-half-open-intervals: Countably many half-open intervals cover a second countable linear order
 noncomputable example := @TopologyByExample.exists_countable_forall_mem_Ico
 assert_standard_axioms TopologyByExample.exists_countable_forall_mem_Ico
@@ -4832,6 +4845,9 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_den
 -- countable-dense-intervals-path-connected: A conditionally complete linearly ordered space whose closed intervals have countable order-dense subsets is path connected
 noncomputable example := @TopologyByExample.pathPreconnectedSpace_of_countable_dense
 assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_countable_dense
+-- countable-extent-closed-subspace: Closed subspaces preserve countable extent
+noncomputable example := @TopologyByExample.countableExtent_of_isClosedEmbedding
+assert_standard_axioms TopologyByExample.countableExtent_of_isClosedEmbedding
 -- countable-first-countable-implies-second-countable: Countable first countable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [Countable X] [FirstCountableTopology X] :
     SecondCountableTopology X :=
@@ -7268,6 +7284,9 @@ assert_standard_axioms TopologyByExample.extremallyDisconnected_ultrafilter
 -- ultrafilter-space-not-scattered: The space of ultrafilters on an infinite set is not scattered
 noncomputable example := @TopologyByExample.not_scatteredSpace_ultrafilter
 assert_standard_axioms TopologyByExample.not_scatteredSpace_ultrafilter
+-- uncountable-closed-discrete-obstructs-countable-extent: Uncountable closed discrete subspaces obstruct countable extent
+noncomputable example := @TopologyByExample.not_countableExtent_of_uncountable_closed_discrete
+assert_standard_axioms TopologyByExample.not_countableExtent_of_uncountable_closed_discrete
 -- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
 noncomputable example := @IsSeqCompact.union
 assert_standard_axioms IsSeqCompact.union
@@ -10698,6 +10717,9 @@ example : Cardinal.mk TopologyByExample.Ellentuck = Cardinal.continuum :=
 -- ellentuck-topology: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.Ellentuck), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.Ellentuck.not_countableChainCondition
+-- ellentuck-topology: countable-extent = false
+example : ¬(∀ s : Set TopologyByExample.Ellentuck, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.Ellentuck.not_countableExtent
 -- ellentuck-topology: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.Ellentuck) :=
     TopologyByExample.Ellentuck.not_countablyParacompactSpace

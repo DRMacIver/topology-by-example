@@ -591,6 +591,21 @@ are the Ellentuck topology, radial plane and Sorgenfrey plane.
 The three modules and three records passed independent mathematical and prose
 review, the integrated Lean build, content validation and 82 content tests.
 
+## Countable extent criteria
+
+Closed subspaces inherit countable extent, and an uncountable closed discrete
+subspace obstructs it. These results settle the negative cases for the
+uncountable particular-point family and the Ellentuck topology. A countable
+cover by countably compact subsets gives countable extent, without separation
+assumptions or closedness of the covering subsets; this will be applied to
+the remaining positive cases.
+
+Independent review, the integrated Lean build, content validation and all
+104 content and content-data tests pass. The family inventory test now
+includes the power-set origins member and its witness-specific derivations.
+A stale deleted-radius proof link now points to its hereditary Lindelöf proof.
+The strict site build passes with 1,414 pages.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

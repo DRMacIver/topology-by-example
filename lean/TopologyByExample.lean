@@ -365,3 +365,5 @@ public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.KatetovMetacompact
+public import TopologyByExample.Theorems.CountableExtentEmbeddings
+public import TopologyByExample.Theorems.CountableExtentCover

@@ -3,7 +3,7 @@ value: true
 status: lean
 lean: TopologyByExample.DeletedRadius.metacompactSpace
 ---
-Take an open cover. Since the space is [Lindelöf](lindelof.md), it has a
+Take an open cover. Since the space is [hereditarily Lindelöf](hereditarily-lindelof.md), it has a
 countable subcover $\{U_i\}$. Let $E_i$ be the Euclidean interior of $U_i$ and
 put $R=X\setminus\bigcup_i E_i$.
 

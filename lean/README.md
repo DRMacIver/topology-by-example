@@ -1114,3 +1114,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   the Michael line times the Baire space as an application.
 - `TopologyByExample/Theorems/KatetovMetacompact.lean`: countable
   metacompactness of the Katětov subspace for any free ultrafilter parameter.
+- `TopologyByExample/Theorems/CountableExtentEmbeddings.lean` and
+  `CountableExtentCover.lean`: closed subspaces and countable covers by countably
+  compact sets, with negative cases for particular-point and Ellentuck spaces.
