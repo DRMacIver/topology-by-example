@@ -330,15 +330,27 @@ relevant input fingerprints (including dirty edits), pin, outcome and logs in
 the handback; a matching HEAD alone does not establish unchanged inputs. Run
 performance measurements without competing heavy jobs. CI remains an independent
 publication check and deliberately builds our Lean library clean; push substantial
-verified checkpoints, not individual lemmas. Remove superseded
+verified checkpoints, not individual lemmas. **CI is asynchronous follow-up, never
+a barrier to further goal work after local verification.** On pushing, record the
+commit and Checks/Pages run links, release the integration freeze and immediately
+resume or dispatch the next ready parcel. Check status at natural checkpoints
+(worker handbacks, later pushes and final handoff). Do not use a blocking CI watch,
+idle polling loop or duplicate local tests to fill the wait. A failure prompts
+log inspection and an appropriate repair; pause only work depending on the failed
+result while unrelated work continues. Report the last observed status honestly,
+including pending at handoff; do not keep the session idle solely for CI. Commit
+plan-only follow-ups locally and include them in the next substantial push.
+Remove superseded
 staged implementations at promotion and retain research/evidence links.
 
 Commit coherent parcels with explicit paths. The former handoffs' one-time
 pause/worktree/local-merge restrictions describe their old sessions; the current
 repository instructions govern integration and verified publication. Do not
 create additional independent chats, branches, upstream submissions or repositories.
-Final completion of the combined goal requires all three contracts above and
-publication checks; finishing one workstream or exhausting the easy cases does
+Final completion of the combined goal requires all three contracts above, local
+publication checks and an honest record of CI status; a pending run is not a
+reason to hold up work or handoff. Known failures must be resolved or explicitly
+reported. Finishing one workstream or exhausting the easy cases does
 not complete the goal.
 
 ## Maintaining this plan

@@ -173,6 +173,11 @@ driver. `lake lint Module` alone does not restrict that driver. Full lint is sti
 required for changed canonical Lean or lint configuration. CI intentionally
 caches dependencies but not our library output, preserving a clean independent
 publication check; substantial verified pushes amortize that cost.
+The owner further clarified that CI must not block goal-mode progress after local
+verification. Push, release the freeze and continue ready work; check CI at natural
+checkpoints, investigate failures and record the last observed status. A pending
+run does not justify an idle watch or delay handoff. Plan-only follow-ups are
+committed locally and included in the next substantial push.
 
 Direct sparse-certificate invocations are not incremental Lake targets. Do not
 repeat them for planning, prose or same-statement proof factoring. Refresh the

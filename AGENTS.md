@@ -191,7 +191,7 @@ note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** th
 parcel** with explicit paths; **one serial integration**; a **prose pass**; an **independent check of the
 mathematics of the prose** (each definition against the Lean type, each result against its declaration, every
 sentence of a description backed by a value or a result on the page or a linked page); a **finishing pass** with a
-clean build and every check; then **push and confirm CI**.
+clean build and every applicable check; then **push, continue work and monitor CI asynchronously**.
 
 Lessons: briefs mark each claim as verified or expected, and workers check expected claims before building on
 them; descriptions say only what is proved or linked (no non-homeomorphism or "unlike X" claim without a result);
@@ -206,10 +206,16 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
   session's instructions say otherwise. Commit with explicit paths, or check `git diff --cached --stat` first,
   so that nothing another agent staged is swept in.
 - Push `main` to the public repository at verified checkpoints: clean `lake build` and `lake lint`,
-  `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated. Then confirm that
-  CI (the Checks and Pages workflows) passes.
+  `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated.
   Default full pytest supplies the equivalent local content/generator/site gates; previously
   successful clean Lean checks can be reused for identical Lean inputs as described above.
+- **CI never blocks further goal work after local verification.** After pushing, release the
+  integration freeze and continue the next ready parcel. Check Checks/Pages at natural
+  checkpoints (handbacks, later pushes, final handoff), without a blocking watch or idle polling
+  loop. Investigate failures and pause only work that depends on the failed result; unrelated
+  work continues. Record the commit/run links and last observed status honestly, including
+  pending at handoff. Batch plan-only follow-ups into the next substantial push rather than
+  triggering fresh full CI for each instruction edit.
 - No branches or pull requests are used at present. Never force-push. Do not create other repositories or contact
   upstream projects.
 - Never commit anything under `work/` or `references/`.

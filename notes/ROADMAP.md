@@ -55,6 +55,9 @@ The plan now selects those gates by changed inputs: the fast Python selector is
 `pytest -m 'not integration'`, full pytest already covers content/generators and
 strict/draft site builds, and unchanged Lean inputs reuse prior clean evidence.
 See the [check-cost investigation](python-performance.md#check-cost-and-cadence-follow-up).
+After local verification and a push, resume the next ready parcel immediately.
+CI is checked asynchronously at natural checkpoints and never blocks further goal
+work; record pending status honestly and investigate failures as they appear.
 
 Unique unfinished work remains in `Wip/`: the refinement trio, pseudo-arc chains,
 four generic Luzin modules, and a historical countability helper. The staged

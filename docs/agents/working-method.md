@@ -80,7 +80,12 @@ already integrated space must not remain an apparent unfinished work item.
    For a mathematical content batch this normally means one clean Lean build and lint,
    plus one default full pytest (including content, generators and strict/draft site).
    Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
-9. **Push and confirm CI**: push `main` and check that the Checks and Pages workflows pass.
+9. **Push and continue:** after local verification, push `main`, record the commit and
+   Checks/Pages run links, release the freeze and continue the next ready parcel immediately.
+   Check CI at natural coordinator checkpoints, never with a blocking watch or an idle polling
+   loop. Investigate failures while unrelated work continues; pause only dependent integration.
+   Report the last observed result, including pending at handoff, without waiting to do more
+   goal work. Keep plan-only follow-ups for the next substantial push.
 
 The grid-completion phase has run without a sign-off on each batch: the coordinator announces the batch's
 contents and proceeds, and the owner gives feedback from the published site.
