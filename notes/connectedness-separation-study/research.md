@@ -373,5 +373,17 @@ The full Lean build with `--wfail`, content validation and 29 content/inventory
 tests pass. Main advanced to `fe3bba8`, settling further covering values; integrate
 that commit at this parcel boundary.
 
+## Michael-product and Katětov integration
+
+Merge `7299ee0` integrates main through `fe3bba8`. The full merged library builds
+with `--wfail`. Verified named patterns increase from 89 to 90, while total
+verified coverage including saved recipes remains 259; the new named pattern
+already had a constructed witness. Source-supported coverage remains 96 named
+and 287 total. Candidate counts remain 1,223 canonical and 1,099 combined.
+The refreshed depth-one search evaluates 41,659 constructions and retains
+5,856 witnesses, with neither a fixed point nor a cap reached. Lint and all 29 targeted
+content/inventory tests pass after integration. Main subsequently advanced to
+`8383742` (countable extent); review it at the next boundary.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
