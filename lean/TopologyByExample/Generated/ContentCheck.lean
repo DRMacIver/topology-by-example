@@ -154,6 +154,7 @@ public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelDetachedSpokes
+public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -1767,6 +1768,8 @@ noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := infer
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
 -- wheel-detached-spokes
 noncomputable example : TopologicalSpace TopologyByExample.WheelDetachedSpokes := inferInstance
+-- wheel-without-hub
+noncomputable example : TopologicalSpace TopologyByExample.WheelWithoutHub := inferInstance
 
 /-! ## Families: each space is a topological space in the parameters; the implications between the conditions on the parameters; each value for every parameter satisfying its conditions; the results' declarations -/
 
@@ -11943,6 +11946,24 @@ example : SigmaCompactSpace TopologyByExample.WheelDetachedSpokes :=
 -- wheel-detached-spokes: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.WheelDetachedSpokes) :=
     TopologyByExample.WheelDetachedSpokes.not_totallyPathDisconnectedSpace
+-- wheel-without-hub: cardinality-c = true
+example : Cardinal.mk TopologyByExample.WheelWithoutHub = Cardinal.continuum :=
+    TopologyByExample.WheelWithoutHub.cardinality_continuum
+-- wheel-without-hub: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.WheelWithoutHub, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.WheelWithoutHub.exists_closed_discrete_continuum_le
+-- wheel-without-hub: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WheelWithoutHub :=
+    inferInstance
+-- wheel-without-hub: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.WheelWithoutHub :=
+    inferInstance
+-- wheel-without-hub: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.WheelWithoutHub :=
+    inferInstance
+-- wheel-without-hub: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.WheelWithoutHub) :=
+    TopologyByExample.WheelWithoutHub.not_weaklyLocallyCompactSpace
 
 /-! ## Cases of independent values with status `lean`: each axiom statement implies the value -/
 
@@ -13277,6 +13298,9 @@ example : Nonempty TopologyByExample.WarsawCircle :=
     inferInstance
 -- Condition nonempty of wheel-detached-spokes
 example : Nonempty TopologyByExample.WheelDetachedSpokes :=
+    inferInstance
+-- Condition nonempty of wheel-without-hub
+example : Nonempty TopologyByExample.WheelWithoutHub :=
     inferInstance
 
 end TopologyByExample.Generated.ContentCheck

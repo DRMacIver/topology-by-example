@@ -79,7 +79,7 @@
   spaces: [metric-fan, sequential-fan, opc-sequential-fan, arens-space, opc-arens-fort]
 - id: hedgehogs
   name: Hedgehogs and wedges
-  spaces: [post-office-metric, radial-metric, radial-interval, countable-bouquet-of-circles]
+  spaces: [post-office-metric, radial-metric, radial-interval, wheel-without-hub, countable-bouquet-of-circles]
 - id: continua
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,

@@ -167,6 +167,7 @@ public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WheelDetachedSpokes
+public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness

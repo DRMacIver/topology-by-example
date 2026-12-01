@@ -857,7 +857,7 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
   still being written. They are not imported by the library root, so `lake build` does not build
   them, and the site does not present them among the library's pages. A file leaves `Wip/` (by
   `git mv`) when its study is integrated, and the directory is removed when empty. At present it
-  holds only `WheelWithoutHub.lean`, the stub of a row deferred from batch 3.
+  holds ongoing proofs outside the published library.
 
 - `TopologyByExample/Theorems/ChartCardinality.lean`: the three additional book-chart
   cardinality predicates, basic implications and homeomorphism invariance.
@@ -919,3 +919,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Theorems/RealCardinalities.lean`: continuum cardinality of real
   lines and planes with different topologies, and finite point adjunctions.
+
+- `TopologyByExample/Spaces/WheelWithoutHub.lean`: the punctured wheel topology,
+  a closed complete-metric model, local path connectedness and its closed discrete circles.

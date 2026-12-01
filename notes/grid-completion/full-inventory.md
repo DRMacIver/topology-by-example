@@ -181,12 +181,23 @@ The weaker failure of metacompactness is derived rather than stored separately.
 Independent review, generated Lean, content validation and all 22 content tests
 pass.
 
+## Wheel integrated
+
+Book 132 / S000129 is represented by the actual generated punctured-disc topology.
+The closed graph in the Euclidean plane times the radial metric plane gives
+complete metrizability; radial paths and rim collars give path connectedness and
+local path connectedness. An interior circle is closed discrete of continuum
+cardinality, and such circles obstruct compact neighbourhoods at the rim.
+Independent review passed, including the expanded continuity and collar arguments.
+The grid now has 194 spaces; the wheel settles all 45 current main properties.
+Its additional book columns remain part of the active goal.
+
 ## Active parcels
 
-- `covering_properties`: definitions and basic implications for metacompactness
-  and countable metacompactness; Wip Lean and staging/theory/covering-properties.
-- `cardinality_properties`: three new cardinal predicates, invariance and basic
-  implications; Wip Lean and staging/theory/cardinality-properties.
+- `covering_properties`: arc and local arc connectedness, biconnectedness and
+  dispersion points for the wheel, in separate additional-properties modules.
+- Mysior plane: actual topology and 38/45 main cells staged; normality and
+  countable paracompactness remain to be resolved before promotion.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
