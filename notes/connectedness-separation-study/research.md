@@ -1189,5 +1189,27 @@ The merged library passes `lake build --wfail` (19,317 jobs), and content
 validation, environment lint and all 37 focused content/inventory tests pass.
 No uncommitted main files were imported.
 
+## Metrizability of Hausdorff path images
+
+`Wip/HausdorffPathImage.lean` now proves that a continuous surjection from a
+compact second-countable space onto a Hausdorff space has second-countable
+codomain. Take finite unions of a countable basis in the domain; complements
+of the images of their complements form a countable basis in the codomain.
+Compact fibres provide the finite subcovers needed for the basis property.
+The argument is written directly in Lean, using the existing compactness and
+basis APIs.
+
+Consequently every path image in a Hausdorff space is second countable and
+metrizable. Together with the previously checked compactness and local path
+connectedness, this reduces the outstanding arc-extraction problem to compact
+metrizable locally path-connected path images. The new declarations pass a
+focused `--wfail` build, environment lint and standard-axiom audits. They do not yet prove arc
+extraction or change the study counts.
+
+The 370-witness numerical bundle has been regenerated under
+`work/connectedness-separation-study/bundle-370`; its 370-witness module passes Lean, including row equalities, existence and
+standard-axiom audits. The candidate-cover module is still undergoing checking,
+and the final combined module has not yet been checked.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
