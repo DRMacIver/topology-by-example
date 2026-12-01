@@ -1265,5 +1265,30 @@ full-pattern coverage. Candidate counts remain 1,206 and 1,082; the minimal
 triple frontiers remain 188 and 159. The depth-one construction search evaluates
 56,837 expressions and retains 7,738 witnesses, without reaching a fixed point.
 
+## Continuous gap extension and interval fibres
+
+`Wip/GapExtension.lean` proves the continuous extension step. The triples
+consisting of two gap endpoints and a point between them form a closed subset
+of a compact product. Projection onto the middle point is a continuous
+surjection onto the interval, hence a quotient map. Overlapping spans have the
+same endpoint image, so evaluation at the left endpoint descends continuously.
+The resulting map agrees with the original map on the closed domain and stays
+in its image.
+
+For the reduced domain, equal values at two times force the extension to be
+constant between those times. The theorem `path_with_interval_fibres` therefore
+replaces any Hausdorff path by a path with the same endpoints and interval fibres,
+without leaving the original image. This is not yet an injective path, so the
+study frontier is unchanged. The focused `--wfail` build, environment lint and
+standard-axiom audits pass for the new module and its final theorems.
+
+A possible next reparametrisation route is to build a continuous nondecreasing
+real function with exactly the same fibres, then invert its induced map on the
+image. Running maxima of continuous real-valued functions are available via
+Mathlib's `IsCompact.continuous_sSup`, applied to `min u t` on a fixed compact
+interval. A positive weighted sum of a suitable countable separating family
+might yield the required parameter. This route has not yet been formalised;
+in particular, strict separation of distinct fibres still needs proof.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
