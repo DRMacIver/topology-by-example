@@ -252,7 +252,7 @@ def _facts_listed(html: str) -> list[str]:
 
 def test_facts_section_follows_the_scope_rule(built):
     """Each space page's Facts section lists its positive facts (proved directly or following from
-    theorems), its directly proved negative facts and the open questions a recorded problem asks, in
+    theorems), its directly proved negative and independent facts, and the open questions a recorded problem asks, in
     the order of content.facts."""
     c = built.site.c
     seen_negative_derived = False
@@ -261,12 +261,14 @@ def test_facts_section_follows_the_scope_rule(built):
         want = []
         for cell in facts(c, sid):
             direct = cell.derivation is not None and cell.derivation.asserted
-            if cell.value == "true" or (cell.value == "false" and direct) or cell.explained:
+            if cell.value in ("true", "independent") or (cell.value == "false" and direct) or cell.explained:
                 want.append(cell.property)
             elif cell.value == "false":
                 seen_negative_derived = True
         assert _facts_listed(html) == want, sid
     assert seen_negative_derived  # the rule is not vacuous (e.g. the lexicographic square is not finite)
+    ordinal_facts = _facts_listed(space_html(built, "discrete-ordinal-limit-successors"))
+    assert {"cardinality-c", "cardinality-less-than-c"} <= set(ordinal_facts)
     lex = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     assert "complete-linearly-orderable" in _facts_listed(lex)
     assert "compact" not in _facts_listed(lex)  # a main property (of a published study), not a fact

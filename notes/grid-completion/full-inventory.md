@@ -192,6 +192,15 @@ Independent review passed, including the expanded continuity and collar argument
 The grid now has 194 spaces; the wheel settles all 45 current main properties.
 Its additional book columns remain part of the active goal.
 
+## Wheel publication checkpoint
+
+The 194-space checkpoint passes all 639 Python tests (226.11 seconds while
+parallel proof workers were active), a clean own-library Lean build, Lean lint,
+both generator checks, content validation and the strict 1,197-page site build.
+The final pass removed two unused topology assumptions from cardinality transfer
+lemmas and extended the site facts-scope test to cover independent secondary
+facts. Further reviewed parcels remain staged for the next integration.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

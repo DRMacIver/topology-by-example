@@ -61,13 +61,13 @@ theorem cardinalityAtMostTwoToContinuum_option (hX : CardinalityAtMostTwoToConti
     (add_eq_self aleph0_le_two_power_continuum)
 
 /-- Open extensions preserve the upper cardinal bound. -/
-theorem cardinalityAtMostTwoToContinuum_openExtension [TopologicalSpace X]
+theorem cardinalityAtMostTwoToContinuum_openExtension
     (hX : CardinalityAtMostTwoToContinuum X) :
     CardinalityAtMostTwoToContinuum (OpenExtension X) :=
   cardinalityAtMostTwoToContinuum_option hX
 
 /-- Closed extensions preserve the upper cardinal bound. -/
-theorem cardinalityAtMostTwoToContinuum_closedExtension [TopologicalSpace X]
+theorem cardinalityAtMostTwoToContinuum_closedExtension
     (hX : CardinalityAtMostTwoToContinuum X) :
     CardinalityAtMostTwoToContinuum (ClosedExtension X) :=
   cardinalityAtMostTwoToContinuum_option hX
