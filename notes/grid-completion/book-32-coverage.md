@@ -111,13 +111,19 @@ have all 57 properties covered by the sum transfer theorems. Their prose and
 homeomorphisms were checked separately, including the omitted endpoint between
 the first two intervals in the original interior.
 
-The other seven embedded subsets still require integration: the original set,
-its complement, its closure, the complement of its closure, and the three
-closed-ray sums. The complement of the closure should identify with the existing
-countable sum of real lines. The three closed-ray homeomorphisms have been
-reviewed in Wip, but their full rows are not yet staged. The original and its
-complement still need the obstructions listed in the session handoff. Never
-infer identification merely from coinciding profiles.
+Three further subsets are now integrated locally with all 57 properties: the
+complement of the interior of the closed interior (two closed rays and one
+closed interval), the complement of the interior of the closure (two closed
+rays and two closed intervals), and the complement of the original interior
+(two closed rays, one closed interval and an isolated point). Their exact
+homeomorphisms and new property proofs passed independent review and a compiled
+scratch generated check.
+
+Four embedded subsets remain: the original set, its complement, its closure,
+and the complement of its closure. The last should identify with the existing
+countable sum of real lines. The original and its complement still need the
+obstructions listed in the session handoff. Never infer identification merely
+from coinciding profiles.
 
 ## Item 10
 

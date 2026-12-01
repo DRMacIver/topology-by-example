@@ -938,5 +938,17 @@ cells out of 13,566, with the same seven open cells. Clean build, lint, 664 Pyth
 tests, generator checks and the strict site build passed;
 see `book-space-integration.md` and the updated `book-32-coverage.md`.
 
+## Example 32: closed-ray sums
+
+The three complements of the open words are integrated locally as two closed
+rays with one interval, two intervals, or one interval and an isolated point.
+Their exact identifications and the basic mixed sum's property proofs were
+reviewed independently of the prose pass. A scratch generated Lean check passed.
+The 241-space grid has 13,737 cells: 6,722 true, 6,941 false, 67 independent,
+and seven explained open. Clean build, lint, 664 Python tests, generator checks
+and strict site build passed. Four of the
+fourteen embedded subsets still need their exact accounts; the itemised audit
+keeps these and the additional illustrations visible.
+
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

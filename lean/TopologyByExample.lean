@@ -471,3 +471,5 @@ public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.FourteenRealSubsets
 public import TopologyByExample.Spaces.FiniteRealIntervalSums
 public import TopologyByExample.Spaces.RealRaySums
+public import TopologyByExample.Spaces.ClosedRealRaySums
+public import TopologyByExample.Spaces.ClosedRealRayProperties

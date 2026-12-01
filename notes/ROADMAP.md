@@ -14,8 +14,8 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 238 spaces, now including four finite interval sums
-from Example 32, Bing’s Example G, Michael’s subspace,
+Full-inventory work in progress: 241 spaces, now including four finite interval sums
+and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
 57 main and 21 secondary properties. All 61 book chart columns are represented

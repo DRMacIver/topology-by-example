@@ -40,6 +40,8 @@ public import TopologyByExample.Spaces.CantorSet
 public import TopologyByExample.Spaces.Circle
 public import TopologyByExample.Spaces.CircleTwoOrigins
 public import TopologyByExample.Spaces.ClosedHalfPlane
+public import TopologyByExample.Spaces.ClosedRealRayProperties
+public import TopologyByExample.Spaces.ClosedRealRaySums
 public import TopologyByExample.Spaces.ClosureComplementSubsets
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
@@ -2064,6 +2066,12 @@ noncomputable example : TopologicalSpace TopologyByExample.TopologistsSineCurve 
 noncomputable example : TopologicalSpace (Circle × Circle) := inferInstance
 -- two-closed-intervals
 noncomputable example : TopologicalSpace (unitInterval ⊕ unitInterval) := inferInstance
+-- two-closed-rays-and-interval
+noncomputable example : TopologicalSpace TopologyByExample.ClosedRealRaySums.Space := inferInstance
+-- two-closed-rays-and-two-intervals
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ unitInterval) := inferInstance
+-- two-closed-rays-interval-and-point
+noncomputable example : TopologicalSpace (TopologyByExample.ClosedRealRaySums.Space ⊕ Unit) := inferInstance
 -- two-indiscrete-pairs
 noncomputable example : TopologicalSpace (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) := inferInstance
 -- two-limit-lattice
@@ -14056,6 +14064,27 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.To
 -- topologists-sine-curve: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.TopologistsSineCurve) :=
     TopologyByExample.TopologistsSineCurve.not_weaklyLocallyCompactSpace
+-- two-closed-rays-and-interval: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ClosedRealRaySums.Space = Cardinal.continuum :=
+    TopologyByExample.ClosedRealRaySums.cardinality_space
+-- two-closed-rays-and-interval: compact = false
+example : ¬(CompactSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.ClosedRealRaySums.not_compact_space
+-- two-closed-rays-and-interval: connected = false
+example : ¬(PreconnectedSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.ClosedRealRaySums.not_preconnected_space
+-- two-closed-rays-and-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.ClosedRealRaySums.Space :=
+    TopologyByExample.ClosedRealRaySums.locallyArcConnected_space
+-- two-closed-rays-and-interval: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosedRealRaySums.Space :=
+    TopologyByExample.ClosedRealRaySums.metrizable_space
+-- two-closed-rays-and-interval: sigma-locally-compact = true
+example : SigmaCompactSpace TopologyByExample.ClosedRealRaySums.Space ∧ WeaklyLocallyCompactSpace TopologyByExample.ClosedRealRaySums.Space :=
+    TopologyByExample.ClosedRealRaySums.sigmaLocallyCompact_space
+-- two-closed-rays-and-interval: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedRealRaySums.Space) :=
+    TopologyByExample.ClosedRealRaySums.not_totallyPathDisconnected_space
 -- two-indiscrete-pairs: countable = true
 example : Countable (WithTopology Bool ⊤ ⊕ WithTopology Bool ⊤) :=
     inferInstance
@@ -15709,6 +15738,15 @@ assert_standard_axioms TopologyByExample.Torus.compactSpace_isTopologicalGroup_c
 -- Result two-closed-intervals/closure-interior: The corresponding closure–complement subset is a finite interval sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.closureInteriorHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.closureInteriorHomeomorph
+-- Result two-closed-rays-and-interval/real-subset: Identification of the complementary real subset
+noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorClosureInteriorHomeomorph
+assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorClosureInteriorHomeomorph
+-- Result two-closed-rays-and-two-intervals/real-subset: Identification of the complementary real subset
+noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
+assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
+-- Result two-closed-rays-interval-and-point/real-subset: Identification of the complementary real subset
+noncomputable example := @TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph
+assert_standard_axioms TopologyByExample.ClosedRealRaySums.complementInteriorHomeomorph
 -- Result two-indiscrete-pairs/kolmogorov-quotient: The Kolmogorov quotient is discrete
 noncomputable example := @TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
 assert_standard_axioms TopologyByExample.IndiscreteSums.discreteTopology_separationQuotient_pairSum
@@ -16315,6 +16353,9 @@ example : Nonempty TopologyByExample.ThomasPlank :=
 -- Condition nonempty of topologists-sine-curve
 example : Nonempty TopologyByExample.TopologistsSineCurve :=
     inferInstance
+-- Condition nonempty of two-closed-rays-and-interval
+example : Nonempty TopologyByExample.ClosedRealRaySums.Space :=
+    TopologyByExample.ClosedRealRaySums.nonempty_space
 -- Condition nonempty of two-limit-lattice
 example : Nonempty TopologyByExample.TwoLimitLattice :=
     inferInstance
