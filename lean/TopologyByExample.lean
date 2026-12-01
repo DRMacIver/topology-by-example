@@ -314,6 +314,7 @@ public import TopologyByExample.Spaces.DieudonnePlankCardinality
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
+public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.OriginsMetacompact

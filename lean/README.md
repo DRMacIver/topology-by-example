@@ -1083,7 +1083,10 @@ arc connectedness of indiscrete locally arc-connected spaces.
   and rational tangent-disc planes.
 - `TopologyByExample/Theorems/FinalTopologyArcs.lean`, `EverywhereDoubledArcs.lean`
   and `IndiscreteFactorArcs.lean`: locally injective final topologies and the
-  contrasting arc behaviour of two doubled real lines.
+  contrasting arc behaviour of two doubled real lines. The indiscrete-factor
+  module also gives arc and local-arc product transfers in both factor orders,
+  and shows that nonempty open sets in nontrivial arc-connected spaces have
+  at least two points.
 - `TopologyByExample/Theorems/SumLocalArcs.lean`, `RadialMetricArcs.lean` and
   `EarringArcs.lean`: local arcs in sums, the radial metric and Hawaiian earring.
 - `TopologyByExample/Theorems/DeletedAlmostDiscreteMetacompact.lean`,
@@ -1140,3 +1143,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
 
 - `TopologyByExample/Theorems/SumCountablyMetacompact.lean`: countable metacompactness
   of a disjoint sum if and only if both summands are countably metacompact.
+
+- `TopologyByExample/Theorems/NormalCountablyMetacompact.lean`: normal countably
+  metacompact spaces are countably paracompact, by shrinking open supersets of
+  decreasing closed sets.

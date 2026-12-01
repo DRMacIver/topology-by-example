@@ -68,6 +68,38 @@ theorem locallyArcConnectedSpace_prod_indiscrete [LocallyArcConnectedSpace X]
   exact (Homeomorph.arcConnectedSpace_iff (Homeomorph.Set.prod C B)).mpr
     arcConnectedSpace_prod_indiscrete
 
+/-- Every nonempty open subset of a nontrivial arc-connected space has two distinct points. -/
+theorem nontrivial_open_of_arcConnectedSpace [ArcConnectedSpace X] [Nontrivial X]
+    {U : Set X} (hU : IsOpen U) (hne : U.Nonempty) : U.Nontrivial := by
+  obtain ⟨x, hx⟩ := hne
+  obtain ⟨y, hy⟩ := exists_ne x
+  obtain ⟨p, hp⟩ := ArcConnectedSpace.exists_injective_path x y hy.symm
+  by_contra h
+  have hs : U.Subsingleton := by
+    intro a ha b hb
+    by_contra hab
+    exact h ⟨a, ha, b, hb, hab⟩
+  have he : p ⁻¹' U = {0} := by
+    ext t
+    constructor
+    · intro ht
+      exact hp ((hs ht hx).trans p.source.symm)
+    · rintro rfl
+      simpa only [mem_preimage, p.source] using hx
+  have ho : IsOpen ({0} : Set unitInterval) := he ▸ hU.preimage p.continuous
+  have hall : ({0} : Set unitInterval) = univ :=
+    IsClopen.eq_univ ⟨isClosed_singleton, ho⟩ (singleton_nonempty 0)
+  have : (1 : unitInterval) ∈ ({0} : Set unitInterval) := hall ▸ mem_univ 1
+  exact one_ne_zero this
+
+/-- A nontrivial arc-connected locally arc-connected space remains locally arc connected
+when multiplied by an indiscrete space. -/
+theorem locallyArcConnectedSpace_arcConnected_prod_indiscrete
+    [ArcConnectedSpace X] [LocallyArcConnectedSpace X] [Nontrivial X] :
+    LocallyArcConnectedSpace (X × Y) :=
+  locallyArcConnectedSpace_prod_indiscrete fun _ hU hne ↦
+    nontrivial_open_of_arcConnectedSpace hU hne
+
 /-- The real line times an indiscrete space is locally arc connected. -/
 theorem locallyArcConnectedSpace_real_prod_indiscrete : LocallyArcConnectedSpace (ℝ × Y) := by
   let : LocallyArcConnectedSpace ℝ := locallyArcConnectedSpace_of_normedSpace
@@ -80,5 +112,19 @@ theorem locallyArcConnectedSpace_real_prod_indiscrete : LocallyArcConnectedSpace
 theorem arcConnectedSpace_real_prod_indiscrete : ArcConnectedSpace (ℝ × Y) := by
   let : ArcConnectedSpace ℝ := arcConnectedSpace_of_real_vector_space
   exact arcConnectedSpace_prod_indiscrete
+
+/-- An indiscrete space times a nontrivial arc-connected space is arc connected. -/
+theorem arcConnectedSpace_indiscrete_prod [ArcConnectedSpace X] [Nontrivial X] :
+    ArcConnectedSpace (Y × X) :=
+  (Homeomorph.arcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    arcConnectedSpace_prod_indiscrete
+
+/-- An indiscrete space times a nontrivial arc-connected locally arc-connected space
+is locally arc connected. -/
+theorem locallyArcConnectedSpace_indiscrete_prod_arcConnected
+    [ArcConnectedSpace X] [LocallyArcConnectedSpace X] [Nontrivial X] :
+    LocallyArcConnectedSpace (Y × X) :=
+  (Homeomorph.locallyArcConnectedSpace_iff (Homeomorph.prodComm Y X)).mpr
+    locallyArcConnectedSpace_arcConnected_prod_indiscrete
 
 end TopologyByExample

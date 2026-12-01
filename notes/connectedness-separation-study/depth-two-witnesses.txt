@@ -18,5 +18,8 @@ product(discrete-naturals, product(divisor-topology, right-order-naturals))
 product(cocountable-reals, product(cofinite-reals, golomb-space))
 product(arens-square, product(half-disc, pointed-irrational-extension))
 product(circle, product(pointed-irrational-extension, scott-arens-square))
+product(closed-infinite-broom, product(nested-interval-continuum, radial-plane))
+
+product(circle-two-origins, product(long-circle, nested-interval-continuum))
 # Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver,
 # who reviews it and is responsible for it.

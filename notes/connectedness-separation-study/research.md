@@ -437,7 +437,36 @@ tests. The full Python run finishes with 661 passed, five site-test failures and
 one skipped optional source-clone check. The site failures concern newly main
 cardinality columns, a Lean-link filename mistaken for reader-facing source
 comparison, and generic conditional-proof wording; the five failures all pass after targeted fixes. The complete site-data test
-module is being rerun to check the surrounding rendering assertions.
+module then passes all 39 tests.
+
+## Further product witnesses and covering theory
+
+The second capped depth-two search starts from checkpoint `5df404f`, including
+the sum countable-metacompactness transfer. It evaluates 1,210,730 constructions,
+retains 17,708 witnesses including retired states, and reaches the 10,000-state
+cap without a fixed point. It finds 281 verified patterns and 304 source-supported
+patterns. Two new verified witness recipes are appended to the saved recipe file;
+no property values are stored there. The source-supported-only recipes are not
+all retained, so the subsequent shallow count is not directly comparable with
+that depth-two source-supported count.
+
+The theorem that normal countably metacompact spaces are countably paracompact
+is proved by shrinking the open supersets in the existing decreasing-closed-set
+criterion. It assumes neither T₁ nor nonemptiness. Canonical transfer records
+also expose the existing arc-connected product theorem with an indiscrete factor
+in both coordinate orders. New lemmas show that nonempty open subsets of a
+nontrivial arc-connected space have at least two points, and deduce the analogous
+local arc-connectedness transfers when that factor is also locally arc connected.
+Independent review approves these statements, clauses and proofs. The generated
+checks explicitly introduce the property premises of the transfer clauses.
+
+A fresh depth-one inventory with the two saved recipes gives 281 verified
+patterns and 300 source-supported patterns; named coverage is still 90 and 96.
+Candidate counts remain 1,223 canonical and 1,099 combined-source. The search
+performs 41,659 evaluations and retains 6,058 witnesses. Content validation and
+all 29 targeted content/inventory tests pass. The new rules improve available
+derivations without increasing this shallow run's pattern count beyond the two
+saved depth-two witnesses.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
