@@ -247,26 +247,59 @@ contains no butterfly proof and does not establish the required dense-subspace
 extension theorem. It is corroborating context only. Fine–Gillman's theorem
 still has not been checked in the original paper.
 
-The next formal step is an omega-one recursion of these pairs of basic sets.
-`OmegaOne.countable_Iio` supplies the countability needed by the extension
-lemma. Under CH, enumerate the basic neighbourhoods of p; preserve disjoint
-unions and exclusion of p at every stage. Their final unions should cover
-the punctured remainder and both accumulate at p. This is an unproved next
-step, not an imported theorem or an extra axiom. A continuous two-valued map
-on those wings should then supply the extension obstruction on any proper
-dense subspace omitting p.
+## CH nonnormality completed
+
+`StoneCechButterflyRecursion` constructs one pair of basic clopen pieces at
+every countable ordinal. Well-founded induction proves the full extension
+invariant at every stage. Cross-disjointness of any two pieces follows by
+comparing their indices. The two final unions are open, omit p, and are
+disjoint. If the neighbourhood enumeration is exhaustive, they cover the
+punctured remainder and both have p in their closure.
+
+`StoneCechButterflyCH` supplies that enumeration from CH: the set of basic
+neighbourhood supports is a nonempty subtype of the power set of N and has
+cardinality at most continuum, hence at most aleph one. Its final theorem
+proves the butterfly statement under the explicit hypothesis continuum =
+aleph one, using no extra existence axiom.
+
+`ButterflyNonextension` proves the general obstruction for any continuous
+dense-range map omitting such a point. The inverse images of the two wings
+form a clopen partition. The function taking values zero and one on its two
+parts is continuous, but an extension would take both values at p. Density
+makes the traces dense in each open wing, which is the key closure step.
+
+`NovakNormalCH.not_normalSpace_of_ch` applies this to the actual selected
+closed part of the actual Novak carrier. Its map into the free-ultrafilter
+remainder is continuous with dense range and omits a free ultrafilter supplied
+by the involution. The earlier Tietze reduction contradicts the resulting
+nonextension. This completes a conditional nonnormality theorem, not an
+unconditional theorem or an independence result.
+
+Two general theorem pages and the conditional space result are staged.
+A separate mathematical/prose pass checked the induction invariant, countable
+initial segments including the empty one, cardinal bound for enumeration,
+coverage and accumulation for the final wings, continuity of the two-valued
+map, both uses of density, and the selected-part map and omitted point.
+The prose states precisely the declarations' hypotheses and conclusions.
+The endpoint build passed with warnings treated as errors (6,960 jobs).
+The real generator was run on a scratch content copy with both theorem pages
+and the expanded Novak row; its complete check passed with warnings treated
+as errors (19,328 jobs). Temporary import and generated modules were removed.
+Canonical content is unchanged; unconditional coverage remains 56/57.
 
 ## Required next work
 
-Prove the missing extension obstruction, with explicit set-theoretic
-hypotheses if needed, and settle or honestly document the unconditional
-normality question. The CH butterfly argument is a possible route; the
-countable separation and intersection lemmas above are ingredients, not a
-completed transfinite construction. Check the original source theorem before
-citing it as verified. Then finish the staged result pages, independently
-check their exposition, rerun the actual generated Lean check, integrate,
-and run the full repository checkpoint checks. Complete normality, local
-compactness and scatteredness are already settled.
+Audit the ZFC normality status for this source construction. Targeted searches
+for Novak normality, normality under CH and ZFC found the conditional lead
+already formalized here, but no unconditional answer. That search alone is
+not a proof of independence or a claim of established open status. Inspect
+van Douwen's 1993 paper and relevant dense-subspace extension results, keeping
+the different pi-Base construction distinct. If no answer can be established,
+record the precise question with the actual search limits and the proved CH
+negative result. Then independently review all staged exposition, integrate
+Novak and the supporting theory, regenerate canonical checks, and run the
+full repository checkpoint checks before publication. The pseudo-arc,
+Miller's set and the remaining construction audits retain their original scope.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae
 40 (1953), 106–112, DOI 10.4064/fm-40-1-106-112), but its proof has not yet been

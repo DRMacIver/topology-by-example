@@ -473,14 +473,15 @@ remain. Compact subsets are now proved finite, and separability, extremal
 disconnectedness and the main compactness obstructions compile in the
 6,838-job endpoint build. The staged row now resolves 56 of 57 main
 properties; only normality remains.
-The normality-to-extension reduction is now proved for the actual carrier,
-as are countable common-support and clopen-separation lemmas in the
-Stone–Čech remainder. Their targeted endpoint build passed with warnings
-treated as errors (6,848 jobs). The nonextension obstruction itself remains;
-no normality value is claimed. The countable butterfly extension step is
-also proved: new disjoint clopen pieces avoid the chosen point, meet a
-prescribed neighbourhood on both sides, and cover its complement while
-preserving both earlier wings. The omega-one recursion remains.
+The normality-to-extension reduction, countable butterfly extension step,
+omega-one recursion and CH neighbourhood enumeration are now proved. The
+resulting two-valued function cannot extend from the selected part, so
+`NovakNormalCH.not_normalSpace_of_ch` proves nonnormality of the actual carrier
+under CH. Two general theorem pages and the conditional result are staged.
+Independent mathematical/prose review passed; the endpoint passed with
+warnings treated as errors (6,960 jobs), as did the real generated scratch
+content check (19,328 jobs). The ZFC normality status audit and canonical
+integration remain; no unconditional value or independence claim is made.
 See `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration

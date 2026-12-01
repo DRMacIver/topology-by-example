@@ -29,9 +29,9 @@ spaces remain to be integrated. Novak construction work has begun: the general
 actual carrier, countable compactness and failure of countable compactness of
 its square are proved in Wip, as are finiteness of compact subsets and the
 initial grid properties. Its staged row resolves 56 of 57 properties;
-normality and integration remain. The normality-to-extension reduction and
-countable separation lemmas for the Stone–Čech remainder are now proved in Wip,
-including the butterfly extension step for countable initial segments (see
+nonnormality under CH is now proved for the actual carrier, using the
+omega-one butterfly construction and the extension obstruction. The ZFC
+normality status audit and integration remain (see
 `staging/theory/novak-space/research.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
