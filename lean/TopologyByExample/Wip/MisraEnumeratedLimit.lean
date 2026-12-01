@@ -11,6 +11,7 @@ public import TopologyByExample.Wip.MisraSparseCategory
 public import TopologyByExample.Wip.MisraSparseMetacompactness
 public import TopologyByExample.Wip.MisraSparseUnbounded
 public import TopologyByExample.Wip.MisraSparseLocalConnectedness
+public import TopologyByExample.Wip.MisraSparseRefinements
 
 /-!
 # Properties of the sparse limit with the countable-limit enumeration

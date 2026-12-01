@@ -70,4 +70,14 @@ The fresh-point step uses the sparse density proof, not a diagonal all-pairs att
 
 The three changed standalone modules build with `--wfail` and pass environment lint. Axiom checks on the generic and concrete local-connectedness obstructions and both supporting lemmas report only `propext`, `Classical.choice` and `Quot.sound`. The revised deduction worklist leaves semiregularity and total disconnectedness in both CH cases. The remaining integration obligations are unchanged.
 
+## Semiregularity checkpoint
+
+`Wip/MisraSparseRegularOpen.lean` now proves a birth-stage classification and the tail-bound disjointness theorem. If a limit subset is bounded by tail extensions from stage n onward, its closure has no additional trace points outside the closure of its stage-n trace. This follows by extending the open complement of that trace closure and preserving disjointness. Consequently, when the starting trace is regular open, a point represented at stage n cannot enter the interior of the limit closure unless it already belongs to the subset. For a point born later, its next-stage endpoint supplies an open fresh-cell witness disjoint from the tail bound. Its subsequent tail extension remains disjoint. This proves regular openness of the limit subset.
+
+`Wip/MisraSparseRefinements.lean` constructs the needed subsets by iterating tail extension intersected with the prescribed open set. The initial trace is an independently chosen regular-open subset, not the whole prescribed trace. The proof checks exact bonding traces, openness, containment and regular openness. The final basis proof starts at stage zero for original points, using E₀'s semiregularity. For a later-born point it starts with a clopen single-copy patch inside the prescribed trace and avoiding both apices.
+
+The separate mathematical review checked both cases of the point classification, the direction of the closure-preimage containment, the preservation of the starting trace under clipping, and the fresh-patch refinement. In particular, it does not assume finite-stage semiregularity or the availability of diagonal attachments. The generic sparse semiregularity instance specializes to the concrete enumerated limit.
+
+The three affected standalone modules build with `--wfail` and pass environment lint. Import checks synthesize both generic and concrete semiregularity; axiom checks on the classification, regular-open extension, neighbourhood theorem and instance show only `propext`, `Classical.choice` and `Quot.sound`. The fresh implication calculation leaves only total disconnectedness in both CH cases. The profile is still staged and requires that final proof, database records and integration gates.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
