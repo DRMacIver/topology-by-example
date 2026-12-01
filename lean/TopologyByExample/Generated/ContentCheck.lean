@@ -201,6 +201,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
+public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
@@ -4234,6 +4235,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
+-- closed-subspace-fully-t4: Closed subspaces of fully T₄ spaces are fully T₄
+noncomputable example := @TopologyByExample.fullyT4Space_of_isClosedEmbedding
+assert_standard_axioms TopologyByExample.fullyT4Space_of_isClosedEmbedding
 -- closed-subspace-normal: Closed subspaces of normal spaces are normal
 noncomputable example := @Topology.IsClosedEmbedding.normalSpace
 assert_standard_axioms Topology.IsClosedEmbedding.normalSpace
@@ -5723,6 +5727,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [FirstCountableTopology X] [FirstCountableTopology Y] :
     FirstCountableTopology (X × Y) :=
     inferInstance
+-- product-fully-t4-first-factor: A fully T₄ product with nonempty second factor has fully T₄ first factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((TopologyByExample.FullyT4Space (X × Y)) → (TopologyByExample.FullyT4Space X)) :=
+    fun _ ↦ TopologyByExample.fullyT4Space_of_prod_left (Y := Y)
+-- product-fully-t4-second-factor: A fully T₄ product with nonempty first factor has fully T₄ second factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.FullyT4Space (X × Y)) → (TopologyByExample.FullyT4Space Y)) :=
+    fun _ ↦ TopologyByExample.fullyT4Space_of_prod_right (X := X)
 -- product-functionally-hausdorff: A product of two nonempty spaces is functionally Hausdorff iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.FunctionallyHausdorffSpace (X × Y)) ↔ (TopologyByExample.FunctionallyHausdorffSpace X) ∧ (TopologyByExample.FunctionallyHausdorffSpace Y) :=
@@ -6120,6 +6132,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     TopologyByExample.LocallyRelativelyCompactSpace X :=
     TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
+-- retract-fully-t4: Continuous retracts of fully T₄ spaces are fully T₄
+noncomputable example := @TopologyByExample.fullyT4Space_of_retract
+assert_standard_axioms TopologyByExample.fullyT4Space_of_retract
 -- retract-normal: A retract of a normal space is normal
 noncomputable example := @TopologyByExample.normalSpace_of_leftInverse
 assert_standard_axioms TopologyByExample.normalSpace_of_leftInverse
@@ -6368,6 +6383,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (FirstCountableTopology (X ⊕ Y)) ↔ (FirstCountableTopology X) ∧ (FirstCountableTopology Y) :=
     TopologyByExample.firstCountableTopology_sum_iff
+-- sum-fully-t4-summands: Both summands of a fully T₄ sum are fully T₄
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.FullyT4Space (X ⊕ Y)) → (TopologyByExample.FullyT4Space X)) ∧ ((TopologyByExample.FullyT4Space (X ⊕ Y)) → (TopologyByExample.FullyT4Space Y)) :=
+    ⟨fun _ ↦ (TopologyByExample.fullyT4Space_of_sum (X := X) (Y := Y)).1, fun _ ↦ (TopologyByExample.fullyT4Space_of_sum (X := X) (Y := Y)).2⟩
 -- sum-functionally-hausdorff: A disjoint sum is functionally Hausdorff iff both summands are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     (TopologyByExample.FunctionallyHausdorffSpace (X ⊕ Y)) ↔ (TopologyByExample.FunctionallyHausdorffSpace X) ∧ (TopologyByExample.FunctionallyHausdorffSpace Y) :=
@@ -9911,6 +9930,9 @@ example : Countable TopologyByExample.DivisorTopology :=
 -- divisor-topology: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_countablyParacompactSpace
+-- divisor-topology: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) :=
+    TopologyByExample.DivisorTopology.not_fullyT4Space
 -- divisor-topology: hyperconnected = false
 example : ¬(PreirreducibleSpace TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_preirreducibleSpace
@@ -10085,6 +10107,9 @@ example : TopologyByExample.CountablyParacompactSpace TopologyByExample.Franklin
 -- franklin-rajagopalan-initial: first-countable = true
 example : FirstCountableTopology TopologyByExample.FranklinRajagopalanInitial :=
     TopologyByExample.FranklinRajagopalanInitial.instFirstCountableTopology
+-- franklin-rajagopalan-initial: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.FranklinRajagopalanInitial) :=
+    TopologyByExample.FranklinRajagopalanInitial.not_fullyT4Space
 -- franklin-rajagopalan-initial: lindelof = false
 example : ¬(LindelofSpace TopologyByExample.FranklinRajagopalanInitial) :=
     TopologyByExample.FranklinRajagopalanInitial.not_lindelofSpace
@@ -11213,6 +11238,9 @@ example : TopologyByExample.CountablyParacompactSpace TopologyByExample.OpenLong
 -- open-long-ray: first-countable = true
 example : FirstCountableTopology TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenLongRay.instFirstCountableTopology
+-- open-long-ray: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.OpenLongRay) :=
+    TopologyByExample.OpenLongRay.not_fullyT4Space
 -- open-long-ray: linearly-orderable = true
 example : ∃ o : LinearOrder TopologyByExample.OpenLongRay, letI := o; OrderTopology TopologyByExample.OpenLongRay :=
     TopologyByExample.OpenLongRay.exists_linearOrder_orderTopology

@@ -1,7 +1,7 @@
 ---
 name: Fully normal
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: fully-normal
   pi-base: P000035

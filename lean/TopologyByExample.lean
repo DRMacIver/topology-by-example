@@ -263,3 +263,4 @@ public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.MysiorPlaneCovering
+public import TopologyByExample.Theorems.FullNormalityTransfers

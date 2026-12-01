@@ -954,3 +954,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   Mysior plane, including zero dimensionality and its covering and local properties.
 - `TopologyByExample/Spaces/MysiorPlaneCovering.lean`: closures of neighbourhoods
   of dense axis subsets, nonnormality and failure of countable paracompactness.
+
+- `TopologyByExample/Theorems/FullNormalityTransfers.lean`: fully T₄ inheritance
+  under closed embeddings and retracts, and obstructions on ordinal and divisor spaces.

@@ -1,7 +1,7 @@
 ---
 name: Fully T₄
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: fully-t4
   pi-base: P000034

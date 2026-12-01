@@ -203,3 +203,10 @@ short description.
   infinite cage at $(0, 5/2, 0)$. Pinned likewise.
 - **Examples 101 (completely normal) and 141 (paracompact): the charts disagree.** The Alexandroff
   square is not completely normal; the radial interval topology is paracompact. Pinned likewise.
+
+- **Example 11, fully T₄ (General Reference Chart, p. 195).** The printed entry is
+  `0`, confirmed by visual reinspection. Every open cover of Sierpiński space
+  contains the whole space, which alone is an open point-star refinement, so
+  the space is fully T₄. Its fully-normal entry remains false because it is
+  not T₁. The imported chart preserves the printed entry; the difference is
+  pinned in `data/crosswalks/content--sources/differences.yaml`.

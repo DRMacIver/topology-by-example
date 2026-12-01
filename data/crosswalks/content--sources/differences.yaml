@@ -254,3 +254,16 @@
     unspecified. This member has a countable underlying set. The comparison treats
     an inapplicable mark as false; the difference concerns the chosen parameter,
     rather than a false claim about a fixed space in the source.
+- slice: null
+  source: grid
+  kind: cell
+  subject: sierpinski-space/fully-t4
+  ours: "true"
+  theirs: "steen-seebach-2e#11 says false, we say true"
+  note: >-
+    The General Reference Chart (p. 195, Example 11) marks fully T₄ as 0;
+    visual reinspection confirms the printed entry. Every open cover of
+    Sierpiński space contains the whole space, since this is the only open
+    set containing its closed point. The singleton cover consisting of the
+    whole space is therefore an open point-star refinement. Fully normal
+    still fails because the space is not T₁.

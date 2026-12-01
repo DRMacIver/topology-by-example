@@ -8,7 +8,7 @@
 - id: further-separation
   diagram: separation
   name: Further separation properties
-  properties: [functionally-hausdorff, semiregular]
+  properties: [functionally-hausdorff, semiregular, fully-t4, fully-normal]
 - id: further-countability
   diagram: countability-and-compactness
   name: Further countability properties

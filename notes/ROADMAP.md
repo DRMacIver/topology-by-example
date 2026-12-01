@@ -7,7 +7,7 @@ grid completion was pushed. Every count below was checked against the repository
 ## 1. State
 
 Full-inventory work in progress: 197 spaces after source splits and integration of the wheel and Mysior plane;
-45 main and 33 secondary properties. Countability is now main and settled on every
+47 main and 31 secondary properties. Countability is now main and settled on every
 row; all remaining chart definitions and their initial theory are integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 

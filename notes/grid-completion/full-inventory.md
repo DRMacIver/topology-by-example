@@ -266,6 +266,18 @@ settled, and generated Lean, content validation and all 22 content tests pass.
 The sigma-locally finite basis column remains under active work; this row's main
 coverage is not a claim that the full 61-column target has been completed.
 
+## Full-normality columns promoted
+
+Both fully T₄ and fully normal are now main properties, with all 197 rows
+Lean-settled. Fully T₄ has 106 true and 91 false values; fully normal has
+75 true and 122 false. This raises the grid to 47 main columns. Independent
+review covered the closed-subspace/retract/sum transfers and the final direct
+obstructions; the source audit found one book-chart error, Sierpiński/fully T₄.
+That difference is pinned and the source README records the erratum while the
+imported chart retains its printed mark. Generated Lean, content validation
+and all 22 content tests pass. The audit is recorded in
+`notes/grid-completion/full-normality-audit.md`.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and
