@@ -26,7 +26,7 @@ topology*.
 
 Every line $t \mapsto p + tv$ [is continuous](results/lines-continuous.md), and the topology
 [is finer than the Euclidean one](results/finer-than-euclidean.md), so the space is
-[submetrizable](submetrizable.md). Segments make it [path connected](path-connected.md) and
+[submetrizable](submetrizable.md). Segments make it [path connected](arc-connected.md) and
 [locally path connected](locally-path-connected.md). The points with rational coordinates are
 dense, so it is [separable](separable.md), and it is a [Baire space](baire.md).
 

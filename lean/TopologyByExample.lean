@@ -267,3 +267,5 @@ public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Spaces.DivisorMetacompactness
+public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.ArcExampleCoverage

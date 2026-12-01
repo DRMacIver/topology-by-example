@@ -29,8 +29,8 @@ perfectly normal, since
 and, being compact and hence Lindelöf, second countable, since
 [Lindelöf metrizable spaces are separable](../../theorems/lindelof-metrizable-implies-separable.md)
 and [separable metrizable spaces are second countable](../../theorems/separable-metrizable-implies-second-countable.md).
-It is [path connected](path-connected.md) and
-[locally path connected](locally-path-connected.md), and so
+It is [path connected](arc-connected.md) and
+[locally path connected](locally-arc-connected.md), and so
 [connected](../../theorems/path-connected-implies-connected.md) and
 [locally connected](../../theorems/locally-path-connected-implies-locally-connected.md). Being [infinite](finite.md), it is not totally disconnected: a
 connected, totally disconnected space is

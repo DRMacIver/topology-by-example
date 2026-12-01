@@ -289,6 +289,16 @@ the Mysior plane's final book column. The ten-cell integration passes generated
 Lean, content validation and all 22 content tests after independent proof/prose
 review. The remaining three basis values are staged for review and source audit.
 
+## Further arc examples
+
+Reviewed convex-subspace and product arguments, circle charts and injective
+cofinite paths settle 24 further cells: eight arc values, ten local arc values
+and six cardinality consequences. Nine weaker direct path/local-path records
+were removed and their prose links redirected to the stronger proofs. The
+heterogeneous-coordinate product argument is stated explicitly, and cofinite
+endpoint choices are distinct. Generated Lean, content and all 22 content tests
+pass; the indiscrete-real witness expectations include its new arc facts.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

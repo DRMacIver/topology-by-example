@@ -965,3 +965,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Spaces/DivisorMetacompactness.lean`: the divisor topology
   fails countable metacompactness by finite incidence at the point 2.
+
+- `TopologyByExample/Theorems/ConvexLocalArcs.lean`: local arc connectedness of
+  convex subspaces and products, with interval instances.
+- `TopologyByExample/Theorems/ArcExampleCoverage.lean`: arcs in cofinite spaces
+  of at least continuum cardinality, the circle, indiscrete reals and plane topologies.

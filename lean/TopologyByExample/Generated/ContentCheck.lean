@@ -165,6 +165,7 @@ public import TopologyByExample.Spaces.WheelWithoutHub
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.CardinalityBounds
@@ -185,6 +186,7 @@ public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
+public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableExtent
 public import TopologyByExample.Theorems.CountableOrdinalSpaces
@@ -1908,6 +1910,10 @@ example (X : Type u) [h_uncountable : Uncountable X] : Infinite X :=
 -- Implication in cofinite-topology: continuum implies uncountable
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) : Uncountable X :=
     TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+-- Family value cofinite-topology/arc-connected: arc-connected = true when continuum
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- Family value cofinite-topology/compact: compact = true
 example (X : Type u) :
     CompactSpace (CofiniteTopology X) :=
@@ -1924,14 +1930,14 @@ example (X : Type u) [h_countable : Countable X] :
 example (X : Type u) [h_infinite : Infinite X] :
     PreirreducibleSpace (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.preirreducibleSpace
+-- Family value cofinite-topology/locally-arc-connected: locally-arc-connected = true when continuum
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) :=
+    TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- Family value cofinite-topology/locally-connected: locally-connected = true
 example (X : Type u) :
     LocallyConnectedSpace (CofiniteTopology X) :=
     TopologyByExample.CofiniteTopology.locallyConnectedSpace
--- Family value cofinite-topology/locally-path-connected: locally-path-connected = true when continuum
-example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    LocallyPathConnectedSpace (CofiniteTopology X) :=
-    TopologyByExample.CofiniteTopology.locallyPathConnectedSpace h_continuum
 -- Family value cofinite-topology/no-isolated-point: has-isolated-point = false when infinite
 example (X : Type u) [h_infinite : Infinite X] :
     ¬(TopologyByExample.HasIsolatedPoint (CofiniteTopology X)) :=
@@ -1952,10 +1958,6 @@ example (X : Type u) [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(TopologyByExample.PathPreconnectedSpace (CofiniteTopology X)) :=
     fun h ↦ TopologyByExample.CofiniteTopology.not_forall_joined h.joined
--- Family value cofinite-topology/path-connected: path-connected = true when continuum
-example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.PathPreconnectedSpace (CofiniteTopology X) :=
-    ⟨TopologyByExample.CofiniteTopology.joined h_continuum⟩
 -- Family value cofinite-topology/second-category: second-category = true when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬ IsMeagre (Set.univ : Set (CofiniteTopology X)) :=
@@ -2725,6 +2727,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 -- member cofinite-reals of cofinite-topology: hypothesis continuum; witness X := ℝ
 example : 𝔠 ≤ #ℝ :=
     TopologyByExample.CofiniteReal.continuum_le
+-- cofinite-reals: arc-connected = true, from cofinite-topology/arc-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.ArcConnectedSpace (CofiniteTopology X) := by
+  exact TopologyByExample.ArcExampleCoverage.cofinite_arc h_continuum
 -- cofinite-reals: compact = true, from cofinite-topology/compact, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     CompactSpace (CofiniteTopology X) := by
@@ -2741,14 +2747,14 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.preirreducibleSpace
+-- cofinite-reals: locally-arc-connected = true, from cofinite-topology/locally-arc-connected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    TopologyByExample.LocallyArcConnectedSpace (CofiniteTopology X) := by
+  exact TopologyByExample.ArcExampleCoverage.cofinite_local h_continuum
 -- cofinite-reals: locally-connected = true, from cofinite-topology/locally-connected, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     LocallyConnectedSpace (CofiniteTopology X) := by
   exact TopologyByExample.CofiniteTopology.locallyConnectedSpace
--- cofinite-reals: locally-path-connected = true, from cofinite-topology/locally-path-connected, for every parameter of the hypothesis
-example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    LocallyPathConnectedSpace (CofiniteTopology X) := by
-  exact TopologyByExample.CofiniteTopology.locallyPathConnectedSpace h_continuum
 -- cofinite-reals: has-isolated-point = false, from cofinite-topology/no-isolated-point, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     ¬(TopologyByExample.HasIsolatedPoint (CofiniteTopology X)) := by
@@ -2772,10 +2778,6 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact TopologyByExample.CofiniteTopology.not_t2Space
--- cofinite-reals: path-connected = true, from cofinite-topology/path-connected, for every parameter of the hypothesis
-example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
-    TopologyByExample.PathPreconnectedSpace (CofiniteTopology X) := by
-  exact ⟨TopologyByExample.CofiniteTopology.joined h_continuum⟩
 -- cofinite-reals: second-category = true, from cofinite-topology/second-category, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     ¬ IsMeagre (Set.univ : Set (CofiniteTopology X)) := by
@@ -4436,6 +4438,10 @@ example (X : Type u) [TopologicalSpace X] [Countable X] :
 -- countable-initial-segments-first-countable: Linear orders with successors and countable initial segments are first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_Iio
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_Iio
+-- countable-power-arc-connected-locally-arc-connected: Countable powers of arc-connected locally arc-connected spaces are locally arc connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.LocallyArcConnectedSpace (ℕ → X))) :=
+    fun h₁ h₂ ↦ @TopologyByExample.locallyArcConnectedSpace_pi ℕ (fun _ ↦ X) (fun _ ↦ inferInstance) (fun _ ↦ h₁) (fun _ ↦ h₂)
 -- countable-power-arc-connected: Countable powers of arc connected spaces are arc connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     TopologyByExample.ArcConnectedSpace (ℕ → X) :=
@@ -9482,21 +9488,21 @@ example : Cardinal.mk (ℕ → Bool) = Cardinal.continuum :=
 -- cantor-set: countable = false
 example : ¬(Countable (ℕ → Bool)) :=
     TopologyByExample.CardinalitySpaceCoverage.cantor_not_countable
+-- circle: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace Circle :=
+    TopologyByExample.arcConnectedSpace_circle
 -- circle: compact = true
 example : CompactSpace Circle :=
     TopologyByExample.Circle.compactSpace
 -- circle: finite = false
 example : ¬(Finite Circle) :=
     TopologyByExample.Circle.not_finite
--- circle: locally-path-connected = true
-example : LocallyPathConnectedSpace Circle :=
-    TopologyByExample.Circle.locallyPathConnectedSpace
+-- circle: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace Circle :=
+    TopologyByExample.locallyArcConnectedSpace_circle
 -- circle: metrizable = true
 example : TopologicalSpace.MetrizableSpace Circle :=
     TopologyByExample.Circle.metrizableSpace
--- circle: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace Circle :=
-    TopologyByExample.Circle.pathPreconnectedSpace
 -- circle-two-origins: baire = true
 example : BaireSpace TopologyByExample.CircleTwoOrigins :=
     TopologyByExample.CircleTwoOrigins.baireSpace
@@ -9611,6 +9617,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace :=
 -- comb-space: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace :=
     ⟨TopologyByExample.CombSpace.joined⟩
+-- compact-complement: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.CompactComplement :=
+    TopologyByExample.ArcExampleCoverage.compactComplement_arc
 -- compact-complement: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompactComplement = Cardinal.continuum :=
     Cardinal.mk_real
@@ -10301,21 +10310,21 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.HalfDisc :=
 -- half-disc: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.HalfDisc :=
     TopologyByExample.HalfDisc.submetrizableSpace
+-- half-open-interval: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.arcConnectedSpace_halfOpenInterval
 -- half-open-interval: cardinality-c = true
 example : Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.continuum :=
     Cardinal.mk_Ico_real (by norm_num)
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
--- half-open-interval: locally-path-connected = true
-example : LocallyPathConnectedSpace (Set.Ico (0 : ℝ) 1) :=
-    TopologyByExample.HalfOpenInterval.locallyPathConnectedSpace
+-- half-open-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (Set.Ico (0 : ℝ) 1) :=
+    TopologyByExample.locallyArcConnectedSpace_halfOpenInterval
 -- half-open-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.metrizableSpace
--- half-open-interval: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace (Set.Ico (0 : ℝ) 1) :=
-    TopologyByExample.HalfOpenInterval.pathPreconnectedSpace
 -- half-open-interval: sigma-locally-compact = true
 example : SigmaCompactSpace (Set.Ico (0 : ℝ) 1) ∧ WeaklyLocallyCompactSpace (Set.Ico (0 : ℝ) 1) :=
     TopologyByExample.HalfOpenInterval.sigmaLocallyCompact
@@ -10418,6 +10427,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.IndiscreteRatio
 -- indiscrete-rational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.totallyPathDisconnectedSpace
+-- indiscrete-reals: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (WithTopology (ℝ) ⊤) :=
+    TopologyByExample.ArcExampleCoverage.indiscrete_arc
 -- indiscrete-reals: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace (WithTopology (ℝ) ⊤)) :=
     TopologyByExample.DispersionExamples.indiscrete_reals_not_biconnected
@@ -10427,6 +10439,9 @@ example : Cardinal.mk (WithTopology (ℝ) ⊤) = Cardinal.continuum :=
 -- indiscrete-reals: countable = false
 example : ¬(Countable (WithTopology (ℝ) ⊤)) :=
     TopologyByExample.IndiscreteCardinality.real_not_countable
+-- indiscrete-reals: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (WithTopology (ℝ) ⊤) :=
+    TopologyByExample.ArcExampleCoverage.indiscrete_local
 -- indiscrete-three: biconnected = true
 example : TopologyByExample.BiconnectedSpace (WithTopology (Fin 3) ⊤) :=
     TopologyByExample.DispersionExamples.indiscrete_three_biconnected
@@ -11543,6 +11558,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RadialMetric
 -- radial-metric: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RadialMetric) :=
     TopologyByExample.RadialMetric.not_weaklyLocallyCompactSpace
+-- radial-plane: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.RadialPlane :=
+    TopologyByExample.ArcExampleCoverage.radialPlane_arc
 -- radial-plane: baire = true
 example : BaireSpace TopologyByExample.RadialPlane :=
     TopologyByExample.RadialPlane.baireSpace
@@ -11558,9 +11576,6 @@ example : ¬(FrechetUrysohnSpace TopologyByExample.RadialPlane) :=
 -- radial-plane: locally-path-connected = true
 example : LocallyPathConnectedSpace TopologyByExample.RadialPlane :=
     TopologyByExample.RadialPlane.locallyPathConnectedSpace
--- radial-plane: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RadialPlane :=
-    TopologyByExample.RadialPlane.pathPreconnectedSpace
 -- radial-plane: pseudocompact = false
 example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RadialPlane) :=
     TopologyByExample.RadialPlane.not_pseudocompactSpace
@@ -12146,15 +12161,12 @@ example : CompactSpace unitInterval :=
 -- unit-interval: finite = false
 example : ¬(Finite unitInterval) :=
     @Infinite.not_finite _ TopologyByExample.UnitInterval.infinite
--- unit-interval: locally-path-connected = true
-example : LocallyPathConnectedSpace unitInterval :=
-    TopologyByExample.UnitInterval.locallyPathConnectedSpace
+-- unit-interval: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
+    TopologyByExample.locallyArcConnectedSpace_unitInterval
 -- unit-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace unitInterval :=
     TopologyByExample.UnitInterval.metrizableSpace
--- unit-interval: path-connected = true
-example : TopologyByExample.PathPreconnectedSpace unitInterval :=
-    ⟨TopologyByExample.UnitInterval.joined⟩
 -- vaughan-space: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.VaughanSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.VaughanSpace.not_countableChainCondition
