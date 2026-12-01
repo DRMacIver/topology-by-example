@@ -482,5 +482,38 @@ point. The countable-extent assertion in the supplementary-facts site test is
 updated because that property is now a main grid column. The combined
 content/inventory/site-data test run is still in progress at this checkpoint.
 
+## Two implications from the refreshed triple frontier
+
+The preceding combined test run finishes with 67 passes and one failure from
+the old in-memory supplementary-facts assertion. Rerunning that test against
+the committed source passes. A fresh depth-one frontier initially finds five
+unresolved pairs and 288 unresolved triples, with 192 entries in the residue
+category. This is an exploratory frontier, not a list of literature-open problems.
+
+Commit `7672851` proves two implications selected from this frontier. Locally
+connected zero-dimensional spaces are perfectly normal: open sets are unions
+of components, components are open, and thus every closed set is open. This
+excludes twelve candidates. A space with a dispersion point that fails T₀ is
+indiscrete: an indistinguishable pair must include the dispersion point; replacing
+it by the other point leaves a connected, totally disconnected complement,
+which must be a singleton. This excludes three more candidates. Both proofs
+compile, pass lint, and receive independent mathematical and prose review.
+PatrickR's checked answer is cited for the dispersion-point separation argument.
+
+Canonical candidates decrease from 1,223 to 1,208 and combined-source candidates
+from 1,099 to 1,084. All 281 verified patterns remain witnessed. A repeat of the
+same frontier computation gives five unresolved pairs and 273 unresolved triples.
+The frontier search uses depth one and does not seed the saved depth-two recipes;
+its unresolved count is therefore an upper bound for this search's evidence,
+not the final study frontier.
+
+Main through `e0f0d37` is integrated, including the Sorgenfrey-plane covering
+proof and restoration of countable extent to the secondary properties after the
+book-column audit. The 28 study coordinates are unchanged. The merged build
+with `--wfail`, environment lint and content validation pass. The fresh shallow
+inventory retains 6,248 witnesses in 41,659 evaluations, yielding 281 verified
+patterns (90 named) and 300 source-supported (96 named). All 83 content, inventory,
+site-data and conditional-proof tests pass on the merged state.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
