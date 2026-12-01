@@ -23,7 +23,7 @@ The proposed route is now implemented and checked. `Wip/MisraSparseStageDisconne
 
 - Create the sparse space records under `staging/spaces/`, using `MisraSparse.EnumeratedLimit` and the explicit nonzero-limit convention. Keep it separate from the all-pairs alternative.
 - Add proof pages for the direct seeds and result pages explaining the enumeration, closed nowhere dense stages, metacompactness, unbounded map, regular-open refinements and total disconnectedness as appropriate. Include the two CH-dependent cardinality comparisons through existing cardinality theorems. Every reader-facing claim needs its corresponding Lean declaration.
-- Run a scratch-generated content check before promotion. Verify all 57 cells and compare the signature with existing spaces in both CH cases. Do not assume this is a new signature merely because the construction is different.
+- Completed staged checks: the scratch-generated content assertions compile, all 57 cells resolve, and neither CH-case signature matches an existing space. The definition, 14 value records and seven results have had a separate exposition review. This is a comparison with the current database, not a novelty claim.
 - Promote the staged modules to permanent locations and update imports and the Lean README; run the full integration gates, separately check the exposition, and inspect rendered proof/source links. S04 remains in progress until this is done. No merge or deployment is authorized.
 
 ## Semiregularity proof now established

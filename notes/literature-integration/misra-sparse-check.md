@@ -92,4 +92,14 @@ The separate mathematical review checked that the section in a different designa
 
 All five affected standalone modules, including the concrete specialization, build with `--wfail` and pass environment lint. The concrete total-disconnectedness instance synthesizes. Axiom checks on the invariant neighbourhood, section continuity, global separator, stage-containment and total-disconnectedness theorems report only `propext`, `Classical.choice` and `Quot.sound`. The fresh implication-closure calculation now settles all 57 main properties in both CH cases with no contradiction. This completes the staged mathematical profile, not the database integration: records, generated checks, promotion, independent exposition review and full integration gates still remain.
 
+## Staged database and exposition checkpoint
+
+The concrete sparse limit now has a staged definition, 14 direct value records and seven result pages. The concrete module supplies specialized declarations for closed stage embeddings, nowhere dense stages, an unbounded continuous real function, regular-open neighbourhood refinements and preconnected stage containment. A combined enumeration theorem proves both strict monotonicity and the exact nonzero-limit range, matching the definition's link.
+
+The separate exposition review compared the definition with the designated-copy recursion and corrected endpoint order, and compared each result statement with its declaration. It checked the birth-stage point-finite argument, the closed-trace quotient argument, the two cases of the regular-open proof, the invariant clopen separators, and the countable isolated support of the real function. The prose now defines the tail extension explicitly and explains how countable invariant sets are constructed. All 34 local Markdown links resolve to the staged entry or existing content.
+
+The staged content check reports 222 spaces and readiness to promote, with only the expected Wip-module integration notice. The actual content generator, run on a scratch copy containing the entry and supplied with the staged module import, produces assertions that compile successfully. The two changed Lean modules build with `--wfail` and pass environment lint. All 57 main properties resolve without contradiction under each of CH and its negation; neither complete signature matches any of the 221 existing spaces. This comparison concerns the current database, not novelty in the literature.
+
+This checkpoint remains staged. Permanent-module promotion, regenerated tracked checks, the clean full library build, full lint, tests, strict site build and rendered-link inspection remain required before S04 can be marked verified.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

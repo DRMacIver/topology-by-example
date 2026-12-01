@@ -97,6 +97,12 @@ theorem range_limitEnumeration :
     rw [toOrd_limitEnumeration, OmegaOne.toOrd_mk]
     exact hα
 
+/-- The enumeration is increasing and covers exactly the nonzero countable limit ordinals. -/
+theorem increasing_limitEnumeration :
+    StrictMono limitEnumeration ∧
+      range limitEnumeration = {x | IsSuccLimit (OmegaOne.toOrd x)} :=
+  ⟨strictMono_limitEnumeration, range_limitEnumeration⟩
+
 /-- The inverse enumeration assigns each nonzero countable limit its unique index. -/
 noncomputable def limitIndex (x : {x : OmegaOne | IsSuccLimit (OmegaOne.toOrd x)}) : OmegaOne :=
   Function.invFun limitEnumeration x

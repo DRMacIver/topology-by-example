@@ -69,4 +69,28 @@ theorem not_connectedSpace : ¬ConnectedSpace EnumeratedLimit := not_connectedSp
 theorem not_locallyConnectedSpace : ¬LocallyConnectedSpace EnumeratedLimit :=
   MisraSparse.not_locallyConnectedSpace limitEnumeration
 
+/-- Each finite stage is a closed subspace of the concrete limit. -/
+theorem closed_stage (n : ℕ) : IsClosedEmbedding (toLimit limitEnumeration n) :=
+  isClosedEmbedding_toLimit limitEnumeration n
+
+/-- Every finite stage image is nowhere dense in the concrete limit. -/
+theorem nowhere_dense_stage (n : ℕ) : IsNowhereDense (range (toLimit limitEnumeration n)) :=
+  isNowhereDense_range_toLimit limitEnumeration n
+
+/-- A continuous real function on the concrete limit takes every natural-number value. -/
+theorem unbounded_map : ∃ g : EnumeratedLimit → ℝ, Continuous g ∧ ∀ n : ℕ, ∃ x, g x = n :=
+  exists_unbounded_map limitEnumeration injective_limitEnumeration
+
+/-- Every open neighbourhood in the concrete limit contains a regular-open neighbourhood. -/
+theorem regularOpen_neighbourhood {O : Set EnumeratedLimit} (hO : IsOpen O)
+    {z : EnumeratedLimit} (hz : z ∈ O) :
+    ∃ V : Set EnumeratedLimit, IsRegularOpen V ∧ z ∈ V ∧ V ⊆ O :=
+  exists_regularOpen_neighbourhood limitEnumeration hO hz
+
+/-- A preconnected subset meeting a finite stage lies entirely in that stage. -/
+theorem preconnected_subset_stage {C : Set EnumeratedLimit} (hC : IsPreconnected C)
+    (n : ℕ) (x : Stage limitEnumeration n) (hx : toLimit limitEnumeration n x ∈ C) :
+    C ⊆ range (toLimit limitEnumeration n) :=
+  isPreconnected_subset_stage limitEnumeration injective_limitEnumeration hC n x hx
+
 end TopologyByExample.MisraSparse.EnumeratedLimit
