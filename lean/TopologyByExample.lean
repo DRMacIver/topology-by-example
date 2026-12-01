@@ -239,3 +239,5 @@ public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
+public import TopologyByExample.Theorems.CardinalityBounds
+public import TopologyByExample.Spaces.NestedIntervalContinuum

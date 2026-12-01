@@ -108,6 +108,7 @@ public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
@@ -167,6 +168,7 @@ public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality

@@ -122,6 +122,18 @@ coverage and four cardinal predicates. Both existing right-order witnesses now
 have explicit countability values, distinguished from their family hypotheses.
 Independent source/prose review and generated Lean checks passed. There are 189 rows.
 
+## Countability promotion audit
+
+Every current row now has a Lean countability value (190/190), but promotion
+exposed source-accounting issues: odd-even still carries uncountable S000006
+(deleted integer topology), requiring a separate continuum-block row. The book's
+generic indiscrete example 4 marks countability inapplicable, which comparison
+currently treats as false; its countable members need an explicit explanation
+of the parameter-dependent source mark. Countability remains secondary until
+these source issues are resolved, rather than pinning an incorrect source identity.
+Cardinality bounds are integrated, and the nested-interval continuum source
+representative is now a separate row; its countable model remains available.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

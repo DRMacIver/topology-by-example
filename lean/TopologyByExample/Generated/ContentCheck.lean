@@ -95,6 +95,7 @@ public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
+public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.NestedRectangles
 public import TopologyByExample.Spaces.NiemytzkiPlane
 public import TopologyByExample.Spaces.NonUrysohn
@@ -154,6 +155,7 @@ public import TopologyByExample.Spaces.WheelDetachedSpokes
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.ChartCardinality
@@ -1583,6 +1585,8 @@ noncomputable example : TopologicalSpace TopologyByExample.Mysior := inferInstan
 noncomputable example : TopologicalSpace TopologyByExample.NestedAngles := inferInstance
 -- nested-interval
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) := inferInstance
+-- nested-interval-continuum
+noncomputable example : TopologicalSpace TopologyByExample.NestedIntervalContinuum.Space := inferInstance
 -- nested-rectangles
 noncomputable example : TopologicalSpace TopologyByExample.NestedRectangles := inferInstance
 -- niemytzki-plane
@@ -5920,6 +5924,14 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     inferInstance
+-- second-countable-t0-implies-cardinality-at-most-2-to-c: Every second countable T₀ space has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0
+-- second-countable-t0-not-smaller-than-continuum-implies-cardinality-c: Every second countable T₀ space whose cardinality is not less than the continuum has cardinality equal to the continuum
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] (h3 : ¬(Cardinal.mk X < Cardinal.continuum)) :
+    Cardinal.mk X = Cardinal.continuum :=
+    TopologyByExample.cardinalityContinuum_of_secondCountable_t0_not_less h3
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
@@ -5942,6 +5954,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] (h2 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     CompactSpace X :=
     TopologyByExample.compactSpace_of_separableSpace_of_omegaBounded h2
+-- separable-t2-implies-cardinality-at-most-2-to-c: Every separable Hausdorff space has cardinality at most $2^{\mathfrak{c}}$
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [T2Space X] :
+    Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.cardinalityAtMostTwoToContinuum_of_separable_t2
 -- sequential-countably-compact-implies-sequentially-compact: Sequential countably compact spaces are sequentially compact
 example (X : Type u) [TopologicalSpace X] [SequentialSpace X] [CountablyCompactSpace X] :
     SeqCompactSpace X :=
@@ -6492,18 +6508,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Finite Empty)
     have v_finite : Finite Empty := (i_1 v_subsingleton)
-    have i_2 : (Finite Empty) → Countable Empty := by
+    have i_2 : (Finite Empty) → SecondCountableTopology Empty := by
       intro h1
-      exact (inferInstance : Countable Empty)
-    have v_countable : Countable Empty := (i_2 v_finite)
-    have i_3 : (Countable Empty) → Cardinal.mk Empty < Cardinal.continuum := by
+      exact (inferInstance : SecondCountableTopology Empty)
+    have v_second_countable : SecondCountableTopology Empty := (i_2 v_finite)
+    have i_3 : (Subsingleton Empty) → DiscreteTopology Empty := by
       intro h1
-      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Empty < Cardinal.continuum)
-    have v_cardinality_less_than_c : Cardinal.mk Empty < Cardinal.continuum := (i_3 v_countable)
-    have i_4 : (Cardinal.mk Empty < Cardinal.continuum) → Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum := by
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Empty) → TopologyByExample.ScatteredSpace Empty := by
       intro h1
-      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum)
-    have v_cardinality_at_most_2_to_c : Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum := (i_4 v_cardinality_less_than_c)
+      exact (inferInstance : TopologyByExample.ScatteredSpace Empty)
+    have v_scattered : TopologyByExample.ScatteredSpace Empty := (i_4 v_discrete)
+    have i_5 : (TopologyByExample.ScatteredSpace Empty) → T0Space Empty := by
+      intro h1
+      exact (inferInstance : T0Space Empty)
+    have v_t0 : T0Space Empty := (i_5 v_scattered)
+    have i_6 : (SecondCountableTopology Empty) → (T0Space Empty) → Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Empty ≤ 2 ^ Cardinal.continuum := (i_6 v_second_countable v_t0)
     exact v_cardinality_at_most_2_to_c
   have s2 : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := by
     have v_subsingleton : Subsingleton Unit := inferInstance
@@ -6511,18 +6535,26 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
       intro h1
       exact (inferInstance : Finite Unit)
     have v_finite : Finite Unit := (i_1 v_subsingleton)
-    have i_2 : (Finite Unit) → Countable Unit := by
+    have i_2 : (Finite Unit) → SecondCountableTopology Unit := by
       intro h1
-      exact (inferInstance : Countable Unit)
-    have v_countable : Countable Unit := (i_2 v_finite)
-    have i_3 : (Countable Unit) → Cardinal.mk Unit < Cardinal.continuum := by
+      exact (inferInstance : SecondCountableTopology Unit)
+    have v_second_countable : SecondCountableTopology Unit := (i_2 v_finite)
+    have i_3 : (Subsingleton Unit) → DiscreteTopology Unit := by
       intro h1
-      exact (TopologyByExample.countable_cardinalityLessThanContinuum : Cardinal.mk Unit < Cardinal.continuum)
-    have v_cardinality_less_than_c : Cardinal.mk Unit < Cardinal.continuum := (i_3 v_countable)
-    have i_4 : (Cardinal.mk Unit < Cardinal.continuum) → Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := by
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_3 v_subsingleton)
+    have i_4 : (DiscreteTopology Unit) → TopologyByExample.ScatteredSpace Unit := by
       intro h1
-      exact (TopologyByExample.cardinalityLessThanContinuum_atMost h1 : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum)
-    have v_cardinality_at_most_2_to_c : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := (i_4 v_cardinality_less_than_c)
+      exact (inferInstance : TopologyByExample.ScatteredSpace Unit)
+    have v_scattered : TopologyByExample.ScatteredSpace Unit := (i_4 v_discrete)
+    have i_5 : (TopologyByExample.ScatteredSpace Unit) → T0Space Unit := by
+      intro h1
+      exact (inferInstance : T0Space Unit)
+    have v_t0 : T0Space Unit := (i_5 v_scattered)
+    have i_6 : (SecondCountableTopology Unit) → (T0Space Unit) → Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := by
+      intro h1 h2
+      exact (TopologyByExample.cardinalityAtMostTwoToContinuum_of_secondCountable_t0 : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum)
+    have v_cardinality_at_most_2_to_c : Cardinal.mk Unit ≤ 2 ^ Cardinal.continuum := (i_6 v_second_countable v_t0)
     exact v_cardinality_at_most_2_to_c
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.cardinalityAtMostTwoToContinuum_iff h.some).2 s1
@@ -10551,6 +10583,15 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Ne
 -- nested-angles: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NestedAngles) :=
     TopologyByExample.NestedAngles.not_weaklyLocallyCompactSpace
+-- nested-interval: countable = true
+example : Countable (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) :=
+    by let : Countable (Topology.WithUpper ℕᵒᵈ) := Function.Injective.countable Topology.WithUpper.ofUpper.injective; infer_instance
+-- nested-interval-continuum: cardinality-c = true
+example : Cardinal.mk TopologyByExample.NestedIntervalContinuum.Space = Cardinal.continuum :=
+    TopologyByExample.NestedIntervalContinuum.cardinality_continuum
+-- nested-interval-continuum: countable = false
+example : ¬(Countable TopologyByExample.NestedIntervalContinuum.Space) :=
+    TopologyByExample.NestedIntervalContinuum.not_countable
 -- nested-rectangles: compact = false
 example : ¬(CompactSpace TopologyByExample.NestedRectangles) :=
     TopologyByExample.NestedRectangles.not_compactSpace
@@ -12180,6 +12221,9 @@ assert_standard_axioms TopologyByExample.NestedAngles.isGδ_nestedAngles
 -- Result nested-interval/interval-description: The nested interval topology on $(0, 1)$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_nestedIntervalTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_nestedIntervalTopology
+-- Result nested-interval-continuum/interval-description: The interval presentation
+noncomputable example := @TopologyByExample.NestedIntervalContinuum.intervalHomeomorph
+assert_standard_axioms TopologyByExample.NestedIntervalContinuum.intervalHomeomorph
 -- Result nested-rectangles/closed: The nested rectangles form a closed subset of the plane
 noncomputable example := @TopologyByExample.NestedRectangles.isClosed_nestedRectangles
 assert_standard_axioms TopologyByExample.NestedRectangles.isClosed_nestedRectangles

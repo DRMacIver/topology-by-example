@@ -888,6 +888,12 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/RightOrderSourceRepresentatives.lean`: distinct
   real, rational and concatenated-order witnesses for the source right-order spaces.
 
+- `TopologyByExample/Theorems/CardinalityBounds.lean`: cardinal bounds for
+  second-countable T0 and separable Hausdorff spaces.
+
+- `TopologyByExample/Spaces/NestedIntervalContinuum.lean`: the classical interval
+  presentation, its product homeomorphism, and continuum cardinality.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

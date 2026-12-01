@@ -32,7 +32,7 @@
            omega-one-power, omega-one-closed-extension, omega-one-power-closed-extension,
            cone-lexicographic-square, left-ray-omega-one, cofinite-left-ray-omega-one,
            right-order-topologies, closed-ray-topologies, right-order-reals-times-discrete-reals,
-           nested-interval, poset-two-zeros]
+           nested-interval, nested-interval-continuum, poset-two-zeros]
 - id: planks
   name: Planks
   spaces: [tychonoff-plank, deleted-tychonoff-plank, alexandroff-plank, thomas-plank, dieudonne-plank,
