@@ -396,6 +396,7 @@ public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs

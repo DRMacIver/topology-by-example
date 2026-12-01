@@ -625,14 +625,20 @@
       "id": "T15",
       "name": "Stone–Čech remainder structure.",
       "requirements": "Gillman–Jerison, 6M–6S: clopen structure of ℕ*, copies of βℕ in infinite closed subsets of βℕ, absence of convergent injective sequences, and failure of hereditary extremal disconnectedness. Package these as results on βℕ and ℕ*, not global compactness rules.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
         "lean/TopologyByExample/Spaces/StoneCechRemainder.lean",
         "content/spaces/stone-cech-remainder/",
         "notes/literature-integration/stone-cech-remainder-plan.md",
-        "notes/literature-integration/stone-cech-remainder-check.md"
+        "notes/literature-integration/stone-cech-remainder-check.md",
+        "lean/TopologyByExample/Theorems/StoneCechClosedCopies.lean",
+        "content/theorems/stone-cech-infinite-closed-copy.md",
+        "content/theorems/stone-cech-no-convergent-injective-sequence.md",
+        "content/theorems/stone-cech-closed-not-extremally-disconnected.md",
+        "content/theorems/infinite-hausdorff-disjoint-open-sequence.md",
+        "notes/literature-integration/stone-cech-closed-copies-check.md"
       ],
-      "progress": "The remainder results and their site pages are verified in the worktree, including clopen classification and a closed copy of beta N in the remainder. The general theorem for every infinite closed subset of beta N remains; the construction plan records the next proof route. T15 is not complete."
+      "progress": "All named requirements have proofs and pages, including the general infinite-closed-subset embedding theorem. The separate requirement/statement/prose audit, scratch-generated Lean checks, clean build, lint, content validation, both generator checks, all 658 Python tests and strict site build passed. New theorem proof links and source citations checked. No public deployment."
     },
     {
       "id": "T16",

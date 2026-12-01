@@ -383,6 +383,7 @@ public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
 public import TopologyByExample.Theorems.SquareConeArcs
+public import TopologyByExample.Theorems.StoneCechClosedCopies
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
@@ -5591,6 +5592,9 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] :
 example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
     Subsingleton X :=
     subsingleton_iff_indiscreteTopology.2 inferInstance
+-- infinite-hausdorff-disjoint-open-sequence: Disjoint infinite open sets in an infinite Hausdorff space
+noncomputable example := @exists_seq_infinite_isOpen_pairwise_disjoint
+assert_standard_axioms exists_seq_infinite_isOpen_pairwise_disjoint
 -- infinite-maximal-almost-disjoint-family: There exists an infinite maximal almost-disjoint family
 noncomputable example := @TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
 assert_standard_axioms TopologyByExample.exists_infinite_maximalAlmostDisjointFamily
@@ -7109,6 +7113,15 @@ assert_standard_axioms TopologyByExample.arcJoined_of_specializing_endpoints
 -- star-convex-implies-arc-connected: Star-convex sets are arc connected
 noncomputable example := @TopologyByExample.arcConnectedSpace_of_starConvex
 assert_standard_axioms TopologyByExample.arcConnectedSpace_of_starConvex
+-- stone-cech-closed-not-extremally-disconnected: A closed subspace of βℕ that is not extremally disconnected
+noncomputable example := @TopologyByExample.StoneCechNaturals.exists_closed_not_extremallyDisconnected
+assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closed_not_extremallyDisconnected
+-- stone-cech-infinite-closed-copy: Infinite closed subsets of βℕ contain βℕ
+noncomputable example := @TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
+assert_standard_axioms TopologyByExample.StoneCechNaturals.exists_closedEmbedding_of_infinite_isClosed
+-- stone-cech-no-convergent-injective-sequence: No injective sequence converges in βℕ
+noncomputable example := @TopologyByExample.StoneCechNaturals.not_injective_of_tendsto
+assert_standard_axioms TopologyByExample.StoneCechNaturals.not_injective_of_tendsto
 -- strictly-increasing-continuous-embedding: A continuous strictly increasing map between linearly ordered spaces is an embedding
 noncomputable example := @TopologyByExample.isInducing_of_strictMono_of_continuous
 assert_standard_axioms TopologyByExample.isInducing_of_strictMono_of_continuous
