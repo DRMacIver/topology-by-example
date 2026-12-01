@@ -53,6 +53,7 @@ from .content import (
     Value,
     _implication_ground,
     _transfer_ground,
+    derived_cases,
     established_conditions,
     evaluate,
     expr_str,
@@ -586,6 +587,10 @@ def analyse(c: Content, idx: SourceIndex, target: Target, min_status: str = "lea
             cell.how = (("assumed" if p in target.assumed else
                          f"family value {d.family}" if getattr(d, "family", None) else "asserted")
                         if d.asserted else d.theorem)
+        elif v is None and (cases := derived_cases(c, sid, p)):
+            cell.ours = "independent"
+            cell.status = min((cs.status for cs in cases), key=STATUS_RANK.get)
+            cell.how = "derived conditional cases"
         elif v is not None and v.value == "unknown":
             cell.how = "recorded open" + (f" (problem {v.problem})" if v.problem else "")
             cell.explained = v.problem is not None
