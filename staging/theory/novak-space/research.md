@@ -218,6 +218,44 @@ Both endpoints passed the targeted build with warnings treated as errors
 The publisher download of Fine–Gillman's 1960 paper returned HTTP 403;
 the original theorem has not been read in full or imported as an assumption.
 
+## Butterfly extension step
+
+`StoneCechButterflyStep` now proves the actual countable extension step.
+Given two countable families of basic clopen sets, all avoiding a free
+ultrafilter p and with disjoint unions, and a basic neighbourhood N of p,
+it constructs two further basic clopen sets U and V. The enlarged wings
+remain disjoint, both new pieces avoid p and meet N, and their union
+covers the complement of N. The countable-index version handles empty,
+finite and countably infinite initial segments uniformly by enumerating
+an option type and assigning the empty support to its added point.
+
+The construction first finds two disjoint nonempty basic sets inside N
+and outside every earlier piece. These are obtained from a common infinite
+pseudo-intersection, an infinite subset absent from p, and an even/odd
+split. Separating the two old wings by a basic clopen set C, the new pieces
+are C minus N together with the first fresh set, and the complement of C
+minus N together with the second. A separate mathematical pass checked all
+nine possible cross-intersections, the nonemptiness witnesses, exclusion
+of p, and coverage of the complement of N. The endpoint and Novak reduction
+passed their targeted build with warnings treated as errors (6,850 jobs).
+No canonical content changes or new normality value result yet.
+
+A page-image inspection of van Mill's *An introduction to beta omega*,
+Remarks on printed p. 562, confirms a discussion of nonnormality of
+punctured beta omega and punctured omega-star under CH, but that page
+contains no butterfly proof and does not establish the required dense-subspace
+extension theorem. It is corroborating context only. Fine–Gillman's theorem
+still has not been checked in the original paper.
+
+The next formal step is an omega-one recursion of these pairs of basic sets.
+`OmegaOne.countable_Iio` supplies the countability needed by the extension
+lemma. Under CH, enumerate the basic neighbourhoods of p; preserve disjoint
+unions and exclusion of p at every stage. Their final unions should cover
+the punctured remainder and both accumulate at p. This is an unproved next
+step, not an imported theorem or an extra axiom. A continuous two-valued map
+on those wings should then supply the extension obstruction on any proper
+dense subspace omitting p.
+
 ## Required next work
 
 Prove the missing extension obstruction, with explicit set-theoretic

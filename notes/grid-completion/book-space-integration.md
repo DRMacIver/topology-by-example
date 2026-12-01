@@ -477,7 +477,10 @@ The normality-to-extension reduction is now proved for the actual carrier,
 as are countable common-support and clopen-separation lemmas in the
 Stone–Čech remainder. Their targeted endpoint build passed with warnings
 treated as errors (6,848 jobs). The nonextension obstruction itself remains;
-no normality value is claimed.
+no normality value is claimed. The countable butterfly extension step is
+also proved: new disjoint clopen pieces avoid the chosen point, meet a
+prescribed neighbourhood on both sides, and cover its complement while
+preserving both earlier wings. The omega-one recursion remains.
 See `staging/theory/novak-space/research.md`.
 
 ## Bernstein: canonical integration
