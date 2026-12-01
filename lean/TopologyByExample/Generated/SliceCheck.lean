@@ -249,6 +249,7 @@ public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint

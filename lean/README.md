@@ -1117,3 +1117,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/CountableExtentEmbeddings.lean` and
   `CountableExtentCover.lean`: closed subspaces and countable covers by countably
   compact sets, with negative cases for particular-point and Ellentuck spaces.
+- `TopologyByExample/Theorems/DiscreteExtentExamples.lean`: uncountable closed
+  discrete subsets of the Baire space of weight continuum and the product of
+  the rationals with the discrete reals.

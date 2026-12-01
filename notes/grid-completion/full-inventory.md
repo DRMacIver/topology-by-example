@@ -606,6 +606,14 @@ includes the power-set origins member and its witness-specific derivations.
 A stale deleted-radius proof link now points to its hereditary Lindelöf proof.
 The strict site build passes with 1,414 pages.
 
+## Two product extent obstructions
+
+The constant sequences in the Baire space of weight continuum form an
+uncountable closed discrete subspace. The same obstruction occurs in the
+product of the rationals and discrete reals, by fixing the rational coordinate.
+Both negative countable-extent values are integrated after independent review,
+a warning-free Lean build, content validation and 104 content tests.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

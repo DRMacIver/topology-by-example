@@ -236,6 +236,7 @@ public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
@@ -10057,6 +10058,9 @@ example : TotallyDisconnectedSpace TopologyByExample.ArensSquare :=
 -- arens-square: urysohn = false
 example : ¬(T25Space TopologyByExample.ArensSquare) :=
     TopologyByExample.ArensSquare.not_t25Space
+-- baire-metric-c: countable-extent = false
+example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.BaireMetricC.not_countableExtent
 -- baire-space: cardinality-c = true
 example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.baire
@@ -12589,6 +12593,9 @@ example : ¬(WeaklyLocallyCompactSpace ℚ) :=
 -- rationals-power: cardinality-c = true
 example : Cardinal.mk (ℕ → ℚ) = Cardinal.continuum :=
     TopologyByExample.PowerCardinalities.rationals
+-- rationals-times-discrete-reals: countable-extent = false
+example : ¬(∀ s : Set (ℚ × WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.not_countableExtent_rationals_discrete_reals
 -- real-line: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace ℝ :=
     TopologyByExample.arcConnectedSpace_of_real_vector_space
