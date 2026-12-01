@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.OpenRefinementMetacompact
 public import Mathlib.Topology.Order
 public import Mathlib.Topology.Connected.Clopen
 public import Mathlib.Topology.Separation.Regular
@@ -128,5 +129,24 @@ theorem not_regularSpace_open_refinement (hD : Dense D) {p : X}
       (closure_minimal (hVU.trans hUF) hFc)
   obtain ⟨x, hxV, hxD⟩ := hpmeet V hVo hpV
   exact hxD (hFD (hVF hxV))
+
+/-- The induced topology on the newly open set is unchanged. -/
+theorem induced_open_refinement_self :
+    induced (Subtype.val : D → X) (t ⊓ generateFrom {D}) =
+      induced (Subtype.val : D → X) t := by
+  rw [induced_inf]
+  apply inf_eq_left.mpr
+  apply le_induced_generateFrom
+  rintro S (rfl : S = D)
+  simp
+
+/-- Making a set open preserves metacompactness when all original subspaces are metacompact. -/
+theorem metacompactSpace_open_refinement (h : ∀ S : Set X, MetacompactSpace S) :
+    @MetacompactSpace X (t ⊓ generateFrom {D}) := by
+  apply metacompactSpace_of_refinement_on_open_part h _ inf_le_left D
+    isOpen_open_refinement
+  · rw [induced_open_refinement_self]
+    exact h D
+  · exact fun x hx => nhds_open_refinement_of_notMem hx
 
 end TopologyByExample

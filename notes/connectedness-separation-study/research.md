@@ -2175,5 +2175,21 @@ density. The targeted warning-free build and separate standard-axiom audit pass.
 This supplies the proposed refinement set; the actual refined dispersion-space
 type and its full property profile remain to be verified.
 
+## Paused handoff and nonregular refinement checkpoint
+
+The owner requested wrapping up the current work, committing a plan and merging
+into main. The handoff is `plans/connectedness-separation-study.md`.
+`Wip/RefinedErdosInfinity.lean` now constructs the refinement and proves functional
+Hausdorffness, connectedness, second countability, existence of a dispersion
+point, metacompactness, cardinality continuum, nonregularity and failure of sigma
+compactness. The generic refinement module now also proves equality of the
+induced topology on the adjoined set and the metacompactness transfer.
+Targeted builds are warning-free and a separate audit checks the key declarations
+and instances. These proofs remain outside the canonical content and inventory.
+Baire and the remaining full-grid values, prose and promotion are left in the plan.
+The Novak integration's Python suite finished with 708 passed and one optional
+upstream-clone check skipped; build, lint, content and strict site checks passed.
+A fresh clean-build and validation run is being performed for the main merge.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

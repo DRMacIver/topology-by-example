@@ -59,6 +59,12 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 
 ## 2. Current phase: complete the grid
 
+**Study paused for handoff:** the owner requested a wrap-up and merge into main.
+The remaining work and resumption instructions are in
+[`plans/connectedness-separation-study.md`](../plans/connectedness-separation-study.md).
+The refined Erdős dispersion construction is proved in `Wip/` but is not yet
+promoted or counted in the study inventory.
+
 **Parallel study authorised 2026-12-01:** the owner requested the 28-property
 connectedness/separation/covering study in a separate worktree while grid completion
 continues on `main`. This is an explicit exception to the sequencing rule below.
