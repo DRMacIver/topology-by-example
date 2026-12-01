@@ -68,8 +68,39 @@ No arbitrary union of neighbourhoods is assumed open in the limit: the construct
 
 A staged definition now lives at `staging/spaces/misra-all-pairs-limit/`, explicitly naming the all-pairs construction and its difference from the printed example. It is not promoted or published. The exploratory property worklist uses the newly proved properties as assumptions and identifies remaining proof obligations. The exploratory worklist leaves ten main cells: the two continuum comparisons already follow from the cardinality theorem but are not yet recorded; the eight additional proof obligations are biconnectedness, countable metacompactness, countable paracompactness, having a dispersion point, local connectedness, metacompactness, second category and semiregularity. Closedness of the finite stages inside the limit has not yet been proved; only their embeddings and the closedness of successive bonding maps are currently available.
 
-Remaining work: finish the full property analysis, write and independently audit the value/result pages, decide how to present the recorded source discrepancy alongside the explicit alternative, and pass every integration gate. S04 is not complete. The printed construction’s discrepancy must remain recorded rather than being hidden by the alternative.
+## Fourth parcel: closed nowhere dense stages and staged records
 
-The standalone modules compile; no new published space or global verification checkpoint is claimed by these proof parcels. No upstream contact is planned.
+`Wip/MisraLimitClosedStages.lean` proves that every canonical stage map is a closed embedding. Its range has whole-space trace on earlier stages and exactly the finite bonding image on later stages. These traces are closed, so the quotient topology makes the range closed in the limit. The closed initial E₀ transfers its failure of countable paracompactness to the limit.
+
+Each stage image is nowhere dense. Any neighbourhood of an old point x, pulled back to the next stage’s copy attached along (x,x), contains a genuinely fresh cell. Thus no limit neighbourhood at an old point can lie inside that stage image. The stage images form a countable cover, proving the limit is meagre. The diagonal pair is allowed by the definition, and the old-point label proves that the chosen cell was not identified with any old point.
+
+The staged space now has ten direct value pages, three result records (cardinality, closed stage embeddings, nowhere dense stages), and the definition. The general closed-subspace permanence theorem for countable paracompactness is staged alongside it. The staged validator reports 51 of 57 main properties settled and only six outstanding property cells, plus the expected Wip module notice. The two continuum comparisons are now recorded with all four CH/negated-CH cases.
+
+### Separate exposition check
+
+The proof of connectedness uses the already proved constancy of continuous real functions and links to the implication from strong connectedness to connectedness, not to the reverse P-space implication. Hausdorffness is proved with compatible open extensions, not assumed from closed bonding embeddings alone. The ccc page explicitly extends the initial disjoint open family. The countable-paracompactness page now uses the proved closed initial embedding and the general permanence theorem. The category page uses the countable cover by closed nowhere dense stages; it does not infer meagreness from the P-space property alone. The result statements match the named declarations. The definition and source note explicitly distinguish all-pairs attachment from the printed sparse pattern. The general closed-subspace proof adds the open complement of the closed image to the lifted countable cover, then restricts a locally finite refinement.
+
+### Remaining proofs and possible approaches
+
+The six unresolved main properties are biconnectedness, having a dispersion point, countable metacompactness, metacompactness, local connectedness and semiregularity. These are proof obligations, not recorded open problems.
+
+Two approaches to test, not yet theorems:
+
+- For biconnectedness, recursively colour each stage with two colours, preserving old colours. Give fresh non-apex points the colour of the first attachment point, and apices their assigned old colours. Every copy attached between two old points of the same colour is entirely that colour. Therefore the all-pairs constancy argument may apply separately to each colour class in the limit. If both classes are proved nondegenerate and connected, they form a partition refuting biconnectedness and hence a dispersion point. The colouring is not continuous on the whole connected limit; no continuity of that colouring should be asserted.
+- For semiregularity, test whether canonical tail extensions give regular open sets in the limit. If an old point is outside such an extension, its diagonal copy at the next stage is also excluded. Every neighbourhood of that point meets a fresh cell there; suitable disjoint open extensions of the cell may show it lies outside the closure of the original extension. This needs a rigorous compatibility argument for extensions begun at different stages before drawing a conclusion.
+
+Remaining work: finish those properties, complete and independently audit the pages, present the recorded source discrepancy alongside the explicit alternative, run generated Lean checks on the complete staged records, and pass every integration gate. S04 is not complete. The printed construction’s discrepancy must remain recorded rather than being hidden by the alternative.
+
+The standalone closed-stage module builds successfully without reported warnings. No new published space or global verification checkpoint is claimed by this proof parcel. No upstream contact is planned.
+
+## Fifth parcel: two connected colour classes
+
+`Wip/MisraLimitColour.lean` implements the colouring proposed above. It proves compatibility across attachment quotients and along every bonding map. Each class contains an initial apex and an initial cell, which remain distinct by the initial embedding. For any two points of one class, choose representatives at a common finite stage. The copy attached to that pair at the next stage lies entirely in the class. The E₀ apex lemma therefore makes every continuous map from the class to a first-countable T₁ target constant. Both classes are strongly connected and connected. They give a partition refuting biconnectedness; consequently there is no dispersion point.
+
+The new module builds without reported warnings. The staged biconnectedness value and connected-colour-class result, together with a staged general apex-identification theorem, bring the worklist to 53 of 57 main properties. Remaining: countable metacompactness, metacompactness, local connectedness and semiregularity. Full integration gates remain outstanding.
+
+### Separate mathematical and exposition check
+
+The colouring is never asserted continuous. The quotient identifications preserve it because the apex colours are assigned from the attachment endpoints. When endpoints have the same colour, every point of their copy, including both apices, has that colour. The map from that copy into the colour subspace is continuous because its composite with the inclusion is continuous. Advancing representatives preserves colours, so the common-stage argument applies to arbitrary points of the class, not just to initial-stage points. Nondegeneracy follows from an injective stage map and two distinct constructors, independently of connectedness. The partition is exhaustive because there are exactly two Boolean colours, and disjoint because they differ. The result page states precisely the constructed colouring and these conclusions; the general apex lemma now has its own proof page. The four remaining properties are not presented as open problems or settled values.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
