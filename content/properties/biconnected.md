@@ -1,7 +1,7 @@
 ---
 name: Biconnected
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: biconnected
   pi-base: P000044

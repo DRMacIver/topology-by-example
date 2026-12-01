@@ -31,7 +31,7 @@ that $U$ contains a punctured interval of the lower line about $x$.
 
 [Each map $\varphi_q$ is a homeomorphism of the real line onto an open subset of $X$](results/locally-homeomorphic-to-the-line.md),
 so every point has an open neighbourhood homeomorphic to the real line. The space is [T₁](t1.md), [first countable](first-countable.md),
-[locally compact](locally-compact.md) and [locally path connected](locally-path-connected.md). It is
+[locally compact](locally-compact.md) and [locally path connected](locally-arc-connected.md). It is
 also [path connected](path-connected.md) and [separable](separable.md). The points $(0, 0)$ and
 $(0, 1)$ have the same punctured neighbourhoods, so by the theorem on
 [points with the same punctured neighbourhoods](../../theorems/twin-points.md) and

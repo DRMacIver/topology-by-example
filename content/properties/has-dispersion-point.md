@@ -1,7 +1,7 @@
 ---
 name: Has a dispersion point
 aliases: []
-role: secondary
+role: main
 cross_ids:
   steen-seebach: has-dispersion-point
   pi-base: P000045

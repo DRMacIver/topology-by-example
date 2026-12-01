@@ -307,3 +307,42 @@
     The General Reference Chart (p. 201) marks this property as true. This one-point compactification is not first countable, whereas every space with a sigma-locally finite base is first countable.
     Visual reinspection confirms the printed marks. The source definition
     agrees with the ambient-neighbourhood definition of local finiteness.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-pair/biconnected
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 (p. 42) covers every indiscrete set with at least two points,
+    without fixing its cardinality. The General Reference Chart (p. 195)
+    marks this property inapplicable for that family; the chart guide
+    (p. 185) distinguishes this dash from a false entry. The two-point representative cannot be partitioned into two nondegenerate sets.
+    The comparison interprets the family-level dash as false for this
+    fixed representative, producing this difference.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-pair/has-dispersion-point
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 (p. 42) covers every indiscrete set with at least two points,
+    without fixing its cardinality. The General Reference Chart (p. 195)
+    marks this property inapplicable for that family; the chart guide
+    (p. 185) distinguishes this dash from a false entry. Deleting either point of the two-point representative leaves a singleton.
+    The comparison interprets the family-level dash as false for this
+    fixed representative, producing this difference.
+- slice: null
+  source: grid
+  kind: cell
+  subject: indiscrete-three/biconnected
+  ours: "true"
+  theirs: "steen-seebach-2e#4 says inapplicable (so false), we say true"
+  note: >-
+    Example 4 (p. 42) covers every indiscrete set with at least two points,
+    without fixing its cardinality. The General Reference Chart (p. 195)
+    marks this property inapplicable for that family; the chart guide
+    (p. 185) distinguishes this dash from a false entry. The three-point representative cannot be partitioned into two nondegenerate sets.
+    The comparison interprets the family-level dash as false for this
+    fixed representative, producing this difference.

@@ -36,7 +36,7 @@ the circle. Yet [every neighbourhood of $a$ meets every neighbourhood of $b$](re
 so the space is [T₁](t1.md) but not Hausdorff. It is the
 [one-point compactification of the line with two origins](results/one-point-compactification.md),
 and it is [compact](compact.md), [second countable](second-countable.md),
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md). It is
+[path connected](arc-connected.md) and [locally path connected](locally-arc-connected.md). It is
 [not semiregular](semiregular.md), and
 [not strongly connected](strongly-connected.md): the real part of the coordinate is a nonconstant
 continuous real function.
