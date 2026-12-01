@@ -74,5 +74,15 @@ diameter convention for unbounded sets. These proofs do not infer
 connectedness of either links or their union, and do not assert the existence
 of a suitable chain sequence. The next construction obligation is unchanged.
 
+An alternative connectedness proof to formalise is to avoid the assertion
+that every coarse link meets the limit. The closed unions form a decreasing
+sequence of compact sets. If the limit were separated into two nonempty
+compact pieces, sufficiently late unions would lie in disjoint small
+neighbourhoods of the two pieces. Choose a still later mesh smaller than the
+distance between those neighbourhoods. Each link must then lie on one side;
+adjacent intersections force all links to lie on the same side, contradicting
+that the limit meets both. This is an unformalised proof plan; the eventual
+neighbourhood containment and finite-chain propagation must both be proved.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

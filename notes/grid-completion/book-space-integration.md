@@ -417,7 +417,8 @@ success; no canonical result or source layer was changed.
   passed; checkpoint `4621621` is published with passing Checks and Pages.
 - 112: Novak space is integrated locally with 56 unconditional properties and
   a CH nonnormality theorem. The remaining ZFC normality question records the
-  search limits explicitly; all local checkpoint checks passed, publication pending.
+  search limits explicitly; all local checkpoint checks passed. Checkpoint `88beb94b` is published;
+  Checks and Pages passed.
 - 124: Bernstein’s connected set is integrated locally with all 57 properties
   for an explicitly specified first-category representative of the source
   recursion. All local checkpoint checks passed; see the integration
@@ -534,8 +535,8 @@ cells, 14,064 verified and fifteen explained open cells. The 78 pinned source
 differences are unchanged. Both generator checks pass. The clean own-library
 build passed with warnings treated as errors (19,369 jobs), followed serially
 by environment lint. All 664 Python tests passed (one optional local clone
-check skipped), and the strict site build produced 1,646 pages. Publication
-and confirmation of both GitHub workflows remain.
+check skipped), and the strict site build produced 1,646 pages. Checkpoint `88beb94b` is published
+on main. Checks run 46733577311 and Pages run 46733577203 both passed.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

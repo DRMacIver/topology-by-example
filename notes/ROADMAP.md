@@ -29,9 +29,14 @@ spaces remain to be integrated. Novak's involution construction is integrated
 locally with 56 unconditional properties and a proved CH nonnormality theorem.
 Its remaining ZFC normality cell is an explicit question with the limits of
 the literature search recorded; no independence claim is made. The clean build, lint, all 664 Python tests, generator checks, content validation
-and strict site build have passed; publication is pending (see
+and strict site build passed. Checkpoint `88beb94b` is published, with passing
+Checks and Pages workflows (see
 `notes/grid-completion/book-space-integration.md`). The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
+Pseudo-arc chain infrastructure is now in Wip, with a passing endpoint build
+and lint; its actual crooked-refinement construction remains. Source audits
+are recorded in `staging/theory/pseudo-arc/research.md` and
+`staging/theory/miller-biconnected/research.md`.
 
 The authoritative counts come from the tools, not from this file:
 

@@ -300,7 +300,8 @@ All modules and pages are integrated locally. Canonical content validation
 and both generator checks pass, with 247 spaces, 14,064 verified cells and
 fifteen explained open cells. Full checkpoint verification passed: clean
 19,369-job build, serial lint, 664 Python tests (one optional skip), and
-strict 1,646-page site build. Publication remains. The detailed live record is `notes/grid-completion/book-space-integration.md`.
+strict 1,646-page site build. Checkpoint `88beb94b` is published on main;
+Checks 46733577311 and Pages 46733577203 both passed. The detailed live record is `notes/grid-completion/book-space-integration.md`.
 The pseudo-arc, Miller's set and construction audits remain in scope.
 
 Novak's original paper was located bibliographically (Fundamenta Mathematicae
