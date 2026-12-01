@@ -12,6 +12,7 @@ public import TopologyByExample.Wip.MisraSparseMetacompactness
 public import TopologyByExample.Wip.MisraSparseUnbounded
 public import TopologyByExample.Wip.MisraSparseLocalConnectedness
 public import TopologyByExample.Wip.MisraSparseRefinements
+public import TopologyByExample.Wip.MisraSparseDisconnectedness
 
 /-!
 # Properties of the sparse limit with the countable-limit enumeration
@@ -26,6 +27,9 @@ David R. MacIver, who reviews it and is responsible for it.
 open Set Cardinal Topology
 
 namespace TopologyByExample.MisraSparse.EnumeratedLimit
+
+instance : TotallyDisconnectedSpace EnumeratedLimit :=
+  MisraSparse.totallyDisconnectedSpace limitEnumeration injective_limitEnumeration
 
 instance : Nonempty EnumeratedLimit := ⟨toLimit limitEnumeration 0 (MisraE0.apex false)⟩
 
