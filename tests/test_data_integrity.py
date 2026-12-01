@@ -12,6 +12,8 @@ from topology_by_example import REPO_ROOT, SOURCES_DIR
 from topology_by_example.sources import CHARTS_KIND, load_source, source_ids, validate_index
 from topology_by_example.validate import classify_disagreements, format_disagreement, format_known, validate
 
+pytestmark = pytest.mark.integration
+
 ASSEMBLE = REPO_ROOT / "tools" / "assemble_charts.py"
 SOURCE_IDS = source_ids(SOURCES_DIR, CHARTS_KIND)
 

@@ -28,8 +28,24 @@ def content():
 
 
 @pytest.fixture(scope="module")
-def built(tmp_path_factory):
-    return build_site(tmp_path_factory.mktemp("site") / "site")
+def checked_build(tmp_path_factory):
+    """Keep the builder's real link-check result instead of scanning the same output twice."""
+    checks = []
+
+    def record_check(out):
+        problems = check_site(out)
+        checks.append((out, tuple(problems)))
+        return problems
+
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setattr(site_build, "check_site", record_check)
+        result = build_site(tmp_path_factory.mktemp("site") / "site", config=SiteConfig(strict=True))
+    return result, checks
+
+
+@pytest.fixture(scope="module")
+def built(checked_build):
+    return checked_build[0]
 
 
 @pytest.fixture(scope="module")
@@ -53,15 +69,19 @@ def space_html(built, sid: str) -> str:
     return html[start:min(ends)].replace(f"m-{sid}-", "")
 
 
-def test_links_resolve(built):
-    assert check_site(built.out) == []
+@pytest.mark.integration
+def test_links_resolve(built, checked_build):
+    # The builder must actually check this output exactly once, with no problems.
+    assert checked_build[1] == [(built.out, ())]
 
 
+@pytest.mark.integration
 def test_self_contained(built):
     """Viewing the real site loads nothing from another host (MathJax and its font are vendored)."""
     assert external_resources(built.out) == []
 
 
+@pytest.mark.integration
 def test_every_record_has_a_page(built, content):
     """Every listed record has a page; properties, constructions, axioms and problems are always
     listed; a study in progress and anything not Lean-verified is left out of a publishing build."""
@@ -101,6 +121,7 @@ STUDY_DIAGRAMS = {
 }
 
 
+@pytest.mark.integration
 def test_study_diagrams(built, content):
     """Each published study draws its implications between single properties: one box per
     property, one arrow per implication of its transitive reduction (dashed for a chain), each
@@ -131,6 +152,7 @@ def test_study_diagrams(built, content):
         assert "$" not in svg and "\\(" not in svg
 
 
+@pytest.mark.integration
 def test_properties_index_diagram(built, content):
     """The properties index draws the implications between single main properties, one diagram per
     study's group of columns, the named groups joining the diagram their ``diagram`` field names, and
@@ -158,6 +180,7 @@ def test_properties_index_diagram(built, content):
         assert f'href="../theorems/{t}.html"' in page
 
 
+@pytest.mark.integration
 def test_front_page_lists(built, content):
     """The front page introduces the site (from content/home.md), features its chosen items, and
     lists every published study, in order, with its one-line summary and a link to its page; it
@@ -213,6 +236,7 @@ def test_front_page_lists(built, content):
 
 
 @pytest.mark.skipif(node() is None, reason="node is not installed")
+@pytest.mark.integration
 def test_browser_decision_procedure_matches_decide_on_every_real_study(built, drafts_built):
     """The decide control's in-browser procedure (static/site.js, run with Node) gives the package's
     answer on every combination of every real study, in the publishing build and (for studies in
@@ -234,6 +258,7 @@ def test_browser_decision_procedure_matches_decide_on_every_real_study(built, dr
                     assert d["kind"] in ("open", "independent", "expected")
 
 
+@pytest.mark.integration
 def test_every_cell_is_on_its_space_page(built, content):
     c = built.site.c
     assert {p for st in c.slices.values() for p in st.properties} <= set(c.main_properties)
@@ -250,6 +275,7 @@ def _facts_listed(html: str) -> list[str]:
     return re.findall(r'href="#p-([a-z0-9-]+)"', block.group(1)) if block else []
 
 
+@pytest.mark.integration
 def test_facts_section_follows_the_scope_rule(built):
     """Each space page's Facts section lists its positive facts (proved directly or following from
     theorems), its directly proved negative and independent facts, and the open questions a recorded problem asks, in
@@ -284,6 +310,7 @@ def _lean_pages(built):
             for p in (built.out / "lean").rglob("*.html")}
 
 
+@pytest.mark.integration
 def test_every_lean_field_resolves(built, content):
     """Every lean-status theorem and value, every space with a Lean type and every slice's Lean
     theorems has a "See it in Lean" target: an anchor of a declaration block on a Lean page."""
@@ -319,6 +346,7 @@ def test_every_lean_field_resolves(built, content):
     assert site.lean_links[("space", "k-topology")][1] == "TopologyByExample.KTopology"
 
 
+@pytest.mark.integration
 def test_see_it_in_lean_links_resolve(built):
     n = 0
     for p in built.out.rglob("*.html"):
@@ -336,6 +364,7 @@ def test_see_it_in_lean_links_resolve(built):
         assert 'class="see-lean"' in (built.out / rel).read_text(encoding="utf-8"), rel
 
 
+@pytest.mark.integration
 def test_lean_pages(built):
     pages = _lean_pages(built)
     assert "lean/index.html" in pages and "lean/Spaces/KTopology.html" in pages
@@ -357,6 +386,7 @@ def _ref_items(html: str) -> list[str] | None:
     return [html_lib.unescape(re.sub(r"<[^>]+>", "", li)) for li in re.findall(r"<li>(.*?)</li>", sec.group(1), re.S)]
 
 
+@pytest.mark.integration
 def test_references_sections_match_record_references(built, content):
     ctx = load_reference_context()
     kinds = {"Property": "properties", "Space": "spaces", "Theorem": "theorems", "Operator": "constructions",
@@ -396,6 +426,7 @@ def test_references_sections_match_record_references(built, content):
             assert sec.count('<div class="proof-refs">') == (1 if refs else 0), (sid, rid)
 
 
+@pytest.mark.integration
 def test_pibase_names_are_typeset(built):
     html = (built.out / "spaces" / "lexicographic-square.html").read_text(encoding="utf-8")
     sec = re.search(r'<section class="references".*?</section>', html, re.S).group(0)
@@ -464,6 +495,7 @@ def test_substring_pattern_preserves_long_literals():
     assert pattern.search(name[:-1]) is None
 
 
+@pytest.mark.integration
 def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, content):
     site = built.site
     names = set(site.lean_decl) | set(site.mathlib_decls)
@@ -491,6 +523,7 @@ def test_no_lean_identifiers_or_internal_vocabulary_on_reader_pages(built, conte
             assert word not in text.lower(), (p.name, word)
 
 
+@pytest.mark.integration
 def test_no_source_ids_outside_references(built):
     """Book example numbers, page numbers and π-Base ids appear only in References sections (and
     on the About and Errata pages)."""
@@ -508,11 +541,13 @@ def test_no_source_ids_outside_references(built):
             assert m is None, (p.name, r.id, m and m.group(0))
 
 
+@pytest.mark.integration
 def test_slice_name_has_no_id(built, content):
     for s in content.slices.values():
         assert not re.match(r"S[0-9]+\b", s.name)
 
 
+@pytest.mark.integration
 def test_attribution_and_authorship(built):
     about = (built.out / "about.html").read_text(encoding="utf-8")
     assert "primarily AI-authored" in about
@@ -529,6 +564,7 @@ def test_attribution_and_authorship(built):
     assert 'href="https://topology.pi-base.org"' in hero and "about.html#pi-base-credit" in hero
 
 
+@pytest.mark.integration
 def test_errata_page(built):
     html = (built.out / "errata.html").read_text(encoding="utf-8")
     entries = set(re.findall(r'<section class="erratum" id="e-([a-z0-9-]+?)-(%s)"' % "|".join(
@@ -541,6 +577,7 @@ def test_errata_page(built):
     assert 'href="errata.html"' in (built.out / "index.html").read_text(encoding="utf-8")
 
 
+@pytest.mark.integration
 def test_no_source_comparison_outside_errata(built):
     pages = [built.out / "index.html", built.out / "grid.html"]
     pages += sorted((built.out / "spaces").glob("*.html")) + sorted((built.out / "properties").glob("*.html"))
@@ -553,6 +590,7 @@ def test_no_source_comparison_outside_errata(built):
             assert marker not in text, (p.name, marker)
 
 
+@pytest.mark.integration
 def test_general_theorems_and_conditions_on_pages(built):
     index = (built.out / "theorems" / "index.html").read_text(encoding="utf-8")
     assert '>General results <span class="group-count">' in index and "theorems/tychonoff.html" in index.replace("../", "")
@@ -575,6 +613,7 @@ def test_general_theorems_and_conditions_on_pages(built):
     assert "Open" in nyikos and 'href="../axioms/ch.html"' in nyikos
 
 
+@pytest.mark.integration
 def test_drafts_build(drafts_built, content):
     """A drafts build of the real content has every study and its banner. (Studies in progress are
     left out of publishing builds and shown in drafts builds; the fixture tests that mechanism.)"""
@@ -586,12 +625,14 @@ def test_drafts_build(drafts_built, content):
     assert res.site.front_studies[0] == "s1"
 
 
+@pytest.mark.integration
 def test_real_site_is_fully_verified(built):
     """S1 is fully formalised: no row or cell is expected or open, nothing is excluded."""
     ex = built.exclusions
     assert not ex.unverified, "\n".join(ex.lines())
 
 
+@pytest.mark.integration
 def test_sorgenfrey_line_results(built):
     """A result about one space sits on that space's page; the σ-compactness proof cites it."""
     html = (built.out / "spaces" / "sorgenfrey-line.html").read_text(encoding="utf-8")
@@ -602,6 +643,7 @@ def test_sorgenfrey_line_results(built):
     assert 'href="../spaces/sorgenfrey-line.html#r-compact-subsets-countable"' in proof
 
 
+@pytest.mark.integration
 def test_general_theorem_lists_where_it_is_cited(built):
     """A general theorem's page lists the proofs that cite it, linking to each proof's section."""
     html = (built.out / "theorems" / "bounded-countable-sets-omega-bounded.html").read_text(encoding="utf-8")
@@ -615,6 +657,7 @@ def test_general_theorem_lists_where_it_is_cited(built):
                      r'the proof that it is not σ-compact</a>', sec)
 
 
+@pytest.mark.integration
 def test_merged_study_beyond_zfc(built, content):
     """The merged study's page states its results under 𝔱 = ℵ₁ and under CH, each linked to its Lean
     theorems; the problem page lists the Lean results it relies on; a negated axiom reads in its
@@ -651,6 +694,7 @@ def test_merged_study_beyond_zfc(built, content):
     assert f'href="../studies/{sid}.html#conditional-{sid}"' in ax and "\\(\\mathfrak{t} &gt; \\aleph_1\\)" in ax
 
 
+@pytest.mark.integration
 def test_holding_directory_is_not_presented(built):
     """Lean files in the holding directory (work for a later study) are not part of the library's pages."""
     pages = _lean_pages(built)
@@ -659,6 +703,7 @@ def test_holding_directory_is_not_presented(built):
     assert "Wip" not in pages["lean/index.html"]
 
 
+@pytest.mark.integration
 def test_reasons_prefer_short_derivations_through_main_properties(built):
     """A value's reason is the last step of its preferred derivation (shallowest, then through main
     properties, then through the most basic properties), not of whichever theorem happens to come
@@ -673,6 +718,7 @@ def test_reasons_prefer_short_derivations_through_main_properties(built):
     assert '<a href="#p-first-countable">Because it is second countable</a>' in one
 
 
+@pytest.mark.integration
 def test_transfer_statements_state_the_conclusion_about_the_result(built):
     """A clause whose hypotheses are about the argument and whose one negated literal about the
     result comes last reads "If ..., then ... is not ...", with the side conditions among the
@@ -695,6 +741,7 @@ def test_transfer_statements_state_the_conclusion_about_the_result(built):
         "is regular, then X is Hausdorff and weakly locally compact.")
 
 
+@pytest.mark.integration
 def test_grid_columns_are_grouped_by_study(built):
     """The grid's columns come in groups, each property in the first study (in the front page's
     order) that lists it, among the studies not contained in another: the merged study's eleven
@@ -713,6 +760,7 @@ def test_grid_columns_are_grouped_by_study(built):
         "11", "8", "7", "4", "3", "8", "2", "2", "9", "3"]
 
 
+@pytest.mark.integration
 def test_bibliography_states_each_year_once(built):
     """Each entry of the About page's bibliography gives its year once (a DOI aside), after the publisher."""
     about = (built.out / "about.html").read_text(encoding="utf-8")
@@ -726,6 +774,7 @@ def test_bibliography_states_each_year_once(built):
     assert "DOI 10.1090/S0002-9939-1981-0601748-4." in about
 
 
+@pytest.mark.integration
 def test_front_page_and_navigation(built, content):
     """The real front page: the introduction and every featured item of content/home.md (all
     published), counts from the content, ways in; the sidebar lists every published study."""
@@ -751,6 +800,7 @@ def test_front_page_and_navigation(built, content):
     assert "families/cofinite-topology.html#m-cofinite-reals" in {x["h"] for x in index}
 
 
+@pytest.mark.integration
 def test_spaces_most_like_this_one(built):
     html = (built.out / "spaces" / "sorgenfrey-plane.html").read_text(encoding="utf-8")
     sec = re.search(r'<section aria-labelledby="similar-h">.*?</section>', html, re.S).group(0)
@@ -759,6 +809,7 @@ def test_spaces_most_like_this_one(built):
     assert all("the same" in x for x in items)
 
 
+@pytest.mark.integration
 def test_study_page_order(built, content):
     """On every study page the results combining several properties come right after the diagram
     (and its collapsed list), before the decide control and the combinations that occur."""
@@ -769,6 +820,7 @@ def test_study_page_order(built, content):
         assert positions == sorted(positions), sid
 
 
+@pytest.mark.integration
 def test_product_study_copy(built):
     """Copy about how examples are combined follows each study's ``combine``: the connectedness
     study speaks of products, the About page of sums and, for that study, of products."""

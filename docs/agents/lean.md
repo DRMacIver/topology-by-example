@@ -19,6 +19,15 @@ lean File.lean` does not. Before calling a build warning-free, rebuild our libra
 hid header warnings that a clean one showed. `lake lint` runs the environment linters
 (`docBlame`, `simpNF`, ...), which `lake build` does not, and must pass too.
 
+Keep the own-library cache during ordinary development and build changed module endpoints.
+A clean build and full lint belong to a completed integration batch with changed Lean
+inputs, not each lemma. Reuse the recorded clean result when sources, generated assertions,
+build/lint configuration and pinned dependencies are unchanged (for example, Python-only
+or plan-only work). The [validation matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
+sets the cadence. After a targeted build, endpoint environment lint is
+`lake lint -- --no-build TopologyByExample.Wip.<Endpoint>`; only arguments after `--`
+reach Batteries' configured lint driver. Never clear a shared cache during worker builds.
+
 **Slice algorithm in Lean.** `Slices/Basic.lean` and `Slices/Horn.lean` are the generic framework:
 properties `P : Fin n → SpaceProperty`, rows `Fin n → Bool`, Horn clauses, `SliceData` (clauses in
 priority order, base rows, top space), witness expressions `Expr` (binary trees over the base spaces,

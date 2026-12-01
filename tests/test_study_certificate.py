@@ -74,6 +74,7 @@ def test_render_has_no_external_table_dependency():
     assert "Prototype" not in source
 
 
+@pytest.mark.integration
 def test_condition_polarity_is_not_lost_in_shared_origin():
     from copy import copy
     from dataclasses import replace

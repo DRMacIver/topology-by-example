@@ -6,6 +6,8 @@ from pathlib import Path
 import pytest
 from topology_by_example.content import load_content
 
+pytestmark = pytest.mark.integration
+
 spec = importlib.util.spec_from_file_location(
     "study_witness_certificate",
     Path(__file__).parents[1] / "tools/study_witness_certificate.py",

@@ -130,6 +130,7 @@ references/, work/         gitignored: reference copies; scratch work and agents
 ```sh
 uv sync
 uv run pytest                                          # unit tests + data-integrity tests
+uv run pytest -m 'not integration'                      # broad synthetic development checks
 uv run python -m topology_by_example.check             # validate steen-seebach-2e (the default)
 uv run python -m topology_by_example.check --source pi-base   # validate the pi-Base snapshot + deduction
 uv run python -m topology_by_example.compare_pibase [--format text|csv|json] [-o FILE]
@@ -166,8 +167,9 @@ uv run python -m topology_by_example.site serve [--build] [--port N]   # preview
 (cd lean && lake lint)                                 # environment linters (docBlame, simpNF, ...)
 ```
 
-Continuous integration runs `uv run pytest`, `content check`, the two generators with `--check`,
-`lake build --wfail` and `lake lint`, and `site build --strict` (`.github/workflows/`). The test suite is described
+Continuous integration runs full `uv run pytest` (including content validation, generated-file
+freshness and strict/draft site builds), `lake build --wfail` and `lake lint`. Pages builds its
+deployment artifact with `site build --strict` (`.github/workflows/`). The test suite is described
 in `docs/agents/tools.md`.
 
 ## Working method
@@ -177,6 +179,11 @@ with substantial parallel subagent parcels, replacing three independent sessions
 [`plans/unified-completion.md`](plans/unified-completion.md): one owner per shared result,
 one integration queue, and one full validation pass per integrated batch. Workers use
 targeted checks; they do not independently run full builds, lint, pytest or inventory searches.
+The plan's validation matrix selects checks by changed inputs. Default full pytest includes
+content validation, generated-file freshness and strict/draft site builds; do not rerun
+equivalent standalone checks on the same inputs. Preserve Lean caches during development
+and reuse recorded clean-build/lint evidence when all Lean inputs are unchanged. Plan-only
+edits need no executable checks. Record relevant input fingerprints and results.
 Keep writing and independent checking separate. Delegation remains optional for unrelated work.
 The method that has worked for batches is a coordinating session that plans and verifies. In order: a **research
 note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** that write only under `staging/` and
@@ -201,6 +208,8 @@ worker's conditions and the hand-back format: [`docs/agents/working-method.md`](
 - Push `main` to the public repository at verified checkpoints: clean `lake build` and `lake lint`,
   `content check`, the full `pytest`, and the site build all pass, with nothing half-integrated. Then confirm that
   CI (the Checks and Pages workflows) passes.
+  Default full pytest supplies the equivalent local content/generator/site gates; previously
+  successful clean Lean checks can be reused for identical Lean inputs as described above.
 - No branches or pull requests are used at present. Never force-push. Do not create other repositories or contact
   upstream projects.
 - Never commit anything under `work/` or `references/`.

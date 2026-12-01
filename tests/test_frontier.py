@@ -457,6 +457,7 @@ def test_not_comparable_without_cross_ids(tmp_path):
 # Real data: invariants only
 
 
+@pytest.mark.integration
 def test_real_data_invariants():
     from topology_by_example.content import CONTENT_DIR
 

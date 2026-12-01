@@ -23,12 +23,17 @@ other active parcels before developing a foundation. Cross-parcel needs go to th
 coordinator, who either exposes the existing interface or assigns it to one owner.
 
 Workers build their changed module endpoints and run only relevant focused checks. One
-scratch-generated content check covers the complete parcel. The coordinator alone runs
-the full clean build, global lint, full pytest, both generator checks, content validation,
-strict site build, and a shared inventory/certificate refresh. Run these once per coherent
-integrated batch, after writing and independent review; rerun affected checks only when
-new changes, failures or unresolved concerns justify it. A short proof checkpoint does
-not trigger the full gates. Keep process handles and log locations, and poll the existing
+scratch-generated content check covers the complete parcel. The coordinator owns the
+global gates and applies the [change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget):
+one full pytest for a completed executable/content batch; one clean own-library build
+and lint when Lean inputs changed; inventory/certificate checks only for relevant
+mathematical changes. Default pytest already covers content validation, generated-file
+freshness and strict/draft site builds, so do not repeat those standalone checks on the
+same inputs. Preserve Lean caches during development and reuse successful clean evidence
+for identical Lean inputs. Documentation-only changes do not trigger executable checks.
+Record commands, relevant input fingerprints, results and log locations. Rerun affected
+checks only when new changes, failures or unresolved concerns justify it. A short proof
+checkpoint does not trigger the full gates. Poll the existing
 job rather than starting another. Before a finishing gate, stop assigning build work,
 wait for active targeted builds, and freeze the reviewed integration inputs. Workers
 may continue independent research in scratch storage; resume implementation after
@@ -71,8 +76,10 @@ already integrated space must not remain an apparent unfinished work item.
    groups of related pages: every definition against the Lean type, every result's statement against its
    declaration, and every sentence of every description backed by a value of the page, a result on the page or a
    linked page, or a classical theorem stated as such with a verified reference.
-8. **Finishing pass:** a clean Lean build (`rm -rf lean/.lake/build`, then `lake build`), `lake lint`, `content
-   check`, the full `pytest`, `site build --strict`; fix what they find.
+8. **Finishing pass:** apply the change matrix above to the frozen integrated inputs.
+   For a mathematical content batch this normally means one clean Lean build and lint,
+   plus one default full pytest (including content, generators and strict/draft site).
+   Reuse unaffected evidence and fix and rerun affected failures; do not repeat the same checks through other commands.
 9. **Push and confirm CI**: push `main` and check that the Checks and Pages workflows pass.
 
 The grid-completion phase has run without a sign-off on each batch: the coordinator announces the batch's

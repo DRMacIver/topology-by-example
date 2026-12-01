@@ -16,6 +16,7 @@ module = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(module)
 
 
+@pytest.mark.integration
 def test_bundle_indices_and_digests():
     inventory = {
         "properties": ["t0"],
@@ -39,6 +40,7 @@ def test_bundle_indices_and_digests():
     json.dumps(manifest)
 
 
+@pytest.mark.integration
 def test_property_order_mismatch_rejected():
     with pytest.raises(ValueError, match="property order"):
         module.generate(load_content(), ["t0", "t1"], {"properties": ["t1", "t0"]})

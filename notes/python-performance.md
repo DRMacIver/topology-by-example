@@ -1,6 +1,8 @@
 # Python test performance
 
-Status: complete, 2026-11-30.
+The initial performance pass was completed on 2026-11-30. The
+[2026-12-01 follow-up](#check-cost-and-cadence-follow-up) below covers the merged
+repository and the unified programme's validation schedule.
 
 The owner requested faster Python tests after the minimal-Hausdorff follow-up's
 629-test suite took 529.51 seconds. That baseline shared CPU with the Lean build
@@ -90,6 +92,119 @@ change the values inspected by the real-data test.
 The final full suite passed all 654 tests in 184.93 seconds, with this test
 taking 19.03 seconds; a separate unconditional analysis took 18.54 seconds. These are workflow measurements rather than an
 isolated benchmark. No mathematical content or frontier behaviour was changed.
+
+## Check-cost and cadence follow-up
+
+Investigated 1 December 2026 after integration checkpoint `81c49e44`: 263 spaces,
+885 theorem records, 711 tests and 1,878 published pages. The latest full test run
+before this follow-up took **251.17 seconds**. Its largest costs were the published
+and drafts site fixtures (50.16 and 50.01 seconds), the real frontier invariant
+(30.57 seconds), the three-mode remaining report (12.55 seconds), and a duplicate
+link check (10.98 seconds). That run shared the broader integration workload;
+these timings identify expensive work, not an isolated before/after speed ratio.
+
+A fresh strict site build took **48.40 seconds**. Its main stages were page
+rendering (18.18 seconds), HTML/link validation (10.59), study/grid reasoning
+(9.21), and reading the Lean sources (3.75). Writing output took only 0.40 seconds.
+A separate cProfile run confirmed the concentration in rendering, HTML parsing
+and propagation; its 146-second total includes profiler overhead and is not a
+normal build time. The profile began near the end of the ordinary build, so the
+48.40-second observation is not claimed as a strictly isolated benchmark either.
+The site reads Lean source text; these Python costs are not Lean compilation.
+
+### Changes
+
+- Explicit `integration` markers separate the 87 real-data/source/site checks
+  from 624 synthetic tests. `uv run pytest -m 'not integration'` is an optional
+  broad development check. The default `uv run pytest` still selects all 711.
+  Focused files or cases remain preferable during an individual edit loop.
+- Slice parametrization reads filenames at collection, matching the loader's
+  ID rules, instead of loading the entire canonical content before deselection.
+- The real publishing fixture now builds with `strict=True`. A fixture-local
+  spy records the builder's actual HTML/link check; the link test requires one
+  successful call on the built directory. The previous second traversal is gone.
+  There is no persistent filesystem cache, and synthetic tests still check broken
+  links, malformed HTML and strict rejection. Both real site modes remain.
+- Full pytest already checks content/prose validation, the grid, every study,
+  source differences and the exact bytes of ContentCheck, SliceCheck and
+  MathlibCheck. The duplicate content/generator CLI steps were removed from the
+  same CI Python job. The Lean job runs just the Mathlib-source test unavailable
+  to that Python job. Pages still builds its actual deployment artifact.
+
+The [unified plan](../plans/unified-completion.md#study-workflow-and-validation-budget)
+and agent guides now select checks by changed inputs. Workers build affected
+endpoints and run focused tests; the coordinator runs one full suite at a frozen
+executable/content checkpoint. It supplies the local content/generator/site gates
+without rerunning the same checks through standalone commands. CLI wrapper/option
+changes still need focused CLI smoke checks. Inspect the test site's rendered
+output where possible; produce another build when a separate deployment or preview
+artifact is needed. Do not automatically run the fast selector and then the full
+suite on every edit. Plan-only changes need no executable checks.
+
+### Lean costs and cache policy
+
+A fresh timed **warm unchanged `lake build --wfail` took 5.023 seconds**, with
+zero compiled modules. Existing logs give these approximate costs; no cold build
+or large certificate check was repeated just to measure it:
+
+| Operation | Observed cost and scope |
+| --- | --- |
+| Clean own-library build, dependencies cached | About 191 seconds; 639 project modules compiled |
+| Small canonical Novák proof refactor | About 33 seconds; 13 modules rebuilt, including ContentCheck (14 s) and SliceCheck (18 s) |
+| Candidate / witness / classification certificates | About 285 / 384 / 3 seconds; reconstructed from existing artifact/log timestamps |
+
+The two large certificates previously ran concurrently, so those numbers are
+neither a serial benchmark nor a promise of completion time. A Lake message such
+as `19619 jobs` counts cached dependency jobs too, not 19,619 recompilations.
+ContentCheck imports 614 project modules and SliceCheck 627; changing a shared
+declaration can invalidate expensive dependants even with a warm dependency cache.
+
+Preserve both caches during normal work: Mathlib's prebuilt dependency cache under
+`.lake/packages/` and our incremental output under `.lake/build/`. Fetch the pinned
+prebuilt cache when needed; never build Mathlib from source. Delete only our output
+for the single clean integration gate required when Lean inputs change. Reuse
+recorded clean-build/lint evidence when sources, generated assertions, options,
+lint configuration and pins are identical. This follow-up changes no Lean input,
+so the successful clean build and lint at `81c49e44` remain applicable.
+
+After a targeted endpoint build, `lake lint -- --no-build
+TopologyByExample.Wip.<Endpoint>` passes that endpoint to the pinned Batteries
+driver. `lake lint Module` alone does not restrict that driver. Full lint is still
+required for changed canonical Lean or lint configuration. CI intentionally
+caches dependencies but not our library output, preserving a clean independent
+publication check; substantial verified pushes amortize that cost.
+
+Direct sparse-certificate invocations are not incremental Lake targets. Do not
+repeat them for planning, prose or same-statement proof factoring. Refresh the
+shared inventory and check affected certificates once when mathematical inputs,
+recipes, generator logic or relevant pins change, preserving exact input/source
+digests and verification status. F1's planned verifier owns reliable artifact
+reuse; an unchecked generated manifest remains unchecked.
+
+### Verification and remaining work
+
+The new fast selector passed **624 tests in 31.97 seconds**, with 87 explicitly
+deselected. The default full suite passed **all 711 tests in 233.81 seconds
+(3 minutes 54 seconds)**. Its strict and draft fixtures took 49.10 and 49.26
+seconds; the frontier invariant took 31.11 seconds. The two measurements ran
+serially, without other heavy jobs; the fast run was
+needed to validate the new selector and is not an extra recurring gate.
+
+Independent review checked every real-site fixture consumer's marker, slice ID
+collection against the loader, the real link-check spy, and coverage equivalence
+with the removed CLI gates. Default coverage is preserved. `git diff --check`
+passes. Relevant input evidence is the unchanged `lean/`, `src/`, `content/`,
+`data/`, generator and dependency trees at `81c49e44`, plus this checkpoint's test
+and workflow changes. Logs and the profile are under ignored
+`work/check-performance/`; earlier clean Lean evidence is under
+`work/unified-review/` and Checks run `46742823782`.
+
+The full suite will still take minutes as the real library grows. Remaining
+opportunities include cheaper rendering/HTML parsing, shared immutable test
+inputs, and splitting large generated Lean checks. They require their own
+measurements and correctness work; none is needed to stop running the current
+expensive checks after each small parcel. Do not remove frontier invariants,
+publication modes or kernel verification to make a timing smaller.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

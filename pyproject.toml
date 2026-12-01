@@ -31,3 +31,6 @@ packages = ["src/topology_by_example"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 addopts = "-ra"
+markers = [
+    "integration: validates the full canonical content, source layers, or generated site (excluded by -m 'not integration')",
+]

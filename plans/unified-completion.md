@@ -260,16 +260,53 @@ artifacts. Validate the existing six studies as well as synthetic sparse cases.
 During development, workers run changed endpoint builds and focused tests only.
 The real scratch-content generator is run once for a complete staged parcel.
 The coordinator integrates theory, then spaces and constructions, commissions a
-separate exposition check, and runs one finishing gate per coherent batch:
+separate exposition check, and runs only the invalidated checks at one finishing
+gate per coherent batch. [The performance investigation](../notes/python-performance.md#check-cost-and-cadence-follow-up)
+records the measured costs and test coverage. Use this change matrix:
 
-- Clean only the own-library build directory; use the pinned Mathlib cache;
-  `lake build --wfail`, followed serially by `lake lint`.
-- Explicitly build changed Wip endpoints; the root library does not import them.
-- Content validation, both generator freshness checks, full pytest, strict site
-  build and inspection of changed rendered proof/local links.
-- Refresh inventory and compile candidate/witness/classification certificates
-  once when mathematical study inputs change. Do not regenerate them for prose,
-  planning, or implementation-equivalent proof factoring alone.
+| Changed inputs | Development checks | Integration gate |
+| --- | --- | --- |
+| Plans, research notes, agent instructions only | Review diff and changed links | Reuse existing executable-check evidence; no Python, Lean, site or certificate rerun |
+| Isolated Wip proofs | Build changed endpoints together with `lake build --wfail TopologyByExample.Wip.<Endpoint>`; retain caches | One scratch assertion check per completed parcel and endpoint lint; the root build does not import Wip |
+| Canonical Lean sources, imports, build options, toolchain or lint configuration | Targeted builds; batch changes to shared foundations | One clean own-library build with `lake build --wfail`, then full `lake lint`; full pytest also checks the changed published Lean pages; include changed Wip endpoints explicitly |
+| Python implementation, tests or dependencies | Affected test files/cases; use `uv run pytest -m 'not integration'` when a broad synthetic check is useful | One default full `uv run pytest`; Lean only if its inputs or generated assertions change |
+| Canonical records, source data/crosswalks or generators | Relevant focused checks; regenerate outputs when needed | One full pytest; if generated Lean bytes change, also the Lean gate |
+| Reader prose, site templates, styles or scripts | Prose lint and affected site tests; separate mathematical review for prose | Full pytest covers real strict and draft builds and links; inspect the changed rendering; Lean only if its inputs change |
+| Study theory, facts, assumptions, spec, operators or witness recipes | Focused synthetic tests and small searches | Refresh the shared inventory and check changed candidate/witness/classification certificates once; also the applicable Python/Lean gate |
+
+The default full pytest keeps every test. Its real-data checks cover canonical
+validation, prose lint, the grid, every study, pinned differences and exact
+freshness of all three generated Lean files. Its site fixtures build the real
+publishing site in strict mode and the drafts site, including HTML/link checks.
+Record this as the corresponding local content/generator/site gate instead of
+immediately rerunning the equivalent standalone commands. Those commands remain
+useful for regeneration, diagnosis and CLI changes. Inspect the pytest site's
+saved output when possible; build separately if a different preview or deployment
+artifact is needed. Python's source/freshness checks do not establish Lean proof
+validity: compilation and lint are separate evidence.
+
+The fast selector is an iteration aid, not a publication gate. Do not routinely
+run it immediately before the full suite. Workers do not run the complete real
+frontier, all-space report or either full site build after each lemma. Run the
+default full suite once after a finished executable/content batch, rather than
+once per worker handback. Keep both real site modes: they test distinct behaviour.
+
+Preserve `lean/.lake/build` between normal edits. The clean gate deletes only
+that own-library output, never the pinned dependency cache. Run `lake exe cache
+get` when prebuilt dependencies are missing, not on every iteration. Prior clean
+build and lint evidence remains valid for Python/docs-only changes when all Lean
+sources, generated assertions, configuration and pinned dependencies are identical.
+For endpoint lint after a targeted build, use `lake lint -- --no-build
+TopologyByExample.Wip.<Endpoint>`: arguments after `--` reach the Batteries driver;
+`lake lint Module` alone does not restrict it. Full lint remains required for
+changed canonical Lean or lint configuration.
+
+Standalone sparse certificates are not ordinary Lake targets: reissuing their
+Lean commands recompiles their large proof terms. Refresh them for changed
+mathematical inputs, not for prose, planning or implementation-equivalent proof
+factoring. Reuse requires matching statements, recipes, canonical input digests,
+generated source digests and Lean/Mathlib pin, with a recorded successful check.
+Keep source-assisted search evidence separate from canonical proof inputs.
 
 At a checkpoint the coordinator announces a freeze, stops assigning build work,
 waits for active targeted builds to finish, and freezes the reviewed input tree.
@@ -288,7 +325,12 @@ The coordinator tracks running process handles, log paths and results. Never
 start the same slow job again merely because it has not returned. Clean builds
 and global lint have one owner; no worker clears shared build output. A failing
 check triggers the relevant repair and affected reruns. A passing batch is not
-retested without a subsequent change or unresolved concern. Remove superseded
+retested without a subsequent change or unresolved concern. Record commands,
+relevant input fingerprints (including dirty edits), pin, outcome and logs in
+the handback; a matching HEAD alone does not establish unchanged inputs. Run
+performance measurements without competing heavy jobs. CI remains an independent
+publication check and deliberately builds our Lean library clean; push substantial
+verified checkpoints, not individual lemmas. Remove superseded
 staged implementations at promotion and retain research/evidence links.
 
 Commit coherent parcels with explicit paths. The former handoffs' one-time

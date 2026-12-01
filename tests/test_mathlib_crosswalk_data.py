@@ -20,6 +20,8 @@ from topology_by_example.mathlib_crosswalk import (
 )
 from topology_by_example.sources import load_source
 
+pytestmark = pytest.mark.integration
+
 BOOKS = ("steen-seebach-2e",)
 
 

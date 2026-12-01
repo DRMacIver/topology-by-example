@@ -39,6 +39,8 @@ from topology_by_example.slices import (
     status_rollup,
 )
 
+pytestmark = pytest.mark.integration
+
 
 @pytest.fixture(scope="module")
 def content():
@@ -342,7 +344,10 @@ def test_grid_complete(cells):
     assert problems == [], "\n".join(problems)
 
 
-@pytest.mark.parametrize("slice_id", sorted(load_content(CONTENT_DIR).slices))
+# Slice ids are their filenames; defer parsing canonical content until this test runs.
+@pytest.mark.parametrize("slice_id", sorted(
+    p.stem for p in (CONTENT_DIR / "slices").glob("*.md") if p.name != "README.md"
+))
 def test_slice_check(content, slice_id):
     s = content.slices[slice_id]
     rep = check_slice(content, s)

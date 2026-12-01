@@ -221,6 +221,7 @@ def test_new_space_cli_refuses_bad_ids(content, tmp_path):
 # Real data (smoke: shapes only)
 
 
+@pytest.mark.integration
 def test_remaining_on_real_data(capsys):
     assert R.main(["--pibase", "S000025", "--format", "json"]) == 0
     import json

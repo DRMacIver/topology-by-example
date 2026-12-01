@@ -20,6 +20,8 @@ from topology_by_example.crosswalk import STEEN_SEEBACH_PIBASE, load_crosswalk, 
 from topology_by_example.pibase import load_pibase, validate_pibase
 from topology_by_example.sources import PIBASE_KIND, load_source, source_ids
 
+pytestmark = pytest.mark.integration
+
 IMPORTER = REPO_ROOT / "tools" / "import_pibase.py"
 CLONE = REPO_ROOT / "work" / "pi-base" / "data"
 LAYER = SOURCES_DIR / "pi-base"

@@ -51,6 +51,10 @@ pseudo-arc/continuum foundations, the finite book illustrations, and Dowker
 work. The [plan](../plans/unified-completion.md) gives the full dependency and
 scope tables. One coordinator owns shared interfaces, integration, inventory
 refresh and a single finishing gate per batch; workers use focused checks.
+The plan now selects those gates by changed inputs: the fast Python selector is
+`pytest -m 'not integration'`, full pytest already covers content/generators and
+strict/draft site builds, and unchanged Lean inputs reuse prior clean evidence.
+See the [check-cost investigation](python-performance.md#check-cost-and-cadence-follow-up).
 
 Unique unfinished work remains in `Wip/`: the refinement trio, pseudo-arc chains,
 four generic Luzin modules, and a historical countability helper. The staged

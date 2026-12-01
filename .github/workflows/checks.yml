@@ -45,18 +45,11 @@ jobs:
           git -C work/pi-base/data fetch -q --depth 1 https://github.com/pi-base/data "$commit"
           git -C work/pi-base/data checkout -q FETCH_HEAD
 
-      # Skips only the Mathlib Counterexamples check, which needs lean/.lake (run in the Lean job).
+      # Includes canonical content/prose/grid/studies, exact freshness of all generated Lean,
+      # and strict published + draft site builds. Do not repeat those same checks as standalone
+      # CLI commands. Skips only the Mathlib Counterexamples check, which needs lean/.lake below.
       - name: Tests
         run: uv run pytest
-
-      - name: Content check
-        run: uv run python -m topology_by_example.content check
-
-      - name: Generated Lean check of content/ is up to date
-        run: uv run tools/gen_content_check.py --check
-
-      - name: Generated Lean check of the Mathlib crosswalk is up to date
-        run: uv run tools/gen_mathlib_crosswalk_check.py --check
 
   lean:
     name: Lean (lake build --wfail, lake lint)
@@ -95,4 +88,4 @@ jobs:
       # cache) are checked against those sources.
       - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
       - name: Mathlib Counterexamples declarations
-        run: uv run pytest tests/test_mathlib_crosswalk_data.py
+        run: uv run pytest tests/test_mathlib_crosswalk_data.py::test_counterexamples_declarations

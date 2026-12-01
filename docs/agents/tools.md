@@ -176,13 +176,28 @@ named constructions, unknown values, caps and canonical re-evaluation.
 
 ## Tests
 
-Use `uv run pytest --durations=20` when investigating iteration speed. The full suite
-includes real-data frontier enumeration and complete published and draft site builds;
-keep these checks when optimising it. Constructed-expression rows share the per-content
+Use focused files or cases during development. `uv run pytest -m 'not integration'`
+runs the broad synthetic suite; explicit `integration` markers select canonical/source
+data, real frontier/report checks, certificate integration and real site builds.
+`uv run pytest` still runs every test and is the integration/publication gate;
+`-m integration` runs just the real-data group. Do not routinely run both the fast selector
+and then the full suite. Use `--durations=20` when investigating iteration speed.
+
+The full suite includes real-data frontier enumeration and one strict published and
+one draft site build; keep both modes. The real published-site fixture records the
+builder's actual HTML/link check instead of scanning the same output again. The suite
+also covers canonical validation, prose lint, the grid, all study checks, pinned source
+differences, and exact bytes for ContentCheck, SliceCheck and MathlibCheck. A passing full
+run supplies those local gates without rerunning the equivalent standalone commands on
+unchanged inputs. Compilation and lint remain separate Lean checks. Follow the
+[change matrix](../../plans/unified-completion.md#study-workflow-and-validation-budget)
+for their cadence, and record inputs and results before reusing evidence.
+
+Constructed-expression rows share the per-content
 cache with named spaces, under distinct keys and axiom hypotheses. Frontier candidates
 are screened by compiled unit propagation, with full derivations and a cross-check for
-every retained candidate. The real-site tests share one drafts build. Measurements and
-correctness checks for the 2026-11-30 performance pass are in `notes/python-performance.md`.
+every retained candidate. Measurements and correctness checks for the performance work,
+including the 2026-12-01 follow-up, are in [the performance note](../../notes/python-performance.md).
 
 `tests/test_data_integrity.py` runs over every `charts` layer in
 `data/sources/` (and checks the index of layers). For each it checks validation,
