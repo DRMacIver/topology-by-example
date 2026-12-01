@@ -52,6 +52,7 @@ public import TopologyByExample.Spaces.DeletedTychonoffPlank
 public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
+public import TopologyByExample.Spaces.DiscreteSourceCardinalities
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
@@ -195,6 +196,7 @@ public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -1458,6 +1460,10 @@ noncomputable example : TopologicalSpace TopologyByExample.DeletedTychonoffPlank
 noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
 -- discrete-naturals
 noncomputable example : TopologicalSpace ℕ := inferInstance
+-- discrete-ordinal-limit-successors
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := inferInstance
+-- discrete-power-set-reals
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.PowerSetReals := inferInstance
 -- discrete-rational-extension
 noncomputable example : TopologicalSpace TopologyByExample.DiscreteRationalExtension := inferInstance
 -- discrete-reals
@@ -2843,6 +2849,52 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Co
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty X := by
   exact inferInstance
+-- member discrete-ordinal-limit-successors of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := inferInstance
+noncomputable example : DiscreteTopology TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace := inferInstance
+example : Uncountable TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_uncountable
+-- discrete-ordinal-limit-successors: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-ordinal-limit-successors: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Finite X) := by
+  have h_infinite : Infinite X := inferInstance
+  exact Infinite.not_finite
+-- discrete-ordinal-limit-successors: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    Nonempty X := by
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- discrete-ordinal-limit-successors: countable = false, from discrete-spaces/uncountable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) := by
+  exact not_countable
+-- member discrete-power-set-reals of discrete-spaces: hypothesis uncountable; witness X := TopologyByExample.DiscreteSourceCardinalities.PowerSetReals
+noncomputable example : TopologicalSpace TopologyByExample.DiscreteSourceCardinalities.PowerSetReals := inferInstance
+noncomputable example : DiscreteTopology TopologyByExample.DiscreteSourceCardinalities.PowerSetReals := inferInstance
+example : Uncountable TopologyByExample.DiscreteSourceCardinalities.PowerSetReals :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_uncountable
+-- discrete-power-set-reals: discrete = true, from discrete-spaces/discrete, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    DiscreteTopology X := by
+  exact inferInstance
+-- discrete-power-set-reals: finite = false, from discrete-spaces/infinite, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Finite X) := by
+  have h_infinite : Infinite X := inferInstance
+  exact Infinite.not_finite
+-- discrete-power-set-reals: nonempty = true, from discrete-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    Nonempty X := by
+  have h_infinite : Infinite X := inferInstance
+  exact inferInstance
+-- discrete-power-set-reals: countable = false, from discrete-spaces/uncountable, for every parameter of the hypothesis
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
+    ¬(Countable X) := by
+  exact not_countable
 -- member discrete-reals of discrete-spaces: hypothesis uncountable; witness X := WithDiscreteTopology ℝ
 noncomputable example : TopologicalSpace (WithDiscreteTopology ℝ) := inferInstance
 noncomputable example : DiscreteTopology (WithDiscreteTopology ℝ) := inferInstance
@@ -4957,6 +5009,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     RegularSpace X :=
     inferInstance
+-- metrizable-implies-sigma-locally-finite-base: Metrizable spaces have sigma-locally finite bases
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
+    TopologyByExample.SigmaLocallyFiniteBase X :=
+    TopologyByExample.sigmaLocallyFiniteBase_of_metrizableSpace
 -- metrizable-implies-submetrizable: Metrizable spaces are submetrizable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     TopologyByExample.SubmetrizableSpace X :=
@@ -9630,6 +9686,18 @@ example : WeaklyLocallyCompactSpace TopologyByExample.DeletedTychonoffPlank :=
 -- dieudonne-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (TopologyByExample.Fortissimo ℝ × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.DieudonnePlank.not_completelyNormalSpace
+-- discrete-ordinal-limit-successors: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_atMost
+-- discrete-power-set-reals: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_atMost
+-- discrete-power-set-reals: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals = Cardinal.continuum) :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_not_continuum
+-- discrete-power-set-reals: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals < Cardinal.continuum) :=
+    TopologyByExample.DiscreteSourceCardinalities.powerSetReals_not_less
 -- discrete-rational-extension: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.isCompletelyMetrizableSpace
@@ -9642,6 +9710,9 @@ example : ¬(SigmaCompactSpace TopologyByExample.DiscreteRationalExtension) :=
 -- discrete-rational-extension: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.zeroDimensionalSpace
+-- discrete-reals: cardinality-c = true
+example : Cardinal.mk (WithDiscreteTopology ℝ) = Cardinal.continuum :=
+    TopologyByExample.discreteReals_cardinalityContinuum
 -- divisor-topology: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.DivisorTopology :=
     inferInstance
@@ -11757,6 +11828,18 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Wh
 
 /-! ## Cases of independent values with status `lean`: each axiom statement implies the value -/
 
+-- Case 1 of discrete-ordinal-limit-successors/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace = Cardinal.continuum) :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_continuum_of_ch
+-- Case 2 of discrete-ordinal-limit-successors/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace = Cardinal.continuum)) :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_not_continuum_of_not_ch
+-- Case 1 of discrete-ordinal-limit-successors/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace < Cardinal.continuum)) :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_not_less_of_ch
+-- Case 2 of discrete-ordinal-limit-successors/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace < Cardinal.continuum) :=
+    TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_less_of_not_ch
 -- Case 1 of franklin-rajagopalan-initial/countably-compact: tower-number-aleph-one → countably-compact = true
 example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
     TopologyByExample.FranklinRajagopalanInitial.countablyCompactSpace_of_towerNumber_eq
@@ -11991,6 +12074,9 @@ assert_standard_axioms TopologyByExample.DeletedTychonoffPlank.exists_continuous
 -- Result dieudonne-plank/deleted-plank-not-normal: The plank without its corner is an open subspace that is not normal
 noncomputable example := @TopologyByExample.DieudonnePlank.isOpen_deleted_and_not_normalSpace
 assert_standard_axioms TopologyByExample.DieudonnePlank.isOpen_deleted_and_not_normalSpace
+-- Result discrete-ordinal-limit-successors/cardinality: Cardinality of the ordinal subspace
+noncomputable example := @TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_cardinal
+assert_standard_axioms TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_cardinal
 -- Result discrete-rational-extension/closed-embedding: A closed embedding into $\mathbb{R} \times \mathbb{R}^{\mathbb{Q}}$
 noncomputable example := @TopologyByExample.DiscreteRationalExtension.isClosedEmbedding_embedding
 assert_standard_axioms TopologyByExample.DiscreteRationalExtension.isClosedEmbedding_embedding

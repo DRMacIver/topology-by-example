@@ -144,6 +144,20 @@ Countability is now main: all 191 rows have verified values. Content validation
 and generated Lean checks pass with 45 main properties, 8,590 Lean cells and the
 five pre-existing open cells. This supersedes the promotion blocker above.
 
+## Discrete source splits and metric bases
+
+The discrete power set of the reals now represents S000219, and the actual subspace
+of successors of nonzero countable limit ordinals represents book 44. The latter
+has cardinality aleph-one in ZFC, with verified CH/not-CH cases for equality with
+and strict inequality below the continuum. Those source IDs no longer attach to
+the discrete real line. The grid has 193 spaces. Metrizable spaces now have a
+verified sigma-locally finite basis theorem; that column derives on 154/193 rows.
+All these parcels received independent mathematical review.
+
+The published countability checkpoint is 4e0b4a8: all 639 tests, clean Lean build,
+lint, generators, content validation and strict site build passed locally. Pages
+CI passed; Checks CI is still being monitored.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

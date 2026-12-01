@@ -63,7 +63,8 @@ def test_families_and_their_members(content):
     members = {fid: content.members(fid) for fid in content.families}
     assert members == {"closed-ray-topologies": ["closed-ray-bounded-rationals", "closed-ray-omega-one"],
                        "cofinite-topology": ["cofinite-naturals", "cofinite-reals"],
-                       "discrete-spaces": ["finite-discrete", "discrete-naturals", "discrete-reals"],
+                       "discrete-spaces": ["finite-discrete", "discrete-naturals", "discrete-reals",
+                                           "discrete-power-set-reals", "discrete-ordinal-limit-successors"],
                        "indiscrete-spaces": ["indiscrete-pair", "indiscrete-three",
                                                   "indiscrete-naturals", "indiscrete-reals"],
                        "cocountable-topology": ["cocountable-reals"],
@@ -82,7 +83,14 @@ def test_families_and_their_members(content):
                                                       "right-order-omega-plus-one-plus-reverse-omega"]}
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
-    expected_direct = {'indiscrete-naturals': ['biconnected', 'countable'],
+    expected_direct = {'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c',
+                                           'cardinality-c',
+                                           'cardinality-less-than-c'],
+     'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
+                                  'cardinality-c',
+                                  'cardinality-less-than-c'],
+     'discrete-reals': ['cardinality-c'],
+     'indiscrete-naturals': ['biconnected', 'countable'],
      'indiscrete-pair': ['countable', 'has-dispersion-point'],
      'indiscrete-reals': ['biconnected', 'cardinality-c', 'countable'],
      'indiscrete-three': ['biconnected', 'countable', 'has-dispersion-point'],
@@ -91,7 +99,12 @@ def test_families_and_their_members(content):
      'right-order-rational-unit-interval': ['countable'],
      'right-order-reals': ['countable'],
      'right-order-unit-interval': ['cardinality-c']}
-    expected_witness = {'indiscrete-naturals': ['arc-connected',
+    expected_witness = {'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
+     'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
+                                  'cardinality-c',
+                                  'cardinality-less-than-c'],
+     'discrete-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'indiscrete-naturals': ['arc-connected',
                              'biconnected',
                              'cardinality-at-most-2-to-c',
                              'cardinality-c',

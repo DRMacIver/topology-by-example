@@ -902,6 +902,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/DispersionExamples.lean`: dispersion points and
   biconnectedness obstructions for finite spaces, ordered spaces and the fan.
 
+- `TopologyByExample/Theorems/MetricSigmaBasis.lean`: sigma-locally finite bases
+  for metrizable spaces via locally finite refinements of small balls.
+- `TopologyByExample/Spaces/DiscreteSourceCardinalities.lean`: discrete power sets
+  and successors of countable limit ordinals, with their precise cardinalities.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

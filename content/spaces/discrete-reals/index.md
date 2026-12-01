@@ -11,8 +11,8 @@ example_name: 'the discrete space $\mathbb{R}$'
 witness_proofs:
   uncountable: "⟨TopologyByExample.DiscreteReals.not_countable⟩"
 cross_ids:
-  steen-seebach: [3, 44]
-  pi-base: [S000003, S000219]
+  steen-seebach: [3]
+  pi-base: [S000003]
 construction: base
 lean:
   module: TopologyByExample.Spaces.DiscreteReals

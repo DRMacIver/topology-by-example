@@ -244,3 +244,5 @@ public import TopologyByExample.Spaces.NestedIntervalContinuum
 public import TopologyByExample.Spaces.DeletedIntegerContinuum
 public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.DispersionExamples
+public import TopologyByExample.Theorems.MetricSigmaBasis
+public import TopologyByExample.Spaces.DiscreteSourceCardinalities
