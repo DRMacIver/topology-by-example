@@ -1250,5 +1250,20 @@ extension across its gaps and injective reparametrisation are still outstanding;
 the Hausdorff path-to-arc theorem is not yet proved or counted. The focused
 `--wfail` build, environment lint and standard-axiom audits all pass.
 
+## Main integration through the original fourteen-set example
+
+Merged main through `4757139`, adding the original fourteen-set real subset and
+its complement. The merged content has 246 spaces, 812 theorems and seven recorded
+open cells among 14,022 main grid cells. Regenerated checks, content validation,
+the library's `--wfail` build (19,323 jobs) and all 37 focused content/inventory
+tests pass. Environment lint also passes.
+
+The refreshed `after-fourteen-original.json` inventory has 370 verified full
+patterns (102 named) and 371 source-supported patterns (103 named). Thus the
+new named example replaces an existing construction witness without increasing
+full-pattern coverage. Candidate counts remain 1,206 and 1,082; the minimal
+triple frontiers remain 188 and 159. The depth-one construction search evaluates
+56,837 expressions and retains 7,738 witnesses, without reaching a fixed point.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

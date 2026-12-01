@@ -1275,3 +1275,5 @@ paracompact, second countable and semiregular.
 - `Spaces/ClosureComplementClosure.lean`: the compact closure of the fourteen-set example, its clopen convergent-sequence component, and its chart properties.
 
 - `Spaces/ComplementClosureIntervals.lean`: the explicit disjoint open intervals complementary to the closure of the fourteen-set example, and their homeomorphism with the countable sum of real lines.
+
+- `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.

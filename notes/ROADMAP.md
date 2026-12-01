@@ -14,7 +14,7 @@ parcels, verification status, and remaining proof gaps.
 
 ## 1. State
 
-Full-inventory work in progress: 242 spaces, now including the compact closure, four finite interval sums
+Full-inventory work in progress: 244 spaces, now including all fourteen closure–complement subsets, the compact closure, four finite interval sums
 and three closed-ray sums from Example 32, Bing’s Example G, Michael’s subspace,
 Tangora’s connected space, the special Luzin set
 and three further real-line subsets from the book;
@@ -74,8 +74,8 @@ witness raises coverage to 368. The point attachment to the Knaster–Kuratowski
 fan now has its full grid proved and is integrated. Together with its product
 with the indiscrete naturals it raises coverage to 370 patterns and settles
 22 triples, leaving 188 canonical and 159 source-supported
-minimal unresolved triples. Main through `5bcb8c4` is integrated; its eight
-additional spaces leave these study counts unchanged. The study remains incomplete.
+minimal unresolved triples. Main through `4757139` is integrated; the additional
+spaces leave full-pattern and frontier counts unchanged (102 named patterns). The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

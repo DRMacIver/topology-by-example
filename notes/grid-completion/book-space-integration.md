@@ -155,8 +155,34 @@ seven explained open. No new source disagreements arise. Checkpoint validation
 passed: clean 19,279-job build with warnings treated as errors, serial environment
 lint, both generator checks, content validation, 664 Python tests (one optional
 clone check skipped), and the strict 1,584-page site build. Only the original A
-and its complement remain among
-the fourteen embedded subsets.
+and its complement remain to be integrated among the fourteen embedded subsets.
+Checkpoint `5bcb8c4` is pushed; Pages 46687651861 passed. Checks 46687652193
+passed its Python job but failed downloading a Mathlib cache artifact (HTTP 502
+and retry timeout), before our Lean build. The failed job has been retried.
+
+## Next parcel: original subset and complement
+
+The two final members of the fourteen-set collection now have complete staged
+rows: `fourteen-set-original` and `fourteen-set-complement`. Their staging checks
+pass on all 57 properties. `Wip/ClosureComplementOriginal.lean` embeds the open
+rational interval (7,8) into the original subset and proves it is not Baire and
+not locally connected. The point 9/2 is isolated, giving second category despite
+failure of the Baire property. The earlier `ClosureComplementChart` supplies
+sigma-compactness, the interval paths, disconnectedness and cardinalities.
+
+The complement is not sigma-compact: otherwise its compact real subsets would
+make A a G-delta, hence completely metrizable and Baire, a contradiction. The new
+`Wip/ClosureComplementComplement.lean` proves its failure of local connectedness
+at zero. Midpoints of reciprocal gaps converge to zero, but a connected subset
+containing zero and any positive point would contain a missing reciprocal.
+Both new modules compile with warnings treated as errors (endpoint 4,776 jobs).
+Independent mathematical/prose review passed. The complete scratch generated
+check compiled with warnings treated as errors (19,242 jobs). The three modules
+are now under `Spaces/`, and both rows are integrated locally. Full checkpoint
+validation passed: clean 19,285-job Lean build with warnings treated as errors,
+serial lint, 664 Python tests (one optional clone check skipped), both generator
+checks, content validation and the strict 1,589-page site build. The inventory is
+244 spaces, 13,908 cells, 13,901 verified and seven explained open.
 
 ## Remaining parcels
 
@@ -167,9 +193,8 @@ the fourteen embedded subsets.
   written, and finish the planar separator theorem before claiming connectedness.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.
-- Example 32: complete the two remaining embedded subsets in the itemised
-  audit, including the original/complement proof tasks from the handoff; retain
-  the remaining ambient illustrations explicitly.
+- Example 32: all fourteen subsets are now accounted for; finish the remaining
+  exact source identifications and ambient illustrations in the itemised audit.
 
 This note was written by Codex (OpenAI’s AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
