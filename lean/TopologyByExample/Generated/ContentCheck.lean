@@ -123,6 +123,7 @@ public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
 public import TopologyByExample.Spaces.ErdosCardinality
 public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosNormExtension
 public import TopologyByExample.Spaces.ErdosProperties
 public import TopologyByExample.Spaces.ErdosSigmaCompact
 public import TopologyByExample.Spaces.ErdosSpace
@@ -384,6 +385,7 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteFibreDisconnected
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -395,6 +397,7 @@ public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
+public import TopologyByExample.Theorems.HilbertNormGraph
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.HyperconnectedMetacompact
 public import TopologyByExample.Theorems.Indiscrete
@@ -1827,6 +1830,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithD
 noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
+-- erdos-norm-extension
+noncomputable example : TopologicalSpace TopologyByExample.ErdosNormExtension := inferInstance
 -- erdos-space
 noncomputable example : TopologicalSpace TopologyByExample.ErdosSpace := inferInstance
 -- everywhere-doubled-line
@@ -11704,6 +11709,21 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- erdos-norm-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ErdosNormExtension = Cardinal.continuum :=
+    TopologyByExample.ErdosNormExtension.cardinalityContinuum
+-- erdos-norm-extension: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: second-countable = true
+example : SecondCountableTopology TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: totally-disconnected = true
+example : TotallyDisconnectedSpace TopologyByExample.ErdosNormExtension :=
+    inferInstance
+-- erdos-norm-extension: totally-separated = false
+example : ¬(TotallySeparatedSpace TopologyByExample.ErdosNormExtension) :=
+    TopologyByExample.ErdosNormExtension.not_totallySeparatedSpace
 -- erdos-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
     TopologyByExample.ErdosSpace.cardinalityContinuum
@@ -15549,6 +15569,9 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
 -- Result ellentuck-topology/van-douwen-omega: Countable metacompactness and van Douwen's space
 noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+-- Result erdos-norm-extension/norm-graph: The norm graph preserves the topology
+noncomputable example := @TopologyByExample.ErdosNormExtension.isEmbedding_embed
+assert_standard_axioms TopologyByExample.ErdosNormExtension.isEmbedding_embed
 -- Result erdos-space/hilbert-inclusion: Inclusion in real Hilbert sequence space
 noncomputable example := @TopologyByExample.ErdosSpace.isometry_inclusion
 assert_standard_axioms TopologyByExample.ErdosSpace.isometry_inclusion
@@ -16631,6 +16654,9 @@ example : Nonempty TopologyByExample.CompleteErdosSpace :=
     inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
+-- Condition nonempty of erdos-norm-extension
+example : Nonempty TopologyByExample.ErdosNormExtension :=
     inferInstance
 -- Condition nonempty of erdos-space
 example : Nonempty TopologyByExample.ErdosSpace :=

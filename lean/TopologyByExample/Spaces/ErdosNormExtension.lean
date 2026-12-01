@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.HilbertNormGraph
-public import TopologyByExample.Wip.FiniteFibreDisconnected
+public import TopologyByExample.Theorems.HilbertNormGraph
+public import TopologyByExample.Theorems.FiniteFibreDisconnected
 public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Operators.Product

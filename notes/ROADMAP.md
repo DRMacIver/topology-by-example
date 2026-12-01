@@ -61,13 +61,16 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The latest study checkpoint
 formalizes the Hausdorff path-to-arc implications and the zero-dimensionality
 and complete metrizability of scattered metrizable spaces. Its inventory has
-394 verified full patterns among 1,077 canonical candidates, with 124 minimal
+395 verified full patterns among 1,077 canonical candidates, with 123 minimal
 unresolved triples, after adding the complete dyadic Erdős space, the
 cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main and
-the collapsed Erdős dispersion space. Canonical and
+the collapsed Erdős dispersion space and the Erdős norm-graph extension. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-394–1,077; all three refreshed certificate modules pass. The collapsed
+394–1,077; the refreshed 395-pattern certificate is being checked. The norm-graph
+extension has all 57 main properties settled, and its clean build, lint, content
+validation, generator checks, strict site build and Python tests (708 passed,
+one skipped) pass. The collapsed
 Erdős space has all 57 main properties settled; its clean build, lint, content
 validation, generator checks, strict site build and Python tests (708 passed,
 one skipped) pass. The complete

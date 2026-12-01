@@ -1344,3 +1344,11 @@ set embeds openly in the quotient and that collapsing a set containing a dispers
 point preserves dispersion. `Spaces/CollapsedErdosInfinity.lean` constructs a
 perfectly normal, paracompact, separable Baire dispersion-point space that is not
 first countable or σ-compact and has cardinality continuum.
+
+`Theorems/HilbertNormGraph.lean` proves that coordinates and the norm determine
+Hilbert-space convergence and give a topological graph embedding.
+`Theorems/FiniteFibreDisconnected.lean` proves total disconnectedness for a T₁
+space with a continuous finite-fibre map into a totally disconnected space.
+`Spaces/ErdosNormExtension.lean` adjoins a point to the dyadic Erdős norm graph,
+producing a second-countable, completely metrizable, totally disconnected space
+that is not totally separated and has cardinality continuum.

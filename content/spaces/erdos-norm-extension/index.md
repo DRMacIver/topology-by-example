@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.ErdosNormExtension
-  module: TopologyByExample.Wip.ErdosNormExtension
+  module: TopologyByExample.Spaces.ErdosNormExtension
 forms:
   subject: the Erdős norm-graph extension
 references:

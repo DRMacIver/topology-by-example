@@ -539,3 +539,4 @@ public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
+public import TopologyByExample.Spaces.ErdosNormExtension

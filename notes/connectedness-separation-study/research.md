@@ -2107,5 +2107,18 @@ contradiction against their formal declarations. The checked Engelking source
 is catalogued, with the difference from its planar presentation explicit.
 Canonical promotion and refreshed inventory remain next. Main remains 161c648.
 
+## Norm-graph extension integrated
+
+The three proof modules and the space pages are canonical. All integration gates
+pass: clean `lake build --wfail`, lint, content check, both generator freshness
+checks, strict site build and the full Python suite (708 passed, one skipped for
+the optional upstream π-Base clone). The inventory has 395 verified patterns
+among 1,077 candidates, with 123 canonical and 112 source-assisted minimal
+unresolved triples. Named-pattern counts are 109 canonical and 110 source-assisted.
+The uncapped one-level search evaluates 61,612 constructions and retains 7,964
+witnesses. The metric total-disconnectedness/nonseparation triple is settled.
+The refreshed 395-pattern certificate is being checked; the previous checked
+numerical bound remains 394–1,077. Main remains at 161c648.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
