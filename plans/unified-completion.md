@@ -1,8 +1,10 @@
 # Unified completion programme
 
-Status: reviewed plan, 1 December 2026. This is the single execution plan for the
-union of the three previous goals. The present integration/review task prepares
-this programme; it does not claim that the remaining mathematics is complete.
+Status: executing in goal mode, 1 December 2026. This is the single execution plan
+for the union of the three previous goals. The integration/review is complete;
+the owner has now authorized continuous execution through all three contracts.
+The [first batch](../notes/unified-execution/batch-1/research.md) dispatches A1, B1
+and F1 with exclusive ownership. Remaining mathematics is not yet complete.
 Use one coordinating goal session with up to three substantial parallel worker
 parcels. Historical handoffs preserve requirements and evidence, not separate
 active queues or instructions to start other sessions.

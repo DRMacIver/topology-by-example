@@ -32,9 +32,10 @@ verification evidence. Missing witnesses are not automatically open problems.
 ## One programme, one coordinator
 
 The owner's current request replaces three independent sessions with one goal
-session and substantial parallel subagent parcels. The present task reviews and
-integrates their work and prepares the unified plan. Completing that review does
-not complete the mathematical programme.
+session and substantial parallel subagent parcels. Review and integration are
+complete; the owner has now requested execution through completion of all three
+workstreams. [Batch 1](unified-execution/batch-1/research.md) starts A1, B1 and F1.
+The mathematical programme remains active until all three contracts are met.
 
 The union preserves:
 
