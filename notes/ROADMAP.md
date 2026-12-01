@@ -6,10 +6,10 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 208 spaces after source splits and integration of the wheel, Mysior plane,
-two lexicographic powers and Ellentuck topology;
+Full-inventory work in progress: 213 spaces, including the newly integrated Roy spaces,
+Duncan space, continuum power of the naturals and finite-support ordinal power;
 57 main and 21 secondary properties. All 61 book chart columns are represented
-and analysed on the current spaces, with six documented open cells. Missing source
+and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
 Current execution details are in `notes/grid-completion/full-inventory.md`.
 
@@ -179,6 +179,8 @@ before use (`notes/pi-base-gaps/README.md`). Any contribution upstream is made b
 none is planned.
 
 ## 6. Later, not scheduled
+
+- **Expanded-reference mining (2026-12-01).** [Research shortlist](literature-mining/README.md): 34 space/family entries and 27 theorem packages from the expanded collection. Fifteen source-supported partial signatures were absent from the observed 208-space grid; these are research candidates, not proved additions. Includes direct constructions, conditional examples, existing-queue overlaps, and survey-only leads. Recheck against the current grid before scheduling; the current book-property inventory remains the priority.
 
 - **Additional π-Base properties**, after the book columns are fully analysed: select from the roughly 175 π-Base
   properties outside the book's charts (selection games, homotopy and manifold properties, k-spaces and networks,
