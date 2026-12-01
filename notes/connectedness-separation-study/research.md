@@ -1123,5 +1123,56 @@ image, so these lifted sets refine the original cover. Local finiteness pulls
 back along a continuous map. This suggests paracompactness transfer; it has not
 yet been formalised and must not be counted as a result.
 
+## Complete attached-fan grid and 22 triple witnesses
+
+The point attachment is now promoted as `attached-dispersion-fan`. Its definition
+is the subspace consisting of the old Knaster–Kuratowski fan in the closed layer
+of its product with the Sierpiński space, together with the open point over the
+apex. `Theorems/PointAttachment.lean` proves that the original copy is closed and
+embedded, that projection is a continuous retraction and quotient map, and that
+paracompactness and normality transfer. Complete normality transfers for a T₁
+original space; a regular T₁ original space gives a semiregular attachment at a
+nonisolated point. The proofs of complete normality, the covering transfer,
+semiregularity, and the compactness reflections received independent review.
+
+`Spaces/AttachedDispersionFan.lean` settles all 57 main properties through 15
+direct values and canonical implications. A scratch copy containing canonical
+content plus only this space has no unknown main cells and no contradictions.
+Its generated full 57-property conjunction and standard-axiom audit pass Lean.
+All new modules pass `--wfail` builds and their focused environment linters.
+The exposition received a separate review; requested links and the explicit
+semiregularity containment argument were added before promotion.
+
+The study pattern is `1000000110100000110000000001`. The attachment is completely
+normal, paracompact, second countable and semiregular. It has a dispersion point
+but is not T₁, path connected or strongly connected. The inventory
+`work/connectedness-separation-study/after-attachment.json` has **369 verified
+patterns (101 named)** and **370 source-supported patterns (102 named)**.
+Candidate counts remain 1,206 canonical and 1,082 combined-source. The new space
+witnesses **22 previously unresolved triples**, reducing the canonical frontier
+from 210 to **188** and the source-supported frontier from 181 to **159**.
+No unresolved singles or pairs are introduced. The depth-one search evaluates
+55,098 constructions and retains 7,752 witnesses, without a cap or fixed point.
+The earlier full combined certificate still states the 367–1,206 bounds; the
+new inventory does not itself update that numerical Lean theorem.
+
+Content validation and generated-file freshness checks pass with 236 spaces,
+811 theorems and seven recorded open grid cells. The clean library build passes
+with `--wfail` (19,299 jobs), and the strict site build produces 1,612 pages,
+including the new space page. The full Python suite passes (708 passed, one
+optional clone check skipped), and environment lint passes. Explicit nonempty
+and nontrivial side conditions were then added with checked Lean proofs so
+construction searches can use the space fully. The regenerated check, content
+validation and 37 focused content/inventory tests pass after that metadata addition.
+The refreshed `after-attachment-conditions.json` has 370 verified patterns and
+371 source-supported patterns: the product with the indiscrete naturals supplies
+one further full pattern. Its individual row equality, existence and standard-axiom
+audits pass Lean. The frontier counts remain 188 and 159. Final environment lint
+also passes after the side-condition addition.
+
+Main has advanced through `5450ddb`, adding the fourteen-set theorem and seven
+interval-sum examples. These committed changes are queued for the next useful
+integration boundary; no uncommitted main files were used.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

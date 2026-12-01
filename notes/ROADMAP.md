@@ -69,9 +69,11 @@ certificate now proves coverage for actual topological spaces in Lean. The full
 row certificates prove between 367 and 1,206 realised patterns in `Type 0`, with
 standard-axiom audits. A sound sparse classifier is in place; further classification
 and the publication interface remain in progress. A further certified product
-witness raises coverage to 368. A staged point attachment to the Knaster–Kuratowski
-fan proves dispersion without T₁ separation, path connectedness or strong
-connectedness; its full grid remains to be integrated. The study remains incomplete.
+witness raises coverage to 368. The point attachment to the Knaster–Kuratowski
+fan now has its full grid proved and is integrated. Together with its product
+with the indiscrete naturals it raises coverage to 370 patterns and settles
+22 triples, leaving 188 canonical and 159 source-supported
+minimal unresolved triples. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

@@ -483,3 +483,5 @@ public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingBasicProperties
 public import TopologyByExample.Spaces.BingFinalProperties
 public import TopologyByExample.Spaces.BingExtremal
+public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Spaces.AttachedDispersionFan

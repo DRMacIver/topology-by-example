@@ -23,6 +23,7 @@ public import TopologyByExample.Spaces.ArensPlane
 public import TopologyByExample.Spaces.ArensSpace
 public import TopologyByExample.Spaces.ArensSquare
 public import TopologyByExample.Spaces.ArithmeticProgression
+public import TopologyByExample.Spaces.AttachedDispersionFan
 public import TopologyByExample.Spaces.BaireMetricC
 public import TopologyByExample.Spaces.BaireSpace
 public import TopologyByExample.Spaces.BingBasicProperties
@@ -407,6 +408,7 @@ public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneClosedCover
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
+public import TopologyByExample.Theorems.PointAttachment
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
@@ -1633,6 +1635,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ArensFort := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.ArensSpace := inferInstance
 -- arens-square
 noncomputable example : TopologicalSpace TopologyByExample.ArensSquare := inferInstance
+-- attached-dispersion-fan
+noncomputable example : TopologicalSpace TopologyByExample.AttachedDispersionFan := inferInstance
 -- baire-metric-c
 noncomputable example : TopologicalSpace (ℕ → WithDiscreteTopology ℝ) := inferInstance
 -- baire-space
@@ -10406,6 +10410,51 @@ example : TotallyDisconnectedSpace TopologyByExample.ArensSquare :=
 -- arens-square: urysohn = false
 example : ¬(T25Space TopologyByExample.ArensSquare) :=
     TopologyByExample.ArensSquare.not_t25Space
+-- attached-dispersion-fan: completely-normal = true
+example : CompletelyNormalSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.completelyNormalSpace
+-- attached-dispersion-fan: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.hasDispersionPoint
+-- attached-dispersion-fan: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.hasIsolatedPoint
+-- attached-dispersion-fan: limit-point-compact = false
+example : ¬(∀ s : Set TopologyByExample.AttachedDispersionFan, s.Infinite → ∃ x, AccPt x (𝓟 s)) :=
+    TopologyByExample.AttachedDispersionFan.not_limitPointCompact
+-- attached-dispersion-fan: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_locallyConnectedSpace
+-- attached-dispersion-fan: paracompact = true
+example : ParacompactSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.paracompactSpace
+-- attached-dispersion-fan: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_pathPreconnectedSpace
+-- attached-dispersion-fan: scattered = false
+example : ¬(TopologyByExample.ScatteredSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_scatteredSpace
+-- attached-dispersion-fan: second-countable = true
+example : SecondCountableTopology TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.secondCountableTopology
+-- attached-dispersion-fan: semiregular = true
+example : TopologyByExample.SemiregularSpace TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.semiregularSpace
+-- attached-dispersion-fan: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_sigmaCompactSpace
+-- attached-dispersion-fan: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_stronglyConnectedSpace
+-- attached-dispersion-fan: t0 = true
+example : T0Space TopologyByExample.AttachedDispersionFan :=
+    TopologyByExample.AttachedDispersionFan.t0Space
+-- attached-dispersion-fan: t1 = false
+example : ¬(T1Space TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_t1Space
+-- attached-dispersion-fan: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.AttachedDispersionFan) :=
+    TopologyByExample.AttachedDispersionFan.not_weaklyLocallyCompactSpace
 -- baire-metric-c: countable-extent = false
 example : ¬(∀ s : Set (ℕ → WithDiscreteTopology ℝ), ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
     TopologyByExample.BaireMetricC.not_countableExtent
@@ -15907,6 +15956,12 @@ example : Nonempty TopologyByExample.ArensSpace :=
 -- Condition nonempty of arens-square
 example : Nonempty TopologyByExample.ArensSquare :=
     ⟨⟨TopologyByExample.ArensPlane.mk 0 0, TopologyByExample.ArensSquare.isArensSet.left_mem⟩⟩
+-- Condition nonempty of attached-dispersion-fan
+example : Nonempty TopologyByExample.AttachedDispersionFan :=
+    ⟨TopologyByExample.PointAttachment.point TopologyByExample.KnasterKuratowski.apexPt⟩
+-- Condition nontrivial of attached-dispersion-fan
+example : Nontrivial TopologyByExample.AttachedDispersionFan :=
+    by nontrivial_of_literal TopologyByExample.AttachedDispersionFan.not_t1Space
 -- Condition nonempty of baire-metric-c
 example : Nonempty (ℕ → WithDiscreteTopology ℝ) :=
     inferInstance
