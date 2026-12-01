@@ -807,6 +807,13 @@ blank-chart book construction headings left in the source report. The
 construction audit distinguishes the already covered operators from genuinely
 unfinished work; this count alone is not the completion criterion.
 
+The integrated checkpoint passed a clean 19,167-job Lean build with warnings
+treated as errors, environment lint, both isolated generator checks, content
+validation, all 658 Python tests (228.31 seconds), and a strict 1,493-page site
+build. Integration fixed a missing documentation string and added plain-text
+rendering for the script ell symbol used in the Hilbert-space name. The previous
+216-space checkpoint passed both the Checks and Pages workflows.
+
 ## Active parcels
 
 - Erdős space (S000142), with its exact rational-coordinate Hilbert-space model.
