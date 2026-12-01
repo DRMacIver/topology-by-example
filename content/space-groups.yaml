@@ -88,7 +88,7 @@
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom]
 - id: counterexamples
   name: Other counterexamples
-  spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space,
+  spaces: [two-limit-sequence, two-limit-lattice, converging-sequence-non-hausdorff, mysior-space, mysior-plane,
            vaughan-space]
 - id: franklin-rajagopalan
   name: Franklin–Rajagopalan spaces

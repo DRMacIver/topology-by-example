@@ -110,6 +110,8 @@ public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.MysiorPlane
+public import TopologyByExample.Spaces.MysiorPlaneCovering
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum

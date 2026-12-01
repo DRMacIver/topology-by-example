@@ -97,6 +97,8 @@ public import TopologyByExample.Spaces.MinimalHausdorffIdentification
 public import TopologyByExample.Spaces.ModifiedFort
 public import TopologyByExample.Spaces.ModifiedTelophase
 public import TopologyByExample.Spaces.Mysior
+public import TopologyByExample.Spaces.MysiorPlane
+public import TopologyByExample.Spaces.MysiorPlaneCovering
 public import TopologyByExample.Spaces.NestedAngles
 public import TopologyByExample.Spaces.NestedInterval
 public import TopologyByExample.Spaces.NestedIntervalContinuum
@@ -1609,6 +1611,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.MichaelLine × (ℕ 
 noncomputable example : TopologicalSpace (TopologyByExample.ModifiedFort ℝ) := inferInstance
 -- modified-telophase
 noncomputable example : TopologicalSpace TopologyByExample.ModifiedTelophase := inferInstance
+-- mysior-plane
+noncomputable example : TopologicalSpace TopologyByExample.MysiorPlane := inferInstance
 -- mysior-space
 noncomputable example : TopologicalSpace TopologyByExample.Mysior := inferInstance
 -- nested-angles
@@ -10897,6 +10901,48 @@ example : T1Space TopologyByExample.ModifiedTelophase :=
 -- modified-telophase: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ModifiedTelophase) :=
     TopologyByExample.ModifiedTelophase.not_totallyPathDisconnectedSpace
+-- mysior-plane: cardinality-c = true
+example : Cardinal.mk TopologyByExample.MysiorPlane = Cardinal.continuum :=
+    TopologyByExample.MysiorPlane.cardinality_continuum
+-- mysior-plane: closed-discrete-continuum = true
+example : ∃ s : Set TopologyByExample.MysiorPlane, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
+    TopologyByExample.MysiorPlane.closedDiscreteContinuum
+-- mysior-plane: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.MysiorPlane), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.MysiorPlane.not_countableChainCondition
+-- mysior-plane: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_countablyParacompactSpace
+-- mysior-plane: discrete = false
+example : ¬(DiscreteTopology TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_discreteTopology
+-- mysior-plane: first-countable = true
+example : FirstCountableTopology TopologyByExample.MysiorPlane :=
+    inferInstance
+-- mysior-plane: has-isolated-point = true
+example : TopologyByExample.HasIsolatedPoint TopologyByExample.MysiorPlane :=
+    TopologyByExample.MysiorPlane.hasIsolatedPoint
+-- mysior-plane: metacompact = true
+example : TopologyByExample.MetacompactSpace TopologyByExample.MysiorPlane :=
+    inferInstance
+-- mysior-plane: normal = false
+example : ¬(NormalSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_normalSpace
+-- mysior-plane: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_pseudocompactSpace
+-- mysior-plane: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.MysiorPlane :=
+    inferInstance
+-- mysior-plane: t1 = true
+example : T1Space TopologyByExample.MysiorPlane :=
+    inferInstance
+-- mysior-plane: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MysiorPlane) :=
+    TopologyByExample.MysiorPlane.not_weaklyLocallyCompactSpace
+-- mysior-plane: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.MysiorPlane :=
+    inferInstance
 -- mysior-space: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_completelyRegularSpace
@@ -12706,6 +12752,9 @@ assert_standard_axioms TopologyByExample.ModifiedFort.exists_homeomorph_onePoint
 -- Result modified-telophase/closures-of-neighbourhoods: Closures of neighbourhoods of $\infty_E$
 noncomputable example := @TopologyByExample.ModifiedTelophase.closure_mem_nhds_top
 assert_standard_axioms TopologyByExample.ModifiedTelophase.closure_mem_nhds_top
+-- Result mysior-plane/closures-on-the-axis: Closures of open sets on the horizontal axis
+noncomputable example := @TopologyByExample.MysiorPlane.eventually_axis_mem_closure
+assert_standard_axioms TopologyByExample.MysiorPlane.eventually_axis_mem_closure
 -- Result mysior-space/mysior-lemma: Values on the base line propagate to $\infty$
 noncomputable example := @TopologyByExample.Mysior.apply_infty_mem_of_infinite
 assert_standard_axioms TopologyByExample.Mysior.apply_infty_mem_of_infinite
@@ -13305,6 +13354,9 @@ example : Nonempty (TopologyByExample.ModifiedFort ℝ) :=
     inferInstance
 -- Condition nonempty of modified-telophase
 example : Nonempty TopologyByExample.ModifiedTelophase :=
+    inferInstance
+-- Condition nonempty of mysior-plane
+example : Nonempty TopologyByExample.MysiorPlane :=
     inferInstance
 -- Condition nonempty of mysior-space
 example : Nonempty TopologyByExample.Mysior :=

@@ -949,3 +949,8 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   connectedness of the wheel, and its failure of biconnectedness.
 - `TopologyByExample/Theorems/LocalArcCardinality.lean`: locally arc-connected
   spaces smaller than continuum are discrete.
+
+- `TopologyByExample/Spaces/MysiorPlane.lean`: the displaced-spoke topology of the
+  Mysior plane, including zero dimensionality and its covering and local properties.
+- `TopologyByExample/Spaces/MysiorPlaneCovering.lean`: closures of neighbourhoods
+  of dense axis subsets, nonnormality and failure of countable paracompactness.

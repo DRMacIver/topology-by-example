@@ -255,12 +255,22 @@ settle 34 cells. Independent review, generated Lean, content validation and all
 22 content tests pass; six family witness expectations now include the new local
 arc obstruction.
 
+## Mysior plane integrated
+
+The actual displaced-spoke topology of S000215 now has a canonical row, bringing
+the grid to 197 spaces. A shared closure-on-axis lemma proves nonnormality from
+the rational/irrational partition and failure of countable paracompactness from
+decreasing rational tails. Independent review checked the source topology,
+core properties and both obstruction arguments. All 45 main properties are
+settled, and generated Lean, content validation and all 22 content tests pass.
+The sigma-locally finite basis column remains under active work; this row's main
+coverage is not a claim that the full 61-column target has been completed.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and
   dispersion points for the wheel, in separate additional-properties modules.
-- Mysior plane: actual topology and 38/45 main cells staged; normality and
-  countable paracompactness remain to be resolved before promotion.
+- Mysior plane: integrated; the sigma-locally finite basis obstruction is in progress.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

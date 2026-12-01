@@ -261,3 +261,5 @@ public import TopologyByExample.Spaces.PowerCardinalities
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Spaces.WheelAdditionalProperties
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Spaces.MysiorPlane
+public import TopologyByExample.Spaces.MysiorPlaneCovering
