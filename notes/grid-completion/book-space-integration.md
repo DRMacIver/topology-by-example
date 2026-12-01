@@ -420,8 +420,8 @@ success; no canonical result or source layer was changed.
 - 124: Bernstein’s connected set; the actual paired-choice construction is now
   proved connected via the rectangle intermediate value theorem. Complete the
   remaining property audit before canonical integration. The staged row now
-  settles 54 of 57 main properties after the local connectedness proof.
-  Complete metrizability, second category and sigma compactness remain; see
+  settles 55 of 57 main properties after the sigma compactness obstruction.
+  Complete metrizability and second category remain; see
   the Bernstein research record for verification details.
 - 130: pseudo-arc; an actual construction and its required properties remain.
 - 131: Miller’s biconnected set; verify the original construction and hypotheses.

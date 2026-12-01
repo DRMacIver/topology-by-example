@@ -1,9 +1,9 @@
 # Bernstein's connected set and Miller's biconnected set
 
-Current status: the actual paired-choice Bernstein carrier is now proved
-connected. The construction, cardinality, density, total path disconnectedness
-and failure of weak local compactness are verified in Wip. Full property coverage
-and canonical integration remain; earlier checkpoint sections below are historical.
+Current status: the actual paired-choice Bernstein carrier has 55 of 57 main
+properties verified in Wip, including local connectedness and failure of sigma
+compactness. Complete metrizability, second category and canonical integration
+remain; earlier checkpoint sections below are historical.
 
 ## Verified source definitions
 
@@ -312,6 +312,47 @@ refinement lemmas but no ready-made countable closed-sum theorem. Complete
 metrizability likewise requires an additional argument, such as constructing
 paths in a locally connected completely metrizable space. Neither route is
 being recorded as a completed proof.
+
+## Failure of sigma compactness
+
+`Wip/CompactAvoidance.lean` now proves a general obstruction: a preconnected
+normal Hausdorff space with a countable cover by compact totally disconnected
+sets is subsingleton. The proof uses the complete uniform metric on bounded
+continuous real functions. Nonvanishing on a fixed compact set is open. It is
+dense when the compact set is totally disconnected: binary Urysohn separation
+of the sublevel and superlevel sets permits a uniformly small perturbation
+avoiding zero. The Baire theorem gives simultaneous avoidance on a countable
+cover. Approximating a Urysohn function with opposite signs at two distinct
+points contradicts the intermediate value theorem.
+
+`BernsteinPlane.isTotallyDisconnected_compact` checks the compact subsets of
+the exact carrier: the ambient closure of any connected subset stays compact
+inside the carrier and is therefore subsingleton by the complement-hitting
+property. Applying the new obstruction proves `not_sigmaCompactSpace`.
+The two vertical lines at zero and one witness that the carrier is not
+subsingleton. The endpoint compiled with warnings treated as errors (5,462 jobs).
+
+A new general theorem page, a compact-subset result and the negative sigma
+compactness value are staged. Separate mathematical review checked the signs
+and perturbation bound, openness of the avoidance condition, completeness of
+the function space, the empty compact-set case, normality and Hausdorff
+hypotheses, compact-to-closed conversion, and the two distinct witnesses.
+The prose matches those declarations. The real generator on an isolated
+scratch content copy passed, and its generated Lean check compiled with
+warnings treated as errors (19,288 jobs). Temporary check modules were removed.
+The fresh staged report settles 55 of 57 main properties, with no source
+disagreements. Complete metrizability and second category remain unresolved
+proof work; canonical content is unchanged.
+
+A promising next route to complete metrizability is the complement. It too
+meets every nondegenerate closed connected plane set, and every compact subset
+of it is totally disconnected by the carrier-hitting property. Generalising
+the connectedness and compact-cover arguments to both sides should rule out
+sigma compactness of the complement. A G-delta carrier would have a complement
+which is a countable union of closed plane sets, hence sigma compact. Finishing
+this route also needs the converse complete-metrizability/G-delta embedding
+lemma; only the forward G-delta-to-complete-metrizability direction was found
+in the pinned Mathlib search. None of this next route is yet claimed proved.
 
 ## Related Miller construction
 
