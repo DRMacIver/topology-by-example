@@ -181,6 +181,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -1025,6 +1026,15 @@ example := @zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
 -- ch
 example : Prop :=
     Cardinal.continuum.{0} = Cardinal.aleph 1
+-- continuum-above-aleph-two
+example : Prop :=
+    (Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum
+-- continuum-aleph-two
+example : Prop :=
+    Cardinal.continuum.{0} = Cardinal.aleph 2
+-- continuum-power-aleph-one
+example : Prop :=
+    2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum
 -- tower-number-aleph-one
 example : Prop :=
     TopologyByExample.towerNumber = Cardinal.aleph 1
@@ -4612,6 +4622,18 @@ assert_standard_axioms Continuous.normalSpace_of_disjoint_closure_image
 -- continuous-maps-into-hausdorff-biconnected-spaces: Continuous maps into Hausdorff biconnected spaces
 noncomputable example := @TopologyByExample.BiconnectedSpace.eq_of_continuous
 assert_standard_axioms TopologyByExample.BiconnectedSpace.eq_of_continuous
+-- continuum-above-aleph-two-implies-not-ch: If $\aleph_2<\mathfrak c$, then CH fails.
+noncomputable example := @TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
+assert_standard_axioms TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_ch
+-- continuum-above-aleph-two-implies-not-continuum-aleph-two: If $\aleph_2<\mathfrak c$, then $\mathfrak c\ne\aleph_2$.
+noncomputable example := @TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_eq
+assert_standard_axioms TopologyByExample.CardinalArithmeticCases.above_aleph_two_implies_not_eq
+-- continuum-aleph-two-implies-not-ch: If $\mathfrak c=\aleph_2$, then CH fails.
+noncomputable example := @TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
+assert_standard_axioms TopologyByExample.CardinalArithmeticCases.aleph_two_implies_not_ch
+-- continuum-power-aleph-one-implies-not-ch: If $2^{\aleph_1}=\mathfrak c$, then CH fails.
+noncomputable example := @TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
+assert_standard_axioms TopologyByExample.CardinalArithmeticCases.power_aleph_one_implies_not_ch
 -- convex-set-path-connected: Two points of a convex set are joined by a path inside it
 noncomputable example := @TopologyByExample.joinedIn_of_convex
 assert_standard_axioms TopologyByExample.joinedIn_of_convex
@@ -12827,6 +12849,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (Topol
 -- Case 2 of fortissimo-aleph-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) :=
     TopologyByExample.FortissimoCardinalities.alephOne_less_of_not_ch
+-- Case 1 of fortissimo-aleph-two/cardinality-c: continuum-aleph-two → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 2) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) = Cardinal.continuum) :=
+    TopologyByExample.CardinalArithmeticCases.fortissimo_continuum
+-- Case 2 of fortissimo-aleph-two/cardinality-c: ~continuum-aleph-two → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 2)) → (¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) = Cardinal.continuum)) :=
+    TopologyByExample.CardinalArithmeticCases.fortissimo_not_continuum
+-- Case 1 of fortissimo-aleph-two/cardinality-less-than-c: continuum-above-aleph-two → cardinality-less-than-c = true
+example : ((Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) < Cardinal.continuum) :=
+    TopologyByExample.CardinalArithmeticCases.fortissimo_less
+-- Case 2 of fortissimo-aleph-two/cardinality-less-than-c: ~continuum-above-aleph-two → cardinality-less-than-c = false
+example : (¬((Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum)) → (¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) < Cardinal.continuum)) :=
+    TopologyByExample.CardinalArithmeticCases.fortissimo_not_less
 -- Case 1 of franklin-rajagopalan-initial/countably-compact: tower-number-aleph-one → countably-compact = true
 example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
     TopologyByExample.FranklinRajagopalanInitial.countablyCompactSpace_of_towerNumber_eq
@@ -12875,6 +12909,12 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of left-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay
+-- Case 1 of lexicographic-integer-omega-one/cardinality-c: continuum-power-aleph-one → cardinality-c = true
+example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) :=
+    TopologyByExample.CardinalArithmeticCases.lexicographic_continuum
+-- Case 2 of lexicographic-integer-omega-one/cardinality-c: ~continuum-power-aleph-one → cardinality-c = false
+example : (¬(2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum)) :=
+    TopologyByExample.CardinalArithmeticCases.lexicographic_not_continuum
 -- Case 1 of omega-one/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOne = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.omegaOne

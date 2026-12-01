@@ -1041,3 +1041,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   source representative, its non-complete-normality and CH cardinality cases.
 - `TopologyByExample/Theorems/OrdinalCardinalities.lean`: exact aleph-one sizes
   and CH comparisons for ordinal representatives and deleted planks.
+- `TopologyByExample/Theorems/CardinalArithmeticCases.lean`: cardinal-comparison
+  hypotheses for the ordinal integer power and aleph-two Fortissimo witness,
+  including their relations to CH; no additional Lean axioms are declared.

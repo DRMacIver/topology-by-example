@@ -433,6 +433,22 @@ Lean, content validation and all 22 content tests pass. There are 202 rows.
 
 Both Checks and Pages CI passed for the published 200-row checkpoint `f04505d`.
 
+## Cardinal-arithmetic cases
+
+Three explicit comparison assumptions now cover equality of 2 to aleph-one with
+continuum, equality of continuum with aleph-two, and continuum strictly above
+aleph-two. They settle the remaining equality case for the lexicographic ordinal
+integer power and both comparisons for the aleph-two Fortissimo witness. Each
+positive and negative assumption has checked relative-consistency provenance;
+no joint consistency assertion is needed for these single-assumption cases.
+
+Independent review checked the author-hosted Friedman–Honzik preprint's abstract,
+which states Easton's realization theorem, and its application to the specified
+finite initial continuum-function assignments. CH supplies the negative cases.
+The formal consequences and incompatibilities with CH are ordinary Lean theorems
+with hypotheses, not added Lean axioms. Generated Lean, content validation and
+all 22 content tests pass. The bibliography now includes the checked preprint.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

@@ -89,7 +89,7 @@ def test_families_and_their_members(content):
      'closed-ray-omega-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-uncountable': ['cardinality-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
-     'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
+     'fortissimo-aleph-two': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'cocountable-reals': ['cardinality-c'],
      'cofinite-reals': ['cardinality-c'],
      'excluded-point-uncountable': ['cardinality-c'],
