@@ -1784,5 +1784,45 @@ against the coordinatewise compact-intersection proof. The staged space now
 has all 57 main properties settled and its staging check reports ready to
 promote. Main is still at 4621621.
 
+The real-power space has now been promoted; the modules have moved to
+`Theorems/ProductRealBaire.lean` and `Spaces/RealsContinuumPower.lean`.
+Generated checks and root imports are updated. Content validation passes.
+The clean library build, full Python suite, strict site build and refreshed
+study inventory are running; canonical integration is not yet a verified
+checkpoint, and the last recorded inventory counts above are unchanged.
+
+## Real-power inventory and next implication
+
+The refreshed inventory records 386 verified patterns among 1,082 candidates,
+106 verified named patterns, and 131 canonical minimal unresolved triples.
+Source-assisted counts are 386 patterns, 107 named patterns and 120 minimal
+unresolved triples. There are no unresolved singletons or pairs. The search
+uses one construction level without a node cap being reached, with 59,798
+evaluations and 7,820 witnesses; it is not a fixed point. Thus 696 candidate
+patterns still lack verified witnesses. The real power and its constructions
+add eleven full patterns and settle twelve triples on either frontier.
+
+The clean build passes (19,395 jobs), as do content validation, generator
+freshness and the strict site build (1,689 pages). Lint found two missing
+structure-field docstrings in the product Baire theorem; these are corrected
+and the affected rebuild and lint pass. All 708 Python tests pass, with
+one optional source-clone check skipped. The 386–1,082 certificate bundle is generated and its
+candidate and witness modules are being checked. The last fully checked
+numerical certificate remains 375–1,082.
+
+A next implication target is that completely metrizable locally connected
+spaces are locally path connected (and hence locally arc connected by the
+existing Hausdorff theorem). Fremlin, *Spaces of finite length*,
+[Lemma 3A, p. 454](https://www1.essex.ac.uk/maths/people/fremlin/n90l18.pdf),
+states the Mazurkiewicz–Moore–Menger theorem for connected locally connected
+G-delta subsets of complete metric spaces. Applying it to connected open
+neighbourhoods gives the local version. This is checked literature evidence,
+not a formalized implication. Adding that clause would refute five of the
+current 1,082 candidates, none with a verified witness. Mathlib's
+`IsPreconnected.transGen_of_iUnion` already supplies finite overlap chains
+through open covers; the remaining work is a shrinking-chain path construction
+and completeness argument. No canonical theorem has been added for it.
+Main remains clean at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

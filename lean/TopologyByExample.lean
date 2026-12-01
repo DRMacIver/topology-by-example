@@ -526,3 +526,4 @@ public import TopologyByExample.Theorems.CountableShrinkingRefinement
 
 public import TopologyByExample.Spaces.CocountableFibreProperties
 public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
+public import TopologyByExample.Spaces.RealsContinuumPower

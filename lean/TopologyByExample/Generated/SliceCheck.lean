@@ -246,6 +246,7 @@ public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
@@ -469,6 +470,7 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.ProductRealBaire
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities

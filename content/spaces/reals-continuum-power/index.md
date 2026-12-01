@@ -7,7 +7,7 @@ conditions:
   - {condition: nontrivial, status: lean, lean: instance}
 lean:
   type: TopologyByExample.RealsContinuumPower
-  module: TopologyByExample.Wip.RealsContinuumPower
+  module: TopologyByExample.Spaces.RealsContinuumPower
 forms:
   subject: the continuum power of the real line
 ---

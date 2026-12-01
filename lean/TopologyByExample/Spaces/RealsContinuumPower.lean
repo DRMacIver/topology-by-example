@@ -7,7 +7,7 @@ module
 
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import Mathlib.Analysis.Normed.Group.Uniform
-public import TopologyByExample.Wip.ProductRealBaire
+public import TopologyByExample.Theorems.ProductRealBaire
 
 /-!
 # The continuum power of the real line

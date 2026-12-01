@@ -1317,3 +1317,10 @@ to the image of a closed set gives a closed set. `Spaces/CompleteErdosInfinity.l
 uses it to construct a complete metric connected space with a dispersion point,
 proving second countability and cardinality continuum. `CompleteErdosInfinityProperties.lean`
 proves failure of sigma-compactness using the punctured space's recovery map.
+
+`Theorems/ProductRealBaire.lean` proves that arbitrary products of real lines are
+Baire by nested cylinders with compact coordinate restrictions.
+`Spaces/RealsContinuumPower.lean` proves separability of the continuum real power
+by finite interpolation, embeds the natural-number power as a closed subspace,
+and derives the separation, covering and local compactness obstructions. It
+also computes the cardinality and proves failure of pseudocompactness.

@@ -20,7 +20,9 @@ variable {ι : Type*}
 
 /-- A cylinder with compact coordinate restrictions of nonempty interior. -/
 structure Box (ι : Type*) where
+  /-- Coordinates on which the cylinder imposes a restriction. -/
   support : Finset ι
+  /-- Compact sets with nonempty interior supplying the coordinate restrictions. -/
   compact : ι → PositiveCompacts ℝ
 
 /-- The allowed values of a coordinate. -/

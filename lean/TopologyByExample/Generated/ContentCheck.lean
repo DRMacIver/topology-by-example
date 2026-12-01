@@ -233,6 +233,7 @@ public import TopologyByExample.Spaces.RealPower
 public import TopologyByExample.Spaces.RealProjectivePlane
 public import TopologyByExample.Spaces.RealRaySums
 public import TopologyByExample.Spaces.RealsCocountablePoint
+public import TopologyByExample.Spaces.RealsContinuumPower
 public import TopologyByExample.Spaces.RoyLattice
 public import TopologyByExample.Spaces.ScottArensSquare
 public import TopologyByExample.Spaces.SequentialFan
@@ -456,6 +457,7 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.ProductRealBaire
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
@@ -2069,6 +2071,8 @@ noncomputable example : TopologicalSpace (ℕ → ℝ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.RealProjectivePlane := inferInstance
 -- reals-cocountable-point
 noncomputable example : TopologicalSpace TopologyByExample.RealsCocountablePoint := inferInstance
+-- reals-continuum-power
+noncomputable example : TopologicalSpace TopologyByExample.RealsContinuumPower := inferInstance
 -- reciprocal-sequence-and-interval
 noncomputable example : TopologicalSpace (ℕ ⊕ unitInterval) := inferInstance
 -- right-order-bounded-real
@@ -13998,6 +14002,42 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Re
 -- reals-cocountable-point: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_weaklyLocallyCompactSpace
+-- reals-continuum-power: baire = true
+example : BaireSpace TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.RealsContinuumPower.baireSpace
+-- reals-continuum-power: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.RealsContinuumPower = Cardinal.continuum) :=
+    TopologyByExample.RealsContinuumPower.not_cardinalityContinuum
+-- reals-continuum-power: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_countablyMetacompactSpace
+-- reals-continuum-power: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_firstCountableTopology
+-- reals-continuum-power: locally-path-connected = true
+example : LocallyPathConnectedSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: normal = false
+example : ¬(NormalSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_normalSpace
+-- reals-continuum-power: path-connected = true
+example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_pseudocompactSpace
+-- reals-continuum-power: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.RealsContinuumPower :=
+    TopologyByExample.RealsContinuumPower.separableSpace
+-- reals-continuum-power: t2 = true
+example : T2Space TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- reals-continuum-power: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsContinuumPower) :=
+    TopologyByExample.RealsContinuumPower.not_weaklyLocallyCompactSpace
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
@@ -16790,6 +16830,12 @@ example : Nontrivial TopologyByExample.RealProjectivePlane :=
     TopologyByExample.RealProjectivePlane.nontrivial
 -- Condition nonempty of reals-cocountable-point
 example : Nonempty TopologyByExample.RealsCocountablePoint :=
+    inferInstance
+-- Condition nonempty of reals-continuum-power
+example : Nonempty TopologyByExample.RealsContinuumPower :=
+    inferInstance
+-- Condition nontrivial of reals-continuum-power
+example : Nontrivial TopologyByExample.RealsContinuumPower :=
     inferInstance
 -- Condition nonempty of roy-lattice-space
 example : Nonempty TopologyByExample.RoyLattice.Space :=
