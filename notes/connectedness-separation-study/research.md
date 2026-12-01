@@ -2149,5 +2149,31 @@ the boundary condition. The targeted warning-free build and separate standard-
 axiom audits pass. The particular convergent sequence and dispersion-space
 application remain to be constructed.
 
+## Novak integration and refreshed numerical certificate
+
+Main through `88beb94b` is merged, including the Novak construction and its
+explicitly conditional CH nonnormality theorem. Merge conflicts in imports,
+module documentation and bibliography were resolved by retaining both sets of
+additions; generated checks were regenerated from the combined content.
+The merged incremental warning-free build and content check pass.
+
+The refreshed norm-graph certificate has passed candidate coverage, all witness
+rows and the combined classification theorem in Lean. The checked numerical
+bound is now **395–1,077**. Re-enumeration after Novak leaves these counts
+unchanged, with 123 canonical and 112 source-assisted minimal unresolved triples.
+The uncapped depth-one construction search evaluates 62,221 constructions and
+retains 8,010 witnesses. The CH theorem is not used as an unconditional ZFC fact.
+
+## Convergent refinement set verified
+
+`Wip/RefinementSequence.lean` proves that in a first-countable perfect Hausdorff
+Baire space, each point is approached by a countable set omitting that point,
+with dense complement and closed union with the limit point. Sequential closure
+supplies the sequence; compactness of a convergent sequence gives closedness;
+the Baire theorem applied to the complements of its singleton terms gives
+density. The targeted warning-free build and separate standard-axiom audit pass.
+This supplies the proposed refinement set; the actual refined dispersion-space
+type and its full property profile remain to be verified.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -72,7 +72,8 @@ cocountable fibre attachment, the complete Erdős dispersion space and the
 continuum real power, followed by the Bernstein connected set from main and
 the collapsed Erdős dispersion space and the Erdős norm-graph extension. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-394–1,077; the refreshed 395-pattern certificate is being checked. The norm-graph
+395–1,077. Main through the Novak-space integration at `88beb94b` is merged;
+its ZFC results do not change the study counts. The norm-graph
 extension has all 57 main properties settled, and its clean build, lint, content
 validation, generator checks, strict site build and Python tests (708 passed,
 one skipped) pass. The collapsed
