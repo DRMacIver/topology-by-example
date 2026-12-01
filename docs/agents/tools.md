@@ -102,6 +102,24 @@ named or constructed source-supported examples. The report is exact relative to
 these supplied models and witnesses; it does not establish that the search has
 exhausted spaces or that the questions are open in the literature.
 
+## Sparse study certificates
+
+`tools/study_certificate.py --spec SPEC --output FILE.lean --json-output FILE.json`
+extracts unconditional canonical implication clauses, including induced clauses
+and condition implications, enumerates their study projections with SAT, and
+emits a chunked Lean candidate-cover certificate. All lookup tables and the proof
+tree are generated together from the same payload. Balanced lookup trees and
+small `decide +kernel` checks avoid the memory cost of a monolithic kernel check.
+Run the generated file with `lake env lean` from `lean/`.
+
+The coverage theorem assumes the encoded clauses. It does not yet prove those
+clauses from topology, certify witnesses, or classify remaining candidates.
+Outputs belong under `work/` until that integration is implemented. The current
+renderer requires nonempty variable, clause, coordinate and candidate tables;
+the pure builder also handles contradictory theories. A node limit raises an
+error rather than producing a partial certificate. Tests compare projections
+and leaf semantics with independent exhaustive enumeration on small theories.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`

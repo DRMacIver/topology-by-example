@@ -814,5 +814,25 @@ to match in this run. Connecting the encoded clauses to actual topological
 Lean declarations remains required, as do witness certification and the sparse
 publication interface. This is not yet a complete study certificate.
 
+## Reproducible certificate generation
+
+`tools/study_certificate.py` now extracts the canonical clauses and enumerates
+projected candidates directly, then generates the balanced lookup tables and
+chunked proof from that same payload. It no longer reads tables from a previous
+Lean file or relies on a saved inventory for its candidate list. The current
+run reproduces 1,206 candidates and the 6,951-node certificate. Three tests pass,
+including 80 randomized exhaustive comparisons of projections and independent
+checks of every leaf's semantics. The renderer currently requires nonempty
+tables, documented explicitly; the pure builder handles contradictory theories.
+
+The generated full-study file is being checked in Lean. The topology bridge
+should reuse the canonical generator's implication, induced-implication and
+condition-proof construction, give those proofs names, and show that the Boolean
+row obtained by deciding each property satisfies every encoded clause. This
+must be checked before describing the conditional coverage certificate as a
+topological upper-bound theorem. Main has advanced through `7f7b62a`, including
+the deleted Tychonoff corkscrew; integration is deferred until the running
+certificate check finishes.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
