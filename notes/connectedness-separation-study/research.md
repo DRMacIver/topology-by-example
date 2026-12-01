@@ -2035,5 +2035,29 @@ verifies the asserted values and complete derived row. The refreshed 394-pattern
 numerical certificate is still running, so the checked numerical bound remains
 393–1,077 until all three certificate modules finish. Main is still 161c648.
 
+## Norm-graph infrastructure for the next metric witness
+
+`Wip/HilbertNormGraph.lean` proves that coordinatewise convergence in real
+ℓ², together with convergence of norms, implies convergence in the Hilbert
+metric. Finite-coordinate truncations first establish convergence of the inner
+product with the proposed limit; the norm-square identity then gives strong
+convergence. Consequently the map taking a vector to its coordinate sequence
+and norm is a topological embedding into the product of the coordinate space
+and the real line. The module builds with `--wfail` and its key declarations
+pass standard-axiom audits.
+
+`Wip/FiniteFibreDisconnected.lean` proves that a continuous map with finite
+fibres from a T₁ space into a totally disconnected space forces the domain to
+be totally disconnected. The planned application adjoins one point to the
+norm graph of dyadic Erdős space. The graph embedding is established, but the
+adjoined-point construction, its failure of total separation and complete
+metrizability are not yet formalized or counted. One route to the last step is
+to prove that a completely metrizable embedded subspace of a metric space is
+a G-delta set, then use stability under adjoining a singleton. No such converse
+to Mathlib's G-delta completeness theorem was found in the pinned library.
+
+The 394-pattern candidate and witness certificates now pass. The combined
+classifier is running; the previous checked bound remains 393–1,077 meanwhile.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
