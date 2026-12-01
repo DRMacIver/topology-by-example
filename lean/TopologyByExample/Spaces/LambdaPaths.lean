@@ -5,9 +5,9 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.RealStoneCechSequences
-public import TopologyByExample.Wip.LambdaRemainder
-public import TopologyByExample.Wip.LambdaLargeSubspace
+public import TopologyByExample.Theorems.RealStoneCechSequences
+public import TopologyByExample.Spaces.LambdaRemainder
+public import TopologyByExample.Spaces.LambdaLargeSubspace
 public import TopologyByExample.Theorems.ArcConnectedness
 
 /-!

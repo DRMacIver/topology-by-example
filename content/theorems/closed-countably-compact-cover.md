@@ -3,6 +3,9 @@ name: Closed countably compact covers give countable metacompactness
 kind: general
 status: lean
 lean: TopologyByExample.countablyMetacompactSpace_of_closed_countablyCompact_cover
+references:
+- source: nyikos-antidiamond-draft
+  locator: p. 7, first listed basic fact
 ---
 ## Statement
 

@@ -438,3 +438,13 @@
     The original edition. The source works with completely regular Hausdorff
     spaces. Section 5.9 introduces realcompactness algebraically; Theorem 11.12
     identifies it with closed embeddability in a product of real lines.
+
+- id: nyikos-antidiamond-draft
+  kind: reference
+  authors: [Peter Nyikos]
+  title: Antidiamond and anti-PFA axioms and topological applications
+  url: https://people.math.sc.edu/nyikos/A.pdf
+  notes: >-
+    Author-hosted incomplete preliminary draft, undated. Page 7 records the
+    countable-metacompactness consequence of a countable closed cover by
+    countably compact subspaces.

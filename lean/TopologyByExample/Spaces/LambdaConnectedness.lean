@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.GillmanJerisonLambda
+public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.Disconnectedness
 

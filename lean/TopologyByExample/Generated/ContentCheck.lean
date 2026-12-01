@@ -87,6 +87,7 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.Gustin
 public import TopologyByExample.Spaces.HalfDisc
@@ -107,6 +108,22 @@ public import TopologyByExample.Spaces.KatetovSubspace
 public import TopologyByExample.Spaces.KhalimskyLine
 public import TopologyByExample.Spaces.KirchSpace
 public import TopologyByExample.Spaces.KnasterKuratowskiFan
+public import TopologyByExample.Spaces.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaCompactification
+public import TopologyByExample.Spaces.LambdaConnectedIntervals
+public import TopologyByExample.Spaces.LambdaConnectedness
+public import TopologyByExample.Spaces.LambdaCovering
+public import TopologyByExample.Spaces.LambdaLargeSubspace
+public import TopologyByExample.Spaces.LambdaLocalConnectedness
+public import TopologyByExample.Spaces.LambdaMetacompactness
+public import TopologyByExample.Spaces.LambdaNaturalGDelta
+public import TopologyByExample.Spaces.LambdaNaturalHull
+public import TopologyByExample.Spaces.LambdaPaths
+public import TopologyByExample.Spaces.LambdaProfile
+public import TopologyByExample.Spaces.LambdaPseudocompact
+public import TopologyByExample.Spaces.LambdaRemainder
+public import TopologyByExample.Spaces.LambdaRemainderDensity
+public import TopologyByExample.Spaces.LambdaRemainderDiagonal
 public import TopologyByExample.Spaces.LeftRay
 public import TopologyByExample.Spaces.LeftRayOmegaPlusOne
 public import TopologyByExample.Spaces.LexicographicHilbertCube
@@ -252,6 +269,7 @@ public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
+public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
 public import TopologyByExample.Theorems.ClosedRayTopologies
@@ -386,12 +404,14 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RealRayArcs
+public import TopologyByExample.Theorems.RealStoneCechSequences
 public import TopologyByExample.Theorems.Realcompact
 public import TopologyByExample.Theorems.RegularSigmaBasis
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
@@ -1765,6 +1785,8 @@ noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan :
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 -- gao-space
 noncomputable example : TopologicalSpace TopologyByExample.Gao.Space := inferInstance
+-- gillman-jerison-lambda
+noncomputable example : TopologicalSpace TopologyByExample.GillmanJerisonLambda := inferInstance
 -- golomb-space
 noncomputable example : TopologicalSpace TopologyByExample.GolombSpace := inferInstance
 -- gustin-sequence-space
@@ -4626,6 +4648,9 @@ assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_e
 -- ch-implies-tower-number-continuum: CH implies that the tower number equals continuum
 noncomputable example := @TopologyByExample.TowerCardinalityCases.of_ch
 assert_standard_axioms TopologyByExample.TowerCardinalityCases.of_ch
+-- closed-countably-compact-cover: Closed countably compact covers give countable metacompactness
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_closed_countablyCompact_cover
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_closed_countablyCompact_cover
 -- closed-discrete-continuum-implies-not-countable-extent: A space with a closed discrete subset of cardinality $\mathfrak{c}$ does not have countable extent
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ s : Set X, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s) :
     ¬(∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s)) :=
@@ -5408,6 +5433,9 @@ assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsin
 -- disjoint-specialization-pairs-obstruct-biconnectedness: Disjoint pairs of comparable points obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_specialization_pairs
 assert_standard_axioms TopologyByExample.not_biconnected_of_specialization_pairs
+-- disjoint-stone-cech-hulls: Disjoint closed sets have disjoint compactification hulls
+noncomputable example := @TopologyByExample.disjoint_stoneCech_hulls
+assert_standard_axioms TopologyByExample.disjoint_stoneCech_hulls
 -- dispersion-point-iff-one-or-two-in-hereditarily-connected-spaces: Dispersion points in hereditarily connected spaces
 noncomputable example := @TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
 assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
@@ -6944,6 +6972,12 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] :
     ZeroDimensionalSpace (X × Y) :=
     inferInstance
+-- pseudocompact-countably-paracompact-countably-compact: A countable compactness consequence of pseudocompactness
+noncomputable example := @TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
+assert_standard_axioms TopologyByExample.countablyCompactSpace_of_pseudocompact_of_countablyParacompact
+-- pseudocompact-locally-finite-open: Locally finite open families in pseudocompact spaces
+noncomputable example := @TopologyByExample.finite_nonempty_locallyFinite_open
+assert_standard_axioms TopologyByExample.finite_nonempty_locallyFinite_open
 -- r0-t0-implies-t1: R₀ T₀ spaces are T₁
 example (X : Type u) [TopologicalSpace X] [R0Space X] [T0Space X] :
     T1Space X :=
@@ -11549,6 +11583,42 @@ example : T0Space TopologyByExample.Gao.Space :=
 -- gao-space: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space :=
     inferInstance
+-- gillman-jerison-lambda: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.GillmanJerisonLambda = Cardinal.continuum) :=
+    TopologyByExample.GillmanJerisonLambda.not_cardinalityContinuum
+-- gillman-jerison-lambda: connected = true
+example : PreconnectedSpace TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.GillmanJerisonLambda) :=
+    TopologyByExample.GillmanJerisonLambda.not_countablyParacompactSpace
+-- gillman-jerison-lambda: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.GillmanJerisonLambda) :=
+    TopologyByExample.GillmanJerisonLambda.not_firstCountableTopology
+-- gillman-jerison-lambda: locally-compact = true
+example : LocallyCompactSpace TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.GillmanJerisonLambda) :=
+    TopologyByExample.GillmanJerisonLambda.not_locallyConnectedSpace
+-- gillman-jerison-lambda: path-connected = false
+example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.GillmanJerisonLambda) :=
+    TopologyByExample.GillmanJerisonLambda.not_pathPreconnectedSpace
+-- gillman-jerison-lambda: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: t2 = true
+example : T2Space TopologyByExample.GillmanJerisonLambda :=
+    inferInstance
+-- gillman-jerison-lambda: totally-path-disconnected = false
+example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.GillmanJerisonLambda) :=
+    TopologyByExample.GillmanJerisonLambda.not_totallyPathDisconnectedSpace
 -- golomb-space: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.GolombSpace) :=
     TopologyByExample.GolombSpace.not_biconnected
@@ -14911,6 +14981,45 @@ assert_standard_axioms TopologyByExample.Gao.label_eq_endpoints
 -- Result gao-space/noncontractibility: Noncontractibility
 noncomputable example := @TopologyByExample.Gao.not_contractibleSpace
 assert_standard_axioms TopologyByExample.Gao.not_contractibleSpace
+-- Result gillman-jerison-lambda/bounded-extension: Bounded extension from the naturals
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.exists_natural_bounded_extension
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.exists_natural_bounded_extension
+-- Result gillman-jerison-lambda/closed-naturals: The closed discrete natural-number subspace
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.isClosedEmbedding_natural
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.isClosedEmbedding_natural
+-- Result gillman-jerison-lambda/compactification: The Stone–Čech compactification
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.compactificationHomeomorph
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.compactificationHomeomorph
+-- Result gillman-jerison-lambda/compactification-inclusion: Compatibility with the ambient inclusion
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.compactificationHomeomorph_unit
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.compactificationHomeomorph_unit
+-- Result gillman-jerison-lambda/interval-extension: Interval-valued extension from the naturals
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.exists_natural_interval_extension
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.exists_natural_interval_extension
+-- Result gillman-jerison-lambda/natural-gdelta: The natural numbers form a $G_\delta$
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.isGδ_range_natural
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.isGδ_range_natural
+-- Result gillman-jerison-lambda/natural-hull: The natural-number hull
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.naturalHullHomeomorph
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.naturalHullHomeomorph
+-- Result gillman-jerison-lambda/natural-not-zero-set: The naturals are not a zero-set
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.not_zeroSet_range_natural
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.not_zeroSet_range_natural
+-- Result gillman-jerison-lambda/remainder-countable-compactness: Countable compactness of the retained remainder
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.isCountablyCompact_remainder
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.isCountablyCompact_remainder
+-- Result gillman-jerison-lambda/remainder-density: Density of the retained remainder
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.closure_remainder_image
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.closure_remainder_image
+-- Result gillman-jerison-lambda/remainder-zero-set: The remainder is a zero-set
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.exists_remainder_zeroSet
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.exists_remainder_zeroSet
+-- Result gillman-jerison-lambda/retained-beta-n: A retained copy of βℕ
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.isClosedEmbedding_retainedNaturals
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.isClosedEmbedding_retainedNaturals
+-- Result gillman-jerison-lambda/unbounded-extension-obstruction: An unextendible natural-number function
+noncomputable example := @TopologyByExample.GillmanJerisonLambda.not_exists_natural_unbounded_extension
+assert_standard_axioms TopologyByExample.GillmanJerisonLambda.not_exists_natural_unbounded_extension
 -- Result golomb-space/multiples-in-closure: The closure of a progression contains the multiples of its modulus
 noncomputable example := @TopologyByExample.GolombSpace.mem_closure_prog_of_dvd
 assert_standard_axioms TopologyByExample.GolombSpace.mem_closure_prog_of_dvd
@@ -15786,6 +15895,9 @@ example : Nonempty TopologyByExample.Gao.Space :=
     inferInstance
 -- Condition nontrivial of gao-space
 example : Nontrivial TopologyByExample.Gao.Space :=
+    inferInstance
+-- Condition nonempty of gillman-jerison-lambda
+example : Nonempty TopologyByExample.GillmanJerisonLambda :=
     inferInstance
 -- Condition nonempty of golomb-space
 example : Nonempty TopologyByExample.GolombSpace :=

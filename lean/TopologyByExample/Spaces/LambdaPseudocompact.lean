@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Theorems.Realcompact
 public import Mathlib.Topology.Algebra.Module.Cardinality
 public import Mathlib.Topology.Sequences

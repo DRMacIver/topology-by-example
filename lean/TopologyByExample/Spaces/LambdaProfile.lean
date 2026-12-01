@@ -5,12 +5,12 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaCompactification
-public import TopologyByExample.Wip.LambdaCovering
-public import TopologyByExample.Wip.LambdaConnectedness
-public import TopologyByExample.Wip.LambdaPaths
-public import TopologyByExample.Wip.LambdaLocalConnectedness
-public import TopologyByExample.Wip.LambdaMetacompactness
+public import TopologyByExample.Spaces.LambdaCompactification
+public import TopologyByExample.Spaces.LambdaCovering
+public import TopologyByExample.Spaces.LambdaConnectedness
+public import TopologyByExample.Spaces.LambdaPaths
+public import TopologyByExample.Spaces.LambdaLocalConnectedness
+public import TopologyByExample.Spaces.LambdaMetacompactness
 
 /-!
 # The complete property profile of Gillman–Jerison's Λ

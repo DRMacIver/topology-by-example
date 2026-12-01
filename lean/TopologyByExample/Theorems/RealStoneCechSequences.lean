@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaCompactHulls
 public import Mathlib.Topology.Sequences
 
 /-!

@@ -417,3 +417,4 @@ public import TopologyByExample.Spaces.MisraProperties
 public import TopologyByExample.Spaces.MisraLimitMetacompactness
 public import TopologyByExample.Spaces.MisraSparseLimit
 public import TopologyByExample.Spaces.MisraEnumeratedLimit
+public import TopologyByExample.Spaces.LambdaProfile

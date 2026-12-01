@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaRemainder
+public import TopologyByExample.Spaces.LambdaRemainder
 
 /-!
 # Density of the retained remainder

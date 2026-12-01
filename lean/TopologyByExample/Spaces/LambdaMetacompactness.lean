@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaRemainderDiagonal
-public import TopologyByExample.Wip.ClosedCountablyCompactCover
+public import TopologyByExample.Spaces.LambdaRemainderDiagonal
+public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 
 /-!
 # Countable metacompactness of Λ

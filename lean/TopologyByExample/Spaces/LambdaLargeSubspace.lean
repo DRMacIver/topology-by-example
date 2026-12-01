@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaNaturalHull
-public import TopologyByExample.Wip.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaNaturalHull
+public import TopologyByExample.Spaces.LambdaCompactHulls
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Spaces.StoneCechNaturals
 

@@ -148,3 +148,9 @@ The staged Λ entry now has 13 result pages covering the compactification, natur
 6. Prepare database records and result pages, run the real generated checks on a scratch copy, review the exposition separately, promote the modules, and run all full integration gates and rendered-link checks. No merge, push or deployment is authorized.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+
+## Completed Λ integration
+
+Gillman–Jerison’s Λ is integrated in the task worktree with all 57 main properties settled from 12 direct values, 13 result pages and four supporting theorem pages. Its signature differs from all 222 preceding spaces under CH and under its negation. Twenty Lean modules were promoted. The separate exposition audit passed. The clean warning-free Lean build, full lint, content validation, both generator checks, all 658 Python tests and strict site build passed. The site has 1,597 pages; all 515 local links across the new space and four theorem pages resolve, including 30 Lean proof links. The database has 223 spaces and 820 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed.
+
+The bibliography now cites Nyikos’s author-hosted preliminary draft for the closed-cover observation. Historical staged paths and pending steps above describe earlier checkpoints. The full 34-space/family and 27-theorem-package objective remains active.

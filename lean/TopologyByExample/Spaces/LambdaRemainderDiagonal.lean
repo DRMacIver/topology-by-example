@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaCompactHulls
-public import TopologyByExample.Wip.LambdaRemainder
+public import TopologyByExample.Spaces.LambdaCompactHulls
+public import TopologyByExample.Spaces.LambdaRemainder
 
 /-!
 # Diagonal neighbourhoods of the natural-number hull

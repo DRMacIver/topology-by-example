@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaConnectedIntervals
-public import TopologyByExample.Wip.LambdaRemainderDensity
+public import TopologyByExample.Spaces.LambdaConnectedIntervals
+public import TopologyByExample.Spaces.LambdaRemainderDensity
 public import Mathlib.Topology.Connected.LocallyConnected
 
 /-!

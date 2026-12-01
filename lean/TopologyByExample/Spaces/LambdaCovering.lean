@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.PseudocompactCovers
-public import TopologyByExample.Wip.LambdaPseudocompact
+public import TopologyByExample.Theorems.PseudocompactCovers
+public import TopologyByExample.Spaces.LambdaPseudocompact
 
 /-!
 # The countable paracompactness obstruction for Λ

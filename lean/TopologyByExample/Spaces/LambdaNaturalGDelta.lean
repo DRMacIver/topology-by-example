@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LambdaNaturalHull
-public import TopologyByExample.Wip.LambdaPseudocompact
+public import TopologyByExample.Spaces.LambdaNaturalHull
+public import TopologyByExample.Spaces.LambdaPseudocompact
 public import Mathlib.Topology.Separation.GDelta
 
 /-!
