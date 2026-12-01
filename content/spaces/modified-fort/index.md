@@ -23,8 +23,7 @@ point and all but finitely many points of $N$, and then so does the union; an in
 open sets either lies in $N$ or contains a new point, and then both sets contain a new point, so
 each misses only finitely many points of $N$, and so does the intersection.
 
-Here $N = \mathbb{R}$, the real line as a set. The proofs on this page use only that $N$ is
-uncountable, so everything established here holds equally for the modified Fort space on any
+Here $N = \mathbb{R}$, the real line as a set. The conclusions in the description below hold for every
 uncountable set $N$.
 
 ## Description

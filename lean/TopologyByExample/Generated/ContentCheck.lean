@@ -215,6 +215,7 @@ public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
+public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -9377,6 +9378,9 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.ClosedTop
 -- closed-topologists-sine-curve: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosedTopologistsSineCurve) :=
     TopologyByExample.ClosedTopologistsSineCurve.not_totallyPathDisconnectedSpace
+-- cocountable-reals: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.withTopology_real
 -- cofinite-left-ray-omega-one: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.CofiniteLeftRayOmegaOne) :=
     TopologyByExample.CofiniteLeftRayOmegaOne.not_extremallyDisconnected
@@ -9404,6 +9408,9 @@ example : T1Space TopologyByExample.CofiniteLeftRayOmegaOne :=
 -- cofinite-left-ray-omega-one: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.CofiniteLeftRayOmegaOne :=
     TopologyByExample.CofiniteLeftRayOmegaOne.weaklyLocallyCompactSpace
+-- cofinite-reals: cardinality-c = true
+example : Cardinal.mk (CofiniteTopology ℝ) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.withTopology_real
 -- comb-space: compact = true
 example : CompactSpace TopologyByExample.CombSpace :=
     TopologyByExample.CombSpace.instCompactSpace
@@ -9416,6 +9423,9 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.CombSpace :=
 -- comb-space: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.CombSpace :=
     ⟨TopologyByExample.CombSpace.joined⟩
+-- compact-complement: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompactComplement = Cardinal.continuum :=
+    Cardinal.mk_real
 -- compact-complement: compact = true
 example : CompactSpace TopologyByExample.CompactComplement :=
     TopologyByExample.CompactComplement.instCompactSpace
@@ -9536,6 +9546,9 @@ example : TopologyByExample.AnticompactSpace TopologyByExample.CountableCompleme
 -- countable-complement-extension: baire = true
 example : BaireSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.baireSpace
+-- countable-complement-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CountableComplementExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- countable-complement-extension: connected = true
 example : PreconnectedSpace TopologyByExample.CountableComplementExtension :=
     TopologyByExample.CountableComplementExtension.preconnectedSpace
@@ -9725,6 +9738,9 @@ example : ¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetR
 -- discrete-power-set-reals: cardinality-less-than-c = false
 example : ¬(Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.PowerSetReals < Cardinal.continuum) :=
     TopologyByExample.DiscreteSourceCardinalities.powerSetReals_not_less
+-- discrete-rational-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DiscreteRationalExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- discrete-rational-extension: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.DiscreteRationalExtension :=
     TopologyByExample.DiscreteRationalExtension.isCompletelyMetrizableSpace
@@ -9818,6 +9834,9 @@ example : T2Space TopologyByExample.DoubleOriginPlane :=
 -- double-origin-plane: urysohn = false
 example : ¬(T25Space TopologyByExample.DoubleOriginPlane) :=
     TopologyByExample.DoubleOriginPlane.not_t25Space
+-- either-or: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ) ⊕ Bool) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.sum_bool (TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real)
 -- empty-space: second-category = false
 example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
     TopologyByExample.EmptySpace.not_not_isMeagre_univ
@@ -9857,6 +9876,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.EverywhereDoubledLin
 -- everywhere-doubled-line: t1 = true
 example : T1Space TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.t1Space
+-- excluded-point-uncountable: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.OpenExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
 -- extended-topologists-sine-curve: compact = true
 example : CompactSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.instCompactSpace
@@ -9869,6 +9891,9 @@ example : ¬(LocallyConnectedSpace TopologyByExample.ExtendedTopologistsSineCurv
 -- extended-topologists-sine-curve: path-connected = true
 example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ExtendedTopologistsSineCurve :=
     TopologyByExample.ExtendedTopologistsSineCurve.pathPreconnectedSpace
+-- fort-uncountable: cardinality-c = true
+example : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
 -- fortissimo-sierpinski: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.FortissimoSierpinski.almostDiscreteSpace
@@ -10070,6 +10095,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.HalfDisc :=
 -- half-disc: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.HalfDisc :=
     TopologyByExample.HalfDisc.submetrizableSpace
+-- half-open-interval: cardinality-c = true
+example : Cardinal.mk (Set.Ico (0 : ℝ) 1) = Cardinal.continuum :=
+    Cardinal.mk_Ico_real (by norm_num)
 -- half-open-interval: compact = false
 example : ¬(CompactSpace (Set.Ico (0 : ℝ) 1)) :=
     TopologyByExample.HalfOpenInterval.not_compactSpace
@@ -10103,6 +10131,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HawaiianEarr
 -- indiscrete-irrational-extension: baire = true
 example : BaireSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.baireSpace
+-- indiscrete-irrational-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.IndiscreteIrrationalExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- indiscrete-irrational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.preconnectedSpace
@@ -10151,6 +10182,9 @@ example : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (W
 -- indiscrete-pair-open-extension: countable = true
 example : Countable (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
     TopologyByExample.CardinalitySpaceCoverage.openExtensionPair_countable
+-- indiscrete-rational-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.IndiscreteRationalExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- indiscrete-rational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.IndiscreteRationalExtension :=
     TopologyByExample.IndiscreteRationalExtension.preconnectedSpace
@@ -10334,6 +10368,9 @@ example : TotallySeparatedSpace TopologyByExample.IrregularLattice :=
 -- k-topology: baire = true
 example : BaireSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.baireSpace
+-- k-topology: cardinality-c = true
+example : Cardinal.mk TopologyByExample.KTopology = Cardinal.continuum :=
+    Cardinal.mk_real
 -- k-topology: connected = true
 example : PreconnectedSpace TopologyByExample.KTopology :=
     TopologyByExample.KTopology.preconnectedSpace
@@ -10607,6 +10644,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MetricFan) :=
 -- michael-line: baire = true
 example : BaireSpace TopologyByExample.MichaelLine :=
     TopologyByExample.MichaelLine.instBaireSpace
+-- michael-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.MichaelLine = Cardinal.continuum :=
+    Cardinal.mk_real
 -- michael-line: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.MichaelLine :=
     TopologyByExample.MichaelLine.instCompletelyNormalSpace
@@ -10643,6 +10683,9 @@ example : ¬(TopologyByExample.CountablyParacompactSpace (TopologyByExample.Mich
 -- michael-line-times-irrationals: normal = false
 example : ¬(NormalSpace (TopologyByExample.MichaelLine × (ℕ → ℕ))) :=
     TopologyByExample.MichaelLineTimesIrrationals.not_normalSpace
+-- modified-fort: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.ModifiedFort ℝ) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.sum_bool Cardinal.mk_real
 -- modified-fort: compact = true
 example : CompactSpace (TopologyByExample.ModifiedFort ℝ) :=
     TopologyByExample.ModifiedFort.compactSpace
@@ -10979,6 +11022,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.OpenLongRay :=
 -- overlapping-interval: baire = true
 example : BaireSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instBaireSpace
+-- overlapping-interval: cardinality-c = true
+example : Cardinal.mk TopologyByExample.OverlappingInterval = Cardinal.continuum :=
+    Cardinal.mk_Icc_real (by norm_num)
 -- overlapping-interval: compact = true
 example : CompactSpace TopologyByExample.OverlappingInterval :=
     TopologyByExample.OverlappingInterval.instCompactSpace
@@ -11003,12 +11049,21 @@ example : T0Space TopologyByExample.OverlappingInterval :=
 -- overlapping-interval: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.OverlappingInterval) :=
     TopologyByExample.OverlappingInterval.not_ultraconnectedSpace
+-- particular-point-uncountable: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.ClosedExtension (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- plane: cardinality-c = true
+example : Cardinal.mk (ℝ × ℝ) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.real_plane
 -- point-plus-indiscrete-pair: countable = true
 example : Countable (Unit ⊕ WithTopology Bool ⊤) :=
     inferInstance
 -- pointed-irrational-extension: baire = true
 example : BaireSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.baireSpace
+-- pointed-irrational-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.PointedIrrationalExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- pointed-irrational-extension: connected = true
 example : PreconnectedSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.preconnectedSpace
@@ -11033,6 +11088,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.PointedIrration
 -- pointed-irrational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.totallyPathDisconnectedSpace
+-- pointed-rational-extension: cardinality-c = true
+example : Cardinal.mk TopologyByExample.PointedRationalExtension = Cardinal.continuum :=
+    Cardinal.mk_real
 -- pointed-rational-extension: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.PointedRationalExtension, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.PointedRationalExtension.exists_closed_discrete_continuum_le
@@ -11087,6 +11145,9 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.PosetTwoZeros :=
 -- post-office-metric: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.PostOfficeMetric :=
     TopologyByExample.PostOfficeMetric.instAlmostDiscreteSpace
+-- post-office-metric: cardinality-c = true
+example : Cardinal.mk TopologyByExample.PostOfficeMetric = Cardinal.continuum :=
+    Cardinal.mk_complex
 -- post-office-metric: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.PostOfficeMetric, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.PostOfficeMetric.exists_closed_discrete_continuum_le
@@ -11174,6 +11235,9 @@ example : ¬(TotallySeparatedSpace TopologyByExample.PuncturedKnasterKuratowskiF
 -- radial-interval: baire = true
 example : BaireSpace TopologyByExample.RadialInterval :=
     inferInstance
+-- radial-interval: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RadialInterval = Cardinal.continuum :=
+    Cardinal.mk_complex
 -- radial-interval: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RadialInterval, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RadialInterval.exists_closed_discrete_continuum_le
@@ -11195,6 +11259,9 @@ example : PerfectlyNormalSpace TopologyByExample.RadialInterval :=
 -- radial-interval: t1 = true
 example : T1Space TopologyByExample.RadialInterval :=
     inferInstance
+-- radial-metric: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RadialMetric = Cardinal.continuum :=
+    Cardinal.mk_complex
 -- radial-metric: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RadialMetric, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RadialMetric.exists_closed_discrete_continuum_le
@@ -11213,6 +11280,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RadialMetric) :=
 -- radial-plane: baire = true
 example : BaireSpace TopologyByExample.RadialPlane :=
     TopologyByExample.RadialPlane.baireSpace
+-- radial-plane: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RadialPlane = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.real_plane
 -- radial-plane: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RadialPlane, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RadialPlane.exists_closed_discrete_continuum_le
@@ -11237,6 +11307,9 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.RadialPlane :=
 -- radial-plane: submetrizable = true
 example : TopologyByExample.SubmetrizableSpace TopologyByExample.RadialPlane :=
     TopologyByExample.RadialPlane.submetrizableSpace
+-- rational-extension-plane: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RationalExtensionPlane = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.real_plane
 -- rational-extension-plane: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RationalExtensionPlane, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RationalExtensionPlane.exists_closed_discrete_continuum_le
@@ -11324,6 +11397,9 @@ example : TopologyByExample.ArcConnectedSpace ℝ :=
 -- real-line: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace ℝ) :=
     TopologyByExample.DispersionExamples.real_not_biconnected
+-- real-line: cardinality-c = true
+example : Cardinal.mk ℝ = Cardinal.continuum :=
+    Cardinal.mk_real
 -- real-line: compact = false
 example : ¬(CompactSpace ℝ) :=
     TopologyByExample.RealLine.not_compactSpace
@@ -11360,6 +11436,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.RealProjecti
 -- reals-cocountable-point: baire = true
 example : BaireSpace TopologyByExample.RealsCocountablePoint :=
     TopologyByExample.RealsCocountablePoint.baireSpace
+-- reals-cocountable-point: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RealsCocountablePoint = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.option Cardinal.mk_real
 -- reals-cocountable-point: countably-paracompact = false
 example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_countablyParacompactSpace
@@ -11408,6 +11487,9 @@ example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepres
 -- right-order-rational-unit-interval: countable = true
 example : Countable (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
     TopologyByExample.RightOrderSourceRepresentatives.rational_interval_countable
+-- right-order-reals: cardinality-c = true
+example : Cardinal.mk (Topology.WithUpper ℝ) = Cardinal.continuum :=
+    Cardinal.mk_real
 -- right-order-reals: countable = false
 example : ¬(Countable (Topology.WithUpper ℝ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderReals_not_countable
@@ -11531,6 +11613,9 @@ example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Fil
 -- sorgenfrey-line: baire = true
 example : BaireSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.baireSpace
+-- sorgenfrey-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.SorgenfreyLine = Cardinal.continuum :=
+    Cardinal.mk_real
 -- sorgenfrey-line: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.instCompletelyNormalSpace
@@ -11561,6 +11646,9 @@ example : ZeroDimensionalSpace TopologyByExample.SorgenfreyLine :=
 -- sorgenfrey-plane: baire = true
 example : BaireSpace (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) :=
     TopologyByExample.SorgenfreyLine.baireSpace_prod
+-- sorgenfrey-plane: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.real_plane
 -- sorgenfrey-plane: closed-discrete-continuum = true
 example : ∃ s : Set (TopologyByExample.SorgenfreyLine × TopologyByExample.SorgenfreyLine), IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.SorgenfreyLine.exists_closed_discrete_continuum_le_prod
@@ -11780,6 +11868,9 @@ example : TopologyByExample.ArcConnectedSpace unitInterval :=
 -- unit-interval: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace unitInterval) :=
     TopologyByExample.DispersionExamples.unitInterval_not_biconnected
+-- unit-interval: cardinality-c = true
+example : Cardinal.mk unitInterval = Cardinal.continuum :=
+    Cardinal.mk_Icc_real (by norm_num)
 -- unit-interval: compact = true
 example : CompactSpace unitInterval :=
     TopologyByExample.UnitInterval.compactSpace

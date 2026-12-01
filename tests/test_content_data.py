@@ -83,7 +83,13 @@ def test_families_and_their_members(content):
                                                       "right-order-omega-plus-one-plus-reverse-omega"]}
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
-    expected_direct = {'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c',
+    expected_direct = {
+     'cocountable-reals': ['cardinality-c'],
+     'cofinite-reals': ['cardinality-c'],
+     'excluded-point-uncountable': ['cardinality-c'],
+     'fort-uncountable': ['cardinality-c'],
+     'particular-point-uncountable': ['cardinality-c'],
+     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c',
                                            'cardinality-c',
                                            'cardinality-less-than-c'],
      'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
@@ -97,9 +103,15 @@ def test_families_and_their_members(content):
      'right-order-bounded-real': ['countable'],
      'right-order-omega-plus-one-plus-reverse-omega': ['countable'],
      'right-order-rational-unit-interval': ['countable'],
-     'right-order-reals': ['countable'],
+     'right-order-reals': ['cardinality-c', 'countable'],
      'right-order-unit-interval': ['cardinality-c']}
-    expected_witness = {'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
+    expected_witness = {
+     'cocountable-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'fort-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c', 'countable', 'countable-chain-condition', 'separable'],
+     'particular-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'discrete-ordinal-limit-successors': ['cardinality-at-most-2-to-c'],
      'discrete-power-set-reals': ['cardinality-at-most-2-to-c',
                                   'cardinality-c',
                                   'cardinality-less-than-c'],
@@ -169,7 +181,7 @@ def test_families_and_their_members(content):
                                             'sequentially-compact',
                                             'sequentially-discrete',
                                             't1'],
-     'right-order-reals': ['alexandrov',
+     'right-order-reals': ['cardinality-c', 'cardinality-less-than-c', 'alexandrov',
                            'almost-discrete',
                            'anticompact',
                            'countable',

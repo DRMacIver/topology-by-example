@@ -160,6 +160,17 @@ The published countability checkpoint is 4e0b4a8: all 639 tests, clean Lean buil
 lint, generators, content validation and strict site build passed locally. Pages
 and Checks CI both passed.
 
+## Real-sized representatives
+
+Thirty independently reviewed cardinality records now establish continuum
+cardinality for real lines, planes, intervals and finite point adjunctions.
+Together with existing implications they settle 75 previously missing cells:
+30 continuum equalities, 30 failures of strict inequality below the continuum,
+and 15 upper bounds by two to the continuum. Generated Lean and content checks
+pass. Family-member facts refer to the specified witnesses. The fortissimo
+record remains staged until its real, aleph-one and aleph-two source
+representatives are separated.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

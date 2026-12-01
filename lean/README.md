@@ -916,3 +916,6 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).
+
+- `TopologyByExample/Theorems/RealCardinalities.lean`: continuum cardinality of real
+  lines and planes with different topologies, and finite point adjunctions.
