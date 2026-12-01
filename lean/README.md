@@ -1126,3 +1126,8 @@ arc connectedness of indiscrete locally arc-connected spaces.
   a power set of real numbers indexing its origins.
 
 `Theorems/PathDispersion.lean` proves the specialization dichotomy at a dispersion point in a path-connected space.
+- `TopologyByExample/Theorems/OpenRefinementMetacompact.lean` and
+  `MichaelProductMetacompact.lean`: refining an open metacompact part, with
+  the Michael line times the Baire space as an application.
+- `TopologyByExample/Theorems/KatetovMetacompact.lean`: countable
+  metacompactness of the Katětov subspace for any free ultrafilter parameter.
