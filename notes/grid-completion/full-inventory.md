@@ -349,6 +349,15 @@ The three-point-chain values are explicitly witness-specific. Independent review
 generated Lean, content validation and all 22 content tests pass; the snapshot
 updates reflect the new witness-specific deductions.
 
+## Dense traces and cardinal bounds
+
+Connected Euclidean open intervals remain connected in the four rational and
+irrational dense-trace extensions. Two disjoint open rays therefore rule out
+biconnectedness and dispersion points in all four spaces. Seven further direct
+cardinality proofs cover the two unit squares and five retopologized ordinal or
+real carriers. Independent review, generated Lean, content validation and all
+22 content tests pass. Ordinal family values are stated for their witnesses.
+
 ## Active parcels
 
 - Lexicographic Hilbert cube: integrated.

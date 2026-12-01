@@ -84,6 +84,7 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
+     'closed-ray-omega-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-uncountable': ['cardinality-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
@@ -106,10 +107,12 @@ def test_families_and_their_members(content):
      'right-order-bounded-real': ['countable'],
      'right-order-omega-plus-one-plus-reverse-omega': ['countable'],
      'right-order-rational-unit-interval': ['countable'],
+     'right-order-omega-one': ['cardinality-at-most-2-to-c'],
      'right-order-reals': ['cardinality-c', 'countable'],
      'right-order-reverse-well-ordered': ['biconnected', 'has-dispersion-point'],
      'right-order-unit-interval': ['cardinality-c']}
     expected_witness = {
+     'closed-ray-omega-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-aleph-one': ['cardinality-at-most-2-to-c'],
      'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
@@ -188,6 +191,7 @@ def test_families_and_their_members(content):
                                             'sequentially-compact',
                                             'sequentially-discrete',
                                             't1'],
+     'right-order-omega-one': ['cardinality-at-most-2-to-c'],
      'right-order-reals': ['biconnected', 'has-dispersion-point', 'cardinality-c', 'cardinality-less-than-c', 'alexandrov',
                            'almost-discrete',
                            'anticompact',

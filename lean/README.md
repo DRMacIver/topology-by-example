@@ -996,3 +996,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   for cofinite, cocountable and free-ultrafilter topologies.
 - `TopologyByExample/Theorems/OnePointDispersion.lean`: dispersion at infinity in a
   connected one-point compactification of a totally disconnected space.
+- `TopologyByExample/Theorems/CardinalityBoundCoverage.lean`: cardinal bounds for
+  retopologized real and ordinal carriers and exact cardinalities of two squares.
+- `TopologyByExample/Theorems/DenseTraceBiconnected.lean`: connected open intervals
+  in dense-trace refinements of the real line, obstructing biconnectedness.

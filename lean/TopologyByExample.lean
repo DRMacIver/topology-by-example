@@ -280,3 +280,5 @@ public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.OnePointDispersion
+public import TopologyByExample.Theorems.CardinalityBoundCoverage
+public import TopologyByExample.Theorems.DenseTraceBiconnected

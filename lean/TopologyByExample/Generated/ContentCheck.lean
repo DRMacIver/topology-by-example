@@ -172,6 +172,7 @@ public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
@@ -200,6 +201,7 @@ public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DensePointMetacompact
+public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
@@ -4816,6 +4818,9 @@ assert_standard_axioms TopologyByExample.pathPreconnectedSpace_of_forall_special
 -- dense-subspace-extremally-disconnected: A dense subspace of an extremally disconnected space is extremally disconnected
 noncomputable example := @TopologyByExample.ExtremallyDisconnected.of_dense
 assert_standard_axioms TopologyByExample.ExtremallyDisconnected.of_dense
+-- dense-traces-preserve-connected-open-intervals: Connected open intervals in refinements of the Euclidean topology
+noncomputable example := @TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
+assert_standard_axioms TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
 -- diagonal-pseudo-intersection: A countable directed almost decreasing family of infinite subsets of ℕ has an infinite pseudo-intersection
 noncomputable example := @TopologyByExample.exists_infinite_forall_almostSubset
 assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
@@ -9462,6 +9467,9 @@ example : TopologyByExample.SemiregularSpace TopologyByExample.AlexandroffPlank 
 -- alexandroff-plank: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_totallyPathDisconnectedSpace
+-- alexandroff-square: cardinality-c = true
+example : Cardinal.mk TopologyByExample.AlexandroffSquare = Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.alexandroffSquare
 -- alexandroff-square: compact = true
 example : CompactSpace TopologyByExample.AlexandroffSquare :=
     TopologyByExample.AlexandroffSquare.compactSpace
@@ -9696,6 +9704,9 @@ example : ¬(TopologyByExample.PathPreconnectedSpace (OnePoint TopologyByExample
 -- closed-long-ray: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.LongRay)) :=
     TopologyByExample.ClosedLongRay.not_sequentialSpace
+-- closed-ray-omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk (Topology.WithUpperSet TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.closedRayOmegaOne
 -- closed-topologists-sine-curve: compact = true
 example : CompactSpace TopologyByExample.ClosedTopologistsSineCurve :=
     TopologyByExample.ClosedTopologistsSineCurve.instCompactSpace
@@ -9717,6 +9728,9 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Cl
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
+-- cofinite-left-ray-omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CofiniteLeftRayOmegaOne ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.cofiniteLeftRay
 -- cofinite-left-ray-omega-one: extremally-disconnected = false
 example : ¬(ExtremallyDisconnected TopologyByExample.CofiniteLeftRayOmegaOne) :=
     TopologyByExample.CofiniteLeftRayOmegaOne.not_extremallyDisconnected
@@ -10497,6 +10511,9 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.HawaiianEarr
 -- indiscrete-irrational-extension: baire = true
 example : BaireSpace TopologyByExample.IndiscreteIrrationalExtension :=
     TopologyByExample.IndiscreteIrrationalExtension.baireSpace
+-- indiscrete-irrational-extension: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.IndiscreteIrrationalExtension) :=
+    TopologyByExample.RealExtension.DenseTrace.not_biconnected TopologyByExample.IndiscreteIrrationalExtension.denseTrace
 -- indiscrete-irrational-extension: cardinality-c = true
 example : Cardinal.mk TopologyByExample.IndiscreteIrrationalExtension = Cardinal.continuum :=
     Cardinal.mk_real
@@ -10548,6 +10565,9 @@ example : TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension (W
 -- indiscrete-pair-open-extension: countable = true
 example : Countable (TopologyByExample.OpenExtension (WithTopology Bool ⊤)) :=
     TopologyByExample.CardinalitySpaceCoverage.openExtensionPair_countable
+-- indiscrete-rational-extension: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.IndiscreteRationalExtension) :=
+    TopologyByExample.RealExtension.DenseTrace.not_biconnected TopologyByExample.IndiscreteRationalExtension.denseTrace
 -- indiscrete-rational-extension: cardinality-c = true
 example : Cardinal.mk TopologyByExample.IndiscreteRationalExtension = Cardinal.continuum :=
     Cardinal.mk_real
@@ -10671,6 +10691,9 @@ example : TopologyByExample.UltraconnectedSpace TopologyByExample.IntegerBroom :
 -- interlocking-interval: alexandrov = true
 example : AlexandrovDiscrete TopologyByExample.InterlockingInterval :=
     TopologyByExample.InterlockingInterval.instAlexandrovDiscrete
+-- interlocking-interval: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.InterlockingInterval ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.interlockingInterval
 -- interlocking-interval: countable = false
 example : ¬(Countable TopologyByExample.InterlockingInterval) :=
     TopologyByExample.CardinalitySpaceCoverage.interlocking_not_countable
@@ -10875,6 +10898,9 @@ example : ¬(SigmaCompactSpace TopologyByExample.KnasterKuratowskiFan) :=
 -- knaster-kuratowski-fan: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.KnasterKuratowskiFan :=
     TopologyByExample.KnasterKuratowskiFan.totallyPathDisconnectedSpace
+-- left-ray-omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.LeftRay ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.leftRay
 -- left-ray-omega-one: completely-normal = true
 example : CompletelyNormalSpace TopologyByExample.LeftRay :=
     TopologyByExample.LeftRay.instCompletelyNormalSpace
@@ -10932,6 +10958,9 @@ example : LocallyConnectedSpace TopologyByExample.LexicographicHilbertCube :=
 -- lexicographic-hilbert-cube: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LexicographicHilbertCube :=
     TopologyByExample.LexicographicHilbertCube.instTotallyPathDisconnectedSpace
+-- lexicographic-square: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LexicographicSquare = Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.lexicographicSquare
 -- lexicographic-square: complete-linearly-orderable = true
 example : ∃ o : CompleteLinearOrder TopologyByExample.LexicographicSquare, letI := o; OrderTopology TopologyByExample.LexicographicSquare :=
     TopologyByExample.LexicographicSquare.exists_completeLinearOrder_orderTopology
@@ -11502,6 +11531,9 @@ example : Countable (Unit ⊕ WithTopology Bool ⊤) :=
 -- pointed-irrational-extension: baire = true
 example : BaireSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.baireSpace
+-- pointed-irrational-extension: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.PointedIrrationalExtension) :=
+    TopologyByExample.RealExtension.DenseTrace.not_biconnected TopologyByExample.PointedIrrationalExtension.denseTrace
 -- pointed-irrational-extension: cardinality-c = true
 example : Cardinal.mk TopologyByExample.PointedIrrationalExtension = Cardinal.continuum :=
     Cardinal.mk_real
@@ -11529,6 +11561,9 @@ example : TopologyByExample.SubmetrizableSpace TopologyByExample.PointedIrration
 -- pointed-irrational-extension: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.PointedIrrationalExtension :=
     TopologyByExample.PointedIrrationalExtension.totallyPathDisconnectedSpace
+-- pointed-rational-extension: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.PointedRationalExtension) :=
+    TopologyByExample.RealExtension.DenseTrace.not_biconnected TopologyByExample.PointedRationalExtension.denseTrace
 -- pointed-rational-extension: cardinality-c = true
 example : Cardinal.mk TopologyByExample.PointedRationalExtension = Cardinal.continuum :=
     Cardinal.mk_real
@@ -11922,6 +11957,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) 
 -- right-order-bounded-real: countable = true
 example : Countable (Topology.WithUpper (WithTop ℕ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
+-- right-order-omega-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CardinalityBoundCoverage.rightOrderOmegaOne
 -- right-order-omega-plus-one-plus-reverse-omega: countable = true
 example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder) :=
     TopologyByExample.RightOrderSourceRepresentatives.joined_countable
