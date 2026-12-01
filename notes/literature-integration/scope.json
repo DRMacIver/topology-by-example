@@ -42,9 +42,11 @@
       "status": "in-progress",
       "evidence": [
         "lean/TopologyByExample/Wip/MisraAttachment.lean",
-        "notes/literature-integration/misra-omega-plan.md"
+        "notes/literature-integration/misra-omega-plan.md",
+        "lean/TopologyByExample/Wip/MisraAttachmentTopology.lean",
+        "lean/TopologyByExample/Wip/MisraAllPairs.lean"
       ],
-      "progress": "Checked pp. 358–360 visually. A Lean quotient model proves an obstruction to the printed induction step: a continuous Boolean-valued function separates old points after the successor/enumeration attachments. The source discrepancy is recorded explicitly. An all-pairs alternative has a proved old-part constancy lemma and P-space instance, but embeddings, Hausdorffness, the direct limit and full integration remain. S04 is not complete."
+      "progress": "Checked pp. 358–360 visually. A Lean quotient model proves an obstruction to the printed induction step: a continuous Boolean-valued function separates old points after the successor/enumeration attachments. The source discrepancy is recorded explicitly. An all-pairs alternative has a proved old-part constancy lemma and P-space instance, but embeddings, Hausdorffness, the direct limit and full integration remain. S04 is not complete. Arbitrary attachments now preserve Hausdorffness, embed the old space as a closed subspace, and admit disjoint open extensions. The all-pairs direct limit is defined and proved a nontrivial connected P-space. Hausdorffness of the limit, full profile, and integration remain. The new standalone modules build successfully."
     },
     {
       "id": "S05",

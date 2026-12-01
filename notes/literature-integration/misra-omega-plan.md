@@ -33,8 +33,29 @@ The orbit uses inverse functions only to ensure membership is preserved backward
 
 For the intended connected Hausdorff P-space construction, an explicit alternative is to attach E₀ along **every pair** of old points at each stage. This differs from the printed sparse attachment pattern and must be named as such in any eventual page. The formal quotient definition already supports it. `apply_base_eq_allPairs` proves that every continuous map to a first-countable T₁ space is constant on the old part after one all-pairs attachment. The adjunction also has a P-space instance, derived from sum, disjoint-union and quotient permanence.
 
-Remaining work: prove the old-space and copy embeddings, Hausdorffness and compatible neighbourhood extension; implement the countable direct limit; prove its P-space property, Hausdorffness and connectedness; resolve its full property profile and cardinality; explicitly distinguish the repaired construction from the source; write and independently audit its pages and pass all integration gates. S04 is not complete. The printed construction’s discrepancy must remain recorded rather than being hidden by the alternative.
+## Second parcel: attachment topology and the direct limit
 
-The standalone attachment module builds successfully without reported warnings. No new database record, public page or global verification checkpoint is claimed by this proof parcel. No upstream contact is planned.
+`Wip/MisraAttachmentTopology.lean` now proves the following for arbitrary attachment pairs, not just all pairs:
+
+- Compatible subsets of the old space and the copies descend to subsets of the quotient. Openness, clopenness, and disjointness descend when they hold on every constituent.
+- An open old subset extends by adding the corresponding single-sheet apex tails in every copy. Two disjoint old open sets have disjoint open extensions with exactly the prescribed old traces.
+- The old-space map is a closed embedding. A set-theoretic old-point label proves injectivity; open extensions prove the induced topology; every genuinely new point has a clopen neighbourhood avoiding the entire old space.
+- The adjunction of a Hausdorff old space is Hausdorff. Two old points use the disjoint open extensions. Any pair involving a genuinely new point uses a clopen separator obtained inside that point’s copy, avoiding the apices.
+
+The proof does not assume that a whole E₀ copy embeds when its two attachment points coincide. In particular the all-pairs construction includes diagonal pairs, and the Hausdorff proof still applies. Only the old-space embedding is claimed here; an embedding theorem for the apex-deleted part of a copy has not yet been packaged.
+
+`Wip/MisraAllPairs.lean` defines the finite stages recursively, their quotient topologies, and their closed bonding embeddings. Each stage is Hausdorff and a P-space. It defines the limit as the quotient of the disjoint union of stages by the successive bonding identifications, proves continuity and compatibility of all stage maps, and obtains the P-space property by quotient permanence.
+
+For a continuous map from the limit to a first-countable T₁ target, the all-pairs lemma at stage n+1 makes the map constant on stage n. A compatible distinguished point identifies these constants across stages. Thus every such map is constant on the limit. In particular the limit is strongly connected, and hence connected; its nonemptiness is explicitly witnessed. A separate set-theoretic retraction to stage zero proves injectivity of the initial-stage map and nontriviality of the limit. This retraction is not claimed continuous.
+
+### Separate mathematical check
+
+The quotient patches enforce membership agreement at both apices before descending. Tail extensions include exactly those apices whose attachment points belong to the old subset; disjointness follows because opposite-sheet tails are disjoint and equal-sheet tails cannot be selected by disjoint old sets. At a genuinely new point, the existing clopen refinement theorem for non-apex E₀ points is applied to the complement of the two apices and the point to exclude. Hence the single-copy clopen set descends without creating an old point in it.
+
+The stage constancy argument uses a continuous restriction of the limit map to the *next* stage; it does not assert that a map on a single finite stage is constant everywhere. The limit is the final-topology quotient, so quotient permanence applies to its P-space property. Connectedness and nontriviality are proved independently: no Hausdorff limit instance is used or assumed. The compatible collapse to stage zero is purely set-theoretic and supplies no separation conclusion.
+
+Remaining work: prove Hausdorffness of the limit using compatible extensions, establish the required stage embeddings in the limit, resolve cardinality and the full property profile, explicitly distinguish the alternative from the source on its eventual page, and pass every integration gate. S04 is not complete. The printed construction’s discrepancy must remain recorded rather than being hidden by the alternative.
+
+The attachment, topology and all-pairs modules build successfully without reported warnings. No new database record, public page or global verification checkpoint is claimed by these proof parcels. No upstream contact is planned.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
