@@ -71,7 +71,7 @@ def test_families_and_their_members(content):
                        "countable-ordinal-spaces": ["countable-limit-ordinal", "countable-successor-ordinal"],
                        "excluded-point-topologies": ["excluded-point-countable", "excluded-point-uncountable"],
                        "fort-spaces": ["fort-uncountable"],
-                       "fortissimo-spaces": ["fortissimo-uncountable"],
+                       "fortissimo-spaces": ["fortissimo-uncountable", "fortissimo-aleph-one", "fortissimo-aleph-two"],
                        "lines-with-origins": ["line-two-origins", "line-countably-many-origins",
                                               "line-uncountably-many-origins"],
                        "particular-point-topologies": ["particular-point-finite", "particular-point-countable",
@@ -84,6 +84,9 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
+     'fortissimo-uncountable': ['cardinality-c'],
+     'fortissimo-aleph-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
      'cocountable-reals': ['cardinality-c'],
      'cofinite-reals': ['cardinality-c'],
      'excluded-point-uncountable': ['cardinality-c'],
@@ -106,6 +109,9 @@ def test_families_and_their_members(content):
      'right-order-reals': ['cardinality-c', 'countable'],
      'right-order-unit-interval': ['cardinality-c']}
     expected_witness = {
+     'fortissimo-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
+     'fortissimo-aleph-one': ['cardinality-at-most-2-to-c'],
+     'fortissimo-aleph-two': ['cardinality-at-most-2-to-c'],
      'cocountable-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'cofinite-reals': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'excluded-point-uncountable': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],

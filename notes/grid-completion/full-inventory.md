@@ -222,6 +222,17 @@ cardinality, settling 18 cardinality cells. Independent review, generated Lean,
 content validation and all 22 content tests pass. These 27 additional cells
 bring this integration round to 78 newly settled cells on the existing rows.
 
+## Fortissimo representatives separated
+
+The real fortissimo witness retains S000022 and book 25; new aleph-one and
+aleph-two witnesses cover S000155 and S000157. Their carriers have the exact
+source cardinalities, and all 45 main properties inherit from the family.
+The real witness now has its continuum-cardinality fact. Aleph-one comparisons
+have verified CH/not-CH cases; the aleph-two comparisons have exact iff results
+and remain unfilled secondary cells rather than unsupported independence claims.
+Both new upper bounds by two to the continuum are verified. There are 196 rows.
+Independent source/prose review, generated Lean, content and 22 content tests pass.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

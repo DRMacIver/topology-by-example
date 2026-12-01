@@ -72,6 +72,7 @@ public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial

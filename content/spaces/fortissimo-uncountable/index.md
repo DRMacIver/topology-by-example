@@ -10,7 +10,7 @@ example: "the real line with one point added"
 example_name: 'the fortissimo space on $\mathbb{R}$'
 cross_ids:
   steen-seebach: [25]
-  pi-base: [S000022, S000155, S000157]
+  pi-base: S000022
 construction: base
 lean:
   module: TopologyByExample.Theorems.FortissimoSpaces

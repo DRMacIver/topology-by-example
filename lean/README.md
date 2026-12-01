@@ -934,3 +934,6 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   fully T₄ space is compact.
 - `TopologyByExample/Spaces/LongSpaceCardinalities.lean`: continuum cardinalities
   of the long ray, open long ray, long line and their point adjunctions.
+
+- `TopologyByExample/Spaces/FortissimoCardinalities.lean`: separate aleph-one
+  and aleph-two fortissimo representatives and their cardinal comparisons.

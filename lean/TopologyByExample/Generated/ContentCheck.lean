@@ -59,6 +59,7 @@ public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.Earring
 public import TopologyByExample.Spaces.EitherOr
 public import TopologyByExample.Spaces.EverywhereDoubledLine
+public import TopologyByExample.Spaces.FortissimoCardinalities
 public import TopologyByExample.Spaces.FortissimoSierpinski
 public import TopologyByExample.Spaces.FranklinRajagopalan
 public import TopologyByExample.Spaces.FranklinRajagopalanInitial
@@ -1503,6 +1504,10 @@ noncomputable example : TopologicalSpace TopologyByExample.ExtendedTopologistsSi
 noncomputable example : TopologicalSpace Bool := inferInstance
 -- fort-uncountable
 noncomputable example : TopologicalSpace (OnePoint (WithDiscreteTopology ℝ)) := inferInstance
+-- fortissimo-aleph-one
+noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) := inferInstance
+-- fortissimo-aleph-two
+noncomputable example : TopologicalSpace (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) := inferInstance
 -- fortissimo-sierpinski
 noncomputable example : TopologicalSpace TopologyByExample.FortissimoSierpinski := inferInstance
 -- fortissimo-uncountable
@@ -3082,6 +3087,68 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : 
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [h_uncountable : Uncountable X] :
     ZeroDimensionalSpace (OnePoint X) := by
   exact TopologyByExample.FortSpaces.zeroDimensionalSpace
+-- member fortissimo-aleph-one of fortissimo-spaces: hypothesis uncountable; witness X := TopologyByExample.FortissimoCardinalities.AlephOne
+example : Uncountable TopologyByExample.FortissimoCardinalities.AlephOne :=
+    TopologyByExample.FortissimoCardinalities.alephOne_uncountable
+-- fortissimo-aleph-one: almost-discrete = true, from fortissimo-spaces/almost-discrete, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.almostDiscreteSpace
+-- fortissimo-aleph-one: anticompact = true, from fortissimo-spaces/anticompact, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.anticompactSpace
+-- fortissimo-aleph-one: lindelof = true, from fortissimo-spaces/lindelof, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    LindelofSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.lindelofSpace
+-- fortissimo-aleph-one: nonempty = true, from fortissimo-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    Nonempty (TopologyByExample.Fortissimo X) := by
+  exact inferInstance
+-- fortissimo-aleph-one: countable = false, from fortissimo-spaces/not-countable, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(Countable (TopologyByExample.Fortissimo X)) := by
+  exact TopologyByExample.Fortissimo.not_countable
+-- fortissimo-aleph-one: extremally-disconnected = false, from fortissimo-spaces/not-extremally-disconnected, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) := by
+  exact TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- fortissimo-aleph-one: zero-dimensional = true, from fortissimo-spaces/zero-dimensional, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.zeroDimensionalSpace
+-- member fortissimo-aleph-two of fortissimo-spaces: hypothesis uncountable; witness X := TopologyByExample.FortissimoCardinalities.AlephTwo
+example : Uncountable TopologyByExample.FortissimoCardinalities.AlephTwo :=
+    TopologyByExample.FortissimoCardinalities.alephTwo_uncountable
+-- fortissimo-aleph-two: almost-discrete = true, from fortissimo-spaces/almost-discrete, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.AlmostDiscreteSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.almostDiscreteSpace
+-- fortissimo-aleph-two: anticompact = true, from fortissimo-spaces/anticompact, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    TopologyByExample.AnticompactSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.anticompactSpace
+-- fortissimo-aleph-two: lindelof = true, from fortissimo-spaces/lindelof, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    LindelofSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.lindelofSpace
+-- fortissimo-aleph-two: nonempty = true, from fortissimo-spaces/nonempty, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    Nonempty (TopologyByExample.Fortissimo X) := by
+  exact inferInstance
+-- fortissimo-aleph-two: countable = false, from fortissimo-spaces/not-countable, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(Countable (TopologyByExample.Fortissimo X)) := by
+  exact TopologyByExample.Fortissimo.not_countable
+-- fortissimo-aleph-two: extremally-disconnected = false, from fortissimo-spaces/not-extremally-disconnected, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(ExtremallyDisconnected (TopologyByExample.Fortissimo X)) := by
+  exact TopologyByExample.Fortissimo.not_extremallyDisconnected
+-- fortissimo-aleph-two: zero-dimensional = true, from fortissimo-spaces/zero-dimensional, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ZeroDimensionalSpace (TopologyByExample.Fortissimo X) := by
+  exact TopologyByExample.Fortissimo.zeroDimensionalSpace
 -- member fortissimo-uncountable of fortissimo-spaces: hypothesis uncountable; witness X := ℝ
 example : Uncountable ℝ :=
     inferInstance
@@ -9940,6 +10007,12 @@ example : TopologyByExample.PathPreconnectedSpace TopologyByExample.ExtendedTopo
 -- fort-uncountable: cardinality-c = true
 example : Cardinal.mk (OnePoint (WithDiscreteTopology ℝ)) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.option TopologyByExample.RealCardinalities.withTopology_real
+-- fortissimo-aleph-one: cardinality-at-most-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortissimoCardinalities.alephOne_atMost
+-- fortissimo-aleph-two: cardinality-at-most-2-to-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.FortissimoCardinalities.alephTwo_atMost
 -- fortissimo-sierpinski: almost-discrete = true
 example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.FortissimoSierpinski.almostDiscreteSpace
@@ -9973,6 +10046,9 @@ example : TopologyByExample.SemiregularSpace TopologyByExample.FortissimoSierpin
 -- fortissimo-sierpinski: sequential = false
 example : ¬(SequentialSpace TopologyByExample.FortissimoSierpinski) :=
     TopologyByExample.FortissimoSierpinski.not_sequentialSpace
+-- fortissimo-uncountable: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.Fortissimo ℝ) = Cardinal.continuum :=
+    TopologyByExample.RealCardinalities.option Cardinal.mk_real
 -- franklin-rajagopalan-initial: countably-paracompact = true
 example : TopologyByExample.CountablyParacompactSpace TopologyByExample.FranklinRajagopalanInitial :=
     TopologyByExample.FranklinRajagopalanInitial.instCountablyParacompactSpace
@@ -12034,6 +12110,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of discrete-ordinal-limit-successors/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.DiscreteSourceCardinalities.OrdinalSpace < Cardinal.continuum) :=
     TopologyByExample.DiscreteSourceCardinalities.ordinalSpace_less_of_not_ch
+-- Case 1 of fortissimo-aleph-one/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum) :=
+    TopologyByExample.FortissimoCardinalities.alephOne_continuum_of_ch
+-- Case 2 of fortissimo-aleph-one/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) = Cardinal.continuum)) :=
+    TopologyByExample.FortissimoCardinalities.alephOne_not_continuum_of_not_ch
+-- Case 1 of fortissimo-aleph-one/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum)) :=
+    TopologyByExample.FortissimoCardinalities.alephOne_not_less_of_ch
+-- Case 2 of fortissimo-aleph-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephOne) < Cardinal.continuum) :=
+    TopologyByExample.FortissimoCardinalities.alephOne_less_of_not_ch
 -- Case 1 of franklin-rajagopalan-initial/countably-compact: tower-number-aleph-one → countably-compact = true
 example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
     TopologyByExample.FranklinRajagopalanInitial.countablyCompactSpace_of_towerNumber_eq
@@ -12292,6 +12380,18 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
 -- Result everywhere-doubled-line/locally-homeomorphic-to-the-line: Every point has a neighbourhood homeomorphic to the line
 noncomputable example := @TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
 assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
+-- Result fortissimo-aleph-one/cardinality: Cardinality
+noncomputable example := @TopologyByExample.FortissimoCardinalities.alephOne_cardinal
+assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephOne_cardinal
+-- Result fortissimo-aleph-two/cardinality: Cardinality
+noncomputable example := @TopologyByExample.FortissimoCardinalities.alephTwo_cardinal
+assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephTwo_cardinal
+-- Result fortissimo-aleph-two/continuum-cardinality: When the cardinality is continuum
+noncomputable example := @TopologyByExample.FortissimoCardinalities.alephTwo_continuum_iff
+assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephTwo_continuum_iff
+-- Result fortissimo-aleph-two/less-than-continuum: When the cardinality is less than continuum
+noncomputable example := @TopologyByExample.FortissimoCardinalities.alephTwo_less_iff
+assert_standard_axioms TopologyByExample.FortissimoCardinalities.alephTwo_less_iff
 -- Result fortissimo-sierpinski/gluing: Gluing the fortissimo space and Sierpiński space
 noncomputable example := @TopologyByExample.FortissimoSierpinski.isQuotientMap_glue_and_glue_eq_glue_iff
 assert_standard_axioms TopologyByExample.FortissimoSierpinski.isQuotientMap_glue_and_glue_eq_glue_iff

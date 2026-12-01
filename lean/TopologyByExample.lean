@@ -255,3 +255,4 @@ public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Spaces.LongSpaceCardinalities
+public import TopologyByExample.Spaces.FortissimoCardinalities
