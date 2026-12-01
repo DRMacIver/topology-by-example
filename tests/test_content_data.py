@@ -77,22 +77,90 @@ def test_families_and_their_members(content):
                                                        "particular-point-uncountable"],
                        "right-order-topologies": ["right-order-reverse-well-ordered", "right-order-naturals",
                                                   "right-order-reverse-naturals", "right-order-bounded-real",
-                                                  "right-order-reals", "right-order-omega-one"]}
+                                                  "right-order-reals", "right-order-omega-one",
+                                                      "right-order-unit-interval", "right-order-rational-unit-interval",
+                                                      "right-order-omega-plus-one-plus-reverse-omega"]}
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
+    expected_direct = {'indiscrete-naturals': ['countable'],
+     'indiscrete-pair': ['countable'],
+     'indiscrete-reals': ['cardinality-c', 'countable'],
+     'indiscrete-three': ['countable'],
+     'right-order-bounded-real': ['countable'],
+     'right-order-omega-plus-one-plus-reverse-omega': ['countable'],
+     'right-order-rational-unit-interval': ['countable'],
+     'right-order-reals': ['countable'],
+     'right-order-unit-interval': ['cardinality-c']}
+    expected_witness = {'indiscrete-naturals': ['arc-connected',
+                             'cardinality-at-most-2-to-c',
+                             'cardinality-c',
+                             'cardinality-less-than-c',
+                             'countable'],
+     'indiscrete-pair': ['arc-connected',
+                         'cardinality-at-most-2-to-c',
+                         'cardinality-c',
+                         'cardinality-less-than-c',
+                         'countable'],
+     'indiscrete-reals': ['anticompact',
+                          'cardinality-at-most-2-to-c',
+                          'cardinality-c',
+                          'cardinality-less-than-c',
+                          'countable',
+                          'finite',
+                          'sequentially-discrete'],
+     'indiscrete-three': ['arc-connected',
+                          'cardinality-at-most-2-to-c',
+                          'cardinality-c',
+                          'cardinality-less-than-c',
+                          'countable'],
+     'right-order-bounded-real': ['arc-connected',
+                                  'cardinality-at-most-2-to-c',
+                                  'cardinality-c',
+                                  'cardinality-less-than-c',
+                                  'countable',
+                                  'fully-normal',
+                                  'perfectly-normal',
+                                  'r0',
+                                  'sequentially-compact',
+                                  'sequentially-discrete',
+                                  't1'],
+     'right-order-omega-plus-one-plus-reverse-omega': ['arc-connected',
+                                                       'cardinality-at-most-2-to-c',
+                                                       'cardinality-c',
+                                                       'cardinality-less-than-c',
+                                                       'countable',
+                                                       'fully-normal',
+                                                       'perfectly-normal',
+                                                       'r0',
+                                                       'sequentially-compact',
+                                                       'sequentially-discrete',
+                                                       't1'],
+     'right-order-rational-unit-interval': ['arc-connected',
+                                            'cardinality-at-most-2-to-c',
+                                            'cardinality-c',
+                                            'cardinality-less-than-c',
+                                            'countable',
+                                            'fully-normal',
+                                            'perfectly-normal',
+                                            'r0',
+                                            'sequentially-compact',
+                                            'sequentially-discrete',
+                                            't1'],
+     'right-order-reals': ['alexandrov',
+                           'almost-discrete',
+                           'anticompact',
+                           'countable',
+                           'finite',
+                           'scattered'],
+     'right-order-unit-interval': ['alexandrov',
+                                   'cardinality-at-most-2-to-c',
+                                   'cardinality-c',
+                                   'cardinality-less-than-c',
+                                   'countable']}
     for ms in members.values():
         for sid in ms:
-            expected = ({"countable", "cardinality-c"} if sid == "indiscrete-reals" else
-                        {"countable"} if sid in {"indiscrete-pair", "indiscrete-three",
-                                                "indiscrete-naturals"} else set())
-            assert set(content.spaces[sid].values) == expected, sid
-            witness_properties = (expected | {"cardinality-less-than-c", "cardinality-c",
-                                              "cardinality-at-most-2-to-c"}) if expected else set()
-            if sid == "indiscrete-reals":
-                witness_properties |= {"finite", "anticompact", "sequentially-discrete"}
-            elif expected:
-                witness_properties.add("arc-connected")
-            assert witness_only(content, sid) == witness_properties, sid
+            assert set(content.spaces[sid].values) == set(expected_direct.get(sid, [])), sid
+            assert witness_only(content, sid) == set(expected_witness.get(sid, [])), sid
 
 
 def test_content_valid(content, refs):

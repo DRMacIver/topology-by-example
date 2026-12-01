@@ -885,6 +885,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/FullNormality.lean`: open point-star refinements,
   normal paracompact sufficient condition and fully normal conjunction.
 
+- `TopologyByExample/Theorems/RightOrderSourceRepresentatives.lean`: distinct
+  real, rational and concatenated-order witnesses for the source right-order spaces.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

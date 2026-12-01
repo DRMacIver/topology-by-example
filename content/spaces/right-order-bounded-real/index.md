@@ -1,6 +1,6 @@
 ---
 name: Right order topology on a set of reals with a least and a greatest element, not conversely well-ordered
-aliases: ['right order topology on $\omega + 1$', 'right order topology on $[0, 1]$']
+aliases: ['right order topology on $\omega + 1$']
 family: right-order-topologies
 hypothesis: [has-bot, has-top, not-reverse-well-ordered, embeds-in-reals]
 hypothesis_phrase: "$X$ is order-isomorphic to a subset of the real line, has a least and a greatest element, and some nonempty subset of $X$ has no greatest element"
@@ -14,7 +14,7 @@ witness_proofs:
 example: 'the ordinal $\omega + 1$'
 cross_ids:
   steen-seebach: [49]
-  pi-base: [S000160, S000167, S000159, S000151]
+  pi-base: [S000160]
 construction: base
 lean:
   module: TopologyByExample.Theorems.RightOrderTopologies

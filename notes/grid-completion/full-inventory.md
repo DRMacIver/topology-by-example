@@ -113,6 +113,15 @@ classification. It is a worklist requiring proof attempts and source research.
 The initial coverage is 150/186 metacompact, 138/186 countably metacompact,
 169/186 fully T4 and 175/186 fully normal. Full-grid promotion is still pending.
 
+## Right-order source representatives
+
+The right-order family now has separate real-unit-interval, rational-unit-interval
+and omega+1+omega* witnesses for S000159, S000151 and S000167. The original omega+1
+witness retains S000160. All three added rows have complete original 44-property
+coverage and four cardinal predicates. Both existing right-order witnesses now
+have explicit countability values, distinguished from their family hypotheses.
+Independent source/prose review and generated Lean checks passed. There are 189 rows.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

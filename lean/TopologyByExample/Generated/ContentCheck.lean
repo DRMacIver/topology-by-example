@@ -207,6 +207,7 @@ public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RightOrderLeftRay
+public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparatedSets
@@ -1686,6 +1687,10 @@ noncomputable example : TopologicalSpace (Topology.WithUpper (WithTop ℕ)) := i
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕ) := inferInstance
 -- right-order-omega-one
 noncomputable example : TopologicalSpace (Topology.WithUpper TopologyByExample.OmegaOne) := inferInstance
+-- right-order-omega-plus-one-plus-reverse-omega
+noncomputable example : TopologicalSpace (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder) := inferInstance
+-- right-order-rational-unit-interval
+noncomputable example : TopologicalSpace (Topology.WithUpper (Icc (0 : ℚ) 1)) := inferInstance
 -- right-order-reals
 noncomputable example : TopologicalSpace (Topology.WithUpper ℝ) := inferInstance
 -- right-order-reals-times-discrete-reals
@@ -1694,6 +1699,8 @@ noncomputable example : TopologicalSpace (Topology.WithUpper ℝ × WithDiscrete
 noncomputable example : TopologicalSpace (Topology.WithUpper ℕᵒᵈ) := inferInstance
 -- right-order-reverse-well-ordered
 noncomputable example : TopologicalSpace (Topology.WithUpper (Fin 3)) := inferInstance
+-- right-order-unit-interval
+noncomputable example : TopologicalSpace (Topology.WithUpper (Icc (0 : ℝ) 1)) := inferInstance
 -- scott-arens-square
 noncomputable example : TopologicalSpace TopologyByExample.ScottArensSquare := inferInstance
 -- sequential-fan
@@ -3554,6 +3561,94 @@ example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top 
 example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) [h_no_top : NoMaxOrder X] (h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s) (h_countable_cofinal_below : ∀ x : X, ∃ s ⊆ Set.Iio x, s.Countable ∧ ∀ y < x, ∃ z ∈ s, y ≤ z) :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- member right-order-omega-plus-one-plus-reverse-omega of right-order-topologies: hypothesis has-bot, has-top, not-reverse-well-ordered, embeds-in-reals; witness X := TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder
+noncomputable example : LinearOrder TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder := inferInstance
+example : ∃ x : TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder, IsBot x :=
+    ⟨⊥, isBot_bot⟩
+example : ∃ x : TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder, IsTop x :=
+    ⟨⊤, isTop_top⟩
+example : ¬WellFoundedGT TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder :=
+    TopologyByExample.RightOrderSourceRepresentatives.joined_not_wellFoundedGT
+example : ∃ f : TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder → ℝ, StrictMono f :=
+    TopologyByExample.RightOrderSourceRepresentatives.joined_embeds_real
+-- right-order-omega-plus-one-plus-reverse-omega: compact = true, from right-order-topologies/compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    CompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-omega-plus-one-plus-reverse-omega: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-omega-plus-one-plus-reverse-omega: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    Nonempty (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  exact inferInstance
+-- right-order-omega-plus-one-plus-reverse-omega: scattered = false, from right-order-topologies/not-scattered, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_scatteredSpace h_not_reverse_well_ordered
+-- right-order-omega-plus-one-plus-reverse-omega: second-category = true, from right-order-topologies/second-category, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬ IsMeagre (Set.univ : Set (Topology.WithUpper X)) := by
+  have h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s := by solve_by_elim only [Nonempty.intro h_has_top.choose, TopologyByExample.RightOrderTopologies.countableBounded_of_isTop h_has_top]
+  exact TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded
+-- right-order-omega-plus-one-plus-reverse-omega: second-countable = true, from right-order-topologies/second-countable, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    SecondCountableTopology (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.secondCountableTopology h_embeds_in_reals
+-- right-order-omega-plus-one-plus-reverse-omega: t0 = true, from right-order-topologies/t0, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    T0Space (Topology.WithUpper X) := by
+  exact inferInstance
+-- right-order-omega-plus-one-plus-reverse-omega: weakly-locally-compact = true, from right-order-topologies/weakly-locally-compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- member right-order-rational-unit-interval of right-order-topologies: hypothesis has-bot, has-top, not-reverse-well-ordered, embeds-in-reals; witness X := Icc (0 : ℚ) 1
+noncomputable example : LinearOrder (Icc (0 : ℚ) 1) := inferInstance
+example : ∃ x : (Icc (0 : ℚ) 1), IsBot x :=
+    ⟨⊥, isBot_bot⟩
+example : ∃ x : (Icc (0 : ℚ) 1), IsTop x :=
+    ⟨⊤, isTop_top⟩
+example : ¬WellFoundedGT (Icc (0 : ℚ) 1) :=
+    TopologyByExample.RightOrderSourceRepresentatives.interval_not_wellFoundedGT ℚ
+example : ∃ f : (Icc (0 : ℚ) 1) → ℝ, StrictMono f :=
+    TopologyByExample.RightOrderSourceRepresentatives.countable_embeds_real _
+-- right-order-rational-unit-interval: compact = true, from right-order-topologies/compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    CompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-rational-unit-interval: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-rational-unit-interval: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    Nonempty (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  exact inferInstance
+-- right-order-rational-unit-interval: scattered = false, from right-order-topologies/not-scattered, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_scatteredSpace h_not_reverse_well_ordered
+-- right-order-rational-unit-interval: second-category = true, from right-order-topologies/second-category, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬ IsMeagre (Set.univ : Set (Topology.WithUpper X)) := by
+  have h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s := by solve_by_elim only [Nonempty.intro h_has_top.choose, TopologyByExample.RightOrderTopologies.countableBounded_of_isTop h_has_top]
+  exact TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded
+-- right-order-rational-unit-interval: second-countable = true, from right-order-topologies/second-countable, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    SecondCountableTopology (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.secondCountableTopology h_embeds_in_reals
+-- right-order-rational-unit-interval: t0 = true, from right-order-topologies/t0, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    T0Space (Topology.WithUpper X) := by
+  exact inferInstance
+-- right-order-rational-unit-interval: weakly-locally-compact = true, from right-order-topologies/weakly-locally-compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
 -- member right-order-reals of right-order-topologies: hypothesis no-bot, no-top, embeds-in-reals, nontrivial; witness X := ℝ
 noncomputable example : LinearOrder ℝ := inferInstance
 example : NoMinOrder ℝ :=
@@ -3696,6 +3791,50 @@ example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : �
   exact inferInstance
 -- right-order-reverse-well-ordered: weakly-locally-compact = true, from right-order-topologies/weakly-locally-compact, for every parameter of the hypothesis
 example (X : Type u) [LinearOrder X] [h_countable : Countable X] (h_has_bot : ∃ x : X, IsBot x) [h_reverse_well_ordered : WellFoundedGT X] [h_nontrivial : Nontrivial X] :
+    WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
+-- member right-order-unit-interval of right-order-topologies: hypothesis has-bot, has-top, not-reverse-well-ordered, embeds-in-reals; witness X := Icc (0 : ℝ) 1
+noncomputable example : LinearOrder (Icc (0 : ℝ) 1) := inferInstance
+example : ∃ x : (Icc (0 : ℝ) 1), IsBot x :=
+    ⟨⊥, isBot_bot⟩
+example : ∃ x : (Icc (0 : ℝ) 1), IsTop x :=
+    ⟨⊤, isTop_top⟩
+example : ¬WellFoundedGT (Icc (0 : ℝ) 1) :=
+    TopologyByExample.RightOrderSourceRepresentatives.interval_not_wellFoundedGT ℝ
+example : ∃ f : (Icc (0 : ℝ) 1) → ℝ, StrictMono f :=
+    ⟨Subtype.val, fun _ _ h => h⟩
+-- right-order-unit-interval: compact = true, from right-order-topologies/compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    CompactSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.compactSpace h_has_bot
+-- right-order-unit-interval: hereditarily-connected = true, from right-order-topologies/hereditarily-connected, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    TopologyByExample.HereditarilyConnectedSpace (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.hereditarilyConnectedSpace
+-- right-order-unit-interval: nonempty = true, from right-order-topologies/nonempty, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    Nonempty (Topology.WithUpper X) := by
+  have h_nonempty : Nonempty X := ⟨h_has_bot.choose⟩
+  exact inferInstance
+-- right-order-unit-interval: scattered = false, from right-order-topologies/not-scattered, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬(TopologyByExample.ScatteredSpace (Topology.WithUpper X)) := by
+  exact TopologyByExample.RightOrderTopologies.not_scatteredSpace h_not_reverse_well_ordered
+-- right-order-unit-interval: second-category = true, from right-order-topologies/second-category, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    ¬ IsMeagre (Set.univ : Set (Topology.WithUpper X)) := by
+  have h_countable_bounded : ∀ s : Set X, s.Countable → BddAbove s := by solve_by_elim only [Nonempty.intro h_has_top.choose, TopologyByExample.RightOrderTopologies.countableBounded_of_isTop h_has_top]
+  exact TopologyByExample.RightOrderTopologies.not_isMeagre_univ h_countable_bounded
+-- right-order-unit-interval: second-countable = true, from right-order-topologies/second-countable, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    SecondCountableTopology (Topology.WithUpper X) := by
+  exact TopologyByExample.RightOrderTopologies.secondCountableTopology h_embeds_in_reals
+-- right-order-unit-interval: t0 = true, from right-order-topologies/t0, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
+    T0Space (Topology.WithUpper X) := by
+  exact inferInstance
+-- right-order-unit-interval: weakly-locally-compact = true, from right-order-topologies/weakly-locally-compact, for every parameter of the hypothesis
+example (X : Type u) [LinearOrder X] (h_has_bot : ∃ x : X, IsBot x) (h_has_top : ∃ x : X, IsTop x) (h_not_reverse_well_ordered : ¬WellFoundedGT X) (h_embeds_in_reals : ∃ f : X → ℝ, StrictMono f) :
     WeaklyLocallyCompactSpace (Topology.WithUpper X) := by
   exact TopologyByExample.RightOrderTopologies.weaklyLocallyCompactSpace
 
@@ -11039,9 +11178,24 @@ example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.Re
 -- reals-cocountable-point: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.RealsCocountablePoint) :=
     TopologyByExample.RealsCocountablePoint.not_weaklyLocallyCompactSpace
+-- right-order-bounded-real: countable = true
+example : Countable (Topology.WithUpper (WithTop ℕ)) :=
+    TopologyByExample.CardinalitySpaceCoverage.rightOrderBounded_countable
+-- right-order-omega-plus-one-plus-reverse-omega: countable = true
+example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepresentatives.JoinedOrder) :=
+    TopologyByExample.RightOrderSourceRepresentatives.joined_countable
+-- right-order-rational-unit-interval: countable = true
+example : Countable (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
+    TopologyByExample.RightOrderSourceRepresentatives.rational_interval_countable
+-- right-order-reals: countable = false
+example : ¬(Countable (Topology.WithUpper ℝ)) :=
+    TopologyByExample.CardinalitySpaceCoverage.rightOrderReals_not_countable
 -- right-order-reals-times-discrete-reals: limit-point-compact = true
 example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact
+-- right-order-unit-interval: cardinality-c = true
+example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuum :=
+    TopologyByExample.RightOrderSourceRepresentatives.interval_cardinality
 -- scott-arens-square: countable = true
 example : Countable TopologyByExample.ScottArensSquare :=
     inferInstance
