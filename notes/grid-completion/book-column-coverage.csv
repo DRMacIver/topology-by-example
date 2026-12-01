@@ -29,11 +29,11 @@ second-countable,second-countable,existing-main
 first-countable,first-countable,existing-main
 countable-chain-condition,countable-chain-condition,existing-main
 paracompact,paracompact,existing-main
-metacompact,,definition-needed
+metacompact,metacompact,existing-secondary
 countably-paracompact,countably-paracompact,existing-main
-countably-metacompact,,definition-needed
-fully-normal,,definition-needed
-fully-t4,,definition-needed
+countably-metacompact,countably-metacompact,existing-secondary
+fully-normal,fully-normal,existing-secondary
+fully-t4,fully-t4,existing-secondary
 connected,connected,existing-main
 path-connected,path-connected,existing-main
 arc-connected,arc-connected,existing-secondary

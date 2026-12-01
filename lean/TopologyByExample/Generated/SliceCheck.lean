@@ -193,6 +193,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
@@ -201,6 +202,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification

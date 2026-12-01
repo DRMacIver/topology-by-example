@@ -180,6 +180,7 @@ public import TopologyByExample.Theorems.ExcludedPointTopologies
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
@@ -188,6 +189,7 @@ public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.LexicographicSum
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LowerSetTopology
+public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
@@ -371,6 +373,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- countably-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     CountablyCompactSpace X
+-- countably-metacompact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.CountablyMetacompactSpace X
 -- countably-paracompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.CountablyParacompactSpace X
@@ -389,6 +394,12 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- frechet-urysohn
 example (X : Type u) [TopologicalSpace X] : Prop :=
     FrechetUrysohnSpace X
+-- fully-normal
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FullyT4Space X ∧ T1Space X
+-- fully-t4
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.FullyT4Space X
 -- functionally-hausdorff
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.FunctionallyHausdorffSpace X
@@ -434,6 +445,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- locally-relatively-compact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologyByExample.LocallyRelativelyCompactSpace X
+-- metacompact
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.MetacompactSpace X
 -- metrizable
 example (X : Type u) [TopologicalSpace X] : Prop :=
     TopologicalSpace.MetrizableSpace X
@@ -616,6 +630,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (CountablyCompactSpace X) ↔ (CountablyCompactSpace Y) :=
     TopologyByExample.Homeomorph.countablyCompactSpace_iff e
+-- countably-metacompact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.CountablyMetacompactSpace X) ↔ (TopologyByExample.CountablyMetacompactSpace Y) :=
+    TopologyByExample.Homeomorph.countablyMetacompactSpace_iff e
 -- countably-paracompact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.CountablyParacompactSpace X) ↔ (TopologyByExample.CountablyParacompactSpace Y) :=
@@ -640,6 +658,14 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (FrechetUrysohnSpace X) ↔ (FrechetUrysohnSpace Y) :=
     TopologyByExample.Homeomorph.frechetUrysohnSpace_iff e
+-- fully-normal
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FullyT4Space X ∧ T1Space X) ↔ (TopologyByExample.FullyT4Space Y ∧ T1Space Y) :=
+    TopologyByExample.Homeomorph.fullyNormalSpace_iff e
+-- fully-t4
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.FullyT4Space X) ↔ (TopologyByExample.FullyT4Space Y) :=
+    TopologyByExample.Homeomorph.fullyT4Space_iff e
 -- functionally-hausdorff
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.FunctionallyHausdorffSpace X) ↔ (TopologyByExample.FunctionallyHausdorffSpace Y) :=
@@ -700,6 +726,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologyByExample.LocallyRelativelyCompactSpace X) ↔ (TopologyByExample.LocallyRelativelyCompactSpace Y) :=
     TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff e
+-- metacompact
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.MetacompactSpace X) ↔ (TopologyByExample.MetacompactSpace Y) :=
+    TopologyByExample.Homeomorph.metacompactSpace_iff e
 -- metrizable
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (TopologicalSpace.MetrizableSpace X) ↔ (TopologicalSpace.MetrizableSpace Y) :=
@@ -849,6 +879,8 @@ example := @completelyNormalSpace_iff_forall_normalSpace
 example := @isCountablyCompact_univ_iff
 example := @isCountablyCompact_iff_countable_open_cover
 example := @isCountablyCompact_iff_seq_clusterPt
+-- countably-metacompact
+example := @TopologyByExample.countablyMetacompactSpace_iff
 -- countably-paracompact
 example := @TopologyByExample.countablyParacompactSpace_iff
 -- functionally-hausdorff
@@ -876,6 +908,8 @@ example := @locallyPathConnectedSpace_iff_isOpen_pathComponentIn
 example := @TopologyByExample.locallyRelativelyCompactSpace_iff
 example := @TopologyByExample.locallyRelativelyCompactSpace_iff_closed
 example := @TopologyByExample.locallyRelativelyCompactSpace_iff_basis
+-- metacompact
+example := @TopologyByExample.metacompactSpace_iff
 -- paracompact
 example := @TopologyByExample.paracompactSpace_iff_sets
 -- path-connected
@@ -4291,6 +4325,10 @@ assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_i
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] [PreirreducibleSpace X] :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_countablyParacompactSpace_of_preirreducibleSpace
+-- countably-paracompact-implies-countably-metacompact: Countably paracompact implies countably metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.CountablyParacompactSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    inferInstance
 -- countably-paracompact-locally-finite-cover: A space covered by countably compact sets inside a locally finite family of open sets is countably paracompact
 noncomputable example := @TopologyByExample.countablyParacompactSpace_of_locallyFinite
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_of_locallyFinite
@@ -4343,6 +4381,10 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
 -- discrete-implies-extremally-disconnected: Discrete spaces are extremally disconnected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
     ExtremallyDisconnected X :=
+    inferInstance
+-- discrete-implies-fully-t4: Discrete spaces are fully T₄
+example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
+    TopologyByExample.FullyT4Space X :=
     inferInstance
 -- discrete-implies-locally-arc-connected: Discrete spaces are locally arc connected
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] :
@@ -4439,6 +4481,22 @@ assert_standard_axioms isEmbedding_prodMkLeft
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
+-- fully-normal-implies-fully-t4: Fully normal spaces are fully T₄
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
+    TopologyByExample.FullyT4Space X :=
+    TopologyByExample.fullyT4Space_of_fullyNormalSpace h1
+-- fully-normal-implies-t1: Fully normal spaces are T₁
+example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
+    T1Space X :=
+    TopologyByExample.t1Space_of_fullyNormalSpace h1
+-- fully-t4-implies-normal: Fully T₄ spaces are normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
+    NormalSpace X :=
+    inferInstance
+-- fully-t4-t1-implies-fully-normal: Fully T₄ T₁ spaces are fully normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] [T1Space X] :
+    TopologyByExample.FullyT4Space X ∧ T1Space X :=
+    TopologyByExample.fullyNormalSpace_of_fullyT4Space_of_t1Space
 -- functionally-hausdorff-implies-urysohn: Functionally Hausdorff spaces are Urysohn
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
     T25Space X :=
@@ -4633,6 +4691,10 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → �
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
     LindelofSpace.compactSpace
+-- lindelof-countably-metacompact-implies-metacompact: Lindelöf and Countably metacompact implies metacompact
+example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.CountablyMetacompactSpace X] :
+    TopologyByExample.MetacompactSpace X :=
+    TopologyByExample.metacompactSpace_of_lindelofSpace_of_countablyMetacompactSpace
 -- lindelof-countably-paracompact-implies-paracompact: Countably paracompact Lindelöf spaces are paracompact
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [TopologyByExample.CountablyParacompactSpace X] :
     ParacompactSpace X :=
@@ -4715,6 +4777,14 @@ assert_standard_axioms Topology.IsLowerSet.normalSpace
 -- lower-set-sequentially-compact: A lower set topology in which every sequence is bounded above is sequentially compact
 noncomputable example := @Topology.IsLowerSet.seqCompactSpace_of_bddAbove
 assert_standard_axioms Topology.IsLowerSet.seqCompactSpace_of_bddAbove
+-- metacompact-countably-compact-implies-compact: Metacompact countably compact spaces are compact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] [CountablyCompactSpace X] :
+    CompactSpace X :=
+    TopologyByExample.compactSpace_of_metacompactSpace_of_countablyCompactSpace
+-- metacompact-implies-countably-metacompact: Metacompact implies countably metacompact
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] :
+    TopologyByExample.CountablyMetacompactSpace X :=
+    inferInstance
 -- metrizable-implies-first-countable: Metrizable spaces are first countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] :
     FirstCountableTopology X :=
@@ -4753,6 +4823,10 @@ assert_standard_axioms TopologyByExample.not_compactSpace_of_noMaxOrder
 -- non-normal-subspace-not-completely-normal: A space with a subspace that is not normal is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_isInducing
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_isInducing
+-- normal-paracompact-implies-fully-t4: Normal paracompact spaces are fully T₄
+example (X : Type u) [TopologicalSpace X] [NormalSpace X] [ParacompactSpace X] :
+    TopologyByExample.FullyT4Space X :=
+    TopologyByExample.fullyT4Space_of_normalSpace_of_paracompactSpace
 -- normal-pseudocompact-implies-limit-point-compact: Normal pseudocompact spaces are limit point compact
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.PseudocompactSpace X] :
     ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s) :=
@@ -5146,6 +5220,10 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [CountablyCompact
 -- paracompact-implies-countably-paracompact: Paracompact spaces are countably paracompact
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
     TopologyByExample.CountablyParacompactSpace X :=
+    inferInstance
+-- paracompact-implies-metacompact: Paracompact implies metacompact
+example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] :
+    TopologyByExample.MetacompactSpace X :=
     inferInstance
 -- paracompact-regular-implies-normal: Paracompact regular spaces are normal
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [RegularSpace X] :
@@ -5713,6 +5791,10 @@ example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
 -- separable-large-discrete-subspace-not-completely-normal: A separable space with a discrete subspace of cardinality at least the continuum is not completely normal
 noncomputable example := @TopologyByExample.not_completelyNormalSpace_of_continuum_le_mk
 assert_standard_axioms TopologyByExample.not_completelyNormalSpace_of_continuum_le_mk
+-- separable-metacompact-implies-lindelof: Separable and Metacompact implies lindelof
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.MetacompactSpace X] :
+    LindelofSpace X :=
+    TopologyByExample.lindelofSpace_of_separableSpace_of_metacompactSpace
 -- separable-metrizable-implies-second-countable: Separable metrizable spaces are second countable
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.MetrizableSpace X] [TopologicalSpace.SeparableSpace X] :
     SecondCountableTopology X :=
@@ -6754,6 +6836,50 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.countablyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ countably-metacompact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.CountablyMetacompactSpace X := by
+  have s1 : TopologyByExample.CountablyMetacompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → IndiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Empty)
+    have v_indiscrete : IndiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Empty) → PerfectlyNormalSpace Empty := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Empty)
+    have v_perfectly_normal : PerfectlyNormalSpace Empty := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Empty) → TopologyByExample.CountablyParacompactSpace Empty := by
+      intro h1
+      exact (TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace : TopologyByExample.CountablyParacompactSpace Empty)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Empty := (i_3 v_perfectly_normal)
+    have i_4 : (TopologyByExample.CountablyParacompactSpace Empty) → TopologyByExample.CountablyMetacompactSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.CountablyMetacompactSpace Empty)
+    have v_countably_metacompact : TopologyByExample.CountablyMetacompactSpace Empty := (i_4 v_countably_paracompact)
+    exact v_countably_metacompact
+  have s2 : TopologyByExample.CountablyMetacompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → IndiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : IndiscreteTopology Unit)
+    have v_indiscrete : IndiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (IndiscreteTopology Unit) → PerfectlyNormalSpace Unit := by
+      intro h1
+      exact (TopologyByExample.IndiscreteTopology.perfectlyNormalSpace : PerfectlyNormalSpace Unit)
+    have v_perfectly_normal : PerfectlyNormalSpace Unit := (i_2 v_indiscrete)
+    have i_3 : (PerfectlyNormalSpace Unit) → TopologyByExample.CountablyParacompactSpace Unit := by
+      intro h1
+      exact (TopologyByExample.countablyParacompactSpace_of_perfectlyNormalSpace : TopologyByExample.CountablyParacompactSpace Unit)
+    have v_countably_paracompact : TopologyByExample.CountablyParacompactSpace Unit := (i_3 v_perfectly_normal)
+    have i_4 : (TopologyByExample.CountablyParacompactSpace Unit) → TopologyByExample.CountablyMetacompactSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.CountablyMetacompactSpace Unit)
+    have v_countably_metacompact : TopologyByExample.CountablyMetacompactSpace Unit := (i_4 v_countably_paracompact)
+    exact v_countably_metacompact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.countablyMetacompactSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ countably-paracompact
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.CountablyParacompactSpace X := by
@@ -6938,6 +7064,94 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.frechetUrysohnSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ fully-normal
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.FullyT4Space X ∧ T1Space X := by
+  have s1 : TopologyByExample.FullyT4Space Empty ∧ T1Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.FullyT4Space Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Empty)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Empty := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Empty) → T2Space Empty := by
+      intro h1
+      exact (inferInstance : T2Space Empty)
+    have v_t2 : T2Space Empty := (i_4 v_metrizable)
+    have i_5 : (T2Space Empty) → T1Space Empty := by
+      intro h1
+      exact (inferInstance : T1Space Empty)
+    have v_t1 : T1Space Empty := (i_5 v_t2)
+    have i_6 : (TopologyByExample.FullyT4Space Empty) → (T1Space Empty) → TopologyByExample.FullyT4Space Empty ∧ T1Space Empty := by
+      intro h1 h2
+      exact (TopologyByExample.fullyNormalSpace_of_fullyT4Space_of_t1Space : TopologyByExample.FullyT4Space Empty ∧ T1Space Empty)
+    have v_fully_normal : TopologyByExample.FullyT4Space Empty ∧ T1Space Empty := (i_6 v_fully_t4 v_t1)
+    exact v_fully_normal
+  have s2 : TopologyByExample.FullyT4Space Unit ∧ T1Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.FullyT4Space Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Unit)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Unit := (i_2 v_discrete)
+    have i_3 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_3 v_discrete)
+    have i_4 : (TopologicalSpace.MetrizableSpace Unit) → T2Space Unit := by
+      intro h1
+      exact (inferInstance : T2Space Unit)
+    have v_t2 : T2Space Unit := (i_4 v_metrizable)
+    have i_5 : (T2Space Unit) → T1Space Unit := by
+      intro h1
+      exact (inferInstance : T1Space Unit)
+    have v_t1 : T1Space Unit := (i_5 v_t2)
+    have i_6 : (TopologyByExample.FullyT4Space Unit) → (T1Space Unit) → TopologyByExample.FullyT4Space Unit ∧ T1Space Unit := by
+      intro h1 h2
+      exact (TopologyByExample.fullyNormalSpace_of_fullyT4Space_of_t1Space : TopologyByExample.FullyT4Space Unit ∧ T1Space Unit)
+    have v_fully_normal : TopologyByExample.FullyT4Space Unit ∧ T1Space Unit := (i_6 v_fully_t4 v_t1)
+    exact v_fully_normal
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.fullyNormalSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.fullyNormalSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ fully-t4
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.FullyT4Space X := by
+  have s1 : TopologyByExample.FullyT4Space Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologyByExample.FullyT4Space Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Empty)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Empty := (i_2 v_discrete)
+    exact v_fully_t4
+  have s2 : TopologyByExample.FullyT4Space Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologyByExample.FullyT4Space Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.FullyT4Space Unit)
+    have v_fully_t4 : TopologyByExample.FullyT4Space Unit := (i_2 v_discrete)
+    exact v_fully_t4
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.fullyT4Space_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ functionally-hausdorff
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologyByExample.FunctionallyHausdorffSpace X := by
@@ -7378,6 +7592,50 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
   rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s1
   · exact (TopologyByExample.Homeomorph.locallyRelativelyCompactSpace_iff h.some).2 s2
+-- subsingleton-characterisation ⇒ metacompact
+example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
+    TopologyByExample.MetacompactSpace X := by
+  have s1 : TopologyByExample.MetacompactSpace Empty := by
+    have v_subsingleton : Subsingleton Empty := inferInstance
+    have i_1 : (Subsingleton Empty) → DiscreteTopology Empty := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Empty)
+    have v_discrete : DiscreteTopology Empty := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Empty) → TopologicalSpace.MetrizableSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Empty)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Empty := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Empty) → ParacompactSpace Empty := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace Empty)
+    have v_paracompact : ParacompactSpace Empty := (i_3 v_metrizable)
+    have i_4 : (ParacompactSpace Empty) → TopologyByExample.MetacompactSpace Empty := by
+      intro h1
+      exact (inferInstance : TopologyByExample.MetacompactSpace Empty)
+    have v_metacompact : TopologyByExample.MetacompactSpace Empty := (i_4 v_paracompact)
+    exact v_metacompact
+  have s2 : TopologyByExample.MetacompactSpace Unit := by
+    have v_subsingleton : Subsingleton Unit := inferInstance
+    have i_1 : (Subsingleton Unit) → DiscreteTopology Unit := by
+      intro h1
+      exact (inferInstance : DiscreteTopology Unit)
+    have v_discrete : DiscreteTopology Unit := (i_1 v_subsingleton)
+    have i_2 : (DiscreteTopology Unit) → TopologicalSpace.MetrizableSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologicalSpace.MetrizableSpace Unit)
+    have v_metrizable : TopologicalSpace.MetrizableSpace Unit := (i_2 v_discrete)
+    have i_3 : (TopologicalSpace.MetrizableSpace Unit) → ParacompactSpace Unit := by
+      intro h1
+      exact (TopologyByExample.paracompactSpace_of_pseudoMetrizableSpace : ParacompactSpace Unit)
+    have v_paracompact : ParacompactSpace Unit := (i_3 v_metrizable)
+    have i_4 : (ParacompactSpace Unit) → TopologyByExample.MetacompactSpace Unit := by
+      intro h1
+      exact (inferInstance : TopologyByExample.MetacompactSpace Unit)
+    have v_metacompact : TopologyByExample.MetacompactSpace Unit := (i_4 v_paracompact)
+    exact v_metacompact
+  rcases TopologyByExample.nonempty_homeomorph_empty_or_unit_of_subsingleton (X := X) with h | h
+  · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s1
+  · exact (TopologyByExample.Homeomorph.metacompactSpace_iff h.some).2 s2
 -- subsingleton-characterisation ⇒ metrizable
 example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
     TopologicalSpace.MetrizableSpace X := by

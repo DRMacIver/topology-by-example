@@ -880,6 +880,11 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/CardinalitySpaceCoverage.lean`: countability and
   uncountability proofs for further source-space witnesses.
 
+- `TopologyByExample/Theorems/Metacompactness.lean`: point-finite covering properties,
+  inheritance and compactness/Lindelöf criteria.
+- `TopologyByExample/Theorems/FullNormality.lean`: open point-star refinements,
+  normal paracompact sufficient condition and fully normal conjunction.
+
 ## Licence
 
 Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICENSE).

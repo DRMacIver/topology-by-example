@@ -102,6 +102,17 @@ Arc connectedness is settled on 132/186 and local arc connectedness on 110/186.
 These counts are computed from `space_row`, not source predictions. Independent
 review and the generated Lean content build pass; all 22 content tests pass.
 
+## Complete definition vocabulary
+
+All 61 chart columns now have canonical definitions or explicit expressions.
+Metacompactness, countable metacompactness, fully T4 and full normality are integrated
+as secondary properties, with twelve implications. Independent review passed.
+`expanded-property-coverage.csv` records the derived Lean-status values of all 13
+added/promoted predicates on all current rows; unresolved is not an open-problem
+classification. It is a worklist requiring proof attempts and source research.
+The initial coverage is 150/186 metacompact, 138/186 countably metacompact,
+169/186 fully T4 and 175/186 fully normal. Full-grid promotion is still pending.
+
 ## Active parcels
 
 - `covering_properties`: definitions and basic implications for metacompactness

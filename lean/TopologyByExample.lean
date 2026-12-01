@@ -236,3 +236,5 @@ public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
+public import TopologyByExample.Theorems.Metacompactness
+public import TopologyByExample.Theorems.FullNormality
