@@ -276,3 +276,7 @@ public import TopologyByExample.Spaces.OpenLongRaySigmaBasis
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.BiconnectedObstructions
+public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
+public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.ComplementTopologyDispersion
+public import TopologyByExample.Theorems.OnePointDispersion

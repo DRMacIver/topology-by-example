@@ -338,6 +338,17 @@ constant-path argument. Generated Lean, content validation and all 22 content
 tests pass. The inventory now contains 198 rows. Both Checks and Pages CI passed
 for the preceding published checkpoint `6a38aba`.
 
+## Further dispersion criteria
+
+Hereditary connectedness now gives exact cardinality criteria: biconnectedness
+holds exactly for spaces of at most three points, and a dispersion point exists
+exactly for spaces of one or two points. A biconnected product has a subsingleton
+factor. Cofinite and cocountable partitions, free-ultrafilter properties and
+dispersion at infinity in connected one-point compactifications are integrated.
+The three-point-chain values are explicitly witness-specific. Independent review,
+generated Lean, content validation and all 22 content tests pass; the snapshot
+updates reflect the new witness-specific deductions.
+
 ## Active parcels
 
 - Lexicographic Hilbert cube: integrated.

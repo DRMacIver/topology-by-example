@@ -988,3 +988,11 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Theorems/BiconnectedObstructions.lean`: disjoint connected
   subsets, injective paths and locally connected maps in biconnected spaces.
+
+- `TopologyByExample/Theorems/HereditarilyConnectedDispersion.lean`: exact finite
+  cardinality criteria for biconnectedness and dispersion points in hereditarily connected spaces.
+- `TopologyByExample/Theorems/BiconnectedProducts.lean`: a biconnected product has a subsingleton factor.
+- `TopologyByExample/Theorems/ComplementTopologyDispersion.lean`: connected partitions
+  for cofinite, cocountable and free-ultrafilter topologies.
+- `TopologyByExample/Theorems/OnePointDispersion.lean`: dispersion at infinity in a
+  connected one-point compactification of a totally disconnected space.

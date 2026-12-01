@@ -171,6 +171,7 @@ public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.BiconnectedObstructions
+public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
 public import TopologyByExample.Theorems.CardinalityTransfers
@@ -186,6 +187,7 @@ public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -211,6 +213,7 @@ public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
 public import TopologyByExample.Theorems.HomeomorphInvariance
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
@@ -225,6 +228,7 @@ public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
+public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
 public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
@@ -1890,6 +1894,10 @@ example (X : Type u) :
 example (X : Type u) [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.CocountableTopology X) :=
     TopologyByExample.CocountableTopology.nonempty
+-- Family value cocountable-topology/not-biconnected: biconnected = false when uncountable
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) :=
+    TopologyByExample.CocountableTopology.not_biconnected
 -- Family value cocountable-topology/not-separable: separable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) :=
@@ -1955,6 +1963,10 @@ example (X : Type u) [h_infinite : Infinite X] :
 example (X : Type u) [h_infinite : Infinite X] :
     Nonempty (CofiniteTopology X) :=
     inferInstance
+-- Family value cofinite-topology/not-biconnected: biconnected = false when infinite
+example (X : Type u) [h_infinite : Infinite X] :
+    ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology X)) :=
+    TopologyByExample.CofiniteTopology.not_biconnected
 -- Family value cofinite-topology/not-first-countable: first-countable = false when uncountable
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(FirstCountableTopology (CofiniteTopology X)) :=
@@ -2672,6 +2684,10 @@ example (X : Type u) [h_uncountable : Uncountable X] :
 example (X : Type u) [h_uncountable : Uncountable X] :
     Nonempty (TopologyByExample.CocountableTopology X) := by
   exact TopologyByExample.CocountableTopology.nonempty
+-- cocountable-reals: biconnected = false, from cocountable-topology/not-biconnected, for every parameter of the hypothesis
+example (X : Type u) [h_uncountable : Uncountable X] :
+    ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.CocountableTopology X)) := by
+  exact TopologyByExample.CocountableTopology.not_biconnected
 -- cocountable-reals: separable = false, from cocountable-topology/not-separable, for every parameter of the hypothesis
 example (X : Type u) [h_uncountable : Uncountable X] :
     ¬(TopologicalSpace.SeparableSpace (TopologyByExample.CocountableTopology X)) := by
@@ -2717,6 +2733,10 @@ example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     Nonempty (CofiniteTopology X) := by
   exact inferInstance
+-- cofinite-naturals: biconnected = false, from cofinite-topology/not-biconnected, for every parameter of the hypothesis
+example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
+    ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology X)) := by
+  exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-naturals: t2 = false, from cofinite-topology/not-hausdorff, for every parameter of the hypothesis
 example (X : Type u) [h_countable : Countable X] [h_infinite : Infinite X] :
     ¬(T2Space (CofiniteTopology X)) := by
@@ -2784,6 +2804,12 @@ example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
   have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
   have h_infinite : Infinite X := inferInstance
   exact inferInstance
+-- cofinite-reals: biconnected = false, from cofinite-topology/not-biconnected, for every parameter of the hypothesis
+example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
+    ¬(TopologyByExample.BiconnectedSpace (CofiniteTopology X)) := by
+  have h_uncountable : Uncountable X := TopologyByExample.CofiniteTopology.uncountable_of_continuum_le h_continuum
+  have h_infinite : Infinite X := inferInstance
+  exact TopologyByExample.CofiniteTopology.not_biconnected
 -- cofinite-reals: first-countable = false, from cofinite-topology/not-first-countable, for every parameter of the hypothesis
 example (X : Type u) (h_continuum : 𝔠 ≤ #X) :
     ¬(FirstCountableTopology (CofiniteTopology X)) := by
@@ -4132,6 +4158,9 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (S
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_arcConnectedSpace
+-- biconnected-iff-at-most-three-in-hereditarily-connected-spaces: Biconnectedness in hereditarily connected spaces
+noncomputable example := @TopologyByExample.biconnectedSpace_iff_finite_card_le_three
+assert_standard_axioms TopologyByExample.biconnectedSpace_iff_finite_card_le_three
 -- biconnected-implies-connected: Biconnected spaces are connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] :
     PreconnectedSpace X :=
@@ -4140,6 +4169,10 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     DiscreteTopology X :=
     TopologyByExample.BiconnectedSpace.discreteTopology_of_locallyArcConnectedSpace
+-- biconnected-product-has-subsingleton-factor: A biconnected product has a factor with at most one point
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.BiconnectedSpace (X × Y)) → (Subsingleton X) ∨ (Subsingleton Y)) :=
+    fun _ ↦ TopologyByExample.subsingleton_or_subsingleton_of_biconnected_prod
 -- biconnected-t2-implies-totally-path-disconnected: Hausdorff biconnected spaces are totally path disconnected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] :
     TopologyByExample.TotallyPathDisconnectedSpace X :=
@@ -4459,6 +4492,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ 
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) [TopologyByExample.SigmaLocallyFiniteBase X] :
     SecondCountableTopology X :=
     TopologyByExample.secondCountableTopology_of_sigmaLocallyFiniteBase_of_ccc h1
+-- countable-complement-open-sets-obstruct-biconnectedness: Countable complements of open sets obstruct biconnectedness on an uncountable space
+noncomputable example := @TopologyByExample.not_biconnected_of_countable_complements
+assert_standard_axioms TopologyByExample.not_biconnected_of_countable_complements
 -- countable-completely-regular-implies-zero-dimensional: Countable completely regular spaces are zero-dimensional
 example (X : Type u) [TopologicalSpace X] [Countable X] [CompletelyRegularSpace X] :
     ZeroDimensionalSpace X :=
@@ -4842,6 +4878,9 @@ example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [IndiscreteTopolo
 -- disjoint-connected-subsets-of-biconnected: Disjoint connected subsets of a biconnected space
 noncomputable example := @TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
 assert_standard_axioms TopologyByExample.BiconnectedSpace.subsingleton_or_subsingleton
+-- dispersion-point-iff-one-or-two-in-hereditarily-connected-spaces: Dispersion points in hereditarily connected spaces
+noncomputable example := @TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
+assert_standard_axioms TopologyByExample.hasDispersionPoint_iff_finite_card_le_two
 -- dispersion-point-implies-biconnected: A dispersion point implies biconnectedness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint X] :
     TopologyByExample.BiconnectedSpace X :=
@@ -4865,6 +4904,9 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
     TotallySeparatedSpace X :=
     TopologyByExample.ExtremallyDisconnected.totallySeparatedSpace
+-- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
+noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
+assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
 -- finite-implies-compact: Finite spaces are compact
 example (X : Type u) [TopologicalSpace X] [Finite X] :
     CompactSpace X :=
@@ -4931,6 +4973,10 @@ assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- hereditarily-connected-biconnected-implies-finite: Hereditarily connected biconnected spaces are finite
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.BiconnectedSpace X] :
+    Finite X :=
+    TopologyByExample.finite_of_hereditarilyConnected_biconnected
 -- hereditarily-connected-fully-t4-implies-compact: Hereditarily connected and fully T₄ implies compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.HereditarilyConnectedSpace X] [TopologyByExample.FullyT4Space X] :
     CompactSpace X :=
@@ -5328,6 +5374,10 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     (Countable (OnePoint X)) ↔ (Countable X) :=
     TopologyByExample.countable_onePoint_iff
+-- one-point-compactification-dispersion-point: A connected one-point compactification of a totally disconnected space has a dispersion point
+example (X : Type u) [TopologicalSpace X] :
+    ((PreconnectedSpace (OnePoint X)) → (TotallyDisconnectedSpace X) → (TopologyByExample.HasDispersionPoint (OnePoint X))) :=
+    fun _ _ ↦ TopologyByExample.hasDispersionPoint_onePoint
 -- one-point-compactification-extremally-disconnected: If a one-point compactification is extremally disconnected, so is the space
 example (X : Type u) [TopologicalSpace X] :
     ((ExtremallyDisconnected (OnePoint X)) → (ExtremallyDisconnected X)) :=
@@ -10342,9 +10392,15 @@ example : WeaklyLocallyCompactSpace TopologyByExample.FranklinRajagopalan :=
 -- free-ultrafilter-topology: anticompact = true
 example : TopologyByExample.AnticompactSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.anticompactSpace_hyperfilter
+-- free-ultrafilter-topology: biconnected = true
+example : TopologyByExample.BiconnectedSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
+    TopologyByExample.UltrafilterTopology.biconnectedSpace
 -- free-ultrafilter-topology: countable = true
 example : Countable (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     inferInstance
+-- free-ultrafilter-topology: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ))) :=
+    TopologyByExample.UltrafilterTopology.not_hasDispersionPoint Filter.hyperfilter_le_cofinite
 -- free-ultrafilter-topology: hyperconnected = true
 example : PreirreducibleSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) :=
     TopologyByExample.UltrafilterTopology.preirreducibleSpace_hyperfilter
@@ -11881,6 +11937,12 @@ example : ¬(Countable (Topology.WithUpper ℝ)) :=
 -- right-order-reals-times-discrete-reals: limit-point-compact = true
 example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact
+-- right-order-reverse-well-ordered: biconnected = true
+example : TopologyByExample.BiconnectedSpace (Topology.WithUpper (Fin 3)) :=
+    TopologyByExample.three_point_chain_biconnected
+-- right-order-reverse-well-ordered: has-dispersion-point = false
+example : ¬(TopologyByExample.HasDispersionPoint (Topology.WithUpper (Fin 3))) :=
+    TopologyByExample.three_point_chain_not_hasDispersionPoint
 -- right-order-unit-interval: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper (Icc (0 : ℝ) 1)) = Cardinal.continuum :=
     TopologyByExample.RightOrderSourceRepresentatives.interval_cardinality
