@@ -477,6 +477,22 @@ tower number, and its countable power has continuum cardinality in ZFC.
 Independent review, generated Lean, content validation and all 22 content tests
 pass; family-witness expectations now include the real-indexed origins example.
 
+## Fifty-column checkpoint
+
+The 202-space, 50-main-property checkpoint passes a clean build of the library,
+final environment lint, both generator checks, content validation, all 639 Python
+tests (345.87 seconds), and the strict 1,353-page site build. The finishing pass
+removed six unused topology assumptions from cardinality-only lemmas, added
+thousands separators to grid totals, and removed a repeated bibliography year.
+The first full test run found only those two presentation issues; the complete
+rerun passes. Independent review covers the finishing edits.
+
+The next cardinality promotion needs exhaustive conditional derivations to be
+reported by the grid, and a distinct representative for the line with
+2-to-continuum many origins specified by the pinned source. These are being
+prepared without duplicating derived values. Additional arc and covering parcels
+have passed independent review and await serial integration.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.
