@@ -256,5 +256,25 @@ pass. Main has advanced through `55c61a2`, adding relevant ordered-space arcs
 and covering values; integrate it after checkpointing this parcel. Its right-ray
 and sum local-arc records overlap earlier work here and need deliberate reconciliation.
 
+## Ordered-space and covering integration
+
+Merge `5aeb6f0` integrates main through `55c61a2`. Overlapping sum and right-ray
+records keep the reviewed study versions; the imported `SumLocalArcs` module
+reexports `LocalArcBasics` instead of redeclaring the same theorem. All other
+ordered-space, final-topology and covering results are retained. Family
+expectations preserve both sets of witness-specific deductions.
+
+The merged library builds with `--wfail` and passes content validation. Verified
+named patterns rise to 83 and verified depth-one patterns to 236; source-supported
+counts are 94 and 270. Candidate counts stay 1,243 canonical and 1,099 combined.
+The construction search has 40,558 evaluations and 5,796 witnesses, is uncapped,
+and is not a fixed point. Before this merge the triple frontier after strong
+connectedness had 311 entries (5 pairs, 306 triples); refresh it against these
+new witnesses before selecting the next example parcel.
+
+The full Python run launched at the preceding biconnected-T₀ checkpoint finished
+with 644 passes and one optional source-clone skip. It does not replace the
+post-merge validation of the newly imported files.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
