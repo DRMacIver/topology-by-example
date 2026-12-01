@@ -6,8 +6,8 @@ grid completion was pushed. Every count below was checked against the repository
 
 ## 1. State
 
-Full-inventory work in progress: 221 spaces, including weak Hilbert space, Helly space,
-Cohen’s modified plank and both special subsets of the plane in book Example 33;
+Full-inventory work in progress: 223 spaces, now including Erdős space and
+Tychonoff’s corkscrew;
 57 main and 21 secondary properties. All 61 book chart columns are represented
 and analysed on the current spaces, with seven documented open cells. Missing source
 spaces remain to be integrated. The historical checkpoint below predates this work.
@@ -46,15 +46,17 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global
-arc cardinality obstruction raises this to 317. Main through `7706647` is
+arc cardinality obstruction raises this to 317. Main through `43fa693` is
 integrated. Six further construction recipes and the open-extension biconnectedness
 reflection theorem brought verified coverage to 342; the latest main integration
 raises it to 345. Re-evaluated full and heuristic construction searches raise
 it to 353. Recipe validation now checks transitive axiom requirements and
 operator arities before counting witnesses. The refreshed frontier has no
-unresolved pairs, 233 canonical unresolved triples and 184 when the searched
+unresolved pairs, 219 canonical unresolved triples and 184 when the searched
 source evidence is included. A Lean-checked sparse candidate-cover framework
-is in place; the concrete study certificate and publication interface remain
+is in place, and its concrete encoded-theory certificate passes the kernel.
+The latest main integration raises verified coverage to 365 patterns. Linking the
+certificate to topological declarations and the publication interface remain
 in progress. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns

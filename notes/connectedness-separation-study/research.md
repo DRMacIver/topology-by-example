@@ -781,5 +781,38 @@ remain further work.
 Main now has `43fa693`, which integrates Tychonoff's corkscrew and Erdős space.
 These target previously identified frontier gaps and should be integrated next.
 
+## Integrating Erdős space and Tychonoff’s corkscrew
+
+Main through `43fa693` is integrated. The regenerated checks, 19,217-job
+`lake build --wfail`, environment lint, canonical content check and 86 selected
+content, inventory, witness-search and site-data tests pass. The worktree has
+224 canonical spaces, including the study's finite-support sequence space.
+
+The refreshed inventory `work/connectedness-separation-study/after-corkscrew-erdos.json`
+has 365 verified full patterns (99 from named spaces) and 366 source-supported
+patterns (100 named). Candidate counts remain 1,206 canonical and 1,082 with
+source implications. The canonical minimal unresolved triples fall from 233
+to 219; 184 remain when source evidence is included. There are no unresolved
+singletons or pairs. The shallow construction search evaluates 50,590 expressions
+and retains 7,311 witnesses; this is bounded search, not a fixed point.
+The pseudo-arc is now the only source-supported full pattern without a verified
+witness in this inventory.
+
+The concrete sparse certificate has now passed Lean's kernel, split into 680
+small checked subtrees and 679 composition steps. A second version using balanced
+lookup trees also passes. Both certify the encoded 438-clause Boolean theory's
+coverage by 1,206 candidates. The clause and variable tables exactly match the
+current merged canonical extraction. Independent review decoded every candidate,
+projection coordinate and clause, reconstructed the full 6,951-node tree, and
+independently enumerated the same 1,206 SAT projections.
+
+The monolithic prototype was stopped after excessive memory use; chunking checks
+the same obligation successfully. For production, generate all lookup tables
+from the same input as the certificate: the first scratch chunk exporter copies
+its tables from an earlier generated file, although those tables were verified
+to match in this run. Connecting the encoded clauses to actual topological
+Lean declarations remains required, as do witness certification and the sparse
+publication interface. This is not yet a complete study certificate.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -76,6 +76,11 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.ErdosCardinality
+public import TopologyByExample.Spaces.ErdosClopen
+public import TopologyByExample.Spaces.ErdosProperties
+public import TopologyByExample.Spaces.ErdosSigmaCompact
+public import TopologyByExample.Spaces.ErdosSpace
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FiniteSupportSequences
@@ -194,6 +199,7 @@ public import TopologyByExample.Spaces.ThomasPlank
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
+public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
@@ -243,6 +249,7 @@ public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
+public import TopologyByExample.Theorems.CompressedRealMetric
 public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
@@ -280,6 +287,8 @@ public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.DoubleJones
+public import TopologyByExample.Theorems.DoubleJonesProperties
 public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DoubledCircleArcs
 public import TopologyByExample.Theorems.Dowker
@@ -298,6 +307,7 @@ public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
+public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GridProperties
@@ -1688,6 +1698,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.OpenExtension (WithD
 noncomputable example : TopologicalSpace TopologyByExample.Ellentuck := inferInstance
 -- empty-space
 noncomputable example : TopologicalSpace Empty := inferInstance
+-- erdos-space
+noncomputable example : TopologicalSpace TopologyByExample.ErdosSpace := inferInstance
 -- everywhere-doubled-line
 noncomputable example : TopologicalSpace TopologyByExample.EverywhereDoubledLine := inferInstance
 -- excluded-point-countable
@@ -2002,6 +2014,8 @@ noncomputable example : TopologicalSpace (WithTopology Bool ⊤ ⊕ WithTopology
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitLattice := inferInstance
 -- two-limit-sequence
 noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := inferInstance
+-- tychonoff-corkscrew
+noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
 -- unit-interval
@@ -4873,6 +4887,9 @@ example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] [T0Space X] :
     TopologyByExample.FunctionallyHausdorffSpace X :=
     inferInstance
+-- compressed-real-metric: An incomplete bounded metric with the usual real topology
+noncomputable example := @TopologyByExample.CompressedRealMetric.metric_spec
+assert_standard_axioms TopologyByExample.CompressedRealMetric.metric_spec
 -- conditionally-complete-order-compact-intervals: Closed intervals of a conditionally complete linear order are compact
 noncomputable example := @ConditionallyCompleteLinearOrder.toCompactIccSpace
 assert_standard_axioms ConditionallyCompleteLinearOrder.toCompactIccSpace
@@ -5466,6 +5483,9 @@ assert_standard_axioms TopologyByExample.BoundedMetrics.fractionMetric_spec
 example (X : Type u) [TopologicalSpace X] [FrechetUrysohnSpace X] :
     SequentialSpace X :=
     inferInstance
+-- frechet-weighted-product-metric: The Fréchet weighted metric induces the countable product topology
+noncomputable example := @TopologyByExample.FrechetProductMetric.metric_spec
+assert_standard_axioms TopologyByExample.FrechetProductMetric.metric_spec
 -- fully-normal-implies-fully-t4: Fully normal spaces are fully T₄
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
     TopologyByExample.FullyT4Space X :=
@@ -11125,6 +11145,30 @@ example : ¬(¬ IsMeagre (Set.univ : Set Empty)) :=
 -- empty-space: subsingleton = true
 example : Subsingleton Empty :=
     inferInstance
+-- erdos-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ErdosSpace = Cardinal.continuum :=
+    TopologyByExample.ErdosSpace.cardinalityContinuum
+-- erdos-space: has-isolated-point = false
+example : ¬(TopologyByExample.HasIsolatedPoint TopologyByExample.ErdosSpace) :=
+    TopologyByExample.ErdosSpace.not_hasIsolatedPoint
+-- erdos-space: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.ErdosSpace :=
+    inferInstance
+-- erdos-space: second-category = false
+example : ¬(¬ IsMeagre (Set.univ : Set TopologyByExample.ErdosSpace)) :=
+    TopologyByExample.ErdosSpace.not_secondCategory
+-- erdos-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.ErdosSpace :=
+    inferInstance
+-- erdos-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.ErdosSpace) :=
+    TopologyByExample.ErdosSpace.not_sigmaCompactSpace
+-- erdos-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.ErdosSpace :=
+    inferInstance
+-- erdos-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.ErdosSpace) :=
+    TopologyByExample.ErdosSpace.not_zeroDimensionalSpace
 -- everywhere-doubled-line: arc-connected = false
 example : ¬(TopologyByExample.ArcConnectedSpace TopologyByExample.EverywhereDoubledLine) :=
     TopologyByExample.EverywhereDoubledLine.not_arcConnectedSpace
@@ -13854,6 +13898,36 @@ example : ¬(T2Space TopologyByExample.TwoLimitSequence) :=
 -- two-limit-sequence: totally-disconnected = true
 example : TotallyDisconnectedSpace TopologyByExample.TwoLimitSequence :=
     TopologyByExample.TwoLimitSequence.instTotallyDisconnectedSpace
+-- tychonoff-corkscrew: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.TychonoffCorkscrew.cardinality
+-- tychonoff-corkscrew: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.TychonoffCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.TychonoffCorkscrew.not_countableChainCondition
+-- tychonoff-corkscrew: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.TychonoffCorkscrew.countablyMetacompactSpace
+-- tychonoff-corkscrew: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_countablyParacompactSpace
+-- tychonoff-corkscrew: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_firstCountableTopology
+-- tychonoff-corkscrew: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_functionallyHausdorffSpace
+-- tychonoff-corkscrew: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.TychonoffCorkscrew.Space) :=
+    TopologyByExample.TychonoffCorkscrew.not_metacompactSpace
+-- tychonoff-corkscrew: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.TychonoffCorkscrew.pseudocompactSpace
+-- tychonoff-corkscrew: regular = true
+example : RegularSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    inferInstance
+-- tychonoff-corkscrew: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.TychonoffCorkscrew.Space :=
+    TopologyByExample.TychonoffCorkscrew.scatteredSpace
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
@@ -14268,6 +14342,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (Topol
 -- Case 2 of right-order-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.rightOrder
+-- Case 1 of tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TychonoffCorkscrew.cardinality
+-- Case 2 of tychonoff-corkscrew/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.TychonoffCorkscrew.cardinality
+-- Case 1 of tychonoff-corkscrew/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.TychonoffCorkscrew.cardinality
+-- Case 2 of tychonoff-corkscrew/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TychonoffCorkscrew.cardinality
 -- Case 1 of vaughan-space/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.VaughanSpace = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan
@@ -14556,6 +14642,9 @@ assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
 -- Result ellentuck-topology/van-douwen-omega: Countable metacompactness and van Douwen's space
 noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 assert_standard_axioms TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
+-- Result erdos-space/hilbert-inclusion: Inclusion in real Hilbert sequence space
+noncomputable example := @TopologyByExample.ErdosSpace.isometry_inclusion
+assert_standard_axioms TopologyByExample.ErdosSpace.isometry_inclusion
 -- Result everywhere-doubled-line/locally-homeomorphic-to-the-line: Every point has a neighbourhood homeomorphic to the line
 noncomputable example := @TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
 assert_standard_axioms TopologyByExample.EverywhereDoubledLine.isOpenEmbedding_chart
@@ -15327,6 +15416,18 @@ assert_standard_axioms TopologyByExample.TwoLimitSequence.nonempty_inter
 -- Result two-limit-sequence/maps-to-hausdorff-identify-limits: Continuous maps to Hausdorff spaces identify the limits
 noncomputable example := @TopologyByExample.TwoLimitSequence.eq_of_continuous
 assert_standard_axioms TopologyByExample.TwoLimitSequence.eq_of_continuous
+-- Result tychonoff-corkscrew/closed-plank: The closed plank quadrants
+noncomputable example := @TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
+assert_standard_axioms TopologyByExample.TychonoffCorkscrew.closedEmbedding_chart
+-- Result tychonoff-corkscrew/right-edge: A closed infinite discrete edge
+noncomputable example := @TopologyByExample.TychonoffCorkscrew.closedEmbedding_rightEdge
+assert_standard_axioms TopologyByExample.TychonoffCorkscrew.closedEmbedding_rightEdge
+-- Result tychonoff-corkscrew/ideal-values: Continuous functions at the ends
+noncomputable example := @TopologyByExample.TychonoffCorkscrew.ideal_values_eq
+assert_standard_axioms TopologyByExample.TychonoffCorkscrew.ideal_values_eq
+-- Result tychonoff-corkscrew/cardinality: Cardinality
+noncomputable example := @TopologyByExample.TychonoffCorkscrew.cardinality
+assert_standard_axioms TopologyByExample.TychonoffCorkscrew.cardinality
 -- Result tychonoff-plank/deleted-plank-not-normal: The deleted plank is an open subspace that is not normal
 noncomputable example := @TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace
 assert_standard_axioms TopologyByExample.TychonoffPlank.isOpen_deleted_and_not_normalSpace
@@ -15503,6 +15604,12 @@ example : Nontrivial TopologyByExample.DuncanSpace :=
     inferInstance
 -- Condition nonempty of ellentuck-topology
 example : Nonempty TopologyByExample.Ellentuck :=
+    inferInstance
+-- Condition nonempty of erdos-space
+example : Nonempty TopologyByExample.ErdosSpace :=
+    inferInstance
+-- Condition nontrivial of erdos-space
+example : Nontrivial TopologyByExample.ErdosSpace :=
     inferInstance
 -- Condition nonempty of everywhere-doubled-line
 example : Nonempty TopologyByExample.EverywhereDoubledLine :=
@@ -15867,6 +15974,12 @@ example : Nonempty TopologyByExample.TwoLimitLattice :=
 -- Condition nonempty of two-limit-sequence
 example : Nonempty TopologyByExample.TwoLimitSequence :=
     ⟨TopologyByExample.TwoLimitSequence.nat 0⟩
+-- Condition nonempty of tychonoff-corkscrew
+example : Nonempty TopologyByExample.TychonoffCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of tychonoff-corkscrew
+example : Nontrivial TopologyByExample.TychonoffCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of tychonoff-plank
 example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     ⟨(OnePoint.infty, ⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩)⟩

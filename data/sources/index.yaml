@@ -465,3 +465,16 @@
   year: 2025
   publisher: Massachusetts Institute of Technology
   url: https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf
+
+- id: erdos-1940
+  kind: reference
+  authors: [Paul Erdős]
+  title: The Dimension of the Rational Points in Hilbert Space
+  year: 1940
+  journal: Annals of Mathematics
+  volume: 41
+  number: 4
+  pages: 734–736
+  doi: 10.2307/1968851
+  url: https://www.renyi.hu/~p_erdos/1940-11.pdf
+  notes: The original article's definition and boundary construction on pp. 734–735 were checked directly.
