@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
 from topology_by_example.content import (
     established_conditions, induced_implications, load_content, space_row,
+    evaluate, parse_expr, expr_str,
 )
 from topology_by_example.enumerate import Theory
 from topology_by_example.frontier import Theory as CanonicalTheory, closure, load_sources
@@ -115,7 +116,8 @@ def canonical_patterns(content, properties, limit):
         theory.close()
 
 
-def inventory(content, source, properties, excluded, limit, max_depth=0, max_nodes=20000):
+def inventory(content, source, properties, excluded, limit, max_depth=0, max_nodes=20000,
+              witness_recipes=()):
     canonical = canonical_patterns(content, properties, limit)
     combined = CombinedTheory(content, source)
     try:
@@ -162,6 +164,20 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
                     out.setdefault(tuple(vals[p] for p in properties), []).append(sid)
             return out
         named_vi, named_si = complete_index(verified), complete_index(supported)
+        def add_construction(name, row):
+            if row.contradictions:
+                raise ValueError(f"contradictory construction: {name}")
+            vals = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+            verified[name] = {p: v for p, v in vals.items() if p in properties}
+            given = [combined.literal(p, v) for p, v in vals.items()]
+            given += [combined.theory.var("condition:" + cid)
+                      for cid, status in established_conditions(content, name).items()
+                      if status == "lean"]
+            supported[name] = combined.values(given, properties)
+
+        recipes = sorted({expr_str(parse_expr(text)) for text in witness_recipes})
+        for name in recipes:
+            add_construction(name, evaluate(content, parse_expr(name), ()))
         construction_stats = None
         if max_depth:
             cl = closure(content, "lean", (), max_depth, max_nodes, 1)
@@ -170,13 +186,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             for node in cl.witnesses:
                 if node.depth == 0:
                     continue
-                vals = {p: d.value for p, d in node.row.derivations.items() if d.status == "lean"}
-                verified[node.text] = {p: v for p, v in vals.items() if p in properties}
-                given = [combined.literal(p, v) for p, v in vals.items()]
-                given += [combined.theory.var("condition:" + cid)
-                          for cid, status in established_conditions(content, node.text).items()
-                          if status == "lean"]
-                supported[node.text] = combined.values(given, properties)
+                add_construction(node.text, node.row)
             construction_stats = {"levels": cl.levels, "fixpoint": cl.fixpoint,
                                   "capped": cl.capped, "evaluations": cl.evaluations,
                                   "witnesses": len(cl.witnesses)}
@@ -193,7 +203,7 @@ def inventory(content, source, properties, excluded, limit, max_depth=0, max_nod
             "source_supported_named_patterns": len(named_si),
             "verified_patterns": sum(bool(r["verified_witnesses"]) for r in rows),
             "source_supported_patterns": sum(bool(r["source_supported_witnesses"]) for r in rows),
-            "construction_search": construction_stats,
+            "construction_search": construction_stats, "witness_recipes": recipes,
             "canonical_implications": combined.own_theorems,
             "source_theorem_count": len(source.theorems),
             "excluded_source_claims": excluded_claims, "excluded_spaces": skipped,
@@ -222,8 +232,13 @@ def main():
     source = load_sources().pibase
     if args.max_depth < 0 or args.max_nodes < 1:
         parser.error("construction depth must be nonnegative and node limit positive")
+    recipes = []
+    if spec.get("witness_file"):
+        recipe_path = args.spec.parent / spec["witness_file"]
+        recipes = [line.strip() for line in recipe_path.read_text().splitlines()
+                   if line.strip() and not line.lstrip().startswith("#")]
     report = inventory(c, source, props, spec.get("excluded_source_spaces", {}), args.limit,
-                       args.max_depth, args.max_nodes)
+                       args.max_depth, args.max_nodes, recipes)
     report["study"] = spec["id"]
     report["provenance"] = {
         "head": subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip(),
@@ -231,7 +246,7 @@ def main():
         "dirty": bool(subprocess.check_output(["git", "status", "--porcelain"], text=True)),
         "source_commit": source.snapshot.commit,
         "theory": "canonical ZFC implications and pinned pi-Base; not Lean-certified as a whole",
-        "witness_search": f"named spaces and verified constructions to depth {args.max_depth}; no extra axioms",
+        "witness_search": f"named spaces, {len(recipes)} saved recipes and verified constructions to depth {args.max_depth}; no extra axioms",
     }
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

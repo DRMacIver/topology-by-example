@@ -57,3 +57,38 @@ def test_source_exclusions_do_not_shrink_canonical_inventory(tmp_path):
     assert report["source_refuted_rows"] == ["01"]
     assert report["verified_patterns"] == 0
     assert report["construction_search"] is None
+
+
+def test_saved_recipes_are_rederived_and_do_not_count_as_named_spaces(tmp_path):
+    from topology_by_example.content import load_content
+    from topology_by_example.pibase import PiBase
+
+    def fresh_content():
+        content = load_content(Path(__file__).parent / "fixtures" / "content")
+        content.spaces.pop("pair")
+        for theorem in content.theorems.values():
+            theorem.status = "lean"
+        for space in content.spaces.values():
+            for value in space.values.values():
+                if value.status == "proved":
+                    value.status = "lean"
+        return content
+
+    content = fresh_content()
+    source = PiBase(path=tmp_path)
+    props = ["alpha", "beta", "gamma"]
+    before = module.inventory(content, source, props, {}, 100)
+    after = module.inventory(content, source, props, {}, 100,
+                             witness_recipes=["sum(s110, s001)", "sum(s110,s001)"])
+    assert after["verified_named_patterns"] == before["verified_named_patterns"]
+    assert after["verified_patterns"] == before["verified_patterns"] + 1
+    assert after["witness_recipes"] == ["sum(s110, s001)"]
+    row = next(r for r in after["rows"] if r["pattern"] == "000")
+    assert row["verified_witnesses"] == ["sum(s110, s001)"]
+    # A saved expression is not a cached fact: reducing a proof's status removes its credit.
+    content = fresh_content()
+    content.theorems["sum-gamma"].status = "claimed"
+    changed = module.inventory(content, source, props, {}, 100,
+                               witness_recipes=after["witness_recipes"])
+    row = next(r for r in changed["rows"] if r["pattern"] == "000")
+    assert not row["verified_witnesses"]

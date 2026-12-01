@@ -322,5 +322,29 @@ and generated content checks compile with `--wfail`, and content validation pass
 Main has advanced through `b473cf6`; integrate its completed arc columns and
 universe-polymorphic cardinality transfers after checkpointing this parcel.
 
+## Reusing witnesses after arc-column completion
+
+Merge `d0c6ba0` integrates main through `f9a20e9`, including both completed arc
+columns, further covering results, universe-polymorphic cardinality transfers
+and the distinct power-set-many-origins representative. Additive imports and
+family expectations preserve the study's results. The initial pre-merge build
+was invalidated when generated sources changed; a fresh full merged build with
+`--wfail` succeeded. Lint, content validation, generator checks and 29 targeted
+content/inventory tests pass on the merged state.
+
+The inventory now reads `witness_file` from the research specification and
+re-evaluates its saved expressions using current canonical proofs. Recipes are
+not counted as named spaces; duplicates are normalized, and only Lean-status
+derivations receive verified credit. A regression changes a supporting theorem's
+status in a fresh content snapshot and confirms that the saved expression loses
+its verified credit, rather than retaining cached values.
+
+With the 18 saved recipes and a fresh depth-one search, coverage is 259 verified
+patterns (89 named) and 287 source-supported patterns (96 named). Canonical and
+combined candidate counts remain 1,231 and 1,099. This is not a full depth-two
+source-supported inventory: only the recipes yielding the 18 additional verified
+patterns were retained. The depth-one search takes 41,161 evaluations and retains
+5,855 witnesses, without reaching a fixed point or hitting its cap.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
