@@ -32,7 +32,7 @@ The topology is [finer than the Euclidean one](results/finer-than-euclidean.md),
 [first countable](first-countable.md) and a [Baire space](baire.md). Every
 parametrised line that is not horizontal [is continuous](results/non-horizontal-lines.md), and every point of a
 basic neighbourhood other than its centre is joined to the centre by a non-horizontal segment inside it, so the space is
-[path connected](path-connected.md) and [locally path connected](locally-path-connected.md).
+[path connected](path-connected.md) and [locally path connected](locally-arc-connected.md).
 
 Horizontal lines behave quite differently: [each is closed and discrete, of cardinality
 $\mathfrak{c}$](results/horizontal-lines-closed-discrete.md), so the space

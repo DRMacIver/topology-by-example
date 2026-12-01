@@ -458,6 +458,15 @@ topology has a fixed point-finite refinement. These settle eight further cells.
 Independent mathematical and prose review, generated Lean, content validation
 and all 22 content tests pass.
 
+## Arc joining and modified planes
+
+First-intersection shortening proves transitivity of arc joining in Hausdorff
+spaces, and connected locally arc connected Hausdorff spaces are arc connected.
+The comb and closed broom are arc connected; five modified plane topologies are
+locally arc connected. Seven redundant path-connectedness records were removed
+and incoming links redirected to the stronger results. Independent review,
+generated Lean, content validation and all 22 content tests pass.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

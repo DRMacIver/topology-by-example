@@ -315,3 +315,10 @@ public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.InterlockingMetacompact
+public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.CombBroomArcs
+public import TopologyByExample.Theorems.ArcSubspaceTools
+public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
+public import TopologyByExample.Theorems.DeletedDiscArcs
+public import TopologyByExample.Theorems.HalfDiscArcs
+public import TopologyByExample.Theorems.ButterflyArcs

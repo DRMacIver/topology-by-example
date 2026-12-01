@@ -1050,3 +1050,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/OriginsMetacompact.lean` and
   `InterlockingMetacompact.lean`: countable metacompactness with arbitrary origins
   and a fixed point-finite refinement in the interlocking interval topology.
+- `TopologyByExample/Theorems/ArcJoining.lean` and `CombBroomArcs.lean`: joining
+  arcs in Hausdorff spaces, local-to-global arc connectedness, star-convex sets,
+  the comb and closed broom.
+- `TopologyByExample/Theorems/ArcSubspaceTools.lean`, `DoubleOriginPlaneArcs.lean`,
+  `DeletedDiscArcs.lean`, `HalfDiscArcs.lean` and `ButterflyArcs.lean`: local arcs
+  in open charts and the modified plane topologies.
