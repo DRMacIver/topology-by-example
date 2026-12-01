@@ -38,6 +38,7 @@ public import TopologyByExample.Spaces.CofiniteReal
 public import TopologyByExample.Spaces.CofiniteRightRayOmegaOnePlusOne
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -75,6 +76,15 @@ public import TopologyByExample.Spaces.EllentuckAlmostDisjoint
 public import TopologyByExample.Spaces.EllentuckBaire
 public import TopologyByExample.Spaces.EllentuckCompactness
 public import TopologyByExample.Spaces.EllentuckNormality
+public import TopologyByExample.Spaces.ErdosBoundary
+public import TopologyByExample.Spaces.ErdosBoundaryStep
+public import TopologyByExample.Spaces.ErdosClosure
+public import TopologyByExample.Spaces.ErdosDimension
+public import TopologyByExample.Spaces.ErdosMonotone
+public import TopologyByExample.Spaces.ErdosNonSigmaCompact
+public import TopologyByExample.Spaces.ErdosNormTopology
+public import TopologyByExample.Spaces.ErdosProfile
+public import TopologyByExample.Spaces.ErdosSquare
 public import TopologyByExample.Spaces.EverywhereDoubledLine
 public import TopologyByExample.Spaces.FiniteSupportOrdinalPower
 public import TopologyByExample.Spaces.FortissimoCardinalities
@@ -1681,6 +1691,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CofiniteRightRayOmega
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
+-- complete-erdos-space
+noncomputable example : TopologicalSpace TopologyByExample.CompleteErdos := inferInstance
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- cone-lexicographic-square
@@ -4867,6 +4879,9 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] :
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] (h2 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [Nonempty X] :
     ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X :=
     TopologyByExample.exists_completeLinearOrder_of_compactSpace h2
+-- compact-metric-no-separated-sequence: Compact metric sets contain no infinite uniformly separated sequence
+noncomputable example := @TopologyByExample.CompleteErdos.no_compact_separated_sequence
+assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequence
 -- compact-preimage-point-neighbourhoods: Neighbourhoods of the only preimage of a point under a map from a compact space
 noncomputable example := @TopologyByExample.nhds_eq_comap_of_preimage_singleton
 assert_standard_axioms TopologyByExample.nhds_eq_comap_of_preimage_singleton
@@ -5721,6 +5736,12 @@ assert_standard_axioms TopologyByExample.isGδ_of_completelyNormalSpace_prod
 -- kolmogorov-quotient-normal: A space is normal if and only if its Kolmogorov quotient is
 noncomputable example := @SeparationQuotient.normalSpace_iff
 assert_standard_axioms SeparationQuotient.normalSpace_iff
+-- l2-coordinate-norm-convergence: Coordinate and norm convergence in real ℓ²
+noncomputable example := @TopologyByExample.CompleteErdos.tendsto_of_coordinates_and_norm
+assert_standard_axioms TopologyByExample.CompleteErdos.tendsto_of_coordinates_and_norm
+-- l2-monotone-bounded-convergence: Monotone bounded convergence in real ℓ²
+noncomputable example := @TopologyByExample.CompleteErdos.exists_limit_of_monotone_bounded
+assert_standard_axioms TopologyByExample.CompleteErdos.exists_limit_of_monotone_bounded
 -- lexicographic-product-complete: A lexicographic product of two complete linear orders is complete
 noncomputable example := @TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
 assert_standard_axioms TopologyByExample.ProdLex.exists_isLUB_and_exists_isGLB
@@ -6441,6 +6462,9 @@ example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] [T2Space X] :
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     PreconnectedSpace X :=
     inferInstance
+-- perfect-complete-metric-cantor-injection: Cantor injection into a perfect complete metric set
+noncomputable example := @Perfect.exists_nat_bool_injection
+assert_standard_axioms Perfect.exists_nat_bool_injection
 -- perfectly-normal-iff-normal-closed-g-delta: A space is perfectly normal iff it is normal and its closed sets are $G_\delta$ sets
 noncomputable example := @TopologyByExample.perfectlyNormalSpace_iff
 assert_standard_axioms TopologyByExample.perfectlyNormalSpace_iff
@@ -7107,6 +7131,9 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
     TopologyByExample.SigmaLocallyFiniteBase X :=
     inferInstance
+-- second-countable-t0-cardinal-upper-bound: A cardinal upper bound from a countable base
+noncomputable example := @TopologyByExample.cardinal_mk_le_continuum_of_secondCountable_t0
+assert_standard_axioms TopologyByExample.cardinal_mk_le_continuum_of_secondCountable_t0
 -- second-countable-t0-implies-cardinality-at-most-2-to-c: Every second countable T₀ space has cardinality at most $2^{\mathfrak{c}}$
 example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X] :
     Cardinal.mk X ≤ 2 ^ Cardinal.continuum :=
@@ -10731,6 +10758,24 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- complete-erdos-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompleteErdos = Cardinal.continuum :=
+    TopologyByExample.CompleteErdos.cardinal_mk
+-- complete-erdos-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdos :=
+    inferInstance
+-- complete-erdos-space: separable = true
+example : TopologicalSpace.SeparableSpace TopologyByExample.CompleteErdos :=
+    inferInstance
+-- complete-erdos-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdos) :=
+    TopologyByExample.CompleteErdos.not_sigmaCompactSpace
+-- complete-erdos-space: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.CompleteErdos :=
+    inferInstance
+-- complete-erdos-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.CompleteErdos) :=
+    TopologyByExample.CompleteErdos.not_zeroDimensionalSpace
 -- concentric-circles: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConcentricCircles = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.concentricCircles
@@ -14738,6 +14783,27 @@ assert_standard_axioms TopologyByExample.CompactComplement.tendsto_atTop_nhds_of
 -- Result compact-complement/open-sets-path-connected: Every nonempty open set is path connected
 noncomputable example := @TopologyByExample.CompactComplement.isPathConnected_of_isOpen
 assert_standard_axioms TopologyByExample.CompactComplement.isPathConnected_of_isOpen
+-- Result complete-erdos-space/compact-interior: Compact subsets have empty interior
+noncomputable example := @TopologyByExample.CompleteErdos.interior_eq_empty_of_isCompact
+assert_standard_axioms TopologyByExample.CompleteErdos.interior_eq_empty_of_isCompact
+-- Result complete-erdos-space/dimension-one: Small inductive dimension one
+noncomputable example := @TopologyByExample.CompleteErdos.smallInductiveDimension_eq_one
+assert_standard_axioms TopologyByExample.CompleteErdos.smallInductiveDimension_eq_one
+-- Result complete-erdos-space/no-isolated-points: Absence of isolated points
+noncomputable example := @TopologyByExample.CompleteErdos.not_isOpen_singleton
+assert_standard_axioms TopologyByExample.CompleteErdos.not_isOpen_singleton
+-- Result complete-erdos-space/no-small-clopen: The obstruction to a clopen basis
+noncomputable example := @TopologyByExample.CompleteErdos.no_small_clopen
+assert_standard_axioms TopologyByExample.CompleteErdos.no_small_clopen
+-- Result complete-erdos-space/positive-closure: The positive reciprocal-coordinate closure
+noncomputable example := @TopologyByExample.CompleteErdos.closure_positiveCarrier
+assert_standard_axioms TopologyByExample.CompleteErdos.closure_positiveCarrier
+-- Result complete-erdos-space/spheres: Zero-dimensional metric spheres
+noncomputable example := @TopologyByExample.CompleteErdos.sphere_zeroDimensional
+assert_standard_axioms TopologyByExample.CompleteErdos.sphere_zeroDimensional
+-- Result complete-erdos-space/square: A homeomorphism with the square
+noncomputable example := @TopologyByExample.CompleteErdos.squareHomeomorph
+assert_standard_axioms TopologyByExample.CompleteErdos.squareHomeomorph
 -- Result concentric-circles/neighbourhoods: Neighbourhoods
 noncomputable example := @TopologyByExample.AlexandroffDuplicate.isOpen_singleton_outer_and_mem_nhds_inner_iff
 assert_standard_axioms TopologyByExample.AlexandroffDuplicate.isOpen_singleton_outer_and_mem_nhds_inner_iff
@@ -15808,6 +15874,9 @@ example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
+    inferInstance
+-- Condition nonempty of complete-erdos-space
+example : Nonempty TopologyByExample.CompleteErdos :=
     inferInstance
 -- Condition nonempty of concentric-circles
 example : Nonempty TopologyByExample.ConcentricCircles :=

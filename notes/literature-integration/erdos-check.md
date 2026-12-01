@@ -1,7 +1,7 @@
 # Complete Erdős space: staged exposition audit
 
-This is a separate statement-and-proof review after the writing pass. The entry
-is staged, not promoted or published. The full integration gates still apply.
+This is a separate statement-and-proof review after the writing pass. The review began with the staged entry. The final integration checkpoint below
+records promotion and the completed verification gates; no deployment is claimed.
 
 ## Definition and source
 
@@ -66,6 +66,10 @@ links still need checking after promotion. The generated-content validator has
 only the expected Wip-module warning. The full real generated Lean content assertions compiled successfully in
 the scratch integration tree. All 23 local source links across 19 staged pages
 resolve. These source checks do not replace the rendered-site inspection.
+
+## Final integration checkpoint
+
+Complete Erdős space is integrated in the task worktree with all 57 main properties settled from six direct values, seven result pages and five supporting theorem pages. The source closure, square homeomorphism and small inductive dimension one are proved. Its signature differs from all 223 preceding spaces under CH and its negation. Ten Lean modules were promoted. The separate exposition audit passed. The clean warning-free Lean build (19,293 jobs), full lint, content validation, both generator checks, all 658 Python tests and strict site build passed. The site has 1,613 pages; all 561 local links across the new space and five theorem pages resolve, including 19 Lean proof links. The database has 224 spaces and 825 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -5,10 +5,10 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ErdosNonSigmaCompact
-public import TopologyByExample.Wip.ErdosDimension
-public import TopologyByExample.Wip.ErdosClosure
-public import TopologyByExample.Wip.ErdosSquare
+public import TopologyByExample.Spaces.ErdosNonSigmaCompact
+public import TopologyByExample.Spaces.ErdosDimension
+public import TopologyByExample.Spaces.ErdosClosure
+public import TopologyByExample.Spaces.ErdosSquare
 public import TopologyByExample.Theorems.CardinalityBounds
 public import Mathlib.Topology.MetricSpace.Perfect
 

@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ErdosBoundaryStep
+public import TopologyByExample.Spaces.ErdosBoundaryStep
 
 /-!
 # The recursive boundary construction for complete Erdős space

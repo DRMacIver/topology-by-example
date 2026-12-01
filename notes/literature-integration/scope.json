@@ -7,24 +7,24 @@
       "name": "Complete Erdős space",
       "source_evidence": "Erdős, *The dimension of the rational points in Hilbert space* (1940), pp. 734–736: the closure in ℓ² of the reciprocal-coordinate space is complete, separable, and one-dimensional. Equivalently its coordinates lie in `{0} ∪ {1/n : n ≥ 1}`. Coordinate separation gives total disconnectedness; positive dimension rules out zero-dimensionality in this separable metric setting.",
       "selection_notes": "Missing signature. Direct. Do not confuse completeness with ordinary rational-coordinate Erdős space. The paper also gives a self-homeomorphism with its square.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
         "notes/literature-integration/erdos-plan.md",
-        "lean/TopologyByExample/Wip/CompleteErdos.lean",
-        "lean/TopologyByExample/Wip/ErdosClosure.lean",
-        "lean/TopologyByExample/Wip/ErdosSquare.lean",
-        "lean/TopologyByExample/Wip/ErdosMonotone.lean",
-        "lean/TopologyByExample/Wip/ErdosBoundaryStep.lean",
-        "lean/TopologyByExample/Wip/ErdosBoundary.lean",
-        "lean/TopologyByExample/Wip/ErdosNormTopology.lean",
-        "lean/TopologyByExample/Wip/ErdosDimension.lean",
-        "lean/TopologyByExample/Wip/ErdosProfile.lean",
-        "lean/TopologyByExample/Wip/ErdosNonSigmaCompact.lean",
-        "staging/spaces/complete-erdos-space/",
-        "staging/theory/erdos/theorems/",
+        "lean/TopologyByExample/Spaces/CompleteErdos.lean",
+        "lean/TopologyByExample/Spaces/ErdosClosure.lean",
+        "lean/TopologyByExample/Spaces/ErdosSquare.lean",
+        "lean/TopologyByExample/Spaces/ErdosMonotone.lean",
+        "lean/TopologyByExample/Spaces/ErdosBoundaryStep.lean",
+        "lean/TopologyByExample/Spaces/ErdosBoundary.lean",
+        "lean/TopologyByExample/Spaces/ErdosNormTopology.lean",
+        "lean/TopologyByExample/Spaces/ErdosDimension.lean",
+        "lean/TopologyByExample/Spaces/ErdosProfile.lean",
+        "lean/TopologyByExample/Spaces/ErdosNonSigmaCompact.lean",
+        "content/spaces/complete-erdos-space/",
+        "content/theorems/",
         "notes/literature-integration/erdos-check.md"
       ],
-      "progress": "All space-specific mathematical obligations now have standalone proofs: original closure identification, square homeomorphism, small inductive dimension one and a complete main-property profile. Six direct facts settle all 57 main properties. The profile differs from all 223 existing spaces in both CH cases. Compact subsets have empty interior, proving non-σ-compactness by Baire. Builds, environment lint, exact profile assertions and standard-axiom checks pass. Database records, result/theorem pages, source registration, independent exposition audit, promotion and full integration gates remain pending. The space is now staged with six direct values, seven result pages and five general theorem pages, and the original article is registered in the bibliography. Separate statement/proof audit and staged validation passed, with only the expected Wip warning. The actual generated Lean content assertions compile. Promotion and full integration gates remain pending."
+      "progress": "Complete Erdős space is integrated in the task worktree with all 57 main properties settled from six direct values, seven result pages and five supporting theorem pages. The source closure, square homeomorphism and small inductive dimension one are proved. Its signature differs from all 223 preceding spaces under CH and its negation. Ten Lean modules were promoted. The separate exposition audit passed. The clean warning-free Lean build (19,293 jobs), full lint, content validation, both generator checks, all 658 Python tests and strict site build passed. The site has 1,613 pages; all 561 local links across the new space and five theorem pages resolve, including 19 Lean proof links. The database has 224 spaces and 825 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed."
     },
     {
       "id": "S02",
@@ -710,8 +710,14 @@
       "id": "T14",
       "name": "The Erdős dimension and square results.",
       "requirements": "Erdős (1940): both rational-coordinate and complete Erdős spaces have dimension one; the complete example is homeomorphic to its square. The dimension theorem is the substantive route to failure of zero-dimensionality, not a mere appeal to coordinate projections.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "content/spaces/complete-erdos-space/results/dimension-one.md",
+        "content/spaces/complete-erdos-space/results/square.md",
+        "lean/TopologyByExample/Spaces/ErdosDimension.lean",
+        "lean/TopologyByExample/Spaces/ErdosSquare.lean"
+      ],
+      "progress": "The complete Erdős small-inductive-dimension and square-homeomorphism results are integrated and verified in the worktree. The ordinary rational-coordinate Erdős-space dimension result remains pending; T14 is not complete."
     },
     {
       "id": "T15",

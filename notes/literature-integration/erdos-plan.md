@@ -1,7 +1,7 @@
 # Complete Erdős space: construction and outstanding obligations
 
-S01 is in progress in the task worktree. S20, ordinary Erdős space, remains a
-separate construction. Neither is yet added to the public database.
+S01 is integrated and verified in the task worktree. S20, ordinary Erdős space,
+remains a separate pending construction. No public deployment is claimed.
 
 ## Source and model
 
@@ -10,10 +10,10 @@ pp. 734–736, defines the positive reciprocal-coordinate subspace of real ℓ²
 and takes its closure. The paper proves dimension one and records a
 homeomorphism of this closure with its square.
 
-`Wip/CompleteErdos.lean` defines the coordinate-restricted model: real
+`Spaces/CompleteErdos.lean` defines the coordinate-restricted model: real
 square-summable sequences with every coordinate in
 `{0} ∪ {1/(n+1) : n ∈ ℕ}`. The metric is the inherited ℓ² norm metric,
-not the product topology. `Wip/ErdosClosure.lean` now proves equality with the source's closure.
+not the product topology. `Spaces/ErdosClosure.lean` now proves equality with the source's closure.
 
 ## Verified foundation
 
@@ -53,7 +53,7 @@ topology. No assertion about dimension or the square is used in these proofs.
 
 ## Homeomorphism with the square
 
-`Wip/ErdosSquare.lean` defines `squareHomeomorph`. Its forward map extracts the
+`Spaces/ErdosSquare.lean` defines `squareHomeomorph`. Its forward map extracts the
 coordinates at `2i` and `2i+1`; its inverse interleaves two sequences. Both maps
 preserve the allowed coordinate set. Coordinate restriction along an arbitrary
 injection is formalised as a continuous linear map with norm at most one.
@@ -70,14 +70,14 @@ ambient sequence space is used. This discharges the source's square claim.
 
 ## Dimension proof infrastructure
 
-`Wip/ErdosMonotone.lean` proves that nonnegative, coordinatewise increasing,
+`Spaces/ErdosMonotone.lean` proves that nonnegative, coordinatewise increasing,
 norm-bounded sequences in real ℓ² converge in norm. The coordinate supremum is
 in ℓ² by the bounded-pointwise-limit theorem; dominated convergence for squared
 coordinate differences gives norm convergence. It also proves that coordinates
 of any ℓ² sequence tend to zero, and that single-coordinate perturbations whose
 amplitudes tend to zero converge to the zero vector.
 
-`Wip/ErdosBoundaryStep.lean` defines insertion of a positive reciprocal at a zero
+`Spaces/ErdosBoundaryStep.lean` defines insertion of a positive reciprocal at a zero
 coordinate. These insertions converge back to the original vector as the
 denominator tends to infinity. Thus an open neighbourhood admits an insertion.
 For an open set contained in the norm unit ball, the least successful denominator
@@ -85,7 +85,7 @@ is greater than one, and the next larger reciprocal lies outside the set.
 Both modules pass warning-free builds, environment lint and standard-axiom checks.
 The recursive argument below now uses these supporting results to prove failure of zero-dimensionality.
 
-`Wip/ErdosBoundary.lean` completes the lower-bound argument. Starting at the
+`Spaces/ErdosBoundary.lean` completes the lower-bound argument. Starting at the
 zero vector in a hypothetical clopen neighbourhood contained in the norm unit
 ball, it fills successive zero coordinates using the proved step. The increasing
 bounded sequence has a norm limit. The chosen reciprocal index is positive;
@@ -105,13 +105,13 @@ homeomorphism moving arbitrary points to zero. The upper dimension bound is esta
 
 ## Small inductive dimension exactly one
 
-`Wip/ErdosNormTopology.lean` proves a general real ℓ² convergence result for
+`Spaces/ErdosNormTopology.lean` proves a general real ℓ² convergence result for
 arbitrary filters: coordinate convergence plus convergence of norms implies
 norm convergence. Finite heads converge directly. The squared tail norm is the
 full squared norm minus the finite sum of coordinate squares, so tail norms
 converge too; a three-term triangle estimate finishes the proof.
 
-`Wip/ErdosDimension.lean` proves that the coordinate map from each metric sphere
+`Spaces/ErdosDimension.lean` proves that the coordinate map from each metric sphere
 in complete Erdős space into the countable-coordinate product is inducing.
 For a sphere centered at any point, subtracting the center makes the norm
 constant; the convergence theorem applies. Each coordinate alphabet is a
@@ -132,13 +132,13 @@ inductive dimension has separately been formalised.
 
 ## Complete property profile
 
-`Wip/ErdosProfile.lean` proves total separation by the continuous injective
+`Spaces/ErdosProfile.lean` proves total separation by the continuous injective
 coordinate map into the product of the coordinate alphabet. It proves
 cardinality continuum using a Cantor-space injection into a nonempty perfect
 complete metric space and the second-countable Hausdorff upper bound. Absence
 of isolated points is also recorded explicitly.
 
-`Wip/ErdosNonSigmaCompact.lean` proves every compact subset has empty interior.
+`Spaces/ErdosNonSigmaCompact.lean` proves every compact subset has empty interior.
 Every nonempty open set contains a finite-support point. Fix a sufficiently
 small positive reciprocal, and insert it at successively later zero coordinates
 of that point. The resulting sequence stays in the open set and its distinct
@@ -176,6 +176,14 @@ zero-dimensionality is assumed.
    and inspect the generated site and proof links.
 
 This is an isolated proof checkpoint, not a completed space or a site publication.
+
+## Integration complete
+
+Complete Erdős space is integrated in the task worktree with all 57 main properties settled from six direct values, seven result pages and five supporting theorem pages. The source closure, square homeomorphism and small inductive dimension one are proved. Its signature differs from all 223 preceding spaces under CH and its negation. Ten Lean modules were promoted. The separate exposition audit passed. The clean warning-free Lean build (19,293 jobs), full lint, content validation, both generator checks, all 658 Python tests and strict site build passed. The site has 1,613 pages; all 561 local links across the new space and five theorem pages resolve, including 19 Lean proof links. The database has 224 spaces and 825 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed.
+
+The earlier remaining-requirements list is retained as the execution checklist;
+all five items have now been discharged for S01. Ordinary Erdős space and its
+part of T14 remain pending.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

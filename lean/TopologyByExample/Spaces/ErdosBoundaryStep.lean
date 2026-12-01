@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ErdosMonotone
+public import TopologyByExample.Spaces.ErdosMonotone
 
 /-!
 # The coordinate step in the Erdős boundary construction

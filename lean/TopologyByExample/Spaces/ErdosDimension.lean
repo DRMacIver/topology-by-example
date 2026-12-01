@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ErdosNormTopology
-public import TopologyByExample.Wip.ErdosBoundary
+public import TopologyByExample.Spaces.ErdosNormTopology
+public import TopologyByExample.Spaces.ErdosBoundary
 public import Mathlib.Topology.InductiveDimension.Functions
 public import TopologyByExample.Operators.Product
 

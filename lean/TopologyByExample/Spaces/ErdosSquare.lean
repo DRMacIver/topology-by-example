@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CompleteErdos
+public import TopologyByExample.Spaces.CompleteErdos
 public import Mathlib.Logic.Equiv.Nat
 public import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 

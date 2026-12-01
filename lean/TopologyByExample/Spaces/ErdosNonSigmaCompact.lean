@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.ErdosBoundaryStep
+public import TopologyByExample.Spaces.ErdosBoundaryStep
 public import Mathlib.Topology.Baire.CompleteMetrizable
 public import Mathlib.Topology.Compactness.SigmaCompact
 

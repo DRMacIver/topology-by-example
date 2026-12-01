@@ -80,7 +80,7 @@ The owner corrected the execution location: all further edits, builds and integr
 
 The original sparse-pattern limit is now integrated in the task worktree, separately from the connected all-pairs alternative. Its concrete nonzero-limit enumeration, source-ordered attachments and full 57-property profile have complete Lean proofs. The entry has 14 direct value records and seven result pages; neither CH-case signature matches an existing database space. Fifteen staged modules have moved to permanent locations. Clean warning-free build, full lint, content and both generator checks, all 658 tests and the strict site build pass. The site has 1,572 pages; 405 rendered local links on the new page, including 24 proof links, resolve. Source citation and discrepancy text were inspected. Counts are 222 spaces and 816 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed. S04 is verified in the worktree; the other outstanding shortlist items remain active.
 
-This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.
+
 
 ## Tenth parcel in progress: Gillman–Jerison’s Λ
 
@@ -109,3 +109,11 @@ The upper-bound parcel now proves every metric sphere zero-dimensional by identi
 The standalone complete Erdős profile now settles all 57 main properties from six direct facts, including non-σ-compactness proved through empty interiors of compact subsets and Baire. Total separation and cardinality continuum are proved. Its signature differs from all 223 existing spaces under CH and its negation. The new modules pass warning-free builds and environment lint; exact profile assertions and standard-axiom checks pass. Content staging, result/theorem pages, bibliography and integration remain pending.
 
 The complete Erdős entry is now staged with six direct values, seven result pages and five general theorem pages. The original article is registered in the bibliography. The [separate exposition audit](erdos-check.md) passed; staged validation has only the expected Wip warning and the actual generated Lean assertions compile. Local source links resolve. Promotion, full clean-build checks and rendered-site inspection remain pending.
+
+## Completed complete Erdős integration
+
+Complete Erdős space is integrated in the task worktree with all 57 main properties settled from six direct values, seven result pages and five supporting theorem pages. The source closure, square homeomorphism and small inductive dimension one are proved. Its signature differs from all 223 preceding spaces under CH and its negation. Ten Lean modules were promoted. The separate exposition audit passed. The clean warning-free Lean build (19,293 jobs), full lint, content validation, both generator checks, all 658 Python tests and strict site build passed. The site has 1,613 pages; all 561 local links across the new space and five theorem pages resolve, including 19 Lean proof links. The database has 224 spaces and 825 theorem records, with the same seven open cells and 72 pinned source differences. No merge, push or deployment was performed.
+
+S01 is verified in the worktree. T14 remains in progress for ordinary Erdős space. Historical staged paths and pending steps above describe earlier checkpoints. The full 34-space/family and 27-theorem-package objective remains active.
+
+This note was written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.

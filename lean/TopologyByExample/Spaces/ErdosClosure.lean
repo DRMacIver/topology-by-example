@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CompleteErdos
+public import TopologyByExample.Spaces.CompleteErdos
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import Mathlib.Topology.Perfect
 

@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.CompleteErdos
-  module: TopologyByExample.Wip.ErdosProfile
+  module: TopologyByExample.Spaces.ErdosProfile
 references:
 - source: erdos-1940
   locator: pp. 734–736
