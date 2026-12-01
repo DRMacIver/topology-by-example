@@ -186,6 +186,7 @@ public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.BiconnectedObstructions
 public import TopologyByExample.Theorems.BiconnectedProducts
+public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
 public import TopologyByExample.Theorems.ButterflyArcs
@@ -4483,10 +4484,17 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [LocallyConnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=
     TopologyByExample.stronglyConnectedSpace_of_locallyConnectedSpace_of_biconnectedSpace
+-- biconnected-not-t0-implies-completely-normal: Biconnected spaces that are not T₀ are completely normal
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
+    CompletelyNormalSpace X :=
+    TopologyByExample.completelyNormalSpace_of_biconnected_not_t0 h2
 -- biconnected-not-t0-implies-finite: Biconnected spaces that are not T₀ are finite
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] (h2 : ¬(T0Space X)) :
     Finite X :=
     TopologyByExample.BiconnectedSpace.finite_of_not_t0 h2
+-- biconnected-not-t0-three-point-bound: Biconnected spaces that are not T₀ have at most three points
+noncomputable example := @TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
+assert_standard_axioms TopologyByExample.BiconnectedSpace.exists_three_cover_of_not_t0
 -- biconnected-path-connected-implies-strongly-connected: Path-connected biconnected spaces are strongly connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.PathPreconnectedSpace X] :
     TopologyByExample.StronglyConnectedSpace X :=

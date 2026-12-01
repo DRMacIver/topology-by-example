@@ -47,8 +47,9 @@ theorem BiconnectedSpace.isTotallyDisconnected_compl [BiconnectedSpace X]
   exact (BiconnectedSpace.subsingleton_or_subsingleton hs hc
     (Set.disjoint_left.mpr fun _ hx hy ↦ ht hy hx)).resolve_left hn
 
-/-- An inseparable pair in an infinite biconnected space is closed. -/
-theorem BiconnectedSpace.isClosed_pair [BiconnectedSpace X] [Infinite X]
+/-- An inseparable pair in a biconnected space with at least four points is closed. -/
+theorem BiconnectedSpace.isClosed_pair_of_four [BiconnectedSpace X]
+    (hfour : ∀ a b c : X, ∃ d, d ≠ a ∧ d ≠ b ∧ d ≠ c)
     {a b : X} (hab : Inseparable a b) (hne : a ≠ b) : IsClosed ({a,b} : Set X) := by
   classical
   have hp : IsPreconnected ({a,b} : Set X) := by
@@ -81,8 +82,7 @@ theorem BiconnectedSpace.isClosed_pair [BiconnectedSpace X] [Infinite X]
       (insert_subset (subset_closure (by simp)) (singleton_subset_iff.mpr hccl'))
   have hrest := IsPreconnected.diff_singleton_of_inseparable (hc c hca hcb) hab hne
     (by simpa using hcb.symm)
-  obtain ⟨d, hd⟩ := Infinite.exists_notMem_finset ({a,b,c} : Finset X)
-  simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hd
+  obtain ⟨d, hd⟩ := hfour a b c
   rcases BiconnectedSpace.subsingleton_or_subsingleton hpair hrest (by
     apply Set.disjoint_left.mpr
     simp only [mem_insert_iff, mem_singleton_iff, mem_sdiff, mem_compl_iff]
@@ -130,8 +130,9 @@ theorem isPreconnected_insert_of_inseparable_partition [PreconnectedSpace X]
   rw [← he]
   exact isPreconnected_univ.image f hf.continuousOn
 
-/-- Every infinite biconnected space is T₀. -/
-theorem BiconnectedSpace.t0Space_of_infinite [BiconnectedSpace X] [Infinite X] : T0Space X := by
+/-- Every biconnected space with at least four points is T₀. -/
+theorem BiconnectedSpace.t0Space_of_four [BiconnectedSpace X]
+    (hfour : ∀ a b c : X, ∃ d, d ≠ a ∧ d ≠ b ∧ d ≠ c) : T0Space X := by
   classical
   refine ⟨fun a b hab ↦ ?_⟩
   by_contra hne
@@ -141,14 +142,13 @@ theorem BiconnectedSpace.t0Space_of_infinite [BiconnectedSpace X] [Infinite X] :
       (singleton_subset_iff.mpr (specializes_iff_mem_closure.mp hab.specializes))
   have hn : ¬({a,b} : Set X).Subsingleton := fun h ↦ hne (h (by simp) (by simp))
   have ht := BiconnectedSpace.isTotallyDisconnected_compl hp hn
-  have hclosed := BiconnectedSpace.isClosed_pair hab hne
+  have hclosed := BiconnectedSpace.isClosed_pair_of_four hfour hab hne
   have hnc : ¬ IsPreconnected ({a,b} : Set X)ᶜ := by
     intro h
     have hs := ht _ Subset.rfl h
-    obtain ⟨c, hc⟩ := Infinite.exists_notMem_finset ({a,b} : Finset X)
-    obtain ⟨d, hd⟩ := Infinite.exists_notMem_finset ({a,b,c} : Finset X)
-    simp only [Finset.mem_insert, Finset.mem_singleton, not_or] at hc hd
-    exact hd.2.2 (hs (by simp [hd.1, hd.2.1]) (by simp [hc.1, hc.2]))
+    obtain ⟨c, hc⟩ := hfour a b b
+    obtain ⟨d, hd⟩ := hfour a b c
+    exact hd.2.2 (hs (by simp [hd.1, hd.2.1]) (by simp [hc.1, hc.2.1]))
   unfold IsPreconnected at hnc
   push Not at hnc
   obtain ⟨u,v,hu,hv,hcov,hun,hvn,hdis⟩ := hnc
@@ -180,6 +180,32 @@ theorem BiconnectedSpace.t0Space_of_infinite [BiconnectedSpace X] [Infinite X] :
   · obtain ⟨x,hx,hxv⟩ := hvn
     have hxb : x ≠ b := fun h ↦ hx (by simp [h])
     exact hxb (h (Or.inr ⟨hxv,hx⟩) (Or.inl rfl))
+/-- An inseparable pair in an infinite biconnected space is closed. -/
+theorem BiconnectedSpace.isClosed_pair [BiconnectedSpace X] [Infinite X]
+    {a b : X} (hab : Inseparable a b) (hne : a ≠ b) : IsClosed ({a,b} : Set X) := by
+  classical
+  apply BiconnectedSpace.isClosed_pair_of_four ?_ hab hne
+  intro x y z
+  obtain ⟨d, hd⟩ := Infinite.exists_notMem_finset ({x,y,z} : Finset X)
+  exact ⟨d, by simpa using hd⟩
+
+/-- Every infinite biconnected space is T₀. -/
+theorem BiconnectedSpace.t0Space_of_infinite [BiconnectedSpace X] [Infinite X] : T0Space X := by
+  classical
+  apply BiconnectedSpace.t0Space_of_four
+  intro a b c
+  obtain ⟨d, hd⟩ := Infinite.exists_notMem_finset ({a,b,c} : Finset X)
+  exact ⟨d, by simpa using hd⟩
+
+/-- A biconnected space which is not T₀ is covered by at most three points. -/
+theorem BiconnectedSpace.exists_three_cover_of_not_t0 [BiconnectedSpace X] (h : ¬T0Space X) :
+    ∃ a b c : X, ∀ d, d = a ∨ d = b ∨ d = c := by
+  have hf : ¬∀ a b c : X, ∃ d, d ≠ a ∧ d ≠ b ∧ d ≠ c :=
+    fun hf ↦ h (BiconnectedSpace.t0Space_of_four hf)
+  push Not at hf
+  obtain ⟨a, b, c, hc⟩ := hf
+  exact ⟨a, b, c, fun d ↦ by simpa only [or_iff_not_imp_left] using hc d⟩
+
 /-- A biconnected space that is not T₀ is finite. -/
 theorem BiconnectedSpace.finite_of_not_t0 [BiconnectedSpace X] (h : ¬T0Space X) :
     Finite X := not_infinite_iff_finite.mp fun _ ↦ h BiconnectedSpace.t0Space_of_infinite

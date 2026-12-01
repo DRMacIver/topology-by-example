@@ -332,6 +332,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.DispersionT0
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.LongOrderArcs

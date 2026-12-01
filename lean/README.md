@@ -1162,3 +1162,7 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Theorems/PerfectSecondCountableProduct.lean` and
   `SorgenfreyPerfectPlane.lean`: every closed subset of the Sorgenfrey plane
   is G-delta, hence the plane is countably metacompact.
+
+- `TopologyByExample/Theorems/BiconnectedSmallNormal.lean`: spaces with at most
+  two indistinguishability classes are completely normal. Together with the
+  three-point bound in `BiconnectedT0.lean`, this settles non-T₀ biconnected spaces.
