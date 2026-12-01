@@ -371,6 +371,15 @@ Plewik reference is now in the bibliography. The integer power has cardinality
 2 to aleph-one; equality with the continuum awaits conditional-case handling,
 not a claim of mathematical ignorance or of a fixed ZFC value.
 
+## Two-hundred-row publication checkpoint
+
+All 639 Python tests pass (301.57 seconds with parallel proof work active).
+The clean own-library Lean build passed; explicit instance names were then added
+for source-page indexing and fusion-state fields documented. The final Lean build
+and lint pass, both generator checks pass, and the strict site builds 1,280 pages.
+The full test suite was rerun after the source-link fixes. This checkpoint has
+200 spaces, 48 main properties and 34 pinned source differences.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

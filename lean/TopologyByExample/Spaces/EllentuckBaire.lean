@@ -22,8 +22,11 @@ namespace TopologyByExample.Ellentuck
 
 /-- A nonempty basic neighborhood, with its stem and reservoir. -/
 structure FusionState where
+  /-- The finite set that every point of the neighborhood must contain. -/
   stem : Finset ℕ
+  /-- The infinite upper bound for points in the neighborhood. -/
   reservoir : Ellentuck
+  /-- The stem is contained in the reservoir. -/
   subset : (stem : Set ℕ) ⊆ val reservoir
 
 /-- A dense open set admits a refinement with an enlarged stem. -/
@@ -83,7 +86,7 @@ theorem fusion_meets (q₀ : FusionState) (U : ℕ → Set Ellentuck)
   exact ⟨hBs (n + 1), hBr (n + 1)⟩
 
 /-- The Ellentuck topology is a Baire space. -/
-instance : BaireSpace Ellentuck where
+instance instBaireSpace : BaireSpace Ellentuck where
   baire_property U ho hd := by
     apply dense_iff_inter_open.mpr
     intro V hVo ⟨C, hCV⟩
