@@ -1251,3 +1251,7 @@ and `IntervalTwoPoints.lean` identify the other displayed finite sums.
 `Slices/SparseBounds.lean` bounds a set of rows using distinct witnesses and a
 finite candidate cover, and proves injectivity of bounded binary row encodings.
 These bounds do not enumerate the full Boolean cube.
+
+`Slices/SparseDecision.lean` classifies a row by searching certified witness and
+candidate families. Its soundness theorem distinguishes a missing listed
+witness from a mathematical nonexistence result.

@@ -146,6 +146,16 @@ unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
 
+`tools/study_certificate_bundle.py --spec SPEC --inventory FILE --output-dir DIR`
+combines the candidate cover and witness rows with a third Lean module proving
+their row agreement, cardinality bounds and classifier correctness. Its manifest
+records the exact candidate and witness index orders and SHA-256 digests of the
+UTF-8 source bytes. The manifest remains `generated-unchecked`: generation does
+not run Lean. Compile the candidate and witness modules before the classification
+module, with their output directory on `LEAN_PATH`. The bundle currently requires
+at least one witness. An unresolved classification means no listed witness
+matches, not that the combination is impossible or open in the literature.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`

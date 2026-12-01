@@ -1017,5 +1017,41 @@ spaces in `Type 0`. Twenty-two canonical-content tests also pass. The full
 certificates are saved with compiled artifacts so their eventual combination
 will not require re-elaborating all witness proofs.
 
+## Full row bounds and a sound sparse classifier
+
+The full 367-row certificate now passes Lean: all witnesses, Boolean row
+identifications, existence in `Type 0`, distinctness and the numerical lower
+bound. The compiled 1,206-candidate topological coverage certificate also passes,
+including its standard-axiom audit. An explicit row-agreement theorem identifies
+the 28 study properties with the projected coordinates of the full theory.
+The combined theorem passes without warnings and proves that the number of
+realised study rows in `Type 0` lies between 367 and 1,206; its axiom audit passes.
+The 839 other candidates are unresolved by these certificates, not asserted to
+be literature-open. Compiled artifacts are under `work/connectedness-separation-study/`
+as `AllWitnessRows`, `CandidateCoverage` and `StudyCombination`.
+
+`Slices/SparseDecision.lean` searches only the witness and candidate families.
+A witness result supplies its row index and proves realisation. A refutation
+excludes a row by the candidate cover. An unresolved result supplies a candidate
+index and proves only that no listed witness matches. Its soundness proof,
+including empty families and duplicate rows, passed independent review. Three
+kernel examples exercise the cases. The module build passes (19,271 jobs).
+It uses executable `Fin.find?`; the initial `Fin.find` formulation's computation
+examples could not reduce that imported definition under the module system.
+
+Main now has `90ddbd9`, integrating Tangora's connected space, queued for the
+next integration after the current certificate checkpoint. The source and
+publication work remains incomplete.
+
+The reproducible bundle generator now emits candidate coverage, all witness
+rows and their combined classification module. The two large generated modules
+are byte-identical to the checked certificates; the new classification module
+also compiles, including the bounds and classifier correctness axiom audits.
+Independent review checked every candidate and witness index against the
+manifest and verified all three source digests. Files are written as explicit
+UTF-8 bytes so those digests describe the stored files on every platform.
+The manifest deliberately retains `generated-unchecked`; Lean verification is
+a separate step. Artifacts remain under `work/`, outside the published content.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

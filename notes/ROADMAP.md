@@ -56,8 +56,10 @@ unresolved pairs, 210 canonical unresolved triples and 181 when the searched
 source evidence is included. A Lean-checked sparse candidate-cover framework
 is in place, and its concrete encoded-theory certificate passes the kernel.
 The latest main integration raises verified coverage to 367 patterns. The generated
-certificate now proves coverage for actual topological spaces in Lean. Witness
-certification and the publication interface remain in progress. The study remains incomplete.
+certificate now proves coverage for actual topological spaces in Lean. The full
+row certificates prove between 367 and 1,206 realised patterns in `Type 0`, with
+standard-axiom audits. A sound sparse classifier is in place; further classification
+and the publication interface remain in progress. The study remains incomplete.
 
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base

@@ -338,6 +338,30 @@ def render_topology(c, d):
     return s
 
 
+def render_complete(content, data, *, topology=False):
+    """Render conditional coverage, optionally with its topology proof bridge."""
+    lean = render(data)
+    if topology:
+        imports = (
+            "import Mathlib\nimport TopologyByExample.Crosswalk.AssertDecl\n"
+            + "\n".join("import " + m for m in hand_written_modules())
+        )
+        lean = lean.replace(
+            "import TopologyByExample.Slices.Sparse",
+            imports + "\nimport TopologyByExample.Slices.Sparse",
+        )
+        lean = lean.replace(
+            "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\nis an assumption; this file does not assert topological realizability.",
+            "Generated candidate coverage for every topological space, using canonical\nimplication proofs. Candidate realizability is not asserted.",
+        )
+        lean = lean.replace(
+            "end SparseStudyCertificate\n",
+            render_topology(content, data)
+            + "assert_standard_axioms topology_coverage\nend SparseStudyCertificate\n",
+        )
+    return lean
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--spec", type=Path, required=True)
@@ -357,25 +381,7 @@ def main():
     data = canonical_certificate(
         content, spec["properties"], node_limit=args.node_limit
     )
-    lean = render(data)
-    if args.topology:
-        imports = (
-            "import Mathlib\nimport TopologyByExample.Crosswalk.AssertDecl\n"
-            + "\n".join("import " + m for m in hand_written_modules())
-        )
-        lean = lean.replace(
-            "import TopologyByExample.Slices.Sparse",
-            imports + "\nimport TopologyByExample.Slices.Sparse",
-        )
-        lean = lean.replace(
-            "Generated candidate coverage for an encoded Boolean theory. Clause satisfaction\nis an assumption; this file does not assert topological realizability.",
-            "Generated candidate coverage for every topological space, using canonical\nimplication proofs. Candidate realizability is not asserted.",
-        )
-        lean = lean.replace(
-            "end SparseStudyCertificate\n",
-            render_topology(content, data)
-            + "assert_standard_axioms topology_coverage\nend SparseStudyCertificate\n",
-        )
+    lean = render_complete(content, data, topology=args.topology)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(lean)
     if args.json_output:
