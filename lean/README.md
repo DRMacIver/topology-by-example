@@ -1299,3 +1299,12 @@ lies in its unit ball. `CompleteErdosProperties.lean` deduces failure of sigma-c
 using `Theorems/SigmaCompactZeroDimensional.lean`, which constructs clopen separators
 in normal Hausdorff sigma-compact totally disconnected spaces.
 - `Spaces/BoxRealProperties.lean` and the `BoxReal` modules it imports: the countable real box product, its separation and covering obstructions, its Baire property, the eventual-equality quotient, and paracompactness under CH. `Theorems/LocallyCompactCompression.lean` and `CountableShrinkingRefinement.lean` supply the general compression and refinement lemmas.
+
+`Theorems/FilterAttachment.lean` attaches filters to an isolated lower layer,
+proves scatteredness and the eventual-domination obstruction to countable
+metacompactness. `Spaces/CocountableFibreSpace.lean` selects uncountable fibres
+of all natural-valued functions and attaches their cocountable filters. It proves
+T₁ separation, anticompactness and the separation and covering obstructions.
+`Spaces/CocountableFibreProperties.lean` chooses two copies of the reals as the
+lower set, proves failure of extremal disconnectedness and computes cardinality
+as two to continuum.

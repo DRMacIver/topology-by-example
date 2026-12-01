@@ -523,3 +523,5 @@ public import TopologyByExample.Spaces.BoxRealBaire
 public import TopologyByExample.Spaces.BoxRealObstructions
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.CountableShrinkingRefinement
+
+public import TopologyByExample.Spaces.CocountableFibreProperties

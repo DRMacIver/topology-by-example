@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.LadderSystemSpace
+public import TopologyByExample.Theorems.FilterAttachment
 public import Mathlib.Order.Filter.Cocardinal
 public import TopologyByExample.Theorems.SmallClasses
 public import TopologyByExample.Theorems.OrderIntervals

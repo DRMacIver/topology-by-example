@@ -7,7 +7,7 @@ conditions:
   lean: instance
 lean:
   type: TopologyByExample.CocountableFibre.RealSpace
-  module: TopologyByExample.Wip.CocountableFibreProperties
+  module: TopologyByExample.Spaces.CocountableFibreProperties
 forms:
   subject: the cocountable fibre attachment
 ---

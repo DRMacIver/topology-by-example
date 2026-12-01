@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CocountableFibreSpace
+public import TopologyByExample.Spaces.CocountableFibreSpace
 public import Mathlib.Analysis.Real.Cardinality
 public import TopologyByExample.Theorems.ChartCardinality
 

@@ -60,8 +60,9 @@ Scope, initial results and integration checkpoints are in
 `notes/connectedness-separation-study/research.md`. The latest study checkpoint
 formalizes the Hausdorff path-to-arc implications and the zero-dimensionality
 and complete metrizability of scattered metrizable spaces. Its inventory has
-371 verified full patterns among 1,082 canonical candidates, with 170 minimal
-unresolved triples, after adding the complete dyadic Erdős space. Canonical and
+372 verified full patterns among 1,082 canonical candidates, with 167 minimal
+unresolved triples, after adding the complete dyadic Erdős space and the
+cocountable fibre attachment. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
 371–1,082; all three refreshed certificate modules pass. The historical progression
 below records earlier checkpoints. The study worktree now includes

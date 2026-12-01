@@ -61,6 +61,8 @@ public import TopologyByExample.Spaces.ClosureComplementClosure
 public import TopologyByExample.Spaces.ClosureComplementComplement
 public import TopologyByExample.Spaces.ClosureComplementOriginal
 public import TopologyByExample.Spaces.ClosureComplementSubsets
+public import TopologyByExample.Spaces.CocountableFibreProperties
+public import TopologyByExample.Spaces.CocountableFibreSpace
 public import TopologyByExample.Spaces.CocountableReals
 public import TopologyByExample.Spaces.CofiniteLeftRayOmegaOne
 public import TopologyByExample.Spaces.CofiniteNat
@@ -362,6 +364,7 @@ public import TopologyByExample.Theorems.ExtensionBiconnected
 public import TopologyByExample.Theorems.ExtensionDispersion
 public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
+public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
@@ -1705,6 +1708,8 @@ noncomputable example : TopologicalSpace (Topology.WithUpperSet TopologyByExampl
 noncomputable example : TopologicalSpace TopologyByExample.ClosedTopologistsSineCurve := inferInstance
 -- closure-fourteen-set-example
 noncomputable example : TopologicalSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace := inferInstance
+-- cocountable-fibre-attachment
+noncomputable example : TopologicalSpace TopologyByExample.CocountableFibre.RealSpace := inferInstance
 -- cocountable-reals
 noncomputable example : TopologicalSpace (TopologyByExample.CocountableTopology ℝ) := inferInstance
 -- cofinite-left-ray-omega-one
@@ -10750,6 +10755,48 @@ example : TopologicalSpace.MetrizableSpace TopologyByExample.ClosureComplementSu
 -- closure-fourteen-set-example: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ClosureComplementSubsets.ClosureSpace) :=
     TopologyByExample.ClosureComplementSubsets.not_totallyPathDisconnected_closure
+-- cocountable-fibre-attachment: anticompact = true
+example : TopologyByExample.AnticompactSpace TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.CocountableFibre.RealSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.CocountableFibre.real_cardinalityAtMostTwoToContinuum
+-- cocountable-fibre-attachment: cardinality-c = false
+example : ¬(Cardinal.mk TopologyByExample.CocountableFibre.RealSpace = Cardinal.continuum) :=
+    TopologyByExample.CocountableFibre.real_not_cardinalityContinuum
+-- cocountable-fibre-attachment: cardinality-less-than-c = false
+example : ¬(Cardinal.mk TopologyByExample.CocountableFibre.RealSpace < Cardinal.continuum) :=
+    TopologyByExample.CocountableFibre.real_not_cardinalityLessThanContinuum
+-- cocountable-fibre-attachment: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.CocountableFibre.RealSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.CocountableFibre.not_countableChainCondition (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_countablyMetacompactSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.real_not_extremallyDisconnected
+-- cocountable-fibre-attachment: lindelof = false
+example : ¬(LindelofSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_lindelofSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: pseudocompact = false
+example : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_pseudocompactSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: semiregular = false
+example : ¬(TopologyByExample.SemiregularSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_semiregularSpace (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: t1 = true
+example : T1Space TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
+-- cocountable-fibre-attachment: t2 = false
+example : ¬(T2Space TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_t2Space (ℝ ⊕ ℝ)
+-- cocountable-fibre-attachment: weakly-locally-compact = false
+example : ¬(WeaklyLocallyCompactSpace TopologyByExample.CocountableFibre.RealSpace) :=
+    TopologyByExample.CocountableFibre.not_weaklyLocallyCompactSpace (ℝ ⊕ ℝ)
 -- cocountable-reals: cardinality-c = true
 example : Cardinal.mk (TopologyByExample.CocountableTopology ℝ) = Cardinal.continuum :=
     TopologyByExample.RealCardinalities.withTopology_real
@@ -16290,6 +16337,9 @@ example : Nonempty TopologyByExample.ClosedTopologistsSineCurve :=
 -- Condition nonempty of closure-fourteen-set-example
 example : Nonempty TopologyByExample.ClosureComplementSubsets.ClosureSpace :=
     TopologyByExample.ClosureComplementSubsets.nonempty_closure
+-- Condition nonempty of cocountable-fibre-attachment
+example : Nonempty TopologyByExample.CocountableFibre.RealSpace :=
+    inferInstance
 -- Condition nonempty of cofinite-left-ray-omega-one
 example : Nonempty TopologyByExample.CofiniteLeftRayOmegaOne :=
     inferInstance

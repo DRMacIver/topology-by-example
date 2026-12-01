@@ -1592,5 +1592,28 @@ one of the 57 main properties. Canonical exposition, generated verification and
 inventory integration remain; these proofs are still under Wip. Main remains
 at 4621621.
 
+## Cocountable fibre attachment: canonical integration
+
+The exposition was written in staging and checked in a separate pass against
+the definitions and proof declarations. The choice of an uncountable fibre,
+the basic neighbourhoods, the decreasing-closed-set argument, the constant-function
+separation obstruction, the unbounded real function and the cardinal arithmetic
+all agree with the proofs. The staged check reports the space ready to promote.
+It has been promoted as `cocountable-fibre-attachment`, with no source cross-id
+or novelty claim. The generic topology now lives in `Theorems/FilterAttachment.lean`;
+the two fibre modules now live under `Spaces/`.
+
+The canonical content check passes with 249 spaces, 823 theorems and 14,193 main
+grid cells: 14,179 Lean-status cells and 14 documented unknowns. The refreshed
+uncapped depth-one study inventory has **372 verified patterns among 1,082
+candidates** (104 named patterns), and 373 patterns when source claims are
+included. Its canonical and source-supported minimal triple frontiers are
+**167 and 154**, respectively; the three anticipated scattered/covering triples
+have disappeared. The clean Lean build passes (19,381 jobs), lint passes, all 708 tests pass
+(with the optional source-clone test skipped), both generators are fresh, and
+the strict site builds 1,680 pages. The refreshed certificate components are
+still checking; the previous checked numerical bounds remain 371–1,082 until
+the new certificates pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
