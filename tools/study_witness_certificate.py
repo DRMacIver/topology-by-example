@@ -8,6 +8,7 @@ before treating it as certified. This tool does not classify unwitnessed rows.
 from __future__ import annotations
 
 import argparse
+from dataclasses import replace
 import json
 import sys
 from pathlib import Path
@@ -153,6 +154,8 @@ def render(content, inventory, *, include_rows=False):
         raise ValueError("study properties must be nonempty and distinct")
     if any(p not in content.properties for p in properties):
         raise ValueError("unknown study property")
+    # Anonymous construction nodes and proof caches belong to this rendering only.
+    content = replace(content, spaces=dict(content.spaces))
     prover = SharedProof(content)
     bodies, witnesses, seen = [], [], set()
     for row in inventory["rows"]:

@@ -1,6 +1,0 @@
----
-value: false
-status: lean
-lean: TopologyByExample.UltrafilterCardinalities.stoneCech_not_less
----
-The space has [cardinality $2^{\mathfrak c}$](results/cardinality.md), which is strictly larger than $\mathfrak c$. $\blacksquare$

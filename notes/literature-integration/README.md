@@ -1,5 +1,10 @@
 # Expanded literature: integration execution
 
+Historical execution record. Current scope, ownership and scheduling are in the
+[unified plan](../../plans/unified-completion.md); earlier pause/worktree restrictions and counts below
+belong to their recorded checkpoints. Promoted staging/Wip copies have been removed;
+use canonical implementations and the [integration review](../unified-integration/review.md).
+
 Started 2026-12-01, on the owner's explicit goal to integrate **all** new material in the research shortlist, with full Lean proofs, database records and site pages. This supersedes the shortlist's earlier scheduling deferrals; it does not weaken proof or publishing requirements.
 
 `scope.json` preserves all 34 space/family entries and all 27 theorem packages. A package is not complete because one easy lemma from it has been proved. Its individual requirements must be split and matched with evidence as implementation proceeds. Existing implementations can discharge an item only after inspecting the definitions, theorem statements, content records and site output. Conditional constructions must use honest set-theoretic hypotheses, not axioms asserting the desired topology theorem.

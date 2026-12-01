@@ -1,13 +1,13 @@
 {
   "objective": "Integrate all new material in the research shortlist into the site, with full Lean proofs and new spaces and families in the database.",
-  "status": "paused",
+  "status": "coordinated-by-unified-plan",
   "spaces": [
     {
       "id": "S01",
       "name": "Complete Erdős space",
       "source_evidence": "Erdős, *The dimension of the rational points in Hilbert space* (1940), pp. 734–736: the closure in ℓ² of the reciprocal-coordinate space is complete, separable, and one-dimensional. Equivalently its coordinates lie in `{0} ∪ {1/n : n ≥ 1}`. Coordinate separation gives total disconnectedness; positive dimension rules out zero-dimensionality in this separable metric setting.",
       "selection_notes": "Missing signature. Direct. Do not confuse completeness with ordinary rational-coordinate Erdős space. The paper also gives a self-homeomorphism with its square.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "notes/literature-integration/erdos-plan.md",
         "lean/TopologyByExample/Spaces/CompleteErdos.lean",
@@ -31,7 +31,7 @@
       "name": "The MAD Ψ-space",
       "source_evidence": "Gillman–Jerison, 5I, p. 79. Start with an infinite maximal almost disjoint family of infinite subsets of ℕ; add one point for each member, with cofinite tails as neighbourhoods. First countable, separable, completely regular, pseudocompact, not countably compact, and not normal.",
       "selection_notes": "Missing signature. Direct. Compact clopen convergent-sequence neighbourhoods supply local compactness and zero-dimensionality. No additional set-theoretic hypothesis. Maximality matters.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/AlmostDisjointFamily.lean",
         "lean/TopologyByExample/Spaces/PsiSpace.lean",
@@ -47,7 +47,7 @@
       "name": "Λ = βℝ ∖ (βℕ ∖ ℕ)",
       "source_evidence": "Gillman–Jerison, 6P, p. 97: pseudocompact, not countably compact, not normal; ℕ is closed and is a Gδ but not a zero-set. Its connectedness follows from the dense connected subspace ℝ; regularity follows from being a subspace of βℝ.",
       "selection_notes": "Missing signature. Direct plus those two elementary deductions. A compactification/deletion construction that complements Ψ.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "notes/literature-integration/lambda-plan.md",
         "lean/TopologyByExample/Spaces/GillmanJerisonLambda.lean",
@@ -81,7 +81,7 @@
       "name": "Misra's Eω",
       "source_evidence": "Misra (1972), Example 5.3 and Theorem 5.4, pp. 358–360: a Hausdorff connected P-space, obtained by iterated adjunction. Proposition 5.1 makes every continuous real function constant.",
       "selection_notes": "Missing signature. Direct; the theorem on p. 359 was checked in the page image. It is nontrivial. A first-countable T1 P-space is discrete, so this example is not first countable. This is a third Misra space, beyond the queued pair.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Spaces/MisraAttachment.lean",
         "notes/literature-integration/misra-omega-plan.md",
@@ -136,7 +136,7 @@
       "name": "ℕ* = βℕ ∖ ℕ",
       "source_evidence": "Gillman–Jerison, 6M, 6O.6, 6R.1 and 6S: compact zero-dimensional remainder, not extremally disconnected, with no nontrivial convergent sequences.",
       "selection_notes": "Missing signature. Direct plus standard deductions: an uncountable almost disjoint family supplies disjoint nonempty clopen subsets, hence failure of ccc and separability; an injective sequence has no convergent subsequence. Compactness is not sequential compactness here.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Spaces/StoneCechRemainder.lean",
         "content/spaces/stone-cech-remainder/",
@@ -254,8 +254,15 @@
       "name": "Ordinary Erdős space",
       "source_evidence": "Erdős (1940), pp. 734–736",
       "selection_notes": "Queued S000142. Its metric + totally disconnected + not zero-dimensional partial signature already matches the punctured Knaster–Kuratowski fan, but its Hilbert-space model and dimension theorem independently justify it.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "A1",
+      "merged_credits": [
+        "Ordinary Erdos carrier and full canonical profile already integrated."
+      ],
+      "remaining_requirements": [
+        "Ordinary small inductive dimension one, tracked jointly with T14; extend the existing type."
+      ]
     },
     {
       "id": "S21",
@@ -294,7 +301,7 @@
       "name": "Misra's E₀ and its Urysohn subspace",
       "source_evidence": "Misra, Example 3.1, pp. 352–353",
       "selection_notes": "Queued S000177–178. E₀ is Hausdorff semiregular but not Urysohn; the indicated subspace is Urysohn but not semiregular. These are prerequisites for the new Eω candidate.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Spaces/MisraE0.lean",
         "lean/TopologyByExample/Spaces/MisraSubspace.lean",
@@ -321,8 +328,15 @@
       "name": "Novák-type space and the Novák–Terasaka pair",
       "source_evidence": "Gillman–Jerison, 9.15; *Open Problems II*, Vaughan, Example 2.2, p. 250",
       "selection_notes": "Countably compact subspaces of βℕ with badly behaved products: the GJ example has a square that is not pseudocompact; the pair has intersection ℕ and product not countably compact. Crosswalk against queued S000109 before naming anything new.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "B1",
+      "merged_credits": [
+        "Canonical Novak countably compact space and non-countably-compact square."
+      ],
+      "remaining_requirements": [
+        "Source-faithful non-pseudocompact square and explicit Novak-Terasaka pair."
+      ]
     },
     {
       "id": "S28",
@@ -385,7 +399,7 @@
       "id": "T01",
       "name": "P-space permanence and collapse.",
       "requirements": "Misra, Proposition 2.2 and §4: subspaces, sums, finite products, and T1 quotient spaces preserve the P-space property; infinite products of nontrivial T1 factors fail it. A T1 P-space that is countably compact or sequentially compact is finite; a locally compact T1 P-space is discrete. Prove the elementary first-countable collapse separately. Keep “P-product” distinct from ordinary product.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/PSpaces.lean",
         "content/properties/p-space.md",
@@ -479,7 +493,7 @@
       "id": "T02",
       "name": "P-spaces and separation.",
       "requirements": "Misra, Proposition 3.2 and the following corollary: regular P-spaces are zero-dimensional. Proposition 5.1 and Corollary 5.2: a P-space is connected exactly when all continuous real functions are constant, and functionally Hausdorff P-spaces are totally disconnected. These connect directly to existing `strongly-connected` and `functionally-hausdorff` definitions.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/PSpaces.lean",
         "content/properties/p-space.md",
@@ -533,7 +547,7 @@
       "id": "T03",
       "name": "Lindelöf P-spaces.",
       "requirements": "Misra, Proposition 4.2: Lindelöf subspaces of Hausdorff P-spaces are closed; Hausdorff Lindelöf P-spaces are normal; finite products of Lindelöf P-spaces are Lindelöf. Preserve the source's T1 standing convention.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/PSpacesPermanence.lean"
       ],
@@ -576,7 +590,7 @@
       "id": "T04",
       "name": "Pseudocompactness with a compact factor.",
       "requirements": "Gillman–Jerison, 9.14: a compact factor times a pseudocompact factor is pseudocompact, under the completely regular Hausdorff conventions. This is not preservation by arbitrary products of pseudocompact spaces.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/PseudocompactProduct.lean",
         "content/theorems/product-pseudocompact-compact-factor.md"
@@ -594,7 +608,7 @@
       "id": "T05",
       "name": "Realcompactness infrastructure.",
       "requirements": "Gillman–Jerison, 8.10–8.11 and 11.12 (with the evaluation map from 11.3): closed subspaces and products of realcompact spaces are realcompact; characterize them as closed subspaces of powers of ℝ. Combine with 5.9, compact iff realcompact and pseudocompact. Realcompactness should initially be secondary, not a new column requiring immediate work on every space.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Theorems/Realcompact.lean",
         "content/properties/realcompact.md"
@@ -654,15 +668,29 @@
       "id": "T06",
       "name": "Compactness products and their failure.",
       "requirements": "Pair the compact-factor/countably-compact theorem with GJ 9.15 and the Novák–Terasaka pair. Record the positive transfer and the negative witnesses together. Search existing product transfers first.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "B1",
+      "merged_credits": [
+        "Existing Novak square counterexample to countable compactness."
+      ],
+      "remaining_requirements": [
+        "Compact-factor/countably-compact transfer, stronger GJ square and explicit pair."
+      ]
     },
     {
       "id": "T07",
       "name": "Non-normal powers of discrete spaces.",
       "requirements": "Stone (1948), Theorem 3: ℕ^I is not normal for uncountable I. His corollary forces all but countably many factors of a normal product of nonempty T1 spaces to be countably compact; Theorem 4 gives the normality/paracompactness criterion for products of nonempty metric spaces. Concurrent work is already implementing powers of ℕ, so coordinate rather than duplicate.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "C2",
+      "merged_credits": [
+        "Concrete continuum and supercontinuum powers, arbitrary-index cylinder theory and omega-one covering obstruction."
+      ],
+      "remaining_requirements": [
+        "Full arbitrary-uncountable-index Stone theorem, factor consequence and metric-product criterion."
+      ]
     },
     {
       "id": "T08",
@@ -675,8 +703,15 @@
       "id": "T09",
       "name": "Peano continua.",
       "requirements": "Nadler, 8.18, 8.23 and 8.25: the Hahn–Mazurkiewicz characterization and arc/local-arc connectedness consequences. Check existing compact metrizable locally connected results before adding pages.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "A3",
+      "merged_credits": [
+        "CompleteLocallyConnected and PathToArc supply arc/local-arc consequences after exact specialization."
+      ],
+      "remaining_requirements": [
+        "Hahn-Mazurkiewicz characterization and exact package/result-page audit."
+      ]
     },
     {
       "id": "T10",
@@ -717,13 +752,20 @@
         "lean/TopologyByExample/Spaces/ErdosDimension.lean",
         "lean/TopologyByExample/Spaces/ErdosSquare.lean"
       ],
-      "progress": "The complete Erdős small-inductive-dimension and square-homeomorphism results are integrated and verified in the worktree. The ordinary rational-coordinate Erdős-space dimension result remains pending; T14 is not complete."
+      "progress": "The complete Erdős small-inductive-dimension and square-homeomorphism results are integrated and verified in the worktree. The ordinary rational-coordinate Erdős-space dimension result remains pending; T14 is not complete.",
+      "current_owner": "A1",
+      "merged_credits": [
+        "Complete Erdos small inductive dimension one and square homeomorphism."
+      ],
+      "remaining_requirements": [
+        "Ordinary Erdos small inductive dimension one on existing carrier."
+      ]
     },
     {
       "id": "T15",
       "name": "Stone–Čech remainder structure.",
       "requirements": "Gillman–Jerison, 6M–6S: clopen structure of ℕ*, copies of βℕ in infinite closed subsets of βℕ, absence of convergent injective sequences, and failure of hereditary extremal disconnectedness. Package these as results on βℕ and ℕ*, not global compactness rules.",
-      "status": "verified-in-worktree",
+      "status": "integrated",
       "evidence": [
         "lean/TopologyByExample/Spaces/StoneCechRemainder.lean",
         "content/spaces/stone-cech-remainder/",
@@ -805,8 +847,15 @@
       "id": "T25",
       "name": "Ultrafilters, Ramsey properties, and βℕ.",
       "requirements": "Blass–Rupprecht, Proposition 6 and Theorems 28–29: cardinality of the ultrafilter space, selective-ultrafilter partition properties, and the Mathias theorem. Distinguish selectivity, P-points, and weak P-points; conditional existence of one kind is not a ZFC fact about all ultrafilters. Use this as a prerequisite package for ℕ* examples.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [],
+      "current_owner": "B2 (G supplies cardinal prerequisites)",
+      "merged_credits": [
+        "UltrafilterCardinalities.cardinal_ultrafilter_nat."
+      ],
+      "remaining_requirements": [
+        "Selective-ultrafilter partition results and Mathias theorem; retain distinct point notions."
+      ]
     },
     {
       "id": "T26",
@@ -823,5 +872,11 @@
       "evidence": []
     }
   ],
-  "handoff": "plans/literature-integration-remaining.md"
+  "handoff": "plans/literature-integration-remaining.md",
+  "current_plan": "plans/unified-completion.md",
+  "integration_review": {
+    "baseline": "5ad486d9",
+    "date": "2026-12-01",
+    "note": "Source requirements and historical progress are preserved. Current credits and ownership reflect the merged tree; old worktree/pause restrictions are historical."
+  }
 }

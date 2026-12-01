@@ -1,5 +1,9 @@
 # Connectedness under separation and covering conditions
 
+Historical execution ledger. The [unified completion plan](../../plans/unified-completion.md)
+now owns priorities and worker assignments. Earlier counts and per-session execution
+instructions below belong to their checkpoints; requirements and proof evidence remain useful.
+
 Status: started, 2026-12-01. This is an active research study, not a published or
 complete slice. The owner explicitly authorised starting it in a new worktree
 while another session completes the grid on main. The earlier sequencing rule

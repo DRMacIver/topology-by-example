@@ -1,7 +1,9 @@
 # Complete Erdős space: construction and outstanding obligations
 
-S01 is integrated and verified in the task worktree. S20, ordinary Erdős space,
-remains a separate pending construction. No public deployment is claimed.
+S01 and the ordinary Erdős carrier/profile are now integrated in the combined tree.
+T14 still requires ordinary small inductive dimension one on the existing `ErdosSpace`
+type. Current ownership is parcel A1 of the [unified plan](../../plans/unified-completion.md).
+The checkpoints below are historical; do not start a second ordinary-space construction.
 
 ## Source and model
 

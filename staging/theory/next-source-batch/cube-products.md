@@ -25,7 +25,7 @@ proof plan is independent of that assertion and uses existing verified results:
    current book properties should follow through existing product rules, and any
    residual cells must be audited rather than populated from source predictions.
 
-Work is under Wip/ContinuumCubeProducts.lean. Formal compilation, complete generated
+Work is under Spaces/ContinuumCubeProducts.lean. Formal compilation, complete generated
 checks, and source comparison will distinguish the completed proofs from this plan.
 No additional π-Base properties are introduced.
 

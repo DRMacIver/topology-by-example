@@ -1,5 +1,9 @@
 # Full book-property and source-space inventory
 
+Historical execution ledger. The [unified completion plan](../../plans/unified-completion.md)
+now owns priorities and worker assignments. Earlier counts and per-session execution
+instructions below belong to their checkpoints; requirements and proof evidence remain useful.
+
 Status: active, 2026-11-30. Supersedes the first-pass scope of `plan.md`.
 
 ## Completion target

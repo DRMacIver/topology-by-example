@@ -71,3 +71,19 @@ def test_row_mode_preserves_nonpalindromic_bit_order():
     assert "theorem lower_bound : 1 ≤ realisedRows.ncard" in source
     assert "def witnessWord (_i : Fin 1) : Nat := 3" in source
     assert "decide_eq_false_iff_not" in source
+
+
+@pytest.mark.parametrize("duplicate", [False, True])
+def test_recipe_rendering_leaves_canonical_content_unchanged(duplicate):
+    content = load_content()
+    spaces = dict(content.spaces)
+    rows = dict(content._rows)
+    data = inventory(recipe="sum(one-point-space, one-point-space)")
+    if duplicate:
+        data["rows"] *= 2
+        with pytest.raises(ValueError, match="duplicate witness pattern"):
+            module.render(content, data)
+    else:
+        module.render(content, data)
+    assert content.spaces == spaces
+    assert content._rows == rows

@@ -11,7 +11,7 @@ the nonseparable case (larger index cardinal). Source chart scope therefore need
 checking when this fixed representative is linked to the generic book example.
 The source S000222, indexed by a set of size2^c, is a different future representative.
 
-Verified in the compiled module `Wip/NaturalsContinuumPower.lean`:
+Verified in the compiled module `Spaces/NaturalsContinuumPower.lean`:
 - Separability from a countable dense family in C(I,R). Integer quantization of
   those functions gives a dense countable family of N-valued functions: finite
   interpolation places prescribed coordinates strictly inside the appropriate
@@ -28,11 +28,11 @@ Verified in the compiled module `Wip/NaturalsContinuumPower.lean`:
 - Cardinality is2^c. Other book properties should follow from product structure,
   zero-dimensionality, a closed copy of Baire space, and the above obstructions.
 
-The separate compiled module `Wip/NaturalsPowerMetacompact.lean` proves failure
+The separate compiled module `Theorems/NaturalsPowerMetacompact.lean` proves failure
 of countable metacompactness using a finite-support kernel and compatible-cylinder
 fusion. The exact source is Aldaz (1997), Theorem 3.15 and Corollary 3.16,
 pp. 290–291. The paper credits the direct proof to M. E. Rudin. Our
-`Wip/FiniteSupportKernel.lean` replaces the source’s delta-system step by induction
+`Theorems/FiniteSupportKernel.lean` replaces the source’s delta-system step by induction
 on finite support size. All 57 main properties now resolve in the staged overlay.
 The space and three source differences remain staged pending independent review.
 

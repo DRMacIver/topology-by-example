@@ -1,5 +1,10 @@
 # Complete the 28-property connectedness, separation and covering study
 
+> Historical handoff, superseded for execution by [the unified completion
+> plan](unified-completion.md), 1 December 2026. Requirements and checkpoint
+> evidence below are retained. Old pause, worktree and publication instructions
+> describe the former session; current ownership and priorities are unified.
+
 Status: paused at the owner's request; this is a handoff, not a completed study.
 The owner requested that the current work and this plan be merged into main.
 

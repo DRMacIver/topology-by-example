@@ -1,5 +1,10 @@
 # Remaining book spaces: integration record
 
+Historical execution record. Current scope, ownership and scheduling are in the
+[unified plan](../../plans/unified-completion.md); earlier pause/worktree restrictions and counts below
+belong to their recorded checkpoints. Promoted staging/Wip copies have been removed;
+use canonical implementations and the [integration review](../unified-integration/review.md).
+
 Status: active, 1 December 2026. The owner requested importing and integrating
 all remaining missing spaces from the second edition of *Counterexamples in
 Topology*. The broader π-Base-only queue is outside this goal.

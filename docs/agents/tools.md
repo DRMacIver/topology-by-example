@@ -140,9 +140,9 @@ each final signed-property conjunction has an `assert_standard_axioms` check.
 The generated file must pass Lean before its witnesses are certified. Optional
 `--rows` also emits row equalities and existence theorems for the ordered study
 properties. It sorts the encoded words, checks their bounds and strict ordering
-in Lean, and proves a lower bound on the number of realised rows. This still
-needs to be connected to the sparse candidate cover; the tool does not classify
-unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
+in Lean, and proves a lower bound on the number of realised rows. The bundle
+below connects these bounds to the candidate cover; the standalone witness tool
+does not classify unwitnessed rows. Outputs belong under `work/`. Tests cover stale claims,
 contradictory evaluator results, invalid recipes, duplicate patterns and
 multiline recipe normalization.
 

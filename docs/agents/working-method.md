@@ -5,12 +5,41 @@ gives the detail: how a batch of work (a study, a batch of grid rows) has been r
 examples to copy are `notes/grid-completion/batch-3/` (`research.md`, `parcels/*.md`, `handbacks/summary.md`)
 and the batch-2 and batch-1 directories beside it.
 
-## The pipeline
+## Current programme
 
-Delegation is optional, as the owner clarified on 2026-11-30. Use sub-agents where helpful;
-their availability does not require using them. The pattern below records the approach used
-for the earlier Claude batches. It can also be followed serially, keeping writing and
-independent checking separate. Parcel briefs and worker hand-backs apply when work is delegated.
+For the unified programme the owner's 2026-12-01 instruction is one coordinating goal
+session and substantial parallel subagent parcels. The current scope and dependency order
+are in [the unified plan](../../plans/unified-completion.md). Use at most three workers
+alongside the coordinator; do not recreate the three independent queues. The pipeline
+below also applies to unrelated work, for which delegation remains optional.
+
+## Parcel size and validation ownership
+
+A parcel delivers a complete construction with its property profile, a coherent theorem
+package, or a usable tooling feature. Supporting lemmas belong to that parcel; they are
+not new integration milestones. The coordinator records one owner for each shared lemma
+and interface before dispatch. A worker checks existing canonical declarations and the
+other active parcels before developing a foundation. Cross-parcel needs go to the
+coordinator, who either exposes the existing interface or assigns it to one owner.
+
+Workers build their changed module endpoints and run only relevant focused checks. One
+scratch-generated content check covers the complete parcel. The coordinator alone runs
+the full clean build, global lint, full pytest, both generator checks, content validation,
+strict site build, and a shared inventory/certificate refresh. Run these once per coherent
+integrated batch, after writing and independent review; rerun affected checks only when
+new changes, failures or unresolved concerns justify it. A short proof checkpoint does
+not trigger the full gates. Keep process handles and log locations, and poll the existing
+job rather than starting another. Before a finishing gate, stop assigning build work,
+wait for active targeted builds, and freeze the reviewed integration inputs. Workers
+may continue independent research in scratch storage; resume implementation after
+the gate. Never clean a shared build directory while workers use it.
+
+At promotion, remove superseded staging and Wip implementation copies and redirect live
+references to their canonical locations. Preserve research, source audits, hand-backs and
+unfinished proofs. Git history preserves earlier implementations. A staged copy of an
+already integrated space must not remain an apparent unfinished work item.
+
+## Integration pipeline
 
 1. **Research note** (`notes/<phase>/<batch>/research.md`): what the batch covers, each row or result with its
    expected values, the missing general theory, risks and decisions for the owner, and the parcels. Tag every
@@ -23,13 +52,14 @@ independent checking separate. Parcel briefs and worker hand-backs apply when wo
    proving the same thing), the working conditions below, and when it is done. Theory parcels (new properties,
    implications, transfers) come first, since the others cite their results; a worker that needs a record not yet
    staged asserts the main value directly and switches to the fact when the record appears.
-3. **Parallel workers.** Each writes only under `staging/` (`staging/spaces/<id>/`, `staging/families/<id>/`,
+3. **Parallel workers.** Mathematical workers write only under `staging/` (`staging/spaces/<id>/`, `staging/families/<id>/`,
    `staging/theory/<parcel>/`) and in its own `lean/TopologyByExample/Wip/<Name>.lean`, builds only its own modules
    (`lake build TopologyByExample.Wip.<Name>`), and **never runs a state-changing git command** (no commit, add,
    stash, reset or checkout). Shared and generated files (`content/`, `data/`, the generated Lean files,
    `lean/TopologyByExample.lean`, `lean/README.md`) are left to the integrator; what they need goes in the
-   hand-back.
-4. **Commit each returned parcel.** The coordinator commits each parcel's files as it hands back, with explicit
+   hand-back. Tooling workers may edit an explicit coordinator-assigned list of source,
+   template and test paths; this exception does not grant ownership of shared content or generated files.
+4. **Commit each returned parcel.** The coordinator commits each coherent parcel's files as it hands back, with explicit
    paths (`git commit -- <paths>`), so that nothing another worker has staged is swept in.
 5. **One serial integration** (an integration brief like `parcels/I-integration.md`, with a summary of the
    hand-backs like `handbacks/summary.md`, which wins where the two differ): theory first, then base rows, then
@@ -63,7 +93,7 @@ contents and proceeds, and the owner gives feedback from the published site.
   output; then delete the scratch file. The statement shapes the generator writes (universes, binders, how a
   condition is bound) have broken hand-tested code before. The recipe is in any batch-3 parcel brief.
 - Lean: no errors, no warnings, no `sorry`, standard axioms only, Mathlib style, every declaration documented.
-  Another worker's build may hold the lake lock for a while: wait.
+  Coordinate build use with the coordinator; do not start competing full builds or clear caches.
 - **Hand-back**: rows finished; for each, the values asserted with their declarations, facts and results; what
   differs from the brief or the sources and why (with the argument); cells that resisted and where they stand;
   staged theory used; anything the integrator must do in shared files; every file created or changed.

@@ -1,5 +1,10 @@
 # Remaining Counterexamples in Topology integration
 
+> Historical handoff, superseded for execution by [the unified completion
+> plan](unified-completion.md), 1 December 2026. Requirements and checkpoint
+> evidence below are retained. Old pause, worktree and publication instructions
+> describe the former session; current ownership and priorities are unified.
+
 Handoff date: 1 December 2026. Goal paused at the owner's request.
 This document preserves the outstanding scope; it does not declare completion.
 

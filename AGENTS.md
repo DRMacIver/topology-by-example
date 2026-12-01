@@ -172,9 +172,12 @@ in `docs/agents/tools.md`.
 
 ## Working method
 
-Delegation is optional: use worker agents where helpful, or do the work serially. The owner clarified on
-2026-11-30 that the earlier delegation workflow reflected the approach taken with Claude, not a requirement
-for other agents. Keep writing and independent checking separate in either approach.
+For the unified programme, the owner requested on 2026-12-01 one coordinating goal session
+with substantial parallel subagent parcels, replacing three independent sessions. Follow
+[`plans/unified-completion.md`](plans/unified-completion.md): one owner per shared result,
+one integration queue, and one full validation pass per integrated batch. Workers use
+targeted checks; they do not independently run full builds, lint, pytest or inventory searches.
+Keep writing and independent checking separate. Delegation remains optional for unrelated work.
 The method that has worked for batches is a coordinating session that plans and verifies. In order: a **research
 note** and **parcel briefs** (`notes/<phase>/<batch>/`); **parallel workers** that write only under `staging/` and
 `lean/TopologyByExample/Wip/` and never run state-changing git commands; the coordinator **commits each returned

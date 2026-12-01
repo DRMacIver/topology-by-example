@@ -1,5 +1,10 @@
 # Remaining literature integrations
 
+> Historical handoff, superseded for execution by [the unified completion
+> plan](unified-completion.md), 1 December 2026. Requirements and checkpoint
+> evidence below are retained. Old pause, worktree and publication instructions
+> describe the former session; current ownership and priorities are unified.
+
 Status: paused at the owner’s request on 2026-12-01. This handoff preserves the full objective: integrate all 34 shortlisted space/family entries and all 27 theorem packages with complete Lean proofs, database entries and site exposition. The original source requirements remain in [scope.json](../notes/literature-integration/scope.json); the source review is [here](../notes/literature-mining/README.md).
 
 ## Completed work

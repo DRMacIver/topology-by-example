@@ -106,5 +106,6 @@ root does not import it, so `lake build` does not build it (build a file with `l
 TopologyByExample.Wip.<Name>`), and the site does not present it among the Lean pages
 (`lean_pages.HOLDING_DIRS`). When the study is integrated, move each file to its final place with
 `git mv`, rename its module, add it to `lean/TopologyByExample.lean` and `lean/README.md`, and remove
-the directory once it is empty. At present it holds only `WheelWithoutHub.lean`, the stub of a row
-deferred from batch 3.
+the directory once it is empty. Promoted implementation copies are removed during integration;
+the remaining modules are unfinished work, not part of the published library. See
+[`plans/unified-completion.md`](../../plans/unified-completion.md) for their ownership and scope.

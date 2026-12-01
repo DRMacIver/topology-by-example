@@ -1,0 +1,314 @@
+# Unified completion programme
+
+Status: reviewed plan, 1 December 2026. This is the single execution plan for the
+union of the three previous goals. The present integration/review task prepares
+this programme; it does not claim that the remaining mathematics is complete.
+Use one coordinating goal session with up to three substantial parallel worker
+parcels. Historical handoffs preserve requirements and evidence, not separate
+active queues or instructions to start other sessions.
+
+## Scope and completion contract
+
+There are three completion obligations, served by one mathematical library:
+
+1. **Book coverage:** finish the actual pseudo-arc and Miller constructions, every
+   remaining illustration in Examples 32 and 134, the generic accounts of 39 and
+   110, and the final source-coverage reconciliation. The full requirements are
+   preserved in [the book handoff](remaining-book-spaces.md), the
+   [construction audit](../notes/grid-completion/book-construction-coverage.md)
+   and [Example 32 audit](../notes/grid-completion/book-32-coverage.md).
+2. **Literature:** discharge every requirement of S01–S34 and T01–T27 in
+   [the source scope ledger](../notes/literature-integration/scope.json). The
+   [literature handoff](literature-integration-remaining.md) retains exact source
+   locators and qualifications. A package is complete only when all its stated
+   results are accounted for; a related lemma or matching signature is insufficient.
+3. **Study:** retain the exact ordered
+   [28 properties](../notes/connectedness-separation-study/study.yaml), and provide
+   a checked classification with a usable published interface. Every surviving
+   candidate needs a proved witness, a proved obstruction, or an explicitly
+   researched unresolved question with any conditional results distinguished.
+   The [study handoff](connectedness-separation-study.md) preserves the semantics
+   of empty spaces, arcs, source exclusions and certificate reproduction.
+
+All new spaces require the full 57-main-property profile, source identification,
+minimal direct facts, result pages and an independent mathematical exposition
+check. Keep all 15 existing open cells accurately described: seven box-product
+covering/normality questions, Novák normality, Duncan zero-dimensionality, and six
+Ellentuck/Franklin–Rajagopalan cells. Known but unformalised results remain proof
+obligations. A search that found no answer does not establish independence.
+
+The wider π-Base-only import queue and new main-property columns are outside this
+union except where a named literature requirement includes them. Specialised
+notions needed by the literature can be secondary predicates. T23 and the other
+large cardinal/forcing packages remain in scope; their scale cannot be hidden by
+calling them documentation tasks. Nyikos's separate Problem 1 remains deferred
+under the existing owner decision.
+
+## Combined baseline and completed work
+
+At the reviewed merge `5ad486d9`, the canonical tree has **263 spaces, 57 main and
+23 secondary properties, 885 theorem records, six operators, six axioms and six
+published studies**. Of 14,991 main cells, 14,976 are Lean-backed (including 75
+independent values) and 15 are documented questions. There are 78 pinned source
+differences. These figures were regenerated for this review; older worktree
+counts in the handoffs are historical. Validation and cleanup evidence are in
+[the integration review](../notes/unified-integration/review.md).
+
+Already integrated literature work: **S01, S02, S03, S04, S06, S25; T01–T05 and
+T15**. Do not reconstruct their spaces or theory. S20's ordinary Erdős construction
+and full profile also exist; its dimension requirement remains under T14.
+The literature ledger retains the source wording separately from current credits.
+
+The refreshed study certificate proves **396–1,077**, with 123 canonical and 112
+source-assisted unresolved triples. All three generated certificate modules passed
+Lean during this review. The added full pattern over the old 395-pattern handoff is
+witnessed by the already integrated Gillman–Jerison Λ. The integration review
+records the inventory and verification evidence. The refined dispersion construction
+is still Wip and is not a witness until its profile and generated assertions have
+been integrated.
+
+Reuse these interfaces before writing more foundations:
+
+| Area | Existing implementation | Actual gap |
+| --- | --- | --- |
+| Hilbert coordinates and norm | `Theorems/HilbertNormGraph.lean`; the complete Erdős API delegates to it | Ordinary Erdős sphere/dimension argument on the existing `ErdosSpace` type |
+| Ultrafilter disjoint supports | `Theorems/StoneCechClosedCopies.lean`; Novák retains a compatibility wrapper | Further compactification/product results, not another support-selection proof |
+| Novák | `Spaces/NovakSpace.lean`, `NovakSquare.lean` and companion modules | Square not pseudocompact, exact Novák–Terasaka pair, source correspondence |
+| Complete local connectedness | `Theorems/CompleteLocallyConnected.lean`, `PathToArc.lean` | Hahn–Mazurkiewicz and specialised continuum structure |
+| Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers | Full arbitrary-uncountable-index Stone theorem and metric-product criterion |
+| Compactifications | P-space, realcompactness, pseudocompact products, almost-disjoint families, βℕ and Λ | The exact remaining T06/T25/T27 and S26/S27/S32 results |
+| Cardinality | `UltrafilterCardinalities`, `CardinalityBounds` | T25 selectivity/Mathias, T22 first-countable Lindelöf and Čech–Pospíšil bounds |
+| Pseudo-arc | `Wip/PseudoArcChains.lean` | Connected limit, actual crooked refinements and existence, nondegeneracy and hereditary indecomposability |
+
+The two Stone–Čech remainder interfaces (nonprincipal and extending the cofinite
+filter) are equivalent presentations used by different proofs. Parcel B owns any
+needed bridge or factoring; preserve the public interfaces until their clients
+are migrated together. No second remainder space is needed.
+
+The reciprocal and dyadic complete Erdős types stay available pending a checked
+identification/source audit. A shared property signature alone does not justify
+merging pages. If literature identifies them, follow the repository's one-page
+policy without requiring an unnecessary new homeomorphism proof. The ordinary,
+dispersion, collapsed, norm-graph and refined constructions retain their actual
+definitions and proved distinctions. Misra's sparse and all-pairs limits are
+provably different. Bing H/G, the various planks, bucket-handle/fan, and Hewitt
+realcompactification/corkscrew must likewise not be conflated.
+
+## Priority and dispatch
+
+Prioritize work that (a) completes an existing nearly finished parcel, (b) serves
+more than one obligation, or (c) attacks multiple current study gaps. Measure
+coverage after integrated batches; historical “missing signature” labels measured
+against 208 spaces are not current rankings.
+
+The initial three worker assignments are **A1, B1 and F1** below. This finishes
+existing work, resolves the principal cross-session overlap, and removes the
+publication bottleneck while mathematical work proceeds. When A1 finishes, its
+lane continues with A2; when F1 finishes, that lane takes E, then C1. B's lane
+continues its compactification package and then the independent examples in D.
+Workers can finish at different times: a slot takes the highest-priority ready
+parcel, without waiting for every sibling. C1 should start as soon as a slot is
+free after the finite book-audit parcel. A difficult A2 does not block independent
+Dowker work or partial publication of verified batches.
+
+| Parcel | Coherent deliverable and owned scope | Dependencies / priority |
+| --- | --- | --- |
+| **A1: Erdős and refinement completion** | Finish T14's ordinary-space small inductive dimension one on the existing type; audit reciprocal/dyadic identity evidence; finish all 57 properties of `RefinedErdosInfinity`, including the expected Baire argument, and stage its pages. Own `DenseOpenRefinement`, `RefinementSequence` and the refinement type. | Immediate. Reuse the consolidated coordinate/norm theorem. Do not rebuild the completed ordinary or complete models. |
+| **A2: Pseudo-arc and continuum foundations** | One source-faithful S11/book #130 construction: connected chain limit, actual arbitrarily fine crooked refinements with prescribed endpoints, chosen sequence, nondegeneracy, chainability, hereditary indecomposability and full profile. Develop T08's general inverse-limit API as a separate reusable part of the same lane. Inspect Miller's primary selection argument early. | Immediate successor to A1; sustained hard proof work. Share compact-limit facts, but do not force the chain construction into an unhelpful inverse-limit abstraction. |
+| **A3: Continua and Miller** | T09–T10 and S21–S24 in substantial construction parcels; book #131 once its actual continuum/composant prerequisites and assumptions are checked. | T08 and relevant continuum structure. A pseudo-arc is not automatically the specific continuum Miller needs. Each new continuum still needs its own existence and source proof. |
+| **B1: Compactification and product completion** | Finish S27/T06 on existing Novák infrastructure: positive compact×countably-compact transfer, square non-pseudocompactness, exact pair with intersection ℕ and bad product. Complete book #110's general source correspondence. Own remaining βℕ interface reconciliation. | Immediate; resolves duplicated prior effort. Existing non-countably-compact square is a weaker result. |
+| **B2: Ordinal square and ultrafilters** | S26's actual deleted square and compactification; T25, S32 and T27 in dependency order, with point existence and full theorem hypotheses. | B1/shared compactification API. Existing cardinality and remainder theory receive explicit credit. |
+| **C1: Dowker core** | Both directions of T16 and S09's actual Rudin construction, collectionwise normality and covering obstruction, complete profile and pages. | Start early after the first finite parcel frees a slot; high study value. Use the supplied full proof, not the announcement alone. |
+| **C2: Covering, metrization and products** | S05/T11, remaining T07, T12; S28's exact realcompactification of the C1 type. | Reuse C1 where needed, T05 and existing power theory. One owner of Rudin's carrier. |
+| **C3: Dowker variants** | S18, S19, S29 with their exact tree/diamond/cardinality hypotheses and primary constructions. | C1/C2 and audited axiom interfaces. Treat each substantive variant as a construction parcel, not a one-lemma checkpoint. |
+| **D: Independent and conditional examples** | S10, S12, S33; then L-space/finite-power and conditional compactum groups in the scope tables below. | Take ready examples with high refreshed frontier value. Obtain missing primary sources before dispatching dependent proofs. |
+| **E: Finite book-coverage package** | All remaining exact illustrations of #32/#134 and source account of #39; final generic-entry reconciliation in cooperation with B1's #110. | First available short lane after F1. Existing spaces and metric constructions are reused; this is one complete source-audit parcel. |
+| **F1: Sparse publication path** | Extend content validation, generation, CLI and site to support a sparse study with explicit witnessed/refuted/unresolved/conditional outcomes; stable proof-module generation and proof-status checks. Small synthetic correctness tests and a realistic large sparse fixture. | Immediate. Existing slice code enumerates all 2^n rows and assumes its old combinator structure; adding a 28-property record directly is unsafe. Keep the existing six studies working. |
+| **F2: Study closure and publication** | Apply integrated results, construct high-value witnesses, research remaining combinations, check final certificates and publish the classification. | Continuous consumer of A–E and later theorem packages; F1 is the publication prerequisite. This is not a separate competing space-construction queue. |
+| **G: Cardinal, forcing and selection packages** | T17–T24/T26 and the dependent constructions below, with substantial prerequisite plans for the major results. | Source and interface audits can proceed early; proofs follow dependency readiness. T23 is a major independent programme within scope, not a routine last check. |
+
+The coordinator owns shared `content/`, `data/`, root imports, generated files,
+site registration, the current scope ledger and commits. Assign exclusive
+`staging/theory/<parcel>/`, `staging/spaces/<id>/` and `Wip/<Prefix>*` paths when
+dispatching. F1 needs an explicit owned list of Python/templates/test paths from
+the coordinator. If two parcels need a lemma, assign it once and publish its
+statement/interface to both. Do not dispatch the same missing source or theorem
+to multiple workers as independent implementation work. An independent checker
+reviews the result after writing instead.
+
+A useful handback contains a complete construction/theorem family or feature,
+its exact source obligations and assumptions, all files, declarations and pages,
+focused verification evidence, remaining gaps and reusable interfaces. Save
+recoverable progress in `work/`; intermediate lemmas do not trigger another full
+integration cycle. Difficult packages may continue over multiple goal turns.
+
+## Exhaustive literature allocation
+
+The original source statements and locators remain in `scope.json`; this table
+assigns every S identifier and specifies what has actually been credited.
+
+| ID | Current credit and remaining work | Owner |
+| --- | --- | --- |
+| S01 | Reciprocal complete Erdős, source closure, square and small inductive dimension one integrated | Complete; A1 audits presentation overlap only |
+| S02 | MAD Ψ-space and full profile integrated | Complete |
+| S03 | Λ, compactification, extension and full profile integrated | Complete |
+| S04 | Printed sparse Misra limit and distinct connected all-pairs alternative integrated; source discrepancy retained | Complete |
+| S05 | Bing H: normal, closed sets Gδ, failure of collectionwise normality; full profile | C2 |
+| S06 | Stone–Čech remainder integrated | Complete |
+| S07 | Moore's ZFC L-space with actual construction | D; G supplies combinatorics |
+| S08 | Peng–Wu L-group and finite-power threshold family, including nonnormal/nonmetacompact next power | D; G supplies required interfaces |
+| S09 | Rudin's actual Dowker space, not a substitute witness | C1 |
+| S10 | Basic ZFC van Douwen compact T1 hyperconnected Fréchet space with unique sequential limits; do not add the homogeneous variant's assumption | D |
+| S11 | Actual pseudo-arc; identical obligation to book #130 | A2 |
+| S12 | Original ZFC regular countably compact real-rigid construction; locate primary source, no added first countability | D with G/T24 audit |
+| S13 | Normal Ostaszewski example under diamond, distinct from nonnormal variant | D; G supplies required interfaces |
+| S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | D; G supplies required interfaces |
+| S15 | CH Filippov compactum, exact resolved-point construction | D; G supplies required interfaces |
+| S16 | Diamond Fedorchuk compact S-space without nontrivial convergent sequences | D; G supplies required interfaces |
+| S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties | D; G supplies T21 |
+| S18 | First-countable locally compact Dowker construction from a Souslin tree | C3; G supplies axioms |
+| S19 | Nyikos hereditarily separable locally countable Dowker construction under diamond | C3; G supplies axioms |
+| S20 | Ordinary Erdős carrier and full profile exist; remaining dimension result is T14 | A1; no second space |
+| S21 | Dyadic solenoid: inverse-limit construction, compact group, indecomposability and stated homogeneity results | A3 |
+| S22 | Bucket-handle via tent-map inverse limit and indecomposability | A3 |
+| S23 | One arcless hereditarily decomposable continuum | A3 |
+| S24 | Ważewski universal dendrite, branching and universality, not merely its grid profile | A3 |
+| S25 | Misra E₀ and Urysohn subspace integrated | Complete |
+| S26 | Deleted ordinal square and its exact Stone–Čech compactification | B2 |
+| S27 | Existing Novák countable compactness/square obstruction credited; stronger square and pair still required | B1 |
+| S28 | Exact Hewitt realcompactification of the S09 carrier | C2 |
+| S29 | Balogh and Kojman–Shelah Dowker variants with faithful cardinal conclusions | C3 |
+| S30 | Todorčević pair: hereditary finite-power properties, discrete product obstruction; no invented regularity | D; G supplies required interfaces |
+| S31 | Todorčević finite-power threshold for weakly separated sets, not replacement by discreteness | D; G supplies required interfaces |
+| S32 | Existence of weak P-point that is not a P-point, and deleted remainder with stated boundedness distinction | B2 |
+| S33 | Source-identify Vaughan's omega-bounded nonnormal example against existing entries before adding anything; not the separable open question | D |
+| S34 | Todorčević compact ccc nonseparable continuum-sized construction | D; G supplies required interfaces |
+
+| ID | Current credit and remaining work | Owner |
+| --- | --- | --- |
+| T01, T02, T03 | P-space permanence, collapse, separation and Lindelöf results integrated | Complete |
+| T04–T05 | Compact-factor pseudocompactness and realcompactness infrastructure integrated | Complete |
+| T06 | Positive compact×countably-compact transfer plus GJ 9.15 and Novák–Terasaka witnesses | B1 |
+| T07 | Credit concrete uncountable powers and cylinder/covering theory; prove full Stone arbitrary-index theorem, factor consequence and metric-product criterion | C2 |
+| T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit, surjective projections | A2 |
+| T09 | Credit arc/local-arc consequences of existing complete-local-connectedness theory; prove Hahn–Mazurkiewicz and link exact specialisations | A3 |
+| T10 | Monotone inverse limits of dendrites; arc-like inverse-limit representation and planarity | A3 |
+| T11 | All three Bing metrization/collectionwise-normality results; translate full normality correctly | C2 |
+| T12 | General finite-initial-product criterion and Sorgenfrey power: every closed set Gδ, without claiming perfectly normal | C2 |
+| T13 | Existing Ellentuck: meagre implies nowhere dense, Baire/Ramsey equivalence, analytic sets completely Ramsey | D; G supplies required interfaces |
+| T14 | Complete-model dimension and square credited; ordinary small inductive dimension one remains | A1 |
+| T15 | Remainder structure and infinite closed copies of βℕ integrated | Complete |
+| T16 | Full normal-Hausdorff countable-paracompactness/interval-product normality equivalence | C1 |
+| T17 | PFA/T5 countably compact closures, sequential compactness and arbitrary-product consequences | G |
+| T18 | OCA gamma-N obstruction and the precisely scoped MA contrast; identify applications before attaching values | G |
+| T19 | PFA regular hereditarily separable implies hereditarily Lindelöf; no prohibition on ZFC L-spaces | G |
+| T20 | PFA nonempty compact Hausdorff countable-tightness character result, with source hypotheses | G |
+| T21 | Order-refinement construction, character and regularity/zero-dimensionality lemmas | G; shared D interface |
+| T22 | Juhász cardinal bound and Čech–Pospíšil lower-character theorem; existing weaker bounds credited only where exact | G |
+| T23 | Full cofinality-spectrum route to p=t, with explicit prerequisite decomposition; no result-shaped axiom | G, major programme |
+| T24 | Each extension equivalence with distinct CH/b=c/b=s=c hypotheses; preserve extra real-rigidity assumptions | G |
+| T25 | Ultrafilter cardinality credited; selective partition results and Mathias remain, with distinct point notions | B2; G supplies cardinal prerequisites |
+| T26 | Selection-principle definitions, implications, critical cardinals and stated finite-power examples; check survey updates | G; secondary predicates |
+| T27 | Exact CH Parovičenko characterization from primary theorem, with every defining hypothesis | B2 |
+
+## Book details and retained Wip
+
+E owns all remaining Example 32 items together: (1) accumulation notions and
+chosen reciprocal Cauchy/nonconvergence claims; (2) continuous bijection,
+irrational cuts and even-reciprocal closure; (3) enumeration versus range
+accumulation; (4) exact interval/intersection/interior statements; (5) set
+operations, regular openness and closure/intersection comparison; (6) exact
+interval/set equalities, regular closedness and interior of a union; (7) displayed
+embeddings and nonhomeomorphism; (8) nonextension of the subspace homeomorphism;
+(10) reciprocal isometry, topology equality and completeness of each specified
+metric. Item 9's fourteen exact subsets are already accounted for. Complete
+metrizability alone does not prove completeness of a specified metric.
+
+E also finishes #134's total-boundedness and open-ball-closure illustrations and
+#39's general order-topology account. B1 supplies #110. Recheck completed generic
+#5, #12, #16, #33, #34, #137 and #138 in the final source audit; none needs a fake
+single unconditional row. A2/A3 cover #130/#131. Miller requires the original
+selection proof, exact CH use and density convention, its actual indecomposable
+plane continuum/Cantor strip, composants/separators, and simultaneous point/curve
+recursion. Another biconnected set does not discharge it.
+
+Nine unique Wip modules survive the cleanup. A1 owns the refinement trio; A2 owns
+`PseudoArcChains`. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
+`LuzinGenericRecursion` modules are assigned to G/T26 for the initial reuse/source audit of the staged
+`generic-luzin-set` and its selection theorem. Retain CH. This is not a request
+to recreate the integrated special Luzin set. `CountabilityCoverage`
+contains historical named proofs whose canonical facts already use instances;
+it is retained for audit/reuse and is not a missing grid row. None counts as a
+published result merely because the file exists.
+
+## Study workflow and validation budget
+
+Maintain one inventory for a frozen integrated batch, with spec, canonical input
+and recipe provenance. Re-evaluate saved recipes through the canonical evaluator;
+keep source-assisted evidence separate. Use the shared frontier to request work
+from A–G, and record the requested theorem/construction's single owner here.
+Do not let F2 commission duplicates of their spaces. A source claim, candidate
+cover, upper bound or unverified JSON manifest is not a witness certificate.
+
+F1 must avoid dense enumeration in validation, generated checks, CLI and site.
+Its sparse path needs correctness for all assignments via the candidate cover,
+checked witness rows and explicit question records, not merely a filtered list
+of known spaces. Conditional witnesses retain their exact assumptions and
+consistency provenance. The manifest must distinguish generated from checked
+artifacts. Validate the existing six studies as well as synthetic sparse cases.
+
+During development, workers run changed endpoint builds and focused tests only.
+The real scratch-content generator is run once for a complete staged parcel.
+The coordinator integrates theory, then spaces and constructions, commissions a
+separate exposition check, and runs one finishing gate per coherent batch:
+
+- Clean only the own-library build directory; use the pinned Mathlib cache;
+  `lake build --wfail`, followed serially by `lake lint`.
+- Explicitly build changed Wip endpoints; the root library does not import them.
+- Content validation, both generator freshness checks, full pytest, strict site
+  build and inspection of changed rendered proof/local links.
+- Refresh inventory and compile candidate/witness/classification certificates
+  once when mathematical study inputs change. Do not regenerate them for prose,
+  planning, or implementation-equivalent proof factoring alone.
+
+At a checkpoint the coordinator announces a freeze, stops assigning build work,
+waits for active targeted builds to finish, and freezes the reviewed input tree.
+Workers may continue independent research or write scratch notes, but do not
+mutate the integration tree during the gate. Resume implementation after recording
+results. A returning parcel after the freeze goes into the next batch.
+
+F1 also delivers a documented command such as `study_certificate_bundle.py
+--verify` (a proposed interface, not an existing flag). It regenerates or checks
+freshness, compiles dependency modules before classification into a controlled
+output directory, rejects stale compiled artifacts, and records checked status
+against the generated source digests, canonical input digests and Lean/Mathlib
+pin. Reading a `generated-unchecked` manifest never establishes verification.
+
+The coordinator tracks running process handles, log paths and results. Never
+start the same slow job again merely because it has not returned. Clean builds
+and global lint have one owner; no worker clears shared build output. A failing
+check triggers the relevant repair and affected reruns. A passing batch is not
+retested without a subsequent change or unresolved concern. Remove superseded
+staged implementations at promotion and retain research/evidence links.
+
+Commit coherent parcels with explicit paths. The former handoffs' one-time
+pause/worktree/local-merge restrictions describe their old sessions; the current
+repository instructions govern integration and verified publication. Do not
+create additional independent chats, branches, upstream submissions or repositories.
+Final completion of the combined goal requires all three contracts above and
+publication checks; finishing one workstream or exhausting the easy cases does
+not complete the goal.
+
+## Maintaining this plan
+
+This file is the priority and ownership ledger. `scope.json` preserves literature
+requirements and per-item evidence; the book item audits preserve exact source
+coverage; immutable batch notes retain validation. Update those records once per
+integrated batch. The roadmap is a short current-state entry point, not a replay
+of every intermediate lemma. New briefs name the exact requirement IDs, current
+reusable interfaces, expected versus verified claims, exclusive paths and the
+complete deliverable. Start a major package with a prerequisite/effort assessment
+and a recoverable proof milestone, then keep its worker on the substantial parcel.
+
+This plan was written by Codex (OpenAI's AI model) working under the direction of
+David R. MacIver, who reviews it and is responsible for it.
