@@ -39,8 +39,12 @@
       "name": "Misra's Eω",
       "source_evidence": "Misra (1972), Example 5.3 and Theorem 5.4, pp. 358–360: a Hausdorff connected P-space, obtained by iterated adjunction. Proposition 5.1 makes every continuous real function constant.",
       "selection_notes": "Missing signature. Direct; the theorem on p. 359 was checked in the page image. It is nontrivial. A first-countable T1 P-space is discrete, so this example is not first countable. This is a third Misra space, beyond the queued pair.",
-      "status": "pending",
-      "evidence": []
+      "status": "in-progress",
+      "evidence": [
+        "lean/TopologyByExample/Wip/MisraAttachment.lean",
+        "notes/literature-integration/misra-omega-plan.md"
+      ],
+      "progress": "Checked pp. 358–360 visually. A Lean quotient model proves an obstruction to the printed induction step: a continuous Boolean-valued function separates old points after the successor/enumeration attachments. The source discrepancy is recorded explicitly. An all-pairs alternative has a proved old-part constancy lemma and P-space instance, but embeddings, Hausdorffness, the direct limit and full integration remain. S04 is not complete."
     },
     {
       "id": "S05",
