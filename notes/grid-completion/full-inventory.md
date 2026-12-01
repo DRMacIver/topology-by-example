@@ -770,8 +770,12 @@ criterion and noncontractibility, without adding a new grid property.
 
 The local grid has 216 spaces and 771 theorems: 12,312 main cells, of which
 6,015 are true, 6,231 false, 59 independent, and seven explained open.
-The integrated content check and 128 selected Python tests passed. A new clean
-build, full verification and publication checkpoint remains required.
+The integrated checkpoint passed a clean 19,147-job Lean build, environment
+lint, both isolated generators, content validation and a strict 1,476-page site
+build. All 658 Python tests passed in 263.29 seconds on a fixed snapshot. A test
+was narrowed to source-specific comparison wording after it rejected the word
+“disagrees” in a mathematical proof. Snapshot verification avoided interference
+from concurrent work in the checkout.
 
 The source audit also found that book Example 33 includes the concrete subspace
 of the plane whose points have at least one irrational coordinate. It is being
@@ -780,14 +784,208 @@ construction and collection headings. Collection headings in Examples 32 and 33
 must be accounted for item by item; adding one member must not silently mark the whole collection
 complete.
 
+## Five further spaces and bounded metrics integrated locally
+
+Weak Hilbert space, Helly space, Cohen’s modified plank and both concrete
+members of book Example 33 have passed independent mathematical and prose
+review and are integrated. The hyperbolic region includes the nonclosed
+projection example. The irrational-coordinate plane includes its local arc
+connectedness and its failure of local compactness and σ-compactness.
+Helly’s compactness proof uses finite coordinate conditions; a separate source
+erratum records the invalid uniform-distance argument in the pinned π-Base
+proof without changing its correct compactness assertion.
+
+Two general theorems construct the fractional and truncated bounded metrics,
+with their exact distance formulae and unchanged topologies. They introduce
+no duplicate space or property. Further metric constructions in book Example
+134 remain in progress.
+
+The local grid now has 221 spaces and 773 theorems: 12,597 main cells, of which
+6,169 are true, 6,360 false, 61 independent, and seven explained open.
+Source differences remain at 72. There are 26 concrete π-Base spaces and ten
+blank-chart book construction headings left in the source report. The
+construction audit distinguishes the already covered operators from genuinely
+unfinished work; this count alone is not the completion criterion.
+
+The integrated checkpoint passed a clean 19,167-job Lean build with warnings
+treated as errors, environment lint, both isolated generator checks, content
+validation, all 658 Python tests (228.31 seconds), and a strict 1,493-page site
+build. Integration fixed a missing documentation string and added plain-text
+rendering for the script ell symbol used in the Hilbert-space name. The previous
+216-space checkpoint passed both the Checks and Pages workflows.
+
+## Erdős space and Tychonoff’s corkscrew integrated locally
+
+Both spaces passed independent review of their exact constructions, proofs and
+prose. Erdős space uses the norm topology on rational-coordinate square-summable
+sequences. Its non-zero-dimensionality proof constructs a boundary point using
+minimal dyadic coordinate increments. A separate rational-coordinate diagonal
+shows that no countable family of compact subsets covers it.
+
+The corkscrew uses the two-ended quotient of integer-indexed deleted planks,
+with alternating edge identifications. Each plank remains closed and embedded.
+This proves four negative values contrary to the book’s chart: countable
+compactness, sequential compactness, weak countable compactness and countable
+paracompactness. Independent inspection confirmed all four printed positive
+marks. The imported chart is preserved; four pins and a source erratum record
+the discrepancy, bringing the total to 76.
+
+Two further metric theorems identify the exact Fréchet weighted sum with the
+countable product topology and the book’s compressed real metric with the usual
+real topology. The latter metric is incomplete, as its isometric image is the
+open interval, while its topology is completely metrizable. No new property or
+duplicate space is introduced for these metric presentations.
+
+The local grid has 223 spaces and 775 theorems: 12,711 main cells, with 6,211 true,
+6,430 false, 63 independent and seven explained open. These additions are under
+integration checks; the last fully verified and pushed checkpoint has 221 spaces.
+
+## Deleted corkscrew and the last two metric constructions
+
+The deleted Tychonoff corkscrew is integrated after independent review, with no
+new source discrepancies. Its total separation follows from compact
+neighbourhoods of ordinary points, while complete regularity fails by extending
+a hypothetical separating function across the deleted end. A countable closed
+cover theorem supplies countable metacompactness.
+
+The exact Cauchy-sequence quotient in book Example 137 is now identified
+isometrically with the completion, including its representative-distance formula
+and dense constant-sequence embedding. Example 138's full nonempty bounded
+closed-set hyperspace has its exact Hausdorff metric; compactness is not assumed.
+Both are generic constructions, so no input-independent row is invented.
+
+The local checkpoint has 224 spaces and 779 theorems: 12,768 main cells,
+6,225 true, 6,471 false, 65 independent and seven explained open. Source pins
+remain at 76. The checkpoint passed a clean 19,195-job Lean build with
+warnings treated as errors, environment lint, both isolated generators, content
+validation, all 658 Python tests (276.68 seconds alongside the clean build), and
+a strict 1,516-page site build. The preceding 221-space checkpoint passed both
+Checks and Pages workflows.
+
+## Three further source spaces
+
+The Thomas and Hewitt corkscrews and the doubled discrete real line are now
+integrated after independent mathematical review. Arbitrary partition
+identifications and a closed-image metacompactness theorem accompany them.
+Conditional-space support passed all 665 Python tests, an actual generated
+CH-dependent Lean fixture, content validation and a strict site build before
+this integration. The 224-space checkpoint's Checks and Pages CI both passed.
+
+The current local content check reports 227 spaces and 783 theorems:
+12,939 main cells, comprising 6,274 true, 6,591 false, 67 independent and
+seven explained open. Source differences remain at 76. The incremental
+19,215-job Lean build passes; the clean build and complete checkpoint checks
+are still pending.
+
+## Special Luzin set and real subsets
+
+The special Luzin set is integrated with its CH hypothesis explicit in every
+proof that needs it. Its carrier is the actual paired avoidance construction
+in integer sequence space, with full sumset. Independent review strengthened
+the formal cross-avoidance specification to match the stated construction.
+All 57 main properties are settled under CH, without new source differences.
+
+Book Example 32 items 1, 3, 5 and 8 now have exact homeomorphism proofs.
+Three additional rows represent the reciprocal sequence with a distant closed
+interval, the punctured open interval, and a closed interval with two isolated
+points. The alternating reciprocal subset is identified with the existing
+ordinal space below omega times two. Ambient illustrations and the remaining
+closure-complement subsets remain separately tracked.
+
+The local inventory has 231 spaces and 785 theorems: 13,167 main cells,
+6,415 true, 6,678 false, 67 independent and seven explained open. The content check, clean 19,237-job Lean build with warnings treated as errors,
+environment lint, all 665 Python tests (267.14 seconds alongside the clean
+build), both isolated generators and strict 1,550-page site build pass. No source layer was altered; discrepancy pins remain at 76.
+
+## Book-focused integration resumed
+
+The owner requested integration of the remaining book spaces in the dedicated
+worktree. Tangora’s connected space (Example 133) is now canonical, with all
+57 main properties resolved and no new source differences. The local content
+check reports 232 spaces and 13,224 cells: 6,428 true, 6,722 false, 67 independent,
+and seven documented open. Checkpoint validation is tracked in
+`book-space-integration.md`. The seven other missing named book spaces and the
+unfinished collection members retain their full scope there.
+
+## Bing and Michael integrated locally
+
+The exact binary-cube refinement and finite-support closed subspace now have
+complete 57-property rows. The 234-space grid has 13,338 cells, with 13,331
+verified and the same seven documented open. Their finite-coordinate compatibility
+lemma has a general theorem page. Two chart errors for Michael’s space are pinned:
+perfect normality and the upper cardinality bound by two to the continuum.
+The printed entries were checked visually and preserved. The perfect-normality
+source comparison now includes the book’s T1 bundle. Details and verification
+status are in `book-space-integration.md`.
+
 ## Active parcels
 
-- Cohen's modification of the ordinal product (S000207).
-- The weak topology on separable Hilbert space (S000021).
-- The plane with rational-coordinate pairs removed (book 33, item 2).
+- The generic Luzin subset (S000148), with its persistent-cover recursion.
+- Book Example 32's remaining embedded subsets and precise source accounting.
+- Tangora's connected space (S000130) has been integrated and passed local checkpoint verification.
 - Source coverage and generic book constructions, alongside serial integration
   and verification. Chart-property completion on current spaces does not finish
   this broader inventory.
+
+## Example 32: finite interval sums and fourteen-set theorem
+
+Four further spaces are integrated locally: sums of three and four real lines,
+and sums of two and three closed intervals. Seven explicit homeomorphisms identify
+them and the existing two-real-line space with the displayed closure–complement
+subsets. The exact fourteen-set theorem is now included. Independent Lean and
+prose review passed; content validation gives 238 spaces and 13,559 verified
+cells out of 13,566, with the same seven open cells. Clean build, lint, 664 Python
+tests, generator checks and the strict site build passed;
+see `book-space-integration.md` and the updated `book-32-coverage.md`.
+
+## Example 32: closed-ray sums
+
+The three complements of the open words are integrated locally as two closed
+rays with one interval, two intervals, or one interval and an isolated point.
+Their exact identifications and the basic mixed sum's property proofs were
+reviewed independently of the prose pass. A scratch generated Lean check passed.
+The 241-space grid has 13,737 cells: 6,722 true, 6,941 false, 67 independent,
+and seven explained open. Clean build, lint, 664 Python tests, generator checks
+and strict site build passed. Four of the
+fourteen embedded subsets still need their exact accounts; the itemised audit
+keeps these and the additional illustrations visible.
+
+## Example 32: closure and complement of closure
+
+The compact closure now has its own space and complete row. The complement of
+that closure is explicitly homeomorphic to the existing countable sum of real
+lines; its proof lists every interval component and combines their maps. The
+inventory is 242 spaces and 13,787 verified cells out of 13,794, with the same
+seven explained open cells. Independent review, clean build, lint, 664 Python
+tests, generator checks and the strict site build passed. The original subset and its complement are the two remaining members
+of the fourteen-set collection needing integration.
+
+## Original fourteen-set subset and complement
+
+The final two subsets are integrated locally after independent mathematical and
+prose review and a successful scratch generated Lean check. All fourteen members
+of the closure–complement collection now have exact subspace definitions or
+proved homeomorphisms to canonical spaces. The original set is sigma-compact,
+not Baire and not locally connected; its complement is completely metrizable,
+not sigma-compact and not locally connected. Both have complete chart rows.
+
+The inventory is 244 spaces and 13,908 cells: 6,815 true, 7,019 false, 67 independent
+and seven explained open. All 13,901 settled entries are Lean-verified. The 78
+source-difference pins are unchanged. Validation passed: a clean 19,285-job Lean
+build with warnings treated as errors, serial lint, 664 Python tests (one optional
+clone check skipped), both generator checks, content validation and the strict
+1,589-page site build.
+
+## Countable real box product integrated locally
+
+Example 109 is now in canonical content with 50 unconditional properties and
+seven documented ZFC questions. Its CH paracompactness theorem is proved for
+the actual box topology, through the closed eventual-equality quotient map
+with Lindelof fibres. The weaker covering questions explicitly state the limits
+of the literature search. This gives 245 spaces and 13,965 cells: 6,826 true,
+7,058 false, 67 independent, and 14 explained open. All 13,951 settled entries
+are Lean-verified; source differences remain at 78. Full checkpoint validation
+is tracked in `book-space-integration.md`.
 
 This note was written by Codex (OpenAI's AI system) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

@@ -2,9 +2,10 @@
 name: Perfectly normal
 aliases: [perfectly T₄]
 cross_ids:
-  steen-seebach: perfectly-t4
+  steen-seebach: perfectly-normal
   pi-base: P000015
   mathlib: PerfectlyNormalSpace
+book_bundles: [t1]
 lean: PerfectlyNormalSpace X
 lean_invariant: TopologyByExample.Homeomorph.perfectlyNormalSpace_iff
 references:

@@ -294,7 +294,7 @@ example : Prop :=
     T5Space X
 -- perfectly-normal (same)
 example : Prop :=
-    T6Space X
+    PerfectlyNormalSpace X ∧ T1Space X
 -- compact (same)
 example : Prop :=
     CompactSpace X
@@ -532,10 +532,8 @@ example : Prop :=
 /-! ## Implications proved in Mathlib -/
 
 -- perfectly-normal ⇒ completely-normal (T6Space.toT5Space)
-example [T6Space X] : T5Space X :=
-    T6Space.toT5Space
-example [T6Space X] : T5Space X :=
-    inferInstance
+example (h1 : PerfectlyNormalSpace X ∧ T1Space X) : T5Space X :=
+    by let : PerfectlyNormalSpace X := h1.1; let : T1Space X := h1.2; let : T6Space X := {}; exact T6Space.toT5Space
 -- completely-normal ⇒ normal (T5Space.toT4Space)
 example [T5Space X] : T4Space X :=
     T5Space.toT4Space
@@ -748,10 +746,8 @@ example [TopologicalSpace.MetrizableSpace X] : FirstCountableTopology X :=
 example [TopologicalSpace.MetrizableSpace X] : FirstCountableTopology X :=
     inferInstance
 -- metrizable ⇒ perfectly-normal (instT6SpaceOfMetrizableSpace)
-example [TopologicalSpace.MetrizableSpace X] : T6Space X :=
-    instT6SpaceOfMetrizableSpace
-example [TopologicalSpace.MetrizableSpace X] : T6Space X :=
-    inferInstance
+example [TopologicalSpace.MetrizableSpace X] : PerfectlyNormalSpace X ∧ T1Space X :=
+    ⟨inferInstance, inferInstance⟩
 -- metrizable ⇒ normal (instT4SpaceOfMetrizableSpace)
 example [TopologicalSpace.MetrizableSpace X] : T4Space X :=
     instT4SpaceOfMetrizableSpace

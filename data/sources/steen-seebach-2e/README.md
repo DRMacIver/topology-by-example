@@ -171,6 +171,14 @@ printed, so the data keeps both.
 
 ## Errata
 
+- **Example 90, General Reference Chart, pp. 198–199.** The chart marks
+  countable compactness, sequential compactness, weak countable compactness
+  and countable paracompactness positively. A single quadrant is a closed
+  embedded deleted Tychonoff plank. Its right edge is a closed copy of the
+  discrete natural numbers, which rules out the first three properties.
+  Countable paracompactness is inherited by closed subspaces and already
+  fails on the deleted plank.
+
 The cross-chart inconsistencies above are the only internal inconsistencies
 found between the charts so far; which value is correct has not yet been
 investigated. Further errata (chart cells contradicting the text, etc.) go
@@ -246,3 +254,14 @@ short description.
   overlapping intervals.
   The displayed tails at the ideal point also need to include that point
   itself, as the neighbourhood description and diagram indicate.
+
+- **Example 143, perfect normality and cardinality at most $2^{\mathfrak c}$
+  (General Reference Chart, pp. 202–203).** Both printed entries are `0`,
+  confirmed visually. The principal evaluations form a closed discrete set.
+  For each natural number $n$, the finite-support vectors with at most $n$
+  nonzero coordinates form another closed discrete set. These sets cover the
+  space, so every subset is F-sigma and G-delta; inherited normality makes
+  Michael's subspace perfectly normal. The finite subsets of the coordinate
+  set have cardinality $2^{\mathfrak c}$, and singleton supports give the
+  matching lower bound. Adding the principal evaluations does not increase
+  that cardinality. The imported charts retain their printed marks.

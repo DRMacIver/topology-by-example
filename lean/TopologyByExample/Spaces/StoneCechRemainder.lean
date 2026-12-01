@@ -60,16 +60,16 @@ theorem notMem_of_finite (u : StoneCechRemainder) {A : Set ℕ} (hA : A.Finite) 
   exact u.property ⟨n, hn.symm⟩
 
 /-- The basic clopen set determined by a subset of the naturals. -/
-def basic (A : Set ℕ) : Set StoneCechRemainder := {u | A ∈ u.val}
+def basicSet (A : Set ℕ) : Set StoneCechRemainder := {u | A ∈ u.val}
 
 /-- Basic subsets of the remainder are clopen. -/
-theorem isClopen_basic (A : Set ℕ) : IsClopen (basic A) :=
+theorem isClopen_basicSet (A : Set ℕ) : IsClopen (basicSet A) :=
   ⟨(ultrafilter_isClosed_basic A).preimage continuous_subtypeVal,
     (ultrafilter_isOpen_basic A).preimage continuous_subtypeVal⟩
 
 /-- The subsets determined by ultrafilter membership form a topological basis. -/
-theorem isTopologicalBasis_basic : IsTopologicalBasis (range basic) := by
-  have heq : range basic =
+theorem isTopologicalBasis_basic : IsTopologicalBasis (range basicSet) := by
+  have heq : range basicSet =
       (Set.preimage (Subtype.val : StoneCechRemainder → Ultrafilter ℕ)) ''
         ultrafilterBasis ℕ := by
     ext U
@@ -84,41 +84,41 @@ theorem isTopologicalBasis_basic : IsTopologicalBasis (range basic) := by
 
 instance : ZeroDimensionalSpace StoneCechRemainder :=
   ZeroDimensionalSpace.of_isTopologicalBasis
-    (by rintro U ⟨A, rfl⟩; exact isClopen_basic A) isTopologicalBasis_basic
+    (by rintro U ⟨A, rfl⟩; exact isClopen_basicSet A) isTopologicalBasis_basic
 
 /-- Every clopen subset of the remainder is determined by a subset of the naturals. -/
 theorem exists_basic_eq_of_isClopen {U : Set StoneCechRemainder} (hU : IsClopen U) :
-    ∃ A : Set ℕ, basic A = U := by
+    ∃ A : Set ℕ, basicSet A = U := by
   classical
-  have hb (u : U) : ∃ A : Set ℕ, u.val ∈ basic A ∧ basic A ⊆ U := by
+  have hb (u : U) : ∃ A : Set ℕ, u.val ∈ basicSet A ∧ basicSet A ⊆ U := by
     obtain ⟨V, ⟨A, rfl⟩, hu, hsub⟩ :=
       isTopologicalBasis_basic.mem_nhds_iff.1 (hU.isOpen.mem_nhds u.property)
     exact ⟨A, hu, hsub⟩
   choose A hm hs using hb
   obtain ⟨F, hF⟩ := hU.isClosed.isCompact.elim_finite_subcover
-    (fun u : U ↦ basic (A u)) (fun u ↦ (isClopen_basic _).isOpen) (by
+    (fun u : U ↦ basicSet (A u)) (fun u ↦ (isClopen_basicSet _).isOpen) (by
       intro u hu
       exact mem_iUnion.2 ⟨⟨u, hu⟩, hm ⟨u, hu⟩⟩)
   refine ⟨⋃ u ∈ F, A u, ?_⟩
-  have heq : basic (⋃ u ∈ F, A u) = ⋃ u ∈ F, basic (A u) := by
+  have heq : basicSet (⋃ u ∈ F, A u) = ⋃ u ∈ F, basicSet (A u) := by
     clear hF
     induction F using Finset.induction_on with
-    | empty => ext v; simp [basic]
+    | empty => ext v; simp [basicSet]
     | @insert u F hu ih =>
       simp only [Finset.mem_insert, iUnion_iUnion_eq_or_left]
       rw [← ih]
       ext v
-      simp [basic, Ultrafilter.union_mem_iff]
+      simp [basicSet, Ultrafilter.union_mem_iff]
   rw [heq]
   exact Subset.antisymm (iUnion₂_subset fun u _ ↦ hs u) hF
 
 /-- Finite sets determine the empty basic set. -/
-theorem basic_eq_empty_of_finite {A : Set ℕ} (hA : A.Finite) : basic A = ∅ := by
+theorem basic_eq_empty_of_finite {A : Set ℕ} (hA : A.Finite) : basicSet A = ∅ := by
   ext u
-  simp [basic, notMem_of_finite u hA]
+  simp [basicSet, notMem_of_finite u hA]
 
 /-- Every infinite set belongs to a free ultrafilter. -/
-theorem basic_nonempty_of_infinite {A : Set ℕ} (hA : A.Infinite) : (basic A).Nonempty := by
+theorem basic_nonempty_of_infinite {A : Set ℕ} (hA : A.Infinite) : (basicSet A).Nonempty := by
   have := hA.cofinite_inf_principal_neBot
   let u := Ultrafilter.of (cofinite ⊓ 𝓟 A)
   have hu : (u : Filter ℕ) ≤ cofinite := (Ultrafilter.of_le _).trans inf_le_left
@@ -129,13 +129,13 @@ theorem basic_nonempty_of_infinite {A : Set ℕ} (hA : A.Infinite) : (basic A).N
   simp at h
 
 /-- A basic clopen set is nonempty exactly when its indexing set is infinite. -/
-theorem basic_nonempty_iff (A : Set ℕ) : (basic A).Nonempty ↔ A.Infinite := by
+theorem basicSet_nonempty_iff (A : Set ℕ) : (basicSet A).Nonempty ↔ A.Infinite := by
   refine ⟨?_, basic_nonempty_of_infinite⟩
   rintro ⟨u, hu⟩ hA
   exact notMem_of_finite u hA hu
 
 /-- Inclusion between basic clopen sets is inclusion modulo a finite set. -/
-theorem basic_subset_iff (A B : Set ℕ) : basic A ⊆ basic B ↔ (A \ B).Finite := by
+theorem basic_subset_iff (A B : Set ℕ) : basicSet A ⊆ basicSet B ↔ (A \ B).Finite := by
   constructor
   · intro h
     by_contra hinf
@@ -148,7 +148,7 @@ theorem basic_subset_iff (A B : Set ℕ) : basic A ⊆ basic B ↔ (A \ B).Finit
 
 /-- Basic clopen sets are equal precisely when both one-sided differences are finite. -/
 theorem basic_eq_iff (A B : Set ℕ) :
-    basic A = basic B ↔ (A \ B).Finite ∧ (B \ A).Finite := by
+    basicSet A = basicSet B ↔ (A \ B).Finite ∧ (B \ A).Finite := by
   rw [Subset.antisymm_iff, basic_subset_iff, basic_subset_iff]
 
 /-- The Stone–Čech remainder is not extremally disconnected. -/
@@ -156,14 +156,14 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected StoneCechRemainder
   classical
   intro h
   let := h
-  let U : Set StoneCechRemainder := ⋃ n : ℕ, basic (natPairColumn n)
-  have hU : IsOpen U := isOpen_iUnion fun n ↦ (isClopen_basic _).isOpen
+  let U : Set StoneCechRemainder := ⋃ n : ℕ, basicSet (natPairColumn n)
+  have hU : IsOpen U := isOpen_iUnion fun n ↦ (isClopen_basicSet _).isOpen
   obtain ⟨A, hA⟩ := exists_basic_eq_of_isClopen
     (show IsClopen (closure U) from ⟨isClosed_closure, h.open_closure U hU⟩)
   have hcol (n : ℕ) : (natPairColumn n \ A).Finite := by
     apply (basic_subset_iff _ _).1
     rw [hA]
-    exact (subset_iUnion (fun n ↦ basic (natPairColumn n)) n).trans subset_closure
+    exact (subset_iUnion (fun n ↦ basicSet (natPairColumn n)) n).trans subset_closure
   have hnonempty (n : ℕ) : (natPairColumn n ∩ A).Nonempty := by
     have hi := (infinite_natPairColumn n).sdiff (hcol n)
     have heq : natPairColumn n \ (natPairColumn n \ A) = natPairColumn n ∩ A := by
@@ -191,10 +191,10 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected StoneCechRemainder
         exact disjoint_left.1 (disjoint_natPairColumn hne) (hx m).1 hk.1
       exact Or.inr (by simp [hmn])
     · exact Or.inl ⟨hk.1, hkA⟩
-  have hUB : U ⊆ basic B := iUnion_subset fun n ↦ (basic_subset_iff _ _).2 (hcolB n)
+  have hUB : U ⊆ basicSet B := iUnion_subset fun n ↦ (basic_subset_iff _ _).2 (hcolB n)
   have hAB : (A \ B).Finite := (basic_subset_iff _ _).1 (by
     rw [hA]
-    exact closure_minimal hUB (isClopen_basic B).isClosed)
+    exact closure_minimal hUB (isClopen_basicSet B).isClosed)
   have hsub : range x ⊆ A \ B := by
     rintro k ⟨n, rfl⟩
     exact ⟨(hx n).2, fun hk ↦ hk.2 (mem_range_self n)⟩
@@ -202,7 +202,7 @@ theorem not_extremallyDisconnected : ¬ExtremallyDisconnected StoneCechRemainder
 
 /-- Almost-disjoint sets determine disjoint clopen subsets of the remainder. -/
 theorem disjoint_basic_of_finite_inter {A B : Set ℕ} (h : (A ∩ B).Finite) :
-    Disjoint (basic A) (basic B) := by
+    Disjoint (basicSet A) (basicSet B) := by
   refine disjoint_left.2 fun u hA hB ↦ ?_
   exact notMem_of_finite u h (inter_mem hA hB)
 
@@ -225,8 +225,8 @@ instance : Nonempty StoneCechRemainder := ⟨branchPoint fun _ ↦ false⟩
 
 /-- The branch sets determine pairwise disjoint nonempty clopen subsets. -/
 theorem pairwise_disjoint_branch_basic : Pairwise fun f g : ℕ → Bool ↦
-    Disjoint (basic (range (StoneCechNaturals.branchCode f)))
-      (basic (range (StoneCechNaturals.branchCode g))) :=
+    Disjoint (basicSet (range (StoneCechNaturals.branchCode f)))
+      (basicSet (range (StoneCechNaturals.branchCode g))) :=
   fun _ _ h ↦ disjoint_basic_of_finite_inter
     (StoneCechNaturals.finite_range_branchCode_inter h)
 
@@ -234,7 +234,7 @@ theorem pairwise_disjoint_branch_basic : Pairwise fun f g : ℕ → Bool ↦
 theorem not_countableChainCondition :
     ¬∀ S : Set (Set StoneCechRemainder), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
       S.PairwiseDisjoint id → S.Countable := by
-  let U := fun f : ℕ → Bool ↦ basic (range (StoneCechNaturals.branchCode f))
+  let U := fun f : ℕ → Bool ↦ basicSet (range (StoneCechNaturals.branchCode f))
   have hne (f : ℕ → Bool) : (U f).Nonempty :=
     ⟨branchPoint f, StoneCechNaturals.range_branchCode_mem f⟩
   have hinj : Function.Injective U := by
@@ -247,7 +247,7 @@ theorem not_countableChainCondition :
   intro h
   have hc : (range U).Countable := h _ (by
     rintro s ⟨f, rfl⟩
-    exact ⟨(isClopen_basic _).2, hne f⟩) (by
+    exact ⟨(isClopen_basicSet _).2, hne f⟩) (by
     rintro s ⟨f, rfl⟩ t ⟨g, rfl⟩ hfg
     exact pairwise_disjoint_branch_basic (fun h ↦ hfg (congrArg U h)))
   have hc' : (Set.univ : Set (ℕ → Bool)).Countable :=
@@ -264,8 +264,8 @@ theorem not_separableSpace : ¬SeparableSpace StoneCechRemainder := by
   exact not_countableChainCondition countableChainCondition_of_separableSpace
 
 /-- Every basic neighbourhood contains a point different from its prescribed point. -/
-theorem exists_ne_mem_basic (u : StoneCechRemainder) {A : Set ℕ} (hu : u ∈ basic A) :
-    ∃ v ∈ basic A, v ≠ u := by
+theorem exists_ne_mem_basic (u : StoneCechRemainder) {A : Set ℕ} (hu : u ∈ basicSet A) :
+    ∃ v ∈ basicSet A, v ≠ u := by
   have hA : A.Infinite := fun h ↦ notMem_of_finite u h hu
   let e := hA.natEmbedding A
   have hinj (k : ℕ) : Function.Injective fun n ↦ (e (2 * n + k) : ℕ) := by

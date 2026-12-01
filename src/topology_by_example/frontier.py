@@ -125,6 +125,7 @@ from typing import Any
 
 from pysat.solvers import Solver
 
+from .content import space_requirements
 from .content import (
     CONTENT_DIR,
     CONDITION_TRANSFERS,
@@ -562,7 +563,7 @@ def closure(c: Content, min_status: str = "lean", assume: Iterable[str] = (), ma
 
     level0 = []
     for sid, sp in c.spaces.items():
-        if not set(sp.requires) <= set(axioms):
+        if not set(space_requirements(c, sp.id)) <= set(axioms):
             continue
         row = space_row(c, sid, axioms)
         if row.contradictions:

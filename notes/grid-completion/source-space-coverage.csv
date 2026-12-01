@@ -14,6 +14,7 @@ circle,Circle,content,S000170,,57,57,0,canonical
 circle-two-origins,Circle with two origins,content,S000209,,57,57,0,canonical
 closed-half-plane,Closed upper half-plane,content,S000225,,57,57,0,canonical
 closed-infinite-broom,Closed infinite broom,content,S000117,120,57,57,0,canonical
+closed-interval-two-points,Closed interval with two isolated points,content,,32,57,57,0,canonical
 closed-long-ray,Closed long ray,content,S000039,46,57,57,0,canonical
 closed-ray-bounded-rationals,"Closed-ray topology on a countable set with a least and a greatest element, not conversely well-ordered",content,S000150,,57,57,0,canonical
 closed-ray-omega-one,Closed-ray topology on a set with a least element in which every countable subset is bounded,content,S000220,,57,57,0,canonical
@@ -23,6 +24,7 @@ cofinite-left-ray-omega-one,Join of the cofinite and left ray topologies on $\om
 cofinite-naturals,Cofinite topology on a countably infinite set,content,S000015,18,57,57,0,canonical
 cofinite-reals,Cofinite topology on a set of at least continuum size,content,S000016,19,57,57,0,canonical
 cofinite-right-ray-omega-one-plus-one,Join of the cofinite and modified right ray topologies on $\omega_1+1$,content,S000211,,57,57,0,canonical
+cohen-modified-plank,Cohen's modified ordinal plank,content,S000207,,57,57,0,canonical
 comb-space,Comb space,content,,,57,57,0,canonical
 compact-complement,Compact complement topology,content,S000019,22,57,57,0,canonical
 concentric-circles,Concentric circles,content,S000095,97,57,57,0,canonical
@@ -39,6 +41,7 @@ deleted-dieudonne-plank,Deleted Dieudonné plank,content,S000087,89,57,57,0,cano
 deleted-integer,Deleted integer topology,content,S000006,7,57,57,0,canonical
 deleted-radius,Deleted radius topology,content,S000069,77,57,57,0,canonical
 deleted-sequence-of-intervals,Deleted sequence of intervals topology,content,S000206,,57,57,0,canonical
+deleted-tychonoff-corkscrew,Deleted Tychonoff corkscrew,content,S000089,91,57,57,0,canonical
 deleted-tychonoff-plank,Deleted Tychonoff plank,content,S000079,87,57,57,0,canonical
 dieudonne-plank,Dieudonné plank on the reals,content,,,57,57,0,canonical
 dieudonne-plank-aleph-one,Dieudonné plank on the first uncountable ordinal,content,S000191,,57,57,0,canonical
@@ -52,10 +55,12 @@ double-arrow,Double arrow space,content,S000093,95,57,57,0,canonical
 double-origin-plane,Double origin plane,content,S000066,74,57,57,0,canonical
 double-pointed-cocountable,Double pointed cocountable topology,content,S000018,21,57,57,0,canonical
 double-pointed-reals,Double pointed reals,content,S000054,62,57,57,0,canonical
+doubled-discrete-reals,Doubled discrete real line,content,,5,57,57,0,canonical
 duncan-space,Duncan's space,content,S000132,136,57,56,1,canonical
 either-or,Either–or topology,content,S000014,17,57,57,0,canonical
 ellentuck-topology,Ellentuck topology,content,S000223,,57,56,1,canonical
 empty-space,Empty space,content,S000163,,57,57,0,canonical
+erdos-space,Erdős space,content,S000142,,57,57,0,canonical
 everywhere-doubled-line,Everywhere doubled line,content,S000086,,57,57,0,canonical
 excluded-point-countable,Excluded point topology on a countable set,content,S000011;S000012,13;14,57,57,0,canonical
 excluded-point-uncountable,Excluded point topology on an uncountable set,content,S000013,15,57,57,0,canonical
@@ -83,7 +88,10 @@ half-disc,Half-disc topology,content,S000070,78,57,57,0,canonical
 half-open-interval,"Interval $[0, 1)$",content,S000210,,57,57,0,canonical
 hart-modified-cocountable,Hart's modified cocountable topology,content,S000183,,57,57,0,canonical
 hawaiian-earring,Hawaiian earring,content,S000201,,57,57,0,canonical
+helly-space,Helly space,content,S000105,107,57,57,0,canonical
+hewitt-condensed-corkscrew,Hewitt's condensed corkscrew,content,S000090,92,57,57,0,canonical
 hilbert-cube,Hilbert cube,content,S000032,38,57,57,0,canonical
+hyperbolic-region,Closed hyperbolic region,content,,33,57,57,0,canonical
 indiscrete-irrational-extension,Indiscrete irrational extension of the real line,content,S000059,67,57,57,0,canonical
 indiscrete-naturals,Countably infinite indiscrete space,content,S000193,4,57,57,0,canonical
 indiscrete-pair,Indiscrete space with at least two points,content,S000004,4,57,57,0,canonical
@@ -96,6 +104,7 @@ infinite-broom,Infinite broom,content,S000116,119,57,57,0,canonical
 infinite-cage,Infinite cage,content,S000120,123,57,57,0,canonical
 integer-broom,Integer broom,content,S000118,121,57,57,0,canonical
 interlocking-interval,Interlocking interval topology,content,S000046,54,57,57,0,canonical
+irrational-coordinate-plane,Plane with rational pairs removed,content,,33,57,57,0,canonical
 irrational-slope,Irrational slope topology,content,S000067,75,57,57,0,canonical
 irregular-lattice,Irregular lattice topology,content,S000071,79,57,57,0,canonical
 k-topology,K-topology on the real line,content,S000056,64,57,57,0,canonical
@@ -161,6 +170,7 @@ post-office-metric,Post office metric,content,S000133,139,57,57,0,canonical
 prime-ideal-topology,Prime ideal topology,content,S000048,56,57,57,0,canonical
 pseudocircle,Pseudocircle,content,S000213,,57,57,0,canonical
 punctured-knaster-kuratowski-fan,Punctured Knaster–Kuratowski fan,content,S000126,129,57,57,0,canonical
+punctured-open-interval,Punctured open interval,content,,32,57,57,0,canonical
 radial-interval,Radial interval topology,content,S000135,141,57,57,0,canonical
 radial-metric,Radial metric,content,S000134,140,57,57,0,canonical
 radial-plane,Radial plane,content,S000175,,57,57,0,canonical
@@ -178,6 +188,7 @@ real-line-times-naturals,Real line times the natural numbers,content,S000227,,57
 real-power,Countable power of the real line,content,S000030,36;37;108,57,57,0,canonical
 real-projective-plane,Real projective plane,content,S000168,,57,57,0,canonical
 reals-cocountable-point,Real line with a cocountable point,content,S000140,,57,57,0,canonical
+reciprocal-sequence-and-interval,Reciprocal sequence with a closed interval,content,,32,57,57,0,canonical
 right-order-bounded-real,"Right order topology on a set of reals with a least and a greatest element, not conversely well-ordered",content,S000160,49,57,57,0,canonical
 right-order-naturals,Right order topology on a countable set with a least element and no greatest element,content,S000200,49,57,57,0,canonical
 right-order-omega-one,Right order topology on a set with a least element in which every countable subset is bounded,content,S000221,49,57,57,0,canonical
@@ -198,29 +209,27 @@ simplified-arens-square,Simplified Arens square,content,S000073,81,57,57,0,canon
 single-ultrafilter,Single ultrafilter space,content,S000111,114,57,57,0,canonical
 sorgenfrey-line,Sorgenfrey line,content,S000043,51,57,57,0,canonical
 sorgenfrey-plane,Sorgenfrey plane,content,S000076,84,57,57,0,canonical
+special-luzin-set,Special Luzin set,content,S000147,,57,57,0,canonical
 sphere,Sphere,content,S000169,,57,57,0,canonical
 stone-cech-naturals,Stone–Čech compactification of the natural numbers,content,S000108,111,57,57,0,canonical
 strong-parallel-line,Strong parallel line topology,content,S000094,96,57,57,0,canonical
 strong-ultrafilter,Strong ultrafilter topology,content,S000110,113,57,57,0,canonical
 telophase,Telophase space,content,S000065,73,57,57,0,canonical
+thomas-corkscrew,Thomas corkscrew,content,S000092,94,57,57,0,canonical
 thomas-plank,Thomas plank,content,S000091,93,57,57,0,canonical
 topologists-sine-curve,Topologist's sine curve,content,S000113,116,57,57,0,canonical
 torus,Torus,content,S000224,,57,57,0,canonical
 two-indiscrete-pairs,Sum of two two-point indiscrete spaces,content,S000184,,57,57,0,canonical
 two-limit-lattice,Lattice with two limit points,content,S000185,,57,57,0,canonical
 two-limit-sequence,Convergent sequence with two limits,content,,,57,57,0,canonical
+tychonoff-corkscrew,Tychonoff corkscrew,content,S000088,90,57,57,0,canonical
 tychonoff-plank,Tychonoff plank,content,S000078,86,57,57,0,canonical
 unit-interval,Unit interval,content,S000158,,57,57,0,canonical
 vaughan-space,Vaughan's space,content,,,57,57,0,canonical
 warsaw-circle,Warsaw circle,content,S000205,,57,57,0,canonical
+weak-hilbert-space,Weak topology on separable Hilbert space,content,S000021,,57,57,0,canonical
 wheel-detached-spokes,Wheel with detached spokes,content,S000228,,57,57,0,canonical
 wheel-without-hub,Wheel without its hub,content,S000129,132,57,57,0,canonical
-new-s000021,Weak topology on separable Hilbert space,new,S000021,,57,0,57,pending-integration
-new-s000088,Tychonoff corkscrew,new,S000088,90,57,0,57,pending-integration
-new-s000089,Deleted Tychonoff corkscrew,new,S000089,91,57,0,57,pending-integration
-new-s000090,Hewitt's condensed corkscrew,new,S000090,92,57,0,57,pending-integration
-new-s000092,Thomas corkscrew,new,S000092,94,57,0,57,pending-integration
-new-s000105,Helly space,new,S000105,107,57,0,57,pending-integration
 new-s000107,Countable box product of reals,new,S000107,109,57,0,57,pending-integration
 new-s000109,Novak space,new,S000109,112,57,0,57,pending-integration
 new-s000121,Bernstein's connected set,new,S000121,124,57,0,57,pending-integration
@@ -230,8 +239,6 @@ new-s000130,Tangora's connected space,new,S000130,133,57,0,57,pending-integratio
 new-s000136,Bing's Example G,new,S000136,142,57,0,57,pending-integration
 new-s000137,Michael's subspace of Bing's Example G,new,S000137,143,57,0,57,pending-integration
 new-s000138,Rudin's Dowker space,new,S000138,,57,0,57,pending-integration
-new-s000142,Erdős space,new,S000142,,57,0,57,pending-integration
-new-s000147,(CH) A Luzin subset of the reals (The special Lusin set $L$),new,S000147,,57,0,57,pending-integration
 new-s000148,(CH) A Luzin subset of the reals (The generic Lusin set $H$),new,S000148,,57,0,57,pending-integration
 new-s000161,Van Douwen's anti-Hausdorff Fréchet space,new,S000161,,57,0,57,pending-integration
 new-s000171,Brian's stack of Bernstein sets,new,S000171,,57,0,57,pending-integration
@@ -242,13 +249,9 @@ new-s000178,Misra's subspace of $E_0$,new,S000178,,57,0,57,pending-integration
 new-s000179,The Peng-Wu Group,new,S000179,,57,0,57,pending-integration
 new-s000180,Solomon's scattered space,new,S000180,,57,0,57,pending-integration
 new-s000197,Rudin's nonmetrizable manifold,new,S000197,,57,0,57,pending-integration
-new-s000207,Cohen's modification of $\omega_1\times(\omega_1+1)$,new,S000207,,57,0,57,pending-integration
 new-s000208,Hewitt realcompactification of Rudin's Dowker space,new,S000208,,57,0,57,pending-integration
-new-book-5,Partition Topology,new,,5,57,0,57,pending-construction-accounting
 new-book-12,Closed Extension Topology,new,,12,57,0,57,pending-construction-accounting
 new-book-16,Open Extension Topology,new,,16,57,0,57,pending-construction-accounting
-new-book-32,Special Subsets of the Real Line,new,,32,57,0,57,pending-construction-accounting
-new-book-33,Special Subsets of the Plane,new,,33,57,0,57,pending-construction-accounting
 new-book-34,One Point Compactification Topology,new,,34,57,0,57,pending-construction-accounting
 new-book-39,Order Topology,new,,39,57,0,57,pending-construction-accounting
 new-book-110,Stone-Čech Compactification,new,,110,57,0,57,pending-construction-accounting

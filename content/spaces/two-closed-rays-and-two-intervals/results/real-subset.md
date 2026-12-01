@@ -1,0 +1,21 @@
+---
+name: Identification of the complementary real subset
+status: lean
+lean: TopologyByExample.ClosedRealRaySums.complementInteriorClosureHomeomorph
+references:
+- source: steen-seebach-2e
+  locator: Example 32, item 9, pp. 61–62, Figure 12
+---
+## Statement
+
+For the real subset $A$ giving [fourteen closure–complement sets](../../../theorems/fourteen-closure-complement-sets.md),
+$$\mathbb R\setminus\operatorname{int}(\overline A)=(-\infty,2]\cup[4,5]\cup[6,7]\cup[8,\infty)$$
+is homeomorphic to this topological sum.
+
+## Proof
+
+The displayed intervals are pairwise disjoint closed subsets, and each is open in their union.
+Translations and reflections identify the two unbounded components with
+$[0,\infty)$; affine maps identify each nondegenerate bounded interval with
+$[0,1]$. Combining these maps on the clopen pieces gives the homeomorphism.
+$\blacksquare$

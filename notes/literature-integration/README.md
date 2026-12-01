@@ -4,6 +4,10 @@ Started 2026-12-01, on the owner's explicit goal to integrate **all** new materi
 
 `scope.json` preserves all 34 space/family entries and all 27 theorem packages. A package is not complete because one easy lemma from it has been proved. Its individual requirements must be split and matched with evidence as implementation proceeds. Existing implementations can discharge an item only after inspecting the definitions, theorem statements, content records and site output. Conditional constructions must use honest set-theoretic hypotheses, not axioms asserting the desired topology theorem.
 
+## Handoff on 2026-12-01
+
+The owner paused the goal and requested a local merge into main. The concise [remaining-work plan](../../plans/literature-integration-remaining.md) supersedes the execution order and worktree-only merge restriction below for this handoff. Historical checkpoint reports remain evidence of their respective states; the scope ledger preserves all requirements. Main’s ordinary Erdős and Novák integrations overlap the queue but do not discharge the outstanding dimension and product obligations. No push or deployment is authorised.
+
 ## Completion gates
 
 For each space/family: source construction checked; faithful Lean type; mathematical results proved; all required main-property cells resolved according to the repository's open-problem policy; content and bibliography integrated; generated checks compile; independent exposition check; published site includes it. Preserve family parameter distinctions and remove aliases only when their identification has been checked.

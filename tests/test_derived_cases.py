@@ -154,7 +154,10 @@ def test_conditional_existence_does_not_establish_zfc_independence(conditional_s
     c.spaces[required_space].requires = ('toy-axiom',)
     assert not derived_cases(c, 'pair', 'beta')
     cell = next(x for x in grid(c) if x.space == 'pair' and x.property == 'beta')
-    assert cell.value == 'unknown'
+    # The row describes the space under its construction assumption. It may use
+    # that branch, but cannot advertise two consistent ZFC alternatives.
+    assert cell.value == 'false'
+    assert space_row(c, 'pair', ['~toy-axiom']).contradictions
 
 
 def test_unverified_side_condition_not_published(conditional_sum):

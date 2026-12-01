@@ -1,0 +1,17 @@
+---
+name: A space of cardinality $\mathfrak{c}$ does not have cardinality less than $\mathfrak{c}$
+kind: implication
+hypotheses:
+- cardinality-c
+conclusion: ~cardinality-less-than-c
+axioms: []
+status: lean
+lean: TopologyByExample.cardinalityContinuum_not_less
+---
+## Statement
+
+A space of cardinality $\mathfrak{c}$ does not have cardinality less than $\mathfrak{c}$.
+
+## Proof
+
+No cardinal is strictly smaller than itself. $\blacksquare$

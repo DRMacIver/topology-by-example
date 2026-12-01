@@ -1212,3 +1212,75 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 ## Complete Erdős space
 
 `Spaces/CompleteErdos.lean` constructs the reciprocal-coordinate closed subspace of real ℓ² and proves completeness, total disconnectedness and separability. `ErdosClosure` identifies it with the original positive-reciprocal closure and proves absence of isolated points. `ErdosSquare` supplies the square homeomorphism through norm-bounded coordinate splitting and joining. `ErdosMonotone`, `ErdosBoundaryStep` and `ErdosBoundary` prove the recursive boundary obstruction to zero-dimensionality. `ErdosNormTopology` recovers norm convergence from coordinates and norms; `ErdosDimension` uses zero-dimensional spheres and ball frontiers to prove small inductive dimension one. `ErdosNonSigmaCompact` proves compact subsets have empty interior and rules out σ-compactness. `ErdosProfile` collects these modules, proves total separation and cardinality continuum, and supplies the complete property profile.
+
+### Further source spaces and equivalent metrics
+
+`Spaces/WeakHilbert.lean` treats the weak topology on real square-summable sequences.
+`Spaces/Helly.lean` treats pointwise-convergent monotone interval functions.
+`Spaces/CohenModifiedPlank.lean` treats Cohen’s modified ordinal plank.
+`Spaces/HyperbolicRegion{,Properties}.lean` and
+`Spaces/IrrationalCoordinate{Plane,Arcs,Category,Properties}.lean` treat both
+subspaces in book Example 33. `Theorems/BoundedMetrics.lean` constructs the
+fractional and truncated metrics and proves equality of their topologies.
+
+`Spaces/Erdos{Space,Clopen,SigmaCompact,Cardinality,Properties}.lean` treats the
+rational-coordinate norm subspace of real Hilbert space.
+`Theorems/DoubleJones{,Properties}.lean` constructs the two-ended glued space;
+`Spaces/TychonoffCorkscrew.lean` specialises it to deleted planks.
+`Theorems/FrechetProductMetric.lean` and `CompressedRealMetric.lean` identify
+the remaining displayed metrics in book Example 134 with their topologies.
+
+`Spaces/DeletedTychonoffCorkscrew.lean` removes the lower ideal end, using
+`Theorems/CountableClosedMetacompactCover.lean` for countable closed covers.
+`Theorems/CauchySequenceCompletion.lean` identifies the exact sequence quotient
+with the metric completion. `Theorems/BoundedClosedHausdorff.lean` constructs
+the Hausdorff metric on all nonempty bounded closed subsets.
+
+`Theorems/PartitionTopology.lean` identifies arbitrary partition topologies with
+disjoint sums of indiscrete fibres. `Spaces/DoubledDiscreteReals.lean` handles
+the book's continuum-sized sum of indiscrete pairs.
+`Theorems/DoubleJonesMetacompact.lean` supplies point-finite neighbourhood
+assignments for closed images; `Spaces/ThomasCorkscrew.lean` treats Thomas's
+two-ended corkscrew. `Spaces/Hewitt{CondensedCorkscrew,Neighbourhoods,Bands,
+CompactSets,OpenSets,Biconnected}.lean` constructs Hewitt's condensed corkscrew
+and proves its chart properties.
+
+`Theorems/Luzin{Sets,CH,Special,IntegerPower}.lean` proves the CH paired
+avoidance construction in integer sequence space; `Spaces/SpecialLuzinSpace.lean`
+uses its actual carrier and proves the conditional chart properties.
+`Theorems/SeparatedRealSubsets.lean`, `ReciprocalSubsets.lean`,
+`AlternatingReciprocals.lean` and `TwoOmegaSum.lean` identify the real subspaces
+and ordinal presentation in book Example 32. `Spaces/PuncturedInterval.lean`
+and `IntervalTwoPoints.lean` identify the other displayed finite sums.
+
+- `Spaces/Tangora.lean`, `Spaces/TangoraConnected.lean`, and `Spaces/TangoraProperties.lean`: the dyadic/rational/irrational refinement defining Tangora’s connected space, its connected open intervals and closed totally disconnected cover, and its covering, category, and path properties.
+
+- `Spaces/BingExampleG.lean` and the accompanying `BingSeparation`, `BingCylinders`, `BingCoverObstructions`, `BingPositiveCovers`, `BingCardinality`, `BingBasicProperties`, `BingFinalProperties`, and `BingExtremal` modules: Bing’s full binary cube and Michael’s finite-support subspace, finite-coordinate compatibility, separation and covering properties, cardinalities, and parity-colour obstructions.
+
+- `Theorems/ClosureComplementWords.lean` and `Spaces/ClosureComplementSubsets.lean`, `FourteenRealSubsets.lean`, `FiniteRealIntervalSums.lean`, `RealRaySums.lean`: the fourteen closure–complement words, the exact real-line example attaining fourteen, and identifications of its finite interval sums and open-ray sums.
+
+- `Spaces/ClosedRealRaySums.lean` and `ClosedRealRayProperties.lean`: three complementary subsets from the fourteen-set example, identified with sums of closed rays, closed intervals and an isolated point, with their chart properties.
+
+- `Spaces/ClosureComplementClosure.lean`: the compact closure of the fourteen-set example, its clopen convergent-sequence component, and its chart properties.
+
+- `Spaces/ComplementClosureIntervals.lean`: the explicit disjoint open intervals complementary to the closure of the fourteen-set example, and their homeomorphism with the countable sum of real lines.
+
+- `Spaces/ClosureComplementChart.lean`, `ClosureComplementOriginal.lean` and `ClosureComplementComplement.lean`: the original fourteen-set subset and its complement, including their category, sigma-compactness and local-connectedness obstructions.
+
+- `Spaces/BoxRealProperties.lean` and the `BoxReal` modules it imports: the countable real box product, its separation and covering obstructions, its Baire property, the eventual-equality quotient, and paracompactness under CH. `Theorems/LocallyCompactCompression.lean` and `CountableShrinkingRefinement.lean` supply the general compression and refinement lemmas.
+
+- `Spaces/BernsteinPlane.lean` and `BernsteinConnectedSet.lean`: a specified first-category representative of Bernstein's paired-choice plane construction, with all chart properties and the two-sided continuum intersection proofs.
+- `Theorems/BernsteinRecursion.lean` and `BernsteinMeagreReservoir.lean`: continuum-length fresh pairs and a meagre plane set meeting every nondegenerate continuum in continuum many points.
+- `Theorems/PlaneSeparation.lean`, `RectangleIVT.lean` and `PlaneRectangle.lean`: compact totally disconnected separation, the rectangle intermediate value argument and compact continua outside disjoint plane opens.
+- `Theorems/CompactAvoidance.lean` and `DenseCompleteGDelta.lean`: the compact totally disconnected cover obstruction and the G-delta property of dense completely metrizable subspaces.
+
+- `Spaces/NovakSpace.lean` and its `Novak` companion modules: the involution-based
+  Novak construction, countable compactness and its failure in the square,
+  finite compact subsets, the main properties, and nonnormality under CH.
+- `Theorems/NovakRecursion.lean`, `NovakUltrafilterEmbedding.lean` and
+  `NovakDisjointSupports.lean`: cardinal-safe fresh selection, ultrafilter
+  extensions and the cardinality of infinite closed subsets of beta N.
+- `Theorems/StoneCechRemainder.lean`, `StoneCechButterflyStep.lean`,
+  `StoneCechButterflyRecursion.lean`, `StoneCechButterflyCH.lean` and
+  `ButterflyNonextension.lean`: countable support and separation arguments,
+  the omega-one butterfly construction under CH, and its extension obstruction.

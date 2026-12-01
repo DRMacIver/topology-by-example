@@ -1351,6 +1351,7 @@ def test_tex_to_text(tex, text):
 def test_plain_text_of_a_name():
     from topology_by_example.site.render import plain_text, tex_to_text
 
+    assert plain_text(r"Weak topology on $\ell^2$") == "Weak topology on ℓ²"
     assert plain_text(r"Closed sets are $G_\delta$ sets, by *Urysohn*") == "Closed sets are Gδ sets, by Urysohn"
     assert plain_text("Plain T₁ spaces") == "Plain T₁ spaces"
     with pytest.raises(SiteError, match="no plain-text form"):
@@ -1750,4 +1751,15 @@ def test_square_and_transfers_by_property(tmp_path):
     sec = op[op.index('id="tr-h"'):op.index("</section>", op.index('id="tr-h"'))]
     assert [sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha")] == \
         sorted(sec.index(f"product-{p}.html") for p in ("gamma", "beta", "alpha"))
+    assert check_site(res.out) == []
+
+
+def test_constructed_space_displays_inherited_assumptions(tmp_path):
+    content = _with_open_problem(tmp_path)
+    index = content / 'spaces' / 'pair' / 'index.md'
+    index.write_text(index.read_text().replace('args: [s110, s001]', 'args: [s110, s001ch]'))
+    res = build_site(tmp_path / 'site', content, with_sources=False)
+    html = (res.out / 'spaces' / 'pair.html').read_text()
+    assert '<dt>Assumes</dt>' in html
+    assert 'href="../axioms/ch.html"' in html
     assert check_site(res.out) == []

@@ -59,6 +59,7 @@ from typing import Any, Iterable, Sequence
 import yaml
 
 from . import REPO_ROOT
+from .content import space_requirements
 from .content import (
     CONTENT_DIR,
     NONEMPTY,
@@ -318,7 +319,7 @@ def decide(c: Content, s: Slice, row: int) -> Result:
     if t is not None:
         return Refuted(t.id)
     if row == top:
-        return Witness(s.top_space, tuple(c.spaces[s.top_space].requires))
+        return Witness(s.top_space, tuple(space_requirements(c, s.top_space)))
     rows = base_rows(c, s)
 
     def witness(spaces: Iterable[str]) -> Witness | None:
@@ -328,10 +329,10 @@ def decide(c: Content, s: Slice, row: int) -> Result:
             meet &= rows[b]
         if not above or meet != row:
             return None
-        req = tuple(sorted({a for b in above for a in c.spaces[b].requires}))
+        req = tuple(sorted({a for b in above for a in space_requirements(c, b)}))
         return Witness(witness_of(s, above), req)
 
-    w = witness(b for b in s.base_spaces if not c.spaces[b].requires)
+    w = witness(b for b in s.base_spaces if not space_requirements(c, b))
     if w is not None:
         return w
     cond_t = _minimal(x for x in study_clauses(c, s, zfc=False) if violates(x, s, row))
@@ -428,7 +429,7 @@ def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str], axioms: I
         rows.update(_rows_over(c, s, [b for b in spaces if b not in rows]))
     else:
         allowed = set(axioms)
-        spaces = [b for b in spaces if set(c.spaces[b].requires) <= allowed]
+        spaces = [b for b in spaces if set(space_requirements(c, b)) <= allowed]
         rows = _rows_over(c, s, spaces, sorted(allowed))
     above = [b for b in spaces if b != s.top_space and rows[b] is not None and rows[b] & row == row]
     meet = top
@@ -437,7 +438,7 @@ def sum_witness(c: Content, s: Slice, row: int, spaces: Iterable[str], axioms: I
     if not above or meet != row:
         return None
     if axioms is None:
-        return Witness(witness_of(s, above), tuple(sorted({a for b in above for a in c.spaces[b].requires})))
+        return Witness(witness_of(s, above), tuple(sorted({a for b in above for a in space_requirements(c, b)})))
     return Witness(witness_of(s, above), tuple(axioms))
 
 
@@ -623,7 +624,7 @@ def check_slice(c: Content, s: Slice) -> SliceReport:
     expected = set(meet_irreducibles(rest, n)) | {top}
     have: dict[int, list[str]] = {}
     for b, r in rows.items():
-        if r is not None and not c.spaces[b].requires:
+        if r is not None and not space_requirements(c, b):
             have.setdefault(r, []).append(b)
     rep.problems += theory_projection_problems(c, s)
     for r, bs in sorted(have.items()):
@@ -687,11 +688,11 @@ def _open_problems(c: Content, s: Slice, rep: SliceReport, opened: set[int]) -> 
                        "is settled for this slice; update its record")
     if not opened:
         return out
-    zfc_rows = _rows_over(c, s, [x for x in c.spaces if not c.spaces[x].requires])
+    zfc_rows = _rows_over(c, s, [x for x in c.spaces if not space_requirements(c, x)])
     for x, r in zfc_rows.items():
         if r in opened:
             out.append(f"{row_str(r, n)}: open, but the space {x} has it: the problem is settled; update its record")
-    spaces = [b for b in list(s.base_spaces) + list(s.conditional_spaces) if not c.spaces[b].requires]
+    spaces = [b for b in list(s.base_spaces) + list(s.conditional_spaces) if not space_requirements(c, b)]
     for r in sorted(opened):
         w = sum_witness(c, s, r, spaces)
         if w is not None and expr_str(w.expression) not in zfc_rows:

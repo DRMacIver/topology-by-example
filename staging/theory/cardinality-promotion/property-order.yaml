@@ -1,0 +1,63 @@
+# The main properties in a canonical order, most basic first. Where several derivations of a value are
+# otherwise equally good (same status, depth and number of premises), the one whose premises come earliest
+# in this order is shown, so that a reason names the more basic properties ("because it is not Hausdorff"
+# rather than "because it is not perfectly normal"). Must list every main property exactly once.
+# Separation axioms, weakest first
+- t0
+- t1
+- t2
+- urysohn
+- regular
+- completely-regular
+- normal
+- completely-normal
+- perfectly-normal
+# Countability
+- first-countable
+- second-countable
+- separable
+- lindelof
+- metrizable
+# Compactness
+- compact
+- sigma-compact
+- countably-compact
+- sequentially-compact
+- weakly-locally-compact
+# Connectedness, then disconnectedness
+- connected
+- path-connected
+- locally-connected
+- locally-path-connected
+- totally-disconnected
+- totally-separated
+- zero-dimensional
+# The properties added later, less basic than those above, in the same groups
+- functionally-hausdorff
+- semiregular
+- countable-chain-condition
+- paracompact
+- countably-paracompact
+- completely-metrizable
+- second-category
+- limit-point-compact
+- pseudocompact
+- locally-relatively-compact
+- sigma-locally-compact
+- hyperconnected
+- ultraconnected
+- strongly-connected
+- totally-path-disconnected
+- scattered
+- extremally-disconnected
+- discrete
+- countable
+- fully-t4
+- fully-normal
+- sigma-locally-finite-base
+- biconnected
+- has-dispersion-point
+# Cardinality bounds
+- cardinality-less-than-c
+- cardinality-c
+- cardinality-at-most-2-to-c

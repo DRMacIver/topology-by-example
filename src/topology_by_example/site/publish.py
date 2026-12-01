@@ -23,6 +23,7 @@ from __future__ import annotations
 import dataclasses
 from dataclasses import dataclass, field
 
+from ..content import space_requirements
 from ..content import Content, Expr, derived_cases, evaluate, space_row
 from ..slices import Independent, Open, Refuted, Unresolved, Witness
 
@@ -183,7 +184,7 @@ def witness_verified(pub: Content, listed: set[str], props, row: str, e: Expr, a
     axioms its spaces require (and ``axioms``, those of a conditional witness)?"""
     if not all(x in listed for x in expr_leaves(e)):
         return False
-    axioms = sorted({a for x in expr_leaves(e) for a in pub.spaces[x].requires} | set(axioms))
+    axioms = sorted({a for x in expr_leaves(e) for a in space_requirements(pub, x)} | set(axioms))
     ev = evaluate(pub, e, axioms)
     return not ev.contradictions and all(ev.get(p) == (ch == "1") for p, ch in zip(props, row))
 

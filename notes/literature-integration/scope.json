@@ -1,6 +1,6 @@
 {
   "objective": "Integrate all new material in the research shortlist into the site, with full Lean proofs and new spaces and families in the database.",
-  "status": "active",
+  "status": "paused",
   "spaces": [
     {
       "id": "S01",
@@ -822,5 +822,6 @@
       "status": "pending",
       "evidence": []
     }
-  ]
+  ],
+  "handoff": "plans/literature-integration-remaining.md"
 }

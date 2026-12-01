@@ -418,6 +418,77 @@
   publisher: Mathematics Stack Exchange
   url: https://math.stackexchange.com/questions/5000498/are-hereditarily-connected-spaces-and-ultraconnected-spaces-contractible/5001004
 
+- id: kehle-2025
+  kind: reference
+  authors: [Christoph Kehle]
+  title: Introduction to Functional Analysis
+  edition: Lecture notes for 18.102
+  year: 2025
+  publisher: Massachusetts Institute of Technology
+  url: https://math.mit.edu/~kehle/files/Introduction_to_functional_analysis_18_102.pdf
+
+- id: erdos-1940
+  kind: reference
+  authors: [Paul Erdős]
+  title: The Dimension of the Rational Points in Hilbert Space
+  year: 1940
+  journal: Annals of Mathematics
+  volume: 41
+  number: 4
+  pages: 734–736
+  doi: 10.2307/1968851
+  url: https://www.renyi.hu/~p_erdos/1940-11.pdf
+  notes: The original article's definition and boundary construction on pp. 734–735 were checked directly.
+
+- id: just-miller-scheepers-szeptycki-1995
+  kind: reference
+  authors: [Winfried Just, Arnold W. Miller, Marion Scheepers, Paul J. Szeptycki]
+  title: The combinatorics of open covers (II)
+  edition: arXiv preprint math/9509211v1
+  year: 1995
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/math/9509211
+  notes: Lemma 2.6 constructs the special Luzin set in integer sequence space. The generic construction is Theorem 2.12 in this preprint; the published numbering cited by pi-Base is Theorem 2.13.
+
+- id: van-douwen-1975-box-products
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: The box product of countably many metrizable spaces need not be normal
+  year: 1975
+  journal: Fundamenta Mathematicae
+  volume: 88
+  number: 2
+  pages: 127–132
+  doi: 10.4064/fm-88-2-127-132
+  url: https://matwbn.icm.edu.pl/ksiazki/fm/fm88/fm88113.pdf
+  notes: Section 2 on pp. 128–129 was checked directly. Its finite-prefix diagonal argument and Katětov corollary give the obstruction to hereditary normality.
+
+- id: roitman-williams-2015-box-products
+  kind: reference
+  authors: [Judith Roitman, Scott Williams]
+  title: Paracompactness, normality, and related properties of topologies on infinite products
+  year: 2015
+  journal: Topology and its Applications
+  volume: 195
+  pages: 79–92
+  doi: 10.1016/j.topol.2015.09.031
+  url: https://doi.org/10.1016/j.topol.2015.09.031
+  notes: Sections 1.1–1.4 checked in the publisher's text. Describes the box-product problem, the CH theorem, and the eventual-equality quotient method; its open-status statements are explicitly dated 2015.
+
+- id: van-douwen-1993-normal-products
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: The product of two normal initially κ-compact spaces
+  year: 1993
+  journal: Transactions of the American Mathematical Society
+  volume: 336
+  number: 2
+  pages: 509–521
+  doi: 10.1090/S0002-9947-1993-1022170-8
+  url: https://doi.org/10.1090/S0002-9947-1993-1022170-8
+  notes: Section 3 on p. 512 was checked in the indexed text of the original article. It gives the CH nonnormality argument for Novak's intermediate subspaces of beta N. The direct PDF download was unavailable.
+
 - id: misra-1972
   kind: reference
   authors: [A. K. Misra]
@@ -448,14 +519,3 @@
     Author-hosted incomplete preliminary draft, undated. Page 7 records the
     countable-metacompactness consequence of a countable closed cover by
     countably compact subspaces.
-
-- id: erdos-1940
-  kind: reference
-  authors: [Paul Erdős]
-  title: The dimension of the rational points in Hilbert space
-  year: 1940
-  notes: >-
-    Annals of Mathematics, second series, volume 41, number 4, pp. 734–736.
-    Defines the rational-coordinate space and the closure of the positive
-    reciprocal-coordinate space in real Hilbert sequence space; proves their
-    dimension results and records the complete example's square homeomorphism.
