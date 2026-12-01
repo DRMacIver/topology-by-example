@@ -1488,5 +1488,26 @@ model contains a measurable cardinal. Its conditional nature must be retained.
 Neither source justifies treating the remaining scattered/countable-metacompact
 combinations as literature-open merely because the current inventory lacks them.
 
+## Verified dyadic bounds and ladder topology
+
+All three modules of `bundle-dyadic` now pass, including the combined standard-axiom
+checks. The verified numerical bounds are **371–1,082**.
+
+`Wip/LadderSystemSpace.lean` begins the ladder-system formalization with a generic
+filter-attachment topology: a discrete lower layer, with each upper point attached
+along a filter on that layer. Every subset of the upper layer is closed and the
+whole space is scattered. The main checked obstruction says that countable
+metacompactness would give, for every natural-valued label g on upper points, a
+natural-valued function f on lower points with f > g eventually along every
+attaching filter. The proof applies the existing decreasing-closed-set criterion
+to upper points whose labels are at least n. These lemmas build with `--wfail`,
+and the obstruction passes the standard-axiom audit. This is a topological
+reduction, not yet a witness: the requisite combinatorial system has not been
+constructed or assumed.
+
+Main has advanced to 4621621 with the countable real box product, its CH
+paracompactness proof and recorded ZFC questions. The committed parcel has been
+reviewed and will be integrated after this checkpoint.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
