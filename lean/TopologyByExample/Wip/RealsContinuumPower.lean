@@ -19,7 +19,7 @@ public section
 
 noncomputable section
 
-open Set Topology TopologicalSpace
+open Set Topology TopologicalSpace Cardinal
 
 namespace TopologyByExample
 
@@ -62,6 +62,48 @@ theorem denseRange_continuousMaps :
 theorem separableSpace : SeparableSpace RealsContinuumPower :=
   denseRange_continuousMaps.separableSpace
     (continuous_pi fun i ↦ continuous_eval_const i)
+
+/-- The closed natural-number power obstructs normality. -/
+theorem not_normalSpace : ¬ NormalSpace RealsContinuumPower := by
+  intro h
+  let := h
+  exact NaturalsContinuumPower.not_normalSpace isClosedEmbedding_naturals.normalSpace
+
+/-- The closed natural-number power obstructs weak local compactness. -/
+theorem not_weaklyLocallyCompactSpace : ¬ WeaklyLocallyCompactSpace RealsContinuumPower := by
+  intro h
+  let := h
+  exact NaturalsContinuumPower.not_weaklyLocallyCompactSpace
+    isClosedEmbedding_naturals.weaklyLocallyCompactSpace
+
+/-- The natural-number subspace obstructs first countability. -/
+theorem not_firstCountableTopology : ¬ FirstCountableTopology RealsContinuumPower := by
+  intro h
+  let := h
+  exact NaturalsContinuumPower.not_firstCountableTopology
+    isClosedEmbedding_naturals.isEmbedding.firstCountableTopology
+
+/-- The continuum real power has cardinality two to the continuum. -/
+theorem cardinality : #RealsContinuumPower = 2 ^ 𝔠 := by
+  change #(unitInterval → ℝ) = _
+  simp only [mk_arrow, lift_uzero, mk_real, mk_unitInterval]
+  calc
+    𝔠 ^ 𝔠 = (2 ^ ℵ₀) ^ 𝔠 := by rw [two_power_aleph0]
+    _ = 2 ^ 𝔠 := by rw [← power_mul, aleph0_mul_continuum]
+
+/-- Its cardinality is not continuum. -/
+theorem not_cardinalityContinuum : ¬ CardinalityContinuum RealsContinuumPower := by
+  change ¬ #RealsContinuumPower = 𝔠
+  rw [cardinality]
+  exact (cantor 𝔠).ne'
+
+/-- A coordinate projection is an unbounded continuous real-valued function. -/
+theorem not_pseudocompactSpace : ¬ PseudocompactSpace RealsContinuumPower := by
+  intro h
+  let f : C(RealsContinuumPower, ℝ) := ⟨fun x ↦ x 0, continuous_apply 0⟩
+  obtain ⟨b, hb⟩ := (PseudocompactSpace.bddAbove_and_bddBelow_range f).1
+  have hle : b + 1 ≤ b := hb ⟨fun _ ↦ b + 1, rfl⟩
+  linarith
 
 end RealsContinuumPower
 

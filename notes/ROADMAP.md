@@ -64,7 +64,7 @@ and complete metrizability of scattered metrizable spaces. Its inventory has
 unresolved triples, after adding the complete dyadic Erdős space, the
 cocountable fibre attachment and the complete Erdős dispersion space. Canonical and
 source-assisted candidate covers agree. The checked numerical certificate proves
-372–1,082; all three modules pass. A refreshed 375–1,082 bundle is being checked. The historical progression
+375–1,082; all three refreshed certificate modules pass. The historical progression
 below records earlier checkpoints. The study worktree now includes
 the eventually-zero real sequence space (222 spaces there), settling three more
 study patterns and bringing verified coverage to 304. Registering the already-proved global

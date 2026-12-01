@@ -1746,5 +1746,25 @@ instances for path connectedness, local path connectedness and complete
 regularity. The full grid and canonical exposition remain to be prepared;
 this space is not included in the inventory counts above.
 
+## Updated certificate and real-power grid
+
+All three modules of `bundle-infinity` now compile successfully, including the
+standard-axiom assertions for the combined bounds and classifier. The checked
+numerical bound is therefore 375–1,082; the generation manifest remains an input
+manifest rather than a verification claim.
+
+The continuum real-power module now additionally proves failure of normality,
+first countability and weak local compactness by inheritance to the closed
+natural-number power. Its cardinality is two to continuum, and evaluation at a
+coordinate proves failure of pseudocompactness. All these proofs build without
+warnings. Eleven property records and the exposition are prepared in staging.
+The grid check settles 56 of 57 main properties: second category remains.
+All 28 study properties are determined, but this witness is not yet counted in
+the canonical inventory. The next proof obligation is the Baire property of the
+arbitrary product of real lines. This needs a product argument, since the
+uncountable product is not metrizable. The staged exposition has been checked
+separately against the statements and proofs; source-relative links target
+existing records. Main remains unchanged at 4621621.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
