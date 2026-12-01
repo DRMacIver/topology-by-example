@@ -5,8 +5,8 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.NormInfinityEmbedding
-public import TopologyByExample.Wip.CompleteErdosTruncation
+public import TopologyByExample.Theorems.NormInfinityEmbedding
+public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Theorems.DispersionPoint
 
 /-!

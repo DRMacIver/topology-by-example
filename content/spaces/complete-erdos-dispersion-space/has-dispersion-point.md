@@ -8,7 +8,7 @@ Some ball of radius $r>0$ about $p$ misses $U$. Since
 $$d(F(x),p)=h(x)=\frac1{1+\lVert x\rVert},$$
 every $x\in F^{-1}[U]$ satisfies $\lVert x\rVert\le r^{-1}$.
 The inverse image is clopen in $E_d$. The theorem that
-[every nonempty clopen subset of $E_d$ is unbounded](../dyadic-erdos-space/index.md#result-clopen-unbounded)
+[every nonempty clopen subset of $E_d$ is unbounded](../dyadic-erdos-space/results/clopen-unbounded.md)
 therefore makes it empty. As $p\notin U$, this implies $U=\varnothing$.
 If a clopen subset contains $p$, its complement is empty by the same argument.
 Hence the only clopen subsets are $\varnothing$ and $X$.

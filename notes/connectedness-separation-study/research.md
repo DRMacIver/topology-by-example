@@ -1702,5 +1702,49 @@ sigma-compactness and sigma-local compactness. The existing non-sigma-compactnes
 of dyadic Erdős space suggests a route via its punctured copy; the relevant
 inheritance and inverse-map proofs are still to be supplied. Main remains at 4621621.
 
+## Complete Erdős dispersion space: canonical integration
+
+The new space now has all 57 main properties determined. Its failure of
+sigma-compactness follows by covering its punctured subspace by the closed sets
+whose distance from the dispersion point is at least 1/(n+1). If the full space
+were sigma-compact, so would be that punctured subspace; continuous surjective
+recovery would make the dyadic Erdős space sigma-compact, a contradiction.
+
+The five supporting modules have moved from Wip to Spaces and Theorems, and
+`complete-erdos-dispersion-space` is promoted to canonical content. The bounded
+clopen obstruction is exposed as a result on the dyadic Erdős space page.
+The clean library build and lint pass, as do generator freshness checks.
+The initial site check exposed an unsupported explicit fragment in a prose link;
+the link now targets the result record, as required by the site resolver.
+The strict site build passes (1,686 pages), and all 708 Python tests pass,
+with one optional source-clone check skipped. Content validation passes with
+250 spaces and 14,236 Lean-verified cells; the fourteen documented open cells
+are unchanged.
+
+The refreshed inventory has 375 verified patterns among 1,082 candidates,
+105 verified named patterns, and 143 canonical minimal unresolved triples.
+The source-assisted inventory also has 375 patterns, with 106 named patterns
+and 132 minimal unresolved triples. There are no unresolved singletons or pairs.
+The one-level construction search is uncapped, with 59,201 evaluations and 7,778
+witnesses; it is not a fixed-point search. Thus 707 candidate patterns still
+lack a verified witness. The new space and its constructions add three full
+patterns and settle 24 canonical triples and 22 source-supported triples.
+A fresh 375–1,082 certificate bundle is generated and is being checked; the
+previous 372–1,082 bundle remains the latest fully checked numerical certificate.
+Main is unchanged at 4621621.
+
+## Next witness: continuum power of the real line
+
+`Wip/RealsContinuumPower.lean` now proves the coordinatewise natural-number
+inclusion is a closed embedding, and consequently that the continuum real power
+is not countably metacompact. It also proves separability: continuous functions
+on the unit interval are dense in the full power, since any finite assignment
+extends continuously by the finite-set extension theorem. Their separable
+function-space topology maps continuously to the product topology.
+The module builds without warnings. A scratch check also verifies the existing
+instances for path connectedness, local path connectedness and complete
+regularity. The full grid and canonical exposition remain to be prepared;
+this space is not included in the inventory counts above.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -1308,3 +1308,12 @@ T₁ separation, anticompactness and the separation and covering obstructions.
 `Spaces/CocountableFibreProperties.lean` chooses two copies of the reals as the
 lower set, proves failure of extremal disconnectedness and computes cardinality
 as two to continuum.
+
+`Spaces/CompleteErdosBoundedClopen.lean` rules out bounded clopen neighbourhoods
+of zero; `CompleteErdosTruncation.lean` uses finite-prefix replacement to extend
+this to every nonempty clopen subset. `Theorems/NormInfinityEmbedding.lean`
+constructs a normalized graph embedding and proves that adjoining the origin
+to the image of a closed set gives a closed set. `Spaces/CompleteErdosInfinity.lean`
+uses it to construct a complete metric connected space with a dispersion point,
+proving second countability and cardinality continuum. `CompleteErdosInfinityProperties.lean`
+proves failure of sigma-compactness using the punctured space's recovery map.

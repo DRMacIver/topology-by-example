@@ -5,7 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
-public import TopologyByExample.Wip.CompleteErdosBoundedClopen
+public import TopologyByExample.Spaces.CompleteErdosBoundedClopen
 
 /-!
 # Finite-coordinate approximations in complete Erdős space

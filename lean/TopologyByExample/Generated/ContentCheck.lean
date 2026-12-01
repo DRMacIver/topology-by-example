@@ -72,9 +72,13 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
 public import TopologyByExample.Spaces.ComplementClosureIntervals
+public import TopologyByExample.Spaces.CompleteErdosBoundedClopen
 public import TopologyByExample.Spaces.CompleteErdosClopen
+public import TopologyByExample.Spaces.CompleteErdosInfinity
+public import TopologyByExample.Spaces.CompleteErdosInfinityProperties
 public import TopologyByExample.Spaces.CompleteErdosProperties
 public import TopologyByExample.Spaces.CompleteErdosSpace
+public import TopologyByExample.Spaces.CompleteErdosTruncation
 public import TopologyByExample.Spaces.ConcentricCircles
 public import TopologyByExample.Spaces.ConeLexicographicSquare
 public import TopologyByExample.Spaces.ContinuumCube
@@ -409,6 +413,7 @@ public import TopologyByExample.Theorems.MichaelProductMetacompact
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
+public import TopologyByExample.Theorems.NormInfinityEmbedding
 public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OmegaBounded
@@ -1726,6 +1731,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CohenModifiedPlank :=
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
+-- complete-erdos-dispersion-space
+noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- concentric-circles
 noncomputable example : TopologicalSpace TopologyByExample.ConcentricCircles := inferInstance
 -- cone-lexicographic-square
@@ -10947,6 +10954,21 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- complete-erdos-dispersion-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
+    TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
+-- complete-erdos-dispersion-space: completely-metrizable = true
+example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: has-dispersion-point = true
+example : TopologyByExample.HasDispersionPoint TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: second-countable = true
+example : SecondCountableTopology TopologyByExample.CompleteErdosInfinity :=
+    inferInstance
+-- complete-erdos-dispersion-space: sigma-compact = false
+example : ¬(SigmaCompactSpace TopologyByExample.CompleteErdosInfinity) :=
+    TopologyByExample.CompleteErdosInfinity.not_sigmaCompactSpace
 -- concentric-circles: cardinality-c = true
 example : Cardinal.mk TopologyByExample.ConcentricCircles = Cardinal.continuum :=
     TopologyByExample.CoordinateCardinalities.concentricCircles
@@ -15350,6 +15372,9 @@ assert_standard_axioms TopologyByExample.DuncanSpace.nhds_hasBasis_sourceDistanc
 -- Result duncan-space/quadratic-density-zero: Quadratic growth gives density zero
 noncomputable example := @TopologyByExample.DuncanSpace.density_zero_of_quadratic
 assert_standard_axioms TopologyByExample.DuncanSpace.density_zero_of_quadratic
+-- Result dyadic-erdos-space/clopen-unbounded: Nonempty clopen sets are unbounded
+noncomputable example := @TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
+assert_standard_axioms TopologyByExample.CompleteErdosSpace.exists_norm_gt_of_isClopen
 -- Result either-or/interval-description: The either–or topology on $[-1, 1]$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_eitherOrTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_eitherOrTopology
@@ -16360,6 +16385,9 @@ example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
+    inferInstance
+-- Condition nonempty of complete-erdos-dispersion-space
+example : Nonempty TopologyByExample.CompleteErdosInfinity :=
     inferInstance
 -- Condition nonempty of concentric-circles
 example : Nonempty TopologyByExample.ConcentricCircles :=
