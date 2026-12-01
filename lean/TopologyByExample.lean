@@ -322,3 +322,6 @@ public import TopologyByExample.Theorems.DoubleOriginPlaneArcs
 public import TopologyByExample.Theorems.DeletedDiscArcs
 public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.ButterflyArcs
+public import TopologyByExample.Theorems.CoordinateCardinalities
+public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
+public import TopologyByExample.Theorems.ResidualContinuumCardinalities

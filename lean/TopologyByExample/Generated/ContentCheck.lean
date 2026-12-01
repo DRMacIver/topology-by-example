@@ -209,6 +209,7 @@ public import TopologyByExample.Theorems.ConnectedCardinality
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ConvexLocalArcs
+public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableExtent
@@ -269,6 +270,7 @@ public import TopologyByExample.Theorems.OrderJumps
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrdinalCardinalities
+public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
 public import TopologyByExample.Theorems.Paracompactness
@@ -283,6 +285,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RealCardinalities
 public import TopologyByExample.Theorems.RealLineBiconnectedObstruction
 public import TopologyByExample.Theorems.RegularSigmaBasis
+public import TopologyByExample.Theorems.ResidualContinuumCardinalities
 public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
@@ -9695,6 +9698,9 @@ example (X : Type u) [TopologicalSpace X] [Subsingleton X] :
 -- alexandroff-plank: baire = true
 example : BaireSpace TopologyByExample.AlexandroffPlank :=
     TopologyByExample.AlexandroffPlank.baireSpace
+-- alexandroff-plank: cardinality-c = true
+example : Cardinal.mk TopologyByExample.AlexandroffPlank = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.alexandroffPlank
 -- alexandroff-plank: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.AlexandroffPlank) :=
     TopologyByExample.AlexandroffPlank.not_preconnectedSpace
@@ -9866,6 +9872,9 @@ example : Cardinal.mk (ℕ → ℕ) = Cardinal.continuum :=
 -- butterfly-space: baire = true
 example : BaireSpace TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.baireSpace
+-- butterfly-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Butterfly = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.butterfly
 -- butterfly-space: first-countable = true
 example : FirstCountableTopology TopologyByExample.Butterfly :=
     TopologyByExample.Butterfly.firstCountableTopology
@@ -10058,6 +10067,9 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- concentric-circles: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ConcentricCircles = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.concentricCircles
 -- concentric-circles: compact = true
 example : CompactSpace TopologyByExample.ConcentricCircles :=
     TopologyByExample.ConcentricCircles.compactSpace
@@ -10082,6 +10094,9 @@ example : T2Space TopologyByExample.ConcentricCircles :=
 -- concentric-circles: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.ConcentricCircles) :=
     TopologyByExample.ConcentricCircles.not_totallyPathDisconnectedSpace
+-- cone-lexicographic-square: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ConeLexicographicSquare = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.coneLexicographicSquare
 -- cone-lexicographic-square: compact = true
 example : CompactSpace TopologyByExample.ConeLexicographicSquare :=
     TopologyByExample.ConeLexicographicSquare.instCompactSpace
@@ -10130,6 +10145,9 @@ example : T1Space (OnePoint (OnePoint TopologyByExample.SequentialFan × ℕ)) :
 -- countable-bouquet-of-circles: baire = true
 example : BaireSpace TopologyByExample.CountableBouquet :=
     inferInstance
+-- countable-bouquet-of-circles: cardinality-c = true
+example : Cardinal.mk TopologyByExample.CountableBouquet = Cardinal.continuum :=
+    TopologyByExample.ResidualContinuumCardinalities.countableBouquet
 -- countable-bouquet-of-circles: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.CountableBouquet) :=
     TopologyByExample.CountableBouquet.not_firstCountableTopology
@@ -10193,6 +10211,9 @@ example : ¬(∀ s : Set (ℕ × Prop), s.Infinite → ∃ x, AccPt x (𝓟 s)) 
 -- deleted-diameter: baire = true
 example : BaireSpace TopologyByExample.DeletedDiameter :=
     TopologyByExample.DeletedDiameter.baireSpace
+-- deleted-diameter: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DeletedDiameter = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.deletedDiameter
 -- deleted-diameter: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.DeletedDiameter, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.DeletedDiameter.exists_closed_discrete_continuum_le
@@ -10250,6 +10271,9 @@ example : ZeroDimensionalSpace TopologyByExample.DeletedDieudonnePlank :=
 -- deleted-radius: baire = true
 example : BaireSpace TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.baireSpace
+-- deleted-radius: cardinality-c = true
+example : Cardinal.mk TopologyByExample.DeletedRadius = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.deletedRadius
 -- deleted-radius: first-countable = true
 example : FirstCountableTopology TopologyByExample.DeletedRadius :=
     TopologyByExample.DeletedRadius.firstCountableTopology
@@ -10508,6 +10532,9 @@ example : Subsingleton Empty :=
 -- everywhere-doubled-line: baire = true
 example : BaireSpace TopologyByExample.EverywhereDoubledLine :=
     TopologyByExample.EverywhereDoubledLine.baireSpace
+-- everywhere-doubled-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.EverywhereDoubledLine = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.everywhereDoubled
 -- everywhere-doubled-line: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.EverywhereDoubledLine, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.EverywhereDoubledLine.exists_closed_discrete_continuum_le
@@ -10571,6 +10598,9 @@ example : TopologyByExample.AlmostDiscreteSpace TopologyByExample.FortissimoSier
 -- fortissimo-sierpinski: anticompact = true
 example : TopologyByExample.AnticompactSpace TopologyByExample.FortissimoSierpinski :=
     TopologyByExample.FortissimoSierpinski.anticompactSpace
+-- fortissimo-sierpinski: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.FortissimoSierpinski ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
 -- fortissimo-sierpinski: connected = false
 example : ¬(PreconnectedSpace TopologyByExample.FortissimoSierpinski) :=
     TopologyByExample.FortissimoSierpinski.not_preconnectedSpace
@@ -10676,6 +10706,9 @@ example : SeqCompactSpace TopologyByExample.FranklinRajagopalanPoint :=
 -- franklin-rajagopalan-point: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.FranklinRajagopalanPoint :=
     TopologyByExample.FranklinRajagopalanPoint.instTotallySeparatedSpace
+-- franklin-rajagopalan-power: cardinality-c = true
+example : Cardinal.mk (ℕ → TopologyByExample.FranklinRajagopalan) = Cardinal.continuum :=
+    TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalanPower
 -- franklin-rajagopalan-power: completely-normal = false
 example : ¬(CompletelyNormalSpace (ℕ → TopologyByExample.FranklinRajagopalan)) :=
     TopologyByExample.FranklinRajagopalanPower.not_completelyNormalSpace
@@ -10757,6 +10790,9 @@ example : ¬(T25Space TopologyByExample.GolombSpace) :=
 -- half-disc: baire = true
 example : BaireSpace TopologyByExample.HalfDisc :=
     TopologyByExample.HalfDisc.baireSpace
+-- half-disc: cardinality-c = true
+example : Cardinal.mk TopologyByExample.HalfDisc = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.halfDisc
 -- half-disc: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.HalfDisc, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.HalfDisc.exists_closed_discrete_continuum_le
@@ -11000,6 +11036,9 @@ example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.InterlockingIn
 -- interlocking-interval: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.InterlockingInterval ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.CardinalityBoundCoverage.interlockingInterval
+-- interlocking-interval: cardinality-c = true
+example : Cardinal.mk TopologyByExample.InterlockingInterval = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.interlockingInterval
 -- interlocking-interval: countable = false
 example : ¬(Countable TopologyByExample.InterlockingInterval) :=
     TopologyByExample.CardinalitySpaceCoverage.interlocking_not_countable
@@ -11333,6 +11372,9 @@ example : ¬(TopologyByExample.PathPreconnectedSpace TopologyByExample.Lexicogra
 -- lexicographic-square: totally-path-disconnected = false
 example : ¬(TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LexicographicSquare) :=
     TopologyByExample.LexicographicSquare.not_totallyPathDisconnectedSpace
+-- line-uncountably-many-origins: cardinality-c = true
+example : Cardinal.mk (TopologyByExample.LineWithOrigins ℝ) = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.lineContinuumOrigins
 -- long-circle: locally-connected = true
 example : LocallyConnectedSpace (OnePoint TopologyByExample.OpenLongRay) :=
     TopologyByExample.LongCircle.locallyConnectedSpace
@@ -11555,6 +11597,9 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.MysiorPlane) :=
 -- mysior-plane: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.MysiorPlane :=
     inferInstance
+-- mysior-space: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Mysior = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.mysior
 -- mysior-space: completely-regular = false
 example : ¬(CompletelyRegularSpace TopologyByExample.Mysior) :=
     TopologyByExample.Mysior.not_completelyRegularSpace
@@ -11618,6 +11663,9 @@ example : Countable (Topology.WithUpper ℕᵒᵈ × WithTopology Bool ⊤) :=
 -- nested-interval-continuum: countable = false
 example : ¬(Countable TopologyByExample.NestedIntervalContinuum.Space) :=
     TopologyByExample.NestedIntervalContinuum.not_countable
+-- nested-rectangles: cardinality-c = true
+example : Cardinal.mk TopologyByExample.NestedRectangles = Cardinal.continuum :=
+    TopologyByExample.ResidualContinuumCardinalities.nestedRectangles
 -- nested-rectangles: compact = false
 example : ¬(CompactSpace TopologyByExample.NestedRectangles) :=
     TopologyByExample.NestedRectangles.not_compactSpace
@@ -11642,6 +11690,9 @@ example : WeaklyLocallyCompactSpace TopologyByExample.NestedRectangles :=
 -- niemytzki-plane: baire = true
 example : BaireSpace TopologyByExample.Niemytzki :=
     TopologyByExample.Niemytzki.baireSpace
+-- niemytzki-plane: cardinality-c = true
+example : Cardinal.mk TopologyByExample.Niemytzki = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.niemytzki
 -- niemytzki-plane: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.Niemytzki, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.Niemytzki.exists_closed_discrete_continuum_le
@@ -11729,6 +11780,9 @@ example : ∃ o : LinearOrder (OnePoint TopologyByExample.OmegaOne), letI := o; 
 -- omega-one-plus-one: sequential = false
 example : ¬(SequentialSpace (OnePoint TopologyByExample.OmegaOne)) :=
     TopologyByExample.OmegaOnePlusOne.not_sequentialSpace
+-- omega-one-plus-one-doubled-endpoint: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 -- omega-one-plus-one-doubled-endpoint: compact = true
 example : CompactSpace TopologyByExample.OmegaOnePlusOneDoubledEndpoint :=
     TopologyByExample.OmegaOnePlusOneDoubledEndpoint.compactSpace
@@ -12185,6 +12239,9 @@ example : ¬(FirstCountableTopology (OnePoint TopologyByExample.RationalSequence
 -- rational-sequence-compactification: sequentially-compact = true
 example : SeqCompactSpace (OnePoint TopologyByExample.RationalSequence) :=
     TopologyByExample.RationalSequence.instSeqCompactSpaceOnePoint
+-- rational-sequence-topology: cardinality-c = true
+example : Cardinal.mk TopologyByExample.RationalSequence = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.rationalSequence
 -- rational-sequence-topology: closed-discrete-continuum = true
 example : ∃ s : Set TopologyByExample.RationalSequence, IsClosed s ∧ IsDiscrete s ∧ Cardinal.continuum ≤ Cardinal.mk s :=
     TopologyByExample.RationalSequence.exists_closed_discrete_continuum_le
@@ -12548,6 +12605,9 @@ example : T2Space (Ultrafilter ℕ) :=
 -- strong-parallel-line: baire = true
 example : BaireSpace TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.baireSpace
+-- strong-parallel-line: cardinality-c = true
+example : Cardinal.mk TopologyByExample.StrongParallelLine = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.strongParallelLine
 -- strong-parallel-line: first-countable = true
 example : FirstCountableTopology TopologyByExample.StrongParallelLine :=
     TopologyByExample.StrongParallelLine.firstCountableTopology
@@ -12626,6 +12686,9 @@ example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.Telophas
 -- telophase: t1 = true
 example : T1Space TopologyByExample.Telophase :=
     TopologyByExample.Telophase.t1Space
+-- thomas-plank: cardinality-c = true
+example : Cardinal.mk TopologyByExample.ThomasPlank = Cardinal.continuum :=
+    TopologyByExample.CoordinateCardinalities.thomasPlank
 -- thomas-plank: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.ThomasPlank), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.ThomasPlank.not_countableChainCondition
@@ -12737,6 +12800,9 @@ example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
 -- unit-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace unitInterval :=
     TopologyByExample.UnitInterval.metrizableSpace
+-- vaughan-space: cardinality-at-most-2-to-c = true
+example : Cardinal.mk TopologyByExample.VaughanSpace ≤ 2 ^ Cardinal.continuum :=
+    TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.vaughan
 -- vaughan-space: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.VaughanSpace), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.VaughanSpace.not_countableChainCondition
@@ -12911,6 +12977,30 @@ example : ((Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum) → (Cardinal
 -- Case 2 of fortissimo-aleph-two/cardinality-less-than-c: ~continuum-above-aleph-two → cardinality-less-than-c = false
 example : (¬((Cardinal.aleph 2 : Cardinal.{0}) < Cardinal.continuum)) → (¬(Cardinal.mk (TopologyByExample.Fortissimo TopologyByExample.FortissimoCardinalities.AlephTwo) < Cardinal.continuum)) :=
     TopologyByExample.CardinalArithmeticCases.fortissimo_not_less
+-- Case 1 of fortissimo-sierpinski/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.FortissimoSierpinski = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
+-- Case 2 of fortissimo-sierpinski/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.FortissimoSierpinski = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
+-- Case 1 of fortissimo-sierpinski/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.FortissimoSierpinski < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
+-- Case 2 of fortissimo-sierpinski/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.FortissimoSierpinski < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
+-- Case 1 of franklin-rajagopalan-initial/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
+-- Case 2 of franklin-rajagopalan-initial/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.FranklinRajagopalanInitial = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
+-- Case 1 of franklin-rajagopalan-initial/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
+-- Case 2 of franklin-rajagopalan-initial/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.FranklinRajagopalanInitial < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
 -- Case 1 of franklin-rajagopalan-initial/countably-compact: tower-number-aleph-one → countably-compact = true
 example : (TopologyByExample.towerNumber = Cardinal.aleph 1) → (CountablyCompactSpace TopologyByExample.FranklinRajagopalanInitial) :=
     TopologyByExample.FranklinRajagopalanInitial.countablyCompactSpace_of_towerNumber_eq
@@ -12977,6 +13067,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOne < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.omegaOne
+-- Case 1 of omega-one-plus-one-doubled-endpoint/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- Case 2 of omega-one-plus-one-doubled-endpoint/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- Case 1 of omega-one-plus-one-doubled-endpoint/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+-- Case 2 of omega-one-plus-one-doubled-endpoint/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.OmegaOnePlusOneDoubledEndpoint < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 -- Case 1 of omega-one-plus-one-plus-reverse-omega/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.OmegaOnePlusOnePlusReverseOmega = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalities.reverseOmega
@@ -13001,6 +13103,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk (Topol
 -- Case 2 of right-order-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk (Topology.WithUpper TopologyByExample.OmegaOne) < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.rightOrder
+-- Case 1 of vaughan-space/cardinality-c: ch → cardinality-c = true
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.VaughanSpace = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- Case 2 of vaughan-space/cardinality-c: ~ch → cardinality-c = false
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.VaughanSpace = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- Case 1 of vaughan-space/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.VaughanSpace < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- Case 2 of vaughan-space/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.VaughanSpace < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalityRemainder.vaughan
 
 /-! ## Results about spaces with status `lean`: each declaration exists and uses only the standard axioms -/
 
@@ -13256,6 +13370,9 @@ assert_standard_axioms TopologyByExample.FortissimoSierpinski.isQuotientMap_glue
 -- Result fortissimo-sierpinski/no-sequence-converges-to-p: No sequence of points of $\omega_1$ converges to $p$
 noncomputable example := @TopologyByExample.FortissimoSierpinski.not_tendsto_p
 assert_standard_axioms TopologyByExample.FortissimoSierpinski.not_tendsto_p
+-- Result fortissimo-sierpinski/cardinality: Cardinality
+noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
+assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.fortissimoSierpinski
 -- Result franklin-rajagopalan-initial/open-in-whole-space: The initial part is open in the Franklin–Rajagopalan space
 noncomputable example := @TopologyByExample.FranklinRajagopalan.isOpen_initialSet
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.isOpen_initialSet
@@ -13277,6 +13394,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.isCompact_cl
 -- Result franklin-rajagopalan-initial/complete-normality-bound: If the space is completely normal, then $2^{\aleph_1} \le \mathfrak{c}$
 noncomputable example := @TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum
 assert_standard_axioms TopologyByExample.FranklinRajagopalanInitial.two_pow_aleph_one_le_continuum
+-- Result franklin-rajagopalan-initial/cardinality: Cardinality
+noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
+assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.franklinRajagopalanInitial
 -- Result franklin-rajagopalan-plank/compactification-not-first-countable: The one-point compactification of the Franklin–Rajagopalan space is not first countable
 noncomputable example := @TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_onePoint
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.not_firstCountableTopology_onePoint
@@ -13322,6 +13442,9 @@ assert_standard_axioms TopologyByExample.FranklinRajagopalan.exists_forall_le_of
 -- Result franklin-rajagopalan-space/successor-indices-discrete: The successor indices form a discrete subspace
 noncomputable example := @TopologyByExample.FranklinRajagopalan.discreteTopology_range_index_succ
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.discreteTopology_range_index_succ
+-- Result franklin-rajagopalan-space/cardinality: Cardinality
+noncomputable example := @TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal
+assert_standard_axioms TopologyByExample.ResidualContinuumCardinalities.franklinRajagopalan_cardinal
 -- Result franklin-rajagopalan-space/complete-normality-bound: If the space is completely normal, then $2^{\mathfrak{t}} \le \mathfrak{c}$
 noncomputable example := @TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
 assert_standard_axioms TopologyByExample.FranklinRajagopalan.two_pow_towerNumber_le_continuum
@@ -13649,6 +13772,9 @@ assert_standard_axioms TopologyByExample.OmegaOnePlusOne.exists_continuous_exten
 -- Result omega-one-plus-one/stone-cech: The space is the Stone–Čech compactification of $\omega_1$
 noncomputable example := @TopologyByExample.OmegaOnePlusOne.exists_homeomorph_stoneCech
 assert_standard_axioms TopologyByExample.OmegaOnePlusOne.exists_homeomorph_stoneCech
+-- Result omega-one-plus-one-doubled-endpoint/cardinality: Cardinality
+noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
+assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.doubledEndpoint
 -- Result omega-one-plus-one-plus-reverse-omega/limit-from-above: $\omega_1$ is a sequential limit without a countable neighbourhood base
 noncomputable example := @TopologyByExample.OmegaOnePlusOnePlusReverseOmega.tendsto_ofNat_and_not_isCountablyGenerated
 assert_standard_axioms TopologyByExample.OmegaOnePlusOnePlusReverseOmega.tendsto_ofNat_and_not_isCountablyGenerated
@@ -13946,6 +14072,9 @@ assert_standard_axioms TopologyByExample.VaughanSpace.isClosed_setOf_isExtra
 -- Result vaughan-space/open-sets-contain-columns: An open set containing $H$ or $K$ contains uncountably many columns from some height on
 noncomputable example := @TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isOpen
 assert_standard_axioms TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isOpen
+-- Result vaughan-space/cardinality: Cardinality
+noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.vaughan
+assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.vaughan
 -- Result wheel-detached-spokes/spoke-nowhere-dense: Each spoke is nowhere dense
 noncomputable example := @TopologyByExample.WheelDetachedSpokes.isNowhereDense_spoke
 assert_standard_axioms TopologyByExample.WheelDetachedSpokes.isNowhereDense_spoke

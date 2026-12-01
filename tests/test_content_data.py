@@ -85,6 +85,7 @@ def test_families_and_their_members(content):
     assert content.spaces["cofinite-reals"].hypothesis == ("continuum",)
     assert content.spaces["cofinite-reals"].lean["type"] == "CofiniteTopology ℝ"
     expected_direct = {
+        "line-uncountably-many-origins": ["cardinality-c"],
      'left-ray-omega-plus-one': ['finite'],
      'closed-ray-omega-one': ['cardinality-at-most-2-to-c', 'cardinality-c', 'cardinality-less-than-c'],
      'fortissimo-uncountable': ['cardinality-c'],
@@ -114,6 +115,8 @@ def test_families_and_their_members(content):
      'right-order-reverse-well-ordered': ['biconnected', 'has-dispersion-point'],
      'right-order-unit-interval': ['cardinality-c']}
     expected_witness = {
+        "line-uncountably-many-origins": ["cardinality-at-most-2-to-c", "cardinality-c",
+                                           "cardinality-less-than-c"],
      'left-ray-omega-plus-one': ['anticompact', 'biconnected', 'discrete', 'finite', 'fully-normal',
                                 'has-dispersion-point', 'locally-arc-connected', 'sequentially-discrete',
                                 't1', 'totally-disconnected', 'totally-path-disconnected'],

@@ -1056,3 +1056,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/ArcSubspaceTools.lean`, `DoubleOriginPlaneArcs.lean`,
   `DeletedDiscArcs.lean`, `HalfDiscArcs.lean` and `ButterflyArcs.lean`: local arcs
   in open charts and the modified plane topologies.
+- `TopologyByExample/Theorems/CoordinateCardinalities.lean`: continuum-sized
+  carriers with real coordinates, quotients and multiple origins.
+- `TopologyByExample/Theorems/OrdinalCardinalityRemainder.lean`: four further
+  aleph-one computations and their CH comparisons.
+- `TopologyByExample/Theorems/ResidualContinuumCardinalities.lean`: the bouquet,
+  nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.
