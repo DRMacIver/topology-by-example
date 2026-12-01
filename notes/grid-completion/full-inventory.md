@@ -278,6 +278,17 @@ imported chart retains its printed mark. Generated Lean, content validation
 and all 22 content tests pass. The audit is recorded in
 `notes/grid-completion/full-normality-audit.md`.
 
+## Retracts, regular bases and divisor covering obstruction
+
+Continuous retracts inherit both metacompactness and countable metacompactness;
+product-factor transfers settle six further cells. The divisor topology fails
+countable metacompactness, settling two more and replacing the weaker stored
+countable-paracompactness failure. Regular spaces with sigma-locally finite
+bases are countably paracompact, settling two negative basis values, including
+the Mysior plane's final book column. The ten-cell integration passes generated
+Lean, content validation and all 22 content tests after independent proof/prose
+review. The remaining three basis values are staged for review and source audit.
+
 ## Active parcels
 
 - `covering_properties`: arc and local arc connectedness, biconnectedness and

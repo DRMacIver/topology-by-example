@@ -66,6 +66,7 @@ public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
@@ -243,6 +244,8 @@ public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RegularSigmaBasis
+public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies

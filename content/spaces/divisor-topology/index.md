@@ -54,7 +54,11 @@ Being Alexandrov, the space is weakly locally compact, since
 But [every compact subset is finite](anticompact.md), and the closure of a neighbourhood of $2$
 contains all even numbers, so the space is
 [not locally relatively compact](locally-relatively-compact.md). It is
-[not countably paracompact](countably-paracompact.md): the countable cover by the sets $U_n$ has
-no locally finite open refinement, since every open set containing an even number contains $2$.
-So it is neither paracompact nor countably compact, although it is
-Lindelöf, since [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).
+[not countably metacompact](countably-metacompact.md): the countable cover by the sets $U_n$
+has no point-finite open refinement, since all refinement members containing even integers
+contain $2$ and each is finite. It is therefore not countably paracompact, since
+[countable paracompactness implies countable metacompactness](../../theorems/countably-paracompact-implies-countably-metacompact.md).
+Hence it is neither paracompact nor countably compact, since
+[paracompact spaces are countably paracompact](../../theorems/paracompact-implies-countably-paracompact.md)
+and [countably compact spaces are countably paracompact](../../theorems/countably-compact-implies-countably-paracompact.md).
+It is Lindelöf, since [countable spaces are Lindelöf](../../theorems/countable-implies-lindelof.md).

@@ -957,3 +957,11 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 
 - `TopologyByExample/Theorems/FullNormalityTransfers.lean`: fully T₄ inheritance
   under closed embeddings and retracts, and obstructions on ordinal and divisor spaces.
+
+- `TopologyByExample/Theorems/RegularSigmaBasis.lean`: regular spaces with a
+  sigma-locally finite basis are countably paracompact.
+- `TopologyByExample/Theorems/RetractMetacompactness.lean`: metacompactness and
+  countable metacompactness pass to continuous retracts and nonempty product factors.
+
+- `TopologyByExample/Spaces/DivisorMetacompactness.lean`: the divisor topology
+  fails countable metacompactness by finite incidence at the point 2.

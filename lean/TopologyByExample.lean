@@ -264,3 +264,6 @@ public import TopologyByExample.Theorems.LocalArcCardinality
 public import TopologyByExample.Spaces.MysiorPlane
 public import TopologyByExample.Spaces.MysiorPlaneCovering
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.RegularSigmaBasis
+public import TopologyByExample.Theorems.RetractMetacompactness
+public import TopologyByExample.Spaces.DivisorMetacompactness

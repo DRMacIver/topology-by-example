@@ -53,6 +53,7 @@ public import TopologyByExample.Spaces.DieudonnePlank
 public import TopologyByExample.Spaces.DiscreteNat
 public import TopologyByExample.Spaces.DiscreteReals
 public import TopologyByExample.Spaces.DiscreteSourceCardinalities
+public import TopologyByExample.Spaces.DivisorMetacompactness
 public import TopologyByExample.Spaces.DivisorTopology
 public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
@@ -230,6 +231,8 @@ public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.RealCardinalities
+public import TopologyByExample.Theorems.RegularSigmaBasis
+public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
@@ -5695,6 +5698,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
     ((∀ S : Set (Set (X × Y)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → (∀ S : Set (Set Y), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable)) :=
     TopologyByExample.ccc_of_ccc_prod_right
+-- product-countably-metacompact-first-factor: A countably metacompact product has a countably metacompact first factor if the second is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((TopologyByExample.CountablyMetacompactSpace (X × Y)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
+    TopologyByExample.countablyMetacompactSpace_of_prod_left
+-- product-countably-metacompact-second-factor: A countably metacompact product has a countably metacompact second factor if the first is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.CountablyMetacompactSpace (X × Y)) → (TopologyByExample.CountablyMetacompactSpace Y)) :=
+    TopologyByExample.countablyMetacompactSpace_of_prod_right
 -- product-discrete-first-factor: If a product is discrete and its second factor is nonempty, its first factor is discrete
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((DiscreteTopology (X × Y)) → (DiscreteTopology X)) :=
@@ -5826,6 +5837,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [N
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExample.LocallyRelativelyCompactSpace X] [TopologyByExample.LocallyRelativelyCompactSpace Y] :
     TopologyByExample.LocallyRelativelyCompactSpace (X × Y) :=
     inferInstance
+-- product-metacompact-first-factor: A metacompact product has a metacompact first factor if the second is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
+    ((TopologyByExample.MetacompactSpace (X × Y)) → (TopologyByExample.MetacompactSpace X)) :=
+    TopologyByExample.metacompactSpace_of_prod_left
+-- product-metacompact-second-factor: A metacompact product has a metacompact second factor if the first is nonempty
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
+    ((TopologyByExample.MetacompactSpace (X × Y)) → (TopologyByExample.MetacompactSpace Y)) :=
+    TopologyByExample.metacompactSpace_of_prod_right
 -- product-metrizable: A product of two nonempty spaces is metrizable iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologicalSpace.MetrizableSpace (X × Y)) ↔ (TopologicalSpace.MetrizableSpace X) ∧ (TopologicalSpace.MetrizableSpace Y) :=
@@ -6112,6 +6131,10 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [LindelofSpace X] :
     ParacompactSpace X :=
     TopologyByExample.paracompactSpace_of_regularSpace_of_lindelofSpace
+-- regular-sigma-locally-finite-base-implies-countably-paracompact: Regular spaces with a σ-locally finite base are countably paracompact
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    TopologyByExample.CountablyParacompactSpace X :=
+    TopologyByExample.countablyParacompactSpace_of_regularSpace_of_sigmaLocallyFiniteBase
 -- regular-t2-second-countable-implies-metrizable: Regular Hausdorff second countable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -6132,9 +6155,15 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     TopologyByExample.LocallyRelativelyCompactSpace X :=
     TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
+-- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
 -- retract-fully-t4: Continuous retracts of fully T₄ spaces are fully T₄
 noncomputable example := @TopologyByExample.fullyT4Space_of_retract
 assert_standard_axioms TopologyByExample.fullyT4Space_of_retract
+-- retract-metacompact: Retracts of metacompact spaces are metacompact
+noncomputable example := @TopologyByExample.metacompactSpace_of_retract
+assert_standard_axioms TopologyByExample.metacompactSpace_of_retract
 -- retract-normal: A retract of a normal space is normal
 noncomputable example := @TopologyByExample.normalSpace_of_leftInverse
 assert_standard_axioms TopologyByExample.normalSpace_of_leftInverse
@@ -9927,9 +9956,9 @@ example : ¬(CompletelyNormalSpace TopologyByExample.DivisorTopology) :=
 -- divisor-topology: countable = true
 example : Countable TopologyByExample.DivisorTopology :=
     inferInstance
--- divisor-topology: countably-paracompact = false
-example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.DivisorTopology) :=
-    TopologyByExample.DivisorTopology.not_countablyParacompactSpace
+-- divisor-topology: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.DivisorTopology) :=
+    TopologyByExample.DivisorTopology.not_countablyMetacompactSpace
 -- divisor-topology: fully-t4 = false
 example : ¬(TopologyByExample.FullyT4Space TopologyByExample.DivisorTopology) :=
     TopologyByExample.DivisorTopology.not_fullyT4Space
