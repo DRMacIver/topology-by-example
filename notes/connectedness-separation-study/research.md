@@ -101,5 +101,26 @@ unfinished study into main or publish it merely to checkpoint progress.
 Main was checked again after the first proof and inventory; it remained at
 `5d22a14`. Its uncommitted grid work is left to the other session.
 
+## First verified checkpoint
+
+The study parcel is committed as `edf8c68`. Main's verified 200-space checkpoint
+`f04505d` was integrated in merge `6653fc4`; it fixes inherited source-page instance
+names and documentation required by lint. The final inventory remains 1,171
+candidates, 55 verified named patterns and 94 source-supported named patterns.
+
+Validation: clean own-library Lean build; successful rebuild and lint after the
+main merge; content validation; both generator checks; 643 Python tests passed
+with one optional pi-Base clone reproduction check skipped (the source clone is
+not present in this worktree); strict site build of 1,283 pages. The new deductions
+required extending the real indiscrete family member's witness-only expectations
+by `scattered` and `almost-discrete`; both are negative values specific to the
+chosen nontrivial witness, rather than all indiscrete spaces.
+
+During the last checks main advanced again to `54c3b4f`, promoting biconnectedness
+and dispersion points and adding relevant arc results. **The next parcel starts
+by reviewing and integrating that commit**, then refreshing this inventory before
+choosing proofs. It is not part of this verified checkpoint. Main's working files
+were never changed by this study session.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
