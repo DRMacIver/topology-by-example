@@ -31,10 +31,18 @@ The subspace is not semiregular. For a row-large set on the retained sheet, its 
 
 A separate mathematical check compared the predicates and proof statements: the subspace retains all row points and only one apex; relative closures are proved directly using retained cells, rather than inferred from ambient closure membership; the change from closure to interior of closure uses the removal of the opposite sheet and is not asserted for E₀. Both standalone modules build without warnings.
 
+## Third proof parcel: isolated points and covering properties
+
+`Wip/MisraProperties.lean` proves both spaces scattered and metacompact, and proves failure of the countable chain condition and pseudocompactness. Its standalone build passed. These are Wip proofs; no new public pages or complete property profiles are claimed.
+
+A separate mathematical check gives the following arguments. A nonempty preperfect subset cannot contain any isolated cell. Row and apex neighbourhoods then isolate any remaining point in that subset, which is impossible. For metacompactness, choose one cover member at each point, restrict each row-point member to its own row, and use singletons at cells. Leave the two apex members unrestricted. A point belongs to at most these two apex members, its row member, and its singleton. This is a point-finite open refinement. The deleted-sheet subspace inherits metacompactness because it is closed; scatteredness is hereditary.
+
+For each space, the cells in one fixed row give an uncountable disjoint family of open singletons. A countably infinite subset of these cells is closed by the T₁ P-space theorem. Its singletons are open, so assigning unbounded integer values there and zero on its complement gives a continuous unbounded real-valued function. This argument does not require regularity. The Lean proof uses the existing closed-isolated-set obstruction with precisely these hypotheses.
+
 ## Remaining requirements
 
-1. Resolve all main-property and cardinality cells for both representatives and compare their full signatures with the current database. The source description does not automatically settle those properties. The worklists for π-Base S000177 and S000178 confirm the identifiers and record seven main properties without predictions: the two continuum-comparison predicates, countable chain condition, countable metacompactness, countable paracompactness, metacompactness and pseudocompactness. These require proofs rather than transcription.
-2. Prove the additional scatteredness, size, covering and compactness facts needed by the full records. The existing P-space theory should be used wherever its separation assumptions hold; it does not make a nonregular Hausdorff P-space completely regular.
+1. Resolve all main-property and cardinality cells for both representatives and compare their full signatures with the current database. The source description does not automatically settle those properties. The worklists for π-Base S000177 and S000178 confirm the identifiers and record seven main properties without predictions: the two continuum-comparison predicates, countable chain condition, countable metacompactness, countable paracompactness, metacompactness and pseudocompactness. The new parcel settles ccc, metacompactness (hence countable metacompactness), and pseudocompactness. Countable paracompactness and the continuum comparisons still require proofs.
+2. Complete the size, covering and other remaining facts needed by the full records. The existing P-space theory should be used wherever its separation assumptions hold; it does not make a nonregular Hausdorff P-space completely regular.
 3. Write and independently audit the space/result pages, run the real generated checks on a scratch copy, promote the complete entries and pass every integration gate. No database entry or public deployment is claimed by these proof parcels.
 4. Continue to Eω using the source's iterated construction; S04 remains pending until that construction is implemented and proved connected.
 

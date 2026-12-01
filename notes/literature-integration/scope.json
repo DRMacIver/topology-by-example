@@ -217,9 +217,10 @@
       "evidence": [
         "lean/TopologyByExample/Wip/MisraE0.lean",
         "lean/TopologyByExample/Wip/MisraSubspace.lean",
+        "lean/TopologyByExample/Wip/MisraProperties.lean",
         "notes/literature-integration/misra-plan.md"
       ],
-      "progress": "E0 topology, P-space property, Hausdorffness, semiregularity and failure of Urysohn separation proved. The exact deleted-sheet subspace is closed, a P-space, totally separated and Urysohn but not semiregular. Both standalone modules build without warnings. Full cardinal/property analysis and database/site integration remain."
+      "progress": "E0 topology, P-space property, Hausdorffness, semiregularity and failure of Urysohn separation proved. The exact deleted-sheet subspace is closed, a P-space, totally separated and Urysohn but not semiregular. Both standalone modules build without warnings. Full cardinal/property analysis and database/site integration remain. A further standalone module proves both spaces scattered and metacompact, neither ccc nor pseudocompact; its build passes."
     },
     {
       "id": "S26",
