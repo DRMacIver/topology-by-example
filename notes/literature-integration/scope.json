@@ -19,9 +19,12 @@
         "lean/TopologyByExample/Wip/ErdosNormTopology.lean",
         "lean/TopologyByExample/Wip/ErdosDimension.lean",
         "lean/TopologyByExample/Wip/ErdosProfile.lean",
-        "lean/TopologyByExample/Wip/ErdosNonSigmaCompact.lean"
+        "lean/TopologyByExample/Wip/ErdosNonSigmaCompact.lean",
+        "staging/spaces/complete-erdos-space/",
+        "staging/theory/erdos/theorems/",
+        "notes/literature-integration/erdos-check.md"
       ],
-      "progress": "All space-specific mathematical obligations now have standalone proofs: original closure identification, square homeomorphism, small inductive dimension one and a complete main-property profile. Six direct facts settle all 57 main properties. The profile differs from all 223 existing spaces in both CH cases. Compact subsets have empty interior, proving non-σ-compactness by Baire. Builds, environment lint, exact profile assertions and standard-axiom checks pass. Database records, result/theorem pages, source registration, independent exposition audit, promotion and full integration gates remain pending."
+      "progress": "All space-specific mathematical obligations now have standalone proofs: original closure identification, square homeomorphism, small inductive dimension one and a complete main-property profile. Six direct facts settle all 57 main properties. The profile differs from all 223 existing spaces in both CH cases. Compact subsets have empty interior, proving non-σ-compactness by Baire. Builds, environment lint, exact profile assertions and standard-axiom checks pass. Database records, result/theorem pages, source registration, independent exposition audit, promotion and full integration gates remain pending. The space is now staged with six direct values, seven result pages and five general theorem pages, and the original article is registered in the bibliography. Separate statement/proof audit and staged validation passed, with only the expected Wip warning. The actual generated Lean content assertions compile. Promotion and full integration gates remain pending."
     },
     {
       "id": "S02",

@@ -448,3 +448,14 @@
     Author-hosted incomplete preliminary draft, undated. Page 7 records the
     countable-metacompactness consequence of a countable closed cover by
     countably compact subspaces.
+
+- id: erdos-1940
+  kind: reference
+  authors: [Paul Erdős]
+  title: The dimension of the rational points in Hilbert space
+  year: 1940
+  notes: >-
+    Annals of Mathematics, second series, volume 41, number 4, pp. 734–736.
+    Defines the rational-coordinate space and the closure of the positive
+    reciprocal-coordinate space in real Hilbert sequence space; proves their
+    dimension results and records the complete example's square homeomorphism.
