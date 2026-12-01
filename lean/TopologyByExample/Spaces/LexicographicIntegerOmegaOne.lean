@@ -126,7 +126,7 @@ theorem nhds_basis (x : LexicographicIntegerOmegaOne) :
       ⟨change_lt _ _ (by omega), lt_change _ _ (by omega)⟩,
       interval_subset_cylinder x a⟩
 
-instance : ZeroDimensionalSpace LexicographicIntegerOmegaOne := by
+instance instZeroDimensionalSpace : ZeroDimensionalSpace LexicographicIntegerOmegaOne := by
   rw [zeroDimensionalSpace_iff_nhds_hasBasis_isClopen]
   intro x
   exact (nhds_basis x).to_hasBasis
@@ -173,7 +173,7 @@ theorem isDiscrete_of_countable {s : Set LexicographicIntegerOmegaOne} (hs : s.C
   aesop
 
 /-- Compact subsets are finite. -/
-instance : AnticompactSpace LexicographicIntegerOmegaOne := by
+instance instAnticompactSpace : AnticompactSpace LexicographicIntegerOmegaOne := by
   refine ⟨fun K hK => ?_⟩
   by_contra h
   obtain ⟨s, hsK, hsc, hsi⟩ := (show K.Infinite from h).exists_subset_countable_infinite
@@ -198,7 +198,7 @@ theorem cylinder_subset_of_common {x y z : LexicographicIntegerOmegaOne} {a b : 
   exact (hw j (hj.trans_le hab)).trans ((hb j (hj.trans_le hab)).symm.trans (ha j hj))
 
 /-- Choosing the shortest covering prefixes gives a disjoint open refinement. -/
-instance : ParacompactSpace LexicographicIntegerOmegaOne := by
+instance instParacompactSpace : ParacompactSpace LexicographicIntegerOmegaOne := by
   classical
   apply ParacompactSpace.of_hasBasis nhds_basis
   intro f _
@@ -339,7 +339,7 @@ theorem nonempty_iInter_cylinder (x : ℕ → LexicographicIntegerOmegaOne) (a :
   exact (hmn j hm).symm.trans (hnn j hj)
 
 /-- Successive choices of longer prefixes prove the Baire property. -/
-instance : BaireSpace LexicographicIntegerOmegaOne := by
+instance instBaireSpace : BaireSpace LexicographicIntegerOmegaOne := by
   classical
   constructor
   intro U hU hd

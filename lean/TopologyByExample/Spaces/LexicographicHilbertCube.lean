@@ -51,9 +51,9 @@ instance : DenselyOrdered LexicographicHilbertCube := by
 
 instance : CompactSpace LexicographicHilbertCube := inferInstance
 instance : T2Space LexicographicHilbertCube := inferInstance
-instance : ConnectedSpace LexicographicHilbertCube where
+instance instConnectedSpace : ConnectedSpace LexicographicHilbertCube where
   toNonempty := inferInstance
-instance : LocallyConnectedSpace LexicographicHilbertCube :=
+instance instLocallyConnectedSpace : LocallyConnectedSpace LexicographicHilbertCube :=
   locallyConnectedSpace_of_orderTopology
 
 /-- Keep a finite prefix, prescribe the next coordinate, and use a constant tail. -/
@@ -125,7 +125,8 @@ theorem not_joined_of_lt {a b : LexicographicHilbertCube} (hab : a < b) : ¬ Joi
     exact ⟨prefixPoint_tail_lt _ _ _ hh0, prefixPoint_tail_lt _ _ _ hh1⟩
 
 /-- Every path in the lexicographic cube is constant. -/
-instance : TotallyPathDisconnectedSpace LexicographicHilbertCube := by
+instance instTotallyPathDisconnectedSpace :
+    TotallyPathDisconnectedSpace LexicographicHilbertCube := by
   constructor
   intro a b h
   rcases lt_trichotomy a b with hab | rfl | hba
@@ -161,7 +162,7 @@ theorem not_countableChainCondition :
   exact not_countable_univ hc'
 
 /-- Rationally approximating the first differing coordinate gives countable local bases. -/
-instance : FirstCountableTopology LexicographicHilbertCube := by
+instance instFirstCountableTopology : FirstCountableTopology LexicographicHilbertCube := by
   obtain ⟨D, hDc, hDd⟩ := exists_countable_dense unitInterval
   let S (a : LexicographicHilbertCube) : Set LexicographicHilbertCube :=
     ⋃ n : ℕ, (fun t => prefixPoint a n t 0) '' D
