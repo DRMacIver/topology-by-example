@@ -292,6 +292,7 @@ public import TopologyByExample.Theorems.RetractMetacompactness
 public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
+public import TopologyByExample.Theorems.RightRayArcs
 public import TopologyByExample.Theorems.SecondCountable
 public import TopologyByExample.Theorems.SeparatedSets
 public import TopologyByExample.Theorems.Separation
@@ -12420,12 +12421,18 @@ example : Countable (Topology.WithUpper TopologyByExample.RightOrderSourceRepres
 -- right-order-rational-unit-interval: countable = true
 example : Countable (Topology.WithUpper (Icc (0 : ℚ) 1)) :=
     TopologyByExample.RightOrderSourceRepresentatives.rational_interval_countable
+-- right-order-reals: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace (Topology.WithUpper ℝ) :=
+    TopologyByExample.RightRayArcs.arc
 -- right-order-reals: cardinality-c = true
 example : Cardinal.mk (Topology.WithUpper ℝ) = Cardinal.continuum :=
     Cardinal.mk_real
 -- right-order-reals: countable = false
 example : ¬(Countable (Topology.WithUpper ℝ)) :=
     TopologyByExample.CardinalitySpaceCoverage.rightOrderReals_not_countable
+-- right-order-reals: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace (Topology.WithUpper ℝ) :=
+    TopologyByExample.RightRayArcs.local_arc
 -- right-order-reals-times-discrete-reals: limit-point-compact = true
 example : ∀ s : Set (Topology.WithUpper ℝ × WithDiscreteTopology ℝ), s.Infinite → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.RightOrderRealsTimesDiscreteReals.limitPointCompact

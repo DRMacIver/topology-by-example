@@ -167,5 +167,40 @@ Content validation, both generated-file checks, and a strict 1,348-page site bui
 pass. Main subsequently added `939f31c` (arc joining and modified-plane arcs) and
 `e396945` (further cardinalities); review those at the next integration boundary.
 
+## Right-ray arcs and the triple frontier
+
+Merge `305ac9f` integrates main through `e396945`, including the Hausdorff arc
+joining theorem and several modified-plane witnesses. Canonical candidates fall
+to 1,559, while the combined source count remains 1,171 (388 source-only exclusions).
+
+`RightRayArcs.lean` proves that every open subset of the right-ray real line is
+arc connected: its inverse image in the ordinary real line is an upper set,
+hence convex, and the identity into the coarser topology is continuous. This
+also proves global and local arc connectedness. The member records apply only
+to the registered real-line witness, not to every order in the family. Independent
+mathematical and prose review approved both records and the generated witness types.
+
+The depth-one inventory now covers 75 verified named patterns and 219 verified
+patterns including constructions; the source-supported counts are 94 and 260.
+The search retains 5,688 witnesses after 39,596 evaluations and is not a fixed point.
+
+A frontier run restricted to these 28 properties, size at most three, construction
+depth one, and no extra axioms found 339 minimal unresolved combinations before
+the right-ray parcel (6 pairs and 333 triples). Afterwards it finds 327 (5 pairs
+and 322 triples): 1 old pair and 15 old triples are witnessed, exposing 4 new
+minimal triples. The remaining categories are 18 source claims on imported
+spaces, 27 source theorem exclusions, 84 missing source-space witnesses and
+198 unclassified residues. These are database gaps, not claims of literature-open
+problems. The largest source-theorem priorities include biconnected non-T0 spaces
+having at most three points, Hausdorff path-to-arc extraction, and scattered
+metrizable spaces being completely metrizable.
+
+Validation: full incremental Lean build with `--wfail`, lint and content checks
+pass. Family witness separation and enumeration tests pass (7 tests). The earlier
+full Python run had 642 passes, one optional source-clone skip and two site failures:
+the decimal count 10100 was mistaken for a binary row code, and a bibliography
+entry repeated its year. Formatting large grid counts with separators and removing
+the redundant year from the edition field fixes both; both failing tests now pass.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

@@ -327,3 +327,4 @@ public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.ResidualContinuumCardinalities
+public import TopologyByExample.Theorems.RightRayArcs

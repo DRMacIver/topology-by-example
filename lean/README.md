@@ -1069,3 +1069,5 @@ arc connectedness of indiscrete locally arc-connected spaces.
   aleph-one computations and their CH comparisons.
 - `TopologyByExample/Theorems/ResidualContinuumCardinalities.lean`: the bouquet,
   nested rectangles, the Franklin–Rajagopalan cardinality and its countable power.
+
+`Theorems/RightRayArcs.lean` proves arc and local arc connectedness of the real-line representative with the right-ray topology.
