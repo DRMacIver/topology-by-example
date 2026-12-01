@@ -636,6 +636,25 @@ Lean stress sample and the integrated warning-free build passed. All 220
 selected content, source-data, generator and site tests passed. The full-suite
 and clean-build checkpoint remains to be run before publishing these changes.
 
+## Countable extent and metacompactness promoted
+
+Countable extent is now settled on all 203 current spaces: 172 positive and
+31 negative values. Metacompactness is likewise complete, with 155 positive
+and 48 negative values. Both columns are main, giving 57 main properties and
+21 secondary properties. Comparison against the pinned book and π-Base layers
+found no additional disagreements; the 67 source differences remain current.
+
+Positive extent proofs use countably compact tails, ordinal parts and Lindelöf
+remainders; the sum theorem covers the initial Franklin–Rajagopalan space
+plus a countable discrete summand. The final obstructions are the uncountable
+closed discrete edges of the deleted Dieudonné and Thomas planks and a binary
+Engel-series subgraph in the Michael product. The latter two record the stronger
+continuum-sized closed discrete subset fact, leaving extent as a consequence.
+
+All five modules and ten records passed independent mathematical and prose
+review, the integrated warning-free Lean build, content validation and 119
+content, source-data and conditional-case tests.
+
 ## Active parcels
 
 - Remaining cardinality values and conditional cardinality cases.

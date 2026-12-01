@@ -1,7 +1,7 @@
 ---
 name: Countable extent
 aliases: [ℵ₁-compact]
-role: secondary
+role: main
 cross_ids:
   steen-seebach: aleph-1-compact
   pi-base: P000198

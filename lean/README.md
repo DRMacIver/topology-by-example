@@ -1120,3 +1120,9 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
 - `TopologyByExample/Theorems/DiscreteExtentExamples.lean`: uncountable closed
   discrete subsets of the Baire space of weight continuum and the product of
   the rationals with the discrete reals.
+- `TopologyByExample/Theorems/CountableExtentRemainders.lean`,
+  `CountableExtentSum.lean` and `PositiveExtentExamples.lean`: Lindelöf remainders,
+  disjoint sums and positive extent results for long rays and planks.
+- `TopologyByExample/Theorems/PlankDiscreteEdges.lean` and
+  `MichaelProductDiscreteGraph.lean`: closed discrete edges and an injective
+  binary Engel subgraph, completing the countable-extent obstructions.

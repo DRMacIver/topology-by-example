@@ -1,6 +1,6 @@
 ---
 name: Metacompact
-role: secondary
+role: main
 aliases: []
 cross_ids:
   steen-seebach: metacompact
