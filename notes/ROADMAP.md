@@ -39,6 +39,8 @@ At commit `e22e64b` (2026-11-30, "Batch 3: finishing pass", pushed to `main`; th
 
 ## 2. Current phase: complete the grid
 
+**Expanded-literature integration is now active at the owner’s request (2026-12-01).** The full [execution ledger](literature-integration/README.md) covers all 34 shortlisted space/family entries and 27 theorem packages. P-space foundations and twelve theorem pages are verified in the task worktree; the remaining scope is active. Work and verification take place in that worktree; reference copies remain in the main repository.
+
 **Scope expanded by the owner on 2026-11-30:** complete all 61 book chart columns
 on the union of the existing spaces, Steen–Seebach examples and the pinned π-Base
 spaces. The former 44-property first pass below is historical scope, not the
@@ -180,7 +182,7 @@ none is planned.
 
 ## 6. Later, not scheduled
 
-- **Expanded-reference mining (2026-12-01).** [Research shortlist](literature-mining/README.md): 34 space/family entries and 27 theorem packages from the expanded collection. Fifteen source-supported partial signatures were absent from the observed 208-space grid; these are research candidates, not proved additions. Includes direct constructions, conditional examples, existing-queue overlaps, and survey-only leads. Recheck against the current grid before scheduling; the current book-property inventory remains the priority.
+- **Expanded-reference mining (2026-12-01).** [Research shortlist](literature-mining/README.md): 34 space/family entries and 27 theorem packages from the expanded collection. Fifteen source-supported partial signatures were absent from the observed 208-space grid; these are research candidates, not proved additions. Includes direct constructions, conditional examples, existing-queue overlaps, and survey-only leads. Execution is now active under the expanded-literature goal above; recheck each candidate against the current grid before implementation.
 
 - **Additional π-Base properties**, after the book columns are fully analysed: select from the roughly 175 π-Base
   properties outside the book's charts (selection games, homotopy and manifold properties, k-spaces and networks,

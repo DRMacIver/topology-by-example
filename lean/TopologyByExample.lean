@@ -402,3 +402,4 @@ public import TopologyByExample.Spaces.HartModifiedCocountable
 public import TopologyByExample.Spaces.HartModifiedSubspaces
 public import TopologyByExample.Spaces.HartModifiedProperties
 public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Theorems.PSpaces

@@ -69,8 +69,8 @@
     {
       "id": "S09",
       "name": "Rudin's Dowker space",
-      "source_evidence": "Rudin's one-page announcement (1971), p. 246, gives the definition and asserts collectionwise normality and failure of countable paracompactness. Simon (1971) studies its realcompactification.",
-      "selection_notes": "Missing signature; already queued S000138. The supplied Rudin item is an announcement, **not the full proof paper**. Resolve the proof-source gap before a large Lean parcel.",
+      "source_evidence": "Rudin's one-page announcement (1971), p. 246, gives the definition and asserts collectionwise normality and failure of countable paracompactness. Simon (1971) studies its realcompactification. The full Fundamenta Mathematicae 73 (1971), 179–186 paper is now available: §I defines the space, §II proves nonnormality of its interval product, and §III proves collectionwise normality.",
+      "selection_notes": "Missing signature; already queued S000138. The full proof source has now been supplied and its page coverage visually checked. Proof reconstruction and Lean implementation remain pending.",
       "status": "pending",
       "evidence": []
     },
@@ -281,19 +281,126 @@
       "requirements": "Misra, Proposition 2.2 and §4: subspaces, sums, finite products, and T1 quotient spaces preserve the P-space property; infinite products of nontrivial T1 factors fail it. A T1 P-space that is countably compact or sequentially compact is finite; a locally compact T1 P-space is discrete. Prove the elementary first-countable collapse separately. Keep “P-product” distinct from ordinary product.",
       "status": "in-progress",
       "evidence": [
-        "lean/TopologyByExample/Wip/LiteraturePSpaces.lean",
-        "staging/theory/literature-p-spaces"
+        "lean/TopologyByExample/Theorems/PSpaces.lean",
+        "content/properties/p-space.md",
+        "content/theorems/p-space-regular-zero-dimensional.md"
+      ],
+      "deliverables": [
+        {
+          "statement": "Subspaces of P-spaces are P-spaces",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.subtype",
+            "content/theorems/p-space-subspace.md"
+          ]
+        },
+        {
+          "statement": "Sums of P-spaces are P-spaces",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "statement": "Finite products of P-spaces are P-spaces",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "statement": "Quotient images of P-spaces are P-spaces",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.of_isQuotientMap",
+            "content/theorems/p-space-quotient.md"
+          ]
+        },
+        {
+          "statement": "Infinite products of nontrivial T1 spaces are not P-spaces",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "statement": "Countably compact T1 P-spaces are finite",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.finite_of_countablyCompactSpace",
+            "content/theorems/p-space-countably-compact-finite.md"
+          ]
+        },
+        {
+          "statement": "Sequentially compact T1 P-spaces are finite",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.finite_of_seqCompactSpace",
+            "content/theorems/p-space-sequentially-compact-finite.md"
+          ]
+        },
+        {
+          "statement": "Locally compact T1 P-spaces are discrete",
+          "status": "pending",
+          "evidence": []
+        },
+        {
+          "statement": "First-countable T1 P-spaces are discrete",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.discreteTopology",
+            "content/theorems/p-space-first-countable-discrete.md"
+          ]
+        }
       ]
     },
     {
       "id": "T02",
       "name": "P-spaces and separation.",
       "requirements": "Misra, Theorem 3.2: regular P-spaces are zero-dimensional. Proposition 5.1 and Corollary 5.2: a P-space is connected exactly when all continuous real functions are constant, and functionally Hausdorff P-spaces are totally disconnected. These connect directly to existing `strongly-connected` and `functionally-hausdorff` definitions.",
-      "status": "in-progress",
+      "status": "verified-in-worktree",
       "evidence": [
-        "lean/TopologyByExample/Wip/LiteraturePSpaces.lean",
-        "staging/theory/literature-p-spaces"
-      ]
+        "lean/TopologyByExample/Theorems/PSpaces.lean",
+        "content/properties/p-space.md",
+        "content/theorems/p-space-regular-zero-dimensional.md"
+      ],
+      "deliverables": [
+        {
+          "statement": "Regular P-spaces are zero-dimensional",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.zeroDimensionalSpace",
+            "content/theorems/p-space-regular-zero-dimensional.md"
+          ]
+        },
+        {
+          "statement": "Regular P-spaces are completely regular",
+          "status": "integrated",
+          "evidence": [
+            "content/theorems/p-space-regular-zero-dimensional.md",
+            "content/theorems/zero-dimensional-implies-completely-regular.md"
+          ]
+        },
+        {
+          "statement": "P-spaces are connected iff all continuous real functions are constant",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.preconnectedSpace_iff_stronglyConnectedSpace",
+            "content/theorems/p-space-connected-strongly-connected.md",
+            "content/theorems/strongly-connected-implies-connected.md"
+          ]
+        },
+        {
+          "statement": "Functionally Hausdorff P-spaces are totally disconnected",
+          "status": "integrated",
+          "evidence": [
+            "TopologyByExample.PSpace.totallySeparatedSpace",
+            "content/theorems/p-space-functionally-hausdorff-totally-separated.md",
+            "content/theorems/totally-separated-implies-totally-disconnected.md"
+          ]
+        }
+      ],
+      "verification": {
+        "lean": "clean lake build --wfail and lake lint passed",
+        "content": "content check and both generators --check passed",
+        "site": "strict build passed; all 12 new theorem pages have proof and reference links",
+        "tests": "657 passed and 1 optional check initially skipped; follow-up source-layer suite: 8 passed, including previously skipped check",
+        "deployment": "not yet merged or deployed from this worktree"
+      }
     },
     {
       "id": "T03",

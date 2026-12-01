@@ -1,9 +1,0 @@
-- id: misra-1972
-  kind: reference
-  authors: [A. K. Misra]
-  title: A topological view of P-spaces
-  year: 1972
-  edition: null
-  publisher: North-Holland
-  isbn: null
-  notes: General Topology and its Applications 2, 349–362. The source includes T1 in its P-space convention; the formal definition is unbundled and theorem hypotheses supply separation where needed.

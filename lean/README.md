@@ -1165,3 +1165,7 @@ Apache-2.0; see [`../LICENSING.md`](../LICENSING.md) and [`../LICENSE`](../LICEN
   embedded parts, compact subsets and covering properties.
 - `TopologyByExample/Spaces/Gao.lean`: admissible binary words, point closures,
   compact subsets, path obstructions and noncontractibility.
+
+## P-spaces
+
+`Theorems/PSpaces.lean` defines the unbundled P-space property and proves its subspace and quotient permanence, countable-subset and compactness results, zero-dimensionality under regularity, and constancy results for continuous maps.

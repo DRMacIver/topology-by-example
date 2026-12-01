@@ -333,6 +333,7 @@ public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
+public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.Paracompactness
 public import TopologyByExample.Theorems.ParticularPointTopologies
 public import TopologyByExample.Theorems.PerfectMetacompact
@@ -623,6 +624,9 @@ example (X : Type u) [TopologicalSpace X] : Prop :=
 -- omega-bounded
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ∀ s : Set X, s.Countable → IsCompact (closure s)
+-- p-space
+example (X : Type u) [TopologicalSpace X] : Prop :=
+    TopologyByExample.PSpace X
 -- paracompact
 example (X : Type u) [TopologicalSpace X] : Prop :=
     ParacompactSpace X
@@ -908,6 +912,10 @@ example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e :
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (∀ s : Set X, s.Countable → IsCompact (closure s)) ↔ (∀ s : Set Y, s.Countable → IsCompact (closure s)) :=
     TopologyByExample.Homeomorph.omegaBounded_iff e
+-- p-space
+example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
+    (TopologyByExample.PSpace X) ↔ (TopologyByExample.PSpace Y) :=
+    TopologyByExample.Homeomorph.pSpace_iff e
 -- paracompact
 example {X : Type u} {Y : Type v} [TopologicalSpace X] [TopologicalSpace Y] (e : X ≃ₜ Y) :
     (ParacompactSpace X) ↔ (ParacompactSpace Y) :=
@@ -1076,6 +1084,8 @@ example := @TopologyByExample.locallyRelativelyCompactSpace_iff_closed
 example := @TopologyByExample.locallyRelativelyCompactSpace_iff_basis
 -- metacompact
 example := @TopologyByExample.metacompactSpace_iff
+-- p-space
+example := @TopologyByExample.pSpace_iff
 -- paracompact
 example := @TopologyByExample.paracompactSpace_iff_sets
 -- path-connected
@@ -6203,6 +6213,48 @@ example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] :
 -- open-subspace-countable-chain-condition: Open subspaces of spaces with the countable chain condition satisfy it
 noncomputable example := @TopologyByExample.ccc_of_isOpenEmbedding
 assert_standard_axioms TopologyByExample.ccc_of_isOpenEmbedding
+-- p-space-connected-strongly-connected: Connected P-spaces are strongly connected
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [PreconnectedSpace X] :
+    TopologyByExample.StronglyConnectedSpace X :=
+    TopologyByExample.PSpace.stronglyConnectedSpace
+-- p-space-countable-closed: Countable subsets of T1 P-spaces are closed
+noncomputable example := @TopologyByExample.PSpace.isClosed_of_countable
+assert_standard_axioms TopologyByExample.PSpace.isClosed_of_countable
+-- p-space-countable-discrete: Countable T1 P-spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [Countable X] [T1Space X] :
+    DiscreteTopology X :=
+    TopologyByExample.PSpace.discreteTopology_of_countable
+-- p-space-countably-compact-finite: Countably compact T1 P-spaces are finite
+noncomputable example := @TopologyByExample.PSpace.finite_of_countablyCompactSpace
+assert_standard_axioms TopologyByExample.PSpace.finite_of_countablyCompactSpace
+-- p-space-first-countable-discrete: First-countable T1 P-spaces are discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [FirstCountableTopology X] [T1Space X] :
+    DiscreteTopology X :=
+    TopologyByExample.PSpace.discreteTopology
+-- p-space-functionally-hausdorff-totally-separated: Functionally Hausdorff P-spaces are totally separated
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [TopologyByExample.FunctionallyHausdorffSpace X] :
+    TotallySeparatedSpace X :=
+    TopologyByExample.PSpace.totallySeparatedSpace
+-- p-space-open-fibres: Continuous maps from P-spaces have open fibres in first-countable T1 targets
+noncomputable example := @TopologyByExample.PSpace.isOpen_fiber
+assert_standard_axioms TopologyByExample.PSpace.isOpen_fiber
+-- p-space-quotient: Quotient images of P-spaces are P-spaces
+noncomputable example := @TopologyByExample.PSpace.of_isQuotientMap
+assert_standard_axioms TopologyByExample.PSpace.of_isQuotientMap
+-- p-space-regular-zero-dimensional: Regular P-spaces are zero-dimensional
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [RegularSpace X] :
+    ZeroDimensionalSpace X :=
+    TopologyByExample.PSpace.zeroDimensionalSpace
+-- p-space-sequentially-compact-finite: Sequentially compact T1 P-spaces are finite
+noncomputable example := @TopologyByExample.PSpace.finite_of_seqCompactSpace
+assert_standard_axioms TopologyByExample.PSpace.finite_of_seqCompactSpace
+-- p-space-sequentially-discrete: T1 P-spaces are sequentially discrete
+example (X : Type u) [TopologicalSpace X] [TopologyByExample.PSpace X] [T1Space X] :
+    TopologyByExample.SequentiallyDiscreteSpace X :=
+    TopologyByExample.PSpace.sequentiallyDiscreteSpace
+-- p-space-subspace: Subspaces of P-spaces are P-spaces
+noncomputable example := @TopologyByExample.PSpace.subtype
+assert_standard_axioms TopologyByExample.PSpace.subtype
 -- paracompact-countable-chain-condition-implies-lindelof: Paracompact spaces satisfying the countable chain condition are Lindelöf
 example (X : Type u) [TopologicalSpace X] [ParacompactSpace X] (h2 : ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :
     LindelofSpace X :=
