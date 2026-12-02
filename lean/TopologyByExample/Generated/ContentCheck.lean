@@ -14719,24 +14719,39 @@ example : ¬(SequentialSpace (OnePoint TopologyByExample.OpenLongRay)) :=
 -- long-lexicographic-product: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_biconnectedSpace
+-- long-lexicographic-product: cardinality-c = true
+example : Cardinal.mk TopologyByExample.LongLexicographicProduct = Cardinal.continuum :=
+    TopologyByExample.LongLexicographicProduct.cardinality_continuum
 -- long-lexicographic-product: completely-regular = true
 example : CompletelyRegularSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
 -- long-lexicographic-product: connected = true
 example : PreconnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
+-- long-lexicographic-product: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.LongLexicographicProduct), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.LongLexicographicProduct.not_countableChainCondition
 -- long-lexicographic-product: countably-compact = true
 example : CountablyCompactSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
+-- long-lexicographic-product: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.LongLexicographicProduct) :=
+    TopologyByExample.LongLexicographicProduct.not_firstCountableTopology
 -- long-lexicographic-product: locally-connected = true
 example : LocallyConnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
 -- long-lexicographic-product: normal = false
 example : ¬(NormalSpace TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_normalSpace
+-- long-lexicographic-product: sequentially-compact = true
+example : SeqCompactSpace TopologyByExample.LongLexicographicProduct :=
+    TopologyByExample.LongLexicographicProduct.instSeqCompactSpace
 -- long-lexicographic-product: totally-path-disconnected = true
 example : TopologyByExample.TotallyPathDisconnectedSpace TopologyByExample.LongLexicographicProduct :=
     inferInstance
+-- long-lexicographic-product: weakly-locally-compact = true
+example : WeaklyLocallyCompactSpace TopologyByExample.LongLexicographicProduct :=
+    TopologyByExample.LongLexicographicProduct.instWeaklyLocallyCompactSpace
 -- long-line: cardinality-c = true
 example : Cardinal.mk TopologyByExample.LongLine = Cardinal.continuum :=
     TopologyByExample.LongSpaceCardinalities.longLine
@@ -18585,6 +18600,9 @@ assert_standard_axioms TopologyByExample.ManyOriginsCardinality.cardinal
 -- Result long-circle/closed-long-ray-quotient: The closed long ray with its end points identified
 noncomputable example := @TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
 assert_standard_axioms TopologyByExample.LongCircle.exists_isQuotientMap_closedLongRay
+-- Result long-lexicographic-product/conditionally-complete: Bounded sets have least upper bounds
+noncomputable example := @TopologyByExample.LongLexicographicRay.exists_isLUB
+assert_standard_axioms TopologyByExample.LongLexicographicRay.exists_isLUB
 -- Result long-line/conditionally-complete: Bounded sets have least upper bounds
 noncomputable example := @TopologyByExample.LongLine.exists_isLUB
 assert_standard_axioms TopologyByExample.LongLine.exists_isLUB
