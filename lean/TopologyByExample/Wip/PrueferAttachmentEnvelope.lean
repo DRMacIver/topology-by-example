@@ -93,7 +93,7 @@ theorem fibreGauge_right_cap (e : X ≃ₜ Complex.slitPlane) (t : Fibre)
     max_eq_right (by linarith)
   rw [hinner, max_eq_left hpy]
 
-variable {Y A : Type*} [TopologicalSpace Y] [T2Space Y] [TopologicalSpace A] [Countable A]
+variable {Y : Type*} {A : Type*} [TopologicalSpace Y] [T2Space Y] [TopologicalSpace A] [Countable A]
 
 omit [T2Space Y] in
 /-- The image of an insertion-chart tube remains a compact neighborhood of its head. -/

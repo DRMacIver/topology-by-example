@@ -44,9 +44,11 @@ theorem exists_simultaneous_fibreTube_compression
       (∀ i, 0 < ε i ∧ j i '' fibreTube (e i) (t i) (ε i) ⊆ V i ∧
         IsClopen (o ⁻¹' (j i '' fibreTube (e i) (t i) (ε i))) ∧
         IsCompact (o ⁻¹' (j i '' fibreTube (e i) (t i) (ε i)))) ∧
-      (∀ i, H '' (j i '' fibreTube (e i) (t i) (ε i)) ⊆ M) ∧
+      (∀ i, H '' (j i '' fibreTube (e i) (t i) (ε i)) ⊆ M ∩ V i) ∧
       EqOn H id (⋃ i, V i)ᶜ ∧
-      (∀ a, (∀ i, o a ∉ j i '' fibreTube (e i) (t i) (ε i)) → H (o a) = o a) := by
+      (∀ a, (∀ i, o a ∉ j i '' fibreTube (e i) (t i) (ε i)) → H (o a) = o a) ∧
+      ∃ K : ι → Set Y, (∀ i, IsCompact (K i) ∧ K i ⊆ V i) ∧
+        EqOn H id (⋃ i, K i)ᶜ ∧ (∀ i, H '' V i = V i) := by
   choose ε η h hε hεη hsub htrace hfix hinto horigin using fun i ↦
     exists_origin_preserving_compression (e i) (t i) (hj i) ho (hV i) (hhead i) hM hdense
   let K := fun i ↦ j i '' fibreTube (e i) (t i) (η i)
@@ -73,12 +75,17 @@ theorem exists_simultaneous_fibreTube_compression
       ho.isCompact_preimage hcompact⟩
     rw [heq]
     exact isOpen_interior.preimage ho.continuous
-  refine ⟨ε, H, fun i ↦ ⟨hε i, (hsmall i).trans (hsub i), htraces i⟩, ?_, ?_, ?_⟩
+  refine ⟨ε, H, fun i ↦ ⟨hε i, (hsmall i).trans (hsub i), htraces i⟩,
+    ?_, ?_, ?_, K, ?_, ?_, ?_⟩
   · intro i
     rintro _ ⟨y, hy, rfl⟩
-    change disjointMotion hV hK hsub hlocal hdis h hfix y ∈ M
+    change disjointMotion hV hK hsub hlocal hdis h hfix y ∈ M ∩ V i
     rw [disjointMotion_apply_mem hV hK hsub hlocal hdis h hfix (hsub i (hsmall i hy))]
-    exact hinto i (mem_image_of_mem (h i) hy)
+    refine ⟨hinto i (mem_image_of_mem (h i) hy), ?_⟩
+    have hfixV : EqOn (h i) id (V i)ᶜ :=
+      fun x hx ↦ hfix i (fun hxK ↦ hx (hsub i hxK))
+    have hpres := BrownMonotone.image_eq_self_of_eqOn_compl (h i) hfixV
+    exact hpres ▸ mem_image_of_mem (h i) (hsub i (hsmall i hy))
   · intro y hy
     apply disjointMotion_eq_of_notMem hV hK hsub hlocal hdis h hfix
     exact fun i hi ↦ hy (mem_iUnion.mpr ⟨i, hsub i hi⟩)
@@ -87,6 +94,25 @@ theorem exists_simultaneous_fibreTube_compression
     intro i hai
     exact ha i (show a ∈ o ⁻¹' (j i '' fibreTube (e i) (t i) (ε i)) from
       (htrace i).symm ▸ hai)
+  · exact fun i ↦ ⟨(isCompact_fibreTube (e i) (t i) (η i)).image (hj i).continuous,
+      hsub i⟩
+  · intro y hy
+    exact disjointMotion_eq_of_notMem hV hK hsub hlocal hdis h hfix
+      (fun i hi ↦ hy (mem_iUnion.mpr ⟨i, hi⟩))
+  · intro i
+    have hfixV : EqOn (h i) id (V i)ᶜ :=
+      fun x hx ↦ hfix i (fun hxK ↦ hx (hsub i hxK))
+    have hpres := BrownMonotone.image_eq_self_of_eqOn_compl (h i) hfixV
+    ext y
+    constructor
+    · rintro ⟨x, hx, rfl⟩
+      change disjointMotion hV hK hsub hlocal hdis h hfix x ∈ V i
+      rw [disjointMotion_apply_mem hV hK hsub hlocal hdis h hfix hx]
+      exact hpres ▸ mem_image_of_mem (h i) hx
+    · intro hy
+      obtain ⟨x, hx, hxy⟩ := (show y ∈ h i '' V i from hpres.symm ▸ hy)
+      refine ⟨x, hx, ?_⟩
+      exact (disjointMotion_apply_mem hV hK hsub hlocal hdis h hfix hx).trans hxy
 
 /-- Pulling back a plane by an ambient homeomorphism gives an explicit plane chart. -/
 def pullbackPlaneCoordinate (H : Y ≃ₜ Y) {M : Set Y} (eM : M ≃ₜ (ℝ × ℝ)) :
@@ -137,13 +163,13 @@ theorem exists_joined_fibre_plane
       o ⁻¹' (H ⁻¹' M) = ⋃ i, o ⁻¹' (j i '' fibreTube (e i) (t i) (ε i)) ∧
       EqOn H id (⋃ i, V i)ᶜ ∧
       (∀ y, y ∉ ⋃ i, V i → (y ∈ H ⁻¹' M ↔ y ∈ M)) := by
-  obtain ⟨ε, H, hε, hinto, hfix, hfixed_origins⟩ :=
+  obtain ⟨ε, H, hε, hinto, hfix, hfixed_origins, _⟩ :=
     exists_simultaneous_fibreTube_compression e t j hj ho V hV hhead hloc hdis hM hdense
   refine ⟨ε, H, hε, hM.preimage H.continuous, ⟨pullbackPlaneCoordinate H eM⟩, ?_,
     ?_, hfix, ?_⟩
   · intro i y hy
-    exact hinto i (mem_image_of_mem H (interior_subset
-      ((transported_fibreTube (e i) (t i) (hj i) (hε i).1).2 hy)))
+    exact (hinto i (mem_image_of_mem H (interior_subset
+      ((transported_fibreTube (e i) (t i) (hj i) (hε i).1).2 hy)))).1
   · ext a
     constructor
     · intro ha
@@ -153,7 +179,7 @@ theorem exists_joined_fibre_plane
       exact horigins a (by simpa only [mem_preimage, hfixed_origins a hmissing] using ha)
     · intro ha
       obtain ⟨i, hi⟩ := mem_iUnion.mp ha
-      exact hinto i (mem_image_of_mem H hi)
+      exact (hinto i (mem_image_of_mem H hi)).1
   · intro y hy
     change H y ∈ M ↔ y ∈ M
     rw [hfix hy]

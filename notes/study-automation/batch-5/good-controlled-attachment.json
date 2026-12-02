@@ -1,0 +1,302 @@
+{
+  "status": "reviewed and checked construction components; full manifold existence remains unproved",
+  "new_verified_study_patterns": 0,
+  "previous_foundation_checkpoint": "406be48987f4276c79cfc91b53501e065f8c33c8",
+  "worker_evidence": {
+    "old_stage": {
+      "status": "old-stage-topology-and-plane-construction-checked",
+      "new_verified_study_patterns": 0,
+      "endpoint": "TopologyByExample.GoodManifold.EarlierStages.nonempty_homeomorph_old",
+      "scope": "The old topology is explicitly constructed from a coherent previously constructed stage family. The extension step adding the new fibre remains to be instantiated. Recursion is a client of canonical WellFoundedCoherentChoice and requires an actual proved extension construction.",
+      "independent_review": {
+        "reviewer": "root",
+        "result": "no mathematical findings"
+      },
+      "checks": [
+        {
+          "kind": "warm endpoint build",
+          "result": "passed warning-free",
+          "logs": [
+            "work/study-good-manifold/collar-build.log",
+            "work/study-good-manifold/old-build.log",
+            "work/study-good-manifold/old-plane-build.log",
+            "work/study-good-manifold/old-control-build.log",
+            "work/study-good-manifold/recursion-build.log"
+          ],
+          "additional": "OldRay build tool session 2427 exited 0 without warnings"
+        },
+        {
+          "kind": "targeted environment lint",
+          "result": "passed all six",
+          "tool_sessions": [
+            25773,
+            19459,
+            23344,
+            64510
+          ],
+          "note": "Session 23344 passed OldControl then reported missing Recursion olean; Recursion subsequently built and passed its own lint in 64510."
+        }
+      ],
+      "sha256": {
+        "lean/TopologyByExample/Wip/GoodManifoldCollar.lean": "285bf951d949b761eb8ef87965f9f20725d5b80c6ffb21893db8edababde1dc2",
+        "lean/TopologyByExample/Wip/GoodManifoldOld.lean": "d4207f9d8f76fc1866f9e39a907d433d913f1d5bc5614173e097f65893c08bac",
+        "lean/TopologyByExample/Wip/GoodManifoldOldPlane.lean": "e7f4ac377bf28ba71360f47aa73a4633beac07dfa4d58e1999cc11edee9eea22",
+        "lean/TopologyByExample/Wip/GoodManifoldOldRay.lean": "222d311e1c0ca34b4df847f4f051c96625a7c6c08679e81f736790be47427852",
+        "lean/TopologyByExample/Wip/GoodManifoldOldControl.lean": "1ff5a483c06b053226203892fcc69baaf938ee72ea0e0e6cf5a87fc8e9465261",
+        "lean/TopologyByExample/Wip/GoodManifoldRecursion.lean": "ec143cee68b3b7772d41ff8337170b025e38a33b624a49713dbd7c1c0f714dba"
+      }
+    },
+    "native_placement": {
+      "parcel": "rank-safe retained native placement and missing-end preservation",
+      "state": "complete checked foundation; whole-manifold assembly remains",
+      "historical_checkpoint": "406be489",
+      "owned_inputs": [
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorPlane.lean",
+          "sha256": "8cb04573377d7f2ab97b727512e265c514a06b0f44301626f7f190d72ac1a8a7"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorEndControl.lean",
+          "sha256": "99b16bef5fc956d295be63cb383136fff53450ebf67144e10302e053da5b1a0f"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorNative.lean",
+          "sha256": "e74cda02215d41a95c6e9db985d5bf6abb47977b6162bfbbdc307f405248704a"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorNativeLimits.lean",
+          "sha256": "9843b1ad6a4bf3946f965408e1ecf1ffd06b5572df4f5c5042b9778aa1dcffd2"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorPlacement.lean",
+          "sha256": "f1bf792086a70641e2b5fdd9e7c8300ae60493ea8f2d7facabf43b6303dad38a"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorSelected.lean",
+          "sha256": "9ee1f8261249977679a6009ff5b53e0d7f9eb3daa02993b5902ed0e2f33088c7"
+        }
+      ],
+      "foundation_inputs": [
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorGate.lean",
+          "sha256": "138fc5d660ed34e618765c9cf5ce584375d09c1133b8cd67ef348a80844634e6"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorMotion.lean",
+          "sha256": "be4eed989e5fa0240b9e4a5136d9cab1aaed3338614e4c2c181d06d16559f426"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorDisjoint.lean",
+          "sha256": "8fecb27059d8d3fa9a8545b221c5f701b479442b154e2e3867e680c7458412a4"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorCoefficient.lean",
+          "sha256": "a81af46708d94b89fd716871189d93bc16800bce305261e8f26b657bb40104e5"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldCollar.lean",
+          "sha256": "285bf951d949b761eb8ef87965f9f20725d5b80c6ffb21893db8edababde1dc2"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldInitial.lean",
+          "sha256": "8be81ca69098cd533927811ba7c57adb02b072d720b4a21c2348e0ed5bb76157"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldBands.lean",
+          "sha256": "9ba95acc2f1db2ceac2aa585c8eb75ff31dbc230708e33075dcfabcda5608ab5"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldCarrier.lean",
+          "sha256": "d6ee0e4b7703a3a839f6506ee92e209c4a691168ae5dc95171f28f79d130fc9a"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldFibreControl.lean",
+          "sha256": "17d35b5b2922f2e816650adedbe73d69f48ec84c49cbd8f6c3b8fe9fd9c1c337"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentRelativeControl.lean",
+          "sha256": "b8452bb5ad32ab63eb0a9471237cdafebf6f940a7bb48c84b842fdbbf227ad64"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+          "sha256": "e3d5d63fb9bf58a3f4c5539a5914da32633622a52aa9bced254d064569edf330"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+          "sha256": "48a4b436da4593d43ba67f43d2095c4260edac939eef2a41d73c20d3be53a5b4"
+        },
+        {
+          "path": "lean/lake-manifest.json",
+          "sha256": "5bd59feefab48aded3952081020bcb38595a8096527a19cba8e3f626de84725e"
+        }
+      ],
+      "checks": [
+        {
+          "command": "lake build TopologyByExample.Wip.PrueferCorridorSelected",
+          "result": "exit 0; warning-free; final affected Placement and Selected rebuilt"
+        },
+        {
+          "command": "lake lint -- --no-build TopologyByExample.Wip.PrueferCorridorPlane TopologyByExample.Wip.PrueferCorridorEndControl TopologyByExample.Wip.PrueferCorridorNative TopologyByExample.Wip.PrueferCorridorNativeLimits TopologyByExample.Wip.PrueferCorridorPlacement TopologyByExample.Wip.PrueferCorridorSelected",
+          "result": "first four passed; Placement docBlame found undocumented local alias",
+          "log": "adapter-lint.log"
+        },
+        {
+          "command": "lake lint -- --no-build TopologyByExample.Wip.PrueferCorridorPlacement TopologyByExample.Wip.PrueferCorridorSelected",
+          "result": "exit 0; both passed after naming/documenting/reusing exact topology alias",
+          "log": "adapter-lint-final.log"
+        },
+        {
+          "command": "lake env lean ../work/good-planar-corridor/AdapterCheck.lean",
+          "result": "exit 0; eight declarations use propext, Classical.choice, Quot.sound only",
+          "log": "adapter-axioms-final.log"
+        }
+      ],
+      "independent_review": {
+        "reviewer": "/root",
+        "result": "all six modules/changed bodies read; no mathematical finding",
+        "post_review_changes": "only local instance name/documentation and reuse of the same alias"
+      },
+      "main_declarations": [
+        "TopologyByExample.PrueferAttachment.tendsto_motion_end_iff",
+        "TopologyByExample.GoodManifold.nativeStripChart",
+        "TopologyByExample.GoodManifold.native_limits_of_blowdown",
+        "TopologyByExample.GoodManifold.blowdown_tendsto_of_native_limits",
+        "TopologyByExample.GoodManifold.exists_nativePlacement_coefficient",
+        "TopologyByExample.GoodManifold.movedNativeCoordinates_relative_shrink",
+        "TopologyByExample.GoodManifold.exists_selected_nativePlacement",
+        "TopologyByExample.GoodManifold.selectedOldBands_shrink"
+      ],
+      "source_status": "own proved coordinate/motion construction motivated by Good's placement assertion",
+      "explicit_inputs": [
+        "coherent old topology with continuous blowdown",
+        "dense open original strip with its literal labels",
+        "retained insertion charts with literal fibre labels",
+        "closed countable old origin embedding",
+        "active index set and closed forbidden set avoided by active heads"
+      ],
+      "remaining": [
+        "single-attachment outputs integrated with LocalControl",
+        "transfinite coherent family and final manifold endpoint proofs"
+      ],
+      "study_gain": 0
+    },
+    "relative_attachment": {
+      "status": "reviewed_foundation_checkpoint",
+      "scope": "Explicit relative slit homeomorphism and exact completion, retained new fibre chart, blowdown continuity and compact tail transfer; the Good manifold recursion is still active.",
+      "files": [
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+          "sha256": "e3d5d63fb9bf58a3f4c5539a5914da32633622a52aa9bced254d064569edf330"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+          "sha256": "48a4b436da4593d43ba67f43d2095c4260edac939eef2a41d73c20d3be53a5b4"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentRelative.lean",
+          "sha256": "3196a884d8491a7bd35d0ef74cc211c94c9326b3922988aa6cbdd812663d2345"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentRelativeControl.lean",
+          "sha256": "b8452bb5ad32ab63eb0a9471237cdafebf6f940a7bb48c84b842fdbbf227ad64"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentRay.lean",
+          "sha256": "d311802ba6678340a4566b0286230e3a6c83b7ccfad3c825ce7ed00b3641c872"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentCompactTail.lean",
+          "sha256": "e0e2b410bec494a422c07d54a4ec6e3623bdc25b8286ce001d19478ee5c81046"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacement.lean",
+          "sha256": "db5b6b810d2dc85f599398d8e6611c4ba21883b3b42b93ea39f6f97ee734aa9b"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacementControl.lean",
+          "sha256": "6dbf115de8707ebb283867cca5605aeaad51d9956712f3e261db01828719c539"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentBlowdown.lean",
+          "sha256": "2e36d7110ba7a6fbd7e76aeb40985a89deb3b1e33bb6e8e5e8fc40a3429bee59"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentPlacedTail.lean",
+          "sha256": "c4e5767cd212694e422659ec6dc52e3bcf3be023af1384ec7e9c81fd7b54fcc6"
+        }
+      ],
+      "review": "Root independently reviewed all mathematical proofs; no unresolved findings.",
+      "validation": {
+        "warm_endpoint_builds": "All listed modules compiled without warnings; universe refinements rebuilt with downstream endpoints.",
+        "endpoint_lint": "Ten listed modules passed lake lint -- --no-build, 2026-12-02.",
+        "independent_universe_clients": "Separate u/v/w clients for locallyFinite_of_missing_limit, exists_originEnvelope, continuous_placed_blowdown passed.",
+        "axioms": "Checked three client endpoints use only propext, Classical.choice, Quot.sound."
+      },
+      "excluded_active_modules": [
+        "PrueferAttachmentNative",
+        "PrueferAttachmentNativeControl",
+        "PrueferAttachmentOrigins"
+      ],
+      "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+    },
+    "slit_completion": {
+      "status": "proved and independently reviewed",
+      "checkpoint": "406be489 contains the original pair; 37-line complement/constructor additions follow",
+      "sha256": {
+        "lean/TopologyByExample/Wip/GoodManifoldSlitExtension.lean": "fc1cca9d9ed6735ed02c0ed10d5f516dcf7dd7f6ee18d4a763a6b0fc2a647300",
+        "lean/TopologyByExample/Wip/GoodManifoldSlitCompletion.lean": "01ec37a46e6597bcf9aff93b039097327b9fbbb648ba45b7f4feb6fa06034f92",
+        "lean/TopologyByExample/Wip/GoodManifoldSlitContinuity.lean": "d94a8e9db9c680aa31cae6c05e3a02b050612813b16574b18e0e3c388c5a1032"
+      },
+      "endpoints": [
+        "RelativeOpenEmbedding.isOpenEmbedding_extend",
+        "RelativeOpenEmbedding.range_extend",
+        "RelativeOpenEmbedding.complementary_range_extend",
+        "SlitCompletion.ofRelative",
+        "SlitCompletion.Data.coordinate",
+        "SlitCompletion.Data.isOpenEmbedding_old",
+        "SlitCompletion.Data.isClosedEmbedding_fibre",
+        "SlitCompletion.Data.tendsto_old",
+        "SlitCompletion.Data.comap_old_nhds_fibre",
+        "SlitCompletion.Data.continuous_sumElim"
+      ],
+      "checks": [
+        "lake build --wfail TopologyByExample.Wip.GoodManifoldSlitCompletion: passed",
+        "lake lint -- --no-build TopologyByExample.Wip.GoodManifoldSlitExtension TopologyByExample.Wip.GoodManifoldSlitCompletion: passed",
+        "lake env lean --error=warning ../work/good-slit-completion/Check.lean: passed; separate arbitrary carrier universes, relative constructor, standard-axiom assertions",
+        "SlitContinuity endpoint --wfail, targeted lint, independent Y/T/Z-universe client and standard-axiom assertions: passed"
+      ],
+      "independent_review": "formal_katetov independently read both original modules and exact 37-line follow-up; no findings; formal_long_product independently reviewed new SlitContinuity, no findings",
+      "boundary": "No actual slit existence is assumed implicitly. ofRelative requires constructed local open embedding, local boundary identity, local fibre embedding and exact complementary ranges.",
+      "authorship": "Written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it."
+    },
+    "induced_origins": {
+      "status": "proved, independently reviewed and checked",
+      "sha256": {
+        "lean/TopologyByExample/Wip/GoodManifoldInducedOrigins.lean": "79faea5ce0e42a43fb2084d18cf34f1789e5c65a5ffd50d2cea65d5536d704f1",
+        "lean/TopologyByExample/Wip/GoodManifoldInducedOriginProfile.lean": "e5f63f5346699566eb258fb8a11684fb639f2b1150aa5516ff3b552d6e1c69c5",
+        "lean/TopologyByExample/Wip/GoodManifoldInducedOriginEmbedding.lean": "5d89e9039fce0f94e6303e72e01a91e88abdbfd40c0245ad6e63ce193eea5d58"
+      },
+      "boundary": "Requires actual StageData, continuous longitude, ambient lower-rank origin neighborhoods and compact-tail convergence. No stage existence or topological existence axiom is supplied.",
+      "construction": "Induce positive-origin topology from the literal origin embedding; coinduce its inclusion into Index so zero is isolated. Recover profile and closed bounded origin embeddings from that same topology.",
+      "checks": [
+        "Warm endpoint lake build --wfail TopologyByExample.Wip.GoodManifoldInducedOriginEmbedding: passed",
+        "Targeted environment lint for all three modules: passed",
+        "Standard-axiom assertions: passed",
+        "Exact client transports both ordinal obstructions: passed",
+        "Exact SurfaceControl client combines actual induced profile, closed origins, open strip, continuous blowdown and vertical convergence, giving normality plus both negative properties: passed"
+      ],
+      "independent_review": "formal_pathless_cone read all three modules and proof boundaries; no findings",
+      "client": "work/good-slit-completion/InducedOriginsCheck.lean",
+      "new_verified_study_patterns": 0,
+      "authorship": "Written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it."
+    }
+  },
+  "proof_boundary": "The old-stage topology and plane chart are constructed from earlier controlled stages. Rank-selected motions and relative slit completion are explicit. The induced origin topology is the actual subspace topology. The remaining local extension must supply every LocalControl field before transfinite recursion can yield a manifold.",
+  "remaining": [
+    "Finish the local extension and instantiate the proved coherent recursion.",
+    "Derive and independently review the actual manifold profile.",
+    "Promote the coherent package, propagate under the exact club-guessing-star context, and run one canonical integration gate."
+  ],
+  "validation_cadence": "All listed sources passed warm endpoint builds, targeted lints and independent mathematical review. Applicable exact clients and standard-axiom checks passed. No canonical input changed; reuse completed full build, lint, 1181 tests and 454+18 classification checks.",
+  "authorship": "Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

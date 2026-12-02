@@ -142,4 +142,28 @@ theorem range_extend (g : U → U) :
     · exact ⟨y, extend_apply_notMem g hy⟩
     · exact ⟨x.val, extend_apply_mem g x⟩
 
+omit [TopologicalSpace Y] in
+/-- A parametrized complement inside the open piece remains the exact complement after
+identity extension to the ambient space. -/
+theorem complementary_range_extend {T : Type*} (g : U → U) (r : T → U)
+    (hcomp : range r = (range g)ᶜ) :
+    range (fun t ↦ (r t : Y)) = (range (extend g))ᶜ := by
+  ext y
+  constructor
+  · rintro ⟨t, rfl⟩ ⟨x, hx⟩
+    have hxU : x ∈ U := (extend_mem_iff g x).mp (hx.symm ▸ (r t).property)
+    have htr : r t ∉ range g := show r t ∈ (range g)ᶜ from hcomp ▸ mem_range_self t
+    apply htr
+    refine ⟨⟨x, hxU⟩, Subtype.ext ?_⟩
+    exact (extend_apply_mem g ⟨x, hxU⟩).symm.trans hx
+  · intro hy
+    have hyU : y ∈ U := by
+      by_contra h
+      exact hy ⟨y, extend_apply_notMem g h⟩
+    have hng : (⟨y, hyU⟩ : U) ∉ range g := by
+      rintro ⟨p, hp⟩
+      exact hy ⟨p.val, (extend_apply_mem g p).trans (congrArg Subtype.val hp)⟩
+    obtain ⟨t, ht⟩ := (show (⟨y, hyU⟩ : U) ∈ range r from hcomp.symm ▸ hng)
+    exact ⟨t, congrArg Subtype.val ht⟩
+
 end TopologyByExample.RelativeOpenEmbedding

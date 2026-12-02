@@ -165,5 +165,23 @@ standard-axiom checks and independent reviews passed. The canonical content
 and classification inputs are unchanged, so the completed global gates are
 reused instead of repeated.
 
+The following [controlled attachment checkpoint](batch-5/good-controlled-attachment.json)
+constructs the old-stage topology from the earlier stages and original strip.
+Collar extensions give an increasing plane exhaustion, including at successor
+stages. Rank-selected supported motions preserve the missing strip end and
+avoid the closed set of forbidden origins. Native strip coordinates and a flat
+coefficient give uniform convergence of entire compact fibre envelopes under
+the explicit relative slit map. The exact sum completion supplies the new
+fibre, its retained insertion chart and continuous blowdown.
+
+The origin topology is induced by the literal origin inclusion. Lower-rank
+neighborhoods and compact-tail convergence then recover the ordinal profile
+and both obstructions from this same topology. Exact clients also combine
+these with surface normality. Independent reviews and targeted checks passed;
+the checkpoint records exact source hashes. The remaining task is to assemble
+all local controls in the extension step and instantiate the proved coherent
+recursion. There is still no claimed manifold witness or additional study gain.
+Unchanged canonical verification is reused.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

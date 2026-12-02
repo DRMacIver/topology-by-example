@@ -27,7 +27,7 @@ open Set Topology Filter
 
 namespace TopologyByExample.PrueferAttachment
 
-variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] [T2Space Z]
+variable {Y : Type*} {Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z] [T2Space Z]
 
 /-- Supports converging under a continuous blowdown to a missing boundary point are locally
 finite in the old stage. No properness assumption on the blowdown is needed. -/

@@ -43,6 +43,19 @@ structure Data where
 
 variable {Y T}
 
+/-- A slit map in an open piece, with local identity at the boundary, supplies ambient
+completion data. Closedness of the new fibre follows from the complementary open range. -/
+def ofRelative {U : Set Y} (hU : IsOpen U) {g : U → U} (hg : IsOpenEmbedding g)
+    (hfix : RelativeOpenEmbedding.BoundaryIdentity g) {r : T → U} (hr : IsEmbedding r)
+    (hcomp : range r = (range g)ᶜ) : Data Y T where
+  oldMap := RelativeOpenEmbedding.extend g
+  fibreMap t := (r t : Y)
+  oldEmbedding := RelativeOpenEmbedding.isOpenEmbedding_extend hU hg hfix
+  fibreEmbedding := ⟨IsEmbedding.subtypeVal.comp hr, by
+    rw [RelativeOpenEmbedding.complementary_range_extend g r hcomp]
+    exact (RelativeOpenEmbedding.isOpenEmbedding_extend hU hg hfix).isOpen_range.isClosed_compl⟩
+  complementary := RelativeOpenEmbedding.complementary_range_extend g r hcomp
+
 namespace Data
 
 variable (D : Data Y T)
