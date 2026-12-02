@@ -173,6 +173,22 @@ def test_new_recipe_file_invalidates_unchanged_shortcut(study, toy, tmp_path, re
     assert renderers['generate'] == 2
 
 
+def test_redundant_recipe_preserves_identical_checked_proofs(study, toy, tmp_path, renderers):
+    out, recipes = tmp_path / 'run', tmp_path / 'extra.txt'
+    recipes.write_text('s001\n')
+    first = run(study, out, toy, recipes_file=recipes, verify=True)
+    assert not first['verification']['reused']
+    # A second recipe for an existing row changes the seed set, but the shorter
+    # original witness is still selected and the generated proofs are identical.
+    before = (out / 'bundle/manifest.json').read_bytes()
+    recipes.write_text('s001\nsum(s001, s001)\n')
+    second = run(study, out, toy, recipes_file=recipes, verify=True)
+    assert (out / 'bundle/manifest.json').read_bytes() == before
+    assert 'sum(s001, s001)' in inventory(out)['witness_recipes']
+    assert second['verification']['reused']
+    assert renderers == {'generate': 2, 'verify': 2}
+
+
 def test_failed_generation_keeps_search_progress_for_recovery(
         study, toy, tmp_path, renderers, monkeypatch):
     out = tmp_path / 'run'

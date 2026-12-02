@@ -32,6 +32,8 @@ proofs, and, with `--verify`, compiles them. Repeat the same command to reuse
 matching artifacts. An unchanged verified run skips projection, seed replay and
 proof rendering, checks that Lean dependencies remain ready, and reuses matching
 compiled certificates. It does not rebuild Mathlib or the canonical library.
+Adding recipes can require replay and rendering; if the selected generated
+proofs and manifest are still identical, their checked evidence is retained too.
 
 To request more search, add, for example:
 

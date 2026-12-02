@@ -59,8 +59,13 @@ bundle passed Lean; it has not been published as the seventh study.
 
 The [resumable study update](../docs/study-update.md) now reproduces and checks
 the complete 424-witness baseline. Its unchanged verified rerun takes 8.2 seconds,
-against 716.4 seconds for initial generation/checking. The active parcel is the
-mechanical opportunity report:
+against 716.4 seconds for initial generation/checking. The
+[opportunity reporter](../docs/study-opportunities.md) now runs in 7.7 seconds and
+finds 79 one-fact potential targets, or 246 through three missing facts, with
+hidden-context consistency checks and exact task IDs. These are hypothetical
+alternative completions, not gains. The active [second batch](study-automation/batch-2.md)
+integrates a general arc-product rule and develops a uniform-cone package for
+one metric target. The continuing loop is:
 
 1. Generate a ranked report of property strata, common unresolved combinations
    and precise missing transfer/fact obligations, with distinct-row coverage.

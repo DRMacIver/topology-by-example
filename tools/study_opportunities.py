@@ -1,0 +1,502 @@
+"""Rank explicit hypothetical study obligations from one current saved update.
+
+No construction expansion, candidate enumeration or Lean compilation runs here.
+The report separates known inventory outcomes from missing facts and possible
+obstructions. A fact bundle would establish its target only if every fact in it
+were proved. Different completions of the same recipe are mutually exclusive.
+"""
+from __future__ import annotations
+
+import argparse
+from contextlib import contextmanager
+import fcntl
+import json
+from pathlib import Path
+import sys
+import time
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "tools"))
+
+import study_update
+from study_inventory import minimal_frontier
+from topology_by_example.construction_knowledge import lean_only_content
+from topology_by_example.construction_queries import parse_recipe
+from topology_by_example.content import evaluate, established_conditions, expr_str, load_content
+from topology_by_example.frontier import Theory
+from topology_by_example.mathlib_crosswalk import LEAN_DIR
+from topology_by_example.recipe_validation import validate_recipe
+from topology_by_example.sparse_studies import SOURCE_NAMES, input_digest, json_digest
+
+FORMAT = "topology-by-example.study-opportunities.v1"
+CONSISTENCY_SCOPE = (
+    "Canonical implication clauses with all known result properties and established "
+    "result conditions; not every joint operator-transfer constraint or realizability."
+)
+
+
+def _id(kind, statement):
+    return kind + "-" + json_digest(statement)
+
+
+def _literal(prop, value):
+    return prop if value else "~" + prop
+
+
+def parse_query(properties, text):
+    """A conjunction over study coordinates, in their canonical order."""
+    values = {}
+    for token in text.split(",") if text else ():
+        token = token.strip()
+        prop = token.removeprefix("~")
+        if prop not in properties:
+            raise ValueError(f"unknown study query literal: {token!r}")
+        value = not token.startswith("~")
+        if prop in values and values[prop] != value:
+            raise ValueError("contradictory study query")
+        values[prop] = value
+    return tuple((p, values[p]) for p in properties if p in values)
+
+
+def _indices(mask):
+    while mask:
+        bit = mask & -mask
+        yield bit.bit_length() - 1
+        mask ^= bit
+
+
+def _validate_bounds(frontier_size, max_missing_facts, top):
+    if type(frontier_size) is not int or not 0 <= frontier_size <= 4:
+        raise ValueError("frontier_size must be between 0 and 4")
+    if type(max_missing_facts) is not int or not 0 <= max_missing_facts <= 8:
+        raise ValueError("max_missing_facts must be between 0 and 8")
+    if type(top) is not int or top < 0:
+        raise ValueError("top must be nonnegative")
+
+
+def rank_opportunities(properties, patterns, witnessed_patterns, partials, *, study,
+                       assumptions=(), consistent=None, frontier_size=3,
+                       max_missing_facts=3, top=50, query=(), task=None):
+    """Pure reporting core; ``consistent`` tests a tuple of signed full-state facts.
+
+    Each partial is {recipe, values: {property: bool}, conditions: [condition id]}.
+    Values may include properties outside the study. No partial state is dropped
+    merely because its projected signature agrees with another recipe's state.
+    ``consistent=None`` keeps explicitly unchecked suggestions separate from
+    those accepted by a caller's consistency filter. It never means satisfiable.
+    """
+    properties, patterns = list(properties), list(patterns)
+    if (not properties or len(set(properties)) != len(properties)
+            or any(not isinstance(p, str) for p in properties)):
+        raise ValueError("properties must be distinct nonempty identifiers")
+    if (patterns != sorted(set(patterns)) or any(not isinstance(p, str)
+            or len(p) != len(properties) or set(p) - {"0", "1"} for p in patterns)):
+        raise ValueError("candidate patterns must be distinct sorted bit strings")
+    _validate_bounds(frontier_size, max_missing_facts, top)
+    query = parse_query(properties, ",".join(_literal(p, v) for p, v in query))
+    assumptions = tuple(sorted(set(assumptions)))
+    witnessed = set(witnessed_patterns)
+    if not witnessed <= set(patterns):
+        raise ValueError("witnessed pattern outside canonical candidates")
+    row_ids = [study + ":" + pattern for pattern in patterns]
+    coordinates = {p: i for i, p in enumerate(properties)}
+    supports = {(p, v): 0 for p in properties for v in (False, True)}
+    for index, pattern in enumerate(patterns):
+        for p, bit in zip(properties, pattern):
+            supports[p, bit == "1"] |= 1 << index
+    all_mask = (1 << len(patterns)) - 1
+    witness_mask = sum(1 << i for i, p in enumerate(patterns) if p in witnessed)
+    remaining = all_mask ^ witness_mask
+
+    def support(literals):
+        mask = all_mask
+        for lit in literals:
+            mask &= supports[lit]
+        return mask
+
+    def ids(mask):
+        return [row_ids[i] for i in _indices(mask)]
+
+    selected = remaining & support(query)
+    normalized = {}
+    for item in partials:
+        name = expr_str(parse_recipe(item["recipe"]))
+        values = dict(item["values"])
+        conditions = tuple(sorted(set(item.get("conditions", ()))))
+        if any(not isinstance(p, str) or type(v) is not bool for p, v in values.items()):
+            raise ValueError("partial values must map property identifiers to booleans")
+        if any(not isinstance(cid, str) for cid in conditions):
+            raise ValueError("partial conditions must be identifiers")
+        record = dict(recipe=name, values=values, conditions=conditions)
+        if name in normalized and normalized[name] != record:
+            raise ValueError("one recipe has inconsistent partial states")
+        normalized[name] = record
+    partials = [normalized[name] for name in sorted(normalized)]
+    strata = []
+    for p in properties:
+        for v in (False, True):
+            mask = supports[p, v]
+            strata.append({"literal": _literal(p, v), "candidate_count": mask.bit_count(),
+                           "witnessed_count": (mask & witness_mask).bit_count(),
+                           "unresolved_count": (mask & remaining).bit_count(),
+                           "selected_unresolved_count": (mask & selected).bit_count(),
+                           "row_ids": ids(mask & remaining)})
+
+    # Frontier witnesses include partial rows of every size, even when a large
+    # missing-fact bundle is outside the requested opportunity budget.
+    witness_rows = {tuple((p, bit == "1") for p, bit in zip(properties, pattern))
+                    for pattern in witnessed}
+    for partial in partials:
+        witness_rows.add(tuple((p, partial["values"][p]) for p in properties if p in partial["values"]))
+    combinations = minimal_frontier(
+        properties, [tuple(bit == "1" for bit in p) for p in patterns],
+        [dict(row) for row in sorted(witness_rows)], frontier_size,
+    ) if frontier_size else []
+    obstruction_tasks = []
+    for combo in combinations:
+        literals = tuple((text.removeprefix("~"), not text.startswith("~")) for text in combo)
+        mask = support(literals) & selected
+        if not mask:
+            continue
+        statement = {"assumptions": list(assumptions), "forbidden_combination": combo}
+        obstruction_tasks.append({"id": _id("obstruction", statement), "kind": "obstruction",
+                                  "status": "hypothetical", "statement": statement,
+                                  "obstruction_clause": [_literal(p, not v) for p, v in literals],
+                                  "row_ids": ids(mask), "row_count": mask.bit_count(),
+                                  "scope": "Minimal unwitnessed combination relative to all supplied full and partial witnesses; not an established theorem or literature-open question."})
+
+    fact_tasks, bundle_tasks, alternatives = {}, [], {}
+    cache = {}
+    projected_union = retained_union = singleton_union = 0
+    compatible_recipes = admitted_recipes = capped_recipes = rejected = sat_calls = 0
+    by_size = {}
+    for partial in partials:
+        values, name = partial["values"], partial["recipe"]
+        known = tuple((p, values[p]) for p in properties if p in values)
+        missing = [p for p in properties if p not in values]
+        if not missing:
+            raise ValueError("partial recipe unexpectedly has a complete study row")
+        compatible = selected & support(known)
+        if not compatible:
+            continue
+        compatible_recipes += 1
+        projected_union |= compatible
+        if len(missing) > max_missing_facts:
+            capped_recipes += 1
+            continue
+        base = tuple(sorted(values.items())) + tuple(("?" + cid, True) for cid in partial["conditions"])
+        admitted = 0
+        for index in _indices(compatible):
+            pattern = patterns[index]
+            target = tuple((p, pattern[i] == "1") for p, i in coordinates.items())
+            key = (base, target)
+            if key not in cache:
+                cache[key] = consistent(base + target) if consistent is not None else None
+                sat_calls += consistent is not None
+            if cache[key] is False:
+                rejected += 1
+                continue
+            missing_literals = [(p, pattern[coordinates[p]] == "1") for p in missing]
+            statement = {"recipe": name, "assumptions": list(assumptions),
+                         "all_required_facts": [_literal(p, v) for p, v in missing_literals]}
+            bundle_id = _id("bundle", statement)
+            fact_ids = []
+            for p, v in missing_literals:
+                fact_statement = {"recipe": name, "property": p, "value": v,
+                                  "assumptions": list(assumptions)}
+                fact_id = _id("fact", fact_statement)
+                entry = fact_tasks.setdefault(fact_id, {"id": fact_id, "kind": "fact", "status": "hypothetical",
+                    "statement": fact_statement, "bundle_ids": [], "_rows": 0, "_alone": 0})
+                entry["bundle_ids"].append(bundle_id)
+                entry["_rows"] |= 1 << index
+                if len(missing) == 1:
+                    entry["_alone"] |= 1 << index
+                fact_ids.append(fact_id)
+            bundle_tasks.append({"id": bundle_id, "kind": "bundle", "status": "hypothetical",
+                "statement": statement, "fact_ids": fact_ids, "row_ids": [row_ids[index]], "row_count": 1,
+                "missing_fact_count": len(missing),
+                "consistency": "canonical-implication-consistent" if cache[key] is True else "not-checked",
+                "requires_every_fact": True, "mutually_exclusive_group": _id("recipe", {"recipe": name, "assumptions": list(assumptions)})})
+            admitted |= 1 << index
+        if admitted:
+            admitted_recipes += 1
+            retained_union |= admitted
+            by_size.setdefault(len(missing), {"recipe_count": 0, "bundle_count": 0, "_rows": 0})
+            by_size[len(missing)]["recipe_count"] += 1
+            by_size[len(missing)]["bundle_count"] += admitted.bit_count()
+            by_size[len(missing)]["_rows"] |= admitted
+            if len(missing) == 1:
+                singleton_union |= admitted
+            if admitted.bit_count() > 1:
+                alternatives[name] = {"recipe": name, "row_ids": ids(admitted), "row_count": admitted.bit_count(),
+                                      "maximum_realized_rows_for_this_recipe": 1}
+    facts = []
+    for item in fact_tasks.values():
+        mask, alone = item.pop("_rows"), item.pop("_alone")
+        item.update(row_ids=ids(mask), row_count=mask.bit_count(), sufficient_alone_row_ids=ids(alone),
+                    sufficient_alone_row_count=alone.bit_count(), bundle_ids=sorted(set(item["bundle_ids"])),
+                    scope="Every linked bundle must be considered in full; participating rows are alternative potential targets, not gains from this fact alone.")
+        facts.append(item)
+    facts.sort(key=lambda x: (-x["sufficient_alone_row_count"], -x["row_count"], len(x["statement"]["recipe"]), x["id"]))
+    bundle_tasks.sort(key=lambda x: (x["missing_fact_count"], len(x["statement"]["recipe"]), x["id"]))
+    obstruction_tasks.sort(key=lambda x: (-x["row_count"], len(x["statement"]["forbidden_combination"]), x["id"]))
+    all_tasks = {item["id"]: item for item in [*facts, *bundle_tasks, *obstruction_tasks]}
+    if task is not None and task not in all_tasks:
+        raise ValueError("task not found under the current query and bounds")
+    groups = {}
+    for fact in facts:
+        statement = fact["statement"]
+        expression = parse_recipe(statement["recipe"])
+        operator = expression[0] if isinstance(expression, tuple) else "named-space"
+        literal = _literal(statement["property"], statement["value"])
+        item = groups.setdefault((operator, literal), {"operator": operator, "literal": literal,
+            "fact_ids": [], "_rows": set(), "_alone": set()})
+        item["fact_ids"].append(fact["id"])
+        item["_rows"].update(fact["row_ids"])
+        item["_alone"].update(fact["sufficient_alone_row_ids"])
+    navigation = []
+    for item in groups.values():
+        item.update(row_ids=sorted(item.pop("_rows")), sufficient_alone_row_ids=sorted(item.pop("_alone")),
+                    scope="Navigation group of exact ground facts; no universal transfer theorem is asserted or proposed without hypotheses.")
+        item["row_count"] = len(item["row_ids"])
+        item["sufficient_alone_row_count"] = len(item["sufficient_alone_row_ids"])
+        navigation.append(item)
+    navigation.sort(key=lambda x: (-x["sufficient_alone_row_count"], -x["row_count"], x["operator"], x["literal"]))
+    for size, item in by_size.items():
+        mask = item.pop("_rows")
+        item.update(missing_fact_count=size, row_ids=ids(mask), distinct_row_count=mask.bit_count())
+    return {
+        "study": study, "properties": properties, "assumptions": list(assumptions),
+        "query": [_literal(p, v) for p, v in query],
+        "bounds": {"frontier_size": frontier_size, "max_missing_facts": max_missing_facts, "top": top},
+        "counts": {"candidate_patterns": len(patterns), "witnessed_patterns": len(witnessed),
+            "unresolved_patterns": remaining.bit_count(), "selected_unresolved_patterns": selected.bit_count(),
+            "partial_recipes": len(partials), "projected_compatible_recipes": compatible_recipes,
+            "projected_compatible_row_union": projected_union.bit_count(), "recipes_over_missing_fact_bound": capped_recipes,
+            "retained_recipes": admitted_recipes, "rejected_recipe_target_pairs": rejected,
+            "consistency_calls": sat_calls, "consistency_cache_entries": len(cache),
+            "fact_tasks": len(facts), "bundle_tasks": len(bundle_tasks), "obstruction_tasks": len(obstruction_tasks),
+            "potential_row_union": retained_union.bit_count(), "one_fact_row_union": singleton_union.bit_count(),
+            "new_checked_patterns": 0},
+        "evidence": {"opportunities": "hypothetical", "consistency_scope": CONSISTENCY_SCOPE,
+                     "consistency_filter": "applied" if consistent is not None else "not-checked",
+                     "frontier_scope": "global canonical candidates and all supplied witnesses; query only filters displayed target coverage",
+                     "strata_scope": "global study strata; query changes selected_unresolved_count only",
+                     "union_scope": "distinct alternative candidate rows; not a simultaneously attainable gain",
+                     "source_assisted_claims": "not used"},
+        "selected_row_ids": ids(selected), "potential_row_ids": ids(retained_union),
+        "one_fact_row_ids": ids(singleton_union), "by_missing_fact_count": [by_size[k] for k in sorted(by_size)],
+        "strata": strata,
+        "facts": facts[:top] if task is None else [],
+        "bundles": bundle_tasks[:top] if task is None else [],
+        "obstructions": obstruction_tasks[:top] if task is None else [],
+        "navigation_groups": navigation[:top] if task is None else [],
+        "recipe_alternatives": [alternatives[k] for k in sorted(alternatives)][:top] if task is None else [],
+        "omitted": {"facts": max(0, len(facts) - top), "bundles": max(0, len(bundle_tasks) - top),
+                    "obstructions": max(0, len(obstruction_tasks) - top),
+                    "navigation_groups": max(0, len(navigation) - top),
+                    "recipe_alternatives": max(0, len(alternatives) - top)},
+        "selected_task": all_tasks.get(task),
+    }
+
+
+@contextmanager
+def _read_lock(run_dir):
+    path = run_dir / ".lock"
+    if not path.is_file() or path.is_symlink():
+        raise ValueError("study run has no regular lock file")
+    with path.open("r") as handle:
+        try:
+            fcntl.flock(handle, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            raise ValueError("study update is in progress; report a completed checkpoint") from None
+        yield
+
+
+def _validated_run(run_dir, *, content=None, lean_dir=LEAN_DIR):
+    """Validate exact current saved inputs and all recorded artifacts, without compiling."""
+    run = study_update._load_run(run_dir)
+    if (run is None or run.get("phase") != "complete"
+            or run.get("status") not in {"generated-unchecked", "lean-verified", "discovered-unexported"}):
+        raise ValueError("study run must be a completed update")
+    context, inputs = run["context"], run["inputs"]
+    properties = context["properties"]
+    if context.get("assumptions"):
+        raise ValueError("only unconditional saved study runs are supported")
+    content_dir = Path(inputs["content_root"])
+    if content is not None and content.root.resolve() != content_dir.resolve():
+        raise ValueError("provided content has a different root")
+    if "provided_content_sha256" in inputs and content is None:
+        raise ValueError("this run requires the same supplied content object")
+    current = study_update._inputs([Path(p) for p in inputs["files"]], content_dir,
+        content if "provided_content_sha256" in inputs else None, Path(lean_dir).resolve())
+    if inputs != current or run.get("input_sha256") != json_digest(current):
+        raise ValueError("study run inputs are stale; run study_update before reporting")
+    required = {"candidates": "candidates.json", "inventory": "inventory.json", "recipes": "recipes.json", "search": "search.json"}
+    if run["status"] != "discovered-unexported":
+        required.update({"bundle_manifest": "bundle/manifest.json", **{n: "bundle/" + n for n in SOURCE_NAMES}})
+    artifacts = run.get("artifacts", {})
+    if any(artifacts.get(k, {}).get("path") != name for k, name in required.items()):
+        raise ValueError("study run lacks required artifacts")
+    if any(not study_update._matches(run_dir, artifact) for artifact in artifacts.values()):
+        raise ValueError("study run artifact is missing or tampered")
+    candidates = study_update._read(run_dir / "candidates.json")
+    inventory = study_update._read(run_dir / "inventory.json")
+    recipes = study_update._read(run_dir / "recipes.json")
+    patterns = candidates.get("patterns")
+    if (candidates.get("properties") != properties or inventory.get("properties") != properties
+            or inventory.get("study") != context["study"] or inventory.get("assumptions") != []
+            or inventory.get("input_sha256") != run["input_sha256"] or recipes.get("context") != context
+            or not isinstance(patterns, list) or patterns != sorted(set(patterns))
+            or any(not isinstance(p, str) or len(p) != len(properties) or set(p) - {"0", "1"} for p in patterns)):
+        raise ValueError("saved study artifact context is invalid")
+    rows = inventory.get("rows", [])
+    if ([row.get("pattern") for row in rows] != patterns
+            or any(row.get("id") != context["study"] + ":" + row["pattern"] for row in rows)
+            or any(not isinstance(row.get("verified_witnesses"), list)
+                   or any(not isinstance(name, str) for name in row["verified_witnesses"]) for row in rows)):
+        raise ValueError("inventory does not match the current canonical candidate table")
+    witnessed = {row["pattern"] for row in rows if row["verified_witnesses"]}
+    counts = run["counts"]
+    if (counts.get("candidate_patterns") != len(patterns)
+            or counts.get("discovered_patterns") != len(witnessed)
+            or inventory.get("verified_patterns") != len(witnessed)):
+        raise ValueError("saved run counts disagree with its inventory")
+    if "bundle_manifest" in required:
+        manifest = study_update._read(run_dir / "bundle/manifest.json")
+        if (manifest.get("input_sha256") != run.get("canonical_input_sha256")
+                or manifest.get("properties") != properties or manifest.get("module_prefix") != context["module_prefix"]
+                or manifest.get("candidate_patterns") != patterns
+                or {w["pattern"] for w in manifest.get("witnesses", [])} != witnessed
+                or run.get("generation", {}).get("manifest_sha256") != json_digest(manifest)
+                or any(manifest.get("source_sha256", {}).get(n) != artifacts[n]["sha256"] for n in SOURCE_NAMES)):
+            raise ValueError("certificate bundle disagrees with the current inventory")
+        if run["status"] == "lean-verified":
+            if (artifacts.get("verification", {}).get("path") != "bundle/verification.json"
+                    or counts.get("checked_patterns") != len(witnessed)):
+                raise ValueError("checked run lacks matching verification evidence")
+            evidence = study_update._read(run_dir / "bundle/verification.json")
+            identity = {"manifest_sha256": json_digest(manifest),
+                        "environment_sha256": inputs["lean_environment_sha256"],
+                        "verifier_sha256": study_update._sha(ROOT / "tools/study_certificate_bundle.py")}
+            expected = {"compiled/" + context["module_prefix"].replace(".", "/") + "/"
+                        + Path(name).with_suffix(".olean").name for name in SOURCE_NAMES}
+            compiled = evidence.get("olean_sha256", {})
+            allowed = {name + suffix for name in expected for suffix in ("", ".private", ".server")}
+            if (evidence.get("status") != "lean-verified" or evidence.get("identity") != identity
+                    or run.get("verification", {}).get("identity") != identity
+                    or not isinstance(compiled, dict) or not expected <= compiled.keys()
+                    or not compiled.keys() <= allowed
+                    or any(not study_update._matches(run_dir / "bundle", {"path": name, "sha256": digest})
+                           for name, digest in compiled.items())):
+                raise ValueError("checked bundle artifacts or verification identity are stale or tampered")
+    return run, inventory, recipes
+
+
+def report(run_dir, *, content=None, lean_dir=LEAN_DIR, frontier_size=3,
+           max_missing_facts=3, top=50, query=None, task=None):
+    """Read one locked current run, replay its partial recipes, and rank missing facts."""
+    started = time.monotonic()
+    _validate_bounds(frontier_size, max_missing_facts, top)
+    run_dir = Path(run_dir).resolve()
+    with _read_lock(run_dir):
+        run, inventory, recipe_data = _validated_run(run_dir, content=content, lean_dir=lean_dir)
+        timings = {"validation": time.monotonic() - started}
+        moment = time.monotonic()
+        original = content if content is not None else load_content(Path(run["inputs"]["content_root"]))
+        if original.problems or input_digest(original) != run["canonical_input_sha256"]:
+            raise ValueError("canonical content differs from the saved mathematical input")
+        view = lean_only_content(original)
+        props = inventory["properties"]
+        query_literals = parse_query(props, query)
+        accepted = {entry["recipe"] for entry in recipe_data["recipes"]}
+        incomplete = inventory["incomplete_witnesses"]
+        if not isinstance(incomplete, dict) or not set(incomplete) <= accepted:
+            raise ValueError("partial inventory recipes lack accepted provenance")
+        partials = []
+        for name in sorted(incomplete):
+            expression = parse_recipe(name)
+            if expr_str(expression) != name:
+                raise ValueError("saved recipe is not normalized")
+            validate_recipe(view, expression, ())
+            row = evaluate(view, expression, ())
+            if row.contradictions:
+                raise ValueError(f"contradictory partial recipe: {name}")
+            values = {p: d.value for p, d in row.derivations.items() if d.status == "lean"}
+            missing = [p for p in props if p not in values]
+            if missing != incomplete[name] or not missing:
+                raise ValueError(f"partial recipe differs from saved inventory: {name}")
+            partials.append({"recipe": name, "values": values,
+                             "conditions": [cid for cid, status in established_conditions(view, name).items() if status == "lean"]})
+        timings["replay"] = time.monotonic() - moment
+        moment = time.monotonic()
+        theory = Theory(view)
+        try:
+            result = rank_opportunities(props, [r["pattern"] for r in inventory["rows"]],
+                [r["pattern"] for r in inventory["rows"] if r["verified_witnesses"]], partials,
+                study=inventory["study"], consistent=theory.consistent, frontier_size=frontier_size,
+                max_missing_facts=max_missing_facts, top=top, query=query_literals, task=task)
+        finally:
+            theory.close()
+        timings["ranking"] = time.monotonic() - moment
+        result["format"] = FORMAT
+        result["provenance"] = {"run_dir": str(run_dir), "run_sha256": study_update._sha(run_dir / "run.json"),
+            "input_sha256": run["input_sha256"], "canonical_input_sha256": run["canonical_input_sha256"],
+            "reporter_sha256": study_update._sha(Path(__file__)),
+            "artifacts": run["artifacts"], "input_run_status": run["status"],
+            "recorded_checked_patterns": run["counts"].get("checked_patterns", 0),
+            "verification_scope": "Input run evidence only; this report performs no dependency-readiness check or proof compilation."}
+        command = [sys.executable, str(Path(__file__).resolve()), "--run-dir", str(run_dir),
+                   "--frontier-size", str(frontier_size), "--max-missing-facts", str(max_missing_facts),
+                   "--lean-dir", str(Path(lean_dir).resolve())]
+        if query:
+            command += ["--query", ",".join(result["query"])]
+        for entry in [*result["facts"], *result["bundles"], *result["obstructions"],
+                      *([result["selected_task"]] if result["selected_task"] else [])]:
+            entry["reproduce_argv"] = command + ["--task", entry["id"]]
+        timings["total"] = time.monotonic() - started
+        result["timings"] = timings
+        return result
+
+
+def _write_report(path, result, lean_dir):
+    path = Path(path)
+    if path.is_symlink():
+        raise ValueError("report output must not be a symlink")
+    path = path.resolve()
+    run_dir = Path(result["provenance"]["run_dir"])
+    run = study_update._load_run(run_dir)
+    protected = [run_dir, Path(run["inputs"]["content_root"]), Path(lean_dir).resolve()]
+    if (any(path.is_relative_to(root) for root in protected)
+            or (path.is_relative_to(ROOT) and not path.is_relative_to(ROOT / "work"))
+            or str(path) in run["inputs"]["files"]):
+        raise ValueError("report output overlaps input or tracked project files; use work/ or an external directory")
+    study_update._atomic(path, result)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--run-dir", type=Path, required=True)
+    parser.add_argument("--output", type=Path, help="JSON output (default: stdout)")
+    parser.add_argument("--frontier-size", type=int, default=3, help="global minimal combinations, 0–4")
+    parser.add_argument("--max-missing-facts", type=int, default=3, help="maximum facts in a hypothetical bundle, 0–8")
+    parser.add_argument("--top", type=int, default=50, help="maximum entries in each ranked list")
+    parser.add_argument("--query", help="select unresolved target rows by signed study literals")
+    parser.add_argument("--task", help="select one exact statement/bundle/obstruction id, ignoring --top")
+    parser.add_argument("--lean-dir", type=Path, default=LEAN_DIR)
+    args = parser.parse_args(argv)
+    try:
+        result = report(args.run_dir, lean_dir=args.lean_dir, frontier_size=args.frontier_size,
+                        max_missing_facts=args.max_missing_facts, top=args.top, query=args.query, task=args.task)
+        if args.output:
+            _write_report(args.output, result, args.lean_dir)
+            print(json.dumps({"counts": result["counts"], "timings": result["timings"], "output": str(args.output)}))
+        else:
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+    except (ValueError, KeyError, OSError, TypeError) as exc:
+        parser.error(str(exc))
+
+
+if __name__ == "__main__":
+    main()

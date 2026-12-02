@@ -63,15 +63,16 @@ acceptance case. Historical lane names are provenance, not active assignments.
 | Milestone | Deliverable | Acceptance evidence |
 | --- | --- | --- |
 | **1. One reproducible study update — complete** | [The workflow](../docs/study-update.md) composes inventory, search, export and verification, with distinct discovered/generated/checked/publication states. | 424 witnesses checked together; interruption and stale-cache tests passed; unchanged verified rerun 8.2 s versus 716.4 s initially. |
-| **2. Mechanical opportunity ranking** | Generate property strata, unresolved-combination coverage and missing-fact/transfer obligations from the same inventory. Deduplicate by precise mathematical statement and count distinct affected full rows. | Every proposed task has concrete target row IDs, recipes or obstruction clauses, assumptions and a reproducible impact query. Unknown potential gains remain labelled hypothetical. |
+| **2. Mechanical opportunity ranking — complete** | [The reporter](../docs/study-opportunities.md) generates strata, minimal combinations and exact missing-fact bundles, with hidden-context consistency checks and distinct row unions. | Real report 7.7 s; 79 one-fact targets, 246 targets through three facts; exact task reproduction and independent finite-model checks passed. All potential gains remain hypothetical. |
 | **3. Focused automation and theorem batches** | Use the ranked targets to extend search, proof generation, transfer coverage or generic constructions. Automatically propagate every accepted result through the remaining candidates. | Report newly checked rows and exclusions, closed strata, and end-to-end cost; retain useful partial states even when they do not yet complete a row. |
 | **4. Classification and publication** | Keep a current checked sparse bundle and usable study view as results accumulate. Research residual questions individually or by a justified common reduction. | Every final outcome has matching proof or research provenance; conditional/trusted dependencies remain visible; final study checks and both publishing modes pass. |
 
 Milestones 2–4 form a repeated loop after the update workflow works. Publication
 integration proceeds alongside mathematical closure. A research preview may show
 unclassified candidates honestly; it does not turn them into open problems or
-complete the study. The active parcel is milestone 2's opportunity report, using
-the current 653-candidate remainder and exact missing-fact bundles.
+complete the study. [Batch 2](../notes/study-automation/batch-2.md) selected the
+first mathematical parcels: a general arc-product transfer and the existing
+uniform cone over the Bernstein space for one of the three metric targets.
 
 ## The automated study loop
 
@@ -98,9 +99,9 @@ the current 653-candidate remainder and exact missing-fact bundles.
 
 `tools/study_update.py` implements projection, replay, bounded search, shared
 proof export and optional verification for unconditional studies. Exact matching
-artifacts are reused. Opportunity ranking and automatic selection/promotion of
-new mathematical results remain work in progress; publication and Git promotion
-stay at coherent coordinator checkpoints.
+artifacts are reused. `tools/study_opportunities.py` supplies exact ranked tasks;
+selection and promotion of new mathematics remain coordinator responsibilities.
+Publication and Git promotion stay at coherent integration checkpoints.
 
 ## Automation to develop when the report justifies it
 

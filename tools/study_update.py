@@ -489,16 +489,24 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                 sources, manifest = generate(original, properties, inventory, module_prefix=prefix)
                 if manifest["candidate_patterns"] != patterns:
                     raise ValueError("bundle projection disagrees with current Lean-only candidate projection")
-                (output / "bundle" / "verification.json").unlink(missing_ok=True)
-                with tempfile.TemporaryDirectory(prefix=".bundle-", dir=output) as temporary:
-                    temporary = Path(temporary)
-                    write_bundle(sources, manifest, temporary)
-                    (output / "bundle").mkdir(exist_ok=True)
-                    # The manifest is installed last; an interrupted write can
-                    # never match the full bundle's recorded hashes.
-                    for name in (*SOURCE_NAMES, "manifest.json"):
-                        (temporary / name).replace(output / "bundle" / name)
-                bundle_reused = False
+                # Extra recipes can leave every selected witness unchanged.
+                # Keep exact prior evidence in that case; verify_bundle still
+                # checks environment, dependency readiness and compiled hashes.
+                bundle_reused = (
+                    all(_matches(output, artifacts.get(key)) for key in bundle_files)
+                    and _read(output / "bundle" / "manifest.json") == manifest
+                    and all((output / "bundle" / name).read_bytes() == sources[name].encode("utf-8")
+                            for name in SOURCE_NAMES))
+                if not bundle_reused:
+                    (output / "bundle" / "verification.json").unlink(missing_ok=True)
+                    with tempfile.TemporaryDirectory(prefix=".bundle-", dir=output) as temporary:
+                        temporary = Path(temporary)
+                        write_bundle(sources, manifest, temporary)
+                        (output / "bundle").mkdir(exist_ok=True)
+                        # The manifest is installed last; an interrupted write can
+                        # never match the full bundle's recorded hashes.
+                        for name in (*SOURCE_NAMES, "manifest.json"):
+                            (temporary / name).replace(output / "bundle" / name)
             for name in SOURCE_NAMES:
                 artifacts[name] = _artifact(output, "bundle/" + name)
             artifacts["bundle_manifest"] = _artifact(output, "bundle/manifest.json")
