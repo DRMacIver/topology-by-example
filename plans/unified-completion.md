@@ -480,6 +480,11 @@ fresh Lean-status-only knowledge view and full property/condition states;
 restored saturation is rechecked within the normal budgets. Search evidence
 remains distinct from exported Lean certificates. The broader goal stays paused.
 The specification below records the design and acceptance requirements.
+The [first full-study run](../notes/unified-execution/construction-search-first-study-run.md)
+found no new rows in 421,967 transitions, but did not approach closure: generated
+states had not reached the pivot queue and about 81% of retained states were
+dominated. Prioritize full-state dominance and fair interleaving before treating
+that bounded zero yield as a mathematical limit of the constructions.
 
 The next study tooling parcel should expose a reusable arbitrary signed-property
 query, not require agents to manually assemble recipes or rerun whole inventories.
