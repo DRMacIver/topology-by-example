@@ -73,9 +73,10 @@ large cardinal and conditional-topology packages require the boundary above; the
 calling them documentation tasks. Nyikos's separate Problem 1 remains deferred
 under the existing owner decision.
 
-## External-theorem candidates for the next scope audit
+## Approved external-theorem inputs for the next scope audit
 
-Beyond p=t, the clearest candidate is the PCF scale-existence input for S29's
+The owner approved the following policy applications on 2 December 2026.
+Beyond p=t, the first is the PCF scale-existence input for S29's
 Kojman–Shelah construction: Theorem 1 of their 1998 paper, “A ZFC Dowker space
 in aleph_(omega+1): an application of pcf theory to topology.” Import the exact
 set-theoretic scale statement, preserving its coordinate set, and formalize
@@ -84,7 +85,7 @@ as the external input.
 
 Also assess the combinatorial characterization of cov(M) used by the ongoing
 selection-theory work, and Bell's characterization of p via sigma-centred
-partial orders if a concrete client requires it. These are candidates, not
+partial orders if a concrete client requires it. These are approved for use under the external-theorem policy, but are not
 implemented or fully source-audited interfaces. Retain already proved results;
 no speculative catalogue of axioms or replacement of finished proofs is needed.
 Once p=t is imported directly, its cofinality-spectrum, generic-ultrapower and
