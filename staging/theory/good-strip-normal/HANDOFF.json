@@ -25,5 +25,7 @@
     "staging/theory/good-strip-normal/theorems/normal-locally-finite-closed-cover.md": "ee38f8aa56be20ab19a9fa97f06c27255fd741d5ac43bd9dfe802970d83a682c"
   },
   "integration": "Remain staged with the Good geometry package. Generic module can move to Theorems at promotion; strip client belongs to manifold support.",
-  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
 }

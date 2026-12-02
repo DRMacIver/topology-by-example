@@ -1,0 +1,23 @@
+{
+  "status": "complete_reviewed_attachment_adapter",
+  "file": "lean/TopologyByExample/Wip/PrueferAttachmentFromStages.lean",
+  "sha256": "40890d0b9489a2fec221b06caca9b240182b67220da4446e9393e389febac038",
+  "endpoint": "TopologyByExample.GoodManifold.exists_positiveAttachment_of_earlier",
+  "inputs": "ClubGuessingStarSequence G, StationaryLevels S, positive index a, a family of earlier stage topologies satisfying LocalControl and CoherentBefore.",
+  "output": "Nonempty PositiveAttachment G S a for the actual topology constructed by earlierStages on the old carrier.",
+  "construction": "At limit indices use exactly Active G S a and forbid old origins with rank at least the new rank. At other positive indices use the identity-motion attachment and forbid all old origins. Native strip, closed countable origin embedding, old plane, retained fibre charts, and rank avoidance all come from the previous LocalControl family.",
+  "validation": {
+    "build": "lake build TopologyByExample.Wip.PrueferAttachmentFromStages passed without warnings.",
+    "lint": "lake lint -- --no-build TopologyByExample.Wip.PrueferAttachmentFromStages passed.",
+    "axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "independent_review": "Root read this adapter and the PositiveAttachment interface; no mathematical or hypothesis findings."
+  },
+  "remaining_shared_work": "Assembly owns completion-to-stage preservation and recursion. This parcel supplies their positive attachment existence step.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

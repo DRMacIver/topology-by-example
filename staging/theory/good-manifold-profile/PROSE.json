@@ -1,0 +1,144 @@
+{
+  "status": "independent mathematics and prose review approved by root; promoted to canonical space records",
+  "scope": "Six body-only files for eventual content/spaces/good-dowker-manifold publication. Existing candidate frontmatter and canonical content are unchanged.",
+  "existence_boundary": "The bodies refer to the actual X defined on the eventual space page. They are not themselves a conditional existence assertion or permission to admit the unfinished construction.",
+  "origin_boundary": "O always carries the subspace topology induced from X. No equality or homeomorphism with the separately fixed Good ordinal example is claimed.",
+  "files": [
+    {
+      "path": "staging/theory/good-manifold-profile/prose/arc-connected.md",
+      "sha256": "8ce7d089434a1e127b1ae8d1539e3ddfdefc6544e72cb694cb03a0860e3e6796",
+      "eventual_target": "content/spaces/good-dowker-manifold/arc-connected.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.StageData.local_properties"
+      ]
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/prose/completely-normal.md",
+      "sha256": "d2653b9750858865b66622b9a51d78ec164515b554797f3276553548ec03685b",
+      "eventual_target": "content/spaces/good-dowker-manifold/completely-normal.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.OriginStageData.not_completelyNormalSpace",
+        "TopologyByExample.GoodManifold.OriginProfile.disjoint_closure_of_level",
+        "TopologyByExample.GoodManifold.OriginProfile.uncountable_open_trace",
+        "TopologyByExample.GoodManifold.OriginProfile.open_neighbourhoods_intersect"
+      ]
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/prose/countably-metacompact.md",
+      "sha256": "7b749d6f6a3253fc62db720663f1d06a5d09937b2b35e35f62e8977fd6dc1b34",
+      "eventual_target": "content/spaces/good-dowker-manifold/countably-metacompact.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.OriginStageData.not_countablyMetacompactSpace",
+        "TopologyByExample.GoodManifold.OriginProfile.countable_closed_below",
+        "TopologyByExample.GoodManifold.OriginProfile.closed_inter_nonempty",
+        "TopologyByExample.PrueferAttachment.isClosed_placed_origins"
+      ]
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/prose/locally-arc-connected.md",
+      "sha256": "8f10730a698c6340d5351a82f4dc607029c93f09301163182cead0d3cfedaa50",
+      "eventual_target": "content/spaces/good-dowker-manifold/locally-arc-connected.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.StageData.local_properties"
+      ]
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/prose/normal.md",
+      "sha256": "658af63c2105fd08703c36ac6f330b3ed4e43c24b0249604e08693897d766d5d",
+      "eventual_target": "content/spaces/good-dowker-manifold/normal.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.SurfaceControl.normalSpace",
+        "TopologyByExample.GoodManifold.FibreControl.uncountable_originTrace",
+        "TopologyByExample.GoodManifold.FibreControl.bounded_fibres_of_disjoint_closed",
+        "TopologyByExample.GoodManifold.strip_tail_bound",
+        "TopologyByExample.GoodManifold.SurfaceControl.exists_closed_normal_neighbourhood",
+        "TopologyByExample.GoodManifold.separatedNhds_of_closed_normal_neighbourhood"
+      ]
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/prose/t2.md",
+      "sha256": "097b4ea3c816cd497dc8fb74d4918b44ee537a1f80cb09dda1b7ef2e7316f238",
+      "eventual_target": "content/spaces/good-dowker-manifold/t2.md",
+      "declarations": [
+        "TopologyByExample.GoodManifold.StageData.local_properties"
+      ]
+    }
+  ],
+  "definition_context": {
+    "path": "work/study-good-manifold/manifold-definition.md",
+    "sha256": "784a3fed26de8d4aafd7cabf1b3809bca4bfaa389a4c8d40abb568d89b35761a"
+  },
+  "proof_inputs": [
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStages.lean",
+      "sha256": "4b47963d90f13da08fea9904687bef49fb655d52b3b8fc0449b79db4b2ba0b93"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOrigins.lean",
+      "sha256": "2877f1bdb14462fefeea0d73c4c73014c804930a08d419d33797686f5d27742b"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOriginProfile.lean",
+      "sha256": "08bad8ac0f07edf961e49b0f562682cc357eae10de3bfa67bf6fb2d8a2828e58"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOriginObstructions.lean",
+      "sha256": "7f22a248dbb9dc2c34493e1a2020694d8affa920b93586857c3a6ac4eb075b92"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldFibreControl.lean",
+      "sha256": "17d35b5b2922f2e816650adedbe73d69f48ec84c49cbd8f6c3b8fe9fd9c1c337"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldNormal.lean",
+      "sha256": "ba76352b7d79da67c392202176b94f1b5d452672e2bd14b03dea12c41bbda5b3"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldNormalSupport.lean",
+      "sha256": "bdd89298c07b9dc39eeaf07644cb30601ce09f0f5602479507b1b363dfef1639"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStripClub.lean",
+      "sha256": "189ba812449adf01788a9d3779057792e64bf7bf84b4fecd6f92e39052018f8a"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStripTail.lean",
+      "sha256": "397a146275860e36e6d54c5abcc077c4b09d0adf4e20c2f67180b7218cb7e841"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStripNormal.lean",
+      "sha256": "e7956d9639fd670d276e63e3217f2b9145b9549bdf6297ace673b96259054af6"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentOrigins.lean",
+      "sha256": "d7e41d362785aa8a3ef611ef9a416042823916d14e320ec5facdc4c28aedbc98"
+    }
+  ],
+  "supporting_records_added": [
+    {
+      "path": "staging/theory/good-manifold-profile/theorems/closed-subspace-countably-metacompact.md",
+      "sha256": "8531706b55258ebbf497278c9c82f4f427b84aa44e29eea9968fc65ec85ec7c0",
+      "declaration": "Topology.IsClosedEmbedding.countablyMetacompactSpace",
+      "declaration_source": "lean/TopologyByExample/Theorems/Metacompactness.lean",
+      "scope": "Independent carriers X and Y; arbitrary topologies; countably metacompact Y; closed embedding e : X → Y; conclusion countably metacompact X."
+    }
+  ],
+  "staged_link_dependencies": [
+    "staging/theory/good-strip-normal/theorems/normal-countably-paracompact-real-product.md",
+    "staging/theory/good-strip-normal/theorems/normal-locally-finite-closed-cover.md"
+  ],
+  "checks": {
+    "prose_lint": "all seven bodies pass",
+    "relative_links": "all targets resolve to canonical content or already staged records",
+    "lean_builds": "none; prose and scratch helper cleanup only",
+    "scratch_helper": "AST parses; fresh TemporaryDirectory for every content copy; current canonical GoodManifoldStudy import. Previous compiled proof evidence is unchanged; no expensive rerun."
+  },
+  "review": "Root read all six bodies: no substantive mathematical finding. Formatting typo corrected; requested closed-subspace factoring supplied as separate general theorem record.",
+  "scratch_cleanup": {
+    "path": "staging/theory/good-manifold-profile/check_profile.py",
+    "sha256": "84006ff5f4fa9319a439fe5a961284752ac74fa10cc83a5647beb782eec86bbd"
+  },
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks.",
+  "resolved_review": "Corrected normality prose line and factored the closed-subspace countable-metacompactness argument into its own independently reviewed general theorem."
+}

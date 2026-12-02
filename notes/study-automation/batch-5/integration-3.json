@@ -1,0 +1,292 @@
+{
+  "status": "lean-verified",
+  "candidate_patterns": 1077,
+  "zfc_patterns": 454,
+  "additional_diamond_patterns": 15,
+  "additional_binary_souslin_tree_patterns": 3,
+  "additional_club_guessing_star_patterns": 7,
+  "checked_resolutions": 479,
+  "remaining_without_checked_resolution": 598,
+  "new_space": "good-dowker-manifold",
+  "new_space_assumption": "club-guessing-star",
+  "space_scope": "Actual coherent manifold construction, not a supplied topology or chart; all 28 study coordinates checked; eight other main properties remain unknown.",
+  "conditional_delta": [
+    {
+      "pattern": "0000011100000100000000000000",
+      "recipe": "sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)"
+    },
+    {
+      "pattern": "0000011100000110000000000000",
+      "recipe": "sum(good-dowker-manifold, odd-even)"
+    },
+    {
+      "pattern": "0000011100000111000000000000",
+      "recipe": "sum(deleted-integer, good-dowker-manifold)"
+    },
+    {
+      "pattern": "0000011100111111000000000000",
+      "recipe": "product(good-dowker-manifold, indiscrete-pair)"
+    },
+    {
+      "pattern": "1111111100000100000000000000",
+      "recipe": "sum(good-dowker-manifold, long-circle)"
+    },
+    {
+      "pattern": "1111111100000111000000000000",
+      "recipe": "sum(good-dowker-manifold, plane)"
+    },
+    {
+      "pattern": "1111111100111111000000000000",
+      "recipe": "good-dowker-manifold"
+    }
+  ],
+  "canonical_checks": [
+    {
+      "check": "canonical-clean-build",
+      "returncode": 0,
+      "seconds": 272.710290750023
+    },
+    {
+      "check": "canonical-lint",
+      "returncode": 0,
+      "seconds": 23.028055374976248
+    },
+    {
+      "check": "canonical-pytest",
+      "returncode": 0,
+      "seconds": 445.18841212498955
+    }
+  ],
+  "pytest": {
+    "passed": 1181,
+    "seconds": 444.81,
+    "includes": [
+      "content validation",
+      "generator freshness",
+      "strict and draft site builds"
+    ]
+  },
+  "zfc_verification": {
+    "status": "lean-verified",
+    "identity": {
+      "manifest_sha256": "687f2b3d864ee54ccede27138f8ce5020fbd701b365b8f71575f598a7d9fa94f",
+      "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+      "verifier_sha256": "e8dc21006dfc07ce50292b42c2b10ab9e17a76a6d42d6acce2d3b6d6f91e5e00"
+    },
+    "olean_sha256": {
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean.private": "0775bcdc6d4cd5c791be4acb0cced1bcad982601756b3baaac000b74804c35a3",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean": "a4920304c469e0ecb073df82140a8fb319ee02178f51462c1b324707e28c0006",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean.private": "3909c1fdc7031b7668eaa805f17f6289ff9f63e727c9ddf8a7dc3468da689cf3",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean.server": "b6c48c9c52d12f7f5e4357d1e15b49fed1e6fd0858171e99400e98f1b4deb41e",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean.server": "58ec9b89c05b5e7b15f943096112a6b42fe3578b4a767f350f23a9d55095ff72",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean.server": "7c9ad511d37e7bb3c285e1ac4e5a9a9764b2db881ea1125a101c5d25528361ee",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean.private": "1059a2b0909a64711050a1e2e6e50353468e81e7bbdee433c9b2b0cd1328053d",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean": "7ba6ae2fa96fa51a4f443eac0463f01280622eaadfc9a38663854bfd1f411f39",
+      "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean": "28d9abe031690ede139d153eb7056e1bb5a06e501c3b3fc1d53ce51c52e68926"
+    },
+    "checks": [
+      {
+        "module": "CandidateCoverage",
+        "returncode": 0
+      },
+      {
+        "module": "AllWitnessRows",
+        "returncode": 0
+      },
+      {
+        "module": "StudyClassification",
+        "returncode": 0
+      }
+    ]
+  },
+  "zfc_counts": {
+    "candidate_patterns": 1077,
+    "discovered_patterns": 454,
+    "generated_patterns": 454,
+    "checked_patterns": 454,
+    "unresolved_patterns": 623,
+    "seed_recipes": 648,
+    "skipped_recipes": 7
+  },
+  "zfc_timings": {
+    "fingerprint": 0.28402733406983316,
+    "verification": 737.4696257500909,
+    "total": 737.7953548750374
+  },
+  "conditional_contexts": [
+    {
+      "assumptions": [
+        "club-guessing-star"
+      ],
+      "patterns": [
+        "0000011100000100000000000000",
+        "0000011100000110000000000000",
+        "0000011100000111000000000000",
+        "0000011100111111000000000000",
+        "1111111100000100000000000000",
+        "1111111100000111000000000000",
+        "1111111100111111000000000000"
+      ],
+      "verification": {
+        "status": "lean-verified",
+        "identity": {
+          "manifest_sha256": "06c990ad4f8c56a9092794c330c9512ee69d6967e6f5a8ff4337916f2edfcff6",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        },
+        "compiled": {
+          "ConditionalWitnesses.olean": "9310322d6e196db364a6cf1e30e4f4f69521ddb03fe47572f0aafc3ce94928f2"
+        },
+        "checks": [
+          {
+            "module": "ConditionalWitnesses.lean",
+            "returncode": 0
+          }
+        ]
+      },
+      "source_sha256": "bc091a5e360375ebfcf0d6692d8a67c4b01dbd34c001c9b80689335c524e0a70"
+    },
+    {
+      "assumptions": [
+        "binary-souslin-tree"
+      ],
+      "patterns": [
+        "1111111111000100000100000001",
+        "1111111111100000000100000001",
+        "1111111111100100000100000001"
+      ],
+      "verification": {
+        "status": "lean-verified",
+        "identity": {
+          "manifest_sha256": "a160a34091af4133a3d1b7f7df46f2349396d449226fd42946514b6e2ad66534",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        },
+        "compiled": {
+          "ConditionalWitnesses.olean": "1de9e1a07d7c4d8d0c006335dc84eedf87cf2723acad38bea89ebf886748f2dc"
+        },
+        "checks": [
+          {
+            "module": "ConditionalWitnesses.lean",
+            "returncode": 0
+          }
+        ]
+      },
+      "source_sha256": "aad5b778f055d13f9b67ce01058fe09a5812567fed682fda678720ce8468e61f"
+    },
+    {
+      "assumptions": [
+        "diamond"
+      ],
+      "patterns": [
+        "0000011110000000000000000000",
+        "0000011110000000000000100000",
+        "1110000000000000000110010000",
+        "1111010000000000000110010000",
+        "1111100000000000000110010000",
+        "1111100000000000000111010000",
+        "1111110000000000000111010000",
+        "1111111000000000000111110000",
+        "1111111100000000000111110000",
+        "1111111110000000000000000000",
+        "1111111110000000000100000000",
+        "1111111110000000000110000000",
+        "1111111110000000000111000000",
+        "1111111110000000000111100000",
+        "1111111110000000000111110000"
+      ],
+      "verification": {
+        "status": "lean-verified",
+        "identity": {
+          "manifest_sha256": "6c09989f5991aae7a2b929c858f5d70787c1dc2b255da1b6d8834b1eef3a9741",
+          "environment_sha256": "dff18536454bd6e7e37c085964b10b95364ee181d1043efbc33ffa499854bbd4",
+          "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+        },
+        "compiled": {
+          "ConditionalWitnesses.olean": "9f82793ce40cd244cfd473dc2f5ffa3bf4ce19908032508e98dd5b9ed787733b"
+        },
+        "checks": [
+          {
+            "module": "ConditionalWitnesses.lean",
+            "returncode": 0
+          }
+        ]
+      },
+      "source_sha256": "7eab9f8167b1dd0c03774865c8a2296f01a95c32c6e04642d8fcd055f1f89a48"
+    }
+  ],
+  "linked_conditional_counts": {
+    "candidate_patterns": 1077,
+    "zfc_replayed_patterns": 454,
+    "zfc_checked_patterns": 454,
+    "additional_discovered_patterns": 25,
+    "additional_checked_patterns": 25,
+    "checked_resolved_patterns": 479,
+    "selected_additional_checked_patterns": 25,
+    "retained_additional_checked_patterns": 0,
+    "without_checked_resolution": 598,
+    "conditional_refutations_checked": 0,
+    "independence_checked": 0
+  },
+  "search": {
+    "initial_evaluations": 3000,
+    "initial_search_seconds": 3.2965421660337597,
+    "initial_extra_patterns": 6,
+    "further_evaluations": 100000,
+    "further_extra_patterns": 1,
+    "stopping": "Stopped after two further bounded resumptions found no new pattern; no exhaustion claim.",
+    "resumptions": [
+      {
+        "run": 1,
+        "patterns": 7,
+        "gain": 0,
+        "seconds": 47.434721749974415
+      },
+      {
+        "run": 2,
+        "patterns": 7,
+        "gain": 0,
+        "seconds": 50.15003350004554
+      }
+    ]
+  },
+  "review": "good-integration-review.json",
+  "promotion_map": "good-promotion-map.json",
+  "reproduction": {
+    "zfc": "PYTHONPATH=src:tools python tools/study_update.py --spec notes/connectedness-separation-study/study.yaml --output-dir work/study-automation/batch5/good-zfc-run --module-prefix TopologyByExample.Slices.ConnectednessSeparationCovering --verify",
+    "conditional": "PYTHONPATH=src:tools python tools/study_conditional.py --spec notes/connectedness-separation-study/study.yaml --recipes-file notes/connectedness-separation-study/conditional-witnesses.txt --assume diamond --assume binary-souslin-tree --assume club-guessing-star --zfc-run work/study-automation/batch5/good-zfc-run --output-dir work/study-automation/batch5/good-conditional --verify"
+  },
+  "publication": "Canonical space and general theorems integrated; the 28-property study itself is not yet the published seventh study.",
+  "authorship": "Written by Codex (OpenAI's AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "next_opportunity_report": {
+    "counts": {
+      "candidate_patterns": 1077,
+      "witnessed_patterns": 454,
+      "conditionally_resolved_patterns": 25,
+      "priority_resolved_patterns": 479,
+      "unresolved_patterns": 598,
+      "selected_unresolved_patterns": 598,
+      "partial_recipes": 10,
+      "projected_compatible_recipes": 0,
+      "projected_compatible_row_union": 0,
+      "recipes_over_missing_fact_bound": 0,
+      "retained_recipes": 0,
+      "rejected_recipe_target_pairs": 0,
+      "consistency_calls": 0,
+      "consistency_cache_entries": 0,
+      "fact_tasks": 0,
+      "bundle_tasks": 0,
+      "obstruction_tasks": 74,
+      "potential_row_union": 0,
+      "one_fact_row_union": 0,
+      "new_checked_patterns": 0
+    },
+    "timings": {
+      "validation": 0.3904531670268625,
+      "replay": 1.7095095829572529,
+      "ranking": 0.04018687503412366,
+      "total": 2.140813749982044
+    },
+    "scope": "Bounded hypothetical tasks, not new results or impossibility claims."
+  }
+}

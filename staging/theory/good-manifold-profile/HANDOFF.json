@@ -1,0 +1,693 @@
+{
+  "scope": "Conditional profile only; no surface existence or study gain is asserted.",
+  "direct_facts": {
+    "t2": true,
+    "normal": true,
+    "completely-normal": false,
+    "arc-connected": true,
+    "locally-arc-connected": true,
+    "countably-metacompact": false
+  },
+  "properties": [
+    "t0",
+    "t1",
+    "t2",
+    "urysohn",
+    "functionally-hausdorff",
+    "regular",
+    "completely-regular",
+    "normal",
+    "completely-normal",
+    "perfectly-normal",
+    "connected",
+    "path-connected",
+    "arc-connected",
+    "locally-connected",
+    "locally-path-connected",
+    "locally-arc-connected",
+    "biconnected",
+    "has-dispersion-point",
+    "strongly-connected",
+    "totally-path-disconnected",
+    "totally-disconnected",
+    "totally-separated",
+    "zero-dimensional",
+    "scattered",
+    "discrete",
+    "metrizable",
+    "completely-metrizable",
+    "countably-metacompact"
+  ],
+  "profile": {
+    "t0": true,
+    "t1": true,
+    "t2": true,
+    "urysohn": true,
+    "functionally-hausdorff": true,
+    "regular": true,
+    "completely-regular": true,
+    "normal": true,
+    "completely-normal": false,
+    "perfectly-normal": false,
+    "connected": true,
+    "path-connected": true,
+    "arc-connected": true,
+    "locally-connected": true,
+    "locally-path-connected": true,
+    "locally-arc-connected": true,
+    "biconnected": false,
+    "has-dispersion-point": false,
+    "strongly-connected": false,
+    "totally-path-disconnected": false,
+    "totally-disconnected": false,
+    "totally-separated": false,
+    "zero-dimensional": false,
+    "scattered": false,
+    "discrete": false,
+    "metrizable": false,
+    "completely-metrizable": false,
+    "countably-metacompact": false
+  },
+  "derivations": {
+    "t0": {
+      "theorem": "t1-implies-t0",
+      "premises": [
+        [
+          "good-profile-client",
+          "t1",
+          true
+        ]
+      ]
+    },
+    "t1": {
+      "theorem": "t2-implies-t1",
+      "premises": [
+        [
+          "good-profile-client",
+          "t2",
+          true
+        ]
+      ]
+    },
+    "t2": {
+      "theorem": null,
+      "premises": []
+    },
+    "urysohn": {
+      "theorem": "functionally-hausdorff-implies-urysohn",
+      "premises": [
+        [
+          "good-profile-client",
+          "functionally-hausdorff",
+          true
+        ]
+      ]
+    },
+    "functionally-hausdorff": {
+      "theorem": "completely-regular-t0-implies-functionally-hausdorff",
+      "premises": [
+        [
+          "good-profile-client",
+          "completely-regular",
+          true
+        ],
+        [
+          "good-profile-client",
+          "t0",
+          true
+        ]
+      ]
+    },
+    "regular": {
+      "theorem": "completely-regular-implies-regular",
+      "premises": [
+        [
+          "good-profile-client",
+          "completely-regular",
+          true
+        ]
+      ]
+    },
+    "completely-regular": {
+      "theorem": "normal-r0-implies-completely-regular",
+      "premises": [
+        [
+          "good-profile-client",
+          "normal",
+          true
+        ],
+        [
+          "good-profile-client",
+          "r0",
+          true
+        ]
+      ]
+    },
+    "normal": {
+      "theorem": null,
+      "premises": []
+    },
+    "completely-normal": {
+      "theorem": null,
+      "premises": []
+    },
+    "perfectly-normal": {
+      "theorem": "perfectly-normal-implies-completely-normal",
+      "premises": [
+        [
+          "good-profile-client",
+          "completely-normal",
+          false
+        ]
+      ]
+    },
+    "connected": {
+      "theorem": "path-connected-implies-connected",
+      "premises": [
+        [
+          "good-profile-client",
+          "path-connected",
+          true
+        ]
+      ]
+    },
+    "path-connected": {
+      "theorem": "arc-connected-implies-path-connected",
+      "premises": [
+        [
+          "good-profile-client",
+          "arc-connected",
+          true
+        ]
+      ]
+    },
+    "arc-connected": {
+      "theorem": null,
+      "premises": []
+    },
+    "locally-connected": {
+      "theorem": "locally-path-connected-implies-locally-connected",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-path-connected",
+          true
+        ]
+      ]
+    },
+    "locally-path-connected": {
+      "theorem": "locally-arc-connected-implies-locally-path-connected",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-arc-connected",
+          true
+        ]
+      ]
+    },
+    "locally-arc-connected": {
+      "theorem": null,
+      "premises": []
+    },
+    "biconnected": {
+      "theorem": "biconnected-locally-arc-connected-implies-discrete",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-arc-connected",
+          true
+        ],
+        [
+          "good-profile-client",
+          "discrete",
+          false
+        ]
+      ]
+    },
+    "has-dispersion-point": {
+      "theorem": "dispersion-point-implies-biconnected",
+      "premises": [
+        [
+          "good-profile-client",
+          "biconnected",
+          false
+        ]
+      ]
+    },
+    "strongly-connected": {
+      "theorem": "normal-strongly-connected-implies-ultraconnected",
+      "premises": [
+        [
+          "good-profile-client",
+          "normal",
+          true
+        ],
+        [
+          "good-profile-client",
+          "ultraconnected",
+          false
+        ]
+      ]
+    },
+    "totally-path-disconnected": {
+      "theorem": "totally-path-disconnected-locally-path-connected-implies-discrete",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-path-connected",
+          true
+        ],
+        [
+          "good-profile-client",
+          "discrete",
+          false
+        ]
+      ]
+    },
+    "totally-disconnected": {
+      "theorem": "connected-totally-disconnected-implies-discrete",
+      "premises": [
+        [
+          "good-profile-client",
+          "connected",
+          true
+        ],
+        [
+          "good-profile-client",
+          "discrete",
+          false
+        ]
+      ]
+    },
+    "totally-separated": {
+      "theorem": "totally-separated-implies-totally-disconnected",
+      "premises": [
+        [
+          "good-profile-client",
+          "totally-disconnected",
+          false
+        ]
+      ]
+    },
+    "zero-dimensional": {
+      "theorem": "locally-connected-zero-dimensional-implies-perfectly-normal",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-connected",
+          true
+        ],
+        [
+          "good-profile-client",
+          "perfectly-normal",
+          false
+        ]
+      ]
+    },
+    "scattered": {
+      "theorem": "locally-arc-connected-scattered-implies-discrete",
+      "premises": [
+        [
+          "good-profile-client",
+          "locally-arc-connected",
+          true
+        ],
+        [
+          "good-profile-client",
+          "discrete",
+          false
+        ]
+      ]
+    },
+    "discrete": {
+      "theorem": "discrete-implies-metrizable",
+      "premises": [
+        [
+          "good-profile-client",
+          "metrizable",
+          false
+        ]
+      ]
+    },
+    "metrizable": {
+      "theorem": "metrizable-implies-perfectly-normal",
+      "premises": [
+        [
+          "good-profile-client",
+          "perfectly-normal",
+          false
+        ]
+      ]
+    },
+    "completely-metrizable": {
+      "theorem": "completely-metrizable-implies-metrizable",
+      "premises": [
+        [
+          "good-profile-client",
+          "metrizable",
+          false
+        ]
+      ]
+    },
+    "countably-metacompact": {
+      "theorem": null,
+      "premises": []
+    }
+  },
+  "inclusion_minimality_under_canonical_propagation": {
+    "t2": [
+      "t0",
+      "t1",
+      "t2",
+      "urysohn",
+      "functionally-hausdorff",
+      "regular",
+      "completely-regular",
+      "strongly-connected"
+    ],
+    "normal": [
+      "urysohn",
+      "functionally-hausdorff",
+      "regular",
+      "completely-regular",
+      "normal",
+      "strongly-connected"
+    ],
+    "completely-normal": [
+      "completely-normal"
+    ],
+    "arc-connected": [
+      "connected",
+      "path-connected",
+      "arc-connected"
+    ],
+    "locally-arc-connected": [
+      "locally-connected",
+      "locally-path-connected",
+      "locally-arc-connected"
+    ],
+    "countably-metacompact": [
+      "countably-metacompact"
+    ]
+  },
+  "contradictions": [],
+  "generated_check": "/tmp/good-manifold-profile/ContentCheck.lean",
+  "generated_check_sha256": "9a6dff45c1451d86cf703e8f945f431a9bcf7a3e93d175b7e0ee4e7f34dbd70c",
+  "generator": "Real full content renderer and its _ValueProver; targeted generated blocks checked separately.",
+  "inputs": [
+    {
+      "path": "notes/connectedness-separation-study/study.yaml",
+      "sha256": "1fd11144a1d21216b1a39e6cad8ca45dfdd864880ad87060a5b8430eaf8eb45e"
+    },
+    {
+      "path": "properties/t0.md",
+      "sha256": "7f96091f89b98e9be52af876972c77119d6888308d725eb96e1ae979c1232c97"
+    },
+    {
+      "path": "properties/t1.md",
+      "sha256": "283654afe17964439330cab165dbd0d03fb747b88dbb9b6d9179bc19dcb718b3"
+    },
+    {
+      "path": "properties/t2.md",
+      "sha256": "646ba5e0bc8bd6f09edb495412823c31cbde01827dc3a12d3bccce572f40aabe"
+    },
+    {
+      "path": "properties/urysohn.md",
+      "sha256": "39b6ccce5038d9f065c8ec6dfddb5e302d5e8f0baae0918859fc42cfd38def59"
+    },
+    {
+      "path": "properties/functionally-hausdorff.md",
+      "sha256": "f98de992ec6813dba5fede6d15fa209224d67c7088713b1ccca1ce30754246b3"
+    },
+    {
+      "path": "properties/regular.md",
+      "sha256": "d0127d48bc47eb9372ab0f700dfcbcbaeacc658690e296ae4822b7548a80471f"
+    },
+    {
+      "path": "properties/completely-regular.md",
+      "sha256": "1f3ab31c455a1dfc7faea65b84b02d4ffd8787b84176f8425f9928e0e97ff06b"
+    },
+    {
+      "path": "properties/normal.md",
+      "sha256": "aa7eaeffa5dc39883062acb16f52db98a66e3afabef8fa93b0b05c70b9561664"
+    },
+    {
+      "path": "properties/completely-normal.md",
+      "sha256": "35314c975f650a27c6212af0bcd60261206a7eef046c79e048d9ffe89ef5450e"
+    },
+    {
+      "path": "properties/perfectly-normal.md",
+      "sha256": "1b6a56bc100797bb3a819bdc53eff759545c29a879c8eec84e9f4e601eae2cc5"
+    },
+    {
+      "path": "properties/connected.md",
+      "sha256": "962c7abf957f2effc6413ae655561a81be6050694cba55b811caeacc8762e83c"
+    },
+    {
+      "path": "properties/path-connected.md",
+      "sha256": "29baa3f4b6ad5403675fabcb5cf7cf5830b790c2436e69ab6909513374ba50a1"
+    },
+    {
+      "path": "properties/arc-connected.md",
+      "sha256": "9cec5b395ccc02951748bc652304b8fac4979d1efbb88acc955aad0d6c97a80d"
+    },
+    {
+      "path": "properties/locally-connected.md",
+      "sha256": "a5ef5785ceb1d9e6a6233096f413df4d6b8741e15867c5a1d57b211bf4ca87d3"
+    },
+    {
+      "path": "properties/locally-path-connected.md",
+      "sha256": "f66c6a5a465ba60314b97cfd6a31493d77d2856f35d284c1d2b9ec6a63749018"
+    },
+    {
+      "path": "properties/locally-arc-connected.md",
+      "sha256": "90279310e2f7387f0236e4b4d94f89bfb619b65d45c5a6fe6b3a6419498bbf0d"
+    },
+    {
+      "path": "properties/biconnected.md",
+      "sha256": "9a3c51cdc001e0778083fa4f83e4522da85fa9f9aab39a04fd7bdd15f82be828"
+    },
+    {
+      "path": "properties/has-dispersion-point.md",
+      "sha256": "cc1a78884297e875aff2f1c01a76a5e5be9d7faed85b4aa15b320cd916b80d97"
+    },
+    {
+      "path": "properties/strongly-connected.md",
+      "sha256": "0b30f0096e4a35601be933313c03145a7e58d5b5aef43f87d5cdc4e0fa3bd823"
+    },
+    {
+      "path": "properties/totally-path-disconnected.md",
+      "sha256": "365a3ec16e9e90435cc166cabd3d0d2bf7e0bdee215d6fc75d77bbac1e575428"
+    },
+    {
+      "path": "properties/totally-disconnected.md",
+      "sha256": "23dc01402406e219eb6feda264467c342fa4819754d5c1a21ebcf7b1bb4410ae"
+    },
+    {
+      "path": "properties/totally-separated.md",
+      "sha256": "f2607404647b9c84b9892e66edd5b86016690b3ac784a60b89df9c52264143a4"
+    },
+    {
+      "path": "properties/zero-dimensional.md",
+      "sha256": "006ec8064f4ee041d31a422fd5f9368f3f864f9f10d1d84f3d09973fe427c2e9"
+    },
+    {
+      "path": "properties/scattered.md",
+      "sha256": "9f7d244bbda1a6126a02278cb716f91d5c15851ceb56b372ee58dd92751d4b58"
+    },
+    {
+      "path": "properties/discrete.md",
+      "sha256": "00d7d83637666baac26180c2b99dd251b564e677536cd2f537191042823ada5c"
+    },
+    {
+      "path": "properties/metrizable.md",
+      "sha256": "972df4d2d9d433c12c7b39c5b79d025b8fca651395114cd20b726296d6f6c994"
+    },
+    {
+      "path": "properties/completely-metrizable.md",
+      "sha256": "a7796ecf4303c845e784c98fe9b54faa03ee3d2428522de825157d381184b43d"
+    },
+    {
+      "path": "properties/countably-metacompact.md",
+      "sha256": "7fe96b6c35d59ddb105e6672b92d6d163b67b20c2357e1f5e6d94cf1e92f4625"
+    },
+    {
+      "path": "theorems/arc-connected-implies-path-connected.md",
+      "sha256": "3af1e5c520069c03c7adf08a4e0ae848fb0cabfd3c905d42a694d9976031bcc5"
+    },
+    {
+      "path": "theorems/biconnected-locally-arc-connected-implies-discrete.md",
+      "sha256": "8d43e620afd74453738e51ce459c1081df4f8b66e13cdf49745a34c09171514a"
+    },
+    {
+      "path": "theorems/completely-metrizable-implies-metrizable.md",
+      "sha256": "7d894a33b74dc18826f2f604f1d19007eaa13b47291533a6c8001ce77c9f3a45"
+    },
+    {
+      "path": "theorems/completely-regular-implies-regular.md",
+      "sha256": "dc1d2dc2a72e9aa7d47f403a270ab479a80a63f812e6f9bdf86c31b7d629192c"
+    },
+    {
+      "path": "theorems/completely-regular-t0-implies-functionally-hausdorff.md",
+      "sha256": "f64ade74092da25bf4f9f28f759905f1594f524144ba3e0fd13e9b5566398e03"
+    },
+    {
+      "path": "theorems/connected-totally-disconnected-implies-discrete.md",
+      "sha256": "19aab6c3cc821891abdea4acec502b625484e8b8cce3b937bb314598547f1609"
+    },
+    {
+      "path": "theorems/discrete-implies-metrizable.md",
+      "sha256": "6698e120b87048e878d4701edbdec1cd17ffc3cd7f67d5102f3c1c06f319f61c"
+    },
+    {
+      "path": "theorems/dispersion-point-implies-biconnected.md",
+      "sha256": "abf260da552e16112e66fdad880024254afc5f58ca1e7ef51a445e6aab7b0363"
+    },
+    {
+      "path": "theorems/functionally-hausdorff-implies-urysohn.md",
+      "sha256": "2e50cef8fd3f4921b5787a8e134105acc5c06f7d5f8463da522be71963b64789"
+    },
+    {
+      "path": "theorems/indiscrete-perfectly-normal.md",
+      "sha256": "f7c403e98ea82755beecd3beaa542a8350970e1f0fa85a262e2028c338658a39"
+    },
+    {
+      "path": "theorems/locally-arc-connected-implies-locally-path-connected.md",
+      "sha256": "db9f871e05ba7bdf9ff7cc4cc73cd831f2ebf1c0ef506397e88291666d1ef77c"
+    },
+    {
+      "path": "theorems/locally-arc-connected-scattered-implies-discrete.md",
+      "sha256": "c7149dd149965898b2ef6a093b5be12803960edd70cea1bec3df087b429902ed"
+    },
+    {
+      "path": "theorems/locally-connected-zero-dimensional-implies-perfectly-normal.md",
+      "sha256": "2a7f90fcc01fd67bcbc7470a43b41e939be67fdf5fd8979de4321e992a959cb7"
+    },
+    {
+      "path": "theorems/locally-path-connected-implies-locally-connected.md",
+      "sha256": "2e317aae04405e1c7e163698c26143a1c87eeb78cb75f159076fc256f2b9909c"
+    },
+    {
+      "path": "theorems/metrizable-implies-perfectly-normal.md",
+      "sha256": "d0f187b8ee9ab25e99754dffb54633a63bd36c38772d852e8cc3bca131f7eafc"
+    },
+    {
+      "path": "theorems/normal-r0-implies-completely-regular.md",
+      "sha256": "a716b1f9a82c90b61241637d0f26e8e2986792014ccf2680c7ee018b725dd103"
+    },
+    {
+      "path": "theorems/normal-strongly-connected-implies-ultraconnected.md",
+      "sha256": "c5f8b169452ca5bc256a6d3e14e6a76080e44383c1967c8ebd7cff4e445bb6c5"
+    },
+    {
+      "path": "theorems/path-connected-implies-connected.md",
+      "sha256": "9f314fd6607e52364cdf4b2a1416050ddbfe92af881ac951d78d1223c6a3aa26"
+    },
+    {
+      "path": "theorems/perfectly-normal-implies-completely-normal.md",
+      "sha256": "fbb49dd18b203bc855ce6bdc8af812449d3bbaa2371d9093b60fae63fd849b41"
+    },
+    {
+      "path": "theorems/t1-implies-r0.md",
+      "sha256": "8d0cf965414d7d35a4438b39825b7437e20c5ee2353cec3df11dd45c1d1d2455"
+    },
+    {
+      "path": "theorems/t1-implies-t0.md",
+      "sha256": "68dac93b10d9fc47f166596e57bba092e4e1539f4cca40ed30532c2a908542c2"
+    },
+    {
+      "path": "theorems/t2-implies-t1.md",
+      "sha256": "4d4be8ff1f57eb2242f64b6b392291fdd1e45ba13eb2b490a535a3e2bc1446d2"
+    },
+    {
+      "path": "theorems/totally-path-disconnected-locally-path-connected-implies-discrete.md",
+      "sha256": "bedf8ae247821ca19d0940f33ffa483e0d83bafb7b5f212dd1e83305ae8e1ca7"
+    },
+    {
+      "path": "theorems/totally-separated-implies-totally-disconnected.md",
+      "sha256": "1d6356cc036ed40839efc26ecd6e9031858b5f60940c4c298daf54bc491d5b1d"
+    },
+    {
+      "path": "theorems/ultraconnected-r0-implies-indiscrete.md",
+      "sha256": "2be6f9d1a55d673c01316276861b184134d43ae1db0bd20104bd4a651eb809d9"
+    }
+  ],
+  "status": "verified conditional profile; existence remains outside this parcel",
+  "declarations": [
+    "TopologyByExample.GoodManifold.SurfaceControl.study_facts",
+    "TopologyByExample.GoodManifold.SurfaceControl.study_profile"
+  ],
+  "six_fact_expression": "T2Space D.Space ∧ NormalSpace D.Space ∧ ¬CompletelyNormalSpace D.Space ∧ ArcConnectedSpace D.Space ∧ LocallyArcConnectedSpace D.Space ∧ ¬CountablyMetacompactSpace D.Space",
+  "explicit_hypothesis": "H : SurfaceControl D P, with D : StageData and P : OriginProfile G S",
+  "study_gains_claimed": 0,
+  "canonical_edits": [],
+  "integration": [
+    "Prove actual StageData and SurfaceControl existence before admitting a surface.",
+    "Instantiate study_facts at that actual surface, recording only the six direct values.",
+    "The remaining 22 study values follow from existing canonical implications; no new deduction clauses are needed."
+  ],
+  "proof_review": {
+    "reviewer": "/root",
+    "result": "Read all proof terms; no mathematical finding. Requested module-docstring opening correction was applied before final checks."
+  },
+  "prose_review": "Technical PROFILE.md handed to /root for independent final review.",
+  "checks": [
+    {
+      "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python staging/theory/good-manifold-profile/check_profile.py",
+      "result": "pass: six direct facts, 28 covered properties, no contradictions; inclusion-minimal under canonical implication propagation; full real renderer run"
+    },
+    {
+      "command": "lake build TopologyByExample.Wip.GoodManifoldStudy",
+      "result": "pass; no warnings",
+      "log": "/tmp/good-manifold-profile/build.log"
+    },
+    {
+      "command": "lake env lean /tmp/good-manifold-profile/ContentCheck.lean",
+      "result": "pass; no output; six generated value checks, generated all-28 deduction proof, exact study_profile conjunction, standard axioms for both declarations",
+      "log": "/tmp/good-manifold-profile/generator-check.log"
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.GoodManifoldStudy",
+      "result": "pass",
+      "log": "/tmp/good-manifold-profile/lint.log"
+    }
+  ],
+  "owned_files": [
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStudy.lean",
+      "sha256": "f5c486587a0f66ad56988918d57dd76d5c9d455bf5f643b80ad3cbe70a3b2caf"
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/PROFILE.md",
+      "sha256": "c9d6a8203a0ade937247c72c786275abd94ff0c78b641c173a6addcb3eb84a8e"
+    },
+    {
+      "path": "staging/theory/good-manifold-profile/check_profile.py",
+      "sha256": "403317b1d24f8194d2393d8201a6061dadcfb5d14076427de27b3f2e095a2323"
+    }
+  ],
+  "direct_lean_dependencies": [
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldStages.lean",
+      "sha256": "4b47963d90f13da08fea9904687bef49fb655d52b3b8fc0449b79db4b2ba0b93"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOrigins.lean",
+      "sha256": "2877f1bdb14462fefeea0d73c4c73014c804930a08d419d33797686f5d27742b"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOriginProfile.lean",
+      "sha256": "08bad8ac0f07edf961e49b0f562682cc357eae10de3bfa67bf6fb2d8a2828e58"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldOriginObstructions.lean",
+      "sha256": "7f22a248dbb9dc2c34493e1a2020694d8affa920b93586857c3a6ac4eb075b92"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/GoodManifoldNormal.lean",
+      "sha256": "ba76352b7d79da67c392202176b94f1b5d452672e2bd14b03dea12c41bbda5b3"
+    }
+  ],
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}

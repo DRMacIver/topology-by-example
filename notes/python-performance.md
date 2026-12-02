@@ -235,5 +235,38 @@ measurements and correctness work; none is needed to stop running the current
 expensive checks after each small parcel. Do not remove frontier invariants,
 publication modes or kernel verification to make a timing smaller.
 
+### Study-proof invalidation after the Good integration
+
+The Good manifold changes only conditional study coverage; the unconditional
+candidate set and its 454 witnessed patterns are unchanged. Nevertheless both
+unconditional generated modules acquire all 83 newly canonical imports.
+Removing import lines gives byte-for-byte identical remaining source in all
+three certificate modules before and after this integration.
+`CandidateCoverage.lean` and `AllWitnessRows.lean` import the complete canonical
+catalogue, and `tools/study_certificate_bundle.py:environment_digest` hashes all
+canonical Lean sources. The existing verifier therefore correctly rejects reuse
+under its current broad contract and recompiles the unchanged ZFC classification.
+The prior complete check took 678.1 seconds; the Good integration refresh
+took 737.5 seconds. This is a concrete next automation
+opportunity, separate from Python test runtime or a cold Mathlib cache.
+
+Before another large mathematical batch, measure and implement narrower proof
+imports and dependency-bound reuse. Generated assertions must import every
+actual declaration dependency, including instances and quoted theorem proofs;
+checking only property names or top-level recipes is insufficient. Reuse must
+still bind the exact generated source, complete transitive proof dependencies,
+Lean pin/options, and compiled artifacts, and reject stale or missing imports.
+Keep complete inventory/provenance digests separately from the mathematical
+proof identity. Do not edit successful evidence to bypass the existing verifier.
+
+Acceptance cases should cover an unrelated conditional space addition (no old
+ZFC proof compilation), a used theorem-body change (affected proof invalidation),
+a used statement or recipe change, transitive dependency changes, stale compiled
+imports, corruption, interruption/resume, and unchanged reruns. Compare the
+emitted statements and kernel-checked results with a full fresh run. Preserve the
+candidate-cover proof, existence checks, all property signs and standard-axiom
+checks. This integration retains the conservative checks; it does not claim the
+optimization is already implemented.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

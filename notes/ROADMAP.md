@@ -4,29 +4,32 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
-**Active work:** the owner resumed the study goal on 2 December 2026.
-Solomon's scattered space, the Suslin line and its Cantor cone are promoted,
-independently reviewed and mechanically propagated. The plane-exhaustion theorem and ordinal foundation are proved and independently
-reviewed. The controlled fibre-envelope, joined-plane, flat-coefficient and
-slit-completion foundations are proved and independently reviewed, as is
-normality from the explicit surface controls. The old-stage collar extensions,
-rank-selected native placement, relative slit completion and induced origin
-topology are now proved and independently reviewed. Parallel work now assembles
-the complete local extension and instantiates the stage recursion. Its ordinal Dowker foundation
-is proved; the manifold is not yet a study witness. See the
-[batch 5 record](study-automation/batch-5.md) and its geometry briefs.
+**Active work:** the three candidate packages are complete and integrated:
+Solomon's scattered space, the Suslin line and its Cantor cone, and Good's
+Dowker manifold. The manifold is constructed from the precise purely
+combinatorial club-guessing-star principle; no topological existence hypothesis
+remains. Independent review covers the actual construction, induced origin
+topology, normality, profile and exposition. Automatic propagation checks seven
+additional patterns, one beyond the six forecast. See the
+[batch 5 record](study-automation/batch-5.md).
 
 **Latest checked study evidence:** 454 ZFC patterns, 15 additional diamond
-patterns and three additional patterns under a normal binary Souslin-tree
-hypothesis: **472 checked resolutions and 605 remaining**, out of 1,077.
-The [candidate delta](study-automation/batch-5/integration-2.json) checks exact
-Boolean rows and existence, following the earlier complete 449-witness bundle.
-The clean warning-free library build, lint and all 1,181 Python tests pass,
-including generated-file checks and both site modes. The complete refreshed 454-witness
-classification bundle passed. The canonical integration is pushed to main as
-`36c1ddba`; the further Good foundations remain staged and carry no new study
-credit. Their [latest reviewed proof boundaries](study-automation/batch-5/good-controlled-attachment.json)
-record exactly what remains to construct. Earlier checkpoints are in the batch records.
+patterns, three additional patterns under a normal binary Souslin-tree
+hypothesis, and seven additional club-guessing-star patterns:
+**479 checked resolutions and 598 remaining**, out of 1,077.
+The [combined verification](study-automation/batch-5/integration-3.json) records
+the complete refreshed 454-witness classification and all 25 conditional
+witnesses, linked without overlap. The clean warning-free library build, lint
+and all 1,181 Python tests pass, including generated-file checks and both site
+modes. The candidate packages are ready for the verified main checkpoint.
+Earlier checkpoints are retained in their batch records.
+
+The next automation parcel is [dependency-bound proof reuse](study-automation/proof-reuse.md).
+The unconditional proof bodies were unchanged, but blanket imports and broad
+manifest invalidation forced a 737.5-second refresh. Preserve exact mathematical
+interfaces, dependency integrity and a fresh-context statement check while
+removing that repeated cost. Then refresh target prioritisation and the
+incomplete study's publication, retaining the two metrizable targets.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need
@@ -66,12 +69,12 @@ including both publishing modes. See [batch verification](unified-execution/batc
 
 | Item | Count |
 | --- | --- |
-| Spaces | 283 |
+| Spaces | 284 |
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
-| Main cells | 16,131: 16,089 Lean-backed, 16 researched questions, 26 currently unknown |
+| Main cells | 16,188: 16,138 Lean-backed, 16 researched questions, 34 currently unknown |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,079 |
-| Operators / axioms / published studies | 8 / 11 / 6 |
+| Theorem records | 1,087 |
+| Operators / axioms / published studies | 8 / 12 / 6 |
 | Pinned source differences | 78 |
 
 The tools remain authoritative. Earlier notes retain counts at their own

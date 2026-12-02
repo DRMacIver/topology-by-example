@@ -32,5 +32,7 @@
     "builds_reused": true,
     "endpoint_lint": "passed all five modules, --no-build"
   },
-  "limits": "The global controlled placement theorem is not yet complete. Relative slit map and corridor/assembly remain separate active modules."
+  "limits": "The global controlled placement theorem is not yet complete. Relative slit map and corridor/assembly remain separate active modules.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
 }

@@ -59,5 +59,7 @@
     "staging/theory/good-plane-exhaustion/theorems/open-cell-compact-engulfing.md": "49bd42f00c2c51b53fe0eae718e2ccd251f13976dc9a856066e2d2f1043df62d",
     "staging/theory/good-plane-exhaustion/bibliography.yaml": "ff4ca944e11aa817fc75b001ee369641e80e3792e394b069c5e0932369d13792",
     "staging/theory/good-plane-exhaustion/source-coverage.md": "e83794f9e0c579a3f4a692f55385b5cdff8d9138633b33730882bd4e8e245dba"
-  }
+  },
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
 }

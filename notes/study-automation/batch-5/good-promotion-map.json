@@ -1,0 +1,546 @@
+{
+  "status": "canonical integration and all required checks passed",
+  "modules": [
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneCoherentUnion.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneCoherentUnion.lean",
+      "before_sha256": "51dc0be957c160e8dd3779978b9cc65c3ea6fdcbf0a89466e0c00168b054ab9b",
+      "after_sha256": "4cf1f5c089914175b7ee7e6d2914e31631c3c67beeb873552c17d42f713f9f00"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneEngulfing.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneEngulfing.lean",
+      "before_sha256": "7878c090c69e2dadf1fe938f848e48eed8e9a3d8897262b467de1031b6487848",
+      "after_sha256": "2c6fbdfa5acf47f581458e34700838ff7cf4a0349a6527b2febb2acb0f015afe"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneExtension.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneExtension.lean",
+      "before_sha256": "efb2326010ce094d3ec97c20632584a9f9a5f2e3779ac9a409cf96622fb60181",
+      "after_sha256": "efb2326010ce094d3ec97c20632584a9f9a5f2e3779ac9a409cf96622fb60181"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneGluing.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneGluing.lean",
+      "before_sha256": "4bb1de4a2b50c309f7f88bcac5598aa473bdc67b49bf52d900f57a9e80edd3d5",
+      "after_sha256": "4bb1de4a2b50c309f7f88bcac5598aa473bdc67b49bf52d900f57a9e80edd3d5"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneRadial.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneRadial.lean",
+      "before_sha256": "410a4a5cee43712282e23d7966f43cf82130d2b48479e1e0aede17237fdd2cc8",
+      "after_sha256": "410a4a5cee43712282e23d7966f43cf82130d2b48479e1e0aede17237fdd2cc8"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/BrownMonotoneUnion.lean",
+      "to": "lean/TopologyByExample/Theorems/BrownMonotoneUnion.lean",
+      "before_sha256": "175335d42c5ef77910f2dc1e7d1a08142eb0bd824955cdf4a7aa01a68b320cb5",
+      "after_sha256": "7b9632bb71bd84427f2884f8193d5ed344dd454bc0ced46a43d28d1d8582b14d"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/ClubGuessingStar.lean",
+      "to": "lean/TopologyByExample/Axioms/ClubGuessingStar.lean",
+      "before_sha256": "f3f9ccc5277b8fdd176730d5da4e12b8cb5fd2c43beda66cfbb8373be8bd56e3",
+      "after_sha256": "f3f9ccc5277b8fdd176730d5da4e12b8cb5fd2c43beda66cfbb8373be8bd56e3"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/ClubGuessingStarLevels.lean",
+      "to": "lean/TopologyByExample/Theorems/ClubGuessingStarLevels.lean",
+      "before_sha256": "d0978800d89bc8506fbed7829e40e03fffd22bc7f604dac0781b85b0642dfdda",
+      "after_sha256": "98c36c332ed9b9185ec49ed0275755468264cdb49689457e5826e6855023b9bb"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerBasis.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerBasis.lean",
+      "before_sha256": "0741d7834cb4343a3f54abceaabfcdf18901bcbd99d10ef48036e7bbb83bb365",
+      "after_sha256": "0d495fe5ccb8e278a1be5dc6fce4ba1e00b12b635366ba837823607241b4b28a"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerClosure.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerClosure.lean",
+      "before_sha256": "8f7a2e50e2965241d7cdffd87145ce039cad3cced284a82b34385f0c3394aee5",
+      "after_sha256": "d6bd98ffdc61a624a2b882dc86021ce9141ccd1d370fd567d97187766606e56f"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerInitial.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerInitial.lean",
+      "before_sha256": "e0dcd9d47fac9b53f7ea3d195be8f58a9f7f66ee0c983ddeb5d19bb195d7ce9e",
+      "after_sha256": "606e2062cd960ae9fe97ec8b9cf4d27527cda52b4a8ea0c5c7ddcd9b1dc91c26"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerNonhereditary.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerNonhereditary.lean",
+      "before_sha256": "b8808e7b6e5eae1b00f2699a6b63481f654ba329e4a20cff8440a6f41ea39323",
+      "after_sha256": "ab449cdaa79c5d290768e6a7fe212c497aca8e13faa5c06f52152b6a1c7b258f"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerNormal.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerNormal.lean",
+      "before_sha256": "0aa554d09b56cbcc29895da6f1edd7092f1f39a1cb9347258586c0706d7278a4",
+      "after_sha256": "116766cf39f05dee0fc041d8abf0a8cc209b4677923eb741fed84e1a6c96cfa0"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerOrdinal.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerOrdinal.lean",
+      "before_sha256": "5c2cbf8e40ef39ace78a93780050df0773eeec8aaf7472046c068b02e636d745",
+      "after_sha256": "598cebc55f753a2d244f54393662a9d3ce80cb57a0481b7ce53897dcd39b1e83"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodDowkerTopology.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodDowkerTopology.lean",
+      "before_sha256": "511fce398d2a52c9f435e0ae8f148e7c822f75382e032bb762dbcf23978a8c5a",
+      "after_sha256": "76ed52bacebc5c15c72f4ca97dc72ab76b440f7bc3d9ab71f7e71e2ce9867061"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldBands.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldBands.lean",
+      "before_sha256": "9ba95acc2f1db2ceac2aa585c8eb75ff31dbc230708e33075dcfabcda5608ab5",
+      "after_sha256": "387dea413a44b0c7626704ba42cc603ddd60bbac86ee4bba53c1b70c458127f0"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldCarrier.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldCarrier.lean",
+      "before_sha256": "d6ee0e4b7703a3a839f6506ee92e209c4a691168ae5dc95171f28f79d130fc9a",
+      "after_sha256": "762f9588117ce4ebfd7635b212f579d32f07a72028a964c07d7ad6731df4a7d4"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldCollar.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldCollar.lean",
+      "before_sha256": "285bf951d949b761eb8ef87965f9f20725d5b80c6ffb21893db8edababde1dc2",
+      "after_sha256": "aaa20107911549dd908b41eeb25b2bcb78adb3df521f21540afd4266cbb6ffa3"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldCompletion.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldCompletion.lean",
+      "before_sha256": "45741c5d0a3e45063caf5dc05267f7ec2ac523fadaa68b277f5d76358bf11fea",
+      "after_sha256": "faa9e331a03c3e1132a1bfcceeba512767e863fd1fa7a0898aff5cad0262d638"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldConstruction.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldConstruction.lean",
+      "before_sha256": "4bce09a87dd90e0d239b11f501facc13248209f5d55105d1b55d25227c9a71db",
+      "after_sha256": "2f270524032ed46e73cd8a1f984af499b4f800c4ed2dabae24bad5044c748d3e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldExtensionControl.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldExtensionControl.lean",
+      "before_sha256": "27a62716204fc380e88f7fd19d78e16b588a13b9ec0661a9214a5b795f3b2607",
+      "after_sha256": "86477c530d1310c37d8cb4db7159e1a8d6eceb40861602f184cc0bd9caa9ae0e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldFibreControl.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldFibreControl.lean",
+      "before_sha256": "17d35b5b2922f2e816650adedbe73d69f48ec84c49cbd8f6c3b8fe9fd9c1c337",
+      "after_sha256": "286e4f18fa17cb7d30def78a771f1a4fee431a6b0a1987258755e7837c1078ef"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldGlobalControl.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldGlobalControl.lean",
+      "before_sha256": "b031c4e3e81ed0d2178eeee47ec23e7c0757644787da8d55ef6768475a1d4263",
+      "after_sha256": "3a3db5951f5b16f6405c5254ca53706ac5b55e052502a7204eb907d934e3f6da"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldInducedOriginEmbedding.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldInducedOriginEmbedding.lean",
+      "before_sha256": "5d89e9039fce0f94e6303e72e01a91e88abdbfd40c0245ad6e63ce193eea5d58",
+      "after_sha256": "b30dde1d703ede8b7c056b8c71908c661846f2e40457d039cf3b937dc29fdaa4"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldInducedOriginProfile.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldInducedOriginProfile.lean",
+      "before_sha256": "e5f63f5346699566eb258fb8a11684fb639f2b1150aa5516ff3b552d6e1c69c5",
+      "after_sha256": "ae618c5b088ddc53c5283b00d4a744c3fe8c0435b9cd43371254636dbe08329a"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldInducedOrigins.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldInducedOrigins.lean",
+      "before_sha256": "79faea5ce0e42a43fb2084d18cf34f1789e5c65a5ffd50d2cea65d5536d704f1",
+      "after_sha256": "3e0996804fdda8421e03a61cc41c7811e6c3cf63e12d31ae0dca9182b481ba4f"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldInitial.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldInitial.lean",
+      "before_sha256": "8be81ca69098cd533927811ba7c57adb02b072d720b4a21c2348e0ed5bb76157",
+      "after_sha256": "b237149c35cba4d5138f6a968f57760d00095579407b03e3c45f2be4c2e066be"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldInitialControl.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldInitialControl.lean",
+      "before_sha256": "e5125e986adf680129798bc5281b3dd4fa0839439b343d0c8dfd78306a05fd58",
+      "after_sha256": "0e943c863f0914d79d7d392548247fb37109ecf6191227eea2ba885318829d66"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldLocal.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldLocal.lean",
+      "before_sha256": "317f68fba6607af7f2a62527629be54d444d4ab9533b1f2a3a1c44b1a72550fa",
+      "after_sha256": "d9ec848a4ed71de4b00ba06ca92f48d3cf351223db3c59cc733abba4fe544910"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldLocalOld.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldLocalOld.lean",
+      "before_sha256": "264d9ecb120c357877001ca7088c8120c71d6127042d70bcd4fb973aaa1a1eef",
+      "after_sha256": "397c08420800cc20e8d9eff6fa5c535e038b599c52ee51d39e19c02511b96ef3"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldNormal.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldNormal.lean",
+      "before_sha256": "ba76352b7d79da67c392202176b94f1b5d452672e2bd14b03dea12c41bbda5b3",
+      "after_sha256": "73960f91e683d200643db79018abcb574a01b9d3689c08994a06a978a713f3bd"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldNormalSupport.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldNormalSupport.lean",
+      "before_sha256": "bdd89298c07b9dc39eeaf07644cb30601ce09f0f5602479507b1b363dfef1639",
+      "after_sha256": "bdd89298c07b9dc39eeaf07644cb30601ce09f0f5602479507b1b363dfef1639"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOld.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOld.lean",
+      "before_sha256": "d4207f9d8f76fc1866f9e39a907d433d913f1d5bc5614173e097f65893c08bac",
+      "after_sha256": "9888b85125e41b0ca0fcb2d0f59fdbbacea0c12d2a6bb25d017db628b498397c"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOldControl.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOldControl.lean",
+      "before_sha256": "1ff5a483c06b053226203892fcc69baaf938ee72ea0e0e6cf5a87fc8e9465261",
+      "after_sha256": "01e4a2be7528205a708b4b01e7fb27b26986cfd607141b84073454ffe06ea31a"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOldPlane.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOldPlane.lean",
+      "before_sha256": "e7f4ac377bf28ba71360f47aa73a4633beac07dfa4d58e1999cc11edee9eea22",
+      "after_sha256": "fc0b663f89cc82c0cb274421da97a95ba5b7934bebe70f4e1970200542bb0524"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOldRay.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOldRay.lean",
+      "before_sha256": "222d311e1c0ca34b4df847f4f051c96625a7c6c08679e81f736790be47427852",
+      "after_sha256": "234e26748dd494dfe644a23299ee87bf7bf5905773d2fad618b6933a5eb9c0df"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOriginObstructions.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOriginObstructions.lean",
+      "before_sha256": "7f22a248dbb9dc2c34493e1a2020694d8affa920b93586857c3a6ac4eb075b92",
+      "after_sha256": "4f43fdac61dc40513f2e03b571146429e857cebb604237e8e6e3df2a06677224"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOriginProfile.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOriginProfile.lean",
+      "before_sha256": "08bad8ac0f07edf961e49b0f562682cc357eae10de3bfa67bf6fb2d8a2828e58",
+      "after_sha256": "cf809e4e58f396c0d0ddee0807081827e9125675bf1c39500dbda04a457a3c74"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldOrigins.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldOrigins.lean",
+      "before_sha256": "2877f1bdb14462fefeea0d73c4c73014c804930a08d419d33797686f5d27742b",
+      "after_sha256": "5c8438a823768bc6442035bc078129ef71d8c6691cb2cac5dd54275ebbd5ccc8"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldPositive.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldPositive.lean",
+      "before_sha256": "ec35bdde1eec1fa9bc55b893650004e593e7b5af023677b0f34d9cbe39502195",
+      "after_sha256": "803427bf595784ddaa5163238d86a0ea029cf3d5aafc80ca8b09210acf126ed6"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldPositiveAttachment.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldPositiveAttachment.lean",
+      "before_sha256": "f61d29449c7e1c4f43ac5f4d33f66085db5c6f956212522bc246d9998db1626f",
+      "after_sha256": "acd86b4fc91551fc5fba86b908bf708450fc09b958eede556b88b34c9a88f23e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldProperties.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldProperties.lean",
+      "before_sha256": "db8b6793a36f2e69b358811e849ebe3daaae70e5af85f797a636702df8d8018e",
+      "after_sha256": "2dbd8e221643391793ff9e2a9d24afe4233d46ddcad57281dfb08b8eeaf09938"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldRecursion.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldRecursion.lean",
+      "before_sha256": "ec143cee68b3b7772d41ff8337170b025e38a33b624a49713dbd7c1c0f714dba",
+      "after_sha256": "f2efc57e8aca11039fb0c11f84b55e243f5d775ed420652a91bda18e5defd214"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldSlitCompletion.lean",
+      "to": "lean/TopologyByExample/Theorems/SlitCompletion.lean",
+      "before_sha256": "01ec37a46e6597bcf9aff93b039097327b9fbbb648ba45b7f4feb6fa06034f92",
+      "after_sha256": "bc6a2e6226ef75a85927ccf0d9289670bc803fc357f2f689af3cf9db4b250326"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldSlitContinuity.lean",
+      "to": "lean/TopologyByExample/Theorems/SlitCompletionContinuity.lean",
+      "before_sha256": "d94a8e9db9c680aa31cae6c05e3a02b050612813b16574b18e0e3c388c5a1032",
+      "after_sha256": "55fa9f5e836bb59de7843b6cbd28dd1a333f7222096c6d24ba11ddf01ab149f6"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldSlitExtension.lean",
+      "to": "lean/TopologyByExample/Theorems/RelativeOpenEmbedding.lean",
+      "before_sha256": "fc1cca9d9ed6735ed02c0ed10d5f516dcf7dd7f6ee18d4a763a6b0fc2a647300",
+      "after_sha256": "fc1cca9d9ed6735ed02c0ed10d5f516dcf7dd7f6ee18d4a763a6b0fc2a647300"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldStages.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldStages.lean",
+      "before_sha256": "4b47963d90f13da08fea9904687bef49fb655d52b3b8fc0449b79db4b2ba0b93",
+      "after_sha256": "83e8ead557c5cc7edadbc53c2a3ff57e8736a5c20dde9a5f72f3d4e5ec6eb9ac"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldStripClub.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldStripClub.lean",
+      "before_sha256": "189ba812449adf01788a9d3779057792e64bf7bf84b4fecd6f92e39052018f8a",
+      "after_sha256": "53b18a7e6a0881304315dd101b4889d6d779cc3301a6268fea8b4c034cdf4983"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldStripNormal.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldStripNormal.lean",
+      "before_sha256": "e7956d9639fd670d276e63e3217f2b9145b9549bdf6297ace673b96259054af6",
+      "after_sha256": "949cf9354b40f7851b999a9123ca6971118e301a17e1cd86ef4fc002b845c9da"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldStripTail.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldStripTail.lean",
+      "before_sha256": "397a146275860e36e6d54c5abcc077c4b09d0adf4e20c2f67180b7218cb7e841",
+      "after_sha256": "5e0f8fbef0a1a2ca9082ce94199ea59948c1abae974cdd7cb10c65d05b03a03c"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/GoodManifoldStudy.lean",
+      "to": "lean/TopologyByExample/Spaces/GoodManifoldStudy.lean",
+      "before_sha256": "f5c486587a0f66ad56988918d57dd76d5c9d455bf5f643b80ad3cbe70a3b2caf",
+      "after_sha256": "95a230876e56dcbdfadd891bf0a76d944d07779d75d26e89470f3230a9d599e9"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/NormalRealProduct.lean",
+      "to": "lean/TopologyByExample/Theorems/NormalRealProduct.lean",
+      "before_sha256": "e1ea9fc51d8b6a14574194e465d32b53274feae2996df227846e75bdd10547e9",
+      "after_sha256": "e1ea9fc51d8b6a14574194e465d32b53274feae2996df227846e75bdd10547e9"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachment.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachment.lean",
+      "before_sha256": "07be44dfd7838da09abbdf85f0be9c81d9a9f476738191242b81ae82edf85f46",
+      "after_sha256": "07be44dfd7838da09abbdf85f0be9c81d9a9f476738191242b81ae82edf85f46"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentBlowdown.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentBlowdown.lean",
+      "before_sha256": "2e36d7110ba7a6fbd7e76aeb40985a89deb3b1e33bb6e8e5e8fc40a3429bee59",
+      "after_sha256": "dc6eaa9193457e4e08f224e90073ddb5fef7ea57f07e31d7af0664607d969526"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentCharts.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentCharts.lean",
+      "before_sha256": "e41e30a10eb9594bb4cdbbadd764a3884e17bb6bb3d61fedf0150abfeb69dd24",
+      "after_sha256": "9cc68b50bc2513691386967ea60cada78a569bc40ccec5879beff89fffa1a8b0"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentCompactTail.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentCompactTail.lean",
+      "before_sha256": "e0e2b410bec494a422c07d54a4ec6e3623bdc25b8286ce001d19478ee5c81046",
+      "after_sha256": "6d5c7b08b01fea7f99959dca98aafad052ea56dbe81ab36d13ba0ec48ffa934a"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentEnvelope.lean",
+      "before_sha256": "e3d5d63fb9bf58a3f4c5539a5914da32633622a52aa9bced254d064569edf330",
+      "after_sha256": "f9a28b5851d81a398efc2ec148fac29d459b2d603acebbe606b91b63cf702298"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentFamilies.lean",
+      "before_sha256": "48a4b436da4593d43ba67f43d2095c4260edac939eef2a41d73c20d3be53a5b4",
+      "after_sha256": "c51ec92dd9520df60bb1feca43212bf1e8f109c8d6efce3d33e01755b8b6fa9e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentFromStages.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentFromStages.lean",
+      "before_sha256": "40890d0b9489a2fec221b06caca9b240182b67220da4446e9393e389febac038",
+      "after_sha256": "6251fbc08d295bd3532742a38079a39f511951c8f3579b4d4a7137a141ba8a3e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentLadder.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentLadder.lean",
+      "before_sha256": "63f207d8246d70cb19a87dc53c70437a54aa76415fadcbf3e32372d1951111a7",
+      "after_sha256": "7eb53a9b0c7d89814048437e4fa216e30c2857229f6e60f83605faf6337d6fd5"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentNative.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentNative.lean",
+      "before_sha256": "aa33b78eb32116056fd5cde5a481c29460cc0fde35a05f9f9dc47b9f2f1aaa71",
+      "after_sha256": "f38b78409d4e6a6390b12477291429b872d1386b00f2c28a9dc6522df435c2bd"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentNativeControl.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentNativeControl.lean",
+      "before_sha256": "acdccaff7850d284e320345d43a05599ff8f213b258559a73df6758e7484b3ca",
+      "after_sha256": "bc2bbbee2f1152c6998c8ea0d36bbfd113b8f9ee40a0dd9ab91b4bcbdc470f0b"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentNativeTail.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentNativeTail.lean",
+      "before_sha256": "e37ff03af864f0d9bb8883f3d2f2714e301fdc100795aad7ff69d9781599d32c",
+      "after_sha256": "89617279d2adb6d4ab1a492857fc7cb3e5efc6936c0b3f659b6d7b6f2146be63"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentOrigins.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentOrigins.lean",
+      "before_sha256": "d7e41d362785aa8a3ef611ef9a416042823916d14e320ec5facdc4c28aedbc98",
+      "after_sha256": "705a3f8e9c48cb0a310ca6e615275184703ab1cd6a4dda1b2780f2949c30cb25"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentPlacedTail.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentPlacedTail.lean",
+      "before_sha256": "c4e5767cd212694e422659ec6dc52e3bcf3be023af1384ec7e9c81fd7b54fcc6",
+      "after_sha256": "eabd78b98407b9828b9bc88b4439b6b09246a3d136b1836e5071c4ec882b08e3"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentPlacement.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentPlacement.lean",
+      "before_sha256": "db5b6b810d2dc85f599398d8e6611c4ba21883b3b42b93ea39f6f97ee734aa9b",
+      "after_sha256": "107c334246ab0d987da73fff64f4551ec65fe3020fab8b54744a8fe1bd6aabf9"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentPlacementControl.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentPlacementControl.lean",
+      "before_sha256": "6dbf115de8707ebb283867cca5605aeaad51d9956712f3e261db01828719c539",
+      "after_sha256": "1b1b5bf65cc5ce3d129aa7d4e7a4637c48fc1c8bd7592daf4fa71fbc41165b04"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentRay.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentRay.lean",
+      "before_sha256": "d311802ba6678340a4566b0286230e3a6c83b7ccfad3c825ce7ed00b3641c872",
+      "after_sha256": "58b5d17195e2b592db0eaea02029da00b1aa2411c0d20a6d07c75db75f891d98"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentRelative.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentRelative.lean",
+      "before_sha256": "3196a884d8491a7bd35d0ef74cc211c94c9326b3922988aa6cbdd812663d2345",
+      "after_sha256": "ad179e7b3abb9c58cf40c4a31314cd6e37dde97dc4bf4c82680bcabdb1dd6b50"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentRelativeControl.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferAttachmentRelativeControl.lean",
+      "before_sha256": "b8452bb5ad32ab63eb0a9471237cdafebf6f940a7bb48c84b842fdbbf227ad64",
+      "after_sha256": "c3724a305358328515e7136f1255f7628a67905626405f5b251b9940dc041a1e"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentSelectedStage.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentSelectedStage.lean",
+      "before_sha256": "00017a72790628266c47e26f31e491465174ad03318f96410d003e92a245602a",
+      "after_sha256": "6d6ba77ac2a50f6aa9055d18b1c65ef2a917397a7f209bf6209d9970a881237b"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentStage.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentStage.lean",
+      "before_sha256": "711b47a7f010f0c7324ec0989c4a80952f8f72d141136b5d0e558656227ae379",
+      "after_sha256": "d109d74ba8ea6740db2944017d35c741e9721f7f0a54085841a9bb0a1b3ec825"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferAttachmentUnselectedStage.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferAttachmentUnselectedStage.lean",
+      "before_sha256": "c97c60c5f02ae27ecc3d967073bdc304e3154d313f989c6eef12216464ccc383",
+      "after_sha256": "9e86aab1b2f4d7e5d3fa3875c6c5dd04ccdc86bf63cbc55bb4584088c75c0ffa"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorCoefficient.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorCoefficient.lean",
+      "before_sha256": "a81af46708d94b89fd716871189d93bc16800bce305261e8f26b657bb40104e5",
+      "after_sha256": "a81af46708d94b89fd716871189d93bc16800bce305261e8f26b657bb40104e5"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorDisjoint.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorDisjoint.lean",
+      "before_sha256": "8fecb27059d8d3fa9a8545b221c5f701b479442b154e2e3867e680c7458412a4",
+      "after_sha256": "3ff734b6c0bb1bbc018c867cd73dbe253f64078e89ef94d98875b8c7529ffe5a"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorEndControl.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorEndControl.lean",
+      "before_sha256": "99b16bef5fc956d295be63cb383136fff53450ebf67144e10302e053da5b1a0f",
+      "after_sha256": "fded80b560850486a4bbe241ebed8332c53046945edbf2b71fd2b180d4c43717"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorGate.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorGate.lean",
+      "before_sha256": "138fc5d660ed34e618765c9cf5ce584375d09c1133b8cd67ef348a80844634e6",
+      "after_sha256": "4ec42829b03c214f218c4af206ca229579b9263ea9cc23b07995e09fae07ee1d"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorMotion.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorMotion.lean",
+      "before_sha256": "be4eed989e5fa0240b9e4a5136d9cab1aaed3338614e4c2c181d06d16559f426",
+      "after_sha256": "160e785599f18dc8c35ce8a0dceeb54b102ff45802f047d45034906a5b8f0d48"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorNative.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferCorridorNative.lean",
+      "before_sha256": "e74cda02215d41a95c6e9db985d5bf6abb47977b6162bfbbdc307f405248704a",
+      "after_sha256": "31a12cc6bf0e5ff80dd83c22f1f1d93441196f64a5de2d55076a8e1c620cea84"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorNativeLimits.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferCorridorNativeLimits.lean",
+      "before_sha256": "9843b1ad6a4bf3946f965408e1ecf1ffd06b5572df4f5c5042b9778aa1dcffd2",
+      "after_sha256": "24f37e18ed3f64197b593e535b56de16960e26437de521f87a2918293216377c"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorPlacement.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferCorridorPlacement.lean",
+      "before_sha256": "f1bf792086a70641e2b5fdd9e7c8300ae60493ea8f2d7facabf43b6303dad38a",
+      "after_sha256": "b6cb5f0ffca468eba8c1ab5c04b65e24e2982de18aa363dfecae57ac850f1dee"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorPlane.lean",
+      "to": "lean/TopologyByExample/Theorems/PrueferCorridorPlane.lean",
+      "before_sha256": "8cb04573377d7f2ab97b727512e265c514a06b0f44301626f7f190d72ac1a8a7",
+      "after_sha256": "dc90db340216a3ebf9405e8a4dd3d76cde3d4cfb29e6821e5429cd60944279c5"
+    },
+    {
+      "from": "lean/TopologyByExample/Wip/PrueferCorridorSelected.lean",
+      "to": "lean/TopologyByExample/Spaces/PrueferCorridorSelected.lean",
+      "before_sha256": "9ee1f8261249977679a6009ff5b53e0d7f9eb3daa02993b5902ed0e2f33088c7",
+      "after_sha256": "b168bbda28be142078e41e9d2b9b648449956e23eb502243368118ce16dd82a5"
+    }
+  ],
+  "content": [
+    {
+      "from": "staging/theory/study-good-manifold/axioms/club-guessing-star.md",
+      "to": "content/axioms/club-guessing-star.md"
+    },
+    {
+      "from": "staging/theory/study-good-manifold/theorems/good-ordinal-compact-bases.md",
+      "to": "content/theorems/good-ordinal-compact-bases.md"
+    },
+    {
+      "from": "staging/theory/study-good-manifold/theorems/good-ordinal-dowker.md",
+      "to": "content/theorems/good-ordinal-dowker.md"
+    },
+    {
+      "from": "staging/theory/study-good-manifold/theorems/good-ordinal-initial-stages.md",
+      "to": "content/theorems/good-ordinal-initial-stages.md"
+    },
+    {
+      "from": "staging/theory/good-plane-exhaustion/theorems/brown-monotone-union.md",
+      "to": "content/theorems/brown-monotone-union.md"
+    },
+    {
+      "from": "staging/theory/good-plane-exhaustion/theorems/open-cell-compact-engulfing.md",
+      "to": "content/theorems/open-cell-compact-engulfing.md"
+    },
+    {
+      "from": "staging/theory/good-strip-normal/theorems/normal-countably-paracompact-real-product.md",
+      "to": "content/theorems/normal-countably-paracompact-real-product.md"
+    },
+    {
+      "from": "staging/theory/good-strip-normal/theorems/normal-locally-finite-closed-cover.md",
+      "to": "content/theorems/normal-locally-finite-closed-cover.md"
+    },
+    {
+      "from": "staging/spaces/good-dowker-manifold",
+      "to": "content/spaces/good-dowker-manifold"
+    },
+    {
+      "from": "staging/theory/good-manifold-profile/theorems/closed-subspace-countably-metacompact.md",
+      "to": "content/theorems/closed-subspace-countably-metacompact.md"
+    }
+  ],
+  "integration": "notes/study-automation/batch-5/integration-3.json"
+}

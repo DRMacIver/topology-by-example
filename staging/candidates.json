@@ -83,13 +83,15 @@
     },
     {
       "space": "good-dowker-manifold",
-      "stage": "research-candidate",
+      "stage": "integrated-verified",
       "assumptions": [
         "club-guessing-star"
       ],
       "package": "good-dowker-manifold",
       "evidence": "notes/literature-index/theorem-hunt/summary.json",
-      "expected_targets": [
+      "record": "content/spaces/good-dowker-manifold/index.md",
+      "completed_foundation": "Actual coherent manifold construction, induced origin topology, normality and full 28-property profile; seven propagated witnesses have passed Lean under club guessing with cofinal intersections.",
+      "forecast_targets": [
         {
           "pattern": "0000011100000110000000000000",
           "recipe": "sum(good-dowker-manifold, odd-even)"
@@ -115,14 +117,43 @@
           "recipe": "good-dowker-manifold"
         }
       ],
-      "proof_obligations": [
+      "checked_targets": [
+        {
+          "pattern": "0000011100000100000000000000",
+          "recipe": "sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)"
+        },
+        {
+          "pattern": "0000011100000110000000000000",
+          "recipe": "sum(good-dowker-manifold, odd-even)"
+        },
+        {
+          "pattern": "0000011100000111000000000000",
+          "recipe": "sum(deleted-integer, good-dowker-manifold)"
+        },
+        {
+          "pattern": "0000011100111111000000000000",
+          "recipe": "product(good-dowker-manifold, indiscrete-pair)"
+        },
+        {
+          "pattern": "1111111100000100000000000000",
+          "recipe": "sum(good-dowker-manifold, long-circle)"
+        },
+        {
+          "pattern": "1111111100000111000000000000",
+          "recipe": "sum(good-dowker-manifold, plane)"
+        },
+        {
+          "pattern": "1111111100111111000000000000",
+          "recipe": "good-dowker-manifold"
+        }
+      ],
+      "completed_proof_obligations": [
         "Expand the construction sketch into a self-contained definition, including the ordinal topology and Prüfer attachment charts; formalize the set-theoretic assumption.",
         "State the required combinatorial assumption and record a cited sufficient consistent context.",
         "Formalize the ordinal base, Prüfer attachments, the closed embedding and ambient normality.",
         "Check the source’s abbreviated chart and final separation arguments during formalisation."
       ],
-      "record": "staging/spaces/good-dowker-manifold/index.md",
-      "completed_foundation": "Actual ordinal Dowker topology, compact clopen bases, normality, failure of countable metacompactness and complete normality; manifold geometry still unproved."
+      "acceptance": "notes/study-automation/batch-5/integration-3.json"
     },
     {
       "space": "solomon-scattered",

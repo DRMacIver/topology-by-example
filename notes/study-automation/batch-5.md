@@ -183,5 +183,47 @@ all local controls in the extension step and instantiate the proved coherent
 recursion. There is still no claimed manifold witness or additional study gain.
 Unchanged canonical verification is reused.
 
+## Completed Good integration
+
+The positive attachment, preservation of all local controls and coherent
+transfinite recursion are complete. The selected `GoodManifold.Space h` requires
+only the stated club-guessing-star principle. Its actual induced origin topology
+supplies the closed obstruction copy; no identification with the separately
+constructed ordinal example is assumed. The definition now specifies the fixed
+origin trace and exact new-fibre parametrisation required by the proof.
+Independent mathematical and exposition review passed; see the
+[review](batch-5/good-integration-review.json) and
+[promotion map](batch-5/good-promotion-map.json).
+
+The space has six minimal direct facts, which the existing canonical deduction
+rules expand to all 28 study coordinates. Eight other main properties remain
+unknown. The integration also publishes the already reviewed ordinal, plane
+exhaustion and normality theorems, plus the existing closed-subspace countable
+metacompactness result. No new implication clause is needed.
+
+The initial 3,000-evaluation construction search finds the six forecast
+patterns. A further 100,000 evaluations, about 28 seconds of search, finds a
+seventh: the sum of the manifold times an indiscrete space with a Bernstein
+connected set. Two further bounded resumptions find no additional pattern, so
+search stops without an exhaustion claim. All seven exact witness/existence
+proofs pass under club guessing. Together with the 15 diamond and three
+Souslin-tree patterns they give **479 checked resolutions and 598 remaining**.
+All selected recipes are tracked.
+
+The clean own-library build passes without warnings in 272.7 seconds; full lint
+passes in 23.0 seconds. All 1,181 Python tests pass in 444.81 seconds while the
+build runs in parallel, including content, generated-file and both site modes.
+The complete refreshed 454-witness ZFC classification passes in 737.5 seconds.
+The linked 25-pattern conditional run reuses its checked proofs and records the
+distinct union. [Integration evidence](batch-5/integration-3.json) binds the
+counts, assumptions, exact generated sources and verification results.
+
+All three requested candidate packages are now integrated. The study itself
+remains incomplete and is not yet the published seventh study. The next
+[automation parcel](proof-reuse.md) addresses the broad import and manifest
+invalidation that required recompiling unchanged ZFC proof bodies for this
+conditional-only mathematical addition. It preserves kernel verification and
+adds a fresh-context interface check; it is planned, not yet implemented.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

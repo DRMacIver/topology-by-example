@@ -1,0 +1,50 @@
+{
+  "status": "constructed_attachment_checked",
+  "files": [
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentNative.lean",
+      "sha256": "aa33b78eb32116056fd5cde5a481c29460cc0fde35a05f9f9dc47b9f2f1aaa71"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentNativeControl.lean",
+      "sha256": "acdccaff7850d284e320345d43a05599ff8f213b258559a73df6758e7484b3ca"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentOrigins.lean",
+      "sha256": "d7e41d362785aa8a3ef611ef9a416042823916d14e320ec5facdc4c28aedbc98"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentNativeTail.lean",
+      "sha256": "e37ff03af864f0d9bb8883f3d2f2714e301fdc100795aad7ff69d9781599d32c"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentStage.lean",
+      "sha256": "711b47a7f010f0c7324ec0989c4a80952f8f72d141136b5d0e558656227ae379"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentSelectedStage.lean",
+      "sha256": "00017a72790628266c47e26f31e491465174ad03318f96410d003e92a245602a"
+    },
+    {
+      "path": "lean/TopologyByExample/Wip/PrueferAttachmentUnselectedStage.lean",
+      "sha256": "c97c60c5f02ae27ecc3d967073bdc304e3154d313f989c6eef12216464ccc383"
+    }
+  ],
+  "endpoints": [
+    "TopologyByExample.GoodManifold.exists_selected_attachment",
+    "TopologyByExample.GoodManifold.exists_unselected_attachment"
+  ],
+  "validation": {
+    "build": "Both endpoint builds pass without warnings.",
+    "lint": "All seven modules pass targeted environment lint.",
+    "axioms": "Both attachment endpoints and closed-origins theorem use only propext, Classical.choice, Quot.sound."
+  },
+  "independent_review": {
+    "Native_NativeControl_Origins": "Approved by formal_katetov; one docstring wording finding corrected.",
+    "NativeTail_Stage_SelectedStage_UnselectedStage": "Approved by root; one docstring wording finding corrected."
+  },
+  "remaining": "Instantiate old-stage LocalControl inputs and transport to completed stage; simultaneous recursion and final surface still owned by assembly.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "promotion_map": "notes/study-automation/batch-5/good-promotion-map.json",
+  "evidence_scope": "Historical worker snapshot before canonical promotion; use the promotion map for current module paths and the integration record for final checks."
+}
