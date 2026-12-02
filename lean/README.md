@@ -1616,3 +1616,58 @@ on an arbitrary real subset of cardinality aleph one under the same hypothesis.
 `TodorcevicStrongSResults.lean` packages its published construction results.
 `Theorems/FullNormalSeparable.lean` proves the shared implication from
 separability and full normality to Lindelöfness without separation assumptions.
+
+
+### The universal dendrite
+
+`Theorems/DendriteArcs.lean`, `DendriteRetractions.lean`, `DendriteFiniteTrees.lean`
+and `DendriteTreeRepresentation.lean` establish finite-tree approximations and
+inverse-limit representations. The arc-attachment, marked-extension and prefix
+modules construct compatible embeddings; `DendriteUniversality.lean` and
+`DendritePlanarity.lean` prove the universal and planar embedding theorems.
+`DendriteFiniteBoundaries.lean` and `InfiniteComponentBoundaryOrder.lean`
+provide the finite-boundary basis and its unbounded finite lower bounds.
+`Spaces/UniversalDendrite.lean` and its companion modules construct the actual
+inverse limit, its retained stages, branch points, universality, boundary order
+and complete property profile.
+
+### Nyikos's diamond Dowker space
+
+`Axioms/Diamond.lean`, `Theorems/DiamondLadders.lean` and
+`DiamondEnumerations.lean` give the standard stationary guessing principle and
+its ladder and enumeration consequences. The discrete compact extension,
+compact open refinement, coherent open union and well-founded choice modules
+supply the shared recursive topology machinery.
+`CountableClopenSeparation.lean` and `CountableClopenEnvelopes.lean` contain
+the countable separation and envelope lemmas independently of the construction.
+The `Spaces/Nyikos*` modules perform the actual recursion on ordinal blocks,
+prove the global and finite-height separation invariants, and construct the
+locally compact, hereditarily normal, hereditarily separable scattered space.
+`NyikosDowker.lean` selects the space under diamond;
+`NyikosPublicationResults.lean` collects its construction, closure, normality
+and ladder properties. Its failure of countable metacompactness proves that
+it is a Dowker space. The separate alpha-one compactification refinement is
+not asserted by these modules.
+
+
+### Cover selections and cardinal characteristics
+
+`Theorems/SelectionCovers.lean`, `SelectionPrinciples.lean` and their companion
+modules define family-based omega and gamma covers and single, finite and
+finite-union selections. The continuous-image modules prove the Hurewicz and
+Menger characterisations for zero-dimensional Lindelöf spaces. The critical
+cardinal and selection diagram modules construct extremal real witnesses for
+the eight minima determined by b and d. `SplittingNumber.lean` adds the actual
+splitting-number minimum to the shared eventual-domination foundations.
+
+The scale, compact-prefix and support-enumeration modules construct the
+bounding-scale example with Hurewicz finite powers, and the exact-size-d
+Menger non-Hurewicz example. `MengerNotHurewicz.lean` combines the b=d and b<d
+cases without assuming regularity of d. `SelectionCardinalResults.lean`
+collects the general statements used by the exposition.
+
+`Theorems/LuzinGeneric.lean`, `LuzinGenericRecursion.lean` and
+`LuzinRealSubsets.lean` provide the persistent-cover recursion and the general
+real Luzin lemmas. `Spaces/GenericLuzinSpace.lean` constructs its CH example;
+`GenericLuzinSelection.lean` passes from enumerated ambient covers to arbitrary
+omega covers and proves Rothberger selection in every finite power.

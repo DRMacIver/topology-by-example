@@ -9,26 +9,26 @@ priorities, dependency order and ownership are in the
 The three former queues are one active goal, with one coordinator and three
 substantial parallel worker parcels. The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
-[the integration review](unified-integration/review.md). The eighth integration
+[the integration review](unified-integration/review.md). The ninth integration
 batch has passed independent mathematics/source/exposition review, a clean
-warning-free Lean build, full lint and all 727 Python tests, including both
-publishing modes. See [batch verification](unified-execution/batch-8/review.md).
+warning-free Lean build, full lint and all 728 Python tests across the initial and affected-suite runs,
+including both publishing modes. See [batch verification](unified-execution/batch-9/review.md).
 
 | Item | Count |
 | --- | --- |
-| Spaces | 275 |
+| Spaces | 278 |
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
-| Main cells | 15,675: 15,659 Lean-backed, 16 researched questions |
+| Main cells | 15,846: 15,830 Lean-backed, 16 researched questions |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,001 |
-| Operators / axioms / published studies | 6 / 9 / 6 |
+| Theorem records | 1,041 |
+| Operators / axioms / published studies | 6 / 10 / 6 |
 | Pinned source differences | 78 |
 
 The tools remain authoritative. Earlier notes retain counts at their own
-checkpoints. The latest batch completes S17: Todorčević's actual strong S-space, every
-finite-power hereditary property and the arbitrary-real-set refinement. Its
-standard b=aleph-one hypothesis, CH implication and non-CH consistency branch
-are explicit. Shared cardinal interfaces are reused by the active G2 parcel.
+checkpoints. The latest batch completes S19 and S24: Nyikos's diamond Dowker space and
+Ważewski's universal dendrite. It also integrates the completed b/d/s and
+selection-theory package and the generic CH Luzin construction, while retaining
+all remaining T24/T26 obligations.
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -40,6 +40,7 @@ are explicit. Shared cardinal interfaces are reused by the active G2 parcel.
 | [6](unified-execution/batch-6/research.md) | S23, T07, T12, T27 |
 | [7](unified-execution/batch-7/research.md) | S10, S33, T21, T22 |
 | [8](unified-execution/batch-8/research.md) | S17 |
+| [9](unified-execution/batch-9/research.md) | S19, S24; substantial T24/T26 prerequisites |
 
 ## Active programme
 
@@ -49,16 +50,16 @@ requirement; and the exact 28-property study with researched classification
 and actual publication. Full forcing/cardinal obligations, including p=t,
 remain explicit work. Completed material is reused, not reconstructed.
 
-- A3 builds the actual universal dendrite, including branching and universality,
-  then Miller's separate Cantor-strip continuum and CH point/curve recursion.
+- A3 builds Miller's actual Cantor-strip continuum and CH point/curve recursion;
+  the universal dendrite is integrated.
   Miller's supplied primary proof has been read in full; the pseudo-arc does
   not replace its construction.
-- C3 builds the conditional/small Dowker examples and owns the shared standard
-  Diamond, CH consequence and ladder interfaces.
+- C3 builds S18 and S29 using the integrated standard Diamond/ladder and
+  compact-piece extension interfaces; S19 is complete.
 - G2 builds full T24/T26 extension and selection theory, including the actual
-  cardinal-characteristic and rigidity prerequisites. It reuses the four
-  retained generic Luzin modules and staged CH construction.
-- The coordinator has integrated D2/S17 and next owns S14's complete dense
+  cardinal-characteristic and rigidity prerequisites. It reuses the now
+  canonical generic Luzin construction and cardinal/selection interfaces.
+- The coordinator owns S14's complete dense
   Suslin line with its explicit existence assumption, alongside serial review
   and integration. C3 retains the separate Souslin-tree construction.
 
@@ -70,6 +71,8 @@ The sixth and seventh batches add no new study patterns or deduction clauses;
 they do not claim the old verification matches their changed input digests.
 The eighth batch adds a shared implication but exact SAT projection remains
 unchanged at 1,077 candidates; its space has an existing unconditional pattern.
+The ninth batch also leaves the exact projection unchanged; its new unconditional
+space has an existing pattern and its two conditional spaces retain their axioms.
 Every surviving candidate still requires a proved witness, obstruction or
 honestly researched unresolved question, with conditional outcomes separate.
 Missing witnesses are not automatically open problems.
@@ -83,7 +86,7 @@ relevant fast development checks. See the
 [performance investigation](python-performance.md#check-cost-and-cadence-follow-up).
 After local verification and a push, continue the next parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further
-goal work. Both workflows for checkpoint `28f1c39f` passed at the last observation.
+goal work. Both workflows for checkpoint `c17d26d9` passed at the last observation.
 
 ## Reference and historical records
 

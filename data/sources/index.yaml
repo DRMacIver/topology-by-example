@@ -830,3 +830,70 @@
     Sections 5–7, pp. 149–155, were checked directly, including the complete
     maximal almost-disjoint family slicing argument. The basic construction
     is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.
+
+- id: nyikos-1999-dowker
+  kind: reference
+  authors:
+  - Peter J. Nyikos
+  title: Hereditarily normal, locally compact Dowker spaces
+  year: 1999
+  journal: Topology Proceedings
+  volume: 24
+  pages: 261–276
+  url: https://topology.nipissingu.ca/tp/reprints/v24/tp24119.pdf
+  notes: The complete primary article was checked. Section 1 supplies the diamond
+    construction; Section 2 adds a separate alpha-one compactification refinement.
+- id: jensen-1972-fine-structure
+  kind: reference
+  authors:
+  - R. Björn Jensen
+  title: The fine structure of the constructible hierarchy
+  year: 1972
+  journal: Annals of Mathematical Logic
+  volume: 4
+  pages: 229–308
+  doi: 10.1016/0003-4843(72)90001-0
+  url: https://doi.org/10.1016/0003-4843(72)90001-0
+  notes: Lemma 6.5, pp. 293–294, was checked directly for stationary diamond guessing
+    in the constructible universe.
+
+- id: tsaban-2011-selection-survey
+  kind: reference
+  authors:
+  - Boaz Tsaban
+  title: Selection principles and special sets of reals
+  edition: Revised arXiv version math/0609601v5
+  year: 2011
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/math/0609601v5
+  notes: Revised version of the chapter in Open Problems in Topology II (2007), pages 91–108. The revision
+    dated 18 October 2011 updates notation, bibliography and the status of several problems. Locators
+    refer to this revised preprint.
+- id: tsaban-2017-selection
+  kind: reference
+  authors:
+  - Boaz Tsaban
+  title: 'Menger’s and Hurewicz’s problems: solutions from “The Book” and refinements'
+  edition: arXiv version 0909.5645v5
+  year: 2017
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/0909.5645v5
+  notes: Version dated 9 March 2017. Sections 1–2 give scales, concentration and selection consequences;
+    Section 5 supplies the complementary-enumeration construction and the exact-cardinality Menger non-Hurewicz
+    result.
+- id: tsaban-zdomskyy-2010-scales
+  kind: reference
+  authors:
+  - Boaz Tsaban
+  - Lyubomyr Zdomskyy
+  title: Scales, fields, and a problem of Hurewicz
+  edition: arXiv version math/0507043v6
+  year: 2010
+  publisher: null
+  isbn: null
+  url: https://arxiv.org/abs/math/0507043v6
+  notes: Version dated 31 October 2010. The continuous-image criterion and compact-core control appear
+    in Section 2; Section 4 treats finite powers. The present results specialise to eventual domination
+    and make no claim about the full semifilter programme.

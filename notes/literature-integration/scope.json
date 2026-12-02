@@ -280,8 +280,17 @@
       "name": "Hereditarily separable locally countable Dowker space",
       "source_evidence": "Same chapter, p. 236: Nyikos's ◇ example, also locally compact and hereditarily normal.",
       "selection_notes": "Strong contrast with the nonseparable Rudin construction. Survey lead.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-9/research.md",
+        "notes/unified-execution/batch-9/review.md",
+        "content/spaces/nyikos-diamond-dowker/index.md",
+        "lean/TopologyByExample/Spaces/NyikosDowker.lean",
+        "lean/TopologyByExample/Spaces/NyikosPublicationResults.lean",
+        "lean/TopologyByExample/Axioms/Diamond.lean"
+      ],
+      "remaining_requirements": [],
+      "progress": "Actual diamond recursion, hereditary separability and normality, local countability and compactness, countable metacompactness obstruction, Dowker interval product, and full 57-property profile. Independent mathematics/source/exposition review and the ninth combined finishing gate pass."
     },
     {
       "id": "S20",
@@ -345,8 +354,17 @@
       "name": "Ważewski's universal dendrite",
       "source_evidence": "Nadler, 10.37, pp. 181–185",
       "selection_notes": "Universality among dendrites and explicit branching structure. Worth a page even if its present properties coincide with a simpler Peano continuum.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-9/research.md",
+        "notes/unified-execution/batch-9/review.md",
+        "content/spaces/wazewski-universal-dendrite/index.md",
+        "lean/TopologyByExample/Spaces/UniversalDendriteProperties.lean",
+        "lean/TopologyByExample/Theorems/DendriteUniversality.lean",
+        "lean/TopologyByExample/Theorems/DendritePlanarity.lean"
+      ],
+      "remaining_requirements": [],
+      "progress": "Actual inverse-limit dendrite, branch structure, universality, plane embedding, finite-boundary basis and unbounded finite boundary-order lower bounds, and full 57-property profile. Independent mathematics/source/exposition review and the ninth combined finishing gate pass."
     },
     {
       "id": "S25",

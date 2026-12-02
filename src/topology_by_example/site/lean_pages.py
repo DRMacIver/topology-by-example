@@ -269,13 +269,23 @@ class _Scope:
         return ".".join(n for k, n in self.stack if k == "namespace")
 
     def push(self, kind: str, name: str) -> None:
-        self.stack.append((kind, name))
-        self.opens.append([])
+        # Lean opens each component of a dotted namespace separately: `end Bar`
+        # after `namespace Foo.Bar` leaves Foo open.
+        names = name.split(".") if kind == "namespace" else [name]
+        for part in names:
+            self.stack.append((kind, part))
+            self.opens.append([])
 
     def end(self, name: str) -> None:
+        parts = name.split(".") if name else []
         for i in range(len(self.stack) - 1, -1, -1):
             k, n = self.stack[i]
-            if (name and n == name) or (not name and k == "section" and not n):
+            namespace_match = bool(parts) and self.stack[i:i + len(parts)] == [
+                ("namespace", part) for part in parts
+            ]
+            if namespace_match or (name and k == "section" and n == name) or (
+                not name and k == "section" and not n
+            ):
                 del self.stack[i:]
                 del self.opens[i + 1:]
                 return

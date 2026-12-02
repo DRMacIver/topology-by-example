@@ -76,7 +76,7 @@ Reuse these interfaces before writing more foundations:
 | Hilbert coordinates and norm | Shared norm-graph API; both dimension-one theorems and the complete square homeomorphism | T14 complete; reuse these proofs |
 | Ultrafilter disjoint supports | `Theorems/StoneCechClosedCopies.lean`; Novák retains a compatibility wrapper | Further compactification/product results, not another support-selection proof |
 | Novák | Exact space, non-pseudocompact square, Novák–Terasaka pair and source account | S27/T06 complete; reuse the existing construction |
-| Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization, planar embedding and S23's arcless hereditarily decomposable continuum | T09/T10/S23 complete; S24 and Miller require their actual specialised constructions |
+| Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization, planar embedding and S23's arcless hereditarily decomposable continuum | T09/T10/S23/S24 complete; Miller requires its actual specialised construction |
 | Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers; shared public cylinder membership | T07 and T12 fully promoted and independently reviewed; older special proofs reuse the generic results |
 | Compactifications | General evaluation and zero-set models, Parovičenko characterization, Rudin realcompactification, selective and weak P-point constructions | Exact CH puncture nonnormality promoted; completed compactification and remainder proofs are reused |
 | Cardinality | Ultrafilter counts, selectivity/Mathias, Rudin cardinality, full Lindelöf–character upper bound and Čech–Pospíšil lower bound | T22 complete; reuse these proofs for later G packages |
@@ -241,8 +241,8 @@ copies are archived with checked hashes after canonical verification. The final
 arc-like promotion passed through the combined clean gate directly, avoiding a redundant
 separate canonical build and lint immediately beforehand.
 
-The current substantial worker lanes are S24's actual universal dendrite, then
-Miller; C3's conditional/small Dowker constructions; and G2's complete
+The current substantial worker lanes are Miller's actual construction;
+C3's remaining S18/S29 Dowker constructions; and G2's complete
 T24/T26 extension and selection packages. T21/T22 are now canonical. C3 exclusively owns the
 standard diamond and ladder interfaces for later reuse. The full B2 puncture
 and C2 arbitrary-index Stone/Heath–Michael product packages are independently
@@ -280,6 +280,13 @@ cardinal-characteristic construction is started.
 S12's rigidity prerequisites remain coordinated with G2/T24, without a second
 independent construction queue.
 
+[Batch 9](../notes/unified-execution/batch-9/review.md) integrates S19 and S24,
+plus 46 cardinal/selection/Luzin modules and their exposition. The clean Lean
+build and lint pass; all Python tests pass across the full and affected-suite
+runs after fixing dotted-namespace source indexing. Exact study projection
+remains unchanged. T24/T26 and the full remaining goal are not discharged by
+this partial selection handback.
+
 ## Exhaustive literature allocation
 
 The original source statements and locators remain in `scope.json`; this table
@@ -305,12 +312,12 @@ assigns every S identifier and specifies what has actually been credited.
 | S16 | Diamond Fedorchuk compact S-space without nontrivial convergent sequences | D; G supplies required interfaces |
 | S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties and arbitrary real-set refinement | Integrated; independent reviews pass, eighth-batch gate passed |
 | S18 | First-countable locally compact Dowker construction from a Souslin tree | C3; G supplies axioms |
-| S19 | Nyikos hereditarily separable locally countable Dowker construction under diamond | C3; G supplies axioms |
+| S19 | Nyikos hereditarily separable locally countable Dowker construction under standard diamond | Integrated; independent review and ninth-batch gate pass |
 | S20 | Ordinary Erdős carrier, full profile and dimension one integrated | Complete |
 | S21 | Actual inverse limit, compact group, homogeneity, indecomposability and proper-subcontinuum arcs promoted and independently reviewed | Complete; batch 4 gate passed |
 | S22 | Actual tent-map inverse limit, indecomposability and proper-subcontinuum arcs promoted and independently reviewed | Complete; batch 4 gate passed |
 | S23 | Actual arcless hereditarily decomposable continuum, all 57 properties and independent review | Complete; sixth-batch gate passed |
-| S24 | Ważewski universal dendrite, branching and universality, not merely its grid profile | A3 |
+| S24 | Ważewski universal dendrite, branching, universality, planarity and boundary order | Integrated; independent review and ninth-batch gate pass |
 | S25 | Misra E₀ and Urysohn subspace integrated | Complete |
 | S26 | Exact deleted ordinal square, full profile and Stone–Čech compactification integrated | Complete |
 | S27 | Non-pseudocompact square and exact Novák–Terasaka pair integrated | Complete |

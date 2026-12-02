@@ -733,6 +733,23 @@ def test_lean_parser():
     assert any(i.kind == "context" and "variable" in i.text for i in m.items)
 
 
+def test_lean_parser_partial_dotted_namespace_closure():
+    source = """namespace Foo.Bar
+open Set
+theorem first : True := trivial
+end Bar
+namespace Bar
+theorem second : True := trivial
+end Foo.Bar
+theorem outside : True := trivial
+"""
+    module = parse_module(source, "TopologyByExample.Scope", "Scope.lean")
+    decls = {d.name: d for d in module.decls}
+    assert set(decls) == {"Foo.Bar.first", "Foo.Bar.second", "outside"}
+    assert decls["Foo.Bar.first"].opens == ("Set",)
+    assert decls["Foo.Bar.second"].opens == ()
+
+
 def test_lean_highlight_escapes_tokens_and_links():
     """Highlighted code preserves its text, safely escapes URLs, and links qualified prefixes."""
     class Parsed(HTMLParser):

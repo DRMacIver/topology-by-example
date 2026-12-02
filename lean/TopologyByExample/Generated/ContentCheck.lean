@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib
+public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
 public import TopologyByExample.Operators.CountablePower
@@ -168,6 +169,8 @@ public import TopologyByExample.Spaces.FranklinRajagopalanPower
 public import TopologyByExample.Spaces.FranklinRajagopalanSums
 public import TopologyByExample.Spaces.FreeUltrafilterTopology
 public import TopologyByExample.Spaces.Gao
+public import TopologyByExample.Spaces.GenericLuzinSelection
+public import TopologyByExample.Spaces.GenericLuzinSpace
 public import TopologyByExample.Spaces.GillmanJerisonLambda
 public import TopologyByExample.Spaces.GolombSpace
 public import TopologyByExample.Spaces.Gustin
@@ -293,6 +296,34 @@ public import TopologyByExample.Spaces.NovakProperties
 public import TopologyByExample.Spaces.NovakScattered
 public import TopologyByExample.Spaces.NovakSpace
 public import TopologyByExample.Spaces.NovakSquare
+public import TopologyByExample.Spaces.NyikosAttachment
+public import TopologyByExample.Spaces.NyikosBlockCarriers
+public import TopologyByExample.Spaces.NyikosBlockHistory
+public import TopologyByExample.Spaces.NyikosChoice
+public import TopologyByExample.Spaces.NyikosClosure
+public import TopologyByExample.Spaces.NyikosConstruction
+public import TopologyByExample.Spaces.NyikosCovering
+public import TopologyByExample.Spaces.NyikosDowker
+public import TopologyByExample.Spaces.NyikosEarlier
+public import TopologyByExample.Spaces.NyikosGlobalBases
+public import TopologyByExample.Spaces.NyikosHereditaryNormal
+public import TopologyByExample.Spaces.NyikosInitialBlock
+public import TopologyByExample.Spaces.NyikosNewSeparators
+public import TopologyByExample.Spaces.NyikosNormal
+public import TopologyByExample.Spaces.NyikosOpenRows
+public import TopologyByExample.Spaces.NyikosPieces
+public import TopologyByExample.Spaces.NyikosPublicationResults
+public import TopologyByExample.Spaces.NyikosRecordExtension
+public import TopologyByExample.Spaces.NyikosRecords
+public import TopologyByExample.Spaces.NyikosRecursion
+public import TopologyByExample.Spaces.NyikosScheduled
+public import TopologyByExample.Spaces.NyikosSelectedStep
+public import TopologyByExample.Spaces.NyikosSeparable
+public import TopologyByExample.Spaces.NyikosSeparationData
+public import TopologyByExample.Spaces.NyikosStageData
+public import TopologyByExample.Spaces.NyikosStageExtension
+public import TopologyByExample.Spaces.NyikosStep
+public import TopologyByExample.Spaces.NyikosSuccessor
 public import TopologyByExample.Spaces.OddEven
 public import TopologyByExample.Spaces.OmegaOne
 public import TopologyByExample.Spaces.OmegaOnePlusOne
@@ -409,6 +440,16 @@ public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.UniversalDendrite
+public import TopologyByExample.Spaces.UniversalDendriteBranchCuts
+public import TopologyByExample.Spaces.UniversalDendriteBranches
+public import TopologyByExample.Spaces.UniversalDendriteFiniteBranches
+public import TopologyByExample.Spaces.UniversalDendriteInfiniteBranches
+public import TopologyByExample.Spaces.UniversalDendriteOrder
+public import TopologyByExample.Spaces.UniversalDendriteProperties
+public import TopologyByExample.Spaces.UniversalDendriteRetainedStages
+public import TopologyByExample.Spaces.UniversalDendriteSubcontinua
+public import TopologyByExample.Spaces.UniversalDendriteUniversality
 public import TopologyByExample.Spaces.VanDouwenCompact
 public import TopologyByExample.Spaces.VanDouwenFrechet
 public import TopologyByExample.Spaces.VanDouwenProperties
@@ -426,6 +467,8 @@ public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlternatingReciprocals
+public import TopologyByExample.Theorems.ArcAttachmentMaps
+public import TopologyByExample.Theorems.ArcAttachmentPorts
 public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
@@ -445,6 +488,7 @@ public import TopologyByExample.Theorems.ArcSubspaceTools
 public import TopologyByExample.Theorems.ArcTransfers
 public import TopologyByExample.Theorems.ArithmeticProgressionBiconnected
 public import TopologyByExample.Theorems.AvoidingFibreRecursion
+public import TopologyByExample.Theorems.BaireRealEmbedding
 public import TopologyByExample.Theorems.BernsteinMeagreReservoir
 public import TopologyByExample.Theorems.BernsteinRecursion
 public import TopologyByExample.Theorems.BiconnectedObstructions
@@ -461,6 +505,8 @@ public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
+public import TopologyByExample.Theorems.CantorAvoidance
+public import TopologyByExample.Theorems.CantorSupport
 public import TopologyByExample.Theorems.CardinalArithmeticCases
 public import TopologyByExample.Theorems.CardinalClosingOff
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
@@ -494,6 +540,7 @@ public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CocountablePointMetacompact
 public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
+public import TopologyByExample.Theorems.CoherentOpenUnion
 public import TopologyByExample.Theorems.CollapseClopens
 public import TopologyByExample.Theorems.CollapseDispersion
 public import TopologyByExample.Theorems.CollapseOnePoint
@@ -506,27 +553,39 @@ public import TopologyByExample.Theorems.CompactCharacter
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactLimits
+public import TopologyByExample.Theorems.CompactOpenFiniteAvoidance
+public import TopologyByExample.Theorems.CompactOpenRefinement
+public import TopologyByExample.Theorems.CompactPrefixes
+public import TopologyByExample.Theorems.CompactSequence
+public import TopologyByExample.Theorems.CompactSupportBounds
 public import TopologyByExample.Theorems.Compactness
 public import TopologyByExample.Theorems.CompactnessVariants
+public import TopologyByExample.Theorems.ComplementEscape
 public import TopologyByExample.Theorems.ComplementTopologyDispersion
 public import TopologyByExample.Theorems.CompleteLocallyConnected
 public import TopologyByExample.Theorems.CompletelyMetrizableUnion
 public import TopologyByExample.Theorems.Composants
 public import TopologyByExample.Theorems.CompressedMetricExamples
 public import TopologyByExample.Theorems.CompressedRealMetric
+public import TopologyByExample.Theorems.ConcentratedOperations
+public import TopologyByExample.Theorems.ConcentratedSelection
 public import TopologyByExample.Theorems.ConnectedCardinality
+public import TopologyByExample.Theorems.ConnectedClosedWedges
 public import TopologyByExample.Theorems.ConnectedPolygon
 public import TopologyByExample.Theorems.ConnectedPolygonLimit
 public import TopologyByExample.Theorems.ConnectedPolygonRefinement
 public import TopologyByExample.Theorems.Connectedness
 public import TopologyByExample.Theorems.ConnectednessExtremes
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
+public import TopologyByExample.Theorems.ContinuousSelections
 public import TopologyByExample.Theorems.ContinuumArcs
 public import TopologyByExample.Theorems.ContinuumwiseDenseSets
 public import TopologyByExample.Theorems.ConvexLocalArcs
 public import TopologyByExample.Theorems.CoordinateCardinalities
 public import TopologyByExample.Theorems.CountableChainCondition
+public import TopologyByExample.Theorems.CountableClopenEnvelopes
 public import TopologyByExample.Theorems.CountableClopenExtension
+public import TopologyByExample.Theorems.CountableClopenSeparation
 public import TopologyByExample.Theorems.CountableClosedMetacompactCover
 public import TopologyByExample.Theorems.CountableComplementExtensionBiconnected
 public import TopologyByExample.Theorems.CountableComplementMetacompact
@@ -544,6 +603,7 @@ public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CoveringDegree
+public import TopologyByExample.Theorems.CriticalSelection
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
@@ -554,23 +614,49 @@ public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.DendriteArcAttachments
+public import TopologyByExample.Theorems.DendriteArcs
+public import TopologyByExample.Theorems.DendriteBranchExtensions
+public import TopologyByExample.Theorems.DendriteFiniteBoundaries
+public import TopologyByExample.Theorems.DendriteFiniteTrees
+public import TopologyByExample.Theorems.DendriteGateAttachments
+public import TopologyByExample.Theorems.DendritePlanarity
+public import TopologyByExample.Theorems.DendritePlanePrefixes
+public import TopologyByExample.Theorems.DendritePrefixAttachments
+public import TopologyByExample.Theorems.DendritePrefixEmbeddings
+public import TopologyByExample.Theorems.DendritePrefixTrees
+public import TopologyByExample.Theorems.DendriteRetractions
+public import TopologyByExample.Theorems.DendriteTreeRepresentation
+public import TopologyByExample.Theorems.DendriteUniversality
 public import TopologyByExample.Theorems.Dendrites
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseGeneralPosition
+public import TopologyByExample.Theorems.DenseIntervalHomeomorphisms
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseSubspaces
 public import TopologyByExample.Theorems.DenseTraceBiconnected
 public import TopologyByExample.Theorems.Developments
+public import TopologyByExample.Theorems.DiamondEnumerations
+public import TopologyByExample.Theorems.DiamondLadders
 public import TopologyByExample.Theorems.Disconnectedness
+public import TopologyByExample.Theorems.DiscreteCompactExtension
+public import TopologyByExample.Theorems.DiscreteCompactExtensionComponents
+public import TopologyByExample.Theorems.DiscreteCompactExtensionHeight
+public import TopologyByExample.Theorems.DiscreteCompactExtensionHeightPreservation
+public import TopologyByExample.Theorems.DiscreteCompactExtensionPreservation
+public import TopologyByExample.Theorems.DiscreteCompactExtensionTopology
 public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DiscreteFamilies
+public import TopologyByExample.Theorems.DiscreteFiniteGroups
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DiscreteOpenPartition
 public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.DispersionT0
+public import TopologyByExample.Theorems.DominatingScale
 public import TopologyByExample.Theorems.DoubleJones
 public import TopologyByExample.Theorems.DoubleJonesMetacompact
 public import TopologyByExample.Theorems.DoubleJonesProperties
@@ -583,6 +669,7 @@ public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EqualCardinalExample
 public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
@@ -594,7 +681,9 @@ public import TopologyByExample.Theorems.ExtremallyDisconnectedDense
 public import TopologyByExample.Theorems.FanCardinality
 public import TopologyByExample.Theorems.FilterAttachment
 public import TopologyByExample.Theorems.FinalTopologyArcs
+public import TopologyByExample.Theorems.FiniteArcCovers
 public import TopologyByExample.Theorems.FiniteFibreDisconnected
+public import TopologyByExample.Theorems.FinitePowerSelection
 public import TopologyByExample.Theorems.FiniteSupportKernel
 public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
@@ -603,6 +692,8 @@ public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
+public import TopologyByExample.Theorems.GammaImplications
+public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
 public import TopologyByExample.Theorems.GridProperties
@@ -626,6 +717,7 @@ public import TopologyByExample.Theorems.IndependentLinkedMatrix
 public import TopologyByExample.Theorems.Indiscrete
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.IndiscreteFactorArcs
+public import TopologyByExample.Theorems.InfiniteComponentBoundaryOrder
 public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IntervalPathExtension
@@ -654,7 +746,10 @@ public import TopologyByExample.Theorems.LocallyFiniteMap
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.LuzinCH
+public import TopologyByExample.Theorems.LuzinGeneric
+public import TopologyByExample.Theorems.LuzinGenericRecursion
 public import TopologyByExample.Theorems.LuzinIntegerPower
+public import TopologyByExample.Theorems.LuzinRealSubsets
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.LuzinSpecial
 public import TopologyByExample.Theorems.MADDiagonal
@@ -668,11 +763,14 @@ public import TopologyByExample.Theorems.MADSlicing
 public import TopologyByExample.Theorems.MADSplitting
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
+public import TopologyByExample.Theorems.MarkedDendriteArcs
+public import TopologyByExample.Theorems.MarkedDendriteExtensions
 public import TopologyByExample.Theorems.MathiasAnalytic
 public import TopologyByExample.Theorems.MathiasCones
 public import TopologyByExample.Theorems.MathiasDecision
 public import TopologyByExample.Theorems.MathiasEnvelope
 public import TopologyByExample.Theorems.MathiasSigma
+public import TopologyByExample.Theorems.MengerNotHurewicz
 public import TopologyByExample.Theorems.Metacompactness
 public import TopologyByExample.Theorems.MetricBanachEmbedding
 public import TopologyByExample.Theorems.MetricCrookedChains
@@ -680,6 +778,7 @@ public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
+public import TopologyByExample.Theorems.MonotoneImages
 public import TopologyByExample.Theorems.MonotoneInverseLimits
 public import TopologyByExample.Theorems.MonotoneMapsAndLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
@@ -697,6 +796,9 @@ public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OKPoints
 public import TopologyByExample.Theorems.OKUltrafilters
 public import TopologyByExample.Theorems.OmegaBounded
+public import TopologyByExample.Theorems.OmegaEnumeration
+public import TopologyByExample.Theorems.OmegaRothberger
+public import TopologyByExample.Theorems.OmegaSmallSelection
 public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
@@ -714,10 +816,12 @@ public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrdinalBlocks
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
 public import TopologyByExample.Theorems.OrdinalEndpoints
 public import TopologyByExample.Theorems.OrdinalFamilyInterior
+public import TopologyByExample.Theorems.OrdinalLadderDiscrete
 public import TopologyByExample.Theorems.OrdinalOpenRefinement
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OrdinalSquareCorner
@@ -748,6 +852,7 @@ public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneChainCharts
 public import TopologyByExample.Theorems.PlaneChains
 public import TopologyByExample.Theorems.PlaneClosedCover
+public import TopologyByExample.Theorems.PlaneLineExtensions
 public import TopologyByExample.Theorems.PlaneRectangle
 public import TopologyByExample.Theorems.PlaneSeparation
 public import TopologyByExample.Theorems.PlankDiscreteEdges
@@ -763,6 +868,7 @@ public import TopologyByExample.Theorems.ProdLex
 public import TopologyByExample.Theorems.ProductRealBaire
 public import TopologyByExample.Theorems.PseudocompactCovers
 public import TopologyByExample.Theorems.PseudocompactProduct
+public import TopologyByExample.Theorems.PunctureComponents
 public import TopologyByExample.Theorems.PunctureTransfers
 public import TopologyByExample.Theorems.RadialCountablyMetacompact
 public import TopologyByExample.Theorems.RadialMetricArcs
@@ -788,9 +894,25 @@ public import TopologyByExample.Theorems.RightOrderLeftRay
 public import TopologyByExample.Theorems.RightOrderSourceRepresentatives
 public import TopologyByExample.Theorems.RightOrderTopologies
 public import TopologyByExample.Theorems.RightRayArcs
+public import TopologyByExample.Theorems.ScaleCardinality
+public import TopologyByExample.Theorems.ScaleCodes
+public import TopologyByExample.Theorems.ScaleFinitePowerImages
+public import TopologyByExample.Theorems.ScaleHurewicz
+public import TopologyByExample.Theorems.ScaleImageControl
+public import TopologyByExample.Theorems.ScaleNonSigmaCompact
+public import TopologyByExample.Theorems.ScaleRealExamples
+public import TopologyByExample.Theorems.ScaleTails
 public import TopologyByExample.Theorems.ScatteredMetricGDelta
 public import TopologyByExample.Theorems.ScatteredZeroDimensional
 public import TopologyByExample.Theorems.SecondCountable
+public import TopologyByExample.Theorems.SelectionBasic
+public import TopologyByExample.Theorems.SelectionCardinalResults
+public import TopologyByExample.Theorems.SelectionCovers
+public import TopologyByExample.Theorems.SelectionDiagram
+public import TopologyByExample.Theorems.SelectionImages
+public import TopologyByExample.Theorems.SelectionPrinciples
+public import TopologyByExample.Theorems.SelectionSequences
+public import TopologyByExample.Theorems.SelectionTransfers
 public import TopologyByExample.Theorems.SelectiveDiagonal
 public import TopologyByExample.Theorems.SelectivePoints
 public import TopologyByExample.Theorems.SelectiveUltrafilters
@@ -821,7 +943,10 @@ public import TopologyByExample.Theorems.SineResolution
 public import TopologyByExample.Theorems.SineResolutionAtomic
 public import TopologyByExample.Theorems.SineResolutionCovers
 public import TopologyByExample.Theorems.SineResolutionSelectedSets
+public import TopologyByExample.Theorems.SinglePointBoundaries
 public import TopologyByExample.Theorems.SmallClasses
+public import TopologyByExample.Theorems.SmallFiberEmbeddings
+public import TopologyByExample.Theorems.SmallSelection
 public import TopologyByExample.Theorems.SorgenfreyBoxes
 public import TopologyByExample.Theorems.SorgenfreyMixedInterior
 public import TopologyByExample.Theorems.SorgenfreyPerfectPlane
@@ -830,6 +955,9 @@ public import TopologyByExample.Theorems.SorgenfreyResidual
 public import TopologyByExample.Theorems.SpecialPoints
 public import TopologyByExample.Theorems.SpecializationPairs
 public import TopologyByExample.Theorems.SpecializingArcEndpoints
+public import TopologyByExample.Theorems.SplitInverseSequenceDensity
+public import TopologyByExample.Theorems.SplitInverseSequences
+public import TopologyByExample.Theorems.SplittingNumber
 public import TopologyByExample.Theorems.SquareConeArcs
 public import TopologyByExample.Theorems.StoneCechButterflyCH
 public import TopologyByExample.Theorems.StoneCechButterflyRecursion
@@ -848,10 +976,13 @@ public import TopologyByExample.Theorems.StoneFactors
 public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.StoneMetricProducts
 public import TopologyByExample.Theorems.StonePower
+public import TopologyByExample.Theorems.StrictCardinalExample
 public import TopologyByExample.Theorems.Submetrizable
 public import TopologyByExample.Theorems.SuccessorCardinalStages
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
+public import TopologyByExample.Theorems.SupportEnumeration
+public import TopologyByExample.Theorems.TaggedCantor
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection
 public import TopologyByExample.Theorems.ThomasMetacompact
@@ -885,6 +1016,7 @@ public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
+public import TopologyByExample.Theorems.TwoPiecePunctures
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
@@ -898,6 +1030,7 @@ public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeakPPoints
 public import TopologyByExample.Theorems.WeightConstructions
+public import TopologyByExample.Theorems.WellFoundedCoherentChoice
 public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
@@ -1670,6 +1803,9 @@ example : Prop :=
 -- continuum-power-aleph-one
 example : Prop :=
     2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum
+-- diamond
+example : Prop :=
+    TopologyByExample.OrdinalCombinatorics.Diamond
 -- power-continuum-at-least-aleph-omega
 example : Prop :=
     Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum
@@ -2296,6 +2432,8 @@ noncomputable example : TopologicalSpace TopologyByExample.FranklinRajagopalan :
 noncomputable example : TopologicalSpace (TopologyByExample.UltrafilterTopology (Filter.hyperfilter ℕ)) := inferInstance
 -- gao-space
 noncomputable example : TopologicalSpace TopologyByExample.Gao.Space := inferInstance
+-- generic-luzin-set
+noncomputable example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.GenericLuzinSpace := inferInstance
 -- gillman-jerison-lambda
 noncomputable example : TopologicalSpace TopologyByExample.GillmanJerisonLambda := inferInstance
 -- golomb-space
@@ -2428,6 +2566,8 @@ noncomputable example : TopologicalSpace TopologyByExample.Niemytzki := inferIns
 noncomputable example : TopologicalSpace TopologyByExample.NonUrysohn := inferInstance
 -- novak-space
 noncomputable example : TopologicalSpace TopologyByExample.NovakSpace.Carrier := inferInstance
+-- nyikos-diamond-dowker
+noncomputable example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) := inferInstance
 -- odd-even
 noncomputable example : TopologicalSpace (ℕ × WithTopology Bool ⊤) := inferInstance
 -- omega-one
@@ -2634,6 +2774,8 @@ noncomputable example : TopologicalSpace (TopologyByExample.VanDouwen.Space Topo
 noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := inferInstance
 -- warsaw-circle
 noncomputable example : TopologicalSpace TopologyByExample.WarsawCircle := inferInstance
+-- wazewski-universal-dendrite
+noncomputable example : TopologicalSpace TopologyByExample.UniversalDendriteConstruction.Space := inferInstance
 -- weak-hilbert-space
 noncomputable example : TopologicalSpace TopologyByExample.WeakHilbert.Space := inferInstance
 -- weak-p-point-deletion
@@ -5193,6 +5335,9 @@ example (X : Type u) [TopologicalSpace X] [BaireSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] [BaireSpace X] (h2 : ¬(¬ IsMeagre (Set.univ : Set X))) :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_baireSpace_of_isMeagre_univ (not_not.mp h2)
+-- basic-selection-implications: Implications between covering selections
+noncomputable example := @TopologyByExample.SelectionPrinciples.basic_selection_implications
+assert_standard_axioms TopologyByExample.SelectionPrinciples.basic_selection_implications
 -- biconnected-arc-connected-implies-subsingleton: Arc-connected biconnected spaces have at most one point
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [TopologyByExample.ArcConnectedSpace X] :
     Subsingleton X :=
@@ -5257,9 +5402,27 @@ assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- bounded-countable-sets-sequentially-compact-order: A first countable space with a linear order whose closed intervals are compact and whose countable sets are bounded is sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
 assert_standard_axioms TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
+-- bounding-dominating-splitting-numbers: The bounding, dominating and splitting numbers
+noncomputable example := @TopologyByExample.CardinalCharacteristics.bounding_dominating_splitting_bounds
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.bounding_dominating_splitting_bounds
 -- bounding-number-bounds: Bounds for the bounding number
 noncomputable example := @TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
 assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
+-- bounding-number-regular: Regularity of the bounding number
+noncomputable example := @TopologyByExample.CardinalCharacteristics.isRegular_boundingNumber
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.isRegular_boundingNumber
+-- bounding-scale-concentration: Concentration of a bounding scale
+noncomputable example := @TopologyByExample.ScaleSets.concentrated_withFiniteSupport
+assert_standard_axioms TopologyByExample.ScaleSets.concentrated_withFiniteSupport
+-- bounding-scale-hurewicz-powers: Finite powers of a bounding scale with finite sets
+noncomputable example := @TopologyByExample.ScaleSets.hurewicz_finite_power
+assert_standard_axioms TopologyByExample.ScaleSets.hurewicz_finite_power
+-- bounding-scales: Unbounded increasing scales
+noncomputable example := @TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_bounding_scale
+-- branching-dendrite-universality: A universality criterion for dendrites
+noncomputable example := @TopologyByExample.DendriteSpace.exists_embedding_into_branching
+assert_standard_axioms TopologyByExample.DendriteSpace.exists_embedding_into_branching
 -- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
 noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
 assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
@@ -5587,9 +5750,15 @@ assert_standard_axioms TopologyByExample.nhds_eq_comap_of_preimage_singleton
 -- compact-small-fibers-uniform-control: Uniform control from small fibres on a compact domain
 noncomputable example := @TopologyByExample.ArcLike.HasSmallFibers.exists_uniform_control
 assert_standard_axioms TopologyByExample.ArcLike.HasSmallFibers.exists_uniform_control
+-- compact-subsets-concentrated: Compact subsets of concentrated sets are countable
+noncomputable example := @TopologyByExample.ScaleSets.countable_compact_of_concentrated
+assert_standard_axioms TopologyByExample.ScaleSets.countable_compact_of_concentrated
 -- compact-subsets-inverse-limit-projections: Compact subsets of inverse limits are determined by projections
 noncomputable example := @TopologyByExample.SequentialInverseLimit.mem_compact_iff_projections
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.mem_compact_iff_projections
+-- compact-support-bounds: Compact families of infinite supports have bounded enumerations
+noncomputable example := @TopologyByExample.ScaleSets.exists_bound_of_compact_disjoint_finiteSupport
+assert_standard_axioms TopologyByExample.ScaleSets.exists_bound_of_compact_disjoint_finiteSupport
 -- compact-t2-component-quasi-component: In a compact Hausdorff space the component of a point is the intersection of the clopen sets containing it
 noncomputable example := @connectedComponent_eq_iInter_isClopen
 assert_standard_axioms connectedComponent_eq_iInter_isClopen
@@ -5601,6 +5770,9 @@ example (X : Type u) [TopologicalSpace X] [CompactSpace X] [T2Space X] :
 example (X : Type u) [TopologicalSpace X] [CompactSpace X] [TopologyByExample.UltraconnectedSpace X] :
     SeqCompactSpace X :=
     TopologyByExample.seqCompactSpace_of_compactSpace_of_ultraconnectedSpace
+-- complementary-enumeration-escape: Two complementary enumerations escaping a bound
+noncomputable example := @TopologyByExample.ScaleSets.exists_complement_escape
+assert_standard_axioms TopologyByExample.ScaleSets.exists_complement_escape
 -- complete-linearly-orderable-implies-compact: Completely linearly orderable spaces are compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : CompleteLinearOrder X, letI := o; OrderTopology X) :
     CompactSpace X :=
@@ -5648,6 +5820,9 @@ assert_standard_axioms TopologyByExample.dense_composant
 -- compressed-real-metric: An incomplete bounded metric with the usual real topology
 noncomputable example := @TopologyByExample.CompressedRealMetric.metric_spec
 assert_standard_axioms TopologyByExample.CompressedRealMetric.metric_spec
+-- concentrated-gamma-selection: Gamma selections from concentration
+noncomputable example := @TopologyByExample.ScaleSets.sOne_gamma_open_of_concentrated
+assert_standard_axioms TopologyByExample.ScaleSets.sOne_gamma_open_of_concentrated
 -- conditionally-complete-order-compact-intervals: Closed intervals of a conditionally complete linear order are compact
 noncomputable example := @ConditionallyCompleteLinearOrder.toCompactIccSpace
 assert_standard_axioms ConditionallyCompleteLinearOrder.toCompactIccSpace
@@ -5764,6 +5939,9 @@ assert_standard_axioms TopologyByExample.exists_countable_forall_mem_Ico
 -- countable-dense-interval-arc: A closed interval with a countable order-dense subset is an arc
 noncomputable example := @TopologyByExample.nonempty_homeomorph_Icc_of_countable_dense
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_Icc_of_countable_dense
+-- countable-dense-interval-matching: Matching countable dense subsets of an interval
+noncomputable example := @TopologyByExample.DendriteTheory.exists_interval_homeomorph_countable_dense
+assert_standard_axioms TopologyByExample.DendriteTheory.exists_interval_homeomorph_countable_dense
 -- countable-dense-intervals-first-countable: A linearly ordered space whose closed intervals have countable order-dense subsets is first countable
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_dense
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_dense
@@ -5994,6 +6172,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
+-- countable-rothberger: Countable spaces are Rothberger
+noncomputable example := @TopologyByExample.SelectionPrinciples.rothberger_of_countable
+assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_of_countable
 -- countable-slicing-of-mad-family: A countable labelling of a maximal almost-disjoint family
 noncomputable example := @TopologyByExample.MADSlicing.exists_globally_sliced_family
 assert_standard_axioms TopologyByExample.MADSlicing.exists_globally_sliced_family
@@ -6088,12 +6269,27 @@ assert_standard_axioms TopologyByExample.metacompactSpace_deleted_prod_of_isolat
 -- deleted-product-not-normal: A product with one point removed that is neither normal nor countably paracompact
 noncomputable example := @TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
 assert_standard_axioms TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
+-- dendrite-finite-boundary-neighborhoods: Finite-boundary neighbourhoods in dendrites
+noncomputable example := @TopologyByExample.DendriteTheory.exists_finite_boundary_neighborhood
+assert_standard_axioms TopologyByExample.DendriteTheory.exists_finite_boundary_neighborhood
+-- dendrite-finite-tree-inverse-limit: Dendrites as inverse limits of finite arc hulls
+noncomputable example := @TopologyByExample.DendriteTheory.exists_finiteTree_inverseLimit_homeomorph
+assert_standard_axioms TopologyByExample.DendriteTheory.exists_finiteTree_inverseLimit_homeomorph
+-- dendrite-first-point-map-continuous: Continuity of first-point retractions
+noncomputable example := @TopologyByExample.DendriteTheory.continuous_gateMap
+assert_standard_axioms TopologyByExample.DendriteTheory.continuous_gateMap
+-- dendrite-first-point-map-fibers: First-point retractions have connected fibres
+noncomputable example := @TopologyByExample.DendriteTheory.hasConnectedFibers_gateMap
+assert_standard_axioms TopologyByExample.DendriteTheory.hasConnectedFibers_gateMap
 -- dendrite-hereditary-unicoherence: Dendrites and hereditary unicoherence
 noncomputable example := @TopologyByExample.hereditarilyUnicoherentSpace_iff_noSimpleClosedCurve
 assert_standard_axioms TopologyByExample.hereditarilyUnicoherentSpace_iff_noSimpleClosedCurve
 -- dendrite-subcontinua: Subcontinua of dendrites
 noncomputable example := @TopologyByExample.DendriteSpace.subcontinuum
 assert_standard_axioms TopologyByExample.DendriteSpace.subcontinuum
+-- dendrites-plane-embedding: Every dendrite embeds in the plane
+noncomputable example := @TopologyByExample.DendriteSpace.exists_plane_embedding
+assert_standard_axioms TopologyByExample.DendriteSpace.exists_plane_embedding
 -- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
 noncomputable example := @ordered_connected_space
 assert_standard_axioms ordered_connected_space
@@ -6145,6 +6341,15 @@ assert_standard_axioms TopologyByExample.Development.exists_discrete_closed_refi
 -- diagonal-pseudo-intersection: A countable directed almost decreasing family of infinite subsets of ℕ has an infinite pseudo-intersection
 noncomputable example := @TopologyByExample.exists_infinite_forall_almostSubset
 assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
+-- diamond-delayed-strip-enumeration: A delayed enumeration of countable ordinal-strip subsets
+noncomputable example := @TopologyByExample.OrdinalCombinatorics.Diamond.stripEnumeration
+assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.stripEnumeration
+-- diamond-guessing-ladders: Diamond gives a whole-ladder guessing system
+noncomputable example := @TopologyByExample.OrdinalCombinatorics.Diamond.guessing_ladders
+assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.guessing_ladders
+-- diamond-implies-ch: Diamond implies the continuum hypothesis
+noncomputable example := @TopologyByExample.OrdinalCombinatorics.Diamond.continuum_hypothesis
+assert_standard_axioms TopologyByExample.OrdinalCombinatorics.Diamond.continuum_hypothesis
 -- discrete-compact-implies-finite: Compact discrete spaces are finite
 example (X : Type u) [TopologicalSpace X] [DiscreteTopology X] [CompactSpace X] :
     Finite X :=
@@ -6237,6 +6442,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.HasDispersionPoint 
 -- dispersion-point-totally-path-disconnected: A T₁ space that is totally disconnected after removing one point is totally path disconnected
 noncomputable example := @TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
 assert_standard_axioms TopologyByExample.totallyPathDisconnectedSpace_of_isTotallyDisconnected_compl
+-- dominating-scales: Dominating scales
+noncomputable example := @TopologyByExample.CardinalCharacteristics.exists_dominating_scale
+assert_standard_axioms TopologyByExample.CardinalCharacteristics.exists_dominating_scale
 -- dowker-product-characterization: Dowker's characterization of countable paracompactness
 noncomputable example := @TopologyByExample.countablyParacompactSpace_iff_normalSpace_prod_unitInterval
 assert_standard_axioms TopologyByExample.countablyParacompactSpace_iff_normalSpace_prod_unitInterval
@@ -6259,6 +6467,12 @@ example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X]
 example (X : Type u) [TopologicalSpace X] [ExtremallyDisconnected X] [T2Space X] :
     TotallySeparatedSpace X :=
     TopologyByExample.ExtremallyDisconnected.totallySeparatedSpace
+-- finite-arc-cover-puncture-components: Finite unions of arcs meet finitely many puncture components
+noncomputable example := @TopologyByExample.DendriteTheory.HasFiniteArcCover.finite_componentTrace_image
+assert_standard_axioms TopologyByExample.DendriteTheory.HasFiniteArcCover.finite_componentTrace_image
+-- finite-arc-hull-approximation: Finite arc hulls approximate a dendrite uniformly
+noncomputable example := @TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
+assert_standard_axioms TopologyByExample.DendriteTheory.exists_finiteTreeRetraction_close
 -- finite-complement-open-sets-obstruct-biconnectedness: Finite complements of open sets obstruct biconnectedness
 noncomputable example := @TopologyByExample.not_biconnected_of_finite_complements
 assert_standard_axioms TopologyByExample.not_biconnected_of_finite_complements
@@ -6354,6 +6568,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.FunctionallyHausdor
 -- g-delta-completely-metrizable: A G-delta subset of a completely metrizable space is completely metrizable
 noncomputable example := @IsGδ.isCompletelyMetrizableSpace
 assert_standard_axioms IsGδ.isCompletelyMetrizableSpace
+-- gamma-and-omega-covers: Gamma covers and omega covers
+noncomputable example := @TopologyByExample.SelectionPrinciples.IsGammaCover.isOmegaCover
+assert_standard_axioms TopologyByExample.SelectionPrinciples.IsGammaCover.isOmegaCover
+-- generic-luzin-rothberger-powers: Rothberger finite powers of the generic Luzin set
+noncomputable example := @TopologyByExample.GenericLuzinSpace.rothberger_finite_power
+assert_standard_axioms TopologyByExample.GenericLuzinSpace.rothberger_finite_power
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
@@ -6422,6 +6642,9 @@ assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyDeco
 -- hereditary-unicoherence-inverse-limits: Hereditary unicoherence of inverse limits
 noncomputable example := @TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
+-- hurewicz-finite-power-real-example: A nonsigma compact Hurewicz set in every finite power
+noncomputable example := @TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
+assert_standard_axioms TopologyByExample.ScaleSets.exists_real_hurewicz_finite_powers_not_sigmaCompact
 -- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
@@ -6542,6 +6765,9 @@ example (X : Type u) [TopologicalSpace X] [IndiscreteTopology X] [T0Space X] :
 -- infinite-compatible-binary-specifications: Infinitely many bounded finite binary specifications have a common extension
 noncomputable example := @TopologyByExample.BingExampleG.compatible_of_bounded
 assert_standard_axioms TopologyByExample.BingExampleG.compatible_of_bounded
+-- infinite-components-boundary-lower-bounds: Infinitely many components force unbounded finite boundary sizes
+noncomputable example := @TopologyByExample.DendriteTheory.infinite_components_unbounded_boundaries
+assert_standard_axioms TopologyByExample.DendriteTheory.infinite_components_unbounded_boundaries
 -- infinite-hausdorff-disjoint-open-sequence: Disjoint infinite open sets in an infinite Hausdorff space
 noncomputable example := @exists_seq_infinite_isOpen_pairwise_disjoint
 assert_standard_axioms exists_seq_infinite_isOpen_pairwise_disjoint
@@ -6554,6 +6780,9 @@ assert_standard_axioms TopologyByExample.ScatteredSpace.of_injective
 -- intersecting-arc-connected-subspaces: The union of two intersecting arc connected subspaces of a Hausdorff space is arc connected
 noncomputable example := @TopologyByExample.arcConnectedSpace_union
 assert_standard_axioms TopologyByExample.arcConnectedSpace_union
+-- interval-attachment-dendrites: Attaching an interval to a dendrite
+noncomputable example := @TopologyByExample.DendriteTheory.ArcAttachment.dendriteSpace
+assert_standard_axioms TopologyByExample.DendriteTheory.ArcAttachment.dendriteSpace
 -- interval-endpoints-countable: Only countably many points outside a set end an interval inside it
 noncomputable example := @TopologyByExample.countable_setOf_notMem_Ioo_subset_left
 assert_standard_axioms TopologyByExample.countable_setOf_notMem_Ioo_subset_left
@@ -6753,6 +6982,9 @@ assert_standard_axioms TopologyByExample.Mathias.analytic_or_coanalytic_homogene
 -- meagre-plane-continuum-intersections: A meagre plane set meeting every continuum
 noncomputable example := @TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
 assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.reservoir_properties
+-- menger-not-hurewicz-real-example: A Menger non-Hurewicz real set of size d
+noncomputable example := @TopologyByExample.ScaleSets.exists_real_menger_not_hurewicz_cardinal_d
+assert_standard_axioms TopologyByExample.ScaleSets.exists_real_menger_not_hurewicz_cardinal_d
 -- metacompact-countably-compact-implies-compact: Metacompact countably compact spaces are compact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.MetacompactSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
@@ -6833,6 +7065,9 @@ assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
 -- multiplying-a-point-preserves-local-arc-connectedness: Multiplying a point preserves local arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.locallyArcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.locallyArcConnectedSpace
+-- nested-dendrite-retractions: First-point retractions onto nested targets commute
+noncomputable example := @TopologyByExample.DendriteTheory.gateMap_comp_of_subset
+assert_standard_axioms TopologyByExample.DendriteTheory.gateMap_comp_of_subset
 -- nested-subcontinua-paths-constant: Nested subcontinua force paths to be constant
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
@@ -6886,10 +7121,16 @@ example (X : Type u) [TopologicalSpace X] [NormalSpace X] [R0Space X] :
 example (X : Type u) [TopologicalSpace X] [NormalSpace X] [TopologyByExample.StronglyConnectedSpace X] :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_normalSpace_of_stronglyConnectedSpace
+-- normality-countable-clopen-envelopes: Normality from countable clopen envelopes
+noncomputable example := @TopologyByExample.normalSpace_of_countable_clopen_envelopes
+assert_standard_axioms TopologyByExample.normalSpace_of_countable_clopen_envelopes
 -- omega-bounded-implies-countably-compact: ω-bounded spaces are countably compact
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Countable → IsCompact (closure s)) :
     CountablyCompactSpace X :=
     TopologyByExample.countablyCompactSpace_of_omegaBounded h1
+-- omega-selection-finite-powers: Omega selection and Rothberger finite powers
+noncomputable example := @TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
+assert_standard_axioms TopologyByExample.SelectionPrinciples.rothberger_finite_power_of_sOne_omega_omega
 -- one-non-isolated-point-scattered: A space in which every point but one is isolated is scattered
 noncomputable example := @TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
 assert_standard_axioms TopologyByExample.scatteredSpace_of_forall_ne_isOpen_singleton
@@ -8114,6 +8355,9 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompact
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [WeaklyLocallyCompactSpace X] :
     TopologyByExample.LocallyRelativelyCompactSpace X :=
     TopologyByExample.LocallyRelativelyCompactSpace.of_weaklyLocallyCompactSpace_of_regularSpace
+-- retained-stage-union-dense: Retained stages are dense in a split inverse limit
+noncomputable example := @TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
+assert_standard_axioms TopologyByExample.SequentialInverseLimit.dense_retainedStage_union
 -- retract-countably-metacompact: Retracts of countably metacompact spaces are countably metacompact
 noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_retract
 assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_retract
@@ -8192,6 +8436,15 @@ example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] [T0Space X
 -- second-factor-embeds-in-product: A space embeds in its product with a space as a vertical slice
 noncomputable example := @isEmbedding_prodMkRight
 assert_standard_axioms isEmbedding_prodMkRight
+-- selection-continuous-images: Continuous-image characterisations of Hurewicz and Menger spaces
+noncomputable example := @TopologyByExample.SelectionPrinciples.continuous_image_characterisations
+assert_standard_axioms TopologyByExample.SelectionPrinciples.continuous_image_characterisations
+-- selection-critical-cardinals: Eight critical cardinals for open-cover selections
+noncomputable example := @TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals
+assert_standard_axioms TopologyByExample.SelectionPrinciples.bounding_dominating_critical_cardinals
+-- selection-principles: Single, finite and finite-union selections
+noncomputable example := @TopologyByExample.SelectionPrinciples.SOne.sFinite
+assert_standard_axioms TopologyByExample.SelectionPrinciples.SOne.sFinite
 -- selective-ultrafilter-finite-partitions: Selectivity and finite partition properties
 noncomputable example := @TopologyByExample.UltrafilterProperties.isSelective_iff_finiteRamsey
 assert_standard_axioms TopologyByExample.UltrafilterProperties.isSelective_iff_finiteRamsey
@@ -8263,6 +8516,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.SequentiallyDiscret
 -- sierpinski-theorem: Sierpiński's theorem on countable partitions of continua
 noncomputable example := @IsPreconnected.subsingleton_setOf_inter_nonempty
 assert_standard_axioms IsPreconnected.subsingleton_setOf_inter_nonempty
+-- sigma-compact-hurewicz: Sigma compact spaces are Hurewicz
+noncomputable example := @TopologyByExample.SelectionPrinciples.hurewicz_of_sigmaCompact
+assert_standard_axioms TopologyByExample.SelectionPrinciples.hurewicz_of_sigmaCompact
 -- sigma-compact-implies-lindelof: σ-compact spaces are Lindelöf
 example (X : Type u) [TopologicalSpace X] [SigmaCompactSpace X] :
     LindelofSpace X :=
@@ -8296,6 +8552,12 @@ assert_standard_axioms TopologyByExample.SineInsertion.fiber_subset_of_crossing
 -- sine-resolution-path-obstruction: Paths cannot leave an inserted sine interval
 noncomputable example := @TopologyByExample.SineInsertion.projection_eq_of_joined
 assert_standard_axioms TopologyByExample.SineInsertion.projection_eq_of_joined
+-- small-cardinal-selection: Selection bounds for small spaces
+noncomputable example := @TopologyByExample.SelectionPrinciples.small_selection_bounds
+assert_standard_axioms TopologyByExample.SelectionPrinciples.small_selection_bounds
+-- small-fiber-embedding-criterion: Embeddings from small-fibre approximations
+noncomputable example := @TopologyByExample.SmallFiberEmbeddings.exists_embedding
+assert_standard_axioms TopologyByExample.SmallFiberEmbeddings.exists_embedding
 -- specializing-arc-endpoints: Specializing the endpoints of an arc
 noncomputable example := @TopologyByExample.arcJoined_of_specializing_endpoints
 assert_standard_axioms TopologyByExample.arcJoined_of_specializing_endpoints
@@ -13314,6 +13576,27 @@ example : T0Space TopologyByExample.Gao.Space :=
 -- gao-space: ultraconnected = true
 example : TopologyByExample.UltraconnectedSpace TopologyByExample.Gao.Space :=
     inferInstance
+-- generic-luzin-set: cardinality-c = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Cardinal.mk TopologyByExample.GenericLuzinSpace = Cardinal.continuum :=
+    TopologyByExample.GenericLuzinSpace.cardinalityContinuum required_pos_ch
+-- generic-luzin-set: completely-metrizable = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.GenericLuzinSpace) :=
+    TopologyByExample.GenericLuzinSpace.not_isCompletelyMetrizableSpace required_pos_ch
+-- generic-luzin-set: metrizable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : TopologicalSpace.MetrizableSpace TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.GenericLuzinSpace.metrizableSpace
+-- generic-luzin-set: second-category = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬ IsMeagre (Set.univ : Set TopologyByExample.GenericLuzinSpace) :=
+    TopologyByExample.GenericLuzinSpace.secondCategory required_pos_ch
+-- generic-luzin-set: second-countable = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : SecondCountableTopology TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.GenericLuzinSpace.secondCountableTopology
+-- generic-luzin-set: sigma-compact = false
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ¬(SigmaCompactSpace TopologyByExample.GenericLuzinSpace) :=
+    TopologyByExample.GenericLuzinSpace.not_sigmaCompactSpace required_pos_ch
+-- generic-luzin-set: zero-dimensional = true
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.GenericLuzinSpace.zeroDimensionalSpace required_pos_ch
 -- gillman-jerison-lambda: cardinality-c = false
 example : ¬(Cardinal.mk TopologyByExample.GillmanJerisonLambda = Cardinal.continuum) :=
     TopologyByExample.GillmanJerisonLambda.not_cardinalityContinuum
@@ -14885,6 +15168,33 @@ example : T2Space TopologyByExample.NovakSpace.Carrier :=
 -- novak-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.NovakSpace.Carrier) :=
     TopologyByExample.NovakSpace.not_weaklyLocallyCompactSpace
+-- nyikos-diamond-dowker: cardinality-c = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Cardinal.mk (TopologyByExample.NyikosDowker.Space required_pos_diamond) = Cardinal.continuum :=
+    by exact TopologyByExample.NyikosDowker.cardinal_space_continuum required_pos_diamond
+-- nyikos-diamond-dowker: completely-normal = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : CompletelyNormalSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: countably-metacompact = false
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ¬(TopologyByExample.CountablyMetacompactSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond)) :=
+    by exact TopologyByExample.NyikosDowker.physical_not_countablyMetacompactSpace _ _
+-- nyikos-diamond-dowker: first-countable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : FirstCountableTopology (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: scattered = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologyByExample.ScatteredSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: separable = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : TopologicalSpace.SeparableSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: t2 = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : T2Space (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: weakly-locally-compact = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : WeaklyLocallyCompactSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- nyikos-diamond-dowker: zero-dimensional = true
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : ZeroDimensionalSpace (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
 -- odd-even: countable = true
 example : Countable (ℕ × WithTopology Bool ⊤) :=
     inferInstance
@@ -16523,6 +16833,24 @@ example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.WarsawC
 -- warsaw-circle: locally-connected = false
 example : ¬(LocallyConnectedSpace TopologyByExample.WarsawCircle) :=
     TopologyByExample.WarsawCircle.not_locallyConnectedSpace
+-- wazewski-universal-dendrite: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.UniversalDendriteConstruction.arcConnectedSpace
+-- wazewski-universal-dendrite: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.UniversalDendriteConstruction.Space) :=
+    TopologyByExample.UniversalDendriteConstruction.not_biconnected
+-- wazewski-universal-dendrite: compact = true
+example : CompactSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    inferInstance
+-- wazewski-universal-dendrite: finite = false
+example : ¬(Finite TopologyByExample.UniversalDendriteConstruction.Space) :=
+    @Infinite.not_finite _ TopologyByExample.UniversalDendriteConstruction.infinite
+-- wazewski-universal-dendrite: locally-arc-connected = true
+example : TopologyByExample.LocallyArcConnectedSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    TopologyByExample.UniversalDendriteConstruction.locallyArcConnectedSpace
+-- wazewski-universal-dendrite: metrizable = true
+example : TopologicalSpace.MetrizableSpace TopologyByExample.UniversalDendriteConstruction.Space :=
+    inferInstance
 -- weak-hilbert-space: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace TopologyByExample.WeakHilbert.Space :=
     TopologyByExample.WeakHilbert.arcConnectedSpace
@@ -17639,6 +17967,15 @@ assert_standard_axioms TopologyByExample.Gao.label_eq_endpoints
 -- Result gao-space/noncontractibility: Noncontractibility
 noncomputable example := @TopologyByExample.Gao.not_contractibleSpace
 assert_standard_axioms TopologyByExample.Gao.not_contractibleSpace
+-- Result generic-luzin-set/compact-subsets: Compact subsets are countable
+noncomputable example := @TopologyByExample.GenericLuzinSpace.compact_countable
+assert_standard_axioms TopologyByExample.GenericLuzinSpace.compact_countable
+-- Result generic-luzin-set/construction: Generic Luzin construction
+noncomputable example := @TopologyByExample.GenericLuzinSpace.isLuzinSet
+assert_standard_axioms TopologyByExample.GenericLuzinSpace.isLuzinSet
+-- Result generic-luzin-set/selection: Diagonal selection for open finite-subset covers
+noncomputable example := @TopologyByExample.GenericLuzinSpace.selection
+assert_standard_axioms TopologyByExample.GenericLuzinSpace.selection
 -- Result gillman-jerison-lambda/bounded-extension: Bounded extension from the naturals
 noncomputable example := @TopologyByExample.GillmanJerisonLambda.exists_natural_bounded_extension
 assert_standard_axioms TopologyByExample.GillmanJerisonLambda.exists_natural_bounded_extension
@@ -18080,6 +18417,30 @@ assert_standard_axioms TopologyByExample.NovakSpace.not_countablyCompactSpace_sq
 -- Result novak-space/square-not-pseudocompact: The square is not pseudocompact
 noncomputable example := @TopologyByExample.NovakSpace.not_pseudocompactSpace_square
 assert_standard_axioms TopologyByExample.NovakSpace.not_pseudocompactSpace_square
+-- Result nyikos-diamond-dowker/cardinality: The exact cardinality
+noncomputable example := @TopologyByExample.NyikosDowker.cardinal_space_continuum
+assert_standard_axioms TopologyByExample.NyikosDowker.cardinal_space_continuum
+-- Result nyikos-diamond-dowker/compact-clopen-bases: Compact clopen neighbourhoods and coherent stages
+noncomputable example := @TopologyByExample.NyikosDowker.compact_clopen_bases_and_stages
+assert_standard_axioms TopologyByExample.NyikosDowker.compact_clopen_bases_and_stages
+-- Result nyikos-diamond-dowker/countable-envelopes: Countable clopen envelopes
+noncomputable example := @TopologyByExample.NyikosDowker.normal_and_countable_envelopes
+assert_standard_axioms TopologyByExample.NyikosDowker.normal_and_countable_envelopes
+-- Result nyikos-diamond-dowker/finite-height-normality: Normality of finite-height subspaces
+noncomputable example := @TopologyByExample.NyikosDowker.height_normal_and_countable_envelopes
+assert_standard_axioms TopologyByExample.NyikosDowker.height_normal_and_countable_envelopes
+-- Result nyikos-diamond-dowker/hereditarily-separable: Hereditary separability
+noncomputable example := @TopologyByExample.NyikosDowker.physical_separableSpace_subspace
+assert_standard_axioms TopologyByExample.NyikosDowker.physical_separableSpace_subspace
+-- Result nyikos-diamond-dowker/interval-product: The product with the unit interval is not normal
+noncomputable example := @TopologyByExample.NyikosDowker.physical_not_normalSpace_prod_unitInterval
+assert_standard_axioms TopologyByExample.NyikosDowker.physical_not_normalSpace_prod_unitInterval
+-- Result nyikos-diamond-dowker/ladder-closure: Upper-right rectangles in closures
+noncomputable example := @TopologyByExample.NyikosDowker.ladder_and_uncountable_closures
+assert_standard_axioms TopologyByExample.NyikosDowker.ladder_and_uncountable_closures
+-- Result nyikos-diamond-dowker/locally-countable: Countable open neighbourhoods
+noncomputable example := @TopologyByExample.NyikosDowker.physical_exists_countable_open_nhds
+assert_standard_axioms TopologyByExample.NyikosDowker.physical_exists_countable_open_nhds
 -- Result odd-even/pairs: The partition topology of the pairs $\{2k, 2k + 1\}$
 noncomputable example := @TopologyByExample.nonempty_homeomorph_oddEvenTopology
 assert_standard_axioms TopologyByExample.nonempty_homeomorph_oddEvenTopology
@@ -18653,6 +19014,24 @@ assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.vaughan
 -- Result vaughan-space/countable-compact-neighbourhoods: Countable compact open neighbourhoods
 noncomputable example := @TopologyByExample.VaughanSpace.exists_countable_compact_open_nhds
 assert_standard_axioms TopologyByExample.VaughanSpace.exists_countable_compact_open_nhds
+-- Result wazewski-universal-dendrite/branch-point-order: Countably infinite neighbourhood order at branch points
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.branch_neighborhood_order
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.branch_neighborhood_order
+-- Result wazewski-universal-dendrite/branch-points: Exact branch-point characterization
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.branch_characterization
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.branch_characterization
+-- Result wazewski-universal-dendrite/branch-points-continuumwise-dense: Every nondegenerate subcontinuum contains a branch point
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.subcontinuum_contains_branch
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.subcontinuum_contains_branch
+-- Result wazewski-universal-dendrite/dendrite: The inverse limit is a dendrite
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.nondegenerate_dendrite
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.nondegenerate_dendrite
+-- Result wazewski-universal-dendrite/planar: A closed embedding in the plane
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.planar
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.planar
+-- Result wazewski-universal-dendrite/universal: Universality for dendrites
+noncomputable example := @TopologyByExample.UniversalDendriteConstruction.universal
+assert_standard_axioms TopologyByExample.UniversalDendriteConstruction.universal
 -- Result weak-hilbert-space/riesz-correspondence: The Riesz homeomorphism
 noncomputable example := @TopologyByExample.WeakHilbert.riesz
 assert_standard_axioms TopologyByExample.WeakHilbert.riesz
@@ -18929,6 +19308,12 @@ example : Nonempty TopologyByExample.Gao.Space :=
 -- Condition nontrivial of gao-space
 example : Nontrivial TopologyByExample.Gao.Space :=
     inferInstance
+-- Condition nonempty of generic-luzin-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nonempty TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.GenericLuzinSpace.nonempty required_pos_ch
+-- Condition nontrivial of generic-luzin-set
+example (required_pos_ch : Cardinal.continuum.{0} = Cardinal.aleph 1) : Nontrivial TopologyByExample.GenericLuzinSpace :=
+    TopologyByExample.GenericLuzinSpace.nontrivial required_pos_ch
 -- Condition nonempty of gillman-jerison-lambda
 example : Nonempty TopologyByExample.GillmanJerisonLambda :=
     inferInstance
@@ -19123,6 +19508,12 @@ example : Nonempty TopologyByExample.NonUrysohn :=
     ⟨TopologyByExample.NonUrysohn.pole false⟩
 -- Condition nonempty of novak-space
 example : Nonempty TopologyByExample.NovakSpace.Carrier :=
+    inferInstance
+-- Condition nonempty of nyikos-diamond-dowker
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nonempty (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
+    inferInstance
+-- Condition nontrivial of nyikos-diamond-dowker
+example (required_pos_diamond : TopologyByExample.OrdinalCombinatorics.Diamond) : Nontrivial (TopologyByExample.NyikosDowker.Space required_pos_diamond) :=
     inferInstance
 -- Condition nonempty of omega-one
 example : Nonempty TopologyByExample.OmegaOne :=
@@ -19378,6 +19769,12 @@ example : Nonempty TopologyByExample.VaughanSpace :=
     ⟨TopologyByExample.VaughanSpace.pt ⊥ 0⟩
 -- Condition nonempty of warsaw-circle
 example : Nonempty TopologyByExample.WarsawCircle :=
+    inferInstance
+-- Condition nonempty of wazewski-universal-dendrite
+example : Nonempty TopologyByExample.UniversalDendriteConstruction.Space :=
+    inferInstance
+-- Condition nontrivial of wazewski-universal-dendrite
+example : Nontrivial TopologyByExample.UniversalDendriteConstruction.Space :=
     inferInstance
 -- Condition nonempty of weak-hilbert-space
 example : Nonempty TopologyByExample.WeakHilbert.Space :=
