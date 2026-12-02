@@ -742,3 +742,37 @@
     Its coordinate bounds begin above the continuum, unlike the original finite-aleph
     bounds; the argument is applied here with those original bounds after proving
     its hypotheses directly.
+
+- id: van-mill-1986-puncture
+  kind: reference
+  authors: [Jan van Mill]
+  title: An easy proof that βℕ − ℕ − {p} is not normal
+  edition: null
+  year: 1986
+  publisher: Annales Mathematicae Silesianae 2 (14), 81–84
+  isbn: null
+  url: https://staff.fnwi.uva.nl/j.vanmill/papers/papers1986/easy.pdf
+  notes: >-
+    The complete scanned primary paper was checked visually. Page 82 cites
+    Rudin's CH P-point homogeneity theorem and uses it in the reduction to a
+    constructed P-point puncture. The lemma on pp. 81–82 and Example 1 on
+    pp. 82–83 supply the separate remaining steps of the general conditional
+    puncture nonnormality theorem.
+
+- id: bing-1951-metrization
+  kind: reference
+  authors: [R. H. Bing]
+  title: Metrization of topological spaces
+  edition: null
+  year: 1951
+  publisher: Canadian Journal of Mathematics
+  isbn: null
+  url: https://doi.org/10.4153/CJM-1951-022-3
+  notes: >-
+    Volume 3, pages 175–186. All twelve pages checked in the primary article.
+    Theorem 3, pp. 178–179, gives the sigma-discrete basis criterion;
+    Theorems 9–10, p. 182, give discrete refinements and the collectionwise-normal
+    Moore-space metrization theorem. Theorem 12, pp. 183–184, treats full normality
+    and collectionwise normality. Example H, pp. 185–186, uses all natural-valued
+    functions with globally high parity neighbourhoods; it is distinct from
+    the binary-valued Example G.

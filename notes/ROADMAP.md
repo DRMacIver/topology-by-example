@@ -1,6 +1,6 @@
 # Roadmap: current state and outstanding work
 
-Maintained 1 December 2026. Read this after `AGENTS.md`. The current scope,
+Maintained 2 December 2026. Read this after `AGENTS.md`. The current scope,
 priorities, dependency order and worker ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
@@ -24,11 +24,12 @@ Fresh canonical counts at that baseline:
 
 The tools are authoritative: `content check`, `remaining --all` and the shared
 study inventory. Historical counts in earlier notes belong to their checkpoints.
-The 28-property study is not yet a published seventh study. Its last compiled
-Lean certificate proves 396–1,077. The first execution-batch inventory found
-400 witnessed patterns with 109 canonical unresolved triples and 98
-source-assisted triples; that inventory has not triggered a new large certificate
-compilation. The review records the verification evidence. Missing witnesses are not automatically open problems.
+The 28-property study is not yet a published seventh study. Its fifth-batch
+Lean certificate proves **418–1,077**, with all witness rows, candidate
+coverage and classification checked. The shared inventory has 418 witnessed
+patterns, 95 canonical minimal unresolved triples and 94 source-assisted
+triples. The [batch review](unified-execution/batch-5/review.md) records the
+frozen evidence. Missing witnesses are not automatically open problems.
 
 ## One programme, one coordinator
 
@@ -75,6 +76,16 @@ records, with the same sixteen researched main-property questions. The single
 combined finishing gate passed, including all 727 tests and both site variants. Both CI workflows for the third checkpoint
 passed asynchronously. The active worker lanes now continue standard dendrite
 and arc-like constructions, CH puncture nonnormality, and Bing H/metrization.
+[Batch 5](unified-execution/batch-5/research.md) now integrates the uniform
+corkscrew cone, full standard dendrite and arc-like theory, CH P-point
+homogeneity, and Bing H/metrization: 272 spaces and 969 theorem records.
+Independent reviews and the combined 3,846-record preflight pass. The combined clean-library/lint gate and all 727 Python tests, including both
+site variants, passed. The shared study certificate also passed. S05, T10 and
+T11 are complete. The full Stone/Heath–Michael product package and universal
+CH puncture theorem have independently reviewed handbacks ready for batch 6.
+Active lanes now continue the arcless sine-insertion continuum, conditional
+Dowker variants, and shared order/cardinal theory. The full G programme,
+including the cofinality-spectrum route to p=t, retains its explicit prerequisites.
 The plan now selects those gates by changed inputs: the fast Python selector is
 `pytest -m 'not integration'`, full pytest already covers content/generators and
 strict/draft site builds, and unchanged Lean inputs reuse prior clean evidence.
@@ -83,10 +94,10 @@ After local verification and a push, resume the next ready parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further goal
 work; record pending status honestly and investigate failures as they appear.
 
-Unique unfinished work remains in `Wip/`: further continuum constructions, the
-current CH puncture and Bing metrization parcels, the uniform
-cone witness, four generic Luzin modules,
-and a historical countability helper. The refinement trio is now canonical. The staged
+Active work remains in `Wip/`: further continuum constructions, Dowker variants
+and cardinal foundations. The reviewed CH puncture and product-theory parcels
+await promotion. Four generic Luzin modules and a historical countability helper
+are retained for their later parcels. The refinement trio is now canonical. The staged
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
 ordinary Erdős and Novák must be extended for missing results, not recreated.
 

@@ -1490,3 +1490,48 @@ inclusion, real-function extension and identification with the Hewitt
 evaluation-closure model, together with disjoint open partition refinements.
 The generic real-ultrafilter and ordinal-refinement arguments are separate from
 the coordinate construction.
+
+`Theorems/HereditaryUnicoherence.lean`, `HereditarilyUnicoherentSubcontinua.lean`,
+`MonotoneMapsAndLimits.lean` and `MonotoneInverseLimits.lean` give connected
+preimages, subcontinuum local connectedness and inverse-limit preservation,
+including non-surjective bonds through their actual projection images.
+`SimpleClosedCurves.lean`, `ArcCircleGluing.lean`, `UniqueArcs.lean` and
+`Dendrites.lean` prove the standard no-circle characterization and the monotone
+inverse-limit theorem for dendrites, including the one-point case.
+
+`Theorems/UniformCone.lean` and its `Paths`, `Product`, `Metacompact` and
+`Category` companion modules construct the uniform-height cone and prove its
+path, compact-factor, covering and category facts. The general countably
+metacompact product theorem is in `CountablyMetacompactProducts.lean`.
+`Spaces/UniformCorkscrewCone.lean` specializes the construction to the existing
+Tychonoff corkscrew and proves its full profile.
+
+`Theorems/PointedClopenExtension.lean`, `PointedClopenCorrespondence.lean`,
+`PointedClopenBackAndForth.lean` and `PPointHomogeneity.lean` prove CH
+homogeneity of P-points through a pointed version of the existing clopen
+matching construction. Ordinary and pointed proofs share signature-preserving
+homeomorphism reconstruction and relation insertion. `ClosedClopenSeparation.lean`
+and `PPointClosedIntersection.lean` supply the closed-subspace separation and
+one-point-intersection lemmas for the continuing puncture construction.
+
+`Theorems/CollectionwiseNormal.lean`, `DiscreteOpenRefinements.lean` and
+`Developments.lean` provide arbitrary-index expansions and discrete closed
+refinements. `SigmaDiscreteBase.lean`, `SigmaLocallyFiniteNormal.lean`,
+`LocallyFiniteMap.lean`, `NagataSmirnov.lean` and `BingMetrization.lean` construct
+the metrics needed for both Bing criteria and Nagata–Smirnov sufficiency.
+`Spaces/BingHBasic.lean`, `BingHSeparation.lean`, `BingHCovers.lean`,
+`BingHProfile.lean`, `BingHObstructions.lean` and `BingExampleH.lean` give the
+full natural-valued Example H with globally high parity neighbourhoods.
+`RudinCollectionwiseExample.lean` reuses Rudin's space for the strict converse
+to the full-T4 implication.
+
+`Theorems/ArcLikeApproximation.lean`, `ArcLikeStages.lean`,
+`InverseApproximationMaps.lean`, `InverseApproximationLimit.lean` and
+`ArcLikeRepresentation.lean` construct interval inverse systems from fine
+surjections. `InverseLimitConjugacy.lean`, `ArcLikeOntoRepresentation.lean` and
+`ArcLikeCharacterization.lean` normalize the bonds to surjections and prove
+the full characterization. `ArcLikePlaneCharts.lean`, `ArcLikePlaneStages.lean`
+and `ArcLikePlanarity.lean` construct a closed planar embedding through a
+uniform limit of ambient-chart approximations. These results use the
+nondegenerate arc-like convention; the strict fibre-diameter condition is
+proved equivalent to the pairwise-distance formulation.

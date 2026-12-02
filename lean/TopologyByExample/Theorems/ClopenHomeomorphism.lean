@@ -52,11 +52,12 @@ theorem continuous_of_signature [ZeroDimensionalSpace Y]
   rw [he]
   exact (A i).isOpen
 
-/-- Equivalent finite clopen patterns, exhaustive on both sides, determine a homeomorphism. -/
-theorem SamePatterns.nonempty_homeomorph [CompactSpace X] [CompactSpace Y]
+/-- Exhaustive matching clopen patterns determine a homeomorphism preserving every signature. -/
+theorem SamePatterns.exists_homeomorph_signature [CompactSpace X] [CompactSpace Y]
     [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] [T2Space X] [T2Space Y]
     {A : ι → Clopens X} {B : ι → Clopens Y} (h : SamePatterns A B)
-    (hA : Function.Surjective A) (hB : Function.Surjective B) : Nonempty (X ≃ₜ Y) := by
+    (hA : Function.Surjective A) (hB : Function.Surjective B) :
+    ∃ e : X ≃ₜ Y, ∀ x, signature B (e x) = signature A x := by
   classical
   choose f hf using h.exists_signature
   have hi : Function.Injective f := by
@@ -69,6 +70,14 @@ theorem SamePatterns.nonempty_homeomorph [CompactSpace X] [CompactSpace Y]
     refine ⟨x, signature_injective hB ?_⟩
     exact (hf x).trans hx
   have hc : Continuous f := continuous_of_signature hB hf
-  exact ⟨(Equiv.ofBijective f ⟨hi, hs⟩).toHomeomorphOfContinuousClosed hc hc.isClosedMap⟩
+  exact ⟨(Equiv.ofBijective f ⟨hi, hs⟩).toHomeomorphOfContinuousClosed hc hc.isClosedMap, hf⟩
+
+/-- Equivalent finite clopen patterns, exhaustive on both sides, determine a homeomorphism. -/
+theorem SamePatterns.nonempty_homeomorph [CompactSpace X] [CompactSpace Y]
+    [ZeroDimensionalSpace X] [ZeroDimensionalSpace Y] [T2Space X] [T2Space Y]
+    {A : ι → Clopens X} {B : ι → Clopens Y} (h : SamePatterns A B)
+    (hA : Function.Surjective A) (hB : Function.Surjective B) : Nonempty (X ≃ₜ Y) := by
+  obtain ⟨e, _⟩ := h.exists_homeomorph_signature hA hB
+  exact ⟨e⟩
 
 end TopologyByExample.ClopenPatterns

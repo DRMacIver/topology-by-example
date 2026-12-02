@@ -33,8 +33,14 @@ public import TopologyByExample.Spaces.BingCardinality
 public import TopologyByExample.Spaces.BingCoverObstructions
 public import TopologyByExample.Spaces.BingCylinders
 public import TopologyByExample.Spaces.BingExampleG
+public import TopologyByExample.Spaces.BingExampleH
 public import TopologyByExample.Spaces.BingExtremal
 public import TopologyByExample.Spaces.BingFinalProperties
+public import TopologyByExample.Spaces.BingHBasic
+public import TopologyByExample.Spaces.BingHCovers
+public import TopologyByExample.Spaces.BingHObstructions
+public import TopologyByExample.Spaces.BingHProfile
+public import TopologyByExample.Spaces.BingHSeparation
 public import TopologyByExample.Spaces.BingPositiveCovers
 public import TopologyByExample.Spaces.BingSeparation
 public import TopologyByExample.Spaces.BoxRealBaire
@@ -337,6 +343,7 @@ public import TopologyByExample.Spaces.RudinCellRefinement
 public import TopologyByExample.Spaces.RudinChainLimit
 public import TopologyByExample.Spaces.RudinClosedSequence
 public import TopologyByExample.Spaces.RudinCofinalityTools
+public import TopologyByExample.Spaces.RudinCollectionwiseExample
 public import TopologyByExample.Spaces.RudinCollectionwiseNormal
 public import TopologyByExample.Spaces.RudinCone
 public import TopologyByExample.Spaces.RudinConeChain
@@ -396,6 +403,7 @@ public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
 public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffPlank
+public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WeakHilbert
@@ -408,10 +416,19 @@ public import TopologyByExample.Theorems.AlexandroffMetacompact
 public import TopologyByExample.Theorems.AlexandrovSpaces
 public import TopologyByExample.Theorems.AlmostDisjointFamily
 public import TopologyByExample.Theorems.AlternatingReciprocals
+public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
 public import TopologyByExample.Theorems.ArcJoining
+public import TopologyByExample.Theorems.ArcLikeApproximation
+public import TopologyByExample.Theorems.ArcLikeCharacterization
+public import TopologyByExample.Theorems.ArcLikeOntoRepresentation
+public import TopologyByExample.Theorems.ArcLikePlanarity
+public import TopologyByExample.Theorems.ArcLikePlaneCharts
+public import TopologyByExample.Theorems.ArcLikePlaneStages
+public import TopologyByExample.Theorems.ArcLikeRepresentation
+public import TopologyByExample.Theorems.ArcLikeStages
 public import TopologyByExample.Theorems.ArcPathTools
 public import TopologyByExample.Theorems.ArcScattered
 public import TopologyByExample.Theorems.ArcSubspaceTools
@@ -424,6 +441,7 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
@@ -443,6 +461,7 @@ public import TopologyByExample.Theorems.ClopenBackAndForth
 public import TopologyByExample.Theorems.ClopenCorrespondence
 public import TopologyByExample.Theorems.ClopenHomeomorphism
 public import TopologyByExample.Theorems.ClopenPatterns
+public import TopologyByExample.Theorems.ClosedClopenSeparation
 public import TopologyByExample.Theorems.ClosedCountablyCompactCover
 public import TopologyByExample.Theorems.ClosedDiscreteContinuum
 public import TopologyByExample.Theorems.ClosedDiscreteMetacompactExamples
@@ -455,6 +474,7 @@ public import TopologyByExample.Theorems.CocountableTopology
 public import TopologyByExample.Theorems.CofiniteTopology
 public import TopologyByExample.Theorems.CollapseDispersion
 public import TopologyByExample.Theorems.CollapseQuotient
+public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
@@ -495,6 +515,7 @@ public import TopologyByExample.Theorems.CountableT1Metacompact
 public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
+public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
@@ -505,16 +526,19 @@ public import TopologyByExample.Theorems.DeletedProduct
 public import TopologyByExample.Theorems.DeletedRadiusMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffCountablyMetacompact
 public import TopologyByExample.Theorems.DeletedTychonoffMetacompact
+public import TopologyByExample.Theorems.Dendrites
 public import TopologyByExample.Theorems.DenseCompleteGDelta
 public import TopologyByExample.Theorems.DenseGeneralPosition
 public import TopologyByExample.Theorems.DenseOpenRefinement
 public import TopologyByExample.Theorems.DensePointMetacompact
 public import TopologyByExample.Theorems.DenseSubspaces
 public import TopologyByExample.Theorems.DenseTraceBiconnected
+public import TopologyByExample.Theorems.Developments
 public import TopologyByExample.Theorems.Disconnectedness
 public import TopologyByExample.Theorems.DiscreteExtentExamples
 public import TopologyByExample.Theorems.DiscreteFamilies
 public import TopologyByExample.Theorems.DiscreteNaturalsPower
+public import TopologyByExample.Theorems.DiscreteOpenRefinements
 public import TopologyByExample.Theorems.DispersionCriteria
 public import TopologyByExample.Theorems.DispersionExamples
 public import TopologyByExample.Theorems.DispersionPoint
@@ -556,6 +580,8 @@ public import TopologyByExample.Theorems.HalfDiscArcs
 public import TopologyByExample.Theorems.HarmonicSequenceIllustrations
 public import TopologyByExample.Theorems.HausdorffPathImage
 public import TopologyByExample.Theorems.HereditarilyConnectedDispersion
+public import TopologyByExample.Theorems.HereditarilyUnicoherentSubcontinua
+public import TopologyByExample.Theorems.HereditaryUnicoherence
 public import TopologyByExample.Theorems.HewittRealcompactification
 public import TopologyByExample.Theorems.HilbertNormGraph
 public import TopologyByExample.Theorems.HomeomorphInvariance
@@ -570,6 +596,9 @@ public import TopologyByExample.Theorems.IndiscreteFactorArcs
 public import TopologyByExample.Theorems.InterlockingMetacompact
 public import TopologyByExample.Theorems.IntervalGaps
 public import TopologyByExample.Theorems.IntervalPathExtension
+public import TopologyByExample.Theorems.InverseApproximationLimit
+public import TopologyByExample.Theorems.InverseApproximationMaps
+public import TopologyByExample.Theorems.InverseLimitConjugacy
 public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
@@ -585,6 +614,7 @@ public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
 public import TopologyByExample.Theorems.LocallyConnectedPaths
 public import TopologyByExample.Theorems.LocallyConnectedZeroDimensional
+public import TopologyByExample.Theorems.LocallyFiniteMap
 public import TopologyByExample.Theorems.LongOrderArcs
 public import TopologyByExample.Theorems.LowerSetTopology
 public import TopologyByExample.Theorems.LuzinCH
@@ -605,8 +635,11 @@ public import TopologyByExample.Theorems.MetricOpenExtensionMetacompact
 public import TopologyByExample.Theorems.MetricSigmaBasis
 public import TopologyByExample.Theorems.MichaelProductDiscreteGraph
 public import TopologyByExample.Theorems.MichaelProductMetacompact
+public import TopologyByExample.Theorems.MonotoneInverseLimits
+public import TopologyByExample.Theorems.MonotoneMapsAndLimits
 public import TopologyByExample.Theorems.MultipleOriginArcs
 public import TopologyByExample.Theorems.MysiorMetacompact
+public import TopologyByExample.Theorems.NagataSmirnov
 public import TopologyByExample.Theorems.NaturalsPowerMetacompact
 public import TopologyByExample.Theorems.NestedSubcontinua
 public import TopologyByExample.Theorems.NormInfinityEmbedding
@@ -641,6 +674,8 @@ public import TopologyByExample.Theorems.OrdinalOpenRefinement
 public import TopologyByExample.Theorems.OrdinalRayArcs
 public import TopologyByExample.Theorems.OriginsMetacompact
 public import TopologyByExample.Theorems.OverlappingIntervalArcs
+public import TopologyByExample.Theorems.PPointClosedIntersection
+public import TopologyByExample.Theorems.PPointHomogeneity
 public import TopologyByExample.Theorems.PSpaces
 public import TopologyByExample.Theorems.PSpacesPermanence
 public import TopologyByExample.Theorems.Paracompactness
@@ -664,6 +699,9 @@ public import TopologyByExample.Theorems.PlaneSeparation
 public import TopologyByExample.Theorems.PlankDiscreteEdges
 public import TopologyByExample.Theorems.PlankNotNormal
 public import TopologyByExample.Theorems.PointAttachment
+public import TopologyByExample.Theorems.PointedClopenBackAndForth
+public import TopologyByExample.Theorems.PointedClopenCorrespondence
+public import TopologyByExample.Theorems.PointedClopenExtension
 public import TopologyByExample.Theorems.PointedIrrationalMetacompact
 public import TopologyByExample.Theorems.PositiveExtentExamples
 public import TopologyByExample.Theorems.PrimeIdealBiconnected
@@ -712,7 +750,10 @@ public import TopologyByExample.Theorems.SierpinskiContinuum
 public import TopologyByExample.Theorems.SigmaBasisProduct
 public import TopologyByExample.Theorems.SigmaCompactMetacompact
 public import TopologyByExample.Theorems.SigmaCompactZeroDimensional
+public import TopologyByExample.Theorems.SigmaDiscreteBase
 public import TopologyByExample.Theorems.SigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.SigmaLocallyFiniteNormal
+public import TopologyByExample.Theorems.SimpleClosedCurves
 public import TopologyByExample.Theorems.SimplifiedArensArcs
 public import TopologyByExample.Theorems.SineCurveArcs
 public import TopologyByExample.Theorems.SmallClasses
@@ -744,7 +785,13 @@ public import TopologyByExample.Theorems.TwinPoints
 public import TopologyByExample.Theorems.TwoOmegaSum
 public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
+public import TopologyByExample.Theorems.UniformCone
+public import TopologyByExample.Theorems.UniformConeCategory
+public import TopologyByExample.Theorems.UniformConeMetacompact
+public import TopologyByExample.Theorems.UniformConePaths
+public import TopologyByExample.Theorems.UniformConeProduct
 public import TopologyByExample.Theorems.UniformSmallPaths
+public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.UpperMetacompactness
 public import TopologyByExample.Theorems.UpperPlaneMetacompactExamples
 public import TopologyByExample.Theorems.WeakPPoints
@@ -1963,6 +2010,8 @@ noncomputable example : TopologicalSpace (ℕ → ℕ) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.BernsteinPlane.carrier := inferInstance
 -- bing-example-g
 noncomputable example : TopologicalSpace TopologyByExample.BingExampleG.Space := inferInstance
+-- bing-example-h
+noncomputable example : TopologicalSpace TopologyByExample.BingExampleH.Space := inferInstance
 -- bucket-handle
 noncomputable example : TopologicalSpace TopologyByExample.BucketHandle.Space := inferInstance
 -- butterfly-space
@@ -2465,6 +2514,8 @@ noncomputable example : TopologicalSpace TopologyByExample.TwoLimitSequence := i
 noncomputable example : TopologicalSpace TopologyByExample.TychonoffCorkscrew.Space := inferInstance
 -- tychonoff-plank
 noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := inferInstance
+-- uniform-corkscrew-cone
+noncomputable example : TopologicalSpace TopologyByExample.UniformConeCorkscrew.Space := inferInstance
 -- unit-interval
 noncomputable example : TopologicalSpace unitInterval := inferInstance
 -- vaughan-space
@@ -4980,6 +5031,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.AnticompactSpace X] [T1Space X] :
     TopologyByExample.SequentiallyDiscreteSpace X :=
     TopologyByExample.AnticompactSpace.sequentiallyDiscreteSpace
+-- approximate-interval-factorization: Approximate factorization through fine interval maps
+noncomputable example := @TopologyByExample.ArcLike.exists_approximate_interval_factor
+assert_standard_axioms TopologyByExample.ArcLike.exists_approximate_interval_factor
+-- approximate-inverse-limit-homeomorphism: Homeomorphisms from controlled approximate inverse sequences
+noncomputable example := @TopologyByExample.InverseApproximation.ApproximateSystem.homeomorph
+assert_standard_axioms TopologyByExample.InverseApproximation.ApproximateSystem.homeomorph
 -- arc-connected-implies-path-connected: Arc connected spaces are path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] :
     TopologyByExample.PathPreconnectedSpace X :=
@@ -4992,6 +5049,18 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.ArcConnectedSpace X] [TopologyByExample.ScatteredSpace X] :
     Subsingleton X :=
     TopologyByExample.subsingleton_of_arcConnectedSpace_of_scatteredSpace
+-- arc-like-condition-nondegenerate-continuum: Fine onto interval maps produce a nondegenerate continuum
+noncomputable example := @TopologyByExample.ArcLike.HasIntervalMaps.continuum
+assert_standard_axioms TopologyByExample.ArcLike.HasIntervalMaps.continuum
+-- arc-like-continua-planar: Arc-like continua are planar
+noncomputable example := @TopologyByExample.ArcLike.HasIntervalMaps.exists_plane_embedding
+assert_standard_axioms TopologyByExample.ArcLike.HasIntervalMaps.exists_plane_embedding
+-- arc-like-fiber-diameter: Equivalent small-fibre conditions for arc-likeness
+noncomputable example := @TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
+assert_standard_axioms TopologyByExample.ArcLike.hasIntervalMaps_iff_fiber_diameter
+-- arc-like-inverse-limit-characterization: Arc-like continua as inverse limits of arcs
+noncomputable example := @TopologyByExample.ArcLike.hasIntervalMaps_iff_onto_inverse_limit
+assert_standard_axioms TopologyByExample.ArcLike.hasIntervalMaps_iff_onto_inverse_limit
 -- baire-continuous-surjection: A space mapping onto a Baire space so that nonempty open sets contain preimages of nonempty open sets is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_of_surjective
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
@@ -5061,6 +5130,12 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
+-- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
+noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
+assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
+-- bing-sigma-discrete-metrization: Bing’s sigma-discrete basis criterion
+noncomputable example := @TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
+assert_standard_axioms TopologyByExample.metrizableSpace_iff_sigmaDiscreteBase
 -- bounded-closed-hausdorff-metric: Nonempty bounded closed subsets carry the Hausdorff metric
 noncomputable example := @TopologyByExample.BoundedClosedHausdorff.dist_formula
 assert_standard_axioms TopologyByExample.BoundedClosedHausdorff.dist_formula
@@ -5100,6 +5175,9 @@ assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_e
 -- ch-implies-tower-number-continuum: CH implies that the tower number equals continuum
 noncomputable example := @TopologyByExample.TowerCardinalityCases.of_ch
 assert_standard_axioms TopologyByExample.TowerCardinalityCases.of_ch
+-- ch-p-point-homogeneity: P-point homogeneity under CH
+noncomputable example := @TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
+assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_homeomorph_pPoints
 -- clopen-countable-shrinking-refinement: A countable shrinking cover on a clopen subset
 noncomputable example := @TopologyByExample.clopen_countable_shrinking_refinement
 assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement
@@ -5263,6 +5341,9 @@ assert_standard_axioms TopologyByExample.metacompactSpace_of_closed_image_of_poi
 -- closed-interval-subset-path-extension: Extending maps across interval gaps by small paths
 noncomputable example := @TopologyByExample.Peano.IntervalClosedSet.exists_continuous_extension
 assert_standard_axioms TopologyByExample.Peano.IntervalClosedSet.exists_continuous_extension
+-- closed-monotone-map-connected-preimages: Connected preimages under closed maps
+noncomputable example := @TopologyByExample.isPreconnected_preimage_of_connectedFibers
+assert_standard_axioms TopologyByExample.isPreconnected_preimage_of_connectedFibers
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
@@ -5296,6 +5377,15 @@ assert_standard_axioms TopologyByExample.Collapse.metrizable_collapse
 -- collapse-not-first-countable: Collapsing a set containing an infinite closed discrete set of non-interior points destroys first countability
 noncomputable example := @TopologyByExample.Collapse.not_firstCountableTopology
 assert_standard_axioms TopologyByExample.Collapse.not_firstCountableTopology
+-- collectionwise-normal-development-sigma-discrete-base: Sigma-discrete bases from collectionwise-normal developments
+noncomputable example := @TopologyByExample.sigmaDiscreteBase_of_development
+assert_standard_axioms TopologyByExample.sigmaDiscreteBase_of_development
+-- collectionwise-normal-discrete-open-expansions: Discrete open expansions in collectionwise-normal spaces
+noncomputable example := @TopologyByExample.CollectionwiseNormalSpace.discrete_open_expansion
+assert_standard_axioms TopologyByExample.CollectionwiseNormalSpace.discrete_open_expansion
+-- collectionwise-normal-not-fully-t4: Collectionwise normality does not imply full T₄
+noncomputable example := @TopologyByExample.RudinDowker.collectionwiseNormal_not_fullyT4
+assert_standard_axioms TopologyByExample.RudinDowker.collectionwiseNormal_not_fullyT4
 -- compact-clopen-union-separated: In a regular space, the union of a compact set and a clopen set can be separated from a disjoint closed set
 noncomputable example := @TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
 assert_standard_axioms TopologyByExample.separatedNhds_union_of_isCompact_of_isClopen
@@ -5346,6 +5436,9 @@ assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequ
 -- compact-preimage-point-neighbourhoods: Neighbourhoods of the only preimage of a point under a map from a compact space
 noncomputable example := @TopologyByExample.nhds_eq_comap_of_preimage_singleton
 assert_standard_axioms TopologyByExample.nhds_eq_comap_of_preimage_singleton
+-- compact-small-fibers-uniform-control: Uniform control from small fibres on a compact domain
+noncomputable example := @TopologyByExample.ArcLike.HasSmallFibers.exists_uniform_control
+assert_standard_axioms TopologyByExample.ArcLike.HasSmallFibers.exists_uniform_control
 -- compact-subsets-inverse-limit-projections: Compact subsets of inverse limits are determined by projections
 noncomputable example := @TopologyByExample.SequentialInverseLimit.mem_compact_iff_projections
 assert_standard_axioms TopologyByExample.SequentialInverseLimit.mem_compact_iff_projections
@@ -5812,6 +5905,9 @@ assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_countable_
 -- countably-metacompact-decreasing-closed-sets: Open supersets of decreasing closed sets in countably metacompact spaces
 noncomputable example := @TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
 assert_standard_axioms TopologyByExample.exists_open_supersets_of_countablyMetacompactSpace
+-- countably-metacompact-open-envelopes-converse: Countable metacompactness from open envelopes
+noncomputable example := @TopologyByExample.countablyMetacompactSpace_of_open_envelopes
+assert_standard_axioms TopologyByExample.countablyMetacompactSpace_of_open_envelopes
 -- countably-paracompact-decreasing-closed-sets: Decreasing closed sets with empty intersection in a countably paracompact space
 noncomputable example := @TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
 assert_standard_axioms TopologyByExample.CountablyParacompactSpace.exists_open_iInter_closure_eq_empty
@@ -5835,6 +5931,12 @@ assert_standard_axioms TopologyByExample.metacompactSpace_deleted_prod_of_isolat
 -- deleted-product-not-normal: A product with one point removed that is neither normal nor countably paracompact
 noncomputable example := @TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
 assert_standard_axioms TopologyByExample.not_normalSpace_and_not_countablyParacompactSpace_compl_singleton_prod
+-- dendrite-hereditary-unicoherence: Dendrites and hereditary unicoherence
+noncomputable example := @TopologyByExample.hereditarilyUnicoherentSpace_iff_noSimpleClosedCurve
+assert_standard_axioms TopologyByExample.hereditarilyUnicoherentSpace_iff_noSimpleClosedCurve
+-- dendrite-subcontinua: Subcontinua of dendrites
+noncomputable example := @TopologyByExample.DendriteSpace.subcontinuum
+assert_standard_axioms TopologyByExample.DendriteSpace.subcontinuum
 -- dense-complete-order-connected: A densely ordered conditionally complete linear order is connected
 noncomputable example := @ordered_connected_space
 assert_standard_axioms ordered_connected_space
@@ -5880,6 +5982,9 @@ assert_standard_axioms TopologyByExample.BernsteinMeagreReservoir.meagre_univ_of
 -- dense-traces-preserve-connected-open-intervals: Connected open intervals in refinements of the Euclidean topology
 noncomputable example := @TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
 assert_standard_axioms TopologyByExample.RealExtension.DenseTrace.isPreconnected_preimage_of_isOpen
+-- development-discrete-closed-refinements: Discrete closed refinements from a development
+noncomputable example := @TopologyByExample.Development.exists_discrete_closed_refinement
+assert_standard_axioms TopologyByExample.Development.exists_discrete_closed_refinement
 -- diagonal-pseudo-intersection: A countable directed almost decreasing family of infinite subsets of ℕ has an infinite pseudo-intersection
 noncomputable example := @TopologyByExample.exists_infinite_forall_almostSubset
 assert_standard_axioms TopologyByExample.exists_infinite_forall_almostSubset
@@ -6064,6 +6169,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X
 example (X : Type u) [TopologicalSpace X] (h1 : TopologyByExample.FullyT4Space X ∧ T1Space X) :
     T1Space X :=
     TopologyByExample.t1Space_of_fullyNormalSpace h1
+-- fully-t4-implies-collectionwise-normal: Full T₄ implies collectionwise normality
+noncomputable example := @TopologyByExample.FullyT4Space.disjoint_open_expansion
+assert_standard_axioms TopologyByExample.FullyT4Space.disjoint_open_expansion
 -- fully-t4-implies-countably-paracompact: Fully T₄ spaces are countably paracompact
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.FullyT4Space X] :
     TopologyByExample.CountablyParacompactSpace X :=
@@ -6142,6 +6250,12 @@ example (X : Type u) [TopologicalSpace X] [HereditarilyLindelofSpace X] [Topolog
 -- hereditarily-metacompact-topology-plus-one-open-subset: Making one subset of a hereditarily metacompact space open
 noncomputable example := @TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
 assert_standard_axioms TopologyByExample.metacompactSpace_inf_generateFrom_singleton_of_hereditary
+-- hereditarily-unicoherent-subcontinua-locally-connected: Local connectedness of hereditarily unicoherent subcontinua
+noncomputable example := @TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
+assert_standard_axioms TopologyByExample.HereditarilyUnicoherentSpace.locallyConnectedSpace_subtype
+-- hereditary-unicoherence-inverse-limits: Hereditary unicoherence of inverse limits
+noncomputable example := @TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
+assert_standard_axioms TopologyByExample.SequentialInverseLimit.hereditarilyUnicoherentSpace
 -- hyperconnected-completely-normal-implies-hereditarily-connected: Completely normal hyperconnected spaces are hereditarily connected
 example (X : Type u) [TopologicalSpace X] [PreirreducibleSpace X] [CompletelyNormalSpace X] :
     TopologyByExample.HereditarilyConnectedSpace X :=
@@ -6523,6 +6637,12 @@ assert_standard_axioms TopologyByExample.MisraE0.apply_apex_eq
 -- misra-sparse-limit-disconnected: Disconnectedness of the sparse Misra attachment limit
 noncomputable example := @TopologyByExample.MisraSparse.not_connectedSpace
 assert_standard_axioms TopologyByExample.MisraSparse.not_connectedSpace
+-- monotone-inverse-limit-dendrites: Monotone inverse limits of dendrites
+noncomputable example := @TopologyByExample.SequentialInverseLimit.dendriteSpace
+assert_standard_axioms TopologyByExample.SequentialInverseLimit.dendriteSpace
+-- monotone-inverse-limit-locally-connected: Local connectedness of monotone inverse limits
+noncomputable example := @TopologyByExample.SequentialInverseLimit.locallyConnectedSpace_of_monotone
+assert_standard_axioms TopologyByExample.SequentialInverseLimit.locallyConnectedSpace_of_monotone
 -- multiplying-a-point-in-a-subspace-of-the-line-obstructs-arcs: Multiplying a point in a space with a continuous injection into the line obstructs arc connectedness
 noncomputable example := @TopologyByExample.WithOrigins.not_arcConnectedSpace
 assert_standard_axioms TopologyByExample.WithOrigins.not_arcConnectedSpace
@@ -6532,6 +6652,12 @@ assert_standard_axioms TopologyByExample.WithOrigins.locallyArcConnectedSpace
 -- nested-subcontinua-paths-constant: Nested subcontinua force paths to be constant
 noncomputable example := @TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
 assert_standard_axioms TopologyByExample.HasNestedSubcontinua.totallyPathDisconnectedSpace
+-- no-circle-connected-sets-contain-arcs: Connected subsets contain their endpoint arcs
+noncomputable example := @TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
+assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.arc_subset_of_isPreconnected
+-- no-circle-unique-arcs: Uniqueness of arcs without simple closed curves
+noncomputable example := @TopologyByExample.NoSimpleClosedCurve.range_eq
+assert_standard_axioms TopologyByExample.NoSimpleClosedCurve.range_eq
 -- no-greatest-element-not-compact: A linearly ordered space without a greatest element is not compact
 noncomputable example := @TopologyByExample.not_compactSpace_of_noMaxOrder
 assert_standard_axioms TopologyByExample.not_compactSpace_of_noMaxOrder
@@ -7138,6 +7264,9 @@ example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
 example (X : Type u) [TopologicalSpace X] [PerfectlyNormalSpace X] :
     R0Space X :=
     TopologyByExample.r0Space_of_perfectlyNormalSpace
+-- plane-chart-interval-approximation: Approximation of interval maps by ambient plane charts
+noncomputable example := @TopologyByExample.ArcLike.exists_approximating_plane_chart
+assert_standard_axioms TopologyByExample.ArcLike.exists_approximating_plane_chart
 -- plane-dense-closed-sequence-not-countably-metacompact: Dense closed sequences obstruct countable metacompactness in plane topologies
 noncomputable example := @TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
 assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_plane_dense_closed_sets
@@ -7239,6 +7368,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((CountablyCompactSpace X) → (CompactSpace Y) → (CountablyCompactSpace (X × Y))) ∧ ((CompactSpace X) → (CountablyCompactSpace Y) → (CountablyCompactSpace (X × Y))) :=
     ⟨fun _ _ ↦ TopologyByExample.countablyCompactSpace_prod_of_compact_right, fun _ _ ↦ TopologyByExample.countablyCompactSpace_prod_of_compact_left⟩
+-- product-countably-metacompact-compact-factor: Countable metacompactness with a compact factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.CountablyMetacompactSpace X) → (CompactSpace Y) → (TopologyByExample.CountablyMetacompactSpace (X × Y))) ∧ ((CompactSpace X) → (TopologyByExample.CountablyMetacompactSpace Y) → (TopologyByExample.CountablyMetacompactSpace (X × Y))) :=
+    ⟨fun _ _ ↦ TopologyByExample.countablyMetacompactSpace_prod_compact, fun _ _ ↦ TopologyByExample.countablyMetacompactSpace_compact_prod⟩
 -- product-countably-metacompact-first-factor: A countably metacompact product has a countably metacompact first factor if the second is nonempty
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((TopologyByExample.CountablyMetacompactSpace (X × Y)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
@@ -7760,6 +7893,14 @@ example (X : Type u) [TopologicalSpace X] [RegularSpace X] [NormalSpace X] [Topo
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
     TopologyByExample.CountablyParacompactSpace X :=
     TopologyByExample.countablyParacompactSpace_of_regularSpace_of_sigmaLocallyFiniteBase
+-- regular-sigma-locally-finite-base-implies-normal: Regular spaces with sigma-locally finite bases are normal
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    NormalSpace X :=
+    TopologyByExample.normalSpace_of_sigmaLocallyFiniteBase
+-- regular-t0-sigma-locally-finite-base-implies-metrizable: Nagata–Smirnov metrization theorem
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T0Space X] [TopologyByExample.SigmaLocallyFiniteBase X] :
+    TopologicalSpace.MetrizableSpace X :=
+    TopologyByExample.metrizableSpace_of_sigmaLocallyFiniteBase
 -- regular-t2-second-countable-implies-metrizable: Regular Hausdorff second countable spaces are metrizable
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] [T2Space X] [SecondCountableTopology X] :
     TopologicalSpace.MetrizableSpace X :=
@@ -11412,6 +11553,33 @@ example : ¬(WeaklyLocallyCompactSpace TopologyByExample.BingExampleG.Space) :=
     TopologyByExample.BingExampleG.not_weaklyLocallyCompactSpace
 -- bing-example-g: zero-dimensional = true
 example : ZeroDimensionalSpace TopologyByExample.BingExampleG.Space :=
+    inferInstance
+-- bing-example-h: cardinality-at-most-2-to-c = false
+example : ¬(Cardinal.mk TopologyByExample.BingExampleH.Space ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.BingExampleH.not_cardinality_atMost
+-- bing-example-h: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.BingExampleH.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.BingExampleH.not_countableChainCondition
+-- bing-example-h: extremally-disconnected = false
+example : ¬(ExtremallyDisconnected TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingExampleH.not_extremallyDisconnected
+-- bing-example-h: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingExampleH.not_firstCountableTopology
+-- bing-example-h: fully-t4 = false
+example : ¬(TopologyByExample.FullyT4Space TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingExampleH.not_fullyT4Space
+-- bing-example-h: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.BingExampleH.Space) :=
+    TopologyByExample.BingExampleH.not_metacompactSpace
+-- bing-example-h: perfectly-normal = true
+example : PerfectlyNormalSpace TopologyByExample.BingExampleH.Space :=
+    inferInstance
+-- bing-example-h: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.BingExampleH.Space :=
+    inferInstance
+-- bing-example-h: zero-dimensional = true
+example : ZeroDimensionalSpace TopologyByExample.BingExampleH.Space :=
     inferInstance
 -- bucket-handle: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.BucketHandle.Space) :=
@@ -15966,6 +16134,48 @@ example : TopologyByExample.ScatteredSpace TopologyByExample.TychonoffCorkscrew.
 -- tychonoff-plank: completely-normal = false
 example : ¬(CompletelyNormalSpace (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0}))) :=
     TopologyByExample.TychonoffPlank.not_completelyNormalSpace
+-- uniform-corkscrew-cone: arc-connected = true
+example : TopologyByExample.ArcConnectedSpace TopologyByExample.UniformConeCorkscrew.Space :=
+    TopologyByExample.UniformConeCorkscrew.arcConnectedSpace
+-- uniform-corkscrew-cone: cardinality-c = true
+example : Cardinal.mk TopologyByExample.UniformConeCorkscrew.Space = Cardinal.continuum :=
+    TopologyByExample.UniformConeCorkscrew.cardinality
+-- uniform-corkscrew-cone: countable-chain-condition = false
+example : ¬(∀ S : Set (Set TopologyByExample.UniformConeCorkscrew.Space), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
+    TopologyByExample.UniformConeCorkscrew.not_countableChainCondition
+-- uniform-corkscrew-cone: countably-metacompact = true
+example : TopologyByExample.CountablyMetacompactSpace TopologyByExample.UniformConeCorkscrew.Space :=
+    TopologyByExample.UniformConeCorkscrew.countablyMetacompactSpace
+-- uniform-corkscrew-cone: countably-paracompact = false
+example : ¬(TopologyByExample.CountablyParacompactSpace TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_countablyParacompactSpace
+-- uniform-corkscrew-cone: first-countable = false
+example : ¬(FirstCountableTopology TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_firstCountableTopology
+-- uniform-corkscrew-cone: functionally-hausdorff = false
+example : ¬(TopologyByExample.FunctionallyHausdorffSpace TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_functionallyHausdorffSpace
+-- uniform-corkscrew-cone: locally-connected = false
+example : ¬(LocallyConnectedSpace TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_locallyConnectedSpace
+-- uniform-corkscrew-cone: metacompact = false
+example : ¬(TopologyByExample.MetacompactSpace TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_metacompactSpace
+-- uniform-corkscrew-cone: pseudocompact = true
+example : TopologyByExample.PseudocompactSpace TopologyByExample.UniformConeCorkscrew.Space :=
+    TopologyByExample.UniformConeCorkscrew.pseudocompactSpace
+-- uniform-corkscrew-cone: regular = true
+example : RegularSpace TopologyByExample.UniformConeCorkscrew.Space :=
+    inferInstance
+-- uniform-corkscrew-cone: second-category = true
+example : ¬ IsMeagre (Set.univ : Set TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_isMeagre_univ
+-- uniform-corkscrew-cone: strongly-connected = false
+example : ¬(TopologyByExample.StronglyConnectedSpace TopologyByExample.UniformConeCorkscrew.Space) :=
+    TopologyByExample.UniformConeCorkscrew.not_stronglyConnectedSpace
+-- uniform-corkscrew-cone: t2 = true
+example : T2Space TopologyByExample.UniformConeCorkscrew.Space :=
+    inferInstance
 -- unit-interval: arc-connected = true
 example : TopologyByExample.ArcConnectedSpace unitInterval :=
     TopologyByExample.arcConnectedSpace_unitInterval
@@ -16629,6 +16839,21 @@ assert_standard_axioms TopologyByExample.BernsteinPlane.not_completelyMetrizable
 -- Result bing-example-g/compatible-cylinders: Infinitely many assigned cylinders have a common point
 noncomputable example := @TopologyByExample.BingExampleG.infinite_cylinders
 assert_standard_axioms TopologyByExample.BingExampleG.infinite_cylinders
+-- Result bing-example-h/cardinality: Cardinality of Bing's Example H
+noncomputable example := @TopologyByExample.BingExampleH.cardinality
+assert_standard_axioms TopologyByExample.BingExampleH.cardinality
+-- Result bing-example-h/closed-discrete-cover: A countable closed discrete cover
+noncomputable example := @TopologyByExample.BingExampleH.closed_discrete_cover
+assert_standard_axioms TopologyByExample.BingExampleH.closed_discrete_cover
+-- Result bing-example-h/every-subset-gdelta: Every subset is a Gδ set
+noncomputable example := @TopologyByExample.BingExampleH.isGδ_set
+assert_standard_axioms TopologyByExample.BingExampleH.isGδ_set
+-- Result bing-example-h/infinite-spikes: Infinitely many assigned spikes have a common point
+noncomputable example := @TopologyByExample.BingExampleH.infinite_spikes
+assert_standard_axioms TopologyByExample.BingExampleH.infinite_spikes
+-- Result bing-example-h/not-collectionwise-normal: Failure of collectionwise normality
+noncomputable example := @TopologyByExample.BingExampleH.not_collectionwiseNormalSpace
+assert_standard_axioms TopologyByExample.BingExampleH.not_collectionwiseNormalSpace
 -- Result bucket-handle/indecomposable: Indecomposability
 noncomputable example := @TopologyByExample.BucketHandle.indecomposable
 assert_standard_axioms TopologyByExample.BucketHandle.indecomposable
@@ -18144,6 +18369,12 @@ example : Nonempty TopologyByExample.BingExampleG.Space :=
 -- Condition nontrivial of bing-example-g
 example : Nontrivial TopologyByExample.BingExampleG.Space :=
     inferInstance
+-- Condition nonempty of bing-example-h
+example : Nonempty TopologyByExample.BingExampleH.Space :=
+    inferInstance
+-- Condition nontrivial of bing-example-h
+example : Nontrivial TopologyByExample.BingExampleH.Space :=
+    inferInstance
 -- Condition nonempty of bucket-handle
 example : Nonempty TopologyByExample.BucketHandle.Space :=
     inferInstance
@@ -18765,6 +18996,12 @@ example : Nonempty (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omeg
 -- Condition nontrivial of tychonoff-plank
 example : Nontrivial (OnePoint TopologyByExample.OmegaOne × Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) :=
     by have : Nonempty (Set.Iio (Ordinal.omega0 + 1 : Ordinal.{0})) := ⟨⟨0, Ordinal.omega0_pos.trans TopologyByExample.OrdinalSpace.omega0_lt_omega0_add_one⟩⟩; infer_instance
+-- Condition nonempty of uniform-corkscrew-cone
+example : Nonempty TopologyByExample.UniformConeCorkscrew.Space :=
+    inferInstance
+-- Condition nontrivial of uniform-corkscrew-cone
+example : Nontrivial TopologyByExample.UniformConeCorkscrew.Space :=
+    inferInstance
 -- Condition nonempty of unit-interval
 example : Nonempty unitInterval :=
     inferInstance

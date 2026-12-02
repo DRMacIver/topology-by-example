@@ -128,8 +128,17 @@
       "name": "Bing's Example H",
       "source_evidence": "Bing (1951), Example H, pp. 185–186: normal, every closed set a Gδ, but not collectionwise normal. The construction retains the Hausdorff separation needed here.",
       "selection_notes": "Missing signature. Direct. Paracompact Hausdorff spaces are collectionwise normal, so H is not paracompact. Keep it distinct from Example G and Michael's subspace.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "content/spaces/bing-example-h/",
+        "lean/TopologyByExample/Spaces/BingExampleH.lean",
+        "notes/unified-execution/batch-5/bing-review.md",
+        "notes/unified-execution/batch-5/bing-source-audit.md",
+        "notes/unified-execution/batch-5/review.md"
+      ],
+      "current_owner": "C2",
+      "progress": "The actual full natural-valued Example H has all 57 main properties unconditionally, including normality, every subset G-delta and failure of collectionwise normality. Nine direct values and five construction results; exact cardinality is 2^(2^continuum). Fifteen-module focused canonical build/lint, all-57 generated worker assertions, and independent proof/prose/primary-source review pass. Combined fifth-batch clean build, lint and all 727 Python/site tests passed.",
+      "remaining_requirements": []
     },
     {
       "id": "S06",
@@ -775,15 +784,38 @@
       "id": "T10",
       "name": "Dendrites and arc-like continua.",
       "requirements": "Nadler, 10.36 and 12.19–12.20: monotone inverse limits of dendrites remain dendrites; arc-like continua have inverse-limit representations by arcs and are planar. Defer specialised predicates to secondary properties unless used in a study.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/Dendrites.lean",
+        "lean/TopologyByExample/Theorems/MonotoneInverseLimits.lean",
+        "lean/TopologyByExample/Theorems/ArcLikeCharacterization.lean",
+        "lean/TopologyByExample/Theorems/ArcLikePlanarity.lean",
+        "notes/unified-execution/batch-5/dendrite-review.md",
+        "notes/unified-execution/batch-5/arclike-review.md",
+        "notes/unified-execution/batch-5/review.md"
+      ],
+      "current_owner": "A3",
+      "progress": "The standard no-circle dendrite definition is proved equivalent to hereditary unicoherence for Peano continua; monotone inverse limits preserve it even with non-onto bonds. The arc-like system, onto normalization and homeomorphism are actually constructed, with the full converse and strict fibre-diameter equivalence. A uniform limit of ambient plane-chart approximations gives an actual closed planar embedding. Nondegenerate arc-like convention and singleton dendrite case match the checked source. Independent proof/prose/source review and worker assertions/lint pass; combined fifth-batch canonical clean build, lint and all 727 Python/site tests passed.",
+      "remaining_requirements": []
     },
     {
       "id": "T11",
       "name": "Metrization and collectionwise normality.",
       "requirements": "Bing (1951), Theorems 3, 10 and 12: σ-discrete-base metrization, collectionwise normal Moore-space metrization, and full normality implying collectionwise normality. Translate old “fully normal” terminology against the project's definition; it is not just ordinary normality.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "lean/TopologyByExample/Theorems/BingMetrization.lean",
+        "lean/TopologyByExample/Theorems/NagataSmirnov.lean",
+        "lean/TopologyByExample/Theorems/CollectionwiseNormal.lean",
+        "content/theorems/bing-sigma-discrete-metrization.md",
+        "content/theorems/bing-collectionwise-normal-moore-metrization.md",
+        "content/theorems/fully-t4-implies-collectionwise-normal.md",
+        "notes/unified-execution/batch-5/bing-review.md",
+        "notes/unified-execution/batch-5/review.md"
+      ],
+      "current_owner": "C2",
+      "progress": "Both full Bing metrization criteria and full-T4 implies collectionwise normality are proved with actual constructions. Arbitrary-index expansions, discrete development refinements and Nagata–Smirnov sufficiency are reusable theory; the strict converse reuses Rudin. Primary terminology is checked. Independent review, focused canonical build/lint and actual scratch assertions pass; combined fifth-batch clean build, lint and all 727 Python/site tests passed. T05 is not reopened.",
+      "remaining_requirements": []
     },
     {
       "id": "T12",

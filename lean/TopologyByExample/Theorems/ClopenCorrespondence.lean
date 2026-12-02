@@ -181,13 +181,15 @@ theorem Corresponds.iUnion {κ : Type*} [Nonempty κ]
   obtain ⟨j, hj⟩ := bound s hs
   exact hR j s hj
 
-/-- Countable correspondences extend to include any prescribed clopen on the left. -/
-theorem Corresponds.extend_left [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Space Y]
-    (hS : CountableSeparation Y) (hG : InfiniteGdeltaInterior Y)
-    {R : Set (Clopens X × Clopens Y)} (hR : Corresponds R) (hc : R.Countable)
-    (U : Clopens X) : ∃ V : Clopens Y, Corresponds (insert (U, V) R) := by
-  let := hc.to_subtype
-  obtain ⟨V, hV⟩ := exists_matching_clopen hS hG hR.samePatterns U
+/-- A matched cut extends the underlying clopen correspondence by one pair. -/
+theorem Corresponds.insert_of_matching {R : Set (Clopens X × Clopens Y)}
+    (hR : Corresponds R) {U : Clopens X} {V : Clopens Y}
+    (hV : ∀ s : Finset (R × Bool),
+      ((cell (fun i : R ↦ i.val.1) s ∩ (U : Set X)).Nonempty ↔
+        (cell (fun i : R ↦ i.val.2) s ∩ (V : Set Y)).Nonempty) ∧
+      ((cell (fun i : R ↦ i.val.1) s ∩ (U : Set X)ᶜ).Nonempty ↔
+        (cell (fun i : R ↦ i.val.2) s ∩ (V : Set Y)ᶜ).Nonempty)) :
+    Corresponds (insert (U, V) R) := by
   have hv := corresponds_range (hR.samePatterns.option hV)
   have he : (range fun i : Option R ↦
       ((append U (fun r : R ↦ r.val.1)) i,
@@ -199,7 +201,16 @@ theorem Corresponds.extend_left [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Spa
       funext i
       cases i <;> rfl
     rw [hf, Option.range_elim, Subtype.range_coe]
-  exact ⟨V, he ▸ hv⟩
+  exact he ▸ hv
+
+/-- Countable correspondences extend to include any prescribed clopen on the left. -/
+theorem Corresponds.extend_left [CompactSpace Y] [ZeroDimensionalSpace Y] [T1Space Y]
+    (hS : CountableSeparation Y) (hG : InfiniteGdeltaInterior Y)
+    {R : Set (Clopens X × Clopens Y)} (hR : Corresponds R) (hc : R.Countable)
+    (U : Clopens X) : ∃ V : Clopens Y, Corresponds (insert (U, V) R) := by
+  let := hc.to_subtype
+  obtain ⟨V, hV⟩ := exists_matching_clopen hS hG hR.samePatterns U
+  exact ⟨V, hR.insert_of_matching hV⟩
 
 /-- Swapping the sides of a correspondence preserves its invariant. -/
 theorem Corresponds.swap {R : Set (Clopens X × Clopens Y)} (hR : Corresponds R) :

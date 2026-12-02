@@ -1,6 +1,6 @@
 # Unified completion programme
 
-Status: executing in goal mode, 1 December 2026. This is the single execution plan
+Status: executing in goal mode, 2 December 2026. This is the single execution plan
 for the union of the three previous goals. The integration/review is complete;
 the owner has now authorized continuous execution through all three contracts.
 The [first batch](../notes/unified-execution/batch-1/research.md) dispatches A1, B1
@@ -34,9 +34,9 @@ There are three completion obligations, served by one mathematical library:
 
 All new spaces require the full 57-main-property profile, source identification,
 minimal direct facts, result pages and an independent mathematical exposition
-check. Keep all 15 existing open cells accurately described: seven box-product
-covering/normality questions, Novák normality, Duncan zero-dimensionality, and six
-Ellentuck/Franklin–Rajagopalan cells. Known but unformalised results remain proof
+check. Keep all sixteen existing open cells accurately described: seven box-product
+covering/normality questions, Novák normality, Duncan zero-dimensionality, six
+Ellentuck/Franklin–Rajagopalan cells and weak-P-point puncture normality. Known but unformalised results remain proof
 obligations. A search that found no answer does not establish independence.
 
 The wider π-Base-only import queue and new main-property columns are outside this
@@ -76,8 +76,8 @@ Reuse these interfaces before writing more foundations:
 | Hilbert coordinates and norm | Shared norm-graph API; both dimension-one theorems and the complete square homeomorphism | T14 complete; reuse these proofs |
 | Ultrafilter disjoint supports | `Theorems/StoneCechClosedCopies.lean`; Novák retains a compatibility wrapper | Further compactification/product results, not another support-selection proof |
 | Novák | Exact space, non-pseudocompact square, Novák–Terasaka pair and source account | S27/T06 complete; reuse the existing construction |
-| Complete local connectedness | Complete local-connectedness, path-to-arc, Hahn–Mazurkiewicz and interval-gap extension | T10 dendrite/arc-like representations and specialised continuum constructions |
-| Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers | Full arbitrary-uncountable-index Stone theorem and metric-product criterion |
+| Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization and planar embedding | T09/T10 complete; S23/S24 and Miller require their actual specialised constructions |
+| Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers; shared public cylinder membership | T07 arbitrary-index Stone and metric-product package compiled in C2 Wip; full review/integration and T12 remain |
 | Compactifications | General evaluation and zero-set models, Parovičenko characterization, Rudin realcompactification, selective and weak P-point constructions | Exact CH puncture nonnormality under B2; completed S26/S27/S28/S32/T06/T25 proofs are reused |
 | Cardinality | Ultrafilter counts, selectivity/Mathias, Rudin cardinality and consistency branches | T22 first-countable Lindelöf and Čech–Pospíšil bounds; later G packages |
 | Pseudo-arc | Canonical plane-chain construction, crooked refinements, prescribed endpoints and full profile | S11/book #130 complete; Miller still requires its different planar construction |
@@ -204,16 +204,52 @@ reviewed. T10, S23/S24 and Miller retain their full obligations. Miller's origin
 paper has been checked in full: its actual Cantor-strip continuum, Jordan-curve
 selection and CH recursion remain required. The pseudo-arc does not replace it.
 
-The coordinator also owns `Wip/F2UniformCone*`: the uniform-height cone over
-the existing Tychonoff corkscrew, targeting Urysohn/non-functionally-Hausdorff
-path and arc connected combinations in the frozen frontier. Its topology,
-closed base embedding, regularity transfer, continuous radial maps and path/arc
-connectedness, compact-factor covering transfer and pseudocompactness are compiled.
-All 57 main properties now settle, and independent proof/prose review plus
-focused assertions/lint pass. Its canonical promotion and shared inventory
-refresh are reserved for the next substantial batch before it is counted as a
-published study witness. It is distinct from A3's compact inverse limits and C1's
-Rudin carrier; no other lane should rebuild this construction.
+## Fifth integration batch
+
+[Batch 5](../notes/unified-execution/batch-5/research.md) integrates 47 handwritten
+modules, two new spaces and 29 additional theorem records. The canonical tree
+has 272 spaces and 969 theorem records, with all main cells accounted for and
+the same sixteen researched questions. Independent mathematical, prose and
+source reviews pass. The combined clean-library build, full lint and all 727 Python tests, including
+both site modes, passed. The shared certificate also passed; worker proofs
+continued during verification.
+
+S05 and T11 are complete: the actual full-function Bing H, all 57 properties,
+both Bing metrization criteria, arbitrary-index collectionwise-normal theory
+and the needed Nagata–Smirnov construction. T10 is complete: standard dendrites
+under non-onto monotone inverse limits, the actual onto interval inverse-limit
+characterization and the actual planar embedding of arc-like continua. The
+pointed Parovičenko package gives CH P-point homogeneity and closed-subspace
+helpers. The full arbitrary-point puncture theorem now has an independently
+reviewed handback ready for the next integration.
+
+The uniform-height cone over the canonical Tychonoff corkscrew is now canonical,
+with all 57 main properties and independently reviewed covering theory.
+Its countably-metacompact compact-factor results are reusable deduction rules.
+The shared 28-property inventory was refreshed once for this complete batch.
+Its checked certificate proves 418–1,077, with 95 canonical minimal unresolved
+triples in the inventory; the separate verification record pins all inputs.
+This does not itself register or complete the study. Remaining candidates
+still require mathematical work and researched questions, with conditional
+results kept distinct.
+
+Two repeated clopen matching proof blocks now have shared implementations,
+and Bing's repeated discrete-family reindexing proof is factored once. The
+product continuation uses the canonical finite-coordinate cylinder API with
+a public membership lemma instead of rebuilding that machinery. Promoted worker
+copies are archived with checked hashes after canonical verification. The final
+arc-like promotion passed through the combined clean gate directly, avoiding a redundant
+separate canonical build and lint immediately beforehand.
+
+The current substantial lanes are S23's actual sine-insertion continuum, then
+S24 and Miller; C3's conditional/small Dowker constructions; and G1's complete
+T21/T22 order-refinement and cardinal foundations. C3 exclusively owns the
+standard diamond and ladder interfaces for later reuse. The full B2 puncture
+and C2 arbitrary-index Stone/Heath–Michael product packages are independently
+reviewed and ready for the next integration. Perfectness in the latter concerns
+G-delta closed sets. Completed prerequisites remain available to all lanes.
+The independent, cardinal, forcing and selection packages retain their full
+scope, including T23. CI remains asynchronous and never blocks these lanes.
 
 ## Exhaustive literature allocation
 
@@ -226,7 +262,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S02 | MAD Ψ-space and full profile integrated | Complete |
 | S03 | Λ, compactification, extension and full profile integrated | Complete |
 | S04 | Printed sparse Misra limit and distinct connected all-pairs alternative integrated; source discrepancy retained | Complete |
-| S05 | Bing H: normal, closed sets Gδ, failure of collectionwise normality; full profile | C2 |
+| S05 | Actual full-function Bing H, all 57 properties and construction results; independent review passed | Complete; fifth-batch gate passed |
 | S06 | Stone–Čech remainder integrated | Complete |
 | S07 | Moore's ZFC L-space with actual construction | D; G supplies combinatorics |
 | S08 | Peng–Wu L-group and finite-power threshold family, including nonnormal/nonmetacompact next power | D; G supplies required interfaces |
@@ -265,8 +301,8 @@ assigns every S identifier and specifies what has actually been credited.
 | T07 | Credit concrete uncountable powers and cylinder/covering theory; prove full Stone arbitrary-index theorem, factor consequence and metric-product criterion | C2 |
 | T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit and surjective projections integrated | Complete; third-batch gate passed |
 | T09 | Full Hahn–Mazurkiewicz characterization and exact arc/open-subset local-arc specializations promoted and independently reviewed | Complete; batch 4 gate passed |
-| T10 | Monotone inverse limits of dendrites; arc-like inverse-limit representation and planarity | A3 |
-| T11 | All three Bing metrization/collectionwise-normality results; translate full normality correctly | C2 |
+| T10 | Full standard dendrite inverse limits, actual onto arc-like representation and planar embedding | Complete; fifth-batch gate passed |
+| T11 | Both Bing metrization criteria and full-T4 implication; actual Nagata–Smirnov metric construction | Complete; fifth-batch gate passed |
 | T12 | General finite-initial-product criterion and Sorgenfrey power: every closed set Gδ, without claiming perfectly normal | C2 |
 | T13 | Existing Ellentuck: meagre implies nowhere dense, Baire/Ramsey equivalence, analytic sets completely Ramsey | D; G supplies required interfaces |
 | T14 | Both dimension-one results and the complete-model square homeomorphism integrated | Complete |
@@ -393,18 +429,23 @@ factoring. Reuse requires matching statements, recipes, canonical input digests,
 generated source digests and Lean/Mathlib pin, with a recorded successful check.
 Keep source-assisted search evidence separate from canonical proof inputs.
 
-At a checkpoint the coordinator announces a freeze, stops assigning build work,
-waits for active targeted builds to finish, and freezes the reviewed input tree.
-Workers may continue independent research or write scratch notes, but do not
-mutate the integration tree during the gate. Resume implementation after recording
-results. A returning parcel after the freeze goes into the next batch.
+At a checkpoint the coordinator announces a canonical-input freeze and waits
+for active targeted builds before cleaning our shared library output. A shared
+build lock serializes that clean build/lint and worker endpoint builds. Workers
+may continue writing owned Wip proofs or research; after the clean gate releases
+the lock, focused Wip builds can resume while Python and standalone certificates
+finish. They must not mutate the frozen canonical tree. Do not hold the shared
+build lock throughout a standalone certificate compile: its outputs are isolated.
+A returning parcel after the freeze goes into the next batch.
 
-F1 also delivers a documented command such as `study_certificate_bundle.py
---verify` (a proposed interface, not an existing flag). It regenerates or checks
-freshness, compiles dependency modules before classification into a controlled
+F1 delivered `tools/study_certificate_bundle.py --verify`. It checks generated
+freshness, verifies dependency readiness and compiles the bundle's dependency
+modules before classification into a controlled
 output directory, rejects stale compiled artifacts, and records checked status
 against the generated source digests, canonical input digests and Lean/Mathlib
-pin. Reading a `generated-unchecked` manifest never establishes verification.
+pin. Its separate `verification.json` records checked status; the source manifest
+remains `generated-unchecked`. Reading that manifest alone never establishes
+verification.
 
 The coordinator tracks running process handles, log paths and results. Never
 start the same slow job again merely because it has not returned. Clean builds

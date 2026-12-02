@@ -34,10 +34,14 @@ for identical Lean inputs. Documentation-only changes do not trigger executable 
 Record commands, relevant input fingerprints, results and log locations. Rerun affected
 checks only when new changes, failures or unresolved concerns justify it. A short proof
 checkpoint does not trigger the full gates. Poll the existing
-job rather than starting another. Before a finishing gate, stop assigning build work,
-wait for active targeted builds, and freeze the reviewed integration inputs. Workers
-may continue independent research in scratch storage; resume implementation after
-the gate. Never clean a shared build directory while workers use it.
+job rather than starting another. Before a finishing gate, freeze the reviewed
+canonical inputs and wait for active targeted builds. A shared build lock excludes
+worker endpoint builds during the clean build and global lint. Workers may write
+owned Wip proofs and research while those run; their focused builds can resume
+after the clean gate releases the lock, while Python and isolated standalone
+certificates finish. Do not hold that lock through the whole certificate compile,
+and do not mutate frozen canonical inputs. Never clean shared output while a
+worker uses it. Returning parcels join the next integration batch.
 
 At promotion, remove superseded staging and Wip implementation copies and redirect live
 references to their canonical locations. Preserve research, source audits, hand-backs and

@@ -26,6 +26,10 @@ local instance indexDecidableEq : DecidableEq ι := Classical.decEq ι
 def cylinder (x : (ι → ℕ)) (F : Finset ι) :
     Set (ι → ℕ) := {y | ∀ i ∈ F, y i = x i}
 
+/-- Membership in a finite coordinate cylinder is coordinatewise agreement. -/
+theorem mem_cylinder_iff {x y : ι → ℕ} {F : Finset ι} :
+    y ∈ cylinder x F ↔ ∀ i ∈ F, y i = x i := Iff.rfl
+
 /-- Every cylinder contains its centre. -/
 theorem mem_cylinder (x : (ι → ℕ)) (F : Finset ι) :
     x ∈ cylinder x F := fun _ _ ↦ rfl
