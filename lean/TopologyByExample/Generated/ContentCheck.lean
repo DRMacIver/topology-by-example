@@ -871,6 +871,7 @@ public import TopologyByExample.Theorems.PathToArc
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.PathlessConeConnected
 public import TopologyByExample.Theorems.PathlessConeDowker
+public import TopologyByExample.Theorems.PathlessConeLocal
 public import TopologyByExample.Theorems.PathlessConeRegular
 public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
@@ -7795,6 +7796,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpa
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.PathPreconnectedSpace X] [TopologyByExample.HasDispersionPoint X] (h3 : ¬(LocallyPathConnectedSpace X)) :
     TopologyByExample.UltraconnectedSpace X :=
     TopologyByExample.ultraconnectedSpace_of_path_dispersion_not_locallyPathConnected h3
+-- pathless-cone-cardinality: A lexicographic cone over a space of at least continuum cardinality has the cardinality of the space
+noncomputable example := @TopologyByExample.PathlessCone.cardinal_eq_of_continuum_le
+assert_standard_axioms TopologyByExample.PathlessCone.cardinal_eq_of_continuum_le
 -- pathless-cone-completely-regular: Uniform cones with lexicographic height preserve complete regularity
 example (X : Type u) [TopologicalSpace X] [CompletelyRegularSpace X] :
     CompletelyRegularSpace (TopologyByExample.PathlessCone X) :=
@@ -7807,6 +7811,14 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.CountablyMetacompactSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.CountablyMetacompactSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.PathlessCone.countablyMetacompactSpace_of
+-- pathless-cone-first-countable-reflection: First countability of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((FirstCountableTopology (TopologyByExample.PathlessCone X)) → (FirstCountableTopology X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.firstCountableTopology_of
+-- pathless-cone-isolated-point-second-category: A lexicographic cone over a space with an isolated point is of second category
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.HasIsolatedPoint X) → (¬ IsMeagre (Set.univ : Set (TopologyByExample.PathlessCone X)))) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.not_isMeagre_univ_of_hasIsolatedPoint
 -- pathless-cone-locally-connected-reflection: Local connectedness of a lexicographic cone passes to its original space
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyConnectedSpace (TopologyByExample.PathlessCone X)) → (LocallyConnectedSpace X)) :=
@@ -7819,14 +7831,26 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((T2Space X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.PathlessCone X)) → False) :=
     fun h hb ↦ by let := h; exact TopologyByExample.PathlessCone.not_biconnectedSpace hb
+-- pathless-cone-not-countable-chain-condition: A lexicographic cone over a nonempty space fails the countable chain condition
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((∀ S : Set (Set (TopologyByExample.PathlessCone X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) → False) :=
+    TopologyByExample.PathlessCone.not_countableChainCondition
 -- pathless-cone-paths: Uniform cones with lexicographic height preserve total path disconnectedness
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.TotallyPathDisconnectedSpace X] :
     TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.PathlessCone X) :=
     inferInstance
+-- pathless-cone-pseudocompact-reflection: Pseudocompactness of a lexicographic cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PseudocompactSpace (TopologyByExample.PathlessCone X)) → (TopologyByExample.PseudocompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.pseudocompactSpace_of
 -- pathless-cone-t2: Uniform cones with lexicographic height preserve the Hausdorff property
 example (X : Type u) [TopologicalSpace X] [T2Space X] :
     T2Space (TopologyByExample.PathlessCone X) :=
     inferInstance
+-- pathless-cone-weakly-locally-compact-reflection: A weakly locally compact lexicographic cone has a compact original space
+example (X : Type u) [TopologicalSpace X] :
+    ((WeaklyLocallyCompactSpace (TopologyByExample.PathlessCone X)) → (CompactSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.PathlessCone.compactSpace_of_weaklyLocallyCompactSpace
 -- peano-continua-arc-connected: Peano continua are arc connected
 noncomputable example := @TopologyByExample.Peano.arcConnectedSpace
 assert_standard_axioms TopologyByExample.Peano.arcConnectedSpace
@@ -17553,6 +17577,18 @@ example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk Topolo
 -- Case 2 of left-ray-omega-one/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
 example : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.LeftRay < Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.OrdinalCardinalities.leftRay
+-- Case 1 of lexicographic-dowker-cone/cardinality-at-most-2-to-c: power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ 2 ^ Cardinal.continuum) :=
+    TopologyByExample.LexicographicDowkerCone.cardinalityAtMostPowerContinuum_of_alephOmega_le
+-- Case 2 of lexicographic-dowker-cone/cardinality-at-most-2-to-c: ~power-continuum-at-least-aleph-omega → cardinality-at-most-2-to-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ 2 ^ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone ≤ 2 ^ Cardinal.continuum)) :=
+    TopologyByExample.LexicographicDowkerCone.not_cardinalityAtMostPowerContinuum_of_not_alephOmega_le
+-- Case 1 of lexicographic-dowker-cone/cardinality-c: continuum-at-least-aleph-omega → cardinality-c = true
+example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum) :=
+    TopologyByExample.LexicographicDowkerCone.cardinalityContinuum_of_alephOmega_le
+-- Case 2 of lexicographic-dowker-cone/cardinality-c: ~continuum-at-least-aleph-omega → cardinality-c = false
+example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.LexicographicDowkerCone = Cardinal.continuum)) :=
+    TopologyByExample.LexicographicDowkerCone.not_cardinalityContinuum_of_not_alephOmega_le
 -- Case 1 of lexicographic-integer-omega-one/cardinality-c: continuum-power-aleph-one → cardinality-c = true
 example : (2 ^ (Cardinal.aleph 1 : Cardinal.{0}) = Cardinal.continuum) → (Cardinal.mk TopologyByExample.LexicographicIntegerOmegaOne = Cardinal.continuum) :=
     TopologyByExample.CardinalArithmeticCases.lexicographic_continuum
@@ -18531,6 +18567,9 @@ assert_standard_axioms TopologyByExample.LeftRay.tendsto_nhds_iff
 -- Result left-ray-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalities.leftRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.leftRay
+-- Result lexicographic-dowker-cone/cardinality: Same cardinality as Rudin’s space
+noncomputable example := @TopologyByExample.LexicographicDowkerCone.cardinality_eq
+assert_standard_axioms TopologyByExample.LexicographicDowkerCone.cardinality_eq
 -- Result lexicographic-integer-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
 assert_standard_axioms TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq

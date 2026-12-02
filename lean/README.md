@@ -1697,6 +1697,11 @@ reduce nonnormality to the ordinal product.
 companions construct the uniform cone with lexicographic Hilbert cube height,
 including the empty-base case. They prove separation, connectedness,
 pathlessness and reflection of local connectedness and covering properties.
+The `Local` companion proves that height fibres are closed copies of the base,
+reflects first countability, pseudocompactness and (to compactness of the base)
+weak local compactness, refutes the countable chain condition over a nonempty
+base, proves second category over a base with an isolated point, and computes
+the cardinality over a base of at least continuum size.
 `Spaces/LexicographicDowkerCone.lean` specializes it to Rudin’s space.
 
 `Spaces/SolomonTopology.lean` and its `Families`, `Maximality`, `ZeroDimension`
