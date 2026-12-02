@@ -101,6 +101,17 @@ are retained for their later parcels. The refinement trio is now canonical. The 
 CH generic Luzin set belongs with T26 selection-principle work. Canonical
 ordinary Erdős and Novák must be extended for missing results, not recreated.
 
+
+The [sixth batch](unified-execution/batch-6/research.md) promotes S23's actual
+arcless hereditarily decomposable continuum and completes T07, T12 and T27.
+It has 273 spaces, 987 theorem records and 15,545 Lean-backed main cells;
+the same sixteen researched questions remain. The independent mathematical
+and source reviews and canonical preflight pass. The combined clean Lean build, full lint and
+all 727 Python/site tests passed. The workers now continue S24/Miller,
+C3 Dowker constructions and G1 cardinal/order theory. The 418–1,077 certificate
+remains checked at the fifth checkpoint; batch 6 does not claim a refreshed
+classification or register the still-unfinished seventh study.
+
 ## Reference and historical records
 
 - [Literature requirements and credits](literature-integration/scope.json).

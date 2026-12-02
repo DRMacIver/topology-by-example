@@ -87,7 +87,8 @@
   name: Plane continua and related spaces
   spaces: [comb-space, topologists-sine-curve, closed-topologists-sine-curve,
            extended-topologists-sine-curve, warsaw-circle, infinite-broom, closed-infinite-broom,
-           hawaiian-earring, pseudo-arc, bucket-handle, dyadic-solenoid, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
+           hawaiian-earring, pseudo-arc, arcless-hereditarily-decomposable-continuum,
+           bucket-handle, dyadic-solenoid, knaster-kuratowski-fan, attached-dispersion-fan, punctured-knaster-kuratowski-fan, nested-rectangles,
            nested-angles, infinite-cage, wheel-detached-spokes, integer-broom, bernstein-connected-set]
 - id: counterexamples
   name: Other counterexamples

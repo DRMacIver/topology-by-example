@@ -76,9 +76,9 @@ Reuse these interfaces before writing more foundations:
 | Hilbert coordinates and norm | Shared norm-graph API; both dimension-one theorems and the complete square homeomorphism | T14 complete; reuse these proofs |
 | Ultrafilter disjoint supports | `Theorems/StoneCechClosedCopies.lean`; Novák retains a compatibility wrapper | Further compactification/product results, not another support-selection proof |
 | Novák | Exact space, non-pseudocompact square, Novák–Terasaka pair and source account | S27/T06 complete; reuse the existing construction |
-| Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization and planar embedding | T09/T10 complete; S23/S24 and Miller require their actual specialised constructions |
-| Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers; shared public cylinder membership | T07 arbitrary-index Stone and metric-product package compiled in C2 Wip; full review/integration and T12 remain |
-| Compactifications | General evaluation and zero-set models, Parovičenko characterization, Rudin realcompactification, selective and weak P-point constructions | Exact CH puncture nonnormality under B2; completed S26/S27/S28/S32/T06/T25 proofs are reused |
+| Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization, planar embedding and S23's arcless hereditarily decomposable continuum | T09/T10/S23 complete; S24 and Miller require their actual specialised constructions |
+| Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers; shared public cylinder membership | T07 and T12 fully promoted and independently reviewed; older special proofs reuse the generic results |
+| Compactifications | General evaluation and zero-set models, Parovičenko characterization, Rudin realcompactification, selective and weak P-point constructions | Exact CH puncture nonnormality promoted; completed compactification and remainder proofs are reused |
 | Cardinality | Ultrafilter counts, selectivity/Mathias, Rudin cardinality and consistency branches | T22 first-countable Lindelöf and Čech–Pospíšil bounds; later G packages |
 | Pseudo-arc | Canonical plane-chain construction, crooked refinements, prescribed endpoints and full profile | S11/book #130 complete; Miller still requires its different planar construction |
 
@@ -241,15 +241,30 @@ copies are archived with checked hashes after canonical verification. The final
 arc-like promotion passed through the combined clean gate directly, avoiding a redundant
 separate canonical build and lint immediately beforehand.
 
-The current substantial lanes are S23's actual sine-insertion continuum, then
-S24 and Miller; C3's conditional/small Dowker constructions; and G1's complete
+The current substantial lanes are S24's actual universal dendrite, then
+Miller; C3's conditional/small Dowker constructions; and G1's complete
 T21/T22 order-refinement and cardinal foundations. C3 exclusively owns the
 standard diamond and ladder interfaces for later reuse. The full B2 puncture
 and C2 arbitrary-index Stone/Heath–Michael product packages are independently
-reviewed and ready for the next integration. Perfectness in the latter concerns
+reviewed and promoted in batch 6 together with S23. Perfectness in the latter concerns
 G-delta closed sets. Completed prerequisites remain available to all lanes.
 The independent, cardinal, forcing and selection packages retain their full
 scope, including T23. CI remains asynchronous and never blocks these lanes.
+
+
+[Batch 6](../notes/unified-execution/batch-6/research.md) integrates 45 new
+handwritten modules, three existing-module refactorings, one space and eighteen
+theorem records. Its preflight has 273 spaces and 987 theorems, with 15,545
+Lean-backed main cells and the same sixteen researched questions. All 3,875
+reader records pass structural, prose and relative-link checks. The combined
+clean build/lint and all 727 Python/site tests passed. The historical checked
+study bound remains 418–1,077; no new certificate is claimed for changed inputs.
+The next programme retains the whole D/G construction and forcing scope and
+the actual 28-property research/publication obligation.
+The coordinator now owns D1: source-identify and enrich the existing Vaughan
+space for S33, then construct S10's basic ZFC van Douwen compact Fréchet space
+through an actual omega-sliceable MAD family. Its ownership is D1-prefixed Wip,
+`staging/theory/d1/` and its ignored notebook; the three worker lanes continue.
 
 ## Exhaustive literature allocation
 
@@ -280,7 +295,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S20 | Ordinary Erdős carrier, full profile and dimension one integrated | Complete |
 | S21 | Actual inverse limit, compact group, homogeneity, indecomposability and proper-subcontinuum arcs promoted and independently reviewed | Complete; batch 4 gate passed |
 | S22 | Actual tent-map inverse limit, indecomposability and proper-subcontinuum arcs promoted and independently reviewed | Complete; batch 4 gate passed |
-| S23 | One arcless hereditarily decomposable continuum | A3 |
+| S23 | Actual arcless hereditarily decomposable continuum, all 57 properties and independent review | Complete; sixth-batch gate passed |
 | S24 | Ważewski universal dendrite, branching and universality, not merely its grid profile | A3 |
 | S25 | Misra E₀ and Urysohn subspace integrated | Complete |
 | S26 | Exact deleted ordinal square, full profile and Stone–Čech compactification integrated | Complete |
@@ -289,7 +304,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S29 | Balogh and Kojman–Shelah Dowker variants with faithful cardinal conclusions | C3 |
 | S30 | Todorčević pair: hereditary finite-power properties, discrete product obstruction; no invented regularity | D; G supplies required interfaces |
 | S31 | Todorčević finite-power threshold for weakly separated sets, not replacement by discreteness | D; G supplies required interfaces |
-| S32 | ZFC weak-P-not-P existence and exact puncture, 56 proved properties and one researched normality question | Complete; conditional CH nonnormality continues under B2/T27 |
+| S32 | ZFC weak-P-not-P existence and exact puncture, 56 proved properties and one researched normality question | Complete; conditional CH nonnormality also promoted under T27 |
 | S33 | Source-identify Vaughan's omega-bounded nonnormal example against existing entries before adding anything; not the separable open question | D |
 | S34 | Todorčević compact ccc nonseparable continuum-sized construction | D; G supplies required interfaces |
 
@@ -298,12 +313,12 @@ assigns every S identifier and specifies what has actually been credited.
 | T01, T02, T03 | P-space permanence, collapse, separation and Lindelöf results integrated | Complete |
 | T04–T05 | Compact-factor pseudocompactness and realcompactness infrastructure integrated | Complete |
 | T06 | Compact-factor transfer, stronger square obstruction and exact pair integrated | Complete |
-| T07 | Credit concrete uncountable powers and cylinder/covering theory; prove full Stone arbitrary-index theorem, factor consequence and metric-product criterion | C2 |
+| T07 | Full Stone arbitrary-index theorem, factor consequence and metric-product criteria | Complete; sixth-batch gate passed |
 | T08 | General inverse-limit model, projections/cylinders, nonempty compact connected limit and surjective projections integrated | Complete; third-batch gate passed |
 | T09 | Full Hahn–Mazurkiewicz characterization and exact arc/open-subset local-arc specializations promoted and independently reviewed | Complete; batch 4 gate passed |
 | T10 | Full standard dendrite inverse limits, actual onto arc-like representation and planar embedding | Complete; fifth-batch gate passed |
 | T11 | Both Bing metrization criteria and full-T4 implication; actual Nagata–Smirnov metric construction | Complete; fifth-batch gate passed |
-| T12 | General finite-initial-product criterion and Sorgenfrey power: every closed set Gδ, without claiming perfectly normal | C2 |
+| T12 | General finite-initial-product criterion and all finite/countable Sorgenfrey powers have Gδ closed sets | Complete; sixth-batch gate passed |
 | T13 | Existing Ellentuck: meagre implies nowhere dense, Baire/Ramsey equivalence, analytic sets completely Ramsey | D; G supplies required interfaces |
 | T14 | Both dimension-one results and the complete-model square homeomorphism integrated | Complete |
 | T15 | Remainder structure and infinite closed copies of βℕ integrated | Complete |
@@ -318,7 +333,7 @@ assigns every S identifier and specifies what has actually been credited.
 | T24 | Each extension equivalence with distinct CH/b=c/b=s=c hypotheses; preserve extra real-rigidity assumptions | G |
 | T25 | Ultrafilter cardinality, finite Ramsey/selectivity equivalence, analytic/coanalytic Mathias theorem and P-point implications integrated | Complete |
 | T26 | Selection-principle definitions, implications, critical cardinals and stated finite-power examples; check survey updates | G; secondary predicates |
-| T27 | Full CH characterization promoted and independently reviewed; exact CH puncture nonnormality remains | B2; batch 4 gate passed for characterization |
+| T27 | Full CH characterization and exact every-point puncture nonnormality, with closed copies and actual P-set collapse | Complete; sixth-batch gate passed |
 
 ## Book details and retained Wip
 
@@ -344,9 +359,10 @@ recursion. Another biconnected set does not discharge it.
 
 Nine unique Wip modules survived the initial cleanup. The A1 refinement trio
 is now canonical; the complete A2 construction is promoted for the third batch,
-with generic continuum theory separated from its application. A3 owns the next
-inverse-limit constructions; B2 and C2 now own the unfinished
-CH puncture and Bing/metrization modules. Rudin realcompactification is promoted. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
+with generic continuum theory separated from its application. A3 owns the
+universal dendrite and Miller continuation. The CH puncture, Bing/metrization,
+product and Rudin-realcompactification parcels are all promoted; B2 and C2
+workers continue as G1 and C3. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
 `LuzinGenericRecursion` modules are assigned to G/T26 for the initial reuse/source audit of the staged
 `generic-luzin-set` and its selection theorem. Retain CH. This is not a request
 to recreate the integrated special Luzin set. `CountabilityCoverage`

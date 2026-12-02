@@ -776,3 +776,20 @@
     and collectionwise normality. Example H, pp. 185–186, uses all natural-valued
     functions with globally high parity neighbourhoods; it is distinct from
     the binary-valued Example G.
+
+- id: stone-1948-products
+  kind: reference
+  authors: [Arthur H. Stone]
+  title: Paracompactness and product spaces
+  year: 1948
+  journal: Bulletin of the American Mathematical Society
+  volume: 54
+  number: 10
+  pages: 977–982
+  doi: 10.1090/S0002-9904-1948-09118-2
+  url: https://doi.org/10.1090/S0002-9904-1948-09118-2
+  notes: >-
+    The original article was read in full. Theorem 3 and its corollary concern
+    arbitrary uncountable powers of the discrete naturals and the countable
+    compactness obstruction for normal products of nonempty T1 spaces.
+    Theorem 4 gives the exact criterion for products of nonempty metrizable spaces.

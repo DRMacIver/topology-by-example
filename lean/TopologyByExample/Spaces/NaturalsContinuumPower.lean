@@ -5,6 +5,7 @@ Authors: David R. MacIver
 -/
 module
 
+public import TopologyByExample.Theorems.StonePower
 public import TopologyByExample.Theorems.ContinuousMapSecondCountable
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Operators.CountablePower
@@ -155,12 +156,11 @@ theorem isClosed_range_distanceCode : IsClosed (range distanceCode) := by
 
 /-- The continuum power is not normal. -/
 theorem not_normalSpace : ¬NormalSpace NaturalsContinuumPower := by
-  let := separableSpace
-  let := isDiscrete_iff_discreteTopology.mp isDiscrete_range_distanceCode
-  apply isClosed_range_distanceCode.not_normal_of_continuum_le_mk
-  rw [← mk_unitInterval]
-  exact mk_le_of_injective (f := fun a ↦ (⟨distanceCode a, mem_range_self a⟩ : range distanceCode))
-    (fun a b h ↦ distanceCode_injective (congrArg Subtype.val h))
+  apply StoneProduct.not_normalSpace
+  intro h
+  have hle := Cardinal.mk_le_aleph0 (α := unitInterval)
+  rw [mk_unitInterval] at hle
+  exact not_le_of_gt aleph0_lt_continuum hle
 
 /-- The continuum power is not first countable. -/
 theorem not_firstCountableTopology : ¬FirstCountableTopology NaturalsContinuumPower := by

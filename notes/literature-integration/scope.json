@@ -317,8 +317,13 @@
       "name": "An arcless hereditarily decomposable continuum",
       "source_evidence": "Nadler, 2.27, pp. 28–30",
       "selection_notes": "Counterbalances the pseudo-arc: the absence of arcs does not force hereditary indecomposability. One representative is enough unless full row computation distinguishes variants.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "Actual recursive simultaneous radial sine-resolution inverse limit; compact, connected, nondegenerate, metrizable, arcless and hereditarily decomposable, with an actual proper two-subcontinuum cover. All 57 main properties and six general theorem records are integrated. The source permits one representative; no identification with its illustrated finite-diagonal example or planarity is claimed.",
+        "notes/unified-execution/batch-6/s23-review.md"
+      ],
+      "remaining_requirements": [],
+      "progress": "Independent proof, reader and primary-source review passed. Focused worker checks passed. Combined sixth-batch clean warning-free Lean build, full lint and all 727 Python/site tests passed; see notes/unified-execution/batch-6/review.md."
     },
     {
       "id": "S24",
@@ -742,15 +747,17 @@
       "id": "T07",
       "name": "Non-normal powers of discrete spaces.",
       "requirements": "Stone (1948), Theorem 3: ℕ^I is not normal for uncountable I. His corollary forces all but countably many factors of a normal product of nonempty T1 spaces to be countably compact; Theorem 4 gives the normality/paracompactness criterion for products of nonempty metric spaces. Concurrent work is already implementing powers of ℕ, so coordinate rather than duplicate.",
-      "status": "in-progress",
-      "evidence": [],
+      "status": "integrated",
+      "evidence": [
+        "Full arbitrary-uncountable-index Stone theorem, closed discrete natural copies in non-countably-compact T1 spaces, normal-product factor obstruction, and exact normality/paracompactness/full-T4 metric-product criteria. Nonempty and separation hypotheses are preserved. The older continuum-power normality proof specializes the shared theorem.",
+        "notes/unified-execution/batch-6/products-review.md"
+      ],
       "current_owner": "C2",
       "merged_credits": [
         "Concrete continuum and supercontinuum powers, arbitrary-index cylinder theory and omega-one covering obstruction."
       ],
-      "remaining_requirements": [
-        "Full arbitrary-uncountable-index Stone theorem, factor consequence and metric-product criterion."
-      ]
+      "remaining_requirements": [],
+      "progress": "Independent proof, reader and primary-source review passed. Focused worker checks passed. Combined sixth-batch clean warning-free Lean build, full lint and all 727 Python/site tests passed; see notes/unified-execution/batch-6/review.md."
     },
     {
       "id": "T08",
@@ -821,8 +828,13 @@
       "id": "T12",
       "name": "Countable powers and Gδ closed sets.",
       "requirements": "Heath–Michael (1971), Theorem 1.1 and Proposition 2.1: the countable power of the Sorgenfrey line is perfect, and a general finite-initial-product criterion yields perfectness of a countable product. Here “perfect” means every closed set is Gδ, **not perfectly normal**. The distinction is essential since the square is nonnormal.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "General finite-initial-product criterion without separation assumptions, every finite Sorgenfrey power perfect, and the full countable-power consequence. Perfect means every closed set is G-delta, with no normality conclusion. The existing plane proof is a compatibility specialization.",
+        "notes/unified-execution/batch-6/products-review.md"
+      ],
+      "remaining_requirements": [],
+      "progress": "Independent proof, reader and primary-source review passed. Focused worker checks passed. Combined sixth-batch clean warning-free Lean build, full lint and all 727 Python/site tests passed; see notes/unified-execution/batch-6/review.md."
     },
     {
       "id": "T13",
@@ -965,16 +977,17 @@
       "id": "T27",
       "name": "Parovičenko theory.",
       "requirements": "Hart–van Mill's updated βℕ problem survey, discussion of Parovičenko spaces and CH. Useful for a later uniqueness/universality study of ℕ*, not a claim that all compact zero-dimensional spaces are ℕ*. Check the full defining hypotheses in the cited primary theorem before attempting the characterization.",
-      "status": "partial",
+      "status": "integrated",
       "evidence": [
         "Theorems/ParovicenkoCH.lean proves the full CH characterization with exact weight continuum, the F-space condition, and nonempty G-delta interior for compact zero-dimensional Hausdorff spaces without isolated points.",
         "Actual omega-one clopen back-and-forth construction; all hypotheses verified on the canonical remainder. Independent proof/prose/source review and targeted build/lint passed; combined fourth-batch gate passed. See notes/unified-execution/batch-4/parovicenko-review.md.",
-        "Book Example 110 items 4–6 now have an independently reviewed zero-set-ultrafilter construction and inclusion-preserving evaluation homeomorphism, with a proved correction of the source continuity formula; see notes/unified-execution/batch-4/zero-set-review.md. Combined fourth-batch gate passed."
+        "Book Example 110 items 4–6 now have an independently reviewed zero-set-ultrafilter construction and inclusion-preserving evaluation homeomorphism, with a proved correction of the source continuity formula; see notes/unified-execution/batch-4/zero-set-review.md. Combined fourth-batch gate passed.",
+        "Full CH characterization and now every-point puncture nonnormality. The proof constructs closed P-point copies, an actual thin-fibre ordinal-square surjection and P-set collapse, then uses the proved P-point homogeneity. The unconditional weak-P-point puncture cell remains an explicitly researched question.",
+        "notes/unified-execution/batch-6/puncture-review.md"
       ],
       "current_owner": "B2",
-      "remaining_requirements": [
-        "The checked CH theorem that every point deletion from the Stone-Cech remainder is nonnormal, kept distinct from deletion in beta N; see notes/unified-execution/batch-3/s32-source-audit.md."
-      ]
+      "remaining_requirements": [],
+      "progress": "Independent proof, reader and primary-source review passed. Focused worker checks passed. Combined sixth-batch clean warning-free Lean build, full lint and all 727 Python/site tests passed; see notes/unified-execution/batch-6/review.md."
     }
   ],
   "handoff": "plans/literature-integration-remaining.md",

@@ -1535,3 +1535,44 @@ and `ArcLikePlanarity.lean` construct a closed planar embedding through a
 uniform limit of ambient-chart approximations. These results use the
 nondegenerate arc-like convention; the strict fibre-diameter condition is
 proved equivalent to the pairwise-distance formulation.
+
+`Theorems/NonPPointClopenSequence.lean`, `PPointClosedConstruction.lean`,
+`PPointClosedUnion.lean`, `SeparatedSequenceClosure.lean`,
+`SeparatedSequenceRemainder.lean`, `SeparatedFamilyRemainder.lean`,
+`LocalParovicenko.lean`, `SeparatedFamilyLocal.lean`, `OrdinalFamilyInterior.lean`
+and `ClosedPPointCopies.lean` construct a closed copy of the remainder making
+any prescribed point a P-point under CH. Its actual carrier is the closure of
+one point from each separated clopen piece, with the selected points removed.
+
+`Theorems/ClopenAvoidance.lean`, `AvoidingFibreRecursion.lean` and
+`ThinFibreSurjection.lean` construct a surjection to the closed ordinal square
+with nowhere dense corner fibre. `WeightConstructions.lean`,
+`OrdinalSquareCorner.lean` and `PSets.lean` establish its hypotheses.
+`ClosedSetCollapse.lean`, `CollapseClopens.lean`, `CollapseParovicenko.lean`
+and `CollapseOnePoint.lean` identify the actual one-point model with the
+existing collapse and reconstruct the remainder. `ClosedImageNormality.lean`,
+`PunctureTransfers.lean` and `CHPunctureNonnormal.lean` prove the full CH
+nonnormality theorem for deletion of any point. The clopen avoidance step
+shares its fibre-neighbourhood adjustment with `PointedClopenExtension.lean`.
+
+`Theorems/StoneFiniteCode.lean`, `StoneCodeLimits.lean`, `StonePower.lean`,
+`ClosedDiscreteNaturals.lean`, `StoneFactors.lean` and `StoneMetricProducts.lean`
+prove arbitrary uncountable discrete-natural-power nonnormality, its normal
+product factor obstruction and the exact metric-product criteria.
+`PerfectCountableProducts.lean`, `SorgenfreyBoxes.lean`,
+`SorgenfreyMixedInterior.lean`, `SorgenfreyResidual.lean` and
+`SorgenfreyPerfectProducts.lean` prove G-delta closed sets for finite and
+countable Sorgenfrey powers. The older plane and continuum-power endpoints
+now specialize these general results without changing their public interfaces.
+
+`Theorems/SineResolution.lean`, `SineResolutionAtomic.lean`,
+`HereditarilyDecomposable.lean`, `ContinuumwiseDenseSets.lean` and
+`SineResolutionCovers.lean` give actual radial insertion and its countable
+selection and subcontinuum theory. `HereditarilyDecomposableInverseLimits.lean`
+proves preservation under bonds monotone on every subcontinuum.
+`SimultaneousSineResolution.lean`, `SimultaneousSineResolutionAtomic.lean`
+and `SineResolutionSelectedSets.lean` resolve countably many distinct points
+at once and construct the next selected set. `Spaces/ArclessDecomposableContinuum.lean`
+and `ArclessDecomposableProperties.lean` construct the actual recursive
+inverse limit and its complete profile, including hereditary decomposability
+and singleton path components. No planar identification is asserted.
