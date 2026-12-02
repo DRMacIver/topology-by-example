@@ -6,8 +6,9 @@ priorities, dependency order and ownership are in the
 
 ## Current verified state
 
-The three former queues are one active goal, with one coordinator and three
-substantial parallel worker parcels. The original merge review consolidated
+The three former queues are one goal, currently paused for the owner’s
+[stocktake](unified-execution/stocktake-2026-12-02.md). One coordinator and three
+substantial parallel worker parcels have executed the programme. The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
 [the integration review](unified-integration/review.md). The ninth integration
 batch has passed independent mathematics/source/exposition review, a clean
@@ -44,7 +45,7 @@ all remaining T24/T26 obligations.
 
 ## Active programme
 
-The goal remains active until all three contracts are fulfilled: actual remaining
+The paused goal retains all three completion contracts: actual remaining
 book constructions and final source reconciliation; every S01–S34/T01–T27
 requirement; and the exact 28-property study with researched classification
 and actual publication. Full forcing/cardinal obligations, including p=t,
@@ -86,7 +87,7 @@ relevant fast development checks. See the
 [performance investigation](python-performance.md#check-cost-and-cadence-follow-up).
 After local verification and a push, continue the next parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further
-goal work. Both workflows for checkpoint `c17d26d9` passed at the last observation.
+goal work. Both workflows for checkpoint `a4311c9e` passed at the last observation.
 
 ## Reference and historical records
 

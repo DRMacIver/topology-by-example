@@ -1,6 +1,9 @@
 # Unified completion programme
 
-Status: executing in goal mode, 2 December 2026. This is the single execution plan
+Status: paused for owner stocktake, 2 December 2026. See the
+[consolidation checkpoint](../notes/unified-execution/stocktake-2026-12-02.md)
+for current progress and proposed sequencing changes; the scope below is unchanged.
+This is the single execution plan
 for the union of the three previous goals. The integration/review is complete;
 the owner has now authorized continuous execution through all three contracts.
 The [first batch](../notes/unified-execution/batch-1/research.md) dispatches A1, B1
