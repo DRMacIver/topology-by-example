@@ -6,9 +6,9 @@ priorities, dependency order and ownership are in the
 
 **Active work:** the owner resumed the study goal on 2 December 2026.
 Solomon's scattered space, the Suslin line and its Cantor cone are promoted,
-independently reviewed and mechanically propagated. Three parallel parcels now
-complete Good's manifold geometry: controlled planar attachment, countable
-plane exhaustion, and final assembly/normality. Its ordinal Dowker foundation
+independently reviewed and mechanically propagated. The plane-exhaustion theorem and ordinal foundation are proved and independently
+reviewed. Parallel work now completes Good's controlled planar attachment
+and final assembly/normality. Its ordinal Dowker foundation
 is proved; the manifold is not yet a study witness. See the
 [batch 5 record](study-automation/batch-5.md) and its geometry briefs.
 
@@ -18,9 +18,9 @@ hypothesis: **472 checked resolutions and 605 remaining**, out of 1,077.
 The [candidate delta](study-automation/batch-5/integration-2.json) checks exact
 Boolean rows and existence, following the earlier complete 449-witness bundle.
 The clean warning-free library build, lint and all 1,181 Python tests pass,
-including generated-file checks and both site modes. The refreshed complete
-classification bundle is compiling. The current changes are local,
-not yet published. Earlier checkpoints are in the batch records.
+including generated-file checks and both site modes. The complete refreshed 454-witness
+classification bundle passed. The canonical integration is pushed to main as
+`36c1ddba`; the further Good foundations remain staged. Earlier checkpoints are in the batch records.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need

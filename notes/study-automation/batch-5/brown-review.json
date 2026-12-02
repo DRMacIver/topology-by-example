@@ -1,0 +1,33 @@
+{
+  "status": "approved",
+  "reviewer": "Codex coordinating agent; independent of the parcel writer",
+  "scope": "All six Lean modules, two reader-facing theorem records, source correspondence and exact plane/coherent-union clients",
+  "findings_resolved": [
+    "Separated the ambient and coordinate-space universe binders; independent-universe client compiled.",
+    "Citation distinguishes the source relative closed-cell theorem and radial method from the separately proved open-cell/proper-normed-space generalization."
+  ],
+  "mathematics": [
+    "Compactly supported radial homeomorphisms extend by identity because their support is closed in the ambient space.",
+    "Conjugated inner compression and outer expansion engulf any compact target while fixing the earlier compact core and the outer complement.",
+    "Every compact target lies in one stage of the directed open cover. Bounded chart images stay inside one stage after each growth step.",
+    "Successive charts stabilize on increasing coordinate balls. The resulting map is injective, surjective and open; there is no unproved convergence or inverse-continuity assumption.",
+    "Hausdorffness is derived from the nested open cover. The coherent cofinal wrapper uses the actual assembled topology and open stage embeddings."
+  ],
+  "source_review": "Daverman–Venema pp285–286 and historical note p292 independently inspected at the cited publisher-author PDF URL. The source attribution is precise.",
+  "verification": "Worker endpoint, six targeted lints, real generated theorem assertions, explicit plane/cofinal clients and standard-axiom assertions all passed. Root read proof terms and exact assertions; no redundant build was run.",
+  "input_sha256": {
+    "lean/TopologyByExample/Wip/BrownMonotoneCoherentUnion.lean": "51dc0be957c160e8dd3779978b9cc65c3ea6fdcbf0a89466e0c00168b054ab9b",
+    "lean/TopologyByExample/Wip/BrownMonotoneEngulfing.lean": "7878c090c69e2dadf1fe938f848e48eed8e9a3d8897262b467de1031b6487848",
+    "lean/TopologyByExample/Wip/BrownMonotoneExtension.lean": "efb2326010ce094d3ec97c20632584a9f9a5f2e3779ac9a409cf96622fb60181",
+    "lean/TopologyByExample/Wip/BrownMonotoneGluing.lean": "4bb1de4a2b50c309f7f88bcac5598aa473bdc67b49bf52d900f57a9e80edd3d5",
+    "lean/TopologyByExample/Wip/BrownMonotoneRadial.lean": "410a4a5cee43712282e23d7966f43cf82130d2b48479e1e0aede17237fdd2cc8",
+    "lean/TopologyByExample/Wip/BrownMonotoneUnion.lean": "175335d42c5ef77910f2dc1e7d1a08142eb0bd824955cdf4a7aa01a68b320cb5",
+    "staging/theory/good-plane-exhaustion/theorems/brown-monotone-union.md": "e9fd6574be35d5278543ce27a9bf7c5365c7b0808d838e1f303a48c37d47bd37",
+    "staging/theory/good-plane-exhaustion/theorems/open-cell-compact-engulfing.md": "49bd42f00c2c51b53fe0eae718e2ccd251f13976dc9a856066e2d2f1043df62d",
+    "staging/theory/good-plane-exhaustion/bibliography.yaml": "ff4ca944e11aa817fc75b001ee369641e80e3792e394b069c5e0932369d13792",
+    "staging/theory/good-plane-exhaustion/source-coverage.md": "e83794f9e0c579a3f4a692f55385b5cdff8d9138633b33730882bd4e8e245dba"
+  },
+  "study_credit": 0,
+  "integration": "Hold canonical promotion for the coherent Good manifold batch; current standalone study certificate inputs remain frozen.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

@@ -17,12 +17,13 @@ under a normal binary Souslin-tree hypothesis: 472 checked resolutions and
 605 remaining. The shared product-universe repair and open-extension arc
 transfers are integrated. Solomon's scattered space, the Suslin line and its
 Cantor cone are promoted and mechanically propagated; the combined clean library build, lint and all 1,181 Python tests pass. The
-refreshed complete classification bundle is compiling.
+complete refreshed 454-witness classification bundle also passed; the canonical
+integration is pushed to main as `36c1ddba`.
 
 Good's ordinal Dowker foundation is proved under club-guessing-star, but its
-manifold is not yet constructed. All three workers now own substantial parts
-of that remaining geometry: controlled attachment, countable plane exhaustion,
-and transfinite assembly/normality. Do not count assumed chart interfaces as
+manifold is not yet constructed. The general countable plane-exhaustion theorem is now proved and independently
+reviewed. The workers continue with controlled attachment and transfinite
+assembly/normality, choosing the ordinal neighbourhoods and geometry together. Do not count assumed chart interfaces as
 an actual space. Consult the textbook index for later targeted mathematics.
 
 ## Scope and completion contract

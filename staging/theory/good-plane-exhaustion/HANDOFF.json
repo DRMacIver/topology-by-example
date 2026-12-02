@@ -1,0 +1,63 @@
+{
+  "status": "complete",
+  "lean_files": [
+    "lean/TopologyByExample/Wip/BrownMonotoneCoherentUnion.lean",
+    "lean/TopologyByExample/Wip/BrownMonotoneEngulfing.lean",
+    "lean/TopologyByExample/Wip/BrownMonotoneExtension.lean",
+    "lean/TopologyByExample/Wip/BrownMonotoneGluing.lean",
+    "lean/TopologyByExample/Wip/BrownMonotoneRadial.lean",
+    "lean/TopologyByExample/Wip/BrownMonotoneUnion.lean"
+  ],
+  "content_records": [
+    "staging/theory/good-plane-exhaustion/theorems/brown-monotone-union.md",
+    "staging/theory/good-plane-exhaustion/theorems/open-cell-compact-engulfing.md"
+  ],
+  "bibliography_addition": "staging/theory/good-plane-exhaustion/bibliography.yaml",
+  "source_coverage": "staging/theory/good-plane-exhaustion/source-coverage.md",
+  "declarations": {
+    "main": "TopologyByExample.BrownMonotone.nonempty_homeomorph_of_open_exhaustion",
+    "coherent_cofinal": "TopologyByExample.BrownMonotone.nonempty_homeomorph_coherent_union_of_cofinal",
+    "coherent_sequence": "TopologyByExample.BrownMonotone.nonempty_homeomorph_coherent_union",
+    "engulfing": "TopologyByExample.BrownMonotone.exists_engulfing",
+    "radial_motion": "TopologyByExample.BrownMonotone.radialBend",
+    "support_extension": "TopologyByExample.BrownMonotone.extendHomeomorph",
+    "stabilized_gluing": "TopologyByExample.BrownMonotone.StabilizingEmbeddings.homeomorph"
+  },
+  "theorem": "For independent universes X and E, E a proper real normed space, an increasing countable open cover U of X with each U n homeomorphic to E gives Nonempty (X homeomorphic to E). No chart compatibility and no separation axiom on X are assumed.",
+  "new_axioms": [],
+  "direct_study_pattern_gains": 0,
+  "completed_obligation": "Good countable-limit stage plane chart",
+  "remaining_manifold_obligations": "Controlled planar attachment and transfinite assembly, owned by other workers.",
+  "review": "Root independently reviewed the five mathematical proof modules and source method; final staged exposition and coherent wrapper await root review.",
+  "integration": "Move six Wip modules to Theorems, rewrite imports, register theorem records and bibliography addition, add root imports and Lean README entries. No canonical files edited by worker.",
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.BrownMonotoneCoherentUnion",
+      "result": "pass; all six parcel modules warning-free"
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.BrownMonotoneCoherentUnion TopologyByExample.Wip.BrownMonotoneEngulfing TopologyByExample.Wip.BrownMonotoneExtension TopologyByExample.Wip.BrownMonotoneGluing TopologyByExample.Wip.BrownMonotoneRadial TopologyByExample.Wip.BrownMonotoneUnion",
+      "result": "pass for all six modules"
+    },
+    {
+      "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python work/good-plane-exhaustion/check.py",
+      "result": "pass: new prose lint, scratch loader, full real content renderer"
+    },
+    {
+      "command": "lake env lean ../work/good-plane-exhaustion/ContentCheck.lean",
+      "result": "pass: exact generated general theorem checks, standard axioms, plane client, independent-universe client, coherent cofinal client"
+    }
+  ],
+  "sha256": {
+    "lean/TopologyByExample/Wip/BrownMonotoneCoherentUnion.lean": "51dc0be957c160e8dd3779978b9cc65c3ea6fdcbf0a89466e0c00168b054ab9b",
+    "lean/TopologyByExample/Wip/BrownMonotoneEngulfing.lean": "7878c090c69e2dadf1fe938f848e48eed8e9a3d8897262b467de1031b6487848",
+    "lean/TopologyByExample/Wip/BrownMonotoneExtension.lean": "efb2326010ce094d3ec97c20632584a9f9a5f2e3779ac9a409cf96622fb60181",
+    "lean/TopologyByExample/Wip/BrownMonotoneGluing.lean": "4bb1de4a2b50c309f7f88bcac5598aa473bdc67b49bf52d900f57a9e80edd3d5",
+    "lean/TopologyByExample/Wip/BrownMonotoneRadial.lean": "410a4a5cee43712282e23d7966f43cf82130d2b48479e1e0aede17237fdd2cc8",
+    "lean/TopologyByExample/Wip/BrownMonotoneUnion.lean": "175335d42c5ef77910f2dc1e7d1a08142eb0bd824955cdf4a7aa01a68b320cb5",
+    "staging/theory/good-plane-exhaustion/theorems/brown-monotone-union.md": "e9fd6574be35d5278543ce27a9bf7c5365c7b0808d838e1f303a48c37d47bd37",
+    "staging/theory/good-plane-exhaustion/theorems/open-cell-compact-engulfing.md": "49bd42f00c2c51b53fe0eae718e2ccd251f13976dc9a856066e2d2f1043df62d",
+    "staging/theory/good-plane-exhaustion/bibliography.yaml": "ff4ca944e11aa817fc75b001ee369641e80e3792e394b069c5e0932369d13792",
+    "staging/theory/good-plane-exhaustion/source-coverage.md": "e83794f9e0c579a3f4a692f55385b5cdff8d9138633b33730882bd4e8e245dba"
+  }
+}

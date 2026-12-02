@@ -1,0 +1,83 @@
+{
+  "status": "ordinal-foundation-complete-manifold-awaits-geometry",
+  "new_verified_study_patterns": 0,
+  "anticipated_manifold_pattern": "1111111100111111000000000000",
+  "assumption": {
+    "id": "club-guessing-star",
+    "lean": "TopologyByExample.OrdinalCombinatorics.ClubGuessingStar",
+    "status": "explicit hypothesis; no new Lean axioms",
+    "consistency": "Good \u00a71: V=L implies diamond-star implies this principle; G\u00f6del relative consistency"
+  },
+  "type": "TopologyByExample.GoodDowker.OrdinalDowker",
+  "endpoint": "TopologyByExample.Wip.GoodDowkerOrdinal",
+  "proved": [
+    "T2Space",
+    "FirstCountableTopology",
+    "LocallyCompactSpace",
+    "ZeroDimensionalSpace",
+    "ScatteredSpace",
+    "NormalSpace",
+    "not CountablyMetacompactSpace",
+    "not CompletelyNormalSpace",
+    "compact clopen neighbourhood bases",
+    "countable metrizable clopen initial segments"
+  ],
+  "declarations": [
+    "TopologyByExample.GoodDowker.ordinal_properties",
+    "TopologyByExample.GoodDowker.ordinal_compact_bases",
+    "TopologyByExample.GoodDowker.ordinal_initial_segments",
+    "TopologyByExample.GoodDowker.closed_inter_nonempty",
+    "TopologyByExample.GoodDowker.mem_closure_of_hits",
+    "TopologyByExample.GoodDowker.club_next_level",
+    "TopologyByExample.GoodDowker.not_countablyMetacompactSpace",
+    "TopologyByExample.GoodDowker.not_completelyNormalSpace",
+    "TopologyByExample.OrdinalCombinatorics.exists_stationary_sequence",
+    "TopologyByExample.OrdinalCombinatorics.nonempty_stationaryLevels"
+  ],
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.GoodDowkerOrdinal",
+      "result": "passed without warnings",
+      "log": "work/study-good-manifold/ordinal-build.log"
+    },
+    {
+      "command": "targeted environment lint on all nine owned modules",
+      "result": "passed",
+      "logs": [
+        "work/study-good-manifold/ordinal-lint.log",
+        "work/study-good-manifold/initial-lint.log"
+      ]
+    },
+    {
+      "command": "real content_lean.render on scratch content and compile extracted parcel assertions",
+      "result": "passed including standard-axiom assertions",
+      "artifact": "work/study-good-manifold/ContentCheck.parcel.lean",
+      "log": "work/study-good-manifold/generated-check.log"
+    },
+    {
+      "command": "isolated staged-record validation",
+      "result": "no problems",
+      "log": "work/study-good-manifold/record-validation.log"
+    }
+  ],
+  "remaining": "See GEOMETRY.md: actual controlled planar attachment, compatible countable-limit plane charts, coherent surface, closed origin embedding and surface normality. No topological result is treated as a trusted input.",
+  "integration": "Root requested no canonical promotion until a real manifold client is ready. Current space record remains lean:null; its direct requirement is now club-guessing-star. No manifold values were added.",
+  "sha256": {
+    "lean/TopologyByExample/Wip/ClubGuessingStar.lean": "f3f9ccc5277b8fdd176730d5da4e12b8cb5fd2c43beda66cfbb8373be8bd56e3",
+    "lean/TopologyByExample/Wip/ClubGuessingStarLevels.lean": "d0978800d89bc8506fbed7829e40e03fffd22bc7f604dac0781b85b0642dfdda",
+    "lean/TopologyByExample/Wip/GoodDowkerBasis.lean": "0741d7834cb4343a3f54abceaabfcdf18901bcbd99d10ef48036e7bbb83bb365",
+    "lean/TopologyByExample/Wip/GoodDowkerClosure.lean": "8f7a2e50e2965241d7cdffd87145ce039cad3cced284a82b34385f0c3394aee5",
+    "lean/TopologyByExample/Wip/GoodDowkerInitial.lean": "e0dcd9d47fac9b53f7ea3d195be8f58a9f7f66ee0c983ddeb5d19bb195d7ce9e",
+    "lean/TopologyByExample/Wip/GoodDowkerNonhereditary.lean": "b8808e7b6e5eae1b00f2699a6b63481f654ba329e4a20cff8440a6f41ea39323",
+    "lean/TopologyByExample/Wip/GoodDowkerNormal.lean": "0aa554d09b56cbcc29895da6f1edd7092f1f39a1cb9347258586c0706d7278a4",
+    "lean/TopologyByExample/Wip/GoodDowkerOrdinal.lean": "5c2cbf8e40ef39ace78a93780050df0773eeec8aaf7472046c068b02e636d745",
+    "lean/TopologyByExample/Wip/GoodDowkerTopology.lean": "511fce398d2a52c9f435e0ae8f148e7c822f75382e032bb762dbcf23978a8c5a",
+    "staging/spaces/good-dowker-manifold/index.md": "9611bd18c6a58bec80f22107bc5b2b80ffdbc1410059530456df3595f0ea7f94",
+    "staging/theory/study-good-manifold/GEOMETRY.md": "10a9750d2db4a0dcfcc89941d7f091ebdf892f0b5eb4193274d9477613430ab1",
+    "staging/theory/study-good-manifold/axioms/club-guessing-star.md": "1d388f36ab75b1c0df4de095636e8c5fec37481596e9053ebd6dcc39586ea3b2",
+    "staging/theory/study-good-manifold/theorems/good-ordinal-compact-bases.md": "bdf13b60f43262cf8ea3154614a7dbaf0410c8e9fd298e029f281eddb210b83c",
+    "staging/theory/study-good-manifold/theorems/good-ordinal-dowker.md": "d78b872a953f7a87acd3871095661138a6bd7d9cc7bfc8094bc88c0ac294e58a",
+    "staging/theory/study-good-manifold/theorems/good-ordinal-initial-stages.md": "195c9ba30272bf835e94a0257f3ab6819e17c057328bac5184a3b1d750621727"
+  },
+  "scratch_notebook": "work/study-good-manifold/progress.md"
+}

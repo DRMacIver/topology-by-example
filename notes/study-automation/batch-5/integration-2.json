@@ -1,5 +1,5 @@
 {
-  "status": "delta-lean-verified",
+  "status": "lean-verified",
   "candidate_patterns": 1077,
   "zfc_patterns": 454,
   "additional_diamond_patterns": 15,
@@ -87,7 +87,7 @@
         "draft site build"
       ]
     },
-    "complete_classification_bundle": "running; delta and all conditional witnesses already checked"
+    "complete_classification_bundle": "passed"
   },
   "canonical_module_sha256": {
     "lean/TopologyByExample/Axioms/BinarySouslinTree.lean": "fd170688b6e85c61becabe1c6099346cb0107efe3d7aa495e46c22dc3086a03c",
@@ -120,5 +120,72 @@
     ],
     "tracked_recipes_only": true,
     "log": "work/study-automation/batch5/final-conditional.log"
-  }
+  },
+  "complete_classification_bundle": {
+    "verification": {
+      "status": "lean-verified",
+      "identity": {
+        "manifest_sha256": "235ec1ccf457240876b2975b659bc6eb98aaf8d09fd1a608da1083ef787971ac",
+        "environment_sha256": "ee3c6f20f8f2874e7b4a9648043b0d82316cd467b607d3f405fe59cafb34f941",
+        "verifier_sha256": "e8dc21006dfc07ce50292b42c2b10ab9e17a76a6d42d6acce2d3b6d6f91e5e00"
+      },
+      "olean_sha256": {
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean.private": "aa9500e862cd13025be7bfcbc784e84cb85e807b539505db8e8a6885d4556ee3",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean": "a4920304c469e0ecb073df82140a8fb319ee02178f51462c1b324707e28c0006",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean.private": "3909c1fdc7031b7668eaa805f17f6289ff9f63e727c9ddf8a7dc3468da689cf3",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean.server": "2160efd0829301dbcdf75f599cf9776099bb629ab2ff70bbf1f114ef74699887",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean.server": "17b66c03803de62f65e7d6a82ffde2795e5688b1748f7ab7ddb114fffaf83a7d",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.olean.server": "7c9ad511d37e7bb3c285e1ac4e5a9a9764b2db881ea1125a101c5d25528361ee",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean.private": "f9d6e21972118a13b3253dd5f3edfb4a949921148a7d79d1a966db0c3c2efbc6",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.olean": "f1c05d5c2ae2cc5d371849ca9b6dae0f9f7eb65c3453b583cf6e8396445a3040",
+        "compiled/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.olean": "86ebef5720fdc64ee226fbe4fa7cabc829d987b18adeb7c62c56af5d2e2ac7ff"
+      },
+      "checks": [
+        {
+          "module": "CandidateCoverage",
+          "returncode": 0
+        },
+        {
+          "module": "AllWitnessRows",
+          "returncode": 0
+        },
+        {
+          "module": "StudyClassification",
+          "returncode": 0
+        }
+      ]
+    },
+    "source_sha256": {
+      "CandidateCoverage.lean": "52a1e2e0b2b28766591df86b0cdfe0db7c5ebfc08aa2e0f4215a5e7a574ee26b",
+      "AllWitnessRows.lean": "743294e6880db2e4eff9bad120e616855ea7f4ed0fe8045a59b6c48d38d13944",
+      "StudyClassification.lean": "78b384e7dd02bcdaeeaa40f18d90be8e8257b7843528866737a01aea1c82c472"
+    },
+    "counts": {
+      "candidate_patterns": 1077,
+      "discovered_patterns": 454,
+      "generated_patterns": 454,
+      "checked_patterns": 454,
+      "unresolved_patterns": 623,
+      "seed_recipes": 648,
+      "skipped_recipes": 6
+    },
+    "verification_seconds": 678.0600669158157,
+    "reproduction": "PYTHONPATH=src:tools python tools/study_update.py --spec notes/connectedness-separation-study/study.yaml --output-dir work/study-automation/batch5/final-run --module-prefix TopologyByExample.Slices.ConnectednessSeparationCovering --verify",
+    "tracked_recipes_only": true
+  },
+  "published_checkpoint": "36c1ddba9dbc84625da0e523a7b154768cfece56",
+  "linked_conditional_counts": {
+    "candidate_patterns": 1077,
+    "zfc_replayed_patterns": 454,
+    "zfc_checked_patterns": 454,
+    "additional_discovered_patterns": 18,
+    "additional_checked_patterns": 18,
+    "checked_resolved_patterns": 472,
+    "selected_additional_checked_patterns": 18,
+    "retained_additional_checked_patterns": 0,
+    "without_checked_resolution": 605,
+    "conditional_refutations_checked": 0,
+    "independence_checked": 0
+  },
+  "linked_conditional_reproduction": "PYTHONPATH=src:tools python tools/study_conditional.py --spec notes/connectedness-separation-study/study.yaml --recipes-file notes/connectedness-separation-study/conditional-witnesses.txt --assume diamond --assume binary-souslin-tree --zfc-run work/study-automation/batch5/final-run --output-dir work/study-automation/batch5/final-conditional --verify"
 }

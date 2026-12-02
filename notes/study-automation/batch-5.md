@@ -109,16 +109,23 @@ with warnings treated as errors. The combined clean-library build passed in
 while the clean build ran in parallel. The suite includes content validation,
 generator freshness and strict/draft site builds. Fresh tracked-only replay
 reproduces all 454 ZFC patterns and checks the 18 additional conditional patterns.
-The complete refreshed classification bundle is compiling.
+The complete tracked-only 454-witness classification bundle passed in
+678.1 seconds. This integration was pushed to main as `36c1ddba`; no CI wait
+blocked continuing work.
 
 ## Remaining Good manifold work
 
 The actual ordinal topology, its compact clopen bases, normality, and failures
 of countable metacompactness and complete normality are proved under the exact
 club-guessing-star principle. This is not yet the manifold and closes no new
-study pattern. The three workers now share the [geometry parcels](batch-5/good-geometry.md):
-controlled planar attachment, countable plane exhaustion, and final assembly
-and normality. No presumed charts or topology existence statements are admitted
+study pattern. The countable plane-exhaustion theorem is now fully proved, including
+arbitrary independent carrier universes and the coherent cofinal-stage client.
+Its six modules and two theorem records passed [independent review](batch-5/brown-review.json).
+The nine frozen ordinal-foundation modules and their four public records also
+passed [independent source and exposition review](batch-5/good-ordinal-review.json).
+Both remain staged for the next coherent integration. The remaining
+[geometry parcels](batch-5/good-geometry.md) construct the controlled planar
+attachments and final assembly/normality. No presumed charts or topology existence statements are admitted
 as axioms.
 
 The journal version, *Dowker, products and manifolds*, Topology Proceedings 20

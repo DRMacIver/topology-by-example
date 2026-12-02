@@ -1,6 +1,8 @@
 # Good manifold: geometry execution parcels
 
-The ordinal foundation is complete. The remaining manifold obligations are
+The ordinal foundation is complete and independently reviewed. The Brown
+plane-exhaustion parcel is complete, checked and independently reviewed; its
+owner now helps with a disjoint controlled-attachment parcel. The remaining manifold obligations are
 specified in `staging/theory/study-good-manifold/GEOMETRY.md`; its handoff gives
 the nine checked ordinal modules and exact interfaces. The source is Good's
 June 1996 manuscript, section 3, and Nyikos's Handbook chapter, especially
