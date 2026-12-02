@@ -91,6 +91,14 @@ the tool never writes `content/`. Tests: `tests/test_remaining.py`.
 
 ## Study inventories and small frontiers
 
+Use `tools/study_update.py` for the resumable study workflow: current canonical
+projection, replayed inventory/recipe seeds, explicit bounded construction
+search, shared Lean export and optional certificate verification. Its default
+does no new search expansion; an unchanged `--verify` run reuses exact checked
+artifacts after checking dependency readiness. See the
+[study-update guide](../study-update.md) for commands, evidence boundaries and
+recovery. Tests: `tests/test_study_update.py`.
+
 `tools/study_inventory.py --spec SPEC --output FILE --frontier-size 3` reports
 minimal unresolved combinations using all partial witnesses from the requested
 construction search and saved recipes. It separately intersects canonical SAT

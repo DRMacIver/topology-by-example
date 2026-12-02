@@ -10,7 +10,9 @@ The owner now prioritizes **completion of the 28-property study through reusable
 mechanical automation**. The construction-tooling goal is complete; the revised
 [execution plan](../plans/unified-completion.md) makes the study its client.
 Book and literature obligations remain preserved, with active work selected for
-its contribution to the study. This plan revision does not start another app goal.
+its contribution to the study. The owner has activated the study goal;
+[batch 1](study-automation/batch-1.md) delivered the resumable update workflow
+and independently checked the full 424-witness classification bundle.
 The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
 [the integration review](unified-integration/review.md). The ninth integration
@@ -38,8 +40,8 @@ The dedicated [construction-search checkpoint](unified-execution/construction-se
 adds full-state dominance, fair scheduling, direct inventory input, safe resumable
 checkpoints and automatic Lean witness export. It found six additional study
 patterns whose emitted proofs passed Lean. There are now 424 known witnessed
-patterns and 653 remaining candidates. The older 418-row classification bundle
-has not been regenerated or published as the seventh study.
+patterns and 653 remaining candidates. The refreshed 424-row classification
+bundle passed Lean; it has not been published as the seventh study.
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -55,10 +57,10 @@ has not been regenerated or published as the seventh study.
 
 ## Active programme
 
-The next executable parcel is a **single resumable study-update workflow** built
-from the existing inventory, construction search, Lean exporter and certificate
-verifier. Reproduce the 424-witness baseline, integrate the six new recipes, and
-make repeated updates reuse checked artifacts. Then:
+The [resumable study update](../docs/study-update.md) now reproduces and checks
+the complete 424-witness baseline. Its unchanged verified rerun takes 8.2 seconds,
+against 716.4 seconds for initial generation/checking. The active parcel is the
+mechanical opportunity report:
 
 1. Generate a ranked report of property strata, common unresolved combinations
    and precise missing transfer/fact obligations, with distinct-row coverage.
@@ -84,9 +86,10 @@ completion contracts remain intact. No forcing framework is planned; approved
 external non-topological theorems may be cited trusted inputs under the recorded
 policy, with explicit deferred-proof disclosure and dependency tracking.
 
-The 28-property study is not yet the published seventh study. Its fifth-batch
-Lean certificate proves **418–1,077**, with 418 witnessed patterns, 95 canonical
-minimal unresolved triples and 94 source-assisted triples. The
+The 28-property study is not yet the published seventh study. Its current merged
+Lean certificate proves **424–1,077**. The older fifth-batch certificate covered
+418 witnesses, with 95 canonical minimal unresolved triples and 94 source-assisted
+triples; these frontier counts have not yet been refreshed. The
 [frozen review](unified-execution/batch-5/review.md) records that evidence.
 The sixth and seventh batches add no new study patterns or deduction clauses;
 they do not claim the old verification matches their changed input digests.
@@ -107,8 +110,11 @@ relevant fast development checks. See the
 [performance investigation](python-performance.md#check-cost-and-cadence-follow-up).
 After local verification and a push, continue the next parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further
-goal work. The tooling checkpoint `3d69c46d` passed all 1,017 local Python tests and its
-new generated witness proofs. This plan-only revision reuses that evidence.
+goal work. The first automation batch passed all 1,037 Python tests in 283.31 seconds
+and the complete refreshed Lean certificate. Unchanged canonical library inputs
+retain their clean build/lint evidence. Its measured near-miss report supplies
+concrete targets for the next automation parcel, with speculative gains kept
+separate from checked rows.
 
 ## Reference and historical records
 

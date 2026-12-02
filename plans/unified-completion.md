@@ -4,8 +4,9 @@ Revised 2 December 2026 at the owner's request. **Completing the exact 28-proper
 study is the top priority.** Build reusable mechanical workflows around that
 objective to reduce repeated agent reasoning, token use and expensive checks.
 This supersedes the earlier book-first order and standing literature lanes.
-The construction-tooling goal is complete; this planning revision does not itself
-start a new execution goal.
+The construction-tooling goal is complete. The owner activated the study execution
+goal on 2 December 2026; [batch 1](../notes/study-automation/batch-1.md) delivered
+the resumable update workflow and checked the complete 424-witness bundle.
 
 ## Scope and completion contract
 
@@ -40,10 +41,8 @@ and operators without inventing a named-space page for every expression.
 ## Starting point
 
 There are **1,077 canonical candidates, 424 known witnessed patterns and 653
-remaining candidates**. The six latest witnesses passed Lean separately; the
-older merged classification bundle covers 418 witnesses. The study is not yet
-the published seventh study. Preserve this distinction until the bundle is
-refreshed against current inputs.
+remaining candidates**. The current merged candidate/witness/classification
+bundle passed Lean in batch 1; the study is not yet the published seventh study.
 
 Already available: canonical deduction and SAT projection, sparse inventories
 and certificates, full-state construction search with fair state/operator
@@ -51,7 +50,7 @@ scheduling, persistent checkpoints, direct inventory input, diagnostics, and
 Lean witness/existence proof export. Reuse these implementations. See the
 [tool guide](../docs/construction-search.md) and
 [verified benchmark](../notes/unified-execution/construction-search-robustness.md).
-The last full gate passed 1,017 tests; unchanged Lean inputs retain their clean
+The last full gate passed 1,037 tests; unchanged Lean inputs retain their clean
 build/lint evidence. Automation development must have a measured study client;
 a general theorem-proving framework is outside this plan.
 
@@ -63,7 +62,7 @@ acceptance case. Historical lane names are provenance, not active assignments.
 
 | Milestone | Deliverable | Acceptance evidence |
 | --- | --- | --- |
-| **1. One reproducible study update** | Compose the existing inventory, search, exporter and certificate tools into one resumable workflow. Incorporate the six saved recipes, maintain the exact candidate set and distinguish discovered, generated, checked and published outcomes. | Reproduce the 424-witness baseline; resume an interrupted update; a second unchanged update reuses valid artifacts and creates no duplicate work. |
+| **1. One reproducible study update — complete** | [The workflow](../docs/study-update.md) composes inventory, search, export and verification, with distinct discovered/generated/checked/publication states. | 424 witnesses checked together; interruption and stale-cache tests passed; unchanged verified rerun 8.2 s versus 716.4 s initially. |
 | **2. Mechanical opportunity ranking** | Generate property strata, unresolved-combination coverage and missing-fact/transfer obligations from the same inventory. Deduplicate by precise mathematical statement and count distinct affected full rows. | Every proposed task has concrete target row IDs, recipes or obstruction clauses, assumptions and a reproducible impact query. Unknown potential gains remain labelled hypothetical. |
 | **3. Focused automation and theorem batches** | Use the ranked targets to extend search, proof generation, transfer coverage or generic constructions. Automatically propagate every accepted result through the remaining candidates. | Report newly checked rows and exclusions, closed strata, and end-to-end cost; retain useful partial states even when they do not yet complete a row. |
 | **4. Classification and publication** | Keep a current checked sparse bundle and usable study view as results accumulate. Research residual questions individually or by a justified common reduction. | Every final outcome has matching proof or research provenance; conditional/trusted dependencies remain visible; final study checks and both publishing modes pass. |
@@ -71,8 +70,8 @@ acceptance case. Historical lane names are provenance, not active assignments.
 Milestones 2–4 form a repeated loop after the update workflow works. Publication
 integration proceeds alongside mathematical closure. A research preview may show
 unclassified candidates honestly; it does not turn them into open problems or
-complete the study. The first executable parcel should deliver milestone 1 plus
-a compact baseline report, rather than reopen the old mathematical lanes.
+complete the study. The active parcel is milestone 2's opportunity report, using
+the current 653-candidate remainder and exact missing-fact bundles.
 
 ## The automated study loop
 
@@ -97,10 +96,11 @@ a compact baseline report, rather than reopen the old mathematical lanes.
    agent attention, with the expected benefit and cheapest next decisive check.
    Record verified gains separately from projections and unsuccessful attempts.
 
-This orchestration is planned work. Existing `construct --lean-output` generates
-witness proofs, but does not yet perform the entire update/check/promotion loop.
-Reuse the sparse bundle verifier for matching-artifact reuse; keep publication
-and Git promotion at coherent coordinator checkpoints.
+`tools/study_update.py` implements projection, replay, bounded search, shared
+proof export and optional verification for unconditional studies. Exact matching
+artifacts are reused. Opportunity ranking and automatic selection/promotion of
+new mathematical results remain work in progress; publication and Git promotion
+stay at coherent coordinator checkpoints.
 
 ## Automation to develop when the report justifies it
 
