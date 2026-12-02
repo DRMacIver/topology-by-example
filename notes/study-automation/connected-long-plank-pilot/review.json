@@ -1,0 +1,42 @@
+{
+  "status": "approved for staged checkpoint; no mathematical or prose findings",
+  "reviewer": "formal_katetov (Codex), independent of author formal_long_product",
+  "findings": [],
+  "source_sha256": {
+    "lean/TopologyByExample/Wip/ConnectedLongPlankJones.lean": "231bbf956f382a33d5d36c6811be338dbbc4e147f42f306f5bf120bef3b362e2",
+    "lean/TopologyByExample/Wip/ConnectedLongPlank.lean": "edc0102e87e5736e0a0df79bc72a1bd16ca4e3b03a5c2e98b581202e6c9f9575",
+    "staging/theory/connected-long-plank/PILOT.md": "b44c56dce6816ddd8e975b66575aaf240ae162e9d13237f78af4cbb95d016d21",
+    "staging/theory/connected-long-plank/connected.md": "58a89dbb09076a5430a0ff6b564d6c78cf8cb7d767c99cfdcd618a6e2d44e006",
+    "staging/theory/connected-long-plank/definition.md": "09ba97fcb093d417fbf023815624ea4b8653803b3c158537f1e329cdf9f8a27a",
+    "staging/theory/connected-long-plank/ideal-values.md": "66b1611086b4bebc56106c3b794fb8ff07077c4aefc807e270b3a2cb99c0e7a6",
+    "staging/theory/connected-long-plank/locally-connected.md": "138924129aaa7de7f7c61edec306a15be1acabdc3373c71eb28e461a62d46a72",
+    "staging/theory/connected-long-plank/not-completely-regular.md": "43d9d4af59018a9fcff0cc730727acb1ca9f721907ced33a8ab4138ead3f6e64",
+    "staging/theory/connected-long-plank/regular.md": "b34f931a9267904536e818b718deaf5cb83ae4e8692182c1d072f59742d663a9",
+    "staging/theory/connected-long-plank/t2.md": "e0499bb05ec3af1b32604babda23357b8cbf498b38176c9f5913039c6fd236a7",
+    "work/connected-long-plank/Client.lean": "d874af74ff9c994facab831457f2161a862106338435b4a84ce7f28bc7ef0486"
+  },
+  "validation_sha256": "2534d2ded88c67427b669b3a549602e6f4d22168bedada3431afa90caf8ec790",
+  "prerequisite_sha256": {
+    "lean/TopologyByExample/Theorems/DoubleJones.lean": "771f946e94f4be2f713080313501043c478f87a34988f1bcc55b2c363d754788",
+    "lean/TopologyByExample/Theorems/DoubleJonesProperties.lean": "eb91da561aab28ac6583e07ebedee8bb6436c7dc8da33491f809ccbad9a6b631",
+    "lean/TopologyByExample/Spaces/TychonoffCorkscrew.lean": "22d39e26c5b6b097f30b21b4a86b14ab476697fbcfb2ba744011b7e594e8adf9",
+    "lean/TopologyByExample/Spaces/LongRay.lean": "f991e59d2cc53f72edbda2355b2ed6c112ce8c2ddf4abf746d9bd2b04166979c"
+  },
+  "source_audit": {
+    "reference": "Willard, General Topology, Exercise 18G(1)\u2013(3)",
+    "cached_passage_sha256": "a8db4191f190556dde8744c3a688fffbdffb638487e4f2a920ef7a24657048cd",
+    "result": "Checked the actual passage: alternating ordinal-plank seams, regular/T1, and equality of real-valued maps at the two ends. The staged prose correctly attributes only the ordinal construction; connectedness/local connectedness of the long-ray/real-height variant are separately proved."
+  },
+  "checks": [
+    "Read both new Lean modules completely, all eight staged prose/note files, and the exact standard-axiom/universe client. Compared the carrier, gluing sets and quotient topology with canonical DoubleJones definitions.",
+    "Adjacent ranges meet for both integer parities, including negative indices. Nonempty gluing loci and connected levels make the full chain and either tail preconnected; both ideal endpoints lie in the corresponding closures.",
+    "The local-connectedness proof uses open connected components on each level and full connected tails at ideal points. It does not assume level charts are open or that connectedness is inherited by arbitrary subspaces.",
+    "The deleted plank is the actual open subspace of OnePoint LongRay times unitInterval. Its finite-longitude cylinder is connected and dense; closed-long-ray local connectedness follows through the existing WithTop order homeomorphism.",
+    "Regularity and T1/Hausdorffness use the existing closed finite-fibre double Jones quotient theorems with closed disjoint top/right edges.",
+    "The ordinal longitude map is continuous and cofinal at infinity. The height map n \u21a6 1\u22121/(n+1) is continuous on the compactified naturals and reaches one only at infinity. Thus the deleted corner is avoided and both gluing loci have the exact required preimages.",
+    "The generic induced map uses independent source/target universes and exact gluing-locus preservation. Its concrete client fixes distinct ideal ends; composing with a continuous metric-valued map transfers the existing equality, giving failure of functional Hausdorffness and, using Hausdorffness, complete regularity.",
+    "All prose statements match their declarations and actual carrier. The source passage is not claimed to prove the new variant. No unproved full profile, path barrier, countable-metacompactness assertion or eight-client gain is credited."
+  ],
+  "validation_boundary": "The author supplied passed targeted builds/lints and nine standard-axiom assertions. Reviewer checked recorded source hashes and read the exact client; no duplicate compilation, tests, source edits or Git operations were performed.",
+  "publication_boundary": "These records remain staged. As PILOT.md already states, canonical publication paths and generic double-Jones supporting links require arrangement at promotion. No expansion or promotion is undertaken during wind-down."
+}
