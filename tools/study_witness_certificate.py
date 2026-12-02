@@ -23,45 +23,10 @@ from topology_by_example.content import (
     evaluate,
 )
 from topology_by_example.content_lean import _lit, _expr, hand_written_modules
-from topology_by_example.conditional_lean import ConditionalProof, render_rules
+from topology_by_example.conditional_lean import render_rules
+from topology_by_example.construction_lean import SharedProof
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 
-
-class SharedProof(ConditionalProof):
-    """Emit each derived fact once, as a closed theorem reusable by other facts."""
-
-    def __init__(self, content):
-        super().__init__(content, ())
-        self.declarations = []
-
-    def prove(self, sid, pid):
-        key = sid, pid
-        if key in self.done:
-            return self.done[key]
-        outer = self.lines
-        self.lines = ["classical"]
-        result = super().prove(sid, pid)
-        name = "fact" + str(len(self.declarations))
-        value = space_row(self.c, sid).derivations[pid].value
-        target = _lit(self.c, pid, value, self.c.spaces[sid].lean["type"])
-        order_witness = (
-            "  | exact ⟨inferInstance, inferInstance⟩\n"
-            if pid in ("linearly-orderable", "complete-linearly-orderable")
-            else ""
-        )
-        self.declarations.append(
-            f"theorem {name} : {target} := by\n  first\n  | infer_instance\n"
-            + order_witness
-            + "  |\n"
-            + "\n".join(
-                "    " + line for block in self.lines for line in block.splitlines()
-            )
-            + "\n    exact "
-            + result
-        )
-        self.done[key] = name
-        self.lines = outer
-        return name
 
 
 from topology_by_example.sparse_studies import register_recipe, recipe_type

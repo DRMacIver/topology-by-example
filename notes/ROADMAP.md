@@ -6,8 +6,10 @@ priorities, dependency order and ownership are in the
 
 ## Current verified state
 
-The three former queues are one goal, currently paused for the owner’s
-[stocktake](unified-execution/stocktake-2026-12-02.md). One coordinator and three
+The three former queues share one programme, deferred after the owner’s
+[stocktake](unified-execution/stocktake-2026-12-02.md). The owner ended its app goal
+and authorized a separate goal to make construction search robust and usable.
+The mathematical requirements remain in the unified plan. One coordinator and three
 substantial parallel worker parcels have executed the programme. The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
 [the integration review](unified-integration/review.md). The ninth integration
@@ -31,6 +33,13 @@ Ważewski's universal dendrite. It also integrates the completed b/d/s and
 selection-theory package and the generic CH Luzin construction, while retaining
 all remaining T24/T26 obligations.
 
+The dedicated [construction-search checkpoint](unified-execution/construction-search-robustness.md)
+adds full-state dominance, fair scheduling, direct inventory input, safe resumable
+checkpoints and automatic Lean witness export. It found six additional study
+patterns whose emitted proofs passed Lean. There are now 424 known witnessed
+patterns and 653 remaining candidates. The older 418-row classification bundle
+has not been regenerated or published as the seventh study.
+
 | Verified batch | Completed literature obligations |
 | --- | --- |
 | [1](unified-execution/batch-1/research.md) | S20, S27, T06, T14; sparse publishing support |
@@ -46,13 +55,13 @@ all remaining T24/T26 obligations.
 ## Active programme
 
 Owner priority: **book spaces first, then the 28-property study, then literature
-imports primarily for their contribution to the study**. The goal remains paused.
+imports primarily for their contribution to the study**. The mathematics remains deferred.
 The next study work should finish rare remaining property strata, starting with
 the three metrizable candidates, and reactivate the recorded bridged-sum,
 hedgehog and cone construction programme. Historical lane assignments below
 record unfinished work, not an overriding priority order.
 
-The paused goal retains all three completion contracts: actual remaining
+The deferred programme retains all three completion contracts: actual remaining
 book constructions and final source reconciliation; every S01–S34/T01–T27
 requirement; and the exact 28-property study with researched classification
 and actual publication. Forcing constructions and consistency proofs are deferred to cited literature,

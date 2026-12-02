@@ -12,6 +12,15 @@ import hashlib
 import json
 from pathlib import Path
 import time
+import math
+import os
+import tempfile
+import sys
+import fcntl
+import heapq
+import signal
+from contextlib import contextmanager
+from functools import cached_property
 
 from pysat.solvers import Solver
 
@@ -20,10 +29,23 @@ from .content import (
     load_content, parse_expr,
 )
 from .construction_knowledge import lean_only_content
+from .construction_lean import render_witnesses
+from .construction_agenda import FairAgenda, StateAntichain
+from .construction_queries import _load_study_inventory, load_recipe_file, parse_recipe, format_summary
 from .frontier import Node, _Bits, _CandidateEvaluator, _apply, _expr_size
 from .recipe_validation import ConditionalRecipe, validate_recipe
 
-VERSION = 1
+VERSION = 2
+
+
+@contextmanager
+def _defer_sigint():
+    """Finish a short state mutation before delivering Ctrl-C to the caller."""
+    previous = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGINT})
+    try:
+        yield
+    finally:
+        signal.pthread_sigmask(signal.SIG_SETMASK, previous)
 
 
 def _jsonable(value):
@@ -128,12 +150,17 @@ class Refutations:
         self.solver.delete()
 
 
-class ConstructionSearch:
-    """Append-only full-information states and a resumable, fair operator agenda.
+class _SearchNode(Node):
+    @cached_property
+    def text(self):
+        return expr_str(self.expr)
 
-    Exact state equality is the only pruning. Displayed study coordinates are
-    never used for pruning. At pivot i, apply every unary operator to i and every
-    binary operator to (i,j) and (j,i), j <= i. New states extend the agenda.
+
+class ConstructionSearch:
+    """Full-state dominance and a fair, resumable operator agenda.
+
+    Only active maximal states are expanded. Retired IDs become holes, preserving
+    stable agenda IDs without keeping obsolete derivation trees in memory.
     """
 
     def __init__(self, content, *, assume=(), operators=None, recipes=()):
@@ -155,8 +182,9 @@ class ConstructionSearch:
         self.bits = _Bits(content)
         self.evaluator = _CandidateEvaluator(content, self.assume, 'lean', self.bits)
         self.nodes = []
-        self.states = set()
-        self.pivot = self.offset = self.evaluations = 0
+        self.antichain = StateAntichain()
+        self.agenda = FairAgenda((op, content.operators[op].arity) for op in self.operators)
+        self.evaluations = self.dominated = self.generated_expansions = 0
         self.restored_cursor = False
         self.refutations = Refutations(content, self.assume)
         try:
@@ -168,64 +196,78 @@ class ConstructionSearch:
                 self.add_seed(sid)
             for recipe in recipes:
                 self.add_seed(recipe)
-        except Exception:
+        except BaseException:
             self.close()
             raise
 
     def close(self):
         self.refutations.close()
 
+    @property
+    def states(self):
+        return set(self.antichain.active.values())
+
+    def active_nodes(self):
+        return (self.nodes[i] for i in self.antichain.active)
+
+    @_defer_sigint()
     def _retain(self, expr, row, depth):
         if row.contradictions:
             raise ValueError(f'contradictory construction: {expr_str(expr)}: {row.contradictions}')
         state = self.bits.of(self.content, row.subject, row, 'lean')
-        if state in self.states:
+        index = len(self.nodes)
+        admission = self.antichain.insert(index, state)
+        if not admission.accepted:
+            self.dominated += 1
             return False
-        self.nodes.append(Node(expr, row, depth, _expr_size(expr), state))
-        self.states.add(state)
+        self.nodes.append(_SearchNode(expr, row, depth, _expr_size(expr), state))
+        self.agenda.append()
+        self.agenda.deactivate(admission.retired)
+        for retired in admission.retired:
+            self.evaluator.inputs.pop(self.nodes[retired].expr, None)
+            self.nodes[retired] = None
+        self.dominated += len(admission.retired)
         return True
 
     def add_seed(self, text):
-        expr = parse_expr(text)
+        expr = parse_recipe(text)
         validate_recipe(self.content, expr, self.assume)
         return self._retain(expr, evaluate(self.content, expr, self.assume), 0)
 
-    def _job_count(self, i):
-        return sum(1 if self.content.operators[op].arity == 1 else 2 * i + 1
-                   for op in self.operators)
-
+    @_defer_sigint()
     def _job(self):
-        while self.pivot < len(self.nodes):
-            offset = self.offset
-            for op in self.operators:
-                arity = self.content.operators[op].arity
-                count = 1 if arity == 1 else 2 * self.pivot + 1
-                if offset < count:
-                    if arity == 1:
-                        return op, [self.nodes[self.pivot]]
-                    j = offset // 2
-                    args = [self.nodes[self.pivot], self.nodes[j]]
-                    return op, args if offset % 2 == 0 else list(reversed(args))
-                offset -= count
-            self.pivot += 1
-            self.offset = 0
-        return None
+        job = self.agenda.peek()
+        if job is None:
+            return None
+        return job.operator, [self.nodes[i] for i in job.arguments]
+
+    def statistics(self):
+        return {'states': len(self.antichain.active), 'retired': len(self.nodes) - len(self.antichain.active),
+                'dominated': self.dominated, 'evaluations': self.evaluations,
+                'generated_state_expansions': self.generated_expansions,
+                'max_depth': max((n.depth for n in self.active_nodes()), default=0),
+                'agenda': self.agenda.progress()}
 
     def matches(self, assignment):
         mask = sum(1 << (2 * self.bits.prop[p] + (not v)) for p, v in set(assignment))
-        return [n for n in self.nodes if n.bits & mask == mask]
+        return [n for n in self.active_nodes() if n.bits & mask == mask]
 
     def advance(self, *, max_evaluations=100000, max_states=20000, seconds=10,
-                queries=(), stop_when_found=True):
-        if max_evaluations < 0 or max_states < 1 or seconds < 0:
+                queries=(), stop_when_found=True, progress=None):
+        if max_evaluations < 0 or max_states < 1 or seconds < 0 or not math.isfinite(seconds):
             raise ValueError('budgets must be nonnegative; max_states must be positive')
         pending = []
         for q in queries:
             if self.refutations.refute(q) is None and not self.matches(q):
                 pending.append(sum(1 << (2 * self.bits.prop[p] + (not v)) for p, v in set(q)))
         start = time.monotonic()
+        last_progress = start
         used = 0
         while True:
+            now = time.monotonic()
+            if progress and now - last_progress >= 1:
+                progress(dict(self.statistics(), elapsed=now - start))
+                last_progress = now
             if stop_when_found and queries and not pending:
                 return 'queries_answered'
             job = self._job()
@@ -233,7 +275,7 @@ class ConstructionSearch:
                 if self._exhausted():
                     return 'exhausted'
                 continue
-            if len(self.nodes) >= max_states:
+            if len(self.antichain.active) >= max_states:
                 return 'state_limit'
             if used >= max_evaluations:
                 return 'evaluation_limit'
@@ -241,17 +283,25 @@ class ConstructionSearch:
                 return 'time_limit'
             op, args = job
             state = self.evaluator.apply(op, args)
-            if state is None or state not in self.states:
+            novel = state is None or self.antichain.dominator(state) is None
+            if novel:
                 expr = (op, tuple(a.expr for a in args))
                 row = _apply(self.content, op, args, self.assume)
                 actual = self.bits.of(self.content, row.subject, row, 'lean')
                 if state is not None and state != actual:
                     raise ValueError(f'compiled and canonical evaluator disagree: {expr_str(expr)}')
-                if self._retain(expr, row, 1 + max(a.depth for a in args)):
-                    pending = [mask for mask in pending if actual & mask != mask]
-            self.offset += 1
-            self.evaluations += 1
-            used += 1
+            # A checkpoint may replay an interrupted evaluation, but never records
+            # half an admission/retirement or half an agenda acknowledgement.
+            with _defer_sigint():
+                if novel:
+                    if self._retain(expr, row, 1 + max(a.depth for a in args)):
+                        pending = [mask for mask in pending if actual & mask != mask]
+                else:
+                    self.dominated += 1
+                self.agenda.complete()
+                self.generated_expansions += any(a.depth > 0 for a in args)
+                self.evaluations += 1
+                used += 1
 
     def _exhausted(self):
         if self._job() is not None:
@@ -261,9 +311,15 @@ class ConstructionSearch:
         # A restored cursor is scheduling information, not a closure certificate.
         # Replay the finite transition agenda within advance's normal budgets
         # before allowing a negative answer. Witness queries need no such replay.
-        self.pivot = self.offset = 0
+        self.agenda = self._fresh_agenda()
         self.restored_cursor = False
         return self._job() is None
+
+    def _fresh_agenda(self):
+        agenda = FairAgenda((op, self.content.operators[op].arity) for op in self.operators)
+        for n in self.nodes:
+            agenda.append(active=n is not None)
+        return agenda
 
     def _trace(self, expr):
         rows = {}
@@ -300,83 +356,135 @@ class ConstructionSearch:
             return {'status': 'witness', 'recipe': n.text,
                     'derivations': {p: asdict(row.derivations[p]) for p, _ in assignment},
                     'trace': self._trace(n.expr)}
+        wanted = sum(1 << (2 * self.bits.prop[p] + (not v)) for p, v in set(assignment))
+        opposite = sum(1 << (2 * self.bits.prop[p] + v) for p, v in set(assignment))
+        positive = sum(1 << (2 * i) for i in self.bits.prop.values())
         compatible, conflicting = [], []
-        for n in self.nodes:
-            missing, conflicts = [], []
-            for p, v in assignment:
-                d = n.row.derivations.get(p)
-                if d is None or d.status != 'lean':
-                    missing.append(('' if v else '~') + p)
-                elif d.value != v:
-                    conflicts.append(('' if v else '~') + p)
-            item = {'recipe': n.text, 'missing': missing, 'conflicts': conflicts}
-            key = (len(missing) + len(conflicts), n.size, n.text)
-            (conflicting if conflicts else compatible).append((key, item))
+        for i in self.antichain.active:
+            n = self.nodes[i]
+            conflicts = n.bits & opposite
+            known = n.bits | ((conflicts & positive) << 1) | ((conflicts & (positive << 1)) >> 1)
+            missing = wanted & ~known
+            item = (missing.bit_count() + conflicts.bit_count(), n.size, n.text, i, missing, conflicts)
+            (conflicting if conflicts else compatible).append(item)
+        def describe(items):
+            out = []
+            for _, _, recipe, _, missing, conflicts in heapq.nsmallest(near, items):
+                out.append({'recipe': recipe,
+                    'missing': [('' if v else '~') + p for p, v in assignment
+                                if missing & (1 << (2 * self.bits.prop[p] + (not v)))],
+                    'conflicts': [('' if v else '~') + p for p, v in assignment
+                                  if conflicts & (1 << (2 * self.bits.prop[p] + v))]})
+            return out
         return {'status': 'construction_exhausted' if self._exhausted() else 'search_incomplete',
-                'near_misses': [v for _, v in sorted(compatible)[:near]],
-                'conflicting_recipes': [v for _, v in sorted(conflicting)[:near]]}
+                'near_misses': describe(compatible), 'conflicting_recipes': describe(conflicting)}
 
     def save(self, path):
         data = {'version': VERSION, 'fingerprint': self.digest, 'assume': self.assume,
-                'operators': self.operators, 'pivot': self.pivot, 'offset': self.offset,
-                'evaluations': self.evaluations,
-                'nodes': [{'recipe': n.text, 'bits': str(n.bits), 'depth': n.depth} for n in self.nodes]}
+                'operators': self.operators, 'agenda': self.agenda.snapshot(),
+                'evaluations': self.evaluations, 'dominated': self.dominated,
+                'generated_expansions': self.generated_expansions,
+                'nodes': [None if n is None else {'recipe': n.text, 'bits': str(n.bits), 'depth': n.depth}
+                          for n in self.nodes]}
         data['checksum'] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
         path = Path(path)
         path.parent.mkdir(parents=True, exist_ok=True)
-        temporary = path.with_suffix(path.suffix + '.tmp')
-        temporary.write_text(json.dumps(data, indent=2) + '\n')
-        temporary.replace(path)
+        temporary = None
+        try:
+            with tempfile.NamedTemporaryFile(mode='w', dir=path.parent, prefix=path.name + '.',
+                                             suffix='.tmp', delete=False) as handle:
+                temporary = Path(handle.name)
+                json.dump(data, handle, indent=2)
+                handle.write('\n')
+                handle.flush()
+                os.fsync(handle.fileno())
+            temporary.replace(path)
+        finally:
+            if temporary is not None:
+                temporary.unlink(missing_ok=True)
 
     def restore(self, path, *, refresh=False):
         data = json.loads(Path(path).read_text())
+        if not isinstance(data, dict):
+            raise ValueError('search cache must contain an object')
         checksum = data.pop('checksum', None)
         if checksum != hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest():
             raise ValueError('search cache checksum mismatch')
-        if data.get('version') != VERSION:
-            raise ValueError('unsupported search cache version')
+        if type(data.get('version')) is not int or (data['version'] != VERSION and not (refresh and data['version'] == 1)):
+            raise ValueError('unsupported search cache version; v1 caches require --refresh')
+        for key in ('assume', 'operators'):
+            if not isinstance(data.get(key), list) or not all(isinstance(x, str) for x in data[key]):
+                raise ValueError(f'invalid cache {key}')
+        if not isinstance(data.get('fingerprint'), str) or not isinstance(data.get('nodes'), list):
+            raise ValueError('invalid cache fingerprint or nodes')
+        for entry in data['nodes']:
+            if entry is None:
+                continue
+            if (not isinstance(entry, dict) or not isinstance(entry.get('recipe'), str)
+                    or not isinstance(entry.get('bits'), str) or not entry['bits'].isdigit()
+                    or type(entry.get('depth')) is not int or entry['depth'] < 0):
+                raise ValueError('invalid cached node')
         if tuple(data['assume']) != self.assume or tuple(data['operators']) != self.operators:
             raise ValueError('cache assumptions/operators differ; use a separate cache')
         stale = data['fingerprint'] != self.digest
         if stale and not refresh:
             raise ValueError('stale search cache; use --refresh to replay recipes and restart closure')
-        if refresh:
-            old_nodes, old_states = list(self.nodes), set(self.states)
-            try:
+        # Build off to the side; commit only after complete validation. Interruptions
+        # preserve the caller's original object and the on-disk checkpoint.
+        old = (self.nodes, self.antichain, self.agenda, self.evaluations,
+               self.dominated, self.generated_expansions, self.restored_cursor)
+        seed_states = list(self.antichain.active.values())
+        try:
+            self.nodes = []
+            self.antichain = StateAntichain()
+            self.agenda = self._fresh_agenda()
+            if refresh:
+                # Include new canonical seeds, then replay admissible previous recipes.
+                for n in old[0]:
+                    if n is not None:
+                        self.add_seed(n.text)
                 skipped = []
                 for entry in data['nodes']:
+                    if entry is None:
+                        continue
                     try:
-                        validate_recipe(self.content, parse_expr(entry['recipe']), self.assume)
+                        validate_recipe(self.content, parse_recipe(entry['recipe']), self.assume)
                     except (ValueError, KeyError) as exc:
                         skipped.append({'recipe': entry['recipe'], 'reason': str(exc)})
                         continue
                     self.add_seed(entry['recipe'])
-            except BaseException:
-                self.nodes, self.states = old_nodes, old_states
-                raise
-            self.pivot = self.offset = self.evaluations = 0
-            self.restored_cursor = False
-            return {'refreshed': True, 'skipped': skipped}
-        nodes, states = self.nodes, self.states
-        self.nodes, self.states = [], set()
-        try:
+                self.evaluations = self.generated_expansions = 0
+                self.restored_cursor = False
+                return {'refreshed': True, 'skipped': skipped}
             for entry in data['nodes']:
-                if not self.add_seed(entry['recipe']):
-                    raise ValueError('duplicate cache state')
-                if self.nodes[-1].bits != int(entry['bits']):
-                    raise ValueError('cache state does not match canonical replay')
-                self.nodes[-1].depth = entry['depth']
-            if not states <= self.states:
+                if entry is None:
+                    self.nodes.append(None)
+                    self.agenda.append(active=False)
+                    continue
+                index = len(self.nodes)
+                if not self.add_seed(entry['recipe']) or self.nodes[index].bits != int(entry['bits']):
+                    raise ValueError('cache state does not match canonical replay (duplicate/dominated state)')
+                if len(self.antichain.active) != sum(n is not None for n in self.nodes):
+                    raise ValueError('cache states are not an antichain')
+                if not isinstance(entry['depth'], int) or entry['depth'] < 0:
+                    raise ValueError('invalid cached depth')
+                self.nodes[index].depth = entry['depth']
+            expected = {i for i, entry in enumerate(data['nodes']) if entry is not None}
+            if set(self.antichain.active) != expected:
+                raise ValueError('cache contains retired nonempty records')
+            if any(self.antichain.dominator(b) is None for b in seed_states):
                 raise ValueError('cache omits canonical seed states')
-            pivot, offset = data['pivot'], data['offset']
-            if not (0 <= pivot <= len(self.nodes) and 0 <= offset <= self._job_count(pivot)):
-                raise ValueError('invalid cache cursor')
-            if pivot == len(self.nodes) and offset != 0:
-                raise ValueError('invalid completed cache cursor')
-            self.pivot, self.offset, self.evaluations = pivot, offset, data['evaluations']
+            self.agenda = FairAgenda.restore(data['agenda'],
+                operators=[(op, self.content.operators[op].arity) for op in self.operators],
+                node_count=len(self.nodes), active_ids=set(self.antichain.active))
+            for key in ('evaluations', 'dominated', 'generated_expansions'):
+                if type(data[key]) is not int or data[key] < 0:
+                    raise ValueError(f'invalid cache counter: {key}')
+                setattr(self, key, data[key])
             self.restored_cursor = True
         except BaseException:
-            self.nodes, self.states = nodes, states
+            (self.nodes, self.antichain, self.agenda, self.evaluations,
+             self.dominated, self.generated_expansions, self.restored_cursor) = old
             raise
         return {'refreshed': False, 'skipped': []}
 
@@ -385,6 +493,10 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--query', action='append', default=[], help='comma-separated signed properties')
     parser.add_argument('--queries', type=Path, help='JSON list of query strings')
+    parser.add_argument('--study-inventory', type=Path, help='query remaining study rows and replay saved recipes')
+    parser.add_argument('--recipes-file', type=Path, help='seed recipes, one per line')
+    parser.add_argument('--progress', action='store_true', help='JSON progress on stderr')
+    parser.add_argument('--format', choices=['json', 'text'], default='json')
     parser.add_argument('--content', type=Path, default=CONTENT_DIR)
     parser.add_argument('--assume', action='append', default=[], help='explicit axiom literal; repeatable')
     parser.add_argument('--operators', help='comma-separated operator subset (empty means none)')
@@ -397,35 +509,88 @@ def main(argv=None):
     parser.add_argument('--saturate', action='store_true', help='continue beyond answered queries')
     parser.add_argument('--near', type=int, default=5)
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--lean-output', type=Path, help='emit Lean witness proofs; compile separately')
+    parser.add_argument('--lean-manifest', type=Path, help='save witness declaration mapping (requires --lean-output)')
     args = parser.parse_args(argv)
     search = None
     can_checkpoint = False
+    lock = None
+    def progress(info):
+        if args.progress:
+            print(json.dumps(info), file=sys.stderr, flush=True)
     try:
+        if args.output and args.cache and args.output.resolve() == args.cache.resolve():
+            raise ValueError('report output and search cache must be different files')
+        if args.lean_manifest and not args.lean_output:
+            raise ValueError('--lean-manifest requires --lean-output')
+        outputs = [p.resolve() for p in (args.output, args.cache, args.lean_output, args.lean_manifest) if p]
+        inputs = {p.resolve() for p in (args.queries, args.study_inventory, args.recipes_file) if p}
+        if len(set(outputs)) != len(outputs) or inputs.intersection(outputs):
+            raise ValueError('output, cache, proof, manifest and input files must be different files')
+        if args.cache and args.cache.with_suffix(args.cache.suffix + '.lock').resolve() in inputs | set(outputs):
+            raise ValueError('cache lock must be a different file from inputs and outputs')
+        if args.cache:
+            args.cache.parent.mkdir(parents=True, exist_ok=True)
+            lock = args.cache.with_suffix(args.cache.suffix + '.lock').open('a')
+            try:
+                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise ValueError('search cache is in use by another process') from None
+        progress({'phase': 'loading'})
         texts = list(args.query)
         if args.queries:
             batch = json.loads(args.queries.read_text())
             if not isinstance(batch, list) or not all(isinstance(q, str) for q in batch):
                 raise ValueError('--queries must contain a JSON list of strings')
             texts.extend(batch)
-        if not texts:
-            raise ValueError('provide --query or --queries')
         if args.near < 0:
             raise ValueError('--near must be nonnegative')
         content = load_content(args.content)
         if content.problems:
             raise ValueError(f'content load errors: {content.problems}')
-        queries = [parse_assignment(content, q) for q in texts]
         operators = None if args.operators is None else list(filter(None, args.operators.split(',')))
         search = ConstructionSearch(content, assume=args.assume, operators=operators)
+        inventory = None
+        recipes = list(args.recipe)
+        if args.recipes_file:
+            recipes.extend(load_recipe_file(args.recipes_file))
+        if args.study_inventory:
+            progress({'phase': 'replaying_inventory'})
+            # Share only this search's private Lean-only view. Its evaluator cache
+            # avoids replaying thousands of inventory recipes again as seeds.
+            inventory = _load_study_inventory(search.content, args.study_inventory, assume=search.assume)
+            texts.extend(inventory.queries)
+            recipes.extend(inventory.recipes)
+        if not texts:
+            if inventory is None:
+                raise ValueError('provide --query, --queries or --study-inventory')
+            # A fully covered inventory is a successful empty batch.
+        queries = [parse_assignment(content, q) for q in texts]
         cache = search.restore(args.cache, refresh=args.refresh) if args.cache and args.cache.exists() else None
         can_checkpoint = True
-        for recipe in args.recipe:
+        for recipe in recipes:
             search.add_seed(recipe)
-        stopped = search.advance(max_evaluations=args.max_evaluations, max_states=args.max_states,
-                                 seconds=args.seconds, queries=queries, stop_when_found=not args.saturate)
+        progress(dict(search.statistics(), phase='searching'))
+        stopped = 'queries_answered' if not queries and not args.saturate else search.advance(max_evaluations=args.max_evaluations, max_states=args.max_states,
+                                 seconds=args.seconds, queries=queries, stop_when_found=not args.saturate, progress=progress)
+        progress(dict(search.statistics(), phase='reporting', stopped=stopped))
         results = [dict(query=text, **search.answer(q, near=args.near)) for text, q in zip(texts, queries)]
         if args.cache:
             search.save(args.cache)
+        proof = None
+        if args.lean_output:
+            progress({'phase': 'exporting_lean'})
+            witnesses = [dict(query_index=i, recipe=result['recipe'], assignment=queries[i])
+                         for i, result in enumerate(results) if result['status'] == 'witness']
+            source, manifest = render_witnesses(content, witnesses, assume=args.assume)
+            args.lean_output.parent.mkdir(parents=True, exist_ok=True)
+            args.lean_output.write_text(source)
+            if args.lean_manifest:
+                args.lean_manifest.parent.mkdir(parents=True, exist_ok=True)
+                args.lean_manifest.write_text(json.dumps(manifest, indent=2) + '\n')
+            proof = dict(status='generated-unchecked', source=str(args.lean_output),
+                         source_sha256=hashlib.sha256(source.encode()).hexdigest(),
+                         manifest=manifest)
         opportunities = {}
         for index, result in enumerate(results):
             for item in result.get('near_misses', []):
@@ -442,12 +607,15 @@ def main(argv=None):
         report = {'verification': 'canonical lean-status deduction; not a new Lean kernel certificate',
                   'exhaustion_scope': 'recorded unary/binary transfer calculus, not all topological spaces',
                   'fingerprint': search.digest, 'assumptions': search.assume,
-                  'operators': search.operators, 'states': len(search.nodes),
+                  'operators': search.operators, **search.statistics(),
                   'evaluations': search.evaluations, 'stopped': stopped, 'cache': cache,
                   'missing_fact_opportunities': ranked,
                   'opportunity_scope': 'returned near misses only; potential gains, not proved realizations',
-                  'results': results}
-        output = json.dumps(report, indent=2) + '\n'
+                  'inventory': {'counts': inventory.counts, 'skipped_recipes': inventory.skipped_recipes,
+                                'stale_witnesses': inventory.stale_witnesses}
+                               if inventory is not None else None,
+                  'lean_proof': proof, 'results': results}
+        output = format_summary(report) if args.format == 'text' else json.dumps(report, indent=2) + '\n'
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(output)
@@ -463,6 +631,8 @@ def main(argv=None):
     finally:
         if search is not None:
             search.close()
+        if lock is not None:
+            lock.close()
 
 
 if __name__ == '__main__':

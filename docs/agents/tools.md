@@ -165,14 +165,26 @@ assignments, batch JSON queries, explicit axiom contexts, saved recipes, budgets
 cache continuation and stale-input refresh are supported. Read the
 [command guide](../construction-search.md) for exact result meanings.
 
+`--study-inventory FILE` directly supplies the remaining candidate queries and
+replayed recipes from an existing inventory. `--recipes-file FILE` adds one
+recipe per line. `--progress` reports phases and expansion counters on stderr.
+Use full-state dominance and the fair resumable agenda here instead of manually
+assembling constructions or rerunning inventory generation for each attempt.
+
 This is the preferred agent-facing construction query. It reports a recipe and
 derivations, a labelled theorem refutation, exhausted recorded construction
 rules, or a bounded incomplete search; those last two are not topological
 nonexistence claims. Near misses distinguish missing facts from conflicts and
 rank potential transfer-rule work across a query batch. Full property and
 condition states are retained; lower-status facts are filtered before evaluation.
-Search runs no Lean compilation. Export chosen witnesses through the existing
-certificate pipeline before counting new published results.
+`--lean-output FILE.lean` automatically reconstructs the returned witnesses as
+Lean proofs of their requested signed properties and existence of actual spaces.
+It supports heterogeneous partial queries and explicit axiom hypotheses, shares
+intermediate proofs, and optionally saves declaration mappings with
+`--lean-manifest FILE.json`. Generation is unchecked: compile the batch once with
+`lake env lean FILE.lean` before counting new verified results. Search runs no
+Lean compilation per transition. Published study integration still uses the
+study certificate pipeline.
 
 ## Focused study witness search
 

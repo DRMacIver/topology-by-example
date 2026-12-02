@@ -38,3 +38,11 @@ product(alexandroff-square, sum(mysior-space, naturals-continuum-power))
 product(knaster-kuratowski-fan, sum(mysior-space, naturals-continuum-power))
 product(mysior-space, sum(naturals-continuum-power, punctured-knaster-kuratowski-fan))
 product(hewitt-condensed-corkscrew, product(alexandroff-square, sum(mysior-space, naturals-continuum-power)))
+
+# Fair construction search; generated full-row proofs checked in Lean, 2 December 2026.
+product(product(hewitt-condensed-corkscrew, indiscrete-naturals), alexandroff-square)
+product(product(doubled-discrete-reals, reals-continuum-power), bernstein-connected-set)
+product(product(reals-continuum-power, indiscrete-naturals), arcless-hereditarily-decomposable-continuum)
+product(product(reals-continuum-power, indiscrete-naturals), bernstein-connected-set)
+product(product(reals-continuum-power, indiscrete-naturals), alexandroff-square)
+product(product(indiscrete-reals, niemytzki-plane), alexandroff-square)

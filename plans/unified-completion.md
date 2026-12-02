@@ -1,6 +1,8 @@
 # Unified completion programme
 
-Status: paused for owner stocktake, 2 December 2026. See the
+Status: mathematics deferred after owner stocktake, 2 December 2026. The owner
+ended the previous app goal and authorized a separate construction-tooling goal;
+that change preserves the mathematical scope and handbacks below. See the
 [consolidation checkpoint](../notes/unified-execution/stocktake-2026-12-02.md)
 for current progress and proposed sequencing changes; the scope below is unchanged.
 This is the single execution plan
@@ -478,13 +480,20 @@ Implemented as the standalone task authorized during the goal pause:
 assumptions, recipes, near misses, budgets and persistent search. It uses a
 fresh Lean-status-only knowledge view and full property/condition states;
 restored saturation is rechecked within the normal budgets. Search evidence
-remains distinct from exported Lean certificates. The broader goal stays paused.
+remains distinct from exported Lean certificates. The broader mathematics stays deferred.
 The specification below records the design and acceptance requirements.
 The [first full-study run](../notes/unified-execution/construction-search-first-study-run.md)
 found no new rows in 421,967 transitions, but did not approach closure: generated
 states had not reached the pivot queue and about 81% of retained states were
-dominated. Prioritize full-state dominance and fair interleaving before treating
-that bounded zero yield as a mathematical limit of the constructions.
+dominated. The dedicated robustness goal replaces equality-only retention and
+seed-first scheduling with full-state dominance and fair interleaving. It also
+adds inventory input, independent exhaustive-small-calculus checks, interruption-safe
+checkpoints and direct Lean witness export. Do not treat a bounded zero yield as
+a mathematical limit of the constructions.
+The [robustness checkpoint](../notes/unified-execution/construction-search-robustness.md)
+records the implementation, independent audit, bounded benchmark and six new
+Lean-checked full-row witnesses. This supplies the mechanical query tool for the
+next mathematical work; it does not classify the remaining 653 candidates.
 
 The next study tooling parcel should expose a reusable arbitrary signed-property
 query, not require agents to manually assemble recipes or rerun whole inventories.
