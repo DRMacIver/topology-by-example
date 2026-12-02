@@ -22,3 +22,8 @@ sum(nyikos-diamond-dowker, pseudo-arc)
 sum(nyikos-diamond-dowker, rational-extension-plane)
 sum(nyikos-diamond-dowker, rationals)
 sum(nyikos-diamond-dowker, thomas-corkscrew)
+
+# Batch 5: the direct normal binary Souslin-tree context.
+suslin-line
+suslin-cantor-cone
+sum(suslin-line, suslin-line)

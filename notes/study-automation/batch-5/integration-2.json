@@ -1,0 +1,124 @@
+{
+  "status": "delta-lean-verified",
+  "candidate_patterns": 1077,
+  "zfc_patterns": 454,
+  "additional_diamond_patterns": 15,
+  "additional_binary_souslin_tree_patterns": 3,
+  "checked_resolutions": 472,
+  "remaining_without_checked_resolution": 605,
+  "zfc_baseline": "notes/study-automation/batch-5/integration-1.json",
+  "zfc_delta": [
+    {
+      "pattern": "0000000110111000001000000001",
+      "recipe": "open-extension(product(closed-infinite-broom, indiscrete-reals))"
+    },
+    {
+      "pattern": "0000000110111100001000000001",
+      "recipe": "open-extension(product(long-circle, indiscrete-naturals))"
+    },
+    {
+      "pattern": "1000000110111000001000000001",
+      "recipe": "open-extension(closed-infinite-broom)"
+    },
+    {
+      "pattern": "1000000110111100001000000001",
+      "recipe": "open-extension(long-circle)"
+    },
+    {
+      "pattern": "1111111000000000000111010000",
+      "recipe": "solomon-scattered"
+    }
+  ],
+  "conditional_delta": [
+    {
+      "pattern": "1111111111000100000100000001",
+      "recipe": "sum(suslin-line, suslin-line)"
+    },
+    {
+      "pattern": "1111111111100000000100000001",
+      "recipe": "suslin-cantor-cone"
+    },
+    {
+      "pattern": "1111111111100100000100000001",
+      "recipe": "suslin-line"
+    }
+  ],
+  "delta_source_sha256": "82d2fb7501d48986c681335a6c93f2458567e805e48f074d7112cd9d79e9b854",
+  "delta_check": {
+    "command": "lake env lean --error=warning ../work/study-automation/batch5/CandidateDelta.lean",
+    "returncode": 0
+  },
+  "conditional_verification": {
+    "status": "lean-verified",
+    "identity": {
+      "manifest_sha256": "6036957cfcbc4cd6a0d196e5d8be6ba63185fc2eb144351003abb532a007eb25",
+      "environment_sha256": "ee3c6f20f8f2874e7b4a9648043b0d82316cd467b607d3f405fe59cafb34f941",
+      "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+    },
+    "compiled": {
+      "ConditionalWitnesses.olean": "54218c6d8656445d0921fe8ae291a498c6b6d3477f61022e4567778c6315b537"
+    },
+    "checks": [
+      {
+        "module": "ConditionalWitnesses.lean",
+        "returncode": 0
+      }
+    ],
+    "reused": false
+  },
+  "canonical_checks": {
+    "clean_build": {
+      "check": "clean-build",
+      "returncode": 0,
+      "seconds": 247.96753600006923
+    },
+    "lint": {
+      "check": "lint",
+      "returncode": 0,
+      "seconds": 25.83819487481378
+    },
+    "pytest": {
+      "passed": 1181,
+      "seconds": 406.27,
+      "includes": [
+        "content validation",
+        "generator freshness",
+        "strict site build",
+        "draft site build"
+      ]
+    },
+    "complete_classification_bundle": "running; delta and all conditional witnesses already checked"
+  },
+  "canonical_module_sha256": {
+    "lean/TopologyByExample/Axioms/BinarySouslinTree.lean": "fd170688b6e85c61becabe1c6099346cb0107efe3d7aa495e46c22dc3086a03c",
+    "lean/TopologyByExample/Theorems/NowhereSeparable.lean": "f353964067a11cac2393ddf352b602092c96f4f7c99a12054b326a079d59f2d5",
+    "lean/TopologyByExample/Theorems/OrderedCCC.lean": "ada72aed707d742c5ce2cd5247fe76689132e9e77ae7758507ad9cc2f7de2847",
+    "lean/TopologyByExample/Theorems/OrderedCovering.lean": "8971581b31e6359f550e3410d6a93615993af9c9aa3ff29a6e5c3b2d3d459309",
+    "lean/TopologyByExample/Theorems/OrderedPaths.lean": "2841d615c4a98b53c2c0fdddff847d634fd543c958838f1e3118f1be481f06ff",
+    "lean/TopologyByExample/Theorems/OrderedPerfectNormal.lean": "3e7756f78e5c7b9e26dff92d0dcfc3e57246b2b91931fd5de484b83121b77dea",
+    "lean/TopologyByExample/Theorems/SuslinCarrier.lean": "945f18779824a27e2031eb687fb424da67612b438b26467a8fef48e5aca2e099",
+    "lean/TopologyByExample/Spaces/SuslinProperties.lean": "1e24ccd3d32dd517ed7633d4aedd8821ebd11d0eeaf9ac8de85dba8623f4794b",
+    "lean/TopologyByExample/Spaces/SuslinLine.lean": "105d250d3a403dfdaf7d51d281108c76047a93ae994d398195249594c51465ff",
+    "lean/TopologyByExample/Theorems/SuslinTreeOrder.lean": "3199b6bf7629f088e07043be999de30be8ba56c104dd87c809256359f430520b",
+    "lean/TopologyByExample/Theorems/SuslinTreeCompletion.lean": "447cfb003e27f9f857062e5593873ed620444fde8c1ddcd835e2404f0c6cbc91",
+    "lean/TopologyByExample/Theorems/PerfectlyNormalCompact.lean": "290edbfe9c47f56b918e49afce694795296780e0b9f6d3c14a3f7f68e44b8442",
+    "lean/TopologyByExample/Theorems/CompactPathlessCone.lean": "d4580d2d51b1e6f52e7bfcbd41db7b0da227e1dd4d4857d9f11f8f510d567e76",
+    "lean/TopologyByExample/Spaces/SuslinCantorCone.lean": "da5ee9b9191cd636dfdfd3a73637793a8b9c4fbc7b10b9f6ef9026676767c17c",
+    "lean/TopologyByExample/Spaces/SolomonTopology.lean": "39b19b6d56c3be57348cb1ecc18889966fefeb5ffcf5242261d2634ec1efa59c",
+    "lean/TopologyByExample/Spaces/SolomonFamilies.lean": "8c47ae24f6b2206c246e631884860f07e3a31c8a809d0d38bc7f8d40fd7606c8",
+    "lean/TopologyByExample/Spaces/SolomonMaximality.lean": "c2951ae4d4907cddc5e98619315cee1d83bbcc2de37b1a09ea043af36d4e489d",
+    "lean/TopologyByExample/Spaces/SolomonZeroDimension.lean": "2a004cbefebc6b98b7e936ca6e9db0ff08c966d1f931e1ef2af827ccb5a87ae3",
+    "lean/TopologyByExample/Spaces/SolomonCovering.lean": "dca6912aa00a30a26c20de405bca1e854855011029b604bf28f0001d03a34c74",
+    "lean/TopologyByExample/Spaces/SolomonScattered.lean": "1d00b3df04db9a9be0940edba4c885a275617dad4dce36d44bef3f6e1d8f5560"
+  },
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it.",
+  "fresh_conditional_replay": {
+    "checked_patterns": 18,
+    "contexts": [
+      "diamond",
+      "binary-souslin-tree"
+    ],
+    "tracked_recipes_only": true,
+    "log": "work/study-automation/batch5/final-conditional.log"
+  }
+}

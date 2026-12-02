@@ -492,3 +492,10 @@ open-extension(product(gao-space, indiscrete-reals))
 open-extension(interlocking-interval)
 open-extension(cone-lexicographic-square)
 open-extension(cofinite-reals)
+
+# Batch 5: checked propagation and Solomon's scattered space.
+open-extension(product(closed-infinite-broom, indiscrete-reals))
+open-extension(product(long-circle, indiscrete-naturals))
+open-extension(closed-infinite-broom)
+open-extension(long-circle)
+solomon-scattered

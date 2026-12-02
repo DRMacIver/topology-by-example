@@ -1698,3 +1698,26 @@ companions construct the uniform cone with lexicographic Hilbert cube height,
 including the empty-base case. They prove separation, connectedness,
 pathlessness and reflection of local connectedness and covering properties.
 `Spaces/LexicographicDowkerCone.lean` specializes it to Rudin’s space.
+
+`Spaces/SolomonTopology.lean` and its `Families`, `Maximality`, `ZeroDimension`
+and `Covering` companions construct Solomon’s three-layer scattered space from
+maximal almost-disjoint reflected sequence families. `SolomonScattered.lean`
+collects its completely regular, totally separated, scattered profile and the
+failures of zero-dimensionality, normality and countable metacompactness.
+The dense-interior Baire obstruction is shared through
+`Theorems/CountablyMetacompactDecreasing.lean`.
+
+`Axioms/BinarySouslinTree.lean` states a purely combinatorial tree-existence
+context. `Theorems/SuslinTreeOrder.lean` and `SuslinTreeCompletion.lean` construct
+a complete nonseparable ccc line from it. `NowhereSeparable.lean`,
+`SuslinCarrier.lean` and the `Ordered*` modules supply its local reduction,
+covering, separation and path properties. `Spaces/SuslinProperties.lean` and
+`SuslinLine.lean` collect the selected line and its profile. No formal implication
+from diamond is claimed.
+
+`Theorems/PerfectlyNormalCompact.lean` proves perfect normality for compact
+products with a second-countable factor and for closed continuous images.
+`CompactPathlessCone.lean` collapses the bottom fibre of a compact product;
+`Spaces/SuslinCantorCone.lean` uses a bounded closed interval in the selected
+Suslin line as its height. The resulting compact perfectly normal space is
+connected and totally path disconnected, but not locally connected.

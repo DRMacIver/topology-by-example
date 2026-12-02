@@ -11,13 +11,19 @@ The owner resumed execution on 2 December 2026 after the requested
 [textbook result index](../notes/literature-index/README.md) and initial
 integration. The index contains 2,828 entries from all 120 Encyclopedia
 articles, plus Engelking, the Handbook and Willard, spanning the whole π-Base
-vocabulary. The checked baseline now covers 445 ZFC patterns and five
-additional conditional patterns, leaving 627 without a checked resolution.
-[Batch 5](../notes/study-automation/batch-5.md) assigns three substantial
-parallel candidate parcels: Solomon's scattered space, the Suslin-height
-Cantor cone and Good's Dowker manifold. The coordinator repairs the shared
-product-universe restriction, integrates verified profiles and propagates them
-through construction search. Consult the index for later targeted mathematics.
+vocabulary. [Batch 5](../notes/study-automation/batch-5.md) now checks
+454 ZFC patterns, 15 additional diamond patterns and three additional patterns
+under a normal binary Souslin-tree hypothesis: 472 checked resolutions and
+605 remaining. The shared product-universe repair and open-extension arc
+transfers are integrated. Solomon's scattered space, the Suslin line and its
+Cantor cone are promoted and mechanically propagated; the combined clean library build, lint and all 1,181 Python tests pass. The
+refreshed complete classification bundle is compiling.
+
+Good's ordinal Dowker foundation is proved under club-guessing-star, but its
+manifold is not yet constructed. All three workers now own substantial parts
+of that remaining geometry: controlled attachment, countable plane exhaustion,
+and transfinite assembly/normality. Do not count assumed chart interfaces as
+an actual space. Consult the textbook index for later targeted mathematics.
 
 ## Scope and completion contract
 
@@ -105,8 +111,9 @@ passed Lean, closing the zero-dimensional stratum under the revised priority:
 Its faster conditional search discovers ten further conditional patterns beyond
 the previous five, but the combined conditional certificate exposed a carrier
 universe restriction in an existing product theorem. Correct that theorem before
-crediting the new conditional discoveries. Four more independently reviewed
-open-extension patterns are ready for the next mathematical integration.
+crediting the new conditional discoveries. Batch 5 has now repaired it and
+checked all 15 diamond patterns; its open-extension integration yields eight
+additional ZFC patterns after automatic propagation.
 
 ## The automated study loop
 

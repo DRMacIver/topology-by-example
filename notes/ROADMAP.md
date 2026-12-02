@@ -4,21 +4,23 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
-**Active work:** the owner resumed the study goal on 2 December 2026. Three
-parallel parcels are formalising Solomon's scattered space, the Cantor cone
-with Suslin height, and Good's Dowker manifold; the coordinator owns shared
-repairs, integration and construction-search propagation. See the
-[batch 5 record](study-automation/batch-5.md) and its parcel briefs.
+**Active work:** the owner resumed the study goal on 2 December 2026.
+Solomon's scattered space, the Suslin line and its Cantor cone are promoted,
+independently reviewed and mechanically propagated. Three parallel parcels now
+complete Good's manifold geometry: controlled planar attachment, countable
+plane exhaustion, and final assembly/normality. Its ordinal Dowker foundation
+is proved; the manifold is not yet a study witness. See the
+[batch 5 record](study-automation/batch-5.md) and its geometry briefs.
 
-**Latest verified checkpoint:** integrated the useful results of the owner's
-requested [textbook result index](literature-index/README.md).
-The [theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
-screened 465 records, source-checking 247. It found no new universal exclusions,
-but concrete construction packages targeting nine ZFC and seven conditional
-patterns. All three ZFC packages are now integrated and
-verified, adding nine patterns. The complete certificate covers 445 ZFC
-patterns; with five existing conditional resolutions, 627 remain unresolved.
-See the [batch record](study-automation/batch-4.md).
+**Latest checked study evidence:** 454 ZFC patterns, 15 additional diamond
+patterns and three additional patterns under a normal binary Souslin-tree
+hypothesis: **472 checked resolutions and 605 remaining**, out of 1,077.
+The [candidate delta](study-automation/batch-5/integration-2.json) checks exact
+Boolean rows and existence, following the earlier complete 449-witness bundle.
+The clean warning-free library build, lint and all 1,181 Python tests pass,
+including generated-file checks and both site modes. The refreshed complete
+classification bundle is compiling. The current changes are local,
+not yet published. Earlier checkpoints are in the batch records.
 
 The owner's partial-profile policy now permits new spaces with unresolved
 properties. Focus on the 28 study coordinates; missing individual facts need
@@ -31,8 +33,8 @@ claims and proof obligations without admitting them to the verified study.
 
 Consult the 2,828-entry textbook index before commissioning later mathematics;
 its 251-property vocabulary and signed mappings are research aids. Verify the
-cited passage before using any entry. The older conditional universe repair and
-open-extension integration recorded below remain pending.
+cited passage before using any entry. The conditional universe repair and open-extension integration are complete;
+the historical accounts below retain their original checkpoint counts.
 
 ## Current verified state
 
@@ -58,12 +60,12 @@ including both publishing modes. See [batch verification](unified-execution/batc
 
 | Item | Count |
 | --- | --- |
-| Spaces | 280 |
+| Spaces | 283 |
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
-| Main cells | 15,960: 15,927 Lean-backed, 16 researched questions, 17 currently unknown |
+| Main cells | 16,131: 16,089 Lean-backed, 16 researched questions, 26 currently unknown |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,072 |
-| Operators / axioms / published studies | 8 / 10 / 6 |
+| Theorem records | 1,079 |
+| Operators / axioms / published studies | 8 / 11 / 6 |
 | Pinned source differences | 78 |
 
 The tools remain authoritative. Earlier notes retain counts at their own
@@ -94,7 +96,7 @@ reproduces the exact source bundle. The earlier five diamond results remain
 accepted mathematics; the refreshed conditional batch is not yet accepted.
 It discovered ten additional patterns, but compilation exposed an unnecessary
 same-universe restriction in the paracompact-product theorem used by one chosen
-witness. Repair that shared theorem before crediting the new conditional batch.
+witness. Batch 5 repairs the theorem and checks the full conditional batch.
 
 [Batch 4](study-automation/batch-4.md) integrates the textbook-derived
 Katětov rule, long lexicographic product and lexicographic Dowker cone. Its
@@ -144,14 +146,14 @@ previously missed targets plus seven more in 1,000 evaluations and 2.38 seconds.
 The checked-conditional opportunity reader is independently reviewed and tested;
 its real acceptance waits for the repaired proof batch.
 
-Four further patterns from a corrected open-extension arc package are staged
-with worker-checked certificates and independent mathematics/prose approval.
-Combine them with the universe correction at the next canonical gate. The
+The corrected open-extension arc package and universe repair are integrated
+in batch 5. Automatic propagation checks eight additional ZFC patterns from
+the arc package and ten additional diamond patterns from the universe repair. The
 publication audit identifies a narrow extension of the existing sparse-study
 page: explicit incomplete publication, distinct conditional results, proof links
 and honestly unclassified candidates. The supplied Solomon primary paper now
 supports the scattered, completely regular, non-zero-dimensional construction
-lead; assess its exact profile before commissioning its formalisation.
+lead; batch 5 now integrates its actual construction and complete study profile.
 The continuing loop is:
 
 1. Generate a ranked report of property strata, common unresolved combinations
@@ -170,7 +172,7 @@ specific obstacles; scripts perform enumeration, propagation, proof generation
 and repeated reporting. Track checked row gains, exclusions, closed strata,
 wall time and agent effort rather than lemma or literature-item counts.
 
-Miller, S18/S29, the Suslin line and remaining T24/T26 work are retained, not
+Miller, S18/S29 and remaining T24/T26 work are retained, not
 standing worker assignments. Their exact requirements, reusable interfaces and
 Wip provenance remain in the [programme history](../plans/unified-completion-history.md).
 Resume one when a study target warrants it. The other book and literature

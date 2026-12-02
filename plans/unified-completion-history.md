@@ -394,7 +394,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S11 | Actual plane pseudo-arc, full profile, small-fiber maps and prescribed endpoints; source identification reviewed | Complete; third-batch gate passed |
 | S12 | Original ZFC regular countably compact real-rigid construction; locate primary source, no added first countability | D with G/T24 audit |
 | S13 | Normal Ostaszewski example under diamond, distinct from nonnormal variant | D; G supplies required interfaces |
-| S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | D; G supplies required interfaces |
+| S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | Integrated in study batch 5 from a pure normal binary Souslin tree; source/profile review and conditional witnesses checked |
 | S15 | CH Filippov compactum, exact resolved-point construction | D; G supplies required interfaces |
 | S16 | Diamond Fedorchuk compact S-space without nontrivial convergent sequences | D; G supplies required interfaces |
 | S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties and arbitrary real-set refinement | Integrated; independent reviews pass, eighth-batch gate passed |

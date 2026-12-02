@@ -4,19 +4,19 @@ The owner resumed study execution on 2 December 2026 and requested three
 parallel formalisation parcels, followed by mechanical construction search.
 The baseline is 445 checked ZFC patterns and five additional checked diamond
 patterns, out of 1,077 candidates. The 627 other patterns remain unresolved.
-These counts are verified; the gains below are estimates, not new results.
+These baseline counts are historical. Current checked results are recorded below.
 
 ## Ownership and expected outcomes
 
 | Parcel | Owner | Expected study client | Status |
 | --- | --- | --- | --- |
-| [Solomon scattered space](batch-5/solomon.md) | `formal_katetov` | One ZFC pattern | Assigned |
-| [Cantor cone with Suslin height](batch-5/suslin-cone.md) | `formal_long_product` | One diamond pattern; reuse the existing Suslin-line work | Assigned |
-| [Good's Dowker manifold](batch-5/good-manifold.md) | `formal_pathless_cone` | Six patterns under a stated club-guessing principle | Assigned |
+| [Solomon scattered space](batch-5/solomon.md) | `formal_katetov` | One ZFC pattern | Integrated and checked |
+| [Cantor cone with Suslin height](batch-5/suslin-cone.md) | `formal_long_product` | Three patterns under a binary Souslin-tree hypothesis | Integrated and checked |
+| [Good's Dowker manifold](batch-5/good-manifold.md) | `formal_pathless_cone` | Six patterns under a stated club-guessing principle | Ordinal foundation checked; geometry active |
 | Integration and propagation | Coordinator | Checked construction consequences and reproducible certificates | In progress |
 
-The candidates' source audits and expected profiles are recorded in
-`staging/candidates.json`. None is currently a verified witness. In particular,
+The candidate registry `staging/candidates.json` distinguishes integrated
+checked targets from Good's remaining expected targets. In particular,
 the Suslin height must be a bounded compact interval, not the whole line; the
 Good construction needs the stronger combinatorial principle in its source,
 not an unverified attribution to ordinary diamond. A precise established
@@ -57,14 +57,15 @@ warnings treated as errors. This was a warm dependent rebuild, not the final
 clean-library gate.
 
 Tracked-recipe propagation generated 449 ZFC patterns in 14.3 seconds, exactly
-four beyond the 445 baseline. Its complete certificate check is running, so
-those four are not yet additional accepted resolutions. Conditional replay
-recovered 15 additional diamond patterns and their complete witness/existence
-certificate passed Lean. This retains all five previously accepted conditional
-patterns and checks ten more. The conditional command currently reports zero
-checked ZFC patterns because it was run independently while the ZFC bundle
-was compiling; attach the checked ZFC run after that finishes. Outputs are under
-`work/study-automation/batch5/`.
+four beyond the 445 baseline. Its complete certificate passed in 775.0 seconds.
+Conditional replay checked 15 additional diamond patterns, retaining the five
+previously accepted patterns and checking ten more. Linking the conditional
+run to the checked ZFC bundle reports **464 checked resolutions and 613
+remaining**. All 1,181 Python tests passed in 299.28 seconds, including content,
+generated-file freshness and strict/draft site builds. The clean-library gate
+is deferred to the combined candidate integration; this checkpoint is on local
+main as `eb22c47c`, not yet pushed. See [verification](batch-5/integration-1.json).
+Outputs are under `work/study-automation/batch5/`.
 
 The Suslin audit found that the old D3 interface assumes a complete
 nonseparable ccc ordered topological line; it does not prove existence from
@@ -74,6 +75,61 @@ citation, is an acceptable direct combinatorial context. Proving its
 implication from diamond is a later refinement. Good's parcel similarly uses
 the precise club-guessing-star principle instead of formalising V=L itself.
 Neither change admits a topological construction as an unproved assumption.
+
+## Candidate integration and propagation
+
+Solomon's actual three-layer construction and all 28 study properties passed
+Lean and independent mathematical/exposition review. Its six minimal value
+records leave seven properties outside the study unknown. The dense-interior
+Baire obstruction was consolidated into the existing decreasing-closed-set
+module; the older continuous dense-trace theorem is now a corollary.
+
+The normal binary Souslin-tree record has no topological conclusion. The new
+lexicographic-order and Dedekind-completion proofs construct the line from
+that combinatorial input. Its nowhere-separable reduction supplies a bounded
+compact height interval for the Cantor cone. Both spaces have all 28 study
+properties checked. The line's full main profile is known; the cone leaves
+two cardinality properties unknown. No formal diamond-to-tree implication is
+claimed. The [source audit](batch-5/suslin-source-coverage.md) and independent
+review are retained with the worker handbacks; the promotion map records the
+canonical modules. Superseded implementation copies were removed.
+
+A 3,000-evaluation unconditional search took under two seconds of search time
+and produced five additional ZFC patterns. A five-witness delta certificate
+proved their exact Boolean rows and actual existence, with standard-axiom
+checks. One is Solomon's profile; four are further open-extension consequences.
+The conditional search checked the Suslin line, its two-copy sum and the
+compact Cantor cone in the direct tree context. They do not overlap the
+15 checked diamond patterns. Thus **454 ZFC patterns plus 18 additional
+conditional patterns give 472 checked resolutions and 605 remaining**.
+See [delta evidence](batch-5/integration-2.json). The tracked recipe files
+include every selected witness. Warm canonical ContentCheck/SliceCheck passed
+with warnings treated as errors. The combined clean-library build passed in
+248.0 seconds, lint in 25.8 seconds, and all 1,181 Python tests in 406.27 seconds
+while the clean build ran in parallel. The suite includes content validation,
+generator freshness and strict/draft site builds. Fresh tracked-only replay
+reproduces all 454 ZFC patterns and checks the 18 additional conditional patterns.
+The complete refreshed classification bundle is compiling.
+
+## Remaining Good manifold work
+
+The actual ordinal topology, its compact clopen bases, normality, and failures
+of countable metacompactness and complete normality are proved under the exact
+club-guessing-star principle. This is not yet the manifold and closes no new
+study pattern. The three workers now share the [geometry parcels](batch-5/good-geometry.md):
+controlled planar attachment, countable plane exhaustion, and final assembly
+and normality. No presumed charts or topology existence statements are admitted
+as axioms.
+
+The journal version, *Dowker, products and manifolds*, Topology Proceedings 20
+(1995), pp. 123–143, was checked as well as the later author manuscript.
+Rendered pp. 137 and 139 retain the incompatible literal strip/fibre support
+conditions and the erroneous final separator formula. The proofs must supply
+achievable support conditions and actual open separators. The elementary
+compression/expansion proof of Brown's theorem in Daverman–Venema,
+*Embeddings in Manifolds*, Lemma 6.2.3 and Theorem 6.2.4, pp. 285–286,
+provides a route to countable exhaustion without an additional manifold
+classification project.
 
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.

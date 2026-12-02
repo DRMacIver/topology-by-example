@@ -233,8 +233,16 @@
       "name": "A Suslin line",
       "source_evidence": "*Open Problems in Topology II*, Gruenhage–Moore, discussion around p. 151, together with the ordered-space literature cited there. Under existence of a Suslin line, use a complete dense version. Its ccc and nonseparability, with first countability and Hausdorffness, give a missing signature.",
       "selection_notes": "Missing signature; assumption must be explicit. Fix the exact order convention and endpoint choices before building a compactification. No ZFC existence claim.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "content/spaces/suslin-line/",
+        "lean/TopologyByExample/Axioms/BinarySouslinTree.lean",
+        "lean/TopologyByExample/Theorems/SuslinTreeCompletion.lean",
+        "lean/TopologyByExample/Spaces/SuslinLine.lean",
+        "notes/study-automation/batch-5/suslin-source-coverage.md",
+        "notes/study-automation/batch-5/integration-2.json"
+      ],
+      "progress": "Actual complete dense endpoint-free nowhere-separable ccc line constructed from a normal binary Souslin tree. All 57 main properties are known; all 28 study coordinates and the two-copy sum have checked conditional existence certificates. Independent mathematics, source and exposition review passed. The clean warning-free library build, lint and all 1,181 Python tests passed; diamond-to-tree strengthening is not formalized."
     },
     {
       "id": "S15",

@@ -62,29 +62,30 @@
     },
     {
       "space": "suslin-cantor-cone",
-      "stage": "research-candidate",
+      "stage": "integrated-verified",
       "assumptions": [
-        "diamond"
+        "binary-souslin-tree"
       ],
       "package": "suslin-cantor-cone",
       "evidence": "notes/literature-index/theorem-hunt/summary.json",
-      "expected_targets": [
+      "record": "content/spaces/suslin-cantor-cone/index.md",
+      "checked_targets": [
         {
           "pattern": "1111111111100000000100000001",
           "recipe": "suslin-cantor-cone"
         }
       ],
-      "proof_obligations": [
+      "completed_proof_obligations": [
         "Reuse and finish the staged nowhere-separable Suslin line; extract and prove compactness of a nondegenerate closed bounded interval. Do not assume the staged line itself is compact.",
         "Specialize the shared pointed-height quotient/cone interface and perfectness transfer."
       ],
-      "record": "staging/spaces/suslin-cantor-cone/index.md"
+      "acceptance": "notes/study-automation/batch-5/integration-2.json"
     },
     {
       "space": "good-dowker-manifold",
       "stage": "research-candidate",
       "assumptions": [
-        "constructibility"
+        "club-guessing-star"
       ],
       "package": "good-dowker-manifold",
       "evidence": "notes/literature-index/theorem-hunt/summary.json",
@@ -120,26 +121,53 @@
         "Formalize the ordinal base, Prüfer attachments, the closed embedding and ambient normality.",
         "Check the source’s abbreviated chart and final separation arguments during formalisation."
       ],
-      "record": "staging/spaces/good-dowker-manifold/index.md"
+      "record": "staging/spaces/good-dowker-manifold/index.md",
+      "completed_foundation": "Actual ordinal Dowker topology, compact clopen bases, normality, failure of countable metacompactness and complete normality; manifold geometry still unproved."
     },
     {
       "space": "solomon-scattered",
-      "stage": "research-candidate",
+      "stage": "integrated-verified",
       "assumptions": [],
       "package": "solomon-scattered",
       "evidence": "notes/study-automation/solomon-candidate.md",
-      "expected_targets": [
+      "record": "content/spaces/solomon-scattered/index.md",
+      "checked_targets": [
         {
           "pattern": "1111111000000000000111010000",
           "recipe": "solomon-scattered"
         }
       ],
-      "proof_obligations": [
+      "completed_proof_obligations": [
         "Formalize the maximal almost-disjoint reflected sequence families and the actual three-layer topology.",
         "Prove the source properties: Hausdorff, completely regular, scattered, not zero-dimensional.",
         "Check and formalize the additional total-separation, nonnormality and countable-metacompactness obstruction arguments."
       ],
-      "record": "staging/spaces/solomon-scattered/index.md"
+      "acceptance": "notes/study-automation/batch-5/integration-2.json"
+    },
+    {
+      "space": "suslin-line",
+      "stage": "integrated-verified",
+      "assumptions": [
+        "binary-souslin-tree"
+      ],
+      "package": "suslin-cantor-cone",
+      "evidence": "notes/study-automation/batch-5/suslin-source-coverage.md",
+      "record": "content/spaces/suslin-line/index.md",
+      "checked_targets": [
+        {
+          "pattern": "1111111111000100000100000001",
+          "recipe": "sum(suslin-line, suslin-line)"
+        },
+        {
+          "pattern": "1111111111100100000100000001",
+          "recipe": "suslin-line"
+        }
+      ],
+      "acceptance": "notes/study-automation/batch-5/integration-2.json",
+      "completed_proof_obligations": [
+        "Construct the complete nonseparable ccc line from a purely combinatorial normal binary Souslin tree.",
+        "Pass to a nowhere-separable open interval and prove the full study profile."
+      ]
     }
   ],
   "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."

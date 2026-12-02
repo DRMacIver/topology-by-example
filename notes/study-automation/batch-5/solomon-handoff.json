@@ -1,0 +1,76 @@
+{
+  "evidence_scope": "Historical pre-promotion worker evidence; canonical paths are in promotion-map.json and current checks in integration-2.json.",
+  "pattern": "1111111000000000000111010000",
+  "asserted_values": [
+    "completely-regular",
+    "countably-metacompact",
+    "normal",
+    "scattered",
+    "totally-separated",
+    "zero-dimensional"
+  ],
+  "known_main": 50,
+  "unknown_main": [
+    "cardinality-at-most-2-to-c",
+    "cardinality-c",
+    "cardinality-less-than-c",
+    "countable-chain-condition",
+    "first-countable",
+    "pseudocompact",
+    "separable"
+  ],
+  "source_sha256": "1709a05ee0aff1d06ee3deda2208e1d265064b37194b8f6fc704320811f696b7",
+  "content_check_sha256": "b98685e78045cfa18515d14ffa5aeffa908528b600c72d199331a0c731cba28a",
+  "status": "targeted-lean-checked",
+  "input_sha256": {
+    "lean/TopologyByExample/Wip/SolomonCovering.lean": "ba17addb7a9c17a33e1e8b437f0c2f3d6ee4ebdb5f6e0a839c3465272e050c63",
+    "lean/TopologyByExample/Wip/SolomonFamilies.lean": "8479bb0ac95dac9469b335cfa97476fe97b6276ed8596b72bc934c754499a62f",
+    "lean/TopologyByExample/Wip/SolomonMaximality.lean": "8938e3f9c525d691d93319f60468c006355fb274d0eb2ca514cb709786d25181",
+    "lean/TopologyByExample/Wip/SolomonScattered.lean": "98b9cefa031d737db90dac6b21e0d7005d2835035b52619c33578f87bbae4abd",
+    "lean/TopologyByExample/Wip/SolomonTopology.lean": "39b19b6d56c3be57348cb1ecc18889966fefeb5ffcf5242261d2634ec1efa59c",
+    "lean/TopologyByExample/Wip/SolomonZeroDimension.lean": "a9a861d15d43e2d4e86ca2fa43106b37528a49ca88e02ab699bfe4117a885b7a",
+    "staging/spaces/solomon-scattered/completely-regular.md": "ecb3e1dfea1d244a0b9b5d2a5aa47b2545c69bda27a8dd886e5a07b215fa76a9",
+    "staging/spaces/solomon-scattered/countably-metacompact.md": "e6f193306a06137f682e63fed31556a24dd3acf84a2d375b688569686e350530",
+    "staging/spaces/solomon-scattered/index.md": "65a57006c7946fc24077fc0aed7f469661fcf0275b1ce0af5a13aa24f8f7d132",
+    "staging/spaces/solomon-scattered/normal.md": "16290ed39f7ba8927d9b54b490de36148e3e81b3f0884a67ac9637704d21c2de",
+    "staging/spaces/solomon-scattered/results/middle-fibre-traces.md": "128b03ecf609d924ac54e991b25161d0dcf1fbc09d9a00b8e578b46780531e49",
+    "staging/spaces/solomon-scattered/scattered.md": "94effe62cd841d3c8d781a71b9b983e7c179d6adeac8bcfd7d6ba48921d769e5",
+    "staging/spaces/solomon-scattered/totally-separated.md": "8d7d2814cbd12d9b2463e541bbeac4b750f65650bea07fae089e719566a0df98",
+    "staging/spaces/solomon-scattered/zero-dimensional.md": "0492564db895e8c9dbf7e5048dfb35bafc065574831dfef3be04eeec47a7dfa4",
+    "staging/theory/study-solomon/theorems/baire-dense-interior-metacompactness.md": "4040c12709e9a0366c1484c6baddd489789a29e5bc40be971c817933232f4043"
+  },
+  "checks": [
+    {
+      "command": "lake build TopologyByExample.Wip.SolomonScattered",
+      "result": "pass, no warnings"
+    },
+    {
+      "command": "lake lint -- --no-build TopologyByExample.Wip.SolomonTopology TopologyByExample.Wip.SolomonFamilies TopologyByExample.Wip.SolomonMaximality TopologyByExample.Wip.SolomonZeroDimension TopologyByExample.Wip.SolomonCovering TopologyByExample.Wip.SolomonScattered",
+      "result": "all six modules pass"
+    },
+    {
+      "command": "lake env lean ../work/study-solomon/ContentCheck.lean",
+      "result": "pass",
+      "seconds": 4.04
+    },
+    {
+      "command": "lake env lean ../work/study-solomon/Witnesses.lean",
+      "result": "pass",
+      "seconds": 4.89
+    },
+    {
+      "command": "topology_by_example.staging.check(\"solomon-scattered\")",
+      "result": "promotable True; blocking []"
+    },
+    {
+      "command": "real content renderer and slice renderer on scratch content; staged prose lint",
+      "result": "pass; canonical validation only reports Wip module awaiting promotion"
+    }
+  ],
+  "integration": [
+    "Move six Wip modules to canonical location and adjust imports/index.module.",
+    "Move dense-interior helper into CountablyMetacompactDecreasing and derive old continuous dense-trace theorem from it, as coordinator proposes.",
+    "Promote staged space and generic theorem; no source difference blocker.",
+    "Regenerate checked witness from canonical paths and count one additional ZFC target only at integrated gate."
+  ]
+}

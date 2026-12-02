@@ -1,0 +1,58 @@
+{
+  "status": "lean-verified",
+  "checkpoint": "shared integration before candidate promotion",
+  "commit": "eb22c47c",
+  "candidate_count": 1077,
+  "zfc_witness_count": 449,
+  "additional_checked_conditional_count": 15,
+  "remaining_without_checked_resolution": 613,
+  "bundle_identity": {
+    "manifest_sha256": "8fe6309d1387edf483eab258f2b62dffda6813b2ff770cf5556104cf386f900a",
+    "environment_sha256": "5feb4bc0603a012b206332aac52b67fd534c061f10e3b2600a4b48e8e297afa2",
+    "verifier_sha256": "e8dc21006dfc07ce50292b42c2b10ab9e17a76a6d42d6acce2d3b6d6f91e5e00"
+  },
+  "source_sha256": {
+    "CandidateCoverage.lean": "2864c6a2eb30c560215cb331670a0c8c51018b20f4eca9b5bec109ef741cd650",
+    "AllWitnessRows.lean": "1257879f0caf00f352d53e6c7e14d2ddcdad68c9637a0636bddf5629b8c846b3",
+    "StudyClassification.lean": "78467dbd331ab2831193d62c78b43b4ffc0735e137ae26c6eb9f82b1bf740355"
+  },
+  "checks": [
+    {
+      "module": "CandidateCoverage",
+      "returncode": 0
+    },
+    {
+      "module": "AllWitnessRows",
+      "returncode": 0
+    },
+    {
+      "module": "StudyClassification",
+      "returncode": 0
+    }
+  ],
+  "conditional_verification": {
+    "status": "lean-verified",
+    "identity": {
+      "manifest_sha256": "f0e7db951dc4fef62504c9ece93e45c1c8eb0818900703658d0a59f9447fdf74",
+      "environment_sha256": "5feb4bc0603a012b206332aac52b67fd534c061f10e3b2600a4b48e8e297afa2",
+      "verifier_sha256": "09a73140bfaac19813f57c9faa152487dce44b78ded37f71388048a1bb3c128a"
+    },
+    "compiled": {
+      "ConditionalWitnesses.olean": "c973df1abef84cffa16c1b8928b554a9219b7a634fb0bc9e542e83e418426bfb"
+    },
+    "checks": [
+      {
+        "module": "ConditionalWitnesses.lean",
+        "returncode": 0
+      }
+    ]
+  },
+  "verification_seconds": 774.9606489578728,
+  "python_validation": {
+    "passed": 1181,
+    "seconds": 299.28,
+    "scope": "default full pytest including content, generator freshness and strict/draft site builds"
+  },
+  "lean_validation": "warm changed ContentCheck/SliceCheck dependency build passed with --wfail; clean finishing gate pending combined candidate integration",
+  "authorship": "Written by Codex (OpenAI\u2019s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

@@ -6,6 +6,7 @@ Authors: David R. MacIver
 module
 
 public import Mathlib
+public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -422,6 +423,12 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SolomonCovering
+public import TopologyByExample.Spaces.SolomonFamilies
+public import TopologyByExample.Spaces.SolomonMaximality
+public import TopologyByExample.Spaces.SolomonScattered
+public import TopologyByExample.Spaces.SolomonTopology
+public import TopologyByExample.Spaces.SolomonZeroDimension
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
@@ -430,6 +437,9 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.SuslinLine
+public import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -562,6 +572,7 @@ public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactOpenFiniteAvoidance
 public import TopologyByExample.Theorems.CompactOpenRefinement
+public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactPrefixes
 public import TopologyByExample.Theorems.CompactSequence
 public import TopologyByExample.Theorems.CompactSupportBounds
@@ -800,6 +811,7 @@ public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NovakDisjointSupports
 public import TopologyByExample.Theorems.NovakRecursion
 public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
+public import TopologyByExample.Theorems.NowhereSeparable
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OKPoints
 public import TopologyByExample.Theorems.OKUltrafilters
@@ -825,6 +837,10 @@ public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrderedCCC
+public import TopologyByExample.Theorems.OrderedCovering
+public import TopologyByExample.Theorems.OrderedPaths
+public import TopologyByExample.Theorems.OrderedPerfectNormal
 public import TopologyByExample.Theorems.OrdinalBlocks
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
@@ -860,6 +876,7 @@ public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
+public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneChainCharts
@@ -995,6 +1012,9 @@ public import TopologyByExample.Theorems.SuccessorCardinalStages
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.SupportEnumeration
+public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.SuslinTreeCompletion
+public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.TaggedCantor
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection
@@ -1800,6 +1820,9 @@ example := @zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
 
 /-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/
 
+-- binary-souslin-tree
+example : Prop :=
+    TopologyByExample.SuslinLine.ExistsBinarySouslinTree
 -- bounding-number-aleph-one
 example : Prop :=
     TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1
@@ -2739,6 +2762,8 @@ noncomputable example : TopologicalSpace (Prop × Prop) := inferInstance
 noncomputable example : TopologicalSpace TopologyByExample.SimplifiedArensSquare := inferInstance
 -- single-ultrafilter
 noncomputable example : TopologicalSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ)) := inferInstance
+-- solomon-scattered
+noncomputable example : TopologicalSpace TopologyByExample.SolomonScattered := inferInstance
 -- sorgenfrey-line
 noncomputable example : TopologicalSpace TopologyByExample.SorgenfreyLine := inferInstance
 -- sorgenfrey-plane
@@ -2755,6 +2780,10 @@ noncomputable example : TopologicalSpace TopologyByExample.StoneCechRemainder :=
 noncomputable example : TopologicalSpace TopologyByExample.StrongParallelLine := inferInstance
 -- strong-ultrafilter
 noncomputable example : TopologicalSpace TopologyByExample.StrongUltrafilter := inferInstance
+-- suslin-cantor-cone
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) := inferInstance
+-- suslin-line
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- tangora-connected-space
 noncomputable example : TopologicalSpace TopologyByExample.Tangora := inferInstance
 -- telophase
@@ -5345,6 +5374,9 @@ assert_standard_axioms TopologyByExample.ArcLike.hasIntervalMaps_iff_onto_invers
 -- baire-continuous-surjection: A space mapping onto a Baire space so that nonempty open sets contain preimages of nonempty open sets is Baire
 noncomputable example := @TopologyByExample.baireSpace_of_continuous_of_surjective
 assert_standard_axioms TopologyByExample.baireSpace_of_continuous_of_surjective
+-- baire-dense-interior-metacompactness: A Baire obstruction from dense interiors of traces
+noncomputable example := @TopologyByExample.not_countablyMetacompactSpace_of_dense_interiors
+assert_standard_axioms TopologyByExample.not_countablyMetacompactSpace_of_dense_interiors
 -- baire-dense-open-subspace: A space with a dense open Baire subspace is a Baire space
 noncomputable example := @TopologyByExample.baireSpace_of_isOpen_of_dense
 assert_standard_axioms TopologyByExample.baireSpace_of_isOpen_of_dense
@@ -5414,6 +5446,9 @@ example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X]
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.BiconnectedSpace X] [T2Space X] [LocallyConnectedSpace X] :
     Subsingleton X :=
     TopologyByExample.BiconnectedSpace.subsingleton_of_locallyConnectedSpace
+-- binary-souslin-tree-line: A normal binary Souslin tree gives a complete Suslin line
+noncomputable example := @TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
+assert_standard_axioms TopologyByExample.SuslinLine.existsSuslinLine_of_binarySouslinTree
 -- bing-collectionwise-normal-moore-metrization: Bing’s collectionwise-normal Moore-space theorem
 noncomputable example := @TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
 assert_standard_axioms TopologyByExample.metrizableSpace_of_collectionwiseNormal_development
@@ -5795,6 +5830,12 @@ assert_standard_axioms TopologyByExample.CompleteErdos.no_compact_separated_sequ
 -- compact-monotone-images-indecomposable: Compact monotone images of indecomposable spaces
 noncomputable example := @TopologyByExample.IndecomposableSpace.of_surjective_monotone
 assert_standard_axioms TopologyByExample.IndecomposableSpace.of_surjective_monotone
+-- compact-perfectly-normal-image: Hausdorff continuous images of compact perfectly normal spaces
+noncomputable example := @TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_image
+assert_standard_axioms TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_image
+-- compact-perfectly-normal-product: A compact perfectly normal product with one countable base
+noncomputable example := @TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_prod
+assert_standard_axioms TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_prod
 -- compact-preimage-point-neighbourhoods: Neighbourhoods of the only preimage of a point under a map from a compact space
 noncomputable example := @TopologyByExample.nhds_eq_comap_of_preimage_singleton
 assert_standard_axioms TopologyByExample.nhds_eq_comap_of_preimage_singleton
@@ -16429,6 +16470,24 @@ example : TotallySeparatedSpace (TopologyByExample.SingleUltrafilter (Filter.hyp
 -- single-ultrafilter: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace (TopologyByExample.SingleUltrafilter (Filter.hyperfilter ℕ))) :=
     TopologyByExample.SingleUltrafilter.not_weaklyLocallyCompactSpace_hyperfilter
+-- solomon-scattered: completely-regular = true
+example : CompletelyRegularSpace TopologyByExample.SolomonScattered :=
+    TopologyByExample.SolomonScattered.completelyRegularSpace
+-- solomon-scattered: countably-metacompact = false
+example : ¬(TopologyByExample.CountablyMetacompactSpace TopologyByExample.SolomonScattered) :=
+    TopologyByExample.SolomonScattered.not_countablyMetacompactSpace
+-- solomon-scattered: normal = false
+example : ¬(NormalSpace TopologyByExample.SolomonScattered) :=
+    TopologyByExample.SolomonScattered.not_normalSpace
+-- solomon-scattered: scattered = true
+example : TopologyByExample.ScatteredSpace TopologyByExample.SolomonScattered :=
+    TopologyByExample.SolomonScattered.scatteredSpace
+-- solomon-scattered: totally-separated = true
+example : TotallySeparatedSpace TopologyByExample.SolomonScattered :=
+    TopologyByExample.SolomonScattered.totallySeparatedSpace
+-- solomon-scattered: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.SolomonScattered) :=
+    TopologyByExample.SolomonScattered.not_zeroDimensionalSpace
 -- sorgenfrey-line: baire = true
 example : BaireSpace TopologyByExample.SorgenfreyLine :=
     TopologyByExample.SorgenfreyLine.baireSpace
@@ -16639,6 +16698,54 @@ example : TopologicalSpace.SeparableSpace TopologyByExample.StrongUltrafilter :=
 -- strong-ultrafilter: totally-separated = true
 example : TotallySeparatedSpace TopologyByExample.StrongUltrafilter :=
     TopologyByExample.StrongUltrafilter.totallySeparatedSpace
+-- suslin-cantor-cone: biconnected = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinCantorCone.Conditional.not_biconnectedSpace
+-- suslin-cantor-cone: compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-cantor-cone: connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-cantor-cone: locally-connected = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(LocallyConnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinCantorCone.Conditional.not_locallyConnectedSpace
+-- suslin-cantor-cone: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-cantor-cone: separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree)) :=
+    TopologyByExample.SuslinCantorCone.Conditional.not_separableSpace
+-- suslin-cantor-cone: totally-path-disconnected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-line: cardinality-c = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Cardinal.mk (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) = Cardinal.continuum :=
+    by exact TopologyByExample.SuslinLine.cardinality_continuum required_pos_binary_2d_souslin_2d_tree
+-- suslin-line: compact = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(CompactSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree)) :=
+    by exact TopologyByExample.SuslinLine.not_compactSpace required_pos_binary_2d_souslin_2d_tree
+-- suslin-line: connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-line: linearly-orderable = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ∃ o : LinearOrder (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree), letI := o; OrderTopology (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    by exact ⟨inferInstance, inferInstance⟩
+-- suslin-line: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-line: separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree)) :=
+    by exact TopologyByExample.SuslinLine.not_separableSpace required_pos_binary_2d_souslin_2d_tree
+-- suslin-line: sigma-compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : SigmaCompactSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-line: totally-path-disconnected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- suslin-line: weakly-locally-compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : WeaklyLocallyCompactSpace (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
 -- tangora-connected-space: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.Tangora) :=
     TopologyByExample.Tangora.not_biconnectedSpace
@@ -18982,6 +19089,9 @@ assert_standard_axioms TopologyByExample.SimplifiedArensSquare.eq_of_continuous
 -- Result single-ultrafilter/subspace-of-beta-n: A subspace of $\beta\mathbb{N}$
 noncomputable example := @TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
 assert_standard_axioms TopologyByExample.SingleUltrafilter.isEmbedding_toUltrafilter_hyperfilter
+-- Result solomon-scattered/middle-fibre-traces: Neighbourhoods of a whole middle fibre
+noncomputable example := @TopologyByExample.Solomon.exists_deleted_interval_subset_trace
+assert_standard_axioms TopologyByExample.Solomon.exists_deleted_interval_subset_trace
 -- Result sorgenfrey-line/finer-than-euclidean: The topology is finer than the Euclidean topology
 noncomputable example := @TopologyByExample.SorgenfreyLine.continuous_toReal
 assert_standard_axioms TopologyByExample.SorgenfreyLine.continuous_toReal
@@ -19072,6 +19182,27 @@ assert_standard_axioms TopologyByExample.StrongUltrafilter.isClopen_clopenSet
 -- Result strong-ultrafilter/cardinality: Cardinality
 noncomputable example := @TopologyByExample.UltrafilterCardinalities.strong
 assert_standard_axioms TopologyByExample.UltrafilterCardinalities.strong
+-- Result suslin-cantor-cone/sigma-locally-finite-base: No sigma-locally finite base
+noncomputable example := @TopologyByExample.SuslinCantorCone.Conditional.not_sigmaLocallyFiniteBase
+assert_standard_axioms TopologyByExample.SuslinCantorCone.Conditional.not_sigmaLocallyFiniteBase
+-- Result suslin-cantor-cone/t2: Hausdorff separation
+noncomputable example := @TopologyByExample.SuslinCantorCone.t2Space
+assert_standard_axioms TopologyByExample.SuslinCantorCone.t2Space
+-- Result suslin-line/biconnected: A partition into two nondegenerate connected sets
+noncomputable example := @TopologyByExample.SuslinLine.not_biconnectedSpace
+assert_standard_axioms TopologyByExample.SuslinLine.not_biconnectedSpace
+-- Result suslin-line/countable-chain-condition: The countable chain condition
+noncomputable example := @TopologyByExample.SuslinLine.countableChainCondition
+assert_standard_axioms TopologyByExample.SuslinLine.countableChainCondition
+-- Result suslin-line/first-countable: First countability
+noncomputable example := @TopologyByExample.SuslinLine.firstCountableTopology
+assert_standard_axioms TopologyByExample.SuslinLine.firstCountableTopology
+-- Result suslin-line/locally-connected: Local connectedness
+noncomputable example := @TopologyByExample.SuslinLine.locallyConnectedSpace
+assert_standard_axioms TopologyByExample.SuslinLine.locallyConnectedSpace
+-- Result suslin-line/sigma-locally-finite-base: No sigma-locally finite base
+noncomputable example := @TopologyByExample.SuslinLine.not_sigmaLocallyFiniteBase
+assert_standard_axioms TopologyByExample.SuslinLine.not_sigmaLocallyFiniteBase
 -- Result tangora-connected-space/euclidean-open-intervals: Connected Euclidean open sets
 noncomputable example := @TopologyByExample.Tangora.isPreconnected_preimage
 assert_standard_axioms TopologyByExample.Tangora.isPreconnected_preimage
@@ -19903,6 +20034,12 @@ example : Nonempty Prop :=
 -- Condition nonempty of simplified-arens-square
 example : Nonempty TopologyByExample.SimplifiedArensSquare :=
     ⟨TopologyByExample.SimplifiedArensSquare.left⟩
+-- Condition nonempty of solomon-scattered
+example : Nonempty TopologyByExample.SolomonScattered :=
+    inferInstance
+-- Condition nontrivial of solomon-scattered
+example : Nontrivial TopologyByExample.SolomonScattered :=
+    inferInstance
 -- Condition nonempty of sorgenfrey-line
 example : Nonempty TopologyByExample.SorgenfreyLine :=
     inferInstance
@@ -19926,6 +20063,18 @@ example : Nonempty TopologyByExample.StrongParallelLine :=
     inferInstance
 -- Condition nonempty of strong-ultrafilter
 example : Nonempty TopologyByExample.StrongUltrafilter :=
+    inferInstance
+-- Condition nonempty of suslin-cantor-cone
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- Condition nontrivial of suslin-cantor-cone
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinCantorCone.ConditionalSpace required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- Condition nonempty of suslin-line
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- Condition nontrivial of suslin-line
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinLine.Space required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
 -- Condition nonempty of tangora-connected-space
 example : Nonempty TopologyByExample.Tangora :=

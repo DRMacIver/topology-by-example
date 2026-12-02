@@ -1,5 +1,9 @@
 # Parcel: Solomon's scattered space
 
+Completed and promoted to `Spaces/Solomon*.lean` and
+`content/spaces/solomon-scattered/`; see [batch evidence](integration-2.json).
+The assignment below is retained as the original brief.
+
 Read `notes/study-automation/solomon-candidate.md`, the candidate registry,
 staged space, and the applicable agent reference documents. The source audit
 and supplementary arguments have already received mathematical review; all

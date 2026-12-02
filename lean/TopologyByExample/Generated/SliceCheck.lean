@@ -19,6 +19,7 @@ public import TopologyByExample.Slices.S5.Complete
 public import TopologyByExample.Slices.S5.Conditional
 public import TopologyByExample.Slices.S1.Complete
 public import TopologyByExample.Slices.S4.Complete
+public import TopologyByExample.Axioms.BinarySouslinTree
 public import TopologyByExample.Axioms.Diamond
 public import TopologyByExample.Axioms.TowerNumber
 public import TopologyByExample.Operators.ClosedExtension
@@ -435,6 +436,12 @@ public import TopologyByExample.Spaces.SimpleProducts
 public import TopologyByExample.Spaces.SimplifiedArensSquare
 public import TopologyByExample.Spaces.SineCurves
 public import TopologyByExample.Spaces.SingleUltrafilter
+public import TopologyByExample.Spaces.SolomonCovering
+public import TopologyByExample.Spaces.SolomonFamilies
+public import TopologyByExample.Spaces.SolomonMaximality
+public import TopologyByExample.Spaces.SolomonScattered
+public import TopologyByExample.Spaces.SolomonTopology
+public import TopologyByExample.Spaces.SolomonZeroDimension
 public import TopologyByExample.Spaces.SorgenfreyLine
 public import TopologyByExample.Spaces.SorgenfreyPlane
 public import TopologyByExample.Spaces.SpecialLuzinSpace
@@ -443,6 +450,9 @@ public import TopologyByExample.Spaces.StoneCechNaturals
 public import TopologyByExample.Spaces.StoneCechRemainder
 public import TopologyByExample.Spaces.StrongParallelLine
 public import TopologyByExample.Spaces.StrongUltrafilter
+public import TopologyByExample.Spaces.SuslinCantorCone
+public import TopologyByExample.Spaces.SuslinLine
+public import TopologyByExample.Spaces.SuslinProperties
 public import TopologyByExample.Spaces.Tangora
 public import TopologyByExample.Spaces.TangoraConnected
 public import TopologyByExample.Spaces.TangoraProperties
@@ -575,6 +585,7 @@ public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactLimits
 public import TopologyByExample.Theorems.CompactOpenFiniteAvoidance
 public import TopologyByExample.Theorems.CompactOpenRefinement
+public import TopologyByExample.Theorems.CompactPathlessCone
 public import TopologyByExample.Theorems.CompactPrefixes
 public import TopologyByExample.Theorems.CompactSequence
 public import TopologyByExample.Theorems.CompactSupportBounds
@@ -813,6 +824,7 @@ public import TopologyByExample.Theorems.NormalCountablyMetacompact
 public import TopologyByExample.Theorems.NovakDisjointSupports
 public import TopologyByExample.Theorems.NovakRecursion
 public import TopologyByExample.Theorems.NovakUltrafilterEmbedding
+public import TopologyByExample.Theorems.NowhereSeparable
 public import TopologyByExample.Theorems.NyikosPower
 public import TopologyByExample.Theorems.OKPoints
 public import TopologyByExample.Theorems.OKUltrafilters
@@ -838,6 +850,10 @@ public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
+public import TopologyByExample.Theorems.OrderedCCC
+public import TopologyByExample.Theorems.OrderedCovering
+public import TopologyByExample.Theorems.OrderedPaths
+public import TopologyByExample.Theorems.OrderedPerfectNormal
 public import TopologyByExample.Theorems.OrdinalBlocks
 public import TopologyByExample.Theorems.OrdinalCardinalities
 public import TopologyByExample.Theorems.OrdinalCardinalityRemainder
@@ -873,6 +889,7 @@ public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
+public import TopologyByExample.Theorems.PerfectlyNormalCompact
 public import TopologyByExample.Theorems.PerfectlyNormalSigmaBasis
 public import TopologyByExample.Theorems.PlaneBaire
 public import TopologyByExample.Theorems.PlaneChainCharts
@@ -1008,6 +1025,9 @@ public import TopologyByExample.Theorems.SuccessorCardinalStages
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.SupportEnumeration
+public import TopologyByExample.Theorems.SuslinCarrier
+public import TopologyByExample.Theorems.SuslinTreeCompletion
+public import TopologyByExample.Theorems.SuslinTreeOrder
 public import TopologyByExample.Theorems.TaggedCantor
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection

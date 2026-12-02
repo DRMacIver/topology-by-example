@@ -2,7 +2,7 @@
 name: Good’s Dowker manifold
 aliases: []
 construction: base
-requires: [constructibility]
+requires: [club-guessing-star]
 lean: null
 forms: {subject: Good’s Dowker manifold}
 references:
@@ -10,5 +10,7 @@ references:
 ---
 ## Definition
 
-Assume $V=L$. The surface is obtained by Prüfer attachments to a strip
-over the long line, using Good’s ordinal Dowker space as the attachment data.
+Assume [club guessing with cofinal intersections](../../axioms/club-guessing-star.md).
+The surface is obtained by Prüfer attachments to a strip over the long line,
+using [Good’s ordinal Dowker space](../../theorems/good-ordinal-dowker.md)
+as the attachment data.

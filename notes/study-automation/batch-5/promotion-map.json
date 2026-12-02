@@ -1,0 +1,26 @@
+{
+  "modules": {
+    "TopologyByExample.Wip.D3BinarySouslinTree": "TopologyByExample.Axioms.BinarySouslinTree",
+    "TopologyByExample.Wip.D3NowhereSeparable": "TopologyByExample.Theorems.NowhereSeparable",
+    "TopologyByExample.Wip.D3OrderedCCC": "TopologyByExample.Theorems.OrderedCCC",
+    "TopologyByExample.Wip.D3OrderedCovering": "TopologyByExample.Theorems.OrderedCovering",
+    "TopologyByExample.Wip.D3OrderedPaths": "TopologyByExample.Theorems.OrderedPaths",
+    "TopologyByExample.Wip.D3OrderedPerfectNormal": "TopologyByExample.Theorems.OrderedPerfectNormal",
+    "TopologyByExample.Wip.D3SuslinCarrier": "TopologyByExample.Theorems.SuslinCarrier",
+    "TopologyByExample.Wip.D3SuslinProperties": "TopologyByExample.Spaces.SuslinProperties",
+    "TopologyByExample.Wip.D3SuslinPublication": "TopologyByExample.Spaces.SuslinLine",
+    "TopologyByExample.Wip.D3TreeOrderTopology": "TopologyByExample.Theorems.SuslinTreeOrder",
+    "TopologyByExample.Wip.D3TreeCompletion": "TopologyByExample.Theorems.SuslinTreeCompletion",
+    "TopologyByExample.Wip.SuslinCantorConePerfectNormal": "TopologyByExample.Theorems.PerfectlyNormalCompact",
+    "TopologyByExample.Wip.SuslinCantorCone": "TopologyByExample.Theorems.CompactPathlessCone",
+    "TopologyByExample.Wip.SuslinCantorConeProfile": "TopologyByExample.Spaces.SuslinCantorCone",
+    "TopologyByExample.Wip.SolomonTopology": "TopologyByExample.Spaces.SolomonTopology",
+    "TopologyByExample.Wip.SolomonFamilies": "TopologyByExample.Spaces.SolomonFamilies",
+    "TopologyByExample.Wip.SolomonMaximality": "TopologyByExample.Spaces.SolomonMaximality",
+    "TopologyByExample.Wip.SolomonZeroDimension": "TopologyByExample.Spaces.SolomonZeroDimension",
+    "TopologyByExample.Wip.SolomonCovering": "TopologyByExample.Spaces.SolomonCovering",
+    "TopologyByExample.Wip.SolomonScattered": "TopologyByExample.Spaces.SolomonScattered"
+  },
+  "generic_helper": "TopologyByExample.Theorems.CountablyMetacompactDecreasing",
+  "authorship": "Written by Codex under the direction of David R. MacIver."
+}

@@ -51,6 +51,25 @@ theorem exists_open_supersets_of_countablyMetacompactSpace
     obtain ⟨v, hvN, hxv⟩ := mem_iUnion₂.mp (mem_iInter.mp hx N)
     exact (not_lt_of_ge (hN (mem_image_of_mem idx hxv))) hvN
 
+/-- Dense ordinary interiors of traces give a Baire obstruction to countable
+metacompactness, without requiring continuity of the trace map. -/
+theorem not_countablyMetacompactSpace_of_dense_interiors
+    {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y] [BaireSpace Y] [Nonempty Y]
+    (e : Y → X) (F : ℕ → Set X) (hFc : ∀ n, IsClosed (F n)) (hFm : Antitone F)
+    (hF : ⋂ n, F n = ∅)
+    (hd : ∀ n U, IsOpen U → F n ⊆ U → Dense (interior (e ⁻¹' U))) :
+    ¬ CountablyMetacompactSpace X := by
+  intro h
+  let := h
+  obtain ⟨G, hGo, hFG, hG⟩ :=
+    exists_open_supersets_of_countablyMetacompactSpace F hFc hFm hF
+  have hden := dense_iInter_of_isOpen (fun _ ↦ isOpen_interior)
+    (fun n ↦ hd n (G n) (hGo n) (hFG n))
+  obtain ⟨y, hy⟩ := hden.nonempty
+  have hey : e y ∈ ⋂ n, G n :=
+    mem_iInter.mpr fun n ↦ (show y ∈ e ⁻¹' G n from interior_subset (mem_iInter.mp hy n))
+  simp only [hG, notMem_empty] at hey
+
 /-- A Baire subspace obstructs countable metacompactness when every open
 superset of each closed set in a decreasing null sequence meets it densely. -/
 theorem not_countablyMetacompactSpace_of_dense_traces
@@ -59,14 +78,8 @@ theorem not_countablyMetacompactSpace_of_dense_traces
     (hFc : ∀ n, IsClosed (F n)) (hFm : Antitone F) (hF : ⋂ n, F n = ∅)
     (hd : ∀ n U, IsOpen U → F n ⊆ U → Dense (e ⁻¹' U)) :
     ¬ CountablyMetacompactSpace X := by
-  intro h
-  let := h
-  obtain ⟨G, hGo, hFG, hG⟩ :=
-    exists_open_supersets_of_countablyMetacompactSpace F hFc hFm hF
-  have hden := dense_iInter_of_isOpen (fun n ↦ (hGo n).preimage he)
-    (fun n ↦ hd n (G n) (hGo n) (hFG n))
-  obtain ⟨y, hy⟩ := hden.nonempty
-  have hey : e y ∈ ⋂ n, G n := mem_iInter.mpr fun n ↦ mem_iInter.mp hy n
-  simp only [hG, notMem_empty] at hey
+  apply not_countablyMetacompactSpace_of_dense_interiors e F hFc hFm hF
+  intro n U hU hFU
+  simpa only [(hU.preimage he).interior_eq] using hd n U hU hFU
 
 end TopologyByExample

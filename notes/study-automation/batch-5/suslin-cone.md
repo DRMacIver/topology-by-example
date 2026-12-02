@@ -1,5 +1,10 @@
 # Parcel: Cantor cone with Suslin height
 
+Completed and promoted with the direct `binary-souslin-tree` context,
+not a formal diamond implication. See [source audit](suslin-source-coverage.md),
+[promotion map](promotion-map.json), and [checked evidence](integration-2.json).
+The assignment below is retained as the original brief.
+
 Read the candidate registry, staged cone and the source-checked package in
 `notes/literature-index/theorem-hunt/summary.json`, together with the applicable
 agent reference documents. Reuse existing D3/C3 Suslin-line work before
