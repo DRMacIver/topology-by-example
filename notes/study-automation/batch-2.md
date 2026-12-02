@@ -156,5 +156,88 @@ separate consistent assumption contexts and count distinct conditionally
 resolved rows. Existing conditional search/export and consistency schemas are
 the starting point. Goal execution remains paused while this policy is recorded.
 
+## Resumed integration
+
+Execution resumed under the revised conditional-resolution priority. The cone
+parcel passed independent mathematics/exposition review and its endpoint,
+transfer and complete 28-property witness checks. Canonical integration registers
+the uniform cone and nine transfer theorems, alongside the two arc-product
+transfers. The real content generator caught three missing declaration fields;
+these were supplied before regenerating the checks. The specialized Bernstein
+cone endpoint remains scratch evidence: generic rules now generate its proof.
+
+The resulting inventory has **427 checked ZFC witness patterns and 650 remaining
+canonical candidates**. The full three-module certificate passed once in 739.376
+seconds, including 714.273 seconds of verification. A fresh run using only tracked
+recipes reproduces all 427 patterns and exactly the same three Lean sources and
+manifest, without a historical scratch inventory. The complete accepted recipe
+representatives are durable.
+
+One clean library gate passed: pinned Mathlib readiness 6.861 seconds, our clean
+warning-free build 221.630 seconds, and lint 25.601 seconds. Frozen Lean-input
+hashes remained unchanged. These results are retained rather than rerunning the
+gate for Python or documentation edits. The integrated full Python gate passed
+1,108 tests in 277.29 seconds, including both site builds. Subsequent focused
+checks of the changed conditional/updater/exporter code passed 98 tests in 6.03
+seconds; together these cover the current 1,118 collected tests. The full suite
+was not repeated for the final focused fixes.
+
+Adding the seventh operator exposed a checkpoint limitation. Explicit refresh
+can now safely replay recipes after an operator-set change, discarding the old
+agenda. Default construction-cache isolation and assumption-context isolation
+remain strict. The updater opts into this refresh; 143 focused tests passed.
+
+The refreshed opportunity report takes 9.321 seconds and finds 92 one-fact
+potential targets, 294 through three missing facts, and 92 minimal unresolved
+combinations through size three. These are hypothetical opportunities, not gains.
+One bounded 100,000-transition cone-era search found no further full pattern;
+its useful partial states remain in the checkpoint.
+
+Conditional coverage is now the active automation parcel. A bounded audit found
+exact recipes for all five remaining zero-dimensional patterns under diamond:
+Nyikos's space, its sums with Thomas's plank, the Tychonoff plank and Cantor space,
+and its product with the indiscrete pair. All 28 coordinates derive using current
+canonical rules. The recipes are tracked separately in
+`notes/connectedness-separation-study/conditional-witnesses.txt`; their generated
+conditional proofs subsequently passed. No new topological foundation was needed
+for this stratum. There are **432 checked resolutions: 427 ZFC witnesses plus five
+diamond witnesses; 645 candidates still lack a checked resolution**. These
+conditional results do not claim independence or a ZFC existence theorem.
+
+Independent review found and fixed context-ledger recovery issues: narrow reruns
+retain valid earlier contexts, changed implication closures use versioned caches,
+and interruption cannot discard untouched pending contexts. Stale evidence remains
+visible without contributing checked counts. The initial bounded diamond search
+expanded 100,000 transitions and found the same five patterns, without further
+gain; its checkpoint was preserved until a source-fingerprint refresh.
+
+Actual Lean acceptance then caught a universe mismatch in existential export for
+the ordinal model of the Tychonoff plank. The property conjunction passed; the
+carrier could not directly inhabit the existential's `Type`. The repaired exporter
+keeps that existential and uses a homeomorphic small copy when Lean can infer
+`Small.{0}`, transporting both positive and negative facts through their checked
+invariance theorems. Independent review accepted the repair and all five complete
+conditional certificates passed; the diamond context took 73.12 seconds including
+replay and verification. The conservative Python-input refresh reused the unchanged
+427-row compiled bundle: 36.845 seconds total, 7.147 seconds verification readiness,
+with no repeated 714-second compilation.
+
+The all-recorded-context sweep completed: 22 contexts, the same five additional
+checked diamond witnesses, no additional witnesses in the other contexts, and no
+conditional SAT refutations. Context processing totalled 699.789 seconds (excluding
+the shared baseline setup). A subsequent CH-only run retained all five previously
+checked diamond patterns, reporting zero selected and five retained conditional
+witnesses without compiling either the diamond proofs or the ZFC cover again.
+Its measured 26–43-second no-gain replays motivate
+safe computation reuse: an independent audit finds unchanged enabled rule sets
+and 202,815 of 221,936 recipe/context pairs (91.38%) with unaffected full fact
+dependencies. A 1,024-recipe sample took 2.492 seconds cold versus 0.003 seconds
+cache copying plus 0.176 seconds primed, with identical complete derivations.
+This is a sample speedup, not yet a whole-workflow result. A separate targeted enumeration
+found three additional exact conditional recipes missed by the fair search.
+They remain unverified leads for the next batch. The staged product and
+closed-extension packages contribute nine worker-checked rows; their promotion
+and single combined integration gate are next, not yet part of the 432 count.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

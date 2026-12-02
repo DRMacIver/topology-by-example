@@ -11,7 +11,7 @@ mechanical automation**. The construction-tooling goal is complete; the revised
 [execution plan](../plans/unified-completion.md) makes the study its client.
 Book and literature obligations remain preserved, with active work selected for
 its contribution to the study. The owner has activated the study goal;
-execution is currently **paused**. The latest clarification treats a checked
+execution has **resumed**. The latest clarification treats a checked
 resolution under an explicit consistent extension of ZFC as nearly as good as
 a ZFC resolution. Expensive removal of assumptions or pursuit of the opposite
 case becomes an open question; prioritize rows with no checked resolution.
@@ -32,8 +32,8 @@ including both publishing modes. See [batch verification](unified-execution/batc
 | Properties | 57 main, representing all 61 book columns; 23 secondary |
 | Main cells | 15,846: 15,830 Lean-backed, 16 researched questions |
 | Independent main cells | 83, included in the Lean-backed count |
-| Theorem records | 1,041 |
-| Operators / axioms / published studies | 6 / 10 / 6 |
+| Theorem records | 1,052 |
+| Operators / axioms / published studies | 7 / 10 / 6 |
 | Pinned source differences | 78 |
 
 The tools remain authoritative. Earlier notes retain counts at their own
@@ -48,10 +48,14 @@ checkpoints and automatic Lean witness export. It found six additional study
 patterns whose emitted proofs passed Lean. There are now 424 known witnessed
 patterns and 653 remaining candidates. The refreshed 424-row classification
 bundle passed Lean; it has not been published as the seventh study.
-The in-flight second automation batch has additionally checked two complete
-arc-product witness proofs: **426 known patterns, 651 still without a ZFC
-witness**. Its merged certificate and final integration gate remain pending;
-see the [paused checkpoint](study-automation/batch-2.md#paused-checkpoint-and-revised-priority).
+The second automation batch adds two arc-product patterns and one uniform-cone
+pattern: **427 checked ZFC patterns, 650 still without a ZFC witness**. Its merged
+certificate, clean warning-free library build and lint have passed. A fresh run
+using only tracked recipes reproduces the identical certificate. Five further
+patterns have checked witnesses under diamond: **432 patterns have a checked
+resolution, 645 still have none**. This closes the zero-dimensional stratum under
+the revised priority. The Python finishing gate has passed; see the
+[resumed integration](study-automation/batch-2.md#resumed-integration).
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -73,14 +77,27 @@ against 716.4 seconds for initial generation/checking. The
 [opportunity reporter](../docs/study-opportunities.md) now runs in 7.7 seconds and
 finds 79 one-fact potential targets, or 246 through three missing facts, with
 hidden-context consistency checks and exact task IDs. These are hypothetical
-alternative completions, not gains. The active [second batch](study-automation/batch-2.md)
-integrates a general arc-product rule and develops a uniform-cone package for
-one metric target.
+alternative completions, not gains. With the arc-product and uniform-cone rules
+integrated, the refreshed report takes 9.3 seconds and finds 92 one-fact targets
+or 294 through three facts. These remain hypothetical. The cone closes one of
+the three metric targets.
 
-On resumption, preserve and review the in-flight integration, then extend the
-automation to separate axiom contexts and count distinct conditionally resolved
-rows. Reuse existing conditional spaces, search/export support and consistency
-records first. Current update/report commands are still unconditional-only.
+The [conditional workflow](../docs/study-conditional.md) passed independent review
+and its five full diamond witness/existence certificates passed Lean. It reuses
+the unconditional cover and records cited relative consistency separately. The
+initial sweep of all 22 recorded contexts completed with those five additional
+patterns and no conditional SAT refutations. Expensive assumption removal
+for those five patterns is a refinement, not the next completion task.
+
+The next mathematical batch has eight ultraconnected-product patterns and one
+closed-extension pattern with worker-checked certificates. These remain staged
+until serial integration and its combined gate. Targeted conditional enumeration
+has also found three further exact recipes; those still require compilation.
+The next automation parcel will reuse unaffected recipe computations across
+contexts and prioritize newly enabled conditional ingredients. The first complete
+context sweep spent 699.8 seconds within contexts; a dependency audit found 91.38%
+of recipe/context pairs unchanged, and a 1,024-recipe sample was 13.9 times faster
+with safe cache priming. Full-run performance remains to be measured.
 The continuing loop is:
 
 1. Generate a ranked report of property strata, common unresolved combinations
@@ -88,7 +105,7 @@ The continuing loop is:
 2. Run bounded mechanical search and batch proof checking; propagate every
    accepted result before commissioning more mathematics.
 3. Select focused automation improvements or a coherent theorem/operator package
-   from measured obstacles. Start the stratum review with the three metrizable
+   from measured obstacles. Continue the stratum review with the two metrizable
    candidates; include the recorded bridge/hedgehog/cone programme where useful.
 4. Keep the sparse classification and study presentation current, and research
    residual questions before classifying them as open.
@@ -108,7 +125,7 @@ external non-topological theorems may be cited trusted inputs under the recorded
 policy, with explicit deferred-proof disclosure and dependency tracking.
 
 The 28-property study is not yet the published seventh study. Its current merged
-Lean certificate proves **424–1,077**. The older fifth-batch certificate covered
+Lean certificate proves **427–1,077**. The older fifth-batch certificate covered
 418 witnesses, with 95 canonical minimal unresolved triples and 94 source-assisted
 triples; these frontier counts have not yet been refreshed. The
 [frozen review](unified-execution/batch-5/review.md) records that evidence.

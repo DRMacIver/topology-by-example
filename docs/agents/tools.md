@@ -99,6 +99,14 @@ artifacts after checking dependency readiness. See the
 [study-update guide](../study-update.md) for commands, evidence boundaries and
 recovery. Tests: `tests/test_study_update.py`.
 
+`tools/study_conditional.py` replays and optionally checks additional witness
+patterns in separately cited consistent axiom contexts. It defaults to zero new
+search expansion and validates an existing `--zfc-run` without compiling its
+cover again. Counts distinguish replayed, generated, checked ZFC and checked
+conditional evidence; SAT refutations remain unverified. See the
+[conditional-study guide](../study-conditional.md).
+Tests: `tests/test_study_conditional.py`.
+
 `tools/study_opportunities.py --run-dir DIR --output FILE` ranks exact hypothetical
 missing-fact bundles and obstruction targets from that current saved run. It
 includes signed strata, all partial witnesses, hidden-property/condition

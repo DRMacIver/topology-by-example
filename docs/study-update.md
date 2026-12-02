@@ -95,9 +95,11 @@ library once before retrying. Follow the repository's Lean rules: never change
 the pin or compile Mathlib from source. A Python-only workflow change does not
 itself require a clean library rebuild.
 
-The first workflow supports unconditional study certificates only; nonempty
-spec assumptions are rejected. Conditional construction queries remain available
-through [the construction search](construction-search.md). A study with no
+This workflow supports unconditional study certificates only; nonempty
+spec assumptions are rejected. Use the [conditional study workflow](study-conditional.md)
+to add separately checked assumption contexts without rebuilding this cover.
+Conditional construction queries are also available through
+[the construction search](construction-search.md). A study with no
 complete witness is recorded as `discovered-unexported`, because the current
 sparse bundle format requires at least one witness. Remaining candidates are
 unclassified: search failure supplies neither nonexistence nor a literature-open

@@ -7,8 +7,8 @@ This supersedes the earlier book-first order and standing literature lanes.
 The construction-tooling goal is complete. The owner activated the study execution
 goal on 2 December 2026; [batch 1](../notes/study-automation/batch-1.md) delivered
 the resumable update workflow and checked the complete 424-witness bundle.
-Execution is paused at the owner's request. The latest priority clarification
-below applies when work resumes; no new proof or check is being started.
+The owner resumed execution after clarifying the conditional-resolution priority
+below. Finish the saved integration and develop assumption-aware coverage next.
 
 ## Scope and completion contract
 
@@ -86,7 +86,11 @@ integration proceeds alongside mathematical closure. A research preview may show
 unclassified candidates honestly; it does not turn them into open problems or
 complete the study. [Batch 2](../notes/study-automation/batch-2.md) selected the
 first mathematical parcels: a general arc-product transfer and the existing
-uniform cone over the Bernstein space for one of the three metric targets.
+uniform cone over the Bernstein space. Together they raise checked ZFC witnesses
+to 427 and leave two metric targets. The complete refreshed certificate, clean
+library build and lint have passed. Five additional diamond witnesses have now
+passed Lean, closing the zero-dimensional stratum under the revised priority:
+432 checked resolutions and 645 candidates with none.
 
 ## The automated study loop
 
@@ -124,15 +128,24 @@ artifacts are reused. `tools/study_opportunities.py` supplies exact ranked tasks
 selection and promotion of new mathematics remain coordinator responsibilities.
 Publication and Git promotion stay at coherent integration checkpoints.
 
-The next automation priority after preserving the current integration checkpoint
-is **conditional coverage**: reuse assumption-aware construction search and Lean
-export, the existing consistency records, and sparse conditional-recipe support.
-The current updater/reporter accept only unconditional runs; extend the workflow
-to retain separate assumption contexts, count each row once for priority purposes,
-and export/check conditional witnesses and refutations without rebuilding the
-unchanged unconditional cover. Do not hide this present tool limitation by
-counting literature claims as checked outcomes. Run the existing conditional
-spaces and constructions before commissioning new foundations.
+The first conditional sweep exposed two concrete automation clients: targeted
+enumeration finds existing recipes missed by a short fair search over thousands
+of seeds, and most unconditional recipe/context pairs have unchanged facts and
+rules. Prioritize measured scheduling and safe dependency reuse over extra blind
+expansion or repeated full replays. Keep proof reconstruction and consistency
+evidence specific to each context even when computation can be shared.
+
+The current automation priority is **conditional coverage**. The new
+[conditional workflow](../docs/study-conditional.md) reuses assumption-aware search,
+Lean export and consistency records, retaining separate contexts and counting
+distinct rows without rebuilding the unconditional cover. Independent review,
+the complete 22-context acceptance sweep and five additional witness certificates
+have passed. Conditional refutation export remains
+unsupported: SAT cores must not count as checked impossibility proofs. Develop
+that export when actual conditional refutations supply a client. Run existing
+conditional spaces and constructions before commissioning new foundations;
+the five formerly remaining zero-dimensional patterns now have checked witnesses
+under diamond. Their strengthening questions do not block the main programme.
 Reassess Miller's CH construction and other conditional parcels by their
 conditional row coverage and remaining proof cost. Lack of an unconditional
 witness is no longer a reason by itself to deprioritize a parcel; this does not
@@ -160,8 +173,9 @@ changing real-study targets so progress is comparable.
 
 Use the owner's homogenising strategy: finish a small residual positive or
 negative property stratum, then focus on the narrower remaining family. First
-inspect the **three metrizable candidates**, including the completely metrizable
-one. Their small number does not imply easy proofs. A checked conditional result
+inspect the **two remaining metrizable candidates**, including the completely
+metrizable one. The cone settled the third. Their small number does not imply
+easy proofs. A checked conditional result
 can finish a target for this programme; unconditionality is a separate refinement.
 Refresh the other stratum sizes from the current inventory; historical counts
 for zero dimensionality, total separation and perfect normality are leads only.
@@ -174,7 +188,7 @@ Revisit closed extension, the existing uniform-height cone, bridged sums/wedges
 and the proposed separated-spine hedgehog from the
 [recorded construction discussion](../notes/backlog.md). These are different
 topologies: establish their exact preservation/reflection rules and register the
-useful operations once. The cone is not currently a generic registered operator.
+useful operations once. The uniform cone is now a generic registered operator.
 Use simulated impact to select a coherent operator package before developing
 large new foundations. A successful general construction must immediately feed
 back into mechanical closure.

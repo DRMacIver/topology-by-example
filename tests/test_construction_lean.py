@@ -90,6 +90,19 @@ def test_empty_batch_has_no_witness_claims(toy):
     assert 'theorem existsWitness' not in source
 
 
+def test_small_carrier_existence_transports_both_signs_without_larger_universe(toy):
+    toy.spaces['s001'].lean['type'] = 'ULift.{1} Nat'
+    for prop in ('alpha', 'beta'):
+        toy.properties[prop] = replace(toy.properties[prop], lean_invariant='Toy.' + prop + '_iff')
+    source, _ = render_witnesses(toy, [witness(assignment=(('alpha', True), ('beta', False)))])
+    assert '∃ (X : Type) (_t : TopologicalSpace X)' in source
+    assert 'let smallEquiv := (equivShrink.{0} (ULift.{1} Nat)).symm' in source
+    assert 'let := smallEquiv.topologicalSpace' in source
+    assert 'refine ⟨Shrink.{0} (ULift.{1} Nat), inferInstance, ?_⟩' in source
+    assert '(Toy.alpha_iff smallEquiv.homeomorph).mpr fact0' in source
+    assert '(not_congr (Toy.beta_iff smallEquiv.homeomorph)).mpr fact1' in source
+
+
 def test_replay_ignores_lower_status_facts_and_original_caches(toy):
     space = toy.spaces['s001']
     space.values['alpha'] = replace(space.values['alpha'], status='proved')

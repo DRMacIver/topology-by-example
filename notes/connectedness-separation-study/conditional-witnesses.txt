@@ -1,0 +1,8 @@
+# Additional construction seeds for study_conditional.py.
+# Re-evaluate each recipe separately in every cited consistent axiom context.
+# These expressions are not proof evidence or derived property assignments.
+nyikos-diamond-dowker
+sum(nyikos-diamond-dowker, thomas-plank)
+sum(nyikos-diamond-dowker, tychonoff-plank)
+sum(nyikos-diamond-dowker, cantor-set)
+product(nyikos-diamond-dowker, indiscrete-pair)

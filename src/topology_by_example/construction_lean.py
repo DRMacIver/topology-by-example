@@ -252,12 +252,34 @@ def render_witnesses(content: Content, witnesses, *, assume=()) -> tuple[str, di
         proof = names[0] if len(names) == 1 else '⟨' + ', '.join(names) + '⟩'
         witness_name, exists_name = f'witness{index}', f'existsWitness{index}'
         abstract = ' ∧ '.join('(' + _lit(view, prop, bit, 'X') + ')' for prop, bit in assignment)
+        existence = [f'  ⟨({typ}), inferInstance, {_application(witness_name, assumptions)}⟩']
+        # Ordinal subtypes can live in Type 1 while being small in Type 0.
+        # Keep the existential in Type: transport to a small homeomorphic copy
+        # using the property's checked invariance theorem, never a universe axiom.
+        invariants = [view.properties[prop].lean_invariant for prop, _ in assignment]
+        if all(invariants):
+            transported = []
+            for invariant, (_, bit), name in zip(invariants, assignment, names):
+                iff = f'({invariant} smallEquiv.homeomorph)'
+                if not bit:
+                    iff = f'(not_congr {iff})'
+                transported.append(f'{iff}.mpr {name}')
+            small_proof = (transported[0] if len(transported) == 1 else
+                           '⟨' + ', '.join(transported) + '⟩')
+            existence = [
+                '  first', f'  | exact {existence[0].strip()}',
+                f'  | let smallEquiv := (equivShrink.{{0}} ({typ})).symm',
+                '    let := smallEquiv.topologicalSpace',
+                f'    refine ⟨Shrink.{{0}} ({typ}), inferInstance, ?_⟩',
+                f'    exact {small_proof}',
+            ]
         bodies += [
             f'-- Query {index}: {recipe}',
             f'theorem {witness_name}{binders} : {conjunction} := {proof}',
             f'assert_standard_axioms {witness_name}',
-            f'theorem {exists_name}{binders} : ∃ (X : Type) (_t : TopologicalSpace X), {abstract} :=',
-            f'  ⟨({typ}), inferInstance, {_application(witness_name, assumptions)}⟩',
+            f'theorem {exists_name}{binders} : ∃ (X : Type) (_t : TopologicalSpace X), {abstract} :=' +
+            (' by' if all(invariants) else ''),
+            '\n'.join(existence),
             f'assert_standard_axioms {exists_name}', '',
         ]
         manifest_witnesses.append({
