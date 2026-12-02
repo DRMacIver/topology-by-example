@@ -177,7 +177,13 @@ in `docs/agents/tools.md`.
 For the unified programme, the owner requested on 2026-12-01 one coordinating goal session
 with substantial parallel subagent parcels, replacing three independent sessions. Follow
 [`plans/unified-completion.md`](plans/unified-completion.md): one owner per shared result,
-one integration queue, and one full validation pass per integrated batch. Workers use
+one integration queue, and one full validation pass per integrated batch. On 2026-12-02
+he made study completion the top priority, organized around mechanical automation and
+measured gains per agent effort. The plan's current milestones supersede the historical
+book-first priority and standing literature lanes. Start with the resumable study-update
+workflow; dispatch substantial mathematical parcels from its ranked obligations. Use
+focused briefs and compact machine-generated deltas instead of repeated full-history
+reviews or manual row-by-row bookkeeping. Workers use
 targeted checks; they do not independently run full builds, lint, pytest or inventory searches.
 The plan's validation matrix selects checks by changed inputs. Default full pytest includes
 content validation, generated-file freshness and strict/draft site builds; do not rerun

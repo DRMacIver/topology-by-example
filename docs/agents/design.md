@@ -4,6 +4,12 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
 
 ## Design direction (decided by the project owner)
 
+- **Current execution priority (owner decision, 2 December 2026):** complete the exact
+  28-property study first, using construction search and other reusable mechanical
+  automation to reduce repeated reasoning, token use and validation cost. Develop
+  mathematics and import literature in response to concrete study needs. Remaining
+  book and literature obligations are preserved; see the current unified plan for
+  milestones and cost accounting. This supersedes the earlier book-first order.
 - **The product:** two bodies of knowledge.
   - Studies of each space: which properties hold, with justification, and for
     an independent property exactly which set-theoretic conditions decide it.

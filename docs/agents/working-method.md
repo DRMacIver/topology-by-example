@@ -7,11 +7,21 @@ and the batch-2 and batch-1 directories beside it.
 
 ## Current programme
 
-For the unified programme the owner's 2026-12-01 instruction is one coordinating goal
-session and substantial parallel subagent parcels. The current scope and dependency order
-are in [the unified plan](../../plans/unified-completion.md). Use at most three workers
-alongside the coordinator; do not recreate the three independent queues. The pipeline
-below also applies to unrelated work, for which delegation remains optional.
+The owner's current priority is study completion through mechanical automation
+(2 December 2026). Follow [the unified plan](../../plans/unified-completion.md):
+one coordinating session, a resumable study-update workflow, and substantial
+parcels selected from ranked study obligations. Begin with one automation parcel
+and bounded independent review; add workers for concrete independent deliverables,
+up to three alongside the coordinator. Historical book/literature lanes are no
+longer standing assignments.
+
+Scripts own repeated enumeration, propagation, proof export and reporting. Agent
+briefs carry only the relevant interfaces, target IDs, file ownership, effort
+limit and acceptance checks. Read historical requirements on demand, keep one
+batch record and return compact deltas with artifact links. Measure checked study
+gains and recurring cost, including token use when available; do not create a
+new handoff cycle for every supporting lemma. The pipeline below governs actual
+mathematical/content integration, with checks selected by changed inputs.
 
 ## Parcel size and validation ownership
 

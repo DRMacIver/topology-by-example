@@ -6,11 +6,12 @@ priorities, dependency order and ownership are in the
 
 ## Current verified state
 
-The three former queues share one programme, deferred after the owner’s
-[stocktake](unified-execution/stocktake-2026-12-02.md). The owner ended its app goal
-and authorized a separate goal to make construction search robust and usable.
-The mathematical requirements remain in the unified plan. One coordinator and three
-substantial parallel worker parcels have executed the programme. The original merge review consolidated
+The owner now prioritizes **completion of the 28-property study through reusable
+mechanical automation**. The construction-tooling goal is complete; the revised
+[execution plan](../plans/unified-completion.md) makes the study its client.
+Book and literature obligations remain preserved, with active work selected for
+its contribution to the study. This plan revision does not start another app goal.
+The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
 [the integration review](unified-integration/review.md). The ninth integration
 batch has passed independent mathematics/source/exposition review, a clean
@@ -54,34 +55,34 @@ has not been regenerated or published as the seventh study.
 
 ## Active programme
 
-Owner priority: **book spaces first, then the 28-property study, then literature
-imports primarily for their contribution to the study**. The mathematics remains deferred.
-The next study work should finish rare remaining property strata, starting with
-the three metrizable candidates, and reactivate the recorded bridged-sum,
-hedgehog and cone construction programme. Historical lane assignments below
-record unfinished work, not an overriding priority order.
+The next executable parcel is a **single resumable study-update workflow** built
+from the existing inventory, construction search, Lean exporter and certificate
+verifier. Reproduce the 424-witness baseline, integrate the six new recipes, and
+make repeated updates reuse checked artifacts. Then:
 
-The deferred programme retains all three completion contracts: actual remaining
-book constructions and final source reconciliation; every S01–S34/T01–T27
-requirement; and the exact 28-property study with researched classification
-and actual publication. Forcing constructions and consistency proofs are deferred to cited literature,
-as required by the design decision. Conditional topology packages need a scope
-audit against that boundary. Established external non-topological theorems may
-be explicit trusted inputs with cited provenance and proofs deferred; p=t is
-the first intended application, not a required full formalization programme. Completed material is reused, not reconstructed.
+1. Generate a ranked report of property strata, common unresolved combinations
+   and precise missing transfer/fact obligations, with distinct-row coverage.
+2. Run bounded mechanical search and batch proof checking; propagate every
+   accepted result before commissioning more mathematics.
+3. Select focused automation improvements or a coherent theorem/operator package
+   from measured obstacles. Start the stratum review with the three metrizable
+   candidates; include the recorded bridge/hedgehog/cone programme where useful.
+4. Keep the sparse classification and study presentation current, and research
+   residual questions before classifying them as open.
 
-- A3 builds Miller's actual Cantor-strip continuum and CH point/curve recursion;
-  the universal dendrite is integrated.
-  Miller's supplied primary proof has been read in full; the pseudo-arc does
-  not replace its construction.
-- C3 builds S18 and S29 using the integrated standard Diamond/ladder and
-  compact-piece extension interfaces; S19 is complete.
-- G2 builds full T24/T26 extension and selection theory, including the actual
-  cardinal-characteristic and rigidity prerequisites. It reuses the now
-  canonical generic Luzin construction and cardinal/selection interfaces.
-- The coordinator owns S14's complete dense
-  Suslin line with its explicit existence assumption, alongside serial review
-  and integration. C3 retains the separate Souslin-tree construction.
+The [plan](../plans/unified-completion.md) defines measurable acceptance cases,
+effort limits and validation cadence. Agent attention goes to reusable rules and
+specific obstacles; scripts perform enumeration, propagation, proof generation
+and repeated reporting. Track checked row gains, exclusions, closed strata,
+wall time and agent effort rather than lemma or literature-item counts.
+
+Miller, S18/S29, the Suslin line and remaining T24/T26 work are retained, not
+standing worker assignments. Their exact requirements, reusable interfaces and
+Wip provenance remain in the [programme history](../plans/unified-completion-history.md).
+Resume one when a study target warrants it. The other book and literature
+completion contracts remain intact. No forcing framework is planned; approved
+external non-topological theorems may be cited trusted inputs under the recorded
+policy, with explicit deferred-proof disclosure and dependency tracking.
 
 The 28-property study is not yet the published seventh study. Its fifth-batch
 Lean certificate proves **418–1,077**, with 418 witnessed patterns, 95 canonical
@@ -106,7 +107,8 @@ relevant fast development checks. See the
 [performance investigation](python-performance.md#check-cost-and-cadence-follow-up).
 After local verification and a push, continue the next parcel immediately.
 CI is checked asynchronously at natural checkpoints and never blocks further
-goal work. Both workflows for checkpoint `a4311c9e` passed at the last observation.
+goal work. The tooling checkpoint `3d69c46d` passed all 1,017 local Python tests and its
+new generated witness proofs. This plan-only revision reuses that evidence.
 
 ## Reference and historical records
 
@@ -115,6 +117,7 @@ goal work. Both workflows for checkpoint `a4311c9e` passed at the last observati
   [Example 32 details](grid-completion/book-32-coverage.md).
 - [Study specification](connectedness-separation-study/study.yaml) and
   [research history](connectedness-separation-study/research.md).
+- [Earlier unified execution record](../plans/unified-completion-history.md): detailed batch credits and unfinished obligations.
 - Earlier handoffs: [book](../plans/remaining-book-spaces.md),
   [literature](../plans/literature-integration-remaining.md),
   [study](../plans/connectedness-separation-study.md). Their execution restrictions
