@@ -403,7 +403,15 @@ class ConstructionSearch:
             if temporary is not None:
                 temporary.unlink(missing_ok=True)
 
-    def restore(self, path, *, refresh=False):
+    def restore(self, path, *, refresh=False, allow_operator_change=False):
+        """Restore exact progress, or replay recipes into a fresh agenda.
+
+        Orchestrators may explicitly allow a changed canonical operator set
+        during refresh. This never carries the old cursor or axiom context over.
+        Ordinary query-cache restoration retains strict operator isolation.
+        """
+        if allow_operator_change and not refresh:
+            raise ValueError('operator changes require recipe refresh')
         data = json.loads(Path(path).read_text())
         if not isinstance(data, dict):
             raise ValueError('search cache must contain an object')
@@ -424,7 +432,8 @@ class ConstructionSearch:
                     or not isinstance(entry.get('bits'), str) or not entry['bits'].isdigit()
                     or type(entry.get('depth')) is not int or entry['depth'] < 0):
                 raise ValueError('invalid cached node')
-        if tuple(data['assume']) != self.assume or tuple(data['operators']) != self.operators:
+        if (tuple(data['assume']) != self.assume
+                or (tuple(data['operators']) != self.operators and not allow_operator_change)):
             raise ValueError('cache assumptions/operators differ; use a separate cache')
         stale = data['fingerprint'] != self.digest
         if stale and not refresh:

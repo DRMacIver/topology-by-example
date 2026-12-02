@@ -46,3 +46,411 @@ product(product(reals-continuum-power, indiscrete-naturals), arcless-hereditaril
 product(product(reals-continuum-power, indiscrete-naturals), bernstein-connected-set)
 product(product(reals-continuum-power, indiscrete-naturals), alexandroff-square)
 product(product(indiscrete-reals, niemytzki-plane), alexandroff-square)
+
+# Complete checked baseline and the two arc-product additions.
+# Kept as recipes so a fresh checkout does not need a historical scratch inventory.
+alexandroff-plank
+alexandroff-square
+appert-space
+arens-square
+attached-dispersion-fan
+baire-space
+bernstein-connected-set
+butterfly-space
+closed-extension(baire-space)
+closed-extension(cantor-set)
+closed-extension(odd-even)
+closed-long-ray
+cocountable-fibre-attachment
+cocountable-reals
+cofinite-naturals
+cofinite-reals
+collapsed-erdos-dispersion-space
+comb-space
+complete-erdos-dispersion-space
+complete-erdos-space
+concentric-circles
+cone-lexicographic-square
+countable-power(modified-fort)
+countable-power(vaughan-space)
+countable-sum-sierpinski
+discrete-naturals
+divisor-topology
+double-arrow
+double-origin-plane
+double-pointed-cocountable
+double-pointed-reals
+empty-space
+erdos-norm-extension
+erdos-space
+everywhere-doubled-line
+finite-support-sequences
+fortissimo-sierpinski
+free-ultrafilter-topology
+gao-space
+gillman-jerison-lambda
+gustin-sequence-space
+half-disc
+helly-space
+hewitt-condensed-corkscrew
+indiscrete-naturals
+indiscrete-pair
+indiscrete-pair-open-extension
+indiscrete-reals
+indiscrete-three
+infinite-cage
+integer-broom
+interlocking-interval
+k-topology
+kirch-space
+knaster-kuratowski-fan
+left-ray-omega-one
+lexicographic-hilbert-cube
+long-circle
+long-ray
+metric-fan
+michael-line
+misra-e0
+misra-subspace
+modified-fort
+modified-telophase
+mysior-plane
+mysior-space
+naturals-continuum-power
+nested-interval
+niemytzki-plane
+odd-even
+omega-one
+one-point-compactification(thomas-plank)
+one-point-space
+opc-rationals
+opc-rationals-square
+open-extension(appert-space)
+open-extension(cofinite-naturals)
+open-extension(ellentuck-topology)
+open-extension(mysior-plane)
+open-extension(prime-ideal-topology)
+overlapping-interval
+particular-point-countable
+particular-point-finite
+pointed-irrational-extension
+prime-ideal-topology
+product(alexandroff-square, deleted-radius)
+product(alexandroff-square, double-origin-plane)
+product(alexandroff-square, indiscrete-reals)
+product(alexandroff-square, interlocking-interval)
+product(alexandroff-square, niemytzki-plane)
+product(alexandroff-square, overlapping-interval)
+product(alexandroff-square, radial-plane)
+product(alexandroff-square, reals-continuum-power)
+product(attached-dispersion-fan, indiscrete-naturals)
+product(attached-dispersion-fan, opc-rationals)
+product(baire-space, complete-erdos-dispersion-space)
+product(bernstein-connected-set, circle)
+product(bernstein-connected-set, cocountable-reals)
+product(bernstein-connected-set, cofinite-naturals)
+product(bernstein-connected-set, complete-erdos-dispersion-space)
+product(bernstein-connected-set, helly-space)
+product(bernstein-connected-set, indiscrete-naturals)
+product(bucket-handle, radial-plane)
+product(bucket-handle, rationals)
+product(bucket-handle, reals-continuum-power)
+product(bucket-handle, uniform-corkscrew-cone)
+product(butterfly-space, discrete-naturals)
+product(butterfly-space, golomb-space)
+product(butterfly-space, roy-lattice-space)
+product(cantor-set, everywhere-doubled-line)
+product(cantor-set, mysior-space)
+product(cantor-set, plane)
+product(cantor-set, thomas-corkscrew)
+product(circle, cocountable-reals)
+product(circle, cofinite-naturals)
+product(circle, double-pointed-cocountable)
+product(circle, kirch-space)
+product(circle-two-origins, long-circle)
+product(circle-two-origins, radial-plane)
+product(closed-infinite-broom, cofinite-reals)
+product(closed-infinite-broom, finite-support-sequences)
+product(closed-infinite-broom, indiscrete-reals)
+product(closed-long-ray, deleted-radius)
+product(closed-long-ray, discrete-naturals)
+product(closed-long-ray, indiscrete-naturals)
+product(closed-long-ray, khalimsky-line)
+product(closed-long-ray, niemytzki-plane)
+product(closed-long-ray, particular-point-countable)
+product(closed-long-ray, radial-plane)
+product(closed-long-ray, reals-continuum-power)
+product(cocountable-fibre-attachment, indiscrete-naturals)
+product(cocountable-reals, cofinite-reals)
+product(cocountable-reals, opc-rationals)
+product(cofinite-naturals, double-pointed-reals)
+product(cofinite-naturals, indiscrete-reals)
+product(cofinite-naturals, left-ray-omega-one)
+product(cofinite-naturals, right-order-reals)
+product(cofinite-reals, double-pointed-reals)
+product(cofinite-reals, opc-rationals)
+product(cofinite-reals, plane)
+product(cofinite-reals, right-order-reals)
+product(collapsed-erdos-dispersion-space, discrete-naturals)
+product(cone-lexicographic-square, discrete-naturals)
+product(cone-lexicographic-square, indiscrete-reals)
+product(cone-lexicographic-square, point-plus-indiscrete-pair)
+product(cone-lexicographic-square, radial-plane)
+product(cone-lexicographic-square, reals-continuum-power)
+product(deleted-radius, finite-discrete)
+product(deleted-radius, long-circle)
+product(discrete-naturals, divisor-topology)
+product(discrete-naturals, everywhere-doubled-line)
+product(discrete-naturals, gao-space)
+product(discrete-naturals, gustin-sequence-space)
+product(discrete-naturals, helly-space)
+product(discrete-naturals, lexicographic-hilbert-cube)
+product(discrete-naturals, long-line)
+product(discrete-naturals, nested-interval)
+product(discrete-naturals, particular-point-countable)
+product(discrete-naturals, pointed-irrational-extension)
+product(discrete-naturals, poset-two-zeros)
+product(discrete-naturals, pseudocircle)
+product(discrete-naturals, radial-plane)
+product(discrete-naturals, right-order-reverse-naturals)
+product(discrete-naturals, roy-lattice-space)
+product(divisor-topology, indiscrete-naturals)
+product(divisor-topology, integer-broom)
+product(divisor-topology, right-order-naturals)
+product(divisor-topology, tangora-connected-space)
+product(double-origin-plane, long-circle)
+product(double-origin-plane, radial-plane)
+product(double-pointed-reals, opc-rationals)
+product(erdos-space, naturals-continuum-power)
+product(finite-discrete, hewitt-condensed-corkscrew)
+product(finite-discrete, indiscrete-reals)
+product(finite-discrete, niemytzki-plane)
+product(finite-discrete, tangora-connected-space)
+product(finite-discrete, uniform-corkscrew-cone)
+product(gao-space, indiscrete-naturals)
+product(gao-space, indiscrete-reals)
+product(gao-space, khalimsky-line)
+product(gillman-jerison-lambda, indiscrete-naturals)
+product(golomb-space, lexicographic-hilbert-cube)
+product(golomb-space, pointed-irrational-extension)
+product(golomb-space, radial-plane)
+product(helly-space, indiscrete-naturals)
+product(helly-space, infinite-broom)
+product(helly-space, rationals)
+product(hewitt-condensed-corkscrew, indiscrete-naturals)
+product(hewitt-condensed-corkscrew, lexicographic-hilbert-cube)
+product(hewitt-condensed-corkscrew, reals-continuum-power)
+product(indiscrete-naturals, integer-broom)
+product(indiscrete-naturals, mysior-space)
+product(indiscrete-naturals, poset-two-zeros)
+product(indiscrete-naturals, pseudocircle)
+product(indiscrete-naturals, uniform-corkscrew-cone)
+product(indiscrete-reals, integer-broom)
+product(indiscrete-reals, niemytzki-plane)
+product(indiscrete-reals, opc-rationals)
+product(infinite-broom, indiscrete-naturals)
+product(integer-broom, khalimsky-line)
+product(integer-broom, nested-interval)
+product(integer-broom, particular-point-countable)
+product(interlocking-interval, long-circle)
+product(kirch-space, lexicographic-hilbert-cube)
+product(kirch-space, radial-plane)
+product(left-ray-omega-one, opc-rationals)
+product(left-ray-omega-one, particular-point-countable)
+product(lexicographic-hilbert-cube, roy-lattice-space)
+product(long-circle, indiscrete-naturals)
+product(long-circle, niemytzki-plane)
+product(long-circle, overlapping-interval)
+product(long-line, indiscrete-naturals)
+product(misra-e0, radial-plane)
+product(naturals-continuum-power, indiscrete-naturals)
+product(nested-interval, opc-rationals)
+product(nested-interval-continuum, uniform-corkscrew-cone)
+product(odd-even, opc-rationals)
+product(omega-one, indiscrete-naturals)
+product(opc-rationals, pointed-irrational-extension)
+product(opc-rationals, radial-plane)
+product(opc-rationals, right-order-reals)
+product(opc-rationals, tangora-connected-space)
+product(overlapping-interval, plane)
+product(particular-point-countable, right-order-naturals)
+product(pointed-irrational-extension, indiscrete-naturals)
+product(pointed-irrational-extension, roy-lattice-space)
+product(radial-plane, indiscrete-reals)
+product(radial-plane, rationals-times-discrete-reals)
+product(radial-plane, right-order-reals)
+product(radial-plane, roy-lattice-space)
+product(radial-plane, uniform-corkscrew-cone)
+product(rationals, indiscrete-reals)
+product(reals-continuum-power, indiscrete-naturals)
+product(reals-continuum-power, uniform-corkscrew-cone)
+product(right-order-naturals, indiscrete-naturals)
+product(right-order-reals, indiscrete-reals)
+product(right-order-reals, uniform-corkscrew-cone)
+product(right-order-unit-interval, indiscrete-reals)
+product(roy-lattice-space, roy-lattice-space)
+product(roy-lattice-space, rudin-dowker-space)
+product(rudin-dowker-space, indiscrete-naturals)
+pseudo-arc
+pseudocircle
+punctured-knaster-kuratowski-fan
+punctured-open-interval
+radial-plane
+rational-extension-plane
+rationals
+rationals-open-extension
+real-line
+reals-cocountable-point
+reals-continuum-power
+refined-erdos-infinity
+right-order-naturals
+right-order-reals
+right-order-reverse-naturals
+right-order-reverse-well-ordered
+right-order-unit-interval
+roy-lattice-space
+roy-lattice-subspace
+rudin-dowker-space
+scott-arens-square
+sierpinski-space
+sierpinski-square
+stone-cech-naturals
+sum(alexandroff-square, mysior-space)
+sum(appert-space, complete-erdos-space)
+sum(appert-space, divisor-topology)
+sum(appert-space, erdos-norm-extension)
+sum(appert-space, nested-interval)
+sum(appert-space, poset-two-zeros)
+sum(appert-space, right-order-reverse-naturals)
+sum(arens-fort-space, reals-continuum-power)
+sum(baire-metric-c, cocountable-fibre-attachment)
+sum(baire-space, bernstein-connected-set)
+sum(baire-space, butterfly-space)
+sum(baire-space, cofinite-reals)
+sum(baire-space, double-pointed-reals)
+sum(baire-space, lexicographic-hilbert-cube)
+sum(baire-space, niemytzki-plane)
+sum(baire-space, rational-extension-plane)
+sum(bernstein-connected-set, butterfly-space)
+sum(bernstein-connected-set, circle)
+sum(bernstein-connected-set, discrete-naturals)
+sum(bernstein-connected-set, doubled-discrete-reals)
+sum(bernstein-connected-set, mysior-space)
+sum(bernstein-connected-set, naturals-continuum-power)
+sum(bernstein-connected-set, omega-one-power)
+sum(bernstein-connected-set, rudin-dowker-space)
+sum(bernstein-connected-set, thomas-plank)
+sum(butterfly-space, reals-continuum-power)
+sum(cantor-set, cocountable-reals)
+sum(circle, cocountable-reals)
+sum(circle, cofinite-naturals)
+sum(circle, countable-sum-sierpinski)
+sum(circle, divisor-topology)
+sum(circle, double-origin-plane)
+sum(circle, finite-support-sequences)
+sum(circle, indiscrete-naturals)
+sum(circle, kirch-space)
+sum(circle, poset-two-zeros)
+sum(circle, right-order-reverse-naturals)
+sum(closed-long-ray, countable-sum-sierpinski)
+sum(closed-long-ray, deleted-radius)
+sum(closed-long-ray, indiscrete-naturals)
+sum(closed-long-ray, nested-interval)
+sum(closed-long-ray, niemytzki-plane)
+sum(closed-long-ray, radial-plane)
+sum(closed-long-ray, reals-continuum-power)
+sum(closed-long-ray, right-order-reals)
+sum(cocountable-fibre-attachment, countable-sum-sierpinski)
+sum(cocountable-reals, discrete-naturals)
+sum(cofinite-naturals, countable-sum-sierpinski)
+sum(cofinite-naturals, discrete-naturals)
+sum(cofinite-naturals, indiscrete-reals)
+sum(cofinite-naturals, nested-interval)
+sum(cofinite-naturals, right-order-reals)
+sum(cofinite-reals, discrete-naturals)
+sum(cofinite-reals, indiscrete-naturals)
+sum(cofinite-reals, indiscrete-reals)
+sum(cofinite-reals, right-order-reals)
+sum(cofinite-reals, right-order-reverse-naturals)
+sum(complete-erdos-space, omega-one)
+sum(complete-erdos-space, omega-one-power)
+sum(complete-erdos-space, rudin-dowker-space)
+sum(complete-erdos-space, thomas-plank)
+sum(cone-lexicographic-square, countable-sum-sierpinski)
+sum(countable-sum-sierpinski, indiscrete-naturals)
+sum(countable-sum-sierpinski, mysior-space)
+sum(countable-sum-sierpinski, opc-rationals)
+sum(countable-sum-sierpinski, prime-ideal-topology)
+sum(countable-sum-sierpinski, stone-cech-naturals)
+sum(deleted-integer, niemytzki-plane)
+sum(deleted-integer, reals-continuum-power)
+sum(deleted-tychonoff-corkscrew, naturals-continuum-power)
+sum(discrete-naturals, kirch-space)
+sum(discrete-naturals, nested-interval-continuum)
+sum(discrete-naturals, overlapping-interval)
+sum(discrete-naturals, right-order-reals)
+sum(discrete-naturals, right-order-unit-interval)
+sum(discrete-reals, double-pointed-reals)
+sum(divisor-topology, indiscrete-reals)
+sum(double-origin-plane, radial-plane)
+sum(double-pointed-reals, naturals-continuum-power)
+sum(double-pointed-reals, omega-one)
+sum(double-pointed-reals, omega-one-power)
+sum(double-pointed-reals, rudin-dowker-space)
+sum(double-pointed-reals, thomas-plank)
+sum(erdos-norm-extension, mysior-space)
+sum(erdos-norm-extension, naturals-continuum-power)
+sum(erdos-norm-extension, omega-one)
+sum(erdos-norm-extension, rudin-dowker-space)
+sum(erdos-norm-extension, stone-cech-naturals)
+sum(erdos-norm-extension, thomas-plank)
+sum(gao-space, indiscrete-reals)
+sum(gao-space, rationals)
+sum(golomb-space, rudin-dowker-space)
+sum(gustin-sequence-space, long-line)
+sum(helly-space, indiscrete-naturals)
+sum(helly-space, indiscrete-reals)
+sum(helly-space, nested-interval-continuum)
+sum(helly-space, right-order-reals)
+sum(helly-space, right-order-unit-interval)
+sum(hewitt-condensed-corkscrew, naturals-continuum-power)
+sum(indiscrete-naturals, long-line)
+sum(indiscrete-naturals, mad-psi-space)
+sum(indiscrete-naturals, niemytzki-plane)
+sum(indiscrete-naturals, radial-plane)
+sum(indiscrete-naturals, reals-continuum-power)
+sum(indiscrete-naturals, stone-cech-naturals)
+sum(indiscrete-reals, integer-broom)
+sum(indiscrete-reals, long-line)
+sum(indiscrete-reals, poset-two-zeros)
+sum(indiscrete-reals, right-order-unit-interval)
+sum(interlocking-interval, right-order-reals)
+sum(irregular-lattice, thomas-corkscrew)
+sum(kirch-space, radial-plane)
+sum(long-line, roy-lattice-space)
+sum(misra-e0, rudin-dowker-space)
+sum(misra-subspace, rudin-dowker-space)
+sum(mysior-space, reals-continuum-power)
+sum(naturals-continuum-power, thomas-corkscrew)
+sum(naturals-continuum-power, uniform-corkscrew-cone)
+sum(nested-interval, stone-cech-naturals)
+sum(odd-even, rationals-open-extension)
+sum(opc-rationals, rationals)
+sum(opc-rationals, right-order-reals)
+sum(radial-interval, rudin-dowker-space)
+sum(radial-plane, roy-lattice-space)
+sum(rational-extension-plane, rudin-dowker-space)
+sum(rationals, right-order-naturals)
+sum(rationals, right-order-reals)
+sum(rudin-dowker-space, scott-arens-square)
+tangora-connected-space
+telophase
+thomas-corkscrew
+uniform-corkscrew-cone
+wheel-detached-spokes
+uniform-cone(bernstein-connected-set)
+
+# Additional representatives selected for the refreshed certificate.
+open-extension(product(gao-space, indiscrete-naturals))
+open-extension(product(rationals, indiscrete-naturals))
+product(product(radial-plane, indiscrete-reals), alexandroff-square)

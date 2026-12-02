@@ -874,6 +874,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ArcConnectedness.lean`: arc connectedness and local arc
   connectedness without separation assumptions, invariance and basic implications.
 
+- `TopologyByExample/Theorems/ArcIndiscreteProduct.lean`: injective paths in products
+  of path-connected spaces with indiscrete spaces of cardinality at least continuum.
+
 - `TopologyByExample/Theorems/DispersionPoint.lean`: biconnectedness, dispersion
   points, homeomorphism invariance and elementary implications.
 
@@ -1499,7 +1502,7 @@ including non-surjective bonds through their actual projection images.
 `Dendrites.lean` prove the standard no-circle characterization and the monotone
 inverse-limit theorem for dendrites, including the one-point case.
 
-`Theorems/UniformCone.lean` and its `Paths`, `Product`, `Metacompact` and
+`Theorems/UniformCone.lean` and its `Paths`, `LocalProperties`, `Product`, `Metacompact` and
 `Category` companion modules construct the uniform-height cone and prove its
 path, compact-factor, covering and category facts. The general countably
 metacompact product theorem is in `CountablyMetacompactProducts.lean`.

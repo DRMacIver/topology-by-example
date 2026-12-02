@@ -435,6 +435,26 @@ def test_cache_cannot_cross_operator_contexts(toy, tmp_path):
             restricted.restore(cache, refresh=True)
 
 
+def test_explicit_operator_refresh_replays_recipes_without_old_cursor(toy, tmp_path):
+    cache = tmp_path / 'search.json'
+    with searching(toy) as original:
+        original.advance(stop_when_found=False)
+        original.save(cache)
+        old_states = original.states
+    with searching(toy, operators=[]) as changed:
+        with pytest.raises(ValueError, match='require recipe refresh'):
+            changed.restore(cache, allow_operator_change=True)
+        changed.restore(cache, refresh=True, allow_operator_change=True)
+        assert changed.states == old_states
+        assert changed.evaluations == 0
+        assert not changed.restored_cursor
+        assert changed.advance(stop_when_found=False) == 'exhausted'
+    add_axiom(toy)
+    with searching(toy, assume=['choice'], operators=[]) as other_context:
+        with pytest.raises(ValueError, match='assumptions/operators'):
+            other_context.restore(cache, refresh=True, allow_operator_change=True)
+
+
 @pytest.mark.parametrize("assume", [("missing",), ("choice", "~choice")])
 def test_invalid_axiom_context_is_rejected(toy, assume):
     add_axiom(toy)

@@ -385,7 +385,10 @@ def update(spec_path, output_dir, *, inventory_path=None, recipes_file=None,
                     request(recipe, "recipe-file:" + str(path.resolve()) + "#sha256=" + inputs["files"][str(path.resolve())])
             if (output / "search.json").exists():
                 cached = _read(output / "search.json")
-                restoration = search.restore(output / "search.json", refresh=cached.get("fingerprint") != search.digest)
+                operators_changed = cached.get("operators") != list(search.operators)
+                restoration = search.restore(output / "search.json",
+                    refresh=cached.get("fingerprint") != search.digest or operators_changed,
+                    allow_operator_change=operators_changed)
                 skipped.extend(restoration["skipped"])
                 run["restoration"] = restoration
             checkpointable = True

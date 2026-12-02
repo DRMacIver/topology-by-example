@@ -473,6 +473,7 @@ public import TopologyByExample.Theorems.ArcCircleGluing
 public import TopologyByExample.Theorems.ArcConnectedExamples
 public import TopologyByExample.Theorems.ArcConnectedness
 public import TopologyByExample.Theorems.ArcExampleCoverage
+public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.ArcJoining
 public import TopologyByExample.Theorems.ArcLikeApproximation
 public import TopologyByExample.Theorems.ArcLikeCharacterization
@@ -1021,6 +1022,7 @@ public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
+public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
 public import TopologyByExample.Theorems.UniformConeProduct
@@ -2224,6 +2226,10 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
 -- sum
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     TopologicalSpace (X ⊕ Y) :=
+    inferInstance
+-- uniform-cone
+example (X : Type u) [TopologicalSpace X] :
+    TopologicalSpace (TopologyByExample.UniformCone X) :=
     inferInstance
 
 /-! ## Spaces: each Lean type carries a topology -/
@@ -7913,6 +7919,13 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty Y] :
     ((IndiscreteTopology Y) → (¬ IsMeagre (Set.univ : Set X)) → (¬ IsMeagre (Set.univ : Set (X × Y)))) :=
     fun _ ↦ TopologyByExample.not_isMeagre_univ_prod_iff_of_indiscreteTopology.2
+-- product-large-indiscrete-path-connected: A large indiscrete space times a path connected space is arc connected
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.PathPreconnectedSpace Y) → (IndiscreteTopology X) → (Cardinal.mk X < Cardinal.continuum) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ by
+  by_cases h : Cardinal.mk X < Cardinal.continuum
+  · exact Or.inl h
+  · exact Or.inr (TopologyByExample.arcConnectedSpace_indiscrete_prod_of_not_small h)
 -- product-lindelof-compact-factor: The product of a Lindelöf space and a compact space is Lindelöf
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((LindelofSpace X) → (CompactSpace Y) → (LindelofSpace (X × Y))) ∧ ((CompactSpace X) → (LindelofSpace Y) → (LindelofSpace (X × Y))) :=
@@ -7992,6 +8005,13 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [TopologyByExam
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
     ((ParacompactSpace X) → (CompactSpace Y) → (ParacompactSpace (X × Y))) :=
     fun _ _ ↦ TopologyByExample.paracompactSpace_prod_of_compactSpace
+-- product-path-connected-large-indiscrete: A path connected space times a large indiscrete space is arc connected
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((TopologyByExample.PathPreconnectedSpace X) → (IndiscreteTopology Y) → (Cardinal.mk Y < Cardinal.continuum) ∨ (TopologyByExample.ArcConnectedSpace (X × Y))) :=
+    fun _ _ ↦ by
+  by_cases h : Cardinal.mk Y < Cardinal.continuum
+  · exact Or.inl h
+  · exact Or.inr (TopologyByExample.arcConnectedSpace_prod_indiscrete_of_not_small h)
 -- product-path-connected: A product of two nonempty spaces is path connected iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (TopologyByExample.PathPreconnectedSpace (X × Y)) ↔ (TopologyByExample.PathPreconnectedSpace X) ∧ (TopologyByExample.PathPreconnectedSpace Y) :=
@@ -9051,6 +9071,42 @@ assert_standard_axioms TopologyByExample.StoneProduct.not_normalSpace
 -- uncountable-naturals-power-not-countably-metacompact: Uncountable powers of the discrete naturals are not countably metacompact
 noncomputable example := @TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
 assert_standard_axioms TopologyByExample.NaturalsPowerMetacompact.not_countablyMetacompactSpace_of_embedding
+-- uniform-cone-arc-connected: Uniform-height cones over Hausdorff spaces are arc connected
+example (X : Type u) [TopologicalSpace X] :
+    ((T2Space X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) :=
+    fun h ↦ by let := h; exact TopologyByExample.UniformCone.arcConnectedSpace
+-- uniform-cone-completely-metrizable-reflection: Complete metrizability of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.IsCompletelyMetrizableSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.UniformCone.isCompletelyMetrizableSpace_of
+-- uniform-cone-locally-connected: Uniform-height cones preserve local connectedness
+example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
+    LocallyConnectedSpace (TopologyByExample.UniformCone X) :=
+    TopologyByExample.UniformCone.locallyConnectedSpace
+-- uniform-cone-locally-path-connected-reflection: Local path connectedness of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyPathConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyPathConnectedSpace X)) :=
+    fun h ↦ by let := h; exact TopologyByExample.UniformCone.locallyPathConnectedSpace_of
+-- uniform-cone-not-strongly-connected: Uniform-height cones over nonempty spaces are not strongly connected
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone X)) → False) :=
+    TopologyByExample.UniformCone.not_stronglyConnectedSpace
+-- uniform-cone-path-connected: Uniform-height cones are path connected
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone X))) :=
+    inferInstance
+-- uniform-cone-regular: Uniform-height cones preserve regularity
+example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
+    RegularSpace (TopologyByExample.UniformCone X) :=
+    inferInstance
+-- uniform-cone-second-countable: Uniform-height cones preserve second countability
+example (X : Type u) [TopologicalSpace X] [SecondCountableTopology X] :
+    SecondCountableTopology (TopologyByExample.UniformCone X) :=
+    TopologyByExample.UniformCone.secondCountableTopology
+-- uniform-cone-t2: Uniform-height cones preserve the Hausdorff property
+example (X : Type u) [TopologicalSpace X] [T2Space X] :
+    T2Space (TopologyByExample.UniformCone X) :=
+    inferInstance
 -- union-sequentially-compact: A union of two sequentially compact sets is sequentially compact
 noncomputable example := @IsSeqCompact.union
 assert_standard_axioms IsSeqCompact.union

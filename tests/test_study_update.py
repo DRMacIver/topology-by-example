@@ -189,6 +189,20 @@ def test_redundant_recipe_preserves_identical_checked_proofs(study, toy, tmp_pat
     assert renderers == {'generate': 2, 'verify': 2}
 
 
+def test_new_canonical_operator_preserves_recipes_but_restarts_agenda(
+        study, toy, tmp_path, renderers):
+    out = tmp_path / 'run'
+    run(study, out, toy, search_steps=1, max_evaluations=100, seconds=10)
+    before = witnessed(out)
+    toy.operators['another-sum'] = replace(toy.operators['sum'], id='another-sum')
+    result = run(study, out, toy)
+    assert witnessed(out) == before
+    checkpoint = json.loads((out / 'search.json').read_text())
+    assert checkpoint['operators'] == ['another-sum', 'sum']
+    assert checkpoint['evaluations'] == 0
+    assert result['restoration']['refreshed']
+
+
 def test_failed_generation_keeps_search_progress_for_recovery(
         study, toy, tmp_path, renderers, monkeypatch):
     out = tmp_path / 'run'

@@ -233,6 +233,7 @@ public import TopologyByExample.Theorems.WellOrder
 public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ArcConnectedness
+public import TopologyByExample.Theorems.ArcIndiscreteProduct
 public import TopologyByExample.Theorems.DispersionPoint
 public import TopologyByExample.Theorems.IndiscreteCardinality
 public import TopologyByExample.Theorems.ArcConnectedExamples
@@ -722,6 +723,7 @@ public import TopologyByExample.Theorems.UniqueArcs
 public import TopologyByExample.Theorems.Dendrites
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConePaths
+public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
 public import TopologyByExample.Theorems.UniformConeProduct
 public import TopologyByExample.Theorems.UniformConeMetacompact
