@@ -14731,9 +14731,6 @@ example : PreconnectedSpace TopologyByExample.LongLexicographicProduct :=
 -- long-lexicographic-product: countable-chain-condition = false
 example : ¬(∀ S : Set (Set TopologyByExample.LongLexicographicProduct), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable) :=
     TopologyByExample.LongLexicographicProduct.not_countableChainCondition
--- long-lexicographic-product: countably-compact = true
-example : CountablyCompactSpace TopologyByExample.LongLexicographicProduct :=
-    inferInstance
 -- long-lexicographic-product: first-countable = false
 example : ¬(FirstCountableTopology TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_firstCountableTopology
@@ -14743,6 +14740,9 @@ example : LocallyConnectedSpace TopologyByExample.LongLexicographicProduct :=
 -- long-lexicographic-product: normal = false
 example : ¬(NormalSpace TopologyByExample.LongLexicographicProduct) :=
     TopologyByExample.LongLexicographicProduct.not_normalSpace
+-- long-lexicographic-product: omega-bounded = true
+example : ∀ s : Set TopologyByExample.LongLexicographicProduct, s.Countable → IsCompact (closure s) :=
+    TopologyByExample.LongLexicographicProduct.omegaBounded
 -- long-lexicographic-product: sequentially-compact = true
 example : SeqCompactSpace TopologyByExample.LongLexicographicProduct :=
     TopologyByExample.LongLexicographicProduct.instSeqCompactSpace

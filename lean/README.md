@@ -1691,11 +1691,12 @@ omega covers and proves Rothberger selection in every finite power.
 the long sum of lexicographic Hilbert-cube blocks and its compact endpoint
 extension. Their product is connected, locally connected, totally path
 disconnected, countably compact and nonnormal. Closed block-minimum embeddings
-reduce nonnormality to the ordinal product. The product file also proves that
-the product is weakly locally compact and sequentially compact, has cardinality
-continuum, is not first countable (the final point of the extension has no
-countable neighbourhood base) and fails the countable chain condition (the
-intervals between consecutive block minima).
+reduce nonnormality to the ordinal product. The factor files also prove that
+the long sum is weakly locally compact, countably and sequentially compact and
+fails the countable chain condition (the intervals between consecutive block
+minima), and that the extension is sequentially compact and not first countable
+at its final point; the product file transfers these to the product, which is
+ω-bounded, and computes that every one of these spaces has cardinality continuum.
 
 `Theorems/PathlessCone.lean` and its `Regular`, `Connected` and `Dowker`
 companions construct the uniform cone with lexicographic Hilbert cube height,
