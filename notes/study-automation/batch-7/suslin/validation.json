@@ -1,0 +1,83 @@
+{
+  "status": "complete mathematical/staged-content parcel; canonical integration pending",
+  "source_sha256": {
+    "lean/TopologyByExample/Wip/SuslinProductConeInterval.lean": "1abf60e31c2c6e6e93ca5aae839780331d0df828f70bb3eb5d4cfd77f6835ace",
+    "lean/TopologyByExample/Wip/SuslinProductConeProfiles.lean": "eed6df55c706579d7f997a167cf3e478e712772ae607232544a33e11169000a2",
+    "lean/TopologyByExample/Wip/SuslinProductConeSpaces.lean": "83b0e9c9a8832b080e592a72f1160dc4ec441f9000140684eec5bcee7979be63",
+    "lean/TopologyByExample/Wip/SuslinProductConeTransfers.lean": "5cfb5df2b497a0419181b665e8cae0dc4b10e43ee9b8395d329db2aa1ead96c4",
+    "staging/theory/suslin-product-cone/HANDOFF.md": "e3bb2a459a77e40605ae506b404aa3098ff11e672ceb9332d34354b6db4f5fe5",
+    "staging/theory/suslin-product-cone/NOTEBOOK.md": "88606f43326b302b06431b52b03b02297c4746cd143e85bfa62177b4ec012076",
+    "staging/theory/suslin-product-cone/bindings.json": "1e1016f1914efc6b3f96f5e1563024864e09f9c4f2927c8e6e7dd056c6bc1d29",
+    "staging/theory/suslin-product-cone/promotion.json": "c433a10b18551c3b56eb896b5a3f23976a93169d704afef0ac6e37881d0abfd4",
+    "staging/theory/suslin-product-cone/recipes.json": "d45f53d5dc5675728f4ff25010b8a205fee59d949f76a33bebb4de1f24ae529b",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/compact.md": "4a1f7127bf6d404fb407334fd2fc9f0d1504a014b66399c1192733ad43bdf8ff",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/connected.md": "f4b132c04d51a4df766f8bc7aff16762557b4eb782a93ebdf864b5de117f09b8",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/index.md": "f0c54b8ee6f268d83d1dca2df738631b2868414da57116f096d828e6ea38aa1c",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/locally-connected.md": "71594ec6d0904ccc2d7363465fc7d0787e74f4f8a0215035ea1d03aabfaa028d",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/perfectly-normal.md": "078ee723cbceb0a0f3d5b5a868f61b48bd25785976e9c113184b0027368c5f7e",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/separable.md": "682d7fa4affe75ffe1dd0e75fec00252dbae6ceaf25f19ffe81f20f66228b0ca",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/t2.md": "5563754f3c354f83e27dd2f8982798a620b42cde6c8ec0c204a038676e4c2e1c",
+    "staging/theory/suslin-product-cone/spaces/compact-suslin-interval/totally-path-disconnected.md": "69dbeee122facbfc64f72aaecb7aefd90fbe8fdf19a4eb41ae0c2df3b453cdf3",
+    "staging/theory/suslin-product-cone/theorems/product-compact-perfectly-normal-second-countable-first.md": "53a4aa1936c0adbe660a7d6800bc41657afa3bd2dce126057ea0f0a18bf5932d",
+    "staging/theory/suslin-product-cone/theorems/product-compact-perfectly-normal-second-countable-second.md": "4c69e64f68746ede6811888f382879efad9aeee0cc213651befb020b8c915c8c",
+    "staging/theory/suslin-product-cone/theorems/uniform-cone-compact.md": "f99a79892a4bb471d6cf6931685256ccca76dbde94c3d2a59b027a2b347af5bd",
+    "staging/theory/suslin-product-cone/theorems/uniform-cone-locally-connected-reflection.md": "5fcf6bf6524efdb1a00427349e9d5149cb73130bb380aca361d5b2d4f140079f",
+    "staging/theory/suslin-product-cone/theorems/uniform-cone-metrizable-reflection.md": "0bf616bc1b11ff3b60aaaca15fd28e01cccb8561d085e94f93f969fa5fe0c17d",
+    "staging/theory/suslin-product-cone/theorems/uniform-cone-perfectly-normal-compact.md": "2c91de6a88fd8c4cbc8a3da4800310b9360e1aabfdef9a20cde9df4338ab7774"
+  },
+  "checks": [
+    {
+      "name": "targeted endpoint build --wfail",
+      "status": "passed",
+      "log": "work/suslin-product-cone/build.log",
+      "sha256": "87268b51a69d15739854dce0ce63ccb017a1a904de48838e2a7494ba3cd814f5"
+    },
+    {
+      "name": "targeted environment lints, four modules",
+      "status": "passed",
+      "log": "work/suslin-product-cone/lint.log",
+      "sha256": "8ed9f7f30b1fa2489f803d25a869a8091349e99c1dbaec0dc04ede740ddd1eff"
+    },
+    {
+      "name": "scratch generated content assertions",
+      "status": "passed",
+      "log": "work/suslin-product-cone/content-check.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "standard axioms and exact/universe/empty-base clients",
+      "status": "passed",
+      "log": "work/suslin-product-cone/client.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "five generated conjunctions and five actual-space existential witnesses",
+      "status": "passed",
+      "log": "work/suslin-product-cone/witnesses.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "checked_artifact_sha256": {
+    "work/suslin-product-cone/ContentCheck.lean": "e1680dbc613420e1bc2ab415f887ce215f6ee8eaa99362072da492805f3e2fdb",
+    "work/suslin-product-cone/Client.lean": "f9bfcb479ff05b98da1d64599dda228ea063469462ba96f7e796e18e798a0f0f",
+    "work/suslin-product-cone/Witnesses.lean": "df313fe541796b02b98a13dee9daa53908329b2b15d96ea73161880bc62eddce",
+    "work/suslin-product-cone/witness-manifest.json": "0253732b38984a727d53f68708487ae149c335fe4ff6b1741ea8012cdbb38feb",
+    "work/suslin-product-cone/rows.json": "0175010acb92ef562c104954ca8d582c7d2806458a98a1dcad5a5a6a9bdbee2b",
+    "work/suslin-product-cone/check_records.py": "a97e10d86a23348977cf597b9973254d53a2122e2473328d1f584c566db03d06"
+  },
+  "independent_review": {
+    "path": "work/suslin-product-cone-review/review.json",
+    "sha256": "8757c7cde50a1e19fd56b76f8bb70f8a427f5ab2639379463bb19e8102387e79",
+    "outcome": "approved, no mathematical or prose findings"
+  },
+  "direct_checked_profile_count": 5,
+  "record_derived_complete_recipe_count": 5,
+  "generated_checked_conjunction_count": 5,
+  "generated_checked_existential_count": 5,
+  "source_context": [
+    "binary-souslin-tree"
+  ],
+  "no_full_gate": true,
+  "compiler_processes_done": true,
+  "integration_note": "Root supplied uniform-cone nonempty condition propagation; runtime tests/review are coordinator-owned."
+}

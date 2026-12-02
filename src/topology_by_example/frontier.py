@@ -397,13 +397,14 @@ class _CandidateEvaluator:
         if any(x is None for x in inputs):
             return None
         arg_conditions = tuple(x[1] for x in inputs)
-        if any(operator == op and rule not in {"all", "any"}
+        if any(operator == op and rule not in {"all", "any", "always"}
                for (_cid, operator), rule in CONDITION_TRANSFERS.items()):
             return None
         conditions = frozenset(cid for (cid, operator), rule in CONDITION_TRANSFERS.items()
                                if operator == op and
-                               (all(cid in cs for cs in arg_conditions) if rule == "all"
-                                else any(cid in cs for cs in arg_conditions)))
+                               (rule == "always" or
+                                (all(cid in cs for cs in arg_conditions) if rule == "all"
+                                 else any(cid in cs for cs in arg_conditions))))
         program = self._program(op, (conditions,) + arg_conditions)
         if program is None:
             return None

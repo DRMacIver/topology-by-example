@@ -87,6 +87,7 @@ public import TopologyByExample.Spaces.CohenModifiedPlank
 public import TopologyByExample.Spaces.CollapsedErdosInfinity
 public import TopologyByExample.Spaces.CombSpace
 public import TopologyByExample.Spaces.CompactComplement
+public import TopologyByExample.Spaces.CompactSuslinInterval
 public import TopologyByExample.Spaces.ComplementClosureIntervals
 public import TopologyByExample.Spaces.CompleteErdos
 public import TopologyByExample.Spaces.CompleteErdosBoundedClopen
@@ -1138,6 +1139,7 @@ public import TopologyByExample.Theorems.UltraconnectedDispersion
 public import TopologyByExample.Theorems.UltrafilterCardinalities
 public import TopologyByExample.Theorems.UniformCone
 public import TopologyByExample.Theorems.UniformConeCategory
+public import TopologyByExample.Theorems.UniformConeCompact
 public import TopologyByExample.Theorems.UniformConeLocalProperties
 public import TopologyByExample.Theorems.UniformConeMetacompact
 public import TopologyByExample.Theorems.UniformConePaths
@@ -2434,6 +2436,8 @@ noncomputable example : TopologicalSpace TopologyByExample.CollapsedErdosInfinit
 noncomputable example : TopologicalSpace TopologyByExample.CombSpace := inferInstance
 -- compact-complement
 noncomputable example : TopologicalSpace TopologyByExample.CompactComplement := inferInstance
+-- compact-suslin-interval
+noncomputable example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologicalSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) := inferInstance
 -- complete-erdos-dispersion-space
 noncomputable example : TopologicalSpace TopologyByExample.CompleteErdosInfinity := inferInstance
 -- complete-erdos-space
@@ -8020,6 +8024,14 @@ example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] (h1 : Cardinal.mk X < Cardinal.continuum) (h2 : Cardinal.mk Y < Cardinal.continuum) :
     Cardinal.mk (X × Y) < Cardinal.continuum :=
     TopologyByExample.ExactCardinalityTransfers.prod_less h1 h2
+-- product-compact-perfectly-normal-second-countable-first: Compact perfectly normal products with a second-countable first factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology X) → (PerfectlyNormalSpace (X × Y))) :=
+    fun _ _ _ _ _ _ _ ↦ TopologyByExample.SuslinCantorCone.perfectlyNormalSpace_prod
+-- product-compact-perfectly-normal-second-countable-second: Compact perfectly normal products with a second-countable second factor
+example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (CompactSpace Y) → (T2Space Y) → (PerfectlyNormalSpace Y) → (SecondCountableTopology Y) → (PerfectlyNormalSpace (X × Y))) :=
+    fun _ _ _ _ _ _ _ ↦ TopologyByExample.perfectlyNormalSpace_prod_of_secondCountable_right
 -- product-compact: A product of two nonempty spaces is compact iff both factors are
 example (X Y : Type u) [TopologicalSpace X] [TopologicalSpace Y] [Nonempty X] [Nonempty Y] :
     (CompactSpace (X × Y)) ↔ (CompactSpace X) ∧ (CompactSpace Y) :=
@@ -9365,10 +9377,18 @@ assert_standard_axioms TopologyByExample.NaturalsPowerMetacompact.not_countablyM
 example (X : Type u) [TopologicalSpace X] :
     ((T2Space X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.UniformCone X))) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.arcConnectedSpace
+-- uniform-cone-compact: Uniform-height cones over nonempty compact spaces are compact
+example (X : Type u) [TopologicalSpace X] [Nonempty X] [CompactSpace X] :
+    CompactSpace (TopologyByExample.UniformCone X) :=
+    TopologyByExample.UniformCone.compactSpace
 -- uniform-cone-completely-metrizable-reflection: Complete metrizability of a uniform-height cone passes to its original space
 example (X : Type u) [TopologicalSpace X] :
     ((TopologicalSpace.IsCompletelyMetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.IsCompletelyMetrizableSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.isCompletelyMetrizableSpace_of
+-- uniform-cone-locally-connected-reflection: Local connectedness of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((LocallyConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyConnectedSpace X)) :=
+    fun _ ↦ TopologyByExample.UniformCone.locallyConnectedSpace_of
 -- uniform-cone-locally-connected: Uniform-height cones preserve local connectedness
 example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
     LocallyConnectedSpace (TopologyByExample.UniformCone X) :=
@@ -9377,6 +9397,10 @@ example (X : Type u) [TopologicalSpace X] [LocallyConnectedSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LocallyPathConnectedSpace (TopologyByExample.UniformCone X)) → (LocallyPathConnectedSpace X)) :=
     fun h ↦ by let := h; exact TopologyByExample.UniformCone.locallyPathConnectedSpace_of
+-- uniform-cone-metrizable-reflection: Metrizability of a uniform-height cone passes to its original space
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologicalSpace.MetrizableSpace (TopologyByExample.UniformCone X)) → (TopologicalSpace.MetrizableSpace X)) :=
+    fun _ ↦ TopologyByExample.UniformCone.metrizableSpace_of
 -- uniform-cone-not-strongly-connected: Uniform-height cones over nonempty spaces are not strongly connected
 example (X : Type u) [TopologicalSpace X] [Nonempty X] :
     ((TopologyByExample.StronglyConnectedSpace (TopologyByExample.UniformCone X)) → False) :=
@@ -9385,6 +9409,10 @@ example (X : Type u) [TopologicalSpace X] [Nonempty X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.PathPreconnectedSpace (TopologyByExample.UniformCone X))) :=
     inferInstance
+-- uniform-cone-perfectly-normal-compact: Compact perfectly normal Hausdorff spaces have perfectly normal uniform-height cones
+example (X : Type u) [TopologicalSpace X] [Nonempty X] :
+    ((CompactSpace X) → (T2Space X) → (PerfectlyNormalSpace X) → (PerfectlyNormalSpace (TopologyByExample.UniformCone X))) :=
+    fun _ _ _ ↦ TopologyByExample.UniformCone.perfectlyNormalSpace
 -- uniform-cone-regular: Uniform-height cones preserve regularity
 example (X : Type u) [TopologicalSpace X] [RegularSpace X] :
     RegularSpace (TopologyByExample.UniformCone X) :=
@@ -12809,6 +12837,27 @@ example : T1Space TopologyByExample.CompactComplement :=
 -- compact-complement: ultraconnected = false
 example : ¬(TopologyByExample.UltraconnectedSpace TopologyByExample.CompactComplement) :=
     TopologyByExample.CompactComplement.not_ultraconnectedSpace
+-- compact-suslin-interval: compact = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : CompactSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PreconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: locally-connected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : LocallyConnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: perfectly-normal = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : PerfectlyNormalSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: separable = false
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : ¬(TopologicalSpace.SeparableSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree)) :=
+    by exact TopologyByExample.SuslinProductCone.interval_not_separable required_pos_binary_2d_souslin_2d_tree
+-- compact-suslin-interval: t2 = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : T2Space (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- compact-suslin-interval: totally-path-disconnected = true
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : TopologyByExample.TotallyPathDisconnectedSpace (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
 -- complete-erdos-dispersion-space: cardinality-c = true
 example : Cardinal.mk TopologyByExample.CompleteErdosInfinity = Cardinal.continuum :=
     TopologyByExample.CompleteErdosInfinity.cardinalityContinuum
@@ -19647,6 +19696,12 @@ example : Nonempty TopologyByExample.CombSpace :=
     inferInstance
 -- Condition nonempty of compact-complement
 example : Nonempty TopologyByExample.CompactComplement :=
+    inferInstance
+-- Condition nonempty of compact-suslin-interval
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nonempty (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
+    inferInstance
+-- Condition nontrivial of compact-suslin-interval
+example (required_pos_binary_2d_souslin_2d_tree : TopologyByExample.SuslinLine.ExistsBinarySouslinTree) : Nontrivial (TopologyByExample.SuslinProductCone.Interval required_pos_binary_2d_souslin_2d_tree) :=
     inferInstance
 -- Condition nonempty of complete-erdos-dispersion-space
 example : Nonempty TopologyByExample.CompleteErdosInfinity :=

@@ -1,0 +1,11 @@
+{
+  "module_rewrite": {
+    "TopologyByExample.Wip.SuslinProductConeTransfers": "TopologyByExample.Theorems.UniformConeCompact",
+    "TopologyByExample.Wip.SuslinProductConeInterval": "TopologyByExample.Spaces.CompactSuslinInterval"
+  },
+  "canonical_sha256": {
+    "lean/TopologyByExample/Theorems/UniformConeCompact.lean": "5cfb5df2b497a0419181b665e8cae0dc4b10e43ee9b8395d329db2aa1ead96c4",
+    "lean/TopologyByExample/Spaces/CompactSuslinInterval.lean": "1abf60e31c2c6e6e93ca5aae839780331d0df828f70bb3eb5d4cfd77f6835ace"
+  },
+  "validation_clients": "Archived outside canonical imports after five generated recipe proofs passed."
+}

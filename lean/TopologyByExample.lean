@@ -956,3 +956,7 @@ public import TopologyByExample.Theorems.WithTopology
 public import TopologyByExample.Theorems.ZeroSetCompactness
 public import TopologyByExample.Theorems.ZeroSetExtension
 public import TopologyByExample.Theorems.ZeroSets
+
+public import TopologyByExample.Theorems.UniformConeCompact
+
+public import TopologyByExample.Spaces.CompactSuslinInterval

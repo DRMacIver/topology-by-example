@@ -2251,10 +2251,13 @@ def _conditions_status(c: Content | None, t: Theorem, subjects: Mapping[str | No
 #: How a side condition passes through a construction, for (condition id, operator id): ``all``
 #: (the constructed space has it when every argument has it: a product of nonempty spaces is
 #: nonempty) or ``any`` (when some argument has it: a disjoint sum is nonempty if a summand is).
-#: Both are Lean instances (``Nonempty (X × Y)`` from ``Nonempty X`` and ``Nonempty Y``;
-#: ``Nonempty (X ⊕ Y)`` from either). Nothing else is derived: a space built by another operator
-#: (countable power, one-point compactification, closed extension, ...) records its conditions.
-CONDITION_TRANSFERS: dict[tuple[str, str], str] = {(NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any"}
+#: ``always`` needs no argument condition: a uniform-height cone contains its apex,
+#: including when its base is empty. These registered transfers are Lean instances.
+#: Other constructors still record their conditions explicitly.
+CONDITION_TRANSFERS: dict[tuple[str, str], str] = {
+    (NONEMPTY, "product"): "all", (NONEMPTY, "sum"): "any",
+    (NONEMPTY, "uniform-cone"): "always",
+}
 
 #: The suffix :func:`evaluate` gives a repeated argument of a node (``x#2``).
 _COPY_SUFFIX_RE = re.compile(r"#\d+$")
@@ -2291,7 +2294,9 @@ def established_conditions(c: Content, subject: str, _stack: tuple[str, ...] = (
         if o != op:
             continue
         sts = [ac.get(cid) for ac in arg_conds]
-        if rule == "all" and all(x is not None for x in sts):
+        if rule == "always":
+            derived = "lean"
+        elif rule == "all" and all(x is not None for x in sts):
             derived = weakest(x for x in sts if x is not None)
         elif rule == "any" and any(x is not None for x in sts):
             derived = max((x for x in sts if x is not None), key=lambda x: STATUS_RANK[x])

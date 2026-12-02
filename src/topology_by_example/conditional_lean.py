@@ -1,5 +1,5 @@
 """Checked Lean proof trees for conditionally derived property values."""
-from .content import (applicable_family_values, axiom_closure, condition_closure,
+from .content import (CONDITION_TRANSFERS, applicable_family_values, axiom_closure, condition_closure,
                       derived_cases, established_conditions, space_row, substitute)
 from .content_lean import (_expr, _lit, _proof, _family_value_proof, axiom_statement,
                            CLASS_EXPR_RE, FAMILY_CLASS_RE, _substitute_x)
@@ -64,12 +64,13 @@ class ConditionalProof:
                        if v.condition == cid and v.status == 'lean'), None) if sp.family else None
             if fv is not None:
                 term = self.family(sid, fv.key)
-            elif cid == 'nonempty' and sp.operator in ('sum', 'product'):
+            elif cid == 'nonempty' and (rule := CONDITION_TRANSFERS.get((cid, sp.operator))) in ('all', 'any', 'always'):
                 args = [arg for arg in sp.args
                         if established_conditions(self.c,arg).get(cid) == 'lean']
-                if not args or (sp.operator == 'product' and len(args) != len(sp.args)):
+                if (rule == 'any' and not args) or (rule == 'all' and len(args) != len(sp.args)):
                     raise ValueError(f'{sid}: no Lean proof of condition {cid}')
-                for arg in (args[:1] if sp.operator == 'sum' else args):
+                premises = [] if rule == 'always' else args[:1] if rule == 'any' else args
+                for arg in premises:
                     proof, typ = self.condition(arg,cid)
                     self.lines.append(f'let : {typ} := {proof}')
                 term = 'inferInstance'
