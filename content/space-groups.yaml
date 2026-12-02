@@ -62,7 +62,7 @@
   spaces: [compact-complement, overlapping-interval, interlocking-interval]
 - id: integers
   name: Topologies on $\mathbb{N}$ and $\mathbb{Z}$
-  spaces: [khalimsky-line, divisor-topology, prime-ideal-topology, appert-space]
+  spaces: [khalimsky-line, divisor-topology, prime-ideal-topology, appert-space, van-douwen-space]
 - id: non-regular-hausdorff
   name: Hausdorff spaces that are not regular
   spaces: [non-urysohn-space, misra-e0, misra-subspace, misra-all-pairs-limit, misra-sparse-limit, arens-square, scott-arens-square, simplified-arens-square, irregular-lattice,

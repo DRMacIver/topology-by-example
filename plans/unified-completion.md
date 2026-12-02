@@ -79,7 +79,7 @@ Reuse these interfaces before writing more foundations:
 | Continuum foundations | Complete local connectedness, Hahn–Mazurkiewicz, standard dendrites, arc-like onto inverse-limit characterization, planar embedding and S23's arcless hereditarily decomposable continuum | T09/T10/S23 complete; S24 and Miller require their actual specialised constructions |
 | Powers of discrete spaces | `DiscreteNaturalsPower`, `NaturalsPowerMetacompact`, the two named uncountable powers; shared public cylinder membership | T07 and T12 fully promoted and independently reviewed; older special proofs reuse the generic results |
 | Compactifications | General evaluation and zero-set models, Parovičenko characterization, Rudin realcompactification, selective and weak P-point constructions | Exact CH puncture nonnormality promoted; completed compactification and remainder proofs are reused |
-| Cardinality | Ultrafilter counts, selectivity/Mathias, Rudin cardinality and consistency branches | T22 first-countable Lindelöf and Čech–Pospíšil bounds; later G packages |
+| Cardinality | Ultrafilter counts, selectivity/Mathias, Rudin cardinality, full Lindelöf–character upper bound and Čech–Pospíšil lower bound | T22 complete; reuse these proofs for later G packages |
 | Pseudo-arc | Canonical plane-chain construction, crooked refinements, prescribed endpoints and full profile | S11/book #130 complete; Miller still requires its different planar construction |
 
 The two Stone–Čech remainder interfaces (nonprincipal and extending the cofinite
@@ -241,9 +241,9 @@ copies are archived with checked hashes after canonical verification. The final
 arc-like promotion passed through the combined clean gate directly, avoiding a redundant
 separate canonical build and lint immediately beforehand.
 
-The current substantial lanes are S24's actual universal dendrite, then
-Miller; C3's conditional/small Dowker constructions; and G1's complete
-T21/T22 order-refinement and cardinal foundations. C3 exclusively owns the
+The current substantial worker lanes are S24's actual universal dendrite, then
+Miller; C3's conditional/small Dowker constructions; and G2's complete
+T24/T26 extension and selection packages. T21/T22 are now canonical. C3 exclusively owns the
 standard diamond and ladder interfaces for later reuse. The full B2 puncture
 and C2 arbitrary-index Stone/Heath–Michael product packages are independently
 reviewed and promoted in batch 6 together with S23. Perfectness in the latter concerns
@@ -261,10 +261,24 @@ clean build/lint and all 727 Python/site tests passed. The historical checked
 study bound remains 418–1,077; no new certificate is claimed for changed inputs.
 The next programme retains the whole D/G construction and forcing scope and
 the actual 28-property research/publication obligation.
-The coordinator now owns D1: source-identify and enrich the existing Vaughan
-space for S33, then construct S10's basic ZFC van Douwen compact Fréchet space
-through an actual omega-sliceable MAD family. Its ownership is D1-prefixed Wip,
-`staging/theory/d1/` and its ignored notebook; the three worker lanes continue.
+
+[Batch 7](../notes/unified-execution/batch-7/research.md) integrates S10, S33,
+T21 and T22: 27 handwritten modules, the actual basic ZFC van Douwen space,
+the existing Vaughan space's local countability and the full refinement/cardinal
+package. The combined clean build, full lint and all 727 Python/site tests pass.
+The canonical tree has 274 spaces, 997 theorem records and 15,602 Lean-backed
+main cells, with the same sixteen researched questions. No new axiom is added.
+Van Douwen's 28-property pattern is already witnessed and the ten new theorem
+records add no deduction clauses; no redundant study-certificate compile is run.
+
+The coordinator now owns D2: S17's actual strong S-space A[H], including the
+source's arbitrary real-set refinement and every finite-power hereditary
+separability/perfect-normality conclusion. Root owns D2-prefixed Wip modules,
+`staging/theory/d2/` and its ignored notebook. Reuse the canonical coherent
+ordinal sequence and the new order-refinement API. G2 exclusively owns b/d/s
+and the unbounded omega-one-family/scale bridges; D2 uses those interfaces.
+S12's rigidity prerequisites remain coordinated with G2/T24, without a second
+independent construction queue.
 
 ## Exhaustive literature allocation
 
@@ -282,14 +296,14 @@ assigns every S identifier and specifies what has actually been credited.
 | S07 | Moore's ZFC L-space with actual construction | D; G supplies combinatorics |
 | S08 | Peng–Wu L-group and finite-power threshold family, including nonnormal/nonmetacompact next power | D; G supplies required interfaces |
 | S09 | Exact original Rudin carrier, collectionwise normality, covering obstruction and full profile | Complete; third-batch gate passed |
-| S10 | Basic ZFC van Douwen compact T1 hyperconnected Fréchet space with unique sequential limits; do not add the homogeneous variant's assumption | D |
+| S10 | Actual basic ZFC van Douwen compact T1 hyperconnected Fréchet space, unique sequential limits and complete profile | Complete; seventh-batch gate passed |
 | S11 | Actual plane pseudo-arc, full profile, small-fiber maps and prescribed endpoints; source identification reviewed | Complete; third-batch gate passed |
 | S12 | Original ZFC regular countably compact real-rigid construction; locate primary source, no added first countability | D with G/T24 audit |
 | S13 | Normal Ostaszewski example under diamond, distinct from nonnormal variant | D; G supplies required interfaces |
 | S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | D; G supplies required interfaces |
 | S15 | CH Filippov compactum, exact resolved-point construction | D; G supplies required interfaces |
 | S16 | Diamond Fedorchuk compact S-space without nontrivial convergent sequences | D; G supplies required interfaces |
-| S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties | D; G supplies T21 |
+| S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties and arbitrary real-set refinement | Root D2; canonical T21, G2 cardinal interfaces |
 | S18 | First-countable locally compact Dowker construction from a Souslin tree | C3; G supplies axioms |
 | S19 | Nyikos hereditarily separable locally countable Dowker construction under diamond | C3; G supplies axioms |
 | S20 | Ordinary Erdős carrier, full profile and dimension one integrated | Complete |
@@ -305,7 +319,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S30 | Todorčević pair: hereditary finite-power properties, discrete product obstruction; no invented regularity | D; G supplies required interfaces |
 | S31 | Todorčević finite-power threshold for weakly separated sets, not replacement by discreteness | D; G supplies required interfaces |
 | S32 | ZFC weak-P-not-P existence and exact puncture, 56 proved properties and one researched normality question | Complete; conditional CH nonnormality also promoted under T27 |
-| S33 | Source-identify Vaughan's omega-bounded nonnormal example against existing entries before adding anything; not the separable open question | D |
+| S33 | Existing Vaughan space identified with primary construction and enriched with compact countable open neighbourhoods; nonseparability retained | Complete; seventh-batch gate passed |
 | S34 | Todorčević compact ccc nonseparable continuum-sized construction | D; G supplies required interfaces |
 
 | ID | Current credit and remaining work | Owner |
@@ -327,8 +341,8 @@ assigns every S identifier and specifies what has actually been credited.
 | T18 | OCA gamma-N obstruction and the precisely scoped MA contrast; identify applications before attaching values | G |
 | T19 | PFA regular hereditarily separable implies hereditarily Lindelöf; no prohibition on ZFC L-spaces | G |
 | T20 | PFA nonempty compact Hausdorff countable-tightness character result, with source hypotheses | G |
-| T21 | Order-refinement construction, character and regularity/zero-dimensionality lemmas | G; shared D interface |
-| T22 | Juhász cardinal bound and Čech–Pospíšil lower-character theorem; existing weaker bounds credited only where exact | G |
+| T21 | Exact order refinement, local-character and closed-relation regularity/zero-dimensionality preservation | Complete; seventh-batch gate passed |
+| T22 | Full Hausdorff Lindelöf–character upper bound and nonempty compact T2 Čech–Pospíšil bound for every infinite cardinal | Complete; seventh-batch gate passed |
 | T23 | Full cofinality-spectrum route to p=t, with explicit prerequisite decomposition; no result-shaped axiom | G, major programme |
 | T24 | Each extension equivalence with distinct CH/b=c/b=s=c hypotheses; preserve extra real-rigidity assumptions | G |
 | T25 | Ultrafilter cardinality, finite Ramsey/selectivity equivalence, analytic/coanalytic Mathias theorem and P-point implications integrated | Complete |
@@ -362,7 +376,7 @@ is now canonical; the complete A2 construction is promoted for the third batch,
 with generic continuum theory separated from its application. A3 owns the
 universal dendrite and Miller continuation. The CH puncture, Bing/metrization,
 product and Rudin-realcompactification parcels are all promoted; B2 and C2
-workers continue as G1 and C3. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
+workers continue as G2 and C3. The four `GenericLuzinSpace`/`LuzinRealSubsets`/`LuzinGeneric`/
 `LuzinGenericRecursion` modules are assigned to G/T26 for the initial reuse/source audit of the staged
 `generic-luzin-set` and its selection theorem. Retain CH. This is not a request
 to recreate the integrated special Luzin set. `CountabilityCoverage`

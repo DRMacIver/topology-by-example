@@ -793,3 +793,40 @@
     arbitrary uncountable powers of the discrete naturals and the countable
     compactness obstruction for normal products of nonempty T1 spaces.
     Theorem 4 gives the exact criterion for products of nonempty metrizable spaces.
+
+- id: todorcevic-1989-partition
+  kind: reference
+  authors: [Stevo Todorcevic]
+  title: Partition Problems in Topology
+  edition: null
+  year: 1989
+  publisher: American Mathematical Society, Providence, Rhode Island
+  isbn: 0-8218-5091-1
+  notes: >-
+    Contemporary Mathematics, volume 84. Bibliographic details checked on the
+    title and copyright pages. The author is also commonly written Todorčević.
+- id: juhasz-1980-cardinal
+  kind: reference
+  authors: [I. Juhász]
+  title: Cardinal Functions in Topology—Ten Years Later
+  edition: null
+  year: 1980
+  publisher: Mathematisch Centrum, Amsterdam
+  isbn: 90-6196-196-3
+  notes: >-
+    Mathematical Centre Tracts, volume 123. Bibliographic details checked on
+    the title and copyright pages. Local character is not countably inflated;
+    Lindelöf degree is, as specified in Definitions 1.14 and 1.8 respectively.
+
+- id: van-douwen-1993-anti-hausdorff
+  kind: reference
+  authors: [Eric K. van Douwen]
+  title: An anti-Hausdorff Fréchet space in which convergent sequences have unique limits
+  year: 1993
+  journal: Topology and its Applications
+  volume: 51
+  pages: 147–158
+  notes: >-
+    Sections 5–7, pp. 149–155, were checked directly, including the complete
+    maximal almost-disjoint family slicing argument. The basic construction
+    is in ZFC; the separate homogeneous modification in Section 9 assumes a=c.

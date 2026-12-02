@@ -71,6 +71,8 @@ colour $H$ and those of colour $K$ at $\mu$, around $h_\mu$ and $k_\mu$.
 The space is [T₀](t0.md) and [zero-dimensional](zero-dimensional.md), its
 [basic neighbourhoods being open and closed](results/basic-neighbourhoods-clopen.md); so it
 is completely regular and Hausdorff. It is [first countable](first-countable.md).
+It is also [locally countable](results/countable-compact-neighbourhoods.md):
+every point has a countable neighbourhood.
 [The sets of points of rank at most $\alpha$ are compact and open](results/initial-parts-compact.md),
 so it is [weakly locally compact](weakly-locally-compact.md) and
 [ω-bounded](omega-bounded.md): every countable set has compact closure. Hence it is

@@ -1576,3 +1576,28 @@ at once and construct the next selected set. `Spaces/ArclessDecomposableContinuu
 and `ArclessDecomposableProperties.lean` construct the actual recursive
 inverse limit and its complete profile, including hereditary decomposability
 and singleton path components. No planar identification is asserted.
+
+### Order/cardinal bounds and van Douwen's space
+
+`Theorems/LocalCharacter.lean` constructs minimum-attaining neighbourhood bases.
+`OrderRefinement.lean` proves the principal-initial-set construction and its
+character, regularity and zero-dimensionality preservation theorems.
+`CoveringDegree.lean`, `ClosureCardinality.lean`, `SuccessorCardinalStages.lean`,
+`CardinalClosingOff.lean` and `LindelofCharacterBound.lean` construct closure nets
+and the closing-off recursion proving the full Hausdorff Lindelöf–character
+cardinal bound. `CompactCharacter.lean`, `PerfectCardinality.lean`,
+`GdeltaSplitting.lean`, `BinaryClosedTree.lean` and `CechPospisil.lean` construct
+the countable and transfinite binary trees giving the full Čech–Pospíšil bound,
+including singular infinite cardinals.
+
+`Theorems/MADDiagonal.lean`, `MADPositive.lean`, `MADPCollection.lean`,
+`MADRestriction.lean`, `MADSplitting.lean`, `MADSlicing.lean`, `MADPullback.lean`
+and `MADLabelled.lean` construct an actual countably sliced labelled maximal
+almost-disjoint family, reusing the existing ZFC MAD existence theorem.
+`MADPartition.lean` constructs two complementary positive sets.
+`Spaces/VanDouwenTopology.lean`, `VanDouwenCompact.lean`, `VanDouwenFrechet.lean`,
+`VanDouwenSequences.lean` and `VanDouwenProperties.lean` build the basic ZFC
+closed-subbasis space, prove compactness, the Fréchet property, unique sequential
+limits and the full property profile. `Spaces/VaughanLocalCountability.lean`
+enriches the existing Vaughan construction with countability of bounded-rank
+parts and compact countable open neighbourhoods.

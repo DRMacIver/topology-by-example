@@ -407,6 +407,12 @@ public import TopologyByExample.Spaces.TychonoffCorkscrew
 public import TopologyByExample.Spaces.TychonoffPlank
 public import TopologyByExample.Spaces.UniformCorkscrewCone
 public import TopologyByExample.Spaces.UnitInterval
+public import TopologyByExample.Spaces.VanDouwenCompact
+public import TopologyByExample.Spaces.VanDouwenFrechet
+public import TopologyByExample.Spaces.VanDouwenProperties
+public import TopologyByExample.Spaces.VanDouwenSequences
+public import TopologyByExample.Spaces.VanDouwenTopology
+public import TopologyByExample.Spaces.VaughanLocalCountability
 public import TopologyByExample.Spaces.VaughanSpace
 public import TopologyByExample.Spaces.WeakHilbert
 public import TopologyByExample.Spaces.WeakPPointDeletion
@@ -444,6 +450,7 @@ public import TopologyByExample.Theorems.BiconnectedProducts
 public import TopologyByExample.Theorems.BiconnectedSmallNormal
 public import TopologyByExample.Theorems.BiconnectedStrong
 public import TopologyByExample.Theorems.BiconnectedT0
+public import TopologyByExample.Theorems.BinaryClosedTree
 public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
@@ -452,6 +459,7 @@ public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
 public import TopologyByExample.Theorems.CardinalArithmeticCases
+public import TopologyByExample.Theorems.CardinalClosingOff
 public import TopologyByExample.Theorems.CardinalityBoundCoverage
 public import TopologyByExample.Theorems.CardinalityBounds
 public import TopologyByExample.Theorems.CardinalitySpaceCoverage
@@ -459,6 +467,7 @@ public import TopologyByExample.Theorems.CardinalityTransfers
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.CauchySequenceCompletion
 public import TopologyByExample.Theorems.CccSigmaLocallyFiniteBase
+public import TopologyByExample.Theorems.CechPospisil
 public import TopologyByExample.Theorems.ChainFullNormality
 public import TopologyByExample.Theorems.ChartCardinality
 public import TopologyByExample.Theorems.ClopenAvoidance
@@ -476,6 +485,7 @@ public import TopologyByExample.Theorems.ClosedImageNormality
 public import TopologyByExample.Theorems.ClosedPPointCopies
 public import TopologyByExample.Theorems.ClosedRayTopologies
 public import TopologyByExample.Theorems.ClosedSetCollapse
+public import TopologyByExample.Theorems.ClosureCardinality
 public import TopologyByExample.Theorems.ClosureComplementWords
 public import TopologyByExample.Theorems.ClosuresMeet
 public import TopologyByExample.Theorems.CocountablePointMetacompact
@@ -489,6 +499,7 @@ public import TopologyByExample.Theorems.CollapseQuotient
 public import TopologyByExample.Theorems.CollectionwiseNormal
 public import TopologyByExample.Theorems.CombBroomArcs
 public import TopologyByExample.Theorems.CompactAvoidance
+public import TopologyByExample.Theorems.CompactCharacter
 public import TopologyByExample.Theorems.CompactComplementLocalArcs
 public import TopologyByExample.Theorems.CompactCountablyCompact
 public import TopologyByExample.Theorems.CompactLimits
@@ -529,6 +540,7 @@ public import TopologyByExample.Theorems.CountablyCompactFullNormality
 public import TopologyByExample.Theorems.CountablyCompactRegular
 public import TopologyByExample.Theorems.CountablyMetacompactDecreasing
 public import TopologyByExample.Theorems.CountablyMetacompactProducts
+public import TopologyByExample.Theorems.CoveringDegree
 public import TopologyByExample.Theorems.CrookedPlaneRefinement
 public import TopologyByExample.Theorems.CrookedWalkRealization
 public import TopologyByExample.Theorems.CrookedWalks
@@ -587,6 +599,7 @@ public import TopologyByExample.Theorems.FullNormalCountableParacompact
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GapExtension
+public import TopologyByExample.Theorems.GdeltaSplitting
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -618,6 +631,7 @@ public import TopologyByExample.Theorems.IrrationalSlopeBiconnected
 public import TopologyByExample.Theorems.Katetov
 public import TopologyByExample.Theorems.KatetovMetacompact
 public import TopologyByExample.Theorems.LexicographicSum
+public import TopologyByExample.Theorems.LindelofCharacterBound
 public import TopologyByExample.Theorems.LinesWithOrigins
 public import TopologyByExample.Theorems.LinkedFilterRecursion
 public import TopologyByExample.Theorems.LinkedOKRefinement
@@ -625,6 +639,7 @@ public import TopologyByExample.Theorems.LinkedRowFilter
 public import TopologyByExample.Theorems.LinkedSequenceRequirements
 public import TopologyByExample.Theorems.LocalArcBasics
 public import TopologyByExample.Theorems.LocalArcCardinality
+public import TopologyByExample.Theorems.LocalCharacter
 public import TopologyByExample.Theorems.LocalParovicenko
 public import TopologyByExample.Theorems.LocallyCompactCompression
 public import TopologyByExample.Theorems.LocallyCompactRemainderMetacompact
@@ -637,6 +652,15 @@ public import TopologyByExample.Theorems.LuzinCH
 public import TopologyByExample.Theorems.LuzinIntegerPower
 public import TopologyByExample.Theorems.LuzinSets
 public import TopologyByExample.Theorems.LuzinSpecial
+public import TopologyByExample.Theorems.MADDiagonal
+public import TopologyByExample.Theorems.MADLabelled
+public import TopologyByExample.Theorems.MADPCollection
+public import TopologyByExample.Theorems.MADPartition
+public import TopologyByExample.Theorems.MADPositive
+public import TopologyByExample.Theorems.MADPullback
+public import TopologyByExample.Theorems.MADRestriction
+public import TopologyByExample.Theorems.MADSlicing
+public import TopologyByExample.Theorems.MADSplitting
 public import TopologyByExample.Theorems.ManifoldArcs
 public import TopologyByExample.Theorems.ManyOriginsCardinality
 public import TopologyByExample.Theorems.MathiasAnalytic
@@ -681,6 +705,7 @@ public import TopologyByExample.Theorems.OrdConnectedCofinal
 public import TopologyByExample.Theorems.OrderEndpoints
 public import TopologyByExample.Theorems.OrderIntervals
 public import TopologyByExample.Theorems.OrderJumps
+public import TopologyByExample.Theorems.OrderRefinement
 public import TopologyByExample.Theorems.OrderSeqCompact
 public import TopologyByExample.Theorems.OrderTopology
 public import TopologyByExample.Theorems.OrderTopologyIllustrations
@@ -709,6 +734,7 @@ public import TopologyByExample.Theorems.PathDispersion
 public import TopologyByExample.Theorems.PathLoopErasure
 public import TopologyByExample.Theorems.PathParameter
 public import TopologyByExample.Theorems.PathToArc
+public import TopologyByExample.Theorems.PerfectCardinality
 public import TopologyByExample.Theorems.PerfectCountableProducts
 public import TopologyByExample.Theorems.PerfectMetacompact
 public import TopologyByExample.Theorems.PerfectSecondCountableProduct
@@ -818,6 +844,7 @@ public import TopologyByExample.Theorems.StoneFiniteCode
 public import TopologyByExample.Theorems.StoneMetricProducts
 public import TopologyByExample.Theorems.StonePower
 public import TopologyByExample.Theorems.Submetrizable
+public import TopologyByExample.Theorems.SuccessorCardinalStages
 public import TopologyByExample.Theorems.SumCountablyMetacompact
 public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
@@ -2565,6 +2592,8 @@ noncomputable example : TopologicalSpace (OnePoint TopologyByExample.OmegaOne ×
 noncomputable example : TopologicalSpace TopologyByExample.UniformConeCorkscrew.Space := inferInstance
 -- unit-interval
 noncomputable example : TopologicalSpace unitInterval := inferInstance
+-- van-douwen-space
+noncomputable example : TopologicalSpace (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) := inferInstance
 -- vaughan-space
 noncomputable example : TopologicalSpace TopologyByExample.VaughanSpace := inferInstance
 -- warsaw-circle
@@ -5216,6 +5245,9 @@ assert_standard_axioms TopologyByExample.CauchySequenceCompletion.completion_spe
 -- ccc-dense-subspace: Dense subspaces inherit the countable chain condition
 noncomputable example := @TopologyByExample.ccc_of_isDenseInducing
 assert_standard_axioms TopologyByExample.ccc_of_isDenseInducing
+-- cech-pospisil: The Čech–Pospíšil lower-character theorem
+noncomputable example := @TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
+assert_standard_axioms TopologyByExample.CardinalFunctions.two_power_le_cardinal_of_le_localCharacter
 -- ch-closed-p-point-copy: A closed remainder copy making a prescribed point a P-point
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
@@ -5234,6 +5266,9 @@ assert_standard_axioms TopologyByExample.ClosedSetCollapse.exists_homeomorph_rem
 -- ch-puncture-nonnormality: Every punctured remainder is nonnormal under CH
 noncomputable example := @TopologyByExample.StoneCechRemainder.not_normalSpace_puncture_of_ch
 assert_standard_axioms TopologyByExample.StoneCechRemainder.not_normalSpace_puncture_of_ch
+-- character-small-closure-witness: Small subsets witnessing closure
+noncomputable example := @TopologyByExample.CardinalFunctions.exists_small_closure_witness
+assert_standard_axioms TopologyByExample.CardinalFunctions.exists_small_closure_witness
 -- clopen-countable-shrinking-refinement: A countable shrinking cover on a clopen subset
 noncomputable example := @TopologyByExample.clopen_countable_shrinking_refinement
 assert_standard_axioms TopologyByExample.clopen_countable_shrinking_refinement
@@ -5406,6 +5441,12 @@ assert_standard_axioms TopologyByExample.isPreconnected_preimage_of_connectedFib
 -- closed-not-g-delta-not-perfectly-normal: A space with a closed set that is not a $G_\delta$ set is not perfectly normal
 noncomputable example := @TopologyByExample.not_perfectlyNormalSpace_of_isClosed
 assert_standard_axioms TopologyByExample.not_perfectlyNormalSpace_of_isClosed
+-- closed-order-refinement-regular: Closed order refinements preserve regularity
+noncomputable example := @TopologyByExample.OrderRefinement.regularSpace
+assert_standard_axioms TopologyByExample.OrderRefinement.regularSpace
+-- closed-order-refinement-zero-dimensional: Closed order refinements preserve zero-dimensionality
+noncomputable example := @TopologyByExample.OrderRefinement.zeroDimensionalSpace
+assert_standard_axioms TopologyByExample.OrderRefinement.zeroDimensionalSpace
 -- closed-ordinal-embeds-continuum-cube: The closed first uncountable ordinal embeds in the continuum cube
 noncomputable example := @TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
 assert_standard_axioms TopologyByExample.ContinuumCubeProducts.exists_isClosedEmbedding_ordinal
@@ -5421,6 +5462,9 @@ assert_standard_axioms Topology.IsClosedEmbedding.normalSpace
 -- closed-subspace-paracompact: Closed subspaces of paracompact spaces are paracompact
 noncomputable example := @Topology.IsClosedEmbedding.paracompactSpace
 assert_standard_axioms Topology.IsClosedEmbedding.paracompactSpace
+-- closure-cardinality-character: Closure cardinality from local character
+noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_closure_le_power
+assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_closure_le_power
 -- closure-neighbourhood-regular-open: If the closure of every neighbourhood of $x$ is a neighbourhood of $y$, every regular open set containing $x$ contains $y$
 noncomputable example := @TopologyByExample.closure_mem_nhds_consequences
 assert_standard_axioms TopologyByExample.closure_mem_nhds_consequences
@@ -5908,6 +5952,9 @@ example (X : Type u) [TopologicalSpace X] :
 -- countable-product-sequentially-compact: Countable products of sequentially compact spaces are sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_pi
 assert_standard_axioms TopologyByExample.seqCompactSpace_pi
+-- countable-slicing-of-mad-family: A countable labelling of a maximal almost-disjoint family
+noncomputable example := @TopologyByExample.MADSlicing.exists_globally_sliced_family
+assert_standard_axioms TopologyByExample.MADSlicing.exists_globally_sliced_family
 -- countable-sorgenfrey-power-closed-gdelta: Closed G-delta sets in the countable Sorgenfrey power
 noncomputable example := @TopologyByExample.SorgenfreyPower.isGδ_closed_countable
 assert_standard_axioms TopologyByExample.SorgenfreyPower.isGδ_closed_countable
@@ -6206,6 +6253,9 @@ assert_standard_axioms TopologyByExample.firstCountableTopology_of_regularSpace_
 example (X : Type u) [TopologicalSpace X] [FirstCountableTopology X] :
     FrechetUrysohnSpace X :=
     inferInstance
+-- first-countable-lindelof-cardinality: First-countable Lindelöf Hausdorff spaces have size at most continuum
+noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
+assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_le_continuum_of_firstCountable_lindelof
 -- first-countable-linear-order-criterion: A criterion for first countability of linearly ordered spaces
 noncomputable example := @TopologyByExample.firstCountableTopology_of_countable_cofinal
 assert_standard_axioms TopologyByExample.firstCountableTopology_of_countable_cofinal
@@ -6535,6 +6585,9 @@ assert_standard_axioms TopologyByExample.SumLex.exists_countable_dense
 example (X : Type u) [TopologicalSpace X] (h1 : ∀ s : Set X, s.Infinite → ∃ x, AccPt x (𝓟 s)) :
     ∀ s : Set X, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
     TopologyByExample.countableExtent_of_limitPointCompact h1
+-- lindelof-character-cardinality: Cardinality bounded by Lindelöf degree and character
+noncomputable example := @TopologyByExample.CardinalFunctions.cardinal_le_two_power_lindelofDegree_mul_character
+assert_standard_axioms TopologyByExample.CardinalFunctions.cardinal_le_two_power_lindelofDegree_mul_character
 -- lindelof-countably-compact-implies-compact: Countably compact Lindelöf spaces are compact
 example (X : Type u) [TopologicalSpace X] [LindelofSpace X] [CountablyCompactSpace X] :
     CompactSpace X :=
@@ -6583,6 +6636,9 @@ example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o
 example (X : Type u) [TopologicalSpace X] (h1 : ∃ o : LinearOrder X, letI := o; OrderTopology X) [TopologyByExample.PathPreconnectedSpace X] :
     LocallyPathConnectedSpace X :=
     TopologyByExample.locallyPathConnectedSpace_of_exists_linearOrder h1
+-- local-character-bases: Local character and open neighbourhood bases
+noncomputable example := @TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
+assert_standard_axioms TopologyByExample.CardinalFunctions.exists_open_localBase_cardinal_eq
 -- locally-arc-connected-implies-locally-path-connected: Locally arc connected spaces are locally path connected
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.LocallyArcConnectedSpace X] :
     LocallyPathConnectedSpace X :=
@@ -7212,6 +7268,9 @@ assert_standard_axioms TopologyByExample.BookOrderTopology.convex_component_spec
 -- order-interior-point-disconnects: Deleting a point between two others disconnects an ordered space
 noncomputable example := @TopologyByExample.BookOrderTopology.not_isPreconnected_punctured
 assert_standard_axioms TopologyByExample.BookOrderTopology.not_isPreconnected_punctured
+-- order-refinement-character: Local character under order refinement
+noncomputable example := @TopologyByExample.OrderRefinement.localCharacter_le
+assert_standard_axioms TopologyByExample.OrderRefinement.localCharacter_le
 -- p-point-weak-p-point: P-points are weak P-points
 noncomputable example := @TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
 assert_standard_axioms TopologyByExample.SpecialPoints.IsPPoint.isWeakPPoint
@@ -16313,6 +16372,27 @@ example : TopologyByExample.LocallyArcConnectedSpace unitInterval :=
 -- unit-interval: metrizable = true
 example : TopologicalSpace.MetrizableSpace unitInterval :=
     TopologyByExample.UnitInterval.metrizableSpace
+-- van-douwen-space: biconnected = false
+example : ¬(TopologyByExample.BiconnectedSpace (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily)) :=
+    TopologyByExample.VanDouwen.not_biconnectedSpace TopologyByExample.MADSlicing.labelledFamily
+-- van-douwen-space: compact = true
+example : CompactSpace (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- van-douwen-space: countable = true
+example : Countable (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- van-douwen-space: first-countable = false
+example : ¬(FirstCountableTopology (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily)) :=
+    TopologyByExample.VanDouwen.not_firstCountableTopology TopologyByExample.MADSlicing.labelledFamily
+-- van-douwen-space: frechet-urysohn = true
+example : FrechetUrysohnSpace (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- van-douwen-space: hyperconnected = true
+example : PreirreducibleSpace (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- van-douwen-space: t1 = true
+example : T1Space (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
 -- vaughan-space: cardinality-at-most-2-to-c = true
 example : Cardinal.mk TopologyByExample.VaughanSpace ≤ 2 ^ Cardinal.continuum :=
     TopologyByExample.OrdinalCardinalities.atMost TopologyByExample.OrdinalCardinalityRemainder.vaughan
@@ -18413,6 +18493,12 @@ assert_standard_axioms TopologyByExample.BookIllustrations.adjoining_closed_inte
 -- Result unit-interval/mutual-embeddings: Mutual embeddings without a homeomorphism
 noncomputable example := @TopologyByExample.BookIllustrations.mutual_interval_embeddings
 assert_standard_axioms TopologyByExample.BookIllustrations.mutual_interval_embeddings
+-- Result van-douwen-space/convergent-members: Convergence along almost-disjoint family members
+noncomputable example := @TopologyByExample.VanDouwen.tendsto_member
+assert_standard_axioms TopologyByExample.VanDouwen.tendsto_member
+-- Result van-douwen-space/unique-sequential-limits: Unique sequential limits
+noncomputable example := @TopologyByExample.VanDouwen.unique_sequential_limits
+assert_standard_axioms TopologyByExample.VanDouwen.unique_sequential_limits
 -- Result vaughan-space/colour-locally-constant: The colouring at $l$ is locally constant
 noncomputable example := @TopologyByExample.VaughanSpace.exists_colour_eq
 assert_standard_axioms TopologyByExample.VaughanSpace.exists_colour_eq
@@ -18434,6 +18520,9 @@ assert_standard_axioms TopologyByExample.VaughanSpace.exists_not_bddAbove_of_isO
 -- Result vaughan-space/cardinality: Cardinality
 noncomputable example := @TopologyByExample.OrdinalCardinalityRemainder.vaughan
 assert_standard_axioms TopologyByExample.OrdinalCardinalityRemainder.vaughan
+-- Result vaughan-space/countable-compact-neighbourhoods: Countable compact open neighbourhoods
+noncomputable example := @TopologyByExample.VaughanSpace.exists_countable_compact_open_nhds
+assert_standard_axioms TopologyByExample.VaughanSpace.exists_countable_compact_open_nhds
 -- Result weak-hilbert-space/riesz-correspondence: The Riesz homeomorphism
 noncomputable example := @TopologyByExample.WeakHilbert.riesz
 assert_standard_axioms TopologyByExample.WeakHilbert.riesz
@@ -19141,6 +19230,12 @@ example : Nontrivial TopologyByExample.UniformConeCorkscrew.Space :=
     inferInstance
 -- Condition nonempty of unit-interval
 example : Nonempty unitInterval :=
+    inferInstance
+-- Condition nonempty of van-douwen-space
+example : Nonempty (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
+    inferInstance
+-- Condition nontrivial of van-douwen-space
+example : Nontrivial (TopologyByExample.VanDouwen.Space TopologyByExample.MADSlicing.labelledFamily) :=
     inferInstance
 -- Condition nonempty of vaughan-space
 example : Nonempty TopologyByExample.VaughanSpace :=

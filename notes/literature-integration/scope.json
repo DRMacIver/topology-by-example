@@ -188,8 +188,16 @@
       "name": "Van Douwen's compact space with unique sequential limits",
       "source_evidence": "Van Douwen (1993), §§5 and 7, pp. 149–154: a countable compact T1 hyperconnected Fréchet space with unique sequential limits.",
       "selection_notes": "Missing signature; queued S000161. It is non-Hausdorff; first countability plus uniqueness of sequential limits would imply Hausdorffness, so it is not first countable. The homogeneous version in §9 uses `𝔞 = 𝔠`; do not attach that assumption to the basic construction.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-7/van-douwen-source.md",
+        "notes/unified-execution/batch-7/mad-independent-review.md",
+        "notes/unified-execution/batch-7/topology-independent-review.md",
+        "lean/TopologyByExample/Theorems/MADLabelled.lean",
+        "lean/TopologyByExample/Spaces/VanDouwenProperties.lean",
+        "content/spaces/van-douwen-space/"
+      ],
+      "progress": "Actual ZFC omega-sliceable MAD family and closed-subbasis van Douwen topology constructed. Compact T1 hyperconnected Frechet, arbitrary sequential-limit uniqueness, failure of first countability and a connected complementary partition are proved. Seven direct values settle all 57 main properties. Independent mathematics, source and exposition reviews and the seventh combined gate pass. No a=c or homogeneity claim."
     },
     {
       "id": "S11",
@@ -443,8 +451,13 @@
       "name": "Vaughan's ω-bounded nonnormal space",
       "source_evidence": "Vaughan (1979), pp. 339 onward",
       "selection_notes": "ZFC, first countable, locally countable, locally compact, zero-dimensional and nonnormal, of size ℵ₁. Use as supporting material for the existing space/queue before adding a duplicate. It is nonseparable; it does not settle the separable version of Vaughan's question.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-7/vaughan-review.md",
+        "lean/TopologyByExample/Spaces/VaughanLocalCountability.lean",
+        "content/spaces/vaughan-space/results/countable-compact-neighbourhoods.md"
+      ],
+      "progress": "The primary 1979 construction is source-identified with the existing Vaughan space. Bounded-rank countability and compact countable open neighbourhoods are added to its established ZFC profile; no duplicate space is introduced. Nonseparability is retained. Independent source/exposition review and the seventh combined gate pass."
     },
     {
       "id": "S34",
@@ -926,15 +939,31 @@
       "id": "T21",
       "name": "Topology refinement by orders.",
       "requirements": "Todorčević, Lemmas 0.0–0.1: refine by principal initial sets of a reflexive transitive relation; local character does not increase, and closedness of the relation preserves regularity/zero-dimensionality. This reusable construction explains multiple examples rather than treating each as an opaque topology.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-7/cardinal-source.md",
+        "notes/unified-execution/batch-7/cardinal-review.md",
+        "lean/TopologyByExample/Theorems/OrderRefinement.lean",
+        "content/theorems/order-refinement-character.md",
+        "content/theorems/closed-order-refinement-regular.md",
+        "content/theorems/closed-order-refinement-zero-dimensional.md"
+      ],
+      "progress": "Principal-initial-set refinement for a reflexive transitive relation, minimum-attaining local bases and nonincreasing local character are proved. Original-product closedness of the relation yields the exact closure comparison, regularity and zero-dimensionality preservation. Source images, all modules and reader proofs were independently reviewed; the seventh combined gate passes."
     },
     {
       "id": "T22",
       "name": "Cardinal bounds.",
       "requirements": "Juhász (1980), §2, especially the cardinality bound involving Lindelöf degree and character, and §3, especially 3.16 (Čech–Pospíšil). A first-countable Lindelöf Hausdorff space has size at most 𝔠; lower character bounds in compact Hausdorff spaces give lower cardinality bounds. Recheck displayed inequalities from images before encoding general cardinal formulas: OCR is poor, and cardinal functions use conventions that often inflate finite values to ℵ₀.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-7/cardinal-source.md",
+        "notes/unified-execution/batch-7/cardinal-review.md",
+        "lean/TopologyByExample/Theorems/LindelofCharacterBound.lean",
+        "lean/TopologyByExample/Theorems/CechPospisil.lean",
+        "content/theorems/lindelof-character-cardinality.md",
+        "content/theorems/cech-pospisil.md"
+      ],
+      "progress": "Full Hausdorff cardinal bound |X| <= 2^(L(X) chi(X)), including empty spaces, and the first-countable Lindelof consequence are proved by actual closure-net and closing-off constructions. Full Cech-Pospisil for every infinite kappa, including singular cardinals, is proved by an actual binary closed-tree construction for nonempty compact Hausdorff spaces with all local characters at least kappa. Raw character and infinite-inflated L conventions and displayed primary inequalities were checked visually. Independent mathematical/exposition review and the seventh combined gate pass."
     },
     {
       "id": "T23",
