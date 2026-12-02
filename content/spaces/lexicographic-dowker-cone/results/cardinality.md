@@ -1,7 +1,7 @@
 ---
 name: Same cardinality as Rudin’s space
 status: lean
-lean: TopologyByExample.LexicographicDowkerCone.cardinality_eq
+lean: TopologyByExample.LexicographicDowkerCone.cardinality
 ---
 ## Statement
 
@@ -12,4 +12,5 @@ namely $\aleph_\omega^{\aleph_0}$.
 
 Rudin’s space has [cardinality](../../rudin-dowker-space/results/cardinality.md)
 $\aleph_\omega^{\aleph_0}\geq2^{\aleph_0}=\mathfrak c$, so the
-[cardinality of the cone](../../../theorems/pathless-cone-cardinality.md) is $|X|$. $\blacksquare$
+[cardinality of the cone](../../../theorems/pathless-cone-cardinality.md) is $|X|$,
+which is $\aleph_\omega^{\aleph_0}$ by the cardinality formula for Rudin’s space above. $\blacksquare$

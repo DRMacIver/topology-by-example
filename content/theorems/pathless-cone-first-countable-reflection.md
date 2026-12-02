@@ -15,5 +15,7 @@ $X$ is first countable.
 
 ## Proof
 
-The top-height copy of $X$ is a subspace of the cone, and first countability
+The set $X\times\{1_K\}$ is a subspace of the cone, and it is homeomorphic to
+$X$ because the cylinder is an open subspace of the cone carrying the product
+topology. First countability
 passes to subspaces. $\blacksquare$

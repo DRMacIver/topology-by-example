@@ -18568,8 +18568,8 @@ assert_standard_axioms TopologyByExample.LeftRay.tendsto_nhds_iff
 noncomputable example := @TopologyByExample.OrdinalCardinalities.leftRay
 assert_standard_axioms TopologyByExample.OrdinalCardinalities.leftRay
 -- Result lexicographic-dowker-cone/cardinality: Same cardinality as Rudin’s space
-noncomputable example := @TopologyByExample.LexicographicDowkerCone.cardinality_eq
-assert_standard_axioms TopologyByExample.LexicographicDowkerCone.cardinality_eq
+noncomputable example := @TopologyByExample.LexicographicDowkerCone.cardinality
+assert_standard_axioms TopologyByExample.LexicographicDowkerCone.cardinality
 -- Result lexicographic-integer-omega-one/cardinality: Cardinality
 noncomputable example := @TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq
 assert_standard_axioms TopologyByExample.LexicographicIntegerOmegaOne.cardinality_eq

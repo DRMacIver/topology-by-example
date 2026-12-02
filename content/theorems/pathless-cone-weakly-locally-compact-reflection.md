@@ -15,9 +15,12 @@ compact, then $X$ is compact.
 
 ## Proof
 
-Let $N$ be a compact neighbourhood of the apex. It contains
+Let $N$ be a compact neighbourhood of the apex. By the definition of the
+topology of the cone, $N$ contains
 $\{v\}\cup\bigl(X\times(0_K,\varepsilon)\bigr)$ for some $\varepsilon>0_K$.
-Choose $0_K<t<\varepsilon$. The set $X\times\{t\}$ is the fibre of the
-height map over $t$, so it is closed, and it lies in $N$; hence it is
-compact. The map $x\mapsto(x,t)$ is an embedding of $X$ onto this set, so
-$X$ is compact. $\blacksquare$
+Since $K$ is densely ordered, there is $t$ with $0_K<t<\varepsilon$.
+
+The set $X\times\{t\}$ is the fibre over $t$ of the height map, which is
+continuous and $\{t\}$ is closed in $K$, so the fibre is closed in the cone. It lies in $N$, so it is a closed
+subset of a compact set and is therefore compact. The map $x\mapsto(x,t)$ is
+a homeomorphism of $X$ onto $X\times\{t\}$, so $X$ is compact. $\blacksquare$

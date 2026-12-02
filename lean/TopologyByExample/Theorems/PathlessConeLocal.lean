@@ -8,7 +8,9 @@ module
 public import TopologyByExample.Theorems.PathlessCone
 public import TopologyByExample.Theorems.Category
 public import TopologyByExample.Theorems.GridProperties
+public import TopologyByExample.Theorems.CountableChainCondition
 public import Mathlib.Topology.UrysohnsLemma
+public import Mathlib.Topology.Baire.BaireMeasurable
 
 /-!
 # Slices, local properties, chains and cardinality of the pathless cone
@@ -16,8 +18,8 @@ public import Mathlib.Topology.UrysohnsLemma
 Each positive height slice of the cone is a closed copy of the original space.
 A compact apex neighbourhood contains such a slice, so weak local compactness
 of the cone forces compactness of the space. The height map is continuous and,
-for a nonempty space, surjective onto the lexicographic Hilbert cube, which has
-uncountably many disjoint open intervals. A continuous real function on the
+for a nonempty space, surjective onto the lexicographic Hilbert cube, which fails
+the countable chain condition. A continuous real function on the
 space, multiplied by a height cut-off that vanishes near the apex, extends to
 the cone. An isolated point gives an open copy of the positive heights, a
 nonempty Baire space. Finally the cone over a space of at least continuum
@@ -30,15 +32,27 @@ David R. MacIver, who reviews it and is responsible for it.
 @[expose] public noncomputable section
 
 open Set Filter Topology
+open scoped Cardinal
+
+universe u
 
 namespace TopologyByExample.PathlessCone
 
 section Slices
 
-variable {X : Type*} [TopologicalSpace X]
+variable {X : Type*}
+
+/-- The top of the positive heights. -/
+def topHeight : PathlessConeHeight := ⟨⊤, (bot_lt_top : (⊥ : LexicographicHilbertCube) < ⊤)⟩
 
 /-- The copy of the space at a fixed positive height. -/
 def slice (t : PathlessConeHeight) (x : X) : PathlessCone X := of (x, t)
+
+/-- Each height slice is injective. -/
+theorem slice_injective (t : PathlessConeHeight) : Function.Injective (slice (X := X) t) :=
+  fun _ _ h ↦ congrArg Prod.fst (of_injective h)
+
+variable [TopologicalSpace X]
 
 /-- A height slice carries the original topology. -/
 theorem isEmbedding_slice (t : PathlessConeHeight) : IsEmbedding (slice (X := X) t) :=
@@ -95,21 +109,13 @@ theorem height_surjective [Nonempty X] :
   · exact ⟨apex, rfl⟩
   · exact ⟨of (Classical.arbitrary X, ⟨t, bot_lt_iff_ne_bot.2 ht⟩), rfl⟩
 
-/-- The cone over a nonempty space fails the countable chain condition: height preimages of
-uncountably many disjoint open intervals are disjoint, open and nonempty. -/
+/-- The cone over a nonempty space fails the countable chain condition, since the height map
+is a continuous surjection onto the lexicographic Hilbert cube, which fails it. -/
 theorem not_countableChainCondition [Nonempty X] :
     ¬∀ S : Set (Set (PathlessCone X)), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) →
-      S.PairwiseDisjoint id → S.Countable := by
-  intro h
-  apply LexicographicHilbertCube.not_countableChainCondition
-  intro S hS hd
-  have hinj : Function.Injective (preimage (height : PathlessCone X → _)) :=
-    preimage_injective.2 height_surjective
-  refine ((h (preimage height '' S) ?_ ?_).preimage hinj).mono (subset_preimage_image _ _)
-  · rintro _ ⟨s, hs, rfl⟩
-    exact ⟨(hS s hs).1.preimage continuous_height, (hS s hs).2.preimage height_surjective⟩
-  · rintro _ ⟨s, hs, rfl⟩ _ ⟨u, hu, rfl⟩ hne
-    exact Disjoint.preimage height (hd hs hu fun he ↦ hne (he ▸ rfl))
+      S.PairwiseDisjoint id → S.Countable :=
+  not_countableChainCondition_of_surjective continuous_height height_surjective
+    LexicographicHilbertCube.not_countableChainCondition
 
 /-- Pseudocompactness passes from the cone to the space: a continuous real function on the
 space, times a height cut-off vanishing near the apex, is continuous on the cone and agrees
@@ -154,69 +160,51 @@ end Slices
 
 section Category
 
-variable {Y Z : Type*} [TopologicalSpace Y] [TopologicalSpace Z]
-
-/-- The preimage of a nowhere dense set under a continuous open map is nowhere dense. -/
-theorem isNowhereDense_preimage {f : Y → Z} (hf : Continuous f) (ho : IsOpenMap f) {N : Set Z}
-    (hN : IsNowhereDense N) : IsNowhereDense (f ⁻¹' N) := by
-  change interior (closure (f ⁻¹' N)) = ∅
-  refine eq_empty_of_subset_empty ?_
-  calc interior (closure (f ⁻¹' N)) ⊆ interior (f ⁻¹' closure N) :=
-        interior_mono (hf.closure_preimage_subset N)
-    _ ⊆ f ⁻¹' interior (closure N) := ho.interior_preimage_subset_preimage_interior
-    _ = ∅ := by rw [show interior (closure N) = ∅ from hN, preimage_empty]
-
 variable {X : Type*} [TopologicalSpace X]
 
-/-- Over an isolated point the radial segment is an open copy of the positive heights. -/
-theorem isOpenEmbedding_radial {p : X} (hp : IsOpen ({p} : Set X)) :
-    IsOpenEmbedding (fun t : PathlessConeHeight ↦ (of (p, t) : PathlessCone X)) := by
+/-- Over an isolated point, the positive-height part of the radial segment (apex excluded) is
+an open copy of the positive heights. -/
+theorem isOpenEmbedding_positiveRadial {p : X} (hp : IsOpen ({p} : Set X)) :
+    IsOpenEmbedding (fun t : PathlessConeHeight ↦ slice t p) := by
   have hm : IsOpenEmbedding (Prod.mk p : PathlessConeHeight → X × PathlessConeHeight) :=
     .of_continuous_injective_isOpenMap (continuous_const.prodMk continuous_id)
       (fun _ _ h ↦ congrArg Prod.snd h)
       (fun U hU ↦ by rw [← singleton_prod]; exact hp.prod hU)
   exact isOpenEmbedding_of.comp hm
 
-/-- A cone over a space with an isolated point is of second category: the open radial segment
-over the isolated point is a nonempty locally compact Hausdorff space, hence a Baire space. -/
+/-- A cone over a space with an isolated point is of second category: the positive-height
+radial segment over the isolated point is open, and it is a nonempty locally compact Hausdorff
+space, hence a Baire space. -/
 theorem not_isMeagre_univ_of_hasIsolatedPoint [HasIsolatedPoint X] :
     ¬IsMeagre (univ : Set (PathlessCone X)) := by
   obtain ⟨p, hp⟩ := HasIsolatedPoint.exists_isOpen_singleton (X := X)
-  let j : PathlessConeHeight → PathlessCone X := fun t ↦ of (p, t)
-  have hj : IsOpenEmbedding j := isOpenEmbedding_radial hp
-  intro hM
-  obtain ⟨S, hS, hSc, hcover⟩ := isMeagre_iff_countable_union_isNowhereDense.1 hM
+  have hj := isOpenEmbedding_positiveRadial hp
   have : LocallyCompactSpace PathlessConeHeight := isOpen_Ioi.locallyCompactSpace
-  have : Nonempty PathlessConeHeight := ⟨⟨⊤, (bot_lt_top : (⊥ : LexicographicHilbertCube) < ⊤)⟩⟩
-  refine not_isMeagre_univ_of_baireSpace (X := PathlessConeHeight)
-    (isMeagre_iff_countable_union_isNowhereDense.2 ⟨preimage j '' S, ?_, hSc.image _, ?_⟩)
-  · rintro _ ⟨t, ht, rfl⟩
-    exact isNowhereDense_preimage hj.continuous hj.isOpenMap (hS t ht)
-  · intro y _
-    obtain ⟨t, ht, hyt⟩ := hcover (mem_univ (of (p, y) : PathlessCone X))
-    exact ⟨_, ⟨t, ht, rfl⟩, hyt⟩
+  have : Nonempty PathlessConeHeight := ⟨topHeight⟩
+  exact fun hM ↦ not_isMeagre_univ_of_baireSpace (X := PathlessConeHeight)
+    (hM.preimage_of_isOpenMap hj.continuous hj.isOpenMap)
 
 end Category
 
 section Cardinality
 
 /-- A cone over a space of at least continuum cardinality has the cardinality of the space. -/
-theorem cardinal_eq_of_continuum_le {X : Type} (h : Cardinal.continuum ≤ Cardinal.mk X) :
-    Cardinal.mk (PathlessCone X) = Cardinal.mk X := by
-  have hX : Cardinal.aleph0 ≤ Cardinal.mk X := Cardinal.aleph0_le_continuum.trans h
-  apply le_antisymm
-  · have hH : Cardinal.mk PathlessConeHeight ≤ Cardinal.mk X :=
-      (Cardinal.mk_subtype_le _).trans (LexicographicHilbertCube.cardinality_continuum.le.trans h)
-    calc Cardinal.mk (PathlessCone X)
-        = Cardinal.mk (X × PathlessConeHeight) + 1 := Cardinal.mk_option
-      _ = Cardinal.mk X * Cardinal.mk PathlessConeHeight + 1 := by rw [Cardinal.mk_prod]; simp
-      _ ≤ Cardinal.mk X * Cardinal.mk X + Cardinal.mk X := by
-        gcongr
-        exact Cardinal.one_le_aleph0.trans hX
-      _ = Cardinal.mk X := by rw [Cardinal.mul_eq_self hX, Cardinal.add_eq_self hX]
-  · let top : PathlessConeHeight := ⟨⊤, (bot_lt_top : (⊥ : LexicographicHilbertCube) < ⊤)⟩
-    exact Cardinal.mk_le_of_injective (f := fun x : X ↦ (of (x, top) : PathlessCone X))
-      fun x y hxy ↦ congrArg Prod.fst (of_injective hxy)
+theorem cardinal_eq_of_continuum_le {X : Type u} (h : Cardinal.continuum.{u} ≤ #X) :
+    #(PathlessCone X) = #X := by
+  have hX : ℵ₀ ≤ #X := Cardinal.aleph0_le_continuum.trans h
+  have hH : Cardinal.lift.{u} #PathlessConeHeight ≤ #X := by
+    rw [← Cardinal.lift_continuum.{u, 0}] at h
+    exact (Cardinal.lift_le.2 ((Cardinal.mk_subtype_le _).trans
+      LexicographicHilbertCube.cardinality_continuum.le)).trans h
+  refine le_antisymm ?_ (Cardinal.mk_le_of_injective (slice_injective topHeight))
+  calc #(PathlessCone X)
+      = #(X × PathlessConeHeight) + 1 := Cardinal.mk_option
+    _ = #X * Cardinal.lift.{u} #PathlessConeHeight + 1 := by
+      rw [Cardinal.mk_prod, Cardinal.lift_uzero]
+    _ ≤ #X * #X + #X := by
+      gcongr
+      exact Cardinal.one_le_aleph0.trans hX
+    _ = #X := by rw [Cardinal.mul_eq_self hX, Cardinal.add_eq_self hX]
 
 end Cardinality
 

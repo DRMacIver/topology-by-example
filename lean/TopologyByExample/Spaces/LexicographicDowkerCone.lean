@@ -82,6 +82,10 @@ theorem not_biconnectedSpace : ¬BiconnectedSpace LexicographicDowkerCone :=
 theorem cardinality_eq : Cardinal.mk LexicographicDowkerCone = Cardinal.mk RudinDowker.Space :=
   PathlessCone.cardinal_eq_of_continuum_le RudinDowker.continuum_le_cardinal
 
+/-- The cone has cardinality `ℵ_ω ^ ℵ₀`, like Rudin's space. -/
+theorem cardinality : Cardinal.mk LexicographicDowkerCone = Cardinal.aleph.{0} ω ^ ℵ₀ :=
+  cardinality_eq.trans RudinDowker.cardinality
+
 /-- If `ℵ_ω ≤ 𝔠`, the cone has cardinality continuum. -/
 theorem cardinalityContinuum_of_alephOmega_le
     (h : Cardinal.aleph.{0} ω ≤ Cardinal.continuum) :
