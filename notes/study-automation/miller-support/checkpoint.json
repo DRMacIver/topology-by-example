@@ -1,0 +1,1208 @@
+{
+  "format": 1,
+  "status": "ready for coherent Wip checkpoint; all 32 modules have targeted build/lint and independent mathematical review coverage",
+  "scope": "Exact recursive Wip source closure of five new local-geometry modules plus BaireSections/Noncomplete; no canonical promotion and no study gain",
+  "root_modules": [
+    "TopologyByExample.Wip.A3MillerLocalCurves",
+    "TopologyByExample.Wip.A3MillerLocalSubcontinua",
+    "TopologyByExample.Wip.A3MillerCantorWindows",
+    "TopologyByExample.Wip.A3MillerFreshPoints",
+    "TopologyByExample.Wip.A3MillerStageCurves",
+    "TopologyByExample.Wip.A3MillerBaireSections",
+    "TopologyByExample.Wip.A3MillerNoncomplete"
+  ],
+  "module_count": 32,
+  "prior_module_count": 25,
+  "new_module_count": 7,
+  "total_lean_lines": 4392,
+  "modules": {
+    "TopologyByExample.Wip.A3MillerLocalCurves": {
+      "path": "lean/TopologyByExample/Wip/A3MillerLocalCurves.lean",
+      "sha256": "7fa000f2eeac0e753af235a6793c69485ba4d1913bfc3c94a482cc2a835c796d",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCurveTraces",
+        "TopologyByExample.Wip.A3MillerVerticalFibres"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCurveTraces",
+        "TopologyByExample.Wip.A3MillerVerticalFibres"
+      ],
+      "external_imports": [],
+      "lines": 106,
+      "validation": {
+        "cohort": "local-geometry",
+        "targeted_build": "passed warning-free current endpoint",
+        "targeted_lint": "passed all five modules",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/metric-parcel/validation.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerCurveTraces": {
+      "path": "lean/TopologyByExample/Wip/A3MillerCurveTraces.lean",
+      "sha256": "20e51c2d556ed557fc157d574eae92899525ebb4cbf3fa975e72074ea35f0d29",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerAvoidingCurves",
+        "TopologyByExample.Wip.A3MillerGraphCircles"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerAvoidingCurves",
+        "TopologyByExample.Wip.A3MillerGraphCircles"
+      ],
+      "external_imports": [],
+      "lines": 90,
+      "validation": {
+        "cohort": "curves",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/curves-freeze.json",
+          "work/unified-execution/a3-miller/root-curves-review.json",
+          "work/unified-execution/a3-miller/curve-traces-build.log",
+          "work/unified-execution/a3-miller/curves-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerAvoidingCurves": {
+      "path": "lean/TopologyByExample/Wip/A3MillerAvoidingCurves.lean",
+      "sha256": "abb8df86f3ccd7c71c14e9985e685394ff290e659f47e3774f4f775562135371",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerAvoidingExtensions",
+        "TopologyByExample.Wip.A3MillerGraphRectangles"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerAvoidingExtensions",
+        "TopologyByExample.Wip.A3MillerGraphRectangles"
+      ],
+      "external_imports": [],
+      "lines": 117,
+      "validation": {
+        "cohort": "curves",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/curves-freeze.json",
+          "work/unified-execution/a3-miller/root-curves-review.json",
+          "work/unified-execution/a3-miller/curve-traces-build.log",
+          "work/unified-execution/a3-miller/curves-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerAvoidingExtensions": {
+      "path": "lean/TopologyByExample/Wip/A3MillerAvoidingExtensions.lean",
+      "sha256": "f135e036bc87ba24d2358df16765f1657a3a21dd1b683977909d48e4b548c92c",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerStripGraphs",
+        "Mathlib.Topology.TietzeExtension",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerStripGraphs"
+      ],
+      "external_imports": [
+        "Mathlib.Topology.TietzeExtension",
+        "Mathlib.Topology.MetricSpace.HausdorffDistance"
+      ],
+      "lines": 107,
+      "validation": {
+        "cohort": "curves",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/curves-freeze.json",
+          "work/unified-execution/a3-miller/root-curves-review.json",
+          "work/unified-execution/a3-miller/curve-traces-build.log",
+          "work/unified-execution/a3-miller/curves-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerStripGraphs": {
+      "path": "lean/TopologyByExample/Wip/A3MillerStripGraphs.lean",
+      "sha256": "908f5018788636d59ba4bf27081c01bd7b7abce5cd1c47da05dd9b6dbb4a5944",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerDenseGraphs"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerDenseGraphs"
+      ],
+      "external_imports": [],
+      "lines": 110,
+      "validation": {
+        "cohort": "graphs",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/graphs-freeze.json",
+          "work/unified-execution/a3-miller/root-graphs-review.json",
+          "work/unified-execution/a3-miller/strip-graphs-build.log",
+          "work/unified-execution/a3-miller/graphs-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerDenseGraphs": {
+      "path": "lean/TopologyByExample/Wip/A3MillerDenseGraphs.lean",
+      "sha256": "625d3801820db56e705b03e371aeaccb755f274ac994688aacc6d5d29cee9d1f",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerGraphFusion",
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerGraphFusion"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Real.Cardinality"
+      ],
+      "lines": 88,
+      "validation": {
+        "cohort": "graphs",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/graphs-freeze.json",
+          "work/unified-execution/a3-miller/root-graphs-review.json",
+          "work/unified-execution/a3-miller/strip-graphs-build.log",
+          "work/unified-execution/a3-miller/graphs-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerGraphFusion": {
+      "path": "lean/TopologyByExample/Wip/A3MillerGraphFusion.lean",
+      "sha256": "a137efb6cfa4f7f18d18b1771c82fe2f2f1acb8195e46310bf95686171a0fedc",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerGraphStages",
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerGraphStages"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.SpecificLimits.Basic"
+      ],
+      "lines": 115,
+      "validation": {
+        "cohort": "graphs",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/graphs-freeze.json",
+          "work/unified-execution/a3-miller/root-graphs-review.json",
+          "work/unified-execution/a3-miller/strip-graphs-build.log",
+          "work/unified-execution/a3-miller/graphs-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerGraphStages": {
+      "path": "lean/TopologyByExample/Wip/A3MillerGraphStages.lean",
+      "sha256": "3603735724d26cd49a13e804c77e8f885ba295e87f4de471da22bf4b8ab856d4",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerGraphPerturbations"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerGraphPerturbations"
+      ],
+      "external_imports": [],
+      "lines": 122,
+      "validation": {
+        "cohort": "graphs",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/graphs-freeze.json",
+          "work/unified-execution/a3-miller/root-graphs-review.json",
+          "work/unified-execution/a3-miller/strip-graphs-build.log",
+          "work/unified-execution/a3-miller/graphs-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerGraphPerturbations": {
+      "path": "lean/TopologyByExample/Wip/A3MillerGraphPerturbations.lean",
+      "sha256": "3db2bfe3ee8ab33f923665b34755a0adcf8bbe2a936f64b01935aca1854f466b",
+      "imports": [
+        "Mathlib.Topology.InductiveDimension.Classes",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Topology.Piecewise",
+        "Mathlib.Tactic"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "Mathlib.Topology.InductiveDimension.Classes",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Topology.Piecewise",
+        "Mathlib.Tactic"
+      ],
+      "lines": 149,
+      "validation": {
+        "cohort": "graphs",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/graphs-freeze.json",
+          "work/unified-execution/a3-miller/root-graphs-review.json",
+          "work/unified-execution/a3-miller/strip-graphs-build.log",
+          "work/unified-execution/a3-miller/graphs-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerGraphRectangles": {
+      "path": "lean/TopologyByExample/Wip/A3MillerGraphRectangles.lean",
+      "sha256": "1609657c1676a11e28ec635b78b940c8c1682be58ea784df24ccf8f509595df8",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerBoundaries",
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Tactic"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerBoundaries"
+      ],
+      "external_imports": [
+        "Mathlib.Topology.ContinuousMap.Compact",
+        "Mathlib.Tactic"
+      ],
+      "lines": 171,
+      "validation": {
+        "cohort": "curves",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed mathematical review before requested docstring-only correction",
+        "freeze_hash_matches": false,
+        "review_hash_matches": false,
+        "docstring_delta": {
+          "file": "lean/TopologyByExample/Wip/A3MillerGraphRectangles.lean",
+          "old": "1cb3bc93c3f43fcc2aecccb17782f2b02b6522606f2c96046caafe20911e5e14",
+          "new": "1609657c1676a11e28ec635b78b940c8c1682be58ea784df24ccf8f509595df8",
+          "change": "root-requested rectangleFrame docstring orientation only; proof bodies unchanged; no executable rerun required"
+        },
+        "evidence": [
+          "work/unified-execution/a3-miller/curves-freeze.json",
+          "work/unified-execution/a3-miller/root-curves-review.json",
+          "work/unified-execution/a3-miller/curve-traces-build.log",
+          "work/unified-execution/a3-miller/curves-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerBoundaries": {
+      "path": "lean/TopologyByExample/Wip/A3MillerBoundaries.lean",
+      "sha256": "0a17f69cdfa79e2597da6da31057dd85345bbc76a5913c898dd4022659ab66b2",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerWideConnected"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerWideConnected"
+      ],
+      "external_imports": [],
+      "lines": 114,
+      "validation": {
+        "cohort": "foundations",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/foundation-freeze.json",
+          "work/unified-execution/a3-miller/root-foundation-review.json",
+          "work/unified-execution/a3-miller/foundations-build.log",
+          "work/unified-execution/a3-miller/foundations-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerWideConnected": {
+      "path": "lean/TopologyByExample/Wip/A3MillerWideConnected.lean",
+      "sha256": "b6c666a6ce4368f551427fffb52a5e415fc23ed789769743e83c7c951ae3fa82",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerComposants",
+        "TopologyByExample.Theorems.DispersionPoint"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerComposants"
+      ],
+      "external_imports": [
+        "TopologyByExample.Theorems.DispersionPoint"
+      ],
+      "lines": 124,
+      "validation": {
+        "cohort": "foundations",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/foundation-freeze.json",
+          "work/unified-execution/a3-miller/root-foundation-review.json",
+          "work/unified-execution/a3-miller/foundations-build.log",
+          "work/unified-execution/a3-miller/foundations-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerComposants": {
+      "path": "lean/TopologyByExample/Wip/A3MillerComposants.lean",
+      "sha256": "301144abbc923d0eb9cb0348b8bcbf896bd5fbd4ce3e292505ca4869fcee5bf8",
+      "imports": [
+        "TopologyByExample.Theorems.Composants",
+        "TopologyByExample.Theorems.CardinalityBounds",
+        "Mathlib.Topology.Separation.CompletelyRegular",
+        "Mathlib.SetTheory.Cardinal.Aleph"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "TopologyByExample.Theorems.Composants",
+        "TopologyByExample.Theorems.CardinalityBounds",
+        "Mathlib.Topology.Separation.CompletelyRegular",
+        "Mathlib.SetTheory.Cardinal.Aleph"
+      ],
+      "lines": 90,
+      "validation": {
+        "cohort": "foundations",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": false,
+        "review_hash_matches": true,
+        "docstring_delta": {
+          "file": "lean/TopologyByExample/Wip/A3MillerComposants.lean",
+          "old_sha256": "8865a98c6de2915a5eb24289958393e160149db6432eba026fce754ad6d7caa4",
+          "new_sha256": "301144abbc923d0eb9cb0348b8bcbf896bd5fbd4ce3e292505ca4869fcee5bf8",
+          "change": "Docstring opening /-!+# corrected to /-! newline #; proof body unchanged."
+        },
+        "evidence": [
+          "work/unified-execution/a3-miller/foundation-freeze.json",
+          "work/unified-execution/a3-miller/root-foundation-review.json",
+          "work/unified-execution/a3-miller/foundations-build.log",
+          "work/unified-execution/a3-miller/foundations-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerGraphCircles": {
+      "path": "lean/TopologyByExample/Wip/A3MillerGraphCircles.lean",
+      "sha256": "d78f40cbb5196f4f5cff374065cedd4a9a582ae92583cdfed45df4915344d26b",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerGraphRectangles",
+        "Mathlib.Analysis.Convex.GaugeRescale",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerGraphRectangles"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Convex.GaugeRescale",
+        "Mathlib.Analysis.SpecialFunctions.Complex.Circle"
+      ],
+      "lines": 86,
+      "validation": {
+        "cohort": "curves",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/curves-freeze.json",
+          "work/unified-execution/a3-miller/root-curves-review.json",
+          "work/unified-execution/a3-miller/curve-traces-build.log",
+          "work/unified-execution/a3-miller/curves-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerVerticalFibres": {
+      "path": "lean/TopologyByExample/Wip/A3MillerVerticalFibres.lean",
+      "sha256": "83494e16a0d0b39b01d8a391aa799554d14149463a402c8212881bc99a9679f8",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerPlaneContinuum",
+        "TopologyByExample.Wip.A3MillerComposants"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerPlaneContinuum",
+        "TopologyByExample.Wip.A3MillerComposants"
+      ],
+      "external_imports": [],
+      "lines": 111,
+      "validation": {
+        "cohort": "vertical-projection-bridge",
+        "targeted_build": "passed; later composant-projections-build.log supersedes failed earlier vertical-fibres log; current StageCurves endpoint also succeeds",
+        "targeted_lint": "passed both modules in tool session75172 after coordinator authorization",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/composant-projections-build.log",
+          "work/miller-noncomplete/review.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json",
+          "work/unified-execution/a3-miller/metric-parcel/validation.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerPlaneContinuum": {
+      "path": "lean/TopologyByExample/Wip/A3MillerPlaneContinuum.lean",
+      "sha256": "b03996be447ad6c86d14578a34baa1cce2dd9ee87b195a780a5ad6646cab7fc5",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerPlaneQuotient",
+        "TopologyByExample.Theorems.Composants"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerPlaneQuotient"
+      ],
+      "external_imports": [
+        "TopologyByExample.Theorems.Composants"
+      ],
+      "lines": 135,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerPlaneQuotient": {
+      "path": "lean/TopologyByExample/Wip/A3MillerPlaneQuotient.lean",
+      "sha256": "94c15dbed6d0a616705135f38b64855e01377c05a304c59e83c24fb855c6ca83",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerPlaneKernel"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerPlaneKernel"
+      ],
+      "external_imports": [],
+      "lines": 165,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerPlaneKernel": {
+      "path": "lean/TopologyByExample/Wip/A3MillerPlaneKernel.lean",
+      "sha256": "331a048bcc5eee2b34a9275aba33e3f61ecf0d2f75ba879729554b5b7c30a795",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerPlaneCarrier",
+        "TopologyByExample.Wip.A3MillerReflections"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerPlaneCarrier",
+        "TopologyByExample.Wip.A3MillerReflections"
+      ],
+      "external_imports": [],
+      "lines": 171,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerPlaneCarrier": {
+      "path": "lean/TopologyByExample/Wip/A3MillerPlaneCarrier.lean",
+      "sha256": "5d7661da7a741759f5ef6da39c229d8b43cbe4e311589da2e367e42ffd7d6b04",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCantorCenters",
+        "TopologyByExample.Wip.A3MillerPlaneArches"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCantorCenters",
+        "TopologyByExample.Wip.A3MillerPlaneArches"
+      ],
+      "external_imports": [],
+      "lines": 159,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerCantorCenters": {
+      "path": "lean/TopologyByExample/Wip/A3MillerCantorCenters.lean",
+      "sha256": "4bca577fd98dbc3634b55786f61bbe89fcac465c196267739f75a51f588e2dd9",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCantorCoordinates",
+        "Mathlib.Analysis.Normed.Group.FunctionSeries"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCantorCoordinates"
+      ],
+      "external_imports": [
+        "Mathlib.Analysis.Normed.Group.FunctionSeries"
+      ],
+      "lines": 193,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerCantorCoordinates": {
+      "path": "lean/TopologyByExample/Wip/A3MillerCantorCoordinates.lean",
+      "sha256": "82c4455c42d9020dd21d49412ea4b0eabe606ed192d11aaca9520ba746a11289",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCantorStrip"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCantorStrip"
+      ],
+      "external_imports": [],
+      "lines": 196,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerCantorStrip": {
+      "path": "lean/TopologyByExample/Wip/A3MillerCantorStrip.lean",
+      "sha256": "e5033b30130a0d0a4c16b646b9772d11b5fc57a3d39405e10d945b1ec2a2ba3d",
+      "imports": [
+        "TopologyByExample.Spaces.BucketHandle",
+        "Mathlib.Topology.Instances.CantorSet",
+        "Mathlib.Topology.Piecewise"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "TopologyByExample.Spaces.BucketHandle",
+        "Mathlib.Topology.Instances.CantorSet",
+        "Mathlib.Topology.Piecewise"
+      ],
+      "lines": 191,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerPlaneArches": {
+      "path": "lean/TopologyByExample/Wip/A3MillerPlaneArches.lean",
+      "sha256": "60b0160db91a428f220b2efb5a25ba4daaba9945f60d879a5e0366ddc65e238a",
+      "imports": [
+        "Mathlib.Topology.UnitInterval",
+        "Mathlib.Tactic"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "Mathlib.Topology.UnitInterval",
+        "Mathlib.Tactic"
+      ],
+      "lines": 122,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerReflections": {
+      "path": "lean/TopologyByExample/Wip/A3MillerReflections.lean",
+      "sha256": "3519d9c4792cee4516c1145bbcf6319227373581f7502d67adf156ceceba1ba5",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerEndpointCodes"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerEndpointCodes"
+      ],
+      "external_imports": [],
+      "lines": 129,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerEndpointCodes": {
+      "path": "lean/TopologyByExample/Wip/A3MillerEndpointCodes.lean",
+      "sha256": "d8344911f8d14a1210642083dee6c572ebcb8185b2fb23900037eec573f7ede0",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCantorCenters"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCantorCenters"
+      ],
+      "external_imports": [],
+      "lines": 198,
+      "validation": {
+        "cohort": "plane",
+        "targeted_build": "passed; historical endpoint plus current StageCurves transitive endpoint",
+        "targeted_lint": "passed; unchanged proof inputs or documented docstring-only correction",
+        "independent_review": "passed; exact current hash",
+        "freeze_hash_matches": true,
+        "review_hash_matches": true,
+        "docstring_delta": null,
+        "evidence": [
+          "work/unified-execution/a3-miller/plane-freeze.json",
+          "work/unified-execution/a3-miller/root-plane-review.json",
+          "work/unified-execution/a3-miller/plane-continuum-build.log",
+          "work/unified-execution/a3-miller/cantor-strip-lint.log",
+          "work/unified-execution/a3-miller/plane-carrier-lint.log",
+          "work/unified-execution/a3-miller/plane-continuum-lint.log"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerLocalSubcontinua": {
+      "path": "lean/TopologyByExample/Wip/A3MillerLocalSubcontinua.lean",
+      "sha256": "46597e42885f36218b6085b149db1e8d46d1de5dbda7c80bb8e48fd51562587b",
+      "imports": [
+        "TopologyByExample.Theorems.Composants",
+        "Mathlib.Topology.MetricSpace.ProperSpace"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "TopologyByExample.Theorems.Composants",
+        "Mathlib.Topology.MetricSpace.ProperSpace"
+      ],
+      "lines": 125,
+      "validation": {
+        "cohort": "local-geometry",
+        "targeted_build": "passed warning-free current endpoint",
+        "targeted_lint": "passed all five modules",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/metric-parcel/validation.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerCantorWindows": {
+      "path": "lean/TopologyByExample/Wip/A3MillerCantorWindows.lean",
+      "sha256": "678a67256ee0c980d91dc596879b477722f9d848fe7b0040a651da123175c0d4",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerLocalCurves",
+        "TopologyByExample.Theorems.BernsteinMeagreReservoir",
+        "Mathlib.Topology.Algebra.Module.Cardinality"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerLocalCurves"
+      ],
+      "external_imports": [
+        "TopologyByExample.Theorems.BernsteinMeagreReservoir",
+        "Mathlib.Topology.Algebra.Module.Cardinality"
+      ],
+      "lines": 146,
+      "validation": {
+        "cohort": "local-geometry",
+        "targeted_build": "passed warning-free current endpoint",
+        "targeted_lint": "passed all five modules",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/metric-parcel/validation.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerFreshPoints": {
+      "path": "lean/TopologyByExample/Wip/A3MillerFreshPoints.lean",
+      "sha256": "0c80efb38307870ba2746014d2489b4d9312d5ae711c4deef9311bb4dab6d53b",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerCantorWindows",
+        "TopologyByExample.Wip.A3MillerLocalSubcontinua",
+        "TopologyByExample.Wip.A3MillerComposantProjections",
+        "Mathlib.Topology.Order.LeftRightNhds",
+        "Mathlib.Topology.Separation.CompletelyRegular"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerCantorWindows",
+        "TopologyByExample.Wip.A3MillerLocalSubcontinua",
+        "TopologyByExample.Wip.A3MillerComposantProjections"
+      ],
+      "external_imports": [
+        "Mathlib.Topology.Order.LeftRightNhds",
+        "Mathlib.Topology.Separation.CompletelyRegular"
+      ],
+      "lines": 209,
+      "validation": {
+        "cohort": "local-geometry",
+        "targeted_build": "passed warning-free current endpoint",
+        "targeted_lint": "passed all five modules",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/metric-parcel/validation.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerComposantProjections": {
+      "path": "lean/TopologyByExample/Wip/A3MillerComposantProjections.lean",
+      "sha256": "fcd2a08be818e1cdceaaa3ed9294cf081b60bf97efb89200c380f1a730a76420",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerVerticalFibres"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerVerticalFibres"
+      ],
+      "external_imports": [],
+      "lines": 102,
+      "validation": {
+        "cohort": "vertical-projection-bridge",
+        "targeted_build": "passed; later composant-projections-build.log supersedes failed earlier vertical-fibres log; current StageCurves endpoint also succeeds",
+        "targeted_lint": "passed both modules in tool session75172 after coordinator authorization",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/composant-projections-build.log",
+          "work/miller-noncomplete/review.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json",
+          "work/unified-execution/a3-miller/metric-parcel/validation.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerStageCurves": {
+      "path": "lean/TopologyByExample/Wip/A3MillerStageCurves.lean",
+      "sha256": "03f25f3d424b3c871caaa15c9df007b41d07428f72ea4a464291b2e6769e3fa8",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerFreshPoints",
+        "TopologyByExample.Wip.A3MillerNoncomplete"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerFreshPoints",
+        "TopologyByExample.Wip.A3MillerNoncomplete"
+      ],
+      "external_imports": [],
+      "lines": 233,
+      "validation": {
+        "cohort": "local-geometry",
+        "targeted_build": "passed warning-free current endpoint",
+        "targeted_lint": "passed all five modules",
+        "independent_review": "approved full mathematical read, exact source hash; final prose correction checked",
+        "evidence": [
+          "work/unified-execution/a3-miller/metric-parcel/validation.json",
+          "work/unified-execution/a3-miller/metric-parcel/independent-review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerNoncomplete": {
+      "path": "lean/TopologyByExample/Wip/A3MillerNoncomplete.lean",
+      "sha256": "adb7c833929c8f97ad7c6e10d92f07ab1959a1c71562d1ae6f5a93c2ac9e5a51",
+      "imports": [
+        "TopologyByExample.Wip.A3MillerBaireSections",
+        "TopologyByExample.Wip.A3MillerVerticalFibres",
+        "TopologyByExample.Theorems.DenseCompleteGDelta",
+        "Mathlib.Topology.Baire.LocallyCompactRegular"
+      ],
+      "wip_dependencies": [
+        "TopologyByExample.Wip.A3MillerBaireSections",
+        "TopologyByExample.Wip.A3MillerVerticalFibres"
+      ],
+      "external_imports": [
+        "TopologyByExample.Theorems.DenseCompleteGDelta",
+        "Mathlib.Topology.Baire.LocallyCompactRegular"
+      ],
+      "lines": 110,
+      "validation": {
+        "cohort": "noncomplete",
+        "targeted_build": "passed warning-free",
+        "targeted_lint": "passed",
+        "independent_review": "passed exact hash by formal_katetov",
+        "evidence": [
+          "work/miller-noncomplete/validation.json",
+          "work/miller-noncomplete/review.json"
+        ]
+      }
+    },
+    "TopologyByExample.Wip.A3MillerBaireSections": {
+      "path": "lean/TopologyByExample/Wip/A3MillerBaireSections.lean",
+      "sha256": "4c58da7e05e5bcbfadc0ff2a3787b9312ea483a0175eb9b44aebe49079350f4d",
+      "imports": [
+        "Mathlib.Topology.Baire.Lemmas",
+        "Mathlib.Topology.Separation.GDelta",
+        "Mathlib.Topology.Bases",
+        "Mathlib.Topology.Constructions.SumProd",
+        "Mathlib.Topology.Perfect"
+      ],
+      "wip_dependencies": [],
+      "external_imports": [
+        "Mathlib.Topology.Baire.Lemmas",
+        "Mathlib.Topology.Separation.GDelta",
+        "Mathlib.Topology.Bases",
+        "Mathlib.Topology.Constructions.SumProd",
+        "Mathlib.Topology.Perfect"
+      ],
+      "lines": 108,
+      "validation": {
+        "cohort": "noncomplete",
+        "targeted_build": "passed warning-free",
+        "targeted_lint": "passed",
+        "independent_review": "passed exact hash by formal_katetov",
+        "evidence": [
+          "work/miller-noncomplete/validation.json",
+          "work/miller-noncomplete/review.json"
+        ]
+      }
+    }
+  },
+  "dependency_first_order": [
+    "TopologyByExample.Wip.A3MillerGraphPerturbations",
+    "TopologyByExample.Wip.A3MillerGraphStages",
+    "TopologyByExample.Wip.A3MillerGraphFusion",
+    "TopologyByExample.Wip.A3MillerDenseGraphs",
+    "TopologyByExample.Wip.A3MillerStripGraphs",
+    "TopologyByExample.Wip.A3MillerAvoidingExtensions",
+    "TopologyByExample.Wip.A3MillerComposants",
+    "TopologyByExample.Wip.A3MillerWideConnected",
+    "TopologyByExample.Wip.A3MillerBoundaries",
+    "TopologyByExample.Wip.A3MillerGraphRectangles",
+    "TopologyByExample.Wip.A3MillerAvoidingCurves",
+    "TopologyByExample.Wip.A3MillerGraphCircles",
+    "TopologyByExample.Wip.A3MillerCurveTraces",
+    "TopologyByExample.Wip.A3MillerCantorStrip",
+    "TopologyByExample.Wip.A3MillerCantorCoordinates",
+    "TopologyByExample.Wip.A3MillerCantorCenters",
+    "TopologyByExample.Wip.A3MillerPlaneArches",
+    "TopologyByExample.Wip.A3MillerPlaneCarrier",
+    "TopologyByExample.Wip.A3MillerEndpointCodes",
+    "TopologyByExample.Wip.A3MillerReflections",
+    "TopologyByExample.Wip.A3MillerPlaneKernel",
+    "TopologyByExample.Wip.A3MillerPlaneQuotient",
+    "TopologyByExample.Wip.A3MillerPlaneContinuum",
+    "TopologyByExample.Wip.A3MillerVerticalFibres",
+    "TopologyByExample.Wip.A3MillerLocalCurves",
+    "TopologyByExample.Wip.A3MillerLocalSubcontinua",
+    "TopologyByExample.Wip.A3MillerCantorWindows",
+    "TopologyByExample.Wip.A3MillerComposantProjections",
+    "TopologyByExample.Wip.A3MillerFreshPoints",
+    "TopologyByExample.Wip.A3MillerBaireSections",
+    "TopologyByExample.Wip.A3MillerNoncomplete",
+    "TopologyByExample.Wip.A3MillerStageCurves"
+  ],
+  "direct_external_import_boundary": {
+    "Mathlib.Topology.InductiveDimension.Classes": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.ContinuousMap.Compact": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Piecewise": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Tactic": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Analysis.SpecificLimits.Basic": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Analysis.Real.Cardinality": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.TietzeExtension": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.MetricSpace.HausdorffDistance": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "TopologyByExample.Theorems.Composants": {
+      "path": "lean/TopologyByExample/Theorems/Composants.lean",
+      "sha256": "1540d7c7cafa1d34e509a66c5ea0c90264e8cd3722d08d67643cea9d6ae74650"
+    },
+    "TopologyByExample.Theorems.CardinalityBounds": {
+      "path": "lean/TopologyByExample/Theorems/CardinalityBounds.lean",
+      "sha256": "eb6caa3d611f6729e664cc9433a8a321db15d350ba5dc44b88ddc15034ab2a6e"
+    },
+    "Mathlib.Topology.Separation.CompletelyRegular": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.SetTheory.Cardinal.Aleph": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "TopologyByExample.Theorems.DispersionPoint": {
+      "path": "lean/TopologyByExample/Theorems/DispersionPoint.lean",
+      "sha256": "19ac150ae57252e607b512a890ba8503e5aaa9f95287e2b073771c810a9eae11"
+    },
+    "Mathlib.Analysis.Convex.GaugeRescale": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Analysis.SpecialFunctions.Complex.Circle": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "TopologyByExample.Spaces.BucketHandle": {
+      "path": "lean/TopologyByExample/Spaces/BucketHandle.lean",
+      "sha256": "6d022bc4c54a91724e8d368662e62a4b115c812eae307f803d4e7341d77bdb97"
+    },
+    "Mathlib.Topology.Instances.CantorSet": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Analysis.Normed.Group.FunctionSeries": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.UnitInterval": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.MetricSpace.ProperSpace": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "TopologyByExample.Theorems.BernsteinMeagreReservoir": {
+      "path": "lean/TopologyByExample/Theorems/BernsteinMeagreReservoir.lean",
+      "sha256": "1ee77338933f741dbdce6269e3ede6fabfa74cee13c817916073bbd7f10c799f"
+    },
+    "Mathlib.Topology.Algebra.Module.Cardinality": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Order.LeftRightNhds": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Baire.Lemmas": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Separation.GDelta": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Bases": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Constructions.SumProd": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "Mathlib.Topology.Perfect": {
+      "provider": "pinned Mathlib or external package"
+    },
+    "TopologyByExample.Theorems.DenseCompleteGDelta": {
+      "path": "lean/TopologyByExample/Theorems/DenseCompleteGDelta.lean",
+      "sha256": "3639eb7fbdb81d4bede8e150fcfd16d19bc6f8d3dda24f2ff018f5a5ca760606"
+    },
+    "Mathlib.Topology.Baire.LocallyCompactRegular": {
+      "provider": "pinned Mathlib or external package"
+    }
+  },
+  "proposed_checkpoint_paths": [
+    "lean/TopologyByExample/Wip/A3MillerGraphPerturbations.lean",
+    "lean/TopologyByExample/Wip/A3MillerGraphStages.lean",
+    "lean/TopologyByExample/Wip/A3MillerGraphFusion.lean",
+    "lean/TopologyByExample/Wip/A3MillerDenseGraphs.lean",
+    "lean/TopologyByExample/Wip/A3MillerStripGraphs.lean",
+    "lean/TopologyByExample/Wip/A3MillerAvoidingExtensions.lean",
+    "lean/TopologyByExample/Wip/A3MillerComposants.lean",
+    "lean/TopologyByExample/Wip/A3MillerWideConnected.lean",
+    "lean/TopologyByExample/Wip/A3MillerBoundaries.lean",
+    "lean/TopologyByExample/Wip/A3MillerGraphRectangles.lean",
+    "lean/TopologyByExample/Wip/A3MillerAvoidingCurves.lean",
+    "lean/TopologyByExample/Wip/A3MillerGraphCircles.lean",
+    "lean/TopologyByExample/Wip/A3MillerCurveTraces.lean",
+    "lean/TopologyByExample/Wip/A3MillerCantorStrip.lean",
+    "lean/TopologyByExample/Wip/A3MillerCantorCoordinates.lean",
+    "lean/TopologyByExample/Wip/A3MillerCantorCenters.lean",
+    "lean/TopologyByExample/Wip/A3MillerPlaneArches.lean",
+    "lean/TopologyByExample/Wip/A3MillerPlaneCarrier.lean",
+    "lean/TopologyByExample/Wip/A3MillerEndpointCodes.lean",
+    "lean/TopologyByExample/Wip/A3MillerReflections.lean",
+    "lean/TopologyByExample/Wip/A3MillerPlaneKernel.lean",
+    "lean/TopologyByExample/Wip/A3MillerPlaneQuotient.lean",
+    "lean/TopologyByExample/Wip/A3MillerPlaneContinuum.lean",
+    "lean/TopologyByExample/Wip/A3MillerVerticalFibres.lean",
+    "lean/TopologyByExample/Wip/A3MillerLocalCurves.lean",
+    "lean/TopologyByExample/Wip/A3MillerLocalSubcontinua.lean",
+    "lean/TopologyByExample/Wip/A3MillerCantorWindows.lean",
+    "lean/TopologyByExample/Wip/A3MillerComposantProjections.lean",
+    "lean/TopologyByExample/Wip/A3MillerFreshPoints.lean",
+    "lean/TopologyByExample/Wip/A3MillerBaireSections.lean",
+    "lean/TopologyByExample/Wip/A3MillerNoncomplete.lean",
+    "lean/TopologyByExample/Wip/A3MillerStageCurves.lean",
+    "staging/theory/a3-miller/local-geometry/HANDOFF.md",
+    "staging/theory/a3-miller/local-geometry/cantor-open-window-cardinality.md",
+    "staging/theory/a3-miller/local-geometry/local-subcontinua-closed-connected.md",
+    "staging/theory/a3-miller/local-geometry/miller-fresh-separator-point.md",
+    "staging/theory/a3-miller/local-geometry/miller-local-curve.md",
+    "staging/theory/a3-miller/noncomplete/HANDOFF.md",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-product-sections.md",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-uncountable.md",
+    "staging/theory/a3-miller/noncomplete/miller-countable-composant-noncomplete.md",
+    "staging/theory/a3-miller/noncomplete/uncountable-gdelta-product-section.md",
+    "staging/theory/a3-miller/research.md"
+  ],
+  "staging_sha256": {
+    "staging/theory/a3-miller/local-geometry/HANDOFF.md": "470906260798c068c64abb22f85ae35ddd09b60dbae77a6445b8975f4a3211e2",
+    "staging/theory/a3-miller/local-geometry/cantor-open-window-cardinality.md": "cd4f8cbf27e86558f69f8f9707bc7449d1ad95f567064520f70eb6667d1117ba",
+    "staging/theory/a3-miller/local-geometry/local-subcontinua-closed-connected.md": "add257329471c3c11403c05cb48afe3f247d9158c5cb36a683220711686d8574",
+    "staging/theory/a3-miller/local-geometry/miller-fresh-separator-point.md": "b90280aaa9af565dd3439fea1bf9fe66ef2983737c55d2675219bad6e9d4a1c0",
+    "staging/theory/a3-miller/local-geometry/miller-local-curve.md": "54d6bcd1b5952b35b13790ece327356f6907431f54c70951c80b24f4c6586d1e",
+    "staging/theory/a3-miller/noncomplete/HANDOFF.md": "9ddabe74f921bba7e1d95d5863ab4cad99b751caabd3483e23f10dc85b4aed51",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-product-sections.md": "c91b987fa736fdb6b4aeb23d137fdedb794ed01f2dbb0f44bacda435a02e3ae0",
+    "staging/theory/a3-miller/noncomplete/dense-gdelta-uncountable.md": "76a307ad2cbcee673f875e1a65481687d81695c8eab769700338e9680a657be4",
+    "staging/theory/a3-miller/noncomplete/miller-countable-composant-noncomplete.md": "80e68374528ff7fe1bc893017be658276fc8a7c48719c2c03a11c64bf741b185",
+    "staging/theory/a3-miller/noncomplete/uncountable-gdelta-product-section.md": "052ed0c54b929d42acfbf94b683b7be6512d34cdded02db1db5fc8b8cfd19fd8",
+    "staging/theory/a3-miller/research.md": "bb9bd7be103e555c85558b82b3861e1aee3db11532cf0d2f988289789c3377f2"
+  },
+  "evidence_sha256": {
+    "work/unified-execution/a3-miller/foundation-freeze.json": "ffc8aa22657299350de38c2ded8adbbbae0188a8dda8ea7d538249dc69c2422c",
+    "work/unified-execution/a3-miller/root-foundation-review.json": "00f00e3920495cbb2fa037f59eb4f55f07f5ecc6fa3fda2a5d814a6f12e51d95",
+    "work/unified-execution/a3-miller/foundations-build.log": "a182e8a9ea62fc6abdca4baa9447d13b34255480550f860fac7b7b1f270c9ede",
+    "work/unified-execution/a3-miller/foundations-lint.log": "e203e7f36e69945709d0a6de630c4b84abf48aea98d9c1c7f3301c26521c927c",
+    "work/unified-execution/a3-miller/plane-freeze.json": "1522f0146090d5a365fd7640ae16fd47501566310438dc739931d323070a6c8b",
+    "work/unified-execution/a3-miller/root-plane-review.json": "68a2b1900ad60a4caf141190df4362f5ad22c24110243d0e729f000b4149d193",
+    "work/unified-execution/a3-miller/plane-continuum-build.log": "3f275bb861202677be305f81a6bbda373abef019f76b4ab96cb7f1ac0fe037ec",
+    "work/unified-execution/a3-miller/cantor-strip-lint.log": "defd263c427c09f853a41166ad8fd22a18eb0ae7fad0a4d2bfa49187182ffa90",
+    "work/unified-execution/a3-miller/plane-carrier-lint.log": "7621c07d5ca8c1a1f51ccbd60db90be1eba7db85fddd533f2da7a20f51942686",
+    "work/unified-execution/a3-miller/plane-continuum-lint.log": "50302b8c6cca07942bccbac2f50dca678ef42392728c179af0caae818e7a768a",
+    "work/unified-execution/a3-miller/graphs-freeze.json": "b8242b4226957ced0808b0f328b57d386951e6e0861932d38c0182f7e8eb9e71",
+    "work/unified-execution/a3-miller/root-graphs-review.json": "cbf7fed044ad5690da0fc1f74f584623a565f4f3ba13463cd35cd13507276ecc",
+    "work/unified-execution/a3-miller/strip-graphs-build.log": "4d138472817efb072ff59b05b3739c614dcd7b337c0c747c0e43f4a897c9d0e4",
+    "work/unified-execution/a3-miller/graphs-lint.log": "975879705c498bc1f2014d0940a88f3fe291a1241946f9b68711968512d3c7f2",
+    "work/unified-execution/a3-miller/curves-freeze.json": "85df96a7da88d98052f750052e6dc71ef7e09d0bb3f1638416f6e96dfbe5ba95",
+    "work/unified-execution/a3-miller/root-curves-review.json": "752c7c7d912ab3e75f650ae65579f5d840c053ae2a6c5b99cb0887750a89f1ee",
+    "work/unified-execution/a3-miller/curve-traces-build.log": "df0ac79b45803602be7cdea757dcd16d676a69fa32527af1a43243bb307f7a11",
+    "work/unified-execution/a3-miller/curves-lint.log": "775e4268e166b25e8a6824d1b6a2e26b80366ff93dcb2429c4b39003c3d90487",
+    "work/unified-execution/a3-miller/composant-projections-build.log": "404c49ec8a80ba3c7127301af26abd108cc5a8b3a2c2d706dff7d2700d828761",
+    "work/miller-noncomplete/validation.json": "d6135846f1ed3f750172713310c9f7a695193e2a283b8d675e0c548bbd029377",
+    "work/miller-noncomplete/review.json": "57e54018f2a49e3fbd31ab5df3b23f57167e10642f02b374c120299a2979d085",
+    "work/unified-execution/a3-miller/metric-parcel/validation.json": "d87d4553610aa8cda75f183d03b816716249e165b8f3ef2cad5752e30d5e5688",
+    "work/unified-execution/a3-miller/metric-parcel/independent-review.json": "427d689280e2a1a88aca9f92528ec1557782c1dd96a3f76cf03cbc6c11d4cad1"
+  },
+  "tracking_status": "Not queried: parent explicitly requested no git. All 32 required Wip paths are listed; coordinator can include untracked paths and retain already tracked dependencies.",
+  "missing_coverage": [
+    {
+      "kind": "staged publication checks",
+      "action": "Not performed: records remain staged; register Miller source and definition/graph-proof links before canonical publication."
+    }
+  ],
+  "compiler_processes": {
+    "this_worker": "All compiler/lint/client processes complete; no active worker compiler process.",
+    "latest_check": "two legacy target lints, session75172, exit0",
+    "further_compiler_work_started": false
+  },
+  "not_claimed": [
+    "final Miller subset existence",
+    "global connected-separator criterion",
+    "CH recursion/property-B completion",
+    "resolution of study pattern 1111111111100000100100000101"
+  ],
+  "git_commands_run": false,
+  "build_lint_review_summary": {
+    "modules": 32,
+    "targeted_build_covered": 32,
+    "targeted_lint_covered": 32,
+    "independent_mathematical_review_covered": 32,
+    "historical_docstring_only_deltas": 2,
+    "full_canonical_gate": "not run by worker; coordinator owns upcoming gate"
+  }
+}

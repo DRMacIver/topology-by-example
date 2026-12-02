@@ -1,5 +1,12 @@
 # Next study parcel: Miller's remaining separator bridge
 
+**Support checkpoint:** the actual local-curve/fresh-point stage extension and
+the Baire-section/non-completeness parcel are now proved and independently
+reviewed; see [the checkpoint](miller-support.md). The global connected-separator
+criterion and final CH recursion remain outstanding. There is no new study
+resolution. The original assessment below is retained as its dispatch brief.
+
+
 Read-only assessment, 2 December 2026. Recommend resuming **one bounded Miller
 separator/fresh-point parcel**, with the CH construction as its subsequent
 client. The inspected opportunity report still records **479 checked resolutions
