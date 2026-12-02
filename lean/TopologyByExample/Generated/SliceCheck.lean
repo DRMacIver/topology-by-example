@@ -824,6 +824,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact

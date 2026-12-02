@@ -885,6 +885,9 @@ it depends only on `propext`, `Classical.choice` and `Quot.sound`.
 - `TopologyByExample/Theorems/ClosedExtensionObstructions.lean`: arc and local arc
   obstructions for closed extensions, and biconnectedness reflection.
 
+- `TopologyByExample/Theorems/OpenExtensionArcs.lean`: preservation of arc
+  connectedness by open extensions and the local arc-connectedness criterion.
+
 - `TopologyByExample/Theorems/DispersionPoint.lean`: biconnectedness, dispersion
   points, homeomorphism invariance and elementary implications.
 

@@ -7,13 +7,17 @@ This supersedes the earlier book-first order and standing literature lanes.
 The construction-tooling goal is complete. The owner activated the study execution
 goal on 2 December 2026; [batch 1](../notes/study-automation/batch-1.md) delivered
 the resumable update workflow and checked the complete 424-witness bundle.
-The owner resumed execution after clarifying the conditional-resolution priority
-below. Execution is now paused for the owner's requested
-[textbook result index](../notes/literature-index/README.md). Its first pass is
-complete: 2,828 entries from all 120 Encyclopedia articles, plus Engelking,
-the Handbook and Willard. It spans the whole π-Base vocabulary, not only this
-study's properties. The goal remains paused; on resumption, use the index before
-returning to the saved integration and assumption-aware coverage.
+The owner resumed execution on 2 December 2026 after the requested
+[textbook result index](../notes/literature-index/README.md) and initial
+integration. The index contains 2,828 entries from all 120 Encyclopedia
+articles, plus Engelking, the Handbook and Willard, spanning the whole π-Base
+vocabulary. The checked baseline now covers 445 ZFC patterns and five
+additional conditional patterns, leaving 627 without a checked resolution.
+[Batch 5](../notes/study-automation/batch-5.md) assigns three substantial
+parallel candidate parcels: Solomon's scattered space, the Suslin-height
+Cantor cone and Good's Dowker manifold. The coordinator repairs the shared
+product-universe restriction, integrates verified profiles and propagates them
+through construction search. Consult the index for later targeted mathematics.
 
 ## Scope and completion contract
 

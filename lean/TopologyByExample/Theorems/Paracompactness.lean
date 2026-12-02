@@ -58,7 +58,7 @@ open Set Filter Topology TopologicalSpace
 
 namespace TopologyByExample
 
-universe u
+universe u v
 
 variable {X : Type u} [TopologicalSpace X]
 
@@ -119,7 +119,7 @@ theorem normalSpace_of_paracompactSpace_of_regularSpace [ParacompactSpace X] [Re
   inferInstance
 
 /-- A paracompact space whose second factor is compact has a paracompact product. -/
-theorem paracompactSpace_prod_of_compactSpace {Y : Type u} [TopologicalSpace Y]
+theorem paracompactSpace_prod_of_compactSpace {Y : Type v} [TopologicalSpace Y]
     [ParacompactSpace X] [CompactSpace Y] : ParacompactSpace (X × Y) :=
   inferInstance
 

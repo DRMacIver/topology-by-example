@@ -486,3 +486,9 @@ product(long-lexicographic-product, pseudo-arc)
 
 lexicographic-dowker-cone
 product(lexicographic-dowker-cone, hewitt-condensed-corkscrew)
+
+# Open-extension arc package, checked on the staging interface in batch 3.
+open-extension(product(gao-space, indiscrete-reals))
+open-extension(interlocking-interval)
+open-extension(cone-lexicographic-square)
+open-extension(cofinite-reals)

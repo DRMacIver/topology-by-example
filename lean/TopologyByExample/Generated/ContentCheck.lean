@@ -811,6 +811,7 @@ public import TopologyByExample.Theorems.OnePointCompactification
 public import TopologyByExample.Theorems.OnePointCompletelyNormal
 public import TopologyByExample.Theorems.OnePointDispersion
 public import TopologyByExample.Theorems.OnePointWithTop
+public import TopologyByExample.Theorems.OpenExtensionArcs
 public import TopologyByExample.Theorems.OpenFamilyMetacompact
 public import TopologyByExample.Theorems.OpenLongRayMetacompact
 public import TopologyByExample.Theorems.OpenPartCompactMetacompact
@@ -7358,6 +7359,10 @@ assert_standard_axioms TopologyByExample.locallyArcConnectedSpace_of_isOpenEmbed
 example (X : Type u) [TopologicalSpace X] :
     (AlexandrovDiscrete (TopologyByExample.OpenExtension X)) ↔ (AlexandrovDiscrete X) :=
     TopologyByExample.OpenExtension.alexandrovDiscrete_iff
+-- open-extension-arc-connected: The open extension of a nontrivial arc connected space is arc connected
+example (X : Type u) [TopologicalSpace X] [Nontrivial X] :
+    ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
+    fun _ ↦ TopologyByExample.OpenExtension.arcConnectedSpace
 -- open-extension-biconnected-reflection: Biconnectedness descends from the open extension of a connected space
 example (X : Type u) [TopologicalSpace X] :
     ((PreconnectedSpace X) → (TopologyByExample.BiconnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.BiconnectedSpace X)) :=
@@ -7430,6 +7435,12 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((LindelofSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.lindelofSpace
+-- open-extension-locally-arc-connected: Local arc connectedness of an open extension
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.LocallyArcConnectedSpace X) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X))) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.LocallyArcConnectedSpace X)) ∧ ((TopologyByExample.LocallyArcConnectedSpace (TopologyByExample.OpenExtension X)) → (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
+    ⟨fun hX hA ↦ TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mpr ⟨hX, hA⟩,
+ fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).1,
+ fun h ↦ (TopologyByExample.OpenExtension.locallyArcConnectedSpace_iff.mp h).2⟩
 -- open-extension-locally-connected: An open extension is locally connected iff the space is
 example (X : Type u) [TopologicalSpace X] :
     (LocallyConnectedSpace (TopologyByExample.OpenExtension X)) ↔ (LocallyConnectedSpace X) :=
@@ -7442,6 +7453,13 @@ example (X : Type u) [TopologicalSpace X] :
 example (X : Type u) [TopologicalSpace X] :
     ((TopologyByExample.LocallyRelativelyCompactSpace (TopologyByExample.OpenExtension X))) :=
     TopologyByExample.OpenExtension.locallyRelativelyCompactSpace
+-- open-extension-nonconstant-path-arc-connected: Arc connectedness with a nonconstant path passes to the open extension
+example (X : Type u) [TopologicalSpace X] :
+    ((TopologyByExample.ArcConnectedSpace X) → (TopologyByExample.TotallyPathDisconnectedSpace X) ∨ (TopologyByExample.ArcConnectedSpace (TopologyByExample.OpenExtension X))) :=
+    fun _ ↦ by
+  by_cases h : TopologyByExample.TotallyPathDisconnectedSpace X
+  · exact Or.inl h
+  · exact Or.inr (TopologyByExample.OpenExtension.arcConnectedSpace_of_not_totallyPathDisconnected h)
 -- open-extension-normal: An open extension is normal
 example (X : Type u) [TopologicalSpace X] :
     ((NormalSpace (TopologyByExample.OpenExtension X))) :=

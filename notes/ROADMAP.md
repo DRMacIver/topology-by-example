@@ -4,9 +4,15 @@ Maintained 2 December 2026. Read this after `AGENTS.md`. The exact scope,
 priorities, dependency order and ownership are in the
 [unified completion plan](../plans/unified-completion.md).
 
-**Latest checkpoint:** integrated the useful results of the owner's requested
-[textbook result index](literature-index/README.md), while the broader goal
-remains paused in the app. The [theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
+**Active work:** the owner resumed the study goal on 2 December 2026. Three
+parallel parcels are formalising Solomon's scattered space, the Cantor cone
+with Suslin height, and Good's Dowker manifold; the coordinator owns shared
+repairs, integration and construction-search propagation. See the
+[batch 5 record](study-automation/batch-5.md) and its parcel briefs.
+
+**Latest verified checkpoint:** integrated the useful results of the owner's
+requested [textbook result index](literature-index/README.md).
+The [theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
 screened 465 records, source-checking 247. It found no new universal exclusions,
 but concrete construction packages targeting nine ZFC and seven conditional
 patterns. All three ZFC packages are now integrated and
