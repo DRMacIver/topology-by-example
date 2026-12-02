@@ -144,10 +144,43 @@ realcompactification/corkscrew must likewise not be conflated.
 
 ## Priority and dispatch
 
-Prioritize work that (a) completes an existing nearly finished parcel, (b) serves
-more than one obligation, or (c) attacks multiple current study gaps. Measure
-coverage after integrated batches; historical “missing signature” labels measured
-against 208 spaces are not current rankings.
+The owner's explicit priority order (2 December 2026) is:
+
+1. Complete the set of book spaces, including Miller and final reconciliation.
+2. Complete the exact 28-property study.
+3. Import the literature-search results, primarily insofar as they help the study.
+
+This supersedes the historical dispatch order below. Preserve and consolidate
+existing work, but do not allow finishing a literature parcel to routinely take
+priority over a study target. The full ledger remains available; priority is not
+permission to mark unfinished obligations complete. When resumed, keep the book
+construction lane active and use remaining substantial capacity for study targets
+and their directly useful prerequisites. The goal is currently paused.
+
+Use the owner's **homogenising strategy**: identify properties whose positive or
+negative cases occupy only a small residue of the unwitnessed candidates; try to
+finish that stratum, then focus theory and constructions on the narrower remaining
+class. First audit the three metrizable candidates, including the one completely
+metrizable candidate. Next consider zero-dimensional (five), totally separated
+(fourteen), perfectly normal (nineteen) and totally disconnected (twenty-eight)
+positive strata, based on the historical certified inventory. These overlap and
+counts need refreshing after gains. A small stratum is not necessarily easy;
+record any conditional or genuinely unresolved cases explicitly instead of
+blocking all other work indefinitely.
+
+Restore the earlier connectedness-operator work to active study planning:
+[backlog](../notes/backlog.md) and the earlier study's
+[bridged sums analysis](../notes/connectedness-study/research.md#34-the-owners-bridged-sums-checked).
+The decision to defer wedges/bridges belonged to the smaller product-closed
+study, not this 28-property merge. Audit and register useful general construction
+interfaces and transfer rules: existing closed extension; existing uniform-height
+cone; bridged sums/wedges; the separately proposed separated-spine hedgehog with
+uniform base neighbourhoods. The uniform-height cone has a product topology away
+from its apex and is not automatically the proposed hedgehog. Prove the exact
+preservation/reflection claims for each topology before using it in closure.
+Prioritize their effects on normality, complete normality, arc/local properties
+and countable metacompactness as well as connectedness. General UniformCone
+modules already exist but no generic cone record is in content/operators/.
 
 The initial three worker assignments are **A1, B1 and F1** below. This finishes
 existing work, resolves the principal cross-session overlap, and removes the

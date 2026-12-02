@@ -66,6 +66,37 @@ new witness. Source-assisted and canonical complete candidate counts agree at
 1,077 in the saved inventory: importing the existing source theorem list alone
 will not close this gap.
 
+## Owner corrections and prioritization
+
+Book completion is first, study completion second, literature imports third,
+primarily for their contribution to the study. The sum observation above does
+not justify neglecting connectification: notes/backlog.md explicitly records
+bridged sums and the separated-spine hedgehog with uniform base neighbourhoods.
+The earlier connectedness study, research.md section3.4, checked bridged sums
+for its smaller property set and deferred them because products sufficed there.
+That historical deferral is not a reason to omit them from this merged study.
+General UniformCone theory and path-connectedness already exist, although the
+cone is not registered as an operator. Its positive part has the product topology,
+so it must not be conflated with the proposed separated-spine hedgehog. Closed
+extension is already a search operator, with incomplete transfer coverage.
+
+Use the owner's homogenising strategy to close small residual strata and narrow
+the class needing further theory. The three historical metric candidates are:
+
+- Biconnected, no dispersion point, totally path disconnected, not completely
+  metrizable.
+- The same study signature but completely metrizable.
+- Arc connected and locally connected, not locally path connected, not completely
+  metrizable (all remaining coordinates are fixed in the actual full row).
+
+Miller's conditional construction is relevant to the first kind of signature;
+no unconditional realization follows from a CH construction. Research both
+witnesses and obstructions for each exact row; do not presume all three exist.
+Other small positive strata are zero-dimensional5, totally separated14, perfectly
+normal19 and totally disconnected28. These overlap; counts are candidate counts,
+not established existence or independence claims. Fully resolved strata should
+leave the active search while remaining covered by the full classification.
+
 ## Recommended next study parcel
 
 1. Refresh and retain full construction states incrementally. Seed new work

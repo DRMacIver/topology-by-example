@@ -45,6 +45,13 @@ all remaining T24/T26 obligations.
 
 ## Active programme
 
+Owner priority: **book spaces first, then the 28-property study, then literature
+imports primarily for their contribution to the study**. The goal remains paused.
+The next study work should finish rare remaining property strata, starting with
+the three metrizable candidates, and reactivate the recorded bridged-sum,
+hedgehog and cone construction programme. Historical lane assignments below
+record unfinished work, not an overriding priority order.
+
 The paused goal retains all three completion contracts: actual remaining
 book constructions and final source reconciliation; every S01–S34/T01–T27
 requirement; and the exact 28-property study with researched classification
