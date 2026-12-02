@@ -1,5 +1,18 @@
 # The published site (`topology_by_example.site`)
 
+## Approved external-theorem disclosure (2 December 2026)
+
+The owner authorized trusted, established non-topological theorem inputs with
+proofs deferred. Implement a public “Deferred formalisation” index with the
+first such input: each entry gives the theorem, its checked Lean statement link,
+“stated formally; proof not formalised here”, a citation to its proof, and uses.
+Distinguish this from independent axioms and mathematical open problems.
+Dependent results must disclose these inputs; a checked deduction is not a
+formal proof of its external premise. The blanket verification descriptions
+below and in site templates must be qualified when this support is introduced.
+No external-theorem interface or page is implemented merely by this approval.
+
+
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this before changing the site generator, its templates or static assets.
 
 

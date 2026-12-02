@@ -30,7 +30,11 @@ actual cardinal definitions, checked source correspondence, explicit external
 provenance and integration of its consequences, not a cofinality-spectrum proof.
 The external theorem is not an independent axiom with a consistent negative case.
 Publication must distinguish checked deductions using it from a formal proof
-of the external theorem itself. Audit other eligible prerequisites similarly;
+of the external theorem itself. The first external-theorem integration must
+include a public “Deferred formalisation” index: statement, Lean declaration,
+explicit unproved-here status, proof citation and dependent results. Before the
+first interface is implemented, do not claim any proposed theorem is already
+formally stated. Audit other eligible prerequisites similarly;
 do not silently replace the project's topological proof obligations.
 
 
@@ -68,6 +72,24 @@ notions needed by the literature can be secondary predicates. T23 and the other
 large cardinal and conditional-topology packages require the boundary above; their scale cannot be hidden by
 calling them documentation tasks. Nyikos's separate Problem 1 remains deferred
 under the existing owner decision.
+
+## External-theorem candidates for the next scope audit
+
+Beyond p=t, the clearest candidate is the PCF scale-existence input for S29's
+Kojman–Shelah construction: Theorem 1 of their 1998 paper, “A ZFC Dowker space
+in aleph_(omega+1): an application of pcf theory to topology.” Import the exact
+set-theoretic scale statement, preserving its coordinate set, and formalize
+the topological construction and properties. Do not import “the space is Dowker”
+as the external input.
+
+Also assess the combinatorial characterization of cov(M) used by the ongoing
+selection-theory work, and Bell's characterization of p via sigma-centred
+partial orders if a concrete client requires it. These are candidates, not
+implemented or fully source-audited interfaces. Retain already proved results;
+no speculative catalogue of axioms or replacement of finished proofs is needed.
+Once p=t is imported directly, its cofinality-spectrum, generic-ultrapower and
+peculiar-cut prerequisites need no separate development unless another client
+actually needs them. Earlier prerequisite briefs are superseded on this point.
 
 ## Combined baseline and completed work
 

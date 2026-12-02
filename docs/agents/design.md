@@ -83,6 +83,11 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   them as optional mathematical cases. Distinguish kernel-checked deductions from an
   external input from a complete formal proof of that input. The equality p=t is an intended
   example. Do not build forcing infrastructure to discharge such deferred inputs.
+  Publish a “Deferred formalisation” index listing each external theorem's mathematical
+  statement, exact Lean statement/declaration link, explicit “stated formally; proof not
+  formalised here” status, citation to its proof and dependent results. Only list an item
+  as formally stated once the declaration exists and checks. Keep proposed imports separate.
+  This index is a disclosure of trusted inputs, not a list of mathematical open problems.
 - **Open problems** met on the way (from the literature or our own) are recorded in `content/problems/`
   and shown on the site, solved or not; they are tackled where encountered, but solving them is not the
   point, and some unknowns are fine.
