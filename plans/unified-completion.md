@@ -470,6 +470,48 @@ contains historical named proofs whose canonical facts already use instances;
 it is retained for audit/reuse and is not a missing grid row. None counts as a
 published result merely because the file exists.
 
+## Mechanical construction-query tool
+
+The next study tooling parcel should expose a reusable arbitrary signed-property
+query, not require agents to manually assemble recipes or rerun whole inventories.
+Reuse the canonical evaluator, transfer compiler, recipe validation, SAT theory
+and frontier closure. Existing slice decision answers concern registered study
+certificates or their designated combining operator; the separate witness search
+is heuristic. Neither currently supplies the complete proposed workflow.
+
+Accept partial or complete assignments, explicit set-theoretic assumptions and
+an external-theorem trust policy. Return distinct statuses: a concrete recipe
+with derivations; a theorem refutation with trace; no derivable recipe after
+verified exhaustion of the declared finite abstract rule system; or search
+incomplete with its limit and resumable state. Exhaustion of construction rules
+is never a nonexistence theorem about topological spaces. Deduction traces must
+be distinguished from Lean-kernel-checked exported certificates.
+
+Maintain reusable closure states over all construction-relevant signed properties
+and side conditions, plus trust/axiom dependencies; do not merge representatives
+merely because their displayed study rows agree. Support multiple queries and
+incremental extension after new seeds/rules, with input fingerprints and correct
+invalidation. Goal-directed scheduling may accelerate hits but may not justify
+an exhaustion claim until all declared rule combinations are accounted for.
+Finite information states do not promise a practical exhaustive run: preserve
+caps, progress reporting and continuation.
+
+For unsuccessful queries, report compatible partial recipes and missing facts,
+separately from recipes that have an explicit conflicting property. Batch-query
+all remaining study rows and rank missing transfer facts by distinct-row impact.
+Support the homogenising strata workflow and generic connectification operators.
+Only final retained recipes need replay/export through the existing proof
+pipeline; do not compile Lean for each search node.
+
+Acceptance checks: meaningful synthetic examples where a useful hidden property
+separates equal study signatures; multi-step constructions; partial-query and
+negative-literal correctness; conditional/trusted dependency isolation; capped
+versus saturated results; incremental/fresh equivalence and stale-cache rejection;
+comparison with bounded brute-force enumeration on small fixtures. The initial
+real-data use should query the three metric rows and reuse closure for the rest
+of the study. This is a scoped tooling proposal during the pause, not an
+implemented command or a resumption of the goal.
+
 ## Study acceleration assessment
 
 The owner's paused-goal review identified a dedicated study priority; see
