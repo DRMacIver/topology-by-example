@@ -93,7 +93,12 @@ obstructions. The canonical study still has 424 checked witnessed patterns and
   connected when one factor is path connected and the other is indiscrete with
   cardinality at least continuum. Its endpoint, lint, generated transfer checks,
   concrete applications and axiom checks passed; a separate agent approved the
-  mathematics and exposition. Full-row propagation and integration remain.
+  mathematics and exposition. Canonical replay over all 8,854 recipes found
+  exactly those two additional full patterns in 18.234 seconds. The automatic
+  exporter emitted their complete 28-property conjunctions and existence proofs;
+  both passed Lean with warnings treated as errors and standard-axiom checks.
+  There are now **426 known checked witnesses and 651 remaining candidates**;
+  the merged 424-row bundle will be refreshed once with the cone integration.
 - **Metric stratum.** A bounded primary-source audit selected
   `UniformCone BernsteinPlane.carrier` for target
   `1111111111111100000000000101`. Existing base and cone results support a
@@ -101,12 +106,55 @@ obstructions. The canonical study still has 424 checked witnessed patterns and
   local-path-connectedness/complete-metrizability reflection. The worker is
   proving these interfaces; one metric-row gain remains expected.
 
+One follow-up construction batch expanded 100,000 transitions in about 25 seconds,
+retaining 6,989 full states, and found no further complete row. Its checkpoint is
+preserved; this budget stop does not establish exhaustion. Work moves to the
+selected cone construction rather than extending the same unproductive search.
+
+The complete accepted baseline recipes are now durable in the spec's recipe
+file, alongside the two new arc-product recipes. Earlier tracked recipes covered
+the higher-depth discoveries, while many simple baseline recipes lived only in
+the historical scratch inventory. Keeping the selected accepted representatives
+allows a fresh checkout to reproduce the study without that scratch artifact;
+partial exploratory recipes remain available in the local checkpoint.
+
 The other two metric rows require special care: the checked Miller construction
 uses CH, and Lipham's complete-metric question has a separability qualification
 in its 2018 paper formulation. A dated literature question is not proof that it
 remains open today. The bounded audit and exact sources are retained under
 `work/study-automation/metric-stratum/`; no current-open or independence claim
 has been published from it, and no broad Miller lane was restarted.
+
+## Paused checkpoint and revised priority
+
+The owner paused goal execution and clarified that resolution in a consistent
+extension of ZFC is nearly as valuable as a ZFC result. Once a conditional
+direction is checked, expensive assumption removal or the opposite direction
+belongs to a refinement question rather than the critical path. Reassess Miller
+and other conditional parcels under that policy on resumption; the earlier
+absence of unconditional gain is not itself a reason to reject them.
+
+The opportunity tool checkpoint is committed locally at `7e4efcb0`; the last
+pushed checkpoint is `e8bdb894`. Arc-product promotion and the accepted recipe
+list are uncommitted integration work. The canonical
+generated checks have deliberately not been refreshed yet, and no finishing
+gate or further push has run for the mathematical changes.
+
+The cone worker was interrupted at the pause. Its latest report says that the
+new staged operator and nine transfer records mechanically derive the exact
+metric target; both Wip endpoints passed build/lint. Full-row witness and actual
+transfer-check source had been generated and their compilation was in progress.
+Do not credit the metric row until those outcomes and the separate review are
+verified. Owned files are `Wip/StudyConeLocalProperties.lean`,
+`Wip/StudyBernsteinCone.lean`, `staging/operators/uniform-cone.md` and
+`staging/theory/study-cone/`; scratch evidence is under
+`work/study-automation/metric-stratum/`. No worker remains active.
+
+On resumption: review the retained cone parcel, finish the coherent mathematical
+integration and its single required gate, then extend the automated workflow to
+separate consistent assumption contexts and count distinct conditionally
+resolved rows. Existing conditional search/export and consistency schemas are
+the starting point. Goal execution remains paused while this policy is recorded.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

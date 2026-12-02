@@ -7,6 +7,8 @@ This supersedes the earlier book-first order and standing literature lanes.
 The construction-tooling goal is complete. The owner activated the study execution
 goal on 2 December 2026; [batch 1](../notes/study-automation/batch-1.md) delivered
 the resumable update workflow and checked the complete 424-witness bundle.
+Execution is paused at the owner's request. The latest priority clarification
+below applies when work resumes; no new proof or check is being started.
 
 ## Scope and completion contract
 
@@ -14,7 +16,19 @@ Keep the exact ordered [28 properties](../notes/connectedness-separation-study/s
 and the existing meanings of empty spaces, connectedness and arcs. Completion
 means a Lean-checked classification and usable published study: each candidate
 has an actual witness, a proved obstruction, or an honestly researched unresolved
-question with conditional results and assumptions distinguished. A bounded search
+question with conditional results and assumptions distinguished. **A checked
+resolution under an explicit consistent extension of ZFC counts as a primary
+completion outcome, nearly as valuable as a ZFC resolution.** Prefer a ZFC
+theorem or an independence pair when inexpensive, but after one conditional
+witness or impossibility proof, move substantial assumption-removal or
+opposite-case work to an honestly stated open question. Such a strengthening
+question does not block finishing the row for this programme. One conditional
+direction is not itself independence; retain exact hypotheses and cited joint
+relative consistency in every result and public presentation. Source-supported
+leads still need their required formal proofs. Publish the checked conditional
+direction alongside the remaining ZFC strengthening question, satisfying the
+site's open-question provenance rules without requiring that strengthening to
+be solved. A bounded search
 failure is neither a nonexistence proof nor a literature-open problem.
 
 Book completion and all S01–S34/T01–T27 literature requirements remain obligations,
@@ -83,6 +97,10 @@ uniform cone over the Bernstein space for one of the three metric targets.
    against every remaining candidate. Reuse states for partial queries and
    strata. A witness settles its own full row and compatible partial queries;
    other full rows need actual constructions and proved transfer rules.
+   Include already supported consistent axiom contexts. Count the distinct union
+   of rows with a checked resolution in at least one context, while retaining
+   separate ZFC, conditional-witness, conditional-refutation and independence
+   evidence. Never pool contradictory contexts into one mathematical theory.
 3. **Check gains together.** Deduplicate witness rows and proof obligations,
    choose economical recipes, export shared Lean proofs, compile the new batch,
    and retain source/dependency hashes with the result. A generated manifest is
@@ -96,12 +114,29 @@ uniform cone over the Bernstein space for one of the three metric targets.
 5. **Dispatch the remaining gap.** Rank a small set of exact obligations for
    agent attention, with the expected benefit and cheapest next decisive check.
    Record verified gains separately from projections and unsuccessful attempts.
+   Rows with no checked resolution take priority over expensive strengthening of
+   rows already resolved conditionally. Assess coverage of a property stratum
+   under the same rule, with its assumption labels visible.
 
 `tools/study_update.py` implements projection, replay, bounded search, shared
 proof export and optional verification for unconditional studies. Exact matching
 artifacts are reused. `tools/study_opportunities.py` supplies exact ranked tasks;
 selection and promotion of new mathematics remain coordinator responsibilities.
 Publication and Git promotion stay at coherent integration checkpoints.
+
+The next automation priority after preserving the current integration checkpoint
+is **conditional coverage**: reuse assumption-aware construction search and Lean
+export, the existing consistency records, and sparse conditional-recipe support.
+The current updater/reporter accept only unconditional runs; extend the workflow
+to retain separate assumption contexts, count each row once for priority purposes,
+and export/check conditional witnesses and refutations without rebuilding the
+unchanged unconditional cover. Do not hide this present tool limitation by
+counting literature claims as checked outcomes. Run the existing conditional
+spaces and constructions before commissioning new foundations.
+Reassess Miller's CH construction and other conditional parcels by their
+conditional row coverage and remaining proof cost. Lack of an unconditional
+witness is no longer a reason by itself to deprioritize a parcel; this does not
+automatically restart every preserved workstream.
 
 ## Automation to develop when the report justifies it
 
@@ -126,7 +161,8 @@ changing real-study targets so progress is comparable.
 Use the owner's homogenising strategy: finish a small residual positive or
 negative property stratum, then focus on the narrower remaining family. First
 inspect the **three metrizable candidates**, including the completely metrizable
-one. Their small number does not imply easy proofs or unconditional examples.
+one. Their small number does not imply easy proofs. A checked conditional result
+can finish a target for this programme; unconditionality is a separate refinement.
 Refresh the other stratum sizes from the current inventory; historical counts
 for zero dimensionality, total separation and perfect normality are leads only.
 A difficult stratum must have a precise next obligation and can be deferred while
@@ -167,7 +203,8 @@ and test logs stay in artifacts. Keep a single current plan and one batch record
 intermediate lemmas and routine searches do not each need a new brief or handoff.
 
 For each substantial batch record: new checked witness rows, excluded candidates,
-researched questions, conditional outcomes, closed strata, retained partial
+researched questions, conditional outcomes, the distinct union of context-resolved
+rows, closed strata, retained partial
 states, evaluations, load/search/export/check wall time, and agent token usage
 when available. Report publication status separately. Assess gain per elapsed
 work and per agent effort, including amortized savings from automation.

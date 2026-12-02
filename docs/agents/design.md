@@ -10,6 +10,16 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   mathematics and import literature in response to concrete study needs. Remaining
   book and literature obligations are preserved; see the current unified plan for
   milestones and cost accounting. This supersedes the earlier book-first order.
+- **Conditional resolutions are a primary completion target** (owner clarification,
+  2 December 2026). A checked witness or impossibility proof under an explicit
+  consistent extension of ZFC is nearly as valuable for study completion as a
+  ZFC resolution. Prefer ZFC or a proved independence pair when readily available,
+  but do not spend substantial effort removing assumptions or finding the opposite
+  case once one conditional resolution is established. Record such strengthening
+  as an open question and prioritize rows with no checked resolution. Preserve
+  the exact assumptions and cited joint relative consistency; one conditional
+  result is neither a ZFC theorem nor an independence proof. Mere source claims
+  still require the project's formal verification boundary.
 - **The product:** two bodies of knowledge.
   - Studies of each space: which properties hold, with justification, and for
     an independent property exactly which set-theoretic conditions decide it.

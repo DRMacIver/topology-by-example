@@ -11,7 +11,13 @@ mechanical automation**. The construction-tooling goal is complete; the revised
 [execution plan](../plans/unified-completion.md) makes the study its client.
 Book and literature obligations remain preserved, with active work selected for
 its contribution to the study. The owner has activated the study goal;
-[batch 1](study-automation/batch-1.md) delivered the resumable update workflow
+execution is currently **paused**. The latest clarification treats a checked
+resolution under an explicit consistent extension of ZFC as nearly as good as
+a ZFC resolution. Expensive removal of assumptions or pursuit of the opposite
+case becomes an open question; prioritize rows with no checked resolution.
+Conditional results keep their hypotheses and are not labelled independent
+without both directions and the relevant consistency evidence.
+[Batch 1](study-automation/batch-1.md) delivered the resumable update workflow
 and independently checked the full 424-witness classification bundle.
 The original merge review consolidated
 duplicate proofs and archived superseded implementations; its evidence is in
@@ -42,6 +48,10 @@ checkpoints and automatic Lean witness export. It found six additional study
 patterns whose emitted proofs passed Lean. There are now 424 known witnessed
 patterns and 653 remaining candidates. The refreshed 424-row classification
 bundle passed Lean; it has not been published as the seventh study.
+The in-flight second automation batch has additionally checked two complete
+arc-product witness proofs: **426 known patterns, 651 still without a ZFC
+witness**. Its merged certificate and final integration gate remain pending;
+see the [paused checkpoint](study-automation/batch-2.md#paused-checkpoint-and-revised-priority).
 
 | Verified batch | Completed literature obligations |
 | --- | --- |
@@ -65,7 +75,13 @@ finds 79 one-fact potential targets, or 246 through three missing facts, with
 hidden-context consistency checks and exact task IDs. These are hypothetical
 alternative completions, not gains. The active [second batch](study-automation/batch-2.md)
 integrates a general arc-product rule and develops a uniform-cone package for
-one metric target. The continuing loop is:
+one metric target.
+
+On resumption, preserve and review the in-flight integration, then extend the
+automation to separate axiom contexts and count distinct conditionally resolved
+rows. Reuse existing conditional spaces, search/export support and consistency
+records first. Current update/report commands are still unconditional-only.
+The continuing loop is:
 
 1. Generate a ranked report of property strata, common unresolved combinations
    and precise missing transfer/fact obligations, with distinct-row coverage.
