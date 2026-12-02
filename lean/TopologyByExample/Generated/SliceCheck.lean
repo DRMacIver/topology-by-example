@@ -138,6 +138,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanClopen
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
 public import TopologyByExample.Spaces.DuncanProperties
@@ -727,6 +728,7 @@ public import TopologyByExample.Theorems.GammaImplications
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
+public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -7701,6 +7703,16 @@ end S4
 
 /-! ## Open problems: the Lean results each problem's page relies on exist and use only the standard axioms -/
 
+-- problem duncan-zero-dimensionality: TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+noncomputable example := @TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+/-- info: 'TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+-- problem duncan-zero-dimensionality: TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
+noncomputable example := @TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
+/-- info: 'TopologyByExample.DuncanSpace.not_zeroDimensionalSpace' depends on axioms: [propext, Classical.choice, Quot.sound] -/
+#guard_msgs (whitespace := lax) in
+#print axioms TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
 -- problem ellentuck-countable-metacompactness: TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 noncomputable example := @TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff
 /-- info: 'TopologyByExample.VanDouwenOmega.countablyMetacompactSpace_iff' depends on axioms: [propext, Classical.choice, Quot.sound] -/

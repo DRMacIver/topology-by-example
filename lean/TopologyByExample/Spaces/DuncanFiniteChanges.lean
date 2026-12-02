@@ -12,48 +12,71 @@ public import Mathlib.Topology.Perfect
 /-!
 # Finite changes to sequences with asymptotic density
 
-This file was written by Codex (OpenAI's AI model) working under the direction of
-David R. MacIver, who reviews it and is responsible for it.
+This file was written by Codex (OpenAI's AI model) and extended by Claude (Anthropic's AI model),
+working under the direction of David R. MacIver, who reviews it and is responsible for it.
 -/
 
 @[expose] public noncomputable section
 open Set Filter Topology
 namespace TopologyByExample.DuncanSpace
 
+/-- The number of elements of a set of natural numbers below `n`. -/
+def setCountBelow (A : Set ℕ) (n : ℕ) : ℕ := by
+  classical
+  exact ((Finset.range n).filter fun k ↦ k ∈ A).card
+
+/-- Counting the values of a sequence is counting the elements of its range. -/
+theorem sequenceCountBelow_eq_setCountBelow (x : ℕ → ℕ) (n : ℕ) :
+    sequenceCountBelow x n = setCountBelow (range x) n :=
+  rfl
+
+/-- Changing membership only below `M` changes each count by at most `M`. -/
+theorem setCountBelow_le_add_of_agree_above {A B : Set ℕ} (M : ℕ)
+    (h : ∀ k, M ≤ k → (k ∈ A ↔ k ∈ B)) (n : ℕ) :
+    setCountBelow A n ≤ setCountBelow B n + M := by
+  classical
+  have hs : (Finset.range n).filter (fun k ↦ k ∈ A) ⊆
+      (Finset.range n).filter (fun k ↦ k ∈ B) ∪ Finset.range M := by
+    intro k hk
+    obtain ⟨hkn, hkA⟩ := Finset.mem_filter.mp hk
+    by_cases hMk : M ≤ k
+    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hkn, (h k hMk).mp hkA⟩)
+    · exact Finset.mem_union_right _ (Finset.mem_range.mpr (lt_of_not_ge hMk))
+  have hc := Finset.card_union_le ((Finset.range n).filter (fun k ↦ k ∈ B)) (Finset.range M)
+  exact (Finset.card_le_card hs).trans (by simpa [setCountBelow] using hc)
+
+/-- A set of natural numbers has asymptotic density `δ` when the proportion of its elements below
+`n` tends to `δ`. -/
+def HasDensity (A : Set ℕ) (δ : ℝ) : Prop :=
+  Tendsto (fun n : ℕ ↦ (setCountBelow A n : ℝ) / n) atTop (𝓝 δ)
+
+/-- A change of membership below some bound preserves asymptotic density. -/
+theorem HasDensity.of_agree_above {A B : Set ℕ} {δ : ℝ} (hA : HasDensity A δ) (M : ℕ)
+    (h : ∀ k, M ≤ k → (k ∈ A ↔ k ∈ B)) : HasDensity B δ := by
+  apply Tendsto.congr_dist hA
+  have hbound (n : ℕ) : |(setCountBelow A n : ℝ) - setCountBelow B n| ≤ M := by
+    have h1 : (setCountBelow A n : ℝ) ≤ setCountBelow B n + M := by
+      exact_mod_cast setCountBelow_le_add_of_agree_above M h n
+    have h2 : (setCountBelow B n : ℝ) ≤ setCountBelow A n + M := by
+      exact_mod_cast setCountBelow_le_add_of_agree_above M (fun k hk ↦ (h k hk).symm) n
+    exact abs_le.mpr ⟨by linarith, by linarith⟩
+  apply squeeze_zero (fun _ ↦ dist_nonneg) (fun n ↦ ?_)
+    (tendsto_const_div_atTop_nhds_zero_nat (M : ℝ))
+  rw [Real.dist_eq, ← sub_div, abs_div, abs_of_nonneg (show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
+  exact div_le_div_of_nonneg_right (hbound n) (Nat.cast_nonneg n)
+
 /-- Altering membership only below M changes each counting function by at most M. -/
 theorem countBelow_le_add_of_agree_above (x y : ℕ → ℕ) (M : ℕ)
     (h : ∀ k, M ≤ k → (k ∈ range x ↔ k ∈ range y)) (n : ℕ) :
-    sequenceCountBelow x n ≤ sequenceCountBelow y n + M := by
-  classical
-  have hs : (Finset.range n).filter (fun k ↦ k ∈ range x) ⊆
-      (Finset.range n).filter (fun k ↦ k ∈ range y) ∪ Finset.range M := by
-    intro k hk
-    obtain ⟨hkn, hkx⟩ := Finset.mem_filter.mp hk
-    by_cases hMk : M ≤ k
-    · exact Finset.mem_union_left _ (Finset.mem_filter.mpr ⟨hkn, (h k hMk).mp hkx⟩)
-    · exact Finset.mem_union_right _ (Finset.mem_range.mpr (lt_of_not_ge hMk))
-  have hc := Finset.card_union_le ((Finset.range n).filter (fun k ↦ k ∈ range y))
-    (Finset.range M)
-  exact (Finset.card_le_card hs).trans (by simpa [sequenceCountBelow] using hc)
+    sequenceCountBelow x n ≤ sequenceCountBelow y n + M :=
+  setCountBelow_le_add_of_agree_above M h n
 
 /-- A finite change to the range of an integer sequence preserves asymptotic density. -/
 theorem density_of_agree_above (x y : ℕ → ℕ) (M : ℕ)
     (h : ∀ k, M ≤ k → (k ∈ range x ↔ k ∈ range y)) (δ : ℝ)
     (hx : Tendsto (fun n : ℕ ↦ (sequenceCountBelow x n : ℝ) / n) atTop (𝓝 δ)) :
-    Tendsto (fun n : ℕ ↦ (sequenceCountBelow y n : ℝ) / n) atTop (𝓝 δ) := by
-  apply hx.congr_dist
-  have hbound (n : ℕ) : |(sequenceCountBelow x n : ℝ) - sequenceCountBelow y n| ≤ M := by
-    have h1 := countBelow_le_add_of_agree_above x y M h n
-    have h2 := countBelow_le_add_of_agree_above y x M (fun k hk ↦ (h k hk).symm) n
-    have h1' : (sequenceCountBelow x n : ℝ) ≤ sequenceCountBelow y n + M := by exact_mod_cast h1
-    have h2' : (sequenceCountBelow y n : ℝ) ≤ sequenceCountBelow x n + M := by exact_mod_cast h2
-    exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have hlim : Tendsto (fun n : ℕ ↦ (M : ℝ) / n) atTop (𝓝 0) := by
-    simpa [div_eq_mul_inv] using tendsto_const_nhds.mul (tendsto_inv_atTop_nhds_zero_nat (𝕜 := ℝ))
-  apply squeeze_zero (fun _ ↦ dist_nonneg) (fun n ↦ ?_) hlim
-  rw [Real.dist_eq, ← sub_div, abs_div]
-  simp only [abs_of_nonneg (show (0 : ℝ) ≤ n from Nat.cast_nonneg n)]
-  exact div_le_div_of_nonneg_right (hbound n) (Nat.cast_nonneg n)
+    Tendsto (fun n : ℕ ↦ (sequenceCountBelow y n : ℝ) / n) atTop (𝓝 δ) :=
+  HasDensity.of_agree_above hx M h
 
 /-- Delete the Nth term of an increasing sequence. -/
 def skipTerm (x : ℕ → ℕ) (N i : ℕ) : ℕ := x (if i < N then i else i + 1)

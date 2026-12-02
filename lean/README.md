@@ -1208,7 +1208,12 @@ arc connectedness of indiscrete locally arc-connected spaces.
 - `TopologyByExample/Spaces/DuncanSpace.lean`, `DuncanFiniteChanges.lean`,
   `DuncanSparse.lean`, `DuncanInsertions.lean`, `DuncanSourceMetric.lean`,
   `DuncanCategory.lean` and `DuncanProperties.lean`: density sequences with the
-  exact source-metric neighbourhoods, cardinality and category properties.
+  exact source-metric neighbourhoods, cardinality and category properties
+  (`DuncanFiniteChanges.lean` also holds counting and asymptotic density for sets).
+- `TopologyByExample/Theorems/GreedyAverage.lean` and `Spaces/DuncanClopen.lean`:
+  running averages of greedy zero-one sequences converge to the targets' limit; points
+  of Duncan's space described by their sets of values, and every nonempty clopen set
+  contains a point of density one, so the space is not zero-dimensional.
 - `TopologyByExample/Spaces/FiniteSupportOrdinalPower.lean`: compact stages,
   ordinal retracts, category and aleph-one cardinality of the finite-support power.
 

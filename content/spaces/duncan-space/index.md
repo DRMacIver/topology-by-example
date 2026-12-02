@@ -32,9 +32,11 @@ have [the same neighbourhoods](results/metric-identification.md).
 
 ## Description
 
-Duncan's space is [second countable](second-countable.md),
-[totally separated](totally-separated.md), and has
-[cardinality continuum](cardinality-c.md). It has
+Duncan's space is [second countable](second-countable.md) and
+[totally separated](totally-separated.md) but
+[not zero-dimensional](zero-dimensional.md), since
+[every nonempty subset that is both open and closed contains a point of density one](results/clopen-density-one.md).
+Its [cardinality is the continuum](cardinality-c.md). It has
 [no isolated points](has-isolated-point.md), is
 [meagre in itself](second-category.md), and is
 [neither weakly locally compact](weakly-locally-compact.md)

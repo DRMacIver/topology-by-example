@@ -125,6 +125,7 @@ public import TopologyByExample.Spaces.DoubleArrow
 public import TopologyByExample.Spaces.DoubleOriginPlane
 public import TopologyByExample.Spaces.DoubledDiscreteReals
 public import TopologyByExample.Spaces.DuncanCategory
+public import TopologyByExample.Spaces.DuncanClopen
 public import TopologyByExample.Spaces.DuncanFiniteChanges
 public import TopologyByExample.Spaces.DuncanInsertions
 public import TopologyByExample.Spaces.DuncanProperties
@@ -714,6 +715,7 @@ public import TopologyByExample.Theorems.GammaImplications
 public import TopologyByExample.Theorems.GammaSelections
 public import TopologyByExample.Theorems.GapExtension
 public import TopologyByExample.Theorems.GdeltaSplitting
+public import TopologyByExample.Theorems.GreedyAverage
 public import TopologyByExample.Theorems.GridProperties
 public import TopologyByExample.Theorems.HahnMazurkiewicz
 public import TopologyByExample.Theorems.HalfDiscArcs
@@ -6673,6 +6675,9 @@ assert_standard_axioms TopologyByExample.GenericLuzinSpace.rothberger_finite_pow
 -- graph-plank-not-normal: A product is not normal when a map's graph cannot be separated from a horizontal line
 noncomputable example := @TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
 assert_standard_axioms TopologyByExample.not_normalSpace_prod_of_forall_exists_tendsto
+-- greedy-running-average: Running averages of greedy zero-one sequences
+noncomputable example := @TopologyByExample.GreedyAverage.tendsto_div
+assert_standard_axioms TopologyByExample.GreedyAverage.tendsto_div
 -- hahn-mazurkiewicz: Hahn–Mazurkiewicz theorem
 noncomputable example := @TopologyByExample.Peano.hahn_mazurkiewicz
 assert_standard_axioms TopologyByExample.Peano.hahn_mazurkiewicz
@@ -13357,6 +13362,9 @@ example : TotallySeparatedSpace TopologyByExample.DuncanSpace :=
 -- duncan-space: weakly-locally-compact = false
 example : ¬(WeaklyLocallyCompactSpace TopologyByExample.DuncanSpace) :=
     TopologyByExample.DuncanSpace.not_weaklyLocallyCompactSpace
+-- duncan-space: zero-dimensional = false
+example : ¬(ZeroDimensionalSpace TopologyByExample.DuncanSpace) :=
+    TopologyByExample.DuncanSpace.not_zeroDimensionalSpace
 -- dyadic-solenoid: biconnected = false
 example : ¬(TopologyByExample.BiconnectedSpace TopologyByExample.DyadicSolenoid.Space) :=
     TopologyByExample.DyadicSolenoid.not_biconnected
@@ -18174,6 +18182,9 @@ assert_standard_axioms TopologyByExample.DoubleArrow.continuous_surjective_proj_
 -- Result double-origin-plane/closures-of-neighbourhoods-meet: The closures of neighbourhoods of the two origins meet
 noncomputable example := @TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
 assert_standard_axioms TopologyByExample.DoubleOriginPlane.closure_inter_closure_nonempty
+-- Result duncan-space/clopen-density-one: Nonempty clopen sets contain a point of density one
+noncomputable example := @TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
+assert_standard_axioms TopologyByExample.DuncanSpace.exists_density_eq_one_of_isClopen
 -- Result duncan-space/finite-changes: Finite changes preserve density
 noncomputable example := @TopologyByExample.DuncanSpace.density_of_agree_above
 assert_standard_axioms TopologyByExample.DuncanSpace.density_of_agree_above
