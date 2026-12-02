@@ -1,0 +1,298 @@
+{
+  "status": "proved foundations and implications; manifold construction remains incomplete",
+  "new_verified_study_patterns": 0,
+  "independent_review": {
+    "reviewer": "Codex coordinating agent for worker packages; formal_katetov and formal_pathless_cone for coordinator packages",
+    "read_scope": "All five attachment modules, five corridor/coefficient modules and thirteen surface foundation modules; separate independent reviews cover both slit modules, real-product normality, strip normality and the two staged prose records.",
+    "resolved_findings": [
+      "Removed duplicate open-interval homeomorphism; reuse canonical SeparatedRealSubsets.intervalReal."
+    ],
+    "mathematics": [
+      "Retained insertion charts yield compact fibre envelopes; avoiding countably many widths gives compact clopen origin traces, and a larger tube can preserve exactly the same trace.",
+      "Radial compression and locally finite disjoint supported gluing produce an actual ambient homeomorphism and a joined open plane with exactly the selected origin trace.",
+      "A closed barrier absorbs band accumulation on the central axis. Its distance function is positive elsewhere and has the required uniform quadratic bounds on compact heads.",
+      "Ladder bands are disjoint and approach a missing blowdown point, yielding local finiteness in the old stage.",
+      "The flexible origin profile suffices for both ordinal obstructions. Stagewise closed embeddings transfer them to any actually constructed coherent surface.",
+      "Compact vertical projections and countable intersections of clubs give a uniform strip-height bound; closed normal longitude cuts and lower bands then imply surface normality.",
+      "The slit extension uses genuine ambient local identity at the boundary. Complementary coordinate ranges give a bijection on the exact sum carrier and retain both original topologies.",
+      "No StageData or SurfaceControl existence is claimed. The actual simultaneous stage construction, placement adapter and old-stage collar extension remain required."
+    ]
+  },
+  "worker_evidence": {
+    "attachment": {
+      "status": "frozen_independently_reviewed",
+      "modules": [
+        {
+          "module": "TopologyByExample.Wip.PrueferAttachment",
+          "path": "lean/TopologyByExample/Wip/PrueferAttachment.lean",
+          "sha256": "07be44dfd7838da09abbdf85f0be9c81d9a9f476738191242b81ae82edf85f46"
+        },
+        {
+          "module": "TopologyByExample.Wip.PrueferAttachmentCharts",
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentCharts.lean",
+          "sha256": "e41e30a10eb9594bb4cdbbadd764a3884e17bb6bb3d61fedf0150abfeb69dd24"
+        },
+        {
+          "module": "TopologyByExample.Wip.PrueferAttachmentEnvelope",
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+          "sha256": "e5c8a5669c123cef53bb8af9c661c58fd48b92cd7f07ccedd474c78baf0cac93"
+        },
+        {
+          "module": "TopologyByExample.Wip.PrueferAttachmentFamilies",
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentFamilies.lean",
+          "sha256": "e443e77ec12567bbabd4f02ec1717b0f968076bb7c9919507397b32a8ccace02"
+        },
+        {
+          "module": "TopologyByExample.Wip.PrueferAttachmentLadder",
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentLadder.lean",
+          "sha256": "63f207d8246d70cb19a87dc53c70437a54aa76415fadcbf3e32372d1951111a7"
+        }
+      ],
+      "validation": {
+        "targeted_build": "passed warning-free",
+        "builds_reused": true,
+        "endpoint_lint": "passed all five modules, --no-build"
+      },
+      "limits": "The global controlled placement theorem is not yet complete. Relative slit map and corridor/assembly remain separate active modules."
+    },
+    "corridor": {
+      "parcel": "controlled fibre joining by supported motions",
+      "state": "checked foundation; final controlled slit placement remains",
+      "owned_files": [
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorGate.lean",
+          "sha256": "138fc5d660ed34e618765c9cf5ce584375d09c1133b8cd67ef348a80844634e6"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorMotion.lean",
+          "sha256": "be4eed989e5fa0240b9e4a5136d9cab1aaed3338614e4c2c181d06d16559f426"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorDisjoint.lean",
+          "sha256": "8fecb27059d8d3fa9a8545b221c5f701b479442b154e2e3867e680c7458412a4"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferCorridorPlane.lean",
+          "sha256": "df492a58888734d2bbab506655c1c63ba49381943cb1cc88e8dbcaeddcf4d0bb"
+        }
+      ],
+      "direct_foundation_inputs": [
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachment.lean",
+          "sha256": "07be44dfd7838da09abbdf85f0be9c81d9a9f476738191242b81ae82edf85f46"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentCharts.lean",
+          "sha256": "e41e30a10eb9594bb4cdbbadd764a3884e17bb6bb3d61fedf0150abfeb69dd24"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/PrueferAttachmentEnvelope.lean",
+          "sha256": "e5c8a5669c123cef53bb8af9c661c58fd48b92cd7f07ccedd474c78baf0cac93"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/BrownMonotoneExtension.lean",
+          "sha256": "efb2326010ce094d3ec97c20632584a9f9a5f2e3779ac9a409cf96622fb60181"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/BrownMonotoneRadial.lean",
+          "sha256": "410a4a5cee43712282e23d7966f43cf82130d2b48479e1e0aede17237fdd2cc8"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/BrownMonotoneEngulfing.lean",
+          "sha256": "7878c090c69e2dadf1fe938f848e48eed8e9a3d8897262b467de1031b6487848"
+        },
+        {
+          "path": "lean/TopologyByExample/Theorems/SeparatedRealSubsets.lean",
+          "sha256": "48e3ea7b017f1a96debde5efcf6cf4c2f008e0fd3513be8c5e90091d6acb493f"
+        },
+        {
+          "path": "lean/lake-manifest.json",
+          "sha256": "5bd59feefab48aded3952081020bcb38595a8096527a19cba8e3f626de84725e"
+        }
+      ],
+      "checks": [
+        {
+          "command": "lake build TopologyByExample.Wip.PrueferCorridorPlane",
+          "result": "exit 0; warning-free; final Motion, Disjoint and Plane rebuilt"
+        },
+        {
+          "command": "lake lint -- --no-build TopologyByExample.Wip.PrueferCorridorGate TopologyByExample.Wip.PrueferCorridorMotion TopologyByExample.Wip.PrueferCorridorDisjoint TopologyByExample.Wip.PrueferCorridorPlane",
+          "result": "exit 0; all four passed",
+          "log": "lint.log"
+        },
+        {
+          "command": "lake env lean ../work/good-planar-corridor/Check.lean",
+          "result": "exit 0; six declarations use only propext, Classical.choice, Quot.sound",
+          "log": "axioms.log"
+        }
+      ],
+      "independent_review": {
+        "reviewer": "/root",
+        "result": "all four modules and attachment prerequisites read; no mathematical finding",
+        "resolved_finding": "removed duplicate interval coordinate; reuse canonical intervalReal"
+      },
+      "source_status": "our radial-motion/gluing proof; Good motivates the placement need",
+      "remaining": [
+        "realize disjoint escaping supports in the transfinite stages",
+        "controlled matching to the final incoming slit chart",
+        "whole Good manifold assembly and endpoint facts"
+      ],
+      "study_gain": 0
+    },
+    "coefficient": {
+      "file": "lean/TopologyByExample/Wip/PrueferCorridorCoefficient.lean",
+      "sha256": "a81af46708d94b89fd716871189d93bc16800bce305261e8f26b657bb40104e5",
+      "build": {
+        "command": "lake build TopologyByExample.Wip.PrueferCorridorCoefficient",
+        "result": "exit 0; warning-free"
+      },
+      "lint": {
+        "command": "lake lint -- --no-build TopologyByExample.Wip.PrueferCorridorCoefficient",
+        "result": "exit 0; passed",
+        "log": "coefficient-lint.log"
+      },
+      "axioms": {
+        "command": "lake env lean ../work/good-planar-corridor/CoefficientCheck.lean",
+        "result": "exit 0; propext, Classical.choice, Quot.sound only",
+        "log": "coefficient-axioms.log"
+      },
+      "independent_review": {
+        "reviewer": "/root",
+        "result": "all proof terms read; no finding",
+        "checks": "closed barrier accumulation, zero locus, quadratic divisor, empty heads"
+      },
+      "source_status": "own distance-to-closed-barrier proof",
+      "remaining": "realize the bands and apply the controlled relative slit map in stage assembly"
+    },
+    "surface_foundation": {
+      "status": "geometry-foundation-and-normality-implication-checked",
+      "new_verified_study_patterns": 0,
+      "actual_constructions": [
+        "fixed ordinal origin profile",
+        "stage-zero plane chart",
+        "disjoint long-ray ladder bands"
+      ],
+      "conditional_endpoints": [
+        "StageData.local_properties",
+        "OriginStageData.isClosedEmbedding_originMap",
+        "OriginStageData.not_countablyMetacompactSpace",
+        "OriginStageData.not_completelyNormalSpace",
+        "FibreControl.bounded_fibres_of_disjoint_closed",
+        "SurfaceControl.normalSpace"
+      ],
+      "hypothesis_boundary": "No StageData or SurfaceControl existence is asserted. Actual simultaneous controlled stage construction remains required.",
+      "checks": [
+        {
+          "kind": "targeted build",
+          "result": "passed without warnings",
+          "endpoints": [
+            "GoodManifoldNormal",
+            "GoodManifoldBands",
+            "GoodManifoldInitial"
+          ]
+        },
+        {
+          "kind": "targeted environment lint",
+          "result": "passed for all listed modules; earlier six unchanged inputs reuse completed evidence",
+          "latest": [
+            "Carrier",
+            "Initial",
+            "StripClub",
+            "StripTail",
+            "Bands",
+            "Normal"
+          ]
+        }
+      ],
+      "sha256": {
+        "lean/TopologyByExample/Wip/GoodManifoldCarrier.lean": "d6ee0e4b7703a3a839f6506ee92e209c4a691168ae5dc95171f28f79d130fc9a",
+        "lean/TopologyByExample/Wip/GoodManifoldPositive.lean": "ec35bdde1eec1fa9bc55b893650004e593e7b5af023677b0f34d9cbe39502195",
+        "lean/TopologyByExample/Wip/GoodManifoldStages.lean": "4b47963d90f13da08fea9904687bef49fb655d52b3b8fc0449b79db4b2ba0b93",
+        "lean/TopologyByExample/Wip/GoodManifoldNormalSupport.lean": "bdd89298c07b9dc39eeaf07644cb30601ce09f0f5602479507b1b363dfef1639",
+        "lean/TopologyByExample/Wip/GoodManifoldOriginProfile.lean": "08bad8ac0f07edf961e49b0f562682cc357eae10de3bfa67bf6fb2d8a2828e58",
+        "lean/TopologyByExample/Wip/GoodManifoldOriginObstructions.lean": "7f22a248dbb9dc2c34493e1a2020694d8affa920b93586857c3a6ac4eb075b92",
+        "lean/TopologyByExample/Wip/GoodManifoldFibreControl.lean": "17d35b5b2922f2e816650adedbe73d69f48ec84c49cbd8f6c3b8fe9fd9c1c337",
+        "lean/TopologyByExample/Wip/GoodManifoldOrigins.lean": "2877f1bdb14462fefeea0d73c4c73014c804930a08d419d33797686f5d27742b",
+        "lean/TopologyByExample/Wip/GoodManifoldInitial.lean": "8be81ca69098cd533927811ba7c57adb02b072d720b4a21c2348e0ed5bb76157",
+        "lean/TopologyByExample/Wip/GoodManifoldStripClub.lean": "189ba812449adf01788a9d3779057792e64bf7bf84b4fecd6f92e39052018f8a",
+        "lean/TopologyByExample/Wip/GoodManifoldStripTail.lean": "397a146275860e36e6d54c5abcc077c4b09d0adf4e20c2f67180b7218cb7e841",
+        "lean/TopologyByExample/Wip/GoodManifoldBands.lean": "9ba95acc2f1db2ceac2aa585c8eb75ff31dbc230708e33075dcfabcda5608ab5",
+        "lean/TopologyByExample/Wip/GoodManifoldNormal.lean": "ba76352b7d79da67c392202176b94f1b5d452672e2bd14b03dea12c41bbda5b3"
+      },
+      "remaining": [
+        "actual old-stage gluing and collar-extension plane charts",
+        "controlled successor attachment supplied by geometry workers",
+        "simultaneous origin-profile and stage recursion",
+        "instantiate supplied controls and publish manifold profile"
+      ],
+      "notebook": "work/study-good-manifold/progress.md"
+    },
+    "strip_normality": {
+      "status": "proved-and-independently-reviewed",
+      "new_study_patterns": 0,
+      "declarations": [
+        "TopologyByExample.normalSpace_of_locallyFinite_closed_cover",
+        "TopologyByExample.normalSpace_prod_real_of_countablyParacompactSpace",
+        "TopologyByExample.GoodManifold.normalSpace_strip",
+        "TopologyByExample.GoodManifold.normalSpace_strip_lower_band"
+      ],
+      "checks": [
+        "Warm endpoint build --wfail passed.",
+        "Targeted lints passed for both modules.",
+        "Real scratch content generator and both prose lints passed.",
+        "Exact generator assertions, arbitrary-universe real-product client, strip/band clients and standard-axiom assertions passed."
+      ],
+      "independent_review": {
+        "reviewer": "formal_pathless_cone, independent of root implementation",
+        "mathematics_and_prose": "No findings; checked sigma-domain closed image, locally finite integer interval cover, arbitrary universe lifting, strip homeomorphism and closed lower band.",
+        "correction": "Fixed a module-docstring heading typo after review; proof terms unchanged."
+      },
+      "sha256": {
+        "lean/TopologyByExample/Wip/NormalRealProduct.lean": "e1ea9fc51d8b6a14574194e465d32b53274feae2996df227846e75bdd10547e9",
+        "lean/TopologyByExample/Wip/GoodManifoldStripNormal.lean": "e7956d9639fd670d276e63e3217f2b9145b9549bdf6297ace673b96259054af6",
+        "staging/theory/good-strip-normal/theorems/normal-countably-paracompact-real-product.md": "b82c3e1f05945841cad8e36ad320b7d3fd5ec509ea935afea49fb0fe436df6a3",
+        "staging/theory/good-strip-normal/theorems/normal-locally-finite-closed-cover.md": "ee38f8aa56be20ab19a9fa97f06c27255fd741d5ac43bd9dfe802970d83a682c"
+      },
+      "integration": "Remain staged with the Good geometry package. Generic module can move to Theorems at promotion; strip client belongs to manifold support.",
+      "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+    },
+    "slit_independent_review": {
+      "reviewer": "/root/formal_katetov",
+      "type": "independent mathematics and statement review; no proof edits or builds",
+      "files": [
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldSlitExtension.lean",
+          "sha256": "5ead0a58eee2d2a69175360990634a5e9303a9d7061d6e1917840830748b8e41"
+        },
+        {
+          "path": "lean/TopologyByExample/Wip/GoodManifoldSlitCompletion.lean",
+          "sha256": "eb223946dd0c24226763d5890b10e42932aa67bf45f9a09dd36cde07d93a2936"
+        }
+      ],
+      "result": "no findings",
+      "checked": [
+        "identity extension preserves U and is injective when the local map is",
+        "ambient BoundaryIdentity supplies continuity and openness at every exterior point",
+        "range formula includes precisely fixed U-complement and the local range",
+        "sum coordinate map is bijective from complementary injective ranges",
+        "induced topology retains old open embedding and new closed fibre embedding",
+        "global chart and convergence transport are actual homeomorphism consequences",
+        "Y and T have independent universe binders",
+        "actual slit map and complementary parametrization remain explicit inputs"
+      ]
+    }
+  },
+  "coordinator_checks": {
+    "warm_endpoint": "lake build --wfail TopologyByExample.Wip.GoodManifoldSlitCompletion: passed",
+    "targeted_lint": "Both slit modules passed with --no-build.",
+    "exact_clients": "Independent carrier-universe clients and standard-axiom assertions passed; combined foundation endpoint assertions also checked.",
+    "global_gates": "No canonical input changed. Reuse the completed clean build, lint, 1181 Python tests and 454+18 classification evidence; do not rerun them for Wip-only checkpoints."
+  },
+  "remaining": [
+    "Extend actual earlier stages across the right strip collar; apply proved countable plane exhaustion.",
+    "Connect moved compact heads, flat coefficients and the relative slit map, including quantitative boundary and origin convergence.",
+    "Perform simultaneous ordinal topology and stage recursion, instantiate SurfaceControl, then prove and publish the manifold profile.",
+    "Propagate the actual candidate under the precise club-guessing-star context and run one combined canonical integration gate."
+  ],
+  "authorship": "Written by Codex (OpenAI’s AI model) working under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

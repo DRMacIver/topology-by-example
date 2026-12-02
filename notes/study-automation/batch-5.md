@@ -138,5 +138,32 @@ compression/expansion proof of Brown's theorem in Daverman–Venema,
 provides a route to countable exhaustion without an additional manifold
 classification project.
 
+The next [reviewed foundation checkpoint](batch-5/good-geometry-foundations.json)
+contains 27 further Lean modules. Retained insertion charts give compact fibre
+envelopes with compact clopen origin traces. Supported radial motions glue over
+disjoint locally finite supports and produce an actual joined plane. Distance
+to a closed barrier gives a continuous slit coefficient with arbitrary uniform
+bounds on the selected compact heads. The coordinate extension and exact sum
+completion retain the old topology and the new fibre topology; both have
+independent universe clients and passed a separate mathematical review.
+
+The surface carrier, initial stage and escaping ladder bands are constructed.
+For any actual stages satisfying the listed controls, the origin copy is closed,
+both ordinal obstructions transfer, and the surface is normal. The normality
+proof uses compact strip projections and countable intersections of clubs,
+then closed normal longitude cuts and lower bands. It supplies actual open
+separators in place of the source's defective formula. The general locally
+finite closed-cover and real-product normality lemmas have checked staged
+theorem records and independently reviewed prose.
+
+These are foundations and implications, not an existence theorem for the
+manifold. The remaining construction must extend the earlier plane stages
+across the right strip collar, connect the moved heads to the relative slit
+coordinates, and perform the simultaneous ordinal/stage recursion. No study
+pattern is credited yet. Targeted warning-free builds, environment lints,
+standard-axiom checks and independent reviews passed. The canonical content
+and classification inputs are unchanged, so the completed global gates are
+reused instead of repeated.
+
 This note was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
