@@ -437,6 +437,17 @@ contains historical named proofs whose canonical facts already use instances;
 it is retained for audit/reuse and is not a missing grid row. None counts as a
 published result merely because the file exists.
 
+## Study acceleration assessment
+
+The owner's paused-goal review identified a dedicated study priority; see
+[the measured audit](../notes/unified-execution/study-acceleration-audit.md).
+Existing witness propagation is useful but bounded and not exhausted. The next
+study parcel should preserve full construction-relevant states, extend search
+incrementally, rank missing transfer rules by distinct-row opportunity, and
+research high-coverage minimal unresolved combinations. Do not substitute
+literature completion counts for study progress or claim unexamined candidates
+are satisfiable. This recommendation does not resume the paused goal.
+
 ## Study workflow and validation budget
 
 Maintain one inventory for a frozen integrated batch, with spec, canonical input
