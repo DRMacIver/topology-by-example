@@ -14,6 +14,19 @@ active queues or instructions to start other sessions.
 
 ## Scope and completion contract
 
+**Forcing boundary (owner clarification, 2 December):** follow
+[the recorded design decision](../docs/agents/design.md): “we do no forcing of
+our own.” Forcing constructions and relative-consistency proofs are literature
+obligations, not Lean implementation deliverables. Standard additional axioms
+may be explicit Lean hypotheses, with cited consistency provenance. T17–T20
+need an audit separating conditional topological implications from excluded
+forcing machinery; their presence here does not authorize building a forcing
+framework. Literature-only conclusions must not be labelled Lean-proved.
+Earlier references below to “forcing packages” were misleading and are
+superseded by this boundary. T23 (p=t) is a separate large ZFC theorem; its
+priority is a distinct scope question, not settled by the no-forcing rule.
+
+
 There are three completion obligations, served by one mathematical library:
 
 1. **Book coverage:** finish the actual pseudo-arc and Miller constructions, every
@@ -45,7 +58,7 @@ obligations. A search that found no answer does not establish independence.
 The wider π-Base-only import queue and new main-property columns are outside this
 union except where a named literature requirement includes them. Specialised
 notions needed by the literature can be secondary predicates. T23 and the other
-large cardinal/forcing packages remain in scope; their scale cannot be hidden by
+large cardinal and conditional-topology packages require the boundary above; their scale cannot be hidden by
 calling them documentation tasks. Nyikos's separate Problem 1 remains deferred
 under the existing owner decision.
 

@@ -51,6 +51,16 @@ All unfinished material remains under Wip/staging with ignored work notebooks
 and review manifests. No staged module is credited merely because it exists.
 Root's T13 exploration has not produced a new proof module.
 
+## Correction after owner clarification
+
+The stocktake's references to a forcing formalization programme overstated the
+scope. The design explicitly says “we do no forcing of our own”; consistency
+proofs are cited, not formalized. The unified plan now states this boundary
+explicitly. T17–T20 must be audited to distinguish conditional topological
+proofs from excluded forcing infrastructure and literature-only consistency
+results. The earlier recommendation to assess implementation of major forcing
+packages is withdrawn. The separate p=t prioritization question remains.
+
 ## What needs revisiting
 
 Parallel exclusive ownership and one serial integration have addressed the
