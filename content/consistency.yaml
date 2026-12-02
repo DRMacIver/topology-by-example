@@ -20,3 +20,11 @@
   - {source: friedman-honzik-2008, locator: 'Definition 3.1 and Theorem 3.8'}
   - {source: godel-1940, locator: 'consistency of GCH'}
   note: 'Set $F(\aleph_0)=\aleph_1$ and $F(\kappa)=\max(\kappa^+,\aleph_{\omega+1})$ for every uncountable regular $\kappa$. This preserves CH while making the power set of the continuum have cardinality $\aleph_{\omega+1}$.'
+- axioms:
+  - bounding-number-aleph-one
+  - ~ch
+  references:
+  - source: handbook-set-theoretic-topology
+    locator: Chapter 3 (van Douwen), Theorem 5.1, p. 127
+  note: Take $\kappa=\aleph_1$ and $\lambda=\aleph_2$ to obtain $\mathfrak b=\aleph_1<\mathfrak
+    c=\aleph_2$.

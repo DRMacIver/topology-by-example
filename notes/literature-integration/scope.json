@@ -257,8 +257,15 @@
       "name": "Todorčević's strong S-space A[H]",
       "source_evidence": "*Partition Problems*, Theorems 2.4–2.5, pp. 25–26. Under `𝔟 = ℵ₁`, an uncountable locally countable locally compact space whose every finite power is hereditarily separable and perfectly normal.",
       "selection_notes": "Interest: hereditary properties survive every finite power. Non-Lindelöfness follows from uncountability and local countability. The actual hypothesis is an unbounded family of size ℵ₁, not merely an arbitrary uncountable family. Direct construction.",
-      "status": "pending",
-      "evidence": []
+      "status": "integrated",
+      "evidence": [
+        "notes/unified-execution/batch-8/research.md",
+        "notes/unified-execution/batch-8/publication-independent-review.md",
+        "lean/TopologyByExample/Spaces/TodorcevicStrongS.lean",
+        "lean/TopologyByExample/Theorems/TodorcevicStrongSRealRefinement.lean",
+        "content/spaces/todorcevic-strong-s-space/index.md"
+      ],
+      "progress": "Actual scale and closest-point recursive topology under b=aleph-one, all finite-power hereditary separability/perfect normality, arbitrary aleph-one real-set finer topology, and full 57-property profile integrated. Independent mathematics/source/exposition reviews and the eighth combined finishing gate pass. Two continuum comparisons retain separate CH and consistent non-CH cases."
     },
     {
       "id": "S18",

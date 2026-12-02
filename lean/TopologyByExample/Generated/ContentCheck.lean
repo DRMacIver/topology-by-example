@@ -400,6 +400,8 @@ public import TopologyByExample.Spaces.TangoraProperties
 public import TopologyByExample.Spaces.Telophase
 public import TopologyByExample.Spaces.ThomasCorkscrew
 public import TopologyByExample.Spaces.ThomasPlank
+public import TopologyByExample.Spaces.TodorcevicStrongS
+public import TopologyByExample.Spaces.TodorcevicStrongSResults
 public import TopologyByExample.Spaces.Torus
 public import TopologyByExample.Spaces.TwoLimitLattice
 public import TopologyByExample.Spaces.TwoLimitSequence
@@ -455,6 +457,7 @@ public import TopologyByExample.Theorems.BingMetrization
 public import TopologyByExample.Theorems.BoundedClosedHausdorff
 public import TopologyByExample.Theorems.BoundedMetricExamples
 public import TopologyByExample.Theorems.BoundedMetrics
+public import TopologyByExample.Theorems.BoundingScale
 public import TopologyByExample.Theorems.ButterflyArcs
 public import TopologyByExample.Theorems.ButterflyNonextension
 public import TopologyByExample.Theorems.CHPunctureNonnormal
@@ -580,6 +583,7 @@ public import TopologyByExample.Theorems.DowkerProduct
 public import TopologyByExample.Theorems.EarringArcs
 public import TopologyByExample.Theorems.EllentuckMetacompact
 public import TopologyByExample.Theorems.EllentuckVanDouwen
+public import TopologyByExample.Theorems.EventualBounds
 public import TopologyByExample.Theorems.EverywhereDoubledArcs
 public import TopologyByExample.Theorems.EverywhereDoubledMetacompact
 public import TopologyByExample.Theorems.ExactCardinalityTransfers
@@ -596,6 +600,7 @@ public import TopologyByExample.Theorems.FortSpaces
 public import TopologyByExample.Theorems.FortissimoSpaces
 public import TopologyByExample.Theorems.FrechetProductMetric
 public import TopologyByExample.Theorems.FullNormalCountableParacompact
+public import TopologyByExample.Theorems.FullNormalSeparable
 public import TopologyByExample.Theorems.FullNormality
 public import TopologyByExample.Theorems.FullNormalityTransfers
 public import TopologyByExample.Theorems.GapExtension
@@ -850,6 +855,32 @@ public import TopologyByExample.Theorems.SumLocalArcs
 public import TopologyByExample.Theorems.TangentDiscArcs
 public import TopologyByExample.Theorems.ThinFibreSurjection
 public import TopologyByExample.Theorems.ThomasMetacompact
+public import TopologyByExample.Theorems.TodorcevicStrongSBaireTuples
+public import TopologyByExample.Theorems.TodorcevicStrongSBinaryBasis
+public import TopologyByExample.Theorems.TodorcevicStrongSBinaryMeeting
+public import TopologyByExample.Theorems.TodorcevicStrongSClopenStrips
+public import TopologyByExample.Theorems.TodorcevicStrongSClosestCells
+public import TopologyByExample.Theorems.TodorcevicStrongSClosureStrips
+public import TopologyByExample.Theorems.TodorcevicStrongSCofinalTuples
+public import TopologyByExample.Theorems.TodorcevicStrongSCoherentRestrictions
+public import TopologyByExample.Theorems.TodorcevicStrongSCompactNeighborhoods
+public import TopologyByExample.Theorems.TodorcevicStrongSDenseSubsets
+public import TopologyByExample.Theorems.TodorcevicStrongSEscapePrefixes
+public import TopologyByExample.Theorems.TodorcevicStrongSHereditarySeparability
+public import TopologyByExample.Theorems.TodorcevicStrongSIsolationCells
+public import TopologyByExample.Theorems.TodorcevicStrongSJointEscape
+public import TopologyByExample.Theorems.TodorcevicStrongSMeetingSets
+public import TopologyByExample.Theorems.TodorcevicStrongSOrderedTuples
+public import TopologyByExample.Theorems.TodorcevicStrongSOrdinalCodes
+public import TopologyByExample.Theorems.TodorcevicStrongSPerfectNormality
+public import TopologyByExample.Theorems.TodorcevicStrongSRealRefinement
+public import TopologyByExample.Theorems.TodorcevicStrongSRecursiveNeighborhoods
+public import TopologyByExample.Theorems.TodorcevicStrongSRecursiveTopology
+public import TopologyByExample.Theorems.TodorcevicStrongSScaleMeeting
+public import TopologyByExample.Theorems.TodorcevicStrongSSigmaClopen
+public import TopologyByExample.Theorems.TodorcevicStrongSSigmaClopenProducts
+public import TopologyByExample.Theorems.TodorcevicStrongSStructuralFacts
+public import TopologyByExample.Theorems.TodorcevicStrongSUniformThinning
 public import TopologyByExample.Theorems.TowerCardinalityCases
 public import TopologyByExample.Theorems.Towers
 public import TopologyByExample.Theorems.TwinPoints
@@ -1621,6 +1652,9 @@ example := @zeroDimensionalSpace_iff_isTopologicalBasis_isClopen
 
 /-! ## Axioms beyond ZFC: each statement is a `Prop` (consistency is not formalised) -/
 
+-- bounding-number-aleph-one
+example : Prop :=
+    TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1
 -- ch
 example : Prop :=
     Cardinal.continuum.{0} = Cardinal.aleph 1
@@ -2566,6 +2600,8 @@ noncomputable example : TopologicalSpace TopologyByExample.ThomasPlank := inferI
 noncomputable example : TopologicalSpace ((unitInterval ⊕ unitInterval) ⊕ unitInterval) := inferInstance
 -- three-real-lines
 noncomputable example : TopologicalSpace ((ℝ ⊕ ℝ) ⊕ ℝ) := inferInstance
+-- todorcevic-strong-s-space
+noncomputable example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace TopologyByExample.TodorcevicStrongSSpace := inferInstance
 -- topologists-sine-curve
 noncomputable example : TopologicalSpace TopologyByExample.TopologistsSineCurve := inferInstance
 -- torus
@@ -5221,6 +5257,9 @@ assert_standard_axioms TopologyByExample.omegaBounded_of_countable_bddAbove
 -- bounded-countable-sets-sequentially-compact-order: A first countable space with a linear order whose closed intervals are compact and whose countable sets are bounded is sequentially compact
 noncomputable example := @TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
 assert_standard_axioms TopologyByExample.seqCompactSpace_of_countable_bddAbove_bddBelow
+-- bounding-number-bounds: Bounds for the bounding number
+noncomputable example := @TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_bounds
 -- butterfly-extension-obstruction: Butterfly wings obstruct extension from a dense image
 noncomputable example := @TopologyByExample.exists_nonextension_of_butterfly
 assert_standard_axioms TopologyByExample.exists_nonextension_of_butterfly
@@ -5251,6 +5290,9 @@ assert_standard_axioms TopologyByExample.CardinalFunctions.two_power_le_cardinal
 -- ch-closed-p-point-copy: A closed remainder copy making a prescribed point a P-point
 noncomputable example := @TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
 assert_standard_axioms TopologyByExample.StoneCechRemainder.exists_closed_pPoint_copy
+-- ch-implies-bounding-number-aleph-one: The continuum hypothesis implies $\mathfrak b=\aleph_1$
+noncomputable example := @TopologyByExample.TodorcevicStrongS.boundingNumber_eq_aleph_one_of_ch
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.boundingNumber_eq_aleph_one_of_ch
 -- ch-implies-tower-number-aleph-one: The continuum hypothesis implies $\mathfrak{t} = \aleph_1$
 noncomputable example := @TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
 assert_standard_axioms TopologyByExample.towerNumber_eq_aleph_one_of_continuum_eq
@@ -8156,6 +8198,10 @@ assert_standard_axioms TopologyByExample.UltrafilterProperties.isSelective_iff_f
 -- selective-ultrafilter-p-point: Selective ultrafilters are P-points of the remainder
 noncomputable example := @TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
 assert_standard_axioms TopologyByExample.UltrafilterProperties.IsSelective.isPPoint
+-- separable-fully-t4-implies-lindelof: Separable fully T₄ spaces are Lindelöf
+example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] [TopologyByExample.FullyT4Space X] :
+    LindelofSpace X :=
+    TopologyByExample.lindelofSpace_of_separableSpace_of_fullyT4Space
 -- separable-implies-countable-chain-condition: Separable spaces satisfy the countable chain condition
 example (X : Type u) [TopologicalSpace X] [TopologicalSpace.SeparableSpace X] :
     ∀ S : Set (Set X), (∀ s ∈ S, IsOpen s ∧ s.Nonempty) → S.PairwiseDisjoint id → S.Countable :=
@@ -8286,6 +8332,9 @@ assert_standard_axioms TopologyByExample.ZeroSets.ZUltrafilter.existsUnique_exte
 -- strictly-increasing-continuous-embedding: A continuous strictly increasing map between linearly ordered spaces is an embedding
 noncomputable example := @TopologyByExample.isInducing_of_strictMono_of_continuous
 assert_standard_axioms TopologyByExample.isInducing_of_strictMono_of_continuous
+-- strong-s-refinement-of-real-sets: A strong S-space refinement of every aleph-one real set
+noncomputable example := @TopologyByExample.TodorcevicStrongS.exists_strong_refinement_real
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.exists_strong_refinement_real
 -- strongly-connected-completely-regular-implies-indiscrete: Strongly connected completely regular spaces are indiscrete
 example (X : Type u) [TopologicalSpace X] [TopologyByExample.StronglyConnectedSpace X] [CompletelyRegularSpace X] :
     IndiscreteTopology X :=
@@ -16195,6 +16244,48 @@ example : TotallySeparatedSpace TopologyByExample.ThomasPlank :=
 -- thomas-plank: weakly-locally-compact = true
 example : WeaklyLocallyCompactSpace TopologyByExample.ThomasPlank :=
     TopologyByExample.ThomasPlank.weaklyLocallyCompactSpace
+-- todorcevic-strong-s-space: countable-extent = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ∀ s : Set TopologyByExample.TodorcevicStrongSSpace, ¬ s.Countable → ∃ x, AccPt x (𝓟 s) :=
+    TopologyByExample.TodorcevicStrongSSpace.countableExtent required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: countable = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(Countable TopologyByExample.TodorcevicStrongSSpace) :=
+    TopologyByExample.TodorcevicStrongSSpace.not_countable
+-- todorcevic-strong-s-space: first-countable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : FirstCountableTopology TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.firstCountableTopology
+-- todorcevic-strong-s-space: fully-t4 = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.FullyT4Space TopologyByExample.TodorcevicStrongSSpace) :=
+    TopologyByExample.TodorcevicStrongSSpace.not_fullyT4Space required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: lindelof = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(LindelofSpace TopologyByExample.TodorcevicStrongSSpace) :=
+    TopologyByExample.TodorcevicStrongSSpace.not_lindelofSpace
+-- todorcevic-strong-s-space: locally-compact = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : LocallyCompactSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.locallyCompactSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: perfectly-normal = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : PerfectlyNormalSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.perfectlyNormalSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: pseudocompact = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ¬(TopologyByExample.PseudocompactSpace TopologyByExample.TodorcevicStrongSSpace) :=
+    TopologyByExample.TodorcevicStrongSSpace.not_pseudocompactSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: scattered = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.ScatteredSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.scatteredSpace
+-- todorcevic-strong-s-space: separable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologicalSpace.SeparableSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.separableSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: submetrizable = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : TopologyByExample.SubmetrizableSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.submetrizableSpace required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: t2 = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : T2Space TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.t2Space required_pos_bounding_2d_number_2d_aleph_2d_one
+-- todorcevic-strong-s-space: weakly-locally-compact = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : WeaklyLocallyCompactSpace TopologyByExample.TodorcevicStrongSSpace :=
+    by let := TopologyByExample.TodorcevicStrongSSpace.locallyCompactSpace required_pos_bounding_2d_number_2d_aleph_2d_one; infer_instance
+-- todorcevic-strong-s-space: zero-dimensional = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : ZeroDimensionalSpace TopologyByExample.TodorcevicStrongSSpace :=
+    TopologyByExample.TodorcevicStrongSSpace.zeroDimensionalSpace required_pos_bounding_2d_number_2d_aleph_2d_one
 -- topologists-sine-curve: completely-metrizable = true
 example : TopologicalSpace.IsCompletelyMetrizableSpace TopologyByExample.TopologistsSineCurve :=
     TopologyByExample.TopologistsSineCurve.isCompletelyMetrizableSpace
@@ -16939,6 +17030,18 @@ example : (Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum) → (Cardin
 -- Case 2 of rudin-realcompactification/cardinality-c: ~continuum-at-least-aleph-omega → cardinality-c = false
 example : (¬(Cardinal.aleph.{0} Ordinal.omega0 ≤ Cardinal.continuum)) → (¬(Cardinal.mk TopologyByExample.RudinRealcompactification.Space = Cardinal.continuum)) :=
     TopologyByExample.RudinRealcompactification.not_cardinalityContinuum_of_not_alephOmega_le
+-- Case 1 of todorcevic-strong-s-space/cardinality-c: ch → cardinality-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
+-- Case 2 of todorcevic-strong-s-space/cardinality-c: ~ch → cardinality-c = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace = Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_continuum_of_not_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
+-- Case 1 of todorcevic-strong-s-space/cardinality-less-than-c: ch → cardinality-less-than-c = false
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (¬(Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum)) :=
+    TopologyByExample.OrdinalCardinalities.not_less_of_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
+-- Case 2 of todorcevic-strong-s-space/cardinality-less-than-c: ~ch → cardinality-less-than-c = true
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : (¬(Cardinal.continuum.{0} = Cardinal.aleph 1)) → (Cardinal.mk TopologyByExample.TodorcevicStrongSSpace < Cardinal.continuum) :=
+    TopologyByExample.OrdinalCardinalities.less_of_not_ch TopologyByExample.TodorcevicStrongSSpace.cardinality
 -- Case 1 of tychonoff-corkscrew/cardinality-c: ch → cardinality-c = true
 example : (Cardinal.continuum.{0} = Cardinal.aleph 1) → (Cardinal.mk TopologyByExample.TychonoffCorkscrew.Space = Cardinal.continuum) :=
     TopologyByExample.OrdinalCardinalities.continuum_of_ch TopologyByExample.TychonoffCorkscrew.cardinality
@@ -18427,6 +18530,33 @@ assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.interiorHomeomor
 -- Result three-real-lines/interior-closure: The interior of the closure gives the same three-real-line sum
 noncomputable example := @TopologyByExample.FiniteRealIntervalSums.interiorClosureHomeomorph
 assert_standard_axioms TopologyByExample.FiniteRealIntervalSums.interiorClosureHomeomorph
+-- Result todorcevic-strong-s-space/unbounded-scale: An unbounded increasing scale
+noncomputable example := @TopologyByExample.TodorcevicStrongS.chosenScale_spec
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.chosenScale_spec
+-- Result todorcevic-strong-s-space/ordinal-codes: Injective ordinal codes with countable levels
+noncomputable example := @TopologyByExample.TodorcevicStrongS.ordinalCode_properties
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.ordinalCode_properties
+-- Result todorcevic-strong-s-space/compact-clopen-basis: Countable compact clopen neighbourhood bases
+noncomputable example := @TopologyByExample.TodorcevicStrongS.compact_clopen_basis
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.compact_clopen_basis
+-- Result todorcevic-strong-s-space/local-countability: Countable open neighbourhoods
+noncomputable example := @TopologyByExample.TodorcevicStrongSSpace.exists_countable_open_nhds
+assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.exists_countable_open_nhds
+-- Result todorcevic-strong-s-space/cardinality: Cardinality
+noncomputable example := @TopologyByExample.TodorcevicStrongSSpace.cardinality
+assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.cardinality
+-- Result todorcevic-strong-s-space/cofinal-meeting: Cofinal tuples meet the defining sets
+noncomputable example := @TopologyByExample.TodorcevicStrongS.exists_meeting_of_cofinal_closure
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.exists_meeting_of_cofinal_closure
+-- Result todorcevic-strong-s-space/closure-strips: Comparing the two finite-power closures
+noncomputable example := @TopologyByExample.TodorcevicStrongS.Space.closure_difference_bounded_strips
+assert_standard_axioms TopologyByExample.TodorcevicStrongS.Space.closure_difference_bounded_strips
+-- Result todorcevic-strong-s-space/finite-power-hereditary-separability: Hereditary separability of every finite power
+noncomputable example := @TopologyByExample.TodorcevicStrongSSpace.separableSpace_finite_power_subtype
+assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.separableSpace_finite_power_subtype
+-- Result todorcevic-strong-s-space/finite-power-perfect-normality: Perfect normality of every finite power
+noncomputable example := @TopologyByExample.TodorcevicStrongSSpace.perfectlyNormalSpace_finite_power
+assert_standard_axioms TopologyByExample.TodorcevicStrongSSpace.perfectlyNormalSpace_finite_power
 -- Result topologists-sine-curve/path-components: The path components are the graph and the origin
 noncomputable example := @TopologyByExample.TopologistsSineCurve.joined_iff
 assert_standard_axioms TopologyByExample.TopologistsSineCurve.joined_iff
@@ -19197,6 +19327,12 @@ example : Nontrivial TopologyByExample.ThomasCorkscrew.Space :=
     inferInstance
 -- Condition nonempty of thomas-plank
 example : Nonempty TopologyByExample.ThomasPlank :=
+    inferInstance
+-- Condition nonempty of todorcevic-strong-s-space
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nonempty TopologyByExample.TodorcevicStrongSSpace :=
+    inferInstance
+-- Condition nontrivial of todorcevic-strong-s-space
+example (required_pos_bounding_2d_number_2d_aleph_2d_one : TopologyByExample.CardinalCharacteristics.boundingNumber = Cardinal.aleph 1) : Nontrivial TopologyByExample.TodorcevicStrongSSpace :=
     inferInstance
 -- Condition nonempty of topologists-sine-curve
 example : Nonempty TopologyByExample.TopologistsSineCurve :=

@@ -271,12 +271,12 @@ main cells, with the same sixteen researched questions. No new axiom is added.
 Van Douwen's 28-property pattern is already witnessed and the ten new theorem
 records add no deduction clauses; no redundant study-certificate compile is run.
 
-The coordinator now owns D2: S17's actual strong S-space A[H], including the
-source's arbitrary real-set refinement and every finite-power hereditary
-separability/perfect-normality conclusion. Root owns D2-prefixed Wip modules,
-`staging/theory/d2/` and its ignored notebook. Reuse the canonical coherent
-ordinal sequence and the new order-refinement API. G2 exclusively owns b/d/s
-and the unbounded omega-one-family/scale bridges; D2 uses those interfaces.
+[Batch 8](../notes/unified-execution/batch-8/research.md) has integrated S17's
+actual strong S-space, its finite-power hereditary properties and arbitrary
+real-set refinement. Independent mathematics/source/prose reviews pass;
+the combined finishing gate passes. Shared eventual-bound and scale
+modules are canonical, and active G2 clients have been remapped. No duplicate
+cardinal-characteristic construction is started.
 S12's rigidity prerequisites remain coordinated with G2/T24, without a second
 independent construction queue.
 
@@ -303,7 +303,7 @@ assigns every S identifier and specifies what has actually been credited.
 | S14 | Complete dense Suslin line with explicit existence assumption and endpoint convention | D; G supplies required interfaces |
 | S15 | CH Filippov compactum, exact resolved-point construction | D; G supplies required interfaces |
 | S16 | Diamond Fedorchuk compact S-space without nontrivial convergent sequences | D; G supplies required interfaces |
-| S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties and arbitrary real-set refinement | Root D2; canonical T21, G2 cardinal interfaces |
+| S17 | Strong S-space A[H] from an actual unbounded family of size aleph one, all stated finite-power properties and arbitrary real-set refinement | Integrated; independent reviews pass, eighth-batch gate passed |
 | S18 | First-countable locally compact Dowker construction from a Souslin tree | C3; G supplies axioms |
 | S19 | Nyikos hereditarily separable locally countable Dowker construction under diamond | C3; G supplies axioms |
 | S20 | Ordinary Erdős carrier, full profile and dimension one integrated | Complete |

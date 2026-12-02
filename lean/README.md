@@ -1601,3 +1601,18 @@ closed-subbasis space, prove compactness, the Fréchet property, unique sequenti
 limits and the full property profile. `Spaces/VaughanLocalCountability.lean`
 enriches the existing Vaughan construction with countability of bounded-rank
 parts and compact countable open neighbourhoods.
+
+
+### Todorčević's strong S-space
+
+`Theorems/EventualBounds.lean` and `BoundingScale.lean` provide the shared
+bounding-number and actual increasing unbounded-scale interfaces.
+The `Theorems/TodorcevicStrongS*` modules construct coherent ordinal codes,
+meeting relations, the recursive compact clopen neighborhoods and their
+finite-power hereditary-separability and perfect-normality proofs.
+`TodorcevicStrongSRealRefinement.lean` constructs a genuinely finer topology
+on an arbitrary real subset of cardinality aleph one under the same hypothesis.
+`Spaces/TodorcevicStrongS.lean` selects the actual space under b=aleph one;
+`TodorcevicStrongSResults.lean` packages its published construction results.
+`Theorems/FullNormalSeparable.lean` proves the shared implication from
+separability and full normality to Lindelöfness without separation assumptions.

@@ -33,9 +33,15 @@
   <h2 id="rel-h">Relations to other axioms</h2>
   <ul>
   {% for t in uses.relations %}<li>{{ site.link("theorem", t, root) }}</li>{% endfor %}
-  {% for r in uses.consistency %}<li>Jointly consistent with ZFC: {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.note %} ({{ site.renderer.inline(r.note, "consistency note") }}){% endif %}{% for ref in site.references(r) %}; {{ site.reference_html(ref) }}{% endfor %}</li>{% endfor %}
+  {% for r in uses.consistency %}<li>Jointly consistent with ZFC: {% for x in r.axioms %}{{ site.axiom_literal_html(x, root) }}{% if not loop.last %}, {% endif %}{% endfor %}{% if r.note %} ({{ site.renderer.inline(r.note, "consistency note") }}){% endif %}</li>{% endfor %}
   </ul>
 </section>
 {% endif %}
 {{ m.references(a) }}
+{% if uses.consistency %}
+<section class="references" aria-labelledby="consistency-refs-h">
+  <h2 id="consistency-refs-h">References for joint consistency</h2>
+  <ul>{% for r in uses.consistency %}{% for ref in site.references(r) %}<li>{{ site.reference_html(ref) }}</li>{% endfor %}{% endfor %}</ul>
+</section>
+{% endif %}
 {% endblock %}

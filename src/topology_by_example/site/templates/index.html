@@ -15,7 +15,7 @@
     <li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.space_pages }}</strong> page{{ "s" if n.space_pages != 1 }} of spaces</a></li>
     {% else %}<li><a href="{{ root }}{{ site.page_path('space') }}"><strong>{{ n.spaces }}</strong> space{{ "s" if n.spaces != 1 }}</a></li>{% endif %}
     <li><a href="{{ root }}{{ site.page_path('property') }}"><strong>{{ n.main_properties }}</strong> main propert{{ "ies" if n.main_properties != 1 else "y" }}{% if n.supporting_properties %} and {{ n.supporting_properties }} supporting{% endif %}</a></li>
-    <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ n.theorems }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
+    <li><a href="{{ root }}{{ site.page_path('theorem') }}"><strong>{{ "{:,}".format(n.theorems) }}</strong> theorem{{ "s" if n.theorems != 1 }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('slice') }}"><strong>{{ n.studies }}</strong> stud{{ "ies" if n.studies != 1 else "y" }}</a></li>
     <li><a href="{{ root }}{{ site.page_path('problem') }}"><strong>{{ n.open_problems }}</strong> open problem{{ "s" if n.open_problems != 1 }}</a></li>
   </ul>

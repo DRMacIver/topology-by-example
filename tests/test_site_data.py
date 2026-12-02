@@ -787,7 +787,7 @@ def test_front_page_and_navigation(built, content):
     assert f"<strong>{n['space_pages']}</strong> pages of spaces" in html
     assert (f"<strong>{n['main_properties']}</strong> main properties and {n['supporting_properties']} supporting"
             in html)
-    assert f"<strong>{len(built.site.c.theorems)}</strong> theorems" in html
+    assert f"<strong>{len(built.site.c.theorems):,}</strong> theorems" in html
     nav = re.search(r'<nav id="site-nav".*?</nav>', html, re.S).group(0)
     for sid in built.site.front_studies:
         assert f'href="studies/{sid}.html"' in nav
