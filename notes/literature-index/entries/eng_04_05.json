@@ -2154,27 +2154,26 @@
       ],
       "kind": "implication",
       "title": "Pseudocompact countably paracompact spaces",
-      "statement": "Under the source pseudocompactness convention, countably paracompact pseudocompact Hausdorff spaces are countably compact.",
+      "statement": "Every countably paracompact pseudocompact Tychonoff space is countably compact.",
       "properties": [],
       "requires": [
+        "P000006",
         "P000022",
-        "P000032",
-        "P000003"
+        "P000032"
       ],
       "ensures": [
         "P000019"
       ],
       "assumptions": [],
-      "conditions": [
-        "Source pseudocompactness discussion is in §3.10."
-      ],
-      "mapping": "partial",
-      "mapping_notes": "See statement and listed conditions.",
+      "conditions": [],
+      "mapping": "complete",
+      "mapping_notes": "The Tychonoff hypothesis in 3.10.22 is explicit; Hausdorffness alone does not supply the source pseudocompactness convention.",
       "source_treatment": "proved",
       "primary_references": [],
       "evidence": "text-checked",
       "evidence_notes": "",
-      "review": "unreviewed"
+      "review": "corrected",
+      "review_notes": "Follow-up source audit, 2 December 2026: §5.2 refers back to 3.10.22. The indexed Hausdorff premise was too weak for unbundled pseudocompactness; use Tychonoffness as in that theorem."
     },
     {
       "id": "eng_04_05-5-2-opening-73",
@@ -2248,7 +2247,7 @@
       ],
       "kind": "implication",
       "title": "Decreasing closed-set criterion",
-      "statement": "For a Hausdorff space, countable paracompactness is equivalent to enlarging each decreasing sequence of closed sets with empty intersection to a sequence of open supersets with empty intersection.",
+      "statement": "For a Hausdorff space, countable paracompactness is equivalent to enlarging each decreasing sequence of closed sets with empty intersection to a sequence of open supersets whose closures have empty intersection.",
       "properties": [],
       "requires": [
         "P000003"
@@ -2258,15 +2257,16 @@
       ],
       "assumptions": [],
       "conditions": [
-        "Closed decreasing sequence enlargement condition."
+        "Every decreasing sequence of closed sets with empty intersection has open supersets whose closures have empty intersection."
       ],
       "mapping": "partial",
       "mapping_notes": "See statement and listed conditions.",
       "source_treatment": "proved",
       "primary_references": [],
-      "evidence": "text-checked",
+      "evidence": "image-checked",
       "evidence_notes": "",
-      "review": "unreviewed"
+      "review": "corrected",
+      "review_notes": "Follow-up source audit, 2 December 2026: Theorem 5.2.1 uses closures of the open supersets. Empty intersection of the open sets alone is the countable metacompactness criterion."
     },
     {
       "id": "eng_04_05-5-2-5",

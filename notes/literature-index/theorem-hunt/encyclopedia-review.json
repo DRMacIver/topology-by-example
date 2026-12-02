@@ -1,0 +1,3069 @@
+{
+  "reviews": [
+    {
+      "id": "enc_h-division-ring-dichotomy",
+      "disposition": "out-of-scope",
+      "reason": "The space must admit a compatible division-ring multiplication; the topological group property alone only supplies addition.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-ring-t0-tychonoff",
+      "disposition": "out-of-scope",
+      "reason": "A compatible topological ring structure, not merely a T0 topology or a compatible group, is required.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-cleave-pseudo",
+      "disposition": "translated",
+      "reason": "A weaker separable metric topology gives cleavability, so pseudocompactness plus P166 suffices. Pseudocompactness is read in the Tychonoff setting.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_h-field-pseudocompact-met",
+      "disposition": "out-of-scope",
+      "reason": "An embedding into a Hausdorff topological field is extra structure even when the subspace is already pseudocompact and Tychonoff.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-k-1-weak-normal-para",
+      "disposition": "construction-use",
+      "reason": "The weak topology on a Banach space is essential. If using this construction, independently establish Lindelöfness or its failure and whether the resulting connectivity signature gives a row.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-eb-pseudo-subspace",
+      "disposition": "out-of-scope",
+      "reason": "An embedding into Cp(X) with X countably compact Tychonoff is required; an arbitrary pseudocompact subspace of a Tychonoff space does not qualify.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-ed-maximal",
+      "disposition": "out-of-scope",
+      "reason": "Maximality among crowded topologies is extra and not implied by the absence of isolated points or by regularity.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-14-howes",
+      "disposition": "translated",
+      "reason": "Linearly Lindelöf is unmapped, but locally compact is not a substitute. The reverse regular Hausdorff Lindelöf direction follows without linear Lindelöfness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-cp-cpt-normal-lindelof",
+      "disposition": "out-of-scope",
+      "reason": "The normal space must be an entire Cp(X) over a compact Hausdorff domain; the normality implication does not hold for arbitrary spaces.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-perfect-normal-all-p",
+      "disposition": "out-of-scope",
+      "reason": "The hereditary generalized-metric p-space condition is not P147 and is not implied by perfect normality.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-base-countable-order",
+      "disposition": "translated",
+      "reason": "The forward implication to submetacompactness needs no base-of-countable-order premise; the reverse still needs it.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_h-compact-g-manifold-embed",
+      "disposition": "out-of-scope",
+      "reason": "A smooth compact manifold and smooth compact Lie group action are essential; neither topological local Euclideanness nor compactness supplies the smooth equivariant structure.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-cp-extent-lindelof",
+      "disposition": "out-of-scope",
+      "reason": "Countable extent only yields this conclusion for a subspace of the indicated pointwise function space over a compact Hausdorff domain.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-cleave-cech",
+      "disposition": "translated",
+      "reason": "A coarser separable metric topology is sufficient for cleavability. Retain paracompactness and Čech-completeness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-cleave-compression",
+      "disposition": "translated",
+      "reason": "The cleavability side is unmapped. The p. 54 shorthand needs a separation hypothesis: the Tychonoff Lindelöf Gδ-diagonal direction follows by a direct continuous-function argument. Hausdorff alone is insufficient, as the connected countable Bing examples show.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-cleave-lots",
+      "disposition": "out-of-scope",
+      "reason": "Cleavability by continuous maps to LOTS is not implied by the space being a continuum.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-cleave-scattered",
+      "disposition": "translated",
+      "reason": "Under Lindelöfness cleavability is equivalent to P166, so the scattered theorem gives a usable countability bound. The reverse direction has the same conventions.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-cleave-tight",
+      "disposition": "out-of-scope",
+      "reason": "Maps cleaving every subset from its complement with countably tight targets are required; point separation by functions does not suffice.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-conjugate-sequential",
+      "disposition": "out-of-scope",
+      "reason": "The conjugate topology of the compatible quasi-metric, not the given topology, must be sequentially compact.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-conjugate-uniform",
+      "disposition": "out-of-scope",
+      "reason": "Compactness and R0 concern a conjugate topology for a given quasi-uniformity; they cannot be read off the original space.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-extremal-preopen",
+      "disposition": "out-of-scope",
+      "reason": "The regular-closed/preopen formulation is another expression of extremal disconnectedness; no second predicate in the vocabulary captures it.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-g-metrizability",
+      "disposition": "out-of-scope",
+      "reason": "The opposite direction targets existence of a σ-locally finite weak base; P54 concerns actual open bases and cannot replace it.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-hedgehog-extension",
+      "disposition": "out-of-scope",
+      "reason": "Every continuous map on a closed subset into every metric hedgehog must extend; this condition is not Tietze extension for a single interval.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-metric-countable-18",
+      "disposition": "translated",
+      "reason": "Metrizability is the missing premise in both directions of the Lindelöf/second-countable equivalence.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-metric-countable-197",
+      "disposition": "translated",
+      "reason": "Metrizability is the missing premise in both directions for countable spread and second countability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-metric-countable-26",
+      "disposition": "translated",
+      "reason": "Metrizability is the missing premise in both directions for separability and second countability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-metric-countable-29",
+      "disposition": "translated",
+      "reason": "Metrizability is the missing premise in both directions for ccc and second countability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-peano",
+      "disposition": "redundant",
+      "reason": "The nonempty continuous-image-of-interval side is unmapped. Its study consequence, arc connectedness of locally connected metrizable continua, is already canonical.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-point-countable-cc",
+      "disposition": "out-of-scope",
+      "reason": "Point-countable base is unpinned and cannot be inferred from first countability.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-point-countable-locsep",
+      "disposition": "out-of-scope",
+      "reason": "Both local separability and a point-countable base are required; plain separability need not provide the base.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-relative-lindelof",
+      "disposition": "out-of-scope",
+      "reason": "The relative covering property in every Tychonoff closed embedding is stronger data than countable paracompactness of the space.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-relative-moore-normal",
+      "disposition": "out-of-scope",
+      "reason": "Relative normality in every regular ambient space is not ordinary normality or hereditary normality.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-relative-urysohn",
+      "disposition": "out-of-scope",
+      "reason": "The ambient embedding and ambient open-cover condition matter; this is not compactness of an arbitrary Urysohn space.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-s-closed-criteria",
+      "disposition": "out-of-scope",
+      "reason": "The semi-open covering predicates are outside the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-strong-para-star-count",
+      "disposition": "out-of-scope",
+      "reason": "Star-countable open refinements characterize the mapped conclusion but their existence is not a separate pinned property.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_ab-thron-maximal",
+      "disposition": "out-of-scope",
+      "reason": "Minimality and maximality in the poset of topologies on the same set are not ordinary predicates in the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-baire-local-to-global",
+      "disposition": "redundant",
+      "reason": "The second formulation is Baireness by the dense-open/nowhere-dense duality; no new signed input.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-celllike-plane",
+      "disposition": "out-of-scope",
+      "reason": "The plane complement, and not the continuum's internal connectedness, is the extra condition.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-compact-ar-fpp",
+      "disposition": "out-of-scope",
+      "reason": "Absolute retract in the compact metrizable category is the essential extra condition.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-cp-eb-subspace",
+      "disposition": "out-of-scope",
+      "reason": "Representability as a compact subspace of Cp over a compact Hausdorff domain is the unmapped side; compact Hausdorff does not imply Eberlein.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-cp-fu-k",
+      "disposition": "out-of-scope",
+      "reason": "A compact-domain Cp embedding is needed to infer Fréchet–Urysohn from being a k-space.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-cp-para-lindelof",
+      "disposition": "out-of-scope",
+      "reason": "The entire Cp construction on a Tychonoff domain is required; paracompactness does not ordinarily imply Lindelöfness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-cwn-pembedded",
+      "disposition": "out-of-scope",
+      "reason": "Arbitrary pseudometric extension from every closed subspace is the extra condition; Tietze extension does not imply it.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-eb-cozero",
+      "disposition": "out-of-scope",
+      "reason": "The countably many point-finite separating cozero families must be exhibited and have no equivalent pinned property here.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-eb-diagonal",
+      "disposition": "translated",
+      "reason": "The proof is stated for all compact Hausdorff spaces, so Eberlein compactness of the surrounding article is not an extra premise.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-extensor-dimension-threshold",
+      "disposition": "out-of-scope",
+      "reason": "The dimension bound must be finite and positive, and AE(n) is an additional extension property of the target.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-extensor-fd-metric",
+      "disposition": "out-of-scope",
+      "reason": "Finite covering dimension and absolute extension for compact Hausdorff domains are both required.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-extensor-normal",
+      "disposition": "out-of-scope",
+      "reason": "Universal closed-subspace-to-interval extension is unmapped; use the actual extension problem if aiming to prove a witness normal.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-michael-selection-para",
+      "disposition": "out-of-scope",
+      "reason": "Selection of nonempty closed convex values in every Banach target is an unpinned condition and cannot be inferred from any generic local connectivity premise.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-multimap-cwn",
+      "disposition": "out-of-scope",
+      "reason": "The universal convex-valued lower-semicontinuous selection property in Banach targets is unpinned.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-multimap-normal",
+      "disposition": "out-of-scope",
+      "reason": "The universal selection condition in all separable Banach targets is extra; normality with no such premise is already a study coordinate.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-multimap-perfect-normal",
+      "disposition": "source-uncertain",
+      "reason": "D(Y) is not specified in the article and the separable-Banach selection condition cannot be safely replaced with the compact-value version.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-nobeling-universal",
+      "disposition": "translated",
+      "reason": "Use the proven finite covering dimension of separable metrizable zero-dimensional spaces to obtain the Euclidean embedding; arbitrary separable metrizable spaces need the dimension bound.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_c-rn-corson-eb",
+      "disposition": "out-of-scope",
+      "reason": "Quasi Radon–Nikodým compactness is an extra hypothesis on the Corson compactum, with no matching property ID.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rn-seq-compact",
+      "disposition": "out-of-scope",
+      "reason": "Fragmentability or Radon–Nikodým compactness is required beyond compact Hausdorffness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rosenthal-card",
+      "disposition": "out-of-scope",
+      "reason": "The Rosenthal representation hypothesis, a compact subset of Baire-class-one functions with pointwise convergence, is unpinned.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rosenthal-ccc-separable",
+      "disposition": "out-of-scope",
+      "reason": "The Rosenthal representation is needed in addition to ccc.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rosenthal-fu",
+      "disposition": "out-of-scope",
+      "reason": "Fréchet–Urysohn does not follow from compactness; Rosenthal compactness is the indispensable unmapped premise.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rosenthal-noncorson",
+      "disposition": "out-of-scope",
+      "reason": "The split interval is a known example; no conclusion about arbitrary separable nonmetrizable compacta follows without the Rosenthal condition.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-rosenthal-premetric-perfection",
+      "disposition": "out-of-scope",
+      "reason": "The separable Rosenthal condition and at-most-two-to-one metrizable compact quotient are both essential to this formulation.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-selection-complete",
+      "disposition": "out-of-scope",
+      "reason": "The selection principle over every paracompact zero-dimensional domain is extra data and has no signed ID.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-stone-weierstrass-compactness",
+      "disposition": "out-of-scope",
+      "reason": "Uniform density for every point-separating real function subring is the unmapped characterization.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_c-tietze-normal",
+      "disposition": "out-of-scope",
+      "reason": "Extension of all continuous real functions on all closed subspaces can check a construction's normality but has no signed ID.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-11-dyadic-metric",
+      "disposition": "out-of-scope",
+      "reason": "Dyadicity requires a continuous image of a Cantor cube; it cannot be inferred from first-countable compact Hausdorffness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-4-almost-radial",
+      "disposition": "out-of-scope",
+      "reason": "The additional almost radial property is unpinned and must not be replaced by plain pseudoradiality.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-8-linearly-lindelof",
+      "disposition": "out-of-scope",
+      "reason": "A linearly Lindelöf cover property is extra, weaker than Lindelöfness but not implied by first countability.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-9-discrete",
+      "disposition": "translated",
+      "reason": "For discrete spaces, realcompactness means Ulam nonmeasurability. P164 is equivalent by the standard fact that the least uncountable Ulam measurable cardinal is measurable.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-aleph-network",
+      "disposition": "translated",
+      "reason": "Use article-wide regular Hausdorff convention. Network and aleph-space predicates are pinned separately as equivalent in that setting.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-baire-closed-rationals",
+      "disposition": "out-of-scope",
+      "reason": "The hereditarily Baire and no-closed-rationals conditions are both unpinned; Baireness of the ambient space alone is insufficient.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-bing-base",
+      "disposition": "out-of-scope",
+      "reason": "The converse uses a σ-discrete base, not the σ-locally finite base of the separate Nagata–Smirnov theorem; metric spaces provide this base automatically.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-bing-cwn",
+      "disposition": "translated",
+      "reason": "The T1 reverse direction and metric forward direction are fully signed.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-compact-deleted-square",
+      "disposition": "out-of-scope",
+      "reason": "Paracompactness of the space's deleted square is an extra subspace condition, not paracompactness of the original space.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-compact-point-countable",
+      "disposition": "out-of-scope",
+      "reason": "Point-countable base is required beyond compact Hausdorffness, even where first countability holds.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-compact-uniform",
+      "disposition": "out-of-scope",
+      "reason": "Completeness and total boundedness refer to a specified compatible uniformity, not just to the underlying topology.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-complete-cech",
+      "disposition": "translated",
+      "reason": "Metrizability is needed for the Čech-complete reverse direction; complete metrizability already supplies it in the forward direction.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-countably-compact-small-subspaces",
+      "disposition": "out-of-scope",
+      "reason": "The condition is on all subspaces of cardinality at most ℵ1; existence of some small metrizable subspace is insufficient.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-countablycompact-pointcountable",
+      "disposition": "out-of-scope",
+      "reason": "A point-countable base is the additional hypothesis, which is stronger than first countability here.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-cwn-submetacompact",
+      "disposition": "translated",
+      "reason": "Regular T1 supplies the source-wide separation convention for collectionwise normality and submetacompactness implying paracompactness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-ef-normal",
+      "disposition": "out-of-scope",
+      "reason": "Equality of the fine Lodato and fine Efremovič proximities is unpinned; merely admitting a proximity is insufficient.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-fine-metric-compact-derived",
+      "disposition": "out-of-scope",
+      "reason": "The compactness assertion concerns the derived subspace of non-isolated points, and the opposite assertion quantifies over compatible metrics and all real-valued continuous functions.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-kappa-metrizable-cw",
+      "disposition": "out-of-scope",
+      "reason": "Shchepin κ-metrizability is separate from CW structure and ordinary local metrizability.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-kappa-metrizable-stratifiable",
+      "disposition": "out-of-scope",
+      "reason": "Both stratifiability and κ-metrizability are additional, unmapped structural hypotheses.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-linearly-stratifiable-paracompact",
+      "disposition": "out-of-scope",
+      "reason": "The article's linear stratification is a specific structure, not linear orderability.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-localcompact-pointcountable",
+      "disposition": "out-of-scope",
+      "reason": "Point-countable base is required in addition to local compactness and Hausdorffness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-lodato-r0",
+      "disposition": "out-of-scope",
+      "reason": "Nonemptiness maps as ~P137, but the opposite side still requires a compatible Lodato proximity and has no signed ID.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-metric-separable-lindelof",
+      "disposition": "translated",
+      "reason": "Metrizability translates the apparent separable-to-Lindelöf restriction and its converse.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-metric-separable-second-countable",
+      "disposition": "translated",
+      "reason": "Metrizability translates the apparent separable-to-second-countable restriction and its converse.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-monotone-p-diagonal",
+      "disposition": "translated",
+      "reason": "Generalized p-space is unmapped but contains compact Hausdorff, locally compact Hausdorff and Čech-complete spaces in this source. Those restricted versions retain all premises of the theorem.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-monotone-paracompact",
+      "disposition": "out-of-scope",
+      "reason": "The converse needs nonexistence of a closed subspace homeomorphic to a stationary set in a regular uncountable cardinal; that is not a pinned property.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-nagata-smirnov",
+      "disposition": "translated",
+      "reason": "Regular T1 means P005; the metric-to-base direction already implies regular T1.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-paracompact-p-diagonal",
+      "disposition": "translated",
+      "reason": "One can establish the unmapped generalized p-space hypothesis from Čech-completeness or from Hausdorff local compactness; the criterion does not hold for arbitrary paracompact spaces.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-probabilistic-strong-metric",
+      "disposition": "out-of-scope",
+      "reason": "A probabilistic metric and its continuous triangle function are extra structures; the conclusion concerns the associated strong topology.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-regular-development",
+      "disposition": "out-of-scope",
+      "reason": "A regular development is strictly more information than an arbitrary development; P110 cannot replace it.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-shirota-dieudonne",
+      "disposition": "translated",
+      "reason": "P164, a bound on the cardinality of the whole space, suffices for the bound on every closed discrete subspace.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-sigma-network",
+      "disposition": "translated",
+      "reason": "σ-space and σ-locally finite network are equivalent in the regular Hausdorff convention; both have signed IDs.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-sigma-semimetric",
+      "disposition": "translated",
+      "reason": "Hausdorff σ-space is the missing ambient condition; semimetrizability always implies first countability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-sigma-symmetric",
+      "disposition": "translated",
+      "reason": "Hausdorff σ-space is the missing ambient condition; symmetrizability always induces a countable weak base.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-symmetrizable-first-countable",
+      "disposition": "translated",
+      "reason": "Split the equivalent descriptions. A Hausdorff symmetrizable Fréchet–Urysohn space is first-countable, and a first-countable symmetrizable space is semimetrizable.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-totally-bounded-compatible",
+      "disposition": "out-of-scope",
+      "reason": "Admitting a compatible totally bounded metric is unpinned; separability of an arbitrary nonmetrizable space says nothing of the sort.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-ultraparacompact-strongly-zd",
+      "disposition": "translated",
+      "reason": "Tychonoff means P006; ultraparacompactness is equivalent to the two indicated predicates under this convention.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-compact-order-selection",
+      "disposition": "out-of-scope",
+      "reason": "A continuous selection on the Vietoris hyperspace or on two-point subsets is extra data; arbitrary compact Hausdorff spaces are not orderable.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-dendroid-fixed-point",
+      "disposition": "out-of-scope",
+      "reason": "Tree-likeness and hereditary decomposability are separate hypotheses not forced by being a metric continuum.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-dowker-increasing-cover",
+      "disposition": "translated",
+      "reason": "The cover condition is unmapped, but d-14 gives a fully signed equivalent test for a normal Hausdorff space using P33 instead of P32; this direction is already canonical.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-ed-clopen-algebra",
+      "disposition": "out-of-scope",
+      "reason": "Completeness or countable completeness of the clopen Boolean algebra is unpinned and cannot be inferred merely from a clopen basis.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-ed-open-closures",
+      "disposition": "out-of-scope",
+      "reason": "The other form is the universal extension of bounded continuous functions from open or dense subspaces; C*-embedding is not a pinned predicate.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-go-developable",
+      "disposition": "translated",
+      "reason": "GO-space is P154 and developability is P110. The forward direction does not need orderability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-go-paracompact-meta-lindelof",
+      "disposition": "translated",
+      "reason": "GO-space is P154; meta-Lindelöfness gives paracompactness in this class, and the reverse is general.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-go-paracompact-metacompact",
+      "disposition": "translated",
+      "reason": "GO-space is P154; metacompactness gives paracompactness in this class, and the reverse is general.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-go-paracompact-submetacompact",
+      "disposition": "translated",
+      "reason": "GO-space is P154; submetacompactness gives paracompactness in this class, and the reverse is general.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-go-stationary-paracompactness",
+      "disposition": "out-of-scope",
+      "reason": "Absence of a closed copy of a stationary subset of a regular uncountable cardinal is unpinned even though monotone normality is pinned.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-interval-characterization",
+      "disposition": "out-of-scope",
+      "reason": "Exactly two non-cut points is needed; existence of a cut point does not encode this.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-line-characterization",
+      "disposition": "out-of-scope",
+      "reason": "Two components after removal of each point is stronger than the pinned cut point space condition.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-lots-ccc-hl",
+      "disposition": "translated",
+      "reason": "LOTS is P133; in this class ccc and hereditary Lindelöfness are equivalent. The reverse is also true for arbitrary spaces.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-lots-diagonal",
+      "disposition": "translated",
+      "reason": "LOTS translates the missing premise of the Gδ diagonal metrization theorem; the metric-to-diagonal direction is general.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-real-zero-dimensional",
+      "disposition": "translated",
+      "reason": "Separable metrizable and zero-dimensional are signed. The real-subspace converse can be used with P47, since a nondegenerate real interval is connected.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-scattered-left-separated",
+      "disposition": "out-of-scope",
+      "reason": "The compactum has to be left-separated, a well-order separation condition different from scatteredness (right-separatedness).",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-arclike-fixed",
+      "disposition": "out-of-scope",
+      "reason": "Arc-likeness requires a presentation as an inverse limit of arcs (or equivalent approximation property), not arc connectedness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-arclike-image-fixed",
+      "disposition": "out-of-scope",
+      "reason": "A planar embedding with connected complement and being a continuous image of an arc-like continuum are both essential.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-compact-ar-fixed",
+      "disposition": "out-of-scope",
+      "reason": "An absolute retract or contractible polyhedron is extra; contractibility alone of an arbitrary compactum is not the theorem.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-compact-division-ring",
+      "disposition": "out-of-scope",
+      "reason": "A compatible division-ring structure is required; a compact Hausdorff topological group need not be finite.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-compact-unital-ring-zero",
+      "disposition": "out-of-scope",
+      "reason": "A compatible ring structure with identity is required; real compact connected groups show the necessity of more than group operations.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-connected-loccompact-division-rings",
+      "disposition": "out-of-scope",
+      "reason": "Connectedness and local compactness are insufficient without a compatible division-ring structure.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-expansive-minimal-zero",
+      "disposition": "out-of-scope",
+      "reason": "A minimal expansive homeomorphism is an unmapped dynamical hypothesis even on compact metric spaces.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-group-local-separate",
+      "disposition": "out-of-scope",
+      "reason": "An algebraic group structure with separately continuous multiplication is required. Its joint continuity is the source's substantive conclusion.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-group-metrization",
+      "disposition": "translated",
+      "reason": "Compatible group topology is P087; retain Hausdorffness in the first-countable-to-metrizable direction. The reverse is general.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_h-group-quasicomp",
+      "disposition": "translated",
+      "reason": "Use separate locally compact and countably compact cases with Hausdorff group structure; these give connected quasi-components and the consequent TD-to-TS implication.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_h-hom-cdh",
+      "disposition": "out-of-scope",
+      "reason": "Countable dense homogeneity is a transitivity requirement on pairs of countable dense sets; separability is insufficient.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-hom-first-clopen",
+      "disposition": "out-of-scope",
+      "reason": "h-Homogeneity requires every nonempty clopen subspace to be homeomorphic to the whole space; zero dimension is insufficient.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-nonseparating-arcwise-fixed",
+      "disposition": "out-of-scope",
+      "reason": "A nonseparating embedding in the plane is essential and not captured by Euclidean embeddability or arc connectedness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_h-schauder-tychonoff",
+      "disposition": "out-of-scope",
+      "reason": "A convex realization inside a locally convex topological vector space is essential; not every compact TVS subspace is convex.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-k-1-wcg",
+      "disposition": "construction-use",
+      "reason": "Weak compact generation and the weak topology are both necessary for this direction. This can establish the covering property of a candidate WCG weak Banach construction.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-k-1-weak-para-lindelof",
+      "disposition": "construction-use",
+      "reason": "Weak topology on the Banach space is essential. In that setting normality, paracompactness and Lindelöfness agree and their negations can be proved by one common obstruction.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-k-10-manifold-local",
+      "disposition": "translated",
+      "reason": "P003 and P123 give the article's exact manifold definition. Hausdorff and locally Euclidean already give local compactness and regularity, and Euclidean neighbourhoods give local arc connectedness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-cardinal-h-chi",
+      "disposition": "translated",
+      "reason": "The separable first-countable Hausdorff special case uses only signed hypotheses; the general inequality with arbitrary character is not encoded.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-jones-cardinal",
+      "disposition": "translated",
+      "reason": "The stated Jones contradiction is fully signed using P227 for a closed discrete subset of size continuum. It does not require T1 for the separation and counting argument.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-pfa-no-s",
+      "disposition": "conditional",
+      "reason": "Encode the regular T1 version of the no-S-space consequence as hereditary separability implying Lindelöfness, with PFA retained.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_ab-weak-frechet-first",
+      "disposition": "source-uncertain",
+      "reason": "Unqualified reverse remains flagged; a Hausdorff reverse can be verified directly from the weak-base and Fréchet definitions. Forward uses no separation.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-13-constructible-meta",
+      "disposition": "conditional",
+      "reason": "Fully signed under V=L with all four geometric hypotheses retained.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-13-meta-lindelof",
+      "disposition": "conditional",
+      "reason": "Fully signed under V=L with metacompactness replaced by meta-Lindelöfness; no unconditional direction to paracompactness is claimed.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-13-pmea-developable",
+      "disposition": "conditional",
+      "reason": "Keep PMEA and all three inputs. Developability cannot be replaced by local connectedness.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_d-14-constructible-cwh",
+      "disposition": "conditional",
+      "reason": "Use first countability as a sufficient bound on character, retaining V=L and countable paracompactness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-14-pmea-cwh",
+      "disposition": "conditional",
+      "reason": "Use first countability as a sufficient bound on character, retaining PMEA and countable paracompactness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-14-pmea-cwn",
+      "disposition": "conditional",
+      "reason": "Use first countability as a sufficient bound on character for the PMEA normality theorem.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-2-jones",
+      "disposition": "conditional",
+      "reason": "The cardinal inequality and separable normal T1 are essential; countable extent is not a study coordinate.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-2-pmea",
+      "disposition": "conditional",
+      "reason": "PMEA stays separate from first countability, T1 and normality.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-3-countably-compact-alpha",
+      "disposition": "source-uncertain",
+      "reason": "The printed implication is unrestricted. The non-Hausdorff Alexandroff extension of Q is a specific counterexample candidate and the primary theorem's separation convention remains unverified.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-4-ch-equivalence",
+      "disposition": "conditional",
+      "reason": "Separate both directions under CH and keep compact Hausdorffness on both sides.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-4-small-c",
+      "disposition": "conditional",
+      "reason": "Keep the small continuum assumption together with all compactness, Hausdorffness and sequential compactness hypotheses.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-6-pfa-hereditarily-normal",
+      "disposition": "conditional",
+      "reason": "Only the signed sequential compactness consequence is encoded. The Fréchet closure assertion is about closures of countable subsets and not about the whole space.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-6-weis-compact",
+      "disposition": "conditional",
+      "reason": "The cardinal inequality p>ℵ1 is retained, as are the source's regular T1 and countable compactness.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_d-8-ma-s",
+      "disposition": "source-uncertain",
+      "reason": "The original explicitly says MA plus failure of CH is consistent with S-spaces; it rules out compact S- and L-spaces and discusses a particular stronger model separately. Withhold the indexed general rule.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-crowded-aleph1-baire-model",
+      "disposition": "source-uncertain",
+      "reason": "The statement uses an unspecified particular forcing model and cannot be promoted to a global obstruction; no assumption precisely specifies that context here.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-moore-baire-dense-metric",
+      "disposition": "construction-use",
+      "reason": "The dense metrizable subspace and σ-discrete π-base do not make the whole space metrizable. They could help analyze a specified Baire Moore construction if its local profile is known.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-moore-ccp-ch",
+      "disposition": "conditional",
+      "reason": "CH is essential; separate Moore and separability conditions are not guaranteed by the study.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-moore-ccp-pmea",
+      "disposition": "conditional",
+      "reason": "Normalize the axiom's spelling to PMEA. Keep Moore and covering assumptions.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-moore-jones",
+      "disposition": "conditional",
+      "reason": "Keep the strict power-set inequality and distinguish ccc from separability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-moore-pmea",
+      "disposition": "conditional",
+      "reason": "Keep PMEA and the Hausdorff normal Moore hypotheses.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-moore-vl",
+      "disposition": "conditional",
+      "reason": "Retain the local compactness restriction under V=L.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_e-quasi-nonarchimedean-base",
+      "disposition": "out-of-scope",
+      "reason": "The compatible non-Archimedean quasi-pseudometric and σ-interior-preserving base are both unmapped.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_e-uniformizable",
+      "disposition": "out-of-scope",
+      "reason": "Existence of a compatible uniformity is the unmapped other side; canonical complete regularity characterizations already provide the generic tool.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_fg-ed-hereditary",
+      "disposition": "construction-use",
+      "reason": "The assertion concerns every subspace of a hereditarily normal ED Tychonoff space. It can propagate ED to a constructed subspace, but ED does not prove a nonmetric scattered space without clopen basis.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_fg-scattered-thin-very-tall-negative",
+      "disposition": "out-of-scope",
+      "reason": "Thin very tall and very thin thick height/width patterns are unpinned. The result also needs the specific Cohen extension of CH.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-j-2-jones",
+      "disposition": "conditional",
+      "reason": "This duplicates the separable normal T1 countable-extent consequence under the same strict power-set inequality.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-j-2-ma-compact-l",
+      "disposition": "conditional",
+      "reason": "The opening summary of d-8 corroborates the compact L-space result and specifies hereditary Lindelöfness plus nonseparability as its L-space profile. Keep compact Hausdorffness and both axioms.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-2-ma-compact-s",
+      "disposition": "conditional",
+      "reason": "The source internally conflicts on literal S-space terminology; d-8 corroborates the compact statement under the hereditary profile. Keep compact Hausdorffness and both axioms.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-2-pfa-s",
+      "disposition": "conditional",
+      "reason": "The regular Hausdorff hereditary S-profile gives signed hereditary separability to hereditary Lindelöfness under PFA; the large-cardinal relative consistency is distinct from the axiom.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-2-pfa-tight",
+      "disposition": "conditional",
+      "reason": "The compact Hausdorff countably tight domain is essential; the output is sequentiality, not necessarily first countability.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-2-separable-moore",
+      "disposition": "conditional",
+      "reason": "Retain CH as well as the separable normal Moore hypotheses.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-j-3-compact-tight-ch",
+      "disposition": "source-uncertain",
+      "reason": "The specific proper forcing model has CH but is not determined by CH alone; structural properties are not available for the bare CH context.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-3-no-small-local",
+      "disposition": "source-uncertain",
+      "reason": "The nonexistence is specific to the Eisworth–Nyikos–Shelah model; the mentioned cardinal values do not characterize its assumptions.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-3-perfect-manifolds",
+      "disposition": "source-uncertain",
+      "reason": "The source asserts relative consistency from a supercompact cardinal, not that the universal conclusion follows from the large-cardinal axiom in the ambient universe.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-3-pmea",
+      "disposition": "conditional",
+      "reason": "A first-countable normal Hausdorff space meets the strict character bound, leaving the PMEA premise explicit.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-3-pmea-upper",
+      "disposition": "conditional",
+      "reason": "The useful implication holds under PMEA, not under the mere existence of a strongly compact cardinal; relative consistency is an additional meta-statement.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-j-3-shelah-lindelof",
+      "disposition": "source-uncertain",
+      "reason": "The particular forcing model, not just a weakly compact cardinal, is required; the source consequence is restricted to size exactly ℵ2.",
+      "source_checked": false
+    },
+    {
+      "id": "enc_jk-j-7-strategic-rothberger",
+      "disposition": "source-uncertain",
+      "reason": "The first-countable reverse fails without separation. With T1 the strategy-tree argument gives a signed corrected direction; countability always gives the forward strategy.",
+      "source_checked": true
+    },
+    {
+      "id": "enc_jk-k-10-perfect-normal-ma",
+      "disposition": "conditional",
+      "reason": "Hausdorff locally n-Euclidean is fully signed. The premise is much stronger than path or local arc connectedness. The neighbouring CH construction is a separate witness lead.",
+      "source_checked": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "ency-audit-002-1",
+      "entry_id": "enc_ab-cleave-pseudo",
+      "requires": [
+        "P000006",
+        "P000022",
+        "P000166"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 54; Cleavability over separable metric spaces",
+      "justification": "Compose the source pseudocompact-cleavable implication with cleavability from the injection into the coarser separable metric topology.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-007-1",
+      "entry_id": "enc_d-14-howes",
+      "requires": [
+        "P000005",
+        "P000018"
+      ],
+      "ensures": [
+        "P000033"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "202",
+      "justification": "The forward Lindelöf direction in the regular Hausdorff case follows from regular Lindelöf paracompactness; no linear Lindelöf premise is needed in this direction.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-010-1",
+      "entry_id": "enc_ab-base-countable-order",
+      "requires": [
+        "P000002",
+        "P000110"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 6; Bases of countable order",
+      "justification": "The forward implication to submetacompactness needs no base-of-countable-order premise; the reverse still needs it.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-013-1",
+      "entry_id": "enc_ab-cleave-cech",
+      "requires": [
+        "P000006",
+        "P000063",
+        "P000030",
+        "P000166"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 54; Cleavability over separable metric spaces",
+      "justification": "A coarser separable metric topology is sufficient for cleavability. Retain paracompactness and Čech-completeness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-014-1",
+      "entry_id": "enc_ab-cleave-compression",
+      "requires": [
+        "P000006",
+        "P000018",
+        "P000106"
+      ],
+      "ensures": [
+        "P000166"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 54; Cleavability over separable metric spaces",
+      "justification": "Take open sets U_n in the square whose intersection is the diagonal. At each x choose a neighbourhood V_x with V_x×V_x contained in U_n, then use complete regularity to take a continuous real function equal to 1 at x and zero outside V_x. The open sets where these functions exceed 1/2 cover X, so Lindelöfness selects countably many per n. For distinct x,y, choose n with (x,y) outside U_n and a selected function exceeding 1/2 at x; its V_x misses y, so it vanishes there. The functions give an injection into a countable real power, hence a coarser separable metrizable topology. This adds Tychonoffness to the p. 54 shorthand.",
+      "evidence": "Original b-7 pp. 53–54 checked. The article does not explicitly put a blanket Tychonoff hypothesis on the p. 54 shorthand; the added hypothesis and signed implication are justified by the audit proof."
+    },
+    {
+      "id": "ency-audit-016-1",
+      "entry_id": "enc_ab-cleave-scattered",
+      "requires": [
+        "P000006",
+        "P000018",
+        "P000051",
+        "P000166"
+      ],
+      "ensures": [
+        "P000057"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 54; Cleavability over separable metric spaces",
+      "justification": "Under Lindelöfness cleavability is equivalent to P166, so the scattered theorem gives a usable countability bound. The reverse direction has the same conventions.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-016-2",
+      "entry_id": "enc_ab-cleave-scattered",
+      "requires": [
+        "P000006",
+        "P000018",
+        "P000051",
+        "P000057"
+      ],
+      "ensures": [
+        "P000166"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 54; Cleavability over separable metric spaces",
+      "justification": "The source equivalence gives cleavability and then a weaker separable metric topology. This direction also follows by taking a countable product of continuous real functions separating each distinct pair of points in a countable Tychonoff space.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-023-1",
+      "entry_id": "enc_ab-metric-countable-18",
+      "requires": [
+        "P000053",
+        "P000018"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions of the Lindelöf/second-countable equivalence.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-023-2",
+      "entry_id": "enc_ab-metric-countable-18",
+      "requires": [
+        "P000053",
+        "P000027"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions of the Lindelöf/second-countable equivalence.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-024-1",
+      "entry_id": "enc_ab-metric-countable-197",
+      "requires": [
+        "P000053",
+        "P000197"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for countable spread and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-024-2",
+      "entry_id": "enc_ab-metric-countable-197",
+      "requires": [
+        "P000053",
+        "P000027"
+      ],
+      "ensures": [
+        "P000197"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for countable spread and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-025-1",
+      "entry_id": "enc_ab-metric-countable-26",
+      "requires": [
+        "P000053",
+        "P000026"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for separability and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-025-2",
+      "entry_id": "enc_ab-metric-countable-26",
+      "requires": [
+        "P000053",
+        "P000027"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for separability and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-026-1",
+      "entry_id": "enc_ab-metric-countable-29",
+      "requires": [
+        "P000053",
+        "P000029"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for ccc and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-026-2",
+      "entry_id": "enc_ab-metric-countable-29",
+      "requires": [
+        "P000053",
+        "P000027"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 11; §1",
+      "justification": "Metrizability is the missing premise in both directions for ccc and second countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-044-1",
+      "entry_id": "enc_c-eb-diagonal",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 146; Diagonal characterizations",
+      "justification": "The proof is stated for all compact Hausdorff spaces, so Eberlein compactness of the surrounding article is not an extra premise.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-044-2",
+      "entry_id": "enc_c-eb-diagonal",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 146; Diagonal characterizations",
+      "justification": "The proof is stated for all compact Hausdorff spaces, so Eberlein compactness of the surrounding article is not an extra premise.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-052-1",
+      "entry_id": "enc_c-nobeling-universal",
+      "requires": [
+        "P000026",
+        "P000053",
+        "P000050"
+      ],
+      "ensures": [
+        "P000184"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 104; Finite-dimensional universal spaces",
+      "justification": "A separable metric space with clopen basis has covering dimension at most zero; apply the cited Nöbeling theorem with k=0. The sign on P50 is positive and the rule does not assert that all separable metric spaces embed into finite-dimensional Euclidean space.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-066-1",
+      "entry_id": "enc_d-9-discrete",
+      "requires": [
+        "P000052",
+        "P000164"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "186",
+      "justification": "For discrete spaces, realcompactness means Ulam nonmeasurability. P164 is equivalent by the standard fact that the least uncountable Ulam measurable cardinal is measurable.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-066-2",
+      "entry_id": "enc_d-9-discrete",
+      "requires": [
+        "P000052",
+        "P000162"
+      ],
+      "ensures": [
+        "P000164"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "186",
+      "justification": "For discrete spaces, realcompactness means Ulam nonmeasurability. P164 is equivalent by the standard fact that the least uncountable Ulam measurable cardinal is measurable.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-067-1",
+      "entry_id": "enc_e-aleph-network",
+      "requires": [
+        "P000005",
+        "P000178"
+      ],
+      "ensures": [
+        "P000118"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 274, ℵ-spaces paragraph",
+      "justification": "Use article-wide regular Hausdorff convention. Network and aleph-space predicates are pinned separately as equivalent in that setting.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-067-2",
+      "entry_id": "enc_e-aleph-network",
+      "requires": [
+        "P000005",
+        "P000118"
+      ],
+      "ensures": [
+        "P000178"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 274, ℵ-spaces paragraph",
+      "justification": "Use article-wide regular Hausdorff convention. Network and aleph-space predicates are pinned separately as equivalent in that setting.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-070-1",
+      "entry_id": "enc_e-bing-cwn",
+      "requires": [
+        "P000002",
+        "P000088",
+        "P000110"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 240, Theorem 7",
+      "justification": "The T1 reverse direction and metric forward direction are fully signed.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-070-2",
+      "entry_id": "enc_e-bing-cwn",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000088",
+        "P000110"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 240, Theorem 7",
+      "justification": "The T1 reverse direction and metric forward direction are fully signed.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-074-1",
+      "entry_id": "enc_e-complete-cech",
+      "requires": [
+        "P000055"
+      ],
+      "ensures": [
+        "P000063"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 251, Complete metrizability and Čech-completeness",
+      "justification": "Metrizability is needed for the Čech-complete reverse direction; complete metrizability already supplies it in the forward direction.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-074-2",
+      "entry_id": "enc_e-complete-cech",
+      "requires": [
+        "P000053",
+        "P000063"
+      ],
+      "ensures": [
+        "P000055"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 251, Complete metrizability and Čech-completeness",
+      "justification": "Metrizability is needed for the Čech-complete reverse direction; complete metrizability already supplies it in the forward direction.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-077-1",
+      "entry_id": "enc_e-cwn-submetacompact",
+      "requires": [
+        "P000005",
+        "P000030"
+      ],
+      "ensures": [
+        "P000088",
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, summary before Theorem 10",
+      "justification": "Regular T1 supplies the source-wide separation convention for collectionwise normality and submetacompactness implying paracompactness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-077-2",
+      "entry_id": "enc_e-cwn-submetacompact",
+      "requires": [
+        "P000005",
+        "P000088",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, summary before Theorem 10",
+      "justification": "Regular T1 supplies the source-wide separation convention for collectionwise normality and submetacompactness implying paracompactness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-085-1",
+      "entry_id": "enc_e-metric-separable-lindelof",
+      "requires": [
+        "P000053",
+        "P000026"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 236, metric-space properties paragraph",
+      "justification": "Metrizability translates the apparent separable-to-Lindelöf restriction and its converse.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-085-2",
+      "entry_id": "enc_e-metric-separable-lindelof",
+      "requires": [
+        "P000053",
+        "P000018"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 236, metric-space properties paragraph",
+      "justification": "Metrizability translates the apparent separable-to-Lindelöf restriction and its converse.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-086-1",
+      "entry_id": "enc_e-metric-separable-second-countable",
+      "requires": [
+        "P000053",
+        "P000026"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 236, metric-space properties paragraph",
+      "justification": "Metrizability translates the apparent separable-to-second-countable restriction and its converse.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-086-2",
+      "entry_id": "enc_e-metric-separable-second-countable",
+      "requires": [
+        "P000053",
+        "P000027"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 236, metric-space properties paragraph",
+      "justification": "Metrizability translates the apparent separable-to-second-countable restriction and its converse.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-087-1",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "requires": [
+        "P000005",
+        "P000109",
+        "P000106",
+        "P000016"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, Theorem 13",
+      "justification": "A compact Hausdorff space is a generalized p-space; the other restrictions are kept.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-087-2",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "requires": [
+        "P000005",
+        "P000109",
+        "P000106",
+        "P000130"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, Theorem 13 and p. 278, p-space definitions",
+      "justification": "A locally compact Hausdorff space is a generalized p-space; the other restrictions are kept.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-087-3",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "requires": [
+        "P000005",
+        "P000109",
+        "P000106",
+        "P000063"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, Theorem 13 and p. 278, p-space definitions",
+      "justification": "Čech-completeness implies the generalized p-space property; the other restrictions are kept.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-089-1",
+      "entry_id": "enc_e-nagata-smirnov",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000054"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 239, Theorem 3",
+      "justification": "Regular T1 means P005; the metric-to-base direction already implies regular T1.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-089-2",
+      "entry_id": "enc_e-nagata-smirnov",
+      "requires": [
+        "P000005",
+        "P000054"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 239, Theorem 3",
+      "justification": "Regular T1 means P005; the metric-to-base direction already implies regular T1.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-090-1",
+      "entry_id": "enc_e-paracompact-p-diagonal",
+      "requires": [
+        "P000005",
+        "P000030",
+        "P000106",
+        "P000063"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, Theorem 12(2) and p. 278, p-space definitions",
+      "justification": "Čech-completeness implies the generalized p-space property.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-090-2",
+      "entry_id": "enc_e-paracompact-p-diagonal",
+      "requires": [
+        "P000005",
+        "P000030",
+        "P000106",
+        "P000130"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 244, Theorem 12(2) and p. 278, p-space definitions",
+      "justification": "A locally compact Hausdorff space is a generalized p-space.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-093-1",
+      "entry_id": "enc_e-shirota-dieudonne",
+      "requires": [
+        "P000006",
+        "P000221",
+        "P000164"
+      ],
+      "ensures": [
+        "P000162"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 262, Dieudonné completeness",
+      "justification": "P164, a bound on the cardinality of the whole space, suffices for the bound on every closed discrete subspace.",
+      "evidence": "Indexed source paraphrase and signed definition comparison; recheck original source before formal use."
+    },
+    {
+      "id": "ency-audit-094-1",
+      "entry_id": "enc_e-sigma-network",
+      "requires": [
+        "P000005",
+        "P000177"
+      ],
+      "ensures": [
+        "P000117"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 273, §2, definitions",
+      "justification": "σ-space and σ-locally finite network are equivalent in the regular Hausdorff convention; both have signed IDs.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-094-2",
+      "entry_id": "enc_e-sigma-network",
+      "requires": [
+        "P000005",
+        "P000117"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 273, §2, definitions",
+      "justification": "σ-space and σ-locally finite network are equivalent in the regular Hausdorff convention; both have signed IDs.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-095-1",
+      "entry_id": "enc_e-sigma-semimetric",
+      "requires": [
+        "P000003",
+        "P000177",
+        "P000028"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 278, σ-space paragraph",
+      "justification": "Hausdorff σ-space is the missing ambient condition; semimetrizability always implies first countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-095-2",
+      "entry_id": "enc_e-sigma-semimetric",
+      "requires": [
+        "P000102"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 278, σ-space paragraph",
+      "justification": "Hausdorff σ-space is the missing ambient condition; semimetrizability always implies first countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-096-1",
+      "entry_id": "enc_e-sigma-symmetric",
+      "requires": [
+        "P000003",
+        "P000177",
+        "P000228"
+      ],
+      "ensures": [
+        "P000104"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 278, σ-space paragraph",
+      "justification": "Hausdorff σ-space is the missing ambient condition; symmetrizability always induces a countable weak base.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-096-2",
+      "entry_id": "enc_e-sigma-symmetric",
+      "requires": [
+        "P000104"
+      ],
+      "ensures": [
+        "P000228"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 278, σ-space paragraph",
+      "justification": "Symmetric balls of radii 1/n at each point are a countable weak base by the definition of symmetrizability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-097-1",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "requires": [
+        "P000003",
+        "P000104",
+        "P000028"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 237, conditions (a)–(c)",
+      "justification": "Split the equivalent descriptions. A Hausdorff symmetrizable Fréchet–Urysohn space is first-countable, and a first-countable symmetrizable space is semimetrizable.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-097-2",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "requires": [
+        "P000003",
+        "P000104",
+        "P000080"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 237, conditions (a)–(c)",
+      "justification": "Split the equivalent descriptions. A Hausdorff symmetrizable Fréchet–Urysohn space is first-countable, and a first-countable symmetrizable space is semimetrizable.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-097-3",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "requires": [
+        "P000102"
+      ],
+      "ensures": [
+        "P000104",
+        "P000028",
+        "P000080"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 237, conditions (a)–(c)",
+      "justification": "Split the equivalent descriptions. A Hausdorff symmetrizable Fréchet–Urysohn space is first-countable, and a first-countable symmetrizable space is semimetrizable.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-099-1",
+      "entry_id": "enc_e-ultraparacompact-strongly-zd",
+      "requires": [
+        "P000006",
+        "P000146"
+      ],
+      "ensures": [
+        "P000030",
+        "P000217"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 283, dimension zero discussion",
+      "justification": "Tychonoff means P006; ultraparacompactness is equivalent to the two indicated predicates under this convention.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-099-2",
+      "entry_id": "enc_e-ultraparacompact-strongly-zd",
+      "requires": [
+        "P000006",
+        "P000030",
+        "P000217"
+      ],
+      "ensures": [
+        "P000146"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 283, dimension zero discussion",
+      "justification": "Tychonoff means P006; ultraparacompactness is equivalent to the two indicated predicates under this convention.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-102-1",
+      "entry_id": "enc_fg-dowker-increasing-cover",
+      "requires": [
+        "P000003",
+        "P000013",
+        "~P000033"
+      ],
+      "ensures": [
+        "P000127"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "g-3 p. 354, opening, and d-14 p. 202, descending-chain criterion",
+      "justification": "For a normal space countable metacompactness equals countable paracompactness (d-14). Dowker denotes normal Hausdorff and failure of countable paracompactness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-102-2",
+      "entry_id": "enc_fg-dowker-increasing-cover",
+      "requires": [
+        "P000127"
+      ],
+      "ensures": [
+        "P000003",
+        "P000013",
+        "~P000033"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "g-3 p. 354, opening, and d-14 p. 202, descending-chain criterion",
+      "justification": "The normality bundled with Dowker allows d-14 to transfer failure of countable paracompactness to failure of countable metacompactness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-105-1",
+      "entry_id": "enc_fg-go-developable",
+      "requires": [
+        "P000154",
+        "P000110"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 328, metrization equivalences (a)–(d)",
+      "justification": "GO-space is P154 and developability is P110. The forward direction does not need orderability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-105-2",
+      "entry_id": "enc_fg-go-developable",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000110"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 328, metrization equivalences (a)–(d)",
+      "justification": "GO-space is P154 and developability is P110. The forward direction does not need orderability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-106-1",
+      "entry_id": "enc_fg-go-paracompact-meta-lindelof",
+      "requires": [
+        "P000154",
+        "P000083"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "GO-space is P154; meta-Lindelöfness gives paracompactness in this class, and the reverse is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-106-2",
+      "entry_id": "enc_fg-go-paracompact-meta-lindelof",
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "A locally finite open refinement is point-finite, point-countable and meets the sequence definition of submetacompactness by repetition.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-107-1",
+      "entry_id": "enc_fg-go-paracompact-metacompact",
+      "requires": [
+        "P000154",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "GO-space is P154; metacompactness gives paracompactness in this class, and the reverse is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-107-2",
+      "entry_id": "enc_fg-go-paracompact-metacompact",
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000031"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "A locally finite open refinement is point-finite, point-countable and meets the sequence definition of submetacompactness by repetition.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-108-1",
+      "entry_id": "enc_fg-go-paracompact-submetacompact",
+      "requires": [
+        "P000154",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "GO-space is P154; submetacompactness gives paracompactness in this class, and the reverse is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-108-2",
+      "entry_id": "enc_fg-go-paracompact-submetacompact",
+      "requires": [
+        "P000030"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, paracompactness paragraph",
+      "justification": "A locally finite open refinement is point-finite, point-countable and meets the sequence definition of submetacompactness by repetition.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-112-1",
+      "entry_id": "enc_fg-lots-ccc-hl",
+      "requires": [
+        "P000133",
+        "P000029"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, cardinal functions paragraph",
+      "justification": "LOTS is P133; in this class ccc and hereditary Lindelöfness are equivalent. The reverse is also true for arbitrary spaces.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-112-2",
+      "entry_id": "enc_fg-lots-ccc-hl",
+      "requires": [
+        "P000131"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, cardinal functions paragraph",
+      "justification": "Every discrete family of open sets in its union is countable when that open union is Lindelöf; apply to any pairwise disjoint nonempty open family.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-113-1",
+      "entry_id": "enc_fg-lots-diagonal",
+      "requires": [
+        "P000133",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, Lutzer metrization paragraph",
+      "justification": "LOTS translates the missing premise of the Gδ diagonal metrization theorem; the metric-to-diagonal direction is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-113-2",
+      "entry_id": "enc_fg-lots-diagonal",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 327, Lutzer metrization paragraph",
+      "justification": "LOTS translates the missing premise of the Gδ diagonal metrization theorem; the metric-to-diagonal direction is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-114-1",
+      "entry_id": "enc_fg-real-zero-dimensional",
+      "requires": [
+        "P000026",
+        "P000053",
+        "P000050"
+      ],
+      "ensures": [
+        "P000097"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 334, §1, first paragraph",
+      "justification": "The empty space also embeds into the real line, so the stated nonempty hypothesis can be dropped.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-114-2",
+      "entry_id": "enc_fg-real-zero-dimensional",
+      "requires": [
+        "P000097",
+        "P000047"
+      ],
+      "ensures": [
+        "P000050"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 334, §1, first paragraph",
+      "justification": "A totally disconnected subspace of the line contains no nondegenerate interval, so apply the source converse. The empty case is immediate.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-124-1",
+      "entry_id": "enc_h-group-metrization",
+      "requires": [
+        "P000003",
+        "P000087",
+        "P000028"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "pp. 359–360; Kakutani–Birkhoff theorem",
+      "justification": "Compatible group topology is P087; retain Hausdorffness in the first-countable-to-metrizable direction. The reverse is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-124-2",
+      "entry_id": "enc_h-group-metrization",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "pp. 359–360; Kakutani–Birkhoff theorem",
+      "justification": "Compatible group topology is P087; retain Hausdorffness in the first-countable-to-metrizable direction. The reverse is general.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-125-1",
+      "entry_id": "enc_h-group-quasicomp",
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000130"
+      ],
+      "ensures": [
+        "P000247"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 362; Connectedness and components",
+      "justification": "Use separate locally compact and countably compact cases with Hausdorff group structure; these give connected quasi-components and the consequent TD-to-TS implication.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-125-2",
+      "entry_id": "enc_h-group-quasicomp",
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000130",
+        "P000047"
+      ],
+      "ensures": [
+        "P000048"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 362; Connectedness and components",
+      "justification": "The connected quasi-components are singletons if all connected components are singletons, so distinct points are separated by clopens.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-125-3",
+      "entry_id": "enc_h-group-quasicomp",
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000019"
+      ],
+      "ensures": [
+        "P000247"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 362; Connectedness and components",
+      "justification": "Use separate locally compact and countably compact cases with Hausdorff group structure; these give connected quasi-components and the consequent TD-to-TS implication.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-125-4",
+      "entry_id": "enc_h-group-quasicomp",
+      "requires": [
+        "P000087",
+        "P000003",
+        "P000019",
+        "P000047"
+      ],
+      "ensures": [
+        "P000048"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 362; Connectedness and components",
+      "justification": "The connected quasi-components are singletons if all connected components are singletons, so distinct points are separated by clopens.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-132-1",
+      "entry_id": "enc_jk-k-10-manifold-local",
+      "requires": [
+        "P000003",
+        "P000123"
+      ],
+      "ensures": [
+        "P000130",
+        "P000011",
+        "P000096",
+        "P000043"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "494",
+      "justification": "Hausdorffness and locally n-Euclidean charts give local compactness and regularity. Smaller Euclidean balls also give a local base of open arcwise connected sets.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-133-1",
+      "entry_id": "enc_ab-cardinal-h-chi",
+      "requires": [
+        "P000003",
+        "P000026",
+        "P000028"
+      ],
+      "ensures": [
+        "P000163"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 12; §1, global and local cardinal functions",
+      "justification": "The separable first-countable Hausdorff special case uses only signed hypotheses; the general inequality with arbitrary character is not encoded.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-134-1",
+      "entry_id": "enc_ab-jones-cardinal",
+      "requires": [
+        "P000013",
+        "P000026",
+        "P000227"
+      ],
+      "ensures": null,
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 78; Niemytzki Plane, Jones’ lemma",
+      "justification": "The stated Jones contradiction is fully signed using P227 for a closed discrete subset of size continuum. It does not require T1 for the separation and counting argument.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-135-1",
+      "entry_id": "enc_ab-pfa-no-s",
+      "requires": [
+        "P000005",
+        "P000180"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 16; §3",
+      "justification": "The article states every regular T1 hereditarily separable space is Lindelöf under PFA. Apply it to each subspace, which retains regularity, T1 and hereditary separability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-136-1",
+      "entry_id": "enc_ab-weak-frechet-first",
+      "requires": [
+        "P000028"
+      ],
+      "ensures": [
+        "P000228",
+        "P000080"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 6; Weak bases",
+      "justification": "A genuine countable local base is a countable weak base and produces sequences from every closure point.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-136-2",
+      "entry_id": "enc_ab-weak-frechet-first",
+      "requires": [
+        "P000003",
+        "P000228",
+        "P000080"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 6; Weak bases",
+      "justification": "For a descending weak base Bn at x, if Bn is not a neighbourhood, Fréchet gives a sequence in its complement converging to x. In the Hausdorff case the complement of the range is weakly open: at x use Bn, and at every other point outside the range use its genuine open complement relative to the closed set consisting of the range plus x. This contradicts convergence. This is a qualified audit proof, not the flagged unrestricted assertion.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-137-1",
+      "entry_id": "enc_d-13-constructible-meta",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "199",
+      "justification": "Fully signed under V=L with all four geometric hypotheses retained.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-138-1",
+      "entry_id": "enc_d-13-meta-lindelof",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000083"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "200",
+      "justification": "Fully signed under V=L with metacompactness replaced by meta-Lindelöfness; no unconditional direction to paracompactness is claimed.",
+      "evidence": "Indexed source paraphrase and signed definition comparison; recheck original source before formal use."
+    },
+    {
+      "id": "ency-audit-139-1",
+      "entry_id": "enc_d-13-pmea-developable",
+      "requires": [
+        "P000005",
+        "P000032",
+        "P000110"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "199",
+      "justification": "Keep PMEA and all three inputs. Developability cannot be replaced by local connectedness.",
+      "evidence": "Indexed source paraphrase and signed definition comparison; recheck original source before formal use."
+    },
+    {
+      "id": "ency-audit-143-1",
+      "entry_id": "enc_d-2-jones",
+      "requires": [
+        "P000026",
+        "P000002",
+        "P000013"
+      ],
+      "ensures": [
+        "P000198"
+      ],
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "160 §5",
+      "justification": "The cardinal inequality and separable normal T1 are essential; countable extent is not a study coordinate.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-144-1",
+      "entry_id": "enc_d-2-pmea",
+      "requires": [
+        "P000002",
+        "P000013",
+        "P000028"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "160 §5",
+      "justification": "PMEA stays separate from first countability, T1 and normality.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-147-1",
+      "entry_id": "enc_d-4-small-c",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000020"
+      ],
+      "ensures": [
+        "P000173"
+      ],
+      "assumptions": [
+        "continuum <= aleph2"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "166",
+      "justification": "Keep the small continuum assumption together with all compactness, Hausdorffness and sequential compactness hypotheses.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-148-1",
+      "entry_id": "enc_d-6-pfa-hereditarily-normal",
+      "requires": [
+        "P000003",
+        "P000014",
+        "P000019"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "175 §3",
+      "justification": "Only the signed sequential compactness consequence is encoded. The Fréchet closure assertion is about closures of countable subsets and not about the whole space.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-149-1",
+      "entry_id": "enc_d-6-weis-compact",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000132"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [
+        "p > aleph1"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "175 §3",
+      "justification": "The cardinal inequality p>ℵ1 is retained, as are the source's regular T1 and countable compactness.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-153-1",
+      "entry_id": "enc_e-moore-ccp-ch",
+      "requires": [
+        "P000003",
+        "P000026",
+        "P000032",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 277, Countably paracompact analogue paragraph",
+      "justification": "CH is essential; separate Moore and separability conditions are not guaranteed by the study.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-154-1",
+      "entry_id": "enc_e-moore-ccp-pmea",
+      "requires": [
+        "P000003",
+        "P000032",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 277, Countably paracompact analogue paragraph",
+      "justification": "Normalize the axiom's spelling to PMEA. Keep Moore and covering assumptions.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-155-1",
+      "entry_id": "enc_e-moore-jones",
+      "requires": [
+        "P000113",
+        "P000029",
+        "P000013",
+        "P000003"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 276, Moore Space Conjecture paragraph",
+      "justification": "Keep the strict power-set inequality and distinguish ccc from separability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-156-1",
+      "entry_id": "enc_e-moore-pmea",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 277, PMEA paragraph",
+      "justification": "Keep PMEA and the Hausdorff normal Moore hypotheses.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-157-1",
+      "entry_id": "enc_e-moore-vl",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "V=L"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 277, Fleissner paragraph",
+      "justification": "Retain the local compactness restriction under V=L.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-162-1",
+      "entry_id": "enc_jk-j-2-jones",
+      "requires": [
+        "P000002",
+        "P000013",
+        "P000026"
+      ],
+      "ensures": [
+        "P000198"
+      ],
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "419 §1",
+      "justification": "This duplicates the separable normal T1 countable-extent consequence under the same strict power-set inequality.",
+      "evidence": "Indexed source paraphrase and signed definition comparison; recheck original source before formal use."
+    },
+    {
+      "id": "ency-audit-166-1",
+      "entry_id": "enc_jk-j-2-pfa-tight",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000081"
+      ],
+      "ensures": [
+        "P000079"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "421 §3",
+      "justification": "The compact Hausdorff countably tight domain is essential; the output is sequentiality, not necessarily first countability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-167-1",
+      "entry_id": "enc_jk-j-2-separable-moore",
+      "requires": [
+        "P000026",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "419 §1",
+      "justification": "Retain CH as well as the separable normal Moore hypotheses.",
+      "evidence": "Indexed source paraphrase and signed definition comparison; recheck original source before formal use."
+    },
+    {
+      "id": "ency-audit-140-1",
+      "entry_id": "enc_d-14-constructible-cwh",
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000032"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "202",
+      "justification": "First countability makes character at most ℵ1; Hausdorffness is retained for a conservative translation.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-141-1",
+      "entry_id": "enc_d-14-pmea-cwh",
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000032"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "202",
+      "justification": "First countability makes character strictly less than continuum; Hausdorffness is retained for a conservative translation.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-142-1",
+      "entry_id": "enc_d-14-pmea-cwn",
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "202",
+      "justification": "First countability makes character strictly less than continuum; Hausdorffness is retained for a conservative translation.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-146-1",
+      "entry_id": "enc_d-4-ch-equivalence",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000173"
+      ],
+      "ensures": [
+        "P000020"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "166",
+      "justification": "Separate both directions under CH and keep compact Hausdorffness on both sides.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-146-2",
+      "entry_id": "enc_d-4-ch-equivalence",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000020"
+      ],
+      "ensures": [
+        "P000173"
+      ],
+      "assumptions": [
+        "CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "166",
+      "justification": "Separate both directions under CH and keep compact Hausdorffness on both sides.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-152-1",
+      "entry_id": "enc_e-moore-baire-dense-metric",
+      "requires": [
+        "P000003",
+        "P000113",
+        "P000064",
+        "P000029"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "p. 276, Dense metrizable subspaces paragraph",
+      "justification": "Baire Moore spaces have a dense metrizable subspace and the preceding paragraph gives d(X)=c(X) for such Moore spaces. Thus ccc yields separability.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-163-1",
+      "entry_id": "enc_jk-j-2-ma-compact-l",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000131"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "j-2 p. 420 §2 and d-8 p. 183 §2",
+      "justification": "The compact no-L-space result uses hereditary Lindelöfness and nonseparability, with the convention made explicit in d-8.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-164-1",
+      "entry_id": "enc_jk-j-2-ma-compact-s",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000180"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "j-2 p. 420 §2 and d-8 p. 183 §2",
+      "justification": "The compact no-S-space result uses hereditary separability and failure of hereditary Lindelöfness, in agreement with d-8 p. 183.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-165-1",
+      "entry_id": "enc_jk-j-2-pfa-s",
+      "requires": [
+        "P000005",
+        "P000180"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "421 §3",
+      "justification": "The regular Hausdorff hereditary S-profile gives signed hereditary separability to hereditary Lindelöfness under PFA; the large-cardinal relative consistency is distinct from the axiom.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-171-1",
+      "entry_id": "enc_jk-j-3-pmea",
+      "requires": [
+        "P000003",
+        "P000028",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "425 §2",
+      "justification": "A first-countable normal Hausdorff space meets the strict character bound, leaving the PMEA premise explicit.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-172-1",
+      "entry_id": "enc_jk-j-3-pmea-upper",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "425 §2",
+      "justification": "The theorem is conditional on PMEA. The article separately discusses the relative consistency strength used to obtain such a model.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-174-1",
+      "entry_id": "enc_jk-j-7-strategic-rothberger",
+      "requires": [
+        "P000057"
+      ],
+      "ensures": [
+        "P000151"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "440 §2",
+      "justification": "Enumerate the points, choosing an open set containing the next point at every round. Handle the empty case by the vacuous win.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-174-2",
+      "entry_id": "enc_jk-j-7-strategic-rothberger",
+      "requires": [
+        "P000002",
+        "P000028",
+        "P000151"
+      ],
+      "ensures": [
+        "P000057"
+      ],
+      "assumptions": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "440 §2",
+      "justification": "At every strategy node some point has the property that each neighbourhood contains a possible strategy response. Otherwise the neighbourhoods witnessing failure would be a cover with no available response. Use countable local bases at these points to make a countable tree of strategy runs. A further point can be avoided at each turn by T1, contradicting a winning strategy. This is a qualified audit proof, not the flagged unrestricted assertion.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    },
+    {
+      "id": "ency-audit-175-1",
+      "entry_id": "enc_jk-k-10-perfect-normal-ma",
+      "requires": [
+        "P000003",
+        "P000123",
+        "P000015"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "MA",
+        "not CH"
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "494",
+      "justification": "Hausdorff locally n-Euclidean is fully signed. The premise is much stronger than path or local arc connectedness. The neighbouring CH construction is a separate witness lead.",
+      "evidence": "Original article text checked; signed direction is an audit derivation where stated."
+    }
+  ],
+  "leads": [
+    {
+      "entry_ids": [
+        "enc_jk-k-1-weak-normal-para",
+        "enc_jk-k-1-wcg",
+        "enc_jk-k-1-weak-para-lindelof"
+      ],
+      "description": "Weak topologies on separable Banach spaces and WCG Banach spaces offer a direct source of normal path connected locally arc connected nonmetrizable spaces.",
+      "study_use": "The perfectly normal separable weak Hilbert signature is already witnessed. The two remaining fully arc-local normal patterns fail countable metacompactness and are incompatible with these Lindelöf weak Banach cases.",
+      "missing_obligations": [],
+      "source": "encyclopedia-general-topology",
+      "locator": "k-1 p. 452 §3(B)"
+    },
+    {
+      "entry_ids": [
+        "enc_ab-cleave-pseudo",
+        "enc_ab-cleave-cech",
+        "enc_ab-cleave-compression",
+        "enc_ab-cleave-scattered"
+      ],
+      "description": "Cleavability over separable metric spaces follows from a coarser separable metrizable topology and is equivalent to that condition for Tychonoff Lindelöf spaces. The source separately gives cleavability from perfectly normal metacompact scatteredness.",
+      "study_use": "The scattered countability rule may remove a candidate family under independently established covering and smallness conditions. It is especially relevant to selecting profiles for scattered constructions with no clopen basis.",
+      "missing_obligations": [
+        "Establish Lindelöf or the specific cover property independently for the construction; countable metacompactness alone does not give metacompactness or Lindelöfness.",
+        "Confirm that an independently proposed full profile survives canonical and checked conditional closure."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "b-7 pp. 53–54"
+    },
+    {
+      "entry_ids": [
+        "enc_jk-k-10-manifold-local",
+        "enc_jk-k-10-perfect-normal-ma"
+      ],
+      "description": "The source cites M. E. Rudin and P. Zenor and Fedorchuk for perfectly normal nonmetrizable manifolds under CH.",
+      "study_use": "Ordinary connected charts supply both map-based connectivity coordinates. Perfect normality forces countable metacompactness and the corresponding connected signature is already witnessed.",
+      "missing_obligations": [
+        "No new study profile shown. Consult the primary construction if a specific manifold profile outside these 28 properties is needed."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "k-10 p. 494, independence paragraph"
+    },
+    {
+      "entry_ids": [
+        "enc_d-14-howes",
+        "enc_fg-dowker-increasing-cover",
+        "enc_jk-k-10-manifold-local"
+      ],
+      "description": "Nyikos’s almost Dowker manifold contains a discrete family of closed added intervals Iλ. Apply the printed two-stage pressing-down argument to two disjoint stationary index sets to see that any open neighbourhoods of the respective unions intersect. Hence it is nonnormal, and therefore not completely normal. The connected open starting octant is dense by the chart construction.",
+      "study_use": "Its inferred full signature 1111111000111111000000000000 is already witnessed in the baseline. This specific manifold cannot fill either unresolved normal row.",
+      "missing_obligations": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "Handbook ch.14, Example 3.10, pp. 650–651; Encyclopedia d-14 p. 202"
+    },
+    {
+      "entry_ids": [
+        "enc_fg-dowker-increasing-cover",
+        "enc_jk-k-10-manifold-local"
+      ],
+      "description": "Balogh cites M. E. Rudin, Countable point separating open covers for manifolds, Houston J. Math. 15(2) (1989), 255–266, for a Dowker manifold.",
+      "study_use": "Dowker is normal and fails countable metacompactness by d-14. Some connected component is also Dowker since components of manifolds are clopen and countable metacompactness is preserved by disjoint sums. Connected manifolds are locally arc connected and arc connected. Thus exactly one of 1111111100111111000000000000 and 1111111110111111000000000000 is targeted, according to complete normality.",
+      "missing_obligations": [
+        "Check the actual primary construction, set-theoretic assumptions and closure of the relevant context.",
+        "Determine complete normality for a component with failure of countable metacompactness.",
+        "The encyclopedia only cites the result; no formal witness is currently counted."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "g-3, pp. 354–356, especially last research paragraph p. 355 and reference [9]; d-14, p. 202"
+    },
+    {
+      "entry_ids": [
+        "enc_d-14-howes",
+        "enc_jk-k-10-manifold-local"
+      ],
+      "description": "The countable-metacompactness article separately cites Nyikos, Various smoothings of the long line and their tangent bundles, Adv. Math. 93 (1992), 129–213, for smooth noncountably metacompact manifolds.",
+      "study_use": "A normal such tangent bundle could decide one of the remaining normal arc-local patterns. The known almost Dowker manifold supplies only the already-witnessed nonnormal profile.",
+      "missing_obligations": [
+        "Identify which tangent-bundle examples fail countable metacompactness in the primary paper and determine their normality and complete normality.",
+        "Retain any hypotheses in the construction."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "d-14, pp. 202–203, opening and reference [9]"
+    },
+    {
+      "entry_ids": [
+        "enc_e-moore-vl"
+      ],
+      "description": "The adjoining Reed–Zenor theorem gives metrizability in ZFC for locally compact, locally connected, normal Moore spaces.",
+      "study_use": "This restricts that potential construction class without needing V=L. The two remaining normal Dowker-manifold profiles cannot be excluded because developability is unproved for those examples.",
+      "missing_obligations": [
+        "Establish the Moore hypothesis in the proposed space before applying the theorem."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "e-12 p. 277, immediately after the Fleissner statement"
+    },
+    {
+      "entry_ids": [
+        "enc_d-8-ma-s",
+        "enc_jk-j-2-ma-compact-l",
+        "enc_jk-j-2-ma-compact-s"
+      ],
+      "description": "Article d-8 explicitly distinguishes MA plus failure of CH, which is consistent with S-spaces, from a particular forcing model satisfying MA with no S-spaces.",
+      "study_use": "The indexed unrestricted d-8 MA rule must not enter an obstruction search. Its compact version has a signed form but compactness is not established by the study coordinates.",
+      "missing_obligations": [
+        "No unconditional generalization from compact to noncompact spaces."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "d-8 p. 183, opening of §2; compare j-2 p. 420"
+    },
+    {
+      "entry_ids": [
+        "enc_e-moore-baire-dense-metric",
+        "enc_e-moore-jones",
+        "enc_jk-j-2-separable-moore"
+      ],
+      "description": "A Baire ccc Moore space is separable, so the separable normal Moore theorem under CH applies even if separability was not separately checked.",
+      "study_use": "Could prune searches constrained to Baire ccc Moore spaces. Does not exclude a 28-property pattern without proof of the additional hypotheses.",
+      "missing_obligations": [
+        "Moore property, Baire property and ccc must be established for the construction."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "e-12 pp. 276–277; j-2 p. 419"
+    },
+    {
+      "entry_ids": [
+        "enc_fg-ed-hereditary"
+      ],
+      "description": "A hereditarily normal extremally disconnected Tychonoff space remains extremally disconnected in every subspace.",
+      "study_use": "Can give a source-backed positive clopen-basis conclusion in a scattered or disconnected constructed subspace that also retains regularity. Extremal disconnectedness is not forced by the 28-study coordinates.",
+      "missing_obligations": [
+        "Establish ambient extremal disconnectedness and complete normality; obtain subspace regularity independently."
+      ],
+      "source": "encyclopedia-general-topology",
+      "locator": "g-1 p. 345, §2"
+    }
+  ],
+  "status": "Research review and proposed rules only; not admitted canonical mathematics or Lean-verified study results.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

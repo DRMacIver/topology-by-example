@@ -1,0 +1,145 @@
+{
+  "status": "Research review and proposed rules only; not admitted canonical mathematics or Lean-verified study results.",
+  "source": {
+    "author": "Chris Good",
+    "title": "Dowker spaces, anti-Dowker spaces, products and manifolds",
+    "version": "Author PDF dated June 1996; page references below use its internal numbering",
+    "url": "https://web.mat.bham.ac.uk/C.Good/research/pdfs/dowker.pdf"
+  },
+  "literature_context": {
+    "sufficient": "ZFC + V=L",
+    "construction_uses": "clubsuit-star",
+    "implications": "V=L implies diamond-star, which implies clubsuit-star (Good §1, p. 2).",
+    "consistency": "Use the standard relative consistency of V=L over ZFC. The currently registered ordinary diamond context is insufficient for this citation: the paper gives a separate weaker-diamond Nyikos lead, not a proof that ordinary diamond supplies the clubsuit-star sequence used for Example 3.3."
+  },
+  "remaining_row": "1111111100111111000000000000",
+  "pibase_profile": [
+    "P000001",
+    "P000002",
+    "P000003",
+    "P000004",
+    "P000009",
+    "P000011",
+    "P000012",
+    "P000013",
+    "~P000014",
+    "~P000015",
+    "P000036",
+    "P000037",
+    "P000038",
+    "P000041",
+    "P000042",
+    "P000043",
+    "~P000044",
+    "~P000045",
+    "~P000060",
+    "~P000046",
+    "~P000047",
+    "~P000048",
+    "~P000050",
+    "~P000051",
+    "~P000052",
+    "~P000053",
+    "~P000055",
+    "~P000033"
+  ],
+  "source_evidence": [
+    {
+      "locator": "p. 2, §1, opening conventions and combinatorics",
+      "supports": "Manifested examples called manifolds are connected and Hausdorff as well as locally Euclidean. Countable metacompactness and countable paracompactness agree in the normal class. V=L implies the required combinatorial hypotheses."
+    },
+    {
+      "locator": "pp. 3–4, Example 2.1, Fact 2.2 and paragraph following it",
+      "supports": "The ordinal space X on a countable sequence of stationary levels is Hausdorff and normal, while a decreasing sequence of unions of upper levels obstructs countable metacompactness."
+    },
+    {
+      "locator": "p. 4, paragraph after Fact 2.3",
+      "supports": "The author identifies X as failing hereditary normality and mentions the same X-induced two-level subspace Y. The cited V=L result is additional confirmation; the direct club-guessing deduction below suffices."
+    },
+    {
+      "locator": "pp. 8–10, §3 through the beginning of Example 3.3",
+      "supports": "The connected long-line strip receives Prüfer chart attachments. Their distinguished origins form a closed embedded copy of X. The union is a two-dimensional manifold."
+    },
+    {
+      "locator": "pp. 10–11, Example 3.3, Claim 3.4 and Fact 3.5",
+      "supports": "The example takes precisely the X of Example 2.1, explicitly transfers failure of countable metacompactness through the closed embedding, and proves normality for the ambient manifold P."
+    }
+  ],
+  "independent_deduction_of_not_completely_normal": {
+    "method": "Use the two-level subspace from p. 4 and the construction and club guessing from pp. 2–3.",
+    "steps": [
+      "Write Y=S0∪S1 with the topology induced from X. All level-0 points are isolated. At any level-1 point α with Tα=Rα∩S0 cofinal, the Y-neighbourhood basis is α together with tails of Tα. Otherwise α is isolated. In particular every subset of S1 is closed in Y, since the complement is open at all S0 points and at the remaining S1 points by their level-1 basis.",
+      "Split S1 into disjoint stationary H and K by the standard stationary splitting theorem. If U⊆Y is open and H⊆U, then A=U∩S0 is unbounded in ω1. Indeed S0 is uncountable, so the club supplied by clubsuit-star for S0 meets H unboundedly. At each such α∈H, the tail of Tα in U is cofinal in α. Thus A is uncountable.",
+      "The club supplied by clubsuit-star for A meets K at some limit ordinal β, and Rβ∩A is cofinal in β. Since A⊆S0, Tβ is defined and Rβ∩A⊆Tβ. Every Y-neighbourhood of β therefore meets A⊆U. No neighbourhood of K can be disjoint from U.",
+      "Thus the disjoint closed subsets H,K of Y cannot be separated. The closed embedding of X in P embeds Y as a subspace, so P fails hereditary normality, which is exactly the study’s completely-normal predicate."
+    ]
+  },
+  "profile_readout": [
+    {
+      "properties": [
+        "t0",
+        "t1",
+        "t2",
+        "normal",
+        "connected",
+        "countably-metacompact"
+      ],
+      "explanation": "Good's Example 3.3 supplies connected, Hausdorff and normal, and failure of countable metacompactness."
+    },
+    {
+      "properties": [
+        "urysohn",
+        "functionally-hausdorff",
+        "regular",
+        "completely-regular"
+      ],
+      "explanation": "Normal Hausdorff implies these lower separation properties by standard deductions."
+    },
+    {
+      "properties": [
+        "completely-normal",
+        "perfectly-normal"
+      ],
+      "explanation": "Both false: the two-level subspace is nonnormal and perfect normality implies complete normality."
+    },
+    {
+      "properties": [
+        "locally-arc-connected",
+        "locally-path-connected",
+        "locally-connected",
+        "arc-connected",
+        "path-connected"
+      ],
+      "explanation": "Small Euclidean chart balls supply real arcs and form an open base. Connectedness then gives path connectedness, and Hausdorff paths contain embedded arcs between their endpoints."
+    },
+    {
+      "properties": [
+        "biconnected",
+        "has-dispersion-point",
+        "totally-path-disconnected",
+        "totally-disconnected",
+        "totally-separated",
+        "zero-dimensional",
+        "scattered",
+        "discrete"
+      ],
+      "explanation": "All false. A two-dimensional Euclidean chart contains disjoint embedded nondegenerate closed intervals, disproving biconnectedness, hence also the dispersion-point predicate. A single such interval disproves total path disconnectedness, total disconnectedness, scatteredness and discreteness. A connected nontrivial Hausdorff space is neither totally separated nor zero dimensional."
+    },
+    {
+      "properties": [
+        "strongly-connected",
+        "metrizable",
+        "completely-metrizable"
+      ],
+      "explanation": "All false. Functional Hausdorffness on the nontrivial manifold gives a nonconstant continuous real function. Every metrizable space is countably metacompact, so neither metrizability nor complete metrizability can hold."
+    }
+  ],
+  "remaining_formal_work": [
+    "Choose and register an actual hypothesis context, preferably the direct combinatorial clubsuit-star hypothesis with its relative consistency traced through diamond-star and V=L.",
+    "Formalize Good’s Example 2.1 or reuse a locally existing ordinal Dowker construction only after checking that it supports the identical closed embedding and two-level argument.",
+    "Formalize the Prüfer attachment at countable successor stages and countable limit stages, closed embedding, and the normal separation of the full manifold in Example 3.3. The source treats chart construction informally and delegates details to Nyikos’s Handbook chapter; check a typeset or publisher copy during formalization for the ambiguous notation in the final separation formula of the author PDF.",
+    "Prove the complements and transfer facts in Lean and run the normal conditional study acceptance workflow before counting the row."
+  ],
+  "historical_question_note": "The 1996 draft’s distinct question about a hereditarily normal Dowker manifold has no bearing on the audited row and is not assigned a current status.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

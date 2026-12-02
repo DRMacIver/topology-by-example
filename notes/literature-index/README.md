@@ -41,9 +41,12 @@ vocabulary. The remaining terminology is also searchable in the prose.
 There are 614 existence profiles, 643 implications, 205 equivalences, 32 forbidden
 combinations, 1,279 construction/transfer leads, 54 historical questions and one
 qualified independence entry. Of these, 328 record additional set-theoretic
-assumptions. Separate source/mapping review covered 123 entries; most of the
-index remains unreviewed. The coverage ledger distinguishes screening from
-closer reading and does not claim exhaustive extraction.
+assumptions. The first source/mapping review covered 123 entries. A later
+[study-directed hunt](REVIEW.md#follow-up-study-directed-theorem-hunt) screened
+465 qualified theorem records and source-checked 247 of them, finding concrete
+construction packages with sixteen prospective study patterns. These remain
+unformalised; the review ledgers distinguish screening from source checking.
+The coverage ledger does not claim exhaustive extraction.
 
 ## Look up a combination
 

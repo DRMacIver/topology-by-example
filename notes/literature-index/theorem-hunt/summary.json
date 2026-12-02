@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-02",
+  "status": "Unformalised research handoff; no new proved rows and no canonical mathematics changed.",
+  "selection_baseline_commit": "0246433401a18896533157904693dafc1361e70b",
+  "study_baseline": {
+    "candidates": 1077,
+    "checked_zfc": 436,
+    "additional_checked_conditional": 5,
+    "remaining": 636
+  },
+  "record_audit": {
+    "reviewed_records": 465,
+    "reviewed_core_untranslated_records": 316,
+    "source_checked_records": 247,
+    "dispositions": {
+      "out-of-scope": 204,
+      "translated": 139,
+      "construction-use": 18,
+      "redundant": 34,
+      "source-uncertain": 11,
+      "conditional": 59
+    },
+    "rule_directions": 315,
+    "unconditional_rule_directions": 249,
+    "directions_not_entailed_by_pibase": 113,
+    "new_excluded_patterns": [],
+    "source_profile_gains": 4,
+    "seconds": 16.985308000119403
+  },
+  "row_estimates": {
+    "zfc": 9,
+    "additional_conditional": 7,
+    "distinct_total": 16,
+    "semantics": "Distinct remaining patterns reachable if the proposed new inputs are proved. Counts are from one bounded operator layer with canonical unconditional spaces. They are not measured formal progress or an exhaustive search.",
+    "overlap_with_previous_15_prospective_conditional_patterns": []
+  },
+  "packages": [
+    {
+      "id": "katetov-transfer",
+      "priority": 1,
+      "assumptions": [],
+      "title": "Expose the existing Katetov theorem as a product rule",
+      "targets": [
+        {
+          "pattern": "1111111100000100000100000001",
+          "recipe": "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)"
+        },
+        {
+          "pattern": "1111111100100000000100000001",
+          "recipe": "product(lexicographic-hilbert-cube, pseudo-arc)"
+        },
+        {
+          "pattern": "1111111100100100000100000001",
+          "recipe": "product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)"
+        }
+      ],
+      "construction": "Products of the existing lexicographic Hilbert cube K with K and with the pseudo-arc, followed by the recorded disjoint-sum propagation.",
+      "rule": "If X is not perfectly normal and Y is T1, first countable and nondiscrete, then X×Y is not completely normal; also exchange the factors.",
+      "existing_results": [
+        "lean/TopologyByExample/Theorems/Katetov.lean: not_completelyNormalSpace_prod",
+        "lean/TopologyByExample/Spaces/LexicographicHilbertCube.lean: compactness, first countability, local connectedness and constant paths",
+        "content/theorems/katetov-product-not-completely-normal.md"
+      ],
+      "argument": [
+        "In a nondiscrete first-countable space some point lies in the closure of its complement. The sequential closure lemma gives a sequence converging to that point without ever taking its value.",
+        "Apply the existing Katetov theorem with that sequence. Both factor orientations give declarative transfer clauses.",
+        "Current evaluation of K×K already determines 27 study coordinates; complete normality is the only missing one. K×pseudo-arc gives the second, non-locally-connected compact profile. The bounded next operator layer gives a third profile."
+      ],
+      "formal_work": [
+        "Prove the first-countable specialization using the existing sequential-closure result.",
+        "Register the two product clauses and let construction search generate and check all three witnesses."
+      ],
+      "evidence": "Independent mathematical review; underlying Katetov theorem is already Lean-proved. New specialization, rule registration and row certificates remain unchecked."
+    },
+    {
+      "id": "long-lexicographic-product",
+      "priority": 2,
+      "assumptions": [],
+      "title": "A long product with constant paths",
+      "targets": [
+        {
+          "pattern": "0000011000100100000000000001",
+          "recipe": "product(hypothetical-long-lex-product, indiscrete-pair)"
+        },
+        {
+          "pattern": "1111111000000100000100000001",
+          "recipe": "sum(hypothetical-long-lex-product, discrete-reals)"
+        },
+        {
+          "pattern": "1111111000100000000100000001",
+          "recipe": "product(hypothetical-long-lex-product, pseudo-arc)"
+        },
+        {
+          "pattern": "1111111000100100000100000001",
+          "recipe": "hypothetical-long-lex-product"
+        }
+      ],
+      "construction": "Let K be the existing lexicographic Hilbert cube with endpoints m,M. Take L=ω1×lex(K without M), retaining its first point, and let L* adjoin a last point. Use L×L*.",
+      "argument": [
+        "Both factors are densely ordered and conditionally complete; L* is compact. They are connected and locally connected.",
+        "Any nonconstant path contains an interval in a single block. Clamping to a closed interval in that block would give a nonconstant path in K, impossible.",
+        "Each countable subset of L×L* lies in a compact initial interval times L*. Thus the product is countably compact, hence countably metacompact.",
+        "Block minima embed ω1 and ω1+1 as closed subspaces. Their product is nonnormal, so L×L* is nonnormal.",
+        "The direct profile plus disjoint sum with a discrete space, product with the pseudo-arc, and product with the indiscrete pair give four distinct remaining patterns."
+      ],
+      "existing_results": [
+        "TopologyByExample.OmegaOne.not_normalSpace_prod_withTop",
+        "Existing lexicographic Hilbert cube order and path results",
+        "Existing long-ray block-minimum embedding proofs"
+      ],
+      "source_components": [
+        {
+          "source": "handbook-set-theoretic-topology",
+          "locator": "Chapter 18, Example 2.2, p. 785"
+        }
+      ],
+      "formal_work": [
+        "Generalize the long-ray ordered construction to the existing K block.",
+        "Prove closed block-minimum embeddings, compact initial intervals and path reflection.",
+        "Use existing product and operator rules for all four patterns."
+      ],
+      "evidence": "New assembly of established constructions, independently checked on paper; not claimed novel and not yet formalised."
+    },
+    {
+      "id": "pathless-height-cone",
+      "priority": 3,
+      "assumptions": [],
+      "title": "Use the lexicographic cube as cone height",
+      "targets": [
+        {
+          "pattern": "1111010000100000000100000000",
+          "recipe": "product(hypothetical-uniform-lex-cone-dowker, hewitt-condensed-corkscrew)"
+        },
+        {
+          "pattern": "1111111000100000000100000000",
+          "recipe": "hypothetical-uniform-lex-cone-dowker"
+        }
+      ],
+      "construction": "Uniform cone over the existing ZFC Rudin Dowker space, with compact connected height K in place of the real unit interval.",
+      "argument": [
+        "Each fiber together with the apex is K, hence connected. The continuous height projection makes each path stay at one height; the zero-dimensional base then forces it to be constant.",
+        "The positive cylinder is open. Projection to the nondiscrete zero-dimensional base shows that local connectedness fails. Continuous height cutoffs and complete regularity of the cylinder establish complete regularity at the apex and elsewhere.",
+        "A fixed positive slice is a closed copy of the base, so countable metacompactness fails.",
+        "A closed positive-height convergent sequence gives a closed copy of the Dowker base times ω+1. The Dowker product theorem makes this nonnormal.",
+        "The direct profile and product with the existing Hewitt condensed corkscrew give two distinct remaining patterns."
+      ],
+      "source_components": [
+        {
+          "source": "handbook-set-theoretic-topology",
+          "locator": "Chapter 18, Corollary 4.3, p. 802; Chapter 17, pp. 763 and 772"
+        }
+      ],
+      "formal_work": [
+        "Generalize the uniform-cone carrier and topology to a pointed compact connected height.",
+        "Prove height projection and closed-slice/subproduct interfaces.",
+        "Reuse the existing Dowker base and countablyParacompactSpace_of_normalSpace_prod_of_tendsto on the closed positive-height product; no new general Dowker product theorem is required."
+      ],
+      "evidence": "Coordinator checked the proposed topology and transfer arguments separately from the reader. No Lean proof. The analogous Sorgenfrey-plane and Cantor-base leads duplicate patterns already in higher-priority packages.",
+      "existing_results": [
+        "lean/TopologyByExample/Theorems/DowkerProduct.lean: countablyParacompactSpace_of_normalSpace_prod_of_tendsto",
+        "content/theorems/countably-metacompact-countable-closed-cover.md",
+        "content/theorems/product-countably-metacompact-compact-factor.md"
+      ]
+    },
+    {
+      "id": "suslin-cantor-cone",
+      "priority": 4,
+      "assumptions": [
+        "diamond"
+      ],
+      "title": "A perfectly normal cone with constant paths",
+      "targets": [
+        {
+          "pattern": "1111111111100000000100000001",
+          "recipe": "hypothetical-suslin-cantor-cone"
+        }
+      ],
+      "construction": "Take a nondegenerate compact closed interval S in the staged nowhere-separable conditionally complete Suslin line. Form the compact quotient of Cantor×S collapsing Cantor×{min S}.",
+      "argument": [
+        "The staged D3 line itself is noncompact. Its closed bounded interval is compact by conditional completeness, and retains dense order, ccc and constant paths. Every nondegenerate interval remains nonseparable.",
+        "A densely ordered ccc continuum has countably many convex components in each open set, and countable cofinal/coinitial sequences in each component. Its open sets are Fσ, so S is perfectly normal.",
+        "Nowhere separability forces all paths in S to be constant. Height projection and the totally disconnected Cantor slices force the same property in the cone.",
+        "The product with second-countable Cantor is perfect: write an open set as a countable union of rectangles using a fixed countable Cantor base.",
+        "The compact quotient map is closed. Images of closed pieces in an Fσ preimage show every open set in the quotient is Fσ. Compact Hausdorffness gives normality.",
+        "The positive cylinder over Cantor prevents local connectedness."
+      ],
+      "source_components": [
+        {
+          "source": "handbook-set-theoretic-topology",
+          "locator": "Chapter 6, Proposition 3.8 and preceding construction, p. 252; Theorem 6.8, p. 268"
+        }
+      ],
+      "formal_work": [
+        "Reuse and finish the staged nowhere-separable Suslin line; extract and prove compactness of a nondegenerate closed bounded interval. Do not assume the staged line itself is compact.",
+        "Specialize the shared pointed-height quotient/cone interface and perfectness transfer."
+      ],
+      "evidence": "Conditional source-assisted construction with a coordinator-checked argument; not Lean-verified. The direct Suslin row predates this hunt and is excluded from the sixteen-pattern gain estimate."
+    },
+    {
+      "id": "good-dowker-manifold",
+      "priority": 5,
+      "assumptions": [
+        "V=L"
+      ],
+      "title": "Good’s conditional Dowker manifold",
+      "targets": [
+        {
+          "pattern": "0000011100000110000000000000",
+          "recipe": "sum(hypothetical-good-dowker-manifold, odd-even)"
+        },
+        {
+          "pattern": "0000011100000111000000000000",
+          "recipe": "sum(hypothetical-good-dowker-manifold, deleted-integer)"
+        },
+        {
+          "pattern": "0000011100111111000000000000",
+          "recipe": "product(hypothetical-good-dowker-manifold, indiscrete-reals)"
+        },
+        {
+          "pattern": "1111111100000100000000000000",
+          "recipe": "sum(hypothetical-good-dowker-manifold, long-circle)"
+        },
+        {
+          "pattern": "1111111100000111000000000000",
+          "recipe": "sum(hypothetical-good-dowker-manifold, plane)"
+        },
+        {
+          "pattern": "1111111100111111000000000000",
+          "recipe": "hypothetical-good-dowker-manifold"
+        }
+      ],
+      "construction": "The connected normal two-dimensional manifold of Good, Example 3.3, built over the ordinal Dowker space of Example 2.1.",
+      "source_components": [
+        {
+          "author": "Chris Good",
+          "title": "Dowker spaces, anti-Dowker spaces, products and manifolds",
+          "version": "June 1996 author PDF",
+          "locator": "§1, p. 2; Example 2.1, pp. 3–4; Example 3.3 and Claim 3.4, pp. 10–11",
+          "url": "https://web.mat.bham.ac.uk/C.Good/research/pdfs/dowker.pdf"
+        }
+      ],
+      "argument": [
+        "The paper defines manifolds as connected, locally Euclidean and Hausdorff. Example 3.3 proves normality and failure of countable metacompactness.",
+        "The ordinal base embeds as a closed subspace. Its two-level subspace fails normality by splitting a stationary level and applying the stated club-guessing property. Thus the manifold is not completely normal.",
+        "V=L supplies diamond-star and hence the clubsuit-star hypothesis used in this construction. Ordinary diamond alone is not credited for this particular proof.",
+        "The direct row and five existing sum/product recipes give six distinct remaining patterns."
+      ],
+      "formal_work": [
+        "State the required combinatorial assumption and record a cited sufficient consistent context.",
+        "Formalize the ordinal base, Prüfer attachments, the closed embedding and ambient normality.",
+        "Check the source’s abbreviated chart and final separation arguments during formalisation."
+      ],
+      "evidence": "Primary-paper-supported conditional profile with a direct supplementary failure-of-hereditary-normality argument. This is the largest formalisation parcel, and is not a deferred unproved topological axiom."
+    }
+  ],
+  "excluded_duplicate_leads": [
+    "The direct Suslin continuum pattern 1111111111100100000100000001 is already in the staged D3 programme.",
+    "The Nyikos almost-Dowker manifold has a nonnormal profile already witnessed in ZFC; it does not fill the two normal candidates.",
+    "The Cantor cone over K or K squared duplicates the Katetov product profile; the Sorgenfrey-plane height cone duplicates the long-product propagation profile."
+  ],
+  "validation": {
+    "all_465_input_records_accounted_for": true,
+    "original_source_checked_records": 247,
+    "provisional_signed_directions": 315,
+    "new_sat_exclusions": 0,
+    "new_conflicts_with_pibase_examples": 0,
+    "new_conflicts_with_unflagged_source_profiles": 0,
+    "focused_index_tests": "28 passed in 0.16 seconds",
+    "complete_index_schema": "passed",
+    "lean_builds": 0,
+    "full_test_runs": 0,
+    "ci_waits": 0,
+    "timings_seconds": {
+      "generic_product_scan": 109.94,
+      "bounded_lead_propagation": 9.4,
+      "final_sat_source_triage": 16.985308000119403
+    },
+    "saved_review_sha256": {
+      "encyclopedia-review.json": "f1007cfdf0a298121085caf38dbd05815de57c4ef635fb52c787025026e4cd54",
+      "engelking-willard-review.json": "7b129ddf96058e09b33ede1a2ffb1aef18b4346fc03daad3d560f7f94446d602",
+      "handbook-review.json": "b2e083c87c52047d318784a28b6d9b16e1303a33daaa6eeb4762fb3dc98e6225"
+    },
+    "independent_handoff_review": "Count arithmetic, all exact recipes/profiles, assumption contexts and disjointness from accepted and prospective patterns were independently checked. Corrected the staged Suslin line versus compact interval distinction and identified the existing general Dowker product interface."
+  },
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

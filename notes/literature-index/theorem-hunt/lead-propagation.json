@@ -1,0 +1,251 @@
+{
+  "status": "Bounded hypothetical propagation with claimed new facts; not Lean-verified; no canonical mutations. One operator layer against canonical unconditional spaces, not exhaustive search.",
+  "reports": [
+    {
+      "seed": "product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)",
+      "assumptions": [],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111100100100000100000001",
+      "reachable_remaining": {
+        "1111111100100100000100000001": [
+          "product(lexicographic-hilbert-cube, lexicographic-hilbert-cube)",
+          "countable-power(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube))",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), bernstein-connected-set)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), lexicographic-hilbert-cube)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), one-point-space)"
+        ],
+        "1111111100000100000100000001": [
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), bernstein-connected-set)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-naturals)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-ordinal-limit-successors)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-power-set-reals)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), finite-discrete)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), lexicographic-hilbert-cube)",
+          "sum(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), one-point-space)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-naturals)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-ordinal-limit-successors)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-power-set-reals)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), discrete-reals)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), finite-discrete)"
+        ],
+        "1111111100100000000100000001": [
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), arcless-hereditarily-decomposable-continuum)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), collapsed-erdos-dispersion-space)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), complete-erdos-dispersion-space)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), knaster-kuratowski-fan)",
+          "product(product(lexicographic-hilbert-cube, lexicographic-hilbert-cube), pseudo-arc)"
+        ]
+      },
+      "contradictions": []
+    },
+    {
+      "seed": "product(lexicographic-hilbert-cube, pseudo-arc)",
+      "assumptions": [],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111100100000000100000001",
+      "reachable_remaining": {
+        "1111111100100000000100000001": [
+          "product(lexicographic-hilbert-cube, pseudo-arc)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), arcless-hereditarily-decomposable-continuum)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), bernstein-connected-set)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), collapsed-erdos-dispersion-space)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), complete-erdos-dispersion-space)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), knaster-kuratowski-fan)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), lexicographic-hilbert-cube)",
+          "product(product(lexicographic-hilbert-cube, pseudo-arc), pseudo-arc)"
+        ]
+      },
+      "contradictions": []
+    },
+    {
+      "seed": "hypothetical-long-lex-product",
+      "assumptions": [],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111000100100000100000001",
+      "reachable_remaining": {
+        "1111111000100100000100000001": [
+          "hypothetical-long-lex-product",
+          "product(hypothetical-long-lex-product, lexicographic-hilbert-cube)",
+          "product(hypothetical-long-lex-product, one-point-space)"
+        ],
+        "1111111000000100000100000001": [
+          "sum(hypothetical-long-lex-product, bernstein-connected-set)",
+          "sum(hypothetical-long-lex-product, discrete-naturals)",
+          "sum(hypothetical-long-lex-product, discrete-ordinal-limit-successors)",
+          "sum(hypothetical-long-lex-product, discrete-power-set-reals)",
+          "sum(hypothetical-long-lex-product, discrete-reals)",
+          "sum(hypothetical-long-lex-product, finite-discrete)",
+          "sum(hypothetical-long-lex-product, lexicographic-hilbert-cube)",
+          "sum(hypothetical-long-lex-product, one-point-space)",
+          "product(hypothetical-long-lex-product, finite-discrete)"
+        ],
+        "1111111000100000000100000001": [
+          "product(hypothetical-long-lex-product, arcless-hereditarily-decomposable-continuum)",
+          "product(hypothetical-long-lex-product, pseudo-arc)"
+        ],
+        "0000011000100100000000000001": [
+          "product(hypothetical-long-lex-product, indiscrete-naturals)",
+          "product(hypothetical-long-lex-product, indiscrete-pair)",
+          "product(hypothetical-long-lex-product, indiscrete-reals)",
+          "product(hypothetical-long-lex-product, indiscrete-three)"
+        ]
+      },
+      "contradictions": []
+    },
+    {
+      "seed": "hypothetical-uniform-lex-cone-dowker",
+      "assumptions": [],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111000100000000100000000",
+      "reachable_remaining": {
+        "1111111000100000000100000000": [
+          "hypothetical-uniform-lex-cone-dowker",
+          "product(hypothetical-uniform-lex-cone-dowker, arcless-hereditarily-decomposable-continuum)",
+          "product(hypothetical-uniform-lex-cone-dowker, bernstein-connected-set)",
+          "product(hypothetical-uniform-lex-cone-dowker, collapsed-erdos-dispersion-space)",
+          "product(hypothetical-uniform-lex-cone-dowker, complete-erdos-dispersion-space)",
+          "product(hypothetical-uniform-lex-cone-dowker, knaster-kuratowski-fan)",
+          "product(hypothetical-uniform-lex-cone-dowker, lexicographic-hilbert-cube)",
+          "product(hypothetical-uniform-lex-cone-dowker, pseudo-arc)"
+        ],
+        "1111010000100000000100000000": [
+          "product(hypothetical-uniform-lex-cone-dowker, hewitt-condensed-corkscrew)"
+        ]
+      },
+      "contradictions": []
+    },
+    {
+      "seed": "hypothetical-suslin-cantor-cone",
+      "assumptions": [
+        "diamond"
+      ],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111111100000000100000001",
+      "reachable_remaining": {
+        "1111111111100000000100000001": [
+          "hypothetical-suslin-cantor-cone"
+        ]
+      },
+      "contradictions": []
+    },
+    {
+      "seed": "hypothetical-good-dowker-manifold",
+      "assumptions": [
+        "V=L"
+      ],
+      "recipes_tested": 554,
+      "endpoint_pattern": "1111111100111111000000000000",
+      "reachable_remaining": {
+        "1111111100111111000000000000": [
+          "hypothetical-good-dowker-manifold",
+          "product(hypothetical-good-dowker-manifold, one-point-space)"
+        ],
+        "1111111100000100000000000000": [
+          "sum(hypothetical-good-dowker-manifold, bernstein-connected-set)",
+          "sum(hypothetical-good-dowker-manifold, closed-long-ray)",
+          "sum(hypothetical-good-dowker-manifold, cone-lexicographic-square)",
+          "sum(hypothetical-good-dowker-manifold, lexicographic-hilbert-cube)",
+          "sum(hypothetical-good-dowker-manifold, lexicographic-square)",
+          "sum(hypothetical-good-dowker-manifold, long-circle)"
+        ],
+        "1111111100000111000000000000": [
+          "sum(hypothetical-good-dowker-manifold, butterfly-space)",
+          "sum(hypothetical-good-dowker-manifold, circle)",
+          "sum(hypothetical-good-dowker-manifold, closed-half-plane)",
+          "sum(hypothetical-good-dowker-manifold, closed-interval-two-points)",
+          "sum(hypothetical-good-dowker-manifold, continuum-cube)",
+          "sum(hypothetical-good-dowker-manifold, countable-bouquet-of-circles)",
+          "sum(hypothetical-good-dowker-manifold, discrete-naturals)",
+          "sum(hypothetical-good-dowker-manifold, discrete-ordinal-limit-successors)",
+          "sum(hypothetical-good-dowker-manifold, discrete-power-set-reals)",
+          "sum(hypothetical-good-dowker-manifold, discrete-reals)",
+          "sum(hypothetical-good-dowker-manifold, finite-discrete)",
+          "sum(hypothetical-good-dowker-manifold, finite-support-sequences)",
+          "sum(hypothetical-good-dowker-manifold, four-real-lines)",
+          "sum(hypothetical-good-dowker-manifold, half-open-interval)",
+          "sum(hypothetical-good-dowker-manifold, hawaiian-earring)",
+          "sum(hypothetical-good-dowker-manifold, helly-space)",
+          "sum(hypothetical-good-dowker-manifold, hilbert-cube)",
+          "sum(hypothetical-good-dowker-manifold, hyperbolic-region)",
+          "sum(hypothetical-good-dowker-manifold, irrational-coordinate-plane)",
+          "sum(hypothetical-good-dowker-manifold, long-line)",
+          "sum(hypothetical-good-dowker-manifold, long-ray)",
+          "sum(hypothetical-good-dowker-manifold, one-point-space)",
+          "sum(hypothetical-good-dowker-manifold, open-long-ray)",
+          "sum(hypothetical-good-dowker-manifold, plane)",
+          "sum(hypothetical-good-dowker-manifold, punctured-open-interval)",
+          "sum(hypothetical-good-dowker-manifold, radial-interval)",
+          "sum(hypothetical-good-dowker-manifold, radial-metric)",
+          "sum(hypothetical-good-dowker-manifold, rational-tangent-disc)",
+          "sum(hypothetical-good-dowker-manifold, real-line)",
+          "sum(hypothetical-good-dowker-manifold, real-line-plus-point)",
+          "sum(hypothetical-good-dowker-manifold, real-line-times-naturals)",
+          "sum(hypothetical-good-dowker-manifold, real-power)",
+          "sum(hypothetical-good-dowker-manifold, real-projective-plane)",
+          "sum(hypothetical-good-dowker-manifold, reciprocal-sequence-and-interval)",
+          "sum(hypothetical-good-dowker-manifold, sphere)",
+          "sum(hypothetical-good-dowker-manifold, three-closed-intervals)",
+          "sum(hypothetical-good-dowker-manifold, three-real-lines)",
+          "sum(hypothetical-good-dowker-manifold, torus)",
+          "sum(hypothetical-good-dowker-manifold, two-closed-intervals)",
+          "sum(hypothetical-good-dowker-manifold, two-closed-rays-and-interval)",
+          "sum(hypothetical-good-dowker-manifold, two-closed-rays-and-two-intervals)",
+          "sum(hypothetical-good-dowker-manifold, two-closed-rays-interval-and-point)",
+          "sum(hypothetical-good-dowker-manifold, unit-interval)",
+          "sum(hypothetical-good-dowker-manifold, wazewski-universal-dendrite)",
+          "sum(hypothetical-good-dowker-manifold, weak-hilbert-space)",
+          "sum(hypothetical-good-dowker-manifold, wheel-without-hub)",
+          "product(hypothetical-good-dowker-manifold, discrete-naturals)",
+          "product(hypothetical-good-dowker-manifold, discrete-ordinal-limit-successors)",
+          "product(hypothetical-good-dowker-manifold, discrete-power-set-reals)",
+          "product(hypothetical-good-dowker-manifold, discrete-reals)",
+          "product(hypothetical-good-dowker-manifold, finite-discrete)"
+        ],
+        "0000011100000111000000000000": [
+          "sum(hypothetical-good-dowker-manifold, deleted-integer)",
+          "sum(hypothetical-good-dowker-manifold, double-pointed-reals)",
+          "sum(hypothetical-good-dowker-manifold, indiscrete-reals)"
+        ],
+        "0000011100000110000000000000": [
+          "sum(hypothetical-good-dowker-manifold, doubled-discrete-reals)",
+          "sum(hypothetical-good-dowker-manifold, indiscrete-naturals)",
+          "sum(hypothetical-good-dowker-manifold, indiscrete-pair)",
+          "sum(hypothetical-good-dowker-manifold, indiscrete-three)",
+          "sum(hypothetical-good-dowker-manifold, odd-even)",
+          "sum(hypothetical-good-dowker-manifold, point-plus-indiscrete-pair)",
+          "sum(hypothetical-good-dowker-manifold, two-indiscrete-pairs)"
+        ],
+        "0000011100111111000000000000": [
+          "product(hypothetical-good-dowker-manifold, indiscrete-reals)"
+        ]
+      },
+      "contradictions": []
+    }
+  ],
+  "summary": {
+    "zfc_patterns": [
+      "0000011000100100000000000001",
+      "1111010000100000000100000000",
+      "1111111000000100000100000001",
+      "1111111000100000000100000000",
+      "1111111000100000000100000001",
+      "1111111000100100000100000001",
+      "1111111100000100000100000001",
+      "1111111100100000000100000001",
+      "1111111100100100000100000001"
+    ],
+    "conditional_patterns_additional": [
+      "0000011100000110000000000000",
+      "0000011100000111000000000000",
+      "0000011100111111000000000000",
+      "1111111100000100000000000000",
+      "1111111100000111000000000000",
+      "1111111100111111000000000000",
+      "1111111111100000000100000001"
+    ],
+    "total_distinct": 16,
+    "seconds": 9.40399666596204
+  },
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

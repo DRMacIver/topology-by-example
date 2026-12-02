@@ -1,0 +1,3695 @@
+{
+  "reviews": [
+    {
+      "id": "hb_09_10-10-star-devel",
+      "disposition": "translated",
+      "reason": "Metrizable implies developable. The converse still requires successive star-refining covers.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_05_06-crowded-generalized-orderable",
+      "disposition": "out-of-scope",
+      "reason": "The local rank condition is ω₁-metrizability. Even being a P-space gives no replacement for it.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_17_18-paracompact-metric-test",
+      "disposition": "construction-use",
+      "reason": "The equivalence has a specified product decomposition; it does not give a global implication on arbitrary spaces. Nearby ordinal and compact-factor examples supply new construction inputs.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-local-separable-point-countable",
+      "disposition": "out-of-scope",
+      "reason": "Point-countable base and local separability are separate qualifications. A global countable network does not itself replace them.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-regular-analytic",
+      "disposition": "out-of-scope",
+      "reason": "K-analyticity is not the same as either analytic in the continuous-image sense or Lindelöfness; the Radon conclusion is outside the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-luzin-topology",
+      "disposition": "out-of-scope",
+      "reason": "Luzin hypothesis that every nowhere dense subspace is countable remains unexpressed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-small-local-neighborhoods",
+      "disposition": "out-of-scope",
+      "reason": "Local < continuum cardinality is needed. A global small-cardinality substitute gives a narrower standard result but does not capture the local theorem.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-hereditarily-normal-box-p-space",
+      "disposition": "construction-use",
+      "reason": "The countably many infinite nondiscrete Tychonoff factors with the full box topology are substantive. Apply to a presented box, never merely to a completely normal space.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-manifold-metrization",
+      "disposition": "translated",
+      "reason": "Manifolds are connected regular Hausdorff and locally fixed positive-dimensional Euclidean in this chapter. The vocabulary’s n-manifold already includes second countability, so use locally n-Euclidean, connectedness and T3. Dimension zero is a trivial additional case for these rules.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-manifold-metrization-lindelof",
+      "disposition": "translated",
+      "reason": "Manifolds are connected regular Hausdorff and locally fixed positive-dimensional Euclidean in this chapter. The vocabulary’s n-manifold already includes second countability, so use locally n-Euclidean, connectedness and T3. Dimension zero is a trivial additional case for these rules.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "disposition": "translated",
+      "reason": "Manifolds are connected regular Hausdorff and locally fixed positive-dimensional Euclidean in this chapter. The vocabulary’s n-manifold already includes second countability, so use locally n-Euclidean, connectedness and T3. Dimension zero is a trivial additional case for these rules.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-manifold-moore",
+      "disposition": "translated",
+      "reason": "Manifolds are connected regular Hausdorff and locally fixed positive-dimensional Euclidean in this chapter. The vocabulary’s n-manifold already includes second countability, so use locally n-Euclidean, connectedness and T3. Dimension zero is a trivial additional case for these rules.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_17_18-screenable-paracompact",
+      "disposition": "out-of-scope",
+      "reason": "Screenability is a σ-disjoint open-refinement hypothesis. Subparacompactness does not replace it in this theorem.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-perfectly-normal-screenable",
+      "disposition": "out-of-scope",
+      "reason": "Screenability is indispensable in Burke 4.17(ii), which invokes Rudin’s Nagami theorem.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_03_04-countably-cofinal-compact-sets",
+      "disposition": "out-of-scope",
+      "reason": "A countable cofinal family of compact sets is not indexed as hemicompactness. The source’s closed-countably-compact qualification remains part of the generalization.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-arhangelskii",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-ccc-pi-character-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-cannot-omit-omega",
+      "disposition": "out-of-scope",
+      "reason": "The lower and upper cardinal bounds are both needed, and omission as a closed-subspace cardinality is not indexed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-countable-metric",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-diagonal-metric",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-first-countable-dichotomy",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-hs-pi-base",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-network-base",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-perfectly-normal-pi-weight",
+      "disposition": "out-of-scope",
+      "reason": "The conclusion is hereditary density ≤ s(X)⁺ or π-weight ≤ ℵ₁; neither bound is in the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-point-countable-separator",
+      "disposition": "out-of-scope",
+      "reason": "A point-countable separating open cover is stronger than the indexed diagonal proxy used in other records.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-points-gdelta-first-countable",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-points-gdelta-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-spread-tightness",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-tightness-pi-character",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-complete-metric-size",
+      "disposition": "out-of-scope",
+      "reason": "Exact cardinal exponentiation of the infinite weight and the local weight lower bound are outside the study profile.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-complete-separable-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-countable-spread-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-extent-compact-subsets",
+      "disposition": "out-of-scope",
+      "reason": "This bounds the number of compact subsets, not the cardinality of the space. The three alternative cover/diagonal qualifications stay separate.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-extent-point-countable-cover",
+      "disposition": "out-of-scope",
+      "reason": "Point-countability is a constraint on the cover, not on the topology alone.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-first-countable-ccc-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-first-countable-density-size",
+      "disposition": "out-of-scope",
+      "reason": "Density at most continuum is not cardinality at most continuum; the separate dense-set bound is essential.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-hereditary-lindelof-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-hereditary-weak-lindelof-gdelta",
+      "disposition": "out-of-scope",
+      "reason": "Hereditary weak Lindelöfness is a separate hypothesis, stronger than weak Lindelöfness alone.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-hl-compact-subsets",
+      "disposition": "out-of-scope",
+      "reason": "The bound counts compact subsets, not points.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-jones-lemma",
+      "disposition": "out-of-scope",
+      "reason": "The bound is parametrized by each closed discrete subset. CH or a strict continuum-power inequality is needed to turn the separable case into a bound on extent.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-metric-local-invariants",
+      "disposition": "redundant",
+      "reason": "Metrizability implies all five listed local properties. Infinite-space convention is unnecessary for these conclusions, since finite metrizable spaces are discrete.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-network-points-gdelta-size",
+      "disposition": "out-of-scope",
+      "reason": "A network of size ≤ continuum is not a countable network or a bound on the cardinality of X.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-ordinal-subspace-character",
+      "disposition": "out-of-scope",
+      "reason": "This concerns the character of an embedded subspace and depends on the specified ordinal and placement.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-regular-gdelta-countable-closed",
+      "disposition": "out-of-scope",
+      "reason": "The conclusion counts countably infinite closed subsets, rather than giving an indexed property.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-regular-separable-points-gdelta-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-regular-separable-weight",
+      "disposition": "out-of-scope",
+      "reason": "The conclusion concerns weight ≤ continuum, not |X| ≤ continuum.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-separable-hausdorff-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-spread-points-gdelta-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-t0-cardinal-bound",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-tightness-from-density",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-weakly-lindelof-size",
+      "disposition": "redundant",
+      "reason": "This is a general cardinal-function or small-space auxiliary bound. The nonempty qualification can be retained as ¬P000137; the apparent exclusions need the other indexed antecedents and do not directly constrain the 28 columns.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-analytic-nonsigma-compact",
+      "disposition": "out-of-scope",
+      "reason": "A continuous image of a separable completely metrizable space and an embedded closed irrational copy are hypotheses about maps and subspaces.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-compact-box-lindelof-degree",
+      "disposition": "out-of-scope",
+      "reason": "The particular countable full-box decomposition and the exact Lindelöf degree are indispensable.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-compact-closed-gdelta-partition-bound",
+      "disposition": "out-of-scope",
+      "reason": "The cardinal bound concerns number of partition cells, not number of points.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-complete-realcompact-criterion",
+      "disposition": "out-of-scope",
+      "reason": "The measurable-cardinal closed-discrete obstruction is a necessary extra condition; existence of a compatible complete uniformity is not complete metrizability.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-p-space-small-lindelof-degree",
+      "disposition": "out-of-scope",
+      "reason": "Lindelöf degree ℵ₁ and the chapter’s infinite nondiscrete Tychonoff P-space hypotheses are needed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-small-derived-set-pseudonormal",
+      "disposition": "out-of-scope",
+      "reason": "The bound is on the derived set size relative to 𝔟, not on the whole space. Pseudonormality alone does not imply normality.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-small-weight-sequentially-compact",
+      "disposition": "out-of-scope",
+      "reason": "The bound is weight < 𝔰. Cardinality < continuum is not a replacement.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-concentrated-rothberger",
+      "disposition": "out-of-scope",
+      "reason": "Concentration means the particular countable set and countable complements in all its open neighborhoods.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-property-gamma-cwn",
+      "disposition": "out-of-scope",
+      "reason": "The interval topology on the specified ℵ₁-tree and the club avoidance property γ are not unary π-Base properties.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-special-moore",
+      "disposition": "out-of-scope",
+      "reason": "Special Aronszajn tree and its stipulated Hausdorff interval topology are construction-specific.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-stationary-antichain-test",
+      "disposition": "out-of-scope",
+      "reason": "The stationary-antichain criterion only concerns the specified ℵ₁-tree and interval topology.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-suslin-tree-cwn",
+      "disposition": "out-of-scope",
+      "reason": "A Suslin tree is a structural assumption on a selected interval space, not the condition that a LOTS or a GO-space is ccc.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-countable-spread-left",
+      "disposition": "out-of-scope",
+      "reason": "Left separation in type ω₁ is essential.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-countable-spread-right",
+      "disposition": "out-of-scope",
+      "reason": "Right separation in type ω₁ is essential.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-bco-operations",
+      "disposition": "out-of-scope",
+      "reason": "A base of countable order is a separate BCO hypothesis and cannot be inferred from first countability.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-beta-point-countable",
+      "disposition": "out-of-scope",
+      "reason": "Both the β-space hypothesis and a point-countable T₁-separating open cover are required.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-bing-moore",
+      "disposition": "translated",
+      "reason": "Theorem 1.2 uses the chapter’s regular T₁ convention, already built into P000113.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-bing-nagata-smirnov",
+      "disposition": "translated",
+      "reason": "The σ-locally-finite base side retains regular T₁. Metrizable spaces automatically satisfy this assumption.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-countably-compact-point-countable",
+      "disposition": "translated",
+      "reason": "The general point-countable T₁-separating cover is unindexed. Submetrizability is a sufficient indexed replacement; the narrower consequence is recorded.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-delta-theta-base",
+      "disposition": "out-of-scope",
+      "reason": "The δθ-base hypothesis and the β-space/stratifiability/M-space hypotheses must be retained.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-diagonal-sequence",
+      "disposition": "out-of-scope",
+      "reason": "The open-cover point-star test is the definition-equivalent formulation of P000106, not a direction involving another property.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-lc-connected-metric",
+      "disposition": "out-of-scope",
+      "reason": "A regular Gδ-diagonal is stronger than P000106; ordinary Gδ-diagonal does not justify this metrization rule.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-m-space-diagonal",
+      "disposition": "out-of-scope",
+      "reason": "The M-space side is a separate unindexed input; compact/Hausdorff diagonal is covered separately.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-p-space-network-weight",
+      "disposition": "out-of-scope",
+      "reason": "Lowercase p-space is distinct from uppercase P-space. The metric/network implication in the indexed form is unsafe without the p-space input.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-p-to-k",
+      "disposition": "out-of-scope",
+      "reason": "The forward lowercase p-space hypothesis is unindexed; do not substitute P000147.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-131",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-18",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-180",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-26",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-para-sigma-29",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-semimetric-28",
+      "disposition": "translated",
+      "reason": "Regular T₁ is the chapter-wide convention; P000102 and P000104 use the corresponding symmetric/matching-ball notions.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-semimetric-80",
+      "disposition": "translated",
+      "reason": "Regular T₁ remains in both directions. Fréchet–Urysohn is the exact alternative in 9.6.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-semistrat-semimetric",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-separable-point-countable",
+      "disposition": "out-of-scope",
+      "reason": "The point-countable-base assumption is not a countable network, nor is it implied by ordinary separability.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-sigma-capital-sigma",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-sigma-m-metric",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-sigma-p-moore",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-strat-m2",
+      "disposition": "out-of-scope",
+      "reason": "Neither stratifiability nor a σ-closure-preserving quasi-base has an exact unary property ID.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-submetric-star-sequence",
+      "disposition": "out-of-scope",
+      "reason": "The forward direction using successive star or regular refinements is a sequence criterion, not plain Gδ-diagonal.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-symmetric-distance-compact",
+      "disposition": "out-of-scope",
+      "reason": "The distance separation or sequential triangle condition is stricter than symmetrizability.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-theta-base",
+      "disposition": "out-of-scope",
+      "reason": "Neither θ-base nor quasi-developability can be replaced by developability.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-additional-refinements",
+      "disposition": "out-of-scope",
+      "reason": "The listed other refinement properties are tests for paracompactness; no exact unary counterparts for additional arrows.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-baire-cover-test",
+      "disposition": "out-of-scope",
+      "reason": "The local-finiteness-at-a-dense-set test for all point-finite covers is not an indexed class.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-bounded-meta",
+      "disposition": "out-of-scope",
+      "reason": "A finite global bound on order, dependent on the cover, is stronger than metacompactness and is essential to the stated theorem.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countable-closed-refinements",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-cwn-115",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-cwn-194",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-cwn-31",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-dense-lindelof",
+      "disposition": "translated",
+      "reason": "A dense Lindelöf subspace is an existential subspace condition; separability gives a narrower sufficient case.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-fully-normal",
+      "disposition": "translated",
+      "reason": "Burke uses Hausdorff throughout. P000034 is exactly the glossary star-refinement criterion.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-locally-ccc",
+      "disposition": "translated",
+      "reason": "Local ccc is stronger than having ccc at selected points; global ccc clearly suffices for a narrower rule.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-locally-separable-meta",
+      "disposition": "translated",
+      "reason": "Local separability is essential; global separability suffices for a narrower rule.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-metacompact-criteria",
+      "disposition": "out-of-scope",
+      "reason": "Restriction to well-monotone or directed covers provides proof criteria but has no separate signature.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-paralindelof-criterion",
+      "disposition": "out-of-scope",
+      "reason": "Stars of an arbitrary locally countable refinement containing neighborhoods is the extra condition.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-partitions-of-unity",
+      "disposition": "translated",
+      "reason": "Burke uses Hausdorff throughout. The partition-of-unity clauses are alternative definitions of P000034.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-perfect-weak",
+      "disposition": "translated",
+      "reason": "Weak θ-refinability has no exact ID. Submetacompactness implies weak θ-refinability and gives a narrower indexed statement.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-pseudo-characterization",
+      "disposition": "translated",
+      "reason": "Lemma 9.5(i) is an unindexed filter-base test; part (ii) gives the indexed Tychonoff pseudocompact Baire implication.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-regular-refinements",
+      "disposition": "out-of-scope",
+      "reason": "Regularity plus one of the three cover-refinement properties is needed. These refinement tests are outside the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-rim-compact",
+      "disposition": "translated",
+      "reason": "Rim compactness is needed in part (ii); local compactness supplies a safe narrower replacement in this regular Hausdorff setting.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-star-countable",
+      "disposition": "out-of-scope",
+      "reason": "The star-countable-refinement requirement is not the star-finite property being proved.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-submetacompact-criteria",
+      "disposition": "out-of-scope",
+      "reason": "The well-monotone and directed-cover restrictions are proof criteria for P000194, not separate space properties.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-subparacompact-criteria",
+      "disposition": "out-of-scope",
+      "reason": "The listed closed and cushioned refinement criteria are not separate unary properties here.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-theta-normal",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_11_12-cc-covering",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_11_12-cc-further-compactness",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_11_12-ccc-f-ed",
+      "disposition": "translated",
+      "reason": "F-space is unindexed; a basically disconnected Tychonoff space is an F-space by Lemma 1.2.2 and gives the narrower implication.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_11_12-compact-f-inhomogeneous",
+      "disposition": "out-of-scope",
+      "reason": "F-space and infinitude are the joint qualifications. The more general theorem instead assumes C*-embedding for all countable discrete subspaces.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-manifold-subparacompact",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-perfect-manifold-hs",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-singular-compactness",
+      "disposition": "out-of-scope",
+      "reason": "Initial λ-compactness needs a universal quantification through a singular cardinal; no counterpart amongst the recorded finite set of covering predicates.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-type-i-metrization",
+      "disposition": "out-of-scope",
+      "reason": "Type I is an increasing nested open exhaustion with Lindelöf closures. The metric-to-separable direction does not need it for connected manifolds.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-type-i-pseudonormal",
+      "disposition": "out-of-scope",
+      "reason": "The Type I exhaustion remains essential. This is pseudonormality for manifolds of an unbounded ordinal type, not a general separation theorem.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_15_16-cwn-compact-submetacompact",
+      "disposition": "translated",
+      "reason": "Full collectionwise normality supplies the compact-set version. Keep the local compactness, normality and submetacompactness assumptions.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_17_18-compact-gdelta-diagonal",
+      "disposition": "translated",
+      "reason": "The compact condition must be carried into the diagonal-to-metric direction; the reverse holds in all metric spaces.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-borel-small-pseudoc",
+      "disposition": "out-of-scope",
+      "reason": "Weak Borel completeness for two-valued measures is an unindexed qualification.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-measure-support-ccc",
+      "disposition": "out-of-scope",
+      "reason": "Existence of a σ-finite Borel measure with support all of X is an unindexed condition.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-metric-radon",
+      "disposition": "out-of-scope",
+      "reason": "Radon is unindexed, and absence of a discrete subset of real-valued measurable cardinality is a separate condition.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-dense-first-countable-group",
+      "disposition": "out-of-scope",
+      "reason": "A dense first countable subspace is an existential subspace requirement. Separability does not supply such a dense subspace in general.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-gulko-ccc",
+      "disposition": "out-of-scope",
+      "reason": "Gul’ko compactness cannot be replaced by Corson compactness in ZFC.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-gulko-corson",
+      "disposition": "out-of-scope",
+      "reason": "Gul’ko compactness in the source sense is unindexed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-homogeneous-anticompact",
+      "disposition": "out-of-scope",
+      "reason": "C*-embedding of every countable discrete subspace is crucial and is not normality or complete regularity.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-metric-group",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_07_08-ma-no-luzin-spaces",
+      "disposition": "out-of-scope",
+      "reason": "The MA + ¬CH obstruction is to the Luzin extra condition on all nowhere dense sets.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-beta-countably-metacompact",
+      "disposition": "translated",
+      "reason": "Moore, countably compact and σ-spaces are among the explicit β-space cases. The source’s regular T₁ applies to countably compact spaces in that theorem; the direct finite-subcover argument needs no separation. The β plus Gδ* characterization remains unindexed.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_01_02-compact-cardinal-dichotomies-model",
+      "disposition": "out-of-scope",
+      "reason": "The two cardinal dichotomies and their inner-model converses concern exact cardinal function values. Retain their different large-cardinal strengths; no 28-property obstruction.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-compact-t1-gdelta-dichotomy",
+      "disposition": "translated",
+      "reason": "Exact size c conclusion needs the P000057 negation and the separation used in the compact case. Ch2 follows Hodel’s compact Hausdorff convention; the safe rule includes T2.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_01_02-compact-t1-pseudocharacter-bound",
+      "disposition": "translated",
+      "reason": "Use P000163 for at most continuum, and retain Hausdorff from the compact convention.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_01_02-lindelof-gdelta-large-cardinals",
+      "disposition": "out-of-scope",
+      "reason": "The first measurable and weakly compact cardinal comparisons are required in the conclusion and not in the vocabulary.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_01_02-open-sets-cardinality-gch",
+      "disposition": "out-of-scope",
+      "reason": "The exact conclusion concerns the number of open sets, not space cardinality. GCH and the existence of an inaccessible cardinal are both part of the source.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_01_02-pfa-spread-cardinality",
+      "disposition": "conditional",
+      "reason": "PFA gives the continuum upper bound and Gδ singletons for Hausdorff spaces of countable spread. The underlying quasi-Lindelöfness statement is hereditary, so the ordinary weakening is indexed.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_01_02-small-diagonal-metrizable",
+      "disposition": "out-of-scope",
+      "reason": "Small diagonal and the auxiliary bound on character of a copy of ω₁ are both essential; ordinary Gδ-diagonal is a separate theorem.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-closed-fan-local-compactness-obstruction",
+      "disposition": "construction-use",
+      "reason": "This is an if-and-only-if test for an embedded closed copy of the specific metrizable fan. It can guide construction without a unary exclusion.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-compact-closed-countably-compact-sequential",
+      "disposition": "out-of-scope",
+      "reason": "The implication assumes every countably compact subspace is closed and 2^𝔱 > continuum. Countable compactness of X itself cannot replace the subspace condition.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_03_04-compact-nonsequential-cardinal-bound",
+      "disposition": "out-of-scope",
+      "reason": "The 2^𝔱 threshold controls the conclusion. A simple uncountability conclusion is weaker and not useful to these rows.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-complete-metric-nonmeager",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_05_06-constructible-normal-tree",
+      "disposition": "out-of-scope",
+      "reason": "V=L applies to the specified ℵ₁-tree with interval topology, and not to every normal P-space or normal ordinal.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-ma-cantor-tree",
+      "disposition": "out-of-scope",
+      "reason": "The Cantor tree hypothesis is not encoded by the nearby Moore/separable/non-collectionwise-Hausdorff signature.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_05_06-ma-small-q",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_05_06-ma-small-reals-ambient-category",
+      "disposition": "out-of-scope",
+      "reason": "Meager and null in the ambient real line are not intrinsic meagerness or an indexed measure property.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-ma-compact-hl",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_07_08-ma-no-compact-s",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_07_08-ma-no-first-countable-l",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_07_08-ma-no-strong-s-l",
+      "disposition": "out-of-scope",
+      "reason": "The finite-power conditions are not consequences of a property of X alone and the S/L definition is not sufficient for the stated exclusion.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_07_08-top-no-s",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-10-lc-connected-moore",
+      "disposition": "out-of-scope",
+      "reason": "The strengthened Gδ* diagonal must remain; ordinary P000106 does not suffice.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-10-wdelta-development",
+      "disposition": "out-of-scope",
+      "reason": "The wΔ and strengthened diagonal conditions belong to different directions and are not indexed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_09_10-9-countably-compact",
+      "disposition": "out-of-scope",
+      "reason": "Weak δθ and the even weaker [ω₁,∞)-refinability condition are unindexed. Stronger indexed covering assumptions appear in adjacent records.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-115",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-194",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-30",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-31",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-countably-compact-83",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-ma-compact-sets",
+      "disposition": "translated",
+      "reason": "Collectionwise normality with respect to compact sets is the required extra condition. Full collectionwise normality safely implies it.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-ma-locally-connected",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-ma-small-subpara",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-moore-ma",
+      "disposition": "conditional",
+      "reason": "Burke’s example has a normal, nonmetrizable, metacompact Moore-space input. The displayed source is under MA + ¬CH, but the elementary conclusion follows in ZFC from regular developability, normality and nonmetrizability; preserve source hypotheses here.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-paracompact-weaker",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-small-weight",
+      "disposition": "translated",
+      "reason": "Only the subparacompact-to-submetacompact direction is emitted. The reverse requires the unindexed weight or Lindelöf-number bound.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_09_10-9-vl-locally-compact",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_11_12-basically-f",
+      "disposition": "out-of-scope",
+      "reason": "F-space is unindexed; basically disconnected alone supplies no additional signed published conclusion.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_11_12-f-disjoint",
+      "disposition": "out-of-scope",
+      "reason": "The F-space characterization uses all disjoint open Fσ pairs; it is not normality combined with arbitrary disjoint open sets.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_11_12-omega-bounded-rcompact",
+      "disposition": "out-of-scope",
+      "reason": "The family of every free ultrafilter r is essential. Its equivalence with ω-boundedness is a characterization, not an implication with an r-independent hypothesis.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_11_12-parovicenko",
+      "disposition": "out-of-scope",
+      "reason": "Weight continuum, the F-space condition, and infinite interior of every nonempty Gδ all belong to the CH uniqueness direction.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_11_12-perfect-cc-p",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-initial-compactness-criteria",
+      "disposition": "out-of-scope",
+      "reason": "Arbitrary initial κ-compactness and the complete accumulation point conditions are not expressible as one of the indexed covering predicates, outside κ=ℵ₀.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-ma-perfect-cwh-paracompact",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-ma-perfect-paracompact",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-ma-perfect-regular-cwh",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_13_14-ma-type-i-subparacompact",
+      "disposition": "out-of-scope",
+      "reason": "Type I is essential to the precise submetacompactness result. MA + ¬CH alone yields paracompactness for the additional conditions in adjacent records.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-normal-manifold-cwh",
+      "disposition": "out-of-scope",
+      "reason": "The strong collectionwise Hausdorff and all-closed-discrete-sets Gδ conditions are not individually indexed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-skeleton-paracompactness",
+      "disposition": "out-of-scope",
+      "reason": "The equivalences quantify over Type I decompositions and their skeletons; they do not follow from local compactness alone.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_13_14-type-i-omega-bounded",
+      "disposition": "out-of-scope",
+      "reason": "Both the Type I structure and local separability are needed in the difficult direction.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_15_16-cmea-local-cwn",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-cmea-moore-metrization",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-cohen-small-character-cwn",
+      "disposition": "out-of-scope",
+      "reason": "Character strictly below continuum and the extension adding a supercompact number of Cohen reals must both be retained.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_15_16-constructible-lc-cwh",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-constructible-lc-submetacompact",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-constructible-normal-cwh",
+      "disposition": "translated",
+      "reason": "Character ≤ continuum is essential. First countability is a safe narrower assumption.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-constructible-point-countable-cwh",
+      "disposition": "out-of-scope",
+      "reason": "Both the ℵ₂ character bound and locally countable refinements for ℵ₁-sized open covers are needed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_15_16-jones-separable",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-normal-moore-ccc-metrization",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-normal-moore-constructible",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-nyikos-pmea-moore",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-pmea-small-character",
+      "disposition": "translated",
+      "reason": "Character below continuum is essential; the first-countable specialization requires ℵ₀ < continuum, automatic in ZFC.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-random-perfect-lc-cwn",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-supercompact-p-space-cwn",
+      "disposition": "out-of-scope",
+      "reason": "Character strictly below 2^ℵ₁ and the special consistency model from a supercompact cardinal must both be retained.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_15_16-weakly-compact-consistency",
+      "disposition": "out-of-scope",
+      "reason": "The weight at most continuum restriction and the relative consistency model from a weakly compact cardinal are essential.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-wmea-moore-metrization",
+      "disposition": "out-of-scope",
+      "reason": "The WMEA result assumes weight strictly below continuum, unlike the cMEA weak inequality.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_15_16-wmea-small-weight",
+      "disposition": "out-of-scope",
+      "reason": "The WMEA result assumes weight strictly below continuum. Cardinality at most continuum does not imply this weight bound.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_17_18-moore-anti-dowker-no",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_17_18-ordered-dowker",
+      "disposition": "translated",
+      "reason": "Thm 2.2 states an order-convex open-base proof, so it applies to Hausdorff GO-spaces. Thm 2.3 separately supplies the monotonically normal case.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_19_20-ma-no-crowded-aleph-one-baire",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_19_20-small-metric-q-spaces",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_19_20-small-pi-base-separable",
+      "disposition": "translated",
+      "reason": "The π-weight bound strictly below continuum is an essential intermediate condition. Countable π-weight is a safe narrower replacement.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_19_20-suslin-absence",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_19_20-topological-ma",
+      "disposition": "out-of-scope",
+      "reason": "The source gives a stronger category conclusion and a scheme across all compact Hausdorff ccc spaces. Ordinary Baireness follows in ZFC from compact Hausdorffness.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-cech-prerad",
+      "disposition": "out-of-scope",
+      "reason": "Pre-Radon spaces are unindexed; a Borel Stone–Čech embedding is the proof route.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-compact-pre-radon",
+      "disposition": "out-of-scope",
+      "reason": "Both pre-Radon and Borel measure completeness are unindexed.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-compact-weak-measure",
+      "disposition": "out-of-scope",
+      "reason": "Weak and full Borel measure-completeness are distinct unindexed conditions. The ordinal counterexample is not a regularity obstruction.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-lc-hs-lindelof",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-metal-ccc",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-metal-local-ccc",
+      "disposition": "translated",
+      "reason": "Local ccc is the extra hypothesis. Global ccc is sufficient and has an adjacent Lindelöf formulation.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-no-s",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_21_22-normal-realcompact",
+      "disposition": "out-of-scope",
+      "reason": "The two-valued weak Borel and closed-completeness properties are not indexed. There is no antecedent-to-realcompactness rule from these facts alone.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-point-countable",
+      "disposition": "out-of-scope",
+      "reason": "The conclusion concerns every point-countable open family, not an indexed cardinal bound on the space.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-radon-lc-metal",
+      "disposition": "out-of-scope",
+      "reason": "Hereditarily metalindelöf and either ccc, or local ccc plus absence of large discrete subspaces, are all necessary to the source alternatives. Radon is unmapped.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_21_22-realcompact-measure",
+      "disposition": "out-of-scope",
+      "reason": "Two-valued Baire measures and the nonempty support condition do not have vocabulary IDs.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-corson-ccc-ma",
+      "disposition": "conditional",
+      "reason": "A conditional implication or obstruction can be encoded with its precise source axioms. It should only fire inside a verified admissible axiom context.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_23_24-ed-basically",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_23_24-p-basically",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_23_24-pseudo-size",
+      "disposition": "translated",
+      "reason": "The point-cardinality conclusion is at least continuum, i.e. ¬P000058. The dense subgroup and cofinality parts do not translate.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_23_24-right-separated",
+      "disposition": "out-of-scope",
+      "reason": "Absence of right-separated ω₁-families is a proof criterion for hereditary Lindelöfness, not a separate unary predicate.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-rosenthal-ccc-ma",
+      "disposition": "out-of-scope",
+      "reason": "Rosenthal compactness cannot be replaced by compactness. The separability conclusion is conditional on MA + ¬CH.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-rosenthal-frechet",
+      "disposition": "out-of-scope",
+      "reason": "Rosenthal compactness remains indispensable, and it must be understood via real Baire-one functions on a Polish space.",
+      "source_checked": false
+    },
+    {
+      "id": "hb_23_24-small-lc-discrete",
+      "disposition": "translated",
+      "reason": "The size restriction is encoded by P000058. Ch24 assumes Tychonoff.",
+      "source_checked": true
+    },
+    {
+      "id": "hb_23_24-small-pi-group",
+      "disposition": "translated",
+      "reason": "At least one direction is expressible with all needed hypotheses; any unmatched converse or auxiliary clause stays in prose.",
+      "source_checked": true
+    }
+  ],
+  "rules": [
+    {
+      "id": "hb-hunt-metric-development",
+      "entry_id": "hb_09_10-10-star-devel",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000110"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 427, Theorems 1.4–1.5 and Corollary 1.6",
+      "justification": "Theorem 1.5 gives a development in the metrizable direction.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-30-forward",
+      "entry_id": "hb_13_14-manifold-metrization",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000053"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Corollary 2.4 and Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-30-reverse",
+      "entry_id": "hb_13_14-manifold-metrization",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000030"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Corollary 2.4 and Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-18-forward",
+      "entry_id": "hb_13_14-manifold-metrization-lindelof",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000053"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-18-reverse",
+      "entry_id": "hb_13_14-manifold-metrization-lindelof",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000018"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-83-forward",
+      "entry_id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000053"
+      ],
+      "ensures": [
+        "P000083"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-metric-83-reverse",
+      "entry_id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000083"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 637–638, Theorem 2.5",
+      "justification": "Nyikos Theorem 2.5; use his connected regular Hausdorff, locally fixed-dimensional convention. In dimension zero connectedness forces a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-moore-forward",
+      "entry_id": "hb_13_14-manifold-moore",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000113"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 637, Lemma 2.1 and Corollaries 2.2–3",
+      "justification": "Nyikos Corollary 2.2; the zero-dimensional case is elementary.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-moore-reverse",
+      "entry_id": "hb_13_14-manifold-moore",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000194"
+      ],
+      "ensures": [
+        "P000113"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 637, Lemma 2.1 and Corollaries 2.2–3",
+      "justification": "Nyikos Corollary 2.2; the zero-dimensional case is elementary.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cw-normal-moore-forward",
+      "entry_id": "hb_09_10-10-bing-moore",
+      "requires": [
+        "P000088",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 426–428, Theorem 1.2",
+      "justification": "Bing’s Moore-space theorem gives the forward direction. A metric space is Moore and collectionwise normal.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cw-normal-moore-reverse",
+      "entry_id": "hb_09_10-10-bing-moore",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000088",
+        "P000113"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 426–428, Theorem 1.2",
+      "justification": "Bing’s Moore-space theorem gives the forward direction. A metric space is Moore and collectionwise normal.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-sigma-locally-finite-base-metric",
+      "entry_id": "hb_09_10-10-bing-nagata-smirnov",
+      "requires": [
+        "P000005",
+        "P000054"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 426, Theorem 1.1",
+      "justification": "Bing–Nagata–Smirnov with the chapter convention.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-metric-sigma-locally-finite-base",
+      "entry_id": "hb_09_10-10-bing-nagata-smirnov",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000054"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 426, Theorem 1.1",
+      "justification": "The reverse direction for metrizable spaces.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-submetric-metric",
+      "entry_id": "hb_09_10-10-countably-compact-point-countable",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000112"
+      ],
+      "ensures": [
+        "P000016",
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 475, Theorem 7.6",
+      "justification": "Theorem 7.6 and p. 474: a submetrizable space admits a point-countable T₁-separating open cover.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-131-forward",
+      "entry_id": "hb_09_10-10-para-sigma-131",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000131"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-131-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-131",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000182"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-18-forward",
+      "entry_id": "hb_09_10-10-para-sigma-18",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000018"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-18-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-18",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000182"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-180-forward",
+      "entry_id": "hb_09_10-10-para-sigma-180",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000180"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-180-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-180",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000182"
+      ],
+      "ensures": [
+        "P000180"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-26-forward",
+      "entry_id": "hb_09_10-10-para-sigma-26",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000026"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-26-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-26",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000182"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-29-forward",
+      "entry_id": "hb_09_10-10-para-sigma-29",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000029"
+      ],
+      "ensures": [
+        "P000182"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-sigma-network-29-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-29",
+      "requires": [
+        "P000030",
+        "P000177",
+        "P000182"
+      ],
+      "ensures": [
+        "P000029"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Theorem 4.4",
+      "justification": "Gruenhage Theorem 4.4; sigma-space supplies regular T₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-symmetric-first-countable-forward",
+      "entry_id": "hb_09_10-10-semimetric-28",
+      "requires": [
+        "P000005",
+        "P000104",
+        "P000028"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 482, Theorem 9.6",
+      "justification": "Gruenhage Theorem 9.6(i) and (ii).",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-symmetric-first-countable-reverse",
+      "entry_id": "hb_09_10-10-semimetric-28",
+      "requires": [
+        "P000005",
+        "P000102"
+      ],
+      "ensures": [
+        "P000104",
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 482, Theorem 9.6",
+      "justification": "Gruenhage Theorem 9.6(i) and (ii).",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-symmetric-frechet-forward",
+      "entry_id": "hb_09_10-10-semimetric-80",
+      "requires": [
+        "P000005",
+        "P000104",
+        "P000080"
+      ],
+      "ensures": [
+        "P000102"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 482, Theorem 9.6",
+      "justification": "Gruenhage Theorem 9.6(i) and (iii).",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-symmetric-frechet-reverse",
+      "entry_id": "hb_09_10-10-semimetric-80",
+      "requires": [
+        "P000005",
+        "P000102"
+      ],
+      "ensures": [
+        "P000104",
+        "P000080"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 482, Theorem 9.6",
+      "justification": "Gruenhage Theorem 9.6(i) and (iii).",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-semimetric-first-countable",
+      "entry_id": "hb_09_10-10-semistrat-semimetric",
+      "requires": [
+        "P000005",
+        "P000102"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 483, Theorem 9.8",
+      "justification": "Theorem 9.8 forward from semimetric, only the indexed part of semistratifiability plus first countability.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-sigma-gdelta-diagonal",
+      "entry_id": "hb_09_10-10-sigma-capital-sigma",
+      "requires": [
+        "P000177"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 451, Theorem 4.15",
+      "justification": "Theorem 4.15 gives this indexed part of the reverse implication. The other direction requires a Σ-space in addition to the diagonal.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-metric-sigma-via-47",
+      "entry_id": "hb_09_10-10-sigma-m-metric",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Corollary 4.7(ii)",
+      "justification": "The reverse of Corollary 4.7(ii) makes every metric space a σ-space. The forward needs an M-space.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-moore-sigma",
+      "entry_id": "hb_09_10-10-sigma-p-moore",
+      "requires": [
+        "P000113"
+      ],
+      "ensures": [
+        "P000177"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 447, Corollary 4.7(i)",
+      "justification": "Corollary 4.7(i) gives the indexed part of Moore ⇒ σ-space and lowercase p-space.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-115-forward",
+      "entry_id": "hb_09_10-9-cwn-115",
+      "requires": [
+        "P000003",
+        "P000088",
+        "P000115"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(ii)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-115-reverse",
+      "entry_id": "hb_09_10-9-cwn-115",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000088",
+        "P000115"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(ii)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-194-forward",
+      "entry_id": "hb_09_10-9-cwn-194",
+      "requires": [
+        "P000003",
+        "P000088",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(iv)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-194-reverse",
+      "entry_id": "hb_09_10-9-cwn-194",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000088",
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(iv)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-31-forward",
+      "entry_id": "hb_09_10-9-cwn-31",
+      "requires": [
+        "P000003",
+        "P000088",
+        "P000031"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(iii)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cwn-31-reverse",
+      "entry_id": "hb_09_10-9-cwn-31",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000088",
+        "P000031"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 376, Theorem 4.16(i),(iii)",
+      "justification": "Burke Theorem 4.16; Hausdorff throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-subpara-submeta",
+      "entry_id": "hb_09_10-9-countable-closed-refinements",
+      "requires": [
+        "P000003",
+        "P000115"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 382, Corollary 4.25",
+      "justification": "The reverse of Corollary 4.25 gives submetacompactness. The additional closed-refinement assertion is not indexed.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-separable-lindelof",
+      "entry_id": "hb_09_10-9-dense-lindelof",
+      "requires": [
+        "P000003",
+        "P000030",
+        "P000026"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 392, Proposition 6.6",
+      "justification": "The dense countable subspace given by separability is Lindelöf, so Proposition 6.6 applies.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-star-refinements-forward",
+      "entry_id": "hb_09_10-9-fully-normal",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000034"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 356, Theorem 2.6",
+      "justification": "Burke’s paracompactness criterion, under the chapter Hausdorff convention; the alternative formulation exactly matches P000034.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-star-refinements-reverse",
+      "entry_id": "hb_09_10-9-fully-normal",
+      "requires": [
+        "P000003",
+        "P000034"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 356, Theorem 2.6",
+      "justification": "Burke’s paracompactness criterion, under the chapter Hausdorff convention; the alternative formulation exactly matches P000034.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-partitions-unity-forward",
+      "entry_id": "hb_09_10-9-partitions-of-unity",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000034"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 360, Theorem 2.11",
+      "justification": "Burke’s paracompactness criterion, under the chapter Hausdorff convention; the alternative formulation exactly matches P000034.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-partitions-unity-reverse",
+      "entry_id": "hb_09_10-9-partitions-of-unity",
+      "requires": [
+        "P000003",
+        "P000034"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 360, Theorem 2.11",
+      "justification": "Burke’s paracompactness criterion, under the chapter Hausdorff convention; the alternative formulation exactly matches P000034.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-regular-metacompact-baire-ccc-strong-para",
+      "entry_id": "hb_09_10-9-locally-ccc",
+      "requires": [
+        "P000005",
+        "P000031",
+        "P000064",
+        "P000029"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 406, Corollary 8.4",
+      "justification": "Corollary 8.4; a ccc space is locally ccc by using X itself.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-regular-metalindelof-sep-strong-para",
+      "entry_id": "hb_09_10-9-locally-separable-meta",
+      "requires": [
+        "P000005",
+        "P000083",
+        "P000026"
+      ],
+      "ensures": [
+        "P000145"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 383, Theorem 4.28",
+      "justification": "Theorem 4.28; a separable space is locally separable since open subspaces of a separable space are separable.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-perfect-submeta-subpara",
+      "entry_id": "hb_09_10-9-perfect-weak",
+      "requires": [
+        "P000003",
+        "P000132",
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 377, Theorem 4.17(i)",
+      "justification": "Theorem 4.17(i); submetacompactness supplies weak θ-refinability.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-localcompact-normal-connected-submeta-para",
+      "entry_id": "hb_09_10-9-rim-compact",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch9, p. 410, Theorem 8.11(i)",
+      "justification": "The original item cites part (ii); part (i) separately gives the indicated ZFC rule with entirely indexed hypotheses.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-localcompact-normal-connected-subpara-para",
+      "entry_id": "hb_09_10-9-rim-compact",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000115"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 410, Theorem 8.11(ii)",
+      "justification": "Theorem 8.11(ii) applies since locally compact regular Hausdorff spaces have a base of relatively compact opens and therefore are rim compact.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-subpara-submeta-421",
+      "entry_id": "hb_09_10-9-theta-normal",
+      "requires": [
+        "P000003",
+        "P000115"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 379, Theorem 4.21",
+      "justification": "Theorem 4.21. The converse also needs collectionwise δ-normality.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-18",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000018"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-30",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000030"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-115",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000115"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-31",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000031"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-194",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000194"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-cover-83",
+      "entry_id": "hb_11_12-cc-covering",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000083"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 list of individually sufficient covering properties; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-further-cover-106",
+      "entry_id": "hb_11_12-cc-further-compactness",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000106"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 §6.2 explicitly lists Gδ-diagonal and realcompactness separately; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cc-further-cover-162",
+      "entry_id": "hb_11_12-cc-further-compactness",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000162"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 593–594, §6.2",
+      "justification": "Chapter 12 §6.2 explicitly lists Gδ-diagonal and realcompactness separately; T3 throughout.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-basically-ccc-ed",
+      "entry_id": "hb_11_12-ccc-f-ed",
+      "requires": [
+        "P000006",
+        "P000085",
+        "P000029"
+      ],
+      "ensures": [
+        "P000049"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 511–512, Lemma 1.2.2(e)",
+      "justification": "Lemma 1.2.2: use the F-space implication of basic disconnectedness and the ccc implication from F-space to extremal disconnectedness.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-submeta-subpara",
+      "entry_id": "hb_13_14-manifold-subparacompact",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000194"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 637, Corollary 2.3",
+      "justification": "Nyikos Corollary 2.3, convention specifies connected regular Hausdorff fixed-dimensional local Euclidean. Dimension zero reduces to a subsingleton.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-manifold-perfect-separable-hs",
+      "entry_id": "hb_13_14-perfect-manifold-hs",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000015",
+        "P000026"
+      ],
+      "ensures": [
+        "P000180"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 642, Corollary 2.18",
+      "justification": "Nyikos Corollary 2.18, with the connected manifold convention and trivial dimension-zero extension.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-compact-gdelta-diagonal-metric",
+      "entry_id": "hb_17_18-compact-gdelta-diagonal",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000106"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 812, Theorem 5.3",
+      "justification": "Sneider Theorem 5.3, with compact Hausdorff scope from the compactification context.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-metric-gdelta-diagonal",
+      "entry_id": "hb_17_18-compact-gdelta-diagonal",
+      "requires": [
+        "P000053"
+      ],
+      "ensures": [
+        "P000106"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 812, Theorem 5.3",
+      "justification": "The metric gives diagonal neighborhoods of distance less than 1/n.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-hausdorff-group-first-countable-forward",
+      "entry_id": "hb_23_24-metric-group",
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000028"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1148, theorem in §1.8(i)",
+      "justification": "Comfort §1.8(i); ch24 explicitly works with Tychonoff groups. P000087 is existence of a compatible group structure.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-hausdorff-group-first-countable-reverse",
+      "entry_id": "hb_23_24-metric-group",
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000053"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1148, theorem in §1.8(i)",
+      "justification": "Comfort §1.8(i); ch24 explicitly works with Tychonoff groups. P000087 is existence of a compatible group structure.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-generalized-metric-cmc-113",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "requires": [
+        "P000113"
+      ],
+      "ensures": [
+        "P000033"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 476, Theorem 7.8",
+      "justification": "Gruenhage Theorem 7.8(i),(iii) explicitly names this class as β and shows β implies the countable open-cover refinement property.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-generalized-metric-cmc-177",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "requires": [
+        "P000177"
+      ],
+      "ensures": [
+        "P000033"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 476, Theorem 7.8",
+      "justification": "Gruenhage Theorem 7.8(i),(iii) explicitly names this class as β and shows β implies the countable open-cover refinement property.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-countably-compact-countably-metacompact",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "requires": [
+        "P000019"
+      ],
+      "ensures": [
+        "P000033"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 476, Theorem 7.8",
+      "justification": "Theorem 7.8 includes this case in the regular T₁ chapter. More generally, in any space a finite subcover is already a point-finite open refinement.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-uncountable-compact-gdelta-points-size",
+      "entry_id": "hb_01_02-compact-t1-gdelta-dichotomy",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000191",
+        "~P000057"
+      ],
+      "ensures": [
+        "P000065"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 84, Theorem 4.4",
+      "justification": "Juhász, p. 84. Use compact Hausdorff scope; an uncountable first-countable compact Hausdorff space has size continuum.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-compact-gdelta-points-size",
+      "entry_id": "hb_01_02-compact-t1-pseudocharacter-bound",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000191"
+      ],
+      "ensures": [
+        "P000163"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 82, Theorem 4.1",
+      "justification": "Juhász p. 82, with P000163 for the correct continuum upper bound and Hodel’s compact Hausdorff convention.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-complete-metric-nonempty-nonmeager",
+      "entry_id": "hb_05_06-complete-metric-nonmeager",
+      "requires": [
+        "P000055",
+        "~P000137"
+      ],
+      "ensures": [
+        "~P000056"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 203, §1, category preliminaries",
+      "justification": "Baire category theorem applied to a nonempty completely metrizable space.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-burke-cc-cover-115",
+      "entry_id": "hb_09_10-9-countably-compact-115",
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000115"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "justification": "Corollary 9.3 gives the compactness consequence for the stronger covering assumptions in the covering hierarchy.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-burke-cc-cover-194",
+      "entry_id": "hb_09_10-9-countably-compact-194",
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000194"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "justification": "Corollary 9.3 gives the compactness consequence for the stronger covering assumptions in the covering hierarchy.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-burke-cc-cover-30",
+      "entry_id": "hb_09_10-9-countably-compact-30",
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000030"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "justification": "Corollary 9.3 gives the compactness consequence for the stronger covering assumptions in the covering hierarchy.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-burke-cc-cover-31",
+      "entry_id": "hb_09_10-9-countably-compact-31",
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000031"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "justification": "Corollary 9.3 gives the compactness consequence for the stronger covering assumptions in the covering hierarchy.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-burke-cc-cover-83",
+      "entry_id": "hb_09_10-9-countably-compact-83",
+      "requires": [
+        "P000003",
+        "P000019",
+        "P000083"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 414, Corollary 9.3 and Diagram 4.1",
+      "justification": "Corollary 9.3 gives the compactness consequence for the stronger covering assumptions in the covering hierarchy.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-lc-cwn-para",
+      "entry_id": "hb_09_10-9-ma-compact-sets",
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "P000088"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 412, Theorem 8.14",
+      "justification": "Full collectionwise normality implies the collectionwise-normality-for-compact-families qualification in the source.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-para-cover-hierarchy",
+      "entry_id": "hb_09_10-9-paracompact-weaker",
+      "requires": [
+        "P000003",
+        "P000030"
+      ],
+      "ensures": [
+        "P000115",
+        "P000031",
+        "P000194",
+        "P000105",
+        "P000083"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 370, Diagram 4.1",
+      "justification": "Burke Diagram 4.1 and Theorem 4.16. The indicated directions are also direct from locally finite open refinements and their closed shrinkings.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-subpara-submeta-small-weight",
+      "entry_id": "hb_09_10-9-small-weight",
+      "requires": [
+        "P000003",
+        "P000115"
+      ],
+      "ensures": [
+        "P000194"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 382, Corollary 4.26",
+      "justification": "The easy direction holds before the size restriction. The converse is the small-weight/Lindelöf-number theorem.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-go-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "requires": [
+        "P000003",
+        "P000154",
+        "P000013"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 766-767, Theorem 2.2",
+      "justification": "Theorem 2.2 specifically uses a basis consisting of intervals, not equality with the order topology. A GO-space has the required convex base.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-lots-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "requires": [
+        "P000133",
+        "P000013"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 766-767, Theorem 2.2",
+      "justification": "Theorem 2.2 with the LOTS hypothesis; an order topology is Hausdorff.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-monotonically-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "requires": [
+        "P000109"
+      ],
+      "ensures": [
+        "P000032"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch17, pp. 766–767, Theorem 2.3",
+      "justification": "Theorem 2.3 rules out a monotonically normal Dowker space. Monotone normality implies normality.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ed-basically",
+      "entry_id": "hb_23_24-ed-basically",
+      "requires": [
+        "P000006",
+        "P000049"
+      ],
+      "ensures": [
+        "P000085"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1163, §2.11",
+      "justification": "Comfort §2.11 under Tychonoffness; apply extremal disconnectedness to cozero sets.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-p-basically",
+      "entry_id": "hb_23_24-p-basically",
+      "requires": [
+        "P000006",
+        "P000147"
+      ],
+      "ensures": [
+        "P000085"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1193, §5.5",
+      "justification": "Comfort §5.5; in a P-space zero sets are open, so a cozero set is clopen.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-small-lc-group-discrete",
+      "entry_id": "hb_23_24-small-lc-discrete",
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000130",
+        "P000058"
+      ],
+      "ensures": [
+        "P000052"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1161, Theorem 2.8",
+      "justification": "Comfort Theorem 2.8, cardinality strictly below 2^ℵ₀ and Tychonoff group conventions.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-group-small-pi-character",
+      "entry_id": "hb_23_24-small-pi-group",
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000244"
+      ],
+      "ensures": [
+        "P000028"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1165, Theorem 3.6",
+      "justification": "Comfort Theorem 3.6(i) identifies character and π-character.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-group-small-pi-weight",
+      "entry_id": "hb_23_24-small-pi-group",
+      "requires": [
+        "P000006",
+        "P000087",
+        "P000243"
+      ],
+      "ensures": [
+        "P000027"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1165, Theorem 3.6",
+      "justification": "Comfort Theorem 3.6(ii) identifies weight and π-weight.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-small-reals-gdelta",
+      "entry_id": "hb_05_06-ma-small-q",
+      "requires": [
+        "P000097",
+        "P000058"
+      ],
+      "ensures": [
+        "P000132"
+      ],
+      "assumptions": [
+        "MA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 211, §4, Theorem 4.2",
+      "justification": "Miller: any subset of the small subspace is relatively Gδ, hence in particular each closed set is Gδ.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-compact-hl-hs",
+      "entry_id": "hb_07_08-ma-compact-hl",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000131"
+      ],
+      "ensures": [
+        "P000180"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 315, §6.2",
+      "justification": "Roitman’s no compact L-space consequence, under MA + ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-lc-hs-hl",
+      "entry_id": "hb_07_08-ma-no-compact-s",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000180"
+      ],
+      "ensures": [
+        "P000131"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 316, §6.4, Theorem 6.4.1 and comment (1)",
+      "justification": "Roitman’s no locally compact S-space corollary to the compact case.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-first-countable-lspace",
+      "entry_id": "hb_07_08-ma-no-first-countable-l",
+      "requires": [
+        "P000005",
+        "P000028",
+        "P000131",
+        "~P000180"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 335, §2, Theorem 2.1",
+      "justification": "Abraham–Todorčević first countable regular Hausdorff L-space obstruction under MA + ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-top-no-s-space",
+      "entry_id": "hb_07_08-top-no-s",
+      "requires": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "MA",
+        "¬CH",
+        "Thinning-out Principle (TOP)"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 323, §7.2, Theorems 7.2.2–7.2.3",
+      "justification": "Roitman’s joint MA + ¬CH + TOP result. Keep all three assumptions.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-lc-locally-connected-para",
+      "entry_id": "hb_09_10-9-ma-locally-connected",
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "P000041"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 412, Theorem 8.15",
+      "justification": "Burke Theorem 8.15 states precisely MA + ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-small-localcompact-subpara",
+      "entry_id": "hb_09_10-9-ma-small-subpara",
+      "requires": [
+        "P000003",
+        "P000015",
+        "P000130",
+        "P000163"
+      ],
+      "ensures": [
+        "P000115"
+      ],
+      "assumptions": [
+        "MA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 413, §8 closing discussion at start of page",
+      "justification": "Closing discussion in Burke ch9 §8 records this cardinality-bounded MA result.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-normal-nonmetric-metacompact-moore",
+      "entry_id": "hb_09_10-9-moore-ma",
+      "requires": [
+        "P000003",
+        "P000113",
+        "P000013",
+        "~P000053",
+        "P000031"
+      ],
+      "ensures": [
+        "P000015",
+        "P000115",
+        "~P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 377, Example 4.18",
+      "justification": "Burke Example 4.18 supplies all three conclusions under MA + ¬CH; its existence assumptions are not used to assert any unconditional existence.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-vl-lc-normal-submeta-para",
+      "entry_id": "hb_09_10-9-vl-locally-compact",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 407, Theorem 8.7",
+      "justification": "Burke’s use of the V=L collectionwise normality theorem for compact sets with the local compactness and submetacompactness assumptions.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-p-large-perfect-countably-compact",
+      "entry_id": "hb_11_12-perfect-cc-p",
+      "requires": [
+        "P000005",
+        "P000019",
+        "P000132"
+      ],
+      "ensures": [
+        "P000016"
+      ],
+      "assumptions": [
+        "p > ℵ₁"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 597, Theorem 6.8",
+      "justification": "Vaughan Theorem 6.8 assumes p strictly greater than ℵ₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-cwh-paracompact",
+      "entry_id": "hb_13_14-ma-perfect-cwh-paracompact",
+      "requires": [
+        "P000005",
+        "P000015",
+        "P000130",
+        "P000246"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 659, Theorem 4.8",
+      "justification": "Nyikos Theorem 4.8 and regular Hausdorff convention.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-manifold-metrizable",
+      "entry_id": "hb_13_14-ma-perfect-paracompact",
+      "requires": [
+        "P000005",
+        "P000036",
+        "P000123",
+        "P000015"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 658, Theorem 4.6 and Corollary 4.7",
+      "justification": "Nyikos Corollary 4.7 follows from MA + ¬CH and Theorem 4.6, under the local Euclidean manifold convention.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-lclc-paracompact",
+      "entry_id": "hb_13_14-ma-perfect-paracompact",
+      "requires": [
+        "P000005",
+        "P000015",
+        "P000130",
+        "P000041"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 658, Theorem 4.6 and Corollary 4.7",
+      "justification": "Nyikos Theorem 4.6 and the regular Hausdorff convention.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-perfect-regular-cwh-para",
+      "entry_id": "hb_13_14-ma-perfect-regular-cwh",
+      "requires": [
+        "P000005",
+        "P000132",
+        "P000130",
+        "P000246"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 661, Theorem 4.14",
+      "justification": "Perfectly regular means perfect plus regular; it is distinct from perfectly normal.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cmea-normal-lclc-first-countable-cwn",
+      "entry_id": "hb_15_16-cmea-local-cwn",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000041",
+        "P000028"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "cMEA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 703, Theorem 3.3",
+      "justification": "Tall Theorem 3.3. Retain Hausdorff as safe scope and the continuum Measure Extension Axiom.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-cmea-separable-moore-metric",
+      "entry_id": "hb_15_16-cmea-moore-metrization",
+      "requires": [
+        "P000113",
+        "P000013",
+        "P000026"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "cMEA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 706, Theorem 4.1(d)",
+      "justification": "cMEA theorem’s weight ≤ continuum condition follows from separability and regularity, by using regular open sets determined by their traces on a countable dense set.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-vl-lc-normal-cwh",
+      "entry_id": "hb_15_16-constructible-lc-cwh",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 699, Theorem 2.18",
+      "justification": "Tall Theorem 2.18. Retain Hausdorff scope for local compactness and collectionwise Hausdorffness.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-vl-lc-normal-submeta-para-tall",
+      "entry_id": "hb_15_16-constructible-lc-submetacompact",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000130",
+        "P000194"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 700, Theorem 2.19",
+      "justification": "Tall Theorem 2.19 gives the same result cited in Burke.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-vl-first-countable-normal-cwh",
+      "entry_id": "hb_15_16-constructible-normal-cwh",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000028"
+      ],
+      "ensures": [
+        "P000246"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 693, Theorem 2.6",
+      "justification": "Tall Theorem 2.6: first countability gives character ≤ continuum.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-jones-normal-separable-cwn",
+      "entry_id": "hb_15_16-jones-separable",
+      "requires": [
+        "P000003",
+        "P000026",
+        "P000013"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "2^ℵ₀ < 2^ℵ₁"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 692, Theorem 2.1",
+      "justification": "Tall Theorem 2.1 under the indicated strict power inequality. Keep Hausdorff scope.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-strict-powers-normal-ccc-moore-metric",
+      "entry_id": "hb_15_16-normal-moore-ccc-metrization",
+      "requires": [
+        "P000029",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "2^ℵ₀ < 2^ℵ₁"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 706, Theorem 4.1(b)",
+      "justification": "Tall Theorem 4.1(b) uses the strict inequality 2^ℵ₀ < 2^ℵ₁.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-vl-lc-normal-moore-metric",
+      "entry_id": "hb_15_16-normal-moore-constructible",
+      "requires": [
+        "P000130",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 706, Theorem 4.1(c)",
+      "justification": "Tall Theorem 4.1(c) gives precisely the locally compact V=L case.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-pmea-normal-moore-metric",
+      "entry_id": "hb_15_16-nyikos-pmea-moore",
+      "requires": [
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 737–738, Theorem 2.1",
+      "justification": "Fleissner Theorem 2.1 explicitly gives the Moore corollary.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-pmea-first-countable-normal-cwn",
+      "entry_id": "hb_15_16-pmea-small-character",
+      "requires": [
+        "P000003",
+        "P000013",
+        "P000028"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "PMEA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 702, Theorem 3.2",
+      "justification": "Tall Theorem 3.2: first countability ensures character strictly below continuum in ZFC.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-random-perfect-lc-cwn",
+      "entry_id": "hb_15_16-random-perfect-lc-cwn",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000015"
+      ],
+      "ensures": [
+        "P000088"
+      ],
+      "assumptions": [
+        "Extension by ℵ₂ random reals of a model of V = L"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 703–704, Theorem 3.5",
+      "justification": "Tall Theorem 3.5 applies in the stated random extension over L; not just MA or ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ch-separable-anti-dowker-moore",
+      "entry_id": "hb_17_18-moore-anti-dowker-no",
+      "requires": [
+        "P000026",
+        "P000113",
+        "P000032",
+        "~P000013"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 777, §4.2(ii), paragraph before Example (ii.2)",
+      "justification": "Rudin cites the CH prohibition for separable anti-Dowker Moore spaces. P000113 supplies regular Hausdorff.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-no-small-crowded-baire",
+      "entry_id": "hb_19_20-ma-no-crowded-aleph-one-baire",
+      "requires": [
+        "P000005",
+        "P000064",
+        "P000029",
+        "~P000139",
+        "P000114"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 862, paragraph after Theorem 7.11",
+      "justification": "Weiss records the obstruction under MA + ¬CH. Retain T3 safe scope instead of unbundled regularity.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-sigma-centered-ma-small-metric-gdelta",
+      "entry_id": "hb_19_20-small-metric-q-spaces",
+      "requires": [
+        "P000053",
+        "P000058"
+      ],
+      "ensures": [
+        "P000132"
+      ],
+      "assumptions": [
+        "MA(σ-centered partial orders)"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 859-860, Corollaries 7.2 and 7.4",
+      "justification": "Corollary 7.4; all subsets are Gδ, so the weaker closed-set consequence is indexed.",
+      "evidence": "original page image"
+    },
+    {
+      "id": "hb-hunt-ma-compact-ccc-countable-pi-weight-sep",
+      "entry_id": "hb_19_20-small-pi-base-separable",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000029",
+        "P000243"
+      ],
+      "ensures": [
+        "P000026"
+      ],
+      "assumptions": [
+        "MA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 847, Corollary 4.6",
+      "justification": "Corollary 4.6: countable π-weight is strictly less than continuum.",
+      "evidence": "original page image"
+    },
+    {
+      "id": "hb-hunt-ma-no-suslin-lots",
+      "entry_id": "hb_19_20-suslin-absence",
+      "requires": [
+        "P000133",
+        "P000029",
+        "~P000026"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "pp. 833-834, §1 closing argument",
+      "justification": "Weiss’s Suslin-hypothesis consequence under MA + ¬CH. Use LOTS, not mere local orderability.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-lc-hs-lindelof",
+      "entry_id": "hb_21_22-lc-hs-lindelof",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000180"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1023, proof of Proposition 13.11",
+      "justification": "Gardner–Pfeffer: one-point compactification and absence of compact S-spaces under MA + ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-lc-metalindelof-ccc-lindelof",
+      "entry_id": "hb_21_22-metal-ccc",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000083",
+        "P000029"
+      ],
+      "ensures": [
+        "P000018"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 971, Corollary 4.9",
+      "justification": "Gardner–Pfeffer’s local compactness and ccc theorem under MA + ¬CH.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-lc-metalindelof-ccc-para",
+      "entry_id": "hb_21_22-metal-local-ccc",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000083",
+        "P000029"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 972, Corollary 4.10",
+      "justification": "The source permits local ccc; global ccc implies it.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-pfa-no-s-space",
+      "entry_id": "hb_21_22-no-s",
+      "requires": [
+        "P000005",
+        "P000180",
+        "~P000131"
+      ],
+      "ensures": null,
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 935, introduction to §5",
+      "justification": "Baumgartner’s consequence of PFA; use the stated regular Hausdorff scope.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-ma-corson-ccc-metric",
+      "entry_id": "hb_23_24-corson-ccc-ma",
+      "requires": [
+        "P000003",
+        "P000016",
+        "P000077",
+        "P000029"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 1116, comment after Problem 6.45",
+      "justification": "Negrepontis discussion after Problem 6.45, with compact Hausdorff scope.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-full-cwn-lc-submeta-para",
+      "entry_id": "hb_15_16-cwn-compact-submetacompact",
+      "requires": [
+        "P000003",
+        "P000130",
+        "P000013",
+        "P000194",
+        "P000088"
+      ],
+      "ensures": [
+        "P000030"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 690, Theorem 1.7",
+      "justification": "Tall Theorem 1.7 with full collectionwise normality as a stronger indexed hypothesis.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-pfa-countable-spread",
+      "entry_id": "hb_01_02-pfa-spread-cardinality",
+      "requires": [
+        "P000003",
+        "P000197"
+      ],
+      "ensures": [
+        "P000163",
+        "P000062",
+        "P000191"
+      ],
+      "assumptions": [
+        "PFA"
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "p. 74–75, Theorem 2.1 and Lemmas 2.3–2.4",
+      "justification": "Juhász Theorem 2.1 and Lemmas 2.3–2.4 under PFA, with P000163 for the correct continuum upper bound.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-normal-lclc-moore-metric",
+      "entry_id": "hb_13_14-manifold-moore",
+      "requires": [
+        "P000005",
+        "P000130",
+        "P000041",
+        "P000013",
+        "P000113"
+      ],
+      "ensures": [
+        "P000053"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch14, p. 642, Theorem 2.21",
+      "justification": "Nyikos cites Reed–Zenor’s ZFC theorem. This explains why some conditional normal-Moore metrization results add nothing when local compactness and local connectedness are present.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-tychonoff-pseudocompact-baire",
+      "entry_id": "hb_09_10-9-pseudo-characterization",
+      "requires": [
+        "P000006",
+        "P000022"
+      ],
+      "ensures": [
+        "P000064"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch9, p. 415, Lemma 9.5(ii)",
+      "justification": "Burke Lemma 9.5(ii) and its direct proof.",
+      "evidence": "original cached text"
+    },
+    {
+      "id": "hb-hunt-crowded-tychonoff-pseudocompact-not-small",
+      "entry_id": "hb_23_24-pseudo-size",
+      "requires": [
+        "P000006",
+        "P000022",
+        "~P000139",
+        "~P000137"
+      ],
+      "ensures": [
+        "~P000058"
+      ],
+      "assumptions": [],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch24, p. 1210, Theorem 6.13(i) and following remarks",
+      "justification": "Comfort Theorem 6.13(i) and its subsequent Van Douwen remark: the point-size bound extends to crowded pseudocompact Tychonoff spaces. Empty spaces are excluded by the source convention and by the cardinal bound.",
+      "evidence": "original cached text"
+    }
+  ],
+  "leads": [
+    {
+      "entry_ids": [
+        "hb_17_18-paracompact-metric-test",
+        "hb_09_10-10-beta-countably-metacompact",
+        "hb_17_18-ordered-dowker"
+      ],
+      "description": "Longify the lexicographic Hilbert cube by ω₁ and take the product with its closed longification. The closed ordinal subproduct transfers nonnormality.",
+      "study_use": "ZFC candidate for exact row 1111111000100100000100000001. See handbook-pathless-constructions.md.",
+      "missing_obligations": [
+        "Reuse the canonical lexicographic Hilbert cube, construct the longification, show the closed ordinal embeddings and use the pressing-down nonnormality proof."
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch18, p. 785, Example 2.2; ch10, p. 476, Theorem 7.8"
+    },
+    {
+      "entry_ids": [
+        "hb_17_18-paracompact-metric-test",
+        "hb_17_18-compact-gdelta-diagonal"
+      ],
+      "description": "The square of the lexicographic Hilbert cube contains a Sorgenfrey plane via the fiber maxima, but is normal by compactness.",
+      "study_use": "ZFC candidate for 1111111100100100000100000001. Its compact Cantor cone additionally targets 1111111100100000000100000001.",
+      "missing_obligations": [
+        "Verify the lower-limit embedding and compact cone quotient topology. Supplying the profile with the checked lexicographic cube avoids a new compact-cube metrizability theorem."
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch18, p. 812, Corollary 5.4 gives a related cube criterion; the square argument is derived"
+    },
+    {
+      "entry_ids": [
+        "hb_17_18-paracompact-metric-test",
+        "hb_09_10-10-beta-countably-metacompact",
+        "hb_17_18-ordered-dowker"
+      ],
+      "description": "Generalize the uniform cone by the compact pathless lexicographic height. Use Sorgenfrey plane and Rudin’s ZFC Dowker space as the two bases.",
+      "study_use": "ZFC candidates for 1111111000100000000100000001 and 1111111000100000000100000000.",
+      "missing_obligations": [
+        "Generalize uniform height collars and countable closed slabs. Verify the closed convergent sequence in the height and the Dowker product criterion for a convergent-sequence factor."
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch17, pp. 763, 772; ch18, p. 802, Corollary 4.3"
+    },
+    {
+      "entry_ids": [
+        "hb_19_20-suslin-absence",
+        "hb_17_18-ordered-dowker"
+      ],
+      "description": "Apply the compact Cantor cone to a nowhere-separable Suslin continuum under diamond. The plane continuum profile itself is already represented by staged D3 Suslin work, so prioritize the non-locally-connected cone profile.",
+      "study_use": "Diamond candidate for 1111111111100000000100000001. The direct continuum has D3 profile 1111111111100100000100000001.",
+      "missing_obligations": [
+        "Generalize the staged D3 construction to include its compact endpoints or prove the exact compact continuum variant. Show the compact cone preserves perfectness."
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch6, pp. 251–252, Proposition 3.8 and preceding construction; p. 268, Theorem 6.8"
+    },
+    {
+      "entry_ids": [
+        "hb_13_14-manifold-moore",
+        "hb_09_10-10-bing-moore",
+        "hb_09_10-9-rim-compact",
+        "hb_09_10-10-beta-countably-metacompact",
+        "hb_15_16-cmea-local-cwn",
+        "hb_15_16-normal-moore-constructible",
+        "hb_15_16-nyikos-pmea-moore"
+      ],
+      "description": "Use the normal locally compact locally connected Moore-space theorem as an early exclusion for candidate geometries. In ZFC it implies that every normal submetacompact manifold is metrizable.",
+      "study_use": "A connected locally Euclidean nonmetrizable normal witness must fail the submetacompact hypothesis; normal non-countably-metacompact targets should use nondevelopable geometries.",
+      "missing_obligations": [
+        "Reuse or formalize the ZFC proof with exact manifold and Moore qualifiers, rather than formalizing a large-cardinal theorem for this specialization."
+      ],
+      "source": "handbook-set-theoretic-topology",
+      "locator": "ch14, p. 637, Corollary 2.2; p. 642, Theorem 2.21"
+    }
+  ],
+  "status": "Research review and proposed rules only; not admitted canonical mathematics or Lean-verified study results.",
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

@@ -3835,11 +3835,12 @@
         176
       ],
       "kind": "implication",
-      "title": "Ma s",
-      "statement": "Under MA and the failure of CH, regular Hausdorff hereditarily separable spaces are hereditarily Lindelöf",
+      "title": "No compact S-spaces under Martin’s axiom and failure of CH",
+      "statement": "Under MA and the failure of CH, compact regular Hausdorff hereditarily separable spaces are hereditarily Lindelöf.",
       "properties": [],
       "requires": [
         "P000005",
+        "P000016",
         "P000180"
       ],
       "ensures": [
@@ -3851,12 +3852,13 @@
       ],
       "conditions": [],
       "mapping": "complete",
-      "mapping_notes": "",
+      "mapping_notes": "Compactness is essential to this statement under the recorded axioms.",
       "source_treatment": "stated",
       "primary_references": [],
       "evidence": "text-checked",
       "evidence_notes": "",
-      "review": "unreviewed"
+      "review": "corrected",
+      "review_notes": "Follow-up source audit, 2 December 2026: p. 183 restricts this implication to compact spaces. The adjacent discussion explicitly allows S-spaces under MA plus failure of CH and separately describes a model of MA with no S-spaces. The initial index omitted compactness."
     },
     {
       "id": "enc_d-8-arkhangelskii",

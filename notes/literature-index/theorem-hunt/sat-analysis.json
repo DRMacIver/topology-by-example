@@ -1,0 +1,2947 @@
+{
+  "status": "research triage only; source rules not formally admitted",
+  "summary": {
+    "reviewed_records": 465,
+    "reviewed_core_untranslated_records": 316,
+    "source_checked_records": 247,
+    "dispositions": {
+      "out-of-scope": 204,
+      "translated": 139,
+      "construction-use": 18,
+      "redundant": 34,
+      "source-uncertain": 11,
+      "conditional": 59
+    },
+    "rule_directions": 315,
+    "unconditional_rule_directions": 249,
+    "directions_not_entailed_by_pibase": 113,
+    "new_excluded_patterns": [],
+    "source_profile_gains": 4,
+    "seconds": 16.985308000119403
+  },
+  "files": [
+    "encyclopedia-review.json",
+    "engelking-willard-review.json",
+    "handbook-review.json"
+  ],
+  "rules": [
+    {
+      "id": "encyclopedia-review.json:ency-audit-002-1",
+      "entry_id": "enc_ab-cleave-pseudo",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-007-1",
+      "entry_id": "enc_d-14-howes",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-010-1",
+      "entry_id": "enc_ab-base-countable-order",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-013-1",
+      "entry_id": "enc_ab-cleave-cech",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-014-1",
+      "entry_id": "enc_ab-cleave-compression",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-016-1",
+      "entry_id": "enc_ab-cleave-scattered",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-016-2",
+      "entry_id": "enc_ab-cleave-scattered",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-023-1",
+      "entry_id": "enc_ab-metric-countable-18",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-023-2",
+      "entry_id": "enc_ab-metric-countable-18",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-024-1",
+      "entry_id": "enc_ab-metric-countable-197",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-024-2",
+      "entry_id": "enc_ab-metric-countable-197",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-025-1",
+      "entry_id": "enc_ab-metric-countable-26",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-025-2",
+      "entry_id": "enc_ab-metric-countable-26",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-026-1",
+      "entry_id": "enc_ab-metric-countable-29",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-026-2",
+      "entry_id": "enc_ab-metric-countable-29",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-044-1",
+      "entry_id": "enc_c-eb-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-044-2",
+      "entry_id": "enc_c-eb-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-052-1",
+      "entry_id": "enc_c-nobeling-universal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-066-1",
+      "entry_id": "enc_d-9-discrete",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-066-2",
+      "entry_id": "enc_d-9-discrete",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-067-1",
+      "entry_id": "enc_e-aleph-network",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-067-2",
+      "entry_id": "enc_e-aleph-network",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-070-1",
+      "entry_id": "enc_e-bing-cwn",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-070-2",
+      "entry_id": "enc_e-bing-cwn",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-074-1",
+      "entry_id": "enc_e-complete-cech",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-074-2",
+      "entry_id": "enc_e-complete-cech",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-077-1",
+      "entry_id": "enc_e-cwn-submetacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-077-2",
+      "entry_id": "enc_e-cwn-submetacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-085-1",
+      "entry_id": "enc_e-metric-separable-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-085-2",
+      "entry_id": "enc_e-metric-separable-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-086-1",
+      "entry_id": "enc_e-metric-separable-second-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-086-2",
+      "entry_id": "enc_e-metric-separable-second-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-087-1",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-087-2",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-087-3",
+      "entry_id": "enc_e-monotone-p-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 1,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-089-1",
+      "entry_id": "enc_e-nagata-smirnov",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-089-2",
+      "entry_id": "enc_e-nagata-smirnov",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-090-1",
+      "entry_id": "enc_e-paracompact-p-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 1,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-090-2",
+      "entry_id": "enc_e-paracompact-p-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-093-1",
+      "entry_id": "enc_e-shirota-dieudonne",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-094-1",
+      "entry_id": "enc_e-sigma-network",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-094-2",
+      "entry_id": "enc_e-sigma-network",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-095-1",
+      "entry_id": "enc_e-sigma-semimetric",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-095-2",
+      "entry_id": "enc_e-sigma-semimetric",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-096-1",
+      "entry_id": "enc_e-sigma-symmetric",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-096-2",
+      "entry_id": "enc_e-sigma-symmetric",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-097-1",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-097-2",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-097-3",
+      "entry_id": "enc_e-symmetrizable-first-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-099-1",
+      "entry_id": "enc_e-ultraparacompact-strongly-zd",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-099-2",
+      "entry_id": "enc_e-ultraparacompact-strongly-zd",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-102-1",
+      "entry_id": "enc_fg-dowker-increasing-cover",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-102-2",
+      "entry_id": "enc_fg-dowker-increasing-cover",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-105-1",
+      "entry_id": "enc_fg-go-developable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-105-2",
+      "entry_id": "enc_fg-go-developable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-106-1",
+      "entry_id": "enc_fg-go-paracompact-meta-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-106-2",
+      "entry_id": "enc_fg-go-paracompact-meta-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-107-1",
+      "entry_id": "enc_fg-go-paracompact-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-107-2",
+      "entry_id": "enc_fg-go-paracompact-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-108-1",
+      "entry_id": "enc_fg-go-paracompact-submetacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-108-2",
+      "entry_id": "enc_fg-go-paracompact-submetacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-112-1",
+      "entry_id": "enc_fg-lots-ccc-hl",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-112-2",
+      "entry_id": "enc_fg-lots-ccc-hl",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-113-1",
+      "entry_id": "enc_fg-lots-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-113-2",
+      "entry_id": "enc_fg-lots-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-114-1",
+      "entry_id": "enc_fg-real-zero-dimensional",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-114-2",
+      "entry_id": "enc_fg-real-zero-dimensional",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-124-1",
+      "entry_id": "enc_h-group-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-124-2",
+      "entry_id": "enc_h-group-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-125-1",
+      "entry_id": "enc_h-group-quasicomp",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-125-2",
+      "entry_id": "enc_h-group-quasicomp",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-125-3",
+      "entry_id": "enc_h-group-quasicomp",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-125-4",
+      "entry_id": "enc_h-group-quasicomp",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-132-1",
+      "entry_id": "enc_jk-k-10-manifold-local",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-133-1",
+      "entry_id": "enc_ab-cardinal-h-chi",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-134-1",
+      "entry_id": "enc_ab-jones-cardinal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-135-1",
+      "entry_id": "enc_ab-pfa-no-s",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-136-1",
+      "entry_id": "enc_ab-weak-frechet-first",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-136-2",
+      "entry_id": "enc_ab-weak-frechet-first",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-137-1",
+      "entry_id": "enc_d-13-constructible-meta",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-138-1",
+      "entry_id": "enc_d-13-meta-lindelof",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-139-1",
+      "entry_id": "enc_d-13-pmea-developable",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-143-1",
+      "entry_id": "enc_d-2-jones",
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-144-1",
+      "entry_id": "enc_d-2-pmea",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-147-1",
+      "entry_id": "enc_d-4-small-c",
+      "assumptions": [
+        "continuum <= aleph2"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-148-1",
+      "entry_id": "enc_d-6-pfa-hereditarily-normal",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-149-1",
+      "entry_id": "enc_d-6-weis-compact",
+      "assumptions": [
+        "p > aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-153-1",
+      "entry_id": "enc_e-moore-ccp-ch",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-154-1",
+      "entry_id": "enc_e-moore-ccp-pmea",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-155-1",
+      "entry_id": "enc_e-moore-jones",
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-156-1",
+      "entry_id": "enc_e-moore-pmea",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-157-1",
+      "entry_id": "enc_e-moore-vl",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-162-1",
+      "entry_id": "enc_jk-j-2-jones",
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-166-1",
+      "entry_id": "enc_jk-j-2-pfa-tight",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-167-1",
+      "entry_id": "enc_jk-j-2-separable-moore",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-140-1",
+      "entry_id": "enc_d-14-constructible-cwh",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-141-1",
+      "entry_id": "enc_d-14-pmea-cwh",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-142-1",
+      "entry_id": "enc_d-14-pmea-cwn",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-146-1",
+      "entry_id": "enc_d-4-ch-equivalence",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-146-2",
+      "entry_id": "enc_d-4-ch-equivalence",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-152-1",
+      "entry_id": "enc_e-moore-baire-dense-metric",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-163-1",
+      "entry_id": "enc_jk-j-2-ma-compact-l",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-164-1",
+      "entry_id": "enc_jk-j-2-ma-compact-s",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-165-1",
+      "entry_id": "enc_jk-j-2-pfa-s",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-171-1",
+      "entry_id": "enc_jk-j-3-pmea",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-172-1",
+      "entry_id": "enc_jk-j-3-pmea-upper",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-174-1",
+      "entry_id": "enc_jk-j-7-strategic-rothberger",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-174-2",
+      "entry_id": "enc_jk-j-7-strategic-rothberger",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "encyclopedia-review.json:ency-audit-175-1",
+      "entry_id": "enc_jk-k-10-perfect-normal-ma",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-4-8--metric-sigma-locally-finite",
+      "entry_id": "eng_04_05-4-4-8",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-locally-compact-group-metrization--lc-group-points-gdelta-metric",
+      "entry_id": "willard_26_44-locally-compact-group-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-locally-compact-group-metrization--metric-gdelta-points",
+      "entry_id": "willard_26_44-locally-compact-group-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-discrete-separable--discrete-separable-countable",
+      "entry_id": "eng_01_02-discrete-separable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-discrete-separable--countable-separable",
+      "entry_id": "eng_01_02-discrete-separable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-first-us-hausdorff--first-us-hausdorff",
+      "entry_id": "eng_01_02-first-us-hausdorff",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-first-us-hausdorff--hausdorff-us",
+      "entry_id": "eng_01_02-first-us-hausdorff",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-open-hereditary-normal--hereditarily-normal-normal",
+      "entry_id": "eng_01_02-open-hereditary-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-perfect-normal-zero-sets--t6-normal-and-gdelta",
+      "entry_id": "eng_01_02-perfect-normal-zero-sets",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-perfect-normal-zero-sets--normal-gdelta-t6",
+      "entry_id": "eng_01_02-perfect-normal-zero-sets",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_03b-3-11-da--discrete-small-realcompact",
+      "entry_id": "eng_03b-3-11-da",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_03b-3-11-da--discrete-realcompact-small",
+      "entry_id": "eng_03b-3-11-da",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_03b-3-12-11e--compact-cardinality-lt-continuum",
+      "entry_id": "eng_03b-3-12-11e",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-2-8--compact-metric-second-countable",
+      "entry_id": "eng_04_05-4-2-8",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-2-b--countably-compact-gdelta-diagonal-metric",
+      "entry_id": "eng_04_05-4-2-b",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-2-b--metric-gdelta-diagonal",
+      "entry_id": "eng_04_05-4-2-b",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-4-h-a--countable-cech-complete-metric",
+      "entry_id": "eng_04_05-4-4-h-a",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-5-1-9-5-1-12--hausdorff-paracompact-fully-t4",
+      "entry_id": "eng_04_05-5-1-9-5-1-12",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-5-1-9-5-1-12--fully-t4-hausdorff-paracompact",
+      "entry_id": "eng_04_05-5-1-9-5-1-12",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-5-2-opening-3-10-22--tychonoff-pseudocompact-countably-paracompact",
+      "entry_id": "eng_04_05-5-2-opening-3-10-22",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-5-5-10-a--paracompact-countable-extent-realcompact",
+      "entry_id": "eng_04_05-5-5-10-a",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-k-l--lots-gdelta-diagonal-metric",
+      "entry_id": "eng_04_05-ordered-spaces-problem-k-l",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-6-1-27--continuum-sigma-connected",
+      "entry_id": "eng_06_07-6-1-27",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-6-1-e--connected-strong-paracompact-lindelof",
+      "entry_id": "eng_06_07-6-1-e",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-6-1-e--connected-regular-lindelof-strong-paracompact",
+      "entry_id": "eng_06_07-6-1-e",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-6-2-8--countable-regular-t1-strongly-zero-dimensional",
+      "entry_id": "eng_06_07-6-2-8",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-7-1-6-7--normal-t1-strong-zero-ultranormal",
+      "entry_id": "eng_06_07-7-1-6-7",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_06_07-7-1-6-7--ultranormal-strong-zero",
+      "entry_id": "eng_06_07-7-1-6-7",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_08-8-1-17--t1-group-tychonoff",
+      "entry_id": "eng_08-8-1-17",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_08-8-1-g-a--t1-first-countable-group-metric",
+      "entry_id": "eng_08-8-1-g-a",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_08-8-1-g-a--metric-first-countable",
+      "entry_id": "eng_08-8-1-g-a",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-pseudo-lindelof-second--lindelof-pseudometric-second-countable",
+      "entry_id": "willard_01_16-pseudo-lindelof-second",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-pseudo-lindelof-second--second-countable-lindelof",
+      "entry_id": "willard_01_16-pseudo-lindelof-second",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-pseudo-separable-second--separable-pseudometric-second-countable",
+      "entry_id": "willard_01_16-pseudo-separable-second",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-pseudo-separable-second--second-countable-separable",
+      "entry_id": "willard_01_16-pseudo-separable-second",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-cofinite-compact--cofinite-compact",
+      "entry_id": "willard_17_25-cofinite-compact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-complete-metrization-cech--cech-complete-metric-completely-metrizable",
+      "entry_id": "willard_17_25-complete-metrization-cech",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-complete-metrization-cech--completely-metrizable-cech-complete",
+      "entry_id": "willard_17_25-complete-metrization-cech",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-countably-paracompact-and-metacompact--normal-countably-metacompact-countably-paracompact",
+      "entry_id": "willard_17_25-countably-paracompact-and-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-countably-paracompact-and-metacompact--countably-paracompact-countably-metacompact",
+      "entry_id": "willard_17_25-countably-paracompact-and-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-first-countable-sequential--first-countable-countably-compact-sequential",
+      "entry_id": "willard_17_25-first-countable-sequential",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-first-countable-sequential--sequentially-compact-countably-compact",
+      "entry_id": "willard_17_25-first-countable-sequential",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-first-countable-sequential--second-countable-countably-compact-compact",
+      "entry_id": "willard_17_25-first-countable-sequential",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-group-metrization--hausdorff-first-countable-group-metric",
+      "entry_id": "willard_26_44-group-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-group-tychonoff--hausdorff-group-tychonoff",
+      "entry_id": "willard_26_44-group-tychonoff",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-locally-compact-group-normal--lc-hausdorff-group-normal-paracompact",
+      "entry_id": "willard_26_44-locally-compact-group-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-locally-compact-group-normal--connected-lc-hausdorff-group-sigma-compact",
+      "entry_id": "willard_26_44-locally-compact-group-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-hausdorff-cardinal--hausdorff-separable-double-continuum",
+      "entry_id": "eng_01_02-hausdorff-cardinal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-hausdorff-cardinal--hausdorff-separable-first-countable-continuum",
+      "entry_id": "eng_01_02-hausdorff-cardinal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-t0-cardinal--second-countable-t0-continuum",
+      "entry_id": "eng_01_02-t0-cardinal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-urysohn-normal--normal-t1-tychonoff",
+      "entry_id": "eng_01_02-urysohn-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_03a-3-3-1--hausdorff-weak-locally-compact-tychonoff",
+      "entry_id": "eng_03a-3-3-1",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-c-h-j--lots-covering-separation",
+      "entry_id": "eng_04_05-ordered-spaces-problem-c-h-j",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_08-8-5-13-h--dieudonne-complete-countable-extent-realcompact",
+      "entry_id": "eng_08-8-5-13-h",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-jones-specialization--separable-continuum-closed-discrete-not-normal",
+      "entry_id": "willard_01_16-jones-specialization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_01_16-separable-ccc--separable-ccc",
+      "entry_id": "willard_01_16-separable-ccc",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_17_25-manifold-locally-compact--locally-euclidean-locally-compact",
+      "entry_id": "willard_17_25-manifold-locally-compact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-lc-k-space--weak-locally-compact-k1",
+      "entry_id": "willard_26_44-lc-k-space",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_03b-3-12-11e--ch-compact-cardinality-le-continuum",
+      "entry_id": "eng_03b-3-12-11e",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-2-8--regular-second-countable-metric",
+      "entry_id": "eng_04_05-4-2-8",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-d--pseudocompact-metacompact-compact",
+      "entry_id": "eng_04_05-ordered-spaces-problem-d",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-c-h-j--perfectly-normal-lots-paracompact",
+      "entry_id": "eng_04_05-ordered-spaces-problem-c-h-j",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-lc-k-space--first-countable-k1",
+      "entry_id": "willard_26_44-lc-k-space",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-1-17--from-16",
+      "entry_id": "eng_04_05-4-1-17",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-1-17--from-19",
+      "entry_id": "eng_04_05-4-1-17",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-1-17--from-21",
+      "entry_id": "eng_04_05-4-1-17",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-4-1-17--from-20",
+      "entry_id": "eng_04_05-4-1-17",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-d--from-145",
+      "entry_id": "eng_04_05-ordered-spaces-problem-d",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-d--from-30",
+      "entry_id": "eng_04_05-ordered-spaces-problem-d",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-d--from-31",
+      "entry_id": "eng_04_05-ordered-spaces-problem-d",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_04_05-ordered-spaces-problem-d--from-83",
+      "entry_id": "eng_04_05-ordered-spaces-problem-d",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-countable-compact-isolated--compact-hausdorff-isolated-point",
+      "entry_id": "willard_26_44-countable-compact-isolated",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-countable-compact-isolated--compact-hausdorff-scattered",
+      "entry_id": "willard_26_44-countable-compact-isolated",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-countable-compact-isolated--completely-metrizable-isolated-point",
+      "entry_id": "willard_26_44-countable-compact-isolated",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:willard_26_44-countable-compact-isolated--completely-metrizable-scattered",
+      "entry_id": "willard_26_44-countable-compact-isolated",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-separation-chain--2-to-1",
+      "entry_id": "eng_01_02-separation-chain",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-separation-chain--3-to-2",
+      "entry_id": "eng_01_02-separation-chain",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-separation-chain--5-to-3",
+      "entry_id": "eng_01_02-separation-chain",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "engelking-willard-review.json:eng_01_02-separation-chain--6-to-5",
+      "entry_id": "eng_01_02-separation-chain",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-metric-development",
+      "entry_id": "hb_09_10-10-star-devel",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-30-forward",
+      "entry_id": "hb_13_14-manifold-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-30-reverse",
+      "entry_id": "hb_13_14-manifold-metrization",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-18-forward",
+      "entry_id": "hb_13_14-manifold-metrization-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-18-reverse",
+      "entry_id": "hb_13_14-manifold-metrization-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-83-forward",
+      "entry_id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-metric-83-reverse",
+      "entry_id": "hb_13_14-manifold-metrization-meta-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-moore-forward",
+      "entry_id": "hb_13_14-manifold-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-moore-reverse",
+      "entry_id": "hb_13_14-manifold-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cw-normal-moore-forward",
+      "entry_id": "hb_09_10-10-bing-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cw-normal-moore-reverse",
+      "entry_id": "hb_09_10-10-bing-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-sigma-locally-finite-base-metric",
+      "entry_id": "hb_09_10-10-bing-nagata-smirnov",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-metric-sigma-locally-finite-base",
+      "entry_id": "hb_09_10-10-bing-nagata-smirnov",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-submetric-metric",
+      "entry_id": "hb_09_10-10-countably-compact-point-countable",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-131-forward",
+      "entry_id": "hb_09_10-10-para-sigma-131",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-131-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-131",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-18-forward",
+      "entry_id": "hb_09_10-10-para-sigma-18",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-18-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-18",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-180-forward",
+      "entry_id": "hb_09_10-10-para-sigma-180",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-180-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-180",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-26-forward",
+      "entry_id": "hb_09_10-10-para-sigma-26",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-26-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-26",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-29-forward",
+      "entry_id": "hb_09_10-10-para-sigma-29",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-sigma-network-29-reverse",
+      "entry_id": "hb_09_10-10-para-sigma-29",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-symmetric-first-countable-forward",
+      "entry_id": "hb_09_10-10-semimetric-28",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-symmetric-first-countable-reverse",
+      "entry_id": "hb_09_10-10-semimetric-28",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-symmetric-frechet-forward",
+      "entry_id": "hb_09_10-10-semimetric-80",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-symmetric-frechet-reverse",
+      "entry_id": "hb_09_10-10-semimetric-80",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-semimetric-first-countable",
+      "entry_id": "hb_09_10-10-semistrat-semimetric",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-sigma-gdelta-diagonal",
+      "entry_id": "hb_09_10-10-sigma-capital-sigma",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-metric-sigma-via-47",
+      "entry_id": "hb_09_10-10-sigma-m-metric",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-moore-sigma",
+      "entry_id": "hb_09_10-10-sigma-p-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-115-forward",
+      "entry_id": "hb_09_10-9-cwn-115",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-115-reverse",
+      "entry_id": "hb_09_10-9-cwn-115",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-194-forward",
+      "entry_id": "hb_09_10-9-cwn-194",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-194-reverse",
+      "entry_id": "hb_09_10-9-cwn-194",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-31-forward",
+      "entry_id": "hb_09_10-9-cwn-31",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cwn-31-reverse",
+      "entry_id": "hb_09_10-9-cwn-31",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-subpara-submeta",
+      "entry_id": "hb_09_10-9-countable-closed-refinements",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-separable-lindelof",
+      "entry_id": "hb_09_10-9-dense-lindelof",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-star-refinements-forward",
+      "entry_id": "hb_09_10-9-fully-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-star-refinements-reverse",
+      "entry_id": "hb_09_10-9-fully-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-partitions-unity-forward",
+      "entry_id": "hb_09_10-9-partitions-of-unity",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-partitions-unity-reverse",
+      "entry_id": "hb_09_10-9-partitions-of-unity",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-regular-metacompact-baire-ccc-strong-para",
+      "entry_id": "hb_09_10-9-locally-ccc",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-regular-metalindelof-sep-strong-para",
+      "entry_id": "hb_09_10-9-locally-separable-meta",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-perfect-submeta-subpara",
+      "entry_id": "hb_09_10-9-perfect-weak",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-localcompact-normal-connected-submeta-para",
+      "entry_id": "hb_09_10-9-rim-compact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-localcompact-normal-connected-subpara-para",
+      "entry_id": "hb_09_10-9-rim-compact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-subpara-submeta-421",
+      "entry_id": "hb_09_10-9-theta-normal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-18",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-30",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-115",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-31",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-194",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-cover-83",
+      "entry_id": "hb_11_12-cc-covering",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-further-cover-106",
+      "entry_id": "hb_11_12-cc-further-compactness",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cc-further-cover-162",
+      "entry_id": "hb_11_12-cc-further-compactness",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-basically-ccc-ed",
+      "entry_id": "hb_11_12-ccc-f-ed",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-submeta-subpara",
+      "entry_id": "hb_13_14-manifold-subparacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-manifold-perfect-separable-hs",
+      "entry_id": "hb_13_14-perfect-manifold-hs",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-compact-gdelta-diagonal-metric",
+      "entry_id": "hb_17_18-compact-gdelta-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-metric-gdelta-diagonal",
+      "entry_id": "hb_17_18-compact-gdelta-diagonal",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-hausdorff-group-first-countable-forward",
+      "entry_id": "hb_23_24-metric-group",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-hausdorff-group-first-countable-reverse",
+      "entry_id": "hb_23_24-metric-group",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-generalized-metric-cmc-113",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-generalized-metric-cmc-177",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-countably-compact-countably-metacompact",
+      "entry_id": "hb_09_10-10-beta-countably-metacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-uncountable-compact-gdelta-points-size",
+      "entry_id": "hb_01_02-compact-t1-gdelta-dichotomy",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-compact-gdelta-points-size",
+      "entry_id": "hb_01_02-compact-t1-pseudocharacter-bound",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-complete-metric-nonempty-nonmeager",
+      "entry_id": "hb_05_06-complete-metric-nonmeager",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-burke-cc-cover-115",
+      "entry_id": "hb_09_10-9-countably-compact-115",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-burke-cc-cover-194",
+      "entry_id": "hb_09_10-9-countably-compact-194",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-burke-cc-cover-30",
+      "entry_id": "hb_09_10-9-countably-compact-30",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-burke-cc-cover-31",
+      "entry_id": "hb_09_10-9-countably-compact-31",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-burke-cc-cover-83",
+      "entry_id": "hb_09_10-9-countably-compact-83",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-lc-cwn-para",
+      "entry_id": "hb_09_10-9-ma-compact-sets",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-para-cover-hierarchy",
+      "entry_id": "hb_09_10-9-paracompact-weaker",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-subpara-submeta-small-weight",
+      "entry_id": "hb_09_10-9-small-weight",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-go-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-lots-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-monotonically-normal-countably-paracompact",
+      "entry_id": "hb_17_18-ordered-dowker",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ed-basically",
+      "entry_id": "hb_23_24-ed-basically",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-p-basically",
+      "entry_id": "hb_23_24-p-basically",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-small-lc-group-discrete",
+      "entry_id": "hb_23_24-small-lc-discrete",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-group-small-pi-character",
+      "entry_id": "hb_23_24-small-pi-group",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-group-small-pi-weight",
+      "entry_id": "hb_23_24-small-pi-group",
+      "assumptions": [],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-small-reals-gdelta",
+      "entry_id": "hb_05_06-ma-small-q",
+      "assumptions": [
+        "MA"
+      ],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-compact-hl-hs",
+      "entry_id": "hb_07_08-ma-compact-hl",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-lc-hs-hl",
+      "entry_id": "hb_07_08-ma-no-compact-s",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-first-countable-lspace",
+      "entry_id": "hb_07_08-ma-no-first-countable-l",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-top-no-s-space",
+      "entry_id": "hb_07_08-top-no-s",
+      "assumptions": [
+        "MA",
+        "Thinning-out Principle (TOP)",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-lc-locally-connected-para",
+      "entry_id": "hb_09_10-9-ma-locally-connected",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-small-localcompact-subpara",
+      "entry_id": "hb_09_10-9-ma-small-subpara",
+      "assumptions": [
+        "MA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-normal-nonmetric-metacompact-moore",
+      "entry_id": "hb_09_10-9-moore-ma",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-vl-lc-normal-submeta-para",
+      "entry_id": "hb_09_10-9-vl-locally-compact",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-p-large-perfect-countably-compact",
+      "entry_id": "hb_11_12-perfect-cc-p",
+      "assumptions": [
+        "p > aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-cwh-paracompact",
+      "entry_id": "hb_13_14-ma-perfect-cwh-paracompact",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-manifold-metrizable",
+      "entry_id": "hb_13_14-ma-perfect-paracompact",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-lclc-paracompact",
+      "entry_id": "hb_13_14-ma-perfect-paracompact",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-perfect-regular-cwh-para",
+      "entry_id": "hb_13_14-ma-perfect-regular-cwh",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cmea-normal-lclc-first-countable-cwn",
+      "entry_id": "hb_15_16-cmea-local-cwn",
+      "assumptions": [
+        "cMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-cmea-separable-moore-metric",
+      "entry_id": "hb_15_16-cmea-moore-metrization",
+      "assumptions": [
+        "cMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-vl-lc-normal-cwh",
+      "entry_id": "hb_15_16-constructible-lc-cwh",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-vl-lc-normal-submeta-para-tall",
+      "entry_id": "hb_15_16-constructible-lc-submetacompact",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-vl-first-countable-normal-cwh",
+      "entry_id": "hb_15_16-constructible-normal-cwh",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-jones-normal-separable-cwn",
+      "entry_id": "hb_15_16-jones-separable",
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-strict-powers-normal-ccc-moore-metric",
+      "entry_id": "hb_15_16-normal-moore-ccc-metrization",
+      "assumptions": [
+        "2^aleph0 < 2^aleph1"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-vl-lc-normal-moore-metric",
+      "entry_id": "hb_15_16-normal-moore-constructible",
+      "assumptions": [
+        "V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-pmea-normal-moore-metric",
+      "entry_id": "hb_15_16-nyikos-pmea-moore",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-pmea-first-countable-normal-cwn",
+      "entry_id": "hb_15_16-pmea-small-character",
+      "assumptions": [
+        "PMEA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 2,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-random-perfect-lc-cwn",
+      "entry_id": "hb_15_16-random-perfect-lc-cwn",
+      "assumptions": [
+        "Extension by ℵ₂ random reals of a model of V = L"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ch-separable-anti-dowker-moore",
+      "entry_id": "hb_17_18-moore-anti-dowker-no",
+      "assumptions": [
+        "CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-no-small-crowded-baire",
+      "entry_id": "hb_19_20-ma-no-crowded-aleph-one-baire",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-sigma-centered-ma-small-metric-gdelta",
+      "entry_id": "hb_19_20-small-metric-q-spaces",
+      "assumptions": [
+        "MA(σ-centered partial orders)"
+      ],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-compact-ccc-countable-pi-weight-sep",
+      "entry_id": "hb_19_20-small-pi-base-separable",
+      "assumptions": [
+        "MA"
+      ],
+      "not_entailed_by_pibase": false,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-no-suslin-lots",
+      "entry_id": "hb_19_20-suslin-absence",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-lc-hs-lindelof",
+      "entry_id": "hb_21_22-lc-hs-lindelof",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-lc-metalindelof-ccc-lindelof",
+      "entry_id": "hb_21_22-metal-ccc",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-lc-metalindelof-ccc-para",
+      "entry_id": "hb_21_22-metal-local-ccc",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-pfa-no-s-space",
+      "entry_id": "hb_21_22-no-s",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-ma-corson-ccc-metric",
+      "entry_id": "hb_23_24-corson-ccc-ma",
+      "assumptions": [
+        "MA",
+        "¬CH"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-full-cwn-lc-submeta-para",
+      "entry_id": "hb_15_16-cwn-compact-submetacompact",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-pfa-countable-spread",
+      "entry_id": "hb_01_02-pfa-spread-cardinality",
+      "assumptions": [
+        "PFA"
+      ],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-normal-lclc-moore-metric",
+      "entry_id": "hb_13_14-manifold-moore",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-tychonoff-pseudocompact-baire",
+      "entry_id": "hb_09_10-9-pseudo-characterization",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    },
+    {
+      "id": "handbook-review.json:hb-hunt-crowded-tychonoff-pseudocompact-not-small",
+      "entry_id": "hb_23_24-pseudo-size",
+      "assumptions": [],
+      "not_entailed_by_pibase": true,
+      "premises_entailed_remaining": 0,
+      "conclusions_new_remaining": 0
+    }
+  ],
+  "context_checks": {
+    "ZFC": {
+      "new_directions": 249,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    " 2^aleph0 < 2^aleph1 and not CH / In the Eisworth–Nyikos–Shelah model": {
+      "new_directions": 249,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    " see p. 422) / PFA (consistency established relative to a supercompact cardinal": {
+      "new_directions": 249,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "2^aleph0 < 2^aleph1": {
+      "new_directions": 254,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "CH": {
+      "new_directions": 255,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "Extension by ℵ₂ random reals of a model of V = L": {
+      "new_directions": 250,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "In a model constructed relative to a supercompact cardinal": {
+      "new_directions": 249,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "In a model of PMEA obtained relative to a strongly compact cardinal": {
+      "new_directions": 249,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "MA": {
+      "new_directions": 252,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "MA / Thinning-out Principle (TOP) / ¬CH": {
+      "new_directions": 272,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "MA / ¬CH": {
+      "new_directions": 271,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "MA(σ-centered partial orders)": {
+      "new_directions": 250,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "PFA": {
+      "new_directions": 255,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "PMEA": {
+      "new_directions": 259,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "V = L": {
+      "new_directions": 258,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "cMEA": {
+      "new_directions": 251,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "continuum <= aleph2": {
+      "new_directions": 250,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    },
+    "p > aleph1": {
+      "new_directions": 251,
+      "refuted_remaining": [],
+      "refuted_known_zfc": []
+    }
+  },
+  "overstrong_conditional_union_diagnostic": [],
+  "source_profile_gains": [
+    {
+      "entry_id": "enc_e-moore-ccc-nonseparable",
+      "added_study_literals": [
+        "~P000051"
+      ],
+      "known_before": 9,
+      "known_after": 10,
+      "remaining_compatible": [
+        "1111010000000100000000000001",
+        "1111010000000100000100000001",
+        "1111010000000111000000000001",
+        "1111010000100000001000000001",
+        "1111010000100000100100000001",
+        "1111010000100000101100000001",
+        "1111010000100000110100000001",
+        "1111010000100000111100000001",
+        "1111010000100100000000000001",
+        "1111010000100100000100000001",
+        "1111010000100100001000000001",
+        "1111010000100100001100000001",
+        "1111010000111000001000000001",
+        "1111010000111100000000000001",
+        "1111010000111100001000000001",
+        "1111010000111111000000000001",
+        "1111010000111111001000000001",
+        "1111110000000100000000000001",
+        "1111110000000100000100000001",
+        "1111110000000111000000000001",
+        "1111110000100000000000000001",
+        "1111110000100000000100000001",
+        "1111110000100000100100000001",
+        "1111110000100000110100000001",
+        "1111110000100100000000000001",
+        "1111110000100100000100000001",
+        "1111110000111000000000000001",
+        "1111110000111100000000000001",
+        "1111110000111111000000000001",
+        "1111111000000100000100000001",
+        "1111111000100000000100000001",
+        "1111111000100000100100000001",
+        "1111111000100000110100000001",
+        "1111111000100100000100000001",
+        "1111111100000100000100000001",
+        "1111111100100000000100000001",
+        "1111111100100000100100000001",
+        "1111111100100000110100000001",
+        "1111111100100100000100000001",
+        "1111111110100000000000000001",
+        "1111111110100000000100000001",
+        "1111111110100000100100000001",
+        "1111111110100000110100000001",
+        "1111111110111000000000000001",
+        "1111111111000100000100000001",
+        "1111111111100000000000000001",
+        "1111111111100000000100000001",
+        "1111111111100000100100000001",
+        "1111111111100100000000000001",
+        "1111111111100100000100000001",
+        "1111111111111000000000000001",
+        "1111111111111100000000000001"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "No dense metrizable subspace"
+      ]
+    },
+    {
+      "entry_id": "hb_09_10-9-bing-subspace-ii",
+      "added_study_literals": [
+        "~P000015"
+      ],
+      "known_before": 13,
+      "known_after": 14,
+      "remaining_compatible": [
+        "1111111100000000000110010001",
+        "1111111100000000000111010001",
+        "1111111100000100000100000001",
+        "1111111100100000000100000001",
+        "1111111100100000100100000001",
+        "1111111100100000110100000001",
+        "1111111100100100000100000001",
+        "1111111110000000000110010001",
+        "1111111110000000000111010001",
+        "1111111110100000000000000001",
+        "1111111110100000000100000001",
+        "1111111110100000100100000001",
+        "1111111110100000110100000001",
+        "1111111110111000000000000001"
+      ],
+      "assumptions": [],
+      "conditions": [
+        "The construction chooses the parameter set P larger than the continuum."
+      ]
+    },
+    {
+      "entry_id": "hb_15_16-q-set-ccc-metacompact",
+      "added_study_literals": [
+        "~P000051"
+      ],
+      "known_before": 15,
+      "known_after": 16,
+      "remaining_compatible": [
+        "1111111111000100000100000001",
+        "1111111111100000000000000001",
+        "1111111111100000000100000001",
+        "1111111111100000100100000001",
+        "1111111111100100000000000001",
+        "1111111111100100000100000001",
+        "1111111111111000000000000001",
+        "1111111111111100000000000001"
+      ],
+      "assumptions": [
+        "An uncountable Q-set exists"
+      ],
+      "conditions": []
+    },
+    {
+      "entry_id": "hb_15_16-perfect-ccc-metacompact",
+      "added_study_literals": [
+        "~P000051"
+      ],
+      "known_before": 10,
+      "known_after": 11,
+      "remaining_compatible": [
+        "0000011111110000000000000001",
+        "0000011111110100000000000001",
+        "0000011111110110000000000001",
+        "0000011111110111000000000001",
+        "0000011111111100000000000001",
+        "0000011111111110000000000001",
+        "1111111111000100000100000001",
+        "1111111111100000000000000001",
+        "1111111111100000000100000001",
+        "1111111111100000100100000001",
+        "1111111111100100000000000001",
+        "1111111111100100000100000001",
+        "1111111111111000000000000001",
+        "1111111111111100000000000001"
+      ],
+      "assumptions": [],
+      "conditions": []
+    }
+  ],
+  "new_source_profile_conflicts": [],
+  "new_pibase_example_conflicts": [],
+  "input_hashes": {
+    "encyclopedia-review.json": "700368b517810982bd87c97feb5427dcfa13b29d195f7e495193c62a12343ede",
+    "engelking-willard-review.json": "916ab740f91005dfe2ef401967c2869e427b3fea8140383b3461d277f5359d27",
+    "handbook-review.json": "6ae85ca47e36e0440ce25c0a336b271bb08aaac830891a133673eeb0e705b836"
+  },
+  "authorship": "Written by Codex (OpenAI’s AI model) under the direction of David R. MacIver, who reviews it and is responsible for it."
+}

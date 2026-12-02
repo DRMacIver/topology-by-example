@@ -37,9 +37,9 @@ parcels and separately checked both directions and the consistency strength of
 the sole independence entry. It confirmed two and corrected or clarified 15,
 mostly by inspecting previously uncertain formulas. The coordinator separately
 checked the scattered Tychonoff non-zero-dimensional lead and its article-wide
-Hausdorff convention. In total **123 distinct entries** received separate
+Hausdorff convention. At that checkpoint, **123 distinct entries** had received separate
 source/mapping review: 48 confirmed, 58 corrected or clarified, and 17 requiring
-further review. **2,705 entries remain unreviewed**; 134 entries still carry an
+further review. **2,705 entries remained unreviewed**; 134 entries carried an
 evidence uncertainty. These categories can overlap.
 
 Mechanical triage compares mapped witness profiles with the pinned π-Base
@@ -72,6 +72,78 @@ checks. The index schema and complete 237-unit coverage check passed separately.
 There were no Lean edits; the clean build and lint evidence recorded in
 [study batch 3](../study-automation/batch-3.md) remains applicable. No CI wait
 blocked this work.
+
+## Follow-up study-directed theorem hunt
+
+The follow-up screened all **316 records** previously omitted for untranslated
+hypotheses, together with 149 related partial, flagged or conditional records.
+Every one of the 465 records has an explicit disposition in the
+[Encyclopedia](theorem-hunt/encyclopedia-review.json),
+[Engelking and Willard](theorem-hunt/engelking-willard-review.json), or
+[Handbook](theorem-hunt/handbook-review.json) ledger. Of these, 247 were checked
+against the original passage; the other 218 received record-level screening.
+These counts overlap the earlier source-review sample and must not be added to
+its counts as distinct entries.
+
+The readers proposed 315 signed directions with explicit hypotheses, 249
+unconditional and 66 conditional. Exact SAT with the pinned theory still gives
+**no additional forbidden study rows**. The final source-profile and π-Base-example
+checks found no new conflicts. These are checks of the recorded formulas, not
+independent proofs of the underlying claims. A missing Tychonoff premise in a
+provisional rule was caught by a Bing-space counterexample and corrected before
+the final run. Three corrections were applied to the original index: the compact
+scope of the MA/no-S-space statement, the closures in the countable
+paracompactness criterion, and the Tychonoff premise in the pseudocompactness
+implication. Willard's unqualified cardinality exercise remains flagged rather
+than silently repaired.
+
+The useful findings are construction applications. The
+[ranked handoff](theorem-hunt/summary.json) gives precise hypotheses, existing
+Lean interfaces, proof arguments and outstanding formal work. Its bounded
+[operator propagation](theorem-hunt/lead-propagation.json) identifies **16 distinct
+remaining patterns: nine in ZFC and seven conditional**, assuming the proposed
+new inputs are proved. No new pattern has been accepted into the study.
+
+| Priority | Work package | Distinct prospective patterns |
+| --- | --- | ---: |
+| 1 | Expose the existing Katětov theorem as a product rule for a nondiscrete first-countable T₁ factor | 3 ZFC |
+| 2 | Long product built from the existing lexicographic Hilbert cube | 4 ZFC |
+| 3 | Uniform cone over the existing Dowker space, with lexicographic rather than real height | 2 ZFC |
+| 4 | Cantor cone with a compact interval of the staged nowhere-separable Suslin line as height | 1 under diamond |
+| 5 | Good's Dowker manifold and existing operators | 6 under V=L |
+
+For the first package, the square of the existing lexicographic Hilbert cube
+already has 27 of its 28 properties determined. The unexposed Katětov result
+supplies failure of complete normality. The same rule handles its product with
+the pseudo-arc; a disjoint sum gives the third pattern. This package needs a
+short first-countability specialization and declarative transfer clauses,
+without a new base-space construction.
+
+The long product uses compact initial intervals, constant paths in the existing
+lexicographic cube and the existing nonnormal ordinal product. The cone package
+reuses the recorded bridge/cone programme with a connected height having only
+constant paths. The direct Suslin profile was already staged and is excluded
+from the sixteen-pattern estimate. The new conditional cone depends on a compact closed interval of that
+staged line, which is itself noncompact; it should not commission another Suslin
+construction. The Dowker cone also reuses the existing general convergent-sequence
+product theorem. Independent handoff review checked the exact patterns, recipes
+and axiom contexts, including their disjointness from the earlier prospective
+conditional batch.
+
+The [primary-paper audit of Good's manifold](theorem-hunt/dowker-manifold-audit.json)
+records the direct profile and a supplementary failure-of-hereditary-normality
+argument. Its sufficient context is V=L, via diamond-star and clubsuit-star.
+Ordinary diamond is not credited for this particular construction. This is a
+larger topological formalisation task, not an unproved topological axiom imported
+under the policy for external set theory results.
+
+The sixteen patterns are disjoint from the previous fifteen prospective
+conditional patterns. The estimate covers one operator layer against the
+canonical unconditional spaces and is a lower bound on that proposed package's
+potential, not an exhaustive construction search. A separate scan of 25,023
+existing/product recipes took 109.94 seconds; the bounded follow-up propagation
+took 9.40 seconds. No Lean build, full pytest run or CI wait was needed. The
+complete index check passed, as did 28 focused tests in 0.16 seconds.
 
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.

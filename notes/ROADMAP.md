@@ -8,9 +8,16 @@ priorities, dependency order and ownership are in the
 requested [textbook result index](literature-index/README.md) now has 2,828
 unformalised entries from a complete first screening of the Encyclopedia,
 Engelking, the Handbook and Willard. Its query vocabulary contains all 251
-π-Base properties; 184 currently have signed mappings. Separate source/mapping
-review covered 123 entries, not the whole index.
-The saved mathematical integration below remains pending.
+π-Base properties; 184 currently have signed mappings. The initial separate
+source/mapping review covered 123 entries, not the whole index. A subsequent
+[theorem hunt](literature-index/REVIEW.md#follow-up-study-directed-theorem-hunt)
+screened all 316 untranslated records and 149 adjacent records, source-checking
+247. It found no new universal exclusions, but five concrete construction/rule
+packages with sixteen prospective patterns (nine ZFC, seven conditional).
+The first package exposes the existing Katětov theorem to the search and targets
+three patterns using existing spaces. The [ranked handoff](literature-index/theorem-hunt/summary.json)
+retains exact profiles, dependencies and proof obligations; none is counted as
+verified. The saved mathematical integration below remains pending.
 Before commissioning later mathematics, consult this index and verify the
 cited passage; its claims never count as proved study outcomes.
 
