@@ -1,0 +1,217 @@
+{
+  "status": "passed",
+  "scope": "Consolidated publication and five additional conditional constructions; study remains incomplete and goal paused.",
+  "counts": {
+    "zfc": 454,
+    "diamond_additional": 15,
+    "binary_souslin_tree_additional": 8,
+    "club_guessing_star_additional": 7,
+    "checked": 484,
+    "remaining": 593,
+    "candidate_cover": 1077,
+    "spaces": 285,
+    "theorems": 1093,
+    "published_studies": 7,
+    "main_cells": 16245,
+    "lean_backed_main_cells": 16193,
+    "researched_questions": 16,
+    "currently_unknown_main_cells": 36
+  },
+  "lean": {
+    "steps": [
+      {
+        "command": [
+          "lake",
+          "build",
+          "--wfail"
+        ],
+        "seconds": 48.61316654179245,
+        "returncode": 0
+      },
+      {
+        "command": [
+          "lake",
+          "lint"
+        ],
+        "seconds": 33.407012041890994,
+        "returncode": 0
+      }
+    ],
+    "status": "passed",
+    "started_utc": "2026-12-02T23:08:09Z",
+    "clean_start_evidence": "lean-gate-initial.json",
+    "inputs_unchanged": true,
+    "source_snapshot_sha256": "49ab0d2b2bff0ae78fa1614c9136d267372a0b7dbbeb5005299f45829509dbf7",
+    "clean_start": "Own-library cache cleared in the initial documented gate; completed unchanged outputs retained through corrections. Mathlib cache/pin unchanged.",
+    "prior_large_module_check": {
+      "steps": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "--wfail"
+          ],
+          "seconds": 696.6910407501273,
+          "returncode": 1
+        }
+      ],
+      "status": "failed",
+      "started_utc": "2026-12-02T22:34:10Z",
+      "clean_start_evidence": "lean-gate-initial.json",
+      "inputs_unchanged": true
+    },
+    "notes": "CandidateCoverage, AllWitnessRows and StudyClassification compiled warning-free before conditional generator corrections; final affected rebuild and full environment lint passed. The inline conditional attempt timed out after 819.2 seconds; shared lemmas compiled all proofs in 40 seconds before the last style annotations.",
+    "inline_attempt": {
+      "steps": [
+        {
+          "command": [
+            "lake",
+            "build",
+            "--wfail"
+          ],
+          "seconds": 819.1827982501127,
+          "returncode": 1
+        }
+      ],
+      "status": "failed",
+      "started_utc": "2026-12-02T22:49:27Z",
+      "clean_start_evidence": "lean-gate-initial.json",
+      "inputs_unchanged": true
+    }
+  },
+  "python": {
+    "total_tests_covered": 1358,
+    "initial_full_run": {
+      "status": "failed",
+      "started_utc": "2026-12-02T22:34:10Z",
+      "returncode": 1,
+      "seconds": 371.4275024170056,
+      "inputs_unchanged": true,
+      "passed": 1318,
+      "failed": 2,
+      "setup_errors": 37
+    },
+    "first_affected_run": {
+      "status": "failed",
+      "started_utc": "2026-12-02T22:42:23Z",
+      "returncode": 1,
+      "seconds": 244.08200545795262,
+      "inputs_unchanged": true,
+      "passed": 185,
+      "failed": 1
+    },
+    "intermediate_affected_run": {
+      "status": "failed",
+      "started_utc": "2026-12-02T22:49:28Z",
+      "returncode": 1,
+      "seconds": 189.79950395808555,
+      "inputs_unchanged": true,
+      "passed": 121,
+      "failed": 1
+    },
+    "final_affected_run": {
+      "status": "passed",
+      "started_utc": "2026-12-02T23:08:11Z",
+      "returncode": 0,
+      "seconds": 191.01568762492388,
+      "inputs_unchanged": true,
+      "passed": 122,
+      "failed": 0
+    },
+    "isolated_binding_tests": {
+      "passed": 78,
+      "seconds": 6.48
+    },
+    "last_corrected_test": {
+      "status": "passed",
+      "check": "test_properties_index_diagram",
+      "seconds": 24.41740829194896,
+      "method": "Executed corrected test function against the unchanged successful final strict-site output and a freshly loaded site model; no redundant render or link-check.",
+      "test_sha256": "65d1e80554a3f8780a1e0b3e2006ed1117fb14124fde66d12f9e363e0986755e",
+      "page_sha256": "bdcb90e5f5348f383e4629a0b49a12aa123e649f81ca7ab35dd12bbfc93fb221",
+      "groups_without_edges": [
+        {
+          "key": "metrizability-normality-compactness",
+          "properties": [
+            "regular",
+            "normal"
+          ]
+        }
+      ]
+    },
+    "all_failures_resolved": true,
+    "freshness": "Final affected-run input/output snapshots identical and all current input bytes match. The final successful run covers shared conditional proof generation, both full site modes, canonical freshness and the corrected diagram test.",
+    "final_snapshot_sha256": "6fd83c45fcdf03e6e0fccdd63f49a4a68b027865873381a24b03f967abb8a25a",
+    "site": "Strict and draft builds, all internal links, proof links, exact certificate downloads, current generated sources and bounded browser decisions passed."
+  },
+  "source_sha256": {
+    "content/README.md": "ae9b63365cb4b6709a6e313dd24070ef01500465091d304333e1b8c9f361ce44",
+    "content/certificates/connectedness-separation-covering/manifest.json": "f8342b82a0b7fced7a633e8b784f7a82396cbd4321adb7b309373adf2feb7088",
+    "content/slices/connectedness-separation-covering.md": "4b7caedac9efb465a9146340325330c5c8fcb0530ec86c7ce07d9577f4b3cac3",
+    "content/spaces/compact-suslin-interval/compact.md": "4a1f7127bf6d404fb407334fd2fc9f0d1504a014b66399c1192733ad43bdf8ff",
+    "content/spaces/compact-suslin-interval/connected.md": "f4b132c04d51a4df766f8bc7aff16762557b4eb782a93ebdf864b5de117f09b8",
+    "content/spaces/compact-suslin-interval/index.md": "30a1b6d5c57876db27f70aa2a114e1107d142a8c8961fad51798a076fed4b991",
+    "content/spaces/compact-suslin-interval/locally-connected.md": "71594ec6d0904ccc2d7363465fc7d0787e74f4f8a0215035ea1d03aabfaa028d",
+    "content/spaces/compact-suslin-interval/perfectly-normal.md": "078ee723cbceb0a0f3d5b5a868f61b48bd25785976e9c113184b0027368c5f7e",
+    "content/spaces/compact-suslin-interval/separable.md": "682d7fa4affe75ffe1dd0e75fec00252dbae6ceaf25f19ffe81f20f66228b0ca",
+    "content/spaces/compact-suslin-interval/t2.md": "5563754f3c354f83e27dd2f8982798a620b42cde6c8ec0c204a038676e4c2e1c",
+    "content/spaces/compact-suslin-interval/totally-path-disconnected.md": "69dbeee122facbfc64f72aaecb7aefd90fbe8fdf19a4eb41ae0c2df3b453cdf3",
+    "content/theorems/product-compact-perfectly-normal-second-countable-first.md": "53a4aa1936c0adbe660a7d6800bc41657afa3bd2dce126057ea0f0a18bf5932d",
+    "content/theorems/product-compact-perfectly-normal-second-countable-second.md": "4c69e64f68746ede6811888f382879efad9aeee0cc213651befb020b8c915c8c",
+    "content/theorems/uniform-cone-compact.md": "f99a79892a4bb471d6cf6931685256ccca76dbde94c3d2a59b027a2b347af5bd",
+    "content/theorems/uniform-cone-locally-connected-reflection.md": "5fcf6bf6524efdb1a00427349e9d5149cb73130bb380aca361d5b2d4f140079f",
+    "content/theorems/uniform-cone-metrizable-reflection.md": "0bf616bc1b11ff3b60aaaca15fd28e01cccb8561d085e94f93f969fa5fe0c17d",
+    "content/theorems/uniform-cone-perfectly-normal-compact.md": "2c91de6a88fd8c4cbc8a3da4800310b9360e1aabfdef9a20cde9df4338ab7774",
+    "data/crosswalks/content--sources/differences.yaml": "821afe0664d6aefda69f9524cd16fa65d5c32c2390ce94defa55721a85d1b71e",
+    "lean/README.md": "dbf6ddd5bf1c44c89d7ecae01086c2d7268d19e029a2dc84f825597855a2c57e",
+    "lean/TopologyByExample.lean": "247cd9c7e5cee57b9d42f83fd4957a143bd810379c6792671b54fed9bc934b18",
+    "lean/TopologyByExample/Generated/ContentCheck.lean": "f53b950bbce0b6db0ef22f5f60816d72923c22775739235faca716bc97cf67a7",
+    "lean/TopologyByExample/Generated/SliceCheck.lean": "610c4a8970a3274cfdc1b6a938433bf8dc450aa1b45e269b2239f62afdf3c7b1",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.lean": "bae1d5e25d715a5041270ac17fb4eb6014d1b975fb54dfa4ecfda6d93f147628",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.lean": "113abc706016fab6d88746322c2a2945fa181cf2848dc7f2e788652ccab02d06",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.lean": "ed5b856dabf119a45af8cf98728cb486ce50914a496dc21d4776e8a0134563a5",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/manifest.json": "f8342b82a0b7fced7a633e8b784f7a82396cbd4321adb7b309373adf2feb7088",
+    "lean/TopologyByExample/Spaces/CompactSuslinInterval.lean": "1abf60e31c2c6e6e93ca5aae839780331d0df828f70bb3eb5d4cfd77f6835ace",
+    "lean/TopologyByExample/Theorems/UniformConeCompact.lean": "5cfb5df2b497a0419181b665e8cae0dc4b10e43ee9b8395d329db2aa1ead96c4",
+    "src/topology_by_example/conditional_lean.py": "8a1ad47747f37117196875c259414791265729a8a2eaae40d8045951d543ea7d",
+    "src/topology_by_example/construction_lean.py": "d712732779bcacf5de4a615bb98b6a7c69a355586702a82b8c1ea99184ac60a8",
+    "src/topology_by_example/content.py": "08a88baa41fde6bd9fe34aaf7ad85b06bc8da52b370c4c51e1cf7c54b59cd105",
+    "src/topology_by_example/frontier.py": "cadad7c2f635871713800accfbecefe8ce848d1604388b382704ec6d12d7b50b",
+    "src/topology_by_example/site/build.py": "778d13ab852ded90ab0c3fcd726e142de3a460ccadfc8996d006a45d68b96637",
+    "src/topology_by_example/site/lean_pages.py": "6fac265f24af605a6e842bcaad719c4f31855c042cff216b9b083c6cb5375c51",
+    "src/topology_by_example/site/publish.py": "118495cd4a9f8fc6ce9680760bc0f51057965a5d78b2295749bd46a2d0ba7198",
+    "src/topology_by_example/site/templates/_macros.html": "d40d49ab6e40749ded79e3f7a81a08d495d686ea583a3b84638d67871e861913",
+    "src/topology_by_example/site/templates/about.html": "e365e1ed6a2e782c95a72f9ccf4f63813f5f09e6025ab26be446983caa5e4e25",
+    "src/topology_by_example/site/templates/index.html": "6585301830125618cd7ce9e482d5a8585f4b83aec6903b4e5da1cbd3cbbe6a8b",
+    "src/topology_by_example/site/templates/lean_module.html": "83222e10a3031558cdbf3d256152a7630a3113096b717c2a3384087e5a4596f6",
+    "src/topology_by_example/site/templates/slice.html": "3f9c61d50c432705daaab4941171540eede8ee1d54bafbbf2d550a46612d3470",
+    "src/topology_by_example/sparse_studies.py": "715b0624a4a517a7206e0911e2140976bb2ea37f422cf6a7222fa98f1f221e6f",
+    "tests/test_content_data.py": "7b71de7a6e4354e3c3263d147aa9357fa6f9b9b5f0f763db546027863b04b399",
+    "tests/test_site_data.py": "65d1e80554a3f8780a1e0b3e2006ed1117fb14124fde66d12f9e363e0986755e",
+    "tests/test_site_lean_certificates.py": "72033a6af4af29f05597462294d6280aabd3fca19944df17a19702b55fc29c3e",
+    "tests/test_site_sparse_publication.py": "2027a242795897767c98885094812cea87a445ddfbc8632c7a7f0606ca05ce7a",
+    "tests/test_sparse_studies.py": "962f3305c7b01eb977345a51ea5f4666d472f0416e8abea5c0c647b7e50d6356",
+    "tests/test_sparse_study_data.py": "30b48cc0810df28140810b0b5d27d2cf4160c049aa19cf2e523b5cb8d410cc82",
+    "tests/test_study_certificate.py": "6740fd058c47db05fa39e188e6aa01c954a3d11a7453d251c50069b44e695b63",
+    "tests/test_study_generated_docs.py": "6d2e62634e2c2c2491ecdb52f09f037aafe7f0376b228814e4551f379045c09c",
+    "tests/test_study_interface_check.py": "392258bff857ec407dfee85b3959b82acbcbf10ee1f6d48010c570c7c0534345",
+    "tests/test_uniform_cone_conditions.py": "173164d752146e2bc44d33ced9e148ff11cdc43cb00ba71e047576a6bd1dcca7",
+    "tools/study_certificate.py": "1735b6abb09df66f2918b4fe3e6164d698dad648e216b3680b268679fa7784e8",
+    "tools/study_certificate_bundle.py": "48136326896eecf27783d6ba87af3748567a989167bf35b549a141af804f5da8",
+    "tools/study_generated_lean.py": "a20d1fd66bedcdbe69417d7cb2a392be7a3d15f7b39cdd41ec0934b546226aa8",
+    "tools/study_interface_check.py": "95118d1362e83447445b19f5872d12ce289ac0734eb85d310e5caaa32d6f8bb4",
+    "tools/study_update.py": "e2fbfbfb040111295b6be87da84d099a756d55391b34db090d23224f5f1c1204",
+    "tools/study_witness_certificate.py": "0d1c5c09bf5425cf2f6dcdea83683f3db041baa5f5239ed2b025e5bb8c020981"
+  },
+  "ci_policy": "Push after local verification. Check workflows nonblocking; do not wait for CI.",
+  "unfinished_checkpointed": [
+    "82c2fd64 Miller geometry/non-completeness support; global construction unfinished.",
+    "d2568796 connected long-plank pilot; full profile/eight clients unfinished."
+  ],
+  "preexisting_untracked": "C3/G2 Wip and C3 staging research left untouched and outside publication.",
+  "cosmetic_generated_whitespace": {
+    "file": "AllWitnessRows.lean",
+    "count": 9597,
+    "detail": "Existing generator emits a trailing space on empty clear lists. Required Lean build/lint and exact-source regeneration pass. Preserve the verified generated bytes in this wind-down; normalize through the generator with the next necessary certificate regeneration rather than trigger another large proof rebuild solely for whitespace."
+  }
+}

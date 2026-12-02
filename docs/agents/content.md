@@ -1,5 +1,21 @@
 # The canonical layer (`content/`)
 
+## Incomplete sparse-study publication
+
+The optional real boolean `sparse.allow_unresolved` permits a published study to
+retain candidates with no recorded resolution. It defaults to false and changes
+only that missing-resolution diagnostic. It never exempts source freshness,
+coverage, carrier/property bindings, complete recipe evaluation or explicit
+conditional assumptions. Do not add open-problem records for unexplored candidates.
+
+The 28-property study is the first published incomplete sparse study. Its
+manifest is the sole selected-recipe inventory: `selected_inventory` restores
+proof-index order, and `regenerate_bundle` delegates to the existing generator
+with the stored import plan. Both canonical manifest copies and every generated
+source must reproduce exactly. The generated SliceCheck binds conditional recipes
+to their current formal meanings. See [sparse studies](sparse-studies.md).
+
+
 Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). Read this, with `content/README.md` (the full schema) and `content/STYLE.md` (prose), before editing `content/`.
 
 

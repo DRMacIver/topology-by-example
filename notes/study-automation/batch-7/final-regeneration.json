@@ -1,0 +1,13 @@
+{
+  "status": "regenerated; awaiting canonical build",
+  "seconds": 5.458757249871269,
+  "candidate_count": 1077,
+  "witness_count": 454,
+  "selected_math_tables_unchanged": true,
+  "source_sha256": {
+    "CandidateCoverage.lean": "113abc706016fab6d88746322c2a2945fa181cf2848dc7f2e788652ccab02d06",
+    "AllWitnessRows.lean": "bae1d5e25d715a5041270ac17fb4eb6014d1b975fb54dfa4ecfda6d93f147628",
+    "StudyClassification.lean": "ed5b856dabf119a45af8cf98728cb486ce50914a496dc21d4776e8a0134563a5"
+  },
+  "import_plan_refreshed_by_generator": true
+}

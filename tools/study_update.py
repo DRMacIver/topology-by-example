@@ -151,7 +151,7 @@ def _inputs(paths, content_dir, content, lean_dir):
                       "study_witness_certificate.py", "study_certificate_bundle.py")]
     source_paths += [ROOT / "tools" / name for name in
                      ("study_import_plan.py", "study_interface_check.py", "study_lean_environment.py",
-                      "study_lean_imports.lean")]
+                      "study_lean_imports.lean", "study_generated_lean.py")]
     sources = {p.relative_to(ROOT).as_posix(): _sha(p) for p in sorted(source_paths)}
     result = {"files": external, "content_root": str(content_dir), "content_files": canonical,
               "source_files": sources, "lean_environment_sha256": environment_digest(lean_dir)}

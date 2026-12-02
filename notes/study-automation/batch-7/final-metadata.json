@@ -1,0 +1,241 @@
+{
+  "status": "metadata checked; integrated compiler gate recorded separately",
+  "counts": {
+    "zfc": 454,
+    "conditional_only": 30,
+    "checked_resolved": 484,
+    "remaining": 593,
+    "candidates": 1077
+  },
+  "conditional_contexts": {
+    "diamond": 15,
+    "binary-souslin-tree": 8,
+    "club-guessing-star": 7
+  },
+  "conditional_recipes": [
+    {
+      "recipe": "sum(double-pointed-reals, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "0000011110000000000000000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, odd-even)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "0000011110000000000000100000"
+    },
+    {
+      "recipe": "sum(misra-e0, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1110000000000000000110010000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, thomas-corkscrew)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111010000000000000110010000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, rational-extension-plane)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111100000000000000110010000"
+    },
+    {
+      "recipe": "sum(misra-subspace, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111100000000000000111010000"
+    },
+    {
+      "recipe": "sum(mysior-space, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111110000000000000111010000"
+    },
+    {
+      "recipe": "sum(mysior-plane, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111000000000000111110000"
+    },
+    {
+      "recipe": "sum(dieudonne-plank, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111100000000000111110000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, plane)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000000000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, pseudo-arc)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000100000000"
+    },
+    {
+      "recipe": "sum(erdos-norm-extension, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000110000000"
+    },
+    {
+      "recipe": "sum(erdos-space, nyikos-diamond-dowker)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111000000"
+    },
+    {
+      "recipe": "sum(nyikos-diamond-dowker, rationals)",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111100000"
+    },
+    {
+      "recipe": "nyikos-diamond-dowker",
+      "axioms": [
+        "diamond"
+      ],
+      "pattern": "1111111110000000000111110000"
+    },
+    {
+      "recipe": "sum(suslin-line, suslin-line)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111000100000100000001"
+    },
+    {
+      "recipe": "suslin-cantor-cone",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100000000100000001"
+    },
+    {
+      "recipe": "suslin-line",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100100000100000001"
+    },
+    {
+      "recipe": "sum(product(good-dowker-manifold, indiscrete-reals), closed-long-ray)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000100000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, odd-even)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000110000000000000"
+    },
+    {
+      "recipe": "sum(deleted-integer, good-dowker-manifold)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100000111000000000000"
+    },
+    {
+      "recipe": "product(good-dowker-manifold, indiscrete-pair)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "0000011100111111000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, long-circle)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100000100000000000000"
+    },
+    {
+      "recipe": "sum(good-dowker-manifold, plane)",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100000111000000000000"
+    },
+    {
+      "recipe": "good-dowker-manifold",
+      "axioms": [
+        "club-guessing-star"
+      ],
+      "pattern": "1111111100111111000000000000"
+    },
+    {
+      "recipe": "product(compact-suslin-interval, unit-interval)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100100000000000001"
+    },
+    {
+      "recipe": "product(compact-suslin-interval, closed-topologists-sine-curve)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111100000000000000001"
+    },
+    {
+      "recipe": "uniform-cone(compact-suslin-interval)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111111100000000000001"
+    },
+    {
+      "recipe": "uniform-cone(suslin-cantor-cone)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "1111111111111000000000000001"
+    },
+    {
+      "recipe": "product(uniform-cone(compact-suslin-interval), indiscrete-pair)",
+      "axioms": [
+        "binary-souslin-tree"
+      ],
+      "pattern": "0000011111111100000000000001"
+    }
+  ],
+  "source_sha256": {
+    "content/slices/connectedness-separation-covering.md": "4b7caedac9efb465a9146340325330c5c8fcb0530ec86c7ce07d9577f4b3cac3",
+    "content/certificates/connectedness-separation-covering/manifest.json": "f8342b82a0b7fced7a633e8b784f7a82396cbd4321adb7b309373adf2feb7088",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/AllWitnessRows.lean": "bae1d5e25d715a5041270ac17fb4eb6014d1b975fb54dfa4ecfda6d93f147628",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/StudyClassification.lean": "ed5b856dabf119a45af8cf98728cb486ce50914a496dc21d4776e8a0134563a5",
+    "lean/TopologyByExample/Slices/ConnectednessSeparationCovering/CandidateCoverage.lean": "113abc706016fab6d88746322c2a2945fa181cf2848dc7f2e788652ccab02d06",
+    "lean/TopologyByExample/Generated/SliceCheck.lean": "610c4a8970a3274cfdc1b6a938433bf8dc450aa1b45e269b2239f62afdf3c7b1"
+  },
+  "checks": [
+    "Original 25 recipe patterns unchanged.",
+    "All five newly reviewed profiles reproduced mechanically from promoted records.",
+    "30 conditional patterns are distinct, inside the candidate cover and disjoint from 454 ZFC witnesses.",
+    "Reader-facing study prose unchanged; the only record addition is five reviewed conditional recipes."
+  ]
+}

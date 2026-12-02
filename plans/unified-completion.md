@@ -32,17 +32,31 @@ with no compiler calls. The full 1,282-test Python gate passed. Actual dependenc
 byte hashing remains substantial: batch verification and read saved reports
 for repeated planning/status questions.
 
-Next integrate the [incomplete-study publication plan](../notes/study-automation/publication-plan.md):
-explicit opt-in, separate ZFC and conditional counts, individual proof links,
-actual composite-recipe validation, and bounded generated-source presentation.
-The opportunity report retains 598 unresolved candidates, ten partial recipes
-with no compatible completion within its configured bound, and 74 hypothetical
-obstruction tasks. These counts do not establish impossibility or forecast gains.
-Two [bounded Miller support parcels](../notes/study-automation/metric-next-parcel.md)
-address one remaining metric target in parallel; the completely metrizable
-counterpart remains unresolved in the inspected evidence. Consult the textbook
-index before selecting further mathematics. Publication is an intermediate
-milestone and does not complete the study goal.
+[Publication integration](../notes/study-automation/batch-7.md) publishes the
+seventh study with explicit incomplete status, separate ZFC/conditional/unresolved
+counts, individual proof links, composite-recipe validation and bounded source
+presentation. The compact Suslin product/uniform-cone package adds five checked
+conditional patterns: **454 ZFC + 30 additional conditional = 484 checked;
+593 candidates remain**. Publication is an intermediate milestone.
+
+**Execution is paused at the owner's request while tokens are unavailable.**
+All workers finished their current tasks. No research lane remains active.
+The [next-parcel audit](../notes/study-automation/next-parcels/report.md) is a
+historical forecast from the 598-pattern checkpoint: its five Suslin targets
+are now fulfilled. The [connected long-plank seed pilot](../notes/study-automation/connected-long-plank-pilot.md)
+is independently reviewed and committed, but its eight clients are still
+forecasts. Complete its path and covering profile before attempting those
+recipes. The [Miller support parcels](../notes/study-automation/miller-support.md)
+are also checkpointed; their global separator/CH assembly is the third option,
+with one direct CH client. The completely metrizable twin is separate.
+
+On resumption, first replay a bounded construction search with the new six
+transfer rules against the remaining 593 patterns. This batch checked the five
+completed explicit recipes; it did not exhaust the wider new construction
+closure. Then rank the refreshed obstacles before dispatching further parcels.
+Use the canonical study manifest and conditional recipe list as the latest
+selected inventory; old workflow verification hashes describe their own inputs.
+There are no standing broad literature or Miller lanes.
 
 ## Scope and completion contract
 

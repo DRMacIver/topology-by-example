@@ -28,7 +28,8 @@
 </section>
 
 <section aria-labelledby="grid-h">
-  <h2 id="grid-h">{{ "The witness spaces" if s.sparse else "The basic examples" }} × these properties</h2>
+  <h2 id="grid-h">{{ "The spaces used in the examples" if s.sparse else "The basic examples" }} × these properties</h2>
+  {% if s.sparse %}<p>This table lists the spaces from which the examples are constructed. An ingredient may have unknown properties even when the resulting example has every property determined.</p>{% endif %}
   {{ m.matrix(site.slice_spaces(rid), s.properties, ("The witness spaces × these properties" if s.sparse else "The basic examples (and the spaces they are built from) × these properties"), "slice-grid-cap") }}
   <p>The <a href="{{ root }}grid.html">full grid</a> has every space and every property.</p>
 </section>

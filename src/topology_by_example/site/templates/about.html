@@ -51,12 +51,10 @@ are written in our own words, and every result on this site has been proved in L
 about the space directly; its other properties follow from those by general theorems (implications between properties,
 and theorems about constructions such as disjoint sums and products), and the page shows how.</p>
 <p><strong>Collections of properties.</strong> Properties are studied a few at a time. For each collection, a decision
-procedure takes any combination of their values and returns either the smallest theorem that rules it out or an
+procedure takes a combination of their values and looks for a theorem that rules it out or an
 example built from a few basic examples{% set cg = site.combine_groups() %}{% for g in cg %}{% if loop.first %} as their {{ g.words.name }}{% if loop.length > 1 %} ({% endif %}{% else %}as their {{ g.words.name }} in {% for sid in g.studies %}{{ site.link("slice", sid, root) }}{% if not loop.last %}{{ " and " if loop.revindex == 2 else ", " }}{% endif %}{% endfor %}{{ "; " if not loop.last else ")" }}{% endif %}{% endfor %}. A check run on every build verifies each answer: every
 refutation really violates its theorem, and every example really has exactly the given combination of values. The
-procedure itself is proved correct and complete in Lean, apart from any combinations whose status is open (an
-<a href="{{ root }}problems/index.html">open problem</a> asks about each of them): for those it answers that the status
-is open, and that is proved too.</p>
+formal classification proves the stated examples and impossibility results. Some studies are complete; others are explicitly marked incomplete and display the candidates without a resolution here. Conditional examples state their additional assumptions. A candidate without a resolution is not thereby an open problem in the literature.</p>
 <p><strong>Axioms beyond ZFC.</strong> Everything is proved in ZFC, the usual foundation, unless it says otherwise. A
 result that needs more, such as the continuum hypothesis, says so and takes the
 <a href="{{ root }}axioms/index.html">axiom</a> as a hypothesis of its formal statement; the consistency of each such
@@ -72,10 +70,7 @@ a consequence of verified facts by verified theorems.</p>
 <p>Every space, theorem and proof has a “See it in Lean” link to the formal statement and its proof, presented on this
 site{% if site.lean_modules %} (<a href="{{ root }}lean/index.html">the whole library</a>){% endif %}. The prose proofs are
 exposition written for people; the formal proof may take a different route.</p>
-<p>Unproved property claims are not listed as results. A space may have a partial profile: a missing value is marked “currently unknown”, without implying that it is an open problem in the literature. Researched open questions link to their entries on the open-problems list. A combination of properties whose status is not known is marked
-{{ site.mark_html("open") }}: neither an example nor a proof that there is none is known, and an
-<a href="{{ root }}problems/index.html">open problem</a> asks about it; open combinations have their own section, with
-what is known about them under axioms beyond ZFC. While a study is being worked on, an answer that is believed known
+<p>Unproved property claims are not listed as results. A space may have a partial profile: a missing value is marked “currently unknown”, without implying that it is an open problem in the literature. Researched open questions link to their entries on the open-problems list. A researched question about a combination is marked {{ site.mark_html("open") }} and links to an <a href="{{ root }}problems/index.html">open problem</a>. An unresolved candidate in an incomplete classification records only the absence of an example or refutation here. Examples under additional assumptions appear separately. While a study is being worked on, an answer that is believed known
 but not yet proved in Lean may be marked {{ site.mark_html("expected") }}; a published study has none.</p>
 {% for sid in site.study_order(site.c.slices) %}
 <p>{{ site.link("slice", sid, root) }}: {{ site.slice_theorem_count(sid) }} theorems. {{ m.algorithm(sid) }}</p>

@@ -14,11 +14,13 @@ from dataclasses import replace
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 from topology_by_example.content import parse_expr
 from topology_by_example.content_lean import _expr, _lit, hand_written_modules
 from topology_by_example.frontier import Theory
 from topology_by_example.recipe_validation import validate_unconditional_recipe
 from topology_by_example.sparse_studies import recipe_type
+from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 
 
 _MODULE = re.compile(r"[A-Za-z][A-Za-z0-9_]*(?:\.[A-Za-z][A-Za-z0-9_]*)*")
@@ -138,6 +140,7 @@ def render(content, manifest, *, current_imports=None):
         "Released under Apache 2.0 license as described in the file LICENSE.",
         "Authors: David R. MacIver",
         "-/",
+        "module",
         "import Mathlib",
         "import TopologyByExample.Crosswalk.AssertDecl",
         "import TopologyByExample.Slices.SparseDecision",
@@ -150,9 +153,11 @@ def render(content, manifest, *, current_imports=None):
         "The generator was written by Codex (OpenAI's AI model) working under the direction",
         "of David R. MacIver, who reviews it and is responsible for it.",
         "-/",
+        GENERATED_STYLE.rstrip(),
+        "-- This fresh-context validation module intentionally exports no declarations.",
+        "set_option linter.privateModule false",
         "open Set Filter Topology Cardinal",
         "set_option maxRecDepth 20000",
-        "set_option maxHeartbeats 0",
         "set_option Elab.async false",
         "namespace StudyCurrentInterface",
         "universe u",
@@ -169,12 +174,16 @@ def render(content, manifest, *, current_imports=None):
     for name, expressions in (("proposition", [expression(v) for v in variables]),
                               ("studyProperty", [_expr(content, p, "X") for p in properties])):
         index = "i" if len(expressions) > 1 else "_i"
-        lines += [f"def {name} (X : Type u) [TopologicalSpace X] ({index} : Fin {len(expressions)}) : Prop :=",
+        label = 'full Boolean theory' if name == 'proposition' else 'ordered study'
+        lines += [f"/-- The freshly elaborated topological proposition at each coordinate of the {label}. -/",
+                  f"def {name} (X : Type u) [TopologicalSpace X] ({index} : Fin {len(expressions)}) : Prop :=",
                   "  " + _balanced([f"({e})" for e in expressions])]
     for row, prop, size in (("topologyRow", "proposition", q), ("studyRow", "studyProperty", n)):
-        lines += [f"noncomputable def {row} (X : Type u) [TopologicalSpace X] : Fin {size} → Bool :=",
+        lines += [f"/-- The truth values of the freshly elaborated `{prop}` coordinates. -/",
+                  f"noncomputable def {row} (X : Type u) [TopologicalSpace X] : Fin {size} → Bool :=",
                   f"  fun i ↦ @decide ({prop} X i) (Classical.propDecidable _)"]
-    lines += [f"def realisedRows : Set (Fin {n} → Bool) :=",
+    lines += ["/-- The current study assignments realised by topological spaces with carriers in `Type`. -/",
+              f"def realisedRows : Set (Fin {n} → Bool) :=",
               "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
               "example (X : Type u) [t : TopologicalSpace X] :",
               f"    @{w}.studyRow X t = @studyRow X t := rfl",
@@ -223,4 +232,4 @@ def render(content, manifest, *, current_imports=None):
         "end StudyCurrentInterface",
         "",
     ]
-    return "\n".join(lines)
+    return scoped_heartbeats("\n".join(lines))

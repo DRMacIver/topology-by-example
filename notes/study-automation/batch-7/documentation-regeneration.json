@@ -1,0 +1,18 @@
+{
+  "status": "regenerated",
+  "seconds": 5.498946666019037,
+  "source_sha256": {
+    "CandidateCoverage.lean": "f0093764dcf27115947fab313659d1f10dc19b048ec39044adfb5aaf81d96568",
+    "AllWitnessRows.lean": "dc9885b29986058b43cb3f8ff75ca44e5e04bee756026e029cf179e9a2a6460d",
+    "StudyClassification.lean": "27e1e496982e7de404ba8518c71d7990f3333da912dd07471833cba08319b0e1"
+  },
+  "old_source_sha256": {
+    "CandidateCoverage.lean": "52a1e2e0b2b28766591df86b0cdfe0db7c5ebfc08aa2e0f4215a5e7a574ee26b",
+    "AllWitnessRows.lean": "743294e6880db2e4eff9bad120e616855ea7f4ed0fe8045a59b6c48d38d13944",
+    "StudyClassification.lean": "78b384e7dd02bcdaeeaa40f18d90be8e8257b7843528866737a01aea1c82c472"
+  },
+  "selected_math_tables_unchanged": true,
+  "source_unchanged_except_docstrings_and_imports": true,
+  "definitions_documented": 2662,
+  "import_plan_refreshed_by_generator": true
+}

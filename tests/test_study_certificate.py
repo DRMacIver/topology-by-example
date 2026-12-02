@@ -103,15 +103,16 @@ def test_large_unconstrained_projection_has_an_explicit_bound():
         module.build_certificate([f'p{i}' for i in range(28)], list(range(28)), [], [], candidate_limit=8)
 
 
-def test_structured_candidate_render_keeps_default_bytes(monkeypatch):
+def test_structured_candidate_render_keeps_expected_default_bytes(monkeypatch):
     import hashlib
 
     monkeypatch.setattr(module, "hand_written_modules", lambda: ["Synthetic.A", "Synthetic.B"])
     monkeypatch.setattr(module, "render_topology", lambda *_: "theorem synthetic : True := True.intro\n")
     data = module.build_certificate(["a", "hidden"], [0], [[1, 2]], ["rule"])
-    # Digests recorded from the original renderer before the structural split.
-    expected = {False: "39de262e64a0fc78eb869736220095510c76ec4acd393bcfcd07edbc5bf05360",
-                True: "f5335aabf1c9322a2115a83658ef2f00b27aa8288ad684caa7dac879332a6ef3"}
+    # Exact output after documenting definitions and matching package lint policy.
+    # The structured and convenience interfaces must still emit identical bytes.
+    expected = {False: "5c1bfb6ac5e3cef81c4054c0bbb585777667eb89f62bb354e7cdfa62aff7f9fe",
+                True: "076f4333725b562921ffea2d987f5471ec9161b2dc78ecdbe91dd8f52086b115"}
     for topology, digest in expected.items():
         parts = module.render_complete_parts(None, data, topology=topology)
         rendered = module.render_complete(None, data, topology=topology)

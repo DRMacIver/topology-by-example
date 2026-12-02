@@ -1,0 +1,26 @@
+{
+  "status": "approved; no independent review findings",
+  "reviewer": "formal_katetov (Codex), independent of author root",
+  "scope": "Finishing render_check binding correction only: isolated required-context substitution, indexed helper names, namespace-local recursion limit and corresponding isolated carrier regression.",
+  "source_sha256": {
+    "src/topology_by_example/sparse_studies.py": "08a9f9279260f5c643013552791cfea81d07e3fdade12a816b35f6b1014cd410",
+    "src/topology_by_example/construction_lean.py": "d712732779bcacf5de4a615bb98b6a7c69a355586702a82b8c1ea99184ac60a8",
+    "tests/test_sparse_studies.py": "962f3305c7b01eb977345a51ea5f4666d472f0416e8abea5c0c647b7e50d6356"
+  },
+  "context_sha256": {
+    "src/topology_by_example/conditional_lean.py": "8a1ad47747f37117196875c259414791265729a8a2eaae40d8045951d543ea7d",
+    "src/topology_by_example/recipe_validation.py": "1a9d0ad5e51bc507de00fb549ead48fe0b7f5aecb5fde2dc85d8cc9a08087f97",
+    "src/topology_by_example/content.py": "08a88baa41fde6bd9fe34aaf7ad85b06bc8da52b370c4c51e1cf7c54b59cd105"
+  },
+  "findings": [],
+  "checks": [
+    "recipe_pattern still validates carrier availability, recorded consistent assumptions and all requested Lean-status properties before reconstruction. The change does not infer additional assumptions or trust unverified row metadata.",
+    "Each conditional recipe starts from a fresh deepcopy. Registration happens before _required_context so transitive argument requirements and expanded operator carrier types are available. Only the private copy receives placeholder substitution; parent carrier and proof metadata remain intact.",
+    "Direct requirements are replaced by the matching branchAxiom index in the exact entry.axioms order, which is also used for ConditionalProof and theorem binders. Derived requirements are closed helper theorems proved from those same binders, not new theorem assumptions; helper standard-axiom assertions remain present.",
+    "The new optional name_prefix defaults to the previous empty string, preserving existing construction-renderer behavior. conditional{i}_ prefixes distinguish all context helpers across recipes; the enclosing sparse-study namespace distinguishes studies. Both helper definitions and applications use the same prefixed name.",
+    "ConditionalProof reads substituted space types/direct proof metadata from scratch; cached row derivations carry symbolic subjects/properties rather than stale proof text. Generic render_rules is correctly taken from the unchanged original catalogue because its generic templates are not carrier substitutions.",
+    "The maxRecDepth setting is inside the sparse-study namespace and matches the standalone certificate limit. Exact Outcome.Correct, carrier, row and table assertions remain unchanged and kernel checked. Trimming generated proof-line trailing whitespace changes no generated mathematical expression.",
+    "The added regression checks removal of required_pos placeholders, the explicit ToyCarrier branchAxiom1 target, two separately named conditional witnesses and preservation of the original carrier metadata. Derived-helper prefix binding was reviewed directly in the implementation; the new synthetic test exercises the direct-requirement path."
+  ],
+  "validation_boundary": "Read-only diff/code inspection and hash recording. No tests, compilers, generation, source edits or Git operations; parent owns targeted test and affected SliceCheck build results."
+}

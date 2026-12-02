@@ -27,13 +27,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from study_certificate import canonical_certificate, render_complete_parts
 from study_witness_certificate import render_parts as render_witness_parts
 from study_import_plan import SourceParts, ImportSpec, select_import_plan, imports_from_plan, require_modules
+from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 from topology_by_example.content import load_content
 from topology_by_example.mathlib_crosswalk import LEAN_DIR
 from topology_by_example.sparse_studies import FORMAT, SOURCE_NAMES, input_digest, json_digest, validate_manifest
 
 VERIFICATION_FORMAT = "topology-by-example.study-proof-evidence.v2"
 INTERFACE_NAME = "CurrentInterface.lean"
-COMPILER_OPTIONS = ["--error=warning"]
+COMPILER_OPTIONS = ["--error=warning", "-Dpp.unicode.fun=true", "-DautoImplicit=false",
+                    "-DrelaxedAutoImplicit=false", "-DmaxSynthPendingDepth=3",
+                    "-Dweak.linter.mathlibStandardSet=true"]
 
 
 def render_classification_parts(n, m, k):
@@ -44,7 +47,7 @@ Authors: David R. MacIver
 -/
 """
     return SourceParts(preamble, tuple(ImportSpec("import", name) for name in
-        ("AllWitnessRows", "CandidateCoverage", "TopologyByExample.Slices.SparseDecision")), f"""
+        ("AllWitnessRows", "CandidateCoverage", "TopologyByExample.Slices.SparseDecision")), scoped_heartbeats(f"""
 /-!
 Generated classification and cardinality bounds for an ordered property study.
 Unresolved means absent from the listed witnesses, not open in the literature.
@@ -52,8 +55,8 @@ Unresolved means absent from the listed witnesses, not open in the literature.
 The generator was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
 -/
+{GENERATED_STYLE}\
 set_option maxRecDepth 20000
-set_option maxHeartbeats 0
 namespace StudyClassification
 universe u
 
@@ -80,6 +83,7 @@ theorem upper_bound : StudyWitnessCertificate.realisedRows.ncard ≤ {k} :=
 theorem bounds : StudyWitnessCertificate.realisedRows.ncard ∈ Set.Icc {m} {k} :=
   ⟨StudyWitnessCertificate.lower_bound, upper_bound⟩
 
+/-- Classify an assignment using the selected witnesses and the exhaustive candidate cover. -/
 def classify (r : Fin {n} → Bool) : TopologyByExample.Slices.Sparse.Outcome {m} {k} :=
   TopologyByExample.Slices.Sparse.classify StudyWitnessCertificate.witnessRows SparseStudyCertificate.candidates r
 
@@ -92,7 +96,7 @@ assert_standard_axioms bounds
 assert_standard_axioms classify_correct
 assert_standard_axioms topology_cover
 end StudyClassification
-""")
+"""))
 
 
 def render_classification(n, m, k):
@@ -250,7 +254,7 @@ def _sha(path):
 
 
 def _implementation_digest():
-    names = ["study_certificate_bundle.py", "study_import_plan.py", "study_interface_check.py",
+    names = ["study_certificate_bundle.py", "study_import_plan.py", "study_interface_check.py", "study_generated_lean.py",
              "study_lean_environment.py", "study_lean_imports.lean"]
     return json_digest({name: _sha(Path(__file__).with_name(name)) for name in names})
 

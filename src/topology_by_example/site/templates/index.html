@@ -70,7 +70,7 @@
 {% if study_ids %}
 <section class="front-studies" aria-labelledby="studies-h">
   <h2 id="studies-h">The studies</h2>
-  <p>Each settles every combination of a few properties. Its page lists the combinations that occur, each with an example, and those that do not, each with the theorem that rules it out, and lets you look one up.</p>
+  <p>Each examines combinations of a chosen set of properties. Its page lists examples, impossibility results and any remaining gaps, and lets you look up a combination. Conditional examples state their additional assumptions; incomplete classifications are marked.</p>
   <ul class="study-cards">
   {% for sid in study_ids %}{% set ss = site.study_summary(sid) %}
     <li class="study-card" id="study-{{ sid }}"><a class="card-link" href="{{ root }}{{ site.href('slice', sid) }}">{{ site.name("slice", sid) }}</a>

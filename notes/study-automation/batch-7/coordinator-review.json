@@ -1,0 +1,23 @@
+{
+  "status": "approved by coordinator; final gates pending",
+  "reviewer": "Codex coordinating session",
+  "scope": "Independent review of peer conditional-refutation correction and integration guards",
+  "sha256": {
+    "src/topology_by_example/sparse_studies.py": "5c430c857ded086b124461ebc2f91503b9f15d701ea954943e4e1ab1696d8c6c",
+    "src/topology_by_example/site/build.py": "778d13ab852ded90ab0c3fcd726e142de3a460ccadfc8996d006a45d68b96637",
+    "src/topology_by_example/site/templates/_macros.html": "f74eb80a1c488667499d7a72748f30cff460df009d1de4eb9505fc9d992e287e",
+    "tests/test_site_sparse_publication.py": "2027a242795897767c98885094812cea87a445ddfbc8632c7a7f0606ca05ce7a"
+  },
+  "checks": [
+    "Conditional refutation credit requires formal theorem/declaration, formal axiom statements and explicit cited joint consistency.",
+    "Priority order is unchanged: study_clauses sorts by forbidden-literal count then clause id.",
+    "Conditional examples, refutations and independent cases retain their separate meanings; all retained contexts/proof keys are displayed.",
+    "Set unions avoid overlap and ZFC lower bound remains unconditional.",
+    "Sparse composite recipes permit unknown ingredient cells; dense strict policy remains unchanged.",
+    "Actual canonical study has no conditional refutations; counts remain 454 ZFC +25 conditional, 598 remaining."
+  ],
+  "findings_resolved": [
+    "Added consistency_covered guard before awarding a conditional resolution."
+  ],
+  "validation": "Peer 56 focused tests passed; canonical integration gate pending."
+}

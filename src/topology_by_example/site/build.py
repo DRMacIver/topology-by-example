@@ -59,7 +59,8 @@ from .check import check_site
 from .hierarchy import consequence as hierarchy_consequence
 from .hierarchy import statement as hierarchy_statement
 from .hierarchy import property_overview, study_hierarchy
-from .lean_pages import CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight, load_library
+from .lean_pages import (CONTENT_CHECK, LIBRARY, ROLES, Decl, Module, fragment, highlight,
+                         load_library, write_certificate_sources)
 from .publish import (Exclusions, classify_row, expr_leaves, lean_only, listed_spaces, publishable,
                       witness_awaiting, witness_verified)
 from .render import EXCLUDED, Renderer, SiteError, math_html, plain_text
@@ -384,6 +385,7 @@ class Conditional:
     #: the witness comes from the study's conditional spaces under an axiom of an open problem
     #: (not from the basic examples' own requirements), so its axioms are ``witness_requires``
     extended: bool = False
+    proof_key: str | None = None  # sparse study/id of its generated conjunction check
 
     def __bool__(self) -> bool:
         return self.witness is not None or self.refutation is not None
@@ -403,6 +405,7 @@ class StudyView:
     independent: list[RowView]
     open: list[OpenView]
     conditionals: dict[str, Conditional]  # row -> what is known beyond ZFC (open rows only)
+    sparse_conditionals: dict[str, list[Conditional]] = field(default_factory=dict)
 
     @property
     def occurring(self) -> list[OccurringView]:
@@ -499,7 +502,7 @@ class Site:
         self.cell.update({(x.space, x.property): x for x in self.fact_cells})
         self._compute_facts()
         # --strict checks each published study's coordinates, not unrelated profile gaps.
-        required_cells = {(sid, p) for sl in full.slices.values()
+        required_cells = {(sid, p) for sl in full.slices.values() if sl.sparse is None
                           for sid in self._slice_closure(full, sl) for p in sl.properties}
         ex.cells_unknown = [(x.space, x.property) for x in self.cells
                             if x.value == "unknown" and not x.explained]
@@ -518,10 +521,11 @@ class Site:
         self.rows: dict[str, list[RowView]] = {}
         self.studies: dict[str, StudyView] = {}
         self._results: dict[str, dict[int, Any]] = {}
+        self._sparse_status: dict[str, dict] = {}
         for sid, s in sorted(full.slices.items()):
             report = check_slice(full, s)
             if s.sparse is not None:
-                from ..sparse_studies import proof_problems
+                from ..sparse_studies import proof_problems, sparse_status
                 bad = proof_problems(self.all, s, self.lean_dir)
                 if bad:
                     raise SiteError(f"sparse study {sid}: " + "; ".join(bad))
@@ -529,6 +533,7 @@ class Site:
                     ex.rows_expected.append((sid, "coverage", "refuted", "sparse coverage and classification"))
                 for problem in report.problems:
                     ex.rows_expected.append((sid, "certificate", "verification", problem))
+                self._sparse_status[sid] = sparse_status(full, s, report)
             self._results[sid] = report.results
             imp = [self._impossible_view(e) for e in self.impossible_entries(full, s)]
             views = [self._row_view(s, r, res, imp) for r, res in report.results.items()]
@@ -539,8 +544,11 @@ class Site:
                 if v.kind == "expected":
                     ex.rows_expected.append((sid, v.row, v.direction, ", ".join(f"{k} {i}" for k, i in v.awaiting)))
                 elif v.kind == "open":
-                    ex.rows_open.append((sid, v.row))
                     res = report.results[int(v.row[::-1], 2)]
+                    if isinstance(res, Unresolved) and s.sparse is not None and s.sparse.allow_unresolved:
+                        ex.rows_unresolved.append((sid, v.row))
+                    else:
+                        ex.rows_open.append((sid, v.row))
                     if isinstance(res, Open):
                         ex.rows_explained.append((sid, v.row, res.problem))
         published = [x for x in c.slices if not c.slices[x].in_progress]
@@ -1012,7 +1020,30 @@ class Site:
                 cd.refutation_kind = ("refuted" if all(full.theorems[x].status == "lean" for x in t.theorems)
                                       else "expected")
             conditionals[v.row] = cd
-        return StudyView(s.id, n, 2 ** n, imp, cond, basic, sums, independent, list(groups.values()), conditionals)
+        sparse_conditionals = {}
+        if s.sparse is not None:
+            from ..sparse_studies import conditional_refutations, recipe_pattern
+            for i, entry in enumerate(s.sparse.conditional_recipes):
+                try:
+                    word, expr = recipe_pattern(full, s.properties, entry.recipe, entry.axioms)
+                except (ValueError, KeyError):
+                    continue  # check_sparse supplies the strict validation diagnostic
+                code = row_str(word, n)
+                cls = classify_row(full, self.pub, self.lean_listed, s.properties, code,
+                                   Witness(expr, entry.axioms))
+                cd = Conditional(witness=expr, witness_requires=entry.axioms,
+                                 witness_kind=cls.kind, extended=True, proof_key=f"{s.id}/{i}")
+                sparse_conditionals.setdefault(code, []).append(cd)
+                if cls.kind != "witness":
+                    self.exclusions.rows_expected.append((s.id, code, "conditional witness",
+                                                         ", ".join(f"{k} {v}" for k, v in cls.awaiting)))
+            for word, refutations in conditional_refutations(full, s).items():
+                for refutation in refutations:
+                    sparse_conditionals.setdefault(row_str(word, n), []).append(Conditional(
+                        refutation=refutation.theorem, refutation_axioms=refutation.axioms,
+                        refutation_kind='refuted'))
+        return StudyView(s.id, n, 2 ** n, imp, cond, basic, sums, independent,
+                         list(groups.values()), conditionals, sparse_conditionals)
 
     def _occurring(self, s, rv: RowView, e: Expr, basic: bool) -> OccurringView:
         if basic:
@@ -1999,7 +2030,20 @@ class Site:
         self.decl_uses: dict[tuple[str, str], list[tuple[Markup, str]]] = {}  # (module, anchor) -> uses
         if self.lean_dir is None:
             return
-        self.lean_modules = load_library(self.lean_dir, self.repo_root)
+        certificates = {}
+        for s in self.full.slices.values():
+            if s.sparse is None:
+                continue
+            m = s.sparse.manifest
+            prefix, d = m['module_prefix'], m['declarations']
+            base = prefix.replace('.', '/') + '/'
+            certificates[base + 'CandidateCoverage.lean'] = {d['candidates']}
+            certificates[base + 'AllWitnessRows.lean'] = {
+                d['row'], d['realised'], d['witness_rows'],
+                *(f"{prefix}.Witnesses.realises{w['proof_index']}" for w in m['witnesses'])}
+            certificates[base + 'StudyClassification.lean'] = {
+                d['classify'], *(m['lean'][k] for k in ('correctness', 'coverage', 'bounds'))}
+        self.lean_modules = load_library(self.lean_dir, self.repo_root, certificates=certificates)
         for m in self.lean_modules:
             self.lean_module[m.name] = m
             for d in m.decls:
@@ -2137,6 +2181,20 @@ class Site:
                 m, d = self.lean_decl[name]
                 add(("slice-" + role, sid), (m.page, d.anchor),
                     Markup(labels[role]).format(self.name("slice", sid)), self.href("slice", sid))
+            if s.sparse is not None:
+                prefix = s.sparse.manifest['module_prefix']
+                endpoints = [("slice-witness", f"{sid}/{w['pattern']}",
+                              f"{prefix}.Witnesses.realises{w['proof_index']}")
+                             for w in s.sparse.manifest['witnesses']]
+                endpoints += [("slice-conditional-witness", f"{sid}/{i}",
+                               f"TopologyByExample.Generated.SliceCheck.«sparse.{sid}».conditionalWitness{i}")
+                              for i, _ in enumerate(s.sparse.conditional_recipes)]
+                for kind, key, name in endpoints:
+                    if name not in self.lean_decl:
+                        raise SiteError(f"slice {sid}: witness declaration {name!r} is not in the Lean library")
+                    m, d = self.lean_decl[name]
+                    add((kind, key), (m.page, d.anchor),
+                        Markup("An example for {}").format(self.name("slice", sid)), self.href("slice", sid))
             for k, cr in enumerate(s.conditional, start=1):
                 assuming = Markup(", ").join(self.axiom_literal_markup(a) for a in cr.axioms)
                 for role, name in (("completeness", cr.completeness), ("count", cr.count)):
@@ -3114,7 +3172,7 @@ class Site:
         occurring = st.occurring
         s = self.full.slices[sid]
         sparse = s.sparse
-        return {
+        summary = {
             "sparse": sparse is not None,
             "candidates": len(sparse.candidates) if sparse is not None else 0,
             "outside": st.total - len(sparse.candidates) if sparse is not None else 0,
@@ -3133,6 +3191,46 @@ class Site:
             "open": len({v.row for g in st.open for v in g.rows}),
             "independent": len(st.independent),
         }
+        if sparse is not None:
+            status = self._sparse_status[sid]
+            # Site verification can be stricter than the recipe report: omitted
+            # unformalised ingredients must never contribute displayed results.
+            conditional = {r for r, cds in st.sparse_conditionals.items()
+                           if any(cd.witness_kind == 'witness' for cd in cds)}
+            refuted = {r for r, cds in st.sparse_conditionals.items()
+                       if any(cd.refutation_kind == 'refuted' for cd in cds)}
+            unconditional = {o.rv.row for o in occurring if o.kind == 'witness'}
+            independent = {v.row for v in st.independent if v.kind == 'independent'}
+            checked = status['resolution_counts_checked']
+            resolved = unconditional | independent | conditional | refuted if checked else set()
+            additional = conditional - unconditional - independent if checked else set()
+            refuted_only = refuted - unconditional - independent - conditional if checked else set()
+            summary.update(conditional_only=len(additional), conditional_refuted_only=len(refuted_only),
+                           checked_resolved=len(resolved),
+                           without_checked_resolution=len(sparse.candidates) - len(resolved),
+                           conditional_contexts=status['conditional_contexts'],
+                           incomplete=len(resolved) < len(sparse.candidates),
+                           realised=status['realised'])
+        return summary
+
+    def sparse_conditional_rows(self, sid: str) -> list[RowView]:
+        """Additional conditional examples, one entry per pattern across contexts."""
+        st = self.studies[sid]
+        return [v for v in self.rows[sid] if v.kind == 'open' and
+                any(cd.witness_kind == 'witness' for cd in st.sparse_conditionals.get(v.row, []))]
+
+    def sparse_unresolved_rows(self, sid: str) -> list[RowView]:
+        """Candidates without either an unconditional or verified conditional result."""
+        conditional = {v.row for v in self.sparse_conditional_rows(sid)
+                       + self.sparse_conditionally_refuted_rows(sid)}
+        return [v for v in self.rows[sid] if v.kind == 'open' and v.row not in conditional]
+
+    def sparse_conditionally_refuted_rows(self, sid: str) -> list[RowView]:
+        """Additional conditional impossibilities without an example or independence proof."""
+        st = self.studies[sid]
+        witnesses = {v.row for v in self.sparse_conditional_rows(sid)}
+        return [v for v in self.rows[sid] if v.kind == 'open' and v.row not in witnesses and
+                any(cd.refutation_kind == 'refuted' for cd in st.sparse_conditionals.get(v.row, []))]
 
     def full_name(self, kind: str, rid: str) -> Markup:
         """The name of any item of the full content, as text (for items this build may not list)."""
@@ -3269,6 +3367,8 @@ class Site:
                 out.append(Markup("It occurs assuming {}: for example {}.{}").format(
                     axioms, example,
                     Markup(" ") + self.mark_html("expected") if cd.witness_kind != "witness" else Markup("")))
+                if cd.proof_key and cd.witness_kind == 'witness':
+                    out.append(self.see_lean('slice-conditional-witness', cd.proof_key, root, 'Proof'))
             else:
                 out.append(Markup("It is expected to occur assuming {}. {}").format(axioms, self.mark_html("expected")))
         if cd.refutation is not None:
@@ -3419,10 +3519,12 @@ class Site:
         kind = "unresolved" if isinstance(res, Unresolved) else rv.kind
         if isinstance(res, Witness):
             text = Markup("Occurs: for example {}.").format(self.expr_html(res.expression, root))
+            text += Markup(' ') + self.see_lean('slice-witness', f'{sid}/{rv.row}', root, 'Proof')
         elif isinstance(res, Independent):
-            cd = Conditional(res.witness.expression, res.witness.requires, "witness" if rv.kind == "independent" else "expected",
-                             res.refutation.theorem, res.refutation.axioms, "refuted")
-            text = Markup("Independent of ZFC. ") + self.conditional_html(cd, root)
+            cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
+            text = Markup("Independent of ZFC. ") + Markup(' ').join(
+                self.conditional_html(cd, root) for cd in cds
+                if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted')
         elif isinstance(res, Open):
             text = Markup("Open: whether this combination occurs is {}.").format(self.link("problem", res.problem, root))
         else:
@@ -3430,9 +3532,19 @@ class Site:
         if rv.kind == "expected":
             text = self.mark_html("expected") + self.awaiting_html(rv.awaiting)
         elif isinstance(res, (Open, Unresolved)):
-            cd = self.studies[sid].conditionals.get(rv.row)
-            if cd:
-                text += Markup(" ") + self.conditional_html(cd, root)
+            cds = self.studies[sid].sparse_conditionals.get(rv.row, [])
+            verified = [cd for cd in cds if cd.witness_kind == 'witness' or cd.refutation_kind == 'refuted']
+            if verified:
+                kind = ('conditional' if any(cd.witness_kind == 'witness' for cd in verified)
+                        else 'conditional-refuted')
+                text = Markup(' ').join(self.conditional_html(cd, root) for cd in verified)
+                text += Markup(' Existence in ZFC is not established here.' if kind == 'conditional'
+                               else ' Its status in ZFC is not established here.')
+                if isinstance(res, Open):
+                    text += Markup(' See {}.').format(self.link('problem', res.problem, root))
+            else:
+                for cd in cds:
+                    text += Markup(' ') + self.conditional_html(cd, root)
         return {"kind": kind, "direction": rv.direction, "html": str(text)}
 
     def sparse_decide_model(self, sid: str, root: str) -> dict:
@@ -3577,6 +3689,7 @@ class Site:
         # that it loads from file:// too)
         (out / SEARCH_INDEX).write_text("window.TBX_SEARCH = " + json_script(self.search_index()) + ";\n",
                                         encoding="utf-8")
+        write_certificate_sources(self.lean_modules, out)
         return written
 
 

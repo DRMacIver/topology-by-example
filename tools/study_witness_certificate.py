@@ -16,6 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from study_import_plan import ImportSpec, SourceParts, require_modules
+from study_generated_lean import GENERATED_STYLE, scoped_heartbeats
 from topology_by_example.content import (
     Space,
     load_content,
@@ -38,6 +39,7 @@ def counting_declarations(witnesses, n):
     """Prove distinctness and a numerical lower bound without scanning all rows."""
     m = len(witnesses)
     lines = [
+        "/-- The study assignments realised by topological spaces with carriers in `Type`. -/",
         f"def realisedRows : Set (Fin {n} → Bool) :=",
         "  {r | ∃ X : Type, ∃ t : TopologicalSpace X, @studyRow X t = r}",
     ]
@@ -59,7 +61,9 @@ def counting_declarations(witnesses, n):
 
     index_name = "_i" if m == 1 else "i"
     lines += [
+        "/-- The strictly increasing natural-number encodings of the selected witness assignments. -/",
         f"def witnessWord ({index_name} : Fin {m}) : Nat := {lookup([w for w, _ in words])}",
+        "/-- The selected witness assignments in increasing order of their natural-number encodings. -/",
         f"def witnessRows (i : Fin {m}) (j : Fin {n}) : Bool := (witnessWord i).testBit j.val",
         f"theorem witnessWord_bounded : ∀ i, witnessWord i < 2 ^ {n} := by decide +kernel",
         "theorem witnessWord_strictMono : StrictMono witnessWord :=",
@@ -180,9 +184,8 @@ Generated proofs of the signed study properties for explicit witness spaces.
 The generator was written by Codex (OpenAI's AI model) working under the direction
 of David R. MacIver, who reviews it and is responsible for it.
 -/
-open Set Filter Topology Cardinal
+""" + GENERATED_STYLE + """open Set Filter Topology Cardinal
 set_option maxRecDepth 20000
-set_option maxHeartbeats 0
 -- The shared proof engine clears local hypotheses also in cases where none remain.
 set_option linter.unusedTactic false
 -- Direct instances can make the reconstructed fallback unnecessary.
@@ -202,10 +205,12 @@ namespace StudyWitnessCertificate
             )
 
         header += "universe u\n"
+        header += "/-- The topological proposition at each coordinate of the ordered study. -/\n"
         header += f"def studyProperty (X : Type u) [TopologicalSpace X] ({'i' if len(properties) > 1 else '_i'} : Fin {len(properties)}) : Prop := "
         header += (
             balanced([f"({_expr(content, pid, 'X')})" for pid in properties]) + "\n"
         )
+        header += "/-- The truth values of the ordered study properties on a topological space. -/\n"
         header += f"noncomputable def studyRow (X : Type u) [TopologicalSpace X] : Fin {len(properties)} → Bool := "
         header += "fun i ↦ @decide (studyProperty X i) (Classical.propDecidable _)\n"
     if include_rows:
@@ -216,7 +221,7 @@ namespace StudyWitnessCertificate
     parts = SourceParts(
         _PREAMBLE,
         tuple(ImportSpec("import", module) for module in modules),
-        source + "\nend StudyWitnessCertificate\n",
+        scoped_heartbeats(source + "\nend StudyWitnessCertificate\n"),
     )
     return parts, witnesses
 

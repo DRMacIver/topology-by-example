@@ -118,6 +118,17 @@ def test_invalid_and_conditional_recipes_cannot_be_attested():
         module.render(content, manifest, current_imports=["import Arbitrary"])
 
 
+def _exported_fixture(source):
+    """Use the same module/export boundary as a real retained bundle."""
+    lines = source.splitlines()
+    imports = [i for i, line in enumerate(lines) if line.startswith("import ")]
+    for i in imports:
+        lines[i] = "public " + lines[i]
+    lines.insert(imports[-1] + 1, "@[expose] public section")
+    lines.insert(imports[0], "module")
+    return "\n".join(lines) + "\n"
+
+
 def _fixture_sources():
     """A tiny real retained bundle, with one quoted instance-backed witness."""
     from study_certificate_bundle import render_classification
@@ -175,10 +186,12 @@ theorem existsRow0 : ∃ X : Type, ∃ t : TopologicalSpace X,
                      ("SparseStudyCertificate", prefix + ".Candidates"),
                      ("StudyClassification", prefix + ".Classification")):
         classification = classification.replace(old, new)
-    return {"InterfaceFixture.Base": base,
-            prefix + ".CandidateCoverage": candidates,
-            prefix + ".AllWitnessRows": witnesses,
-            prefix + ".StudyClassification": classification}
+    return {name: _exported_fixture(source) for name, source in {
+        "InterfaceFixture.Base": base,
+        prefix + ".CandidateCoverage": candidates,
+        prefix + ".AllWitnessRows": witnesses,
+        prefix + ".StudyClassification": classification,
+    }.items()}
 
 
 @pytest.mark.integration
@@ -212,15 +225,15 @@ def test_real_lean_rejects_new_notation_and_inferred_topology(tmp_path):
     baseline = module.render(content, manifest, current_imports=["InterfaceFixture.Base"])
     compile_source("InterfaceFixture.BaselineCheck", baseline)
     # The metadata expressions and all three retained proof sources stay identical.
-    compile_source("InterfaceFixture.NewNotation", """import InterfaceFixture.Base
+    compile_source("InterfaceFixture.NewNotation", _exported_fixture("""import InterfaceFixture.Base
 notation (priority := high) "fixturePred" => IndiscreteTopology
-""")
+"""))
     notation_guard = module.render(content, manifest, current_imports=["InterfaceFixture.Base", "InterfaceFixture.NewNotation"])
     output = compile_source("InterfaceFixture.NotationCheck", notation_guard, success=False)
     assert "proposition" in output or "studyProperty" in output
-    compile_source("InterfaceFixture.NewTopology", """import InterfaceFixture.Base
+    compile_source("InterfaceFixture.NewTopology", _exported_fixture("""import InterfaceFixture.Base
 instance (priority := 2000) : TopologicalSpace InterfaceFixture.Carrier := ⊤
-""")
+"""))
     topology_guard = module.render(content, manifest, current_imports=["InterfaceFixture.Base", "InterfaceFixture.NewTopology"])
     output = compile_source("InterfaceFixture.TopologyCheck", topology_guard, success=False)
     assert "witness0" in output or "realises0" in output

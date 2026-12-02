@@ -1,0 +1,25 @@
+{
+  "status": "approved",
+  "reviewer": "Independent Codex reviewer /root/formal_long_product",
+  "sha256": {
+    "tools/study_certificate.py": "3986b0ce1208cec522e2d3a2018fc1fd8f760468d2a182d818a03d4e336cd7ba",
+    "tools/study_witness_certificate.py": "138e17bad796b835965b21d629eab5b53c2d7dd9cdf0f436c492e0eeddaed956",
+    "tools/study_certificate_bundle.py": "859e84426215db73d1a8079dd7cf1476206d8054461c8d4e57a3c80b2e7f2589",
+    "tests/test_study_generated_docs.py": "e75a7a64f963940d6a448d1d6c62f21229f6f7630fc73b962a2b67d145cd20b5",
+    "tests/test_study_certificate.py": "a677d248378bcf8f1db551a13cc8b19f3c25c98332252013ecc0f8e13afe26de"
+  },
+  "findings": [],
+  "assessment": [
+    "All generator edits insert documentation strings immediately before existing public definitions. Declarations, proofs, mathematical values, options, namespace relocation and generator APIs are unchanged.",
+    "Docstrings accurately describe bit-zero encoding, candidate tables, study-coordinate inclusion, theory clauses/propositions, truth-value rows, recursive partial assignments/coverage subtrees, realisedRows restricted to carriers in Type, sorted distinct witness words and the classifier.",
+    "No new nolint or linter suppression occurs. Tests require local nonempty docstrings for every controlled-grammar public definition, explicitly reject docBlame bypass, and exercise recursive certificate chunks plus empty/singleton witness tables.",
+    "Historical candidate byte-stability test strips exactly documentation comments ending in a newline before comparing fixed prior digests. Worker read-only HEAD comparison separately confirms witness render with/without rows and both toy/full-size classification output regain identical previous bytes after stripping documentation.",
+    "Import plans hash exact non-import bytes, including documentation. The additions correctly invalidate the prior body identity and select current conservative imports with refreshed digests. This is not a verification upgrade; new canonical source hashes need the parent regeneration/build gate."
+  ],
+  "validation_evidence": {
+    "worker": "11 passed, 1 deselected in 0.41s: tests/test_study_generated_docs.py tests/test_study_certificate.py -m not integration",
+    "body_comparison": "work/study-publication-plan/generated-docs-body-comparison.json",
+    "body_comparison_sha256": "294ac41f4d6905a8d2fe1c80d19775bb9034576334d75371478fb24e99cb0ff7",
+    "reviewer": "Read only; no builds/tests/canonical regeneration/source edits."
+  }
+}

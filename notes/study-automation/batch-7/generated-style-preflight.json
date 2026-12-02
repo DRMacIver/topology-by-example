@@ -1,0 +1,234 @@
+{
+  "status": "frozen; focused Python and actual canonical-content package-option/environment-lint preflight passed",
+  "source_sha256": {
+    "tools/study_generated_lean.py": "a20d1fd66bedcdbe69417d7cb2a392be7a3d15f7b39cdd41ec0934b546226aa8",
+    "tools/study_certificate.py": "1735b6abb09df66f2918b4fe3e6164d698dad648e216b3680b268679fa7784e8",
+    "tools/study_witness_certificate.py": "0d1c5c09bf5425cf2f6dcdea83683f3db041baa5f5239ed2b025e5bb8c020981",
+    "tools/study_certificate_bundle.py": "48136326896eecf27783d6ba87af3748567a989167bf35b549a141af804f5da8",
+    "tools/study_interface_check.py": "95118d1362e83447445b19f5872d12ce289ac0734eb85d310e5caaa32d6f8bb4",
+    "tools/study_update.py": "e2fbfbfb040111295b6be87da84d099a756d55391b34db090d23224f5f1c1204",
+    "tests/test_study_generated_docs.py": "6d2e62634e2c2c2491ecdb52f09f037aafe7f0376b228814e4551f379045c09c",
+    "tests/test_study_certificate.py": "6740fd058c47db05fa39e188e6aa01c954a3d11a7453d251c50069b44e695b63"
+  },
+  "changes": [
+    "Document all generated public definitions in CandidateCoverage, AllWitnessRows, StudyClassification and CurrentInterface.",
+    "Emit column-zero candidate preamble and ordinary continuation indentation; preserve mathematical statements/proofs.",
+    "Reasoned generated-only longLine and longDeclaration exceptions; no global disable of mathlibStandardSet, whitespace, setOption, docBlame or unusedArguments.",
+    "Scope unlimited heartbeats to each generated declaration and assert_standard_axioms, with documentation/attributes attached inside the scope. This preserves the original budget for large aggregate axiom checks.",
+    "Give only uniform generated rule wrappers a documented declaration-local unusedArguments exemption, consistent with existing generated conditional rule policy.",
+    "Match every pinned lakefile leanOption in verifier COMPILER_OPTIONS and assert exact equality in a TOML regression.",
+    "CurrentInterface is explicitly a private validation module with documented privateModule exception.",
+    "Bind new formatting helper in both verifier implementation digest and study-update generation source inputs."
+  ],
+  "python": {
+    "command": "PYTHONPATH=src:tools /Users/drmaciver/Projects/topology-by-example/.venv/bin/python -m pytest -q tests/test_study_generated_docs.py tests/test_study_certificate.py tests/test_study_interface_check.py tests/test_study_certificate_bundle.py -m \"not integration\"",
+    "passed": 34,
+    "deselected": 5,
+    "seconds": 0.31
+  },
+  "actual_preflight": {
+    "properties": [
+      "t0",
+      "connected",
+      "discrete"
+    ],
+    "witnesses": [
+      {
+        "pattern": "100",
+        "recipe": "rationals",
+        "proof_index": 2
+      },
+      {
+        "pattern": "010",
+        "recipe": "indiscrete-pair",
+        "proof_index": 3
+      },
+      {
+        "pattern": "110",
+        "recipe": "real-line",
+        "proof_index": 1
+      },
+      {
+        "pattern": "111",
+        "recipe": "one-point-space",
+        "proof_index": 0
+      }
+    ],
+    "full_canonical_theory": true,
+    "module_prefix": "TopologyByExample.StylePreflight",
+    "options": [
+      "--error=warning",
+      "-Dpp.unicode.fun=true",
+      "-DautoImplicit=false",
+      "-DrelaxedAutoImplicit=false",
+      "-DmaxSynthPendingDepth=3",
+      "-Dweak.linter.mathlibStandardSet=true"
+    ],
+    "checks": {
+      "options": [
+        "--error=warning",
+        "-Dpp.unicode.fun=true",
+        "-DautoImplicit=false",
+        "-DrelaxedAutoImplicit=false",
+        "-DmaxSynthPendingDepth=3",
+        "-Dweak.linter.mathlibStandardSet=true"
+      ],
+      "checks": [
+        {
+          "command": [
+            "lake",
+            "env",
+            "env",
+            "LEAN_PATH=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/build/lib/lean:/Users/drmaciver/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean",
+            "lean",
+            "--error=warning",
+            "-Dpp.unicode.fun=true",
+            "-DautoImplicit=false",
+            "-DrelaxedAutoImplicit=false",
+            "-DmaxSynthPendingDepth=3",
+            "-Dweak.linter.mathlibStandardSet=true",
+            "-R",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight",
+            "-o",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/CandidateCoverage.olean",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/CandidateCoverage.lean"
+          ],
+          "seconds": 151.6810357500799,
+          "returncode": 0,
+          "log": "work/study-style-preflight/CandidateCoverage.log"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "env",
+            "LEAN_PATH=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/build/lib/lean:/Users/drmaciver/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean",
+            "lean",
+            "--error=warning",
+            "-Dpp.unicode.fun=true",
+            "-DautoImplicit=false",
+            "-DrelaxedAutoImplicit=false",
+            "-DmaxSynthPendingDepth=3",
+            "-Dweak.linter.mathlibStandardSet=true",
+            "-R",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight",
+            "-o",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/StudyClassification.olean",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/StudyClassification.lean"
+          ],
+          "seconds": 4.288953542010859,
+          "returncode": 0,
+          "log": "work/study-style-preflight/StudyClassification.log"
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "env",
+            "LEAN_PATH=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/build/lib/lean:/Users/drmaciver/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean",
+            "lean",
+            "--error=warning",
+            "-Dpp.unicode.fun=true",
+            "-DautoImplicit=false",
+            "-DrelaxedAutoImplicit=false",
+            "-DmaxSynthPendingDepth=3",
+            "-Dweak.linter.mathlibStandardSet=true",
+            "-R",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight",
+            "-o",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/CurrentInterface.olean",
+            "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/CurrentInterface.lean"
+          ],
+          "seconds": 3.3759681249503046,
+          "returncode": 0,
+          "log": "work/study-style-preflight/CurrentInterface.log"
+        }
+      ],
+      "status": "passed",
+      "unchanged_witness_check": {
+        "command": [
+          "lake",
+          "env",
+          "lean",
+          "--error=warning",
+          "-Dpp.unicode.fun=true",
+          "-DautoImplicit=false",
+          "-DrelaxedAutoImplicit=false",
+          "-DmaxSynthPendingDepth=3",
+          "-Dweak.linter.mathlibStandardSet=true",
+          "-R",
+          "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight",
+          "-o",
+          "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/AllWitnessRows.olean",
+          "/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/TopologyByExample/StylePreflight/AllWitnessRows.lean"
+        ],
+        "seconds": 3.9922799579799175,
+        "returncode": 0,
+        "log": "work/study-style-preflight/AllWitnessRows.log"
+      }
+    },
+    "environment_lint": {
+      "checks": [
+        {
+          "command": [
+            "lake",
+            "env",
+            "env",
+            "LEAN_PATH=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/build/lib/lean:/Users/drmaciver/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean",
+            "lean",
+            "--run",
+            ".lake/packages/batteries/scripts/runLinter.lean",
+            "--no-build",
+            "--only-modules=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/lint-modules-0.txt",
+            "TopologyByExample.StylePreflight.StudyClassification"
+          ],
+          "returncode": 0,
+          "seconds": 9.711935833096504
+        },
+        {
+          "command": [
+            "lake",
+            "env",
+            "env",
+            "LEAN_PATH=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Cli/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/batteries/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/Qq/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/aesop/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/proofwidgets/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/importGraph/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/plausible/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/packages/mathlib/.lake/build/lib/lean:/Users/drmaciver/.codex/worktrees/8573/topology-by-example/lean/.lake/build/lib/lean:/Users/drmaciver/.elan/toolchains/leanprover--lean4---v4.37.0-rc1/lib/lean",
+            "lean",
+            "--run",
+            ".lake/packages/batteries/scripts/runLinter.lean",
+            "--no-build",
+            "--only-modules=/Users/drmaciver/.codex/worktrees/8573/topology-by-example/work/study-style-preflight/lint-modules-1.txt",
+            "CurrentInterface"
+          ],
+          "returncode": 0,
+          "seconds": 6.204647583188489
+        }
+      ],
+      "status": "passed"
+    }
+  },
+  "evidence_sha256": {
+    "work/study-style-preflight/generation.json": "b627ea7c476ef13a4a088e30418be414a6d2224d792630afbf46faed6ad8fbe3",
+    "work/study-style-preflight/checks.json": "fa1c4e00b464c67e18afdbaec83171648e0d1be3f55b64c3c0abf6c0eb1dcfde",
+    "work/study-style-preflight/lint.json": "a4df81b9da5d4e8775d691d0e4a411a9bec384dbcc663ab2a7b732c5368beb72",
+    "work/study-style-preflight/lint.log": "77fce4afdee9a3b8c56434fe8e29f905fc4f175e08add785ac6d39de5406f437",
+    "work/study-style-preflight/CandidateCoverage.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/study-style-preflight/AllWitnessRows.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/study-style-preflight/StudyClassification.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "work/study-style-preflight/CurrentInterface.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "generated_source_sha256": {
+    "work/study-style-preflight/TopologyByExample/StylePreflight/CandidateCoverage.lean": "744171ed8a66ba35fa7327cc1f942897118931cc464d6f0e144cf4d87b507999",
+    "work/study-style-preflight/TopologyByExample/StylePreflight/AllWitnessRows.lean": "9d29a2751bda8ebb3bb84555efc88a946ae168910580a59589fc76c640a208b4",
+    "work/study-style-preflight/TopologyByExample/StylePreflight/StudyClassification.lean": "c1749181a3877d8486d1b396d75c719cf7995d45ac8b41344e70c09635d0e3ec",
+    "work/study-style-preflight/CurrentInterface.lean": "f4a7ab3c2c4aa86c8ce56ac125c65e2f9685c6deaabe61b8e8e1bc06d3ca2515"
+  },
+  "preflight_history": [
+    "Initial scratch import setup incorrectly let lake reset LEAN_PATH, then omitted the namespace artifact overlay. Those operational attempts are preserved in checks-before-unused-argument-fix.json; no generated-source diagnostic occurred.",
+    "Targeted environment lint then identified six unused topology arguments in cardinal-only uniform wrappers. The reasoned local annotation fixed that class; final affected candidate/classification/interface recompiles and both lint invocations passed. AllWitnessRows source remained byte-identical and its warning-free compile was retained."
+  ],
+  "regeneration_api": "study_certificate_bundle.generate(content, properties, inventory, module_prefix=canonical_prefix, stable_imports=True, import_plan=None) selects a fresh explicit import plan for the changed non-import source. Use the existing write/generation workflow for both source and manifests; never patch generated bytes or hashes.",
+  "boundaries": [
+    "No canonical content or generated Lean regenerated by this worker.",
+    "No full library build, full lint, full pytest, or site build run.",
+    "Parent should regenerate canonically through the normal API, then perform only affected rebuild and lint before final integration gates."
+  ]
+}

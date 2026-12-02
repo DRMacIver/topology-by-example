@@ -105,7 +105,7 @@ def _with_induced_rules(content):
     return replace(content, theorems={**content.theorems, **additions}), clauses
 
 
-def _required_context(content, sids, assumptions):
+def _required_context(content, sids, assumptions, *, name_prefix=''):
     """Bind requirement names occurring in carriers and direct proof metadata.
 
     A carrier can itself depend on an axiom proof. Derived requirements are
@@ -120,7 +120,7 @@ def _required_context(content, sids, assumptions):
         else:
             prover = ConditionalProof(content, assumptions)
             proof = prover.axiom(axiom)
-            name = 'contextAxiom' + str(len(declarations))
+            name = name_prefix + 'contextAxiom' + str(len(declarations))
             declarations.append(
                 f'theorem {name}{_binders(content, assumptions)} : {axiom_statement(content, axiom)} := by\n'
                 + '\n'.join('  ' + line for block in prover.lines for line in block.splitlines())

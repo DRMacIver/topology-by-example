@@ -1,0 +1,25 @@
+{
+  "status": "approved; no independent review findings",
+  "reviewer": "formal_katetov (Codex), independent of author root",
+  "scope": "Only the three final finishing deltas: sparse report key assertion; module/public export adaptation of the tiny adversarial Lean fixture; sparse hierarchy-results listing and its introductory sentence.",
+  "source_sha256": {
+    "tests/test_content_data.py": "7b71de7a6e4354e3c3263d147aa9357fa6f9b9b5f0f763db546027863b04b399",
+    "tests/test_study_interface_check.py": "392258bff857ec407dfee85b3959b82acbcbf10ee1f6d48010c570c7c0534345",
+    "src/topology_by_example/site/templates/_macros.html": "d40d49ab6e40749ded79e3f7a81a08d495d686ea583a3b84638d67871e861913"
+  },
+  "context_sha256": {
+    "tools/study_interface_check.py": "95118d1362e83447445b19f5872d12ce289ac0734eb85d310e5caaa32d6f8bb4",
+    "src/topology_by_example/site/hierarchy.py": "8a49446691b1a6716c60dea018ce1e77f3b231d26bf8c176427aa5907002856a",
+    "src/topology_by_example/site/templates/slice.html": "3f9c61d50c432705daaab4941171540eede8ee1d54bafbbf2d550a46612d3470",
+    "src/topology_by_example/slices.py": "a1b8fed6131d3da36927ec1fe605c19bb50464095dc9c7e65767134b4d362c09"
+  },
+  "findings": [],
+  "checks": [
+    "The content regression still requires zero check_slice problems. Sparse results must equal the candidate key set exactly, catching missing and extraneous rows; dense studies retain the exhaustive 2^n assertion. This matches check_slice sparse delegation and avoids an exponential sparse expectation.",
+    "The fixture adapter adds module before the first import, changes imports to public imports and places an exposed public section after the last import. It preserves the fixture predicates, instances, statements and proof bodies while making the tiny retained bundle accessible across the same module boundary as real certificates.",
+    "The adversarial tests remain substantive: baseline guard must compile; a new high-priority notation reinterprets the unchanged fixturePred metadata and must fail a proposition/property identity check; a new high-priority topology instance must fail a retained witness/realises check. Original metadata and retained module source bytes are still asserted unchanged.",
+    "The sparse renderer obtains the existing cached hierarchy and lists only hy.results, while the preceding hierarchy macro handles hy.implications. It uses the existing x-{sid}-{key} anchor convention, result_statement, result_chain and consequence renderer, so backlink targets and existing verification/expected markings are preserved without duplicating implication anchors.",
+    "The new sentence asserts only that each listed result rules out a combination; it does not claim the displayed list exhausts the candidate cover or completes the study. The stronger dense-only exhaustive paragraph was not copied; the existing candidate-membership limitation and incomplete-classification text remain."
+  ],
+  "validation_boundary": "Read-only source/diff inspection and hash recording only. No compilation, tests, full rendering, source changes or Git operations. Parent is running the affected tests."
+}

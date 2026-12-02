@@ -1,0 +1,32 @@
+{
+  "status": "approved after resolving the unusedArguments finding; no remaining review findings",
+  "reviewer": "formal_katetov (Codex), independent of author root",
+  "scope": "Only replacement of the inline sparse conditional proof by existing SharedProof facts, per-recipe namespaces and final local resource/linter annotations.",
+  "source_sha256": {
+    "src/topology_by_example/sparse_studies.py": "715b0624a4a517a7206e0911e2140976bb2ea37f422cf6a7222fa98f1f221e6f",
+    "src/topology_by_example/construction_lean.py": "d712732779bcacf5de4a615bb98b6a7c69a355586702a82b8c1ea99184ac60a8",
+    "src/topology_by_example/conditional_lean.py": "8a1ad47747f37117196875c259414791265729a8a2eaae40d8045951d543ea7d",
+    "tests/test_sparse_studies.py": "962f3305c7b01eb977345a51ea5f4666d472f0416e8abea5c0c647b7e50d6356",
+    "tests/test_construction_lean.py": "2ef4fd98bda4f7ce5d7d5736d442db93dcedbfcd508fef2591cd21adeb001e4e"
+  },
+  "prior_binding_review": {
+    "path": "work/study-publication/final-bindings-review.json",
+    "sha256": "6512888ef3f75c028d07d8ba08fba2cdf516f06ebe28322e7dd82c24c3caf14f"
+  },
+  "findings": [],
+  "resolved_findings": [
+    {
+      "issue": "Shared unconditional facts retain an unused explicit axiom context, which the pinned environment unusedArguments linter checks even on theorem declarations. Concrete example was conditionalProof0.fact0 under Diamond asserting indiscreteness of the indiscrete pair.",
+      "fix": "Each shared fact now has a reasoned declaration-local @[nolint unusedArguments] annotation. The uniform explicit assumption interface is preserved; no linter is disabled globally."
+    }
+  ],
+  "checks": [
+    "Each recipe still has a fresh private content copy and the same required-context substitution, signed row, ordered properties, explicit assumptions and public conditionalWitness index.",
+    "SharedProof is the existing construction exporter implementation. Every fact has the full explicit assumption binder list; recursive premises are previously emitted fact applications with those same arguments. Saving/restoring local proof lines and axiom state prevents local derived-axiom names escaping their own theorem.",
+    "Each recipe emits facts under a distinct conditionalProof{i} namespace, preventing fact0/fact1 collisions. Required-context helpers and generic rule templates remain in the enclosing study namespace and are accessible from each child namespace.",
+    "The public conditionalWitness{i} statement is unchanged. A command-local open exposes only the current fact namespace while its proof builds the same ordered conjunction from typed fact applications. The public standard-axiom assertion remains and traverses the used shared proof dependencies.",
+    "The 800000 heartbeat limit remains local to each fact, with an explanatory comment. Local unusedTactic/unusedVariables settings support the existing reconstruction pattern; local unreachableTactic suppression is explicitly justified by the infer_instance shortcut preceding a checked fallback.",
+    "The final annotations are attached inside the scoped command before the theorem. No global style, documentation, standard-axiom or kernel check is disabled, and no new mathematical assumptions or expanded study inventory is introduced."
+  ],
+  "validation_boundary": "Read-only source/diff/linter inspection and hash recording only; no tests, compiler calls, generation, edits or Git operations. Parent reported that the shared proof version compiled its proofs in about 40 seconds before the final style annotations; parent owns the final affected rebuild/lint results."
+}

@@ -268,5 +268,51 @@ candidate-cover proof, existence checks, all property signs and standard-axiom
 checks. The Good mathematical checkpoint retained those conservative checks. The
 following section records the subsequent implementation and measurements.
 
+### Measured proof reuse
+
+[Automation batch 6](study-automation/batch-6.md) implements the proposal above.
+One fresh 454-witness baseline took 750.8 seconds; restoring Good's conditional
+space to the catalogue took 93.2 seconds with unchanged ZFC proof bodies. The
+latter compiled only the current-statement interface (16.5 seconds), with zero
+calls compiling the three large proofs. An ordinary rerun made no compiler
+calls and took 75.9 seconds. All three non-import sources match the independently
+checked full-catalogue source from the Good checkpoint.
+
+This first implementation retains conservative checked imports; it does not
+minimise declaration imports or add per-witness caching. The full dependency
+probe reads about 8.6 GB across 12,366 modules, taking about 34 seconds. One fresh
+union scan serves both contexts, and a second scan after checking protects
+against concurrent changes. Reuse remains a substantial validation step,
+including on unchanged invocations; it must not become a per-action habit.
+
+Run `--verify` once for the combined substantive input batch. Reuse saved
+inventory/opportunity reports for repeated planning questions instead of
+verifying again to display recorded counts. Conditional contexts should share
+one verified ZFC baseline in one update. Read-only evidence validation also
+rehashes dependencies: regenerate an opportunity report when its inputs or
+requested ranking change, then read the saved report. The full Python and
+canonical clean-build/lint gates retain the existing change matrix, rather
+than running after every helper lemma or CI completion.
+
+## Publication checkpoint cost
+
+The first canonical publication compiled the candidate-cover module in 305 seconds
+and the 454-witness module in 620 seconds, in the same Lake build; classification
+took 2.3 seconds. Those completed objects were retained through fixes to the
+separate generated conditional checks. The full Python run took 371.1 seconds;
+strict/draft site setup each took approximately 70–78 seconds. Follow-up runs
+covered only affected modules, and the last diagram assertion reused successful
+rendered output instead of rebuilding the site.
+
+The initial inline conditional publication proofs hit their time budgets after
+819.2 seconds. Reusing the existing shared-proof exporter reduced the actual proof
+check to approximately 40 seconds, with the same statements and assumptions.
+Final warning-free build/lint timing is in
+[batch 7 verification](study-automation/batch-7/verification.json). On resumption,
+consider retaining separately checked conditional proof modules with small fresh
+interface checks, as the existing conditional workflow already does. Do not
+repeat this entire compilation for status/planning questions or unchanged inputs.
+Further modularisation is deferred to resumption; this wind-down reused the existing shared-proof engine.
+
 This note was written by Codex (OpenAI's AI model) working under the direction of
 David R. MacIver, who reviews it and is responsible for it.
