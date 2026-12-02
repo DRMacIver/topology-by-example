@@ -995,7 +995,8 @@
       "name": "𝔭 = 𝔱.",
       "requirements": "Malliaris–Shelah, *Cofinality spectrum theorems*, main theorem and its cardinal-characteristic application. This should eventually identify two axiom interfaces rather than pretend they are independent assumptions. Full formalisation is a major project; the equality alone does not settle the existing Nyikos question.",
       "status": "pending",
-      "evidence": []
+      "evidence": [],
+      "execution_policy": "Owner decision, 2 December 2026: formalize the exact p=t statement over actual cardinal definitions as an explicit trusted external theorem, with checked literature provenance and dependency tracking. Defer the cofinality-spectrum proof to later or another project. This is a known ZFC theorem, not an independent set-theoretic assumption. Interface and publication support remain pending; do not label the external proof Lean-verified."
     },
     {
       "id": "T24",

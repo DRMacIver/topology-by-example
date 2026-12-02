@@ -23,8 +23,15 @@ need an audit separating conditional topological implications from excluded
 forcing machinery; their presence here does not authorize building a forcing
 framework. Literature-only conclusions must not be labelled Lean-proved.
 Earlier references below to “forcing packages” were misleading and are
-superseded by this boundary. T23 (p=t) is a separate large ZFC theorem; its
-priority is a distinct scope question, not settled by the no-forcing rule.
+superseded by this boundary. The owner additionally authorizes precise Lean statements of established
+non-topological external theorems as trusted inputs, with proofs deferred.
+T23 (p=t) uses this policy: its deliverable is the exact statement over the
+actual cardinal definitions, checked source correspondence, explicit external
+provenance and integration of its consequences, not a cofinality-spectrum proof.
+The external theorem is not an independent axiom with a consistent negative case.
+Publication must distinguish checked deductions using it from a formal proof
+of the external theorem itself. Audit other eligible prerequisites similarly;
+do not silently replace the project's topological proof obligations.
 
 
 There are three completion obligations, served by one mathematical library:
@@ -144,7 +151,7 @@ Dowker work or partial publication of verified batches.
 | **E: Finite book-coverage package** | Exact remaining illustrations of #32/#134 and source account of #39 integrated; #110 now also has both identified presentations and the corrected continuity argument. | Complete. Existing spaces and metric constructions reused; itemised source audits record every illustration. |
 | **F1: Sparse publication path** | Extend content validation, generation, CLI and site to support a sparse study with explicit witnessed/refuted/unresolved/conditional outcomes; stable proof-module generation and proof-status checks. Small synthetic correctness tests and a realistic large sparse fixture. | Immediate. Existing slice code enumerates all 2^n rows and assumes its old combinator structure; adding a 28-property record directly is unsafe. Keep the existing six studies working. |
 | **F2: Study closure and publication** | Apply integrated results, construct high-value witnesses, research remaining combinations, check final certificates and publish the classification. | Continuous consumer of A–E and later theorem packages; F1 is the publication prerequisite. This is not a separate competing space-construction queue. |
-| **G: Cardinal, forcing and selection packages** | T17–T24/T26 and the dependent constructions below, with substantial prerequisite plans for the major results. | Source and interface audits can proceed early; proofs follow dependency readiness. T23 is a major independent programme within scope, not a routine last check. |
+| **G: Cardinal, forcing and selection packages** | T17–T24/T26 and the dependent constructions below, with substantial prerequisite plans for the major results. | Source and interface audits can proceed early; proofs follow dependency readiness. T23 now uses the authorized external-theorem interface; its full proof is deferred. |
 
 The coordinator owns shared `content/`, `data/`, root imports, generated files,
 site registration, the current scope ledger and commits. Assign exclusive
@@ -366,7 +373,7 @@ assigns every S identifier and specifies what has actually been credited.
 | T20 | PFA nonempty compact Hausdorff countable-tightness character result, with source hypotheses | G |
 | T21 | Exact order refinement, local-character and closed-relation regularity/zero-dimensionality preservation | Complete; seventh-batch gate passed |
 | T22 | Full Hausdorff Lindelöf–character upper bound and nonempty compact T2 Čech–Pospíšil bound for every infinite cardinal | Complete; seventh-batch gate passed |
-| T23 | Full cofinality-spectrum route to p=t, with explicit prerequisite decomposition; no result-shaped axiom | G, major programme |
+| T23 | Exact p=t external-theorem interface, source audit and dependent uses; proof deferred under owner policy | G; trusted external theorem, not an independence axiom |
 | T24 | Each extension equivalence with distinct CH/b=c/b=s=c hypotheses; preserve extra real-rigidity assumptions | G |
 | T25 | Ultrafilter cardinality, finite Ramsey/selectivity equivalence, analytic/coanalytic Mathias theorem and P-point implications integrated | Complete |
 | T26 | Selection-principle definitions, implications, critical cardinals and stated finite-power examples; check survey updates | G; secondary predicates |

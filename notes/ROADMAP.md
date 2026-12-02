@@ -50,7 +50,9 @@ book constructions and final source reconciliation; every S01–S34/T01–T27
 requirement; and the exact 28-property study with researched classification
 and actual publication. Forcing constructions and consistency proofs are deferred to cited literature,
 as required by the design decision. Conditional topology packages need a scope
-audit against that boundary; p=t is a separate large ZFC obligation. Completed material is reused, not reconstructed.
+audit against that boundary. Established external non-topological theorems may
+be explicit trusted inputs with cited provenance and proofs deferred; p=t is
+the first intended application, not a required full formalization programme. Completed material is reused, not reconstructed.
 
 - A3 builds Miller's actual Cantor-strip continuum and CH point/curve recursion;
   the universal dendrite is integrated.

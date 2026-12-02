@@ -74,6 +74,15 @@ Part of the agent guide; start at [`AGENTS.md`](../../AGENTS.md). The decisions 
   inferred from one cited axiom through Lean-verified implications) only when a result assumes them
   together. **No completeness is aimed at** for axioms, their implications or their joint consistency,
   unlike the properties.
+- **Established external theorems may be trusted inputs** (owner decision, 2 December 2026).
+  Well-established non-topological literature results, especially set theory, may have their
+  exact statements formalised in Lean and be used as explicit assumptions, with their proofs
+  deferred to later or another project. Record the source, exact hypotheses, deferred-proof
+  status and dependent results. These are external theorem dependencies, not independent
+  set-theoretic hypotheses such as CH: do not imply their negations are consistent or treat
+  them as optional mathematical cases. Distinguish kernel-checked deductions from an
+  external input from a complete formal proof of that input. The equality p=t is an intended
+  example. Do not build forcing infrastructure to discharge such deferred inputs.
 - **Open problems** met on the way (from the literature or our own) are recorded in `content/problems/`
   and shown on the site, solved or not; they are tackled where encountered, but solving them is not the
   point, and some unknowns are fine.
