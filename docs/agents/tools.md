@@ -156,6 +156,24 @@ module, with their output directory on `LEAN_PATH`. The bundle currently require
 at least one witness. An unresolved classification means no listed witness
 matches, not that the combination is impossible or open in the literature.
 
+## Property-assignment construction queries
+
+Use `python -m topology_by_example.construct --query 'connected,~path-connected'
+--cache work/construction-search.json` for a reusable search over the canonical
+spaces and all registered unary/binary operators. Partial and complete signed
+assignments, batch JSON queries, explicit axiom contexts, saved recipes, budgets,
+cache continuation and stale-input refresh are supported. Read the
+[command guide](../construction-search.md) for exact result meanings.
+
+This is the preferred agent-facing construction query. It reports a recipe and
+derivations, a labelled theorem refutation, exhausted recorded construction
+rules, or a bounded incomplete search; those last two are not topological
+nonexistence claims. Near misses distinguish missing facts from conflicts and
+rank potential transfer-rule work across a query batch. Full property and
+condition states are retained; lower-status facts are filtered before evaluation.
+Search runs no Lean compilation. Export chosen witnesses through the existing
+certificate pipeline before counting new published results.
+
 ## Focused study witness search
 
 `tools/study_witness_search.py --spec SPEC --output FILE --rounds N --max-nodes K`

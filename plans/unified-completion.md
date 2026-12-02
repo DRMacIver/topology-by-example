@@ -472,6 +472,15 @@ published result merely because the file exists.
 
 ## Mechanical construction-query tool
 
+Implemented as the standalone task authorized during the goal pause:
+`python -m topology_by_example.construct`. See the
+[command guide](../docs/construction-search.md) for batch queries, explicit
+assumptions, recipes, near misses, budgets and persistent search. It uses a
+fresh Lean-status-only knowledge view and full property/condition states;
+restored saturation is rechecked within the normal budgets. Search evidence
+remains distinct from exported Lean certificates. The broader goal stays paused.
+The specification below records the design and acceptance requirements.
+
 The next study tooling parcel should expose a reusable arbitrary signed-property
 query, not require agents to manually assemble recipes or rerun whole inventories.
 Reuse the canonical evaluator, transfer compiler, recipe validation, SAT theory
@@ -509,8 +518,8 @@ negative-literal correctness; conditional/trusted dependency isolation; capped
 versus saturated results; incremental/fresh equivalence and stale-cache rejection;
 comparison with bounded brute-force enumeration on small fixtures. The initial
 real-data use should query the three metric rows and reuse closure for the rest
-of the study. This is a scoped tooling proposal during the pause, not an
-implemented command or a resumption of the goal.
+of the study. The command is implemented; this standalone tooling task does not resume the
+paused mathematical goal.
 
 ## Study acceleration assessment
 
